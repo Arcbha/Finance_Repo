@@ -1,5 +1,5 @@
 diff --git a/engine/creative_director.py b/engine/creative_director.py
-index 9184dc26..ab62c5c7 100644
+index e3facbbd..5bb3d170 100644
 --- a/engine/creative_director.py
 +++ b/engine/creative_director.py
 @@ -33,6 +33,7 @@ HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
@@ -109,7 +109,7 @@ index 9184dc26..ab62c5c7 100644
 +    color = reply.get("color") if isinstance(reply, dict) else None
 +    if not isinstance(color, dict) or color.get("approved"):
 +        return []
-+    said = {k: v for k, v in color.items() if k not in (*UNREAD_KEYS, "signals", "seeds", "accent_hi", "counter_hi")}
++    said = {k: v for k, v in color.items() if k not in (*UNREAD_KEYS, "signals", "seeds")}
 +    color["approved"] = list(dict.fromkeys(h.upper() for h in HEX.findall(json.dumps(said))))
 +    return ["color.approved listed from the palette"]
 +
@@ -117,7 +117,7 @@ index 9184dc26..ab62c5c7 100644
  def named_inks(reply):
      """hexes in the cover spec, settled without a call: an ink that is one of the palette's own values becomes that token's name; a
      hex inside a sentence goes, the colour word beside it stays. Test 15 (2026-12-23): a whole second Opus answer, 14,205 tokens,
-@@ -429,7 +475,7 @@ def problems(reply, slug):
+@@ -427,7 +473,7 @@ def problems(reply, slug):
      color, spec = reply.get("color"), reply.get("cover_spec")
      if not isinstance(color, dict) or not isinstance(spec, dict) or not isinstance(reply.get("strategy"), str):
          return ["the answer needs color (object), cover_spec (object) and strategy (text)"]
@@ -126,7 +126,7 @@ index 9184dc26..ab62c5c7 100644
      if missing:
          out.append(f"color.json misses {', '.join(missing)}")
      for k in TOKENS:
-@@ -567,13 +613,26 @@ def repair_prompt(reply, issues, raw=""):
+@@ -565,13 +611,26 @@ def repair_prompt(reply, issues, raw=""):
              + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n" + body)
  
  
@@ -156,7 +156,7 @@ index 9184dc26..ab62c5c7 100644
  
  
  def patched(old, new):
-@@ -710,6 +769,10 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
+@@ -708,6 +767,10 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
      text, sheets = brief(slug)
      guard = call_limits.Guard(slug, "creative")      # PR 4: one call + at most one text-only repair, enforced here
      slim = lean(slug)
@@ -167,7 +167,7 @@ index 9184dc26..ab62c5c7 100644
      log_rows, reply, issues, calls, raw, raws, seen, keys = [], None, None, 0, "", [], [], []
      while calls < guard.max_calls:
          if replies is not None:
-@@ -718,7 +781,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
+@@ -716,7 +779,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
              raw = replies.pop(0)
          else:
              first = calls == 0
@@ -176,7 +176,7 @@ index 9184dc26..ab62c5c7 100644
              pics = sheets if first else []
  
              def send():
-@@ -749,6 +812,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
+@@ -747,6 +810,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
              seen.append(issues)
              continue
          import cover_build
@@ -184,7 +184,7 @@ index 9184dc26..ab62c5c7 100644
          fixed = normalize(got) + edition_plan.cover_label(slug, got) \
              + [f"{i}: “since listing” told as this year, as its fact does" for i in cover_build.right_spans(got.get("cover_spec"), slug)]
          if fixed and log_rows:
-@@ -770,6 +834,8 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
+@@ -768,6 +832,8 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
              row["problems_found"] = found[:12]   # first-pass rate = calls whose answer needed no repair
      if write and reply and not issues:
          save(slug, reply)
@@ -195,7 +195,7 @@ index 9184dc26..ab62c5c7 100644
          paid_calls.settle(ROOT / "studio/carousels" / slug, keys, bool(reply and not issues))
 diff --git a/engine/test_short_cover_answer.py b/engine/test_short_cover_answer.py
 new file mode 100644
-index 00000000..ba2af776
+index 00000000..0722d3b1
 --- /dev/null
 +++ b/engine/test_short_cover_answer.py
 @@ -0,0 +1,55 @@
@@ -224,7 +224,7 @@ index 00000000..ba2af776
 +    cd.offered_ids(got, "s")
 +    cd.normalize(got)
 +    assert all(len(o["coverTest"]["artwork"]["offered"]) == 40 for o in got["cover_spec"]["options"])
-+    assert got["color"]["approved"] == ["#2F5BEA", "#121A2E", "#FBE56B"]                 # no colour from the prose, none twice
++    assert got["color"]["approved"] == ["#2F5BEA", "#121A2E", "#4B74F5", "#FBE56B"]      # no colour from the prose, none twice
 +    got["color"]["approved"] = ["#121A2E"]
 +    cd.normalize(got)
 +    assert got["color"]["approved"] == ["#121A2E"]                                        # an answer's own list stands

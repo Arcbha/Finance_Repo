@@ -5,8 +5,8 @@
   "ADAPTED": 3,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "REVIEWED": 10,
-  "SUBMITTED": 4,
+  "REVIEWED": 9,
+  "SUBMITTED": 5,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4418,7 +4418,7 @@
    "title": "The cover call copies lists the engine holds; a shorter request and answer behind a switch",
    "area": "engine/creative_director.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -4426,17 +4426,20 @@
    "outcome": null,
    "related": "A1-20261226-split-the-opus-cover-request-and-measure-a-smaller-one",
    "submitted_at": "2026-12-26T07:20:11+00:00",
-   "updated_at": "2026-12-26T07:25:22+00:00",
-   "revision": 1,
-   "key": "fd6ff418d8bffeea",
+   "updated_at": "2026-12-26T11:36:37+00:00",
+   "revision": 2,
+   "key": "fe7345d8145b0118",
    "files": {
     "patches": [
      "proposed-patches/A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque/short-cover-answer.patch"
     ],
     "benchmarks": [
      "benchmarks/A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque/answer_split.py",
+     "benchmarks/A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque/downstream.py",
+     "benchmarks/A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque/downstream.txt",
      "benchmarks/A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque/results.txt",
-     "benchmarks/A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque/short_replay.py"
+     "benchmarks/A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque/short_replay.py",
+     "benchmarks/A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque/trial.py"
     ]
    },
    "events": [
@@ -4449,6 +4452,11 @@
      "status": "REVIEWED",
      "at": "2026-12-26T07:25:22+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T11:36:37+00:00",
+     "by": "account-2"
     }
    ]
   },

@@ -3,11 +3,12 @@ id: A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque
 title: The cover call copies lists the engine holds; a shorter request and answer behind a switch
 area: engine/creative_director.py
 severity: P2
-main_commit: 5d914cf6
+category: token-efficiency
+main_commit: 4e46695e601298fb129f169a15f768bde400da22
 status: open
 created: 2026-12-26T07:20:11+00:00
-updated: 2026-12-26T07:20:11+00:00
-revision: 1
+updated: 2026-12-26T11:36:37+00:00
+revision: 2
 related: A1-20261226-split-the-opus-cover-request-and-measure-a-smaller-one
 ---
 ## Problem
@@ -56,3 +57,22 @@ Inputs: actual saved posts and answers. The shortened answers are the saved ones
 
 ## Related
 A1-20261226-split-the-opus-cover-request-and-measure-a-smaller-one. E-216, E-243, second-cover-call.
+
+## Update, 26 December 2026, evening: what one paid comparison still has to decide
+Update of A2-20261226-the-cover-call-copies-lists-the-engine-holds-a-shorter-reque. The patch is refreshed on pull request 765 (22ac2153).
+
+**Proven without a call** (`downstream.py`, 30 saved first answers, each built as it was and without the parts the short request drops): the cover spec, every colour in color.json, the colours code gives the slides, the slide briefs, the leader check and the open faults are the same in all 30. Two bookkeeping lists differ, both to the better: `offered` is now always the full list (many answers had copied only 2 to 6 of 40 ids), and `approved` holds at least every hex colour the answer had listed.
+
+**One fault found and fixed.** The first version left the two highlight colours (`accent_hi`, `counter_hi`) out of `approved` on 14 of 30 posts. Code chooses wordmark and "Swipe" inks from that list, so a slide could have got another ink.
+
+**Correction.** The first text said only the leader check reads the strategy. `slide_build.briefs` reads it too, but only sections headed "### Slide N", which none of these answers has.
+
+**The one paid comparison.** Name one fresh post under `25_short_cover_answer` and build it as usual, then run `python3 trial.py <slug>`. The limits were set before any result:
+- the first call takes at most 21,000 tokens. All 13 saved calls of the present request took 21,596 to 23,760, so one lower result is already outside that range;
+- no second request, or one of at most 7,500 (the saved ones took 8,990 to 9,612);
+- the strategy keeps to its five lines, and no list is copied.
+Exit 0 means keep it and name more posts, 1 means take it off. The cover itself is judged by hand beside the last five, because no script can say whether it is as strong.
+
+Full engine tests with this patch alone on pull request 765: 2,192 passed, 10 skipped, none failed.
+
+**On newest main (30f035b8, pull requests 765 and 766 merged):** applies alone and together with the other three of this evening (last-slide-word-over, plan-false-refusals, short-cover-answer, review-sends-twice, in that order). Full engine tests with all four: 2,232 passed, 10 skipped, none failed. Saved first plans that need no second call: 22 of 33 on main, 28 with the first two.
