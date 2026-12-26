@@ -5,8 +5,8 @@
   "CLOSED": 94,
   "DEFERRED": 10,
   "IMPLEMENTED": 2,
-  "REJECTED": 3,
-  "REVIEWED": 6,
+  "REJECTED": 4,
+  "REVIEWED": 5,
   "SUBMITTED": 1,
   "WITHDRAWN": 3
  },
@@ -2986,15 +2986,15 @@
    "title": "A cover line that was replaced counted as not replaced, and gold loan's finished post ended needs-repair",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "REVIEWED",
-   "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "status": "REJECTED",
+   "owner": null,
+   "decision": "REJECTED",
+   "reason": "Not needed: PR 798 on main fixes it the same way. Your second test was kept in PR 799",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T22:45:16+00:00",
-   "updated_at": "2026-12-26T23:16:36+00:00",
+   "updated_at": "2026-12-26T23:29:38+00:00",
    "revision": 1,
    "key": "1a61e50251dfaadb",
    "files": {
@@ -3017,6 +3017,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T23:16:36+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "REJECTED",
+     "at": "2026-12-26T23:29:38+00:00",
      "by": "account-1"
     }
    ]

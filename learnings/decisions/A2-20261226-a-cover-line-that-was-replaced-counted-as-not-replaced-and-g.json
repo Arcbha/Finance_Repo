@@ -9,6 +9,15 @@
    "finding_commit": "4d294c3d4422b46aa09e0e946247cfb67934b273",
    "reproduced": "yes",
    "overlap": "PR 798 (E-588 on main) fixed the same fault before 797 was read"
+  },
+  {
+   "at": "2026-12-26T23:29:38+00:00",
+   "status": "REJECTED",
+   "key": "1a61e50251dfaadb",
+   "reason": "Not needed: PR 798 on main fixes it the same way. Your second test was kept in PR 799",
+   "finding_commit": "7fa08865f13afec91a0423fea6b653f69987f0ff",
+   "reproduced": "yes",
+   "overlap": "PR 798"
   }
  ]
 }
