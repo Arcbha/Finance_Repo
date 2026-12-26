@@ -403,7 +403,7 @@ CHANGE = re.compile(
     r"record|overtake|launch|sign|crack|brake|lift|stall|sag|spring|sprang|sprung|jolt|swing|swung|grow|grew|shrink|shrank|unlock|"
     r"split|stead(?:y|ie)|deal|ipo|merger|default|probe|penalty|stake|dividend|buyback|tariff|downturn|slump|spike|peak|low|high|"
     r"upgrade|selloff|outflow|inflow|tumult|freeze|halt|pause|scrap|revive|expand|shrinkage|plummet|skid|dive|leap|rebound|"
-    r"expect|forecast|predict|guide|target|rate|inflation|clear|build|built|bid|fast|slow|cheap|dear|rescue|save|bail|enter|leave|join|open|close|shut|return)"
+    r"expect|forecast|predict|guide|target|rate|inflation|clear|build|built|bid|fast|slow|cheap|dear|rescue|save|bail|enter|leave|join|open|close|shut|return|file)"
     r"(?:s|es|d|ed|ing|ped|ping|ted|ting|red|ring|ged|ging|n|er|est)?\b", re.I)
 NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|half|twice|"
                     r"triple|quarter|hundred|thousand|lakh|crore|million|billion)\b", re.I)
@@ -806,7 +806,7 @@ def record(slug, rows, calls, issues, context):
     with p.open("a") as f:
         f.write(json.dumps({"slug": slug, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "calls": calls,
                             "open_problems": len(issues or []),
-                            "attempts": [{k: r[k] for k in ("provider", "rc", "seconds", "sheets", "error", "reused") if r.get(k) not in (None, "")}
+                            "attempts": [{k: r[k] for k in ("provider", "rc", "seconds", "sheets", "error", "reused", "problems_found") if r.get(k) not in (None, "")}
                                          for r in rows]}, ensure_ascii=False) + "\n")
 
 

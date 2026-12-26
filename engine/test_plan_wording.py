@@ -34,11 +34,19 @@ def test_wording_faults_go_to_the_slide_words_call():
     "slide 3: F01 is already slide 2's fact, and F05 has no slide: tell one of those",            # another story: the planner's
     "slide 2: numbers not in fact `F01`: ['₹222'] — print only numbers that fact holds",
     "slide 2: picture plan needs subject and kind",
-    "slide 1: a dek sentence of 18 words (≤ 16: a child reads it in one breath)",                  # the cover is not that call's
+    "slide 1: a headline of 14 words (≤ 10)",                                                     # the cover's claim starts from it
     "slide 4 and follow.last (the last slide prints follow.last and slide 4's dek): head echoes a line",
     "deep: lens must be stock, sector or macro"])
 def test_any_other_fault_still_goes_back_to_the_planner(fault):
     assert ec.left_to_words(plan(), [DEF, fault], "x", 4) is None
+
+
+def test_the_cover_calls_own_dek_and_an_unexplained_word_buy_no_second_plan():
+    """E-521: Bosch's plan was bought twice for the length of a cover dek the cover call writes anew"""
+    cover, word = "slide 1: a dek sentence of 18 words (≤ 16: a child reads it in one breath)", "slide 2: 'bond yield' unexplained ('Bond yield up') — say on this slide what it does"
+    assert ec.left_to_words(plan(), [cover], "x", 4) == {}
+    assert list(ec.left_to_words(plan(), [cover, word], "x", 4)) == [2]
+    assert ec.still_open([{}, {}, {}, {}], ["Edition copy: " + cover]) == []
 
 
 def test_the_rule_is_off_where_the_words_call_is_off(monkeypatch):
