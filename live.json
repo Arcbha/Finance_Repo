@@ -1,0 +1,80 @@
+{
+ "updated": "2026-12-26T18:41:29+05:30",
+ "runs": [
+  {
+   "id": "build-20261226-173006-midday-2026-12-25-v2",
+   "attempt": 1,
+   "phase": "first-build",
+   "action": "chat-first-build",
+   "reference_actions": [],
+   "slug": "midday-2026-12-25-v2",
+   "kind": "midday",
+   "status": "failed",
+   "started": "2026-12-26T18:35:16+05:30",
+   "account": "main",
+   "stage": "start",
+   "agent": "",
+   "progress": "",
+   "next": "",
+   "heartbeat": "2026-12-26T09:55:06Z",
+   "trail": [
+    "start"
+   ],
+   "error": "slide 6: desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope. [repair refused: the figure is still there: 1, 2027] picture: slide 6: seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope. [no new picture: other findings are open]",
+   "measurements": [
+    {
+     "model": "sonnet",
+     "tokens": 27729,
+     "session_pct": 1.0,
+     "allocated": false,
+     "detail": {
+      "input": 4,
+      "cache_read": 0,
+      "cache_write": 22182,
+      "output": 5543
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.6,
+      "account": "main",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "deepseek",
+     "tokens": 2900,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 2,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 1870,
+      "output": 262,
+      "cache_read": 768,
+      "cache_write": 0
+     },
+     "per_stage": []
+    },
+    {
+     "model": "seedance",
+     "provider_model": "seedance-1-0-pro-fast-251015",
+     "role": "cover-motion",
+     "tokens": 44590,
+     "tokens_partial": false,
+     "videos": 1,
+     "seconds": 2.0,
+     "spend": 0.0446,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-26T18:38:19.709723+05:30"
+    }
+   ]
+  }
+ ],
+ "queue": []
+}
