@@ -452,6 +452,24 @@ def other_subject(s, refused):
             "No readable text, no numbers, no names, no logos.")
 
 
+CUT = r"\b(?:cuts?|cutting|cropp?s?|cropped|slic(?:es?|ed|ing)|chops?|chopped|trimm?ed)\b"
+WHOLE = re.compile(rf"(?i)\b(?:whole|entire|full|complete|uncropped)\b.*{CUT}|{CUT}.*\b(?:whole|entire|full|complete|uncropped)\b|\b(?:reframe|recrop)\b")
+UPWARD = re.compile(r"(?i)\btop edge\b|\babove\b|\bforehead\b|\bhair\b|\b(?:his|her|their|the|clerk['’]s|whole) (?:whole )?heads?\b")
+DOWNWARD = re.compile(r"(?i)\b(?:bottom|lower) edge\b|\bfeet\b|\bwheels\b|\bat the foot\b")
+OTHER_PICTURE = re.compile(r"(?i)\b(?:redraw|replace|remove|new pose|new picture|disappear|instead of|lettering)\b")
+
+
+def cut_moves(found):
+    """which way the cut has to go when the review only says that the picture's edge takes something off its subject: -1 up, 1 down, 0 not
+    that. The bought picture has the clerk's whole head; the 480 px of it on the slide began at his eyebrows, and another picture would
+    have been cut the same way (midday-2026-12-19-v3, E-486)"""
+    said = [f["what"] for f in found]
+    if not said or any(OTHER_PICTURE.search(x) or not (WHOLE.search(x) or re.search(rf"(?i){CUT}.{{0,12}}\boff\b", x)) for x in said):
+        return 0
+    up, down = (any(p.search(x) for x in said) for p in (UPWARD, DOWNWARD))
+    return 0 if up == down else -1 if up else 1
+
+
 def new_picture(slug, n, refused):
     """one new Seedream picture for slide n: its brief plus what was refused → "" or why not (the old picture is then kept)"""
     import slide_build
@@ -1884,6 +1902,10 @@ def after_failure(slug, stage, d=None):
             left.append(f)
         elif f["owner"] == "copy" and (f["slide"] not in notes or still_wrong(spec, f["slide"], f)):
             per_slide.setdefault(f["slide"], []).append(f)
+    for n in [n for n, fs in pictures.items() if n != 1 and stage == "review" and cut_moves(fs) and not spec["slides"][n - 1].get("cutNudge")]:
+        spec["slides"][n - 1]["cutNudge"] = 30 * cut_moves(pictures.pop(n))      # in % of the box's height, once: compose.aim
+        changed.add(n)
+        fixed.append(f"slide {n}: the picture's cut moved, nothing bought")
     cover_done = []                                # what code settled on the cover: open again if the cover has to go back
     if stage == "review" and reviewer_words.on(slug):
         notes, whole = print_reviewer_words(d, spec, per_slide)

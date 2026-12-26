@@ -169,3 +169,19 @@ def test_a_drawn_skyline_of_bars_is_no_photo_of_a_street():
     assert sameness.match(L, "tall glass office towers at dusk")[0] == towers
     assert sameness.match(L, "tree-lined road beside glass office towers")[0] != "E008"
     assert sameness.unzone(L) == []
+
+
+def test_a_head_cut_off_moves_the_cut_and_buys_nothing(tmp_path):
+    """the clerk's whole head was in the picture (midday-2026-12-19-v3, E-486)"""
+    import compose
+    says = lambda x: rr.cut_moves([rr.finding("picture", "desk: " + x, 3)])  # noqa: E731
+    assert says("Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead.") == -1
+    assert says("The lower edge cuts off the feet; show the whole figure.") == 1
+    for other in ("Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker.",
+                  "Replace the tail-fluke picture with the cover's hands and liquid-filled phone in a new pose, shown uncropped.",
+                  "Redraw the picture to show the cover's winged car in a new pose beside the signing hand. Remove the cropped orange sliver.",
+                  "The picture shows a crop field under a full moon.", "Show who gets the full amount."):
+        assert says(other) == 0
+    Image.new("RGB", (1080, 1350)).save(tmp_path / "a.png")
+    assert compose.nudged(tmp_path / "a.png", 1080 / 517, 45, -30) == 26              # 155 px up of the 833 cut away
+    assert compose.nudged(tmp_path / "a.png", 1080 / 517, 5, -30) == 0 and compose.nudged(tmp_path / "a.png", 0.8, 45, -30) == 45
