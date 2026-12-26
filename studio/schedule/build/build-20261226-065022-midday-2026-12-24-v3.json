@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-24-v3",
- "kind": "midday",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/bengaluru-based-scripbox-wealth-managers-confidentially-files-ipo-papers-with-sebi/articleshow/137004458.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T06:50:22+05:30",
- "status": "pending",
- "why": "Queue Q9, attempt 1: Scripbox files IPO papers confidentially."
+  "slug": "midday-2026-12-24-v3",
+  "kind": "midday",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/bengaluru-based-scripbox-wealth-managers-confidentially-files-ipo-papers-with-sebi/articleshow/137004458.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T06:50:22+05:30",
+  "status": "running",
+  "why": "Queue Q9, attempt 1: Scripbox files IPO papers confidentially.",
+  "started": "2026-12-26T07:52:47+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
