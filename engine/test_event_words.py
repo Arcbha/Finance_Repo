@@ -121,3 +121,22 @@ def test_an_oil_companys_own_rise_is_no_guess():
     for x in ("Indian Oil raises pump prices.", "Oil India cuts costs."):
         assert said(x) == x and not event_words.check([x], "premarket-2026-12-28", [])
     assert said("Costly Brent crude hits margins.") == "Costly Brent crude could hit margins."
+
+
+def test_an_old_day_keeps_its_year():
+    """a 52-week low of 24 December 2025 was told as "their December low" on 26 December 2026, two slides after that week's close (midday-2026-12-26-v7)"""
+    import event_words
+    slug, low = "midday-2026-12-26-v7", ["The shares dipped to a 52-week low of ₹247.62 on December 24, 2025."]
+    said = lambda x, facts=low: event_words.with_year(x, slug, facts)  # noqa: E731
+    assert said("Shares hit their December low") == "Shares hit their December 2025 low"
+    assert said("On 24 December, a share cost ₹247.62. That December day was the low.") == "On 24 December 2025, a share cost ₹247.62. That December day was the low."
+    assert said("The low came on December 24.") == "The low came on December 24, 2025."
+    for x, facts in (("On 24 December 2025 the share cost ₹247.62.", low), ("The bank spoke on 26 December.", low), ("The high came in November.", low),
+                     ("The peak was on 17 November.", ["a 52-week high on November 17, 2026"]),                                     # this year's
+                     ("The share closed on 24 December.", [*low, "The share closed at ₹308.40 on December 24, 2026."]),             # a newer fact shares the day
+                     ("It ran from 3 December to 24 December.", ["sold between December 3 and December 24, 2025"]),                 # a span is the writer's
+                     ("The March rally may last.", low)):
+        assert said(x, facts) == x
+    assert event_words.with_year("On 24 December it fell.", "midday-2026-01-05", low) == "On 24 December it fell."                    # twelve days ago
+    s = {"kicker": "December low", "heading": "Shares hit their December low", "cite": "F06", "lockedCopy": {"heading": "x"}}
+    assert len(event_words.apply([s], slug, {"F06": {"text": low[0]}})) == 2 and s["lockedCopy"]["heading"] == s["heading"] and "2025" in s["kicker"]
