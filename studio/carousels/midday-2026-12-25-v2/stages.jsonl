@@ -1,1 +1,3 @@
 {"at": "2026-12-26T09:56:38Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 2, "input": 3956, "output": 2012, "status": "ok", "notes": "6 slide(s) written"}
+{"at": "2026-12-26T13:10:23Z", "stage": "repair-round", "agent": "engine+deepseek", "calls": 1, "input": 1142, "output": 175, "status": "left", "notes": "slide 2: heading, dek, copy rewritten; slide 6: adds: slide 6: 1000 already said on slide 2 \u2014 give it one home and say something new; the figure is still there: 1, 2027"}
+{"at": "2026-12-26T13:10:28Z", "stage": "repair-round-again", "agent": "engine+deepseek", "calls": 1, "input": 728, "output": 87, "status": "left", "notes": "slide 6: the figure is still there: 1, 2027"}
