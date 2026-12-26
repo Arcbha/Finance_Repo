@@ -1,0 +1,35 @@
+{
+ "slug": "evening-2026-12-24-v3",
+ "at": "2026-12-26T05:30:10",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "India's index funds are headed for their weakest year in seven in 2026, as subdued equity market performance and profit-booking dampened investor appetite for passive equity products.",
+   "who": "Indian retail investors weighing passive equity funds",
+   "sources": [
+    "S01"
+   ],
+   "background": "Index funds track a market index; they are passive equity products used by Indian investors",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 551,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 125,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
