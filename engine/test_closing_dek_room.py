@@ -9,6 +9,7 @@ import slide_build as sb
 
 HEAD = "RBI weighs relief as retail credit faces slower growth"
 DEK = "After December’s gold price fall, watch whether slower gold lending pulls down retail credit growth."
+PLAIN = "Watch whether slower gold lending now pulls down retail credit growth across banks and lenders."      # no side clause code can drop by itself (E-559)
 SHORT = "Watch whether slower gold lending pulls down retail credit growth."
 ROUND3 = "Jefferies sees gold loan growth slowing, cutting retail credit growth by 2.5 percentage points or more."
 LONG = ["40 words on the slide (≤ 38)"]
@@ -42,7 +43,7 @@ def test_any_other_slide_keeps_its_dek(s, faults):
 @pytest.fixture
 def post(monkeypatch, tmp_path):
     """slide 2 of a small planned post; the check is its length alone → run(answers) gives (code, requests, slide 2 as saved)"""
-    spec = {"plannedBy": "editorial-coordinator", "slides": [{"type": "cover"}, closing(), {"type": "end", "heading": "Follow"}]}
+    spec = {"plannedBy": "editorial-coordinator", "slides": [{"type": "cover"}, closing(dek=PLAIN), {"type": "end", "heading": "Follow"}]}
     del spec["slides"][1]["copy"], spec["slides"][1]["lockedCopy"]
     state = {"spec": spec}
     monkeypatch.setattr(sb, "folder", lambda slug: tmp_path)
@@ -82,6 +83,6 @@ def test_the_last_request_asks_for_a_shorter_dek_too(post):
 
 def test_the_next_attempt_starts_with_what_the_last_one_showed(post):
     code, asked, s = post(*TOO_LONG, {"copy": [ROUND3]})
-    assert code == 3 and s["dek"] == DEK and "copy" not in s and "reword" not in s          # nothing half-written is saved
+    assert code == 3 and s["dek"] == PLAIN and "copy" not in s and "reword" not in s          # nothing half-written is saved
     code, asked, s = post({**WHOLE, "dek": SHORT, "copy": [ROUND3]})
     assert code == 0 and len(asked) == 1 and s["dek"] == SHORT and asked[0]["remaining_body_words"] == 18
