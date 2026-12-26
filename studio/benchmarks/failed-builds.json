@@ -1730,6 +1730,56 @@
    "cause": "✓ 23 elements recorded for evening-2026-12-24-v2 (a wrong merge: re-record that phrase with a trailing ! to keep it separate); 0 finding(s), by slide → studio/carousels/evening-2026-12-24-v2/review.js repair failed left: facts: slide 1: desk: 24 December · Evening has no confirmed fact: remove it",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-173001-midday-2026-12-26-v5",
+   "slug": "midday-2026-12-26-v5",
+   "at": "2026-12-26T17:46:38+05:30",
+   "stage": "loop",
+   "commit": "f3a3b66d38dd73f94903b8ade69e9a421c406e46",
+   "cause": "The assigned poster-artist stage did not complete.",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-173002-midday-2026-12-26-v6",
+   "slug": "midday-2026-12-26-v6",
+   "at": "2026-12-26T17:57:24+05:30",
+   "stage": "slides",
+   "commit": "8b91d07e3234c5983653ae08122412f91ff17c5f",
+   "cause": "slide 7 as written: {\"kicker\": \"What the record divides\", \"heading\": \"IPO fundraising of ₹1.93 lakh crore beats 2025's record\", \"dek\": \"This calendar year's IPO fundraising is nearly 10% higher than t",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-173003-midday-2026-12-26-v7",
+   "slug": "midday-2026-12-26-v7",
+   "at": "2026-12-26T18:08:50+05:30",
+   "stage": "review",
+   "commit": "8ca5bdd024e7aabbb566caa58bd790cd33af6be3",
+   "cause": "✓ 12 elements recorded for midday-2026-12-26-v7 (a wrong merge: re-record that phrase with a trailing ! to keep it separate); 0 finding(s), by slide → studio/carousels/midday-2026-12-26-v7/review.json",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-173004-evening-2026-12-24-v2",
+   "slug": "evening-2026-12-24-v2",
+   "at": "2026-12-26T18:17:14+05:30",
+   "stage": "certify",
+   "commit": "5144e40b1e9adaf955c71a21ab119460b665207b",
+   "cause": "✗ Follow slide",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-173006-midday-2026-12-25-v2",
+   "slug": "midday-2026-12-25-v2",
+   "at": "2026-12-26T18:41:13+05:30",
+   "stage": "loop",
+   "commit": "bc8f9aa2b3a488017782912a2e52e1e954bb0594",
+   "cause": "slide 6: desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope. [repair refused: the figure is still there: 1, 2027] picture: slide 6: seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope. [no new picture: other findings are open]",
+   "outage": false,
+   "testable": true
   }
  ]
 }
