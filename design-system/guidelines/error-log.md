@@ -3872,3 +3872,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a sentence that denies a thing is matched whole against a sentence that denies it too. Weighing, asking, proposing and suspending are events. Letters inside a company's name need no words. Eight lender's terms get plain words in the glossary.
 - Measured on saved posts: 381 facts, 114 cover headlines and 109 posts keep their results, apart from three findings on company names that go. Whether live answers use these wordings is unknown.
 - Check: engine/test_gold_loan_facts.py, engine/test_gold_loan_words.py.
+
+## E-574 · 2026-12-26 · A bought clip broke the cover's road barrier and dropped it over the headline
+
+- Symptom: midday-2026-12-25-v2 was told to lift its striped boom a few degrees. The $0.045 clip broke the bar; its pieces passed behind 34 % of the words (18 % is allowed) in every cut, and the post fell back to a still cover.
+- Cause: code moved soft things only, so a rigid bar that needs one small turn on its post always went to a bought clip.
+- Rule: a road barrier named first in the action lifts from the cover's own pixels. Code finds the striped bar and the end its post holds, turns it straight, covers what is above and closes the strip below. Refused when only a part of the bar is found, the post's end is unclear, or the bar would rise behind the words; then a clip is bought as before.
+- Measured on the saved cover, in rehearsal: poster.py passes it, peak 7.7 %, mean 4.6 %, 0 % of the words covered. Of three saved barrier covers it lifts this one and refuses two, which keep their bought clip.
+- Check: engine/test_barrier_boom.py.
