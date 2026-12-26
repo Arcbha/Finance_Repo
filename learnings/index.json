@@ -1,8 +1,9 @@
 {
  "schema": 1,
  "totals": {
+  "ADAPTED": 1,
   "CLOSED": 37,
-  "DEFERRED": 7,
+  "DEFERRED": 6,
   "IMPLEMENTED": 4,
   "WITHDRAWN": 1
  },
@@ -2133,15 +2134,15 @@
    "title": "The last one or two reader questions cost about 10,000 tokens a look and rarely end",
    "area": "engine/cold_read.py, engine/recheck.py, engine/repair_round.py",
    "priority": "P1",
-   "status": "DEFERRED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": "DEFERRED",
-   "reason": "Waits for the project owner, who has an open question on the same choice; it lowers the editorial standard slightly",
+   "decision": "ADAPTED",
+   "reason": "The project owner approved it with conditions on 26 December: one minor reader question may stay open only when comprehension is confirmed and the reader score is at least 4 of 5. Financial inaccuracies, misleading claims, missing material context and genuine ambiguity still block. Being built; not merged yet",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T22:46:33+00:00",
-   "updated_at": "2026-12-25T23:34:19+00:00",
+   "updated_at": "2026-12-26T06:54:29+00:00",
    "revision": 1,
    "key": "95c7588131287fda",
    "files": {
@@ -2163,6 +2164,11 @@
     {
      "status": "DEFERRED",
      "at": "2026-12-25T23:34:19+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T06:54:29+00:00",
      "by": "account-1"
     }
    ]

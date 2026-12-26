@@ -16,6 +16,13 @@
    "finding_commit": "85431d4dcc62697201057c0197cf9994a124bf40",
    "reproduced": "Recounted from the same six posts: 11 follow-up looks, 111,389 tokens, 2 passed. Of their 17 questions 5 had the right meaning, 3 a wrong meaning or none, 9 were figures, dates or misleading lines. Only 2 looks had right-meaning questions alone, so the measured saving is 19,770 tokens, about 18 percent of the upper bound",
    "revisit": "2026-12-27"
+  },
+  {
+   "at": "2026-12-26T06:54:29+00:00",
+   "status": "ADAPTED",
+   "key": "95c7588131287fda",
+   "reason": "The project owner approved it with conditions on 26 December: one minor reader question may stay open only when comprehension is confirmed and the reader score is at least 4 of 5. Financial inaccuracies, misleading claims, missing material context and genuine ambiguity still block. Being built; not merged yet",
+   "finding_commit": "5b086463223f5c801a9744df69c355175ee39f8a"
   }
  ]
 }
