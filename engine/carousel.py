@@ -1508,7 +1508,7 @@ ACRONYMS = set("NSE BSE SEBI RBI IPO QIP OFS FII FPI DII GDP CPI EV AI US UK USD
                # market names that are acronyms (midday-2026-12-19 failed "Type case" on FTSE Russell)
                "FTSE MSCI IMF OPEC LME ADR GDR OECD WTO FOMC ECB BOJ NYSE ESG REIT AUM NPA CASA NII NIM ARPU EBIT ROE ROCE "
                "AMD WTI IST PMI WPI IIP FDI LTCG STCG STT TDS IRDAI PFRDA NCLT SAT CCI MCX NCDEX VIX SEZ PLI GIFT".split())
-CAPS_OK = re.compile(r"^(?:FY\d\d|Q[1-4]|H[12]|[A-Z])$")
+CAPS_OK = re.compile(r"^(?:(?:FY|CY)(?:\d\d){0,2}|Q[1-4]|H[12]|[A-Z])$")
 
 
 # the cover drives the story (editor 2026-11-26, COVER-PLAYBOOK §8): posts made before the rule keep their covers

@@ -94,6 +94,8 @@ def _decap(text, extra):
 
     def one(m):
         w = m.group(0)
+        if re.fullmatch(r"(?:fy|cy)(?:\d\d){1,2}", w):             # "FY2028-29" was once printed "fy2028-29" and saved so (E-454)
+            return w.upper()
         if not w.isupper() or carousel.CAPS_OK.match(w) or w in ok or len(w) < 2:
             return w
         return w.capitalize() if m.start() == 0 or text[:m.start()].rstrip()[-1:] in ".!?:" else w.lower()
