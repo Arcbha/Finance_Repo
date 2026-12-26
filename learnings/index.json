@@ -6,7 +6,7 @@
   "IMPLEMENTED": 5,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5398,6 +5398,42 @@
      "status": "DEFERRED",
      "at": "2026-12-26T15:04:13+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-review-s-own-finished-words-are-refused-because-a-date-t",
+   "title": "The review's own finished words are refused, because a date told twice on one slide had to vanish",
+   "area": "engine/repair_round.py, engine/clear_copy.py, engine/editorial.py, studio/glossary.json",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T15:45:56+00:00",
+   "updated_at": "2026-12-26T15:45:56+00:00",
+   "revision": 1,
+   "key": "ce10e81432045386",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-the-review-s-own-finished-words-are-refused-because-a-date-t/test_desk_words_kept.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-the-review-s-own-finished-words-are-refused-because-a-date-t/desk-words.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-the-review-s-own-finished-words-are-refused-because-a-date-t/replay_review_words.py",
+     "benchmarks/A2-20261226-the-review-s-own-finished-words-are-refused-because-a-date-t/replay_slide_words.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T15:45:56+00:00",
+     "by": "account-2"
     }
    ]
   },

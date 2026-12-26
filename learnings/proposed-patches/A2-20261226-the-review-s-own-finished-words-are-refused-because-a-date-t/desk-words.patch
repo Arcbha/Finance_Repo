@@ -1,0 +1,339 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 9f379415..532feff6 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3824,3 +3824,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Rule: every answered DeepSeek request writes one row with all the provider counted (`step_result.deepseek_call`). A saved answer used again writes none, and a row that can't be written never stops a build. Receipts stay the source for totals.
+ - To confirm on the next paid build: its report says "deepseek n = n".
+ - Check: engine/test_step_gaps.py; free report: `python3 engine/step_gaps.py <build id or post>`.
++
++## E-564 · 2026-12-26 · The review's finished words were refused, because a date told twice on one slide had to vanish
++- Symptom: midday-2026-12-25-v2, reader 2 of 5. The review wrote finished words for slides 2 to 6; code refused those for 2 and 6. The writer model's slide 2 then lost its start date and kept the jargon.
++- Cause: a repeat inside one slide was handled like a repeat across two, so the date had to go altogether. A picture order that never says "picture" went to the writer. "Sebi proposed …" counted as a cause, and "the next 1,000 companies" as slide 2's 1,000.
++- Rule: a figure told twice on one slide keeps one telling. An order to swap what only the picture shows goes to the picture. An announcement without a purpose is background. "The next 1,000" is another group. Five market terms get plain words in the glossary.
++- Measured: all five rewrites print with no writer call. Whether the reader would pass the post is unknown.
++- Check: engine/test_desk_words_kept.py.
+diff --git a/engine/clear_copy.py b/engine/clear_copy.py
+index c2a50b16..4be9b199 100644
+--- a/engine/clear_copy.py
++++ b/engine/clear_copy.py
+@@ -150,6 +150,12 @@ def gives_reason(line, fact, source):
+     return bool(REASON.search(" ".join(sents[i:i + 2]))) and len(own & content(" ".join(sents[max(0, i - 1):i + 2]))) >= 0.15 * len(own)
+ 
+ 
++# "Sebi proposed a phased rollout", "The board approved the dividend": the news once more, not what brought it about. Asked to print such a "cause", the
++# writer replaced a clear line with it, and the paid reader could follow neither (midday-2026-12-25-v2 slide 2)
++ANNOUNCED = re.compile(r"^(?:(?:The|A|An|Its|Their) )?(?:[\w&.’'-]+ ){1,5}?(?:has |have |had )?(?:proposed|announced|approved|declared) (?!to\b)")
++PURPOSE = re.compile(r"(?i)\b(?:because|ahead of|due to|owing to|so that|in order to|citing|since|amid|to (?!the\b|be\b|\d)[a-z]+|could|would|may|aim\w*|concerns?|fears?)\b")
++
++
+ def own_reason(r, texts):
+     """the row keeps its why only as the article gives it: a why that says the fact again goes, one the article does not give as the
+     reason is background. Packs saved before E-316 pass here again when the slide words are written"""
+@@ -159,6 +165,9 @@ def own_reason(r, texts):
+         return r
+     if len(content(why) - content(r.get("text"))) < 0.35 * len(content(why)):
+         r.pop("why")
++    elif ANNOUNCED.search(why) and not PURPOSE.search(why):
++        r.pop("why")
++        r["background"] = f"{r['background'].rstrip(' .')}; {why}" if r.get("background") else why
+     elif not any(gives_reason(why, r["text"], texts[s]) for s in ids if said(why, texts[s])):
+         r.pop("why")
+         r["background"] = f"{r['background'].rstrip(' .')}; {why}" if r.get("background") else why
+@@ -343,7 +352,7 @@ NOTE = re.compile(r"(?i)\bas (?:the|this) (?:slide|fact|note|pack|article)s? (?:
+ 
+ 
+ # readers' own words, 21-24 December: "a figure of speech, and I had to guess whether it means ownership or only a possibility" (E-238)
+-DECODE = re.compile(r"(?i)\b(?:brings? .{3,40} into view|with the news in hand|keeps? in mind|yet to answer|feels? it first|already on paper|follows? below)\b")
++DECODE = re.compile(r"(?i)\b(?:brings? .{3,40} into view|with the news in hand|keeps? in mind|yet to answer|feels? it first|already on paper|follows? below|the clock (?:runs|starts|is ticking)|widen\w* (?:the|its) net|wider net)\b")
+ COMPANY = re.compile(r"\b(?:[A-Z][\w&]+ )+(?:Group|Holdings?|Industries|Investments?|Bank|Finance|Motors?|Ltd|Limited|Aluminium|Steel|Power|Consumer|Foods)\b")
+ WHOSE = re.compile(r"^(?:The (?:group|company|firm)\b|Its\b)")
+ 
+diff --git a/engine/editorial.py b/engine/editorial.py
+index 837eae90..3e73c488 100644
+--- a/engine/editorial.py
++++ b/engine/editorial.py
+@@ -232,6 +232,11 @@ def asked_for(body, slides):
+     return [(n, [" ".join(x for x in _sentences(str(t).replace("*", "")) if x not in (slides[n - 1].get("explains") or [])) for t in lines]) for n, lines in body]
+ 
+ 
++# "The top 1,000 companies" and "the next 1,000 companies" are two groups, not one figure told twice. Refused for it, the writer called the second
++# group "the next batch", and the paid reader asked who is in it (midday-2026-12-25-v2 slide 6)
++NEXT_GROUP = re.compile(r"(?i)\b(?:next|another|other|remaining|further) (\d[\d,]*)(?![\d.]|,\d|\s*(?:%|per cent|points?|bps|lakh|crore|million|billion|trillion|days?|weeks?|months?|years?)\b|%)")
++
++
+ def post_repeat_issues(slide_lines, skip=()):
+     """a figure has ONE home in the post. The same figure (with its unit) on two body slides is a repeat the reader pays for twice;
+     the cover may preview one figure, the last two slides may not restate a body figure."""
+@@ -241,7 +246,8 @@ def post_repeat_issues(slide_lines, skip=()):
+             continue
+         here = set()
+         for t in lines:
+-            for value, unit in figures(str(t)):
++            here |= {(int(x.replace(",", "")), "in the next group") for x in NEXT_GROUP.findall(str(t)) if int(x.replace(",", "")) >= 1000}
++            for value, unit in figures(NEXT_GROUP.sub(" ", str(t))):
+                 if not unit and value < 1000 and value == value.to_integral():
+                     continue                       # bare small integers (counts, ages) are not figures worth a rule
+                 here.add((value, unit))
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index cf3e9f66..034a2097 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -150,12 +150,30 @@ CLIP = re.compile(r"\b(loop|clip|animation|take|motion)\b", re.I)       # on sli
+ ORDER = re.compile(r"(?<=[.!?;])\s+(?=[A-Z])|(?<=[.!?]['\"’”])\s+(?=[A-Z])")
+ 
+ 
++SWAP = re.compile(r"(?i)^(?:please )?(?:replace|swap|change) (?:the |an? )?(?P<old>[^.;:“”\"]{4,90}?) (?:with|for|to) (?P<new>[^.;:“”\"]{8,})\.?$")
++
++
++def seen_not_read(s, change):
++    """"Replace the dusk glass towers with a painted queue of company doors": no word says picture, but what goes stands in the slide's picture
++    and not in its lines. Sent to the writer, it bought two answers about towers nobody had written and the picture stayed; on slide 5 the
++    order to take foreign flags off was struck off as done when the words changed (midday-2026-12-25-v2)"""
++    m = SWAP.match(change.strip())
++    if not m or REPLACE.match(change):
++        return False
++    stems = lambda t: {re.sub(r"(?:ies|s)$", "", w) for w in re.findall(r"[a-z]{4,}", str(t).lower())}  # noqa: E731
++    brief = s.get("picture") if isinstance(s.get("picture"), dict) else {}
++    old, shown = stems(m["old"]), stems(f"{s.get('art')} {brief.get('subject')}")
++    return bool(old & shown - stems(json.dumps(printed(s), ensure_ascii=False))) and not old & stems(json.dumps(printed(s), ensure_ascii=False))
++
++
+ def desk_orders(d, spec, n, change):
+     """one desk fix → [(owner, order)]. "Regenerate the picture … Replace the body with: '…'" is a picture and a rewrite; read as one, the
+     word "body" made it nobody's, and the 7:00 post of 24 December stopped with garbled lettering code could have replaced (E-201)"""
+     if n == 1 and CLIP.search(change) and spec["slides"][0].get("clip"):
+         return [("animation", change)]
+     owner = words_owner(d, spec, n)
++    if owner == "copy" and own_picture(d, spec, n) and seen_not_read(spec["slides"][n - 1], change):
++        return [("picture", change)]
+     parts = [x for x in ORDER.split(change) if x.strip()]
+     draw = [x for x in parts if REDRAW.search(x)]
+     if owner == "copy" and not draw and REPLACE.match(change):        # "Change the dek to match the picture": words, whatever they must match
+@@ -694,6 +712,44 @@ def editable(s, figure):
+     return bool(figure) and figure <= repair.numbers(text)
+ 
+ 
++DATE = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?:, 20\d\d)?(?!\d)"
++                  r"|(?<!\d)\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)(?: 20\d\d)?")
++
++
++def figure_keys(told):
++    """what a repeat names, each to be counted on its own: a date whole, never its "1" and its year → ["October 1, 2027"]"""
++    dates = DATE.findall(told)
++    return dates + [x for x in repair.NUM.findall(DATE.sub(" ", told))]
++
++
++def times_told(s, key):
++    """how often the slide prints it; a date with or without its year"""
++    text = json.dumps(printed(s), ensure_ascii=False)
++    if DATE.fullmatch(key):
++        return len(re.findall(rf"(?<!\d){re.escape(re.sub(r',? 20[0-9][0-9]$', '', key))}(?!\d)", text))
++    return len(re.findall(rf"(?<![\d.,]){re.escape(key)}(?!\d|[.,]\d)", text))
++
++
++def told_once(s, patch, found):
++    """the new words with the heading's date and count said once: "pauses start on October 1, 2027" under that date → "start on that date"; "the top
++    1,000 listed companies" under "1,000 companies" → "the top listed companies\""""
++    keys = [k for f in found for k in f.get("once") or []]
++    head = str(patch.get("heading") or s.get("heading") or "")
++    body = BODY.get(s.get("block"), "copy")
++
++    def fix(x):
++        if not isinstance(x, str):
++            return x
++        for k in keys:
++            day = re.escape(re.sub(r",? 20\d\d$", "", k))
++            if DATE.fullmatch(k) and re.search(rf"(?<!\d){day}(?!\d)", head):
++                x = re.sub(rf"\b(on|from|by|after|until) {day}(?:,? 20\d\d)?(?!\d)", r"\1 that date", x)
++        for m in re.finditer(r"(?<![\d.,₹$€£])(\d[\d,]*) ([a-z]{4,})\b", head):
++            x = re.sub(rf"\b((?:the|these|those)(?: top)?) {re.escape(m[1])} (?=(?:[a-z]+ )?{m[2]}\b)", r"\1 ", x)
++        return x
++    return {k: ([fix(x) for x in v] if isinstance(v, list) else fix(v)) if k in ("dek", body) else v for k, v in patch.items()}
++
++
+ def leaves_out(s, patch, told):
+     """the slide says this idea now and would not with the new words"""
+     words = set(re.findall(r"[a-z]{2,}", told.lower())) - {"of", "the", "an", "and", "in", "to", "for", "is", "its", "by", "on", "at", "with"}
+@@ -742,6 +798,12 @@ def review_findings(d, spec, export=""):
+         if not fig:                             # the review's own new line takes the idea off one of them: that slide is the one (E-235)
+             at.sort(key=lambda n: not leaves_out(slide(n), given.get(n), told))
+         here = {x for x in r.get("slides") or []}
++        if len(here) == 1 and at and (twice := [k for k in figure_keys(told) if times_told(slide(at[0]), k) > 1]):
++            # both tellings stand on this one slide: one of them stays. Ordered to take the date off altogether, code refused the desk's own finished
++            # words on two slides, and the writer took the start date off a slide about a start date (midday-2026-12-25-v2)
++            out.append({**finding("copy", f"{told} is told twice on this slide: say it once and use the other line for something new from the slide's facts", at[0]),
++                        "once": twice})
++            continue
+         if fig and not at and len(here) == 1 and (n := next(iter(here))) and isinstance(n, int) and n > 1 and words_owner(d, spec, n) == "copy" \
+                 and slide(n).get("type") != "end":
+             at = [n]                            # a table's figure is locked, but the words beside it that say it again are not (E-499)
+@@ -976,6 +1038,8 @@ def opened(s, found):
+     """locked fields this round may change: named or quoted by a finding, or holding a figure it asks to remove"""
+     drop = {x for f in found for x in f["drop"]}
+     out = repair.unlocked(s, [f["what"] for f in found]) | {k for k in s.get("lockedCopy") or {} if drop & repair.numbers(s.get(k) or "")}
++    if any(times_told({"heading": s.get("heading"), "dek": s.get("dek")}, k) > 1 for f in found for k in f.get("once") or []):
++        out |= {"dek"} & set(s.get("lockedCopy") or {})                       # headline and dek both tell it: the dek is the one to give way
+     return out | ({"dek"} & set(s.get("lockedCopy") or {}) if asked_lines(s, found)[1] > 0 else set())
+ 
+ 
+@@ -1743,6 +1807,7 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+             if event_words.on(spec.get("slug")) else patch
+         if body in ("bullets", "items") and isinstance(patch.get(body), list):
+             patch = {**patch, body: [settle_words.dated(x, patch.get("heading") or s.get("heading")) for x in patch[body]]}
++        patch = told_once(s, patch, found) if theirs or any(f.get("once") for f in found) else patch
+         patch = {k: v for k, v in patch.items() if v != s.get(k)}
+         if set(patch) - {"heading", "dek", body}:
+             return "", "changed a field that is not printed"
+@@ -1802,9 +1867,11 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+         return "", f"the new words do not fit: the slide holds {slide_build.slide_word_limit(old)} words in all, and cut to that it says what it said before"
+     lost = lost_now()
+     kept = [f for f in found if f["drop"] and set(f["drop"]) & repair.numbers(printed(s))]
++    again = [k for f in found for k in f.get("once") or [] if times_told(s, k) > 1]
+     # every fault at once: told only "40 words", the next answer still printed the figure that had to go (E-166)
+     why = "; ".join([f"lost figure(s) {sorted(lost)[:3]}"] * bool(lost) + ["adds: " + "; ".join(worse)[:400]] * bool(worse)
+-                    + [f"the figure is still there: {', '.join(sorted({x for f in kept for x in f['drop']}))}"] * bool(kept))
++                    + [f"the figure is still there: {', '.join(sorted({x for f in kept for x in f['drop']}))}"] * bool(kept)
++                    + [f"still told twice on this slide: {', '.join(again)}"] * bool(again))
+     if why:
+         spec["slides"][n - 1] = old
+         return "", why + (f" — the group is “{s.get('who')}”, in these words" if "affected group" in why else "")
+diff --git a/engine/test_desk_words_kept.py b/engine/test_desk_words_kept.py
+new file mode 100644
+index 00000000..b50f9c19
+--- /dev/null
++++ b/engine/test_desk_words_kept.py
+@@ -0,0 +1,104 @@
++"""The first paid review of midday-2026-12-25-v2 (Sebi's trading curbs): the desk wrote finished words for five slides, and code refused two of them because
++a date told twice on one slide had to go altogether. Also: what made the lines unclear in the first place."""
++import json
++
++import clear_copy
++import editorial
++import repair_round as rr
++from test_repair_round import post, read, slide  # noqa: F401
++
++HEAD6 = "Sebi proposes October 1, 2027 for the next batch"
++FACT6 = "F05 | The next 1,000 companies will be covered by the extended framework from October 1, 2027, Sebi proposed on 24 December 2026."
++LATER = {"heading": HEAD6, "dek": "The wider trading restrictions would take effect later for companies in the next batch.",
++         "copy": ["Companies in the next batch join from October 1, 2027, spreading the regulator's wider net in steps."],
++         "fact": FACT6, "who": "companies in the next batch", "lockedCopy": {"heading": HEAD6}}
++DESK6 = {"slide": 6, "set": {"dek": "These companies come right after the first batch in Sebi's rollout.",
++                             "body": ["Sebi proposes that their wider trading pauses start on October 1, 2027."]}}
++TOWERS = "Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope."
++
++
++def sebi(post):
++    (post.d / "facts.json").write_text(json.dumps({"facts": [{"id": "F05", "text": FACT6.partition(" | ")[2], "status": "OK"}]}))
++    spec = json.loads((post.d / "carousel.json").read_text())
++    spec["slides"][1] = slide(**LATER)
++    (post.d / "carousel.json").write_text(json.dumps(spec))
++    read(post, score=2, repeats=[{"slides": [2, 2], "figure": "October 1, 2027", "why": "The headline and body both say it."}],
++         desk={"verdict": "1 fix", "voice": "PASS", "figures": [], "fixes": [], "clearer": [{**DESK6, "slide": 2}]})
++    return spec
++
++
++def test_a_date_told_twice_on_one_slide_keeps_one_telling(post):  # noqa: F811
++    spec = sebi(post)
++    found = rr.review_findings(post.d, spec)
++    twice = [f for f in found if "told twice" in f["what"]]
++    assert [(f["slide"], f["drop"], f["once"]) for f in twice] == [(2, [], ["October 1, 2027"])]
++    notes, whole = rr.print_reviewer_words(post.d, spec, {2: found})
++    assert 2 in whole and "in the review's own words" in notes[2]
++    assert spec["slides"][1]["heading"] == HEAD6
++    assert spec["slides"][1]["copy"] == ["Sebi proposes that their wider trading pauses start on that date."]
++
++
++def test_an_answer_that_still_tells_it_twice_is_refused(post):  # noqa: F811
++    spec = sebi(post)
++    found = rr.review_findings(post.d, spec)
++    _, why = rr.one_answer(spec, 2, found, {"copy": ["October 1, 2027 is the day for these companies, Sebi proposed."]}, {}, None)
++    assert "still told twice on this slide: October 1, 2027" in why
++    assert spec["slides"][1]["copy"] == LATER["copy"]
++
++
++def test_a_date_is_one_figure():
++    assert rr.figure_keys("October 1, 2027") == ["October 1, 2027"]
++    assert rr.figure_keys("9% fall and ₹300 on 17 December") == ["17 December", "9", "300"]
++    assert rr.times_told({"heading": "From October 1", "dek": "October 1, 2027 it is, not October 12."}, "October 1, 2027") == 2
++
++
++def test_the_headline_count_leaves_the_dek_only_for_the_same_group():
++    s = {"heading": "Sebi proposes a start date for 1,000 companies"}
++    said = lambda dek: rr.told_once(s, {"dek": dek}, [])["dek"]  # noqa: E731
++    assert said("These are the top 1,000 listed companies outside benchmark indices.") == "These are the top listed companies outside benchmark indices."
++    for dek in ("The next 1,000 companies follow.", "The top 1,000 investors decide.", "They paid ₹1,000 each."):
++        assert said(dek) == dek
++
++
++def test_an_order_about_what_the_picture_shows_goes_to_the_picture():
++    s = {"heading": HEAD6, "dek": LATER["dek"], "copy": LATER["copy"], "art": "An aerial dusk view of two clusters of modern corporate office towers.",
++         "picture": {"subject": "Two groups of listed company office towers at dusk"}}
++    assert rr.seen_not_read(s, TOWERS)
++    for words in ("Replace the wider net with plain words a newcomer knows.", "Replace the dek with a sentence that names the companies.",
++                  "Say which companies are meant and what starts, in plain words."):
++        assert not rr.seen_not_read(s, words)
++    assert not rr.seen_not_read({**s, "copy": ["The office towers stand for two groups."]}, TOWERS)       # the slide's own words name them
++
++
++def test_the_next_thousand_are_not_the_top_thousand():
++    top, more = "Sebi proposes a start date for 1,000 companies", "The next 1,000 companies follow the first set."
++    assert not editorial.post_repeat_issues([(2, [top]), (6, [more])])
++    assert editorial.post_repeat_issues([(2, [top]), (6, ["The 1,000 companies follow."])])
++    assert editorial.post_repeat_issues([(2, [more]), (6, [more])])
++    assert editorial.post_repeat_issues([(2, ["It sold 2,500 crore of shares."]), (6, ["The next 2,500 crore of shares follow."])])
++
++
++def test_an_announcement_is_not_a_cause():
++    text = "The top 1,000 listed companies will come under the extended framework from July 1, 2027. Sebi proposed a phased rollout of the extended framework after index constituents."
++    row = {"id": "F04", "text": "The top 1,000 listed companies will come under the wider rules from July 1, 2027.", "cited": ["S01"],
++           "why": "Sebi proposed a phased rollout of the extended framework after index constituents."}
++    got = clear_copy.own_reason(dict(row), {"S01": text})
++    assert "why" not in got and got["background"] == row["why"]
++    for why in ("Sebi proposed the freeze to prevent insider trading.", "Shareholders approved the conversion ahead of a planned IPO.",
++                "Tax outflows drove the liquidity deficit."):
++        assert not (clear_copy.ANNOUNCED.search(why) and not clear_copy.PURPOSE.search(why))
++
++
++def test_terms_the_reader_did_not_know_are_asked_for_before_the_review():
++    lines = {2: ["Listed companies outside benchmark indices start first."], 4: ["Sebi wants to block insider trading linked to UPSI events."]}
++    slides = [{"heading": "x", "block": "para", "copy": lines.get(n, ["Nothing here."])} for n in range(1, 6)]
++    found = clear_copy.unexplained(slides)
++    assert "benchmark indices" in found[2][0] and "UPSI" in found[4][0]
++    assert clear_copy.DECODE.search("the clock runs from its listing quarter") and clear_copy.DECODE.search("spreading the regulator's wider net")
++
++
++def test_a_fixed_dek_opens_when_the_headline_tells_the_same_date():
++    s = slide(**{**LATER, "dek": "They start on October 1, 2027.", "lockedCopy": {"heading": HEAD6, "dek": "They start on October 1, 2027."}})
++    twice = {**rr.finding("copy", "October 1, 2027 is told twice on this slide: say it once", 2), "once": ["October 1, 2027"]}
++    assert rr.opened(s, [twice]) == {"dek"}
++    assert rr.opened({**s, "dek": "They start later."}, [twice]) == set()
+diff --git a/engine/test_repair_round.py b/engine/test_repair_round.py
+index 9791a5e7..b0e72fa0 100644
+--- a/engine/test_repair_round.py
++++ b/engine/test_repair_round.py
+@@ -1645,7 +1645,7 @@ def test_a_figure_only_the_headline_prints_stays_there(post, own):
+     spec["slides"][1]["copy"] = ["Their 11.3% is a small part."]                 # printed twice: one goes
+     (post.d / "carousel.json").write_text(json.dumps(spec, ensure_ascii=False))
+     look()
+-    assert any(x["drop"] == ["11.3"] for x in rr.review_findings(post.d, spec) if x["slide"] == 2)
++    assert any(x.get("once") == ["11.3"] and not x["drop"] for x in rr.review_findings(post.d, spec) if x["slide"] == 2)
+ 
+ 
+ def test_a_worn_sentence_goes_when_the_rest_still_stands():
+diff --git a/studio/glossary.json b/studio/glossary.json
+index 96da1293..b6229655 100644
+--- a/studio/glossary.json
++++ b/studio/glossary.json
+@@ -38,6 +38,11 @@
+  },
+  "_first_draft": "Plain words the writers get for a term the day's facts use (engine/clear_copy.py, 2026-12-23). Read when the words are written; the render's gate reads `terms` above.",
+  "first_draft": {
++  "UPSI": "company news not yet public that can move the share price",
++  "trading window": "the open days for staff trades; it shuts around company news",
++  "index constituents": "the companies in a market index",
++  "benchmark indices": "main market indices such as the Nifty 50 and Sensex",
++  "designated persons": "staff with access to inside information",
+   "forward premium": "the extra cost, per year, of fixing today the price of dollars bought later",
+   "dollar booking rate": "the extra cost, per year, of fixing today the price of dollars bought later",
+   "booking dollars": "fixing today the price of dollars bought later",
