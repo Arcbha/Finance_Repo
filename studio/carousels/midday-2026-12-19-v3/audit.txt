@@ -1,12 +1,12 @@
 FAIL — 1 gate(s) · 0 refused, 1 pending review
-carousel midday-2026-12-19-v3 · 8 slides · colour pistachio-office-cobalt · 2026-12-26 01:32 UTC
+carousel midday-2026-12-19-v3 · 8 slides · colour pistachio-office-cobalt · 2026-12-26 02:57 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
 ✓ Closes on the follow slide · end + follow · want the last slide is the solo follow slide (`end` + `follow`); the closing slide is second-last
 ✓ Cover headline · 9 words · want ≤ 9
 ✓ Cover plain words · no short forms, nothing vague · want the cover says everything in full words a newcomer knows (only SEBI, RBI, IPO, US, UK, AI allowed) and names what it means — never 'a market?' (COVER-PLAYBOOK §1b)
-✓ Words per slide · words/limit per slide 1:27/38 2:23/50 3:11/50 4:19/50 5:13/50 6:14/50 7:14/38 8:21/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
+✓ Words per slide · words/limit per slide 1:27/38 2:24/50 3:11/50 4:17/50 5:24/50 6:14/50 7:14/38 8:21/38 · want ≤ 38 a slide (≤ 50 on explainer, data, proof, slide-3 signature-follow, signature-return and body slides), burnt-in copy included; headings ≤ 12
 ✓ One hero per slide · ok · want ≤ 1 hero figure
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
@@ -66,7 +66,7 @@ carousel midday-2026-12-19-v3 · 8 slides · colour pistachio-office-cobalt · 2
 ✓ Picture plan · ok · want every slide 2…n−1 declares picture {subject, kind, why}; metaphors only on the cover, slide 3 and the wild; no subject twice (§5)
 ✓ Edition copy · ok · want studio/SLIDE-GRAMMAR.md
 ✓ Brand logo · the editor's logo only · want the end card and every brand mark use the editor's logo (engine/brand.json `logo`: red disc, ₹, rule, serif caps) — never an “RM” disc
-✓ Whitespace · lines/text-height per slide 1:4l/36% 2:6l/26% 3:6l/29% 4:4l/23% 5:4l/23% 6:4l/29% 7:3l/20% 8:2l/22% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
+✓ Whitespace · lines/text-height per slide 1:4l/36% 2:6l/26% 3:6l/29% 4:4l/23% 5:6l/26% 6:4l/29% 7:3l/20% 8:2l/22% · want ≤ 10 lines of body/caption text and ≤ 60 % of the slide's height carrying text (editor 2026-11-28: too much text, more whitespace); labels drawn in the art counted separately, ≤ 12 (editor 2026-11-29)
 ✓ Pictures load · every picture on every slide page loaded · want no broken-image icon or empty frame: every <img> on a slide page resolves (paths are relative to the page — build/slides.html needs ../assets/…, not ../../assets/…)
 ✓ Audit read every slide · every slide's text measured · want a gate that reads nothing fails instead of passing (E-060)
 ✓ Claims as sourced · no unsourced cause on a price move · forecasts attributed · want price moves carry no cause the notes don't hold; forecasts and 'most exposed' say who says so (desk-editor, 2026-11-28)
@@ -90,8 +90,8 @@ carousel midday-2026-12-19-v3 · 8 slides · colour pistachio-office-cobalt · 2
 ✓ No SVG illustration · 8 slide source(s) scanned · no drawn figures · want pictures are pixels — the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D, shaders; code draws only furniture (≤ 24 shapes, ≤ 40 canvas calls) and charts on `medium: chart` slides (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)
 ✓ Caption · hook: A government pay rise can bring car purchases forward without speeding up India’s economy. · want carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, licence notes, paths or links (editor 2026-12-13)
 ✓ Fresh build · no slide pages · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-◦ Composition echo · looks like midday-2026-12-17-v2 (top-3 0.829, slide 05 ≈ its 06 0.87); looks like evening-2026-12-21-v5 (top-3 0.787, slide 06 ≈ its 07 0.81); looks like evening-2026-12-19-v2 (top-3 0.843, slide 06 ≈ its 07 0.87); looks like postmarket-2026-12-16-v2 (top-3 0.852, slide 05 ≈ its 05 0.87); looks like midday-2026-12-20-v3 (top-3 0.814, slide 05 ≈ its 04 0.86) · taste signal — fix it or say in notes.md why the post is better without it · measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-◌ Sameness review · review is older than the latest render — review again · pending end stage — do it once every ✗ gate passes, not before · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+◦ Composition echo · looks like midday-2026-12-17-v2 (top-3 0.832, slide 05 ≈ its 06 0.90); looks like evening-2026-12-21-v5 (top-3 0.777, slide 06 ≈ its 07 0.81); looks like evening-2026-12-19-v2 (top-3 0.835, slide 06 ≈ its 07 0.87); looks like postmarket-2026-12-16-v2 (top-3 0.824, slide 05 ≈ its 04 0.83); looks like midday-2026-12-20-v3 (top-3 0.815, slide 05 ≈ its 04 0.89) · taste signal — fix it or say in notes.md why the post is better without it · measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+◌ Sameness review · no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record) · pending end stage — do it once every ✗ gate passes, not before · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

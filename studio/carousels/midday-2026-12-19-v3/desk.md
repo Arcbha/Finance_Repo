@@ -47,3 +47,28 @@ Why: Slide 4 muddles its two GDP figures, and slide 3 drops the cover's characte
 Cold read: FAIL — 5 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-26T02:55:41+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: a83140665bb53620
+
+- Fix slide 4: Lead with the 10% case, place back pay inside it, and capitalise FY.
+- Fix slide 3: Replace the empty chair picture with the cover clerk holding the payslip in a new pose.
+
+Why: Slide 4 muddles its two GDP figures, and slide 3 drops the cover's character and payslip.
+Cold read: FAIL — 5 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes
+
+## Final · combined review (2026-12-26T02:57:55+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: c2a6e1a3daeef96c
+
+- Fix slide 3: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead.
+
+Why: Slide 3's facts and dates are correct, but its picture cuts off the clerk's head.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

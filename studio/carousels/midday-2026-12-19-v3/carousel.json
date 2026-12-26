@@ -42,7 +42,7 @@
       "dek": "The Centre’s extra salary and pension costs could reach 1% of GDP. GDP measures what India produces.",
       "block": "para",
       "copy": [
-        "The Eighth Pay Commission will recommend new pay and pensions for central government staff. Back pay for earlier months largely drives the cost."
+        "The Eighth Pay Commission will recommend new pay and pensions for central government staff. Back pay, money owed for past months, largely drives costs."
       ],
       "picture": {
         "subject": "A government office building where central government staff work",
@@ -121,7 +121,7 @@
       },
       "blockFixed": true,
       "kicker": "Panel Formed",
-      "art": "Close view of The clerk with the oversized payslip: He sits side-on on an office bench, the payslip rolled up across his knees, waiting for the panel. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: An open government office room with employees working at rows of desks, files and computers, soft window light, candid documentary style, no readable papers or signs. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings. No text, no letters, no logos.",
+      "art": "Close view of The clerk with the oversized payslip: He sits side-on on an office bench, the payslip rolled up across his knees, waiting for the panel. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: An open government office room with employees working at rows of desks, files and computers, soft window light, candid documentary style, no readable papers or signs. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings. No text, no letters, no logos. This replaces a picture that was refused: desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose.",
       "motif": "Tax and spend ledger",
       "builtBy": "slide_build",
       "palette": {
@@ -138,9 +138,6 @@
       "artRefs": [
         "studio/posters/midday-2026-12-19-v3-cover/assets/seedream/option-a.png"
       ],
-      "seedreamAssets": [
-        "studio/carousels/midday-2026-12-19-v3/assets/seedream/midday-2026-12-19-v3-s3.png"
-      ],
       "src": "studio/carousels/midday-2026-12-19-v3/build/slide-3.png",
       "frame": 0,
       "chromeColors": {
@@ -151,7 +148,10 @@
         "swipeBg": "#EAF3DA"
       },
       "chromeBy": "engine-pixels",
-      "whoTold": true
+      "whoTold": true,
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-19-v3/assets/seedream/midday-2026-12-19-v3-s3-327346.png"
+      ]
     },
     {
       "type": "clip",
@@ -161,7 +161,7 @@
       "dek": "Back pay is money central government workers and pensioners could receive for earlier months.",
       "block": "para",
       "copy": [
-        "A 10% bill increase would cost around 0.5% of GDP over fy2028-29. Back pay is part of that rise."
+        "Morgan Stanley puts that cost over FY2028-29. Back pay accounts for about 0.3% of GDP within it."
       ],
       "picture": {
         "subject": "A pensioner collecting a payment at a bank branch counter",
@@ -169,7 +169,7 @@
         "why": "Shows the arrears reaching pensioners and workers",
         "medium": "The Rupee Magazine editorial photo"
       },
-      "heading": "Back pay could add about 0.3% of GDP",
+      "heading": "A 10% pay bill rise could cost about 0.5% of GDP",
       "fact": "F03 | A 10% increase in the wage and pension bill could mean a gross fiscal cost of around 0.5% of GDP over FY2028-29, including arrears, per Morgan Stanley (compare: about 0.2% of GDP annualised plus 0.3% from arrears). | Indian retail investors watching the fiscal deficit | S01 | — | OK · values -29 0.2% 0.3% 0.5% 01 03 1 10% 2028 29 3 −29 18",
       "kind": "steps",
       "openLine": "In ₹ terms, add past dues to higher regular payments; only the increase in regular payments recurs.",
@@ -178,7 +178,7 @@
       "layout": "stack-bottom",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Back pay could add about 0.3% of GDP",
+        "heading": "A 10% pay bill rise could cost about 0.5% of GDP",
         "dek": "Back pay is money central government workers and pensioners could receive for earlier months."
       },
       "blockFixed": true,
@@ -212,7 +212,7 @@
       "dek": "Rural households account for nearly 50% of consumption, and the pay revision largely misses them.",
       "block": "para",
       "copy": [
-        "Higher real interest rates, meaning rates after inflation, may encourage saving over spending."
+        "Morgan Stanley also says real interest rates, meaning rates after inflation, may be higher. That could encourage people to save more and spend less."
       ],
       "picture": {
         "subject": "A rural household outside a village home",

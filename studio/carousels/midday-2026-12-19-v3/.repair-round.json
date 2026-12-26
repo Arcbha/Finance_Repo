@@ -1,58 +1,20 @@
 {
- "at": "2026-12-26T01:32:00+00:00",
- "req": "build-20261226-060920-midday-2026-12-19-v3",
- "attempt": "51876457645.1",
+ "at": "2026-12-26T02:57:05+00:00",
+ "req": "build-20261226-072105-midday-2026-12-19-v3",
+ "attempt": "51886359684.1",
  "asked": false,
  "stages": {
   "review": {
    "status": "done",
-   "fixed": [],
-   "left": [
-    {
-     "owner": "engine",
-     "slide": null,
-     "what": "the repair was taken back, it opened: ✗ Follow accent",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 2,
-     "what": "reader: “Back pay for earlier months largely drives the cost.” — The slides never say which earlier months are owed or from what date new pay applies, so I had to guess why there is back pay at all.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "reader: “Back pay could add about 0.3% of GDP” — I could not tell how this 0.3% relates to the 0.5% on the same slide or the 1% on slide 2, or which size of pay rise it assumes.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "reader: “A 10% bill increase would cost around 0.5% of GDP over fy2028-29.” — \"Over fy2028-29\" could mean during one financial year or across two years, and nothing earlier sets up why that period.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "reader: “Higher real interest rates, meaning rates after inflation, may encourage saving over spending.” — This is a jump: no slide says that interest rates are rising or why they would be higher.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 4,
-     "what": "desk: Lead with the 10% case, place back pay inside it, and capitalise FY.",
-     "drop": []
-    },
-    {
-     "owner": "picture",
-     "slide": 3,
-     "what": "desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose.",
-     "drop": []
-    }
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words",
+    "slide 4: heading, copy rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 3: a new picture"
    ],
+   "left": [],
    "asked": false,
-   "retry": false,
+   "retry": true,
    "seen": {
     "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
     "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
@@ -63,7 +25,9 @@
     "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
     "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
    },
-   "pictures": []
+   "pictures": [
+    3
+   ]
   }
  },
  "bought": [
