@@ -19,7 +19,7 @@ from pathlib import Path
 PHASE = "18_free_motion"
 MODEL = "soft-motion"
 CLOTH = r"cloth|fabric|silk|drapes?|curtains?|flags?|banners?|ribbons?|sails?|tarpaulin"
-SWAY = r"balloon|trees?|plants?|flowers?|blossoms?|bouquet|spires?|stems?|leaves|branch(?:es)?|reeds?|grass(?:es)?|sapling|bush|crops?|wheat|stalks?|tent|canopy|wings?"
+SWAY = r"balloon|trees?|plants?|flowers?|blossoms?|bouquet|spires?|stems?|leaves|branch(?:es)?|reeds?|grass(?:es)?|sapling|bush|crops?|wheat|stalks?|tent|canopy|awnings?|wings?"
 PRESS = r"springs?|coils?|cushions?|mattress|trampoline"      # only when it is pressed: a spring that is a season has no coils
 PRESSED = r"\b(?:press|compress|squash|squeez|bounc|sink|bob|flex)"
 RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"

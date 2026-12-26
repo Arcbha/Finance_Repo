@@ -103,9 +103,16 @@ SOFT = {"disc", "horizon", "dashed"}                                          # 
 WEIGHT = lambda c: 0.3 if c in GENERIC else 0.8 if c in SOFT else 1.5 if c in SYN else 0.4   # a shared specific shape decides
 
 
+# the hour a place is seen at, or what lies behind it, is not what the picture is of: "empty fuel station forecourt at dusk" had taken in
+# "office tower at dusk" and "a desk before a night skyline", and a post its reviewer had passed was stopped (midday-2026-12-26-v7, E-553).
+# "a dusk harbour" and "dawn sky" are still named by their hour
+HOUR = re.compile(r"\b(?:at|by|before|against|under|in) (?:an? |the )?(?:early |late )?(?:time-of-day|night|nightfall|morning|evening|twilight|daylight|dawn|dusk|daybreak|first-light)"
+                  r"(?: (?:sky|skyline|light))?\b")
+
+
 def anchor(phrase):
     """an element's defining concept: the first specific shape word in its name (sun, coin, dial, glow, skyline, portrait…)"""
-    for w in re.findall(r"[a-z][a-z\-]*", phrase.lower()):
+    for w in re.findall(r"[a-z][a-z\-]*", HOUR.sub(" ", phrase.lower())):
         c = W2C.get(w) or W2C.get(stem(w))
         if c and c not in GENERIC and c not in SOFT:
             return c
@@ -178,6 +185,8 @@ def is_of(name, phrase):
     shape = anchor(name)
     if not shape or shape not in concepts(phrase):
         return not shape
+    if shape == "time":
+        return anchor(phrase) == "time"                   # both are about the hour, not merely seen at it (E-553)
     if shape != "skyline":
         return True
     return shape in concepts(BESIDE.split(phrase)[0]) and bool(DRAWN.search(name)) == bool(DRAWN.search(phrase))
@@ -407,7 +416,7 @@ def record(slug, elements):
         force = ph.endswith("!")
         ph = key(ph.rstrip("!"))
         eid, how = match(L, ph, create=True, force_new=force)
-        also = [] if force else [k for k, e in L["elements"].items() if k != eid and k in near and anchor(e["name"]) and anchor(e["name"]) in concepts(ph)]
+        also = [] if force else [k for k, e in L["elements"].items() if k != eid and k in near and anchor(e["name"]) and is_of(e["name"], ph)]
         print(f"  · {ph}  →  {eid} ({how})" + (f"  + also {', '.join(f'{k} “{name(L, k)}”' for k in also)} (shares its defining shape)" if also else ""))
         for k in [eid] + also:
             if k not in ids:
