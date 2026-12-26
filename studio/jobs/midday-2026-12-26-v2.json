@@ -1,52 +1,54 @@
 {
- "id": "midday-2026-12-26-v2",
- "started": "2026-12-26T03:53:58Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T03:53:58Z",
-   "note": "/midday 2026-12-26"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-26T08:20:19Z",
-   "note": "controller"
-  }
- ],
- "command": "/midday 2026-12-26",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-26T08:20:19Z",
- "branch": "main",
- "where": "github",
- "cost": {
-  "session_pct": 2.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "midday-2026-12-26-v2",
+  "started": "2026-12-26T03:53:58Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T03:53:58Z",
+      "note": "/midday 2026-12-26"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T08:20:19Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 2.0,
+  "command": "/midday 2026-12-26",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-26T08:20:19Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "minutes": 2.3
-   }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.4
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 2839,
+      "cache_read": 0,
+      "cache_write": 8085,
+      "total": 10928
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-26T08:18:57+00:00",
+    "kind": "midday",
+    "total_pct": 2.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 8,
-   "output": 16903,
-   "cache_read": 649,
-   "cache_write": 44209,
-   "total": 61769
-  },
-  "minutes": 2.3,
-  "failovers": 0,
-  "finished": "2026-12-26T05:53:33+00:00",
-  "kind": "midday"
- },
- "publish": "ready",
- "issues": [],
- "reader_question": ""
+  "publish": "ready",
+  "issues": [],
+  "reader_question": ""
 }
