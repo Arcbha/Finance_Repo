@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-26-v6",
- "kind": "midday",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/diesel-generator-manufacturer-jakson-powergen-confidentially-files-ipo-papers-with-sebi/articleshow/137053628.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T17:30:02+05:30",
- "status": "pending",
- "why": "Milestone V2. Attempt 3: the paid first plan passes now (E-550), no planner call. Unpublished test; every attempt counts."
+  "slug": "midday-2026-12-26-v6",
+  "kind": "midday",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/diesel-generator-manufacturer-jakson-powergen-confidentially-files-ipo-papers-with-sebi/articleshow/137053628.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T17:30:02+05:30",
+  "status": "running",
+  "why": "Milestone V2. Attempt 3: the paid first plan passes now (E-550), no planner call. Unpublished test; every attempt counts.",
+  "started": "2026-12-26T17:55:23+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
