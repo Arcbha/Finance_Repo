@@ -3312,8 +3312,3 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-24-v2 bought a clear picture of the cover's filled phone for slide 3; its layout ("statement") shows a picture 300 px high, so readers saw a red pane with fingers behind it (reader 3, desk FIX), and an earlier picture had been refused there too.
 - Rule: slide 3, where the cover's object comes back whole, never gets "statement" (`slide_fields.fill_layouts`).
 - Check: engine/test_figure_stays.py.
-
-## E-481 · 2026-12-26 · A chain behind one word of the cover headline
-- Symptom: with its boxes gone, midday-2026-12-25-v4 had the jhumka's chain running through "Gold": measured over the whole line, a thin thing is lost.
-- Rule: every headline word is measured alone; when something runs behind one, the headline is set up to 16 px smaller if that clears it (`cover_build.smaller_past`).
-- Check: engine/test_figure_stays.py.
