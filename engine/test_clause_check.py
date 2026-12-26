@@ -36,6 +36,26 @@ def test_a_true_line_passes(line, refs):
     assert not cc.opposite(line, refs)
 
 
+@pytest.mark.parametrize("line, fact, right", [
+    ("Rupee rises to 92.41", "The rupee fell 0.3% to 92.41 against the dollar.", False),          # the word before "to" was skipped (E-528)
+    ("Rupee falls to 92.41", "The rupee fell 0.3% to 92.41 against the dollar.", True),
+    ("Spot gold drops to $3,706.70", "Spot gold was up 0.4% at $3,706.70 an ounce.", False),
+    ("Duty of up to 17%", "The duty was lowered to 17%.", True),
+])
+def test_a_move_to_a_level_has_a_direction_too(line, fact, right):
+    assert (not cc.opposite(line, [fact])) is right
+
+
+def test_the_word_of_unnamed_people_is_not_told_as_settled():
+    """evening-2026-12-21-v5 slides 3 and 7 (E-529)"""
+    fact = "The RBI plans to prioritise VRRs of varying maturities over other tools, a person familiar with the central bank's thinking said."
+    assert "a person familiar with" in cc.unnamed("The RBI plans to favour these VRR loans.", [fact])[0]
+    assert cc.unnamed("The RBI met lenders.", ["The RBI has held talks with lenders, three treasury officials said on Monday."])
+    assert not cc.unnamed("The RBI reportedly plans to favour these loans.", [fact])
+    assert not cc.unnamed("A person familiar with the RBI's thinking said it plans to use these loans first.", [fact])
+    assert not cc.unnamed("The RBI plans to favour these loans.", ["The RBI plans to prioritise VRRs, Governor Sanjay Malhotra said."])
+
+
 def test_a_hedged_figure_is_not_promised():
     assert "could" in cc.promised("The bill will reach 1% of GDP.", [PAY])[0]
     assert not cc.promised("The bill could reach 1% of GDP.", [PAY])
