@@ -7,6 +7,16 @@
    "key": "6e1cb3bf09d0b74e",
    "reason": "Sent to the thread: Find the next token and call leaks v2",
    "finding_commit": "f787452826c9cce3827b1abb2d027db12ba2c824"
+  },
+  {
+   "at": "2026-12-26T10:14:24+00:00",
+   "status": "DEFERRED",
+   "key": "6e1cb3bf09d0b74e",
+   "reason": "Finds a request on 6 of 38 looks and on 0 of 5 posts it had not seen, avoids no look, and leaves one saved session open. Looked at again when more reviews of fresh posts are saved",
+   "finding_commit": "d235e82bf0db46440e7d3be80bc264d7030df475",
+   "reproduced": "not rerun; judged on the finding's own figures",
+   "overlap": "years in digits are already held to the facts",
+   "revisit": "2027-01-05"
   }
  ]
 }
