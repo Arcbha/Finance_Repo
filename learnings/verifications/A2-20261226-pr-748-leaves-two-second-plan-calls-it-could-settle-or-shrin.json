@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-pr-748-leaves-two-second-plan-calls-it-could-settle-or-shrin",
+ "history": [
+  {
+   "at": "2026-12-26T10:07:32+00:00",
+   "status": "VERIFIED",
+   "main_commit": "d90107383b02995d72b005fb41fec989b1f70558",
+   "reason": "Replay of 37 actual saved plans on this commit: postmarket-2026-12-17-v2 needs no second call any more and leaves 'bond' to the slide words call. 44 related tests pass. The estimated token saving is not measured on a new build.",
+   "after": 3
+  }
+ ]
+}
