@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-cover-call-that-broke-in-the-role-server-ended-the-build-a",
+ "history": [
+  {
+   "at": "2026-12-26T11:16:43+00:00",
+   "status": "VERIFIED",
+   "main_commit": "ad6eb8c49cc41298870f62f57aa59d4c780345df",
+   "reason": "Offline on main. The limit test in engine/test_limit_not_crash.py passes: a limit reaches the build as a limit, with its reset time. Not seen yet in a real build at a limit.",
+   "after": 3
+  }
+ ]
+}
