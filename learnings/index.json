@@ -2,9 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 6,
+  "ADAPTED": 5,
   "CLOSED": 51,
   "DEFERRED": 8,
+  "IMPLEMENTED": 1,
   "REVIEWED": 11,
   "WITHDRAWN": 1
  },
@@ -2563,15 +2564,17 @@
    "title": "A changed direction and a possibility told as certain pass the words check",
    "area": "engine/meaning_words.py, engine/claims.py",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Own version: a line is tied to its fact's clause by the same figure and refused; a will without a figure is advice asked once, since a false refusal there would stop a post",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    762
+   ],
+   "outcome": "Offline only; no paid build measured yet",
    "related": "A1-20261226-catch-a-changed-direction-and-a-possibility-told-as-certain",
    "submitted_at": "2026-12-26T08:22:03+00:00",
-   "updated_at": "2026-12-26T10:05:55+00:00",
+   "updated_at": "2026-12-26T10:18:47+00:00",
    "revision": 1,
    "key": "f08fb92841191936",
    "files": {
@@ -2607,6 +2610,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T10:05:55+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T10:18:47+00:00",
      "by": "account-1"
     }
    ]

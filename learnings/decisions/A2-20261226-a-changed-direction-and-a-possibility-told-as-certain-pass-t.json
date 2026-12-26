@@ -16,6 +16,16 @@
    "finding_commit": "7540360031b939b31e4b4f730cc459d3ac26ba8b",
    "reproduced": "33 of 84 altered saved lines with a figure passed before, 12 after; 49 of 51 altered certainties named (17 refused, the rest advice); 0 of 5,131 saved true lines refused",
    "overlap": "none"
+  },
+  {
+   "at": "2026-12-26T10:18:47+00:00",
+   "status": "IMPLEMENTED",
+   "key": "f08fb92841191936",
+   "reason": "Merged in our own version",
+   "finding_commit": "89236173871e2ff7bd8a081c783f6b94a528590a",
+   "pr": "762",
+   "commit": "2fd5182c281e9b26dd935502ef50f5ca208693e0",
+   "outcome": "Offline only; no paid build measured yet"
   }
  ]
 }
