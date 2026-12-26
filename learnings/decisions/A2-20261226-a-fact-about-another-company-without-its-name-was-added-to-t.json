@@ -26,6 +26,16 @@
    "reason": "Own fix, E-514: another article fills a gap only when a fact stands on it and the sentence names its headline's subject; saved rows are held to the same",
    "finding_commit": "63411d76518692a1e7b7bdac33590a53ab7d91ae",
    "reproduced": "yes, on midday-2026-12-26-v6's saved files"
+  },
+  {
+   "at": "2026-12-26T10:39:08+00:00",
+   "status": "IMPLEMENTED",
+   "key": "2fd32a01031f8753",
+   "reason": "Merged",
+   "finding_commit": "451d3d710c776fdd4c2394c49d720b9670ef4c27",
+   "pr": "763",
+   "commit": "5fdf27138b68409b18d1446885c232ffa4023dd4",
+   "outcome": "v6's saved files give six facts, none of another company"
   }
  ]
 }
