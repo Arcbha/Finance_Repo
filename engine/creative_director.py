@@ -452,7 +452,10 @@ CHANGE = re.compile(
     r"expect|forecast|predict|guide|target|rate|inflation|clear|build|built|bid|fast|slow|cheap|dear|rescue|save|bail|enter|leave|join|open|close|shut|return)"
     r"(?:s|es|d|ed|ing|ped|ping|ted|ting|red|ring|ged|ging|n|er|est)?\b", re.I)
 EVENT_VERB = re.compile(r"\b(?:files|filed|filing|goes public|go(?:es|ing)? public|agree[sd]?|agreeing|appoint(?:s|ed|ing)?|"
-                        r"revers(?:e|es|ed|ing)|names? (?:a |its )?new)\b", re.I)   # E-423: verb forms only, so "keeps a file" tells no event
+                        r"revers(?:e|es|ed|ing)|names? (?:a |its )?new|"
+                        # E-573: "RBI weighs relief for gold loan lenders" and "IIFL Finance suspends gold auctions" were no event
+                        r"weigh(?:s|ed|ing)?|consider(?:s|ed|ing)?|explor(?:es|ed|ing)|asks?|asked|seeks?|sought|urge[sd]?|propos(?:es|ed)|"
+                        r"plans to|relax(?:es|ed)?|stops?|stopped|suspend(?:s|ed)?|allow(?:s|ed)|reject(?:s|ed)?|refuse[sd]?)\b", re.I)   # E-423: verb forms only, so "keeps a file" tells no event
 NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|half|twice|"
                     r"triple|quarter|hundred|thousand|lakh|crore|million|billion)\b", re.I)
 
