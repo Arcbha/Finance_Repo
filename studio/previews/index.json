@@ -810,6 +810,121 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-24-v4",
+   "kind": "carousel",
+   "title": "Why did the rupee close 0.1% lower?",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-24-v4/01.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/02.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/03.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/04.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/05.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/06.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/07.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/08.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/08.png"
+    }
+   ],
+   "caption": "Oil got cheaper, but companies still needed dollars.",
+   "rendered": "2026-12-26T08:10:31Z",
+   "created": "2026-12-26T01:04:50Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "evening-2026-12-24-v4-cover",
+    "chosen": "a",
+    "why": "The scale shows both sides of the exchange rate at once, dollars outweighing rupees, so the picture helps answer the question. The spring shows the fall but not its cause.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The dollar side weighs more",
+      "idea": "A hand holds up an Indian market balance. A bundle of blank green notes pulls one pan down, while a stack of silver coins rides high on the other: dollars are in demand, so it takes more rupees to match them.",
+      "beats": "Read the question, see the green notes outweigh the coins, then learn from the dek who is buying dollars.",
+      "src": "studio/posters/evening-2026-12-24-v4-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The coin on a stretched spring",
+      "idea": "A heavy silver coin hangs low on a stretched note-green spring. The rupee has sagged under a steady pull, but the spring has not snapped: a small drop, shown as weight.",
+      "beats": "Read the question on the left, follow the spring down on the right, land on the big low coin.",
+      "src": "studio/posters/evening-2026-12-24-v4-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 7: ‘Indian companies booking dollars lock a future exchange rate’ — \"Booking dollars\" is unexplained jargon. The line does not say what the cost is or how its",
+    "reader score 3 < 4",
+    "desk: slide 7: Replace the dek to explain booking dollars and what the 4% is measured against."
+   ],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 1.0,
+      "minutes": 0.9
+     }
+    },
+    "tokens": {
+     "input": 12,
+     "output": 7128,
+     "cache_read": 0,
+     "cache_write": 23489,
+     "total": 30629
+    },
+    "minutes": 0.9,
+    "failovers": 0,
+    "finished": "2026-12-26T08:10:52+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 3
+   }
+  },
+  {
    "slug": "midday-2026-12-17-v3",
    "kind": "carousel",
    "title": "Siemens Limited rises for a fourth day",

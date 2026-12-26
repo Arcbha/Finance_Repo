@@ -1,21 +1,21 @@
 {
-  "export": "10be92ae1bc849b3e52a64872777b9bfffbd0ff9d9ce65231bea913303a1f580",
+  "export": "275b475b928da708dba7a92e132bf2349c50e5f7787e732b0a9290ab9f3d33be",
   "reader": "sonnet",
-  "at": "2026-12-26T05:30:22+00:00",
-  "what": "The rupee gained 8 paise in early trade on Thursday, to 92.71 per dollar, but then reversed and closed 0.1% lower at 92.93.",
-  "why": "Companies bought dollars, partly to pay royalties and dividends to overseas parents, and a stronger dollar weighed on the rupee, outweighing the early help from cheaper crude.",
-  "soWhat": "A weaker rupee makes dollar payments costlier, while foreign funds buying ₹14.33 crore of shares on Wednesday was only a small inflow and the slides give no direct action for an investor.",
+  "at": "2026-12-26T08:10:54+00:00",
+  "what": "The rupee closed Thursday 0.1% lower at 92.93 per dollar despite an early gain, and slide 7 adds that the one-year cost of fixing a future dollar rate fell below 4%.",
+  "why": "The slides blame a stronger dollar and companies buying dollars, partly for royalty and dividend payments, which outweighed the help from cheaper crude.",
+  "soWhat": "As an Indian investor, I take it that company dollar demand can push the rupee down even when oil is cheaper and foreign funds are buying a little, though I can't tell what the cheaper dollar lock-in means for me.",
   "score": 3,
   "confusions": [
     {
       "slide": 7,
-      "line": "The one-year dollar booking rate dipped below 4%",
-      "why": "I don't know what a 'dollar booking rate' is. I had to guess it means the forward premium, and the slide does not say how it connects to the rupee's fall."
+      "line": "1-year cost of locking dollars fell below 4%",
+      "why": "I had to guess that the cost is an extra charge over today's exchange rate for fixing a rate one year ahead. It does not say what the 4% is a percentage of or whether it is a yearly rate."
     },
     {
       "slide": 7,
-      "line": "Indian companies booking dollars faced a lower yearly extra cost to fix a future rate.",
-      "why": "'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess it means paying a premium over today's price to lock in an exchange rate for later."
+      "line": "Indian companies booking dollars lock a future exchange rate today.",
+      "why": "\"Booking dollars\" is unexplained jargon. The line does not say what the cost is or how its fall affects companies or the rupee's slip."
     }
   ],
   "repeats": [
@@ -30,6 +30,7 @@
   ],
   "desk": {
     "rule": "Figure accuracy was checked hardest: numbers match, but slide 7 misstates the 4% milestone as a first drop.",
+    "slide3": "A drawn hand holds balance scales over a trading desk, above centred text and the follow footer, with every line fully readable.",
     "figures": [
       {
         "slide": 2,
@@ -92,14 +93,26 @@
         "ok": true
       },
       {
+        "slide": 1,
+        "figure": "24 December",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "0.1%",
+        "fact": "F01",
+        "ok": true
+      },
+      {
         "slide": 7,
-        "figure": "one-year",
+        "figure": "1-year",
         "fact": "F03",
         "ok": true
       },
       {
         "slide": 7,
-        "figure": "4%",
+        "figure": "below 4%",
         "fact": "F03",
         "ok": true
       }
@@ -107,20 +120,16 @@
     "fixes": [
       {
         "slide": 7,
-        "change": "Explain booking as locking a future exchange rate, and the rate as its extra cost.",
+        "change": "Replace the dek to explain booking dollars and what the 4% is measured against.",
         "set": {
-          "dek": "Indian companies booking dollars lock in a future exchange rate. They pay extra for that.",
-          "body": [
-            "Thursday marked the extra cost's first time below that level in over a month."
-          ]
+          "dek": "Indian companies booking dollars fix a later price, paying a yearly premium over today's rate."
         }
       }
     ],
     "clearer": [],
-    "slide3": "A drawn hand holds balance scales over a trading desk, above centred text and the follow footer, with every line fully readable.",
     "voice": "PASS",
     "verdict": "FIX",
-    "why": "Figures and dates match, but slide 7 still leaves dollar booking unexplained for a newcomer."
+    "why": "Figures and date are right, but the blind reading still had to guess what the 4% cost means."
   },
   "freshness": {
     "elements": [
@@ -140,25 +149,18 @@
   },
   "recheck": {
     "slides": [
-      3,
-      6,
       7
     ],
-    "own": [
-      2,
-      4,
-      5
-    ],
-    "first": "a6c9829785b15e69"
+    "first": "8061ceb300b52faa"
   },
   "files": {
-    "01.png": "79e14a19e389b214bb2c064f9105733f2caa245e0e77d25edd77044dbe72a0c6",
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
     "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
     "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
     "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
     "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
     "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
-    "07.png": "8b9055dc1bcdd86fbea77c9f2a775f06e8a97a6adc36b39bf76a8c47d360ea72",
+    "07.png": "093e14c4a21b94ea1f7b1fb5a429fdcadaec5bc05d025cdaf4d6df60a34ed106",
     "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
   },
   "looks": {

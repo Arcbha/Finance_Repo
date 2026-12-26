@@ -435,11 +435,11 @@
  "recheck-9a6edcd62b78c8e7f89f": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T05:29:51+00:00",
   "req": "build-20261226-094001-evening-2026-12-24-v4",
   "attempt": "51900655628.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"The rupee gained 8 paise in early trade on Thursday, to 92.71 per dollar, but then reversed and closed 0.1% lower at 92.93.\",\"why\":\"Companies bought dollars, partly to pay royalties and dividends to overseas parents, and a stronger dollar weighed on the rupee, outweighing the early help from cheaper crude.\",\"soWhat\":\"A weaker rupee makes dollar payments costlier, while foreign funds buying ₹14.33 crore of shares on Wednesday was only a small inflow and the slides give no direct action for an investor.\",\"confusions\":[{\"slide\":7,\"line\":\"The one-year dollar booking rate dipped below 4%\",\"why\":\"I don't know what a 'dollar booking rate' is. I had to guess it means the forward premium, and the slide does not say how it connects to the rupee's fall.\"},{\"slide\":7,\"line\":\"Indian companies booking dollars faced a lower yearly extra cost to fix a future rate.\",\"why\":\"'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess it means paying a premium over today's price to lock in an exchange rate for later.\"}],\"repeats\":[{\"slides\":[3,8],\"figure\":\"Follow The Rupee Magazine\",\"why\":\"Slide 3 asks readers to follow the page for what moves the rupee, and slide 8 makes the same request again with nothing new.\"}],\"score\":3}",
@@ -460,6 +460,183 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.4,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-fdb3b9b486b97730f7c7": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T08:06:45+00:00",
+  "req": "build-20261226-115600-evening-2026-12-24-v4",
+  "attempt": "51918949114.1",
+  "reply": [
+   {
+    "7": {
+     "set": {
+      "heading": "Dollar-rupee forward premium dipped below 4%",
+      "dek": "Indian companies booking dollars faced a lower yearly extra cost to fix a future exchange rate today.",
+      "copy": [
+       "Thursday marked the first time in over a month that fixing a future exchange rate cost less than this."
+      ]
+     },
+     "why": "Names the forward premium properly, and explains booking and the rate in plain words while keeping 4% and the one-month figure."
+    }
+   },
+   {
+    "input_tokens": 621,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 96,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-08606a1aa6a6bfb2abd2": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T08:06:49+00:00",
+  "req": "build-20261226-115600-evening-2026-12-24-v4",
+  "attempt": "51918949114.1",
+  "reply": [
+   {
+    "7": {
+     "set": {
+      "heading": "1-year dollar booking rate dipped below 4%",
+      "dek": "Indian companies booking dollars pay a smaller yearly extra cost to fix later dollars.",
+      "copy": [
+       "Thursday was the first time in over a month that cost fell below this level."
+      ]
+     },
+     "why": "Explains booking as fixing a future price and the rate as the yearly extra cost, keeps the figure, and fits the word limits."
+    }
+   },
+   {
+    "input_tokens": 334,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 896,
+    "output_tokens": 97,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-a72ffffe8fde348f609d": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T08:07:42+00:00",
+  "req": "build-20261226-115600-evening-2026-12-24-v4",
+  "attempt": "51918949114.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"The rupee ended Thursday 0.1% weaker at 92.93 per dollar, after gaining a little in early trade.\",\"why\":\"Companies bought dollars, partly to pay royalties and dividends to parent companies abroad, and a stronger dollar also weighed on the rupee, outweighing the early help from cheaper oil.\",\"soWhat\":\"A weaker rupee makes paying in dollars slightly costlier, though the slides don't clearly say what this means for my investments.\",\"confusions\":[{\"slide\":7,\"line\":\"1-year dollar booking rate dipped below 4%\",\"why\":\"I did not know what a 'dollar booking rate' is, or whether 4% is a price, an interest rate or a fee.\"},{\"slide\":7,\"line\":\"Indian companies booking dollars pay a smaller yearly extra cost to fix later dollars.\",\"why\":\"'Fix later dollars' is hard to parse. I had to guess it means locking in today a price for dollars to be bought in the future, and I could not tell what the cost is extra to or smaller than.\"}],\"repeats\":[],\"score\":3}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"24 December\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"0.1%\",\"fact\":\"F01\",\"ok\":true},{\"slide\":7,\"figure\":\"1-year\",\"fact\":\"F03\",\"ok\":true},{\"slide\":7,\"figure\":\"4%\",\"fact\":\"F03\",\"ok\":true},{\"slide\":7,\"figure\":\"over a month\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[{\"slide\":7,\"change\":\"Explain booking as locking a future exchange rate, and 4% as the extra cost of doing so.\",\"set\":{\"headline\":\"1-year cost of locking dollars fell below 4%\",\"dek\":\"Indian companies booking dollars lock a future exchange rate today, at an extra cost.\",\"body\":[\"Thursday was the first time in over a month it went that low.\"]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 7 still leaves booking and its extra cost unclear, as the last review and blind reading found.\"},\"motion\":{\"review\":\"pass: The beam tilts back and forth and both pans rise and dip, while the hand and text stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2702,
+        "cache_read": 0,
+        "cache_write": 9330,
+        "total": 12036
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-ab342ccbf4020592d362": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T08:09:08+00:00",
+  "req": "build-20261226-115600-evening-2026-12-24-v4",
+  "attempt": "51918949114.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The rupee closed 0.1% lower at 92.93 per dollar on Thursday after gaining early in the day, and the one-year cost for companies to lock in a future dollar rate fell below 4%.\", \"why\": \"The slides blame a stronger dollar and companies buying dollars, partly to pay royalties and dividends to parent firms abroad, which outweighed the help from cheaper crude.\", \"soWhat\": \"As an Indian investor, I take it that company demand for dollars can pull the rupee down even when oil gets cheaper, though the slides do not say what this means for my investments.\", \"confusions\": [{\"slide\": 7, \"line\": \"1-year cost of locking dollars fell below 4%\", \"why\": \"The slide calls it an extra cost but does not say what the 4% is a percentage of or over what rate it is extra, so I had to guess it is a yearly premium over today's exchange rate.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\": {\"figures\": [{\"slide\": 7, \"figure\": \"1-year\", \"fact\": \"F03\", \"ok\": true}, {\"slide\": 7, \"figure\": \"4%\", \"fact\": \"F03\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 7, \"set\": {\"dek\": \"Indian companies booking dollars lock a future exchange rate today.\", \"body\": [\"The 4% is a yearly extra over today's rate. Thursday's dip was the first in over a month.\"]}}], \"question\": {\"slide\": 7, \"understood\": true, \"missing\": \"The base of the 4%: a yearly premium over today's exchange rate.\", \"kind\": \"blocking\"}, \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Figures and date match F03; the added wording only clarifies what the 4% is measured against.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2104,
+        "cache_read": 0,
+        "cache_write": 7050,
+        "total": 9158
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-83c48a6379702deaf937": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T08:10:32+00:00",
+  "req": "build-20261226-115600-evening-2026-12-24-v4",
+  "attempt": "51918949114.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The rupee closed Thursday 0.1% lower at 92.93 per dollar despite an early gain, and slide 7 adds that the one-year cost of fixing a future dollar rate fell below 4%.\", \"why\": \"The slides blame a stronger dollar and companies buying dollars, partly for royalty and dividend payments, which outweighed the help from cheaper crude.\", \"soWhat\": \"As an Indian investor, I take it that company dollar demand can push the rupee down even when oil is cheaper and foreign funds are buying a little, though I can't tell what the cheaper dollar lock-in means for me.\", \"confusions\": [{\"slide\": 7, \"line\": \"1-year cost of locking dollars fell below 4%\", \"why\": \"I had to guess that the cost is an extra charge over today's exchange rate for fixing a rate one year ahead. It does not say what the 4% is a percentage of or whether it is a yearly rate.\"}, {\"slide\": 7, \"line\": \"Indian companies booking dollars lock a future exchange rate today.\", \"why\": \"\\\"Booking dollars\\\" is unexplained jargon. The line does not say what the cost is or how its fall affects companies or the rupee's slip.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":7,\"figure\":\"1-year\",\"fact\":\"F03\",\"ok\":true},{\"slide\":7,\"figure\":\"below 4%\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[{\"slide\":7,\"change\":\"Replace the dek to explain booking dollars and what the 4% is measured against.\",\"set\":{\"dek\":\"Indian companies booking dollars fix a later price, paying a yearly premium over today's rate.\"}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and date are right, but the blind reading still had to guess what the 4% cost means.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2322,
+        "cache_read": 0,
+        "cache_write": 7109,
+        "total": 9435
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
        "account": "main",
        "outcome": "ok"
       }
