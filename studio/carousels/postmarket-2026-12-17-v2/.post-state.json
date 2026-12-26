@@ -18,6 +18,123 @@
     "07.png": "c6b7e8c4349f5902dd03b97b73110b019b82ba6a153ff3e7cc6b6aa25f927e7f",
     "08.png": "af894e510ed9015c83dc7d122414324b546069a9ecf5ea9dcfc8befb710703fa"
    }
+  },
+  {
+   "at": "2026-12-26T09:36:58+00:00",
+   "req": "build-20261226-124500-postmarket-2026-12-17-v2",
+   "attempt": "51928064465.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 6: items rewritten in the review's own words",
+    "slide 7: bullets rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "7387b806e04436c03cfd718094eedf7faea1648cb265172b9c17c3bad7bbcd91",
+    "02.png": "3bd6405b59e48de94b27a7f0ad160831b98ff335f5df6baa17f8a266ee8a80e1",
+    "03.png": "a184607ab76081b69289d6bc4a55444aed13f70a1fb8ad3e85d8398be98464cd",
+    "04.png": "1c34c10c4b06acf24288d001bdebbdd1c1efbcd22cdb40be341ba485243f371e",
+    "05.png": "8fa99ae874fe807ef216cbfd3e6f0fc7bc27797ff89f93bd7581e852c8cbb3c4",
+    "06.png": "7a35726851ab0be465785f04f291e9980feac61f9acb51e1097aecf9f0915dd5",
+    "07.png": "8f93aee16a404509e19203e1bb53efc65f6f34f7255161cb867074e09d79706e",
+    "08.png": "af894e510ed9015c83dc7d122414324b546069a9ecf5ea9dcfc8befb710703fa"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T09:34:38+00:00",
+   "req": "build-20261226-124500-postmarket-2026-12-17-v2",
+   "attempt": "51928064465.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T09:36:58+00:00",
+   "req": "build-20261226-124500-postmarket-2026-12-17-v2",
+   "attempt": "51928064465.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 6, 7 changed since the last look; 5, 6, 7 in its own words",
+   "slides": [
+    2,
+    3,
+    4
+   ],
+   "own": [
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T09:35:56+00:00",
+   "req": "build-20261226-124500-postmarket-2026-12-17-v2",
+   "attempt": "51928064465.1",
+   "action": "full",
+   "slides": [],
+   "engine": "3c8fa55bb463",
+   "files": {
+    "01.mp4": "7387b806e04436c03cfd718094eedf7faea1648cb265172b9c17c3bad7bbcd91",
+    "02.png": "ee6397badc7979502b67a5e184a9b78bcffc4dfe45becf82507d61afd0f20c2f",
+    "03.png": "862a97ad84051facbcb263b230aaa0a97f610a7b001fad0a7b513e11e22940c2",
+    "04.png": "e45c74dd2a93af05b73c0484b54fb68e687b45d8e07cb463265b495a7c495eb3",
+    "05.png": "1cb4db4573a1953821c731bdd5deffae1faaa5eae2cb93513cdea3c26b3d69a7",
+    "06.png": "650ad2bb0e2c0005d410d169319dd3714d4cfa173fb42c1a255e63de17533ce8",
+    "07.png": "c6b7e8c4349f5902dd03b97b73110b019b82ba6a153ff3e7cc6b6aa25f927e7f",
+    "08.png": "af894e510ed9015c83dc7d122414324b546069a9ecf5ea9dcfc8befb710703fa"
+   },
+   "blocking": [
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Replace the unsupported fund-gain claim and explain benchmark in plain words."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Fix the awkward '6% of its price' wording and explain futures."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Untangle the garbled body sentence."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T09:37:41+00:00",
+   "req": "build-20261226-124500-postmarket-2026-12-17-v2",
+   "attempt": "51928064465.1",
+   "action": "changed",
+   "slides": [
+    2,
+    3,
+    4
+   ],
+   "engine": "3c8fa55bb463",
+   "files": {
+    "01.mp4": "7387b806e04436c03cfd718094eedf7faea1648cb265172b9c17c3bad7bbcd91",
+    "02.png": "3bd6405b59e48de94b27a7f0ad160831b98ff335f5df6baa17f8a266ee8a80e1",
+    "03.png": "a184607ab76081b69289d6bc4a55444aed13f70a1fb8ad3e85d8398be98464cd",
+    "04.png": "1c34c10c4b06acf24288d001bdebbdd1c1efbcd22cdb40be341ba485243f371e",
+    "05.png": "8fa99ae874fe807ef216cbfd3e6f0fc7bc27797ff89f93bd7581e852c8cbb3c4",
+    "06.png": "7a35726851ab0be465785f04f291e9980feac61f9acb51e1097aecf9f0915dd5",
+    "07.png": "8f93aee16a404509e19203e1bb53efc65f6f34f7255161cb867074e09d79706e",
+    "08.png": "af894e510ed9015c83dc7d122414324b546069a9ecf5ea9dcfc8befb710703fa"
+   },
+   "blocking": []
   }
  ]
 }
