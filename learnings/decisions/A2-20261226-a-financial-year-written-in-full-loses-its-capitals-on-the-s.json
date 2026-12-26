@@ -28,6 +28,13 @@
    "pr": "721",
    "commit": "ed6a37ebf47a8636d8779dc7282795023461b350",
    "outcome": "engine/test_year_caps.py passes; the saved slide 4 is corrected on its next render"
+  },
+  {
+   "at": "2026-12-26T04:06:32+00:00",
+   "status": "CLOSED",
+   "key": "aa72d929e4851733",
+   "reason": "independently verified",
+   "finding_commit": "fcba8d90d24da01db2d405341e700c01ddf02141"
   }
  ]
 }
