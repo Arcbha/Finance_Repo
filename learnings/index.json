@@ -6,7 +6,7 @@
   "CLOSED": 61,
   "DEFERRED": 9,
   "REVIEWED": 8,
-  "SUBMITTED": 7,
+  "SUBMITTED": 8,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5023,6 +5023,39 @@
      "status": "CLOSED",
      "at": "2026-12-26T08:40:44+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a",
+   "title": "What the paid looks after the first one were bought for, 25 and 26 December",
+   "area": "engine/cold_read.py",
+   "priority": "P3",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T11:42:40+00:00",
+   "updated_at": "2026-12-26T11:42:40+00:00",
+   "revision": 1,
+   "key": "d38bf45abba6b333",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/desk_words.py",
+     "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/lookers.py",
+     "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/periods.py",
+     "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/read_looks.py",
+     "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/terms.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T11:42:40+00:00",
+     "by": "account-2"
     }
    ]
   }
