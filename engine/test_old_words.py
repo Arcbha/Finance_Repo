@@ -11,3 +11,7 @@ def test_a_line_the_page_no_longer_has(tmp_path):
     (tmp_path / "measure.json").write_text(json.dumps({"texts": drawn}))
     assert poster.old_words(tmp_path, page) == ""
     assert poster.old_words(tmp_path, page.replace("falls", "slows")) == "growth falls"
+    # the same words in other lines: "Gold loan / growth falls" became "Gold loan growth / falls from 101%"
+    (tmp_path / "measure.json").write_text(json.dumps({"texts": [{"text": "Gold loan"}, {"text": "growth falls"}]}))
+    page = '<div data-t="headline" style="x">Gold loan growth</div><div data-t="headline"><em>falls</em> from 101%</div>'
+    assert poster.old_words(tmp_path, page) == "Gold loan"

@@ -1048,7 +1048,8 @@ def old_words(d, page):
         drawn = json.loads((d / "measure.json").read_text())["texts"]
     except (OSError, ValueError, KeyError, TypeError):
         return ""
-    now = bare(re.sub(r"<[^>]+>", "", page))
+    lines = [bare(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r"<div data-t=[^>]*>(.*?)</div>", page, re.S)]       # the engine's own pages: line by line
+    now = lines if len(lines) >= len(drawn) else bare(re.sub(r"<[^>]+>", "", page))
     return next((x["text"] for x in drawn if bare(x.get("text") or "") not in now), "")
 
 
