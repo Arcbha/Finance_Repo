@@ -1,0 +1,150 @@
+{
+ "slug": "midday-2026-12-26-v2",
+ "at": "2026-12-26T09:24:05",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Indian Oil Corporation has announced a ₹3 per equity share interim dividend for financial year 2026-27, with Wednesday, December 30, fixed as the record date.",
+   "who": "Indian Oil shareholders and PSU dividend investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Indian Oil Corporation is an oil and gas PSU; the record date decides who can receive the dividend.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F02",
+   "text": "Indian Oil Corporation shares closed 0.48% higher at ₹146.70 per share on BSE on Thursday, December 24.",
+   "who": "Indian Oil shareholders and retail investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "0.48%",
+    "146.70"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "IRCON International's board approved an interim dividend of ₹2 per equity share, representing 100% of the stock's ₹2 face value, with Thursday, December 31, as the record date.",
+   "who": "IRCON shareholders and PSU dividend investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "IRCON International is a Navratna PSU; the record date decides dividend eligibility.",
+   "figures": [
+    "100%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "RVNL has announced a Re 1 per share dividend for FY27, with Thursday, December 31, as the record date.",
+   "who": "RVNL shareholders and PSU dividend investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Rail Vikas Nigam Limited is a PSU; the record date decides who receives the dividend.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F05",
+   "text": "IRCTC's board is scheduled to consider and approve a dividend for FY27 on Monday, December 28, and the railway PSU has fixed Friday, January 1, as the record date.",
+   "who": "IRCTC shareholders and PSU dividend investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "IRCTC is a railway PSU; the record date determines shareholder eligibility for the payout.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F06",
+   "text": "IRCTC shares closed 0.98% lower at ₹425.45 per share on BSE on Thursday, December 24.",
+   "who": "IRCTC shareholders and retail investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "IRCTC is a railway PSU listed on BSE.",
+   "figures": [
+    "0.98%",
+    "425.45"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "text": "RVNL's share price has declined by 2.34% over two weeks and 46.89% over one year.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F07",
+   "figures": [
+    "2.34%",
+    "46.89%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1140,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 706,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
