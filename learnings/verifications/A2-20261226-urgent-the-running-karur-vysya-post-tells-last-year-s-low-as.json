@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-urgent-the-running-karur-vysya-post-tells-last-year-s-low-as",
+ "history": [
+  {
+   "at": "2026-12-26T12:09:57+00:00",
+   "status": "VERIFIED",
+   "main_commit": "39064728826f7e48fae7db5dff5478a8976106a8",
+   "reason": "On the actual saved slides of midday-2026-12-26-v7 the small line 'December low' becomes 'December 2025 low' and the date keeps its year. The saved post itself still has to be rendered again. Offline on this main; no paid build has run with it yet.",
+   "after": 3
+  }
+ ]
+}
