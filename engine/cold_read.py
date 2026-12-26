@@ -653,7 +653,9 @@ def told_twice(rec, d=None):
 
 IN_DOUBT = re.compile(r"(?i)\bwhether\b|\bwhose\b|\beither\b|\bwhich (?:one|of|company|day|date|year)\b|\b(?:could|can|might) (?:also )?(?:be read|mean)\b|"
                       r"\btwo (?:ways|meanings|different)\b|\bwrong|mislead|misread|contradict|inaccura|mismatch|does(?: not|n[’']t) (?:match|add up|follow)|"
-                      r"\b(?:do|did)(?: not|n[’']t) (?:know|understand)\b|\bno idea\b|\b(?:could|can)(?: ?not|n[’']t)\b|\bcompan(?:y|ies)[’']? names?\b|₹|%|\$|(?<!slide )(?<!slides )\b\d")
+                      r"\b(?:do|did)(?: not|n[’']t) (?:know|understand)\b|\bno idea\b|\b(?:could|can)(?: ?not|n[’']t)\b|\bcompan(?:y|ies)[’']? names?\b|\bunexplained\b|\b(?:not|never|nor|isn[’']t|aren[’']t) (?:\w+ )?(?:explained|expanded|named|given|introduced|said|told)\b|"
+                      r"\b(?:does not|doesn[’']t|never) (?:say|name|explain)|\bneither\b|\b(?:sound(?:s|ed)?|reads?) (?:as if|like)\b|\b(?:could|might|may) (?:sound|read|seem)\b|"
+                      r"\bno \w+(?: \w+){0,3} (?:is|are|was|says?|gives?|explains?|shows?)\b|\bunclear\b|\bclash|\bjumps?\b|\bnothing (?:about|to)\b|₹|%|\$|(?<!slide )(?<!slides )\b\d")
 
 
 def latest(d):

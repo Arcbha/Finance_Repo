@@ -134,6 +134,44 @@ def missing_body(s):
     return not isinstance(body, list) or not body or not all(body)
 
 
+LISTS = {"numbered": "items", "bullets": "bullets"}
+
+
+def list_count(s):
+    """the audit's own count for a list, read before a picture is bought: two numbered lines passed the words stage, and the render refused
+    them after both covers and six pictures (postmarket-2026-12-17-v2, E-505) → [line]"""
+    had = s.get(LISTS.get(s.get("block"), ""))
+    return [f"{s['block']} with {len(had)} items (3–5): one short finding of the fact on each"] if isinstance(had, list) and had and not 3 <= len(had) <= 5 else []
+
+
+def fill_list(s, planned, check):
+    """a list one or two lines short takes the plan's own lines whose figures the slide does not tell yet; check() → what is still wrong.
+    Kept only when nothing is (E-505) → the lines added"""
+    key = LISTS.get(s.get("block"))
+    had, spare = s.get(key) or [], (planned or {}).get(key) or []
+    if not key or not 0 < len(had) < 3 or (planned or {}).get("block") not in (s["block"], None, ""):
+        return []
+    said, added = numbers_said(s), []
+    for line in spare:
+        own = numbers_said({"copy": [line]}) if isinstance(line, str) else set()
+        if own and not own & said and len(had) + len(added) < 5:
+            added.append(line)
+            s[key] = [*had, *added]
+            if len(s[key]) >= 3 and not check():
+                return added
+    s[key] = had
+    return []
+
+
+def numbers_said(s):
+    """the figures a slide's lines print, signs and marks aside"""
+    return {x.replace(",", "") for x in re.findall(r"\d[\d,]*(?:\.\d+)?", " ".join(str(v) for v in body_and_lines(s)))}
+
+
+def body_and_lines(s):
+    return [s.get("heading") or "", s.get("dek") or "", *[x for k in ("copy", "items", "bullets") for x in s.get(k) or []]]
+
+
 # faults of a planned dek itself, as edition.copy_errors words them; the body can't put these right
 LINE_FAULT = re.compile(r"a dek sentence of \d+ words|dek \d+ sentences / \d+ words|dek repeats headline|the group goes inside the sentence|never as a label")
 
@@ -403,6 +441,7 @@ def own_checks(spec, nums, pack, allowed):
     bad = {}
     for n in nums:
         p = problems(n, sl[n - 1], sl[n - 2] if n > 1 else None, sl[n] if n < len(sl) else None, pack, allowed)
+        p = [*p, *(list_count(sl[n - 1]) if 1 < n <= len(sl) - 2 else [])]          # the closing pair is not counted (grammar.py §3)
         if p:
             bad[n] = p
     import edition_clock
@@ -1454,6 +1493,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
                                      lambda n: [*check_all(spec, todo, pack, allowed).get(n, []),
                                                 *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]):
             print(f"wording put right by code: {x}")
+        for n in todo:                              # a list too short takes what the plan had for it (E-505)
+            if 1 < n <= len(spec["slides"]) - 2 and list_count(spec["slides"][n - 1]) and fill_list(spec["slides"][n - 1], start[n], lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
+                print(f"slide {n}: put right by code: its list was short, the plan's own line completes it")
         fails = check_all(spec, todo, pack, allowed)
         for n in fails:                             # a table under a locked headline has one line left for the group and for all else; another slide names it (E-407)
             s = spec["slides"][n - 1]
