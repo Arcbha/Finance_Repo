@@ -1,0 +1,183 @@
+diff --git a/engine/base_told.py b/engine/base_told.py
+new file mode 100644
+index 00000000..d900b160
+--- /dev/null
++++ b/engine/base_told.py
+@@ -0,0 +1,81 @@
++"""a price or a move a reader can't judge, because the slide never says from where (E-513)
++
++    missing(slide, texts)     ["₹3,075" is told as lower, and the slide never says than what: its fact gives "the previous day's close of ₹3,270"]
++
++Asked only when the slide's own fact gives the base, so the message holds the words to add. Nothing is computed. "Open lower at ₹3,075" was read
++with no previous close (midday-2026-12-24-v2 slide 6), and "closed 0.1% lower" stood beside a weekly figure (evening-2026-12-24-v4 slide 2)."""
++import re
++
++NUM = r"\d[\d,]*(?:\.\d+)?"
++WAY = r"(?:lower|higher|down|up|fell|rose|falls?|rises?|dropped|drops?|gained|gains?|lost|loses?|slipped|slips?|jumped|jumps?|climbed|climbs?|slid|slides?|declined|declines?|below|above|plunged|surged|weaker|stronger)"
++# the base as facts give it: "from its previous close", "over 9% below the previous day's close of ₹3,270", "vs previous close of 25,488.00"
++BASE = re.compile(rf"(?i)\b(?:from|below|above|over|than|versus|vs\.?|against|compared with|compare:)\s+((?:the |its |their |a )?(?:[\w'’-]+ ){{0,3}}?(?:previous|prior|earlier|last|preceding|week-earlier|year-earlier|open|(?:mon|tues|wednes|thurs|fri)day[’']?s?)\b(?:(?! and )[^,.;()₹$€\d]){{0,40}}(?:(?:of|at)? ?[₹$€]?{NUM})?)")
++TIMED = re.compile(r"(?i)week-on-week|quarter-on-quarter|month-on-month|year-on-year|\b(?:w-o-w|q-o-q|m-o-m|y-o-y|yoy|qoq)\b")
++PRICE = re.compile(rf"(?i)[₹$€]\s?{NUM}")
++def figure(text):
++    return text.replace(",", "").replace(" ", "").rstrip(".").lower()
++
++
++def base_of(value, texts):
++    """the base the facts give for this very figure: the nearest one after it in its own sentence"""
++    for t in texts:
++        for sent in re.split(r"(?<=[.!?;])\s+(?=[A-Z(])", str(t or "")):
++            nums = [m for m in re.finditer(rf"[₹$€]?\s?{NUM}\s?%?", sent) if figure(m[0]) == value]
++            if nums:
++                after = BASE.search(sent, nums[0].start()) or (TIMED.search(sent, nums[0].start(), nums[0].end() + 20) if value.endswith("%") else None)
++                if after:
++                    return (after[1] if after.re is BASE else after[0]).strip(" -")
++    return ""
++
++
++# which kind of base a phrase names; a weekly comparison is no base for a daily move
++KIND = {"open": r"\bopen(?:ing)?\b|\bintraday\b", "week": r"\bweek", "month": r"\bmonth", "quarter": r"\bquarter|\bhalf\b|\b(?:january|april|july|october)\s?[-–]", "year": r"\byear|\bannual|\bfy\d\d",
++        "day": r"\b(?:previous|prior|last|preceding|earlier) (?:day|session|close|closing)|\b(?:mon|tues|wednes|thurs|fri)day[’']?s? (?:close|closing|level)|\bday(?:[’']s)? (?:before|earlier|close)|\bon the day\b|\bday-on-day|\b(?:mon|tues|wednes|thurs|fri)day[’']s\b"}
++KIND = {k: re.compile("(?i)" + v) for k, v in KIND.items()}
++
++
++def kinds(text):
++    return {k for k, rx in KIND.items() if rx.search(text)}
++
++
++def sentences(s):
++    for k, v in s.items():
++        for line in v if isinstance(v, list) else [v]:
++            for sent in re.split(r"(?<=[.!?])\s+|\n", str(line or "").replace("*", "")):
++                if sent:
++                    yield k, sent
++
++
++def missing(s, texts):
++    """[(field, message)] of one slide; s holds its lines by field, texts are the facts it cites"""
++    whole, out, seen = " ".join(x for _, x in sentences(s)), [], set()
++    for k, sent in sentences(s):
++        way = re.search(rf"(?i)\b{WAY}\b|[+−-](?=\d[\d.]*\s?%)", sent)
++        for m in re.finditer(rf"[₹$€]\s?{NUM}(?!\s?%)|{NUM}\s?%", sent) if way else ():
++            value, base = figure(m[0]), base_of(figure(m[0]), texts)
++            given = {figure(x[0]) for x in PRICE.finditer(base)}
++            level = re.search(r"(?i)\bto (?:about |nearly )?$", sent[:m.start()]) and re.search(rf"{NUM}\s?(?:%|percentage|basis|points|paise)", sent[:m.start()])      # "rose 0.02 points to 7.2115%"
++            if not base or level or base in seen or given & {figure(x[0]) for x in PRICE.finditer(whole)} or not m[0].endswith("%") and not given:
++                continue                         # no base to add, or it is on the slide; a level without a price to set beside it is no gap
++            if kinds(base) & kinds(whole) or not kinds(base):
++                continue
++            seen.add(base)
++            out.append((k, f"“{m[0].strip()}” is told as {way[0].lower() if way[0].isalpha() else "a move"}, and the slide never says from where: its fact gives “{base}”"))
++            break
++    return out
++
++
++LINES = ("title", "heading", "sub", "dek", "rows", "items", "bullets", "copy")
++
++
++def cover(slides, texts):
++    """[message for slide 2]: the cover asks about a move that no later slide tells with its base. The cover's words are cut again for the picture,
++    and "0.1% below its previous close" became "0.1% lower?" while slide 2 compared only with a week earlier (evening-2026-12-24-v4). texts: the cover's facts"""
++    first = " ".join(x for _, x in sentences(slides[0]))
++    if len(slides) < 2 or not re.search(rf"(?i)\b{WAY}\b", first):
++        return []
++    for m in re.finditer(rf"{NUM}\s?%", first):
++        value, base = figure(m[0]), base_of(figure(m[0]), texts)
++        if base and kinds(base) and not any(value in {figure(y[0]) for y in re.finditer(rf"{NUM}\s?%", x)} and kinds(base) & kinds(x) for s in slides[1:] for x in [" ".join(y for _, y in sentences(s))]):
++            return [f"the cover tells {m[0]}, and no slide says from where: its fact gives “{base}”"]
++    return []
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index 8473d1bc..94bd221f 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -30,6 +30,7 @@ from pathlib import Path
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "engine"))
+ 
++import base_told  # noqa: E402
+ import clear_copy  # noqa: E402
+ import event_words  # noqa: E402
+ import early_checks  # noqa: E402
+@@ -370,6 +371,9 @@ def problems(n, s, prev, nxt, pack, allowed):
+     out += turned(s, pack)
+     import claims                       # what the figures say, judged against this slide's OWN cited rows only (E-291, E-320)
+     out += claims.slide(s, rows, pack)
++    if n > 1:                           # words stage only: the cover may ask, and slide 2 answers it (own_checks)
++        said = {k: claims.field_text(s.get(k)) for k in base_told.LINES if k not in ("title", "sub") and s.get(k)}
++        out += [f"{k}: {x}" for k, x in base_told.missing(said, [str(r.get(x) or "") for r in rows for x in ("text", "compare")])]
+     if OUTLETS.search(json.dumps(public(s), ensure_ascii=False)):
+         out.append("names a news outlet")
+     return out
+@@ -442,6 +446,10 @@ def own_checks(spec, nums, pack, allowed):
+     for n in nums:
+         p = problems(n, sl[n - 1], sl[n - 2] if n > 1 else None, sl[n] if n < len(sl) else None, pack, allowed)
+         p = [*p, *(list_count(sl[n - 1]) if 1 < n <= len(sl) - 2 else [])]          # the closing pair is not counted (grammar.py §3)
++        if n == 2:                                      # the cover's own move, with its base, is told on slide 2 (E-513)
++            import claims
++            p = [*p, *base_told.cover([{k: claims.field_text(s.get(k)) for k in base_told.LINES if s.get(k)} for s in sl if s.get("type") != "end"],
++                                      [str(pack[c].get(x) or "") for c in cites(sl[0]) if c in pack for x in ("text", "compare")])]
+         if p:
+             bad[n] = p
+     import edition_clock
+diff --git a/engine/test_base_told.py b/engine/test_base_told.py
+new file mode 100644
+index 00000000..aaa555b6
+--- /dev/null
++++ b/engine/test_base_told.py
+@@ -0,0 +1,57 @@
++"""a price or a move told without its base (E-513). Facts and slides are the saved ones of the two posts it was found on"""
++import base_told
++
++BOSCH = {"id": "F01", "text": "Bosch shares opened with a downside gap at ₹3,075 on 24 December 2026 and touched an intraday low of ₹2,955 per share, over 9% below the previous day's close of ₹3,270."}
++RUPEE = "The rupee closed at 92.93 per dollar on Thursday, 24 December 2026, down 0.1% from its previous close and 0.7% week-on-week, its sharpest weekly decline since mid-September."
++OPEN = {"heading": "Bosch Limited shares open lower at ₹3,075", "dek": "Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share."}
++
++
++def test_a_lower_price_without_the_previous_close_is_named_with_its_base():
++    said = base_told.missing(OPEN, [BOSCH["text"]])
++    assert len(said) == 1 and "₹3,270" in said[0][1], said
++
++
++def test_it_passes_once_the_base_stands_on_the_slide():
++    for body in ("The previous close was ₹3,270.", "That is over 9% below the previous close."):
++        assert not base_told.missing({**OPEN, "copy": body}, [BOSCH["text"]])
++
++
++def test_a_fact_without_a_base_asks_nothing():
++    assert not base_told.missing({"heading": "AMD shares sink 8%"}, ["Advanced Micro Devices (AMD) shares plunged 8% on Tue 22 Dec 2026."])
++
++
++def test_a_daily_move_is_not_answered_by_a_weekly_comparison():
++    s = {"heading": "The rupee closed 0.1% lower", "dek": "Importers needed more local currency than a week earlier."}
++    assert "its previous close" in base_told.missing(s, [RUPEE])[0][1]
++
++
++def test_a_move_measured_from_the_open_is_not_told_as_the_day():
++    fact = "Nifty 50 closed at 25,660.25, +0.25% vs open of 25,596.20"
++    assert base_told.missing({"heading": "Nifty 50 closed +0.25%"}, [fact])
++    assert not base_told.missing({"heading": "Nifty 50 closed +0.25% from its open"}, [fact])
++
++
++def test_a_new_level_beside_its_change_passes():
++    fact = "The bond yield ended at 7.2115% on 16 December 2026, about 0.02 percentage points higher than Tuesday's close"
++    assert not base_told.missing({"copy": "The yield rose about 0.02 percentage points to 7.2115% on 16 December."}, [fact])
++
++
++def test_the_covers_move_is_told_with_its_base_on_a_later_slide():
++    cover = {"title": "Why did the rupee close 0.1% below its previous close?"}
++    two = {"heading": "The rupee closes at 92.93 per dollar", "dek": "Indian importers paying in dollars needed more local currency than a week earlier."}
++    assert "its previous close" in base_told.cover([cover, two], [RUPEE])[0]
++    assert not base_told.cover([cover, {**two, "copy": "It ended Thursday 0.1% below its previous close."}], [RUPEE])
++
++
++def test_the_words_stage_asks_for_both_before_a_picture_is_bought():
++    import json
++    import slide_build as sb
++    for slug, n, want in (("midday-2026-12-24-v2", 6, "₹3,270"), ("evening-2026-12-24-v4", 2, "its previous close")):
++        spec = json.loads((sb.ROOT / "studio/carousels" / slug / "carousel.json").read_text())
++        if n == 6:                                  # both as the words stood before the review, whatever a later repair made of them
++            spec["slides"][5].update(heading=OPEN["heading"], dek=OPEN["dek"], copy=["Profit-booking after the record date pushed the price over 9% lower."])
++        else:
++            spec["slides"][0]["title"] = "Why did the rupee close 0.1% lower?"
++            spec["slides"][1]["copy"] = ["A stronger dollar and heavier dollar buying by companies weighed on the rupee this week."]
++        got = sb.check_all(spec, [n], sb.facts(slug), sb.layouts()).get(n, [])
++        assert any("from where" in x and want in x for x in got), got
