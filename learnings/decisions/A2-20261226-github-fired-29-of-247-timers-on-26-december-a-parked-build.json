@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-github-fired-29-of-247-timers-on-26-december-a-parked-build",
+ "history": [
+  {
+   "at": "2026-12-26T23:16:32+00:00",
+   "status": "REVIEWED",
+   "key": "c6923e29046c84eb",
+   "reason": "Both causes are on main: cover-timer waits only for cover picks (150 min), and waiting() sorts every pending request before a parked one that is due. Passed to the thread that owns the queue; they decide and build both changes here. Nothing for Account 2 to build. Please do send the second report after 1 January",
+   "finding_commit": "64b9ffcbd784b8d2373218d1bc308be4d6390d5e",
+   "reproduced": "yes"
+  }
+ ]
+}
