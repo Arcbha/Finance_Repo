@@ -1,0 +1,27 @@
+{
+  "step": "facts",
+  "status": "failed",
+  "problems": [
+    "1 source(s) in studio/carousels/midday-2026-12-25-v7/sources (0 refused)",
+    "fresh sources: 1 of 1 link(s) read",
+    "Fact pack could not draft (the fetched page gives 46 words of story (fewer than 120): nothing is asked, choose another story); run one capped facts stage."
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 11.3,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v7/subject.json": "c86fb5a9024a3bf2e69276dc68bb423d3232ff42324cf98556b1cb395761bd9f"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v7/facts.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v7/notes.md": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v7/subject.json": "c86fb5a9024a3bf2e69276dc68bb423d3232ff42324cf98556b1cb395761bd9f"
+  },
+  "at": "2026-12-26T06:39:35+00:00",
+  "req": "build-20261226-100500-midday-2026-12-25-v7",
+  "attempt": "51909345486.1"
+}
