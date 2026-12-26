@@ -1,0 +1,28 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The dollar side weighs more",
+   "idea": "A hand holds up an Indian market balance. A bundle of blank green notes pulls one pan down, while a stack of silver coins rides high on the other: dollars are in demand, so it takes more rupees to match them.",
+   "beats": "Read the question, see the green notes outweigh the coins, then learn from the dek who is buying dollars.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-24-v4-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build"
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The coin on a stretched spring",
+   "idea": "A heavy silver coin hangs low on a stretched note-green spring. The rupee has sagged under a steady pull, but the spring has not snapped: a small drop, shown as weight.",
+   "beats": "Read the question on the left, follow the spring down on the right, land on the big low coin.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-24-v4-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build"
+  }
+ ],
+ "chosen": "a",
+ "why": "The scale shows both sides of the exchange rate at once, dollars outweighing rupees, so the picture helps answer the question. The spring shows the fall but not its cause."
+}

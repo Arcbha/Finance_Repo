@@ -16,7 +16,20 @@
       "sub": "Indian companies paying dollar bills could still need more rupees even when crude gets cheaper.",
       "fact": "F01 | The rupee closed at 92.93 per dollar on Thursday, 24 December 2026, down 0.1% from its previous close and 0.7% week-on-week, its sharpest weekly decline since mid-September. | Indian retail investors tracking the rupee | S01 | — | OK · values -0.1% 0.1% 0.7% 01 1 2026 24 92.93 −0.1%",
       "layout": "full-bleed-caption",
-      "medium": "photo"
+      "medium": "photo",
+      "palette": {
+        "ground": "#AFCFF0",
+        "accent": "#E5533D"
+      },
+      "chromeColors": {
+        "wm": "#14203A",
+        "brand": "#14203A",
+        "swipe": "#14203A",
+        "wmBg": "#AFCFF0",
+        "swipeBg": "#AFCFF0"
+      },
+      "chromeBy": "engine-ground",
+      "poster": "evening-2026-12-24-v4-cover"
     },
     {
       "type": "clip",
@@ -51,7 +64,19 @@
       "kicker": "Rupee close",
       "art": "A bank currency exchange counter in Delhi, a clerk counting US dollar notes beside a rate board with no readable characters, warm indoor light, wide shot, eye level. No readable text, no numbers, no names, no logos.",
       "motif": "rupee note close-ups",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F8FAFD",
+        "accent": "#98290F"
+      },
+      "chromeColors": {
+        "wm": "#14203A",
+        "brand": "#98290F",
+        "swipe": "#14203A",
+        "wmBg": "#F8FAFD",
+        "swipeBg": "#F8FAFD"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -90,7 +115,19 @@
       "kicker": "Early Thursday trade",
       "art": "A Mumbai forex trading desk in early morning light, blank monitors showing abstract charts without letters, a dealer at the desk, shallow depth of field, side light through windows. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "rupee note close-ups",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F8FAFD",
+        "accent": "#0B5F4A"
+      },
+      "chromeColors": {
+        "wm": "#14203A",
+        "brand": "#0B5F4A",
+        "swipe": "#14203A",
+        "wmBg": "#F8FAFD",
+        "swipeBg": "#F8FAFD"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -125,7 +162,19 @@
       "kicker": "Dollar demand",
       "art": "An Indian factory floor of a multinational subsidiary, workers in uniform beside machinery, large windows with soft daylight, wide angle, no signs or logos visible. No readable text, no numbers, no names, no logos.",
       "motif": "rupee note close-ups",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E1ECF9",
+        "accent": "#98290F"
+      },
+      "chromeColors": {
+        "wm": "#14203A",
+        "brand": "#98290F",
+        "swipe": "#14203A",
+        "wmBg": "#E1ECF9",
+        "swipeBg": "#E1ECF9"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -160,7 +209,19 @@
       "kicker": "Brent slides",
       "art": "A crude oil tanker berthed at an Indian port at dusk, cranes and storage tanks behind, amber sky reflected on water, wide shot. No readable text, no numbers, no names, no logos.",
       "motif": "rupee note close-ups",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F8FAFD",
+        "accent": "#98290F"
+      },
+      "chromeColors": {
+        "wm": "#14203A",
+        "brand": "#98290F",
+        "swipe": "#14203A",
+        "wmBg": "#F8FAFD",
+        "swipeBg": "#F8FAFD"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -197,7 +258,19 @@
       "kicker": "Foreign funds buy",
       "art": "A Mumbai stock exchange broking floor, traders at terminals, a large unlit board above with no readable characters, cool overhead light, diagonal camera angle. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "rupee note close-ups",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F8FAFD",
+        "accent": "#0B5F4A"
+      },
+      "chromeColors": {
+        "wm": "#14203A",
+        "brand": "#0B5F4A",
+        "swipe": "#14203A",
+        "wmBg": "#F8FAFD",
+        "swipeBg": "#F8FAFD"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -208,25 +281,42 @@
       "dek": "Indian companies booking dollars faced a lower extra cost to fix a future exchange rate.",
       "block": "para",
       "copy": [
-        "The rate crossed below that level on 24 December 2026. Watch whether the extra cost stays lower."
+        "The one-year dollar booking rate fell, the first drop in over a month."
       ],
       "picture": {
-        "subject": "A currency dealer on the phone at a bank trading desk",
+        "subject": "A company treasury desk with a trader at a dollar-rupee forward screen",
         "kind": "market",
-        "why": "Shows where future exchange rates are agreed, without readable screens or papers."
+        "why": "The slide is about the forward premium Indian companies pay to lock a dollar rate, and that price shows on a trading desk screen.",
+        "medium": "editorial photo-illustration with one bold chart line"
       },
       "heading": "The one-year dollar booking rate dipped below 4%",
       "fact": "F03 | Dollar-rupee forward premiums fell on Thursday, 24 December 2026, with the 1-year implied yield dipping below 4% for the first time in over one month. | Indian retail investors tracking the rupee | S01 | S02 | OK · values 01 02 03 1 2 2026 24 3 4%",
       "kind": "sentence",
       "pays": "Separates the price of booking dollars ahead from the price of buying them now.",
       "artFact": "A currency dealer on the phone at a bank trading desk: Shows where future exchange rates are agreed, without readable screens or papers.",
-      "layout": "diagonal",
+      "layout": "statement",
       "medium": "chart",
       "lockedCopy": {
         "heading": "The one-year dollar booking rate dipped below 4%",
         "dek": "Indian companies booking dollars faced a lower extra cost to fix a future exchange rate."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "kicker": "Dollar booking cost",
+      "art": "A dim evening trading desk at an Indian company treasury, a trader's hand on a mouse beside two monitors glowing with teal currency charts, a small desk lamp, blurred office windows, cool screen light against warm lamp, clean editorial photo-illustration, plain surfaces anywhere. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "a single falling currency chart line",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E1ECF9",
+        "accent": "#98290F"
+      },
+      "chromeColors": {
+        "wm": "#14203A",
+        "brand": "#98290F",
+        "swipe": "#14203A",
+        "wmBg": "#E1ECF9",
+        "swipeBg": "#E1ECF9"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "end",
@@ -246,7 +336,19 @@
       "follow": true,
       "cta": "Indian readers tracking the rupee get the reasons behind the rate.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#F8FAFD",
+        "accent": "#98290F"
+      },
+      "chromeColors": {
+        "wm": "#14203A",
+        "brand": "#98290F",
+        "swipe": "#14203A",
+        "wmBg": "#F8FAFD",
+        "swipeBg": "#F8FAFD"
+      },
+      "chromeBy": "engine-ground"
     }
   ],
   "structure": {

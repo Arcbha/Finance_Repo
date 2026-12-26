@@ -1,0 +1,166 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The dollar side weighs more",
+   "idea": "A hand holds up an Indian market balance. A bundle of blank green notes pulls one pan down, while a stack of silver coins rides high on the other: dollars are in demand, so it takes more rupees to match them.",
+   "beats": "Read the question, see the green notes outweigh the coins, then learn from the dek who is buying dollars.",
+   "alt": "Illustration of a hand in a tomato-red sleeve holding a balance scale on a sky-blue ground, with green notes in the lower pan and silver coins in the higher pan.",
+   "art": {
+    "prompt": "Flat contemporary editorial illustration with bold simple shapes, clean contours and light paper grain. One large brown-skinned Indian hand and forearm in a rolled tomato-red sleeve enters from the right edge just below the middle of the frame, gripping the centre cord of a traditional Indian hand-held market balance scale. The dark navy beam spans about three quarters of the picture width and tilts clearly. The left pan hangs low, holding one thick bundle of plain blank green banknotes tied with a band. The right pan hangs higher, holding one neat solid stack of large plain silver coins. Both pans hang on simple straight cords and are fully visible. The whole scene sits in the lower half of the frame. The entire upper half is an empty, even, flat sky-blue field, hex AFCFF0, with no objects, clouds or texture changes. Palette of sky blue, tomato red, note green, silver grey and deep navy. Bright even light. No text, no letters, no numbers, no symbols on notes or coins, no logos.",
+    "ref": [
+     "studio/editor-assets/evening-2026-12-24-v4/taste-20261130-173110-shots-13-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 50%",
+    "shift": 12
+   },
+   "label": {
+    "text": "24 December · Evening",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 352
+   },
+   "claim": {
+    "lines": [
+     "Why did the rupee",
+     "close 0.1% *lower*?"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Traders point to companies buying dollars",
+     "for royalties and dividends. Cheaper crude",
+     "did not stop the slip."
+    ],
+    "x": 60,
+    "y": 421,
+    "w": 960,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat editorial illustration with light paper grain",
+     "kept": "Simple flat shapes, one clear colour field and a single readable subject",
+     "fresh": "A market balance weighing blank dollar notes against silver coins, on a sky-blue field"
+    },
+    "artwork": {
+     "offered": [
+      "20261130-173110-shots-13",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-25"
+     ],
+     "chose": null,
+     "why": "These are the closest of the offered pictures. None shows dollars outweighing rupees, and using one as the base would leave the cover saying nothing about the currency, so the taste is borrowed and the scene is new.",
+     "taste": {
+      "from": "20261130-173110-shots-13",
+      "took": "Flat rounded shapes, a plain colour field and one simple central gesture"
+     }
+    }
+   },
+   "motion": {
+    "action": "The scale's long beam slowly tilts a few degrees and back in the steady hand, and both hanging pans rise and dip with it, in one steady repeating cycle.",
+    "still": "The hand, the sleeve, the notes and coins within their pans, the plain background and all text fields stay still."
+   },
+   "echo": {
+    "element": "The hand-held balance scale with green notes and silver coins",
+    "s3": "The beam swings almost level, seen from the side, with a shorter coin stack now balancing the green notes."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The coin on a stretched spring",
+   "idea": "A heavy silver coin hangs low on a stretched note-green spring. The rupee has sagged under a steady pull, but the spring has not snapped: a small drop, shown as weight.",
+   "beats": "Read the question on the left, follow the spring down on the right, land on the big low coin.",
+   "alt": "Studio photograph of a large plain silver coin hanging low from a stretched green spring against a sky-blue backdrop.",
+   "art": {
+    "prompt": "Real studio still-life photograph, vertical frame. One very large plain brushed-silver coin with a smooth blank face and a ridged edge hangs from a thick glossy green metal coil spring. The spring enters from the top edge in the right fifth of the frame and runs straight down, visibly stretched with wide gaps between its coils. The coin hangs low in the bottom right of the frame, entirely below two thirds of the picture height, about two fifths of the frame width, fully visible and facing the camera. The left two thirds of the frame above the coin is an empty seamless sky-blue backdrop, hex AFCFF0, smooth and evenly lit. Soft daylight from the left, gentle shadow, crisp metal detail. No text, no letters, no numbers, no symbols on the coin, no logos, no people.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "24 December · Evening",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 352,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Why did the",
+     "rupee close",
+     "0.1% *lower*?"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 690,
+    "size": 118,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "Traders point to companies",
+     "buying dollars for",
+     "royalties and dividends.",
+     "Cheaper crude did not",
+     "stop the slip."
+    ],
+    "x": 60,
+    "y": 616,
+    "w": 590,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph",
+     "kept": "One bold object on a clean colour field",
+     "fresh": "A blank silver coin sagging on a stretched green spring"
+    },
+    "artwork": {
+     "offered": [
+      "20261130-173110-shots-13",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-25"
+     ],
+     "chose": null,
+     "why": "The wild option needs a real, physical sign of a small fall, and none of these closest offered pictures gives one.",
+     "taste": {
+      "from": "20261130-173110-shots-03",
+      "took": "A single large subject given plenty of calm, open space"
+     }
+    }
+   },
+   "motion": {
+    "action": "The large silver coin slowly sinks a little and rises back as the green spring stretches and draws in, in one steady repeating cycle.",
+    "still": "The plain background, the camera and all text fields stay still."
+   },
+   "echo": {
+    "element": "The silver coin on the green spring",
+    "s3": "The spring has drawn in tight and the coin hangs higher, turned slightly to show its ridged edge."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The scale shows both sides of the exchange rate at once, dollars outweighing rupees, so the picture helps answer the question. The spring shows the fall but not its cause."
+}
