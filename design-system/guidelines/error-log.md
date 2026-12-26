@@ -3195,6 +3195,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a percentage followed at once by a capitalised word is glued. A sentence that tells readers what to buy, how much to own or for how long is held (`fact_pack.ADVICE`), whoever says it.
 - Check: engine/test_glued_heading.py.
 
+## E-463 · 2026-12-26 · A borrowed cover plan kept the lender's date and closing line
+- Symptom: eight replays on the recovery card stopped at the cover plan or the free check with "date label '25 December · Midday'" on a pre-market post, or "slide 3's follow carrier echoes midday-2026-12-25-v4". No real build had said that.
+- Cause: `rehearse.relabel` set the date only for slugs without "-v2" and never the word after it; the lender's closing object went along. A finding let through once and met again a stage later counted as cleared.
+- Rule: a borrowed plan carries the borrower's date and edition word and a closing object of its own. The same finding met later is still open (`replay_history.judge`).
+- Note: posts "finishing offline" rise on the next card for this reason. That is a corrected replay, not engine recovery.
+- Check: engine/test_borrowed_cover.py.
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
