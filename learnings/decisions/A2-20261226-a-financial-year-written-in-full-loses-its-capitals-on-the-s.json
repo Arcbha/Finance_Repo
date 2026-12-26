@@ -17,6 +17,17 @@
    "finding_commit": "ed25795d15e59422b5616b63662248f01a4ac1e7",
    "reproduced": "Yes: FY2028-29 became fy2028-29 on main before PR 721",
    "pr": "721"
+  },
+  {
+   "at": "2026-12-26T01:34:31+00:00",
+   "status": "IMPLEMENTED",
+   "key": "aa72d929e4851733",
+   "reason": "Merged in PR 721 (E-454)",
+   "finding_commit": "0b1f215ae1465be3f23f9f5e38e086cce75adeb8",
+   "reproduced": "Yes",
+   "pr": "721",
+   "commit": "ed6a37ebf47a8636d8779dc7282795023461b350",
+   "outcome": "engine/test_year_caps.py passes; the saved slide 4 is corrected on its next render"
   }
  ]
 }

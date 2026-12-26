@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 1,
   "CLOSED": 36,
   "DEFERRED": 7,
+  "IMPLEMENTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2495,17 +2495,17 @@
    "title": "A financial year written in full loses its capitals on the slide",
    "area": "engine/carousel.py (CAPS_OK), engine/preflight.py",
    "priority": "P2",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Same rule as proposed, plus a saved small one is put right (E-454)",
    "prs": [
     721
    ],
-   "outcome": null,
+   "outcome": "engine/test_year_caps.py passes; the saved slide 4 is corrected on its next render",
    "related": null,
    "submitted_at": "2026-12-26T01:02:20+00:00",
-   "updated_at": "2026-12-26T01:34:28+00:00",
+   "updated_at": "2026-12-26T01:34:31+00:00",
    "revision": 1,
    "key": "aa72d929e4851733",
    "files": {
@@ -2530,6 +2530,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T01:34:28+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T01:34:31+00:00",
      "by": "account-1"
     }
    ]
