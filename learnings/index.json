@@ -2,12 +2,12 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 3,
+  "ADAPTED": 4,
   "CLOSED": 61,
   "DEFERRED": 9,
   "IMPLEMENTED": 11,
   "REJECTED": 1,
-  "REVIEWED": 9,
+  "REVIEWED": 8,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2652,15 +2652,15 @@
    "title": "A cover clip set again gets no look of its own, and the words that passed are opened again instead",
    "area": "engine/post_state.py, engine/recheck.py, engine/cold_read.py, engine/carousel.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "E-535, corrected so that a refused cut on unchanged slides is not paid for twice",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:07:26+00:00",
-   "updated_at": "2026-12-26T10:35:36+00:00",
+   "updated_at": "2026-12-26T12:02:24+00:00",
    "revision": 2,
    "key": "cc6c4db35d1aa976",
    "files": {
@@ -2689,6 +2689,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T10:35:36+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T12:02:24+00:00",
      "by": "account-1"
     }
    ]

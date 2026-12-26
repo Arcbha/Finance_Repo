@@ -14,6 +14,13 @@
    "key": "cc6c4db35d1aa976",
    "reason": "Sent to the thread: Cut midday and evening post costs v2",
    "finding_commit": "3d8fe5658e32e0c3a6edd71dd7211464bcea7a14"
+  },
+  {
+   "at": "2026-12-26T12:02:24+00:00",
+   "status": "ADAPTED",
+   "key": "cc6c4db35d1aa976",
+   "reason": "E-535, corrected so that a refused cut on unchanged slides is not paid for twice",
+   "finding_commit": "622291781070f36a345ba49e983c1cb9ee839b25"
   }
  ]
 }
