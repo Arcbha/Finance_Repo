@@ -214,7 +214,7 @@
  "counts": {
   "full": 2,
   "changed": 8,
-  "reuse": 1
+  "reuse": 2
  },
  "decisions": [
   {
@@ -332,6 +332,14 @@
    "slides": [
     1
    ]
+  },
+  {
+   "at": "2026-12-26T12:46:11+00:00",
+   "req": "build-20261226-173004-evening-2026-12-24-v2",
+   "attempt": "51948946448.1",
+   "action": "reuse",
+   "why": "nothing changed since the review of 2026-12-26T11:39",
+   "slides": []
   }
  ],
  "looks": [

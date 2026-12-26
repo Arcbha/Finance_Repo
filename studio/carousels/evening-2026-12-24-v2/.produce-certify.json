@@ -1,22 +1,23 @@
 {
   "step": "certify",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "✗ Follow slide"
+  ],
   "calls": [
     {
       "model": "none",
-      "seconds": 41.4,
-      "rc": 0
+      "seconds": 47.6,
+      "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/cold-read.json": "0078895135cc9ded96d4271289e3197eec6ec0bb6830578711436188ee78a587"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/cold-read.json": "c481e03d61476ce191d0b76bb081bd33716743612751d7bf407740cdc3b30a75"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/audit.txt": "bc8d942c4967ba173a18a39c605d66862a85908e3a64a859ff08a8b4cb51c621"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/audit.txt": "a14567acf37f8b382524571d48450f88e3a0ea2cc054fe880c86aafd0d2a4501"
   },
-  "at": "2026-12-26T07:15:06+00:00",
-  "req": "build-20261226-104100-evening-2026-12-24-v2",
-  "attempt": "51912222774.1",
-  "stale": "loop"
+  "at": "2026-12-26T12:47:05+00:00",
+  "req": "build-20261226-173004-evening-2026-12-24-v2",
+  "attempt": "51948946448.1"
 }
