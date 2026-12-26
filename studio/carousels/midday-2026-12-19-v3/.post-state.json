@@ -101,11 +101,36 @@
     "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
     "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
    }
+  },
+  {
+   "at": "2026-12-26T02:57:05+00:00",
+   "req": "build-20261226-072105-midday-2026-12-19-v3",
+   "attempt": "51886359684.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words",
+    "slide 4: heading, copy rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 3: a new picture"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
+    "02.png": "ce7e01cca17069a63a895899328a6ce76233e125c3fae99db071bfd5ce897c82",
+    "03.png": "158a8beb5768dc9b10d4f8a284ca195d0f0049b374963eb8fc68f1bbd3f20c1e",
+    "04.png": "63bc95e829acb95a4498587c65f966d696b90a5f921acf5cb520bfb1a13b3c21",
+    "05.png": "5d23d7ebcd65bf3659fc977893f905a906c9d64f14d35d14cb7bd15aadbddb47",
+    "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
+    "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   }
   }
  ],
  "counts": {
   "full": 2,
-  "changed": 2
+  "changed": 3,
+  "reuse": 1
  },
  "decisions": [
   {
@@ -151,6 +176,29 @@
    "why": "another cover was chosen",
    "slides": [
     1
+   ]
+  },
+  {
+   "at": "2026-12-26T02:55:31+00:00",
+   "req": "build-20261226-072105-midday-2026-12-19-v3",
+   "attempt": "51886359684.1",
+   "action": "reuse",
+   "why": "nothing changed since the review of 2026-12-26T01:28",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T02:57:05+00:00",
+   "req": "build-20261226-072105-midday-2026-12-19-v3",
+   "attempt": "51886359684.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5 changed since the last look; 2, 4, 5 in its own words",
+   "slides": [
+    3
+   ],
+   "own": [
+    2,
+    4,
+    5
    ]
   }
  ],
@@ -272,6 +320,38 @@
      "id": "s3-picture-desk",
      "slide": 3,
      "what": "desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T02:57:55+00:00",
+   "req": "build-20261226-072105-midday-2026-12-19-v3",
+   "attempt": "51886359684.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "97cc8e75d6e4",
+   "files": {
+    "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
+    "02.png": "ce7e01cca17069a63a895899328a6ce76233e125c3fae99db071bfd5ce897c82",
+    "03.png": "158a8beb5768dc9b10d4f8a284ca195d0f0049b374963eb8fc68f1bbd3f20c1e",
+    "04.png": "63bc95e829acb95a4498587c65f966d696b90a5f921acf5cb520bfb1a13b3c21",
+    "05.png": "5d23d7ebcd65bf3659fc977893f905a906c9d64f14d35d14cb7bd15aadbddb47",
+    "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
+    "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-repeat",
+     "slide": 3,
+     "what": "Panel will recommend pay and pensions is told twice (slides [2, 3]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s3-picture-desk",
+     "slide": 3,
+     "what": "desk: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead."
     }
    ]
   }

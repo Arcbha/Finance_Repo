@@ -1,43 +1,101 @@
 {
-  "export": "a83140665bb53620dd2fee29d7b996e6110189746ca3c10c34bb443657106080",
+  "export": "c2a6e1a3daeef96c9b6542a1116426397eb789a9a5477ec8dbcf148ee22a1b6e",
   "reader": "sonnet",
-  "at": "2026-12-26T01:28:59+00:00",
-  "what": "Morgan Stanley forecasts that the Eighth Pay Commission could raise the central government's salary and pension bill by 10–20%, with the extra cost reaching up to 1% of GDP.",
-  "why": "A government pay panel formed in November 2025 will recommend new pay and pensions, and back pay for earlier months largely drives the extra cost.",
-  "soWhat": "I shouldn't expect a boost to India's overall growth, though urban government households may buy vehicles and appliances sooner than planned.",
-  "confusions": [
-    {
-      "slide": 2,
-      "line": "Back pay for earlier months largely drives the cost.",
-      "why": "The slides never say which earlier months are owed or from what date new pay applies, so I had to guess why there is back pay at all."
-    },
-    {
-      "slide": 4,
-      "line": "Back pay could add about 0.3% of GDP",
-      "why": "I could not tell how this 0.3% relates to the 0.5% on the same slide or the 1% on slide 2, or which size of pay rise it assumes."
-    },
-    {
-      "slide": 4,
-      "line": "A 10% bill increase would cost around 0.5% of GDP over fy2028-29.",
-      "why": "\"Over fy2028-29\" could mean during one financial year or across two years, and nothing earlier sets up why that period."
-    },
-    {
-      "slide": 5,
-      "line": "Higher real interest rates, meaning rates after inflation, may encourage saving over spending.",
-      "why": "This is a jump: no slide says that interest rates are rising or why they would be higher."
-    }
-  ],
+  "at": "2026-12-26T02:57:45+00:00",
+  "what": "The Centre formally set up the Eighth Central Pay Commission panel on November 3, 2025, after announcing it in January 2025, and it will recommend new pay and pensions for central government staff and pensioners.",
+  "why": "The slides present the panel as the government's way of revising central pay and pensions, but do not say why the revision is being made now.",
+  "soWhat": "As an investor, I should expect a larger central government pay bill, possibly some earlier urban spending on vehicles and appliances from back pay, but no boost to overall growth according to Morgan Stanley.",
+  "score": 5,
+  "confusions": [],
   "repeats": [
+    {
+      "slides": [
+        2,
+        3
+      ],
+      "figure": "Panel will recommend pay and pensions",
+      "why": "Slide 2 already says the Eighth Pay Commission will recommend new pay and pensions for central government staff, and slide 3's subheading says it again."
+    },
     {
       "slides": [
         3,
         8
       ],
-      "figure": "Follow The Rupee Magazine for pay commission updates",
-      "why": "The follow request appears in the middle of the story and again at the end, with nothing new the second time."
+      "figure": "Follow The Rupee Magazine",
+      "why": "The same request to follow for pay commission news appears on slide 3 and again as the closing slide."
     }
   ],
-  "score": 3,
+  "desk": {
+    "rule": "I checked slide 3's cover-character rule hardest, and its chair picture shows neither the clerk nor the payslip.",
+    "figures": [
+      {
+        "slide": 3,
+        "figure": "November 3, 2025",
+        "fact": "F10",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "January 2025",
+        "fact": "F10",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "1% of GDP",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "10%",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "0.5% of GDP",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "FY2028-29",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "0.3% of GDP",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "nearly 50%",
+        "fact": "F09",
+        "ok": true
+      }
+    ],
+    "fixes": [
+      {
+        "slide": 3,
+        "change": "Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead."
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 3,
+        "set": {
+          "dek": "Central government employees have a stake in its work. The Union Cabinet approved its brief on October 28, 2025."
+        }
+      }
+    ],
+    "slide3": "A clerk reads papers in a busy office above the text; all lines read fully, forehead cropped.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Slide 3's facts and dates are correct, but its picture cuts off the clerk's head."
+  },
   "freshness": {
     "elements": [
       "flat illustrated clerk holding a huge curling payslip under the cover headline",
@@ -49,63 +107,32 @@
       "cash handed across an office counter",
       "rural family seated among grain sacks",
       "family looking at appliances in a showroom",
-      "long empty boardroom table with leather chairs"
+      "long empty boardroom table with leather chairs",
+      "seated bespectacled clerk reading a large paper sheet",
+      "office desks with stacked files and colleagues behind",
+      "picture band across the top under the wordmark"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "No resting element appears, and the illustrated payslip cover and new photo subjects set this post apart."
+    "why": "The new picture shows no skyline of bars, the only resting element."
   },
-  "desk": {
-    "figures": [],
-    "fixes": [
-      {
-        "slide": 4,
-        "change": "Lead with the 10% case, place back pay inside it, and capitalise FY.",
-        "set": {
-          "headline": "A 10% pay bill rise could cost about 0.5% of GDP",
-          "body": [
-            "Morgan Stanley puts that cost over FY2028-29. Back pay accounts for about 0.3% of GDP within it."
-          ]
-        }
-      },
-      {
-        "slide": 3,
-        "change": "Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
-      }
+  "recheck": {
+    "slides": [
+      3
     ],
-    "clearer": [
-      {
-        "slide": 2,
-        "set": {
-          "body": [
-            "The Eighth Pay Commission will recommend new pay and pensions for central government staff. Back pay, money owed for past months, largely drives costs."
-          ]
-        }
-      },
-      {
-        "slide": 5,
-        "set": {
-          "body": [
-            "Morgan Stanley also says real interest rates, meaning rates after inflation, may be higher. That could encourage people to save more and spend less."
-          ]
-        }
-      }
+    "own": [
+      2,
+      4,
+      5
     ],
-    "slide3": "Slide 3 shows an empty blue chair with white cloth above the text, and every line, including the follow footer, reads in full.",
-    "rule": "I checked slide 3's cover-character rule hardest, and its chair picture shows neither the clerk nor the payslip.",
-    "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 4 muddles its two GDP figures, and slide 3 drops the cover's character and payslip."
-  },
-  "motion": {
-    "review": "pass: The clerk's hands tilt the huge payslip and its lower curl bends, while background and lettering stay still."
+    "first": "a83140665bb53620"
   },
   "files": {
     "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
-    "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
-    "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
-    "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
-    "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
+    "02.png": "ce7e01cca17069a63a895899328a6ce76233e125c3fae99db071bfd5ce897c82",
+    "03.png": "158a8beb5768dc9b10d4f8a284ca195d0f0049b374963eb8fc68f1bbd3f20c1e",
+    "04.png": "63bc95e829acb95a4498587c65f966d696b90a5f921acf5cb520bfb1a13b3c21",
+    "05.png": "5d23d7ebcd65bf3659fc977893f905a906c9d64f14d35d14cb7bd15aadbddb47",
     "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
     "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
     "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
@@ -113,7 +140,7 @@
   "looks": {
     "1": "ac8d8342bbb2362d",
     "2": "a456da049364fde5",
-    "3": "759c5bbf01e4eabc",
+    "3": "cf466dc7d2ae1774",
     "4": "b56dffe8fb99ca29",
     "5": "068cad0811fedba4",
     "6": "925bc3ff86da2e9f",

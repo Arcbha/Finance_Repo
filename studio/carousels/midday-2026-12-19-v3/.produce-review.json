@@ -2,29 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "engine: the repair was taken back, it opened: ✗ Follow accent",
-    "copy: slide 2: reader: “Back pay for earlier months largely drives the cost.” — The slides never say which earlier months are owed or from what date new pay applies, so I had to guess why there is back pay at all.",
-    "copy: slide 4: reader: “Back pay could add about 0.3% of GDP” — I could not tell how this 0.3% relates to the 0.5% on the same slide or the 1% on slide 2, or which size of pay rise it assumes.",
-    "copy: slide 4: reader: “A 10% bill increase would cost around 0.5% of GDP over fy2028-29.” — \"Over fy2028-29\" could mean during one financial year or across two years, and nothing earlier sets up why that period.",
-    "copy: slide 5: reader: “Higher real interest rates, meaning rates after inflation, may encourage saving over spending.” — This is a jump: no slide says that interest rates are rising or why they would be higher.",
-    "copy: slide 4: desk: Lead with the 10% case, place back pay inside it, and capitalise FY.",
-    "picture: slide 3: desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
+    "  slide 3 · desk: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead.",
+    "slides [2, 3]: Panel will recommend pay and pensions told twice",
+    "desk: slide 3: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 70.1,
+      "seconds": 50.4,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/audit.txt": "13987258e344cae0e486dbbe9dd2fc7cac001f764627ae801012d99d335f9401"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/audit.txt": "0f16fa36934fe27f89967bcf1f3ed7654ff79df753dba73adb25e3c1fa61417b"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/desk.md": "72dc06a8605f4592d590b86af87d3ac39084cfadd335837673755f1f2c050a50",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/cold-read.json": "bec9a54214200bf23f78606a765d709d14bd3d0b49a1a79b278a3238c7b551d2"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/desk.md": "b52ba2cc1b1ca26520f3725a0de445d99d8ca20fb2d8953b7d2433090aa045b1",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/cold-read.json": "71c25213f9f42dd88de97490b9aff8cf660e86f763172afb8773ec7db28b0880"
   },
-  "at": "2026-12-26T01:29:07+00:00",
-  "req": "build-20261226-060920-midday-2026-12-19-v3",
-  "attempt": "51876457645.1"
+  "at": "2026-12-26T02:57:55+00:00",
+  "req": "build-20261226-072105-midday-2026-12-19-v3",
+  "attempt": "51886359684.1"
 }

@@ -13,10 +13,13 @@ Elements:
 - rural family seated among grain sacks
 - family looking at appliances in a showroom
 - long empty boardroom table with leather chairs
+- seated bespectacled clerk reading a large paper sheet
+- office desks with stacked files and colleagues behind
+- picture band across the top under the wordmark
 
 Resting hits:
 - none
 
-Why: No resting element appears, and the illustrated payslip cover and new photo subjects set this post apart.
+Why: The new picture shows no skyline of bars, the only resting element.
 
 Verdict: PASS
