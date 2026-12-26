@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 1,
   "CLOSED": 84,
   "DEFERRED": 9,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "REJECTED": 3,
   "REVIEWED": 5,
   "SUBMITTED": 6,
@@ -5304,15 +5303,17 @@
    "title": "The gold loan story (midday-2026-12-26-v8), tried for free: right facts, words and cover headlines our checks refuse",
    "area": "engine/creative_director.py",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Taken with three corrections: a denial must match what is denied and of whom; a promise behind 'not only' or 'no doubt' is still refused; 'What weighs on the Nifty' tells no event",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    781
+   ],
+   "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T16:20:22+00:00",
-   "updated_at": "2026-12-26T17:14:33+00:00",
+   "updated_at": "2026-12-26T17:14:37+00:00",
    "revision": 1,
    "key": "d86ad0faa0094875",
    "files": {
@@ -5342,6 +5343,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T17:14:33+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T17:14:37+00:00",
      "by": "account-1"
     }
    ]
