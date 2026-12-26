@@ -1,0 +1,68 @@
+--- a/engine/meaning_words.py
++++ b/engine/meaning_words.py
+@@ -125,6 +125,25 @@
+     return text
+ 
+ 
++YIELD = re.compile(r"(?i)\b(?<!dividend )(?<!earnings )(?<!rental )yields?\b")
++BOND_PRICE = re.compile(r"(?i)\bbond ?holders?\b|\b(?:bond|debt|gilt|g-sec) (?:\w+ )?(?:prices?|values?|investors?|owners?|funds?|traders?)\b|\bprices? of (?:\w+ )?(?:bonds?|debt|gilts?)\b")
++
++
++def told_of_price(held, told):
++    """a bond's price moves against its yield: "Bondholders lose value as government bond prices fall" is what a fact with a higher yield
++    says, and it was refused for "lose" (postmarket-2026-12-16-v2, plan). A line on bond prices or their holders that names no yield is
++    judged by the yield's sentences turned round; any other line, and a fact that tells the price itself, stay as they are"""
++    if not BOND_PRICE.search(held) or YIELD.search(held) or BOND_PRICE.search(told) or not YIELD.search(told):
++        return told
++    up, down = PAIRS[0]
++
++    def turned(s):
++        if not YIELD.search(s):
++            return s
++        return up.sub("fell", s) if up.search(s) and not down.search(s) else down.sub("rose", s) if down.search(s) and not up.search(s) else s
++    return "".join(turned(x) for x in re.split(r"((?<=[.!?])\s+|\n)", told))
++
++
+ def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), days=True):
+     """slide: a line of a slide against the facts it cites, where a sentence that explains something may use any word: only a heading or a
+     sentence with a figure is held to the facts' words. table: every fact of the post, whose months the slide may name. whole: the articles in full, for
+@@ -137,7 +156,7 @@
+     head = head and bool(subject(text) & subject(told))          # a heading on another matter than the fact is not this check's
+     held = text if head or not slide else " ".join(x for x in re.split(r"(?<=[.!?])\s+|\n", text) if any((u or c) and n in theirs for n, u, c, _ in money(x)))
+     held = OTHERS.sub(" ", held)
+-    moved = re.sub(r"(?i)\blower\b", "lower fell", re.sub(r"(?i)\bhigher\b", "higher rose", PLUS.sub(" plus rose ", MINUS.sub(" minus ", told))))
++    moved = re.sub(r"(?i)\blower\b", "lower fell", re.sub(r"(?i)\bhigher\b", "higher rose", PLUS.sub(" plus rose ", MINUS.sub(" minus ", told_of_price(held, told)))))
+     # "opened with a downside gap, 9% below the previous close" is a fall: "opens lower" was refused for a "rally" further on in the article, and
+     # the post stopped at its plan (midday-2026-12-24-v2, E-493)
+     for side, word in (("down", "fell"), ("up", "rose")):
+--- a/engine/test_meaning_words.py
++++ b/engine/test_meaning_words.py
+@@ -111,3 +111,28 @@
+     fact = "Patanjali Foods has put its proposed ₹965-crore share buyback on hold."
+     assert not meaning_words.swapped("Patanjali Foods set a ₹965 crore ceiling", [fact], 2026, slide=True, head=True)
+     assert meaning_words.swapped("Patanjali Foods set a ₹965 lakh ceiling", [fact], 2026, slide=True, head=True)
++
++
++YIELD_UP = "India's benchmark 6.94% 2036 bond yield ended at 7.2115% on 16 December 2026, about 0.02 percentage points higher than Tuesday's close"
++YIELD_DOWN = "India's 10-year bond yield fell to 7.10% on 16 December 2026."
++
++
++@pytest.mark.parametrize("line,fact,right", [
++    ("Indian bondholders lose value as government bond prices fall", YIELD_UP, True),        # postmarket-2026-12-16-v2, the plan's own headline
++    ("Government bond prices slip", YIELD_UP, True),
++    ("Indian bond prices rise", YIELD_UP, False),
++    ("Indian bond prices rise", YIELD_DOWN, True),
++    ("Indian bondholders lose value as government bond prices fall", YIELD_DOWN, False),
++    ("Bond yields fall", YIELD_UP, False),
++])
++def test_a_bond_price_moves_against_its_yield(line, fact, right):
++    assert (not meaning_words.swapped(line, [fact], slide=True, head=True)) is right
++
++
++@pytest.mark.parametrize("line,fact", [
++    ("Bond prices fall", "Bond prices rose as the yield eased to 7.1%."),        # the fact tells the price itself
++    ("Bondholders gain", "The dividend yield rose to 4%."),                      # another yield, not a bond's
++    ("Bank shares slip", YIELD_UP),
++])
++def test_only_a_bond_yield_is_turned_round(line, fact):
++    assert meaning_words.told_of_price(line, fact) == fact

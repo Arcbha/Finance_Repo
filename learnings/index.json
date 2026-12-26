@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 6,
+  "SUBMITTED": 7,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -2508,6 +2508,35 @@
      "status": "CLOSED",
      "at": "2026-12-26T01:17:27+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-bond-price-line-is-judged-as-if-it-were-about-the-yield",
+   "title": "A bond-price line is judged as if it were about the yield",
+   "area": "engine/meaning_words.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T08:21:50+00:00",
+   "updated_at": "2026-12-26T08:21:50+00:00",
+   "revision": 1,
+   "key": "81f2ffa8c37c1214",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-a-bond-price-line-is-judged-as-if-it-were-about-the-yield/bond-price-direction.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:21:50+00:00",
+     "by": "account-2"
     }
    ]
   },
