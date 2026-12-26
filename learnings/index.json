@@ -4,6 +4,7 @@
   "CLOSED": 34,
   "DEFERRED": 7,
   "IMPLEMENTED": 1,
+  "SUBMITTED": 1,
   "VERIFIED": 1,
   "WITHDRAWN": 1
  },
@@ -2473,6 +2474,38 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-25T23:07:07+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-financial-year-written-in-full-loses-its-capitals-on-the-s",
+   "title": "A financial year written in full loses its capitals on the slide",
+   "area": "engine/carousel.py (CAPS_OK), engine/preflight.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T01:02:20+00:00",
+   "updated_at": "2026-12-26T01:02:20+00:00",
+   "revision": 1,
+   "key": "aa72d929e4851733",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-financial-year-written-in-full-loses-its-capitals-on-the-s/test_a2_year_capitals.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-financial-year-written-in-full-loses-its-capitals-on-the-s/18-carousel.diff"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T01:02:20+00:00",
+     "by": "account-2"
     }
    ]
   }
