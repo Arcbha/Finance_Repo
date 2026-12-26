@@ -15,6 +15,13 @@
    "reason": "Not checked yet. It changes how covers look and the cover clip on a flat ground is untried, so decide it with the short cover request after the five milestone posts, from rendered examples.",
    "finding_commit": "c9e65d575183d82ca300034b86e74fd54740c053",
    "revisit": "after the milestone window's five posts are built"
+  },
+  {
+   "at": "2026-12-26T17:15:21+00:00",
+   "status": "DEFERRED",
+   "key": "6aa401290dd5fea6",
+   "reason": "After the five milestone posts, as before",
+   "finding_commit": "5c553c70af60d4e82abb7cf47d5df12adcf04e72"
   }
  ]
 }
