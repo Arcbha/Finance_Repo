@@ -55,7 +55,7 @@ def test_a_hook_no_slide_prints_stays_refused(post):
     assert "HOOK: Banks run short of cash" in (post / "notes.md").read_text()
 
 
-def cover(tmp_path, monkeypatch, busy):
+def cover(tmp_path, monkeypatch, busy, where=slice(None)):
     """a cover whose foot is flat or a crowd of black and white, refused on contrast → its slide after autofix"""
     from PIL import Image
     import numpy as np
@@ -63,7 +63,7 @@ def cover(tmp_path, monkeypatch, busy):
     (d / "out").mkdir(parents=True)
     im = np.full((1350, 1080, 3), 255, np.uint8)
     if busy:
-        im[1200:] = np.random.default_rng(1).choice([0, 128, 255], (150, 1080, 1))
+        im[1200:, where] = np.random.default_rng(1).choice([0, 128, 255], (150, 1080, 1))[:, where]
     Image.fromarray(im).save(d / "out/01.png")
     (d / "color.json").write_text(json.dumps({"approved": ["#101010", "#808080"]}))
     (d / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover", "poster": "x-cover"}, {"type": "end"}]}))
@@ -82,6 +82,12 @@ def test_no_cue_on_a_crowded_foot(tmp_path, monkeypatch):
 def test_a_quiet_foot_keeps_its_cue(tmp_path, monkeypatch):
     s = cover(tmp_path, monkeypatch, False)
     assert "swipe" not in s and s["chromeColors"]["swipe"]
+
+
+def test_the_cue_is_judged_where_it_stands(tmp_path, monkeypatch):
+    """E-467: a crowd at the left of the foot costs nothing, one behind the words does, however quiet the rest of the foot is"""
+    assert "swipe" not in cover(tmp_path / "a", monkeypatch, True, slice(0, 800))
+    assert cover(tmp_path / "b", monkeypatch, True, slice(860, 1040)).get("swipe") is False
 
 
 def test_the_stand_in_names_what_a_measured_pair_shares(monkeypatch):
