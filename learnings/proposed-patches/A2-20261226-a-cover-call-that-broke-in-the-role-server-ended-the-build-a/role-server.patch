@@ -1,0 +1,74 @@
+diff --git a/engine/studio_role.py b/engine/studio_role.py
+index 4663f0445..3257660fc 100644
+--- a/engine/studio_role.py
++++ b/engine/studio_role.py
+@@ -676,7 +676,10 @@ class RoleHandler(socketserver.StreamRequestHandler):
+         if role == "ping":
+             self.wfile.write(b'{"ready": true}\n')
+             return
+-        response = self.server.run_role(role, brief)
++        try:
++            response = self.server.run_role(role, brief)
++        except Exception as exc:  # noqa: BLE001 — an answer without a line reached the stage as "JSONDecodeError … char 0" (E-525)
++            response = {"error": f"The {role} call broke inside the role server: {where(exc)}"[:400]}
+         if (role in self.server.matrix and self.server.matrix[role]["provider"] != "codex"
+                 and not (self.server.carousel_job and ((self.server.carousel_edit and not self.server.cover_only) or role == "colorist"))):
+             marker = self.server.directory / "studio-roles-result.json"
+@@ -712,7 +715,8 @@ def call_role_server(role, brief):
+         client.connect(path)
+         client.sendall(request + b"\n")
+         with client.makefile("rb") as stream:
+-            response = json.loads(stream.readline())
++            line = stream.readline()
++            response = json.loads(line) if line.strip() else {"error": f"The role server closed the {role} call without an answer."}
+     if role in ("seedream-image", "seedance-video") and response.get("path") and not response.get("reused") and os.environ.get("SLUG"):
+         import run_save
+         run_save.push(os.environ["SLUG"])       # paid for and on this machine only until now
+diff --git a/engine/test_role_server_breaks.py b/engine/test_role_server_breaks.py
+new file mode 100644
+index 000000000..b256b8515
+--- /dev/null
++++ b/engine/test_role_server_breaks.py
+@@ -0,0 +1,42 @@
++"""engine/studio_role.py — a call that breaks inside the role server answers with its reason, never with an empty line (E-525)"""
++import socket
++import sys
++import tempfile
++import threading
++from pathlib import Path
++
++import pytest
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import studio_role  # noqa: E402
++
++
++@pytest.fixture
++def sock(monkeypatch):
++    with tempfile.TemporaryDirectory() as t:
++        path = Path(t) / "r.sock"
++        monkeypatch.setenv("RM_STUDIO_ROLE_SOCKET", str(path))
++        yield path
++
++
++def test_an_unexpected_error_reaches_the_stage_as_an_error(sock, monkeypatch):
++    def broken(self, role, brief):
++        raise TypeError("secret words of the request")
++    monkeypatch.setattr(studio_role.RoleServer, "run_role", broken)
++    with studio_role.RoleServer(sock, "test", {}, "midday") as server:
++        threading.Thread(target=server.handle_request, daemon=True).start()
++        got = studio_role.call_role_server("creative-call", "{}")
++    assert "TypeError at " in got["error"] and "secret" not in got["error"] and not got.get("retry_at")
++
++
++def test_a_closed_line_is_an_error_too(sock):
++    with socket.socket(socket.AF_UNIX) as s:
++        s.bind(str(sock))
++        s.listen(1)
++
++        def close():
++            c, _ = s.accept()
++            c.recv(1 << 16)
++            c.close()
++        threading.Thread(target=close, daemon=True).start()
++        assert "without an answer" in studio_role.call_role_server("creative-call", "{}")["error"]

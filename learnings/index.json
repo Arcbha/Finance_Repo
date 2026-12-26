@@ -7,7 +7,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 3,
   "REVIEWED": 8,
-  "SUBMITTED": 3,
+  "SUBMITTED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2610,6 +2610,35 @@
      "status": "ADAPTED",
      "at": "2026-12-26T10:05:55+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-cover-call-that-broke-in-the-role-server-ended-the-build-a",
+   "title": "A cover call that broke in the role server ended the build as an unreadable answer",
+   "area": "engine/studio_role.py (handle, call_role_server)",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T10:07:23+00:00",
+   "updated_at": "2026-12-26T10:07:23+00:00",
+   "revision": 1,
+   "key": "cf11d28aa61e837a",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-a-cover-call-that-broke-in-the-role-server-ended-the-build-a/role-server.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:07:23+00:00",
+     "by": "account-2"
     }
    ]
   },
