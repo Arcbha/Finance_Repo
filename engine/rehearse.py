@@ -59,7 +59,7 @@ SECRET = re.compile(r"KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|_AUTH", re.I)
 FROM = "copy"
 # what the plan (editorial_coordinator.merge) and the slide words (slide_build) write: all a brand-new post has at `copy`
 SLIDE_KEYS = ("type", "component", "cite", "who", "heading", "title", "dek", "sub", "text", "block", "copy", "bullets", "rows", "items",
-              "picture", "fact", "follow", "line", "kicker", "art", "motif", "builtBy", "lockedCopy", "blockFixed", "marketMoves", "layout")
+              "picture", "fact", "follow", "line", "kicker", "art", "motif", "builtBy", "lockedCopy", "blockFixed", "marketMoves", "layout", "whoTold")
 SPEC_KEYS = ("slides", "structure", "caption", "picks", "plannedBy")
 POST_FILES = ("notes.md", "facts.json", "facts.md", "sources.json", "gift-nifty.json", "market-gate.json", "market-evidence.json")
 
@@ -265,7 +265,7 @@ import json, sameness
 L, slug = sameness.ledger(), sys.argv[1]
 rest = sameness.resting(slug)
 free = lambda o: [sameness.name(L, e) for e in L["posts"].get(o, {}).get("elements", []) if e not in rest]
-print(json.dumps([x[0] for o, *_ in sameness.asked(slug)[:3] for x in [free(o)] if x]))"""
+print(json.dumps([x[0] for o, *_ in sameness.asked(slug) for x in [free(o)] if x]))"""
 
 
 def shared_names(sb, slug):

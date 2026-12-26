@@ -514,6 +514,15 @@ def unrepaired(slug, st, d, r):
     return r
 
 
+def reworded(d):
+    """a slide's words were corrected in carousel.json after its picture was taken: the render stage sets it again, whatever the request names (E-575)"""
+    try:
+        import compose
+        return compose.reworded(d)
+    except (Exception, SystemExit):  # noqa: BLE001 — a help, never a stop: without it the stage is reused as before
+        return []
+
+
 def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=None):
     """the stages in order; stops at the first stage that does not finish (blocked, failed or parked). Paid art only after the
     layout stage passed in this run or an earlier one. repair: the round after a failed render, loop or review (repair_round;
@@ -563,7 +572,8 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
             kept = StepResult(st.name, "failed", left)
         if carried:                                       # the last request's leftovers go straight to the round (E-201)
             kept = StepResult(st.name, "failed", carried)
-        r = kept or run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo,
+        r = kept or run_stage(slug, st, runner, d, reuse=(not upstream_ran or st.name in keep) and not always and st.name not in redo
+                              and not (st.name == "render" and reworded(d)),
                               fresh=st.name in redo, on_dispatch=lambda: outdate(d, later, st.name))
         out.append(r)
         if r.status == "blocked" and repair is repair_round and st.name in ("render", "loop", "review") and not upstream_ran:

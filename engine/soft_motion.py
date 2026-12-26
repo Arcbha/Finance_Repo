@@ -2,14 +2,15 @@
 provider to another; switch economics.budget.phase_slugs "18_free_motion").
 
 On 22 and 23 December seven cover clips cost $0.62 and one is in use: takes too small to see, a balloon that flew through the words,
-chips that melted. Cloth, a balloon or a tree only has to breathe where it stands, and code can do that to the cover's own pixels: a
+chips that melted. A barrier's boom broke and fell over the headline (E-574). Cloth, a balloon or a tree only has to breathe where it stands, and code can do that to the cover's own pixels: a
 smooth bend of the finished plate, so nothing melts, doubles, leaves or loses sharpness, and the last frame flows into the first.
 
 This is not the sliding crop E-090 rules out: no piece is cut out and nothing travels. The subject bends most in its middle and not at
 all where it stands, nor behind the words; the plain ground around it stretches by the same few pixels. A rigid thing beside it is held still.
 
 It is used only when the cover's own action names a soft thing first, code finds that thing alone on a plain ground, and it is large
-enough to see. A spring, a coil or a cushion is pressed down on its foot, with whatever sits on it, away from the words (E-501). poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
+enough to see. A spring, a coil or a cushion is pressed down on its foot, with whatever sits on it, away from the words (E-501). A road
+barrier's striped bar is the one rigid thing: it turns a few degrees on its post, straight, and covers what is above it (E-574). poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
 any refusal, goes to Seedance as before.
 """
 import re
@@ -23,10 +24,13 @@ DRAPED = r"tarpaulin|cloth|fabric"      # hangs over a thing and stands on its g
 SWAY = r"balloon|trees?|plants?|flowers?|blossoms?|bouquet|spires?|stems?|leaves|branch(?:es)?|reeds?|grass(?:es)?|sapling|bush|crops?|wheat|stalks?|tent|canopy|awnings?|wings?"
 PRESS = r"springs?|coils?|cushions?|mattress|trampoline"      # only when it is pressed: a spring that is a season has no coils
 PRESSED = r"\b(?:press|compress|squash|squeez|bounc|sink|bob|flex)"
+BOOM = r"boom|barrier|toll (?:gate|bar)"      # rigid, but it only turns on its post (E-574)
+LIFTED = r"\b(?:sway|swing|lift|rais|ris(?:e|es|ing)\b|tilt|bob|nod)"
 RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
 SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
 FPS, FRAMES = 25, 75           # one breath of 3 s, seamless by construction; slide 1 plays it back to back
-STEPS = {"cloth": (3, 4, 5), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30)}     # bend in pixels of the 270-px picture, smallest visible one first
+STEPS = {"cloth": (3, 4, 5), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30), "boom": (2.5, 3, 3.5, 4, 4.5)}     # bend in pixels of the 270-px picture (a boom turns in degrees), smallest visible one first
+CLOSES = 3.0                   # the strip a lifted bar leaves is closed over this many times its height
 PEAK, MEAN = 0.0625, 0.03       # a little over poster.LOOP_PEAK / LOOP_MEAN, so the judged clip never sits on the line
 W, H = 270, 338
 
@@ -37,13 +41,15 @@ def on(slug):
 
 
 def kind(action):
-    """("cloth" | "sway" | "press", its word) when the first thing the action moves is soft and stays where it stands, else (None, why)"""
+    """("cloth" | "sway" | "press" | "boom", its word) when the first thing the action moves is soft, or a road barrier, and stays where it stands, else (None, why)"""
     first = re.split(r";|\.|, while | while | as the ", str(action or ""))[0].lower()
     if re.search(RIGID, first):
         return None, "the action is a contact, a fall or a flight"
     found = [(m.start(), k, m[0]) for k, words in (("cloth", CLOTH), ("sway", SWAY)) if (m := re.search(rf"\b(?:{words})\b", first))]
     if re.search(PRESSED, first) and (m := re.search(rf"\b(?:{PRESS})\b", first)):
         found.append((m.start(), "press", m[0]))
+    if re.search(LIFTED, first) and re.search(rf"\b(?:{BOOM})\b", first):
+        found.append((re.search(rf"\b(?:{BOOM})\b", first).start(), "boom", "barrier"))
     if not found:
         return None, "the action names nothing soft"
     return min(found)[1:]                          # "the balloon cloth swells" is the balloon
@@ -66,6 +72,74 @@ def subject(img, many=False, press=False):
         return np.zeros((H, W), "uint8")
     keep = [i for i in order if stat[i][4] >= 0.35 * stat[order[0]][4]] if many else order[:1]
     return np.isin(label, keep).astype("uint8")
+
+
+def bar(img):
+    """(mask, (hinge x, 1 when it reaches right of it or -1, its upper edge, its lower edge)) of a road barrier's bar, or (None, why). An edge is (slope, y at x = 0). The bar is two long, nearly parallel edges with four or more changes of stripe and
+    hardly any ground between them; it turns on the end that something stands under"""
+    import cv2
+    import numpy as np
+    w, h = 2 * W, 2 * H
+    small = cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
+    lab = cv2.cvtColor(small, cv2.COLOR_BGR2LAB).astype(np.float32)
+    plain = np.linalg.norm((lab - np.median(lab.reshape(-1, 3), axis=0)) * [.6, 1.4, 1.4], axis=2) < 16
+    found = cv2.HoughLinesP(cv2.Canny(small, 60, 160), 1, np.pi / 360, 90, minLineLength=int(.35 * w), maxLineGap=24)
+    lines = []                                     # (left x, right x, slope, y at x = 0)
+    for x0, y0, x1, y1 in (found.reshape(-1, 4).astype(float) if found is not None else ()):
+        x0, y0, x1, y1 = (x0, y0, x1, y1) if x0 < x1 else (x1, y1, x0, y0)
+        if x1 - x0 > .3 * w and abs(y1 - y0) < .6 * (x1 - x0):
+            slope = (y1 - y0) / (x1 - x0)
+            lines.append((x0, x1, slope, y0 - slope * x0))
+    lines = sorted(lines, key=lambda q: q[0] - q[1])[:60]
+    size, best = 0, None
+    for a in lines:
+        for b in lines:
+            x0, x1 = max(a[0], b[0]), min(a[1], b[1])
+            if x1 - x0 < .35 * w or abs(a[2] - b[2]) > .13:
+                continue
+            xs = np.arange(int(x0), int(x1))
+            top, foot = a[2] * xs + a[3], b[2] * xs + b[3]
+            if (foot - top).min() < .03 * h or (foot - top).max() > .17 * h or (foot - top).sum() <= size:
+                continue
+            rows = [np.clip(top + f * (foot - top), 0, h - 1).astype(int) for f in (.2, .35, .65, .8)]
+            if np.mean([plain[r, xs] for r in rows]) <= .12 and np.median([stripes(lab[r, xs]) for r in rows]) >= 4:
+                size, best = (foot - top).sum(), (a, b)
+    if not best:
+        return None, "no striped bar stands out in the picture"
+    a, b = best
+    x0, x1 = min(a[0], b[0]), max(a[1], b[1])
+    stands = []
+    for left, right in ((x0, x0 + .14 * w), (x1 - .1 * w, x1 + .04 * w)):
+        y = int(np.clip(b[2] * (left + right) / 2 + b[3] + 10, 0, h - 2))
+        under = plain[y:int(y + .14 * h), int(max(0, left)):int(min(w, right))]
+        stands.append(1 - float(under.mean()))
+    if abs(stands[0] - stands[1]) < .15:
+        return None, "the picture does not show which end of the bar its post holds"
+    at_left = stands[0] > stands[1]
+    middle = lambda xs: np.clip(((a[2] + b[2]) * xs + a[3] + b[3]) / 2, 0, h - 1).astype(int)  # noqa: E731
+    beyond = np.arange(int(max(0, x0 - .2 * w)), int(x0)) if not at_left else np.arange(int(x1), int(min(w, x1 + .2 * w)))
+    past = np.arange(int(max(0, x0 - .2 * w)), int(x0)) if at_left else np.arange(int(x1), int(min(w, x1 + .2 * w)))
+    if any(len(xs) > .08 * w and stripes(lab[middle(xs), xs]) >= 2 and plain[middle(xs), xs].mean() < .2 for xs in (beyond, past)):
+        return None, "only a part of the bar was found"
+    if at_left:
+        x1 = w - 1 if x1 > .94 * w else x1         # a free end that runs out of the picture
+    else:
+        x0 = 0 if x0 < .06 * w else x0
+    mask = np.zeros((H, W), "uint8")
+    cv2.fillPoly(mask, [np.round(np.array([(x, q[2] * x + q[3]) for q, x in ((a, x0), (a, x1), (b, x1), (b, x0))]) / 2).astype(int)], 1)
+    return mask, ((x0 if at_left else x1) / 2, 1 if at_left else -1, (a[2], a[3] / 2), (b[2], b[3] / 2))
+
+
+def stripes(line):
+    """how often a row of LAB pixels changes from one stripe colour to the other"""
+    import cv2
+    import numpy as np
+    line = cv2.blur(line[None], (5, 1))[0]
+    line = line - line.mean(0)
+    axis = line[np.linalg.norm(line, axis=1).argmax()]
+    side = line @ (axis / max(1e-3, float(np.linalg.norm(axis))))
+    side = np.sign(side[abs(side) > 12])
+    return int((np.diff(side) != 0).sum())
 
 
 def held(img, mask, ramp=22):
@@ -149,6 +223,17 @@ def bend(how, mask, hold, t, amp):
     return dx * soft, (yy - foot) * .006 * amp * breath * soft
 
 
+def lift(edges, xx, yy, turn):
+    """for a picture of any size, how far below each of its points the pixel shown there stands: the bar's free end is up by turn (a tangent), the bar
+    stays straight, what is above it is covered, and what shows just under it is drawn up a little to close the strip it leaves. Nothing else moves"""
+    import numpy as np
+    hinge, side, top, foot = edges
+    up = turn * np.maximum(0, (xx - hinge) * side)
+    high, low = top[0] * xx + top[1] - .9, foot[0] * xx + foot[1] + .9            # its outline goes with it
+    under = np.clip(1 - (yy - low + up) / np.maximum(CLOSES * up, .01), 0, 1)      # 1 at the bar's lower edge, 0 where the ground rests again
+    return np.where(yy <= low - up, np.where(yy >= high - up, up, 0), up * under * under).astype(np.float32)
+
+
 def frames(img, how, mask, hold, amp, size=None, count=FRAMES):
     """the loop's frames, bent from the plate itself (never from the frame before, so nothing softens)"""
     import cv2
@@ -159,6 +244,11 @@ def frames(img, how, mask, hold, amp, size=None, count=FRAMES):
         img = cv2.resize(img, size, interpolation=cv2.INTER_AREA)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     for k in range(count):
+        if how == "boom":
+            t = k / count
+            turn = np.tan(np.radians(amp)) * (.7 * (1 - abs(2 * t - 1)) + .15 * (1 - np.cos(2 * np.pi * t)))
+            yield cv2.remap(img, xx, yy + lift(hold, xx * W / w, yy * H / h, turn) * h / H, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+            continue
         dx, dy = (cv2.resize(v.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) for v in bend(how, mask, hold, k / count, amp))
         yield cv2.remap(img, xx - dx * w / W, yy - dy * h / H, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
@@ -176,20 +266,27 @@ def make(plate, action, out, again=None):
     img = cv2.imread(str(plate))
     beside = Path(plate).parent / "poster.png"
     words = under_words(img, cv2.imread(str(beside)) if beside.is_file() else None)
-    mask = subject(img, many=how == "cloth", press=how == "press")
+    mask, edges = bar(img) if how == "boom" else (subject(img, many=how == "cloth", press=how == "press"), None)
+    if mask is None:
+        return {"why": edges}
     share = float(mask.mean())
-    if not SMALL <= share <= LARGE:
+    if how != "boom" and not SMALL <= share <= LARGE:
         return {"why": f"the {word} takes {share:.0%} of the picture, wanted {SMALL:.0%} to {LARGE:.0%}"}
-    hold = below(held(img, mask, 3)) if how == "press" else words * (held(img, mask) if how == "cloth" else from_edge(mask))
+    hold = edges if how == "boom" else below(held(img, mask, 3)) if how == "press" else words * (held(img, mask) if how == "cloth" else from_edge(mask))
     for amp in STEPS[how]:
         grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames(img, how, mask, hold, amp, size=(216, 270))]
         peak, mean = poster.loop_motion(grey)
-        if peak >= PEAK and mean >= MEAN and (how != "press" or poster.loop_alive(grey) >= 0.9):
+        if peak >= PEAK and mean >= MEAN and (how not in ("press", "boom") or poster.loop_alive(grey) >= 0.9):
             break
     else:
         if how == "cloth" and re.fullmatch(DRAPED, word):       # a sheet pulled tight over a thing shows no ripple; it swells from the ground (E-556)
             return make(plate, action, out, "sway")
         return {"why": f"the {word} would have to bend too far to be seen (peak {peak:.1%})"}
+    if how == "boom":                               # it rises, and words stand still: a bar that would pass behind them is not lifted
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        above = yy < edges[2][0] * xx + edges[2][1]
+        if (above & (lift(edges, xx, yy, np.tan(np.radians(amp))) > 0) & (words == 0)).any():
+            return {"why": f"the {word} would rise behind the words"}
     band = poster.loop_band_slide(grey)
     if poster.loop_alive(grey) < 0.9 or poster.loop_is_push_in(grey) or band[0] >= 0.35:
         return {"why": f"the {word}'s movement does not read as its own"}
@@ -206,6 +303,9 @@ def make(plate, action, out, again=None):
     if p.returncode:
         return {"why": "ffmpeg could not write the free loop"}
     many = word.endswith("s") and word != "canvas"
+    if how == "boom":
+        return {"action": "The barrier's bar lifts a few degrees on its post and settles back, in one steady repeating swing; everything else stays still.",
+                "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": True}
     does = ("press down on their foot and rise back" if many else "presses down on its foot and rises back") if how == "press" else (
         ("ripple softly along their folds" if how == "cloth" else "sway and swell gently from their foot") if many
         else "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot")

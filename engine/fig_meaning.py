@@ -28,7 +28,8 @@ NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "Tha
             "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4", "IPO", "IPOs", "PSU", "PSUs",
             "DRHP", "RHP", "OFS", "According", "While", "Based", "Together", "Between", "Having", "Unlike", "Among", "Around", "Not", "Another", "Several", "Other", "Most",
             "All", "Both", "But", "And", "However", "Meanwhile", "Also", "Here", "There", "They", "He", "She", "As", "Since", "Despite", "Although",
-            "Though", "About", "Nearly", "Almost", "Some", "Many", "More", "Is", "Are", "Can", "Will", "Retail", "Consumer", "Wholesale", "Headline", "Core", "Inflation"}
+            "Though", "About", "Nearly", "Almost", "Some", "Many", "More", "Is", "Are", "Can", "Will", "Retail", "Consumer", "Wholesale", "Headline", "Core", "Inflation",
+            "Slower", "Faster", "Weaker", "Stronger", "Lower", "Higher", "Rising", "Falling"}
 NAME = re.compile(r"\b[A-Z][\w&'’.-]*[A-Za-z0-9]|\b[A-Z]{2,}\b")
 UNIT = {"crore": "cr", "points": "pts", "billion": "bn", "million": "mn", "trillion": "tn"}
 

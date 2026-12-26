@@ -78,8 +78,11 @@ def words_on_slides(slug):
     fixed = preflight.fix(slug)
     # pages an older page builder set are set again too: a resume from render kept them, and a fix in compose.py never reached
     # them (test 20, 2026-12-23: "None" in empty row cells still printed after E-154) (E-160)
-    if (any(not x.startswith("notes.md") for x in fixed) or compose.stale(folder(slug))) and (folder(slug) / "build/slides.html").is_file():
-        r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug], cwd=ROOT, capture_output=True, text=True)
+    every = any(not x.startswith("notes.md") for x in fixed) or compose.stale(folder(slug))
+    some = [] if every else compose.reworded(folder(slug))                  # only these: a slide nobody touched keeps the picture its review passed
+    if (every or some) and (folder(slug) / "build/slides.html").is_file():
+        part = ["--slides", ",".join(map(str, some))] if some else []
+        r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug, *part], cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
             return [f"compose: {ln}" for ln in (r.stdout + r.stderr).strip().splitlines()[-3:]]
     print("\n".join(f"· preflight fixed {x}" for x in fixed))

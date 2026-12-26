@@ -3842,3 +3842,64 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: E-551 knew the whole label ("24 December · Evening"), not the day alone.
 - Rule: the post's own day on slide 1, which the desk calls right, needs no fact. Another day, another slide or a wrong day still does.
 - Check: engine/test_own_facts.py.
+## E-564 · 2026-12-26 · The review's finished words were refused, because a date told twice on one slide had to vanish
+- Symptom: midday-2026-12-25-v2, reader 2 of 5. The review wrote finished words for slides 2 to 6; code refused those for 2 and 6. The writer model's slide 2 then lost its start date and kept the jargon.
+- Cause: a repeat inside one slide was handled like a repeat across two, so the date had to go altogether. A picture order that never says "picture" went to the writer. "Sebi proposed …" counted as a cause, and "the next 1,000 companies" as slide 2's 1,000.
+- Rule: a figure told twice on one slide keeps one telling. An order to swap what only the picture shows goes to the picture. An announcement without a purpose is background. "The next 1,000" is another group. Five market terms get plain words in the glossary.
+- Measured: all five rewrites print with no writer call. Whether the reader would pass the post is unknown.
+- Check: engine/test_desk_words_kept.py.
+
+## E-571 · 2026-12-26 · The editor's own link was refused, because it came out after the midday edition's hour
+
+- Symptom: midday-2026-12-26-v8 (gold loan relief, 17:55 IST) and midday-2026-12-26-v9 (India-EU trade, 16:05 IST) stop at the facts stage. The build says "the editor's link could not be read".
+- Cause: `edition_clock.too_new` refuses every article later than the edition's hour (15:29 IST, or 12:30 in a build on a later day). That is right for feeds, prices and closes. On a Saturday there is no session that the editor's own story could run ahead of.
+- Rule: the editor's own link may be later than the edition's hour when the market is shut that day or the edition stands after the close, and the article came out on the post's own day. A pre-market post and a midday post on a trading day stay as strict as before. Feeds, prices and closes keep the edition's hour. A stop gives the real reason.
+- Measured: both links are read, built on 26 or 27 December, with no model call. Whether the two posts pass the rest of the build is unknown.
+- Check: engine/test_edition_clock.py, engine/test_edition_flow.py.
+
+## E-572 · 2026-12-26 · The date label on a cover stopped a post that the desk had passed
+
+- Symptom: midday-2026-12-26-v6 (Jakson Powergen) came back with reader 4 of 5, desk PASS and one small reader question, whose new line the review had written. The build still stopped: "26 December has no confirmed fact".
+- Cause: code writes "26 December · Midday" on the cover. E-551 let that whole label pass. The review listed the date alone. A finding that nobody owns also kept the review's new line from being printed in the same build.
+- Rule: the post's own day on slide 1 needs no fact when the cover's own words do not say it. A date in the cover's headline or dek, another date, and a date on another slide still need one.
+- Measured: rehearsed on the saved build, the next request prints the new line and finishes with one short review. A stand-in gave that review's answer, so the real one is unknown.
+- Check: engine/test_own_facts.py.
+
+## E-573 · 2026-12-26 · The gold loan story's right facts, words and cover headlines were refused in a free trial
+
+- Symptom: with the actual article of midday-2026-12-26-v8 and stand-in answers, two right facts were dropped ("The RBI has not committed to introducing any of these changes so far"), "No change is promised yet" counted as a promise, 11 of 17 natural headlines told "no event" ("RBI weighs relief for gold loan lenders"), and "a sharp fall in gold prices" failed "Voice not copied" after every picture was bought. The planner was told that "margin" means profit.
+- Cause: the checks knew steps that were taken, not steps that are weighed, asked for or refused. "Slower" was read as a company, and the letters in "IIFL Finance" as an abbreviation. A fixed market phrase counted as a newspaper's own words.
+- Rule: a sentence that denies a thing is matched whole against a sentence that denies it too. Weighing, asking, proposing and suspending are events. Letters inside a company's name need no words. Eight lender's terms get plain words in the glossary.
+- Measured on saved posts: 381 facts, 114 cover headlines and 109 posts keep their results, apart from three findings on company names that go. Whether live answers use these wordings is unknown.
+- Check: engine/test_gold_loan_facts.py, engine/test_gold_loan_words.py.
+
+## E-574 · 2026-12-26 · A bought clip broke the cover's road barrier and dropped it over the headline
+
+- Symptom: midday-2026-12-25-v2 was told to lift its striped boom a few degrees. The $0.045 clip broke the bar; its pieces passed behind 34 % of the words (18 % is allowed) in every cut, and the post fell back to a still cover.
+- Cause: code moved soft things only, so a rigid bar that needs one small turn on its post always went to a bought clip.
+- Rule: a road barrier named first in the action lifts from the cover's own pixels. Code finds the striped bar and the end its post holds, turns it straight, covers what is above and closes the strip below. Refused when only a part of the bar is found, the post's end is unclear, or the bar would rise behind the words; then a clip is bought as before.
+- Measured on the saved cover, in rehearsal: poster.py passes it, peak 7.7 %, mean 4.6 %, 0 % of the words covered. Of three saved barrier covers it lifts this one and refuses two, which keep their bought clip.
+- Check: engine/test_barrier_boom.py.
+
+## E-575 · 2026-12-26 · Words corrected in a saved post were not drawn, and the review's old words replaced them
+
+- Symptom: slides 2 and 6 of midday-2026-12-25-v2 were corrected by hand after its review. In rehearsal the next request took the slide pictures from before the correction, saw "nothing changed" there, let the old findings stand and printed the review's own old words over the corrected ones. evening-2026-12-24-v4 slide 7 the same.
+- Cause: the render stage sets the pages again only when the page builder changed or code itself fixed a line. A correction by a person or another thread was invisible to it.
+- Rule: a slide's picture carries a record of the page it was taken of (build/.set.json). When carousel.json would make another page now, the render stage runs, whatever the request names, and the slide is set again, free; slides nobody touched keep the picture their review passed. The review's findings on it then belong to words that are gone. Posts set before this record behave as before.
+- Check: engine/test_reworded_slides.py.
+
+## E-576 · 2026-12-26 · The review was told three close posts while the rule asked about up to five
+
+- Symptom: evening-2026-12-21-v5 measured close to four posts. The fourth, its closest, was never named to the reviewer, and the rule then refused the answer for it. The Sebi rehearsal (midday-2026-12-25-v2, five close posts) stops the same way.
+- Cause: the question was cut to the first three posts, in no order.
+- Rule: every close post is named, the closest first. The sheet shows the closest three pairs; the others stand in the sheet of the last posts.
+- Cost: about 25 words for each extra post, no larger picture.
+- Check: engine/test_measured_pairs.py.
+
+## E-577 · 2026-12-26 · The India-EU trade story's date, duty and comparison were refused in a free trial
+
+- Symptom: with the actual article of midday-2026-12-26-v9 and synthetic answers, "provisional application around summer 2027" was read as an unsure figure, so the story's one date could not be printed. "Import duty is a tax on goods entering a country" did not count as an explanation. A slide that printed 144 beside India's 102 was told that the comparison was missing.
+- Cause: the status check read "provisional" in rows that code had already marked OK. The glossary knew one phrase for import duty and gave the writer none. The comparison is also written into the fact, and its figure was then taken off the list.
+- Rule: a row of our own fact pack is not lowered by its own words; a note outside those rows still lowers it. Import duty, customs duty, duty-free and free trade agreement get plain words. The comparison's own figure on the slide counts.
+- Measured on saved posts: no other of 36 fact packs changes, and three slides are no longer sent back for a comparison they print. No paid build has shown it.
+- Check: engine/test_trade_deal_words.py.

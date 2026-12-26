@@ -637,6 +637,10 @@ def awaited(sentence, deed):
     return bool(STILL_OPEN.search(sentence[start:deed.end()]) or re.match(r"(?i)[^,;:]{0,30}\b(?:is |are )?(?:pending|awaited|required|needed)\b", sentence[deed.end():min(ends, default=len(sentence))]))
 
 
+NOTHING = re.compile(r"(?i)\b(?:no|nothing) (?:[\w-]+ ){0,3}?(?:is|are|was|were|has been|have been) (?:yet |being |so far )?(?:promised|guaranteed|assured)\b|"
+                     r"\b(?:not|never) (?:yet |been |being )?(?:promised?|guaranteed?|committed)\b")          # "No change is promised yet" promises nothing
+
+
 def stronger(s, articles):
     """a body line that promises, or gives a cause, the article does not. "Brazilian customers keep their supply" against "plan to
     collaborate to ensure continued access to select Lupin medicines"; "The buyer is a subsidiary of Biolab, so Lupin agreed to divest"
@@ -654,7 +658,7 @@ def stronger(s, articles):
             out.append(f"“{line[:80]}” lets {who.lower()} decide or react, and the article says nothing of it: name them as the people it affects")
         if OPEN.search(line) or clear_copy.is_gift(line):
             continue
-        plain = HEED.sub(" ", PLEDGE.sub(" ", line))
+        plain = HEED.sub(" ", PLEDGE.sub(" ", NOTHING.sub(" ", line)))
         want = clear_copy.content(PROMISE.sub(" ", plain))
         if PROMISE.search(plain) and want:
             best = near(clear_copy.content(line), source)

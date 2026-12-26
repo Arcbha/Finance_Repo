@@ -150,6 +150,14 @@ def gives_reason(line, fact, source):
     return bool(REASON.search(" ".join(sents[i:i + 2]))) and len(own & content(" ".join(sents[max(0, i - 1):i + 2]))) >= 0.15 * len(own)
 
 
+# "Sebi proposed a phased rollout", "The board approved the dividend": the news once more, not what brought it about. Asked to print such a "cause", the
+# writer replaced a clear line with it, and the paid reader could follow neither (midday-2026-12-25-v2 slide 2)
+ANNOUNCED = re.compile(r"^(?:(?:The|A|An|Its|Their) )?(?:[\w&.’'-]+ ){1,5}?(?:has |have |had )?(?:proposed|announced|approved|declared) (?!to\b)")
+MOVES = re.compile(r"(?i)\b(?:rose|risen|rises?|rising|fell|fallen|falls?|falling|jump\w*|gain\w*|lost|loses?|surg\w*|slid|slides?|slump\w*|tumbl\w*|rall(?:y|ied|ies)|"
+                   r"climb\w*|declin\w*|drop\w*|soar\w*|plung\w*|crash\w*|up|down|higher|lower)\b")      # an approval or a new duty does move a price: there it is the cause
+PURPOSE = re.compile(r"(?i)\b(?:because|ahead of|due to|owing to|so that|in order to|citing|since|amid|to (?!the\b|be\b|\d)[a-z]+|could|would|may|aim\w*|concerns?|fears?)\b")
+
+
 def own_reason(r, texts):
     """the row keeps its why only as the article gives it: a why that says the fact again goes, one the article does not give as the
     reason is background. Packs saved before E-316 pass here again when the slide words are written"""
@@ -159,6 +167,9 @@ def own_reason(r, texts):
         return r
     if len(content(why) - content(r.get("text"))) < 0.35 * len(content(why)):
         r.pop("why")
+    elif ANNOUNCED.search(why) and not PURPOSE.search(why) and not MOVES.search(str(r.get("text") or "")):
+        r.pop("why")
+        r["background"] = f"{r['background'].rstrip(' .')}; {why}" if r.get("background") else why
     elif not any(gives_reason(why, r["text"], texts[s]) for s in ids if said(why, texts[s])):
         r.pop("why")
         r["background"] = f"{r['background'].rstrip(' .')}; {why}" if r.get("background") else why
@@ -332,7 +343,7 @@ def unexplained(slides, names=()):
             if ab in skip or ab in done or n == 1:
                 continue
             done.add(ab)
-            if not spelled(ab, text):
+            if not spelled(ab, text) and not any(ab in m[0].split() for m in COMPANY.finditer(text)):      # "IIFL Finance" is a name: its letters need no words
                 out.setdefault(n, []).append(f"“{ab}” is an abbreviation nobody explains: say what it is in a few words, or leave it out")
     return out
 
@@ -343,7 +354,7 @@ NOTE = re.compile(r"(?i)\bas (?:the|this) (?:slide|fact|note|pack|article)s? (?:
 
 
 # readers' own words, 21-24 December: "a figure of speech, and I had to guess whether it means ownership or only a possibility" (E-238)
-DECODE = re.compile(r"(?i)\b(?:brings? .{3,40} into view|with the news in hand|keeps? in mind|yet to answer|feels? it first|already on paper|follows? below)\b")
+DECODE = re.compile(r"(?i)\b(?:brings? .{3,40} into view|with the news in hand|keeps? in mind|yet to answer|feels? it first|already on paper|follows? below|the clock (?:runs|starts|is ticking)|widen\w* (?:the|its) net|wider net)\b")
 COMPANY = re.compile(r"\b(?:[A-Z][\w&]+ )+(?:Group|Holdings?|Industries|Investments?|Bank|Finance|Motors?|Ltd|Limited|Aluminium|Steel|Power|Consumer|Foods)\b")
 WHOSE = re.compile(r"^(?:The (?:group|company|firm)\b|Its\b)")
 
@@ -425,7 +436,8 @@ def one(n, s, pack):
         if why and len(why & here) < max(1, round(0.25 * len(why))):
             out.append(f"the slide does not say why: fact {r['id']} gives the cause (“{r['why'][:90]}”)")
         cmp_ = r.get("compare") or ""
-        if cmp_ and figs(r.get("text")) & figs(plain) and not (figs(cmp_) & figs(plain) - figs(r.get("text")) or PERIOD.search(plain)
+        own = figs(re.sub(r"\s*\(compare: .*\)\.?$", "", str(r.get("text") or "")))      # carry() writes the comparison into the fact as well: a row with
+        if cmp_ and own & figs(plain) and not (figs(cmp_) & figs(plain) - own or PERIOD.search(plain)                   # its 102 beside the 144 was sent back (E-577)
                                                                 or len(content(cmp_) & here) >= 0.5 * len(content(cmp_))):
             out.append(f"the figure has nothing to size it: fact {r['id']} gives the comparison (“{cmp_[:80]}”)")
     k = str(s.get("kicker") or "")

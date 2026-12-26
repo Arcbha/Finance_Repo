@@ -91,7 +91,8 @@ def plain_points(text):
     def one(m):
         a, b = (f"{Decimal(x) / 100:f}" if x else "" for x in (m["a"], m["b"]))
         a, b = (x.rstrip("0").rstrip(".") if "." in x else x for x in (a, b))
-        if m["unit"].lower().startswith("b") and not b and re.search(r"(?i)\bto (?:about |around |nearly )?$", m.string[:m.start()]):
+        if m["unit"].lower().startswith("b") and not b and re.search(r"(?i)\bto (?:about |around |nearly )?$", m.string[:m.start()]) \
+                and not re.search(r"(?i)\bby (?:about |around |nearly )?[\d.]+\s?(?:bps?|basis points?) to $", m.string[:m.start()]):      # "by 250 bps to 300 bps": both ends of one change
             return a + "%"                                # "credit costs rise to 150 bps" is a level, 1.5%; a rise of 25 bps is 0.25 points
         noun = "" if re.match(r"\s+(?:hike|cut|rise|increase|move|reduction|drop|fall|jump|gap)\b", m.string[m.end():]) else "s"
         return f"{a}{m['to'] + b if b else ''} percentage point{'' if (b or a) == '1' else noun}"
@@ -613,6 +614,15 @@ def unsure(sentence, want):
     return any(MAYBE.search(c) and len(want & content(c)) >= 0.5 * max(1, len(content(MAYBE.sub(" ", c)))) for c in re.split(r"[,;:—]| as | and | but ", sentence))
 
 
+def denies_as(text, part):
+    """the sentence denies the same thing of the same one: the two words before its "not" and the one after are the fact's. "Lenders have not asked the
+    RBI for relief" holds every word of "The RBI has not asked lenders for relief" """
+    def around(t):
+        ws = re.findall(r"[a-z]+", re.sub(r"n['’]t\b", " not", t.lower()))
+        return [(ws[max(0, i - 2):i], ws[i + 1:i + 2]) for i, w in enumerate(ws) if fig_meaning.NEG.fullmatch(w)]
+    return any(a == b for a in around(text) for b in around(part))
+
+
 def stated(text, source):
     """a fact without a figure ("not all of these shares will come for sale, promoters hold a sizable portion"): one passage of the
     source, two sentences at most, holds four in five of its words and every name and day in it, is as sure as it is, and says yes or no, up
@@ -635,7 +645,10 @@ def stated(text, source):
                         and same_order(who, p, title) and (MAYBE.search(text) or not unsure(near, want)) and same_days(text, p, at)
                         and not opposite(text, near) and not swapped(text, source)):
                     return True
-    return False
+    # what has NOT happened is short: "The RBI has not committed to introducing any of these changes so far" has four words to look for, and a
+    # post about relief that is only being weighed lost the line that says so. All of them, in one sentence that denies it too
+    return bool(fig_meaning.NEG.search(text)) and 3 <= len(full) < 6 and any(
+        full <= content(p) and denies_as(text, p) and way(text) == way(p) and same_order(who, p, title) and same_days(text, p, at) and not opposite(text, p) for p in parts)
 
 
 # a sentence of the article that can't stand alone on a slide or in a fact table
@@ -712,6 +725,8 @@ def check(facts, texts, single_source=False, dates=False):
             f["text"] = without_own_day(f["text"], home)
         if home := next((texts[s] for s in f.get("sources") or [] if s in texts), ""):
             f["text"] = without_wrong_year(f["text"], home)
+            if re.search(r"(?i)\bbasis points?\b", home) and not re.search(r"(?i)bps\b", home):     # the article's own words for the unit: "250-300 bps" was dropped (E-573)
+                f["text"] = re.sub(r"(?i)(?<=\d)\s?bps\b", " basis points", f["text"] or "")
         figs = norm_figs(f.get("text", ""))
         # a source backs the row only if it says the same thing: sign, unit, currency, direction and whose figure it is
         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")
