@@ -208,7 +208,7 @@ def planned(slug):
 
 def wrote_later(slug, mine):
     """the posts whose lines were written after this post's own: the later writer yields. A finished post was stopped at its tenth build because
-    a post planned nine hours later had said the same (evening-2026-12-24-v2, E-554). Only for the lines the post already holds: a new line
+    a post planned nine hours later had said the same (evening-2026-12-24-v2, E-561). Only for the lines the post already holds: a new line
     is held against everybody"""
     own = planned(slug)
     if not own or follow_texts(spec_of(slug)) != mine:

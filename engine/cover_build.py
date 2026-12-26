@@ -1200,7 +1200,7 @@ def reference_for(src):
 def held_still(o, was):
     """the clip's "what stays still", with the space of the words named. The clip model gets the picture without its words, and its order
     never said that this space must stay empty: 10 of 29 first clips from 20 to 26 December moved behind the words, and each of those
-    posts stopped there (E-552). A clip already bought keeps the order it was bought with (seedance.bought), so it is never bought twice"""
+    posts stopped there (E-560). A clip already bought keeps the order it was bought with (seedance.bought), so it is never bought twice"""
     said = str((o.get("motion") or {}).get("still") or "").strip()
     if was.get("still") is not None and was.get("action") == o["motion"]["action"]:
         return was["still"]

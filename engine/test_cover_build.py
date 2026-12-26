@@ -306,7 +306,7 @@ if __name__ == "__main__":
 
 
 def test_the_clip_is_told_to_leave_the_words_space_empty_and_a_bought_one_keeps_its_order():
-    """10 of 29 first clips of 20-26 December moved behind the words: their order never named that space (E-552)"""
+    """10 of 29 first clips of 20-26 December moved behind the words: their order never named that space (E-560)"""
     words = {"label": {"text": "26 December", "x": 60, "y": 130, "size": 28}, "claim": {"lines": ["Two", "lines"], "x": 60, "y": 200, "w": 700, "size": 96}}
     o = {**words, "motion": {"action": "The beam tilts.", "still": "The hand stays still."}}
     order = cover_build.held_still(o, {})

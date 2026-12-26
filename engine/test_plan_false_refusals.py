@@ -82,7 +82,7 @@ def test_a_post_that_died_takes_no_line(posts):
 
 def test_the_later_writer_yields_and_the_first_keeps_its_line(posts, tmp_path):
     """evening-2026-12-24-v2 passed its review and was stopped at its tenth build: midday-2026-12-26-v5, planned nine hours later, had
-    written the same last line (E-554)"""
+    written the same last line (E-561)"""
     first, later = "Follow The Rupee Magazine to see where IPO money goes.", "Follow The Rupee Magazine for where IPO money goes."
     for slug, line, at in (("evening-2026-12-24-v2", first, "2026-12-25T23:43:40Z"), ("midday-2026-12-26-v5", later, "2026-12-26T08:46:23Z")):
         posts(slug, line)

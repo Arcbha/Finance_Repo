@@ -17,6 +17,6 @@ def test_a_run_is_ended_not_limited(line):
     assert not re.search(CAPPED, line, re.I)
 
 
-@pytest.mark.parametrize("line", ["Rivals were capped until January.", "The regulator capped rivals.", "Output was capped for 30 days."])
+@pytest.mark.parametrize("line", ["Rivals were capped until January.", "The regulator capped rivals.", "Output was capped for 30 days.", "Prices were capped after the rally."])
 def test_a_limit_still_says_of_what(line):
     assert re.search(CAPPED, line, re.I)

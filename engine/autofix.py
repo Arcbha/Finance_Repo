@@ -157,6 +157,8 @@ def main():
             if top is None:
                 continue
             wm, wm_bg, score = best_ink(top, pool)
+            if n == 1:
+                cj.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")      # the cover's step reads and writes this file: what is mended so far stays
             if n == 1 and lower_cover(a.slug):                       # no ink reads on a head: the picture goes down, the ink is chosen on it
                 done.append("slide 1: the picture stood under the wordmark, moved down")
                 S[:] = json.loads(cj.read_text())["slides"]

@@ -3787,31 +3787,19 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Measured: 845 saved slides give the same 1,112 findings before and after. No saved look is counted: only one of the five was followed by a look on the same line.
 - Check: engine/test_paid_words_kept.py.
 
-## E-549 · 2026-12-26 · A bank's finished post was held for a fuel station it never showed
-- Symptom: midday-2026-12-26-v7 had reader 5 of 5, desk PASS and freshness PASS, and stopped at "resting elements used: empty fuel station forecourt at dusk". Its slide 2 shows an office tower at dusk.
-- Cause: a time of day counted as the thing a name is about, so every picture "at dusk" or "at night" was the same element.
-- Rule: a time of day defines a name only when it opens it ("night starfield ground"). On its own it never merges two names. The rest on dawn and dusk worlds (E-077) stays.
-- Check: engine/test_sameness_names.py. Of 73 recorded posts, 3 had a resting hit, all this one; none has now.
-
-## E-552 · 2026-12-26 · The order for a cover clip never named the words' space
+## E-560 · 2026-12-26 · The order for a cover clip never named the words' space
 - Symptom: 10 of the 29 first cover clips from 20 to 26 December moved behind the words and were refused.
 - Cause: the clip model gets the picture without its words, and its order said only that "the text fields" stay still.
 - Rule: a new cover's order says which area stays empty. A clip already bought keeps its order, so none is bought twice. How many refusals this prevents is unknown until new clips are bought.
 - Check: engine/test_cover_build.py.
 
-## E-553 · 2026-12-26 · An awning could not move for free
-- Symptom: midday-2026-12-26-v5 passed everything but its bought clip, which lifted the whole awning through the headline.
-- Cause: the free movement knew cloth, curtain, flag and tent, not awning, and would have bent the seller's face under it.
-- Rule: awning, marquee, parasol and umbrella move for free. Code finds the cloth by its own colours and moves only that; the hem drops and comes back, so nothing behind it has to be invented.
-- Check: engine/test_soft_motion.py, on the post's own picture at half size.
-
-## E-554 · 2026-12-26 · A finished post was stopped for a line that a later post had copied
+## E-561 · 2026-12-26 · A finished post was stopped for a line that a later post had copied
 - Symptom: evening-2026-12-24-v2 had passed its review. Its tenth build stopped at "Follow slide": its last line echoes midday-2026-12-26-v5, which was planned nine hours after it.
 - Cause: the check held every post against every other one, whoever wrote first.
 - Rule: the later writer yields. A post keeps the lines it already holds against posts planned after its own plan. A line written now is held against everybody, and so is a post without a plan row.
-- Check: engine/test_plan_false_refusals.py. Of 34 saved posts with a plan row, only this one changes from refused to free. midday-2026-12-26-v5 still needs a fresh last line.
+- Check: engine/test_plan_false_refusals.py. Of 34 saved posts with a plan row, only this one changes from refused to free. Both posts have fresh lines by hand since PR 772, so nothing changes today.
 
-## E-555 · 2026-12-26 · A cover that was already set kept its picture under the wordmark
+## E-562 · 2026-12-26 · A cover that was already set kept its picture under the wordmark
 - Symptom: midday-2026-12-25-v2 still stopped at the render on "Header contrast (pixels)" for slide 1 after E-519.
 - Cause: E-519 moves the picture only where a cover is first set. For a cover already set, autofix.py only chose another ink, and none reads on a dark head.
 - Rule: for that failure on slide 1, code sets the chosen cover again with E-519's own rule when it would move the picture, then chooses the ink. A cover filmed as it is, or already lower, stays.
