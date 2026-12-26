@@ -1,0 +1,245 @@
+From 81ff279c220053faebcb7799b9ae77bd57bfe003 Mon Sep 17 00:00:00 2001
+From: account-2 <account-2@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 11:18:53 +0000
+Subject: [PATCH 1/3] name-first-headline
+
+---
+ engine/editorial.py           |  4 ++++
+ engine/test_named_headline.py | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 engine/test_named_headline.py
+
+diff --git a/engine/editorial.py b/engine/editorial.py
+index e2c170c8..2b041817 100644
+--- a/engine/editorial.py
++++ b/engine/editorial.py
+@@ -168,6 +168,10 @@ def has_anchor(headline, names, companies=()):
+         w = re.sub(r"['’]s$", "", w.strip(".’'"))         # "Sebi’s proposal …" names Sebi: read whole it stopped a post with its art bought (E-518)
+         if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
+             return True
++        # a capital inside a word is a name wherever it stands: "PhonePe’s fintech business reverses its net loss" was refused
++        # as naming nothing, because PhonePe opened the headline (cover call of evening-2026-12-24-v2)
++        if re.search(r"[a-z][A-Z]", w):
++            return True
+     return False
+ 
+ 
+diff --git a/engine/test_named_headline.py b/engine/test_named_headline.py
+new file mode 100644
+index 00000000..119a512b
+--- /dev/null
++++ b/engine/test_named_headline.py
+@@ -0,0 +1,28 @@
++"""A headline that opens with the company's name names it (cover call of evening-2026-12-24-v2: "PhonePe’s fintech business
++reverses its net loss" was refused as naming nothing a reader can check, and the build ended there)."""
++import editorial
++
++
++def refused(head, lines=(), companies=()):
++    return bool(editorial.headline_issues([(1, head)], [head, *lines], companies))
++
++
++def test_a_capital_inside_a_word_is_a_name():
++    assert not refused("PhonePe’s fintech business reverses its net loss")
++    assert not refused("PhonePe reverses its net loss")
++
++
++def test_a_possessive_is_the_same_name():
++    line = "Shares of Vedanta fell on Friday."
++    assert not refused("Vedanta’s shares fall", [line])
++    assert not refused("Vedanta's shares fall", [line])
++    assert not refused("Vedanta shares fall", ["Holders of Vedanta’s shares lost money."])
++
++
++def test_a_mood_still_names_nothing():
++    for head in ("Three falls. Now the open.", "Banks did the lifting.", "The bill’s still open.", "It’s a loss on the books"):
++        assert refused(head), head
++
++
++def test_a_first_word_with_a_plain_capital_is_still_no_name():
++    assert refused("Freight’s cost burned the profit", ["Freight ate it."])
+-- 
+2.43.0
+
+
+From 8d1959691a2c1c9cf05513b68c881ea99bbe7600 Mon Sep 17 00:00:00 2001
+From: account-2 <account-2@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 11:21:05 +0000
+Subject: [PATCH 2/3] shorten-what-the-headline-says
+
+---
+ engine/slide_build.py         | 12 +++++++++++
+ engine/test_words_that_fit.py | 39 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 engine/test_words_that_fit.py
+
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index 71b44ca9..6c2a922c 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -956,6 +956,17 @@ def leans_back(lines, i):
+     return i + 1 < len(lines) and bool(re.search(r"(?<=[a-z] )(?:it|them)\b", lines[i + 1]))
+ 
+ 
++def untold(line, above):
++    """a line without the phrase between two commas that the headline or dek above it says already: "short loans it auctions to banks, of
++    different durations, over its other tools" under "RBI to favour repo loans of different durations". A phrase with a figure, a name, a
++    "not", or that opens the next clause stays"""
++    stem = lambda x: {w[:5] for w in re.findall(r"[a-z]{4,}", x.lower())}  # noqa: E731
++    for m in re.finditer(r", (of|with|in|on|from|for|at) ([a-z][a-z '’-]{3,60}),(?= )", line):
++        if stem(m[2]) and stem(m[2]) <= stem(above) and not re.search(r"\b(?:not|no|never|without|only|and|or)\b", m[2]):
++            return line[:m.start()] + line[m.end():]
++    return line
++
++
+ def shorten(spec, n, check):
+     """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
+     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
+@@ -1003,6 +1014,7 @@ def shorten(spec, n, check):
+     bare = [re.sub(r"\s*\([^()]*\)", "", x) for x in whole]
+     asides = sorted({m for x in whole for m in re.findall(r"\s*\([^()]*\)", x)}, key=len)
+     tries = [t for t in [[tight(x) for x in whole]] if t != whole]
++    tries += [t for t in [[untold(x, f"{s.get('heading')} . {dek}") for x in whole]] if t != whole]
+     tries += [[x.replace(a, "") for x in whole] for a in asides] if len(asides) > 1 else []        # one aside may be enough
+     tries += [bare] if bare != whole else []
+     for keep in ([whole, bare] if asides else [whole]):
+diff --git a/engine/test_words_that_fit.py b/engine/test_words_that_fit.py
+new file mode 100644
+index 00000000..16903295
+--- /dev/null
++++ b/engine/test_words_that_fit.py
+@@ -0,0 +1,39 @@
++"""A repair is not lost to a word code can settle (evening-2026-12-21-v5: the desk's finished words were refused for "will prioritise", then
++three paid rewrites for being two or three words too long)."""
++import pytest
++
++import repair_round as rr
++import slide_build
++
++FACT = "F06 | The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said."
++LONG = "The RBI plans to favour short loans it auctions to banks, of different durations, over its other cash tools, a person familiar said."
++
++
++def deck():
++    s = {"type": "clip", "block": "para", "cite": "F06", "fact": FACT, "who": "bank funding teams", "kicker": "Next step", "heading": "RBI to favour repo loans of different durations",
++         "dek": "Bank funding teams have certificates of deposit coming due.", "copy": ["The RBI plans to favour these VRR loans over its other cash tools."]}
++    return {"slug": "evening-2026-12-21-v5", "slides": [{"type": "cover"}, *({} for _ in range(5)), s, {"type": "end"}]}
++
++
++def answer(monkeypatch, line, theirs):
++    monkeypatch.setattr(rr, "complaints", lambda spec, n, pack: {"will": "copy: “will prioritise” where its source says “plans to prioritise”"} if "will prior" in str(spec["slides"][n - 1]["copy"]) else {})
++    monkeypatch.setattr(rr, "writing", lambda spec, n: {})
++    spec = deck()
++    got = rr.one_answer(spec, 7, [rr.finding("copy", "desk: replace the body", 7)], {"copy": [line]}, {"F06": {"text": FACT}}, None, theirs)
++    return got, spec["slides"][6]["copy"]
++
++
++def test_the_desks_own_words_are_told_as_the_plan_they_are(monkeypatch):
++    got, copy = answer(monkeypatch, "A person familiar with RBI thinking says it will prioritise these over other cash tools.", True)
++    assert not got[1] and copy == ["A person familiar with RBI thinking says it plans to prioritise these over other cash tools."]
++
++
++@pytest.mark.parametrize("line, above, after", [
++    (LONG, "RBI to favour repo loans of different durations", "The RBI plans to favour short loans it auctions to banks over its other cash tools, a person familiar said."),
++    (LONG, "RBI to favour repo loans", LONG),                                                        # nothing above says it
++    ("Loans, in 14 days, fall due", "Loans due in 14 days", "Loans, in 14 days, fall due"),           # a figure stays
++    ("Prices rose, not in Delhi, on Friday", "Prices in Delhi", "Prices rose, not in Delhi, on Friday"),
++    ("Loans, with no security, cost more", "Loans with security", "Loans, with no security, cost more"),
++])
++def test_a_phrase_the_headline_says_already_goes(line, above, after):
++    assert slide_build.untold(line, above) == after
+-- 
+2.43.0
+
+
+From 1fc8feee5785f5c0ddfa2d0f981502a6c41d3838 Mon Sep 17 00:00:00 2001
+From: account-2 <account-2@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 11:31:57 +0000
+Subject: [PATCH 3/3] review-sends-twice
+
+---
+ engine/cold_read.py         |  2 +-
+ engine/recheck.py           |  2 +-
+ engine/small_review.py      |  5 +++--
+ engine/test_small_review.py | 16 ++++++++++++++++
+ 4 files changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/engine/cold_read.py b/engine/cold_read.py
+index 58203b04..eef4be40 100644
+--- a/engine/cold_read.py
++++ b/engine/cold_read.py
+@@ -518,7 +518,7 @@ def fresh_part(slug, rebuild=False, inline=False):
+         ids += [e for e in L["posts"].get(p, {}).get("elements", []) if e not in ids]
+     rest = sameness.resting(slug)
+     part = FRESH.format(recent=(d / "recent.jpg").relative_to(ROOT),
+-                        vocab="; ".join(sameness.name(L, e) for e in ids[:80]) or "(none yet)",
++                        vocab="; ".join(dict.fromkeys(sameness.name(L, e) for e in ids[:80])) or "(none yet)",
+                         rest="; ".join(sameness.name(L, e) for e in rest) or "(none)")
+     asked, _ = echo_part(slug, inline)
+     return part.replace("\nAdd one more key to the same JSON object:", asked + "\nAdd one more key to the same JSON object:", 1) if asked else part
+diff --git a/engine/recheck.py b/engine/recheck.py
+index ef336994..767fa204 100644
+--- a/engine/recheck.py
++++ b/engine/recheck.py
+@@ -214,7 +214,7 @@ def parts(slug, job, attached):
+         L = sameness.ledger()
+         ids = list(dict.fromkeys(e for p in sameness.recent(slug, 10) for e in L["posts"].get(p, {}).get("elements", [])))
+         rest += FRESH.format(pictures=", ".join(map(str, job["pictures"])), recent=", attached." if attached else f": Read {rel(recent)}.",
+-                             vocab="; ".join(sameness.name(L, e) for e in ids[:80]) or "(none yet)",
++                             vocab="; ".join(dict.fromkeys(sameness.name(L, e) for e in ids[:80])) or "(none yet)",
+                              rest="; ".join(sameness.name(L, e) for e in sameness.resting(slug)) or "(none)")
+         more.append(("Recent posts", recent))
+         keys.append("freshness")
+diff --git a/engine/small_review.py b/engine/small_review.py
+index 3b8817c2..d5d111c8 100644
+--- a/engine/small_review.py
++++ b/engine/small_review.py
+@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "engine"))
+ 
+ PHASE = "21_small_review"
+ SLIDE_W, RECENT_W, TILE_W, ACROSS = 768, 1120, 380, 4
++PAIRS_W = 660                                          # two slides a row: 330 px each, still larger than on the sheet of recent posts
+ AGAIN = "Your blind reading is saved and stays as it is. Now judge the same slides against what you could not see before."
+ SHORT = "\nBe brief: every sentence you write has at most 20 words, and nothing comes before or after the JSON object."
+ 
+@@ -80,8 +81,8 @@ def shrink(messages, folder):
+         return out
+     second = rest[0]
+     third = [{"label": "Slide 3", "path": rel(reading[3])}] if 3 in reading else []
+-    others = [{**im, "path": rel(small(full(im["path"]), folder, RECENT_W, "recent-small.jpg"))} if im["label"] == "Recent posts" else im
+-              for im in second["images"]]
++    size = {"Recent posts": (RECENT_W, "recent-small.jpg"), "Measured pairs": (PAIRS_W, "pairs-small.jpg")}
++    others = [{**im, "path": rel(small(full(im["path"]), folder, *size[im["label"]]))} if im["label"] in size else im for im in second["images"]]
+     nums = ", ".join(str(n) for n, _ in slides)
+     intro = (f"You read slide(s) {nums} of this carousel blind; that reading is saved, stays as it is, and stands at the end of this message. "
+              f"The sheet \"Slides\" above shows slide(s) {nums} again, small: judge the pictures on it{', and slide 3 on its larger copy' if third else ''}, "
+diff --git a/engine/test_small_review.py b/engine/test_small_review.py
+index ed36e709..7de1d718 100644
+--- a/engine/test_small_review.py
++++ b/engine/test_small_review.py
+@@ -53,6 +53,22 @@ def test_the_second_question_gets_every_slide_once_on_a_sheet(post):
+     assert second["text"].index("Be brief") < second["text"].index("=== DESK PACK")
+ 
+ 
++def test_the_measured_pairs_come_small_and_no_name_twice(post, monkeypatch):
++    names = {f"E{i}": f"capitol dome with ribbon {i % 3}" for i in range(9)}
++    monkeypatch.setattr(sameness, "recent", lambda slug, n: ["old"])
++    monkeypatch.setattr(sameness, "ledger", lambda: {"elements": {k: {"name": v} for k, v in names.items()}, "posts": {"old": {"elements": list(names)}}})
++    pairs = post / "studio/carousels/p/cold-read/measured-pairs.jpg"
++
++    def measured(*a):
++        pairs.parent.mkdir(parents=True, exist_ok=True)
++        Image.new("RGB", (990, 1920)).save(pairs)
++        return 'The sheet "Measured pairs" above shows each pair.', pairs
++    monkeypatch.setattr(cold_read, "echo_part", measured)
++    second = cold_read.inline_messages("p", True)[1]
++    assert Image.open(post / {i["label"]: i for i in second["images"]}["Measured pairs"]["path"]).size == (660, 1280)
++    assert all(second["text"].count(x) == 1 for x in set(names.values()))
++
++
+ def test_a_recheck_of_two_slides_is_under_its_target(post):
+     folder = post / "studio/carousels/p/cold-read"
+     cold_read.frames(folder.parent)
+-- 
+2.43.0
+

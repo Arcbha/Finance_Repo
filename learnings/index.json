@@ -4979,9 +4979,9 @@
   },
   {
    "id": "A2-20261226-twelve-waiting-fixes-as-one-tested-set-for-one-merge",
-   "title": "Fourteen waiting fixes as one tested set for one merge",
+   "title": "Three fixes left of the combined set, for the pull request after 768",
    "area": "engine (combined patch)",
-   "priority": "P0",
+   "priority": "P1",
    "status": "SUBMITTED",
    "owner": "account-1",
    "decision": "ADAPTED",
@@ -4990,12 +4990,12 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:18:15+00:00",
-   "updated_at": "2026-12-26T12:03:20+00:00",
-   "revision": 3,
-   "key": "b08764ad00bca18d",
+   "updated_at": "2026-12-26T12:10:02+00:00",
+   "revision": 4,
+   "key": "d8d19bd05fe1542d",
    "files": {
     "patches": [
-     "proposed-patches/A2-20261226-twelve-waiting-fixes-as-one-tested-set-for-one-merge/combined-set.patch"
+     "proposed-patches/A2-20261226-twelve-waiting-fixes-as-one-tested-set-for-one-merge/rest-after-768.patch"
     ]
    },
    "events": [
@@ -5016,7 +5016,7 @@
     },
     {
      "status": "SUBMITTED",
-     "at": "2026-12-26T12:03:20+00:00",
+     "at": "2026-12-26T12:10:02+00:00",
      "by": "account-2"
     }
    ]
