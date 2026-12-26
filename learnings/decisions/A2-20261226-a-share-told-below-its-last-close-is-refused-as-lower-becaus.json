@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-share-told-below-its-last-close-is-refused-as-lower-becaus",
+ "history": [
+  {
+   "at": "2026-12-26T04:17:36+00:00",
+   "status": "REVIEWED",
+   "key": "0d75478cd8dd9bac",
+   "reason": "Sent to the thread: Find the next token and call leaks",
+   "finding_commit": "aa7dcbe2553067c7629e0a3fe410be619a43af5f"
+  }
+ ]
+}

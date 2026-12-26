@@ -3,8 +3,8 @@
  "totals": {
   "CLOSED": 37,
   "DEFERRED": 7,
-  "REVIEWED": 1,
-  "SUBMITTED": 3,
+  "REVIEWED": 2,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2587,7 +2587,7 @@
    "title": "A share told below its last close is refused as lower because the reason mentions a rally",
    "area": "engine/meaning_words.py (swapped)",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2595,7 +2595,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T04:10:42+00:00",
-   "updated_at": "2026-12-26T04:10:42+00:00",
+   "updated_at": "2026-12-26T04:17:36+00:00",
    "revision": 1,
    "key": "0d75478cd8dd9bac",
    "files": {
@@ -2614,6 +2614,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T04:10:42+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T04:17:36+00:00",
+     "by": "account-1"
     }
    ]
   },
