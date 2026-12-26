@@ -26,6 +26,13 @@
    "pr": "763",
    "commit": "5fdf27138b68409b18d1446885c232ffa4023dd4",
    "outcome": "a limit parks the build until its reset; test in engine/test_limit_not_crash.py"
+  },
+  {
+   "at": "2026-12-26T11:25:50+00:00",
+   "status": "CLOSED",
+   "key": "cf11d28aa61e837a",
+   "reason": "independently verified",
+   "finding_commit": "b2a84840c476aba42f810e66a0361a21d9f148b1"
   }
  ]
 }

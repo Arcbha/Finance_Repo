@@ -3,12 +3,11 @@
  "totals": {
   "ACCEPTED": 1,
   "ADAPTED": 2,
-  "CLOSED": 57,
+  "CLOSED": 61,
   "DEFERRED": 9,
   "REOPENED": 1,
   "REVIEWED": 8,
   "SUBMITTED": 8,
-  "VERIFIED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2699,8 +2698,8 @@
    "title": "A cover call that broke in the role server ended the build as an unreadable answer",
    "area": "engine/studio_role.py (handle, call_role_server)",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own fix, E-509: one RoleFailure class, and the server always answers; a call left as sent does not block another run (paid_calls.dead)",
    "prs": [
@@ -2709,7 +2708,7 @@
    "outcome": "a limit parks the build until its reset; test in engine/test_limit_not_crash.py",
    "related": null,
    "submitted_at": "2026-12-26T10:07:23+00:00",
-   "updated_at": "2026-12-26T11:16:43+00:00",
+   "updated_at": "2026-12-26T11:25:50+00:00",
    "revision": 1,
    "key": "cf11d28aa61e837a",
    "files": {
@@ -2742,6 +2741,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T11:16:43+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T11:25:50+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2750,8 +2754,8 @@
    "title": "A fact about another company, without its name, was added to the Jakson Powergen story",
    "area": "engine/fact_pack.py (top_up)",
    "priority": "P0",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own fix, E-514: another article fills a gap only when a fact stands on it and the sentence names its headline's subject; saved rows are held to the same",
    "prs": [
@@ -2760,7 +2764,7 @@
    "outcome": "v6's saved files give six facts, none of another company",
    "related": null,
    "submitted_at": "2026-12-26T10:07:21+00:00",
-   "updated_at": "2026-12-26T11:16:46+00:00",
+   "updated_at": "2026-12-26T11:25:50+00:00",
    "revision": 3,
    "key": "2fd32a01031f8753",
    "files": {
@@ -2807,6 +2811,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T11:16:46+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T11:25:50+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3538,8 +3547,8 @@
    "title": "Five more reel companies hold once the filing reader follows their tables",
    "area": "engine/flow_filing.py, studio/flowviz/filings.json",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Reliance, Bharti Airtel, Varun Beverages and Pidilite added with our own stricter code; Titan left out for its two unusual items",
    "prs": [
@@ -3548,7 +3557,7 @@
    "outcome": null,
    "related": "A1-20261226-find-results-filings-for-eleven-more-reel-companies",
    "submitted_at": "2026-12-26T08:21:28+00:00",
-   "updated_at": "2026-12-26T11:16:54+00:00",
+   "updated_at": "2026-12-26T11:25:50+00:00",
    "revision": 1,
    "key": "8182722414a817c4",
    "files": {
@@ -3584,6 +3593,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T11:16:54+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T11:25:50+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3818,8 +3832,8 @@
    "title": "One unnamed person's word is told as a settled RBI plan",
    "area": "engine/clear_copy.py (one)",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Reproduced; our own version in PR 766",
    "prs": [
@@ -3828,7 +3842,7 @@
    "outcome": "Offline only",
    "related": null,
    "submitted_at": "2026-12-26T10:31:20+00:00",
-   "updated_at": "2026-12-26T11:16:50+00:00",
+   "updated_at": "2026-12-26T11:25:50+00:00",
    "revision": 1,
    "key": "2de901cbdedd757b",
    "files": {
@@ -3867,6 +3881,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T11:16:50+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T11:25:50+00:00",
+     "by": "account-1"
     }
    ]
   },
