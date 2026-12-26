@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
+  "ACCEPTED": 2,
   "ADAPTED": 2,
   "CLOSED": 61,
   "DEFERRED": 9,
   "REOPENED": 1,
   "REVIEWED": 10,
-  "SUBMITTED": 6,
+  "SUBMITTED": 5,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3482,15 +3482,15 @@
    "title": "Five first plans went back to Sol for faults that were none, and closing lines are compared with the wrong posts",
    "area": "engine/follow.py, engine/editorial_coordinator.py, engine/edition.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "In PR 768 (E-531)",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:57:48+00:00",
-   "updated_at": "2026-12-26T10:57:48+00:00",
+   "updated_at": "2026-12-26T11:33:39+00:00",
    "revision": 1,
    "key": "d95773d0bb4ff8b0",
    "files": {
@@ -3506,6 +3506,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T10:57:48+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T11:33:39+00:00",
+     "by": "account-1"
     }
    ]
   },
