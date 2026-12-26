@@ -22,6 +22,9 @@ ACTION = ("The giant gold bangle, with the woman seated in it, rocks gently a fe
     ("The kraft parcel box rocks side to side in the bottom of the glossy seat.", None, None),
     ("The gilded slices float upward in the air, tilting a few degrees.", None, None),
     ("The small boat on the water sinks as it tilts and falls.", None, None),
+    ("The balloon floats and sways.", None, None),
+    ("The rupee note floats down and tilts.", None, None),
+    ("The market floats a new idea and shares dip.", None, None),
     ("Gentle small ripples drift across the calm dark water.", None, None)])
 def test_only_what_rocks_where_it_floats(action, how, word):
     assert soft_motion.kind(action) == (how, word) if how else soft_motion.kind(action)[0] != "float"

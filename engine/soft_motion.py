@@ -27,7 +27,7 @@ PRESS = r"springs?|coils?|cushions?|mattress|trampoline"      # only when it is 
 PRESSED = r"\b(?:press|compress|squash|squeez|bounc|sink|bob|flex)"
 BOOM = r"boom|barrier|toll (?:gate|bar)"      # rigid, but it only turns on its post (E-574)
 LIFTED = r"\b(?:sway|swing|lift|rais|ris(?:e|es|ing)\b|tilt|bob|nod)"
-AFLOAT = r"\b(?:floats?|floating|afloat)\b|\b(?:on|in) the (?:\w+ )?water\b"      # rigid, but the water round it is soft (E-580)
+AFLOAT = r"\b(?:floats?|floating|afloat)\b(?! (?:down|up|upward|away|off|past|across|an?)\b)|\b(?:on|in) the (?:\w+ )?water\b"      # rigid, but the water round it is soft (E-580)
 ROCKED = r"\b(?:rock|bob|tilt|dip|sway)"
 RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
 SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
@@ -55,7 +55,7 @@ def kind(action):
         found.append((m.start(), "press", m[0]))
     if re.search(LIFTED, first) and re.search(rf"\b(?:{BOOM})\b", first):
         found.append((re.search(rf"\b(?:{BOOM})\b", first).start(), "boom", "barrier"))
-    if re.search(AFLOAT, first) and re.search(ROCKED, first) and not re.search(r"\b(?:air|sky)\b", first):
+    if re.search(AFLOAT, first) and re.search(ROCKED, first) and not re.search(r"\b(?:air|sky)\b", first) and (not found or "water" in first):      # a balloon that floats and sways is cloth
         named = re.match(r"(?:the |an? )?([a-z' -]+?)(?=,| with\b| slowly\b| gently\b| softly\b| rock| bob| tilt| dip| sway| float| on\b| in\b)", first)
         return "float", named[1] if named else "thing"          # a boat with a sail is the boat
     if not found:
