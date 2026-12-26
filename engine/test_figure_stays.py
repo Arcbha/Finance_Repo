@@ -280,3 +280,13 @@ def test_a_day_early_next_year_keeps_its_weekday():
     said = lambda t: [x for x in mw.swapped(t, [fact], slide=True) if " was a " in x]  # noqa: E731
     assert not said("Friday, January 1 is the record date.") and not said("The board meets on Monday, December 28.")
     assert said("Thursday, December 28 is the record date.") and said("Monday, January 1 is the record date.")
+
+
+def test_a_gap_below_the_last_close_is_a_fall():
+    """"Bosch shares open lower" was refused for the word "rally" elsewhere in its article (midday-2026-12-24-v2, E-493)"""
+    import meaning_words as mw
+    after = " It is under selling pressure after the sharp rally on the record date."
+    down = "Bosch shares opened with a downside gap at ₹3,075 and touched ₹2,955, over 9% below the previous day's close of ₹3,270." + after
+    assert not mw.swapped("Bosch shares open lower at ₹3,075", [down], slide=True, head=True)
+    assert mw.swapped("Bosch shares open lower at ₹3,075", ["Bosch shares opened at ₹3,075 in a rally."], slide=True, head=True)
+    assert mw.swapped("Bosch shares rose at the open to ₹3,075", ["Bosch shares opened at ₹3,075, over 9% below the previous day's close."], slide=True, head=True)

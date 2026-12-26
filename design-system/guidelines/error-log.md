@@ -3373,3 +3373,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the rehearsal of midday-2026-12-26-v2 refused its plan: "January 1 was a Thursday, not a Friday". A date without a year was read in the year that was ending; the article meant next week, 1 January 2027.
 - Rule: a weekday and date that the post's own facts print together is right (`meaning_words.swapped`). Every late-December story about early January would have stopped here.
 - Check: engine/test_figure_stays.py.
+
+## E-493 · 2026-12-26 · "Opens lower" refused although the fact says "a downside gap, 9% below the previous close"
+- Symptom: midday-2026-12-24-v2 (Bosch) stopped at its plan after two calls: "“lower” where its source says “rally”". The fact's own words for the fall were not among the words read as a fall; the only move word found was the rally of the day before.
+- Rule: a downside or upside gap, and below or above the previous close, are read as a fall or a rise (`meaning_words.swapped`).
+- Check: engine/test_figure_stays.py.

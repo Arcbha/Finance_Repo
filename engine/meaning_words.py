@@ -138,6 +138,11 @@ def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), 
     held = text if head or not slide else " ".join(x for x in re.split(r"(?<=[.!?])\s+|\n", text) if any((u or c) and n in theirs for n, u, c, _ in money(x)))
     held = OTHERS.sub(" ", held)
     moved = re.sub(r"(?i)\blower\b", "lower fell", re.sub(r"(?i)\bhigher\b", "higher rose", PLUS.sub(" plus rose ", MINUS.sub(" minus ", told))))
+    # "opened with a downside gap, 9% below the previous close" is a fall: "opens lower" was refused for a "rally" further on in the article, and
+    # the post stopped at its plan (midday-2026-12-24-v2, E-493)
+    for side, word in (("down", "fell"), ("up", "rose")):
+        level = {"down": "below", "up": "above"}[side]
+        moved = re.sub(rf"(?i)\b(?:{side}side gap|gap[- ]{side}|{level} (?:the |its )?(?:previous|prior|last)(?: (?:day|session)(?:'s)?)? clos(?:e|ing)\b)", rf"\g<0> {word}", moved)
     for x, y in PAIRS:
         for one, other in ((x, y), (y, x)):
             m = one.search(held)
