@@ -7,6 +7,15 @@
    "key": "d6f28a3d034c5384",
    "reason": "The smaller pairs sheet is taken; its slide text still reads. The repeated names were not reproduced: 0 repeats on all 17 posts with a pairs sheet at our checkout, so that half is left out",
    "finding_commit": "c6d15b2be5acc0725c71552f7b412282267fbc8f"
+  },
+  {
+   "at": "2026-12-26T12:14:35+00:00",
+   "status": "IMPLEMENTED",
+   "key": "d6f28a3d034c5384",
+   "reason": "E-546, the pairs sheet only",
+   "finding_commit": "f5dd76495056171edbfb90769e6a588f1e8f2160",
+   "pr": "770",
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet"
   }
  ]
 }

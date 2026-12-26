@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 1,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 3,
   "REJECTED": 1,
   "REOPENED": 1,
   "REVIEWED": 6,
@@ -4742,15 +4741,17 @@
    "title": "The full review sends the same picture names three times and an oversized comparison sheet",
    "area": "engine/small_review.py, engine/cold_read.py, engine/recheck.py",
    "priority": "P3",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "The smaller pairs sheet is taken; its slide text still reads. The repeated names were not reproduced: 0 repeats on all 17 posts with a pairs sheet at our checkout, so that half is left out",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    770
+   ],
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T11:36:31+00:00",
-   "updated_at": "2026-12-26T11:54:38+00:00",
+   "updated_at": "2026-12-26T12:14:35+00:00",
    "revision": 1,
    "key": "d6f28a3d034c5384",
    "files": {
@@ -4771,6 +4772,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T11:54:38+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T12:14:35+00:00",
      "by": "account-1"
     }
    ]
