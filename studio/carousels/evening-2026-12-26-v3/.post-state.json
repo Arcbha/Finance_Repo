@@ -1,7 +1,7 @@
 {
  "counts": {
   "full": 2,
-  "changed": 4
+  "changed": 5
  },
  "decisions": [
   {
@@ -70,6 +70,18 @@
    "why": "slides 2 changed since the last look",
    "slides": [
     2
+   ]
+  },
+  {
+   "at": "2026-12-26T19:51:55+00:00",
+   "req": "build-20261227-010602-evening-2026-12-26-v3",
+   "attempt": "51999221770.1",
+   "action": "changed",
+   "why": "slides 1, 2, 6 changed since the last look",
+   "slides": [
+    1,
+    2,
+    6
    ]
   }
  ],
@@ -314,6 +326,30 @@
      "Indian IT and professional services firms get a promise of more predictable access."
     ]
    ]
+  },
+  {
+   "at": "2026-12-26T19:52:24+00:00",
+   "req": "build-20261227-010602-evening-2026-12-26-v3",
+   "attempt": "51999221770.1",
+   "action": "changed",
+   "slides": [
+    1,
+    2,
+    6
+   ],
+   "engine": "f1e76f663700",
+   "files": {
+    "01.mp4": "e963979fdbed29edf362f87224b107424cfc420d01b47ac778637310b5963cee",
+    "02.png": "226842b9dbdc8deddb4e28dc53d73b56c369ed557e9409153551c5981fb67260",
+    "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
+    "06.png": "312661f99ea7cb2d4434a658899adbd64f26bf8ce7a6f6feff14319fb5365a92",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   },
+   "blocking": [],
+   "asked": []
   }
  ],
  "rounds": [

@@ -11,19 +11,22 @@
       "stage": "done",
       "at": "2026-12-26T17:50:33Z",
       "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T19:53:05Z",
+      "note": "controller"
     }
   ],
   "command": "/evening 2026-12-26",
   "pipeline": "carousel",
   "status": "done",
   "stage": "done",
-  "updated": "2026-12-26T17:50:33Z",
+  "updated": "2026-12-26T19:53:05Z",
   "branch": "main",
   "where": "github",
-  "publish": "needs-repair",
-  "issues": [
-    "fresh reader: slide 2: ‘EU makes commitments across 144 service subsectors’ — \"Service subsectors\" is not explained here, so I had to guess that it means smaller branch"
-  ],
+  "publish": "ready",
+  "issues": [],
   "reader_question": "",
   "cost": {
     "session_pct": 0.0,
@@ -36,21 +39,21 @@
       "main": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.5
+        "minutes": 0.3
       }
     },
     "tokens": {
-      "input": 8,
-      "output": 4199,
+      "input": 4,
+      "output": 2650,
       "cache_read": 0,
-      "cache_write": 13201,
-      "total": 17408
+      "cache_write": 9968,
+      "total": 12622
     },
-    "minutes": 0.5,
+    "minutes": 0.3,
     "failovers": 0,
-    "finished": "2026-12-26T19:05:43+00:00",
+    "finished": "2026-12-26T19:52:20+00:00",
     "kind": "evening",
     "total_pct": 2.0,
-    "runs": 2
+    "runs": 3
   }
 }

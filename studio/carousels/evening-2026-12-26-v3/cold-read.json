@@ -1,91 +1,35 @@
 {
-  "export": "6028af984dd38dc23f7ff8f127afed3fd87b38063157b38113ddcfbd9f944e0d",
+  "export": "e1b2856c6aec02c9c92c83e55a9d140125f51e08592692d7196a02430319053b",
   "reader": "sonnet",
-  "at": "2026-12-26T19:05:46+00:00",
-  "what": "The EU has committed to giving Indian firms, including IT and professional services firms, more predictable access across 144 service subsectors under a trade agreement with India.",
-  "why": "It is part of the India-EU Free Trade Agreement signed in Brussels, where the commitments run both ways after nearly two decades of negotiations.",
-  "soWhat": "Indian IT and professional services companies may get steadier business access to the EU once the deal takes effect, though the European Parliament still has to agree.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 1,
-      "line": "The European Parliament must still agree.",
-      "why": "Slide 1 never mentions a trade agreement or India-EU deal, so I had to guess what the Parliament must agree to."
-    },
-    {
-      "slide": 1,
-      "line": "EU pledges steadier access",
-      "why": "The headline does not say access to what or for whom, or steadier than what; I had to guess it means Indian firms selling services into the EU market."
-    },
-    {
-      "slide": 2,
-      "line": "Indian IT and professional services firms get a promise of more predictable access.",
-      "why": "The sentence does not say access to what or where, or what makes it more predictable, so I had to infer that it means doing business in the EU market."
-    }
-  ],
-  "repeats": [
-    {
-      "slides": [
-        2,
-        6
-      ],
-      "figure": "Definition of a subsector",
-      "why": "Slide 2 already says subsectors are narrower service areas, and slide 6 explains the same term again with nothing new."
-    }
-  ],
+  "at": "2026-12-26T19:52:22+00:00",
+  "what": "India and the EU signed a trade agreement in which the EU promises Indian service firms more predictable access in 144 areas of services and India makes promises to EU businesses in 102, though the European Parliament has yet to agree.",
+  "why": "The slides present these promises as part of a two-way Free Trade Agreement, reached after nearly two decades of negotiations, that gives each side's businesses more predictable access to the other's market.",
+  "soWhat": "Indian IT, professional services and goods exporters could benefit once the deal takes effect, possibly provisionally around summer 2027, while EU firms also get steadier access to India.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
   "desk": {
     "rule": "I checked dates and status hardest; slide 3's present-tense tax cut overstated an agreement still awaiting consent.",
     "slide3": "Two hands sign a sheet on the cover's EU container above the words, and every line reads fully.",
     "figures": [
       {
-        "slide": 1,
-        "figure": "144",
-        "fact": "F03",
-        "ok": true
-      },
-      {
-        "slide": 1,
-        "figure": "26 December",
-        "fact": "none",
-        "ok": true
-      },
-      {
         "slide": 2,
         "figure": "144",
         "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "102",
+        "fact": "F04",
         "ok": true
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 1,
-        "change": "In the dek, name the India–EU trade agreement as what the European Parliament must still approve."
-      },
-      {
-        "slide": 1,
-        "change": "Make clear the steadier access is for Indian businesses selling services in the EU."
-      },
-      {
-        "slide": 2,
-        "set": {
-          "dek": "Indian IT and professional services firms are promised more predictable access to EU markets.",
-          "body": [
-            "The EU pledged this access under its trade agreement with India.",
-            "The pledge covers IT, IT-enabled services and professional services."
-          ]
-        }
-      }
-    ],
-    "question": {
-      "slide": 2,
-      "understood": true,
-      "missing": "none",
-      "kind": "minor"
-    },
+    "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "The figure matches F03, and the remaining wording points are small clarity improvements."
+    "why": "Both figures match confirmed facts, the earlier review points are settled, and my blind reading found no confusion."
   },
   "freshness": {
     "elements": [
@@ -109,19 +53,24 @@
     "verdict": "PASS",
     "why": "Layouts repeat house habits, but the container office and signing scene are new, and nothing resting returns."
   },
+  "motion": {
+    "review": "pass: The doors swing outward and ease back, widely enough to hide some stars, while ground and text stay still."
+  },
   "recheck": {
     "slides": [
-      2
+      1,
+      2,
+      6
     ],
-    "first": "97c97efbaf5b8835"
+    "first": "6028af984dd38dc2"
   },
   "files": {
-    "01.mp4": "28bbe196f393aed0469b57d4ef5d76e4e2af239be8cd250434c2be2ab1ae1ffc",
-    "02.png": "f71d04a0a662e5f4fd155831a565599688739e75743290c6076e9c974ba58301",
+    "01.mp4": "e963979fdbed29edf362f87224b107424cfc420d01b47ac778637310b5963cee",
+    "02.png": "226842b9dbdc8deddb4e28dc53d73b56c369ed557e9409153551c5981fb67260",
     "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
     "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
     "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
-    "06.png": "1a3aa767ed5e70dff8d93c52176ca90d9935d91aae87b65ce3b331999fff55f8",
+    "06.png": "312661f99ea7cb2d4434a658899adbd64f26bf8ce7a6f6feff14319fb5365a92",
     "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
     "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
   },
@@ -143,6 +92,6 @@
     "F05": "152753b49dd56f3b",
     "F06": "980a5eda5f16749b"
   },
-  "cover": "2c84d472abe0e2a3",
+  "cover": "e643689f13c416b5",
   "rules": 1
 }
