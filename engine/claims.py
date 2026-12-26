@@ -336,6 +336,10 @@ NOT_THEIRS = re.compile(r"\b(?:[Ii]ts |[Tt]he |[A-Z]\w+(?:[’']s)? )?(?:(?:[Ss]
                         r"(₹[\d.,]+(?: (?:lakh )?crore| lakh)?) (?:in|of|as) (?:reported )?((?:[a-z-]+ )?(?:revenue|sales|turnover)|net (?:profit|income))\b")
 
 
+OWNERS_TURNED = re.compile(r"\b(?:[Ii]ts |[Tt]he )?(?:(?:[Ss]hare|[Ss]tock)holders|[Ii]nvestors|[Oo]wners) (went|moved|swung|turned) (from (?:a )?(?:net )?"
+                           r"(?:loss|profit)\b[^.]*? to (?:a )?(?:net )?(?:loss|profit)\b)")
+
+
 def companys_own(s):
     """"Its shareholders got ₹4,889 crore in reported revenue": revenue and profit are the company's, nobody was paid them. The line had to
     name its readers and gave them the company's sales (evening-2026-12-24-v2, E-436) → [what changed]"""
@@ -343,6 +347,7 @@ def companys_own(s):
     for box, k in [(s, k) for k in ("heading", "dek") if isinstance(s.get(k), str)] + [
             (s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) for i, x in enumerate(s[k]) if isinstance(x, str)]:
         new = NOT_THEIRS.sub(lambda m: ("The company" if not m.start() or m.string[:m.start()].rstrip()[-1:] in ".!?" else "the company") + f" reported {m[1]} in {m[2]}", box[k])
+        new = OWNERS_TURNED.sub(lambda m: ("The company" if not m.start() or m.string[:m.start()].rstrip()[-1:] in ".!?" else "the company") + f" {m[1]} {m[2]}", new)
         if new != box[k]:
             out.append(f"“{box[k]}” gives the company's own figure to its owners: “{new}”")
             box[k] = new
