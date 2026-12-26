@@ -9,7 +9,8 @@ import poster
 import soft_motion
 
 HERE = Path(__file__).parent
-PLATE = HERE / "fixtures/covers/barrier-plate.jpg"      # midday-2026-12-25-v2: its bought clip broke the bar and dropped it over the headline
+PLATE = HERE / "fixtures/covers/barrier-clean-plate.jpg"      # midday-2026-12-25-v2: its bought clip broke the bar and dropped it over the headline
+TWO = HERE / "fixtures/covers/barrier-plate.jpg"              # the same cover as it was bought, with a short second striped piece under the bar
 ACTION = "The giant striped boom sways gently on its post, its free end rising a few degrees and settling back, in one slow, steady repeating cycle."
 
 
@@ -57,3 +58,21 @@ def test_a_bar_that_would_rise_behind_the_words_is_left_alone(tmp_path):
 @pytest.mark.parametrize("name", ["balloon", "drapes"])
 def test_a_picture_without_a_striped_bar_is_left_to_a_bought_clip(name):
     assert "bar" in soft_motion.make(HERE / f"fixtures/covers/{name}-plate.jpg", ACTION, None)["why"]
+
+
+def test_a_second_striped_piece_by_the_bar_is_not_left_behind():
+    """the first loop of this cover left it standing, and the review took it for a broken part (E-584)"""
+    why = soft_motion.make(TWO, ACTION, None)["why"]
+    assert "second striped piece stands under the bar" in why and "paint it out" in why
+
+
+def test_the_piece_is_seen_above_the_bar_too_and_one_colour_is_no_piece():
+    img = cv2.imread(str(PLATE))
+    purple, cream = (tuple(int(v) for v in img[y, x]) for y, x in ((230, 230 - 105), (232, 170)))
+    y = lambda x: int(212 - .25 * (x - 60))  # noqa: E731                  # just above the bar's upper edge, over plain ground
+    for right, says in ((cream, "above"), (purple, None)):
+        page = img.copy()
+        for x0, x1, c in ((8, 40, purple), (40, 72, right)):
+            cv2.fillPoly(page, [np.array([(x0, y(x0)), (x1, y(x1)), (x1, y(x1) - 34), (x0, y(x0) - 34)])], c)
+        why = soft_motion.bar(page)[1]
+        assert (says in why) if says else soft_motion.bar(page)[0] is not None, why

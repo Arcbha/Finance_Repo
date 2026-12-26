@@ -3948,3 +3948,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the check for unexplained words knows the glossary's terms and abbreviations only, and never asked whether the post explains a word later. Once slide 2 explained it too, the reader named the repeat on slide 6.
 - Rule: a sentence that only says what a common word means belongs on the first body slide that uses the word. Code moves it there before anything is drawn; a sentence told elsewhere makes room, never a figure or a condition. A later slide with nothing else to say gets a new line in the writer's next round. Where it does not fit, the writer is asked. The cover may use the word.
 - Check: engine/test_meaning_first.py; clear_copy.late_meanings, meaning_first.
+
+## E-584 · A second striped piece under the barrier was left behind when the bar rose · 2026-12-27
+- Symptom: midday-2026-12-25-v2's free loop lifted the bar, and the review read a short striped piece near the post as a broken part.
+- Cause: the piece was painted in the bought picture. The code that finds the bar (E-574) measured the bar and never looked beside it.
+- Rule: rows along the bar are read on both sides of it. The bar's own two stripe colours side by side, over one place in three rows, are a second piece: the lift is refused and says to paint the piece out first (E-581 keeps the cleaned picture verified). A post in one of the colours is none.
+- Check: engine/test_barrier_boom.py, on the cover as bought and as cleaned.
