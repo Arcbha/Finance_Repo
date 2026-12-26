@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 4,
+  "ADAPTED": 3,
   "CLOSED": 51,
   "DEFERRED": 8,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 3,
   "REVIEWED": 11,
   "WITHDRAWN": 1
  },
@@ -3647,15 +3647,17 @@
    "title": "Tell a financial period in months, only where the article shows the year ends in March",
    "area": "engine/period_words.py (new), engine/fact_pack.py, engine/slide_build.py",
    "priority": "P2",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Own version with stricter evidence: half-year accounts to September do not prove a March year end, because a September year has them too",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    762
+   ],
+   "outcome": "Offline only; no paid build measured yet",
    "related": "A1-20261226-write-financial-periods-in-months-a-newcomer-can-read",
    "submitted_at": "2026-12-26T07:36:05+00:00",
-   "updated_at": "2026-12-26T10:06:03+00:00",
+   "updated_at": "2026-12-26T10:18:56+00:00",
    "revision": 1,
    "key": "b4af505950c53270",
    "files": {
@@ -3681,6 +3683,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T10:06:03+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T10:18:56+00:00",
      "by": "account-1"
     }
    ]

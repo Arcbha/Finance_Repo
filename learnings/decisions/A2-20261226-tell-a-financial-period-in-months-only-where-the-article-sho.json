@@ -16,6 +16,16 @@
    "finding_commit": "5d1f24da88b27b1f703566dade5eeaef9e104ed7",
    "reproduced": "10 saved facts and 2 slide lines change, no new finding opens",
    "overlap": "none"
+  },
+  {
+   "at": "2026-12-26T10:18:56+00:00",
+   "status": "IMPLEMENTED",
+   "key": "b4af505950c53270",
+   "reason": "Merged in our own version",
+   "finding_commit": "e0e006c8d205e219a7298b5384587fcbf43e1dab",
+   "pr": "762",
+   "commit": "2fd5182c281e9b26dd935502ef50f5ca208693e0",
+   "outcome": "Offline only; no paid build measured yet"
   }
  ]
 }
