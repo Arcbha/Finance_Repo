@@ -149,7 +149,8 @@
     "open tray of gold coins, bars and bangles",
     "tray of gold coins, bangles and bars",
     "photo band of gold coins, bars and chains in a tray",
-    "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover"
+    "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover",
+    "woman tipping a pot with one coin beside rail tracks"
    ],
    "concepts": [
     "coin",
@@ -550,7 +551,9 @@
     "photo band of a factory floor across the top over the headline",
     "tanker and port cranes photo band along the foot under text",
     "trading floor photo band along the foot under text",
-    "photo band of a lit desk lamp and chart screens across the top over the headline"
+    "photo band of a lit desk lamp and chart screens across the top over the headline",
+    "photo band across the top over headline and two text blocks",
+    "headline and table over a photo band at the foot"
    ],
    "concepts": [
     "block",
@@ -1344,7 +1347,8 @@
    "aliases": [
     "ruled two-column table of index rows with thin magnitude bars at the foot",
     "small stat table of index rows",
-    "headline over ruled table of index rows"
+    "headline over ruled table of index rows",
+    "label and value table rows under a headline"
    ],
    "concepts": [
     "bars",
@@ -10646,7 +10650,8 @@
    "name": "apartment rooftops with water tanks and lit windows along the cover foot",
    "aliases": [
     "rooftop skyline with water tanks and two lit windows along the foot of the cover",
-    "empty boardroom with city window photo across the upper half"
+    "empty boardroom with city window photo across the upper half",
+    "refinery towers and storage tanks"
    ],
    "concepts": [
     "apartment",
@@ -11447,6 +11452,74 @@
     "men",
     "phon",
     "row"
+   ]
+  },
+  "E1177": {
+   "name": "illustrated fuel nozzle pouring golden liquid into a brass pot",
+   "aliases": [],
+   "concepts": [
+    "bras",
+    "fuel",
+    "golden",
+    "illustrat",
+    "liquid",
+    "nozzle",
+    "pot",
+    "pour"
+   ]
+  },
+  "E1178": {
+   "name": "woman in a saree holding a big brass pot",
+   "aliases": [],
+   "concepts": [
+    "bras",
+    "figure",
+    "hold",
+    "pot",
+    "saree"
+   ]
+  },
+  "E1179": {
+   "name": "empty fuel station forecourt at dusk",
+   "aliases": [],
+   "concepts": [
+    "empty",
+    "forecourt",
+    "fuel",
+    "station",
+    "time"
+   ]
+  },
+  "E1180": {
+   "name": "modern stone office building frontage",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "frontage",
+    "modern",
+    "office",
+    "stone"
+   ]
+  },
+  "E1181": {
+   "name": "rail tracks under a signal gantry",
+   "aliases": [],
+   "concepts": [
+    "gantry",
+    "rail",
+    "signal",
+    "track"
+   ]
+  },
+  "E1182": {
+   "name": "steel food trolley on a station platform",
+   "aliases": [],
+   "concepts": [
+    "food",
+    "platform",
+    "station",
+    "steel",
+    "trolley"
    ]
   }
  },

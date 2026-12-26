@@ -1,0 +1,23 @@
+{
+  "step": "dry",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 94.1,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v2/carousel.json": "1494c4fdb008942c6a47328dff89006d8d1947daaa4a4b1d2447970657a739d5",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-26-v2-cover/cover-spec.json": "3870029ae343f4bd61fc87d5897983f877aa3a079b871dfab590dc7f70566cde",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v2/color.json": "745bad3341c4008c6dfd6034b6f677ab2617d0495e66781c02d8c145202ba0dc"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v2/.dry-run.json": "3f597c98356eeb0696d7f18cb10bfc0d07ce07d3e83db153509ed917231df061"
+  },
+  "at": "2026-12-26T05:46:26+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1"
+}

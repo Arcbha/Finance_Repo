@@ -1,0 +1,109 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-26T05:51:57+00:00",
+   "req": "build-20261226-094002-midday-2026-12-26-v2",
+   "attempt": "51903589133.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the action was too small to see on a phone [cover put back:   review studio/posters/midday-2026-12-26-v2-cover/loop-strip.jpg at phone size: is it the named action — \"The broad golden sheet pours steadily from the giant nozzle down into the brass pot in one sm]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "6b1377483a6af1cb653ebd8c5b99166d34f8ca8ef1a53760a6e8c21367a2c06f",
+    "02.png": "c73d2fa3f61dda3a6845980d8f957f8901bdb134543a9ca988e75415230641fa",
+    "03.png": "c01f694f163ef639d7081c3ca3fd2b5986af8bff14555737d59e477bfe0de45a",
+    "04.png": "5c98aa712c588a28e403cc7bca6890d23c849f83c76959ecae8f0565fc8d9ae8",
+    "05.png": "7da5334706e436920f2f2cd38b21c89b43f89eac22bf8722c67e3fca2167738c",
+    "06.png": "a9ff7c62a57c5c9ceec1279846d1245bb8ed629d76af4d175346551b30158b1a",
+    "07.png": "3bf1f88ff389750dec29eca3e630becbc43230f21f4c0b707ca0036864f91444",
+    "08.png": "464274df5e50620cea8f14156b0645d9d5b62d2454d5c489e0791676b65067a8"
+   }
+  },
+  {
+   "at": "2026-12-26T05:55:24+00:00",
+   "req": "build-20261226-094002-midday-2026-12-26-v2",
+   "attempt": "51903589133.1",
+   "stage": "review",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s8-copy-other",
+     "slide": 8,
+     "what": "the closing promises what slide 7 already told (IRCTC dividend decision pending): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in the heading"
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Say the 100% is of face value, so nobody reads it as all profit."
+    }
+   ],
+   "asked": true,
+   "files": {
+    "01.png": "6b1377483a6af1cb653ebd8c5b99166d34f8ca8ef1a53760a6e8c21367a2c06f",
+    "02.png": "c73d2fa3f61dda3a6845980d8f957f8901bdb134543a9ca988e75415230641fa",
+    "03.png": "c01f694f163ef639d7081c3ca3fd2b5986af8bff14555737d59e477bfe0de45a",
+    "04.png": "5c98aa712c588a28e403cc7bca6890d23c849f83c76959ecae8f0565fc8d9ae8",
+    "05.png": "7da5334706e436920f2f2cd38b21c89b43f89eac22bf8722c67e3fca2167738c",
+    "06.png": "a9ff7c62a57c5c9ceec1279846d1245bb8ed629d76af4d175346551b30158b1a",
+    "07.png": "3bf1f88ff389750dec29eca3e630becbc43230f21f4c0b707ca0036864f91444",
+    "08.png": "464274df5e50620cea8f14156b0645d9d5b62d2454d5c489e0791676b65067a8"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T05:52:35+00:00",
+   "req": "build-20261226-094002-midday-2026-12-26-v2",
+   "attempt": "51903589133.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T05:53:44+00:00",
+   "req": "build-20261226-094002-midday-2026-12-26-v2",
+   "attempt": "51903589133.1",
+   "action": "full",
+   "slides": [],
+   "engine": "b78f3ee1c652",
+   "files": {
+    "01.png": "6b1377483a6af1cb653ebd8c5b99166d34f8ca8ef1a53760a6e8c21367a2c06f",
+    "02.png": "c73d2fa3f61dda3a6845980d8f957f8901bdb134543a9ca988e75415230641fa",
+    "03.png": "c01f694f163ef639d7081c3ca3fd2b5986af8bff14555737d59e477bfe0de45a",
+    "04.png": "5c98aa712c588a28e403cc7bca6890d23c849f83c76959ecae8f0565fc8d9ae8",
+    "05.png": "7da5334706e436920f2f2cd38b21c89b43f89eac22bf8722c67e3fca2167738c",
+    "06.png": "a9ff7c62a57c5c9ceec1279846d1245bb8ed629d76af4d175346551b30158b1a",
+    "07.png": "3bf1f88ff389750dec29eca3e630becbc43230f21f4c0b707ca0036864f91444",
+    "08.png": "464274df5e50620cea8f14156b0645d9d5b62d2454d5c489e0791676b65067a8"
+   },
+   "blocking": [
+    {
+     "id": "s0-plan-repeat",
+     "slide": null,
+     "what": "2.34% and 46.89% is told twice (slides [6, 6]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s8-copy-other",
+     "slide": 8,
+     "what": "the closing promises what slide 7 already told (IRCTC dividend decision pending): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in the heading"
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Say the 100% is of face value, so nobody reads it as all profit."
+    }
+   ]
+  }
+ ]
+}

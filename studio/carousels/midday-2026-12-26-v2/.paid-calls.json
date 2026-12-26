@@ -3,27 +3,27 @@
   "step": "facts",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-26T03:54:01+00:00",
-  "req": "build-20261226-082612-midday-2026-12-26-v2",
-  "attempt": "51891948588.1",
+  "at": "2026-12-26T05:40:33+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
   "reply": {
-   "id": "5ed1c973-c044-4940-ac7b-923a313d22fd",
+   "id": "d0b98a95-827d-408c-9c95-fe6e7fb1b51c",
    "type": "message",
    "role": "assistant",
    "model": "deepseek-flash",
    "content": [
     {
      "type": "text",
-     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Indian Oil Corporation has announced a Rs 3 per equity share interim dividend for financial year 2026-27, with Wednesday, December 30, fixed as the record date.\", \"who\": \"Indian Oil shareholders and PSU dividend investors\", \"sources\": [\"S01\"], \"why\": \"Indian Oil announced an interim dividend for FY27 and set the record date.\", \"background\": \"Indian Oil Corporation is an oil and gas PSU; the record date decides who can receive the dividend.\", \"compare\": \"Rs 3 per equity share interim dividend for FY27.\"}, {\"id\": \"F02\", \"text\": \"Indian Oil Corporation shares closed 0.48% higher at Rs 146.70 per share on BSE on Thursday, December 24.\", \"who\": \"Indian Oil shareholders and retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Indian Oil Corporation is an oil and gas PSU listed on BSE.\", \"compare\": \"Up 0.48% from the previous close.\"}, {\"id\": \"F03\", \"text\": \"IRCON International's board approved an interim dividend of Rs 2 per equity share, representing 100% of the stock's Rs 2 face value, with Thursday, December 31, as the record date.\", \"who\": \"IRCON shareholders and PSU dividend investors\", \"sources\": [\"S01\"], \"why\": \"IRCON's board approved an interim dividend and fixed the record date.\", \"background\": \"IRCON International is a Navratna PSU; the record date decides dividend eligibility.\", \"compare\": \"100% of the stock's Rs 2 face value.\"}, {\"id\": \"F04\", \"text\": \"RVNL has announced a Re 1 per share dividend for FY27, with Thursday, December 31, as the record date.\", \"who\": \"RVNL shareholders and PSU dividend investors\", \"sources\": [\"S01\"], \"why\": \"RVNL announced a FY27 dividend and fixed the record date.\", \"background\": \"Rail Vikas Nigam Limited is a PSU; the record date decides who receives the dividend.\", \"compare\": \"Re 1 per share dividend for FY27.\"}, {\"id\": \"F05\", \"text\": \"IRCTC's board is scheduled to consider and approve a dividend for FY27 on Monday, December 28, and the railway PSU has fixed Friday, January 1, as the record date.\", \"who\": \"IRCTC shareholders and PSU dividend investors\", \"sources\": [\"S01\"], \"why\": \"IRCTC's board will consider the FY27 dividend and has fixed the record date.\", \"background\": \"IRCTC is a railway PSU; the record date determines shareholder eligibility for the payout.\", \"compare\": \"Dividend for FY27 to be considered on December 28.\"}, {\"id\": \"F06\", \"text\": \"IRCTC shares closed 0.98% lower at Rs 425.45 per share on BSE on Thursday, December 24.\", \"who\": \"IRCTC shareholders and retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"IRCTC is a railway PSU listed on BSE.\", \"compare\": \"Down 0.98% from the previous close.\"}]}"
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"Indian Oil Corporation has announced an interim dividend of ₹3 per equity share for FY27 and fixed Wednesday, 30 December 2026 as the record date.\",\n      \"who\": \"Indian retail investors holding or tracking Indian Oil\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"Indian Oil Corporation is an oil and gas PSU; the record date decides who is eligible for the payout.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"Indian Oil shares closed 0.48% higher at ₹146.70 per share on BSE on Thursday, 24 December 2026.\",\n      \"who\": \"Indian retail investors tracking Indian Oil\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"Indian Oil Corporation is an oil and gas PSU that declared a ₹3 interim dividend for FY27.\",\n      \"compare\": \"Previous close on BSE\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"IRCON International's board approved an interim dividend of ₹2 per equity share, representing 100% of the stock's ₹2 face value, with a record date of Thursday, 31 December 2026.\",\n      \"who\": \"Indian retail investors holding or tracking IRCON International\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"IRCON International is a Navratna PSU; the record date decides eligibility for the payout.\",\n      \"compare\": \"Face value of ₹2 per share\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"RVNL has announced a dividend of Re 1 per share for FY27 and fixed Thursday, 31 December 2026 as the record date.\",\n      \"who\": \"Indian retail investors holding or tracking RVNL\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"Rail Vikas Nigam Limited is a railway PSU; the record date decides who is eligible for the payout.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"IRCTC's board is scheduled to consider and approve a dividend for FY27 on Monday, 28 December 2026, with Friday, 1 January 2027 fixed as the record date.\",\n      \"who\": \"Indian retail investors holding or tracking IRCTC\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"IRCTC is the railway PSU handling tourism and catering; the record date decides who is eligible.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"IRCTC shares closed 0.98% lower at ₹425.45 per share on BSE on Thursday, 24 December 2026.\",\n      \"who\": \"Indian retail investors tracking IRCTC\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"IRCTC is the railway PSU handling tourism and catering; its board meets on 28 December for a FY27 dividend.\",\n      \"compare\": \"Previous close on BSE\"\n    }\n  ]\n}"
     }
    ],
    "stop_reason": "end_turn",
    "stop_sequence": null,
    "usage": {
-    "input_tokens": 1140,
+    "input_tokens": 244,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 128,
-    "output_tokens": 706,
+    "cache_read_input_tokens": 1024,
+    "output_tokens": 692,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -49,5 +49,495 @@
   "req": "build-20261226-082612-midday-2026-12-26-v2",
   "attempt": "51891948588.1",
   "refused_reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F03\",\n      \"who\": \"people who own railway shares\",\n      \"heading\": \"How much cash did IRCON International approve?\",\n      \"dek\": \"The railway builder's dividend has a condition for people who own railway shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"The cash amount and the qualifying day tell you different things.\"],\n      \"picture\": {\n        \"subject\": \"Railway construction equipment beside a track under construction\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows what the company builds.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F04\",\n      \"who\": \"Rail Vikas share owners\",\n      \"heading\": \"Rail Vikas Nigam Limited announces a dividend\",\n      \"dek\": \"Eligible Rail Vikas share owners get cash from the railway builder. The next detail is when your name counts.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Cash per share\", \"value\": \"Re 1\"},\n        {\"name\": \"Financial year\", \"value\": \"FY27\"}\n      ],\n      \"picture\": {\n        \"subject\": \"A railway construction crew beside an oversized coin without markings\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Connects the payout to the company's work.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The next detail is when your name counts.\",\n      \"pays\": \"It identifies the other railway builder and gives its declared payout.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian Oil Corporation buyers\",\n      \"heading\": \"Indian Oil Corporation closes at ₹146.70 per share\",\n      \"dek\": \"Indian Oil Corporation buyers paid that price at Thursday's close in the oil refiner's shares.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Shares must already be in your account.\",\n        \"Buying on the record date is late.\",\n        \"Cash paid out isn't profit earned.\"\n      ],\n      \"picture\": {\n        \"subject\": \"Oil refining towers and storage tanks without readable signs\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the business behind the quoted share price.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Cash paid out isn't profit earned.\",\n      \"pays\": \"It distinguishes the price you pay from the account check that decides dividend eligibility.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F07\",\n      \"who\": \"Rail Vikas share holders\",\n      \"heading\": \"Rail Vikas shares fell over a year\",\n      \"dek\": \"Rail Vikas share holders can receive cash even as their shares lose value.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Down 2.34% from two weeks earlier.\",\n        \"Down 46.89% from a year earlier.\",\n        \"A railway peer also fell on Thursday.\"\n      ],\n      \"picture\": {\n        \"subject\": \"A trading screen with a falling share price trace and no readable labels\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the share price rather than the dividend.\"\n      },\n      \"kind\": \"chart\",\n      \"openLine\": \"A railway peer also fell on Thursday.\",\n      \"pays\": \"It shows that a cash payout can coexist with a fall in market value.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"train catering share buyers\",\n      \"heading\": \"Indian Railway Catering and Tourism Corporation shares fell\",\n      \"dek\": \"At Thursday's close, train catering share buyers paid less than at the previous close.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Thursday's close\", \"value\": \"₹425.45 per share\"},\n        {\"name\": \"Move vs previous close\", \"value\": \"Down 0.98%\"}\n      ],\n      \"picture\": {\n        \"subject\": \"A railway catering worker serving a meal on an Indian train\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the catering business behind the shares.\"\n      },\n      \"kind\": \"photo\",\n      \"pays\": \"It gives the railway catering peer's entry price at the last finished close.\",\n      \"whoTold\": true\n    }\n  ]\n}"
+ },
+ "plan-286d93faf92ba705a845": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-26T05:40:40+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"Indian Oil Corporation’s payout and record date explain who gets the cash.\"},\n    {\"key\": \"F03\", \"why\": \"IRCON International’s payout shows why face value is not the market price.\"},\n    {\"key\": \"F04\", \"why\": \"Rail Vikas Nigam Limited has a separate payout with the same eligibility deadline.\"},\n    {\"key\": \"F07\", \"why\": \"Rail Vikas Nigam Limited’s price history puts its cash payout in context.\"},\n    {\"key\": \"F06\", \"why\": \"The railway catering company has a board decision to watch, not a confirmed payout.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Who gets the Indian Oil Corporation dividend?\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"The oil and gas company announced ₹3 per share.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3, 4],\n      \"insight\": \"The cash amount and the date that decides who gets it answer different questions.\"\n    },\n    \"REHOOK 1\": \"A dividend announcement does not tell you who gets paid.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"A payout, a closing share price and a price return are separate measures.\"\n    },\n    \"CLOSING\": \"Watch whether the board approves a payout when it meets.\",\n    \"CTA\": \"Follow The Rupee Magazine for the next dividend decision.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian Oil Corporation share buyers\",\n      \"heading\": \"Who gets the Indian Oil Corporation dividend?\",\n      \"dek\": \"Indian Oil Corporation share buyers need to check when their shares reach their account.\",\n      \"block\": \"para\",\n      \"copy\": [\"The government-owned oil and gas company has announced a cash payment to eligible owners.\"],\n      \"picture\": {\n        \"subject\": \"An Indian Oil Corporation refinery with no visible signage\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the business behind the payment.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"its shareholders\",\n      \"heading\": \"Indian Oil Corporation sets its dividend record date\",\n      \"dek\": \"The oil and gas company announced ₹3 per share. Only its shareholders who qualify get the cash.\",\n      \"block\": \"para\",\n      \"copy\": [\"The record date is Wednesday, 30 December 2026 and decides who qualifies.\"],\n      \"kind\": \"number\",\n      \"openLine\": \"The record date is Wednesday, 30 December 2026 and decides who qualifies.\",\n      \"pays\": \"It gives the cash amount and the day that decides eligibility.\",\n      \"picture\": {\n        \"subject\": \"Oil storage tanks at an Indian Oil Corporation refinery without visible lettering\",\n        \"kind\": \"literal\",\n        \"why\": \"Keeps the payout tied to the company making it.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F04\",\n      \"who\": \"Rail Vikas Nigam Limited share buyers\",\n      \"heading\": \"Rail Vikas Nigam Limited announces a dividend\",\n      \"dek\": \"Rail Vikas Nigam Limited share buyers can qualify for Re 1 per share from the government-owned railway company.\",\n      \"block\": \"para\",\n      \"copy\": [\"A dividend announcement does not tell you who gets paid.\"],\n      \"kind\": \"photo\",\n      \"openLine\": \"A dividend announcement does not tell you who gets paid.\",\n      \"pays\": \"It shows that another railway company announced cash for eligible owners.\",\n      \"picture\": {\n        \"subject\": \"Railway tracks being laid at a construction site without signs\",\n        \"kind\": \"place\",\n        \"why\": \"Makes the railway business concrete.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F03\",\n      \"who\": \"IRCON International share buyers\",\n      \"heading\": \"IRCON International sets its payout cutoff\",\n      \"dek\": \"IRCON International share buyers need the Navratna government-owned company’s shares already in their account. Buying on the cutoff day is too late.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"The record date is\", \"value\": \"Thursday, 31 December 2026\"},\n        {\"name\": \"Cash example per eligible share\", \"value\": \"₹2\"}\n      ],\n      \"kind\": \"steps\",\n      \"openLine\": \"Buying on the cutoff day is too late.\",\n      \"pays\": \"It explains why buying on the record date does not qualify.\",\n      \"picture\": {\n        \"subject\": \"A hand holding a phone with an abstract shareholding display and no readable text\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the account where the shares need to arrive.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian Oil Corporation share buyers\",\n      \"heading\": \"Indian Oil Corporation closes higher on BSE\",\n      \"dek\": \"Indian Oil Corporation share buyers had a market price of ₹146.70 per share at Thursday’s close.\",\n      \"block\": \"para\",\n      \"copy\": [\"On Thursday, 24 December, the share price rose 0.48% vs the previous close.\"],\n      \"kind\": \"data-art\",\n      \"openLine\": \"On Thursday, 24 December, the share price rose 0.48% vs the previous close.\",\n      \"pays\": \"It separates what a share costs from whether the buyer gets the cash.\",\n      \"picture\": {\n        \"subject\": \"A share-price screen with an unlabelled rising line and no readable words\",\n        \"kind\": \"market\",\n        \"why\": \"Shows a price move rather than a cash payment.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F07\",\n      \"who\": \"owners of Rail Vikas Nigam Limited shares\",\n      \"heading\": \"Rail Vikas Nigam Limited shares fall over a year\",\n      \"dek\": \"The market value fell for owners of Rail Vikas Nigam Limited shares, separately from any cash payout.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Share price vs two weeks earlier\", \"value\": \"Down 2.34%\"},\n        {\"name\": \"Share price vs one year earlier\", \"value\": \"Down 46.89%\"}\n      ],\n      \"kind\": \"chart\",\n      \"pays\": \"It contrasts a one-session rise with a dividend-paying company’s longer price decline.\",\n      \"picture\": {\n        \"subject\": \"An unlabelled share-price display with a declining line\",\n        \"kind\": \"market\",\n        \"why\": \"Makes the difference between a cash payout and a price decline visible.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F06\",\n      \"who\": \"owners of Indian Railway Catering and Tourism Corporation shares\",\n      \"heading\": \"Indian Railway Catering and Tourism Corporation weighs a dividend\",\n      \"dek\": \"Owners of Indian Railway Catering and Tourism Corporation shares await the railway tourism and catering company’s board meeting on 28 December.\",\n      \"block\": \"para\",\n      \"copy\": [\"Watch whether the board approves a payout when it meets.\"],\n      \"kind\": \"sentence\",\n      \"pays\": \"It separates the next board decision from payouts already announced.\",\n      \"picture\": {\n        \"subject\": \"A meal tray being served inside an Indian passenger train with no visible branding\",\n        \"kind\": \"product\",\n        \"why\": \"Shows the railway catering business behind the pending decision.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F06\",\n      \"who\": \"owners of Indian Railway Catering and Tourism Corporation shares\",\n      \"heading\": \"Indian Railway Catering and Tourism Corporation has a decision ahead\",\n      \"dek\": \"Owners of Indian Railway Catering and Tourism Corporation shares still await a dividend decision.\",\n      \"picture\": {\n        \"subject\": \"A passenger train at a platform with no readable signage\",\n        \"kind\": \"place\",\n        \"why\": \"Connects the follow line to the railway dividend story.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for railway dividend dates and payouts.\",\n    \"last\": \"Follow The Rupee Magazine for the next dividend decision.\"\n  },\n  \"caption\": \"Buying a share on the record date is too late for the dividend.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"case-file\",\n    \"shapeWhy\": \"The slides trace who qualifies, then separate dividend cash from what happens to a share’s price.\",\n    \"companies\": [\n      \"Indian Oil Corporation\",\n      \"Rail Vikas Nigam Limited\",\n      \"IRCON International\",\n      \"Indian Railway Catering and Tourism Corporation\"\n    ],\n    \"effect\": {\n      \"slide\": 2,\n      \"text\": \"Only its shareholders who qualify get the cash.\"\n    },\n    \"insight\": {\n      \"line\": \"A dividend announcement does not tell you who gets paid.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"The oil and gas company announced ₹3 per share.\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Cash example per eligible share: ₹2\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It names the company, gives the payout and cutoff, and explains why buying on the cutoff day is too late.\"\n    }\n  }\n}"
+ },
+ "plan-c6e85e37aa597baff89f": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-26T05:41:40+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F04\",\n      \"who\": \"Rail Vikas share buyers\",\n      \"heading\": \"Rail Vikas Nigam Limited declares a dividend\",\n      \"dek\": \"Rail Vikas share buyers can qualify for Re 1 per share from the government-owned railway company.\",\n      \"block\": \"para\",\n      \"copy\": [\"The declared amount alone doesn't tell you whether you qualify.\"],\n      \"kind\": \"photo\",\n      \"openLine\": \"The declared amount alone doesn't tell you whether you qualify.\",\n      \"pays\": \"It shows another declared payout where the amount and eligibility are separate.\",\n      \"picture\": {\n        \"subject\": \"Railway tracks being laid at a construction site without signs\",\n        \"kind\": \"place\",\n        \"why\": \"Makes the railway business concrete.\"\n      },\n      \"whoTold\": true\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F03\",\n      \"who\": \"IRCON International share buyers\",\n      \"heading\": \"IRCON International sets its payout cutoff\",\n      \"dek\": \"IRCON International share buyers need the government-owned company's stock in their account on the record date. Buying that day is too late.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\n          \"name\": \"The record date is\",\n          \"value\": \"Thursday, 31 December 2026\"\n        },\n        {\n          \"name\": \"Cash payout\",\n          \"value\": \"If you qualify, each share gets you ₹2.\"\n        }\n      ],\n      \"kind\": \"steps\",\n      \"openLine\": \"Buying that day is too late.\",\n      \"pays\": \"It explains why buying on the record date does not qualify.\",\n      \"picture\": {\n        \"subject\": \"A hand holding a phone with an abstract shareholding display and no readable text\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the account where the shares need to arrive.\"\n      },\n      \"whoTold\": true\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F07\",\n      \"who\": \"owners of Rail Vikas shares\",\n      \"heading\": \"Rail Vikas shares fall over a year\",\n      \"dek\": \"The dividend is separate from the price loss for owners of Rail Vikas shares.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\n          \"name\": \"Share price vs two weeks earlier\",\n          \"value\": \"Down 2.34%\"\n        },\n        {\n          \"name\": \"Share price vs one year earlier\",\n          \"value\": \"Down 46.89%\"\n        }\n      ],\n      \"kind\": \"chart\",\n      \"pays\": \"It contrasts a one-session rise with a dividend-paying company's longer price decline.\",\n      \"picture\": {\n        \"subject\": \"An unlabelled share-price display with a declining line\",\n        \"kind\": \"market\",\n        \"why\": \"Makes the difference between a cash payout and a price decline visible.\"\n      },\n      \"whoTold\": true\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F06\",\n      \"who\": \"owners of Indian Railway Catering and Tourism Corporation shares\",\n      \"heading\": \"Indian Railway Catering and Tourism Corporation weighs a dividend\",\n      \"dek\": \"The railway caterer's board has yet to approve a payout for owners of Indian Railway Catering and Tourism Corporation shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"Watch whether the board approves a payout when it meets.\"],\n      \"kind\": \"sentence\",\n      \"pays\": \"It separates the next board decision from payouts already announced.\",\n      \"picture\": {\n        \"subject\": \"A meal tray being served inside an Indian passenger train with no visible branding\",\n        \"kind\": \"product\",\n        \"why\": \"Shows the railway catering business behind the pending decision.\"\n      },\n      \"whoTold\": true\n    }\n  ],\n  \"structure\": {\n    \"HOOK\": \"Who gets the Indian Oil Corporation dividend?\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"The oil and gas company announced ₹3 per share.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3, 4],\n      \"insight\": \"The cash amount and the date that decides who gets it answer different questions.\"\n    },\n    \"REHOOK 1\": \"The declared amount alone doesn't tell you whether you qualify.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"A payout, a closing share price and a price return are separate measures.\"\n    },\n    \"CLOSING\": \"Watch whether the board approves a payout when it meets.\",\n    \"CTA\": \"Follow The Rupee Magazine for the next dividend decision.\"\n  },\n  \"picks\": [\n    {\n      \"key\": \"F01\",\n      \"why\": \"Indian Oil Corporation’s payout and record date explain who gets the cash.\"\n    },\n    {\n      \"key\": \"F03\",\n      \"why\": \"IRCON International’s payout shows why face value is not the market price.\"\n    },\n    {\n      \"key\": \"F04\",\n      \"why\": \"Rail Vikas has a separate payout with the same eligibility deadline.\"\n    },\n    {\n      \"key\": \"F07\",\n      \"why\": \"Rail Vikas’s price history puts its cash payout in context.\"\n    },\n    {\n      \"key\": \"F06\",\n      \"why\": \"The railway catering company has a board decision to watch, not a confirmed payout.\"\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"case-file\",\n    \"shapeWhy\": \"The slides trace who qualifies, then separate dividend cash from what happens to a share’s price.\",\n    \"companies\": [\n      \"Indian Oil Corporation\",\n      \"Rail Vikas Nigam Limited\",\n      \"IRCON International\",\n      \"Indian Railway Catering and Tourism Corporation\"\n    ],\n    \"effect\": {\n      \"slide\": 2,\n      \"text\": \"Only its shareholders who qualify get the cash.\"\n    },\n    \"insight\": {\n      \"line\": \"The declared amount alone doesn't tell you whether you qualify.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"The oil and gas company announced ₹3 per share.\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"If you qualify, each share gets you ₹2.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It names the company, gives the payout and cutoff, and explains why buying on the cutoff day is too late.\"\n    }\n  }\n}"
+ },
+ "slides-cf255634d1348c0394ee": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T05:42:21+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "corner-stack",
+     "kicker": "Indian Oil dividend",
+     "heading": "Indian Oil Corporation sets its dividend record date",
+     "dek": "The oil and gas company announced ₹3 per share. Only its shareholders who qualify get the cash.",
+     "block": "para",
+     "copy": [
+      "Indian Oil Corporation is a government-owned oil company, and the record date is Wednesday, 30 December 2026."
+     ],
+     "picture": {
+      "subject": "An Indian Oil fuel station forecourt with its canopy and fuel pumps",
+      "kind": "place",
+      "why": "It shows the government-owned oil company the dividend comes from, at the place it sells fuel.",
+      "medium": "editorial photograph with a clean ink-and-paper treatment"
+     },
+     "art": "Wide photograph of a roadside fuel station forecourt at dusk, canopy lights glowing, two fuel pumps in the foreground, a tanker truck parked at the side, warm street lamps and deep blue sky, ground clear and empty, no signage or lettering anywhere.",
+     "motif": "Fuel-station canopy at dusk, in warm amber and deep blue",
+     "answers": {
+      "what": "Indian Oil Corporation announced an interim dividend of ₹3 per equity share for FY27 and fixed Wednesday, 30 December 2026 as the record date.",
+      "why": null,
+      "care": "Its shareholders qualify for the payout only if the shares are already in their account on the record date.",
+      "compared_with": null,
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "stack-bottom",
+     "kicker": "Rail Vikas payout",
+     "heading": "Rail Vikas Nigam Limited declares a dividend",
+     "dek": "Rail Vikas share buyers can qualify for Re 1 per share from the government-owned railway company.",
+     "block": "para",
+     "copy": [
+      "The payout is for FY27, and the record date is Thursday, 31 December 2026."
+     ],
+     "picture": {
+      "subject": "A railway viaduct and tracks with a train passing",
+      "kind": "place",
+      "why": "Rail Vikas Nigam builds railway infrastructure, so the viaduct and tracks show the work behind the payout.",
+      "medium": "editorial photograph with a clean ink-and-paper treatment"
+     },
+     "art": "Low-angle photograph of a long concrete railway viaduct curving along a hillside, a passenger train crossing it, morning haze, stone ballast and steel rails in the foreground, muted green and grey tones, no lettering or logos.",
+     "motif": "Railway viaduct in morning haze, in muted green and grey",
+     "answers": {
+      "what": "RVNL announced a dividend of Re 1 per share for FY27 and fixed Thursday, 31 December 2026 as the record date.",
+      "why": null,
+      "care": "Rail Vikas share buyers qualify for the payout only if shares are already in their account on the record date.",
+      "compared_with": null,
+      "fact": "F04"
+     }
+    },
+    "4": {
+     "layout": "split-horizontal",
+     "kicker": "IRCON payout cutoff",
+     "heading": "IRCON International sets its payout cutoff",
+     "dek": "IRCON International share buyers need the government-owned company's stock in their account on the record date. Buying that day is too late.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Interim dividend",
+       "value": "₹2 per share"
+      },
+      {
+       "name": "Share face value",
+       "value": "₹2 per share",
+       "change": "a 100% payout"
+      },
+      {
+       "name": "Record date",
+       "value": "Thursday, 31 December 2026"
+      }
+     ],
+     "picture": {
+      "subject": "The IRCON International office building",
+      "kind": "leader",
+      "why": "It shows the company whose dividend and record date this slide explains.",
+      "medium": "editorial photograph with a clean ink-and-paper treatment"
+     },
+     "art": "Photograph of a modern stone-and-glass office building entrance, low steps and a glass door at early morning, soft warm light on the facade, trees at the side, empty pavement, no signage or readable lettering.",
+     "motif": "Office entrance at early morning, in warm stone tones",
+     "answers": {
+      "what": "IRCON International's board approved an interim dividend of ₹2 per equity share, 100% of the stock's ₹2 face value, with a record date of Thursday, 31 December 2026.",
+      "why": null,
+      "care": "IRCON International share buyers qualify only if the shares are already in their account on the record date; a share bought that day arrives a day late.",
+      "compared_with": "The payout equals the ₹2 face value printed on the share.",
+      "fact": "F03"
+     }
+    },
+    "5": {
+     "layout": "full-bleed-caption",
+     "kicker": "Indian Oil price",
+     "heading": "Indian Oil Corporation closes higher on BSE",
+     "dek": "Indian Oil Corporation share buyers had a market price of ₹146.70 per share at Thursday’s close.",
+     "block": "para",
+     "copy": [
+      "That was up 0.48% from its previous close on BSE on Thursday, 24 December 2026."
+     ],
+     "picture": {
+      "subject": "An oil refinery with tanks and towers",
+      "kind": "place",
+      "why": "It shows the refinery that makes Indian Oil's business and the share's value.",
+      "medium": "editorial photograph with a clean ink-and-paper treatment"
+     },
+     "art": "Wide photograph of an oil refinery at golden hour, silver storage tanks and tall distillation towers, pipes crossing in the foreground, haze and soft sun on metal surfaces, clear sky, no logos or lettering.",
+     "motif": "Oil refinery at golden hour, in silver and amber",
+     "answers": {
+      "what": "Indian Oil shares closed 0.48% higher at ₹146.70 per share on BSE on Thursday, 24 December 2026.",
+      "why": null,
+      "care": "Indian Oil Corporation share buyers saw the market price close at ₹146.70 on Thursday.",
+      "compared_with": "The previous close on BSE.",
+      "fact": "F02"
+     }
+    },
+    "6": {
+     "layout": "annotated-object",
+     "kicker": "Rail Vikas price",
+     "heading": "Rail Vikas shares fall over a year",
+     "dek": "The dividend is separate from the price loss for owners of Rail Vikas shares.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Two-week decline",
+       "value": "2.34%",
+       "change": "down over two weeks"
+      },
+      {
+       "name": "One-year decline",
+       "value": "46.89%",
+       "change": "down from a year earlier"
+      }
+     ],
+     "picture": {
+      "subject": "A railway signal gantry and tracks",
+      "kind": "place",
+      "why": "It shows the railway work that Rail Vikas shares are tied to, matching the falling-price story.",
+      "medium": "editorial photograph with a clean ink-and-paper treatment"
+     },
+     "art": "Photograph looking down a railway track, a steel signal gantry overhead, rails converging into the distance, overcast light, gravel and sleepers in sharp detail, empty platform at the side, no lettering or logos.",
+     "motif": "Railway signal gantry on an overcast track, in steel grey and rust",
+     "answers": {
+      "what": "RVNL's share price declined 2.34% over two weeks and 46.89% over one year.",
+      "why": null,
+      "care": "Owners of Rail Vikas shares have lost 46.89% over one year, separate from the Re 1 dividend.",
+      "compared_with": "The price two weeks earlier and one year earlier.",
+      "fact": "F07"
+     }
+    },
+    "7": {
+     "layout": "diagonal",
+     "kicker": "IRCTC board meet",
+     "heading": "Indian Railway Catering and Tourism Corporation weighs a dividend",
+     "dek": "The railway caterer's board meets on 28 December for a FY27 payout.",
+     "block": "para",
+     "copy": [
+      "IRCTC shares closed 0.98% lower at ₹425.45 on BSE on Thursday, 24 December 2026."
+     ],
+     "picture": {
+      "subject": "An Indian railway station platform with a catering trolley",
+      "kind": "place",
+      "why": "It shows the railway catering work that IRCTC runs, where the board's dividend decision is about.",
+      "medium": "editorial photograph with a clean ink-and-paper treatment"
+     },
+     "art": "Photograph of a busy railway platform, a stainless steel catering trolley with covered meals in the foreground, a train at the platform edge, passengers blurred in the background, warm platform lights, no lettering or logos.",
+     "motif": "Railway platform catering trolley, in warm platform lights",
+     "answers": {
+      "what": "IRCTC shares closed 0.98% lower at ₹425.45 per share on BSE on Thursday, 24 December 2026; its board meets on 28 December for a FY27 dividend.",
+      "why": null,
+      "care": "Owners of IRCTC shares will learn on 28 December whether the board approves a FY27 dividend.",
+      "compared_with": "The previous close on BSE.",
+      "fact": "F06"
+     }
+    }
+   },
+   {
+    "input_tokens": 2314,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2186,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-55771043edb22f9c63b2": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T05:42:38+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": [
+   {
+    "4": {
+     "rows": [
+      {
+       "name": "Interim dividend",
+       "value": "₹2 per share"
+      },
+      {
+       "name": "Face value",
+       "value": "₹2 per share",
+       "change": "the price printed on the share, not its market price"
+      },
+      {
+       "name": "Record date",
+       "value": "Thursday, 31 December 2026"
+      }
+     ]
+    },
+    "7": {
+     "dek": "The railway caterer's board meets on 28 December for a FY27 payout.",
+     "copy": [
+      "Shares of the railway catering company closed 0.98% lower at ₹425.45 on BSE on Thursday, 24 December 2026."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1291,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 142,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-02fca2cb5e1f1fcbeb06": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-26T05:42:54+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No market swing leads this post: it is a calendar story with a hard cutoff, so the field is calm and one hot colour marks the deadline.\",\"news\":\"Midday 26 Dec: Indian Oil Corporation interim dividend of ₹3 per share, record date Wednesday 30 December 2026; Rail Vikas Nigam Limited Re 1 and IRCON International ₹2, both with record date 31 December.\",\"brand\":\"Editor bookmark 20261128-191440-shots-43 (reader in a train carriage): soft flat colour, clean contour line, an ordinary person as the hero.\",\"sector\":\"Tangerine = fuel equipment, gold = the payout. Both are object paint only, never text.\",\"moment\":\"Midday: even, bright, shadow-light colour with no dusk and no dark ground.\",\"hook_word\":\"'cutoff' in burnt vermilion on orchid, about 4.7:1; the rest of the claim in indigo ink, about 10:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0467\",\"p0461\",\"p0562\"],\"how\":\"p0467: orchid DDAED3 lightened and cooled to E3C4E6 for the cover field. p0461: midnight 15173D warmed to 1B1A40 for ink, and its pink E491C9 thinned to blush F9CFE0. p0562: orange FB5607 softened to F47B2A for objects and deepened to 9E2C0C for text; yellow FFBE0B softened to FFC64A for the payout.\"},\"theme\":\"orchid-tangerine-cutoff\",\"accent\":\"#F47B2A\",\"accent_text\":\"#9E2C0C\",\"accent_hi\":\"#D9531E\",\"counter\":\"#0A5F58\",\"counter_text\":\"#0A5F58\",\"counter_hi\":\"#0A5F58\",\"gain\":\"#0A5F58\",\"loss\":\"#9E2C0C\",\"ground\":[\"#FBF9FD\",\"#EBD9F0\",\"#FBE1EC\"],\"base\":\"#FBF9FD\",\"type\":\"#1B1A40\",\"type_soft\":\"#4E4A6B\",\"scrim\":\"rgba(251,249,253,0.92)\",\"hairline\":\"rgba(27,26,64,0.16)\",\"roles\":{\"orchid\":{\"hex\":\"#E3C4E6\",\"role\":\"cover a FIELD: one flat orchid ground behind all type; ink about 10:1\"},\"blush\":{\"hex\":\"#F9CFE0\",\"role\":\"cover c FIELD: flat blush ground behind the cut-out photograph\"},\"tangerine\":{\"hex\":\"#F47B2A\",\"role\":\"OBJECT paint only: the fuel nozzle, the barrier stripes; never text\"},\"gold\":{\"hex\":\"#FFC64A\",\"role\":\"OBJECT paint only: the payout, as the pour and later the single coin; never text\"},\"vermilion\":{\"hex\":\"#9E2C0C\",\"role\":\"TEXT: the tension word, record dates and every price fall\"},\"teal\":{\"hex\":\"#0A5F58\",\"role\":\"TEXT: price rises only, such as the 0.48% gain on slide 5\"},\"lilac_mist\":{\"hex\":\"#EBD9F0\",\"role\":\"inner slide ground\"},\"blush_mist\":{\"hex\":\"#FBE1EC\",\"role\":\"inner slide ground\"}},\"chromeColors\":{\"swipe\":\"#1B1A40\",\"wordmark\":\"#1B1A40\",\"date\":\"#1B1A40\",\"note\":\"Ink chrome on every slide, no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#FBF9FD\",\"#EBD9F0\"],\"type\":\"#1B1A40\",\"type_soft\":\"#4E4A6B\",\"accent_role\":\"9E2C0C for record dates and falls\",\"counter_role\":\"0A5F58 for rises\",\"hairline\":\"rgba(27,26,64,0.16)\"},\"seedream\":\"Contemporary editorial illustration, clean even indigo contour line, flat gouache colour with a light paper grain, soft simple shading, one flat orchid ground #E3C4E6, tangerine #F47B2A and golden yellow #FFC64A objects, indigo #1B1A40 details, bright midday light, no text, no letters, no logos\",\"seedream_c\":\"Real daylight photograph cut out cleanly and set on one flat blush pink ground #F9CFE0, crisp edges, true metal and paint texture, tangerine and white painted steel, soft short shadow, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#E3C4E6\",\"accent\":\"#F47B2A\"},\"note\":\"cover a: orchid field, tangerine nozzle, gold pour, indigo type. cover c: blush field F9CFE0, tangerine and white barrier.\"},\"2\":{\"palette\":{\"ground\":\"#FBF9FD\",\"accent\":\"#9E2C0C\"}},\"3\":{\"palette\":{\"ground\":\"#EBD9F0\",\"accent\":\"#9E2C0C\"}},\"4\":{\"palette\":{\"ground\":\"#FBE1EC\",\"accent\":\"#9E2C0C\"}},\"5\":{\"palette\":{\"ground\":\"#FBF9FD\",\"accent\":\"#0A5F58\"}},\"6\":{\"palette\":{\"ground\":\"#EBD9F0\",\"accent\":\"#9E2C0C\"}},\"7\":{\"palette\":{\"ground\":\"#FBE1EC\",\"accent\":\"#9E2C0C\"}},\"8\":{\"palette\":{\"ground\":\"#FBF9FD\",\"accent\":\"#9E2C0C\"}}},\"rhythm\":\"1 orchid · 2 paper · 3 lilac · 4 blush · 5 paper · 6 lilac · 7 blush · 8 paper\",\"rejected\":\"Peach, sky blue, leaf green, bright yellow and turquoise fields rest after the last five covers, as do green, blue and magenta tension words. Cream, tan and brown seeds are out by house rule.\",\"approved\":[\"#1B1A40\",\"#4E4A6B\",\"#E3C4E6\",\"#F9CFE0\",\"#FBF9FD\",\"#EBD9F0\",\"#FBE1EC\",\"#F47B2A\",\"#FFC64A\",\"#9E2C0C\",\"#0A5F58\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The payout pour\",\"idea\":\"A giant fuel nozzle pours a broad golden payout into one shareholder's brass pot. The oil company pays, and only the person already in place collects.\",\"beats\":\"Read the claim, follow the nozzle in from the right edge, fall with the gold into the pot, then land on the dek beside it: be in place by 30 December.\",\"alt\":\"Illustration of a giant orange fuel nozzle pouring a wide golden stream into a large brass pot hugged by a seated Indian woman, on a flat orchid ground.\",\"art\":{\"prompt\":\"Contemporary editorial illustration, clean even indigo contour line, flat gouache colour with light paper grain. Vertical 4:5 poster on one completely flat orchid ground #E3C4E6. All the artwork sits in the lower right: right 44 percent of the width, from 42 percent of the height down to the bottom edge. A giant tangerine orange fuel pump nozzle enters from the right edge, pointing down. From its spout falls one very broad, smooth sheet of golden yellow liquid, almost as wide as the pot, straight into the open mouth of a huge round polished brass pot at the bottom right. A middle-aged Indian woman in an indigo and pink cotton sari sits beside the pot on its right, both arms wrapped around it, looking up at the pour with a calm, pleased smile. The nozzle and the pour are far larger than life. The entire top 41 percent and the entire left 54 percent of the picture are empty flat orchid with no objects, no shadows and no texture change. Bright even midday light, no text, no letters, no logos\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-43/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"26 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Indian Oil\",\"Corporation sets\",\"₹3 dividend *cutoff*\"],\"x\":60,\"y\":222,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Shares must be in your\",\"account by 30 December.\",\"Buying that day\",\"is too late.\"],\"x\":60,\"y\":980,\"w\":520,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat gouache editorial illustration with an even contour line\",\"kept\":\"The bookmark's clean line, soft flat colour and ordinary person as the hero\",\"fresh\":\"An oversized fuel nozzle and golden pour on an open orchid field, with type above and beside the art\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"No offered picture shows an oil company paying its owners. The train reader is the closest, but it speaks only to the railway names, and its full-frame scene leaves no calm field for the type.\",\"taste\":{\"from\":\"20261128-191440-shots-43\",\"took\":\"The clean contour line, the soft flat colour and an everyday person absorbed in one simple act\"}}},\"motion\":{\"action\":\"The broad golden sheet pours steadily from the giant nozzle down into the brass pot in one smooth, continuous, repeating flow.\",\"still\":\"The nozzle, the woman, the pot, the orchid ground and all text fields stay still.\"},\"echo\":{\"element\":\"The woman and her big brass pot\",\"s3\":\"She stands on a railway platform, tipping the pot forward to show one plain gold coin inside.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The barrier comes down\",\"idea\":\"A railway boom barrier closes in front of an oil tank wagon. The cutoff becomes a physical gate, and one picture joins the oil company to the railway companies in the post.\",\"beats\":\"See the striped boom across the frame, spot the oil wagon behind it, then read the claim and the date below.\",\"alt\":\"Cut-out photograph of a steel oil tank wagon on rails behind an orange and white striped railway barrier, on a flat blush pink ground.\",\"art\":{\"prompt\":\"Photographic collage, vertical 4:5. Real daylight photograph of one clean silver steel railway oil tank wagon on a short piece of track, seen from the side, cut out crisply and set on one completely flat blush pink ground #F9CFE0. In front of it, one very large, thick tangerine orange and white striped railway level crossing boom barrier stretches across almost the full width at a slight upward angle, hinged on a sturdy post at the left. The wagon and barrier sit between 11 percent and 50 percent of the height. The entire lower 48 percent of the picture is empty flat blush pink with no objects, no shadows and no texture. The wagon is plain and unmarked. True metal and paint texture, bright midday light, no people, no text, no letters, no logos\",\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"26 December · Midday\",\"x\":60,\"y\":730,\"size\":28},\"claim\":{\"lines\":[\"Indian Oil\",\"Corporation sets\",\"₹3 dividend *cutoff*\"],\"x\":60,\"y\":800,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Shares must be in your account by 30\",\"December. Buying that day is too late.\"],\"x\":60,\"y\":1122,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Cut-out daylight photograph on a flat colour field\",\"kept\":\"One bold orange object against a single clean colour\",\"fresh\":\"A real tank wagon and a level crossing barrier used as the picture of a deadline\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The wild option needs a real wagon and barrier, and none of the offered pictures shows either.\",\"taste\":{\"from\":\"20261130-173110-shots-25\",\"took\":\"One orange object standing out on a single flat colour field\"}}},\"motion\":{\"action\":\"The large striped boom slowly rises a few degrees on its hinge and lowers back to where it began, in one steady repeating swing.\",\"still\":\"The tank wagon, the track, the barrier post, the blush ground and all text fields stay still.\"},\"echo\":{\"element\":\"The orange and white striped railway barrier\",\"s3\":\"Seen close from the side, the boom stands fully raised beside an open railway track, letting shareholders through.\"}}],\"chosen\":\"a\",\"why\":\"Option a answers the reader's question at a glance: the oil company pays, and the person already in place collects. It has a human face, one large simple movement and a pot that can return on slide 3. Option c shows the deadline well but says less about the money.\"},\"strategy\":\"## The idea\\nA dividend goes to whoever is already in place. A giant fuel nozzle pours gold into the pot of a shareholder who is sitting ready.\\n\\n## Why this picture tells the news\\n- The nozzle says oil company without a logo.\\n- The golden pour is the ₹3 per share payout.\\n- The pot stands for the shareholder's account: the shares must be there by 30 December.\\n- The claim turns the planner's question into the event: Indian Oil Corporation sets the cutoff. The dek answers who gets paid.\\n\\n## Palette story\\n- Orchid is a fresh field after peach, sky blue, green, yellow and turquoise.\\n- Tangerine and gold are object paint only.\\n- Burnt vermilion marks deadlines and falls. Teal marks rises.\\n- Indigo ink carries all reading text.\\n\\n## What later slides carry\\n- **2:** Paper ground. ₹3 per share is the hero figure; 30 December is in vermilion.\\n- **3:** The woman and pot return on a railway platform, now with one gold coin for the Re 1 dividend from Rail Vikas Nigam Limited.\\n- **4:** Blush ground. IRCON International's ₹2 dividend and 31 December record date, with a real railway construction photo.\\n- **5:** Paper ground. ₹146.70 is large, with the 0.48% rise in teal and a real fuel station photo.\\n- **6:** Lilac ground. The 46.89% one-year fall in vermilion, kept clearly apart from the dividend.\\n- **7:** Blush ground. A railway meal photo for the Indian Railway Catering and Tourism Corporation board meeting on 28 December.\\n- **8:** Paper ground. An undecided ending: no payout figure and no gold, because no dividend has been declared.\\n\\n## Series rules\\n- Gold appears only where a dividend has been announced.\\n- Vermilion dates sit in the same position on slides 2, 3 and 4 so readers can compare them.\\n- The pot returns once, on slide 3, and nowhere else.\\n\\n## Check before publishing\\n- The 28 December board meeting is in the slide plan but not in the verified facts list. Confirm it before slide 7 is set.\"}"
+ },
+ "creative-f3137fec6a63713aa62a": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-26T05:44:37+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": "{\"cover_spec\":{\"options\":[{\"id\":\"a\",\"dek\":{\"w\":600}}]}}"
+ },
+ "review-511463112f0daeb9b924": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T05:52:52+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\n  \"what\": \"Indian Oil (₹3 a share, record date 30 December), Rail Vikas Nigam (Re 1, 31 December) and IRCON (₹2, 31 December) have set dividend record dates, and IRCTC's board meets on 28 December to decide on a dividend.\",\n  \"why\": \"The slides do not explain why these companies are paying or considering dividends; they only give the amounts, dates and recent share price moves.\",\n  \"soWhat\": \"To get one of these dividends I need the shares in my account by the record date, which means buying before that day, while remembering that share prices can fall regardless of the payout.\",\n  \"confusions\": [\n    {\"slide\": 2, \"line\": \"Only its shareholders who qualify get the cash.\", \"why\": \"The slide does not say what makes a shareholder qualify, and 'record date' is named below without being tied to that rule. I had to connect it back to slide 1.\"},\n    {\"slide\": 3, \"line\": \"Rail Vikas share buyers can qualify for Re 1 per share\", \"why\": \"It does not say how or by when a buyer qualifies. 'Record date' is given, but this slide never says whether buying on that day is enough.\"},\n    {\"slide\": 4, \"line\": \"Share face value ₹2 per share a 100% payout\", \"why\": \"'Face value' is never explained, and '100% payout' does not say 100% of what. It could be read as the company paying out all its profit or returning the whole share price.\"},\n    {\"slide\": 5, \"line\": \"Indian Oil Corporation share buyers had a market price of ₹146.70 per share at Thursday's close.\", \"why\": \"'Share buyers had a market price' is awkward, and I had to work out that it just means the shares closed at ₹146.70.\"},\n    {\"slide\": 5, \"line\": \"That was up 0.48% from its previous close on BSE on Thursday, 24 December 2026.\", \"why\": \"It reads as if 24 December could be the date of the previous close rather than the date of the ₹146.70 close.\"},\n    {\"slide\": 6, \"line\": \"The dividend is separate from the price loss for owners of Rail Vikas shares.\", \"why\": \"'The price loss' appears before any fall has been described in the body, and I had to guess why it is being set against the dividend.\"},\n    {\"slide\": 7, \"line\": \"The railway caterer's board meets on 28 December for a FY27 payout.\", \"why\": \"'Meets for a payout' does not clearly say whether a payout is being considered or already agreed, and I needed the headline to read it. 'FY27' is not explained.\"}\n  ],\n  \"repeats\": [\n    {\"slides\": [6, 6], \"figure\": \"2.34% and 46.89%\", \"why\": \"The row labels 'Two-week decline' and 'One-year decline' are restated by 'down over two weeks' and 'down from a year earlier'.\"},\n    {\"slides\": [7, 8], \"figure\": \"IRCTC dividend decision pending\", \"why\": \"Slide 8 says again that the decision is still awaited, with nothing new.\"}\n  ],\n  \"score\": 3\n}",
+    "{\"freshness\":{\"elements\":[\"headline top-left over art at the foot\",\"illustrated fuel nozzle pouring golden liquid into a brass pot\",\"woman in a saree holding a big brass pot\",\"photo band across the top over headline and two text blocks\",\"empty fuel station forecourt at dusk\",\"woman tipping a pot with one coin beside rail tracks\",\"modern stone office building frontage\",\"label and value table rows under a headline\",\"refinery towers and storage tanks\",\"headline and table over a photo band at the foot\",\"rail tracks under a signal gantry\",\"steel food trolley on a station platform\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The measured pairs share only the standard photo-band layout, and no resting element appears.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":4,\"change\":\"Say the 100% is of face value, so nobody reads it as all profit.\",\"set\":{\"body\":[\"{\\\"name\\\": \\\"Interim dividend\\\", \\\"value\\\": \\\"₹2 per share\\\"}\",\"{\\\"name\\\": \\\"Share face value\\\", \\\"value\\\": \\\"₹2 per share\\\", \\\"change\\\": \\\"100% of face value\\\"}\",\"{\\\"name\\\": \\\"Record date\\\", \\\"value\\\": \\\"Thursday, 31 December 2026\\\"}\"]}}],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"The oil and gas company announced ₹3 per share. Only its shareholders on the record date get the cash.\"}},{\"slide\":3,\"set\":{\"body\":[\"The FY27 payout needs shares in your account by the record date, Thursday, 31 December 2026.\"]}},{\"slide\":5,\"set\":{\"dek\":\"Indian Oil Corporation share buyers saw it close at ₹146.70 per share on 24 December.\",\"body\":[\"That BSE close on Thursday was 0.48% higher than the previous close.\"]}},{\"slide\":6,\"set\":{\"dek\":\"Owners of Rail Vikas shares have seen the price fall. The dividend is separate.\",\"body\":[\"{\\\"name\\\": \\\"Two-week decline\\\", \\\"value\\\": \\\"2.34%\\\", \\\"change\\\": \\\"share price fell\\\"}\",\"{\\\"name\\\": \\\"One-year decline\\\", \\\"value\\\": \\\"46.89%\\\", \\\"change\\\": \\\"share price fell\\\"}\"]}},{\"slide\":7,\"set\":{\"dek\":\"The railway caterer's board meets on 28 December to consider a FY27 dividend.\"}},{\"slide\":8,\"set\":{\"dek\":\"Owners of Indian Railway Catering and Tourism Corporation shares can watch the 28 December meeting.\"}}],\"slide3\":\"A woman tips the brass pot holding one coin beside railway tracks, above text that reads in full.\",\"rule\":\"I checked figure clarity hardest; slide 4's “100% payout” omits that it means 100% of face value.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates match the pack, but slide 4's payout label could mislead a first-time investor.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 5729,
+        "cache_read": 0,
+        "cache_write": 23300,
+        "total": 29033
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.7,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-242a946fe09322379262": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T05:53:48+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": [
+   {
+    "4": {
+     "set": {
+      "rows": [
+       {
+        "name": "Interim dividend",
+        "value": "₹2 per share"
+       },
+       {
+        "name": "Payout share of the price printed on the share",
+        "value": "₹2 per share",
+        "change": "a 100% payout"
+       },
+       {
+        "name": "Record date",
+        "value": "Thursday, 31 December 2026"
+       }
+      ]
+     },
+     "why": "Names the ₹2 figure as the price printed on the share and says the 100% is of face value, so it cannot be read as all profit."
+    },
+    "6": {
+     "set": {
+      "rows": [
+       {
+        "name": "Two-week decline",
+        "value": "2.34%",
+        "change": "down over two weeks"
+       },
+       {
+        "name": "One-year decline",
+        "value": "46.89%",
+        "change": "down from a year earlier"
+       }
+      ]
+     },
+     "why": "Rows already hold the look-back periods, so the dek's unexplained 'price loss' needs no change."
+    },
+    "8": {
+     "set": {
+      "heading": "The Rupee Magazine: IRCTC board meets on 28 December",
+      "dek": "Owners of Indian Railway Catering and Tourism Corporation shares can watch the board's dividend decision at that meeting."
+     },
+     "why": "Promises the 28 December board meeting for the FY27 dividend, keeps the magazine name in the heading, and fits the word limits."
+    }
+   },
+   {
+    "input_tokens": 1156,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 364,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-86ce2c541a769084510c": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T05:53:53+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": [
+   {
+    "4": {
+     "set": {
+      "rows": [
+       {
+        "name": "Interim dividend",
+        "value": "₹2 per share"
+       },
+       {
+        "name": "Dividend as a share of the price printed on the share",
+        "value": "₹2 per share",
+        "change": "a 100% payout of that printed price"
+       },
+       {
+        "name": "Record date",
+        "value": "Thursday, 31 December 2026"
+       }
+      ]
+     },
+     "why": "Says 100% is of the price printed on the share, not of profit or the market price, in plain words."
+    },
+    "6": {
+     "set": {
+      "rows": [
+       {
+        "name": "Rise in the price over two weeks",
+        "value": "2.34%",
+        "change": "this is a fall, not a rise"
+       },
+       {
+        "name": "One-year decline",
+        "value": "46.89%",
+        "change": "down from a year earlier"
+       }
+      ]
+     },
+     "why": "The first row needs only a name; the change line stays as printed."
+    },
+    "8": {
+     "set": {
+      "heading": "The Rupee Magazine: IRCTC board to decide a dividend",
+      "dek": "Owners of Indian Railway Catering and Tourism Corporation shares can watch whether a dividend is declared."
+     },
+     "why": "No new date; promises the next thing to watch, not the pending decision already told."
+    }
+   },
+   {
+    "input_tokens": 1118,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 896,
+    "output_tokens": 251,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-short-e7a5c27c83b3127159e4": {
+  "step": "repair-round-short",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T05:53:58+00:00",
+  "req": "build-20261226-094002-midday-2026-12-26-v2",
+  "attempt": "51903589133.1",
+  "reply": [
+   {
+    "4": {
+     "set": {
+      "rows": [
+       {
+        "name": "Interim dividend",
+        "value": "₹2 per share"
+       },
+       {
+        "name": "Price printed on the share",
+        "value": "₹2 per share",
+        "change": "a payout of 100% of that printed price"
+       },
+       {
+        "name": "Record date",
+        "value": "Thursday, 31 December 2026"
+       }
+      ]
+     },
+     "why": "Names the printed price in plain words and says the 100% is of that printed price, within 50 words."
+    }
+   },
+   {
+    "input_tokens": 748,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 512,
+    "output_tokens": 99,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }
