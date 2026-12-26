@@ -84,7 +84,10 @@
  "motion": {
   "engine": "seedance",
   "action": "The big green tarpaulin swells gently outward over the generator and settles back where it hangs, in one slow, steady repeating breath.",
-  "still": "The engineer, the generator, the yellow ground and all text fields stay still."
+  "still": "The engineer, the generator, the yellow ground and all text fields stay still.",
+  "free": true,
+  "review": "pass: The green tarpaulin gently swells and settles, while the generator, engineer, background and text stay still.",
+  "reviewed": "3f2adfd8101c5c80"
  },
  "seedreamAsset": "studio/posters/midday-2026-12-26-v6-cover/assets/seedream/option-a.png",
  "chosenOption": "a"

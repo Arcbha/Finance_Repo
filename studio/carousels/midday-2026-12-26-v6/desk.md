@@ -48,3 +48,15 @@ Why: Slide 2 still shows a stray label, lowercase 'iv+' and an unstated top rati
 Cold read: FAIL — 4 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T15:57:24+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 0a68aec517eedb82
+
+- Fix slide 1: 26 December has no confirmed fact — cite one or remove it
+
+Why: Slide 1 matches the pack, and slide 2's rewritten words and figures settle the last review.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

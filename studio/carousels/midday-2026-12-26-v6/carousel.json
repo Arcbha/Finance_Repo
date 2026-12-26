@@ -28,7 +28,10 @@
         "wmBg": "#FFD94A",
         "swipeBg": "#FFD94A"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/midday-2026-12-26-v6-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -36,21 +39,20 @@
       "cite": "F04",
       "who": "Indian retail investors assessing the Jakson Powergen offer",
       "whoTold": true,
-      "dek": "The top rating for Jakson Powergen's diesel generator sets is 3,750 kVA. kVA measures generator capacity.",
+      "dek": "Its diesel generator sets run on Cummins engines. kVA measures generator capacity.",
       "block": "rows",
       "rows": [
         {
           "name": "Engine source",
-          "value": "Cummins",
-          "change": "Power source"
+          "value": "Cummins"
         },
         {
           "name": "Power ratings",
-          "value": "5 kVA to the top rating"
+          "value": "5 kVA to 3,750 kVA"
         },
         {
           "name": "Emissions",
-          "value": "Meets India's CPCB iv+ air pollution standard"
+          "value": "Meets India's CPCB IV+ air pollution standard"
         }
       ],
       "picture": {
@@ -59,7 +61,7 @@
         "why": "Shows the actual generator sets Jakson Powergen builds, from small to large units, just as the range describes.",
         "medium": "photographic"
       },
-      "heading": "Jakson Powergen builds diesel generators across power ratings",
+      "heading": "Jakson Powergen makes diesel generators in many sizes",
       "fact": "F04 | Jakson Powergen's diesel generator portfolio, powered by Cummins engines, ranges from 5 kVA to 3,750 kVA and complies with CPCB IV+ emission standards. | Indian retail investors assessing Jakson Powergen's product range | S01 | — | OK · values 01 04 1 3,750 4 5",
       "slot": "data",
       "kind": "number",
@@ -69,8 +71,8 @@
       "layout": "split-horizontal",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Jakson Powergen builds diesel generators across power ratings",
-        "dek": "The top rating for Jakson Powergen's diesel generator sets is 3,750 kVA. kVA measures generator capacity."
+        "heading": "Jakson Powergen makes diesel generators in many sizes",
+        "dek": "Its diesel generator sets run on Cummins engines. kVA measures generator capacity."
       },
       "blockFixed": true,
       "kicker": "Generator maker draft",
@@ -478,8 +480,5 @@
   "artShelf": {
     "bookmark": "none",
     "why": "None of the offered pictures shows a generator, a filing or something kept under cover, so using one as the base would leave the news unexplained."
-  },
-  "editorOverrides": {
-    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the action stopped for part of the clip; a band of the picture slid as one piece"
   }
 }

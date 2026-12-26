@@ -810,6 +810,122 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-26-v6",
+   "kind": "carousel",
+   "title": "Jakson Powergen files IPO papers privately",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-26-v6/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-26-v6/01.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v6/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v6/02.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v6/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v6/03.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v6/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v6/04.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v6/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v6/05.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v6/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v6/06.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v6/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v6/07.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v6/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v6/08.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v6/out/08.png"
+    }
+   ],
+   "caption": "Jakson Powergen has filed for a listing, but the first draft isn’t for you to read yet.",
+   "rendered": "2026-12-26T15:56:55Z",
+   "created": "2026-12-26T08:54:41Z",
+   "postDate": "2026-12-26",
+   "coverOptions": {
+    "poster": "midday-2026-12-26-v6-cover",
+    "chosen": "a",
+    "why": "The covered generator shows the business and the secrecy in one glance, the engineer adds a human hook, and a swelling tarpaulin is a large, simple movement. Its yellow field and words-below layout also break from the recent covers.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Under the green sheet",
+      "idea": "A huge diesel generator stands under a green tarpaulin while its engineer holds a finger to her lips. We know what the company makes and that something is coming, but the details stay covered.",
+      "beats": "See the big covered shape; spot the generator grille at the lifted corner; meet the engineer's hush; read 'privately'.",
+      "src": "studio/posters/midday-2026-12-26-v6-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The door left ajar",
+      "idea": "A real-looking yellow generator has its wide service door slightly open. Inside, where the engine should be, sits a thick stack of blank papers: the filing exists, but outsiders get only a glimpse.",
+      "beats": "See a yellow generator; notice the open door; find papers where the engine should be; read 'privately'.",
+      "src": "studio/posters/midday-2026-12-26-v6-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 1.0,
+      "minutes": 0.3
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 2484,
+     "cache_read": 0,
+     "cache_write": 7804,
+     "total": 10292
+    },
+    "minutes": 0.3,
+    "failovers": 0,
+    "finished": "2026-12-26T15:57:19+00:00",
+    "kind": "midday",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover motion",
+    "Pending review: visual freshness",
+    "slide 1 · reader: “Buyers cannot read it yet.”: Coming right after \"The generator maker\", \"Buyers\" could mean generator customers, so I had to infer that it means people who might buy the IPO shares.",
+    "slide 1: ‘Buyers cannot read it yet.’ — Coming right after \"The generator maker\", \"Buyers\" could mean generator customers, so I ha",
+    "desk: slide 1: 26 December has no confirmed fact — cite one or remove it"
+   ]
+  },
+  {
    "slug": "evening-2026-12-24-v2",
    "kind": "carousel",
    "title": "PhonePe swings to a ₹201 crore net profit",
@@ -918,118 +1034,6 @@
    },
    "state": "ready",
    "issues": []
-  },
-  {
-   "slug": "midday-2026-12-26-v6",
-   "kind": "carousel",
-   "title": "Jakson Powergen files IPO papers privately",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v6/01.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v6/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v6/02.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v6/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v6/03.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v6/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v6/04.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v6/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v6/05.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v6/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v6/06.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v6/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v6/07.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v6/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v6/08.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v6/out/08.png"
-    }
-   ],
-   "caption": "Jakson Powergen has filed for a listing, but the first draft isn’t for you to read yet.",
-   "rendered": "2026-12-26T14:26:11Z",
-   "created": "2026-12-26T08:54:41Z",
-   "postDate": "2026-12-26",
-   "coverOptions": {
-    "poster": "midday-2026-12-26-v6-cover",
-    "chosen": "a",
-    "why": "The covered generator shows the business and the secrecy in one glance, the engineer adds a human hook, and a swelling tarpaulin is a large, simple movement. Its yellow field and words-below layout also break from the recent covers.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Under the green sheet",
-      "idea": "A huge diesel generator stands under a green tarpaulin while its engineer holds a finger to her lips. We know what the company makes and that something is coming, but the details stay covered.",
-      "beats": "See the big covered shape; spot the generator grille at the lifted corner; meet the engineer's hush; read 'privately'.",
-      "src": "studio/posters/midday-2026-12-26-v6-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The door left ajar",
-      "idea": "A real-looking yellow generator has its wide service door slightly open. Inside, where the engine should be, sits a thick stack of blank papers: the filing exists, but outsiders get only a glimpse.",
-      "beats": "See a yellow generator; notice the open door; find papers where the engine should be; read 'privately'.",
-      "src": "studio/posters/midday-2026-12-26-v6-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "slide 2: ‘builds diesel generators across power ratings’ — 'Across power ratings' names no range or number of ratings, so the headline reads as unfin",
-    "reader score 3 < 4",
-    "desk: slide 2: Remove stray 'Power source', capitalise IV+, print 3,750 kVA in the ratings row, and complete the headline."
-   ],
-   "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 3.0,
-      "weekly_pct": 0.0,
-      "minutes": 2.9
-     }
-    },
-    "tokens": {
-     "input": 18,
-     "output": 23467,
-     "cache_read": 0,
-     "cache_write": 55454,
-     "total": 78939
-    },
-    "minutes": 2.9,
-    "failovers": 0,
-    "finished": "2026-12-26T14:26:29+00:00",
-    "kind": "midday"
-   }
   },
   {
    "slug": "midday-2026-12-26-v5",

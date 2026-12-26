@@ -5,22 +5,19 @@
   "calls": [
     {
       "model": "seedance",
-      "seconds": 68.7,
-      "rc": 1
+      "seconds": 115.1,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/carousel.json": "7f6f5a9bf7fed28c4bc7e7aec9f0228a32c8e53e849b6a85ccf979907f32f72c"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/carousel.json": "fcfae6226787363846ab0a88b971014ab18a5c287613b1ea3a676d64d456cb99"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-26-v6-cover/loop.mp4": "b9ea1d9df2f6c5a1ef22d6c95ffdc82c6206a7c15796036c847e9182b8b40588",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/audit.txt": "1a80031bcd8f45ee8ee6114885e1e80e70fc6b9d78bd7de3c2de58cf5fc2f76d",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/carousel.json": "7f6f5a9bf7fed28c4bc7e7aec9f0228a32c8e53e849b6a85ccf979907f32f72c"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-26-v6-cover/loop.mp4": "d534d9438b5041d89994972cf3f3c5a6bf1082d6f57dcc13dbd6ee9ce9f1672e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/audit.txt": "4a5834e287e5e85b1d18732a23ff47b516e229e60e83ce90f09bcb479d52a45b",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/carousel.json": "fcfae6226787363846ab0a88b971014ab18a5c287613b1ea3a676d64d456cb99"
   },
-  "at": "2026-12-26T14:21:16+00:00",
-  "req": "build-20261226-191903-midday-2026-12-26-v6",
-  "attempt": "51958731486.1",
-  "needs_repair": [
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the action stopped for part of the clip; a band of the picture slid as one piece"
-  ]
+  "at": "2026-12-26T15:56:00+00:00",
+  "req": "build-20261226-210801-midday-2026-12-26-v6",
+  "attempt": "51970466614.1"
 }
