@@ -96,6 +96,8 @@ def _decap(text, extra):
         w = m.group(0)
         if re.fullmatch(r"(?:fy|cy)(?:\d\d){1,2}", w):             # "FY2028-29" was once printed "fy2028-29" and saved so (E-454)
             return w.upper()
+        if re.fullmatch(r"II|III|IV|VI{1,3}|IX", w):             # "CPCB IV+" and "Basel III": the review asked twice for the "iv+" printed here (E-555)
+            return w
         if not w.isupper() or carousel.CAPS_OK.match(w) or w in ok or len(w) < 2:
             return w
         return w.capitalize() if m.start() == 0 or text[:m.start()].rstrip()[-1:] in ".!?:" else w.lower()

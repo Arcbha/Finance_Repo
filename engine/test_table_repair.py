@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+import preflight
 import repair
 import soft_motion
 
@@ -38,3 +39,8 @@ def test_a_tight_tarpaulin_swells_from_the_ground():
     if not plate.is_file():
         pytest.skip("the saved cover is not here")
     assert soft_motion.make(plate, "The big green tarpaulin swells gently outward over the generator and settles back where it hangs.", None).get("action") == "tarpaulin"
+
+
+def test_a_roman_numeral_keeps_its_capitals():
+    assert preflight._decap("Meets India's CPCB IV+ air pollution standard, like Basel III", ()) == "Meets India's CPCB IV+ air pollution standard, like Basel III"
+    assert preflight._decap("Profit RISES", ()) == "Profit rises"

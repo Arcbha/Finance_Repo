@@ -3779,6 +3779,7 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-26-v6 slide 2 kept "Cummins · Power source" and "5 kVA to the top rating" through four looks (29,057 tokens for the last three), although the first one gave the right cells.
 - Cause: `repair.check_patch` took a table value over only when neither side held a figure, and could not take a label away. It dropped both without a word and reported "rows rewritten"; the dek beside them was then refused for a lost figure.
 - Rule: a table value may be said in full when it keeps every figure it had and each new one stands on the slide or in its fact. A label without a figure on one row alone goes when the new row has none.
+- Also: a Roman numeral keeps its capitals; `preflight._decap` printed "CPCB iv+" and the review asked for it three times.
 - Check: engine/test_table_repair.py. On the saved answer, the first correction now passes whole.
 
 ## E-556 · 2026-12-26 · A tarpaulin pulled tight had no free motion
