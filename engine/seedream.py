@@ -339,10 +339,21 @@ def finish(root, path, pending, provenance, sent, content, model, digest, slide_
 def verified_metadata(path):
     try:
         meta = json.loads(path.with_suffix(".seedream.json").read_text())
-        if meta["model"] in (MODEL, FLASH) and meta["sha256"] == sha256(path.read_bytes()).hexdigest():
+        now = sha256(path.read_bytes()).hexdigest()
+        if meta["model"] in (MODEL, FLASH) and (meta["sha256"] == now or retouched(path, meta) == now):
             return meta
     except (OSError, ValueError, KeyError, TypeError):
         pass
+    return None
+
+
+def retouched(path, meta):
+    """the hash of a bought picture cleaned by hand (a mark or a stray object painted out, the house rule), when its record says what was
+    done and the picture as it was bought still stands beside it as <name>-bought.png; else None (E-581)"""
+    r = meta.get("retouched") or {}
+    first = path.with_name(f"{path.stem}-bought.png")
+    if r.get("what") and first.is_file() and sha256(first.read_bytes()).hexdigest() == meta["sha256"]:
+        return r.get("sha256")
     return None
 
 
