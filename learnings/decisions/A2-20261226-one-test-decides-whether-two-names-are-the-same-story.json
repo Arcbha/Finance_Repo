@@ -14,6 +14,15 @@
    "key": "c919e95462bda281",
    "reason": "Real fault (E-422 fixed one of the places). Own fix to be written after the milestone builds' stops are fixed; check overlap with E-520 then.",
    "finding_commit": "e483fd3b18ecd9e0471833515d538387d98f9e65"
+  },
+  {
+   "at": "2026-12-26T12:02:10+00:00",
+   "status": "IMPLEMENTED",
+   "key": "c919e95462bda281",
+   "reason": "E-538, except that publishing holds still cover every rebuild of a day",
+   "finding_commit": "adf7acdae45783e1dc9ae48c7271479863d8ad32",
+   "pr": "768",
+   "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured"
   }
  ]
 }

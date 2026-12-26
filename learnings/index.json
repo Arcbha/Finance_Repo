@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 2,
+  "ACCEPTED": 1,
   "ADAPTED": 3,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 9,
+  "IMPLEMENTED": 10,
   "REJECTED": 1,
   "REVIEWED": 10,
   "WITHDRAWN": 1
@@ -3875,15 +3875,17 @@
    "title": "One test decides whether two names are the same story",
    "area": "engine/carousel.py, engine/sameness.py, engine/motif.py, engine/follow.py, engine/post_cost.py, engine/jobs.py",
    "priority": "P2",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Real fault (E-422 fixed one of the places). Own fix to be written after the milestone builds' stops are fixed; check overlap with E-520 then.",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    768
+   ],
+   "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": "A1-20261226-tell-a-rebuild-from-another-story-of-the-same-day-everywhere",
    "submitted_at": "2026-12-26T08:21:37+00:00",
-   "updated_at": "2026-12-26T09:39:31+00:00",
+   "updated_at": "2026-12-26T12:02:10+00:00",
    "revision": 1,
    "key": "c919e95462bda281",
    "files": {
@@ -3911,6 +3913,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T09:39:31+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T12:02:10+00:00",
      "by": "account-1"
     }
    ]
