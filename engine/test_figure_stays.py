@@ -199,3 +199,21 @@ def test_an_amount_a_slide_never_prints_is_not_told_twice(tmp_path):
     offer["dek"] = "₹120 crore goes to one holder."
     (tmp_path / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, sellers, offer]}))
     assert told("₹120 crore")
+
+
+def test_a_slide_picture_is_ordered_in_the_shape_it_is_shown(tmp_path, monkeypatch):
+    """three pictures of a whole phone were bought 4:5 and cut at both ends by a wide band (evening-2026-12-24-v2, E-488)"""
+    import seedream
+    import slide_build as sb
+    monkeypatch.setattr(sb, "folder", lambda slug: tmp_path)
+    at = tmp_path / "assets/seedream"
+    at.mkdir(parents=True)
+    s = {"art": "A phone held upright, soft light, 4:5 vertical. No text."}
+    name, words, size = sb.order("x-1", 3, s, [])
+    assert (name, size) == ("x-1-s3", "2048x1152") and "4:5" not in words and "held upright, soft light. No text." in words and size in seedream.SIZES
+    (at / "x-1-s3.png").write_bytes(b"x")                                       # the same words, already bought 4:5: that picture is used
+    monkeypatch.setattr(seedream, "verified_metadata", lambda p: {"request_sha256": seedream.request_digest(
+        sb.ROOT, seedream.FLASH, "1280x1600", s["art"], []), "model": seedream.FLASH} if p.exists() else None)
+    assert sb.order("x-1", 3, s, []) == ("x-1-s3", s["art"], "1280x1600")
+    name, words, size = sb.order("x-1", 3, {"art": s["art"] + " This replaces a picture that was refused: cut off"}, [])
+    assert name != "x-1-s3" and size == "2048x1152"                             # another request: wide, under its own name

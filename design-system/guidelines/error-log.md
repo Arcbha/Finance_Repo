@@ -3348,3 +3348,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-25-v4 slide 3 lists its two sellers, ₹120 crore and ₹60 crore; the reader added them up and called slide 4's ₹180 crore a repeat. Nothing on slide 3 could be removed, so the post stopped after its new clip had passed.
 - Rule: a slide does not repeat an amount that another slide prints and it does not (`cold_read.told_twice`, `prints`). A repeated idea told in words still counts.
 - Check: engine/test_figure_stays.py.
+
+## E-488 · 2026-12-26 · Slide pictures were bought upright and shown in a wide band
+- Symptom: the review of evening-2026-12-24-v2 asked three times for "the whole phone, both ends"; each picture bought had the whole phone, and the slide cut it. Measured on 170 built slides: 148 pictures stand in a band at least 1.6 times as wide as high (middle value 1.85), all bought at 1280×1600, so more than half of each was cut away.
+- Rule: a slide's picture is ordered in the shape it is shown, 2048×1152 (`slide_build.order`). A 4:5 picture already bought for the same words is still used, so nothing is bought twice. Covers stay 4:5.
+- Check: engine/test_figure_stays.py.
