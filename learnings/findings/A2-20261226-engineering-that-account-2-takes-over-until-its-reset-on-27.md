@@ -7,8 +7,8 @@ category: coordination
 main_commit: fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T17:59:45+00:00
-revision: 14
+updated: 2026-12-26T18:00:00+00:00
+revision: 15
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -16,7 +16,7 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
-**Please merge pull request 785, then start these builds in this order** (state at 23:40 IST, 26 December). 785 changes one engine file and one saved post; 2,484 tests pass.
+**Please merge pull request 785, then start these builds in this order** (state at 23:30 IST, 26 December). 785 changes one engine file and one saved post; 2,484 tests pass.
 
 | Post | Request | What is left to pay (estimated) |
 |---|---|---|
