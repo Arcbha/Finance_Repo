@@ -3848,3 +3848,27 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a figure told twice on one slide keeps one telling. An order to swap what only the picture shows goes to the picture. An announcement without a purpose is background. "The next 1,000" is another group. Five market terms get plain words in the glossary.
 - Measured: all five rewrites print with no writer call. Whether the reader would pass the post is unknown.
 - Check: engine/test_desk_words_kept.py.
+
+## E-571 · 2026-12-26 · The editor's own link was refused, because it came out after the midday edition's hour
+
+- Symptom: midday-2026-12-26-v8 (gold loan relief, 17:55 IST) and midday-2026-12-26-v9 (India-EU trade, 16:05 IST) stop at the facts stage. The build says "the editor's link could not be read".
+- Cause: `edition_clock.too_new` refuses every article later than the edition's hour (15:29 IST, or 12:30 in a build on a later day). That is right for feeds, prices and closes. On a Saturday there is no session that the editor's own story could run ahead of.
+- Rule: the editor's own link may be later than the edition's hour when the market is shut that day or the edition stands after the close, and the article came out on the post's own day. A pre-market post and a midday post on a trading day stay as strict as before. Feeds, prices and closes keep the edition's hour. A stop gives the real reason.
+- Measured: both links are read, built on 26 or 27 December, with no model call. Whether the two posts pass the rest of the build is unknown.
+- Check: engine/test_edition_clock.py, engine/test_edition_flow.py.
+
+## E-572 · 2026-12-26 · The date label on a cover stopped a post that the desk had passed
+
+- Symptom: midday-2026-12-26-v6 (Jakson Powergen) came back with reader 4 of 5, desk PASS and one small reader question, whose new line the review had written. The build still stopped: "26 December has no confirmed fact".
+- Cause: code writes "26 December · Midday" on the cover. E-551 let that whole label pass. The review listed the date alone. A finding that nobody owns also kept the review's new line from being printed in the same build.
+- Rule: the post's own day on slide 1 needs no fact when the cover's own words do not say it. A date in the cover's headline or dek, another date, and a date on another slide still need one.
+- Measured: rehearsed on the saved build, the next request prints the new line and finishes with one short review. A stand-in gave that review's answer, so the real one is unknown.
+- Check: engine/test_own_facts.py.
+
+## E-573 · 2026-12-26 · The gold loan story's right facts, words and cover headlines were refused in a free trial
+
+- Symptom: with the actual article of midday-2026-12-26-v8 and stand-in answers, two right facts were dropped ("The RBI has not committed to introducing any of these changes so far"), "No change is promised yet" counted as a promise, 11 of 17 natural headlines told "no event" ("RBI weighs relief for gold loan lenders"), and "a sharp fall in gold prices" failed "Voice not copied" after every picture was bought. The planner was told that "margin" means profit.
+- Cause: the checks knew steps that were taken, not steps that are weighed, asked for or refused. "Slower" was read as a company, and the letters in "IIFL Finance" as an abbreviation. A fixed market phrase counted as a newspaper's own words.
+- Rule: a sentence that denies a thing is matched whole against a sentence that denies it too. Weighing, asking, proposing and suspending are events. Letters inside a company's name need no words. Eight lender's terms get plain words in the glossary.
+- Measured on saved posts: 381 facts, 114 cover headlines and 109 posts keep their results, apart from three findings on company names that go. Whether live answers use these wordings is unknown.
+- Check: engine/test_gold_loan_facts.py, engine/test_gold_loan_words.py.

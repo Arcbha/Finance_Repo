@@ -341,7 +341,7 @@ def unexplained(slides, names=()):
             if ab in skip or ab in done or n == 1:
                 continue
             done.add(ab)
-            if not spelled(ab, text):
+            if not spelled(ab, text) and not any(ab in m[0].split() for m in COMPANY.finditer(text)):      # "IIFL Finance" is a name: its letters need no words
                 out.setdefault(n, []).append(f"“{ab}” is an abbreviation nobody explains: say what it is in a few words, or leave it out")
     return out
 

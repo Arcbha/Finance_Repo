@@ -90,6 +90,9 @@ NAMES += [f"{n} {p}".split() for n in ("first", "second", "third", "fourth", "la
 
 # nor is a fixed everyday term: "day-to-day operations" stopped a post's slide words (midday-2026-12-25-v4, E-450)
 NAMES += [n.split() for n in ("day to day", "year on year", "month on month", "quarter on quarter", "over the counter", "initial public offering", "offer for sale")]
+# "a sharp fall in gold prices" stands in the gold loan article of midday-2026-12-26-v8 itself, and the audit would have refused the cover line
+# with every picture bought; the other two stand in finished posts of December (E-573)
+NAMES += [n.split() for n in ("for the first time", "sharp fall in", "sharp rise in", "state bank of india")]
 
 
 def as_names(ws):

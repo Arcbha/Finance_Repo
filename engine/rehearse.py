@@ -59,7 +59,7 @@ SECRET = re.compile(r"KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|_AUTH", re.I)
 FROM = "copy"
 # what the plan (editorial_coordinator.merge) and the slide words (slide_build) write: all a brand-new post has at `copy`
 SLIDE_KEYS = ("type", "component", "cite", "who", "heading", "title", "dek", "sub", "text", "block", "copy", "bullets", "rows", "items",
-              "picture", "fact", "follow", "line", "kicker", "art", "motif", "builtBy", "lockedCopy", "blockFixed", "marketMoves", "layout")
+              "picture", "fact", "follow", "line", "kicker", "art", "motif", "builtBy", "lockedCopy", "blockFixed", "marketMoves", "layout", "whoTold")
 SPEC_KEYS = ("slides", "structure", "caption", "picks", "plannedBy")
 POST_FILES = ("notes.md", "facts.json", "facts.md", "sources.json", "gift-nifty.json", "market-gate.json", "market-evidence.json")
 
