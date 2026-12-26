@@ -1,0 +1,31 @@
+{
+ "at": "2026-12-26T10:57:20+00:00",
+ "req": "build-20261226-162001-midday-2026-12-26-v7",
+ "attempt": "51934885135.1",
+ "asked": true,
+ "stages": {
+  "review": {
+   "status": "done",
+   "second": true,
+   "open": 1,
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words"
+   ],
+   "left": [],
+   "asked": false,
+   "retry": true,
+   "seen": {
+    "01.mp4": "87e92f6620837538de7aa6c505e6888f22b9ebe771d483d2117cdbc136e2a0a3",
+    "02.png": "484fe03aa23a26e880c8a2d2e377e7fb12332953033dbbdc69b28f7199c6ba55",
+    "03.png": "5391f52a9ed5c2c0b674af0c5ff2c46274c61d750b80050af9612297a0108bd3",
+    "04.png": "8d30bb5e47fa7b8cc6171a8a3661f8dfc6fbc38c1cf8132cb85ab6d0340f2019",
+    "05.png": "df97baf875f8be2afe3ec6fae995bd544908d633a324ff0db85ce20531a57d43",
+    "06.png": "d7d9f16e198adcbae5e2f295671f2a86fbfd7ae3aecfcf22fc68971d8fd6118f",
+    "07.png": "d3c246f9240966891200d1e0b657211f552c4ad87073825ddd7e5b79dc4fc8d3",
+    "08.png": "6ebc2b63116c9c5ec64ec2a5175357f057b128348c3255045c5c9332180d3e53"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}

@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The barrier at the bank door",
+   "idea": "A bank guard holds a huge orange boom barrier across the bank's entrance while a customer waits. The bank itself has stopped access, for now.",
+   "beats": "Read the question, see the orange bar blocking the door, notice the waiting customer, then read the plain answer about mobile banking below.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-26-v7-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-26-v7-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Unplugged by hand",
+   "idea": "A hand holds a thick orange plug just away from its wall socket. The connection has been stopped on purpose and can be put back.",
+   "beats": "See the gap between plug and socket, follow the orange cable, then read the bank's name and the word pause.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-26-v7-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-26-v7-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a shows the bank, the customer and the stopped access in one glance, and its barrier has a natural second act on slide 3 when it opens. Option c is a cleaner single image, but it could be mistaken for a power cut."
+}

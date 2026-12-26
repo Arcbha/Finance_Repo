@@ -1457,3 +1457,12 @@
 {"at": "2026-12-26T10:05:40Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 3, "verdict": "FAIL", "spec": "cfd23ee5e70c", "fails": [{"gate": "Header contrast (pixels)", "got": "1 “The Rupee Magazi” rgb(0, 0, 0) 2.0:1", "want": "every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)"}, {"gate": "Writing", "got": "named, one home, no gloss · slide 4: the headline names nothing a reader can check — say who did what, with the name or the number (‘Sebi’s proposal blocks trades in the affected security’)", "want": "every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)"}]}
 {"at": "2026-12-26T10:11:45Z", "kind": "carousel", "slug": "evening-2026-12-19-v2", "run": 10, "verdict": "PASS", "spec": "dd63a61610b7", "fails": []}
 {"at": "2026-12-26T10:18:26Z", "kind": "carousel", "slug": "evening-2026-12-21-v5", "run": 10, "verdict": "FAIL", "spec": "171be0d8b5c9", "fails": []}
+{"at": "2026-12-26T10:43:01Z", "kind": "poster", "slug": "midday-2026-12-26-v7-cover", "run": 1, "verdict": "PASS", "spec": "b921e3830332", "fails": []}
+{"at": "2026-12-26T10:46:42Z", "kind": "carousel", "slug": "midday-2026-12-26-v7", "run": 1, "verdict": "FAIL", "spec": "8558efef9117", "fails": []}
+{"at": "2026-12-26T10:48:04Z", "kind": "loop", "slug": "midday-2026-12-26-v7-cover", "run": 1, "verdict": "PASS", "spec": "b921e3830332", "fails": []}
+{"at": "2026-12-26T10:49:11Z", "kind": "carousel", "slug": "midday-2026-12-26-v7", "run": 2, "verdict": "FAIL", "spec": "a249f30d870f", "fails": []}
+{"at": "2026-12-26T10:51:57Z", "kind": "carousel", "slug": "midday-2026-12-26-v7", "run": 3, "verdict": "FAIL", "spec": "bed7f840b0fd", "fails": []}
+{"at": "2026-12-26T10:53:46Z", "kind": "carousel", "slug": "midday-2026-12-26-v7", "run": 4, "verdict": "FAIL", "spec": "89e912e93634", "fails": []}
+{"at": "2026-12-26T10:55:30Z", "kind": "carousel", "slug": "midday-2026-12-26-v7", "run": 5, "verdict": "FAIL", "spec": "3fc933246a47", "fails": []}
+{"at": "2026-12-26T10:57:17Z", "kind": "carousel", "slug": "midday-2026-12-26-v7", "run": 6, "verdict": "FAIL", "spec": "8238757af393", "fails": []}
+{"at": "2026-12-26T10:58:52Z", "kind": "carousel", "slug": "midday-2026-12-26-v7", "run": 7, "verdict": "PASS", "spec": "8238757af393", "fails": []}

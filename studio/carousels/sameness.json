@@ -17,7 +17,8 @@
     "radial glow on the closing follow slide",
     "radial glow blob in a corner of the follow slide",
     "soft radial gradient ground on the closing follow slide",
-    "soft radial wash behind the closing follow slide"
+    "soft radial wash behind the closing follow slide",
+    "glowing line chart on a desk monitor, slide 6"
    ],
    "concepts": [
     "corner",
@@ -560,7 +561,8 @@
     "follow line under the picture band",
     "headline over a three-row index table",
     "picture band across the top under the wordmark, over headline and text",
-    "centred headline over a numbered list"
+    "centred headline over a numbered list",
+    "photo band along the foot under text"
    ],
    "concepts": [
     "block",
@@ -3496,7 +3498,8 @@
     "looping video cover over a painted illustration",
     "looping video cover of a drawn character",
     "looping video cover on a plain studio backdrop",
-    "looping video cover: two painted figures pulling a long paper ribbon, lower half"
+    "looping video cover: two painted figures pulling a long paper ribbon, lower half",
+    "looping video cover over painted art"
    ],
    "concepts": [
     "cover",
@@ -11348,7 +11351,8 @@
   "E1166": {
    "name": "glass office towers at dusk",
    "aliases": [
-    "office tower and tree photo in an upper band"
+    "office tower and tree photo in an upper band",
+    "office tower at dusk, slide 2"
    ],
    "concepts": [
     "glas",
@@ -11814,6 +11818,73 @@
     "photo",
     "stone",
     "zone"
+   ]
+  },
+  "E1204": {
+   "name": "striped boom barrier before a small columned bank, cover and slide 3",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "barrier",
+    "bars",
+    "before",
+    "boom",
+    "cover",
+    "strip"
+   ]
+  },
+  "E1205": {
+   "name": "woman customer and uniformed guard figurines at a barrier",
+   "aliases": [],
+   "concepts": [
+    "barrier",
+    "customer",
+    "figure",
+    "figurin",
+    "guard",
+    "uniform"
+   ]
+  },
+  "E1206": {
+   "name": "hand holding a smartphone behind the barrier, slide 3",
+   "aliases": [],
+   "concepts": [
+    "barrier",
+    "hand",
+    "hold",
+    "smartphone"
+   ]
+  },
+  "E1207": {
+   "name": "server aisle with a lone silhouette, slide 4",
+   "aliases": [],
+   "concepts": [
+    "aisle",
+    "lone",
+    "server",
+    "silhouette"
+   ]
+  },
+  "E1208": {
+   "name": "writing hand at a frosted teller window, slide 5",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "frost",
+    "hand",
+    "teller",
+    "writ"
+   ]
+  },
+  "E1209": {
+   "name": "shuttered bank frontage with waiting people, slide 7",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "figure",
+    "frontage",
+    "shutter",
+    "wait"
    ]
   }
  },
@@ -14465,6 +14536,35 @@
     "centred headline over a numbered list",
     "white-coated workers along an assembly bench",
     "headline over a bulleted list with divider rules"
+   ]
+  },
+  "midday-2026-12-26-v7": {
+   "elements": [
+    "E1204",
+    "E1205",
+    "E1206",
+    "E433",
+    "E122",
+    "E039",
+    "E1166",
+    "E1207",
+    "E1208",
+    "E001",
+    "E1209"
+   ],
+   "phrases": [
+    "striped boom barrier before a small columned bank, cover and slide 3",
+    "woman customer and uniformed guard figurines at a barrier",
+    "hand holding a smartphone behind the barrier, slide 3",
+    "looping video cover over painted art",
+    "headline top-left over art at the foot",
+    "photo band across the top over the headline",
+    "photo band along the foot under text",
+    "office tower at dusk, slide 2",
+    "server aisle with a lone silhouette, slide 4",
+    "writing hand at a frosted teller window, slide 5",
+    "glowing line chart on a desk monitor, slide 6",
+    "shuttered bank frontage with waiting people, slide 7"
    ]
   }
  }

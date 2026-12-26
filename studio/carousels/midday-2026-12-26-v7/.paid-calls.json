@@ -260,9 +260,229 @@
  "creative-9639267bbc373cf71874": {
   "step": "creative",
   "provider": "claude-opus",
-  "status": "sent",
-  "at": "2026-12-26T09:03:52+00:00",
-  "req": "build-20261226-121602-midday-2026-12-26-v7",
-  "attempt": "51924832187.1"
+  "status": "answered",
+  "at": "2026-12-26T10:37:45+00:00",
+  "req": "build-20261226-162001-midday-2026-12-26-v7",
+  "attempt": "51934885135.1",
+  "resent_after": "2026-12-26T09:03:52+00:00",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No market direction leads this post. The news is a brief stop and a return, so the palette is calm with one warning colour.\",\"news\":\"Karur Vysya Bank briefly paused DLite Mobile App services over suspicious IPs. The shares closed at ₹308.40 on Thursday, 24 December.\",\"brand\":\"Taste sheet: clean ink outlines and flat colour from 20261128-191440-shots-43, and the single lit object of 20261130-173110-shots-02.\",\"sector\":\"Banking without the usual blue: violet stands for the digital service, and signal orange for the barrier or cable that stops it.\",\"moment\":\"Midday edition: even, bright light, short shadows, no dusk and no night-time hacker mood.\",\"hook_word\":\"'pause' in burnt vermilion on violet, about 4.6:1. The rest of the claim is in violet ink, about 9.7:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0003\",\"p0518\"],\"how\":\"p0003: the lavender CDB4DB is pushed bluer and cleaner to C9B6F2 for the cover field, then lightened to E6DCFA for body slides. p0518: the orange EB5E28 is brightened to F5822A for objects and deepened to 8F2A0A for text. The seed's cream and near-black are left out.\"},\"theme\":\"violet-pause-signal-orange\",\"accent\":\"#F5822A\",\"accent_text\":\"#8F2A0A\",\"accent_hi\":\"#F5822A\",\"counter\":\"#0A5256\",\"counter_text\":\"#0A5256\",\"counter_hi\":\"#0A5256\",\"gain\":\"#0A5256\",\"loss\":\"#8F2A0A\",\"ground\":[\"#FBFAFE\",\"#E6DCFA\",\"#ECEEF3\"],\"base\":\"#FBFAFE\",\"type\":\"#1B1436\",\"type_soft\":\"#4E4668\",\"scrim\":\"rgba(251,250,254,0.92)\",\"hairline\":\"rgba(27,20,54,0.16)\",\"roles\":{\"violet\":{\"hex\":\"#C9B6F2\",\"role\":\"Cover field for both options, and the backdrop of the slide 3 echo. Carries ink type and the burnt vermilion tension word.\"},\"signal_orange\":{\"hex\":\"#F5822A\",\"role\":\"Object paint only: the boom barrier on cover a, the cable and plug on cover c. Never small text.\"},\"burnt_vermilion\":{\"hex\":\"#8F2A0A\",\"role\":\"Accent text: the tension word, and the 52-week low figure on slide 5.\"},\"deep_teal\":{\"hex\":\"#0A5256\",\"role\":\"Restored access on slide 3 and the 52-week high figure on slide 6. Also the guard's uniform on cover a.\"},\"pale_violet\":{\"hex\":\"#E6DCFA\",\"role\":\"Body ground that carries the cover field through the series.\"},\"pearl\":{\"hex\":\"#ECEEF3\",\"role\":\"Cool neutral body ground for the context slides.\"}},\"chromeColors\":{\"swipe\":\"#1B1436\",\"wordmark\":\"#1B1436\",\"date\":\"#1B1436\",\"note\":\"Ink chrome on every slide, with no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#FBFAFE\",\"#E6DCFA\"],\"type\":\"#1B1436\",\"type_soft\":\"#4E4668\",\"accent_role\":\"8F2A0A for the pause and the low\",\"counter_role\":\"0A5256 for restored access and the high\",\"hairline\":\"rgba(27,20,54,0.16)\"},\"seedream\":\"Contemporary editorial illustration, clean even dark-violet ink outlines, flat colour fills with light paper grain, plain violet #C9B6F2 background, signal orange #F5822A on the main object only, deep teal and white as supporting colours, bright even midday light, no text, no letters, no logos\",\"seedream_c\":\"Real studio still-life photograph, seamless violet #C9B6F2 backdrop, one signal orange #F5822A object, soft daylight from the upper left, gentle short shadow, crisp material detail, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#C9B6F2\",\"accent\":\"#F5822A\"},\"note\":\"Both covers use the violet field, one orange object and ink type.\"},\"2\":{\"palette\":{\"ground\":\"#FBFAFE\",\"accent\":\"#8F2A0A\"},\"note\":\"Set ₹308.40 in ink. The cited fact gives no direction for the 0.61% move, so use no gain or loss colour.\"},\"3\":{\"palette\":{\"ground\":\"#E6DCFA\",\"accent\":\"#0A5256\"},\"note\":\"Echo slide: the cover object returns with access open.\"},\"4\":{\"palette\":{\"ground\":\"#ECEEF3\",\"accent\":\"#8F2A0A\"}},\"5\":{\"palette\":{\"ground\":\"#FBFAFE\",\"accent\":\"#8F2A0A\"}},\"6\":{\"palette\":{\"ground\":\"#E6DCFA\",\"accent\":\"#0A5256\"}},\"7\":{\"palette\":{\"ground\":\"#ECEEF3\",\"accent\":\"#8F2A0A\"}},\"8\":{\"palette\":{\"ground\":\"#E6DCFA\",\"accent\":\"#8F2A0A\"}}},\"rhythm\":\"1 violet · 2 paper · 3 pale violet · 4 pearl · 5 paper · 6 pale violet · 7 pearl · 8 pale violet\",\"rejected\":\"Pink, peach, sky blue, leaf green, teal and yellow fields rest because recent covers used them. Black with neon green was refused as a hacker cliché and a noir ground. Cream and tan were refused as earth grounds.\",\"approved\":[\"#1B1436\",\"#4E4668\",\"#C9B6F2\",\"#E6DCFA\",\"#ECEEF3\",\"#FBFAFE\",\"#F5822A\",\"#8F2A0A\",\"#0A5256\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The barrier at the bank door\",\"idea\":\"A bank guard holds a huge orange boom barrier across the bank's entrance while a customer waits. The bank itself has stopped access, for now.\",\"beats\":\"Read the question, see the orange bar blocking the door, notice the waiting customer, then read the plain answer about mobile banking below.\",\"alt\":\"Illustration of a bank guard holding a large orange and white boom barrier across a bank entrance while a woman customer waits, on a violet background.\",\"art\":{\"prompt\":\"Contemporary editorial illustration with clean even dark-violet ink outlines and flat colour fills, light paper grain. One very large signal orange and white striped boom barrier stretches horizontally across most of the frame, hinged on a sturdy orange post at the right. Behind it, a simple small bank entrance with plain white columns and an open doorway. An Indian bank security guard in a deep teal uniform and peaked cap stands beside the post with one hand resting on the barrier, calm and watchful. On the left, an Indian woman customer in a white kurta with an orange shoulder bag waits in front of the barrier, looking toward the doorway. All figures, the building and the barrier sit only in the middle band of the picture, between 42 percent and 77 percent of the height. The top 40 percent and the bottom 21 percent are completely empty flat violet #C9B6F2, with no horizon line, no clouds and no pattern. Bright even midday light, short shadows, fictional people, plain uniform without badges, no text, no letters, no logos\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-43/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"26 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Why did Karur\",\"Vysya Bank\",\"*pause* its app?\"],\"x\":60,\"y\":222,\"w\":800,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The lender briefly stopped its customers\",\"from using mobile banking.\"],\"x\":60,\"y\":1096,\"w\":920,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat editorial illustration with clean ink outlines\",\"kept\":\"The even outline, flat fills and everyday public scene of the bookmark\",\"fresh\":\"One oversized orange barrier on an empty violet field, with the claim above the scene and the dek below it\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"None of the offered pictures shows a bank, a customer or access being stopped, and several carry their own lettering. A new picture in the editor's illustration language tells the news more directly.\",\"taste\":{\"from\":\"20261128-191440-shots-43\",\"took\":\"Clean ink outlines, flat colour and ordinary people in a shared public place\"}}},\"motion\":{\"action\":\"The long orange and white boom barrier lifts a few degrees on its hinge and settles back to level, in one slow, steady repeating swing.\",\"still\":\"The guard, the customer, the bank entrance, the violet ground and all text fields stay still.\"},\"echo\":{\"element\":\"The orange and white boom barrier with the guard and the waiting customer\",\"s3\":\"The barrier stands fully upright as the guard steps aside and the same customer walks through the doorway.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Unplugged by hand\",\"idea\":\"A hand holds a thick orange plug just away from its wall socket. The connection has been stopped on purpose and can be put back.\",\"beats\":\"See the gap between plug and socket, follow the orange cable, then read the bank's name and the word pause.\",\"alt\":\"Studio photograph of a hand holding a large orange plug and cable just away from a white wall socket, on a violet background.\",\"art\":{\"prompt\":\"Real studio still-life photograph on a seamless violet #C9B6F2 backdrop. An adult Indian hand with a plain white shirt cuff enters from the upper right and holds one oversized signal orange three-round-pin Indian electrical plug, with a clear gap between its brass pins and a plain white Indian three-hole wall socket at the upper left. A thick orange rubber cable hangs from the plug in one broad smooth curve and leaves the frame at the right edge. The hand, plug, socket and cable sit only in the top half of the picture, between 11 percent and 50 percent of the height. The entire lower half is completely empty flat violet with no objects and no shadows. Soft daylight from the upper left, crisp rubber and brass detail, no sparks, no text, no letters, no logos\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"26 December · Midday\",\"x\":60,\"y\":720,\"size\":28},\"claim\":{\"lines\":[\"Why did Karur\",\"Vysya Bank\",\"*pause* its app?\"],\"x\":60,\"y\":786,\"w\":800,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The lender briefly stopped its customers\",\"from using mobile banking.\"],\"x\":60,\"y\":1110,\"w\":920,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph\",\"kept\":\"One familiar object, large and cleanly lit, carrying the whole idea\",\"fresh\":\"A bright violet daylight set and a visible gap that reads as a deliberate pause\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-03\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-14\",\"20261130-173110-shots-18\"],\"chose\":null,\"why\":\"The offered object and colour-field pictures do not show a connection being stopped, so this option uses its own photograph.\",\"taste\":{\"from\":\"20261130-173110-shots-02\",\"took\":\"A single everyday tech object shown large against a plain field\"}}},\"motion\":{\"action\":\"The hand slowly tilts the big orange plug a few degrees and back, and the thick cable sways gently with it, in one steady repeating cycle.\",\"still\":\"The wall socket, the violet ground and all text fields stay still.\"},\"echo\":{\"element\":\"The orange plug and its thick cable\",\"s3\":\"The plug sits fully in the socket, seen from the side, with the cable relaxed and the hand gone.\"}}],\"chosen\":\"a\",\"why\":\"Option a shows the bank, the customer and the stopped access in one glance, and its barrier has a natural second act on slide 3 when it opens. Option c is a cleaner single image, but it could be mistaken for a power cut.\"},\"strategy\":\"## Idea\\nThe bank closed its own gate for a short while. The cover shows that as a boom barrier across a bank entrance, with a guard in charge and a customer waiting.\\n\\n## Why this picture tells the news\\n- The guard shows that the pause was the bank's decision, taken over suspicious IPs.\\n- The customer shows who felt it.\\n- A barrier is made to lift again, which suits a brief suspension.\\n- There is no hooded hacker or broken vault, because the facts do not report a breach.\\n- A phone is not the hero because phones already appear several times on the recent sheet.\\n\\n## Palette\\n- Violet is the cover field. Recent covers used pink, peach, blue, green and teal.\\n- Signal orange belongs to the object that stops access.\\n- Burnt vermilion marks the pause and the 52-week low.\\n- Deep teal marks restored access and the 52-week high.\\n\\n## The series\\n- **Slide 2:** paper ground, ₹308.40 large in ink. F04 gives 0.61% without a direction, so show no arrow or gain/loss colour.\\n- **Slide 3:** the barrier stands upright and the same customer walks through.\\n- **Slide 4:** pearl ground. Explain an IP address simply, and keep AI-led attacks as background concern, not the proven cause.\\n- **Slide 5:** vermilion on ₹247.62 only.\\n- **Slide 6:** teal on ₹397.85, laid out as a pair with slide 5.\\n- **Slide 7:** pearl ground and a different scene, so Indian Bank's outage is not read as part of Karur Vysya Bank's pause.\\n- **Slide 8:** pale violet, returning to the cover colour.\\n\\n## Fix before publishing\\n- Slide 5 must say **24 December 2025**. Without the year, it reads as the same day as the ₹308.40 close on 24 December 2026.\\n- Slide 5 should say **52-week low** and slide 6 **52-week high**, as the facts do, instead of December low and November high.\\n- Slide 6 should carry the year 2026 so the two dates compare clearly.\"}"
+ },
+ "review-fe2c51342c5e1071f7d3": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T10:49:47+00:00",
+  "req": "build-20261226-162001-midday-2026-12-26-v7",
+  "attempt": "51934885135.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Karur Vysya Bank briefly paused its DLite mobile banking app over suspicious internet addresses and then restored access.\", \"why\": \"The slides say services were paused over suspicious IPs, against a backdrop of rising concern about AI-driven cyberattacks.\", \"soWhat\": \"As a customer I might need other ways to bank during such a pause, and as an investor I only learn that the shares closed at ₹308.40, between a 52-week low of ₹247.62 and a high of ₹397.85, with no stated link to the pause.\", \"confusions\": [{\"slide\": 2, \"line\": \"Karur Vysya Bank shares finish Thursday’s session\", \"why\": \"The headline says the session ended but not how the shares did, and the jump from the app pause to the share price is not set up.\"}, {\"slide\": 2, \"line\": \"That close compares with the previous session.\", \"why\": \"No previous price or change is given, so I cannot tell what the comparison is or whether the shares rose or fell.\"}, {\"slide\": 4, \"line\": \"Concern over AI-driven cyberattacks is rising.\", \"why\": \"I had to guess whether the bank's pause was actually caused by an AI-driven attack or whether this is only general background.\"}, {\"slide\": 5, \"line\": \"Buyers at that low have seen the price fall back from the peak.\", \"why\": \"Someone who bought at the low of ₹247.62 is now above that price, and no peak has been introduced yet, so the sentence makes no sense on first read.\"}, {\"slide\": 5, \"line\": \"Karur Vysya Bank shares hit their December low\", \"why\": \"The headline calls it a December low while the body calls it the 52-week low, so I had to work out whether these are the same thing.\"}, {\"slide\": 7, \"line\": \"Indian Bank reports internet banking unavailable\", \"why\": \"A different bank appears with no line connecting it to Karur Vysya Bank, and no date is given for its outage.\"}, {\"slide\": 7, \"line\": \"The Indian lender said maintenance left retail and corporate customers without online banking.\", \"why\": \"\\\"Indian lender\\\" after \\\"Indian Bank\\\" made me pause over whether it is one bank's name or any lender in India.\"}, {\"slide\": 8, \"line\": \"Banking app users can learn what a service pause does and doesn’t tell them.\", \"why\": \"I could not tell what a pause \\\"doesn't tell\\\" users, as the slides never explain it.\"}], \"repeats\": [{\"slides\": [3, 7], \"figure\": \"retail and corporate customers lost online banking (slide 7, both body lines)\", \"why\": \"Within slide 7, the second paragraph repeats that retail and corporate customers were disrupted, adding only the 1.2 crore figure.\"}], \"score\": 2}",
+    "{\"freshness\":{\"elements\":[\"striped boom barrier before a small columned bank, cover and slide 3\",\"woman customer and uniformed guard figurines at a barrier\",\"hand holding a smartphone behind the barrier, slide 3\",\"looping video cover over painted art\",\"headline top-left over art at the foot\",\"photo band across the top over the headline\",\"photo band along the foot under text\",\"office tower at dusk, slide 2\",\"server aisle with a lone silhouette, slide 4\",\"writing hand at a frosted teller window, slide 5\",\"glowing line chart on a desk monitor, slide 6\",\"shuttered bank frontage with waiting people, slide 7\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"No resting element appears, and the barrier cover reads as new beside recent posts.\"},\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"₹247.62 on 24 December\",\"fact\":\"F06\",\"ok\":false}],\"fixes\":[{\"slide\":5,\"change\":\"Date the low to 2025 and replace the confusing peak sentence.\",\"set\":{\"headline\":\"Karur Vysya Bank shares hit a 2025 low\",\"dek\":\"On 24 December 2025, people buying Karur Vysya Bank shares could pay as little as ₹247.62.\",\"body\":[\"That was the lowest price in 52 weeks.\",\"This Thursday’s closing price stood above that low.\"]}},{\"slide\":2,\"change\":\"Put the close in the headline and give the size of the session's move.\",\"set\":{\"headline\":\"Karur Vysya Bank shares close at ₹308.40 Thursday\",\"body\":[\"That close was a 0.61% change from the previous session.\",\"The bank’s market value stood at ₹29,809.19 crore.\"]}},{\"slide\":4,\"change\":\"Use past tense, separate the trigger from the AI backdrop, and drop the unsupported customer claim.\",\"set\":{\"headline\":\"Karur Vysya Bank’s pause came amid AI concerns\",\"dek\":\"An internet address helps identify where a connection comes from. Suspicious addresses led to the pause.\",\"body\":[\"Concern over AI-driven cyberattacks is rising.\",\"The brief pause for mobile banking customers came against that backdrop.\"]}}],\"clearer\":[{\"slide\":7,\"set\":{\"dek\":\"In a separate case, Indian Bank blamed maintenance work for its outage.\",\"body\":[\"The outage disrupted internet banking for retail and corporate customers, affecting more than 1.2 crore customers.\"]}},{\"slide\":8,\"set\":{\"dek\":\"Banking app users can see why a brief pause happened and that access returned.\"}}],\"slide3\":\"A hand holds a phone behind the barrier beside the bank, and every line below reads in full.\",\"rule\":\"Dates were checked hardest, and slide 5 broke the rule by showing a 2025 low without its year.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 5's undated 2025 low reads as this week's, and slides 2 and 4 confuse.\"},\"motion\":{\"review\":\"pass: The striped barrier swings up on its hinge and settles level, cleanly, though higher than a few degrees.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 5238,
+        "cache_read": 0,
+        "cache_write": 24077,
+        "total": 29319
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-7efee1b94aa5127c795f": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T10:50:49+00:00",
+  "req": "build-20261226-162001-midday-2026-12-26-v7",
+  "attempt": "51934885135.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "heading": "Karur Vysya Bank shares finish Thursday up 0.61%",
+      "copy": [
+       "That close compares with the previous session.",
+       "The bank’s market value stood at ₹29,809.19 crore."
+      ]
+     },
+     "why": "Heading now gives the close and the size of the move, and the copy keeps the comparison and market value."
+    }
+   },
+   {
+    "input_tokens": 532,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 80,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-8bd2bd9e80df2f275dc4": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T10:52:03+00:00",
+  "req": "build-20261226-162001-midday-2026-12-26-v7",
+  "attempt": "51934885135.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Karur Vysya Bank briefly paused its DLite mobile banking app and then restored it, and its shares closed Thursday up 0.61% at ₹308.40.\",\"why\":\"The pause was over suspicious internet addresses, at a time of rising concern about AI-driven cyberattacks.\",\"soWhat\":\"As an investor, I see that the stock rose on Thursday and sits between its 52-week low of ₹247.62 and high of ₹397.85, though the slides do not say the app pause moved the price.\",\"confusions\":[{\"slide\":2,\"line\":\"That close compares with the previous session.\",\"why\":\"It does not say what the comparison shows or what the previous price was. I had to guess it means the 0.61% rise is measured against the previous day's close.\"},{\"slide\":2,\"line\":\"the latest price for its shareholders\",\"why\":\"It sounds like a special price meant for shareholders. I had to guess it just means the most recent market price.\"}],\"repeats\":[],\"score\":3}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"up 0.61%\",\"fact\":\"F04\",\"ok\":false},{\"slide\":2,\"figure\":\"₹308.40\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"₹29,809.19 crore\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[{\"slide\":2,\"change\":\"Drop the unconfirmed “up”, and replace the two confusing lines with plain wording about the move and date.\",\"set\":{\"headline\":\"Karur Vysya Bank shares closed at ₹308.40\",\"dek\":\"For its shareholders, the price moved 0.61% from the previous session’s close.\",\"body\":[\"That was on Thursday, 24 December, on the National Stock Exchange (NSE).\",\"The bank’s market value stood at ₹29,809.19 crore.\"]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"F04 gives a 0.61% move without a direction, and two lines on slide 2 confused the reader.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2152,
+        "cache_read": 0,
+        "cache_write": 7000,
+        "total": 9156
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-73d13c918e6c876b501a": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T10:53:51+00:00",
+  "req": "build-20261226-162001-midday-2026-12-26-v7",
+  "attempt": "51934885135.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Karur Vysya Bank briefly suspended its DLite mobile banking app and then restored access, and slide 2 reports that its shares closed at ₹308.40 on Thursday, 24 December.\", \"why\": \"The slides say services were paused over suspicious internet addresses, at a time of rising concern about AI-driven cyberattacks.\", \"soWhat\": \"As an investor, I learn the share price, the bank's market value and where the price sits against its 52-week low and high, but not whether the app pause affected the shares.\", \"confusions\": [{\"slide\": 2, \"line\": \"The price moved 0.61% from the previous session’s close.\", \"why\": \"It does not say whether the price rose or fell, so I cannot tell if shareholders gained or lost.\"}, {\"slide\": 2, \"line\": \"What matters to its shareholders:\", \"why\": \"Coming right after a cover about an app pause, it does not say whether this price move had anything to do with the pause, so I had to guess why it is here.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"₹308.40\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"0.61%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"₹29,809.19 crore\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"Turning to the share price, its shareholders saw a 0.61% move from the previous close.\"}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 2's figures and date match F04, and the unconfirmed direction of the move stays out.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1783,
+        "cache_read": 0,
+        "cache_write": 6757,
+        "total": 8544
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-5b2271281152019af93e": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T10:55:36+00:00",
+  "req": "build-20261226-162001-midday-2026-12-26-v7",
+  "attempt": "51934885135.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Karur Vysya Bank briefly suspended its DLite mobile banking app and then restored access, and its shares closed at ₹308.40 on the NSE on Thursday, 24 December.\", \"why\": \"The bank paused the service over suspicious internet addresses, at a time when concern about AI-driven cyberattacks is rising.\", \"soWhat\": \"As an investor, I can see the stock sits between its 52-week low of ₹247.62 and high of ₹397.85, though the slides do not say the app pause moved the price.\", \"confusions\": [{\"slide\": 2, \"line\": \"its shareholders saw a 0.61% move from the previous close.\", \"why\": \"It does not say whether the share price rose or fell by 0.61%, so I cannot tell if shareholders gained or lost.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"₹308.40\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"0.61%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"Thursday, 24 December\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"₹29,809.19 crore\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"For its shareholders, Thursday’s close differed by 0.61% from the previous session’s close.\"}}],\"question\":{\"slide\":2,\"understood\":true,\"missing\":\"Whether the share price rose or fell by 0.61%; the pack does not say.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and date match F04; the move's direction is absent from the pack, so none can be stated.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1954,
+        "cache_read": 0,
+        "cache_write": 6655,
+        "total": 8613
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-a6e99e43a88ddb9571cc": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T10:57:22+00:00",
+  "req": "build-20261226-162001-midday-2026-12-26-v7",
+  "attempt": "51934885135.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Karur Vysya Bank briefly stopped mobile banking on its DLite app and then restored it, and its shares closed at ₹308.40 on Thursday, 24 December.\", \"why\": \"The slides say the pause was over suspicious internet addresses, at a time of rising concern about AI-driven cyberattacks.\", \"soWhat\": \"As an investor, I learn that the share price sits between its 52-week low of ₹247.62 and high of ₹397.85, but the slides do not say whether the app pause affected it.\", \"confusions\": [{\"slide\": 2, \"line\": \"Thursday’s close differed by 0.61% from the previous session’s close.\", \"why\": \"It does not say whether the share price rose or fell, so I cannot tell if this was good or bad for shareholders.\"}, {\"slide\": 2, \"line\": \"What matters to its shareholders:\", \"why\": \"Coming right after a cover about an app pause, I had to guess why a 0.61% price move is what matters and whether it has anything to do with the pause.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"₹308.40\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"0.61%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"Thursday, 24 December\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"₹29,809.19 crore\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"For its shareholders, Thursday’s closing price was 0.61% away from the previous session’s close.\"}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 2's figures and date match F04, which gives no direction for the 0.61% move.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1870,
+        "cache_read": 0,
+        "cache_write": 6713,
+        "total": 8587
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

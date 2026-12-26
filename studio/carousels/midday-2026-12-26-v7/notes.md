@@ -19,7 +19,7 @@
 HOOK: Why did Karur Vysya Bank pause its app?
 LOCK-IN (contrast): The share price gives you a reference point, not a reason for the pause.
 BODY 1 — slides 3, 4 — insight: The app returned, but the reason for pausing it is narrower than the wider talk about AI attacks.
-REHOOK 1: The trigger was a suspicious internet address, not a confirmed attack.
+REHOOK 1: Services paused over suspicious IPs (internet addresses).
 BODY 2 — slides 5, 6 — insight: The stock had traded both below and above Thursday’s close, so that close alone does not explain the app story.
 CLOSING: The next bank update could tell you whether the pause cost anything.
 CTA: Follow The Rupee Magazine for the next banking app story.

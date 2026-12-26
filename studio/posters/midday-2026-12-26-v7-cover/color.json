@@ -1,0 +1,151 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No market direction leads this post. The news is a brief stop and a return, so the palette is calm with one warning colour.",
+  "news": "Karur Vysya Bank briefly paused DLite Mobile App services over suspicious IPs. The shares closed at ₹308.40 on Thursday, 24 December.",
+  "brand": "Taste sheet: clean ink outlines and flat colour from 20261128-191440-shots-43, and the single lit object of 20261130-173110-shots-02.",
+  "sector": "Banking without the usual blue: violet stands for the digital service, and signal orange for the barrier or cable that stops it.",
+  "moment": "Midday edition: even, bright light, short shadows, no dusk and no night-time hacker mood.",
+  "hook_word": "'pause' in burnt vermilion on violet, about 4.6:1. The rest of the claim is in violet ink, about 9.7:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0003",
+   "p0518"
+  ],
+  "how": "p0003: the lavender CDB4DB is pushed bluer and cleaner to C9B6F2 for the cover field, then lightened to E6DCFA for body slides. p0518: the orange EB5E28 is brightened to F5822A for objects and deepened to 8F2A0A for text. The seed's cream and near-black are left out."
+ },
+ "theme": "violet-pause-signal-orange",
+ "accent": "#F5822A",
+ "accent_text": "#8F2A0A",
+ "accent_hi": "#F5822A",
+ "counter": "#0A5256",
+ "counter_text": "#0A5256",
+ "counter_hi": "#0A5256",
+ "gain": "#0A5256",
+ "loss": "#8F2A0A",
+ "ground": [
+  "#FBFAFE",
+  "#E6DCFA",
+  "#ECEEF3"
+ ],
+ "base": "#FBFAFE",
+ "type": "#1B1436",
+ "type_soft": "#4E4668",
+ "scrim": "rgba(251,250,254,0.92)",
+ "hairline": "rgba(27,20,54,0.16)",
+ "roles": {
+  "violet": {
+   "hex": "#C9B6F2",
+   "role": "Cover field for both options, and the backdrop of the slide 3 echo. Carries ink type and the burnt vermilion tension word."
+  },
+  "signal_orange": {
+   "hex": "#F5822A",
+   "role": "Object paint only: the boom barrier on cover a, the cable and plug on cover c. Never small text."
+  },
+  "burnt_vermilion": {
+   "hex": "#8F2A0A",
+   "role": "Accent text: the tension word, and the 52-week low figure on slide 5."
+  },
+  "deep_teal": {
+   "hex": "#0A5256",
+   "role": "Restored access on slide 3 and the 52-week high figure on slide 6. Also the guard's uniform on cover a."
+  },
+  "pale_violet": {
+   "hex": "#E6DCFA",
+   "role": "Body ground that carries the cover field through the series."
+  },
+  "pearl": {
+   "hex": "#ECEEF3",
+   "role": "Cool neutral body ground for the context slides."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1B1436",
+  "wordmark": "#1B1436",
+  "date": "#1B1436",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FBFAFE",
+   "#E6DCFA"
+  ],
+  "type": "#1B1436",
+  "type_soft": "#4E4668",
+  "accent_role": "8F2A0A for the pause and the low",
+  "counter_role": "0A5256 for restored access and the high",
+  "hairline": "rgba(27,20,54,0.16)"
+ },
+ "seedream": "Contemporary editorial illustration, clean even dark-violet ink outlines, flat colour fills with light paper grain, plain violet #C9B6F2 background, signal orange #F5822A on the main object only, deep teal and white as supporting colours, bright even midday light, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless violet #C9B6F2 backdrop, one signal orange #F5822A object, soft daylight from the upper left, gentle short shadow, crisp material detail, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#C9B6F2",
+    "accent": "#F5822A"
+   },
+   "note": "Both covers use the violet field, one orange object and ink type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBFAFE",
+    "accent": "#8F2A0A"
+   },
+   "note": "Set ₹308.40 in ink. The cited fact gives no direction for the 0.61% move, so use no gain or loss colour."
+  },
+  "3": {
+   "palette": {
+    "ground": "#E6DCFA",
+    "accent": "#0A5256"
+   },
+   "note": "Echo slide: the cover object returns with access open."
+  },
+  "4": {
+   "palette": {
+    "ground": "#ECEEF3",
+    "accent": "#8F2A0A"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FBFAFE",
+    "accent": "#8F2A0A"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E6DCFA",
+    "accent": "#0A5256"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#ECEEF3",
+    "accent": "#8F2A0A"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#E6DCFA",
+    "accent": "#8F2A0A"
+   }
+  }
+ },
+ "rhythm": "1 violet · 2 paper · 3 pale violet · 4 pearl · 5 paper · 6 pale violet · 7 pearl · 8 pale violet",
+ "rejected": "Pink, peach, sky blue, leaf green, teal and yellow fields rest because recent covers used them. Black with neon green was refused as a hacker cliché and a noir ground. Cream and tan were refused as earth grounds.",
+ "approved": [
+  "#1B1436",
+  "#4E4668",
+  "#C9B6F2",
+  "#E6DCFA",
+  "#ECEEF3",
+  "#FBFAFE",
+  "#F5822A",
+  "#8F2A0A",
+  "#0A5256"
+ ],
+ "madeBy": "creative-director"
+}

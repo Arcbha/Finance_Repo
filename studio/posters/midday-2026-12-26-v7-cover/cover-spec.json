@@ -1,0 +1,195 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The barrier at the bank door",
+      "idea": "A bank guard holds a huge orange boom barrier across the bank's entrance while a customer waits. The bank itself has stopped access, for now.",
+      "beats": "Read the question, see the orange bar blocking the door, notice the waiting customer, then read the plain answer about mobile banking below.",
+      "alt": "Illustration of a bank guard holding a large orange and white boom barrier across a bank entrance while a woman customer waits, on a violet background.",
+      "art": {
+        "prompt": "Contemporary editorial illustration with clean even dark-violet ink outlines and flat colour fills, light paper grain. One very large signal orange and white striped boom barrier stretches horizontally across most of the frame, hinged on a sturdy orange post at the right. Behind it, a simple small bank entrance with plain white columns and an open doorway. An Indian bank security guard in a deep teal uniform and peaked cap stands beside the post with one hand resting on the barrier, calm and watchful. On the left, an Indian woman customer in a white kurta with an orange shoulder bag waits in front of the barrier, looking toward the doorway. All figures, the building and the barrier sit only in the middle band of the picture, between 42 percent and 77 percent of the height. The top 40 percent and the bottom 21 percent are completely empty flat violet, with no horizon line, no clouds and no pattern. Bright even midday light, short shadows, fictional people, plain uniform without badges, no text, no letters, no logos",
+        "ref": [
+          "studio/editor-assets/midday-2026-12-26-v7/taste-20261128-191440-shots-43-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "26 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Why did Karur",
+          "Vysya Bank",
+          "*pause* its app?"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 800,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The lender briefly stopped its customers",
+          "from using mobile banking."
+        ],
+        "x": 60,
+        "y": 1096,
+        "w": 920,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat editorial illustration with clean ink outlines",
+          "kept": "The even outline, flat fills and everyday public scene of the bookmark",
+          "fresh": "One oversized orange barrier on an empty violet field, with the claim above the scene and the dek below it"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "None of the offered pictures shows a bank, a customer or access being stopped, and several carry their own lettering. A new picture in the editor's illustration language tells the news more directly.",
+          "taste": {
+            "from": "20261128-191440-shots-43",
+            "took": "Clean ink outlines, flat colour and ordinary people in a shared public place"
+          }
+        }
+      },
+      "motion": {
+        "action": "The long orange and white boom barrier lifts a few degrees on its hinge and settles back to level, in one slow, steady repeating swing.",
+        "still": "The guard, the customer, the bank entrance, the violet ground and all text fields stay still."
+      },
+      "echo": {
+        "element": "The orange and white boom barrier with the guard and the waiting customer",
+        "s3": "The barrier stands fully upright as the guard steps aside and the same customer walks through the doorway."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Unplugged by hand",
+      "idea": "A hand holds a thick orange plug just away from its wall socket. The connection has been stopped on purpose and can be put back.",
+      "beats": "See the gap between plug and socket, follow the orange cable, then read the bank's name and the word pause.",
+      "alt": "Studio photograph of a hand holding a large orange plug and cable just away from a white wall socket, on a violet background.",
+      "art": {
+        "prompt": "Real studio still-life photograph on a seamless violet backdrop. An adult Indian hand with a plain white shirt cuff enters from the upper right and holds one oversized signal orange three-round-pin Indian electrical plug, with a clear gap between its brass pins and a plain white Indian three-hole wall socket at the upper left. A thick orange rubber cable hangs from the plug in one broad smooth curve and leaves the frame at the right edge. The hand, plug, socket and cable sit only in the top half of the picture, between 11 percent and 50 percent of the height. The entire lower half is completely empty flat violet with no objects and no shadows. Soft daylight from the upper left, crisp rubber and brass detail, no sparks, no text, no letters, no logos",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "26 December · Midday",
+        "x": 60,
+        "y": 720,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Why did Karur",
+          "Vysya Bank",
+          "*pause* its app?"
+        ],
+        "x": 60,
+        "y": 786,
+        "w": 800,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The lender briefly stopped its customers",
+          "from using mobile banking."
+        ],
+        "x": 60,
+        "y": 1110,
+        "w": 920,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio still-life photograph",
+          "kept": "One familiar object, large and cleanly lit, carrying the whole idea",
+          "fresh": "A bright violet daylight set and a visible gap that reads as a deliberate pause"
+        },
+        "artwork": {
+          "offered": [
+            "20261128-191440-shots-03",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-18"
+          ],
+          "chose": null,
+          "why": "The offered object and colour-field pictures do not show a connection being stopped, so this option uses its own photograph.",
+          "taste": {
+            "from": "20261130-173110-shots-02",
+            "took": "A single everyday tech object shown large against a plain field"
+          }
+        }
+      },
+      "motion": {
+        "action": "The hand slowly tilts the big orange plug a few degrees and back, and the thick cable sways gently with it, in one steady repeating cycle.",
+        "still": "The wall socket, the violet ground and all text fields stay still."
+      },
+      "echo": {
+        "element": "The orange plug and its thick cable",
+        "s3": "The plug sits fully in the socket, seen from the side, with the cable relaxed and the hand gone."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "Option a shows the bank, the customer and the stopped access in one glance, and its barrier has a natural second act on slide 3 when it opens. Option c is a cleaner single image, but it could be mistaken for a power cut."
+}

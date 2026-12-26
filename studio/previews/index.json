@@ -44,48 +44,6 @@
    }
   },
   {
-   "slug": "flow-2026-12-26",
-   "title": "Mahindra &amp; Mahindra keeps ₹17.8 of every ₹100 as operating profit",
-   "angle": "For every ₹100 of sales, ₹64.6 goes to materials and goods, ₹11.9 to other running costs, and ₹5.7 to staff. The operating profit left is ₹17.8 for every ₹100 of sales. A year ago the operating profit was ₹19.4 for every ₹100 of sales.",
-   "theme": "flowviz",
-   "captions": "none",
-   "moves": 0,
-   "duration": 6.25,
-   "timing": "loop",
-   "audit": "PASS",
-   "critic": "—",
-   "mp4": "studio/previews/flow-2026-12-26.mp4",
-   "poster": "studio/previews/flow-2026-12-26.jpg",
-   "mb": 0.4,
-   "rendered": "2026-12-26T06:28:44Z",
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.1
-     }
-    },
-    "tokens": {
-     "input": 2,
-     "output": 430,
-     "cache_read": 0,
-     "cache_write": 3823,
-     "total": 4255
-    },
-    "minutes": 0.1,
-    "failovers": 0,
-    "finished": "2026-12-26T06:26:15+00:00",
-    "kind": "flowviz"
-   }
-  },
-  {
    "slug": "flow-2026-12-25-v6",
    "title": "Vodafone Idea loses ₹50.3 for every ₹100 that comes in",
    "angle": "For every ₹100 of sales, other running costs take ₹53 and staff takes ₹5.1. Depreciation takes ₹46.3 and interest and other costs take ₹45.9. The loss is ₹50.3 for every ₹100 that comes in, against ₹49.3 a year ago.",
@@ -851,6 +809,92 @@
   }
  ],
  "carousels": [
+  {
+   "slug": "midday-2026-12-26-v7",
+   "kind": "carousel",
+   "title": "Why did Karur Vysya Bank pause its app?",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-26-v7/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-26-v7/01.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v7/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v7/02.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v7/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v7/03.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v7/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v7/04.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v7/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v7/05.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v7/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v7/06.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v7/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v7/07.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v7/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v7/08.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v7/out/08.png"
+    }
+   ],
+   "caption": "Karur Vysya Bank brought its app back, but Thursday’s share price can’t tell you what the pause cost.",
+   "rendered": "2026-12-26T10:57:20Z",
+   "created": "2026-12-26T09:01:34Z",
+   "postDate": "2026-12-26",
+   "coverOptions": {
+    "poster": "midday-2026-12-26-v7-cover",
+    "chosen": "a",
+    "why": "Option a shows the bank, the customer and the stopped access in one glance, and its barrier has a natural second act on slide 3 when it opens. Option c is a cleaner single image, but it could be mistaken for a power cut.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The barrier at the bank door",
+      "idea": "A bank guard holds a huge orange boom barrier across the bank's entrance while a customer waits. The bank itself has stopped access, for now.",
+      "beats": "Read the question, see the orange bar blocking the door, notice the waiting customer, then read the plain answer about mobile banking below.",
+      "src": "studio/posters/midday-2026-12-26-v7-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Unplugged by hand",
+      "idea": "A hand holds a thick orange plug just away from its wall socket. The connection has been stopped on purpose and can be put back.",
+      "beats": "See the gap between plug and socket, follow the orange cable, then read the bank's name and the word pause.",
+      "src": "studio/posters/midday-2026-12-26-v7-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "fresh reader: slide 2: ‘Thursday’s close differed by 0.61% from the previous session’ — It does not say whether the share price rose or fell, so I cannot tell if this was good or",
+    "fresh reader: slide 2: ‘What matters to its shareholders:’ — Coming right after a cover about an app pause, I had to guess why a 0.61% price move is wh",
+    "fresh reader: reader score 3 < 4"
+   ]
+  },
   {
    "slug": "evening-2026-12-21-v5",
    "kind": "carousel",

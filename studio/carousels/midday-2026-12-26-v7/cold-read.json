@@ -1,0 +1,118 @@
+{
+  "export": "377f337e6d1b81d7dfbf990f39dbbafbe0dfe9d05b0baa97544cbbcf62cb6931",
+  "reader": "sonnet",
+  "at": "2026-12-26T10:57:41+00:00",
+  "what": "Karur Vysya Bank briefly stopped mobile banking on its DLite app and then restored it, and its shares closed at ₹308.40 on Thursday, 24 December.",
+  "why": "The slides say the pause was over suspicious internet addresses, at a time of rising concern about AI-driven cyberattacks.",
+  "soWhat": "As an investor, I learn that the share price sits between its 52-week low of ₹247.62 and high of ₹397.85, but the slides do not say whether the app pause affected it.",
+  "score": 3,
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "Thursday’s close differed by 0.61% from the previous session’s close.",
+      "why": "It does not say whether the share price rose or fell, so I cannot tell if this was good or bad for shareholders."
+    },
+    {
+      "slide": 2,
+      "line": "What matters to its shareholders:",
+      "why": "Coming right after a cover about an app pause, I had to guess why a 0.61% price move is what matters and whether it has anything to do with the pause."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "Dates were checked hardest, and slide 5 broke the rule by showing a 2025 low without its year.",
+    "slide3": "A hand holds a phone behind the barrier beside the bank, and every line below reads in full.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "₹308.40",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "0.61%",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "Thursday, 24 December",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "₹29,809.19 crore",
+        "fact": "F04",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 2,
+        "set": {
+          "dek": "For its shareholders, Thursday’s closing price was 0.61% away from the previous session’s close."
+        }
+      }
+    ],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 2's figures and date match F04, which gives no direction for the 0.61% move."
+  },
+  "freshness": {
+    "elements": [
+      "striped boom barrier before a small columned bank, cover and slide 3",
+      "woman customer and uniformed guard figurines at a barrier",
+      "hand holding a smartphone behind the barrier, slide 3",
+      "looping video cover over painted art",
+      "headline top-left over art at the foot",
+      "photo band across the top over the headline",
+      "photo band along the foot under text",
+      "office tower at dusk, slide 2",
+      "server aisle with a lone silhouette, slide 4",
+      "writing hand at a frosted teller window, slide 5",
+      "glowing line chart on a desk monitor, slide 6",
+      "shuttered bank frontage with waiting people, slide 7"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No resting element appears, and the barrier cover reads as new beside recent posts."
+  },
+  "recheck": {
+    "slides": [
+      2
+    ],
+    "first": "bce73a5211a53bb2"
+  },
+  "files": {
+    "01.mp4": "87e92f6620837538de7aa6c505e6888f22b9ebe771d483d2117cdbc136e2a0a3",
+    "02.png": "138b226a1424298ed40e3cc5181a20d4595ed4976983550171c6c134d9333324",
+    "03.png": "5391f52a9ed5c2c0b674af0c5ff2c46274c61d750b80050af9612297a0108bd3",
+    "04.png": "8d30bb5e47fa7b8cc6171a8a3661f8dfc6fbc38c1cf8132cb85ab6d0340f2019",
+    "05.png": "df97baf875f8be2afe3ec6fae995bd544908d633a324ff0db85ce20531a57d43",
+    "06.png": "d7d9f16e198adcbae5e2f295671f2a86fbfd7ae3aecfcf22fc68971d8fd6118f",
+    "07.png": "d3c246f9240966891200d1e0b657211f552c4ad87073825ddd7e5b79dc4fc8d3",
+    "08.png": "6ebc2b63116c9c5ec64ec2a5175357f057b128348c3255045c5c9332180d3e53"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "4376853849dcd4cb",
+    "3": "eb5adf2ba8686464",
+    "4": "579474a282642f83",
+    "5": "ebd14ba8a4db84c4",
+    "6": "af49ddb31fad4be0",
+    "7": "08762d329c27c406",
+    "8": "74d6981e8f9ef5c5"
+  },
+  "facts": {
+    "F01": "82d9ceaa185de3d3",
+    "F04": "ccea350e1df2ccb1",
+    "F05": "c6b96e3b056361b8",
+    "F06": "0bb089295f088168",
+    "F08": "c0d8f690f33efeff",
+    "F09": "d646d7acc22345c0"
+  },
+  "rules": 1
+}
