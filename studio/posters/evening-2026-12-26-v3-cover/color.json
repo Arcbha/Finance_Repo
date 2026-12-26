@@ -1,0 +1,147 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A signed deal that is not yet in force: open and bright, but not a victory lap. A clear pink field with one strong blue object.",
+  "news": "India-EU FTA signed in Brussels on 16 December 2026; the EU commits on 144 service subsectors, India on 102; the European Parliament has yet to consent.",
+  "brand": "Editor bookmark 20261130-173110-shots-04 (one glossy object on a flat pink field) sets the staging; 20261128-191440-shots-43 (commuters in clean line and flat colour) sets option a.",
+  "sector": "Cobalt and star yellow stand for the European side, as object paint. Pink is the open field around it.",
+  "moment": "Evening edition without dusk: even, bright studio light and no dark ground.",
+  "hook_word": "'pledges' in cobalt on pink, about 5.9:1; the rest of the claim in navy ink."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0459",
+   "p0007"
+  ],
+  "how": "p0459: pink FE9EC7 lightened to FFC4D6 for the cover field, sky blue 44ACFF deepened to cobalt 1F3FB5, pale lemon F9F6C4 saturated to star yellow F6C933 for objects only. p0007: navy 1D3557 darkened to 14213F for ink."
+ },
+ "theme": "pink-field-cobalt-container",
+ "accent": "#1F3FB5",
+ "accent_text": "#1F3FB5",
+ "accent_hi": "#3E63E0",
+ "counter": "#0B6B57",
+ "counter_text": "#0B6B57",
+ "counter_hi": "#0B6B57",
+ "gain": "#0B6B57",
+ "loss": "#A81C2B",
+ "ground": [
+  "#FAFBFD",
+  "#FFE9F0",
+  "#E6EEFA"
+ ],
+ "base": "#FAFBFD",
+ "type": "#14213F",
+ "type_soft": "#47506A",
+ "scrim": "rgba(250,251,253,0.92)",
+ "hairline": "rgba(20,33,63,0.16)",
+ "roles": {
+  "pink": {
+   "hex": "#FFC4D6",
+   "role": "Cover field for both options; navy ink and cobalt emphasis sit directly on it."
+  },
+  "cobalt": {
+   "hex": "#1F3FB5",
+   "role": "The container, the pass ribbon, the emphasised word and key figures."
+  },
+  "star_yellow": {
+   "hex": "#F6C933",
+   "role": "OBJECT paint only: stars, lamp, chair. Never text."
+  },
+  "green": {
+   "hex": "#0B6B57",
+   "role": "Duty-free and access gained, as text on pale grounds."
+  },
+  "red": {
+   "hex": "#A81C2B",
+   "role": "Reserved for a loss or a refusal; this story has none, so it stays unused."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#14213F",
+  "wordmark": "#14213F",
+  "date": "#14213F",
+  "note": "Navy chrome on every slide, with no box behind Swipe. The cover wordmark sits on plain pink."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFBFD",
+   "#E6EEFA"
+  ],
+  "type": "#14213F",
+  "type_soft": "#47506A",
+  "accent_role": "1F3FB5 for the EU's commitments and key figures",
+  "counter_role": "0B6B57 for duty-free and access gained",
+  "hairline": "rgba(20,33,63,0.16)"
+ },
+ "seedream": "Clean contemporary editorial illustration, even dark navy outlines, flat colour with very light paper grain, simple rounded shapes, bright even light, plain soft pink background, cobalt blue and star yellow as the only strong colours, no text, no letters, no logos",
+ "seedream_c": "Real studio photograph of a finely built miniature set, plain seamless soft pink backdrop and floor, bright even softbox light, gentle contact shadow, crisp detail, cobalt blue painted metal with star yellow accents, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FFC4D6",
+    "accent": "#1F3FB5"
+   },
+   "note": "Both covers: plain pink field, cobalt object, navy ink."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFBFD",
+    "accent": "#1F3FB5"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFE9F0",
+    "accent": "#1F3FB5"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E6EEFA",
+    "accent": "#0B6B57"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFBFD",
+    "accent": "#1F3FB5"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FFE9F0",
+    "accent": "#0B6B57"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E6EEFA",
+    "accent": "#1F3FB5"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FAFBFD",
+    "accent": "#1F3FB5"
+   }
+  }
+ },
+ "rhythm": "1 pink · 2 paper · 3 blush · 4 mist blue · 5 paper · 6 blush · 7 mist blue · 8 paper",
+ "rejected": "Yellow, peach, purple, indigo and lilac cover fields, all on the recent sheet; mint and lime interiors for the same reason; cream and tan as earth grounds; a full EU-blue field as too close to the recent indigo cover.",
+ "approved": [
+  "#14213F",
+  "#47506A",
+  "#FFC4D6",
+  "#1F3FB5",
+  "#3E63E0",
+  "#F6C933",
+  "#0B6B57",
+  "#A81C2B",
+  "#FAFBFD",
+  "#FFE9F0",
+  "#E6EEFA"
+ ],
+ "madeBy": "creative-director"
+}

@@ -6,13 +6,23 @@
    "stage": "start",
    "at": "2026-12-26T17:31:20Z",
    "note": "/evening 2026-12-26"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T17:50:33Z",
+   "note": "controller"
   }
  ],
  "command": "/evening 2026-12-26",
  "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-26T17:31:20Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-26T17:50:33Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 2: ‘EU makes commitments across 144 service subsectors’ — \"Service subsectors\" is not explained here, so I had to guess that it means smaller branch"
+ ],
+ "reader_question": ""
 }

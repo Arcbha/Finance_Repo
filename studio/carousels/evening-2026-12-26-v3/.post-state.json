@@ -1,0 +1,308 @@
+{
+ "counts": {
+  "full": 2,
+  "changed": 2
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T17:43:42+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T17:45:35+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "action": "full",
+   "why": "most slides changed (2, 3, 4, 5, 6, 7)",
+   "slides": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "at": "2026-12-26T17:47:46+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "action": "changed",
+   "why": "slides 2, 3, 5, 6 changed since the last look; 3, 5, 6 in its own words",
+   "slides": [
+    2
+   ],
+   "own": [
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "at": "2026-12-26T17:49:15+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "action": "changed",
+   "why": "slides 2 changed since the last look",
+   "slides": [
+    2
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T17:44:29+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "action": "full",
+   "slides": [],
+   "engine": "9605007b9689",
+   "files": {
+    "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
+    "02.png": "9775fb989a9d2037fa815248435c51e9800a6f7e4c3ea268222bf0909bc359ae",
+    "03.png": "10bf2c9108ebfee89741aef9e01a233357e2b69945a631f5522b6291b784a310",
+    "04.png": "9e6d870177d5464b77c72d3e007ea087777f5b22beceb73b2500fa785b9e21aa",
+    "05.png": "80705953ba69a4fd37b18a4caac541dcee3648174a303703d3f6fac78f5e5407",
+    "06.png": "aaa8a1025092a6a1e8333a480b62a2dc6dfc67180df5640faec32c29c7815a26",
+    "07.png": "87878cf874c667cd79f56c46f2a861ea59a60f63144ce824e8368761c0c3053f",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "starts once the terms take effect is told twice (slides [4, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "self-employed separate commitment is told twice (slides [5, 5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "EU service firms get access in India is told twice (slides [6, 6]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "summer 2027 is told twice on this slide: say it once and use the other line for something new from the slide's facts"
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Put the headline in the past tense, since the signing was ten days ago."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Name whose exports and which market, and remove the repeated start condition."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Give the self-employed sector count and remove the repeated line."
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "The EU pledged this access to Indian businesses under the deal."
+    ],
+    [
+     4,
+     "Nearly $33 billion in exports qualify for duty-free entry"
+    ],
+    [
+     5,
+     "Self-employed professionals get access in separate sectors."
+    ],
+    [
+     7,
+     "European Commission aims for provisional use around summer 2027"
+    ],
+    [
+     7,
+     "The Commission wants a head start"
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-26T17:46:22+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "action": "full",
+   "slides": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "engine": "9605007b9689",
+   "files": {
+    "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
+    "02.png": "4a9a7b807c858819ac0156340558b891ad9107bafe3e1ece459e3d1519d85df6",
+    "03.png": "6f38a71a867c90debf9ec6420ef16afe5b0e4a6be7e18d06d764328071cf4a09",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "6ed4e3e35d694940933db62ee7555c59f858e273f6ebdc7836990535b7a15f52",
+    "06.png": "7bee5468f162f9cf0024ab810aa9798e2e3870024512581b0a2fa0b6dee8081b",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Say the tax cuts are still to come, since the agreement has not taken effect."
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "Indian IT and professional services firms get a promise of more predictable access."
+    ],
+    [
+     5,
+     "The EU has agreed to market access for Indian professionals working on specific contracts."
+    ],
+    [
+     6,
+     "India makes commitments in 102 service subsectors"
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-26T17:48:12+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "action": "changed",
+   "slides": [
+    2
+   ],
+   "engine": "9605007b9689",
+   "files": {
+    "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
+    "02.png": "c5d64b3bbc87b133ea690f5dbf873de35d2c517bece1f20d6ac8f94b93f4a911",
+    "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
+    "06.png": "1a3aa767ed5e70dff8d93c52176ca90d9935d91aae87b65ce3b331999fff55f8",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     2,
+     "It covers IT, IT-enabled and professional services."
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-26T17:49:40+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "action": "changed",
+   "slides": [
+    2
+   ],
+   "engine": "9605007b9689",
+   "files": {
+    "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
+    "02.png": "7e2b10b220494dd94f34b9416609be20382f6a0ce737c7d349b8d153eb660e7a",
+    "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
+    "06.png": "1a3aa767ed5e70dff8d93c52176ca90d9935d91aae87b65ce3b331999fff55f8",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     2,
+     "EU makes commitments across 144 service subsectors"
+    ]
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-26T17:45:35+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words",
+    "slide 3: heading rewritten in the review's own words",
+    "slide 4: heading, dek, bullets rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 6: dek, copy rewritten in the review's own words",
+    "slide 7: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
+    "02.png": "4a9a7b807c858819ac0156340558b891ad9107bafe3e1ece459e3d1519d85df6",
+    "03.png": "6f38a71a867c90debf9ec6420ef16afe5b0e4a6be7e18d06d764328071cf4a09",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "6ed4e3e35d694940933db62ee7555c59f858e273f6ebdc7836990535b7a15f52",
+    "06.png": "7bee5468f162f9cf0024ab810aa9798e2e3870024512581b0a2fa0b6dee8081b",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   }
+  },
+  {
+   "at": "2026-12-26T17:47:46+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: dek rewritten in the review's own words",
+    "slide 5: dek rewritten in the review's own words",
+    "slide 6: dek rewritten in the review's own words",
+    "slide 2: copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
+    "02.png": "c5d64b3bbc87b133ea690f5dbf873de35d2c517bece1f20d6ac8f94b93f4a911",
+    "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
+    "06.png": "1a3aa767ed5e70dff8d93c52176ca90d9935d91aae87b65ce3b331999fff55f8",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   }
+  },
+  {
+   "at": "2026-12-26T17:49:15+00:00",
+   "req": "build-20261226-221103-evening-2026-12-26-v3",
+   "attempt": "51982048137.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
+    "02.png": "7e2b10b220494dd94f34b9416609be20382f6a0ce737c7d349b8d153eb660e7a",
+    "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
+    "06.png": "1a3aa767ed5e70dff8d93c52176ca90d9935d91aae87b65ce3b331999fff55f8",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   }
+  }
+ ]
+}

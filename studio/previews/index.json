@@ -810,6 +810,90 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-26-v3",
+   "kind": "carousel",
+   "title": "EU pledges steadier access across 144 service subsectors",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-26-v3/01.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/02.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/03.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/04.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/05.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/06.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/07.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/08.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/08.png"
+    }
+   ],
+   "caption": "The trade deal is about more than what you pay to bring goods across a border.",
+   "rendered": "2026-12-26T17:49:15Z",
+   "created": "2026-12-26T17:31:20Z",
+   "postDate": "2026-12-26",
+   "coverOptions": {
+    "poster": "evening-2026-12-26-v3-cover",
+    "chosen": "c",
+    "why": "The container says trade at once and the office inside says services, so the picture answers 'beyond tax cuts' before the words do. It also leaves a clean upper field for the type and has one large part that can move. Option a is warmer, but a pass could be misread as a visa story.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The giant pass",
+      "idea": "An Indian professional wears an oversized blank work pass on a blue ribbon with yellow stars. The pass stands for access, which is what the EU promised beyond lower import taxes.",
+      "beats": "Read the claim, meet the professional, notice the huge pass, then read that consent is still pending.",
+      "src": "studio/posters/evening-2026-12-26-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The office in the container",
+      "idea": "A shipping container is the usual sign of goods trade. Its doors open on a working Indian office, so the thing being exported is a service.",
+      "beats": "See a cargo container, look inside, find an office and a professional at work, then read the 144 subsectors.",
+      "src": "studio/posters/evening-2026-12-26-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "fresh reader: slide 2: ‘EU makes commitments across 144 service subsectors’ — \"Service subsectors\" is not explained here, so I had to guess that it means smaller branch"
+   ]
+  },
+  {
    "slug": "midday-2026-12-26-v6",
    "kind": "carousel",
    "title": "Jakson Powergen files IPO papers privately",

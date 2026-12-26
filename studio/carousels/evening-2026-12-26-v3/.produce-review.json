@@ -1,0 +1,25 @@
+{
+  "step": "review",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 25.8,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/audit.txt": "22261d7cd6d9aceef5a724514cafe4ebd1bdb3663a6300fc683d152426372846"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/desk.md": "6de2a4ed7a324ae09b73398c76456d637e62d6665ca2383ca5c6deb8b7543daf",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/cold-read.json": "4ef22fd9657cfd064b8881e7059f07979e922dc9f8417199e8a64d717553ec7f"
+  },
+  "at": "2026-12-26T17:49:40+00:00",
+  "req": "build-20261226-221103-evening-2026-12-26-v3",
+  "attempt": "51982048137.1",
+  "needs_repair": [
+    "slide 2: ‘EU makes commitments across 144 service subsectors’ — \"Service subsectors\" is not explained here, so I had to guess that it means smaller branch"
+  ]
+}
