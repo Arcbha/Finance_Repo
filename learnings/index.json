@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 8,
+  "SUBMITTED": 9,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -2968,6 +2968,36 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-26T08:21:41+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-one-fixed-list-of-failed-builds-blockers-and-whole-stories-c",
+   "title": "One fixed list of failed builds, blockers and whole stories counted apart",
+   "area": "studio/benchmarks/history.json",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T08:21:59+00:00",
+   "updated_at": "2026-12-26T08:21:59+00:00",
+   "revision": 1,
+   "key": "61c926178dbccdf0",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261226-one-fixed-list-of-failed-builds-blockers-and-whole-stories-c/by-engine.txt",
+     "benchmarks/A2-20261226-one-fixed-list-of-failed-builds-blockers-and-whole-stories-c/fixed_cohort.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:21:59+00:00",
      "by": "account-2"
     }
    ]
