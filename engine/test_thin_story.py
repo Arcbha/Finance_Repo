@@ -110,3 +110,12 @@ def test_a_story_without_a_figure_can_still_hold_enough():
 def test_a_point_told_again_counts_once():
     import article
     assert len(article.checkable("Sales rose 12% in the quarter to September. In the quarter to September, sales rose 12%.")) == 1
+
+
+def test_browser_is_made_ready_before_the_page_is_read(q, monkeypatch):
+    seen = []
+    import article
+    monkeypatch.setattr(build_now, "browser_ready", lambda: seen.append("ready"))
+    monkeypatch.setattr(article, "read", lambda url: (seen.append("read") or page(65, "No figure here."), "browser"))
+    assert build_now.thin_story({"controller_test": True, "slug": "x", "note": LINK})
+    assert seen == ["ready", "read"]

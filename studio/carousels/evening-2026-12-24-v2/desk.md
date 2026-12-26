@@ -108,3 +108,15 @@ Why: Slide 3's figures and period match the pack, and the unclear onlooker wordi
 Cold read: PASS
 Voice: PASS
 Verdict: PASS
+
+## Final · combined review (2026-12-26T09:47:36+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 9f1c03ae652916f8
+
+- Fix slide 1: In the dek, say the ₹201 crore profit covers April–September 2026. Keep the loss comparison and IPO timing.
+
+Why: The cover's figures are correct, but readers cannot tell which period the profit covers.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

@@ -145,3 +145,13 @@ def test_the_second_look_is_not_the_first_one_handed_back(tmp_path):
     rh.unlooked(tmp_path)
     assert list(json.loads((tmp_path / ".paid-calls.json").read_text())["calls"]) == ["plan-1"] and not (tmp_path / "cold-read.json").exists()
     rh.unlooked(tmp_path / "nothing")
+
+
+def test_the_first_list_does_not_grow_with_new_builds():
+    """E-527"""
+    import json
+    import replay_history as rh
+    card = json.loads(rh.SCORE.read_text())
+    assert rh.first_list(card["builds"])["builds"] == 104
+    more = [*card["builds"], {"id": "build-20270101-000000-x", "slug": "x", "original": "cleared", "completed": True}]
+    assert rh.first_list(more) == rh.first_list(card["builds"])

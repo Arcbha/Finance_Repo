@@ -1,0 +1,170 @@
+{
+  "export": "1333bb72fd43a4b5d8bc0f4bbb979cb9fd55799f485557019f74eb4d72cea45b",
+  "reader": "sonnet",
+  "at": "2026-12-26T09:37:28+00:00",
+  "what": "Nifty, Sensex and Bank Nifty ended above their opening levels, Brent crude rose to $88.1 a barrel, and the rupee fell to 92.41 per US dollar in early trade.",
+  "why": "The slides say tanker attacks threatened oil supplies and pushed Brent up, and they link the rupee's fall to the overnight oil jump and a weak opening in Indian shares, while giving no reason for the index gains.",
+  "soWhat": "Dearer oil and a weaker rupee could raise costs for Indian oil buyers and importers, and the index levels give me a yardstick for my equity funds.",
+  "score": 3,
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "Nifty closed +0.25% vs open.",
+      "why": "No day is given. I read this on the morning's date alongside early-trade news, so I had to guess it means the previous session's close."
+    },
+    {
+      "slide": 3,
+      "line": "[picture: a jar of risen dough with a purple band beside a small oil barrel]",
+      "why": "Nothing on the slide explains the dough. I had to guess it stands for prices rising because of oil."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked plain, accurate wording hardest; slide 2's fund claim and slide 4's garbled sentence broke it.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "+0.25%",
+        "fact": "F91",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "25,660.25",
+        "fact": "F91",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "83,586.55",
+        "fact": "F91",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "+0.21%",
+        "fact": "F91",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "63,579.75",
+        "fact": "F91",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "+0.61%",
+        "fact": "F91",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "$88.1",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "nearly 6%",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "92.41",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "28 paise",
+        "fact": "F03",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 2,
+        "set": {
+          "dek": "On 17 December, each index ended above its opening level. They are benchmarks, or yardsticks, for equity fund investors."
+        }
+      },
+      {
+        "slide": 3,
+        "set": {
+          "body": [
+            "Brent is a key global oil price. Its futures, contracts for later delivery, rose nearly 6% over two days. The dough shows oil prices rising."
+          ]
+        }
+      }
+    ],
+    "slide3": "A risen dough jar beside a small barrel, tanker and screens suggests rising oil prices; every line reads fully.",
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures match the pack, earlier review points are settled, and only two reader clarifications remain."
+  },
+  "freshness": {
+    "elements": [
+      "headline and dek top-left over a studio still life",
+      "glass jar of risen dough with a band, below the cover text",
+      "headline over a three-row index table",
+      "picture band along the foot of the slide under text",
+      "trading hall with a wall of chart screens",
+      "picture band across the top under the wordmark, over headline and text",
+      "dough jar and small oil barrel before a tanker at dusk",
+      "warehouse forklift and stacked cartons",
+      "hands typing at a keyboard before market screens",
+      "stacked gold bars close-up",
+      "centred headline over a numbered list",
+      "white-coated workers along an assembly bench",
+      "headline over a bulleted list with divider rules"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No resting element appears; the measured pairs share only the standard top picture band layout."
+  },
+  "recheck": {
+    "slides": [
+      2,
+      3,
+      4
+    ],
+    "own": [
+      5,
+      6,
+      7
+    ],
+    "first": "e386dee959b3540b"
+  },
+  "files": {
+    "01.mp4": "7387b806e04436c03cfd718094eedf7faea1648cb265172b9c17c3bad7bbcd91",
+    "02.png": "3bd6405b59e48de94b27a7f0ad160831b98ff335f5df6baa17f8a266ee8a80e1",
+    "03.png": "a184607ab76081b69289d6bc4a55444aed13f70a1fb8ad3e85d8398be98464cd",
+    "04.png": "1c34c10c4b06acf24288d001bdebbdd1c1efbcd22cdb40be341ba485243f371e",
+    "05.png": "8fa99ae874fe807ef216cbfd3e6f0fc7bc27797ff89f93bd7581e852c8cbb3c4",
+    "06.png": "7a35726851ab0be465785f04f291e9980feac61f9acb51e1097aecf9f0915dd5",
+    "07.png": "8f93aee16a404509e19203e1bb53efc65f6f34f7255161cb867074e09d79706e",
+    "08.png": "af894e510ed9015c83dc7d122414324b546069a9ecf5ea9dcfc8befb710703fa"
+  },
+  "looks": {
+    "1": "879923da020d1533",
+    "2": "169c763c25186910",
+    "3": "570d0b999771ba0f",
+    "4": "7aa529848753df8f",
+    "5": "c7f6e53ed62d1f6a",
+    "6": "08f365db279c62e7",
+    "7": "9264d9fc981ff3a6",
+    "8": "4c038067c8880187"
+  },
+  "facts": {
+    "F01": "48eab16752b04372",
+    "F02": "0a84e1bb0590b71a",
+    "F03": "fe6169f27e6c3fbe",
+    "F04": "bd331cd8356b635b",
+    "F05": "9fb36d87395d74aa",
+    "F91": "7a5eef85c6b6efb8"
+  },
+  "rules": 1
+}

@@ -1,5 +1,5 @@
-FAIL — 2 gate(s) · 0 refused, 2 pending review
-carousel evening-2026-12-19-v2 · 8 slides · colour aqua-wait-tangerine-bag · 2026-12-26 09:12 UTC
+PASS
+carousel evening-2026-12-19-v2 · 8 slides · colour aqua-wait-tangerine-bag · 2026-12-26 10:11 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -24,7 +24,7 @@ carousel evening-2026-12-19-v2 · 8 slides · colour aqua-wait-tangerine-bag · 
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
 ✓ Cover moves · peak 16% · mean 7.8% of the frame moves · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 ✓ Cover motion honest · seedance · action: The large tangerine cloth bag slowly swells along its folds and settles back where it hangs, in one steady repeating breath. · window 0.546 · slide 0.0 · want `poster.py loop` passed with a named physical action (poster.json motion.action), no cut-out window and no band of the picture sliding as one piece — Seedance first, code only for separate cut-outs (E-090, SHAPES §5)
-◌ Cover motion reviewed · no motion.review · pending end stage — do it once every ✗ gate passes, not before · want the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review "pass: <what moves>" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)
+✓ Cover motion reviewed · pass: The orange bag swells wider and settles back on its hook, while text, bench, people and wall stay still. · want the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review "pass: <what moves>" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)
 ✓ Cover loops seamlessly · seam 0.23× · alive 0.878 · type over motion 0.052 · slide 1 7.8 s · want slide 1 = the cover's seamless loop unit (`poster.py loop` with the seam fix) played back to back to ≈ 8 s with no frozen hold; seam ≤ 2.5× a frame step, motion in ≥ 80 % of frames, ≤ 15 % of the motion under the words and their boxes (E-091)
 ◦ Depth (not flat) · slide 1 flat 55% · cinema 2.13; slide 2 flat 69% · cinema 2.60; slide 3 flat 57% · cinema 2.05; slide 8 flat 75% · cinema 1.10 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Reader clarity · copy and market comparisons checked · want state the event, keep each figure in one place and label the comparison base
@@ -92,7 +92,7 @@ carousel evening-2026-12-19-v2 · 8 slides · colour aqua-wait-tangerine-bag · 
 ✓ Caption · hook: The Patanjali Foods buyback had a spending limit, but that didn’t mean the company would spend it all. · want carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, licence notes, paths or links (editor 2026-12-13)
 ✓ Fresh build · no slide pages · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
 ◦ Composition echo · looks like midday-2026-12-19-v3 (top-3 0.836, slide 07 ≈ its 06 0.88); looks like midday-2026-12-25-v4 (top-3 0.777, slide 06 ≈ its 07 0.79); looks like evening-2026-12-24-v2 (top-3 0.773, slide 06 ≈ its 05 0.83); looks like midday-2026-12-26-v2 (top-3 0.806, slide 06 ≈ its 05 0.83); looks like midday-2026-12-24-v2 (top-3 0.8, slide 04 ≈ its 07 0.84) · taste signal — fix it or say in notes.md why the post is better without it · measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-◌ Sameness review · no sameness.md (freshness agent: review <slug>) · pending end stage — do it once every ✗ gate passes, not before · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Sameness review · PASS · 12 elements, none resting (3 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

@@ -433,6 +433,9 @@ def one(n, s, pack):
              and w.lower().rstrip("s") not in f"{text} {fact}".lower()]
     if other and sum(w[0].isupper() for w in re.findall(r"[A-Za-z]\w*", k)) - 1 >= len(other):      # "Acko IPO" over a tariff story
         out.append(f"kicker “{k}” belongs to another story: name this slide's own")
+    import clause_check
+    told = [str(r.get(k) or "") for r in rows for k in ("text", *CONTEXT)]
+    out += clause_check.unbacked(plain, told) + clause_check.baseless(ls, told)
     import settle_words
     for r in s.get("rows") or [] if s.get("block") == "rows" else []:
         if isinstance(r, dict) and settle_words.VAGUE.search(str(r.get("value") or "")):
@@ -457,6 +460,9 @@ def read(slides, pack=None, nums=None, slug=""):
     import event_words                             # wording of a buyback date, a close, a cost …; code has put right what it can by now
     for n, p in event_words.read(slides[:-1], slug, pack).items() if slug else ():
         out.setdefault(n, []).extend(p)
+    import clause_check                             # the cover's own move is told with its base on a later slide (E-523)
+    for p in clause_check.cover_base([lines(s) for s in slides[:-1]], [str(pack[c].get(k) or "") for c in cited(slides[0]) if c in pack for k in ("text", *CONTEXT)]) if last > 2 else ():
+        out.setdefault(2, []).append(p)
     labelled = any(s.get("kicker") for s in slides[1:-1])
     for n in range(2, last):
         if labelled and not slides[n - 1].get("kicker"):

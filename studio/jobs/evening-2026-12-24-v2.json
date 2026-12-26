@@ -41,17 +41,17 @@
     },
     "tokens": {
       "input": 4,
-      "output": 1388,
+      "output": 2007,
       "cache_read": 0,
-      "cache_write": 7889,
-      "total": 9281
+      "cache_write": 7095,
+      "total": 9106
     },
     "minutes": 0.2,
     "failovers": 0,
-    "finished": "2026-12-26T07:14:10+00:00",
+    "finished": "2026-12-26T09:47:21+00:00",
     "kind": "evening",
     "total_pct": 6.0,
-    "runs": 6
+    "runs": 7
   },
   "publish": "ready",
   "issues": []

@@ -29,14 +29,17 @@
         "wmBg": "#F7A8CF",
         "swipeBg": "#F7A8CF"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/postmarket-2026-12-17-v2-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F91",
       "who": "equity fund investors",
-      "dek": "That intraday gain helped equity fund investors tracking the benchmark.",
+      "dek": "These indices are benchmarks, or yardsticks, for equity fund investors. Each ended above its opening level.",
       "block": "rows",
       "picture": {
         "subject": "A large black stock-exchange ticker board above a trading floor, seen from below",
@@ -103,11 +106,11 @@
           "value": "63579.75"
         }
       },
-      "layout": "split-vertical",
+      "layout": "stack-top-left",
       "medium": "chart",
       "lockedCopy": {
         "heading": "Nifty closed +0.25% vs open.",
-        "dek": "That intraday gain helped equity fund investors tracking the benchmark."
+        "dek": "These indices are benchmarks, or yardsticks, for equity fund investors. Each ended above its opening level."
       },
       "blockFixed": true,
       "kicker": "Market close",
@@ -126,7 +129,7 @@
       "chromeColors": {
         "wm": "#17143A",
         "brand": "#0A5540",
-        "swipe": "#17143A",
+        "swipe": "#4C4868",
         "wmBg": "#FDF8FB",
         "swipeBg": "#FDF8FB"
       },
@@ -140,7 +143,7 @@
       "dek": "Brent, the world oil price, reached $88.1 per barrel. Dearer crude could raise costs for Indian oil buyers.",
       "block": "para",
       "copy": [
-        "Brent is the price of the oil the world buys. It rose nearly 6% of its price over two days."
+        "Brent is a key global oil price. Its futures, contracts for later delivery, rose nearly 6% over two days."
       ],
       "picture": {
         "subject": "An oil tanker under way near a Middle East oil terminal",
@@ -193,7 +196,7 @@
       "chromeColors": {
         "wm": "#17143A",
         "brand": "#96102F",
-        "swipe": "#17143A",
+        "swipe": "#4C4868",
         "wmBg": "#FCE3EF",
         "swipeBg": "#FCE3EF"
       },
@@ -207,7 +210,7 @@
       "dek": "Indian importers faced costlier dollar payments.",
       "block": "para",
       "copy": [
-        "The rupee lost 28 paise from Wednesday's close, as overnight crude gains opened domestic equity markets weak."
+        "The rupee fell 28 paise from Wednesday's close. Oil jumped overnight and Indian shares opened weak."
       ],
       "picture": {
         "subject": "A Mumbai import warehouse where imported goods are unloaded",
@@ -246,7 +249,7 @@
       "chromeColors": {
         "wm": "#17143A",
         "brand": "#96102F",
-        "swipe": "#17143A",
+        "swipe": "#4C4868",
         "wmBg": "#F3E3FA",
         "swipeBg": "#F3E3FA"
       },
@@ -260,7 +263,7 @@
       "dek": "The yield (the return at the current price) on government bonds rose in morning trade. It climbed on dearer oil and inflation worries.",
       "block": "para",
       "copy": [
-        "For bond investors, the yield rose above Wednesday's close."
+        "For bond investors, the yield topped Wednesday's close, so the bond's price slipped."
       ],
       "picture": {
         "subject": "A government bond dealer's trading desk with screens showing yields",
@@ -276,7 +279,7 @@
         "support": [],
         "purpose": "a separate development, told once"
       },
-      "layout": "annotated-object",
+      "layout": "diagonal",
       "medium": "chart",
       "lockedCopy": {
         "heading": "India’s benchmark bond yield rises to 7.2355% in morning trade"
@@ -298,7 +301,7 @@
       "chromeColors": {
         "wm": "#17143A",
         "brand": "#96102F",
-        "swipe": "#17143A",
+        "swipe": "#4C4868",
         "wmBg": "#FDF8FB",
         "swipeBg": "#FDF8FB"
       },
@@ -313,7 +316,7 @@
       "block": "numbered",
       "items": [
         "February gold rose 1.61% to ₹1,26,400 per 10 grams.",
-        "Gold jumped ₹1,997 on the day.",
+        "Futures, contracts for later delivery, jumped ₹1,997 that day.",
         "It had slumped 2.16% in the session before."
       ],
       "picture": {
@@ -353,7 +356,7 @@
       "chromeColors": {
         "wm": "#17143A",
         "brand": "#0A5540",
-        "swipe": "#17143A",
+        "swipe": "#4C4868",
         "wmBg": "#FCE3EF",
         "swipeBg": "#FCE3EF"
       },
@@ -375,7 +378,7 @@
       "bullets": [
         "Shukra MedTech shares rose 2.8% to ₹111.40.",
         "Board meets on 23 December 2026.",
-        "Both need approval."
+        "Board and shareholders must approve."
       ],
       "heading": "Shukra MedTech board to consider bonus and dividend",
       "fact": "F05 | On 17 December 2026, Shukra MedTech shares rose 2.8% to ₹111.40 as investors reacted to the company's plan to consider a bonus issue and a dividend of ₹0.50 per equity share at its board meeting on 23 December 2026. | Shukra MedTech shareholders and small-cap investors | S03 | — | OK · values +2.8% 03 05 17 2.8% 2026 23 3 5 ₹0.50 ₹111.40",
@@ -412,7 +415,7 @@
       "chromeColors": {
         "wm": "#17143A",
         "brand": "#5B1FA6",
-        "swipe": "#17143A",
+        "swipe": "#4C4868",
         "wmBg": "#F3E3FA",
         "swipeBg": "#F3E3FA"
       },
@@ -445,7 +448,7 @@
       "chromeColors": {
         "wm": "#17143A",
         "brand": "#5B1FA6",
-        "swipe": "#17143A",
+        "swipe": "#4C4868",
         "wmBg": "#FDF8FB",
         "swipeBg": "#FDF8FB"
       },

@@ -1,0 +1,25 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-26T10:05:40+00:00",
+   "req": "build-20261226-015109-midday-2026-12-25-v2",
+   "attempt": "51930602007.1",
+   "stage": "render",
+   "fixed": [
+    "slide 1: chrome ink #000000 on the header band (4.0:1), footer #000000"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "acb8bdb758a969ee6f8fc6337c0de5c2f45338e0752c47f84fa36b4b795d7b3a",
+    "02.png": "472e83c5f0f3d6535a38e4a256dea2ce235ea5d9a01628375f1e6d4b9e2a8006",
+    "03.png": "44162e64125e0a19234af7ea99de1533679ce8a2c6cdc449a479ef761819f2a4",
+    "04.png": "c82edbb6c3a6f94c7edc3b20d678ffdb993dc3ef5b1b8a88367d7528eb5654d6",
+    "05.png": "069b601e21145ce6ef169ecc7d2f6f0beaa8693efb5c94b9c923ca0a24e4002a",
+    "06.png": "713810c676326285eed7c20ef2c2138d0af8bc0f30aa1e63f9edd18ef6fe936a",
+    "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
+    "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
+   }
+  }
+ ]
+}

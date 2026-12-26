@@ -34,6 +34,7 @@ import clear_copy  # noqa: E402
 import event_words  # noqa: E402
 import early_checks  # noqa: E402
 import paid_calls  # noqa: E402
+import period_months  # noqa: E402
 import post_budget  # noqa: E402
 
 BLOCKS = ("rows", "numbered", "bullets", "para")
@@ -1398,6 +1399,7 @@ def size_from_fact(spec, n, pack, faults):
     before = len(faults(n))
     for c in cites(s):
         told = re.sub(r"\s*\((?:compare|against|note)[^)]*\)|,? as reported on [^.,]+", "", str((pack.get(c) or {}).get("text") or "")).strip()
+        told = period_months.told(told, told)
         figures = re.findall(r"₹?\d[\d,]*(?:\.\d+)?(?:%| ?[a-z]+)?", NO_SIZE.sub("", told))        # with its unit: 60 days is not ₹60 crore
         if (pack.get(c) or {}).get("status", "OK") != "OK" or not figures or any(re.search(rf"(?<![\d.,₹]){re.escape(f)}(?![\d]|[.,]\d)", others) for f in figures):
             continue                                        # each figure is told once in a post
@@ -1496,6 +1498,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         for n in todo:                              # a list too short takes what the plan had for it (E-505)
             if 1 < n <= len(spec["slides"]) - 2 and list_count(spec["slides"][n - 1]) and fill_list(spec["slides"][n - 1], start[n], lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 print(f"slide {n}: put right by code: its list was short, the plan's own line completes it")
+        for x in period_months.on_slides(spec, todo, lambda n: [*check_all(spec, todo, pack, allowed).get(n, []),
+                                                                *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]):
+            print(f"wording put right by code: {x}")
         fails = check_all(spec, todo, pack, allowed)
         for n in fails:                             # a table under a locked headline has one line left for the group and for all else; another slide names it (E-407)
             s = spec["slides"][n - 1]

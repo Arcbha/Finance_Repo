@@ -29,6 +29,8 @@ Session cost (editor 2026-11-30): `finish` stores /tmp/claude_cost.json (engine/
 job (studio/jobs/<slug>.json) and the post's entry in studio/previews/index.json, and appends studio/usage-runs.jsonl.
 """
 import json, os, re, sys
+import subprocess
+import importlib
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -202,6 +204,29 @@ def waiting(hold=True):
 FIGURE = re.compile(r"(?i)(?:₹|rs\.?|\$|usd|inr)\s?\d|\d[\d,.]*\s?(?:%|per ?cent|crore|cr\b|lakh|billion|million|bn\b|trillion|bps|basis points)")
 
 
+def browser_ready():
+    """prepare runs before the Tools step, so on GitHub there is no browser yet and a page built in JavaScript (Mint) could not be
+    read: the thin check passed every such page (E-424). Installed here only when an unread test story needs judging."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            p.chromium.launch().close()
+        return
+    except Exception:  # noqa: BLE001 — not there yet: install it
+        pass
+    pins = [x.strip() for x in (ROOT / "requirements-studio.txt").read_text().splitlines() if x.startswith("playwright")]
+    for cmd in ([sys.executable, "-m", "pip", "install", "-q", *(pins or ["playwright"]), "beautifulsoup4"],
+                [sys.executable, "-m", "playwright", "install", "--with-deps", "chromium"]):
+        try:
+            subprocess.run(cmd, check=True, timeout=240, stdout=subprocess.DEVNULL)
+        except Exception as e:  # noqa: BLE001 — never stop a build for this check
+            print(f"thin-story check has no browser: {type(e).__name__}", file=sys.stderr)
+            return
+    importlib.invalidate_caches()
+
+
 def thin_story(r):
     """a test build sent with a story link whose page gives too little to build on: the reason, else "". Read free before the run
     starts, so it never becomes an attempt (midday-2026-12-25-v6: the Mint page gave 65 words and no figure; the build spent its
@@ -218,6 +243,7 @@ def thin_story(r):
         url = article.link_of(r.get("note") or "")
         if not url:
             return ""
+        browser_ready()
         d, _ = article.read(url)
     except Exception:  # noqa: BLE001 — a page we can't read is the build's to judge, as before
         return ""

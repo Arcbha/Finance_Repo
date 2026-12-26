@@ -1,0 +1,27 @@
+{
+  "step": "review",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 42.7,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/audit.txt": "1d1e1b3a0dcc9243735d6f3044ca5124c17b5c31c7f99abdcb15c895f1f8bb3c"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/desk.md": "bf0a7b674dae6aae6f246ebc3b5ecda96081e311bdb9b0761b62fc1128df47aa",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/cold-read.json": "eaad04dd9f218a9771e61893517eeeedd8b51950c1cb6afe14074cdfa3fb6442"
+  },
+  "at": "2026-12-26T09:37:41+00:00",
+  "req": "build-20261226-124500-postmarket-2026-12-17-v2",
+  "attempt": "51928064465.1",
+  "needs_repair": [
+    "slide 2: ‘Nifty closed +0.25% vs open.’ — No day is given. I read this on the morning's date alongside early-trade news, so I had to",
+    "slide 3: ‘[picture: a jar of risen dough with a purple band beside a s’ — Nothing on the slide explains the dough. I had to guess it stands for prices rising becaus",
+    "reader score 3 < 4"
+  ]
+}

@@ -1,0 +1,164 @@
+{
+ "slug": "midday-2026-12-25-v2",
+ "at": "2026-12-26T15:25:14",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level during trading window closures to cover all unpublished price sensitive information (UPSI) events, on Thursday 24 December 2026.",
+   "who": "Listed-company compliance teams, designated persons and their immediate relatives",
+   "sources": [
+    "S01"
+   ],
+   "why": "Sebi sought to prevent insider trading during trading window closures linked to UPSI events.",
+   "background": "Sebi is India's markets regulator; PAN freezing blocks designated persons and immediate relatives from trading during window closures.",
+   "compare": "Currently applies only to closures for declaring financial results of listed companies.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F02",
+   "text": "Sebi said extending the PAN-freezing framework to all UPSI events will only entail minor changes in existing process flow, in its consultation paper dated 24 December 2026.",
+   "who": "Listed companies and their registrar and compliance staff",
+   "sources": [
+    "S01"
+   ],
+   "background": "The framework freezes PANs at the securities level during trading window closures.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F03",
+   "text": "Companies forming part of the Nifty 50 and Sensex will come under the extended PAN-freezing framework from April 1, 2027, Sebi proposed on 24 December 2026.",
+   "who": "Nifty 50 and Sensex companies and their designated persons",
+   "sources": [
+    "S01"
+   ],
+   "why": "Sebi proposed a phased rollout of the extended framework, starting with benchmark index constituents.",
+   "background": "The framework freezes PANs at the securities level during trading window closures for UPSI events.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F04",
+   "text": "The top 1,000 listed companies, excluding benchmark constituents, will come under the extended framework from July 1, 2027, Sebi proposed on 24 December 2026.",
+   "who": "Top 1,000 listed companies outside the benchmarks",
+   "sources": [
+    "S01"
+   ],
+   "why": "Sebi proposed a phased rollout of the extended framework after index constituents.",
+   "background": "The framework freezes PANs at the securities level during trading window closures for UPSI events.",
+   "figures": [
+    "1000"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "The next 1,000 companies will be covered by the extended framework from October 1, 2027, Sebi proposed on 24 December 2026.",
+   "who": "The next 1,000 listed companies in the rollout",
+   "sources": [
+    "S01"
+   ],
+   "background": "The framework freezes PANs at the securities level during trading window closures for UPSI events.",
+   "figures": [
+    "1000"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "The remaining companies listed on BSE, NSE and MSEI will come under the extended framework from January 1, 2028, Sebi proposed on 24 December 2026.",
+   "who": "Remaining listed companies on BSE, NSE and MSEI",
+   "sources": [
+    "S01"
+   ],
+   "background": "The framework freezes PANs at the securities level during trading window closures for UPSI events.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F07",
+   "text": "Companies getting listed after the issuance of the circular will be covered from the first day of the second quarter following their listing quarter, Sebi proposed.",
+   "who": "Companies planning to list after the circular is issued",
+   "sources": [
+    "S01"
+   ],
+   "why": "Sebi proposed a phased rollout of the extended framework.",
+   "background": "The framework freezes PANs at the securities level during trading window closures for UPSI events.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F08",
+   "text": "Sebi has sought public comments on the proposals and the draft circular by January 14, 2027.",
+   "who": "Investors, listed companies and market participants",
+   "sources": [
+    "S01"
+   ],
+   "background": "Sebi is India's markets regulator; the proposal extends PAN freezing to all UPSI events.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "dated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 897,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 952,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

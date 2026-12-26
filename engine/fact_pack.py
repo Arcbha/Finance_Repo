@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 import clear_copy  # noqa: E402
 import edition_clock  # noqa: E402
 import fig_meaning  # noqa: E402
+import period_months  # noqa: E402
 
 FIG = re.compile(r"([+\-−–]?)\s?([₹$]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|pts|points|tn\b|trillion)?", re.I)
 SOURCE_PARA_CHARS = 2600      # per source: its number-bearing paragraphs, so the one call stays small
@@ -858,7 +859,7 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
         clear_copy.carry(rows, texts)
     import claims
     claims.keep_condition(rows, {k: texts[k] for k in ids}, deep=least == 1)
-    plain_rows(rows)
+    period_months.note(plain_rows(rows), texts)
     paid_calls.settle(folder(slug), [key], bool(data.get("facts")))
     d = folder(slug)
     reg = json.loads((d / "sources.json").read_text())
@@ -903,9 +904,9 @@ def top_up(slug, rows, before, need):
         if len(mine) < 5 or any(len(mine & content(r["text"])) >= 0.5 * min(len(mine), len(content(r["text"])) or 1) for r in ok()):
             continue
         fid = f"F{max([int(re.sub(r'[^0-9]', '', r['id']) or 0) for r in rows], default=0) + 1:02d}"
-        got = check([{**f, "id": fid, "sources": f.get("cited") or f.get("sources") or []}], texts, True, dates=True)[0]
+        got = check([{**f, "text": period_months.bare(f["text"]), "id": fid, "sources": f.get("cited") or f.get("sources") or []}], texts, True, dates=True)[0]
         if got["status"] == "OK":
-            rows = [*rows, got]
+            rows = [*rows, *period_months.note([got], texts)]
             print(f"{fid} added without a call: {got['text'][:90]}")
     d = folder(slug)
     pack = json.loads((d / "facts.json").read_text())
@@ -952,7 +953,7 @@ def supplement(slug, links, rows, single_source):
         clear_copy.carry(extra, new)
     import claims
     claims.keep_condition(extra, new, deep=False)
-    plain_rows(extra)
+    period_months.note(plain_rows(extra), new)
     rows = [*rows, *extra]
     pack = json.loads((d / "facts.json").read_text())
     pack.update(facts=rows, usage_reserve=r.get("usage"))

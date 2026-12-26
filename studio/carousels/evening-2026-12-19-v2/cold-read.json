@@ -1,18 +1,12 @@
 {
-  "export": "61319d88fe454c1dec8307fbc81f7d4230715bcb97a6203a09f1eb145f13d973",
+  "export": "233c52eacbee455862cd6586521af43dd7c3132fef6bef8956ef07ad26a8fe69",
   "reader": "sonnet",
-  "at": "2026-12-25T22:41:44+00:00",
-  "what": "Patanjali Foods put its planned share buyback of up to ₹965 crore on hold and will revisit the terms.",
-  "why": "The slides do not say why it was paused; they only say the company will revisit the terms.",
-  "soWhat": "As a shareholder, I can't count on selling into the buyback (at up to ₹400 a share) for now, and should wait for the revised terms.",
+  "at": "2026-12-26T10:10:50+00:00",
+  "what": "Patanjali Foods put on hold its plan to buy back up to ₹965 crore of its own shares from public shareholders through the stock exchanges.",
+  "why": "The slides say only that the company will revisit the buyback's terms, and give no reason for doing so.",
+  "soWhat": "As a shareholder, I can't count on the buyback for now and have to wait for revised terms before knowing whether or how it will go ahead.",
   "score": 4,
-  "confusions": [
-    {
-      "slide": 7,
-      "line": "At least ₹386 crore, 40% of that maximum, was due in the buyback’s first half.",
-      "why": "I had to guess that \"first half\" means the first half of the buyback's running period, since no slide says how long the buyback was to run."
-    }
-  ],
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "I checked facts hardest, and slide 6's 'weakness' blurred the confirmed reasons: volatility and a share price decline.",
@@ -73,6 +67,12 @@
         "ok": true
       },
       {
+        "slide": 1,
+        "figure": "₹965-crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
         "slide": 7,
         "figure": "₹723.75 crore",
         "fact": "F05",
@@ -95,22 +95,19 @@
         "figure": "40%",
         "fact": "F05",
         "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "66 working days",
+        "fact": "F05",
+        "ok": true
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 7,
-        "set": {
-          "body": [
-            "At least 40%, or ₹386 crore, was due in the first half of 66 working days."
-          ]
-        }
-      }
-    ],
+    "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Figures match the pack, and both flagged dek openings are gone from slides 2 and 7."
+    "why": "Figures match confirmed facts, and slide 7 now states the first half of 66 working days."
   },
   "freshness": {
     "elements": [
@@ -132,24 +129,24 @@
     "verdict": "PASS",
     "why": "The hanging bag, waiting bench and photo bands read as a distinct post beside recent ones."
   },
+  "motion": {
+    "review": "pass: The orange bag swells wider and settles back on its hook, while text, bench, people and wall stay still."
+  },
   "recheck": {
     "slides": [
-      2,
+      1,
       7
     ],
-    "own": [
-      6
-    ],
-    "first": "7fc7cd70a29c7d6a"
+    "first": "61319d88fe454c1d"
   },
   "files": {
-    "01.mp4": "15cd72e09c699f9ee0e03f6cb1f137db53cf4f58ad3ce3f0b81a4e69f13a7d88",
+    "01.mp4": "ccee070b848714dc01b7b9d817fd869662dc01c6ad813fc1b8b9a63adc3cee74",
     "02.png": "a55dca92b19e917c33c632ad11cd05d2c149cd4d4daf0285e6654154dd0dc68c",
     "03.png": "5e5d236b2b6e9d34d73b85bfc1e848e7c1f90e40f5093387a38c692e3aad6869",
     "04.png": "968f17a427a189b0e70a81f216ca39bf2844108f0cef550ee22275726403136a",
     "05.png": "df4aaf813c3d99a38fdfab30fb0fa8e73834f359a837f2048e6c72e1f4c9e3bd",
     "06.png": "1c45654a0bc6a2ed3eace197d36f3ff001fb61cebf56e63d29cf965fdf7bbf88",
-    "07.png": "ed1ffa9825b5c13612424c5728e8a548c435d73505f2772100e0ec7b047016d5",
+    "07.png": "57008383e0dd33024d2bf526294e0f2d7ae32f4bc24a8eac0db35dd34b839625",
     "08.png": "99a6f481662c356054169f66a79d3bd860e67db92d5887cd178d49812681e7f7"
   },
   "looks": {

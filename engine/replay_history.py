@@ -429,6 +429,17 @@ def child(row, fast, env):
     return {**got, "seconds": round(time.time() - t0)}
 
 
+FIRST = "build-20261225-19"         # the 104 builds that had failed by the evening of 25 December, before the list began to grow with new posts
+
+
+def first_list(builds):
+    """the same old builds on every card. The headline rose from 21 of 104 to 43 of 156 in a day, mostly because newer builds joined (E-527)"""
+    old = [r for r in builds if r["id"] < FIRST]
+    newest = {r["slug"]: r for r in old}
+    return {"builds": len(old), "cleared": sum(r["original"] == "cleared" for r in old), "completed_builds": sum(bool(r.get("completed")) for r in old),
+            "posts": len(newest), "completed_posts": sum(bool(r.get("completed")) for r in newest.values())}
+
+
 def score(rows, results, fast, before):
     """the scorecard: builds by result, posts finished, and what got better or worse since the last one"""
     before = before if before.get("tools") == list(TOOLS) else {}    # a card made without a build's tools is nothing to compare with (E-327)
@@ -449,7 +460,7 @@ def score(rows, results, fast, before):
              or not fast and was.get(r["id"], {}).get("completed") and not r["completed"]]
     return {"about": "Every carousel build since 22 December 2026 whose record in studio/schedule/build says failed or dead (a provider was out), replayed free on the engine of this commit", "engine": git("rev-parse", "--short=9", "HEAD").stdout.strip(),
             "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "full": not fast, "tools": list(TOOLS),
-            "original": {k: sum(r["original"] == k for r in out) for k in RESULTS}, "builds_failed": len(out), "builds_fair": len(fair),
+            "original": {k: sum(r["original"] == k for r in out) for k in RESULTS}, "first_list": first_list(out), "builds_failed": len(out), "builds_fair": len(fair),
             "completed_builds": sum(r["completed"] for r in out),
             "completed_posts": sorted(s for s, r in newest.items() if r["completed"]), "posts": len(newest),
             "broken": [r["id"] for r in out if r.get("broken")], "worse": worse, "better": [r["id"] for r in out if was.get(r["id"], {}).get("original") in ("open", "other") and r["original"] in ("cleared", "earlier")],
@@ -457,10 +468,11 @@ def score(rows, results, fast, before):
 
 
 def headline(card):
-    o = card["original"]
+    o, f = card["original"], card.get("first_list") or first_list(card.get("builds") or [])
     return (f"{card['builds_failed']} failed builds of {card['posts']} posts · original stop: {o['cleared']} cleared, {o['earlier']} now stopped earlier and free, "
             f"{o['open']} open, {o['other']} on another finding, {o['review']} need a paid review, {o['outage']} provider outages, {o['unsaved']} whose answer was not saved, {o['untested']} no fair replay · "
-            f"whole post finished offline: {card['completed_builds']} builds, {len(card['completed_posts'])} of {card['posts']} posts")
+            f"whole post finished offline: {card['completed_builds']} builds, {len(card['completed_posts'])} of {card['posts']} posts · "
+            f"the first {f['builds']} alone: {f['cleared']} cleared, {f['completed_builds']} builds and {f['completed_posts']} of {f['posts']} posts finished")
 
 
 TOOLS = ("ffmpeg", "tesseract", "pdftotext")

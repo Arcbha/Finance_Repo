@@ -333,3 +333,7 @@
 {"at": "2026-12-26T09:12:34+00:00", "kind": "evening", "slug": "evening-2026-12-19-v2", "account": "B", "accounts": ["main", "B"], "session_pct": null, "weekly_pct": 0.0, "tokens": null, "minutes": 0.0, "status": "limited"}
 {"at": "2026-12-26T09:20:23+00:00", "kind": "evening", "slug": "evening-2026-12-21-v5", "account": "B", "accounts": ["main", "B"], "session_pct": null, "weekly_pct": 0.0, "tokens": null, "minutes": 0.0, "status": "limited"}
 {"at": "2026-12-26T09:26:06+00:00", "kind": "flowviz", "slug": "flow-2026-12-26-v2", "account": "B", "accounts": ["main", "B"], "session_pct": null, "weekly_pct": 0.0, "tokens": null, "minutes": 0.0, "status": "limited"}
+{"at": "2026-12-26T09:37:25+00:00", "kind": "postmarket", "slug": "postmarket-2026-12-17-v2", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 43462, "minutes": 1.0, "status": "failed"}
+{"at": "2026-12-26T09:47:21+00:00", "kind": "evening", "slug": "evening-2026-12-24-v2", "account": "main", "accounts": ["main"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 9106, "minutes": 0.2, "status": "failed"}
+{"at": "2026-12-26T09:58:14+00:00", "kind": "midday", "slug": "midday-2026-12-25-v2", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 21620, "minutes": 1.4, "status": "failed"}
+{"at": "2026-12-26T10:10:48+00:00", "kind": "evening", "slug": "evening-2026-12-19-v2", "account": "main", "accounts": ["main"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 11263, "minutes": 0.3, "status": "done"}

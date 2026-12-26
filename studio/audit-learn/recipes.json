@@ -9484,54 +9484,6 @@
  ],
  "Body block": [
   {
-   "post": "midday-2026-12-16",
-   "kind": "carousel",
-   "at": "2026-12-16T16:25:40Z",
-   "changed": 8,
-   "changes": [
-    {
-     "path": "slides[1].copy[1]",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% from ₹98.56,",
-     "to": "Rico Auto Industries Ltd closed at ₹103.24 on 16 December, up 4.75% on the day."
-    },
-    {
-     "path": "slides[5].bullets[1]",
-     "from": "Profitability improves from Q3, the company guides.",
-     "to": "Profitability improves from Q3, it guides."
-    },
-    {
-     "path": "slides[5].bullets[2]",
-     "from": null,
-     "to": "Sea freight returns."
-    },
-    {
-     "path": "slides[5].copy[1]",
-     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
-     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
-    },
-    {
-     "path": "slides[5].copy[3]",
-     "from": "Profitability improves from Q3, the company guides.",
-     "to": "Profitability improves from Q3, it guides."
-    },
-    {
-     "path": "slides[5].copy[4]",
-     "from": null,
-     "to": "Sea freight returns."
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "Rico Auto Industries Ltd says air freight ends mid-Q3.",
-     "to": "Air freight ends mid-Q3, Rico Auto Industries Ltd says."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-17",
    "kind": "carousel",
    "at": "2026-12-17T06:05:37Z",
@@ -9705,6 +9657,64 @@
      "path": "slides[0].title",
      "from": "India's foreign currency reserves rise again",
      "to": "India's currency buffer is filling again"
+    }
+   ]
+  },
+  {
+   "post": "postmarket-2026-12-17-v2",
+   "kind": "carousel",
+   "at": "2026-12-26T09:32:30Z",
+   "changed": 10,
+   "changes": [
+    {
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#17143A",
+     "to": "#4C4868"
+    },
+    {
+     "path": "slides[1].layout",
+     "from": "split-vertical",
+     "to": "stack-top-left"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#17143A",
+     "to": "#4C4868"
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#17143A",
+     "to": "#4C4868"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#17143A",
+     "to": "#4C4868"
+    },
+    {
+     "path": "slides[4].layout",
+     "from": "annotated-object",
+     "to": "diagonal"
+    },
+    {
+     "path": "slides[5].chromeColors.swipe",
+     "from": "#17143A",
+     "to": "#4C4868"
+    },
+    {
+     "path": "slides[5].items[2]",
+     "from": null,
+     "to": "It had slumped 2.16% in the session before."
+    },
+    {
+     "path": "slides[6].chromeColors.swipe",
+     "from": "#17143A",
+     "to": "#4C4868"
+    },
+    {
+     "path": "slides[7].chromeColors.swipe",
+     "from": "#17143A",
+     "to": "#4C4868"
     }
    ]
   }
