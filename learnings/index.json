@@ -6,8 +6,8 @@
   "CLOSED": 61,
   "DEFERRED": 9,
   "IMPLEMENTED": 2,
-  "REVIEWED": 9,
-  "SUBMITTED": 5,
+  "REVIEWED": 10,
+  "SUBMITTED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5051,7 +5051,7 @@
    "title": "What the paid looks after the first one were bought for, 25 and 26 December",
    "area": "engine/cold_read.py",
    "priority": "P3",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -5059,7 +5059,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:42:40+00:00",
-   "updated_at": "2026-12-26T11:42:40+00:00",
+   "updated_at": "2026-12-26T11:54:50+00:00",
    "revision": 1,
    "key": "d38bf45abba6b333",
    "files": {
@@ -5076,6 +5076,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T11:42:40+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T11:54:50+00:00",
+     "by": "account-1"
     }
    ]
   }
