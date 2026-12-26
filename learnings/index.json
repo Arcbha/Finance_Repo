@@ -4,8 +4,9 @@
   "ADAPTED": 1,
   "CLOSED": 37,
   "DEFERRED": 6,
-  "IMPLEMENTED": 4,
+  "IMPLEMENTED": 3,
   "SUBMITTED": 1,
+  "VERIFIED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2739,8 +2740,8 @@
    "title": "The company-name check orders the wrong company when two names begin with the same word",
    "area": "engine/carousel.py (alone, short_names), engine/slide_build.py (SHARED)",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Already fixed on main in our own way while the finding was being written (E-491). The refused Indian Oil lines, Indian shareholders, and two listed Tata companies pass. Still open: a sister company the post does not list, such as Tata Steel in a Tata Motors post, is still refused",
    "prs": [
@@ -2750,7 +2751,7 @@
    "outcome": "No finished paid build has met it yet",
    "related": null,
    "submitted_at": "2026-12-26T04:10:39+00:00",
-   "updated_at": "2026-12-26T04:38:52+00:00",
+   "updated_at": "2026-12-26T06:57:10+00:00",
    "revision": 1,
    "key": "3afbda345fdae609",
    "files": {
@@ -2789,6 +2790,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T04:38:52+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T06:57:10+00:00",
+     "by": "account-2"
     }
    ]
   }

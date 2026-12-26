@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-the-company-name-check-orders-the-wrong-company-when-two-nam",
+ "history": [
+  {
+   "at": "2026-12-26T06:57:10+00:00",
+   "status": "VERIFIED",
+   "main_commit": "9a825cc6b956643a8a24ed41afca02265934c391",
+   "reason": "Actual: both refused lines of the PSU dividends post pass on this main, and its next build got through the plan at 11:12 IST. The three regression tests pass; real short names are still refused. Measured: this stop is gone. The new plan still used two planner calls, 23,946 tokens, for other reasons.",
+   "after": 4
+  }
+ ]
+}
