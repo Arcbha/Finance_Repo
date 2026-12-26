@@ -5,8 +5,7 @@
   "CLOSED": 42,
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
-  "REVIEWED": 1,
-  "SUBMITTED": 1,
+  "REVIEWED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2841,7 +2840,7 @@
    "title": "PR 748 leaves two second plan calls it could settle or shrink",
    "area": "engine/editorial_coordinator.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2849,7 +2848,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T07:11:31+00:00",
-   "updated_at": "2026-12-26T07:11:31+00:00",
+   "updated_at": "2026-12-26T07:19:56+00:00",
    "revision": 1,
    "key": "2ae2e3cb85503ab8",
    "files": {
@@ -2866,6 +2865,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T07:11:31+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T07:19:56+00:00",
+     "by": "account-1"
     }
    ]
   },
