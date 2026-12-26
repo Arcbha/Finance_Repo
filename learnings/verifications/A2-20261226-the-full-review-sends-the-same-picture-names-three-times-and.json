@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-the-full-review-sends-the-same-picture-names-three-times-and",
+ "history": [
+  {
+   "at": "2026-12-26T12:23:38+00:00",
+   "status": "VERIFIED",
+   "main_commit": "f3a3b66d38dd73f94903b8ade69e9a421c406e46",
+   "reason": "The pairs sheet goes out 660 px wide (engine/test_small_review.py passes). The repeated names were left out on purpose. The token saving is an estimate until a paid review shows it.",
+   "after": 2
+  }
+ ]
+}
