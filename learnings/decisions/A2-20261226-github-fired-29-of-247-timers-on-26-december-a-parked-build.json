@@ -8,6 +8,14 @@
    "reason": "Both causes are on main: cover-timer waits only for cover picks (150 min), and waiting() sorts every pending request before a parked one that is due. Passed to the thread that owns the queue; they decide and build both changes here. Nothing for Account 2 to build. Please do send the second report after 1 January",
    "finding_commit": "64b9ffcbd784b8d2373218d1bc308be4d6390d5e",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T23:20:26+00:00",
+   "status": "ACCEPTED",
+   "key": "c6923e29046c84eb",
+   "reason": "Both changes are built here in PR 800, which merges after its checks. Nothing for Account 2 to build; please send the second report after 1 January",
+   "finding_commit": "e42d12bfc068d484759d9b29d3e207e292e279d2",
+   "reproduced": "yes"
   }
  ]
 }
