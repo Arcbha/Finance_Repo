@@ -101,6 +101,8 @@ def facts(slug, note=""):
             got, why = None, f"{type(e).__name__} {str(e)[:80]}"
         if got and shown(bands(pack, got, "A")) < 4:
             got, why = None, "fewer than four confirmed bands"
+        if got and one_off(got["quarters"][pack["latest"]]) and not fits_b({"pack": pack, "filing": got}):
+            got, why = None, "a one-off moved the profit, and look B, which stops before it, does not fit this company"
         if got:
             out = {"by": "flow-build", "name": c["name"], "symbol": c["symbol"], "pack": pack, "filing": got}
             if not turn or fits_b(out):
@@ -128,6 +130,12 @@ def b_turn(slug):
     """the last two reels were both look A, so a third is due another look (FLOWVIZ §2: never one look three days running)"""
     posts = [p for p in rj(ROOT / "studio/flowviz/topics.json").get("posts", []) if p["slug"] != slug]
     return [p.get("look") for p in posts[-2:]] == ["A", "A"]
+
+
+def one_off(q):
+    """a one-off the filing shows apart is 5 % of the profit before tax or more: "profit fell" would then mislead. IRCTC's ₹116 crore
+    provision took ₹8.7 of the ₹10 its profit lost, and the chart netted it against other income as ₹2.7"""
+    return abs(q.get("exceptional") or 0) >= 0.05 * abs(q["pbt"])
 
 
 def fits_b(f):
@@ -241,6 +249,8 @@ def bands(pack, filing, look):
     if ("goods" in cur["out"]) != ("goods" in then["out"]):      # goods read in one year only: the other running costs hold them in the other
         for k in ("goods", "running"):
             was["out"].pop(k, None)
+    if ago and one_off(filing["quarters"][ago]):   # last year's profit held a one-off: only its costs and operating profit compare
+        was = {side: {k: v for k, v in s.items() if k in ("goods", "running", "staff", "operating")} for side, s in was.items()}
     inn, out, places = printed(now["in"], now["out"])
     crore = {k: round(v * cur["base"] / 100) for side in ("in", "out") for k, v in now[side].items()}
     return {"look": look, "in": inn, "out": out, "crore": crore, "places": places, "base": cur["base"], "folded": folded, "ago": ago,
@@ -650,6 +660,8 @@ def desk(slug, f, b, ask=desk_ask):
 # ---------------------------------------------------------------- the run
 def figures(slug, f):
     look = rj(folder(slug) / "flow.json").get("look") if rj(folder(slug) / "flow.json").get("by") == "flow-build" else choose_look(slug, fits_b(f))
+    if one_off(f["filing"]["quarters"][f["pack"]["latest"]]):
+        look = "B"                                 # operating profit comes before the one-off
     b = bands(f["pack"], f["filing"], look)
     return b, finding(b)
 

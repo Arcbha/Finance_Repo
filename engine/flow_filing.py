@@ -203,9 +203,21 @@ def column(rows, scale, idx, q):
     if out["total_expenses"] is None:              # e.g. Screener counts a one-off among the costs: the operating profits differ
         return None, "total_expenses"
     out["other_income"] = pick("other_income", q["other_income"]) if q.get("other_income") is not None else None
+    # one-offs shown apart: what separates income less costs from the printed profit before tax, the share of associates aside. The smallest
+    # gap over the readings, so a misread figure cannot invent one
+    income = printed("total_income") + [v + o for v in printed("revenue") for o in printed("other_income")]
+    gaps = [out["pbt"] - (t - out["total_expenses"] - excise) - a for t in income for a in (0.0, *printed("associates"), *(-x for x in printed("associates")))]
+    gap = min(gaps, key=abs, default=0.0)
+    out["exceptional"] = round(gap, 2) if abs(gap) > max(0.05, 2 * scale) else None
     if lines.get("Material Cost"):                 # goods = materials + purchases − stock change
         out["materials"] = added(lines["Material Cost"], "materials", "purchases", "inventory")
     return out, ""
+
+
+def other_basis(text, basis):
+    """a page headed as the other statement: IRCTC's standalone table is within ₹1 crore of its consolidated one, eight pages later"""
+    heads = [x.lower() for x in text.splitlines() if re.search(r"(?:financial\s+)?results?\b", x, re.I) and re.search(r"standalone|consolidated", x, re.I)]
+    return bool(heads) and not any(basis in x for x in heads[:2])
 
 
 def confirm(pack, pages_):
@@ -215,6 +227,8 @@ def confirm(pack, pages_):
     q, best = pack["quarters"][latest], "no page prints this quarter's revenue"
     others = [k for k in pack["quarters"] if k != latest]
     singles = [(n, p) for n, p in enumerate(pages_)]
+    basis = pack.get("basis") or ""
+    singles = [(n, p) for n, p in singles if not basis or not other_basis(p, basis)]
     for n, text in singles + [(n, "\n".join(pages_[n:n + 2])) for n, _ in singles[:-1]]:      # a table may run on to the next page
         for rows in (table(text), table(text, "before"), table(text, "above")):
             for unit, scale in SCALES.items():

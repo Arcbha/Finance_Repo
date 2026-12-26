@@ -70,3 +70,41 @@ def test_goods_read_in_one_year_only_are_never_compared():
     got["Sep 2025"]["materials"] = None
     was = fb.bands(PACK, {"quarters": got}, "A")["was"]
     assert "running" not in was and "goods" not in was and "staff" in was
+
+
+ONE_OFF = ("Revenue from operations  1,000.0  900.0\nTotal income  1,080.0  909.0\n" + COSTS.replace("30.0  9.0", "80.0  9.0", 1)
+           + "Total expenses  770.0  698.0\nProfit before exceptional items and tax  310.0  211.0\nExceptional items (note 6)  (50.0)  -\n" + TAIL)
+
+
+def test_a_large_one_off_is_read_and_moves_the_reel_to_operating_profit(monkeypatch, tmp_path):
+    """IRCTC, September 2026: a provision of ₹116 crore hid inside "₹2.7 one-offs & other items" while the reel said profit fell"""
+    q, base = read(ONE_OFF), read(MISREAD)
+    assert [x["exceptional"] for x in q.values()] == [-50, None] and base["Sep 2026"]["exceptional"] is None
+    assert fb.one_off(q["Sep 2026"]) and not fb.one_off(q["Sep 2025"])
+    monkeypatch.setattr(fb, "folder", lambda slug: tmp_path)
+    for got, look in ((q, "B"), (base, "A")):
+        monkeypatch.setattr(fb, "choose_look", lambda *a: "A")
+        assert fb.figures("flow-2026-12-26-v2", {"pack": PACK, "filing": {"quarters": got}})[0]["look"] == look
+
+
+def test_last_years_profit_with_a_one_off_is_not_compared():
+    got = read(MISREAD)
+    assert "profit" in fb.bands(PACK, {"quarters": got}, "A")["was"]
+    got["Sep 2025"]["exceptional"] = -60
+    was = fb.bands(PACK, {"quarters": got}, "A")["was"]
+    assert "profit" not in was and "running" in was
+
+
+def test_the_steady_share_of_associates_is_no_one_off():
+    page = MISREAD.replace("Total income  1,030.0  909.0", "Total income  1,010.0  909.0").replace("Other income  30.0", "Other income  10.0")
+    page = page.replace("Profit before tax", "Share of profit of associates  20.0  0.0\nProfit before tax")
+    got = ff.confirm({**PACK, "quarters": {**PACK["quarters"], "Sep 2026": {**Q, "other_income": 30}}}, [page])[0]
+    assert got["quarters"]["Sep 2026"]["exceptional"] is None
+
+
+@pytest.mark.parametrize("basis,page_no", [("consolidated", 2), ("standalone", 1)])
+def test_the_table_of_the_right_statement_is_read(basis, page_no):
+    """IRCTC's standalone page came first and agreed within ₹1 crore, under a chart that says consolidated"""
+    pages = [f"STATEMENT OF UNAUDITED {b} FINANCIAL RESULTS FOR THE QUARTER\n{AIRTEL}" for b in ("STANDALONE", "CONSOLIDATED")]
+    assert ff.confirm({**PACK, "basis": basis}, pages)[0]["page"] == page_no
+    assert ff.confirm({**PACK, "basis": "consolidated"}, pages[:1])[0] is None

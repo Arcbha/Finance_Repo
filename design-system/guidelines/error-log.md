@@ -3626,3 +3626,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-18-v2 printed "National Stock Exchange of India hits record ₹2,749" over "BSE Limited will cut share trading fees". The reader could not join them, the repair could not rewrite it, and the post stopped at 110,446 tokens.
 - Rule: the dek's first sentence may not name only companies the headline does not (`cover_build.split_story`, read with the facts check before a picture is bought). On all saved covers it refuses this one alone.
 - Check: engine/test_split_story.py.
+
+## E-541 · 2026-12-26 · A reel said "profit fell" and hid the one-off charge that did it
+- Symptom: the IRCTC test reel (flow-2026-12-26-v2) passed every gate and the desk with "₹19.8 of every ₹100, down from ₹29.8". A ₹116 crore provision took ₹8.7 of those ₹10. The chart netted it against other income as "₹2.7 one-offs & other items". The figures also came from the standalone table under the word "consolidated" (₹1 crore apart). Never published.
+- Cause: one-offs were only a remainder, and the reader took the first table within its tolerance.
+- Rule: a one-off, or an unusual share of associates, of 5 % of the profit before tax or more moves the reel to look B, whose operating profit comes before it; a company look B does not fit is skipped. Last year's profit with such a one-off is not compared. A page headed as the other statement is never read.
+- Checked back: the published reels of 23 to 26 December compare operating profit or name a cost, so none is affected.
+- Check: engine/test_flow_tables.py.
