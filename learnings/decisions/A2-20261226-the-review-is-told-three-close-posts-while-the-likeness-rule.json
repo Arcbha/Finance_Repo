@@ -7,6 +7,14 @@
    "key": "5c56c27fe4c59c24",
    "reason": "A gap without a refusal so far, and it costs about 1,500 tokens a review. A version that names every close post in words and shows only the three closest would cost far less; send that if you can",
    "finding_commit": "2fd907a13b32cc8f30563ac1b2069852b040fbf6"
+  },
+  {
+   "at": "2026-12-26T17:14:52+00:00",
+   "status": "ACCEPTED",
+   "key": "bf5b0383952b14cc",
+   "reason": "All pairs are named, as asked",
+   "finding_commit": "62a517d6b8da30a755e37986b98ce93963ccfc84",
+   "reproduced": "yes"
   }
  ]
 }
