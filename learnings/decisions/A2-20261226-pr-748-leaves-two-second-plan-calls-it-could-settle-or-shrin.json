@@ -14,6 +14,14 @@
    "key": "2ae2e3cb85503ab8",
    "reason": "The legal-name part is in PR 756, not merged yet; the unexplained-term part is not taken yet. The largest group you name is now the assignment on a plan that uses one fact twice: a free repair, with no change to any saved plan that passes today",
    "finding_commit": "57acf2cf217299439309ff26196edee366280580"
+  },
+  {
+   "at": "2026-12-26T09:38:05+00:00",
+   "status": "IMPLEMENTED",
+   "key": "2ae2e3cb85503ab8",
+   "reason": "Both parts are on main: the legal-name repair in PR 756, the unexplained term in PR 757 (E-521)",
+   "finding_commit": "52d7d2d26dc63fb9d90578cda0aa1478d12c1b9f",
+   "pr": "757"
   }
  ]
 }
