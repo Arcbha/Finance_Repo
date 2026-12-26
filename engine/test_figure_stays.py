@@ -136,9 +136,9 @@ def test_words_that_run_out_at_the_bottom_move_up_together():
     o = {"id": "c", "label": {"x": 60, "y": 780, "size": 28, "text": "24 December"}, "claim": {"x": 60, "y": 830, "size": 96, "lines": ["Rupee", "slips", "again"]},
          "dek": {"x": 60, "y": 1136, "size": 44, "w": 900, "lines": ["one", "two", "three"]}}
     up = cb.lifted(o)
-    assert cb.box(up["dek"], "dek")[1] + cb.box(up["dek"], "dek")[3] == cb.H - cb.FOOT
-    assert {o[k]["y"] - up[k]["y"] for k in ("label", "claim", "dek")} == {36}                # the gaps stay
+    assert cb.box(up["dek"], "dek")[1] + cb.box(up["dek"], "dek")[3] == cb.H - cb.FOOT - 6
+    assert {o[k]["y"] - up[k]["y"] for k in ("label", "claim", "dek")} == {42}                # the gaps stay
     far = {**o, "label": {**o["label"], "y": 140}, "claim": {**o["claim"], "y": 200}}
-    assert cb.lifted(far)["claim"]["y"] == 200 and cb.lifted(far)["dek"]["y"] == 1100         # a block far above stays
+    assert cb.lifted(far)["claim"]["y"] == 200 and cb.lifted(far)["dek"]["y"] == 1094         # a block far above stays
     fine = {**o, "dek": {**o["dek"], "y": 1000}}
     assert cb.lifted(fine) == fine

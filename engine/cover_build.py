@@ -834,6 +834,7 @@ def lifted(o):
     over = max((b[1] + b[3] for b, _ in at), default=0) - (H - FOOT)
     if over <= 0:
         return o
+    over += 6                       # set for real, three lines came out 1 px taller than counted
     move = [at[-1][1]]
     for (b, k), (lower, _) in zip(reversed(at[:-1]), reversed(at)):
         if lower[1] - (b[1] + b[3]) - over >= 60:         # room enough above the ones that move
