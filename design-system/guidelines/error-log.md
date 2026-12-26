@@ -3786,3 +3786,15 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: each check knows that one case and still refuses its neighbours: two sums above "that", any other "without" beside a figure, a sum the line does not count itself, a table row with a figure.
 - Measured: 845 saved slides give the same 1,112 findings before and after. No saved look is counted: only one of the five was followed by a look on the same line.
 - Check: engine/test_paid_words_kept.py.
+
+## E-549 · 2026-12-26 · A bank's finished post was held for a fuel station it never showed
+- Symptom: midday-2026-12-26-v7 had reader 5 of 5, desk PASS and freshness PASS, and stopped at "resting elements used: empty fuel station forecourt at dusk". Its slide 2 shows an office tower at dusk.
+- Cause: a time of day counted as the thing a name is about, so every picture "at dusk" or "at night" was the same element.
+- Rule: a time of day defines a name only when it opens it ("night starfield ground"). On its own it never merges two names. The rest on dawn and dusk worlds (E-077) stays.
+- Check: engine/test_sameness_names.py. Of 73 recorded posts, 3 had a resting hit, all this one; none has now.
+
+## E-552 · 2026-12-26 · The order for a cover clip never named the words' space
+- Symptom: 10 of the 29 first cover clips from 20 to 26 December moved behind the words and were refused.
+- Cause: the clip model gets the picture without its words, and its order said only that "the text fields" stay still.
+- Rule: a new cover's order says which area stays empty. A clip already bought keeps its order, so none is bought twice. How many refusals this prevents is unknown until new clips are bought.
+- Check: engine/test_cover_build.py.
