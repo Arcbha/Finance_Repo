@@ -26,6 +26,13 @@
    "pr": "762",
    "commit": "2fd5182c281e9b26dd935502ef50f5ca208693e0",
    "outcome": "Offline only; no paid build measured yet"
+  },
+  {
+   "at": "2026-12-26T10:35:18+00:00",
+   "status": "CLOSED",
+   "key": "81f2ffa8c37c1214",
+   "reason": "independently verified",
+   "finding_commit": "486617efbab3fc78a43c15e6137ba9f820cfd416"
   }
  ]
 }

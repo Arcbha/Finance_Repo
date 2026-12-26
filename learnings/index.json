@@ -3,11 +3,10 @@
  "totals": {
   "ACCEPTED": 1,
   "ADAPTED": 1,
-  "CLOSED": 51,
+  "CLOSED": 57,
   "DEFERRED": 9,
   "REVIEWED": 8,
   "SUBMITTED": 5,
-  "VERIFIED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2526,8 +2525,8 @@
    "title": "A bond-price line is judged as if it were about the yield",
    "area": "engine/meaning_words.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own version: bond price and yield directions are compared the other way round, with its own message",
    "prs": [
@@ -2536,7 +2535,7 @@
    "outcome": "Offline only; no paid build measured yet",
    "related": null,
    "submitted_at": "2026-12-26T08:21:50+00:00",
-   "updated_at": "2026-12-26T10:31:53+00:00",
+   "updated_at": "2026-12-26T10:35:18+00:00",
    "revision": 1,
    "key": "81f2ffa8c37c1214",
    "files": {
@@ -2569,6 +2568,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T10:31:53+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T10:35:18+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2577,8 +2581,8 @@
    "title": "A changed direction and a possibility told as certain pass the words check",
    "area": "engine/meaning_words.py, engine/claims.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own version: a line is tied to its fact's clause by the same figure and refused; a will without a figure is advice asked once, since a false refusal there would stop a post",
    "prs": [
@@ -2587,7 +2591,7 @@
    "outcome": "Offline only; no paid build measured yet",
    "related": "A1-20261226-catch-a-changed-direction-and-a-possibility-told-as-certain",
    "submitted_at": "2026-12-26T08:22:03+00:00",
-   "updated_at": "2026-12-26T10:31:56+00:00",
+   "updated_at": "2026-12-26T10:35:18+00:00",
    "revision": 1,
    "key": "f08fb92841191936",
    "files": {
@@ -2634,6 +2638,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T10:31:56+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T10:35:18+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3097,8 +3106,8 @@
    "title": "A price or a move told without its base reaches the paid review",
    "area": "engine/slide_build.py, new engine/base_told.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own version, as advice in the fact's own words: it is asked once and never stops a post",
    "prs": [
@@ -3107,7 +3116,7 @@
    "outcome": "Offline only; no paid build measured yet",
    "related": "A1-20261226-find-a-price-or-a-move-told-without-its-base",
    "submitted_at": "2026-12-26T08:22:12+00:00",
-   "updated_at": "2026-12-26T10:32:00+00:00",
+   "updated_at": "2026-12-26T10:35:18+00:00",
    "revision": 1,
    "key": "511f5afe615a8f25",
    "files": {
@@ -3147,6 +3156,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T10:32:00+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T10:35:18+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3470,8 +3484,8 @@
    "title": "One fixed list of failed builds, blockers and whole stories counted apart",
    "area": "studio/benchmarks/history.json",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "The recovery card will carry the figures of the first 104 builds beside the headline",
    "prs": [
@@ -3480,7 +3494,7 @@
    "outcome": "Offline only; no paid build measured yet",
    "related": null,
    "submitted_at": "2026-12-26T08:21:59+00:00",
-   "updated_at": "2026-12-26T10:32:03+00:00",
+   "updated_at": "2026-12-26T10:35:18+00:00",
    "revision": 1,
    "key": "61c926178dbccdf0",
    "files": {
@@ -3514,6 +3528,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T10:32:03+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T10:35:18+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3824,8 +3843,8 @@
    "title": "Tell a financial period in months, only where the article shows the year ends in March",
    "area": "engine/period_words.py (new), engine/fact_pack.py, engine/slide_build.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own version with stricter evidence: half-year accounts to September do not prove a March year end, because a September year has them too",
    "prs": [
@@ -3834,7 +3853,7 @@
    "outcome": "Offline only; no paid build measured yet",
    "related": "A1-20261226-write-financial-periods-in-months-a-newcomer-can-read",
    "submitted_at": "2026-12-26T07:36:05+00:00",
-   "updated_at": "2026-12-26T10:32:06+00:00",
+   "updated_at": "2026-12-26T10:35:18+00:00",
    "revision": 1,
    "key": "b4af505950c53270",
    "files": {
@@ -3871,6 +3890,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T10:32:06+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T10:35:18+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -4035,8 +4059,8 @@
    "title": "The free check before pictures are bought gives up on its own stand-in picture",
    "area": "engine/dry_run.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own version: up to three more lent pictures when only contrast refuses the cover options",
    "prs": [
@@ -4045,7 +4069,7 @@
    "outcome": "Offline only; no paid build measured yet",
    "related": "A1-20261226-catch-paid-stops-with-a-free-check-before-anything-is-bought",
    "submitted_at": "2026-12-26T07:43:54+00:00",
-   "updated_at": "2026-12-26T10:32:10+00:00",
+   "updated_at": "2026-12-26T10:35:18+00:00",
    "revision": 2,
    "key": "72f6dd4b2a24355f",
    "files": {
@@ -4084,6 +4108,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T10:32:10+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T10:35:18+00:00",
+     "by": "account-1"
     }
    ]
   },
