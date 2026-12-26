@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
   "CLOSED": 84,
   "DEFERRED": 9,
+  "IMPLEMENTED": 1,
   "REJECTED": 3,
   "REVIEWED": 5,
   "SUBMITTED": 7,
@@ -2605,15 +2605,17 @@
    "title": "A bought clip broke the cover's road barrier over the headline; code can lift the bar for nothing",
    "area": "engine/soft_motion.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Frames looked at here: the bar lifts straight and nothing else breaks",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    781
+   ],
+   "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T16:42:43+00:00",
-   "updated_at": "2026-12-26T17:14:23+00:00",
+   "updated_at": "2026-12-26T17:14:28+00:00",
    "revision": 1,
    "key": "c4de032068375b78",
    "files": {
@@ -2633,6 +2635,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T17:14:23+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T17:14:28+00:00",
      "by": "account-1"
     }
    ]

@@ -8,6 +8,15 @@
    "reason": "Frames looked at here: the bar lifts straight and nothing else breaks",
    "finding_commit": "66fbdd456a63b016e38f418eb50bddf4ffda02da",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T17:14:28+00:00",
+   "status": "IMPLEMENTED",
+   "key": "c4de032068375b78",
+   "reason": "Merged in PR 781",
+   "finding_commit": "52d0f7de6e297a43a320c6eb0a3fc93bed7075bf",
+   "pr": "781",
+   "outcome": "Offline tests only; no paid build has used it yet"
   }
  ]
 }
