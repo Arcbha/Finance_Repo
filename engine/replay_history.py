@@ -55,6 +55,7 @@ WRITING = NAMES[:4]
 ANSWERS = {"facts": "facts", "facts-reserve": "facts", "plan": "plan", "slides": "words", "creative": "creative"}
 OUTAGE = re.compile(r"HTTP 403|HTTP 429|provider was out|could not complete the image request|Seedream's answer ar", re.I)
 UNSAVED = re.compile(r"so nothing can stand in for it")                     # what a replay lacks, not what a post got wrong
+FREE_STOP = re.compile(r"nothing is asked, choose another story")
 UNREAD = re.compile(r"fewer than two sources fetched")
 RESULTS = ("cleared", "earlier", "open", "other", "review", "outage", "unsaved", "untested")
 LIMIT_S = 20 * 60
@@ -275,6 +276,8 @@ def judge(row, failed, lines, looked=True):
         return "unsaved"
     if any(UNREAD.search(x) for x in lines) and not UNREAD.search(row["cause"]) or failed == "loop":
         return "untested"                             # the stand-in stopped it, not the engine (E-325)
+    if any(FREE_STOP.search(x) for x in lines):
+        return "earlier"                              # the story is too thin and now says so before a model is asked: no fault left to mend (E-448)
     if failed == "review":
         return "review"
     if NAMES.index(failed) < NAMES.index(row["stage"]):

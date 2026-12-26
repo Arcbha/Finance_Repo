@@ -33,3 +33,9 @@ def test_a_thin_saved_page_asks_nothing(monkeypatch):
     monkeypatch.setattr(fact_pack, "independent_sources", lambda t: t)
     with pytest.raises(SystemExit, match="10 words of story"):
         fact_pack.draft("evening-2099-01-05", quotes={}, least=1)
+
+
+def test_a_thin_story_stopped_free_is_no_open_fault():
+    row = {"stage": "facts", "cause": "Fact pack drafted 1 rows but only 1 are printed", "outage": False}
+    assert replay_history.judge(row, "facts", ["the fetched page gives 27 words of story (fewer than 120): nothing is asked, choose another story"]) == "earlier"
+    assert replay_history.judge(row, "facts", ["Fact pack drafted 1 rows but only 1 are printed"]) == "open"
