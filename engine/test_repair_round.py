@@ -315,6 +315,22 @@ def test_cover_and_slide_words_share_the_one_call(cover):
     assert json.loads((cover.p / "poster.json").read_text())["motion"] == {"action": "pages turn", "still": "the desk"}
 
 
+def test_a_cover_line_the_desk_asked_to_replace_counts_when_it_is_replaced(cover):
+    """gold loans: the review's own sentence was printed, called "still the old words" three times, and the build ended (E-590)"""
+    new = "Old owners hold less of it."
+    read(cover, desk={"verdict": "FIX", "fixes": [{"slide": 1, "change": f'Replace the dek with: "{new}"'}]})
+    cover.answer = {"1": {"set": {"dek": [new]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert got["retry"] and not got["left"] and len(cover.asked) == 1 and words(cover)[0]["dek"] == new
+
+
+def test_a_cover_line_nobody_replaced_is_still_open(cover):
+    read(cover, desk={"verdict": "FIX", "fixes": [{"slide": 1, "change": "Replace the dek with a plain one."}]})
+    cover.answer = {"1": {"set": {"claim": ["Capri *raises*", "₹3,500 crore"]}}}
+    got = rr.after_failure(SLUG, "review")
+    assert not got["retry"] and "refused" in got["left"][0]["what"]
+
+
 @pytest.mark.parametrize("patch", [
     {"claim": ["Capri Global *raises*", "₹4,500 crore"]}, {"claim": ["Capri Global *raises*", "new money"]},      # figures stay
     {"dek": ["Old owners of the lender now hold a smaller part."]}, {"dek": ["Old owners of the lender", "now hold less of it."]},   # it must fit

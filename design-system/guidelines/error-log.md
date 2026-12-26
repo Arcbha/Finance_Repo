@@ -3984,3 +3984,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the refusal was added behind the whole old order. And the last two pictures never reached the slides: the review's new last line broke "Follow slide", no slide was blamed for it, and the whole round went back.
 - Rule: when the review names another scene, that scene is the order; only the way it is photographed, its place and what no picture may show are kept. No other scene named, or one that recent posts show or this post was refused for: nothing is bought. "Follow slide" blames the last slide alone.
 - Check: engine/test_other_scene.py.
+
+## E-590 · 2026-12-27 · A cover line that was replaced counted as not replaced
+- Symptom: evening-2026-12-26-v2: the review wrote the cover's second sentence. The first answer printed it, but it was refused three times ("the dek still has the old words") and the finished post ended needs-repair.
+- Cause: `repair_round.untouched` compared the slide in carousel.json. A cover's new words stand in its option until the cover is drawn again, so any "Replace the dek" for a cover looked undone.
+- Rule: the cover is compared by the words of its option.
+- Check: engine/test_repair_round.py (`test_a_cover_line_the_desk_asked_to_replace…`).
