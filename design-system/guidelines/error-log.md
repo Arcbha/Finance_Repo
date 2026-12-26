@@ -2789,6 +2789,7 @@ look A was all that was left.
 - Symptom: Bosch "rebounds to ₹3,000, still down over 6%" refused as an unconfirmed "₹3,000,"; Scripbox "privately files to go public" refused as telling no event. About 9,000 tokens each (Account 2 finding A2-20261226-two-false-refusals…).
 - Cause: cover_build.FIG and poster.NUM let a figure end in a comma; creative_director.CHANGE had no filing, agreeing, appointing or reversing.
 - Rule: a figure ends in a digit in both files (kept equal by test); EVENT_VERB holds verb forms only. Test: engine/test_cover_false_refusals.py.
+- Follow-up (26 Dec, Account 2 finding A2-20261226-main-s-test-for-a-file…): PR 757 of the same hour had put the bare noun "file" into CHANGE, so "keeps a file on every loan" told an event and the test failed on main. Taken out; the verb forms stay in EVENT_VERB. A story verb goes in EVENT_VERB when its noun is ordinary.
 
 ## E-421 · 2026-12-26 · A test story whose page was too thin spent an attempt to stop at facts
 - Symptom: midday-2026-12-25-v6 (queue Q3, consumer goods in 2027) ran and stopped at facts: its Mint page gave 65 words and no figure. One attempt and five minutes of the build slot spent on a story nobody could build.
@@ -3560,3 +3561,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the free look before a test build counts the different checkable statements of the article (`article.checkable`): a new figure, something that happened, what somebody named said. Fewer than four, and the story is set aside with no model call. Written by Account 2 (A2-20261226-refuse-an-article-with-fewer-than-four-checkable-statements).
 - Left out of its patch: the same stop in the facts stage. It would reach the live midday and evening posts, and the margin is one statement (three refused, four and five finished).
 - Check: engine/test_thin_story.py.
+
+## E-508 · 2026-12-26 · The cover's headline and dek told two companies' stories
+- Symptom: evening-2026-12-18-v2 printed "National Stock Exchange of India hits record ₹2,749" over "BSE Limited will cut share trading fees". The reader could not join them, the repair could not rewrite it, and the post stopped at 110,446 tokens.
+- Rule: the dek's first sentence may not name only companies the headline does not (`cover_build.split_story`, read with the facts check before a picture is bought). On all saved covers it refuses this one alone.
+- Check: engine/test_split_story.py.

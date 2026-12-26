@@ -1,23 +1,21 @@
 {
   "step": "render",
-  "status": "failed",
-  "problems": [
-    "art or engine: Body block · slide 6: numbered with 2 items (3–5)"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "none",
-      "seconds": 124.4,
-      "rc": 1
+      "seconds": 68.7,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/carousel.json": "f34fc8915bad23a63b504bcc6b725a7ac8abc3293d24417739c4f4113074db71"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/carousel.json": "401928791ff6c8b41d857038a2aab5611945bda865ddd24d39dc2de36691d3d2"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/audit.txt": "6ba62c9f5249dbd7ff4bbb95511019cd14e8f016c5b6fc003d34524609291353"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/audit.txt": "3136c1ddf877437050af82e3a9e9c397417e0c90624ae68769ba52133bbdaf00"
   },
-  "at": "2026-12-26T06:53:41+00:00",
-  "req": "build-20261226-103400-postmarket-2026-12-17-v2",
-  "attempt": "51910503572.1"
+  "at": "2026-12-26T09:32:30+00:00",
+  "req": "build-20261226-124500-postmarket-2026-12-17-v2",
+  "attempt": "51928064465.1"
 }

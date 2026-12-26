@@ -1,29 +1,29 @@
 {
- "at": "2026-12-26T06:53:44+00:00",
- "req": "build-20261226-103400-postmarket-2026-12-17-v2",
- "attempt": "51910503572.1",
+ "at": "2026-12-26T09:36:58+00:00",
+ "req": "build-20261226-124500-postmarket-2026-12-17-v2",
+ "attempt": "51928064465.1",
  "asked": false,
  "stages": {
-  "render": {
+  "review": {
    "status": "done",
-   "fixed": [],
-   "left": [
-    {
-     "owner": "art or engine",
-     "slide": null,
-     "what": "Body block · slide 6: numbered with 2 items (3–5)",
-     "drop": []
-    }
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: copy rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 6: items rewritten in the review's own words",
+    "slide 7: bullets rewritten in the review's own words"
    ],
+   "left": [],
    "asked": false,
-   "retry": false,
+   "retry": true,
    "seen": {
-    "01.png": "1cf838c2b7d0b2c9482c79f225df2377bde5921aaa3d73f02d0b404e96c91f9b",
-    "02.png": "736bb5efb2cd1af04c747757fe6b4b3b8a8742f730f7ea92d7b2d37f40f0a438",
+    "01.mp4": "7387b806e04436c03cfd718094eedf7faea1648cb265172b9c17c3bad7bbcd91",
+    "02.png": "ee6397badc7979502b67a5e184a9b78bcffc4dfe45becf82507d61afd0f20c2f",
     "03.png": "862a97ad84051facbcb263b230aaa0a97f610a7b001fad0a7b513e11e22940c2",
     "04.png": "e45c74dd2a93af05b73c0484b54fb68e687b45d8e07cb463265b495a7c495eb3",
-    "05.png": "ada25ed0a86c8eddbb8a513f2452a7eccbcc9fb7f72d8f6863d206ab7fd86710",
-    "06.png": "49c70545c935f3ada8f16e8f560f8519f1f63d1595f001c56f934b3fae5fa56e",
+    "05.png": "1cb4db4573a1953821c731bdd5deffae1faaa5eae2cb93513cdea3c26b3d69a7",
+    "06.png": "650ad2bb0e2c0005d410d169319dd3714d4cfa173fb42c1a255e63de17533ce8",
     "07.png": "c6b7e8c4349f5902dd03b97b73110b019b82ba6a153ff3e7cc6b6aa25f927e7f",
     "08.png": "af894e510ed9015c83dc7d122414324b546069a9ecf5ea9dcfc8befb710703fa"
    },
