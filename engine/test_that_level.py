@@ -42,3 +42,8 @@ def test_a_refused_figure_with_the_reviews_own_note_is_gone_with_its_fix():
     assert rr.gone_with_its_fix(OLD, 7, "next year (one year ahead)", fix)
     assert not rr.gone_with_its_fix(OLD, 7, "next year (one year ahead)", [{"slide": 7, "set": {"dek": NEW["dek"]}}])
     assert not rr.gone_with_its_fix(OLD, 7, "(one year ahead)", fix)
+
+
+def test_two_percentages_above_it_leave_no_one_level():
+    line = "That extra fell below 4% on Thursday."
+    assert body(line, dek="The bank pays 7% a year.") == line

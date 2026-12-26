@@ -763,6 +763,9 @@ def that_level(s, patch):
         return patch
     top = {k for f in ("heading", "dek") for k in editorial.figures(str(patch.get(f) or s.get(f) or "").replace("*", ""))}
 
+    if len({k for k in top if k[1] == "%"}) != 1:
+        return patch                                      # two percentages above it: nobody could say which level is meant
+
     def fix(x):
         for m in reversed(list(re.finditer(THRESHOLD + r"(\d[\d,.]*\d|\d)(?:%| per cent\b)(?! (?:of|or|and|to|in)\b)", x))) if isinstance(x, str) else ():
             told = set(editorial.figures(m[0]))
