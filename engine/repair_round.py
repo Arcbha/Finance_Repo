@@ -1246,7 +1246,7 @@ def copy_fixes(d, spec, per_slide, cover=None):
         for n, found in sorted(todo.items()):
             got = answer.get(str(n))
             patch = got.get("set") if isinstance(got, dict) else None
-            (first, no), was = before.get(n, (None, "")), json.loads(json.dumps(spec["slides"][n - 1]))
+            (first, no), was = before.get(n, (None, "")), json.loads(json.dumps(words_now(spec, n, cover)))
             note, why = "", "not tried"
             # the second answer often holds only the field it was told off for: the others of the first answer come along (E-183)
             if n > 1 and isinstance(first, dict) and isinstance(patch, dict) and set(first) - set(patch):
@@ -1265,7 +1265,7 @@ def copy_fixes(d, spec, per_slide, cover=None):
                     parts[n], patch, why = note, {k: patch[k] for k in rest}, "; ".join(rest.values())
             if why == "empty answer" and n in parts:
                 why = no                        # nothing new came: what was still open stays open
-            if not why and (same := untouched(was, spec["slides"][n - 1], found)):
+            if not why and (same := untouched(was, words_now(spec, n, cover), found)):
                 parts[n], why = "; ".join(x for x in (parts.get(n), note) if x), f"the {same} still has the old words, and the desk asked to replace them"
             if why:
                 again[n] = (patch, why)
@@ -1297,6 +1297,15 @@ def replaced(s, what):
 def asked_fields(s, found):
     """the fields the findings want changed. "Replace the body, which repeats the dek" asks for the body alone"""
     return {k for f in found for k in replaced(s, f["what"]) or repair.unlocked(s, [f["what"]])}
+
+
+def words_now(spec, n, cover):
+    """what slide n prints. The cover's words stand in its option until it is drawn again: read off slide 1, the desk's own new line, set by
+    all three answers, was refused three times as "still has the old words" (gold loans, 27 December, E-588)"""
+    if n > 1 or not cover:
+        return spec["slides"][n - 1]
+    now = {k: said(v) for k, v in cover_lines(cover["option"]).items()}
+    return {"heading": now.get("claim", ""), "dek": now.get("dek", "")}
 
 
 def untouched(old, new, found):
