@@ -1,43 +1,28 @@
 {
  "slug": "midday-2026-12-25-v2",
- "export": "9c57cb3dc184c0e3",
+ "export": "2df822a587b3d003",
  "defects": [
   {
-   "slide": 1,
-   "area": "motion",
-   "what": "fail: The barrier bar swings slightly, but a short striped piece appears left behind near the post."
-  },
-  {
-   "slide": 2,
+   "slide": 5,
    "area": "reader",
-   "what": "“They are the top listed companies outside the benchmark indices, the Nifty 50 and Sensex.”: The slides never say why Nifty 50 and Sensex companies are left out. I had to guess whether they already have this freeze or are exempt from it."
-  },
-  {
-   "slide": 3,
-   "area": "desk",
-   "what": "Say the present limit applies to the automatic freeze, not to every trading pause on staff."
-  },
-  {
-   "slide": 3,
-   "area": "desk",
-   "what": "Remove the stray second striped bar piece hanging below the barrier beside the post."
-  },
-  {
-   "slide": 4,
-   "area": "reader",
-   "what": "“They and close relatives cannot trade the company’s shares meanwhile.”: \"Meanwhile\" points to a period that the slide does not name. I had to guess it means while the news is still unpublished."
+   "what": "“One full quarter would pass after the quarter they list in. The freeze would apply from the first day of the next quarter.”: I had to reread and guess that \"next quarter\" means the one after the full gap quarter, not the one right after the listing quarter."
   },
   {
    "slide": 5,
    "area": "freshness",
    "what": "hanging exchange bell in a trading hall",
-   "fix": "A new office nameplate under wrapping, with a calendar showing blank pages beside it."
+   "fix": "A new company nameplate being unwrapped beside an office entrance."
+  },
+  {
+   "slide": 5,
+   "area": "desk",
+   "what": "Headline states a proposal as decided, and the start quarter needs a reread. Print the set words."
   },
   {
    "slide": 7,
    "area": "freshness",
    "what": "pale modern institutional building facade in a top band",
-   "fix": "A hand slipping a folded comment sheet into a slotted feedback box."
+   "fix": "Close view of hands sealing a marked-up draft into a large envelope."
   }
  ]
 }

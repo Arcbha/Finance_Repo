@@ -1,40 +1,61 @@
 {
- "at": "2026-12-26T18:55:19+00:00",
- "req": "build-20261226-232450-midday-2026-12-25-v2",
- "attempt": "51991273197.1",
+ "at": "2026-12-26T20:38:46+00:00",
+ "req": "build-20261227-013643-midday-2026-12-25-v2",
+ "attempt": "52004118601.1",
  "asked": false,
  "stages": {
   "review": {
    "status": "done",
-   "fixed": [
-    "slide 2: dek, copy rewritten in the review's own words",
-    "slide 3: copy rewritten in the review's own words",
-    "slide 4: bullets rewritten in the review's own words",
-    "slide 5: a new picture",
-    "slide 7: a new picture",
-    "slide 1: a new take of the loop"
+   "fixed": [],
+   "left": [
+    {
+     "owner": "engine",
+     "slide": null,
+     "what": "the repair was taken back, it opened: ✗ Follow slide",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “One full quarter would pass after the quarter they list in. The freeze would apply from the first day of the next quarter.” — I had to reread and guess that \"next quarter\" means the one after the full gap quarter, not the one right after the listing quarter. [3 versions of this line failed. Do not explain it again: leave out its term and its definition, and say in one whole everyday sentence, with no figure, what the headline means for the reader]",
+     "drop": [],
+     "worn": true
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "desk: Headline states a proposal as decided, and the start quarter needs a reread. Print the set words.",
+     "drop": []
+    },
+    {
+     "owner": "picture",
+     "slide": 5,
+     "what": "seen in recent posts: do not show hanging exchange bell in a trading hall; show A new company nameplate being unwrapped beside an office entrance.",
+     "drop": []
+    },
+    {
+     "owner": "picture",
+     "slide": 7,
+     "what": "seen in recent posts: do not show pale modern institutional building facade in a top band; show Close view of hands sealing a marked-up draft into a large envelope.",
+     "drop": []
+    }
    ],
-   "left": [],
    "asked": false,
-   "retry": true,
+   "retry": false,
    "seen": {
-    "01.mp4": "77c1fb94df613238779a17b47cfaada5eb7e6b011dc4de3f0eb239916e9a5499",
-    "02.png": "7e350227cabd54180f62539d44a38bdc9dc2881c6c70d45a8b5ba0643e22818e",
-    "03.png": "9cf28edc127afe43e72978b7501514ce0f0bd7a1599610dd18c967b0d466c19a",
-    "04.png": "50456d8cafe26f1ce0f317e3ca912ded426cb432ecf3a17009cd62f6c035a87c",
-    "05.png": "4127a560f41489593364e2d54abbbb6209b3fbb71f503424f96af31a20b41ee3",
+    "01.mp4": "48f8eeb6bb7e6deb7f3c3f91a0f7517ed11f84f35354f99cf6f5b31e2a1f0118",
+    "02.png": "79ac04bf306bfcecc3081dd35b22d365559688f6f622d5ac5b3d4fc27931ac02",
+    "03.png": "58b03df83200de5d885db28b80b32f35136fa7205985286bacec8052a98d22d8",
+    "04.png": "19777931d144e8d0990f7ca95b26a10ab4e952c97513ae20b11d667d73feb26b",
+    "05.png": "fdf75eca46cba2078962c4b4a0497e81fc7688183a61e258392185f0f42d3d72",
     "06.png": "8c50f474bc9980fc65e5652c369ea557f6667074c6121f9d08aa76f080463265",
-    "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
+    "07.png": "d9d4cd1a63a243953319e41879f876d189721438aa80250bb36e3705b12b74af",
     "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
    },
-   "pictures": [
-    5,
-    7
-   ]
+   "pictures": []
   }
  },
  "bought": [
-  "clip",
   "picture-5",
   "picture-7"
  ]
