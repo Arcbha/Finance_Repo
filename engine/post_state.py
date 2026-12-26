@@ -82,10 +82,20 @@ def cover_id(d, spec):
 
 
 def clip_unseen(slug):
-    """slide 1 plays a clip whose own look is still to come"""
+    """slide 1 plays a clip that has no pass of its own"""
     import cold_read
     got = cold_read.motion_part(slug)
     return bool(got) and not cold_read.motion_passed(got[0])
+
+
+def clip_unjudged(slug):
+    """nobody has looked at this very cut. One that was refused has been looked at: on the same slides its refusal stands, unpaid"""
+    import cold_read
+    got = cold_read.motion_part(slug)
+    if not got:
+        return False
+    mo = read(got[0] / "poster.json").get("motion") or {}
+    return mo["reviewed"] != cold_read.clip_seen(got[0]) if mo.get("reviewed") else not str(mo.get("review") or "").strip()
 
 
 def basis(d):
@@ -263,7 +273,7 @@ def decide(slug):
     if got is None:
         return go("full", "the last review cannot be matched to these slides")
     changed, pictures = got
-    if not changed and clip_unseen(slug):
+    if not changed and clip_unjudged(slug):
         return go("changed", "the cover's clip has had no look of its own", {1}, clip=True)
     if not changed:
         return go("reuse", f"nothing changed since the review of {str(old.get('at'))[:16]}")

@@ -110,3 +110,14 @@ def test_an_answer_without_a_word_on_the_clip_is_no_answer(clip):
     with pytest.raises(ValueError):
         recheck.answer({"result": '{"what": "PhonePe"}'}, True)
     assert recheck.answer({"results": ['{"motion": {"review": "pass: tilts"}}']}, True) == {"motion": {"review": "pass: tilts"}}
+
+
+def test_a_refused_clip_is_not_paid_for_twice(clip):
+    """the same cut on the same slides: its refusal stands, and the next request asks nobody"""
+    again(clip)
+    clip.answer = {"motion": {"review": "fail: the sleeve covers the date label"}}
+    assert run() == 1 and len(clip.sent) == 1
+    clip.request("third")
+    assert post_state.decide(SLUG)["action"] == "reuse"
+    run()
+    assert len(clip.sent) == 1
