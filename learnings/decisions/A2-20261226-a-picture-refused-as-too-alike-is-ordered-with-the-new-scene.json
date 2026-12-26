@@ -8,6 +8,15 @@
    "reason": "Comes in through PR 799. Corrected: N/A, something else, a different picture were taken as a named scene and would have been bought",
    "finding_commit": "9bee08d35110110228c7d3b0455859833bc1dc0e",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T23:29:25+00:00",
+   "status": "IMPLEMENTED",
+   "key": "4eaba9f6846c2e6e",
+   "reason": "Merged in PR 799",
+   "finding_commit": "98f49844f976c3727638eeed7f65e946904d9732",
+   "pr": "799",
+   "commit": "58953f87"
   }
  ]
 }
