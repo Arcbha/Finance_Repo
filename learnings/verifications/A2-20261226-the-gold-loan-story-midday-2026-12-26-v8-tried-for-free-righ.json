@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ",
+ "history": [
+  {
+   "at": "2026-12-26T17:59:08+00:00",
+   "status": "VERIFIED",
+   "main_commit": "fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2",
+   "reason": "Suite on main bd9d956a: 2,476 passed, 0 failed; this fix's tests pass again on fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2. The paid build of evening-2026-12-26-v2 (22:53 IST) passed facts and plan, where this story was refused before. It stopped later, at slide 7's length, which is a new finding (E-578).",
+   "after": 2
+  }
+ ]
+}
