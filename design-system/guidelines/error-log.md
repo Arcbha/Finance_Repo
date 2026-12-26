@@ -3272,3 +3272,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-24-v4 stopped after two plan calls (20,667 Sol tokens) on "name the subject in a short headline"; the headline had 10 words of 9, and the message never said so.
 - Rule: the message gives the count; code says a too long cover line shorter ("0.1% below its previous close" → "0.1% lower") or takes the plan's own hook, when no other check gets worse (`editorial_coordinator.local_repairs`).
 - Check: engine/test_cover_line_length.py.
+
+## E-454 · 2026-12-26 · "FY2028-29" was printed "fy2028-29"
+- Symptom: midday-2026-12-19-v3 slide 4. The capitals check knew "FY28" only (found by Account 2).
+- Rule: FY and CY keep their capitals alone, with two digits or with a full year, and a saved small one is put right (`carousel.CAPS_OK`, `preflight._decap`).
+- Check: engine/test_year_caps.py.
