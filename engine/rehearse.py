@@ -184,6 +184,8 @@ def creative_answer(sb, slug, leader=True, source=None, borrow=None):
     spec, color = json.loads(p.read_text()), json.loads((post / "color.json").read_text())
     if post.name not in (slug, source):
         own_words(spec, sb / "studio/carousels" / slug)
+        for o in spec["options"]:                                    # the lender's own closing object would read as a copy of its post
+            o["echo"] = {"element": "the borrowed cover's object", "s3": "tipped over on a plain table, seen from above, its shadow long and still"}
     plan = (post / "cover-strategy.md").read_text() if (post / "cover-strategy.md").is_file() else "Stand-in strategy."
     return relabel(spec, color, plan, slug, leader, sb / "studio/carousels" / slug)
 
@@ -229,11 +231,13 @@ def own_words(spec, post):
 def relabel(spec, color, plan, slug, leader, post):
     import leaders
     color.pop("madeBy", None)
-    day = re.search(r"(\d{4})-(\d{2})-(\d{2})$", slug)
+    day = re.search(r"(\d{4})-(\d{2})-(\d{2})(?:-v\d+)?$", slug)          # "-v2": replays of such posts kept the lender's date (E-463)
+    kind = slug.split("-")[0]
+    word = {"premarket": "Open", "postmarket": "Close"}.get(kind, kind.capitalize())
     for o in spec["options"]:
         label = o.get("label") or {}
         if day and re.match(r"\d{1,2} \w+", str(label.get("text", ""))):
-            label["text"] = re.sub(r"^\d{1,2} \w+", f"{int(day[3])} {MONTHS[int(day[2]) - 1]}", label["text"])
+            label["text"] = re.sub(r"^\d{1,2} \w+( · \w+)?", lambda m: f"{int(day[3])} {MONTHS[int(day[2]) - 1]}" + (f" · {word}" if m[1] else ""), label["text"])
         o.setdefault("echo", {"element": o.get("title") or "the cover's object",
                               "s3": "tipped over on a plain table, seen from above, its shadow long and still"})
     if not leader:

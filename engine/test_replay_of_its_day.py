@@ -59,4 +59,4 @@ def test_the_lent_cover_plan_never_moves(tmp_path):
         rh.creative_answer(tmp_path, "midday-2026-12-20-v2", borrow=replay_history.LENT)
     finally:
         rh.relabel, rh.own_words = old, words
-    assert seen == [json.loads(want)] and seen[0]["options"]
+    assert [o["title"] for o in seen[0]["options"]] == [o["title"] for o in json.loads(want)["options"]] != []

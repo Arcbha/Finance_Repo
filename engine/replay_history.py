@@ -285,6 +285,9 @@ def judge(row, failed, lines, looked=True):
     """→ the original blocker's result from the first stage that failed ("" = none did). looked: the build's own review was read again; a
     stand-in's PASS never says that a review finding is gone"""
     if not failed or NAMES.index(failed) > NAMES.index(row["stage"]):
+        own = lambda x: re.split(r" — fix | — shorten |; nothing was rendered", re.sub(r"^.*?(?=slide \d)", "", x))[0]  # noqa: E731  (the finding without the words around it)
+        if any(same(own(x), own(row["cause"])) for x in lines if re.search(r"✗.*slide \d", x)):
+            return "open"                                # let through once, stopped by the very same finding a stage later (E-463)
         return "outage" if row["outage"] else "cleared" if looked or row["stage"] != "review" else "review"
     if any(UNSAVED.search(x) for x in lines):
         return "unsaved"
