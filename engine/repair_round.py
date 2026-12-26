@@ -1121,13 +1121,8 @@ def send(message):
 
 def book(d, name, usage):
     """the call in the post's step ledger: test 18's was billed and in no stage record"""
-    import step_result as sr
-    n_in, n_out = (int(usage.get(k) or 0) for k in ("input_tokens", "output_tokens"))
-    try:
-        sr.record(Path(d).name, sr.StepResult(name, "done", purpose="repair", calls=[
-            sr.call("deepseek", name, purpose="repair", tokens=n_in + n_out or None, detail={"input": n_in, "output": n_out})]))
-    except (OSError, ValueError) as exc:
-        print(f"(step row not written: {exc})", file=sys.stderr)
+    import step_result
+    step_result.deepseek_call(Path(d).name, name, usage, purpose="repair")
 
 
 TOO_LONG = re.compile(r"\d+ words (?:on the slide|exceed)|the headline names nothing a reader can check")

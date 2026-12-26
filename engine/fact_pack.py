@@ -860,9 +860,12 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
             brief += f"\n{q['name']} close {q['close']} on {q['date']}"
     when = edition_clock.line(slug)
     msg = (f"Edition: {slug}. {when and when + ' '}{brief}{clear_copy.FACT_RULES if clear else ''}\n\n{body}\n\nReturn the JSON object now.")
+    import step_result
     import paid_calls                       # a crash between the answer and notes.md replays the saved answer
-    r, key, _ = paid_calls.ask(folder(slug), "facts", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
+    r, key, reused = paid_calls.ask(folder(slug), "facts", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
         [{"role": "user", "content": msg}], SYSTEM, max_tokens=6000, draft_only=True, think=False))
+    if not reused:
+        step_result.deepseek_call(slug, "facts", r.get("usage"))
     text = json.dumps({"facts": facts_in("".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"))}, ensure_ascii=False)
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {}
@@ -946,6 +949,7 @@ def supplement(slug, links, rows, single_source):
     earlier row changes. → all rows (unchanged when nothing could be read)"""
     import flash_agent
     import paid_calls
+    import step_result
     d = folder(slug)
     reg_f = d / "sources.json"
     before = json.loads(reg_f.read_text())
@@ -963,8 +967,10 @@ def supplement(slug, links, rows, single_source):
     msg = (f"Edition: {slug}. These stories are already covered, do not repeat them: {known or 'none'}. Give one or two facts for each "
            "article below, each a different story." + (clear_copy.FACT_RULES if clear else "") + "\n\n" + "\n\n".join(f"=== {k} ===\n{cut(t)}" for k, t in new.items())
            + "\n\nReturn the JSON object now.")
-    r, key, _ = paid_calls.ask(d, "facts-reserve", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
+    r, key, reused = paid_calls.ask(d, "facts-reserve", "deepseek", [SYSTEM, msg], lambda: flash_agent.call(
         [{"role": "user", "content": msg}], SYSTEM, max_tokens=3000, draft_only=True, think=False))
+    if not reused:
+        step_result.deepseek_call(slug, "facts-reserve", r.get("usage"))
     got = facts_in("".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"))
     paid_calls.settle(d, [key], bool(got))
     top = max([int(re.sub(r"\D", "", x["id"]) or 0) for x in rows], default=0)
