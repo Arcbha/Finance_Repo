@@ -1,0 +1,113 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 8df1ca04..2ff64f05 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3788,3 +3788,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Cause: the free movement knew cloth, curtain, flag and tent, not awning, and would have bent the seller's face under it.
+ - Rule: awning, marquee, parasol and umbrella move for free. Code finds the cloth by its own colours and moves only that; the hem drops and comes back, so nothing behind it has to be invented.
+ - Check: engine/test_soft_motion.py, on the post's own picture at half size.
++
++## E-554 · 2026-12-26 · A finished post was stopped for a line that a later post had copied
++- Symptom: evening-2026-12-24-v2 had passed its review. Its tenth build stopped at "Follow slide": its last line echoes midday-2026-12-26-v5, which was planned nine hours after it.
++- Cause: the check held every post against every other one, whoever wrote first.
++- Rule: the later writer yields. A post keeps the lines it already holds against posts planned after its own plan. A line written now is held against everybody, and so is a post without a plan row.
++- Check: engine/test_plan_false_refusals.py. Of 34 saved posts with a plan row, only this one changes from refused to free. midday-2026-12-26-v5 still needs a fresh last line.
+diff --git a/engine/follow.py b/engine/follow.py
+index 344aac8d..9cf2bed7 100644
+--- a/engine/follow.py
++++ b/engine/follow.py
+@@ -197,14 +197,33 @@ def job_of(k):
+         return {}
+ 
+ 
+-def history(slug, n=WINDOW):
++def planned(slug):
++    """when the post's plan, which writes its follow lines, was last made ("" when no step row says)"""
++    try:
++        rows = [json.loads(x) for x in (CAROUSELS / slug / "steps.jsonl").read_text().splitlines() if '"controller:plan"' in x]
++    except (OSError, ValueError):
++        return ""
++    return max((str(r.get("at") or "") for r in rows if r.get("status") == "done"), default="")
++
++
++def wrote_later(slug, mine):
++    """the posts whose lines were written after this post's own: the later writer yields. A finished post was stopped at its tenth build because
++    a post planned nine hours later had said the same (evening-2026-12-24-v2, E-554). Only for the lines the post already holds: a new line
++    is held against everybody"""
++    own = planned(slug)
++    if not own or follow_texts(spec_of(slug)) != mine:
++        return set()
++    return {p.name for p in CAROUSELS.iterdir() if p.is_dir() and planned(p.name) > own}
++
++
++def history(slug, n=WINDOW, skip=()):
+     """the follow lines of the last n OTHER posts (newest first): carousel.json files + the used.json ledger. A post without a postDate took its
+     file's time, and a fresh checkout stamps every file with today: November's posts filled the fifteen places, a plan was refused for echoing one
+     (premarket-2026-12-24-v2) and midday-2026-12-26-v5 repeated the day before's line unseen"""
+     rows, ledger = {}, used()
+     for cj in CAROUSELS.glob("*/carousel.json"):
+         k = cj.parent.name
+-        if post_id(k) == post_id(slug):
++        if post_id(k) == post_id(slug) or k in skip:
+             continue
+         try:
+             sp = json.loads(cj.read_text())
+@@ -220,7 +239,7 @@ def history(slug, n=WINDOW):
+             day = sp.get("postDate") or named and "-".join(named.groups()) or str((ledger.get(k) or {}).get("at") or job.get("started") or mt.date())[:10]
+             rows[k] = (str(day) + mt.strftime("T%H:%M:%S"), t)
+     for k, v in ledger.items():
+-        if post_id(k) == post_id(slug):
++        if post_id(k) == post_id(slug) or k in skip:
+             continue
+         t = {x: v[x] for x in ("head", "sub", "s3") if v.get(x)}
+         if t:
+@@ -238,7 +257,7 @@ def novelty(slug, spec=None):
+     if (mine.get("head") or mine.get("sub")) and follow_phrase(slug).lower() not in (mine.get("head", "") + " " + mine.get("sub", "")).lower():
+         probs.append(f"no \"{follow_phrase(slug)}\" in the follow slide")
+     # each line must differ from the last WINDOW posts, from the library (inspiration, never copied) and from each other
+-    others = [(f"{k} {w}", t) for k, _, ts in history(slug) for w, t in ts.items()]
++    others = [(f"{k} {w}", t) for k, _, ts in history(slug, skip=wrote_later(slug, mine)) for w, t in ts.items()]
+     others += [(f"library `{l['id']}` {w}", l[w]) for l in lib()["lines"] for w in ("head", "sub")]
+     for w, text in mine.items():
+         if w == "s3" and not _content(_core(text)):
+diff --git a/engine/test_plan_false_refusals.py b/engine/test_plan_false_refusals.py
+index 22b432b1..f039d85d 100644
+--- a/engine/test_plan_false_refusals.py
++++ b/engine/test_plan_false_refusals.py
+@@ -78,3 +78,21 @@ def test_a_post_that_died_takes_no_line(posts):
+     posts("premarket-2026-12-22", "Never seen", status="dead")
+     posts("midday-2026-12-24", "Seen")
+     assert [k for k, _, _ in follow.history("midday-2026-12-26")][:1] == ["midday-2026-12-24"] and len(follow.history("midday-2026-12-26")) == 2
++
++
++def test_the_later_writer_yields_and_the_first_keeps_its_line(posts, tmp_path):
++    """evening-2026-12-24-v2 passed its review and was stopped at its tenth build: midday-2026-12-26-v5, planned nine hours later, had
++    written the same last line (E-554)"""
++    first, later = "Follow The Rupee Magazine to see where IPO money goes.", "Follow The Rupee Magazine for where IPO money goes."
++    for slug, line, at in (("evening-2026-12-24-v2", first, "2026-12-25T23:43:40Z"), ("midday-2026-12-26-v5", later, "2026-12-26T08:46:23Z")):
++        posts(slug, line)
++        (tmp_path / "studio/carousels" / slug / "steps.jsonl").write_text(json.dumps({"at": at, "step": "controller:plan", "status": "done"}) + "\n")
++
++    def echoed(slug, spec=None):
++        return [p for p in follow.novelty(slug, spec) if p.startswith("head") and "echoes" in p]
++    assert not echoed("evening-2026-12-24-v2") and echoed("midday-2026-12-26-v5")
++    new = follow.spec_of("evening-2026-12-24-v2")
++    new["slides"][-1]["line"] = "Follow The Rupee Magazine and see where IPO money goes next."
++    assert echoed("evening-2026-12-24-v2", new)                   # a line written now is held against everybody
++    (tmp_path / "studio/carousels/evening-2026-12-24-v2/steps.jsonl").unlink()
++    assert echoed("evening-2026-12-24-v2")                        # nothing says who was first: as strict as before
+diff --git a/engine/test_likeness_list.py b/engine/test_likeness_list.py
+index f92d654c..b5646bf1 100644
+--- a/engine/test_likeness_list.py
++++ b/engine/test_likeness_list.py
+@@ -71,7 +71,9 @@ def test_every_pass_writes_the_rotation_memory():
+ 
+ def test_lupin_is_not_refused_once_the_passed_posts_join_the_list(monkeypatch):
+     """Account 2's case: with the four posts that passed added to a copy of the list, midday-2026-12-20-v2 rests on nothing"""
+-    reg = json.loads(S.PALETTE_REG.read_text())
++    # the list as it stood for that post: each new build joins the live one, and two later posts with office towers at dusk failed this
++    # test on main without any change of code (26 December, E-554)
++    reg = {k: v for k, v in json.loads(S.PALETTE_REG.read_text()).items() if re.sub(r"\D", "", k)[:8] <= "20261220"}
+     for p in ("midday-2026-12-21-v2", "premarket-2026-12-23", "premarket-2026-12-24", "evening-2026-12-21-v3"):
+         reg[p] = []
+     tmp = Path(tempfile.mkdtemp()) / "palettes.json"
