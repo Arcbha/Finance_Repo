@@ -366,10 +366,10 @@ def lowered(page, k):
     return out
 
 
-def goes_on(page, k):
+def goes_on(page, k, taken=CONTINUES):
     """may the picture stand k px down: does the strip it is filled with (its own top, mirrored) read as more of the same ground? A plain
     sky or a chain that hangs from the edge does; a cloth's peak or a spring would show a second time, cut off, at the top of the cover"""
-    if k <= CONTINUES:
+    if k <= taken:
         return True
     strip = page.crop((0, 0, W, k)).convert("L").resize((W // 54, max(1, k // 12)))
     px = strip.load()
@@ -440,6 +440,33 @@ def make_room(o, page):
     return page, None
 
 
+def free_wordmark(o, page, pool, read):
+    """a head or a hand under the wordmark leaves no ink that reads there. The render gate stopped the Sebi cover for that after seven
+    slide pictures were bought, and no later stage could move the picture (midday-2026-12-25-v2, E-519). The words stay where they are and
+    the picture goes down, only where its top goes on unbroken and every line keeps its calm ground → (page as it will show, note or None)"""
+    from slide_fields import REGIONS
+    x0, y0, x1, y1 = REGIONS["wm"]
+
+    def seen(pg):
+        small = pg.crop((x0, y0, x1, y1)).convert("RGB").resize((108, 21))
+        tones = sorted(lum(small.getpixel((x, y))) for x in range(108) for y in range(21))
+        return max((min(contrast_l(read(n), tones[len(tones) // 20]), contrast_l(read(n), tones[-len(tones) // 20 - 1])) for n in pool), default=9)
+
+    if (o.get("art") or {}).get("stays") or (o.get("art") or {}).get("shift") or seen(page) >= 3:
+        return page, None
+    blocks = [k for k in ("label", "claim", "dek") if (o.get(k) or {}).get("lines") or (o.get(k) or {}).get("text")]
+    calm = lambda pg: {k for k in blocks if (g := ground_under(pg, o[k], k))[2] <= BUSY and g[3] <= EDGES}  # noqa: E731
+    was = calm(page)
+    for k in range(SHIFT_STEP, SHIFT + 1, SHIFT_STEP):
+        if not goes_on(page, k, 0):          # a head mirrored at the edge is worse than one near the wordmark
+            break
+        pg = lowered(page, k)
+        if seen(pg) >= 4.5 and was <= calm(pg):
+            o["art"] = {**(o.get("art") or {}), "shift": k}
+            return pg, f"{o.get('id')}: the picture stood under the wordmark → {k} px down"
+    return page, None
+
+
 def settle(o, page, color):
     """per text block: keep the planned ink if it reads on the art under it; else the approved ink that reads; busy or no ink
     reads → a flat plate of the colorist's plate/base token behind it (text never over busy art, E-091)"""
@@ -447,6 +474,8 @@ def settle(o, page, color):
     notes = [moved] if moved else []
     pool = [n for n in ("type", "type_soft", "accent_text", "loss", "gain", "counter_hi", "plate", "base", "black", "white")
             if ink(color, n)]
+    page, freed = free_wordmark(o, page, pool, lambda n: lum(tuple(int(ink(color, n)[i:i + 2], 16) for i in (1, 3, 5))))
+    notes += [freed] if freed else []
     for kind in ("label", "claim", "dek"):
         b = o.get(kind) or {}
         if not (b.get("lines") or b.get("text")):
@@ -958,6 +987,24 @@ def fit_type(spec, color, slug, check):
     if freed and not preflight(trial, color, slug, fit=True) and not check(trial):
         spec["options"] = trial["options"]
         return []
+    # a dek line a few px too long at the ladder's size, in a box already as wide as the page: the same words on lines broken elsewhere.
+    # midday-2026-12-26-v5 asked Opus, who shrank the type below the ladder, and the post stopped (E-530)
+    trial, again = json.loads(json.dumps(spec)), False
+    for i, o in enumerate(trial["options"]):
+        said = (o.get("dek") or {}).get("lines") or []
+        for n in (len(said), len(said) + 1) if any(b.startswith(f"{o.get('id')}: dek ") for b in bad) else ():
+            if (lines := broken(said, n)) and lines != said:
+                one = json.loads(json.dumps({**trial, "options": [{**o, "dek": {**o["dek"], "lines": lines}}]}))
+                if not [x for x in check(one) if x.startswith(f"{o.get('id')}:")] and not preflight(one, color, slug):
+                    trial["options"][i], again = one["options"][0], True
+                    print(f"· {o.get('id')} dek's words set on {n} lines")
+                    break
+    if again:
+        spec["options"] = trial["options"]
+        bad = preflight(spec, color, slug)
+        bad += [x for x in check(spec) if x not in bad]
+        if not bad:
+            return []
     trial = json.loads(json.dumps(spec))
     for i, o in enumerate(trial["options"]):
         if not any(b.startswith(f"{o.get('id')}: claim") for b in bad) or not (o.get("claim") or {}).get("lines"):
