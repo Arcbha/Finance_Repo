@@ -330,6 +330,8 @@ def price_headlines(plan, notes):
 
 
 LONG_DEK = re.compile(r"slide (\d+): a dek sentence of \d+ words")
+# the cover call writes the cover's headline and is held to this same rule there (creative_director.cover_headlines): the plan's only points it
+COVER_NOTE = re.compile(r"slide 1: (?:a dek sentence of \d+ words|the headline names nothing a reader can check)")
 JOINT = re.compile(r"(?:, (?:but|and|while|so)| while) (?=(?:the|a|an|their|its|his|her|they|it|[A-Z])\b)")
 
 
@@ -524,7 +526,7 @@ def left_to_words(plan, problems, slug, n):
         return None
     out = {}
     for x in problems:
-        if x.startswith(("clarity: ", "house style: ", "slide 1: ")) and (x[0] != "s" or LONG_DEK.match(x)) or plan.get("deep") and edition_plan.left_to_words(plan, x):
+        if x.startswith(("clarity: ", "house style: ", "slide 1: ")) and (x[0] != "s" or COVER_NOTE.match(x)) or plan.get("deep") and edition_plan.left_to_words(plan, x):
             continue                                        # a taste note, or a rule on the body that call writes and is held to
         m = re.match(r"slide (\d+): ", x)
         k = int(m[1]) if m else 0
@@ -544,7 +546,7 @@ def still_open(slides, problems):
     import slide_build
     left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
     new = {k for k, r in left.items() if slide_build.retold(r)}             # written whole from another fact
-    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and LONG_DEK.match(p[m.start():]) or int(m[1]) in new or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
+    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and COVER_NOTE.match(p[m.start():]) or int(m[1]) in new or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
 
 
 PREVIOUS_CLOSE = re.compile(r"(?i)(\d%) (below|above) (?:its|the|their) previous close\b")
@@ -852,12 +854,17 @@ def same_label(a, b):
 
 def bound(low, lab):
     """the figures the fact ties to a label: the label, at most two words (a verb: "rose", "fell by"), then the figure"""
-    return [m[1].lstrip("+−-") for m in re.finditer(r"\b" + re.escape(lab.rstrip("s")) + r"s?" + TIGHT, low)]
+    # "the previous record of ₹1.76 lakh crore" is not this year's record: "a record ₹1.93" was refused for it (midday-2026-12-26-v6)
+    old = lab.rstrip("s") in ("record", "high", "low", "peak")
+    return [m[1].lstrip("+−-") for m in re.finditer(r"\b" + re.escape(lab.rstrip("s")) + r"s?" + TIGHT, low)
+            if not (old and (re.search(r"\b(?:previous|earlier|prior|last|old) $", low[:m.start()]) or re.search(r"\byears?\b", m[0])))]
 
 
 def bound_elsewhere(low, lab, bare):
     """another label the fact ties this figure to ("revenue fell 33%" when the slide says "profit −33%")"""
     for m in re.finditer(r"\b([a-z][a-z&'-]{2,})" + TIGHT, low):
+        if re.search(r"\bplus\b", m[0]):                   # "0.2% of GDP plus 0.3% from arrears": what follows owns it (midday-2026-12-19-v3)
+            continue
         if not same_label(m[1], lab) and m[1] not in STOP | UNIT and not LABEL_SKIP.match(m[1]) and m[2].lstrip("+−-") == bare:
             return m[1]
     return None

@@ -188,9 +188,18 @@ def follow_texts(spec):
     return {k: v for k, v in out.items() if v.strip()}
 
 
+def job_of(k):
+    try:
+        return json.loads((ROOT / f"studio/jobs/{k}.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
 def history(slug, n=WINDOW):
-    """the follow lines of the last n OTHER posts (newest first): carousel.json files + the used.json ledger"""
-    rows = {}
+    """the follow lines of the last n OTHER posts (newest first): carousel.json files + the used.json ledger. A post without a postDate took its
+    file's time, and a fresh checkout stamps every file with today: November's posts filled the fifteen places, a plan was refused for echoing one
+    (premarket-2026-12-24-v2) and midday-2026-12-26-v5 repeated the day before's line unseen"""
+    rows, ledger = {}, used()
     for cj in CAROUSELS.glob("*/carousel.json"):
         k = cj.parent.name
         if post_id(k) == post_id(slug):
@@ -199,16 +208,21 @@ def history(slug, n=WINDOW):
             sp = json.loads(cj.read_text())
         except Exception:  # noqa: BLE001
             continue
+        job = job_of(k)
+        if job.get("status") == "dead" and k not in ledger:            # it stopped before any reader saw it
+            continue
         t = follow_texts(sp)
-        if t:                                        # newest first: the post date, then the file's time
+        if t:                                        # newest first: the post's own day, never the file's (below)
             mt = datetime.fromtimestamp(cj.stat().st_mtime, timezone.utc)
-            rows[k] = ((str(sp.get("postDate") or mt.date()) + mt.strftime("T%H:%M:%S")), t)
-    for k, v in used().items():
+            named = re.search(r"(20\d\d)-?([01]\d)-?([0-3]\d)(?!\d)", k)
+            day = sp.get("postDate") or named and "-".join(named.groups()) or str((ledger.get(k) or {}).get("at") or job.get("started") or mt.date())[:10]
+            rows[k] = (str(day) + mt.strftime("T%H:%M:%S"), t)
+    for k, v in ledger.items():
         if post_id(k) == post_id(slug):
             continue
         t = {x: v[x] for x in ("head", "sub", "s3") if v.get(x)}
         if t:
-            rows[k] = (max(v.get("at", ""), rows.get(k, ("", {}))[0]), {**rows.get(k, ("", {}))[1], **t})
+            rows[k] = (rows[k][0] if k in rows else v.get("at", ""), {**rows.get(k, ("", {}))[1], **t})
     return [(k, at, t) for k, (at, t) in sorted(rows.items(), key=lambda kv: kv[1][0], reverse=True)[:n]]
 
 
