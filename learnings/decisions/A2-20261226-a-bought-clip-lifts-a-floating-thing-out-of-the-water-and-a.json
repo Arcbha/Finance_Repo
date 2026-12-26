@@ -8,6 +8,15 @@
    "reason": "Taken with one correction: a balloon that floats stays cloth, and what floats down, up or away is not on water. Bangle loop and cleaned pictures looked at here; merging as PR 791",
    "finding_commit": "75f3b4b91533d732e7160456932b46fc298106bd",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T19:59:58+00:00",
+   "status": "IMPLEMENTED",
+   "key": "7484b8cdfd144004",
+   "reason": "Merged in PR 791",
+   "finding_commit": "1a21c984d5e04fa0fa317c553c146d6e0a913e0f",
+   "pr": "791",
+   "outcome": "Free loop and cleaned pictures looked at here; no paid review has seen them yet"
   }
  ]
 }
