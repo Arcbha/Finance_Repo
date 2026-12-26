@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-price-or-a-move-told-without-its-base-reaches-the-paid-rev",
+ "history": [
+  {
+   "at": "2026-12-26T09:34:07+00:00",
+   "status": "REVIEWED",
+   "key": "511f5afe615a8f25",
+   "reason": "Find the next token and call leaks v2",
+   "finding_commit": "5f1d72edfb9290bbf2261971f41abb18c817fdf6"
+  }
+ ]
+}
