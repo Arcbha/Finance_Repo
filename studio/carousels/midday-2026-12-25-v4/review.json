@@ -1,16 +1,5 @@
 {
  "slug": "midday-2026-12-25-v4",
- "export": "309d068f84622eb3",
- "defects": [
-  {
-   "slide": 4,
-   "area": "repeat",
-   "what": "up to ₹180 crore told on slides [3, 4]: Slide 3 already shows the sellers' amounts (₹120 crore plus ₹60 crore) and says they are paid for the shares they sell. Slide 4 repeats that point, though the contrast with the fresh issue is new."
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“Its cash conversion cycle, from paying for stock to collecting cash, was 33 days.”: No year or period is given, so I had to guess whether this is FY26 or some earlier time."
-  }
- ]
+ "export": "eae7b8b7e60c4af0",
+ "defects": []
 }

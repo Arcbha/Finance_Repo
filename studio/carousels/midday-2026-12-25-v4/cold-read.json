@@ -1,40 +1,23 @@
 {
-  "export": "309d068f84622eb35f7aa79e0d5b2297198dc7c34132a604592beb493ae6ae29",
+  "export": "eae7b8b7e60c4af04a83b3114f8ad3bc4f947c2cd27e574e94a760cfe1bf6c5c",
   "reader": "sonnet",
-  "at": "2026-12-26T01:50:05+00:00",
-  "what": "Sebi has cleared Mumbai jewellery maker Baanganga Gold & Diamond's IPO of up to ₹720 crore, made up of up to ₹540 crore of new shares and up to ₹180 crore sold by existing shareholders, with the price band still to come.",
-  "why": "The slides don't say why the company is raising money; they only explain that Sebi's final observations let the share sale move ahead.",
-  "soWhat": "I may be able to buy shares once the price band is announced, knowing that only the new-share money goes to the company and that it reported collecting cash faster than its peers.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 5,
-      "line": "Its cash conversion cycle, from paying for stock to collecting cash, was 33 days.",
-      "why": "No year or period is given, so I had to guess whether this is FY26 or some earlier time."
-    }
-  ],
-  "repeats": [
-    {
-      "slides": [
-        1,
-        2
-      ],
-      "figure": "₹720 crore",
-      "why": "Slide 1 already gives the IPO size and Sebi's clearance. Slide 2 tells both again, adding only that the price band comes later."
-    },
-    {
-      "slides": [
-        3,
-        4
-      ],
-      "figure": "up to ₹180 crore",
-      "why": "Slide 3 already shows the sellers' amounts (₹120 crore plus ₹60 crore) and says they are paid for the shares they sell. Slide 4 repeats that point, though the contrast with the fresh issue is new."
-    }
-  ],
+  "at": "2026-12-26T04:26:28+00:00",
+  "what": "Sebi has cleared Mumbai jewellery maker Baanganga Gold & Diamond to go ahead with a ₹720 crore IPO, though the price band has not been announced yet.",
+  "why": "Sebi's final observations allow the sale, which combines up to ₹540 crore of new shares that fund the company with up to ₹180 crore of existing shares sold by current holders.",
+  "soWhat": "I may get a chance to buy shares in a company that reportedly recovers cash faster than its peers, but I need to wait for the price band to know what each share costs.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
   "desk": {
     "rule": "Full listed names were checked hardest; slide 5's dek shortens the company to 'Baanganga Gold'.",
     "slide3": "Two hands hold the painted gold crown in a top band, with every line below reading in full.",
     "figures": [
+      {
+        "slide": 1,
+        "figure": "₹720 crore",
+        "fact": "F01",
+        "ok": true
+      },
       {
         "slide": 2,
         "figure": "₹720 crore",
@@ -43,13 +26,13 @@
       },
       {
         "slide": 4,
-        "figure": "up to ₹540 crore",
+        "figure": "₹540 crore",
         "fact": "F02",
         "ok": true
       },
       {
         "slide": 4,
-        "figure": "up to ₹180 crore",
+        "figure": "₹180 crore",
         "fact": "F02",
         "ok": true
       },
@@ -61,41 +44,16 @@
       },
       {
         "slide": 5,
-        "figure": "60 days",
+        "figure": "60-day",
         "fact": "F09",
         "ok": true
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 2,
-        "set": {
-          "body": [
-            "The price band will show what each share costs.",
-            "Sebi's final observations, its go-ahead, let the Mumbai jewellery maker proceed with the sale."
-          ]
-        }
-      },
-      {
-        "slide": 4,
-        "set": {
-          "dek": "Shareholders selling existing shares keep their sale money, while new-share money reaches the company."
-        }
-      },
-      {
-        "slide": 5,
-        "set": {
-          "body": [
-            "Its shareholders can track the cash conversion cycle, from paying for stock to collecting cash.",
-            "The CareEdge industry report puts it at 33 days, against a 60-day peer average."
-          ]
-        }
-      }
-    ],
+    "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Figures and names on slides 2, 4 and 5 match confirmed facts, and earlier review points are settled."
+    "why": "Figures match confirmed facts, and slide 5's cash cycle line now reads clearly."
   },
   "freshness": {
     "elements": [
@@ -114,24 +72,26 @@
     "verdict": "PASS",
     "why": "The house layout recurs, but the painted gold crown and jewellery-making pictures make this post distinct."
   },
+  "motion": {
+    "review": "pass: The gold jhumka and its chain swing gently right and left, while the woman, background and text stay still."
+  },
   "recheck": {
     "slides": [
+      1,
       2,
-      4,
       5
     ],
     "own": [
-      6,
-      7
+      4
     ],
-    "first": "224caded10b023d1"
+    "first": "309d068f84622eb3"
   },
   "files": {
-    "01.png": "2a639107da3dcbf94c3d1d259d6f110658a084515315a791fa6a76f0ca52c8e2",
-    "02.png": "5ad6371df4fa3ab74f2f92e311f312f23586beded7693000ab5cd10bf063fa6a",
+    "01.mp4": "b280c64b4dc57a14aae02798e69d00a337cc3dd7b8069688c908c29710383d56",
+    "02.png": "e36661539211b98a30732c919872e995ac3e7be623286664b42f1e0fdda4e56e",
     "03.png": "1267a25bdb1b486dbe392cabddf706a5e54bd7bffc4ad48bfb94f550f5dcc545",
-    "04.png": "4337ae67e2ff4591d5ffd2a7f31c155ed79c74522894473825f14e5b531e69a4",
-    "05.png": "595e4cc350b0e208920c3f89b37a63e28e94698333bc946470430a102c710f0b",
+    "04.png": "c9480d7e26eb4774bbef521a4b107f8d51feaf14d2bd23b0823d11a323ad6694",
+    "05.png": "f8c12553e9d930549ce6a4fc1d7796395e51504eaa97856633c4322a9dcfa9a5",
     "06.png": "11198c116a395bd5ac517a22436c736c00f50e722b06339529b504d5e9d9f675",
     "07.png": "6e89d1a5a31007fdba061a6cf74dc31994997fc3008680e87d682d52ade80d64",
     "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
