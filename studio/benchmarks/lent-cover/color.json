@@ -1,0 +1,155 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No index move leads this post. It is about a calendar of supply, so the mood is held pressure in clear daylight, not alarm.",
+  "news": "Lock-ins on $103 billion of shares in 142 companies expire between 21 Dec 2026 and 31 Mar 2027. They open in stages.",
+  "brand": "Taste sheet: one saturated object against a cool plain field (the pink 3D skull on blue) and the single white cloud over a sunlit meadow.",
+  "sector": "Tangerine is the gate, meaning the lock-in itself. Turquoise is the held shares. Both are object paint, never body text.",
+  "moment": "Midday: high, even daylight, a clear aqua field and short soft shadows.",
+  "hook_word": "'unlock' in deep plum on aqua, about 6.6:1; the rest of the claim in deep blue ink, about 11:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0558",
+   "p0459"
+  ],
+  "how": "p0558: aqua 73D2DE is lifted to C4E8F1 for the cover field, amber FFBC42 is pushed to tangerine F59A23 for the gate, and plum 8F2D56 is deepened to 8A1F5C for text. p0459: lemon F9F6C4 is turned towards lime as EEF4C9 for two inner grounds. The raspberry, pink and bright blues are left out."
+ },
+ "theme": "aqua-lock-tangerine-gate",
+ "accent": "#F59A23",
+ "accent_text": "#8A1F5C",
+ "accent_hi": "#B23A7E",
+ "counter": "#0E6457",
+ "counter_text": "#0E6457",
+ "counter_hi": "#0E6457",
+ "gain": "#0E6457",
+ "loss": "#A93A12",
+ "ground": [
+  "#FAFCFC",
+  "#DDF2F6",
+  "#EEF4C9"
+ ],
+ "base": "#FAFCFC",
+ "type": "#10283A",
+ "type_soft": "#3F5666",
+ "scrim": "rgba(250,252,252,0.92)",
+ "hairline": "rgba(16,40,58,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#C4E8F1",
+   "role": "Cover c field: the plain studio backdrop behind all type. Ink reads at about 11:1."
+  },
+  "tangerine": {
+   "hex": "#F59A23",
+   "role": "OBJECT paint only: the lock gate, and thin bars or date markers inside. Never text."
+  },
+  "turquoise": {
+   "hex": "#2FA9B8",
+   "role": "OBJECT paint only: the held water, and chart fills for shares still locked."
+  },
+  "plum": {
+   "hex": "#8A1F5C",
+   "role": "The tension word, unlock dates and key figures as text."
+  },
+  "lime": {
+   "hex": "#EEF4C9",
+   "role": "Ground for slides 4 and 6."
+  },
+  "rust": {
+   "hex": "#A93A12",
+   "role": "Falls as text only: SBI Funds Management below its IPO price."
+  },
+  "pine": {
+   "hex": "#0E6457",
+   "role": "Rises as text only: Aditya Infotech up 552% from its IPO price."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#10283A",
+  "wordmark": "#10283A",
+  "date": "#10283A",
+  "note": "Ink chrome on every slide, with no box behind Swipe. The second word of the wordmark may take plum 8A1F5C."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFCFC",
+   "#DDF2F6"
+  ],
+  "type": "#10283A",
+  "type_soft": "#3F5666",
+  "accent_role": "8A1F5C for unlock dates and key figures; A93A12 for falls",
+  "counter_role": "0E6457 for rises",
+  "hairline": "rgba(16,40,58,0.16)"
+ },
+ "seedream": "real daylight landscape photograph, one large white cumulus cloud low over an open sunlit meadow, wide clean pale aqua-blue sky, soft natural contrast, fine film grain, no text, no letters, no logos",
+ "seedream_c": "real studio photograph of a handcrafted scale model, tangerine-painted timber canal lock gate, clear turquoise water, plain seamless pale aqua backdrop, soft high midday light, crisp tactile detail, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#C4E8F1",
+    "accent": "#F59A23"
+   },
+   "note": "Cover c: aqua field, tangerine gate, turquoise water, ink type, plum on 'unlock'. Cover a: the photograph's own sky and meadow, same inks."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFCFC",
+    "accent": "#8A1F5C"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#DDF2F6",
+    "accent": "#F59A23"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#EEF4C9",
+    "accent": "#8A1F5C"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFCFC",
+    "accent": "#F59A23"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#EEF4C9",
+    "accent": "#0E6457"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#DDF2F6",
+    "accent": "#A93A12"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FAFCFC",
+    "accent": "#8A1F5C"
+   }
+  }
+ },
+ "rhythm": "1 aqua · 2 paper · 3 pale aqua · 4 lime · 5 paper · 6 lime · 7 pale aqua · 8 paper",
+ "rejected": "Butter yellow and crimson (evening 11 Dec), pink, peach and cobalt (evening 16 Dec), navy with gold (midday 11 Dec), sage green (post-market 10 Dec) and deep teal (pre-market 9 Dec) all rest. The black ground of the Esc-key bookmark is refused as noir.",
+ "approved": [
+  "#10283A",
+  "#3F5666",
+  "#C4E8F1",
+  "#DDF2F6",
+  "#EEF4C9",
+  "#FAFCFC",
+  "#F59A23",
+  "#2FA9B8",
+  "#8A1F5C",
+  "#A93A12",
+  "#0E6457"
+ ],
+ "madeBy": "creative-director"
+}

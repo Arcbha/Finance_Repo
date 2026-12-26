@@ -168,9 +168,9 @@ def whole_answer(post):
     return got if got and all(k in got for k in ("color", "cover_spec", "strategy")) else None
 
 
-def creative_answer(sb, slug, leader=True, source=None):
+def creative_answer(sb, slug, leader=True, source=None, borrow=None):
     """Opus's answer in today's shape: the one a paid build saved for this post (source: the post a --fresh one was made from),
-    else the newest saved cover plan; relabelled for this post, with the lines today's brief asks for"""
+    else the newest saved cover plan (borrow: that post's, when this one never had a plan); relabelled for this post, with the lines today's brief asks for"""
     answer = whole_answer(sb / "studio/carousels" / (source or slug))
     if answer:
         return relabel(answer["cover_spec"], answer["color"], answer["strategy"], slug, leader, sb / "studio/carousels" / slug)
@@ -179,7 +179,7 @@ def creative_answer(sb, slug, leader=True, source=None):
     if not plans:
         raise SystemExit("no saved cover-spec.json to stand in for the creative answer")
     dated = lambda p: (re.findall(r"\d{4}-\d{2}-\d{2}", p.parent.name) or [""])[0]  # noqa: E731
-    p = max(plans, key=lambda x: (x.parent.name == f"{slug}-cover", dated(x), x.stat().st_mtime))
+    p = max(plans, key=lambda x: (x.parent.name == f"{slug}-cover", x.parent.name == f"{borrow}-cover", dated(x), x.stat().st_mtime))
     post = sb / "studio/carousels" / p.parent.name.removesuffix("-cover")
     spec, color = json.loads(p.read_text()), json.loads((post / "color.json").read_text())
     if post.name not in (slug, source):

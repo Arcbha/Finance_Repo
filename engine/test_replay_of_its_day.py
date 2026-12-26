@@ -39,3 +39,24 @@ def test_a_thin_story_stopped_free_is_no_open_fault():
     row = {"stage": "facts", "cause": "Fact pack drafted 1 rows but only 1 are printed", "outage": False}
     assert replay_history.judge(row, "facts", ["the fetched page gives 27 words of story (fewer than 120): nothing is asked, choose another story"]) == "earlier"
     assert replay_history.judge(row, "facts", ["Fact pack drafted 1 rows but only 1 are printed"]) == "open"
+
+
+def test_the_lent_cover_plan_never_moves(tmp_path):
+    """a newer post in work, edited this morning, is not lent; the finished post's plan is read as it stood (E-461)"""
+    import rehearse as rh
+    assert replay_history.lend_cover(tmp_path, "midday-2026-12-20-v2") == replay_history.LENT
+    lent = tmp_path / f"studio/posters/{replay_history.LENT}-cover/cover-spec.json"
+    want = lent.read_text()
+    newer = "midday-2099-01-01"
+    (tmp_path / f"studio/posters/{newer}-cover").mkdir(parents=True)
+    (tmp_path / f"studio/posters/{newer}-cover/cover-spec.json").write_text(json.dumps({"options": []}))
+    (tmp_path / f"studio/carousels/{newer}").mkdir(parents=True)
+    (tmp_path / f"studio/carousels/{newer}/color.json").write_text("{}")
+    seen = []
+    old, rh.relabel = rh.relabel, lambda spec, *a: seen.append(spec)
+    words, rh.own_words = rh.own_words, lambda *a: None
+    try:
+        rh.creative_answer(tmp_path, "midday-2026-12-20-v2", borrow=replay_history.LENT)
+    finally:
+        rh.relabel, rh.own_words = old, words
+    assert seen == [json.loads(want)] and seen[0]["options"]
