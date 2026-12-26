@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 10,
+  "SUBMITTED": 11,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -3430,6 +3430,31 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-26T08:21:32+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-new-list-count-makes-one-saved-writing-session-fail",
+   "title": "The new list count makes one saved writing session fail",
+   "area": "engine/slide_build.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T08:22:08+00:00",
+   "updated_at": "2026-12-26T08:22:08+00:00",
+   "revision": 1,
+   "key": "631ca5242e9be989",
+   "files": {},
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:22:08+00:00",
      "by": "account-2"
     }
    ]
