@@ -13,3 +13,14 @@
 
 - S01 — https://economictimes.indiatimes.com/markets/forex/forex-news/oil-prices-corporate-flows-push-rupee-to-sharpest-weekly-fall-in-sixteen/articleshow/137016101.cms
 - S02 — https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-8-paise-to-92-71-against-us-dollar-in-early-trade/articleshow/137003841.cms
+
+## Structure
+
+HOOK: Why did the rupee close 0.1% lower?
+LOCK-IN (contrast): The rupee fell 0.7% against the dollar from a week earlier by Thursday’s close.
+BODY 1 — slides 4 — insight: Indian units can need dollars for payments to overseas owners regardless of where oil trades.
+REHOOK 1: Oil wasn’t the only reason companies needed dollars.
+BODY 2 — slides 5, 6 — insight: Cheaper oil and foreign buying of Indian shares can coexist with a weaker rupee.
+CLOSING: For Indian companies booking dollars, watch the extra cost of fixing an exchange rate today.
+CTA: Follow The Rupee Magazine for the next rupee move.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
