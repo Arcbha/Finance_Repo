@@ -102,6 +102,8 @@ RM Inbox → Studio → Analytics → Learning & Improvement shows today, yester
   reviews, repeats); every key is explained at the top of that file. Usage records began on 4 December 2026, so lifetime starts there. `learning_board.py day [date]` prints one day.
 - `learnings/index.json` on the `learnings` branch (format: that branch's README): the page reads it directly and never writes it. Its texts are the other
   account's: shown as plain text only, pull requests linked by number only, areas starting with `handoff-test` left out.
+- `studio/benchmarks/milestone.json` (written by the milestone scorecard's own code): the five-post milestone. The page prints its verdict and never counts a second one.
+- Before and after = the same day rows: 15-21 December (agents still steered builds), the three days before the last three, and the last three.
 - `studio/benchmarks/history.json` (recovered failures) and `studio/dev-usage.json` (our own sessions; a day has a figure only where two readings enclose it).
 
 ## Seedream artwork and usage
