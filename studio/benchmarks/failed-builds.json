@@ -1530,6 +1530,16 @@
    "cause": "FAIL coordinator midday-2026-12-17-v3: 2 call(s), 1 problem(s) left — fix these lines only:; ✗ slide 8 and follow.last (the last slide prints follow.last and slide 8's dek): slide 3's follow line repe",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-094001-evening-2026-12-24-v4",
+   "slug": "evening-2026-12-24-v4",
+   "at": "2026-12-26T11:00:50+05:30",
+   "stage": "review",
+   "commit": "b2e7f1235af9e414dba9d270b1479f2cd871dbdf",
+   "cause": "slide 7: ‘Indian companies booking dollars faced a lower yearly extra ’ — 'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess ; reader score 3 < 4; desk: slide 7:",
+   "outage": false,
+   "testable": true
   }
  ]
 }
