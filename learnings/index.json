@@ -3,10 +3,10 @@
  "totals": {
   "CLOSED": 61,
   "DEFERRED": 10,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 1,
   "REJECTED": 1,
   "REVIEWED": 6,
-  "VERIFIED": 16,
+  "VERIFIED": 17,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4973,8 +4973,8 @@
    "title": "The Transline cover says the company brings shares, though only owners sell",
    "area": "studio/carousels/midday-2026-12-26-v5",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "Checked again on main: slide 7 reads 'Plan your bid by December 30.'",
    "prs": [
@@ -4983,7 +4983,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:18:24+00:00",
-   "updated_at": "2026-12-26T12:15:25+00:00",
+   "updated_at": "2026-12-26T12:23:42+00:00",
    "revision": 2,
    "key": "abab908f3fcbe070",
    "files": {},
@@ -5027,6 +5027,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T12:15:25+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T12:23:42+00:00",
+     "by": "account-2"
     }
    ]
   },

@@ -7,6 +7,13 @@
    "main_commit": "18df50db201430841fa4fb27e3beb88b2398494e",
    "reason": "Two of three lines are right in the saved post: the cover says its existing owners are selling, and slide 6 gives both amounts. Slide 7 still says 'Plan your bid before December 30', while bids are taken on December 30 too: 'by December 30'.",
    "after": 4
+  },
+  {
+   "at": "2026-12-26T12:23:42+00:00",
+   "status": "VERIFIED",
+   "main_commit": "f3a3b66d38dd73f94903b8ade69e9a421c406e46",
+   "reason": "Actual post after its third attempt: the cover says over half the money goes to current owners, slide 6 has both amounts, and slide 7 says the offers close on December 30 and applicants can bid until then.",
+   "after": 6
   }
  ]
 }
