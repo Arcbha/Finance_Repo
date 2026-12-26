@@ -1,61 +1,107 @@
 {
-  "export": "02145b4515d5011db9e4d4445a740c6ec9c77c7d5b3e09a2a90ac0b1acfa8318",
+  "export": "a83140665bb53620dd2fee29d7b996e6110189746ca3c10c34bb443657106080",
   "reader": "sonnet",
-  "at": "2026-12-26T00:21:09+00:00",
-  "what": "Morgan Stanley estimates that the Eighth Pay Commission could raise the Centre's salary and pension bill by up to 20%, at an extra cost of up to 1% of GDP, and the panel's report is due around early May 2027.",
-  "why": "The panel will recommend new pay and pensions for central government staff, and back pay for earlier months largely drives the extra cost.",
-  "soWhat": "As an investor, I shouldn't expect a boost to India's overall growth, though government households may again buy vehicles or appliances earlier than planned.",
-  "score": 5,
-  "confusions": [],
-  "repeats": [],
-  "desk": {
-    "rule": "I checked dates and staleness hardest; slide 3's present-tense “forms” misdates a November 2025 event.",
-    "slide3": "The cover's blue chair and towel appear before an office desk, above fully readable headline, text and follow footer.",
-    "figures": [
-      {
-        "slide": 7,
-        "figure": "early May 2027",
-        "fact": "F11",
-        "ok": true
-      },
-      {
-        "slide": 7,
-        "figure": "18 months",
-        "fact": "F11",
-        "ok": true
-      }
-    ],
-    "fixes": [],
-    "clearer": [],
-    "voice": "PASS",
-    "verdict": "PASS",
-    "why": "Slide 7 matches F11, and the repeated line about the panel's role is gone."
-  },
+  "at": "2026-12-26T01:28:59+00:00",
+  "what": "Morgan Stanley forecasts that the Eighth Pay Commission could raise the central government's salary and pension bill by 10–20%, with the extra cost reaching up to 1% of GDP.",
+  "why": "A government pay panel formed in November 2025 will recommend new pay and pensions, and back pay for earlier months largely drives the extra cost.",
+  "soWhat": "I shouldn't expect a boost to India's overall growth, though urban government households may buy vehicles and appliances sooner than planned.",
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "Back pay for earlier months largely drives the cost.",
+      "why": "The slides never say which earlier months are owed or from what date new pay applies, so I had to guess why there is back pay at all."
+    },
+    {
+      "slide": 4,
+      "line": "Back pay could add about 0.3% of GDP",
+      "why": "I could not tell how this 0.3% relates to the 0.5% on the same slide or the 1% on slide 2, or which size of pay rise it assumes."
+    },
+    {
+      "slide": 4,
+      "line": "A 10% bill increase would cost around 0.5% of GDP over fy2028-29.",
+      "why": "\"Over fy2028-29\" could mean during one financial year or across two years, and nothing earlier sets up why that period."
+    },
+    {
+      "slide": 5,
+      "line": "Higher real interest rates, meaning rates after inflation, may encourage saving over spending.",
+      "why": "This is a jump: no slide says that interest rates are rising or why they would be higher."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        3,
+        8
+      ],
+      "figure": "Follow The Rupee Magazine for pay commission updates",
+      "why": "The follow request appears in the middle of the story and again at the end, with nothing new the second time."
+    }
+  ],
+  "score": 3,
   "freshness": {
     "elements": [
-      "headline on a pale plate card over a studio photo cover",
-      "blue office chair draped with a white towel, centre right of cover",
-      "plain seamless studio backdrop behind a single prop",
-      "photo band across the top under the wordmark, headline and body below",
-      "domed government building facade in the picture band",
-      "office chair with towel before a steel desk in the picture band",
-      "elderly man and clerk at an office counter",
-      "rural family seated among grain sacks in a courtyard",
-      "family browsing fridges and washing machines in a showroom",
-      "empty boardroom table with folders and chairs"
+      "flat illustrated clerk holding a huge curling payslip under the cover headline",
+      "looping video cover of a drawn character",
+      "date kicker above a three-line headline in the upper left",
+      "photo band across the top over the headline",
+      "domed sandstone government building photo",
+      "empty blue office chair draped with white cloth at a desk",
+      "cash handed across an office counter",
+      "rural family seated among grain sacks",
+      "family looking at appliances in a showroom",
+      "long empty boardroom table with leather chairs"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "The photographed chair cover and new scenes read as a fresh post, though the body layout is familiar."
+    "why": "No resting element appears, and the illustrated payslip cover and new photo subjects set this post apart."
   },
-  "recheck": {
-    "slides": [
-      7
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 4,
+        "change": "Lead with the 10% case, place back pay inside it, and capitalise FY.",
+        "set": {
+          "headline": "A 10% pay bill rise could cost about 0.5% of GDP",
+          "body": [
+            "Morgan Stanley puts that cost over FY2028-29. Back pay accounts for about 0.3% of GDP within it."
+          ]
+        }
+      },
+      {
+        "slide": 3,
+        "change": "Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
+      }
     ],
-    "first": "181d37324b5eedc7"
+    "clearer": [
+      {
+        "slide": 2,
+        "set": {
+          "body": [
+            "The Eighth Pay Commission will recommend new pay and pensions for central government staff. Back pay, money owed for past months, largely drives costs."
+          ]
+        }
+      },
+      {
+        "slide": 5,
+        "set": {
+          "body": [
+            "Morgan Stanley also says real interest rates, meaning rates after inflation, may be higher. That could encourage people to save more and spend less."
+          ]
+        }
+      }
+    ],
+    "slide3": "Slide 3 shows an empty blue chair with white cloth above the text, and every line, including the follow footer, reads in full.",
+    "rule": "I checked slide 3's cover-character rule hardest, and its chair picture shows neither the clerk nor the payslip.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Slide 4 muddles its two GDP figures, and slide 3 drops the cover's character and payslip."
+  },
+  "motion": {
+    "review": "pass: The clerk's hands tilt the huge payslip and its lower curl bends, while background and lettering stay still."
   },
   "files": {
-    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
+    "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
     "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
     "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
     "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
@@ -65,9 +111,9 @@
     "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
   },
   "looks": {
-    "1": "879923da020d1533",
+    "1": "ac8d8342bbb2362d",
     "2": "a456da049364fde5",
-    "3": "42c7e2ee21c4a1fa",
+    "3": "759c5bbf01e4eabc",
     "4": "b56dffe8fb99ca29",
     "5": "068cad0811fedba4",
     "6": "925bc3ff86da2e9f",

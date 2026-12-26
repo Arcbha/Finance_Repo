@@ -768,6 +768,125 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-19-v3",
+   "kind": "carousel",
+   "title": "Morgan Stanley sees central pay bill up 10–20%",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-19-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/08.png"
+    }
+   ],
+   "caption": "A government pay rise can bring car purchases forward without speeding up India’s economy.",
+   "rendered": "2026-12-26T01:31:17Z",
+   "created": "2026-12-26T00:06:20Z",
+   "postDate": "2026-12-19",
+   "coverOptions": {
+    "poster": "midday-2026-12-19-v3-cover",
+    "chosen": "c",
+    "why": "The towel-backed chair says Indian government job at a glance, and its raised seat acts out the forecast rise. It leaves clean space for the type, and the towel gives one large, simple movement. Option a is warmer but needs the reader to work out that the sheet is a payslip.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The long payslip",
+      "idea": "A central government clerk holds up a payslip far too big for him: the pay bill is growing.",
+      "beats": "Read the forecast, meet the clerk, notice the oversized payslip.",
+      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The raised chair",
+      "idea": "The towel-backed chair of an Indian government office is cranked up absurdly high: the pay of the person who sits there may rise.",
+      "beats": "Read the forecast, recognise the office chair, see how high its seat has gone.",
+      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.7
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 5922,
+     "cache_read": 0,
+     "cache_write": 24452,
+     "total": 30378
+    },
+    "minutes": 0.7,
+    "failovers": 0,
+    "finished": "2026-12-26T01:28:57+00:00",
+    "kind": "midday",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "engine: the repair was taken back, it opened: ✗ Follow accent",
+    "copy: slide 2: reader: “Back pay for earlier months largely drives the cost.” — The slides never say which earlier months are owed or from what date new pay applies, so I had to guess why there is bac",
+    "copy: slide 4: reader: “Back pay could add about 0.3% of GDP” — I could not tell how this 0.3% relates to the 0.5% on the same slide or the 1% on slide 2, or which size of pay rise it assumes.",
+    "copy: slide 4: reader: “A 10% bill increase would cost around 0.5% of GDP over fy2028-29.” — \"Over fy2028-29\" could mean during one financial year or across two years, and nothing earlier sets up why ",
+    "copy: slide 5: reader: “Higher real interest rates, meaning rates after inflation, may encourage saving over spending.” — This is a jump: no slide says that interest rates are rising or why they would",
+    "copy: slide 4: desk: Lead with the 10% case, place back pay inside it, and capitalise FY.",
+    "picture: slide 3: desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
+   ]
+  },
+  {
    "slug": "evening-2026-12-24-v2",
    "kind": "carousel",
    "title": "PhonePe swings to a ₹201 crore net profit",
@@ -999,115 +1118,6 @@
     "animation: slide 1: cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible. [cover put back:   review studio/posters/evening-2026-12-25-v2-cover/loop-strip.jpg ",
     "engine: still open: ✗ Cover motion reviewed"
    ]
-  },
-  {
-   "slug": "midday-2026-12-19-v3",
-   "kind": "carousel",
-   "title": "Morgan Stanley sees pay bill rising up to 20%",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/01.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/02.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/03.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/04.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/05.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/06.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/07.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v3/08.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v3/out/08.png"
-    }
-   ],
-   "caption": "A government pay rise can bring car purchases forward without speeding up India’s economy.",
-   "rendered": "2026-12-26T00:20:56Z",
-   "created": "2026-12-26T00:06:20Z",
-   "postDate": "2026-12-19",
-   "coverOptions": {
-    "poster": "midday-2026-12-19-v3-cover",
-    "chosen": "c",
-    "why": "The towel-backed chair says Indian government job at a glance, and its raised seat acts out the forecast rise. It leaves clean space for the type, and the towel gives one large, simple movement. Option a is warmer but needs the reader to work out that the sheet is a payslip.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The long payslip",
-      "idea": "A central government clerk holds up a payslip far too big for him: the pay bill is growing.",
-      "beats": "Read the forecast, meet the clerk, notice the oversized payslip.",
-      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The raised chair",
-      "idea": "The towel-backed chair of an Indian government office is cranked up absurdly high: the pay of the person who sits there may rise.",
-      "beats": "Read the forecast, recognise the office chair, see how high its seat has gone.",
-      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
-   ],
-   "cost": {
-    "session_pct": 3.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 3.0,
-      "weekly_pct": 0.0,
-      "minutes": 2.4
-     }
-    },
-    "tokens": {
-     "input": 14,
-     "output": 18472,
-     "cache_read": 0,
-     "cache_write": 51265,
-     "total": 69751
-    },
-    "minutes": 2.4,
-    "failovers": 0,
-    "finished": "2026-12-26T00:21:07+00:00",
-    "kind": "midday"
-   }
   },
   {
    "slug": "midday-2026-12-20-v3",

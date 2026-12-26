@@ -71,10 +71,40 @@
     "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
     "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
    }
+  },
+  {
+   "at": "2026-12-26T01:32:00+00:00",
+   "req": "build-20261226-060920-midday-2026-12-19-v3",
+   "attempt": "51876457645.1",
+   "stage": "review",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Lead with the 10% case, place back pay inside it, and capitalise FY."
+    },
+    {
+     "id": "s3-picture-desk",
+     "slide": 3,
+     "what": "desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
+    "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
+    "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
+    "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
+    "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
+    "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
+    "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   }
   }
  ],
  "counts": {
-  "full": 1,
+  "full": 2,
   "changed": 2
  },
  "decisions": [
@@ -111,6 +141,16 @@
    "why": "slides 7 changed since the last look",
    "slides": [
     7
+   ]
+  },
+  {
+   "at": "2026-12-26T01:27:57+00:00",
+   "req": "build-20261226-060920-midday-2026-12-19-v3",
+   "attempt": "51876457645.1",
+   "action": "full",
+   "why": "another cover was chosen",
+   "slides": [
+    1
    ]
   }
  ],
@@ -202,6 +242,38 @@
     "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
    },
    "blocking": []
+  },
+  {
+   "at": "2026-12-26T01:29:07+00:00",
+   "req": "build-20261226-060920-midday-2026-12-19-v3",
+   "attempt": "51876457645.1",
+   "action": "full",
+   "slides": [
+    1
+   ],
+   "engine": "017e7948fb04",
+   "files": {
+    "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
+    "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
+    "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
+    "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
+    "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
+    "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
+    "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Lead with the 10% case, place back pay inside it, and capitalise FY."
+    },
+    {
+     "id": "s3-picture-desk",
+     "slide": 3,
+     "what": "desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
+    }
+   ]
   }
  ]
 }

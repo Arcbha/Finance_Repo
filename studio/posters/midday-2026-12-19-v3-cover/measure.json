@@ -6,8 +6,8 @@
    "px": 28,
    "l": 60,
    "r": 396,
-   "t": 150,
-   "b": 184,
+   "t": 132,
+   "b": 166,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -23,9 +23,9 @@
    "text": "Morgan Stanley",
    "px": 96,
    "l": 60,
-   "r": 1000,
-   "t": 222,
-   "b": 318,
+   "r": 960,
+   "t": 197,
+   "b": 293,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -38,12 +38,12 @@
   },
   {
    "role": "headline",
-   "text": "sees pay bill",
+   "text": "sees central pay",
    "px": 96,
    "l": 60,
-   "r": 1000,
-   "t": 318,
-   "b": 414,
+   "r": 960,
+   "t": 293,
+   "b": 389,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -56,12 +56,12 @@
   },
   {
    "role": "headline",
-   "text": "rising up to 20%",
+   "text": "bill up 10–20%",
    "px": 96,
    "l": 60,
-   "r": 1000,
-   "t": 414,
-   "b": 510,
+   "r": 960,
+   "t": 389,
+   "b": 485,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -74,12 +74,12 @@
   },
   {
    "role": "copy",
-   "text": "The bill covers",
+   "text": "The forecast covers central government",
    "px": 44,
    "l": 60,
-   "r": 510,
-   "t": 560,
-   "b": 613,
+   "r": 1000,
+   "t": 517,
+   "b": 570,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -92,12 +92,12 @@
   },
   {
    "role": "copy",
-   "text": "central government",
+   "text": "staff and pensioners. It expects no",
    "px": 44,
    "l": 60,
-   "r": 510,
-   "t": 613,
-   "b": 666,
+   "r": 1000,
+   "t": 570,
+   "b": 623,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -110,66 +110,12 @@
   },
   {
    "role": "copy",
-   "text": "salaries and",
+   "text": "boost to India’s growth.",
    "px": 44,
    "l": 60,
-   "r": 510,
-   "t": 666,
-   "b": 719,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": true,
-   "fams": [
-    "Inter"
-   ],
-   "lh": 1.205,
-   "squeeze": 0
-  },
-  {
-   "role": "copy",
-   "text": "pensions. The extra",
-   "px": 44,
-   "l": 60,
-   "r": 510,
-   "t": 719,
-   "b": 772,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": true,
-   "fams": [
-    "Inter"
-   ],
-   "lh": 1.205,
-   "squeeze": 0
-  },
-  {
-   "role": "copy",
-   "text": "cost could reach",
-   "px": 44,
-   "l": 60,
-   "r": 510,
-   "t": 772,
-   "b": 825,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": true,
-   "fams": [
-    "Inter"
-   ],
-   "lh": 1.205,
-   "squeeze": 0
-  },
-  {
-   "role": "copy",
-   "text": "1% of GDP.",
-   "px": 44,
-   "l": 60,
-   "r": 510,
-   "t": 825,
-   "b": 878,
+   "r": 1000,
+   "t": 623,
+   "b": 676,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -184,7 +130,20 @@
  "failedFonts": [],
  "imgs": [
   {
-   "src": "option-c-x2160.png",
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "option-a-x2160.png",
    "nat": [
     2160,
     2700
@@ -201,34 +160,42 @@
   {
    "l": 60,
    "r": 764.6875,
-   "t": 212,
-   "b": 328,
+   "t": 187,
+   "b": 303,
    "family": "Inter",
    "bridge": 4.5
   },
   {
    "l": 60,
-   "r": 607.5625,
-   "t": 308,
-   "b": 424,
+   "r": 790.921875,
+   "t": 283,
+   "b": 399,
    "family": "Inter",
    "bridge": 4.5
   },
   {
    "l": 60,
-   "r": 313.734375,
-   "t": 404,
-   "b": 520,
+   "r": 208.609375,
+   "t": 379,
+   "b": 495,
    "family": "Inter",
    "bridge": 4.5
   },
   {
-   "l": 313.734375,
-   "r": 790.9375,
-   "t": 404,
-   "b": 520,
+   "l": 208.609375,
+   "r": 324.859375,
+   "t": 379,
+   "b": 495,
    "family": "Inter",
    "bridge": 4.5
+  },
+  {
+   "l": 324.859375,
+   "r": 707.703125,
+   "t": 379,
+   "b": 495,
+   "family": "Inter",
+   "bridge": null
   }
  ],
  "readerIssues": []

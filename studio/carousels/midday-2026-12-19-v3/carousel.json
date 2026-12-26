@@ -6,14 +6,14 @@
       "component": "HOOK",
       "cite": "F01",
       "who": "central government staff",
-      "dek": "The bill covers central government salaries and pensions. The extra cost could reach 1% of GDP.",
+      "dek": "The forecast covers central government staff and pensioners. It expects no boost to India’s growth.",
       "picture": {
         "subject": "Central government office workers at their desks",
         "kind": "literal",
         "why": "Shows the people whose pay is being reviewed."
       },
-      "title": "Morgan Stanley sees pay bill rising up to 20%",
-      "sub": "The bill covers central government salaries and pensions. The extra cost could reach 1% of GDP.",
+      "title": "Morgan Stanley sees central pay bill up 10–20%",
+      "sub": "The forecast covers central government staff and pensioners. It expects no boost to India’s growth.",
       "fact": "F01 | Morgan Stanley estimates the Centre's salary and pension bill could rise by up to 1% of GDP under the Eighth Pay Commission, a report dated 19 December 2026 says (compare: a 10% bill increase implies about 0.5% of GDP). | Indian retail investors tracking fiscal and consumption themes | S01 | — | OK · values 0.5% 01 1 1% 10% 19 2026 · F02 | Morgan Stanley projects a 10% to 20% increase in the central government's wage and pension bill, covering around 4.85 million employees and 6.87 million pensioners. | Indian retail investors | S01 | — | OK · values 01 02 1 10% 2 20% 4.85 6.87",
       "layout": "centered-poster",
       "medium": "photo",
@@ -29,7 +29,10 @@
         "wmBg": "#D3E6A8",
         "swipeBg": "#D3E6A8"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/midday-2026-12-19-v3-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -118,7 +121,7 @@
       },
       "blockFixed": true,
       "kicker": "Panel Formed",
-      "art": "Close view of The cobalt chair with the white towel: Lowered to normal height, it stands empty at a long meeting table, seen from behind, waiting for the panel. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: An open government office room with employees working at rows of desks, files and computers, soft window light, candid documentary style, no readable papers or signs. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings. No text, no letters, no logos.",
+      "art": "Close view of The clerk with the oversized payslip: He sits side-on on an office bench, the payslip rolled up across his knees, waiting for the panel. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: An open government office room with employees working at rows of desks, files and computers, soft window light, candid documentary style, no readable papers or signs. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings. No text, no letters, no logos.",
       "motif": "Tax and spend ledger",
       "builtBy": "slide_build",
       "palette": {
@@ -126,14 +129,14 @@
         "accent": "#1F4FA8"
       },
       "coverEcho": {
-        "element": "The cobalt chair with the white towel",
-        "cover": "Photograph of a cobalt blue office chair with a white towel over its back, its seat raised very high on a long steel stem, against a pale green backdrop",
-        "s3": "Lowered to normal height, it stands empty at a long meeting table, seen from behind, waiting for the panel",
-        "context": "Centre forms pay panel on November 3, 2025"
+        "element": "The clerk with the oversized payslip",
+        "cover": "Illustration of an Indian office clerk in a cobalt blue shirt holding a huge blank white payslip in both hands against a pale green field",
+        "s3": "He sits side-on on an office bench, the payslip rolled up across his knees, waiting for the panel",
+        "context": "Centre formed pay panel on November 3, 2025"
       },
-      "followCarrier": "The cobalt chair with the white towel: Lowered to normal height, it stands empty at a long meeting table, seen from behind, waiting for the panel",
+      "followCarrier": "The clerk with the oversized payslip: He sits side-on on an office bench, the payslip rolled up across his knees, waiting for the panel",
       "artRefs": [
-        "studio/posters/midday-2026-12-19-v3-cover/assets/seedream/option-c.png"
+        "studio/posters/midday-2026-12-19-v3-cover/assets/seedream/option-a.png"
       ],
       "seedreamAssets": [
         "studio/carousels/midday-2026-12-19-v3/assets/seedream/midday-2026-12-19-v3-s3.png"
@@ -380,7 +383,7 @@
       "chromeColors": {
         "wm": "#14221B",
         "brand": "#1F4FA8",
-        "swipe": "#14221B",
+        "swipe": "#435347",
         "wmBg": "#EAF3DA",
         "swipeBg": "#EAF3DA"
       },
@@ -461,9 +464,6 @@
   "engineFields": true,
   "artShelf": {
     "bookmark": "none",
-    "why": "The wild option needs an object that says Indian government office at a glance, and none of the offered pictures has one."
-  },
-  "editorOverrides": {
-    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+    "why": "No offered picture shows pay, pensions or government work. The nearest in spirit, the commuters of shots-43, fills the whole frame and leaves no calm area for the claim, so it serves as taste only."
   }
 }

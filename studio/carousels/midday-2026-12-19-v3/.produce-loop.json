@@ -5,22 +5,19 @@
   "calls": [
     {
       "model": "seedance",
-      "seconds": 46.1,
-      "rc": 1
+      "seconds": 101.4,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/carousel.json": "ae2aa4c6a45b0e997a84e46e84207e55c42cc38aef803e5d8ae65f371eb5fc84"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/carousel.json": "7f39115d6ffc17d51b35990b0d581ef3331a78f9e0577fa2770e2531c1c8dd5c"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-19-v3-cover/loop.mp4": "a7c2bb3bbb8284d2e93ee01cea37859b4ace421a2ee021312827940507971bd0",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/audit.txt": "c302f6a0859d1926cdf843f42c1ecb5a334cc38565714cf820567099cd309979",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/carousel.json": "ae2aa4c6a45b0e997a84e46e84207e55c42cc38aef803e5d8ae65f371eb5fc84"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-19-v3-cover/loop.mp4": "8c9b678d2de04869f8084e2899d68aa978d5e5d6badba2e0252d9c23056e666a",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/audit.txt": "10a945f2d94759fbfd12d97aa14b8e662480a1534cf673d31da840dd2476c9a6",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-19-v3/carousel.json": "7f39115d6ffc17d51b35990b0d581ef3331a78f9e0577fa2770e2531c1c8dd5c"
   },
-  "at": "2026-12-26T00:16:59+00:00",
-  "req": "build-20261226-043316-midday-2026-12-19-v3",
-  "attempt": "51867817293.1",
-  "needs_repair": [
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
-  ]
+  "at": "2026-12-26T01:27:54+00:00",
+  "req": "build-20261226-060920-midday-2026-12-19-v3",
+  "attempt": "51876457645.1"
 }

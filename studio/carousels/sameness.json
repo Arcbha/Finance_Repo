@@ -3464,7 +3464,8 @@
     "looping video cover with a soft object breathing",
     "looping video cover of a painted figure on a flat ground",
     "looping video cover of a swelling bag",
-    "looping video cover over a painted illustration"
+    "looping video cover over a painted illustration",
+    "looping video cover of a drawn character"
    ],
    "concepts": [
     "cover",
@@ -4706,7 +4707,8 @@
     "kicker line above a three-line headline in the upper left",
     "kicker line above a two-line headline in the upper left of the cover",
     "date kicker above a three-line headline, upper left of cover",
-    "kicker date line above a three-line headline, upper left"
+    "kicker date line above a three-line headline, upper left",
+    "date kicker above a three-line headline in the upper left"
    ],
    "concepts": [
     "above",
@@ -8140,7 +8142,8 @@
   "E921": {
    "name": "board room table with an empty chair and a desk calendar stand",
    "aliases": [
-    "empty boardroom table with folders and chairs"
+    "empty boardroom table with folders and chairs",
+    "long empty boardroom table with leather chairs"
    ],
    "concepts": [
     "board",
@@ -10841,7 +10844,9 @@
   },
   "E1130": {
    "name": "blue office chair draped with a white towel, centre right of cover",
-   "aliases": [],
+   "aliases": [
+    "empty blue office chair draped with white cloth at a desk"
+   ],
    "concepts": [
     "blue",
     "centre",
@@ -10878,7 +10883,9 @@
   },
   "E1133": {
    "name": "rural family seated among grain sacks in a courtyard",
-   "aliases": [],
+   "aliases": [
+    "rural family seated among grain sacks"
+   ],
    "concepts": [
     "among",
     "courtyard",
@@ -11001,6 +11008,52 @@
     "tail",
     "whale",
     "zone"
+   ]
+  },
+  "E1143": {
+   "name": "flat illustrated clerk holding a huge curling payslip under the cover headline",
+   "aliases": [],
+   "concepts": [
+    "clerk",
+    "cover",
+    "curl",
+    "flat",
+    "headline",
+    "hold",
+    "huge",
+    "illustrat",
+    "payslip"
+   ]
+  },
+  "E1144": {
+   "name": "domed sandstone government building photo",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "dom",
+    "government",
+    "photo",
+    "sandstone"
+   ]
+  },
+  "E1145": {
+   "name": "cash handed across an office counter",
+   "aliases": [],
+   "concepts": [
+    "cash",
+    "counter",
+    "hand",
+    "office"
+   ]
+  },
+  "E1146": {
+   "name": "family looking at appliances in a showroom",
+   "aliases": [],
+   "concepts": [
+    "applianc",
+    "family",
+    "look",
+    "showroom"
    ]
   }
  },
@@ -13418,32 +13471,6 @@
     "open canopy on poles over seated clerks"
    ]
   },
-  "midday-2026-12-19-v3": {
-   "elements": [
-    "E598",
-    "E1130",
-    "E1016",
-    "E039",
-    "E1136",
-    "E041",
-    "E1132",
-    "E1133",
-    "E1134",
-    "E921"
-   ],
-   "phrases": [
-    "headline on a pale plate card over a studio photo cover",
-    "blue office chair draped with a white towel, centre right of cover",
-    "plain seamless studio backdrop behind a single prop",
-    "photo band across the top under the wordmark, headline and body below",
-    "domed government building facade in the picture band",
-    "office chair with towel before a steel desk in the picture band",
-    "elderly man and clerk at an office counter",
-    "rural family seated among grain sacks in a courtyard",
-    "family browsing fridges and washing machines in a showroom",
-    "empty boardroom table with folders and chairs"
-   ]
-  },
   "evening-2026-12-24-v2": {
    "elements": [
     "E1137",
@@ -13469,6 +13496,32 @@
     "open laptop on a desk with plant and mug",
     "hanging exchange bell in a trading hall",
     "small round house seal centred at the foot"
+   ]
+  },
+  "midday-2026-12-19-v3": {
+   "elements": [
+    "E1143",
+    "E433",
+    "E573",
+    "E039",
+    "E1144",
+    "E1130",
+    "E1145",
+    "E1133",
+    "E1146",
+    "E921"
+   ],
+   "phrases": [
+    "flat illustrated clerk holding a huge curling payslip under the cover headline",
+    "looping video cover of a drawn character",
+    "date kicker above a three-line headline in the upper left",
+    "photo band across the top over the headline",
+    "domed sandstone government building photo",
+    "empty blue office chair draped with white cloth at a desk",
+    "cash handed across an office counter",
+    "rural family seated among grain sacks",
+    "family looking at appliances in a showroom",
+    "long empty boardroom table with leather chairs"
    ]
   }
  }

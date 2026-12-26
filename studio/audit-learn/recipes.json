@@ -4772,74 +4772,6 @@
  ],
  "Follow accent": [
   {
-   "post": "midday-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T21:16:08Z",
-   "changed": 28,
-   "changes": [
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#B83A0E"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#F2F1EC"
-    },
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": "#B83A0E",
-     "to": "#1A3FB0"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": "#F2F1EC",
-     "to": "#DCE6FA"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": "#F2F1EC",
-     "to": "#DCE6FA"
-    },
-    {
-     "path": "slides[2].follow3",
-     "from": null,
-     "to": "Follow The Rupee Magazine — what RBI set as a limit, and the date it runs out."
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": null,
-     "to": "#1A3FB0"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#DCE6FA"
-    },
-    {
-     "path": "slides[2].textOn",
-     "from": null,
-     "to": "plate"
-    },
-    {
-     "path": "slides[3].chromeColors.swipeBg",
-     "from": "#F2F1EC",
-     "to": "#FBE3D2"
-    },
-    {
-     "path": "slides[3].chromeColors.wmBg",
-     "from": "#F2F1EC",
-     "to": "#FBE3D2"
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": null,
-     "to": "#B83A0E"
-    }
-   ]
-  },
-  {
    "post": "postmarket-2026-12-18",
    "kind": "carousel",
    "at": "2026-12-19T00:50:58Z",
@@ -4934,6 +4866,49 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19-v3",
+   "kind": "carousel",
+   "at": "2026-12-26T01:31:14Z",
+   "changed": 7,
+   "changes": [
+    {
+     "path": "slides[1].copy[0]",
+     "from": "The Eighth Pay Commission will recommend new pay and pensions for central govern",
+     "to": "The Eighth Pay Commission will recommend new pay and pensions for central govern"
+    },
+    {
+     "path": "slides[2].art",
+     "from": "The physical thing this news is about, large and whole in the frame: the product",
+     "to": "Close view of The clerk with the oversized payslip: He sits side-on on an office"
+    },
+    {
+     "path": "slides[2].seedreamAssets[0]",
+     "from": "studio/carousels/midday-2026-12-19-v3/assets/seedream/midday-2026-12-19-v3-s3-a2",
+     "to": "studio/carousels/midday-2026-12-19-v3/assets/seedream/midday-2026-12-19-v3-s3.pn"
+    },
+    {
+     "path": "slides[3].copy[0]",
+     "from": "Morgan Stanley puts that cost over fy2028-29. Back pay accounts for about 0.3% o",
+     "to": "A 10% bill increase would cost around 0.5% of GDP over fy2028-29. Back pay is pa"
+    },
+    {
+     "path": "slides[3].heading",
+     "from": "A 10% pay bill rise could cost about 0.5% of GDP",
+     "to": "Back pay could add about 0.3% of GDP"
+    },
+    {
+     "path": "slides[3].lockedCopy.heading",
+     "from": "A 10% pay bill rise could cost about 0.5% of GDP",
+     "to": "Back pay could add about 0.3% of GDP"
+    },
+    {
+     "path": "slides[4].copy[0]",
+     "from": "Morgan Stanley also says real interest rates, meaning rates after inflation, may",
+     "to": "Higher real interest rates, meaning rates after inflation, may encourage saving "
     }
    ]
   }
@@ -7075,17 +7050,6 @@
  ],
  "Loop type clear": [
   {
-   "post": "midday-2026-12-11-cover",
-   "kind": "loop",
-   "at": "2026-12-11T09:57:11Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-16-cover",
    "kind": "loop",
    "at": "2026-12-16T14:09:53Z",
@@ -7130,6 +7094,74 @@
      "path": "motion.free",
      "from": null,
      "to": "True"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-19-v3-cover",
+   "kind": "loop",
+   "at": "2026-12-26T01:26:55Z",
+   "changed": 55,
+   "changes": [
+    {
+     "path": "chosenOption",
+     "from": "c",
+     "to": "a"
+    },
+    {
+     "path": "coverTest.artwork.offered[0]",
+     "from": "20261128-191440-shots-43",
+     "to": "20261126-214040-shots"
+    },
+    {
+     "path": "coverTest.artwork.offered[10]",
+     "from": null,
+     "to": "20261128-191440-shots-26"
+    },
+    {
+     "path": "coverTest.artwork.offered[11]",
+     "from": null,
+     "to": "20261128-191440-shots-27"
+    },
+    {
+     "path": "coverTest.artwork.offered[12]",
+     "from": null,
+     "to": "20261128-191440-shots-29"
+    },
+    {
+     "path": "coverTest.artwork.offered[13]",
+     "from": null,
+     "to": "20261128-191440-shots-31"
+    },
+    {
+     "path": "coverTest.artwork.offered[14]",
+     "from": null,
+     "to": "20261128-191440-shots-33"
+    },
+    {
+     "path": "coverTest.artwork.offered[15]",
+     "from": null,
+     "to": "20261128-191440-shots-34"
+    },
+    {
+     "path": "coverTest.artwork.offered[16]",
+     "from": null,
+     "to": "20261128-191440-shots-38"
+    },
+    {
+     "path": "coverTest.artwork.offered[17]",
+     "from": null,
+     "to": "20261128-191440-shots-42"
+    },
+    {
+     "path": "coverTest.artwork.offered[18]",
+     "from": null,
+     "to": "20261128-191440-shots-43"
+    },
+    {
+     "path": "coverTest.artwork.offered[19]",
+     "from": null,
+     "to": "20261128-191440-shots-47"
     }
    ]
   }

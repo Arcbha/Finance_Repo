@@ -34,3 +34,16 @@ Why: Slide 7 matches F11, and the repeated line about the panel's role is gone.
 Cold read: PASS
 Voice: PASS
 Verdict: PASS
+
+## Final · combined review (2026-12-26T01:29:06+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: a83140665bb53620
+
+- Fix slide 4: Lead with the 10% case, place back pay inside it, and capitalise FY.
+- Fix slide 3: Replace the empty chair picture with the cover clerk holding the payslip in a new pose.
+
+Why: Slide 4 muddles its two GDP figures, and slide 3 drops the cover's character and payslip.
+Cold read: FAIL — 5 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes

@@ -25,7 +25,7 @@
     "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
   ],
   "cost": {
-    "session_pct": 3.0,
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -33,21 +33,23 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 3.0,
+        "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 2.4
+        "minutes": 0.7
       }
     },
     "tokens": {
-      "input": 14,
-      "output": 18472,
+      "input": 4,
+      "output": 5922,
       "cache_read": 0,
-      "cache_write": 51265,
-      "total": 69751
+      "cache_write": 24452,
+      "total": 30378
     },
-    "minutes": 2.4,
+    "minutes": 0.7,
     "failovers": 0,
-    "finished": "2026-12-26T00:21:07+00:00",
-    "kind": "midday"
+    "finished": "2026-12-26T01:28:57+00:00",
+    "kind": "midday",
+    "total_pct": 3.0,
+    "runs": 2
   }
 }

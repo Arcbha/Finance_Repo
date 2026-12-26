@@ -1,59 +1,72 @@
 {
- "at": "2026-12-26T00:20:56+00:00",
- "req": "build-20261226-043316-midday-2026-12-19-v3",
- "attempt": "51867817293.1",
- "asked": true,
+ "at": "2026-12-26T01:32:00+00:00",
+ "req": "build-20261226-060920-midday-2026-12-19-v3",
+ "attempt": "51876457645.1",
+ "asked": false,
  "stages": {
-  "loop": {
+  "review": {
    "status": "done",
    "fixed": [],
    "left": [
     {
-     "owner": "animation",
-     "slide": 1,
-     "what": "the words sit over the moving part [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
+     "owner": "engine",
+     "slide": null,
+     "what": "the repair was taken back, it opened: ✗ Follow accent",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "reader: “Back pay for earlier months largely drives the cost.” — The slides never say which earlier months are owed or from what date new pay applies, so I had to guess why there is back pay at all.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "reader: “Back pay could add about 0.3% of GDP” — I could not tell how this 0.3% relates to the 0.5% on the same slide or the 1% on slide 2, or which size of pay rise it assumes.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "reader: “A 10% bill increase would cost around 0.5% of GDP over fy2028-29.” — \"Over fy2028-29\" could mean during one financial year or across two years, and nothing earlier sets up why that period.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 5,
+     "what": "reader: “Higher real interest rates, meaning rates after inflation, may encourage saving over spending.” — This is a jump: no slide says that interest rates are rising or why they would be higher.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 4,
+     "what": "desk: Lead with the 10% case, place back pay inside it, and capitalise FY.",
+     "drop": []
+    },
+    {
+     "owner": "picture",
+     "slide": 3,
+     "what": "desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose.",
      "drop": []
     }
    ],
    "asked": false,
    "retry": false,
    "seen": {
-    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
-    "02.png": "2be080baae1e2c464d716f5ac7d4cf64d7a1dd45dfea593eae4ea04c95d4ad72",
-    "03.png": "398e2f587322e8ebf48176278116f5bbc33214d9641f4bb73802013ee44315cb",
-    "04.png": "7600a7fe46dc2d26c5dd3470c7795e42dbdd736308d510cd6e34c648742aac4a",
-    "05.png": "b96c798ed878ad0983c57ce32b8e7848b8dbe4d405ca83564cb215e076ee2dee",
-    "06.png": "7dee69fee1218805a48280e6bace15d9bb1d9fb7c62ccbfac717e3aa88ff6c98",
-    "07.png": "6de2a083f4a1fc734d4d2be35db3f4bf6d030f8a39583f7462387beeb4f7a065",
-    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
-   },
-   "pictures": [],
-   "clips_refused": "the words sit over the moving part"
-  },
-  "review": {
-   "status": "done",
-   "second": true,
-   "open": 1,
-   "fixed": [
-    "slide 7: dek rewritten in the review's own words"
-   ],
-   "left": [],
-   "asked": false,
-   "retry": true,
-   "seen": {
-    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
+    "01.mp4": "b0c023ebb4b87a9e629821d80c29b73a48ccf69f72f2b915b745a3da4c79ffc1",
     "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
     "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
     "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
     "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
     "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
-    "07.png": "218e9805b230ae304fafd11705a01e3bf0eafe9087c051f0cff7a1573ddf243b",
+    "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
     "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
    },
    "pictures": []
   }
  },
  "bought": [
-  "clip"
+  "picture-3"
  ]
 }

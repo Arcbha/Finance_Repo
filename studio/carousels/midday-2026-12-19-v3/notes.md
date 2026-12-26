@@ -19,7 +19,7 @@
 
 ## Structure
 
-HOOK: Morgan Stanley sees pay bill rising up to 20%
+HOOK: Morgan Stanley sees central pay bill up 10–20%
 LOCK-IN (proof): The Centre’s extra salary and pension costs could reach 1% of GDP.
 BODY 1 — slides 4 — insight: Part of the extra bill is back pay, not a permanent increase.
 REHOOK 1: A 10% bill increase would cost around 0.5% of GDP over fy2028-29. Back pay is part of that rise.
