@@ -7050,17 +7050,6 @@
  ],
  "Loop type clear": [
   {
-   "post": "evening-2026-12-17-cover",
-   "kind": "loop",
-   "at": "2026-12-17T17:10:11Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-23-cover",
    "kind": "loop",
    "at": "2026-12-23T12:19:46Z",
@@ -7212,6 +7201,24 @@
      "path": "seedreamAsset",
      "from": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-a.png",
      "to": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-c.png"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-25-v4-cover",
+   "kind": "loop",
+   "at": "2026-12-26T03:05:51Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "facts[1].cite",
+     "from": null,
+     "to": "notes.md F01"
+    },
+    {
+     "path": "facts[1].text",
+     "from": null,
+     "to": "₹720"
     }
    ]
   }

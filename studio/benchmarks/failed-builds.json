@@ -1380,6 +1380,36 @@
    "cause": "Higher real interest rates, meaning rates after inflation, may encourage saving over spending.” — This is a jump: no slide says that interest rates are rising or why they would be higher. copy: slide 4: desk: Lead with the 10% case, place back pay inside it, and capitalise FY. picture: slide 3: desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose.",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-061915-midday-2026-12-25-v4",
+   "slug": "midday-2026-12-25-v4",
+   "at": "2026-12-26T07:20:25+05:30",
+   "stage": "review",
+   "commit": "e2a163c6ee74332729952e47ac7a405712636ba0",
+   "cause": "slide 5 · reader: “Its cash conversion cycle, from paying for stock to collecting cash, was 33 days.”: No year or period is given, so I had to guess whether this is FY26 or some earlier time.; slide",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-064047-evening-2026-12-24-v2",
+   "slug": "evening-2026-12-24-v2",
+   "at": "2026-12-26T07:33:47+05:30",
+   "stage": "review",
+   "commit": "4bda49253c7766a32a7d610eeabea63131154be1",
+   "cause": "slides [2, 3]: April–September 2026 told twice; reader score 3 < 4; desk: slide 3: Show the whole phone and both ends uncropped, with a clear liquid level so it reads as a filled phone. ◌ Sameness review",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-064048-evening-2026-12-24-v4",
+   "slug": "evening-2026-12-24-v4",
+   "at": "2026-12-26T07:48:05+05:30",
+   "stage": "slides",
+   "commit": "fad298b9d1fe74aa43a4fc3529c52a67442dfb64",
+   "cause": "slide 7 as written: {\"kicker\": \"Forward premiums\", \"heading\": \"The one-year dollar booking rate dipped below 4%\", \"dek\": \"Indian companies booking dollars faced a lower extra cost to fix a future exch",
+   "outage": false,
+   "testable": true
   }
  ]
 }

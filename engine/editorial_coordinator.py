@@ -721,6 +721,8 @@ def label_before(text, start):
     return None
 
 
+UNIT = {"paise", "paisa", "rupees", "points", "bps", "percent", "cent", "crore", "lakh", "million", "billion", "trillion"}   # a measure owns no figure
+
 TIGHT = r"\s+(?:(?:[a-z]+)\s+){0,2}?(?:by\s+|at\s+|to\s+)?" + APPROX.replace("(?:", "(?:", 1) + r"?\s*([+−-]?₹?\d[\d,]*(?:\.\d+)?%?)"
 
 
@@ -739,7 +741,7 @@ def bound(low, lab):
 def bound_elsewhere(low, lab, bare):
     """another label the fact ties this figure to ("revenue fell 33%" when the slide says "profit −33%")"""
     for m in re.finditer(r"\b([a-z][a-z&'-]{2,})" + TIGHT, low):
-        if not same_label(m[1], lab) and m[1] not in STOP and not LABEL_SKIP.match(m[1]) and m[2].lstrip("+−-") == bare:
+        if not same_label(m[1], lab) and m[1] not in STOP | UNIT and not LABEL_SKIP.match(m[1]) and m[2].lstrip("+−-") == bare:
             return m[1]
     return None
 

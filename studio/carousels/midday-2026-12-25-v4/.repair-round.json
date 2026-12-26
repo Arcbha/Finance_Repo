@@ -1,61 +1,36 @@
 {
- "at": "2026-12-26T01:49:35+00:00",
- "req": "build-20261226-061915-midday-2026-12-25-v4",
- "attempt": "51878018852.1",
+ "at": "2026-12-26T03:07:56+00:00",
+ "req": "build-20261226-080242-midday-2026-12-25-v4",
+ "attempt": "51887204073.1",
  "asked": false,
  "stages": {
-  "loop": {
+  "review": {
    "status": "done",
-   "fixed": [],
+   "fixed": [
+    "slide 4: dek rewritten in the review's own words"
+   ],
    "left": [
     {
-     "owner": "animation",
-     "slide": 1,
-     "what": "the words sit over the moving part [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
+     "owner": "plan",
+     "slide": null,
+     "what": "up to ₹180 crore is told twice (slides [3, 4]): remove it here and say something new from the slide's facts",
      "drop": []
     }
    ],
    "asked": false,
    "retry": false,
    "seen": {
-    "01.png": "2a639107da3dcbf94c3d1d259d6f110658a084515315a791fa6a76f0ca52c8e2",
-    "02.png": "09990bd32230b0c56e9edcb7f3bdce1ec593a052179e4ea1a4fe64958db0b0da",
+    "01.mp4": "b280c64b4dc57a14aae02798e69d00a337cc3dd7b8069688c908c29710383d56",
+    "02.png": "e36661539211b98a30732c919872e995ac3e7be623286664b42f1e0fdda4e56e",
     "03.png": "1267a25bdb1b486dbe392cabddf706a5e54bd7bffc4ad48bfb94f550f5dcc545",
-    "04.png": "c282f9c74adf7cfc1dd96ada01f54a687695a60006524d0a4c1acba770333cbc",
-    "05.png": "46e05c7827b18e3d1008c2b6e739ef2cacfb256b49429d2536422a34294f45f8",
-    "06.png": "f07d4204c376694a86d81e53246211a2a6b15f90976f3a8f4d0fbe0e54cb4306",
-    "07.png": "f3ac32990c32ce88d450e1254c98a75d069520383834c5d604787bb870c26ff7",
-    "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
-   },
-   "pictures": [],
-   "clips_refused": "the words sit over the moving part"
-  },
-  "review": {
-   "status": "done",
-   "fixed": [
-    "slide 2: heading, dek, copy rewritten in the review's own words",
-    "slide 4: heading, dek rewritten in the review's own words",
-    "slide 5: dek, copy rewritten in the review's own words",
-    "slide 6: heading, dek rewritten in the review's own words",
-    "slide 7: dek, copy rewritten in the review's own words"
-   ],
-   "left": [],
-   "asked": false,
-   "retry": true,
-   "seen": {
-    "01.png": "2a639107da3dcbf94c3d1d259d6f110658a084515315a791fa6a76f0ca52c8e2",
-    "02.png": "09990bd32230b0c56e9edcb7f3bdce1ec593a052179e4ea1a4fe64958db0b0da",
-    "03.png": "1267a25bdb1b486dbe392cabddf706a5e54bd7bffc4ad48bfb94f550f5dcc545",
-    "04.png": "c282f9c74adf7cfc1dd96ada01f54a687695a60006524d0a4c1acba770333cbc",
-    "05.png": "46e05c7827b18e3d1008c2b6e739ef2cacfb256b49429d2536422a34294f45f8",
-    "06.png": "f07d4204c376694a86d81e53246211a2a6b15f90976f3a8f4d0fbe0e54cb4306",
-    "07.png": "f3ac32990c32ce88d450e1254c98a75d069520383834c5d604787bb870c26ff7",
+    "04.png": "4337ae67e2ff4591d5ffd2a7f31c155ed79c74522894473825f14e5b531e69a4",
+    "05.png": "f8c12553e9d930549ce6a4fc1d7796395e51504eaa97856633c4322a9dcfa9a5",
+    "06.png": "11198c116a395bd5ac517a22436c736c00f50e722b06339529b504d5e9d9f675",
+    "07.png": "6e89d1a5a31007fdba061a6cf74dc31994997fc3008680e87d682d52ade80d64",
     "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
    },
    "pictures": []
   }
  },
- "bought": [
-  "clip"
- ]
+ "bought": []
 }

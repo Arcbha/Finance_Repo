@@ -13,12 +13,13 @@
      "studio/editor-assets/midday-2026-12-25-v4/taste-20261130-173110-shots-13-01.jpg"
     ],
     "size": "1280x1600",
-    "position": "50% 100%"
+    "position": "50% 100%",
+    "shift": 132
    },
    "label": {
     "text": "25 December · Midday",
     "x": 60,
-    "y": 150,
+    "y": 132,
     "size": 28,
     "w": 336,
     "ink": "black"
@@ -26,12 +27,12 @@
    "claim": {
     "lines": [
      "Sebi *clears*",
-     "Baanganga Gold",
-     "& Diamond’s",
-     "₹720 crore IPO"
+     "Baanganga",
+     "Gold’s ₹720",
+     "crore IPO"
     ],
     "x": 60,
-    "y": 222,
+    "y": 197,
     "w": 966,
     "size": 96,
     "ink": "type",
@@ -45,11 +46,10 @@
      "maker."
     ],
     "x": 60,
-    "y": 650,
+    "y": 613,
     "w": 520,
     "size": 44,
-    "ink": "type",
-    "plate": "base"
+    "ink": "type"
    },
    "coverTest": {
     "mode": "own",
