@@ -1,0 +1,150 @@
+diff --git a/engine/desk_asks.py b/engine/desk_asks.py
+new file mode 100644
+index 00000000..bb44527f
+--- /dev/null
++++ b/engine/desk_asks.py
+@@ -0,0 +1,72 @@
++"""what the desk asked to change on saved posts and the words alone show, asked before a picture is bought
++
++    problems(lines, texts, pack)   lines: the slide's own lines; texts: the confirmed facts it cites; pack: every fact of the post
++    unheld    "takes six to eight months", "founded in 2012": a year, or a length of time in words, that stands only in a fact's
++              background or why, or nowhere. The figure check reads digits, and clear_copy.figs passes over years
++              (midday-2026-12-20-v3 slide 6, midday-2026-12-24-v3 slide 2). A comparison may be printed: the desk accepts it
++    measure   "profit margin above 30%" for an EBITDA margin (evening-2026-12-21-v3 slide 6)
++    first     "the first drop in over a month" for "below 4% for the first time in over one month" (evening-2026-12-24-v4 slide 7)
++    broken    "Nearly small investors together held of Vedanta": the figures were cut out of the sentence (midday-2026-12-19-v2 slide 5)
++    people    "investors finish below the open": an index does (postmarket-2026-12-16-v2 slide 2)"""
++import re
++
++WORDS = "two three four five six seven eight nine ten eleven twelve".split()
++SPELLED = re.compile(rf"(?i)\b({'|'.join(WORDS)})\b(?=(?:[- ](?:to|or|and)[- ](\w+))?[- ](?P<unit>year|month|week|day|hour|quarter|time)s?\b)")
++DIGITS = re.compile(r"(?i)\b(\d+)(?:[- ]?(?:[-–]|to|or|and)[- ]?(\d+))?[- ](year|month|week|day|hour|quarter|time)s?\b")
++YEAR = re.compile(r"\b(?:19|20)\d\d\b")
++KINDS = r"EBITDA|operating|gross|adjusted|pre-tax|segment"
++MEASURE = re.compile(rf"(?i)\b(?:({KINDS})(?: [a-z]+)? (profit|margin)|(EBITDA)\b)")
++APPROX = re.compile(r"(?i)\b(?:nearly|roughly|approximately)\s+(?:small|big|large|retail|foreign|domestic|indian)?\s*(?:investors|shareholders|holders|people|companies|shares|funds|banks|buyers|users|families)\b|\b(?:held|holds?|owns?|owned|bought|sold|raised|raises?) of (?=[A-Z])")
++FIRST = re.compile(r"(?i)\bfirst (?:[a-z-]+ )?(drop|fall|decline|rise|gain|loss|increase|cut|hike)\b")
++PEOPLE = re.compile(r"(?i)\b(?:investors|shareholders|holders|traders) (?:finish|close|end)(?:ed|es|s)? (?:the day |the session )?(?:below|above|lower|higher|down|up)\b")
++PERCENT = re.compile(r"\d[\d,]*(?:\.\d+)?\s?%")
++
++
++def lengths(text):
++    """the lengths of time a text gives: "six to eight months" and "6-8 months" → {(6, "month"), (8, "month")}"""
++    got = {(int(n), m[3].lower()) for m in DIGITS.finditer(text) for n in (m[1], m[2]) if n}
++    return got | spelled(text)
++
++
++def spelled(line):
++    return {(WORDS.index(x.lower()) + 2, m["unit"].lower()) for m in SPELLED.finditer(line) for x in (m[1], m[2] or "") if x.lower() in WORDS}
++
++
++def unheld(lines, pack):
++    held = " ".join(str(r.get(k) or "") for r in pack.values() for k in ("text", "compare"))
++    loose = " ".join(str(r.get(k) or "") for r in pack.values() for k in ("why", "background"))
++    out = []
++    for line in lines if held.strip() else ():
++        for year in sorted((set(YEAR.findall(line)) & set(YEAR.findall(loose))) - set(YEAR.findall(held))):
++            out.append(f"the year {year} stands only in a fact's background, never in a confirmed fact: leave it out")
++        if spelled(line) - lengths(held):
++            m = next(m for m in SPELLED.finditer(line) if spelled(m[0] + line[m.end():]) - lengths(held))
++            words = re.match(r"\w+(?:[- ](?:to|or|and)[- ]\w+)?[- ]\w+", line[m.start():])[0]
++            out.append(f"“{words}” is a length of time no confirmed fact gives: leave it out")
++    return out
++
++
++def problems(lines, texts, pack):
++    said = [re.sub(r"\s+", " ", str(x or "").replace("*", "")) for x in lines if x]
++    told, whole, out = " ".join(str(t or "") for t in texts), " ".join(said), []
++    if not told.strip():
++        return out
++    out += unheld(said, pack)
++    for line in said:
++        if m := APPROX.search(line):
++            out.append(f"“{line[max(0, m.start() - 10):m.end() + 25].strip()}” lacks its figure: the sentence is broken")
++        m = FIRST.search(line)
++        if m and re.search(r"(?i)\bfirst time\b", told) and not re.search(rf"(?i)\bfirst (?:[a-z-]+ )?{m[1]}\b", told):
++            out.append(f"“{m[0]}” is not what the fact counts: it says “{re.search(r'(?i)[^,.;]{0,50}first time[^,.;]{0,30}', told)[0].strip()}”")
++        if m := PEOPLE.search(line):
++            out.append(f"“{m[0]}”: an index or a share does, people don't")
++    measured = {m[1] or m[3] for m in MEASURE.finditer(told)}
++    for name in measured:
++        if re.search(r"(?i)\b(?:profit|margin)\b", whole) and not re.search(rf"(?i)\b{name}\b", whole):
++            for line in said:
++                # the same figure stands on the slide, and the fact ties it to that measure in its own clause
++                near = [p[0] for p in PERCENT.finditer(whole) if re.search(rf"(?i){name}[^,.;]{{0,60}}{re.escape(p[0])}", told)]
++                if near and re.search(r"(?i)\b(?:profit|margin)\b", line):
++                    out.append(f"{near[0]} is the {name} figure in its fact, and the slide calls it “{re.search(r'(?i)(?:[a-z.]+ )?(?:profit margin|profit|margin)', line)[0]}”: name the {name} and what it leaves out")
++                    break
++    return list(dict.fromkeys(out))
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index 8473d1bc..0722f99b 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -370,6 +370,9 @@ def problems(n, s, prev, nxt, pack, allowed):
+     out += turned(s, pack)
+     import claims                       # what the figures say, judged against this slide's OWN cited rows only (E-291, E-320)
+     out += claims.slide(s, rows, pack)
++    import desk_asks                    # what the desk asked to change on earlier posts and the words alone show
++    out += desk_asks.problems([y for k in ("title", "heading", "sub", "dek", "rows", "items", "bullets", "copy") if s.get(k)
++                               for y in claims.field_text(s[k]).split("\n")], [r.get("text") for r in rows], pack)
+     if OUTLETS.search(json.dumps(public(s), ensure_ascii=False)):
+         out.append("names a news outlet")
+     return out
+diff --git a/engine/test_desk_asks.py b/engine/test_desk_asks.py
+new file mode 100644
+index 00000000..769fc73e
+--- /dev/null
++++ b/engine/test_desk_asks.py
+@@ -0,0 +1,52 @@
++"""desk_asks.py on the lines of saved posts that the desk sent back, each with the line that says it right"""
++import json
++import pathlib
++
++import pytest
++
++import desk_asks as D
++
++EIGHT = "NSE's unique registered investor base crossed 14 crore on December 17, 2026, adding one crore investors in eight months."
++PACK = {"F03": {"text": EIGHT, "background": "Additions of one crore investors now take six to eight months."},
++        "F02": {"text": "As of September 30, 2026, Scripbox manages over ₹22,000 crore.", "background": "A digital wealth manager founded in 2012."},
++        "F01": {"text": "Lupin sold Medquimica.", "background": "Part of the group since 2015.", "compare": "Lupin has owned Medquimica since 2015"},
++        "F12": {"text": "Brent rose 1.5%.", "compare": "a rebound from four-month lows"}}
++AE = "AE Group estimates its EBITDA margin will be above 30%, compared with Belrise's 12.4% EBITDA margin in FY26."
++YIELD = "The 1-year implied yield fell, dipping below 4% for the first time in over one month."
++
++
++@pytest.mark.parametrize("line, texts, word", [
++    ("Adding another crore now takes six to eight months.", [EIGHT], "six to eight months"),
++    ("The firm, founded in 2012, helps families invest.", [EIGHT], "2012"),
++    ("The index has fallen for four weeks in a row.", [EIGHT], "four weeks"),
++    ("AE Group's profit margin is above 30%.", [AE], "EBITDA"),
++    ("The one-year rate fell, the first drop in over a month.", [YIELD], "first drop"),
++    ("Nearly small investors together held of Vedanta Aluminium Metal.", [EIGHT], "broken"),
++    ("Indian retail investors finish below the open", [EIGHT], "people don't"),
++])
++def test_the_desks_request_is_found(line, texts, word):
++    assert any(word in x for x in D.problems([line], texts, PACK)), D.problems([line], texts, PACK)
++
++
++@pytest.mark.parametrize("line, texts", [
++    ("NSE added one crore investors in eight months.", [EIGHT]),
++    ("Lupin has owned the arm since 2015.", [EIGHT]),              # stands in a comparison: the desk accepted it
++    ("Brent rose from four-month lows.", [EIGHT]),
++    ("AE Group's EBITDA margin is above 30%.", [AE]),
++    ("The rate fell below 4% for the first time in over a month.", [YIELD]),
++    ("Nearly 20 lakh small investors together held 11.3% of the company.", [EIGHT]),
++    ("Bank Nifty finished below the open.", [EIGHT]),
++])
++def test_the_right_line_stays(line, texts):
++    assert not D.problems([line], texts, PACK)
++
++
++def test_nothing_is_said_without_facts():
++    assert not D.problems(["Adding another crore takes six months."], [], {})
++
++
++def test_slide_build_asks_it():
++    import slide_build as S
++    slide = {"type": "rows", "heading": "NSE adds one crore investors", "copy": ["Adding another crore now takes six to eight months."], "cite": "F03"}
++    got = S.check(slide, PACK) if hasattr(S, "check") else S.check_all({"slides": [{}, slide]}, [2], PACK, [])
++    assert "six to eight months" in json.dumps(got, ensure_ascii=False)

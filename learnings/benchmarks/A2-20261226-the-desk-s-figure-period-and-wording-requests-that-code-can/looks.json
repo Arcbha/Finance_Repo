@@ -1,0 +1,1484 @@
+[
+{
+"slug": "evening-2026-12-18-v2",
+"bought": "2026-12-26T07:33:45Z",
+"tokens": 10699,
+"before": "2026-12-26T07:32:03Z",
+"desk": [
+"desk: slide 3: Replace the tangled dek and body with a plain account of the record and the nine-session run.",
+"desk: slide 2: Drop 'reported schedule' and the unnamed rally; explain index options and give the reason for the change.",
+"desk: slide 4: Make the change clearly future, since BSE's current ₹375 charge is above NSE's ₹307."
+],
+"other": [
+"slide 1: ‘BSE Limited will cut share trading fees from 1 January 2027.’ — The headline is about NSE's share price, then this jumps to BSE's fees without saying how ",
+"slide 2: ‘under the reported schedule’ — No schedule has been shown or named, and I don't know who reported it.",
+"slide 2: ‘The fee reset comes after a rally at the rival exchange.’ — The rival is not named and 'rally' is not said to be a share price rise. I also can't tell",
+"slide 2: ‘BSE cash segment’ — 'Cash segment' is not explained. I had to guess it means ordinary share trades.",
+"slide 2: ‘BSE index options’ — 'Index options' is never explained.",
+"slide 3: ‘the reported peak at NSE put its shareholders at a new high’ — I had to guess that this means NSE's share price hit a record. Shareholders being 'at a ne",
+"slide 3: ‘The fee comparison starts with ordinary share trades.’ — No fee comparison has been introduced on this slide, and the next sentence goes back to th",
+"slide 3: ‘with gains over 18% of its price during the run’ — The wording is tangled. I had to guess that the share price rose more than 18% over the ni",
+"slide 4: ‘Options charges use a different amount.’ — It does not say a different amount of what. This only becomes clearer with 'premium' on sl",
+"slide 5: ‘Similar fees don't mean similar stock prices.’ — Nothing before this suggested that fees would set share prices, and I can't tell whether '",
+"slide 7: ‘earnings also depend on what gets traded’ — It does not say which kinds of trades earn the exchanges more or less.",
+"slide 7: ‘That activity feeds both exchange earnings.’ — 'Feeds' is a metaphor, and 'both exchange earnings' reads awkwardly after a sentence that ",
+"slides [6, 6]: India's top ten most valuable companies told twice",
+"slides [7, 7]: Trading activity lifts exchange earnings told twice",
+"reader score 3 < 4",
+"resting elements used: photo of a woman with a magnifying glass in a top picture band (midday-2026-12-24-v3, evening-2026-12-24-v2); painted crown held between two hands in a top band (midday-2026-12-25-v4, evening-2026-12-24-v2)"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+3,
+11
+]
+},
+{
+"slug": "evening-2026-12-19-v2",
+"bought": "2026-12-25T20:22:43Z",
+"tokens": 14900,
+"before": "2026-12-25T20:21:06Z",
+"desk": [
+"desk: slide 6: Replace the vague 'weakness' with the confirmed reasons, and make the comparison day clear.",
+"desk: slide 7: State the actual minimum spending rules, in past tense because the buyback is on hold.",
+"desk: slide 4: Say plainly that ₹400 was the maximum buying price."
+],
+"other": [
+"slide 2: ‘Its shareholders had a proposed spending limit, not a promis’ — Shareholders don't have a spending limit, the company does. I had to guess this means ₹965",
+"slide 3: ‘At the board's maximum price, that is the buyback's size.’ — The maximum price has not been stated, and 'that' is unclear. I had to work out that it me",
+"slide 3: ‘The percentage measures the share count.’ — I couldn't tell what distinction this is making. It seems to mean 2.22% is a share of the ",
+"slide 3: ‘Follow The Rupee Magazine for buyback price caps.’ — No price cap has been mentioned or explained, so the line comes out of nowhere.",
+"slide 4: ‘Price example: At ₹400 a share, shareholders would get the m’ — It never plainly says ₹400 is the maximum price. 'Example' makes it sound hypothetical, an",
+"slide 5: ‘The rule leaves the buyback to public shareholders and passe’ — No rule was introduced, since the headline says the company excluded promoters. 'Passes up",
+"slide 6: ‘Patanjali Foods closed at ₹311.40 on Friday’ — The next line says 'On 18 December' and a later one says the fall is from Thursday's close",
+"slide 6: ‘The company cited weakness as a reason for the hold.’ — It doesn't say weakness in what: the share price, the market or the business. This is the ",
+"slide 7: ‘Patanjali Foods must meet spending rules for a buyback’ — The spending rules are never stated, so I don't know what the company must do.",
+"slide 7: ‘Any revised budget would tell shareholders what the minimum ’ — A minimum spend was never introduced, and I couldn't follow what it is 'based on' or why i",
+"slide 7: ‘The rules tied to the old budget no longer bind.’ — Neither the rules nor whom they bound has been explained. This also seems to jump from the",
+"slide 8: ‘Patanjali Foods shareholders can see which proposed conditio’ — It is unclear whether this means the changes can be seen now or in a future post by follow",
+"reader score 2 < 4"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+0,
+12
+]
+},
+{
+"slug": "evening-2026-12-19-v2",
+"bought": "2026-12-25T22:41:51Z",
+"tokens": 11434,
+"before": "2026-12-25T21:49:04Z",
+"desk": [
+"desk: slide 6: Replace the unclear dek, which still reads exactly as the last review flagged it."
+],
+"other": [],
+"commit": "0528c38ef538b23b7d870ce181d7c969106cffc7",
+"fixes": [
+{
+"slide": 6,
+"change": "Replace the unclear dek, which still reads exactly as the last review flagged it.",
+"set": {
+"dek": "For shareholders, the stock slipped 0.51% on Friday, 18 December, from Thursday’s ₹313 close."
+}
+}
+],
+"figures": [],
+"state": "0528c38ef538b23b7d870ce181d7c969106cffc7",
+"quoted": [
+0,
+0
+]
+},
+{
+"slug": "evening-2026-12-21-v3",
+"bought": "2026-12-24T08:07:43Z",
+"tokens": 27106,
+"before": "2026-12-24T08:04:15Z",
+"desk": [
+"desk: slide 3: Redraw the picture to show the cover's winged car in a new pose beside the signing hand. Remove the cropped orange sliver.",
+"desk: slide 4: Remove the unconfirmed European customers claim and the repeated cash details.",
+"desk: slide 5: Remove the unconfirmed reason for the share price rise."
+],
+"other": [
+"slide 2: ‘What does that cash buy for shareholders?’ — The slide asks a question and does not answer it. The rows below only say how the price is",
+"slide 3: ‘a wholly owned step-down subsidiary’ — 'Step-down' is a legal term that is never explained.",
+"slide 3: ‘signed the share purchase agreement with CAPZA’ — CAPZA is never introduced. I had to guess that it is the seller.",
+"slide 3: ‘Follow The Rupee Magazine for how aircraft orders become sal’ — Aircraft orders have not been mentioned, so this is a jump from a story about an acquisiti",
+"slide 4: ‘exposure to European customers alongside Indian manufacturin’ — No European customers have been introduced, and I had to guess that they are AE Group's.",
+"slide 6: ‘AE Group's estimated profit share is higher’ — 'Profit share' sounds like a split of profits, and the headline does not say what it is hi",
+"slide 6: ‘AE Group keeps more of its sales as profit on paper.’ — 'On paper' has to be decoded, and the slide does not say who made the estimate.",
+"slide 6: ‘Belrise Industries manufacturing profit margin, second quart’ — The year is not given, and it is unclear what kind of profit margin this is or whether it ",
+"slide 7: ‘Regulatory approvals are the next hurdle for shareholders.’ — Approvals were not mentioned earlier, the slide does not say which ones are needed, and it",
+"slide 7: ‘(picture of a blank lined sheet and a pen)’ — The picture is effectively empty and shows nothing about aerospace, defence or a sales tar",
+"slide 8: ‘The next approval update matters to its shareholders.’ — 'Its' has no named company on this slide.",
+"slides [2, 4]: Cash payment, subject to price adjustment told twice",
+"slides [3, 4]: Agreement to buy into aircraft manufacturing through the UK subsidiary told twice",
+"reader score 3 < 4",
+"cover loop: fail: Instead of one wing gently flexing, an extra wing-like surface sprouts upward, crosses the subtitle text, then vanishes."
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": "8fee11503a64527203d0966841dcbf96786d6ddb",
+"quoted": [
+7,
+10
+]
+},
+{
+"slug": "evening-2026-12-21-v3",
+"bought": "2026-12-24T09:11:45Z",
+"tokens": 25298,
+"before": "2026-12-24T08:07:43Z",
+"desk": [
+"desk: slide 6: Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor."
+],
+"other": [
+"slide 3: ‘The group would buy 100% of Audeline Investments’ — 'The group' is unclear, since AE Group is also called a group in the same sentence and I h",
+"slide 3: ‘That brings aircraft manufacturing into view for its shareho’ — 'Into view' is a figure of speech, and I had to guess whether it means ownership, future e",
+"slide 3: ‘Follow The Rupee Magazine for how aircraft orders become sal’ — Aircraft orders have not been mentioned, so this is a jump with nothing before it to set i",
+"slide 6: ‘AE Group est. profit margin above 30%’ — The slide does not say who estimated it, for what period, or what kind of profit it measur",
+"slide 6: ‘Belrise Industries manufacturing profit margin, second quart’ — The year is not given, and 'manufacturing profit margin' is not explained.",
+"slide 6: ‘Belrise Industries shareholders cannot assume the gap will l’ — No reason is given, such as AE Group's size or the cost of the deal, so I had to guess why",
+"slide 7: ‘[picture of a blank lined sheet and a pen]’ — The picture is essentially an empty page and shows nothing about aerospace, defence or a s",
+"slides [1, 3, 4]: Agreement to buy a Spanish aircraft-parts maker, taking Belrise beyond car parts told twice",
+"slides [2, 3, 4]: AE Group makes aircraft structures in Spain told twice",
+"reader score 3 < 4",
+"cover loop: fail: A large wing swings steeply up into the dek, its orange tip covering words, instead of gently flexing."
+],
+"commit": "4e37b3c7b72f3e6e2135b83154ebbe799fd0f461",
+"fixes": [
+{
+"slide": 6,
+"change": "Name the margin as EBITDA and explain it, because plain 'profit' misleads a first-time investor.",
+"set": {
+"headline": "AE Group's estimated margin is above Belrise Industries' figure",
+"dek": "EBITDA margin is the sales share left after running costs, before interest, tax and write-downs. Any lift to Belrise Industries' group profit is still unproven for shareholders.",
+"body": [
+{
+"name": "AE Group est. EBITDA margin",
+"value": "above 30%"
+},
+{
+"name": "Belrise Industries manufacturing margin, second quarter",
+"value": "13.5%"
+}
+]
+}
+}
+],
+"figures": [],
+"state": "4e37b3c7b72f3e6e2135b83154ebbe799fd0f461",
+"quoted": [
+5,
+6
+]
+},
+{
+"slug": "evening-2026-12-21-v4",
+"bought": "2026-12-25T13:45:11Z",
+"tokens": 8909,
+"before": "2026-12-25T13:43:38Z",
+"desk": [
+"desk: slide 4: Remove the confusing new-shares line and the repeated estimate, and state plainly who receives the money."
+],
+"other": [
+"slide 2: ‘Pernod Ricard India's proposed sale has a reported estimate’ — The headline does not say what is being estimated (sale size, company value or price), so ",
+"slide 2: ‘That estimate came before the confidential draft filing.’ — No confidential filing has been mentioned yet (slide 1 only says it files for an IPO), and",
+"slide 2: ‘An offer for sale passes sale proceeds to the shareholder, h’ — 'Offer for sale' appears before it is explained as a sale of existing shares, which only c",
+"slide 3: ‘Prospective shareholders can now place the proposal at the f’ — I could not tell what 'place the proposal' means. I guessed it means the IPO is still at a",
+"slide 4: ‘New shares would bring money into the business.’ — It follows a line saying only existing shares would be sold, so it reads as if new shares ",
+"slide 5: ‘Prospective shareholders have more than Absolut to assess’ — It assumes I had been judging the business by Absolut alone, although the earlier slide na",
+"slide 6: ‘Carlsberg India closes its seller-only IPO’ — The story jumps from Pernod Ricard to a beer company with nothing to say why it is here or",
+"slide 6: ‘seller-only IPO’ — This is a new label for what earlier slides call an offer for sale, and I had to decode it",
+"slide 7: ‘Pernod Ricard India's filing leaves bidding dates open’ — 'Leaves dates open' could mean bidding is open or that the dates are not yet decided.",
+"slide 7: ‘Three mainboard and three SME IPOs open this week, together ’ — It has no stated link to Pernod Ricard, and 'mainboard' and 'SME IPOs' are not explained.",
+"slides [1, 2, 4]: $1 billion told twice",
+"slides [1, 2, 4]: Indian business gets none told twice",
+"reader score 2 < 4"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+1,
+10
+]
+},
+{
+"slug": "evening-2026-12-21-v4",
+"bought": "2026-12-25T14:45:19Z",
+"tokens": 9207,
+"before": "2026-12-25T13:46:29Z",
+"desk": [
+"desk: slide 4: Name whose shares are sold, since \"parent's shares\" reads as French parent stock. Shift the body to what applicants gain."
+],
+"other": [
+"slide 4: ‘Pernod Ricard India applicants would buy the parent’s shares’ — At first read, \"the parent's shares\" sounded like shares in the French parent company. I h",
+"slides [2, 4]: Parent is selling shares it already owns (offer for sale) told twice"
+],
+"commit": "e6b03bd5302f844e3d5e9f20d801da6c897de364",
+"fixes": [
+{
+"slide": 4,
+"change": "Name whose shares are sold, since \"parent's shares\" reads as French parent stock. Shift the body to what applicants gain.",
+"set": {
+"headline": "Applicants would buy Pernod Ricard India shares from its parent",
+"dek": "The parent company owns these shares in the Indian business today.",
+"body": [
+"An IPO allotment would make successful applicants part-owners of that Indian business."
+]
+}
+}
+],
+"figures": [],
+"state": "e6b03bd5302f844e3d5e9f20d801da6c897de364",
+"quoted": [
+1,
+1
+]
+},
+{
+"slug": "evening-2026-12-21-v4",
+"bought": "2026-12-25T14:46:44Z",
+"tokens": 8228,
+"before": "2026-12-25T14:45:19Z",
+"desk": [
+"desk: slide 4: Replace the dek, which repeats slide 2's point about owned shares; name the parent and its brands. Name the company in the body."
+],
+"other": [
+"slides [2, 4]: shares it already owns told twice"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+0,
+0
+]
+},
+{
+"slug": "evening-2026-12-21-v5",
+"bought": "2026-12-25T21:01:02Z",
+"tokens": 10717,
+"before": "2026-12-25T19:51:31Z",
+"desk": [
+"desk: slide 2: Name certificates of deposit, explain them, and turn the fragment row into a clear one.",
+"desk: slide 4: Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6.",
+"desk: slide 5: Stop repeating the 14-day and 28-day terms already printed on slide 4."
+],
+"other": [
+"slide 2: ‘Certificates / maturing / Dec 21–Mar 31’ — The headline says 'bank deposits' and the table says 'Certificates'. It never says these a",
+"slide 2: ‘Paying / bank treasuries’ — The table row reads like a fragment. I had to work out that it means bank treasury teams a",
+"slide 4: ‘RBI lends nearly 5 trillion rupees’ — It does not say when or over what period. It is also larger than the 3 trillion shortfall,",
+"slide 4: ‘The loan terms explain why banks are asking for more time.’ — No earlier slide said banks were asking for more time, so this is a jump.",
+"slide 4: ‘Repo loans ran 14 and 28 days.’ — 'Repo' is never explained.",
+"slide 5: ‘Past VRR operations ran 14 and 28 days.’ — 'VRR' is never expanded or explained. I had to guess it is the same as the repo loans on s",
+"slide 7: ‘RBI plans to favour loans of varying lengths’ — It is unclear what these loans are favoured over, or whether this means the two- to three-",
+"slide 7: ‘bulk deposits come due’ — 'Bulk deposits' is a new term. I cannot tell if these are the 'certificates' on slide 2.",
+"slide 7: ‘VRRs of varying maturities will take priority over other too’ — 'VRRs' is unexplained and the 'other tools' are never named.",
+"slides [4, 5]: 14 and 28 days told twice",
+"slides [4, 5]: two- or three-month told twice",
+"slides [4, 6]: Tax outflows told twice",
+"reader score 3 < 4"
+],
+"commit": "7d4a8fdac8cef4b002415777fb109e434277a28d",
+"fixes": [
+{
+"slide": 2,
+"change": "Name certificates of deposit, explain them, and turn the fragment row into a clear one.",
+"set": {
+"headline": "Bank deposit certificates worth 6.7 trillion rupees come due",
+"dek": "Bank treasury teams, which manage money, must repay these certificates of deposit. Banks sell them to raise funds.",
+"body": [
+{
+"name": "Certificates of deposit",
+"value": "maturing",
+"change": "Dec 21–Mar 31"
+},
+{
+"name": "Repaid by",
+"value": "banks"
+}
+]
+}
+},
+{
+"slide": 4,
+"change": "Add the two-week period, explain repo and VRR, and remove points repeated on slides 5 and 6.",
+"set": {
+"headline": "RBI lends nearly 5 trillion rupees in two weeks",
+"dek": "This temporary cash helped banks facing tax outflows.",
+"body": [
+"In a repo, banks pledge securities to borrow cash from the RBI.",
+"These variable-rate repo (VRR) loans ran 14 and 28 days.",
+"Banks have asked the RBI for more of them."
+]
+}
+},
+{
+"slide": 5,
+"change": "Stop repeating the 14-day and 28-day terms already printed on slide 4.",
+"set": {
+"body": [
+"Some banks expect this longer-term cash from the RBI in the coming weeks."
+]
+}
+}
+],
+"figures": [],
+"state": "7d4a8fdac8cef4b002415777fb109e434277a28d",
+"quoted": [
+3,
+9
+]
+},
+{
+"slug": "evening-2026-12-24-v2",
+"bought": "2026-12-26T00:54:06Z",
+"tokens": 14239,
+"before": "2026-12-26T00:52:36Z",
+"desk": [
+"desk: slide 3: Replace the unsupported claim that lending drove most growth with the confirmed lending share. Explain direct costs on slide 4.",
+"desk: slide 5: Remove the unclear filing sentence and explain the offer for sale once.",
+"desk: slide 7: Say the window is for listing, and separate the next draft from December's filing."
+],
+"other": [
+"slide 2: ‘Its shareholders went from a net loss to a net profit.’ — Slide 1 says the company made the loss and profit, so I had to guess why it is now the sha",
+"slide 2: ‘The sales figures show what changed alongside that result.’ — No sales figures are on this slide, and 'what changed' and 'alongside' don't say what I am",
+"slide 3: ‘Sales alone don’t tell you what remained after direct costs.’ — 'Direct costs' is never explained, so I don't know which costs are meant.",
+"slide 4: ‘Margin H1FY27’ — 'H1FY27' is unexplained shorthand, and I had to guess it means April–September 2026. 'Marg",
+"slide 4: ‘Its shareholders can see what was left from sales before the’ — It is unclear why this is framed around shareholders, or what the 'other expenses' are.",
+"slide 5: ‘The filing shows which results buyers can read.’ — 'The filing' has not been introduced yet, and I could not tell what 'which results buyers ",
+"slide 7: ‘The expected window for prospective shareholders runs from l’ — It doesn't say what the window is for: listing, applying for shares or something else.",
+"slide 7: ‘The company is likely to file its updated draft IPO papers.’ — Slide 6 says updated papers were already filed on December 8, so I can't tell whether this",
+"slides [3]: Revenue growth told twice",
+"slides [5]: Existing shares being sold told twice",
+"reader score 3 < 4"
+],
+"commit": "f06aa7e80b5cbe867f01d2dbf193cb4d6d919d52",
+"fixes": [],
+"figures": [],
+"state": "f06aa7e80b5cbe867f01d2dbf193cb4d6d919d52",
+"quoted": [
+7,
+8
+]
+},
+{
+"slug": "evening-2026-12-24-v2",
+"bought": "2026-12-26T02:03:39Z",
+"tokens": 15047,
+"before": "2026-12-26T02:01:37Z",
+"desk": [
+"desk: slide 3: Replace the tail-fluke picture with the cover's hands and liquid-filled phone in a new pose, shown uncropped."
+],
+"other": [
+"slide 2: ‘Its shareholders can compare PhonePe’s half-year profit with’ — \"Its\" comes before PhonePe is named in the sentence, and I could not tell why shareholders",
+"slide 3: ‘Lending services’ share nearly doubled, to 18.45% from 9.49%’ — It does not say share of what. I had to guess it means share of revenue, and \"share\" could",
+"slide 3: ‘Follow The Rupee Magazine to see what sales leave after cost’ — \"What sales leave\" is awkward, and it reads as if I must follow the page to find out, when",
+"slide 3: ‘Illustration of a large red tail with white streams falling ’ — I had to decode the picture and could not tell what the tail stands for or how it relates ",
+"slide 4: ‘Gross profit margin, April–September 2026 ₹3,781 crore’ — A \"margin\" usually means a percentage, but this is a rupee amount, so I had to work out th",
+"reader score 3 < 4"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+3,
+5
+]
+},
+{
+"slug": "evening-2026-12-24-v2",
+"bought": "2026-12-26T03:20:36Z",
+"tokens": 15655,
+"before": "2026-12-26T02:03:39Z",
+"desk": [
+"desk: slide 3: Show the whole phone and both ends uncropped, with a clear liquid level so it reads as a filled phone."
+],
+"other": [
+"slide 3: ‘lending services’ share of PhonePe’s business nearly double,’ — 'Share of PhonePe's business' does not say what is measured, such as revenue, loans or cus",
+"slide 3: ‘Shareholders saw lending services’ share’ — I could not tell which shareholders are meant or what 'saw' means here, such as whether th",
+"slide 3: ‘Picture of a hand holding a phone’ — The phone looks like a see-through red pane with fingers showing through it instead of a s",
+"slides [2, 3]: April–September 2026 told twice",
+"reader score 3 < 4"
+],
+"commit": "4bda49253c7766a32a7d610eeabea63131154be1",
+"fixes": [
+{
+"slide": 3,
+"change": "Show the whole phone and both ends uncropped, with a clear liquid level so it reads as a filled phone."
+}
+],
+"figures": [],
+"state": "4bda49253c7766a32a7d610eeabea63131154be1",
+"quoted": [
+1,
+2
+]
+},
+{
+"slug": "evening-2026-12-24-v2",
+"bought": "2026-12-26T03:22:35Z",
+"tokens": 13953,
+"before": "2026-12-26T03:20:36Z",
+"desk": [
+"desk: slide 3: Remove the repeated April–September 2026, drop the vague 'earlier share' wording, and name shareholders.",
+"desk: slide 3: Reframe the same phone smaller, showing both ends uncropped inside the photo band. Keep the liquid level and remove the drip."
+],
+"other": [
+"slide 3: ‘nearly double their earlier share of 9.49%’ — \"Earlier\" does not name a period, so I had to guess that it means April–September 2025 and",
+"slide 3: ‘Picture: a hand holding a phone filled with red liquid that ’ — I could not tell what the red, leaking phone has to do with higher sales or lending. Red a",
+"reader score 3 < 4"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+0,
+1
+]
+},
+{
+"slug": "evening-2026-12-24-v2",
+"bought": "2026-12-26T04:48:38Z",
+"tokens": 13327,
+"before": "2026-12-26T03:22:35Z",
+"desk": [
+"desk: slide 3: Name shareholders in the body line, as the last review asked.",
+"desk: slide 3: Show the whole phone, smaller, with both ends inside the photo band. Fill it with level red liquid, without folds or drips."
+],
+"other": [
+"slide 3: ‘[Picture: close-up of a hand holding a phone filled with a r’ — The large phone in the picture shows no app, payment or text, only a red shape that looks "
+],
+"commit": "e9e4d6ef8df85f83cb3cc4af49c43e2fc7121bf9",
+"fixes": [
+{
+"slide": 3,
+"change": "Name shareholders in the body line, as the last review asked.",
+"set": {
+"body": [
+"Shareholders can see lending services brought in 18.45% of that revenue in April–September 2026."
+]
+}
+},
+{
+"slide": 3,
+"change": "Show the whole phone, smaller, with both ends inside the photo band. Fill it with level red liquid, without folds or drips."
+}
+],
+"figures": [],
+"state": "e9e4d6ef8df85f83cb3cc4af49c43e2fc7121bf9",
+"quoted": [
+0,
+0
+]
+},
+{
+"slug": "evening-2026-12-24-v4",
+"bought": "2026-12-26T05:30:37Z",
+"tokens": 14287,
+"before": "2026-12-26T05:28:37Z",
+"desk": [
+"desk: slide 7: Correct the body: the fact says first time below 4% in over a month, not first drop.",
+"desk: slide 3: Say the early gain reversed, so it does not contradict the lower close.",
+"desk: slide 6: Replace the unexplained 'other way' with what the buying means."
+],
+"other": [
+"slide 2: ‘The rupee closes at 92.93 per dollar’ — Slide 1 says it closed 0.1% lower, but this slide compares only with a week earlier and gi",
+"slide 3: ‘Rupee gains 8 paise from previous close early Thursday’ — After being told the rupee closed lower, I am suddenly told it gained. Nothing says this w",
+"slide 5: ‘Brent falls about 3.5% from Tuesday’s close on Wednesday’ — The jump to oil is not set up. The slide never says whether cheaper oil helped or hurt the",
+"slide 6: ‘The trades by foreign institutional investors went the other’ — 'The other way' from what is not said. The previous slide was about oil falling, so I had ",
+"slide 7: ‘The one-year dollar booking rate dipped below 4%’ — 'Dollar booking rate' is jargon, and the slide does not say what the 4% is a percentage of",
+"slide 7: ‘The one-year dollar booking rate fell, the first drop in ove’ — No day, earlier level or cause is given, and it is not connected to why the rupee closed l",
+"reader score 2 < 4"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": "8da4919b40f857a8ae3ecabfe61f14f7e5bea7d1",
+"quoted": [
+5,
+6
+]
+},
+{
+"slug": "evening-2026-12-24-v4",
+"bought": "2026-12-26T08:08:15Z",
+"tokens": 12036,
+"before": "2026-12-26T05:30:37Z",
+"desk": [
+"desk: slide 7: Explain booking as locking a future exchange rate, and the rate as its extra cost."
+],
+"other": [
+"slide 7: ‘The one-year dollar booking rate dipped below 4%’ — I don't know what a 'dollar booking rate' is. I had to guess it means the forward premium,",
+"slide 7: ‘Indian companies booking dollars faced a lower yearly extra ’ — 'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess ",
+"reader score 3 < 4"
+],
+"commit": "b2e7f1235af9e414dba9d270b1479f2cd871dbdf",
+"fixes": [
+{
+"slide": 7,
+"change": "Explain booking as locking a future exchange rate, and the rate as its extra cost.",
+"set": {
+"dek": "Indian companies booking dollars lock in a future exchange rate. They pay extra for that.",
+"body": [
+"Thursday marked the extra cost's first time below that level in over a month."
+]
+}
+}
+],
+"figures": [],
+"state": "b2e7f1235af9e414dba9d270b1479f2cd871dbdf",
+"quoted": [
+2,
+2
+]
+},
+{
+"slug": "evening-2026-12-24-v4",
+"bought": "2026-12-26T08:09:37Z",
+"tokens": 9158,
+"before": "2026-12-26T08:08:15Z",
+"desk": [
+"desk: slide 7: Explain booking as locking a future exchange rate, and 4% as the extra cost of doing so."
+],
+"other": [
+"slide 7: ‘1-year dollar booking rate dipped below 4%’ — I did not know what a 'dollar booking rate' is, or whether 4% is a price, an interest rate",
+"slide 7: ‘Indian companies booking dollars pay a smaller yearly extra ’ — 'Fix later dollars' is hard to parse. I had to guess it means locking in today a price for",
+"reader score 3 < 4"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+0,
+2
+]
+},
+{
+"slug": "midday-2026-12-17-v2",
+"bought": "2026-12-25T03:43:37Z",
+"tokens": 27554,
+"before": "2026-12-25T03:40:17Z",
+"desk": [
+"desk: slide 2: Credit the forecast to JPMorgan, replace the cushion metaphor and drop the unclear coverage line.",
+"desk: slide 3: Tone down \"reprieve\" for a single day's rise, and stop saying MCX sets Indian gold prices.",
+"desk: slide 1: Replace \"a moving gold price\" with plainer cover wording: the value of pledged gold keeps changing."
+],
+"other": [
+"slide 1: ‘lends against a moving gold price’ — I had to decode this to mean that the value of the gold backing its loans keeps changing.",
+"slide 2: ‘Gold could fall around 10% from September quarter levels’ — The slide does not say who is forecasting this. I had to guess it was JPMorgan.",
+"slide 2: ‘Gold-loan lenders could have a thinner cushion behind their ’ — 'Cushion' is a metaphor. I had to guess it means the gap between the gold's value and the ",
+"slide 2: ‘JPMorgan covers India's gold-loan lenders.’ — It does not connect to the price forecast or the bullets above, and 'covers' could be read",
+"slide 3: ‘Manappuram Finance gets a gold-price reprieve’ — The previous slide talks about a possible future fall, so the jump to a reprieve and rebou",
+"slide 4: ‘A smaller buffer can leave borrowers topping up or facing an’ — 'Buffer' is not explained, it is unclear what borrowers top up, and it does not say what g",
+"slide 4: ‘JPMorgan cut Manappuram Finance to Neutral from Overweight’ — 'Neutral' and 'Overweight' are not explained.",
+"slide 5: ‘Loan loss costs could climb to 1.5%’ — 'Loan loss costs' is not explained, and it does not say what the 1.5% is a share of.",
+"slide 5: ‘An auction can cover the debt.’ — It does not say that the pledged gold is auctioned when a borrower fails to repay.",
+"slide 5: ‘The rise would be 0.27 percentage points.’ — The starting figure and period are not stated directly, so I had to work them out.",
+"slide 6: ‘asset quality’ — The term is not explained.",
+"slide 7: ‘gold-loan lenders may see slower growth in lending against p’ — The 3% figure has no earlier growth rate to compare with, so I cannot tell how much slower",
+"slide 7: ‘without lending more of the gold's value’ — I had to guess this means giving a bigger loan for the same gold, which would make the loa",
+"reader score 3 < 4",
+"cover loop: fail: The cushion and earring visibly rise and settle, but at the peak the earring covers the subheading's words."
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+6,
+12
+]
+},
+{
+"slug": "midday-2026-12-17-v2",
+"bought": "2026-12-25T04:22:49Z",
+"tokens": 27051,
+"before": "2026-12-25T03:43:37Z",
+"desk": [
+"desk: slide 1: Replace the metaphor 'gold that moves' with 'gold whose price moves', so nobody pictures gold being carried.",
+"desk: slide 3: No fact shows Manappuram itself got a lift; headline the gold rise and drop the repeated growth line."
+],
+"other": [
+"slide 1: ‘lends against gold that moves’ — This is a metaphor I had to decode. I guessed 'moves' means the gold price changes, but it",
+"slide 2: ‘Gold-loan lenders could have less spare gold value protectin’ — 'Spare gold value protecting loans' is never explained. I had to guess it means the gap be",
+"slide 2: ‘This is JPMorgan's estimate.’ — 'This' does not say which claim it means: the 10% fall, the causes or the effect on lender",
+"slide 3: ‘Manappuram Finance gets a gold-price lift’ — It jumps from a predicted gold fall to a lift for the company. The slide shows gold rising",
+"slide 4: ‘If gold falls, borrowers may repay part or face auction.’ — The slides have not explained why a price fall would require a borrower to repay part of t",
+"slide 5: ‘Bad-loan costs could climb to 1.5%’ — It does not say 1.5% of what, so I cannot tell how large the cost is.",
+"slide 7: ‘Watch whether gold-loan lenders can grow without giving bigg’ — Nothing earlier said that lenders have been giving bigger loans for the same gold, or why ",
+"slide 7: ‘Loan balances could grow 3% versus the previous quarter’ — The next line calls this slower growth, but no earlier growth figure is given to compare i",
+"slides [1, 3, 4]: slower expected growth told twice",
+"reader score 3 < 4"
+],
+"commit": "bb9020e8217fe1e5d2fa9f43c2d12c818c3dd37b",
+"fixes": [
+{
+"slide": 1,
+"change": "Replace the metaphor 'gold that moves' with 'gold whose price moves', so nobody pictures gold being carried."
+},
+{
+"slide": 3,
+"change": "No fact shows Manappuram itself got a lift; headline the gold rise and drop the repeated growth line.",
+"set": {
+"headline": "Gold rose today for Manappuram Finance borrowers",
+"dek": "Today's rise gives gold borrowers some breathing room. Their pledged gold is worth more."
+}
+}
+],
+"figures": [],
+"state": "bb9020e8217fe1e5d2fa9f43c2d12c818c3dd37b",
+"quoted": [
+4,
+7
+]
+},
+{
+"slug": "midday-2026-12-17-v2",
+"bought": "2026-12-25T05:07:42Z",
+"tokens": 10904,
+"before": "2026-12-25T04:22:49Z",
+"desk": [
+"desk: slide 1: Name the change on the cover: JPMorgan lowered Manappuram Finance's rating from Overweight to Neutral.",
+"desk: slide 3: Reword so gold does not seem to rise only for Manappuram borrowers, and link to the forecast fall.",
+"desk: slide 2: State the period and comparison, and remove the ambiguous phrase 'this fall'."
+],
+"other": [
+"slide 1: ‘Manappuram Finance lends against gold whose price moves’ — The headline does not say what happened. I had to guess that a moving gold price is a risk",
+"slide 2: ‘Gold could fall around 10% from September quarter levels’ — It is not clear over what period the fall happens, or whether 'September quarter levels' m",
+"slide 2: ‘JPMorgan's estimate is for this fall.’ — 'This fall' can be read as the price drop or as the autumn season. The source of the 10% f",
+"slide 3: ‘Gold rose today for Manappuram Finance borrowers’ — It reads as if gold rose only for these borrowers. It also follows a slide about gold fall",
+"slide 3: ‘Follow The Rupee Magazine to see what backs gold loans’ — It looks like an ending in the middle of the story. The slides have already said that pled",
+"slide 4: ‘Cheaper gold covers less of a loan, so borrowers may repay p’ — It jumps from a shareholder rating to borrower repayment, just after a slide saying gold r",
+"slide 5: ‘Bad-loan costs could climb to 1.5% of loans’ — It does not say who made this estimate. 'Bad-loan costs' as a share of loans is also not e",
+"slide 5: ‘The rise would be 0.27 percentage points over the first half’ — I had to decode that this compares the second half of FY27 with the first half. It could a",
+"slide 7: ‘In Q3 FY27, gold-loan lenders may grow lending against pledg’ — 'Q3 FY27' is not explained in months, and 'more slowly' has no earlier growth rate to comp",
+"slides [4, 5]: auction of pledged gold told twice",
+"reader score 3 < 4"
+],
+"commit": "e506e96f743c910051fb7aee4c24878ac41b369f",
+"fixes": [
+{
+"slide": 1,
+"change": "Name the change on the cover: JPMorgan lowered Manappuram Finance's rating from Overweight to Neutral."
+},
+{
+"slide": 3,
+"change": "Reword so gold does not seem to rise only for Manappuram borrowers, and link to the forecast fall.",
+"set": {
+"headline": "Gold rose today, helping Manappuram Finance borrowers",
+"dek": "This helps gold borrowers, though JPMorgan still expects weaker prices. Their pledged gold is worth more today.",
+"body": [
+"Gold rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026. This price is from MCX, India's Multi Commodity Exchange."
+]
+}
+},
+{
+"slide": 2,
+"change": "State the period and comparison, and remove the ambiguous phrase 'this fall'.",
+"set": {
+"headline": "Gold could fall around 10% this December quarter",
+"dek": "JPMorgan sees October–December gold prices below July–September levels. Gold-loan lenders' pledged gold could cover less.",
+"body": [
+"A stronger US dollar presses on gold.",
+"Inflation worries and expected US rate rises weigh too.",
+"The forecast is for Indian gold prices."
+]
+}
+}
+],
+"figures": [],
+"state": "e506e96f743c910051fb7aee4c24878ac41b369f",
+"quoted": [
+6,
+8
+]
+},
+{
+"slug": "midday-2026-12-19-v2",
+"bought": "2026-12-25T03:57:33Z",
+"tokens": 27798,
+"before": "2026-12-25T03:55:39Z",
+"desk": [
+"desk: slide 4: Replace the forced index-fund comparison with when the window shut, why, and when it reopens."
+],
+"other": [
+"slide 2: ‘The buying comes with a rule, not a vote of confidence.’ — I had to decode this to mean that funds buy because they must copy the index, not because ",
+"slide 2: ‘Shares added to index’ — The slides do not say which FTSE index or when the shares are added, so I cannot tell whet",
+"slide 3: ‘On Friday, shareholders who bought at listing on 15 June 202’ — 'Friday' has no date.",
+"slide 4: ‘Vedanta Aluminium Metal closes its trading window’ — This is a jump from the previous slide. It gives no date or reason for the closure and doe",
+"slide 5: ‘Small holders are counted as those with authorised share cap’ — 'Authorised share capital' is not explained and sounds like a company's figure, not an inv",
+"slide 6: ‘At the October low, one share cost ₹334.20.’ — No October fall was mentioned earlier, and Friday's closing price is not given, so I do no",
+"slide 7: ‘Shareholders will learn whether the board approves a buyback’ — The meeting date of 22 December has already passed as of today, 25 December 2026, so this ",
+"reader score 3 < 4"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": "c8819929ddefb19649d8a60d826082a2acd48906",
+"quoted": [
+5,
+7
+]
+},
+{
+"slug": "midday-2026-12-19-v2",
+"bought": "2026-12-25T13:17:03Z",
+"tokens": 16922,
+"before": "2026-12-25T03:57:33Z",
+"desk": [
+"desk: slide 3: Stop dating the 33% fall to listing day, and give Vedanta Limited its full name.",
+"desk: slide 6: Drop the 30% figure, since a ₹349.80 close sits about 35% below ₹538. Date the close.",
+"desk: slide 3: 33% has no confirmed fact — cite one or remove it"
+],
+"other": [
+"slide 2: ‘Shareholders could see estimated demand from FTSE trackers.’ — \"See estimated demand\" is unclear, and FTSE and \"trackers\" are not explained here. I had t",
+"slide 2: ‘Shares added to index’ — It does not say which FTSE index or when the shares are added, so I can't tell whether the",
+"slide 3: ‘On 15 June 2026, shareholders who bought at listing were dow’ — The next line says trading began that same June day, so it reads as a 33% fall on the firs",
+"slide 4: ‘closes its trading window’ — The term is not explained directly. It could sound as if nobody can trade the shares.",
+"slide 4: ‘consider a share buyback’ — The buyback appears with no setup after the index story and the price fall, and the term i",
+"slide 4: ‘must wait until 48 hours after the outcome’ — It does not say what they must wait to do. I had to guess it means trading the company's s",
+"slide 5: ‘investors whose own share capital in the company is up to ₹2’ — \"Share capital\" is not explained. I can't tell whether it means market value, money invest",
+"slide 6: ‘At Friday's close, shareholders who bought near the peak wer’ — The Friday is undated and the closing price is not given. A 30% fall from the peak also si",
+"slide 6: ‘In October, one share touched a 52-week low of ₹334.20.’ — A 52-week low is puzzling for a stock listed only in June, and \"one share touched\" sounds ",
+"slide 7: ‘Shareholders still await the meeting’ — Read on 25 December, the 22 December meeting has already passed, so I don't know what was ",
+"slides [4, 7]: Board to consider a share buyback told twice",
+"reader score 2 < 4"
+],
+"commit": "ab86dc1bbe364d25e65c4a398815ad3defd76d68",
+"fixes": [
+{
+"slide": 3,
+"change": "Stop dating the 33% fall to listing day, and give Vedanta Limited its full name.",
+"set": {
+"dek": "Shareholders who bought at listing on 15 June 2026 are down 33%.",
+"body": [
+"Vedanta Aluminium Metal was carved out when Vedanta Limited split into four companies."
+]
+}
+},
+{
+"slide": 6,
+"change": "Drop the 30% figure, since a ₹349.80 close sits about 35% below ₹538. Date the close.",
+"set": {
+"dek": "Shareholders who bought near June's ₹538 peak have seen the price fall. It closed at ₹349.80 on 18 December.",
+"body": [
+"In October, the share price touched a 52-week low of ₹334.20, its lowest since listing."
+]
+}
+}
+],
+"figures": [
+{
+"slide": 3,
+"figure": "33%",
+"fact": "F01",
+"ok": false
+},
+{
+"slide": 6,
+"figure": "30%",
+"fact": "F03",
+"ok": false
+}
+],
+"state": "ab86dc1bbe364d25e65c4a398815ad3defd76d68",
+"quoted": [
+5,
+10
+]
+},
+{
+"slug": "midday-2026-12-19-v2",
+"bought": "2026-12-25T13:18:31Z",
+"tokens": 12420,
+"before": "2026-12-25T13:17:03Z",
+"desk": [
+"desk: slide 3: Name Vedanta Limited in full, replace 'that June day' with the listing date, and date the fall to 2026.",
+"desk: slide 5: Remove the misleading company-capital explanation; an investor's limit is unrelated to how many shares a company may issue."
+],
+"other": [
+"slide 2: ‘Trigger Shares in index’ — I had to guess that this means the funds buy once the stock is added to a FTSE index. The ",
+"slide 3: ‘and began trading that June day.’ — \"That June day\" points to a date that has not been mentioned on any earlier slide.",
+"slide 3: ‘The stock was down 33% this year for shareholders.’ — The stock only began trading in June, so I could not tell what starting point \"this year\" ",
+"slide 5: ‘Small investors are those whose authorised share capital is ’ — Authorised share capital is a company term, so it makes no sense as a description of an in",
+"reader score 2 < 4"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+0,
+4
+]
+},
+{
+"slug": "midday-2026-12-19-v2",
+"bought": "2026-12-25T16:48:04Z",
+"tokens": 8920,
+"before": "2026-12-25T15:38:40Z",
+"desk": [
+"desk: slide 5: Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small."
+],
+"other": [
+"slide 5: ‘Nearly small investors together held of Vedanta Aluminium Me’ — The sentence is broken: the number after 'Nearly' and the stake after 'held' are missing, ",
+"slides [5, 5]: 11.3% told twice",
+"reader score 3 < 4"
+],
+"commit": "4ba34af7d1307a37f6b10fc0c7cf742a64cb268f",
+"fixes": [
+{
+"slide": 5,
+"change": "Replace the broken body sentence, which lacks its figures, with a plain explanation of who counts as small.",
+"set": {
+"body": [
+"Here, small means holding up to ₹2 lakh in face value. Face value is a share's fixed base amount."
+]
+}
+}
+],
+"figures": [],
+"state": "4ba34af7d1307a37f6b10fc0c7cf742a64cb268f",
+"quoted": [
+1,
+1
+]
+},
+{
+"slug": "midday-2026-12-19-v2",
+"bought": "2026-12-25T16:49:15Z",
+"tokens": 8941,
+"before": "2026-12-25T16:48:04Z",
+"desk": [
+"desk: slide 5: State the 11.3% stake once, and replace the repetitive body with who counts as small."
+],
+"other": [
+"slide 5: ‘Small investors together hold a stake in Vedanta Aluminium M’ — The size of the stake is never given, so I cannot tell whether small investors own a lot o",
+"slide 5: ‘Nearly 20 lakh small retail shareholders shared that stake a’ — \"That stake\" points to an amount that was never stated, so I had to guess what they shared",
+"slides [5, 5]: Small investors own part of Vedanta Aluminium Metal told twice",
+"reader score 3 < 4"
+],
+"commit": "07f93140df1e4813eaf5c43f39bb08c6bb084c85",
+"fixes": [],
+"figures": [],
+"state": "07f93140df1e4813eaf5c43f39bb08c6bb084c85",
+"quoted": [
+1,
+2
+]
+},
+{
+"slug": "midday-2026-12-19-v3",
+"bought": "2026-12-26T00:20:09Z",
+"tokens": 9890,
+"before": "2026-12-26T00:18:47Z",
+"desk": [
+"desk: slide 2: Say the commission recommends pay; staff do not yet receive it.",
+"desk: slide 3: Put the headline in past tense, since the panel was formed over a year ago.",
+"desk: slide 7: Drop the unverified claim about the start date from the dek."
+],
+"other": [
+"slide 2: ‘Back pay for earlier months is the main cost.’ — The slides never say which months or what date the new pay counts from. 'Main cost' also s",
+"slide 4: ‘A 10% bill increase would cost around 0.5% of GDP over fy202’ — A 10% case appears with no setup after 'up to 20%'. I could not tell whether 'over fy2028-",
+"slide 4: ‘Back pay is part of that rise.’ — I had to guess whether the 0.3% of GDP in the headline sits inside the 0.5% or the 1%, or ",
+"slide 5: ‘the revision largely leaves their spending unaffected.’ — 'The revision' has not been named before. I had to guess that it means the pay and pension",
+"slide 5: ‘Higher real rates may raise savings instead of spending.’ — 'Real rates' is never explained, and interest rates have not come up before. It is unclear",
+"slide 6: ‘Purchases came sooner after Sixth and Seventh Pay Commission’ — 'Sooner' has no comparison: sooner than usual, or sooner than planned? It also follows 'no",
+"slides [3, 7]: November 2025 told twice",
+"reader score 3 < 4"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+2,
+6
+]
+},
+{
+"slug": "midday-2026-12-19-v3",
+"bought": "2026-12-26T02:57:55Z",
+"tokens": 15190,
+"before": "2026-12-26T01:29:06Z",
+"desk": [
+"desk: slide 4: Lead with the 10% case, place back pay inside it, and capitalise FY.",
+"desk: slide 3: Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
+],
+"other": [
+"slide 2: ‘Back pay for earlier months largely drives the cost.’ — The slides never say which earlier months are owed or from what date new pay applies, so I",
+"slide 4: ‘Back pay could add about 0.3% of GDP’ — I could not tell how this 0.3% relates to the 0.5% on the same slide or the 1% on slide 2,",
+"slide 4: ‘A 10% bill increase would cost around 0.5% of GDP over fy202’ — \"Over fy2028-29\" could mean during one financial year or across two years, and nothing ear",
+"slide 5: ‘Higher real interest rates, meaning rates after inflation, m’ — This is a jump: no slide says that interest rates are rising or why they would be higher.",
+"reader score 3 < 4"
+],
+"commit": "78a3d5182d6ad804f6bd58246c2f361c9598fd3f",
+"fixes": [
+{
+"slide": 4,
+"change": "Lead with the 10% case, place back pay inside it, and capitalise FY.",
+"set": {
+"headline": "A 10% pay bill rise could cost about 0.5% of GDP",
+"body": [
+"Morgan Stanley puts that cost over FY2028-29. Back pay accounts for about 0.3% of GDP within it."
+]
+}
+},
+{
+"slide": 3,
+"change": "Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
+}
+],
+"figures": [],
+"state": "78a3d5182d6ad804f6bd58246c2f361c9598fd3f",
+"quoted": [
+3,
+4
+]
+},
+{
+"slug": "midday-2026-12-19-v3",
+"bought": "2026-12-26T04:16:11Z",
+"tokens": 10372,
+"before": "2026-12-26T02:57:55Z",
+"desk": [
+"desk: slide 3: Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead."
+],
+"other": [
+"slides [2, 3]: Panel will recommend pay and pensions told twice"
+],
+"commit": "a4f48c2eef039d05e804bb0d60b16e1406dfcbc6",
+"fixes": [
+{
+"slide": 3,
+"change": "Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead."
+}
+],
+"figures": [],
+"state": "a4f48c2eef039d05e804bb0d60b16e1406dfcbc6",
+"quoted": [
+0,
+0
+]
+},
+{
+"slug": "midday-2026-12-20-v2",
+"bought": "2026-12-25T10:25:46Z",
+"tokens": 9911,
+"before": "2026-12-25T10:24:07Z",
+"desk": [
+"desk: slide 3: The dek says the subsidiary brings shareholders exposure, but it is being sold. Replace the dek."
+],
+"other": [
+"slide 2: ‘on a cash-free, debt-free basis’ — The term is never explained, so I don't know what it does to the money Lupin actually rece",
+"slide 2: ‘a sale of its Brazilian arm to Biolab Farma Genericos Ltda, ’ — I had to guess whether 'a business held since 2015' means the Brazilian arm or Biolab. 'Sh",
+"slide 3: ‘The Brazilian subsidiary brings shareholders exposure to pha’ — It says the subsidiary 'brings' exposure although it is being sold, so I couldn't tell whe",
+"slide 3: ‘Follow The Rupee Magazine to trace where sale money goes.’ — No slide says anything about how the sale money will be used, so this jumps to a question ",
+"slide 4: ‘Working capital can adjust the price.’ — 'Working capital' is not explained, and I can't tell how it would move the price up or dow",
+"slide 4: ‘Net debt can adjust it too.’ — 'Net debt' is not explained, and the direction of the adjustment is not given.",
+"slide 6: ‘Biolab Farma Genericos Ltda is the direct buyer’ — 'Direct' suggests there is also an indirect buyer, and I had to infer that this means its ",
+"slide 8: ‘Indian pharma investors can see what stays local.’ — I had to guess what 'what stays local' means, possibly the Brazil affiliate, and why that ",
+"reader score 3 < 4",
+"measured close to evening-2026-12-11 (top-3 0.796) but the review names nothing they share — look again at slide 03 vs evening-2026-12-11 03"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+5,
+8
+]
+},
+{
+"slug": "midday-2026-12-20-v3",
+"bought": "2026-12-25T22:48:33Z",
+"tokens": 12930,
+"before": "2026-12-25T21:58:56Z",
+"desk": [
+"desk: slide 2: Replace the repeated cover news with the regional split, and give the exchange's full name.",
+"desk: slide 5: Remove the circular wording and connect market value to the investor story.",
+"desk: slide 6: Replace the queue picture with one showing recognisably Indian people registering in an Indian setting."
+],
+"other": [
+"slide 3: ‘The middle age was 38 years in FY20. Now 37.6% of registered’ — It gives the old median age and then switches to the share of investors under 30, so the t",
+"slide 3: ‘Follow The Rupee Magazine to understand who owns listed shar’ — A sign-off appears in the middle of the story and raises ownership, which nothing before i",
+"slide 4: ‘Total client codes (each broker's investor account) rose fro’ — The sentence says what the figure rose from but not what it rose to, so I had to take that",
+"slide 5: ‘In rupees: add up what all the shares held by holders of NSE’ — The wording is circular ('shares held by holders of ... shares'), and I had to reread it t",
+"slide 5: ‘NSE-listed shares reach ₹508.3 lakh crore in value’ — The story jumps from investor numbers and accounts to market value without saying how they",
+"slide 6: ‘Registrations grew at a compound annual growth rate of 24.3%’ — 'Compound annual growth rate' and 'end-FY21' are not explained for a newcomer.",
+"slide 8: ‘NSE investors can see how mutual funds fit into the ownershi’ — I could not tell whether this promises a future post, points back to slide 7 or refers to ",
+"reader score 3 < 4",
+"review verdict is not PASS; resting elements used: text-only closing slide with logo lockup (midday-2026-12-19-v2, postmarket-2026-12-16-v2)"
+],
+"commit": "3e2331d7c679a55d9c988e7a2fa8dddc842a79fa",
+"fixes": [
+{
+"slide": 2,
+"change": "Replace the repeated cover news with the regional split, and give the exchange's full name.",
+"set": {
+"headline": "North India supplied 40% of NSE's latest additions",
+"dek": "National Stock Exchange of India now has more than 14 crore Indian retail investors registered.",
+"body": [
+"North India made up 40% of the 1 crore added in eight months."
+]
+}
+},
+{
+"slide": 5,
+"change": "Remove the circular wording and connect market value to the investor story.",
+"set": {
+"dek": "Investor growth came alongside market growth. This totals what holders of NSE-listed shares own.",
+"body": [
+"That total is called market capitalisation.",
+"It grew 14.7% a year over the five years to December 17, 2026."
+]
+}
+},
+{
+"slide": 6,
+"change": "Replace the queue picture with one showing recognisably Indian people registering in an Indian setting."
+}
+],
+"figures": [],
+"state": "3e2331d7c679a55d9c988e7a2fa8dddc842a79fa",
+"quoted": [
+7,
+7
+]
+},
+{
+"slug": "midday-2026-12-20-v3",
+"bought": "2026-12-25T23:52:50Z",
+"tokens": 9258,
+"before": "2026-12-25T22:48:33Z",
+"desk": [
+"desk: slide 6: Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek.",
+"desk: slide 6: six to eight months has no confirmed fact — cite one or remove it"
+],
+"other": [
+"slide 6: ‘The latest milestone is part of a years-long increase in peo’ — Slide 6 does not name the milestone, and after slides 4 and 5 on 28 crore accounts and mar"
+],
+"commit": "4265c5fca78d3881cf175fb42063eedad0d9b2d2",
+"fixes": [
+{
+"slide": 6,
+"change": "Remove the background-only 'six to eight months' figure, and replace the unnamed 'latest milestone' dek.",
+"set": {
+"dek": "The count of people registering with NSE, each counted once, has climbed for years.",
+"body": [
+"Registrations grew 24.3% a year, compounded, since financial year FY21 ended. Each year's growth built on the last."
+]
+}
+}
+],
+"figures": [
+{
+"slide": 6,
+"figure": "six to eight months",
+"fact": "none",
+"ok": false
+}
+],
+"state": "4265c5fca78d3881cf175fb42063eedad0d9b2d2",
+"quoted": [
+1,
+1
+]
+},
+{
+"slug": "midday-2026-12-21-v2",
+"bought": "2026-12-24T04:07:45Z",
+"tokens": 26062,
+"before": "2026-12-24T00:38:22Z",
+"desk": [
+"desk: slide 4: Replace the headline so it no longer reads as if no NSE shareholder can sell before March, since slide 3 shows a first batch opening on 21 Dec.",
+"desk: slide 8: Widen the follow headline from NSE alone to the planned wording, because the post covers many companies."
+],
+"other": [
+"slide 4: ‘NSE shareholders become free to sell on 24 Mar 2027’ — Slide 3 said some NSE holders are free to sell from 21 Dec 2026, but this headline reads a",
+"slide 6: ‘It is also on the unlock list.’ — No 'unlock list' was introduced earlier, so I had to guess that it means the 142 companies",
+"slide 5: ‘about ₹6.6 lakh crore’ — The overall total on slide 2 is in dollars ($103 billion) and this figure is in rupees, so",
+"cover loop: fail: instead of a wide, steady sheet pouring over the gate, only thin streaks appear on its face and fade out again, with the first and last frames nearly dry at the top edge."
+],
+"commit": "4e31e91eff1ebe7c4a25573b2c502940295094ad",
+"fixes": [
+{
+"slide": 4,
+"change": "Replace the headline so it no longer reads as if no NSE shareholder can sell before March, since slide 3 shows a first batch opening on 21 Dec.",
+"set": {
+"headline": "NSE's much larger unlock arrives on 24 Mar 2027"
+}
+},
+{
+"slide": 8,
+"change": "Widen the follow headline from NSE alone to the planned wording, because the post covers many companies.",
+"set": {
+"headline": "Follow The Rupee Magazine for more unlock dates"
+}
+}
+],
+"figures": [],
+"state": "4e31e91eff1ebe7c4a25573b2c502940295094ad",
+"quoted": [
+1,
+3
+]
+},
+{
+"slug": "midday-2026-12-21-v2",
+"bought": "2026-12-24T04:09:19Z",
+"tokens": 13846,
+"before": "2026-12-24T04:07:45Z",
+"desk": [
+"desk: slide 5: Replace the garbled body sentence about the 'whole dollar total' with a plain comparison against the other companies whose lock-ins end."
+],
+"other": [
+"slide 5: ‘Of the whole dollar total, these two companies are the large’ — The sentence is garbled: companies are called \"unlocks\", and \"the whole dollar total\" make"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+0,
+1
+]
+},
+{
+"slug": "midday-2026-12-24-v3",
+"bought": "2026-12-26T02:38:58Z",
+"tokens": 12087,
+"before": "2026-12-26T02:37:25Z",
+"desk": [
+"desk: slide 2: Use the full company name and drop the odd 'In rupees' opening.",
+"desk: slide 4: Stop the headline sounding like IPO clearance; explain what the name change does.",
+"desk: slide 7: Remove the unclear, unsupported 'not cash received' line and use the full company name."
+],
+"other": [
+"slide 2: ‘In rupees, the firm managed over ₹22,000 crore for clients a’ — 'In rupees' is an odd opening, since the ₹ sign already says it, and I wondered what contr",
+"slide 4: ‘Scripbox Wealth Managers gets approval to go public’ — The headline sounds like a regulator cleared the IPO, but the text below only says shareho",
+"slide 4: ‘On October 19, its shareholders approved changes to the comp’ — It never says what the name or rules changed from or to, or how this amounts to approval t",
+"slide 4: ‘Shareholders approved the name change ahead of a planned IPO’ — I had to guess what 'that' refers to (the name change, the approval or the IPO) and why ra",
+"slide 5: ‘Scripbox Wealth Managers backers got ownership stakes in exc’ — 'Scripbox Wealth Managers backers' is hard to parse on first read, and no time period is g",
+"slide 5: ‘according to the firm's funding record.’ — I don't know what a 'funding record' is or where it comes from.",
+"slide 7: ‘That was a target, not cash received, which matters to inves’ — 'That' points to an amount not yet stated at this point, it does not say why this matters,",
+"reader score 3 < 4",
+"resting elements used: skyline of bars along the foot (evening-2026-12-21-v5, midday-2026-12-20-v3)"
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+0,
+7
+]
+},
+{
+"slug": "midday-2026-12-24-v3",
+"bought": "2026-12-26T02:40:22Z",
+"tokens": 7738,
+"before": "2026-12-26T02:38:58Z",
+"desk": [
+"desk: slide 2: Remove the founding year, which appears only in background lines and is not a confirmed figure.",
+"desk: slide 2: 2012 has no confirmed fact — cite one or remove it"
+],
+"other": [
+"slide 4: ‘changing company rules’ — It does not say which rules changed, so I had to guess that it means the company's own int",
+"resting elements used: skyline of bars along the foot (evening-2026-12-21-v5, midday-2026-12-20-v3)"
+],
+"commit": "f8ffc80777e40cb1f6645e32f0475036c2481868",
+"fixes": [],
+"figures": [],
+"state": "f8ffc80777e40cb1f6645e32f0475036c2481868",
+"quoted": [
+0,
+1
+]
+},
+{
+"slug": "midday-2026-12-25-v4",
+"bought": "2026-12-26T01:50:15Z",
+"tokens": 13551,
+"before": "2026-12-26T01:48:40Z",
+"desk": [
+"desk: slide 2: Replace the misleading dek, explain final observations and price band, and stop retelling the cover.",
+"desk: slide 5: Use the full company name, drop 'Shareholders see speed', and explain the cash conversion cycle.",
+"desk: slide 4: Simplify the headline and remove the day-to-day operations line, which the visible confirmed facts do not support."
+],
+"other": [
+"slide 2: ‘Sebi’s go-ahead lets the offer proceed without telling IPO b’ — It reads as if Sebi is allowing the company to hide the price from buyers. I had to read t",
+"slide 2: ‘Final observations mean Sebi lets the offer proceed.’ — 'Final observations' appears with no earlier mention, so I had to guess it is Sebi's forma",
+"slide 2: ‘The price per share comes later, in the price band.’ — 'Price band' is not explained as a range of prices.",
+"slide 4: ‘Baanganga Gold & Diamond raises funds only on new shares’ — 'Raises funds only on new shares' is awkward. I had to decode that the company receives mo",
+"slide 4: ‘The jewellery maker also has to fund its day-to-day operatio’ — 'Also' is a jump from the line about sellers keeping their proceeds, and it does not say w",
+"slide 5: ‘Shareholders see speed: Baanganga Gold's cash cycle is short’ — 'Shareholders see speed' is unclear. I could not tell what shareholders see or why it matt",
+"slide 5: ‘cash conversion cycle of 33 days’ — The term is never explained by what is counted in those days.",
+"slide 5: ‘per the CareEdge Report’ — The report is named as if already known, and I do not know what it is.",
+"slide 6: ‘Baanganga Gold & Diamond earns more before key costs’ — It could mean it earns more than peers, more than before, or more until costs are taken of",
+"slide 6: ‘Its shareholders get a measure of profit before interest, ta’ — 'Shareholders get' sounds like they receive something. It is unclear that this is only a f",
+"slide 7: ‘That was the position on 31 March, giving its shareholders a’ — The year is not given, and I could not tell what the baseline is for or whether 48.39% is ",
+"slide 7: ‘The three Mumbai plants made 3,629.42 kg in the year.’ — It does not say kg of what, and the three plants had not been mentioned before.",
+"reader score 3 < 4"
+],
+"commit": "e2a163c6ee74332729952e47ac7a405712636ba0",
+"fixes": [],
+"figures": [],
+"state": "e2a163c6ee74332729952e47ac7a405712636ba0",
+"quoted": [
+10,
+12
+]
+},
+{
+"slug": "midday-2026-12-26-v2",
+"bought": "2026-12-26T08:19:17Z",
+"tokens": 10928,
+"before": "2026-12-26T05:53:44Z",
+"desk": [
+"desk: slide 4: Say the 100% is of face value, so nobody reads it as all profit."
+],
+"other": [
+"slide 2: ‘Only its shareholders who qualify get the cash.’ — The slide does not say what makes a shareholder qualify, and 'record date' is named below ",
+"slide 3: ‘Rail Vikas share buyers can qualify for Re 1 per share’ — It does not say how or by when a buyer qualifies. 'Record date' is given, but this slide n",
+"slide 4: ‘Share face value ₹2 per share a 100% payout’ — 'Face value' is never explained, and '100% payout' does not say 100% of what. It could be ",
+"slide 5: ‘Indian Oil Corporation share buyers had a market price of ₹1’ — 'Share buyers had a market price' is awkward, and I had to work out that it just means the",
+"slide 5: ‘That was up 0.48% from its previous close on BSE on Thursday’ — It reads as if 24 December could be the date of the previous close rather than the date of",
+"slide 6: ‘The dividend is separate from the price loss for owners of R’ — 'The price loss' appears before any fall has been described in the body, and I had to gues",
+"slide 7: ‘The railway caterer's board meets on 28 December for a FY27 ’ — 'Meets for a payout' does not clearly say whether a payout is being considered or already ",
+"slides [6, 6]: 2.34% and 46.89% told twice",
+"slides [7, 8]: IRCTC dividend decision pending told twice",
+"reader score 3 < 4"
+],
+"commit": "d1e67de6241e53c1567854866c7b374e3fc4dee9",
+"fixes": [
+{
+"slide": 4,
+"change": "Say the 100% is of face value, so nobody reads it as all profit.",
+"set": {
+"body": [
+"{\"name\": \"Interim dividend\", \"value\": \"₹2 per share\"}",
+"{\"name\": \"Share face value\", \"value\": \"₹2 per share\", \"change\": \"100% of face value\"}",
+"{\"name\": \"Record date\", \"value\": \"Thursday, 31 December 2026\"}"
+]
+}
+}
+],
+"figures": [],
+"state": "d1e67de6241e53c1567854866c7b374e3fc4dee9",
+"quoted": [
+6,
+7
+]
+},
+{
+"slug": "postmarket-2026-12-16-v2",
+"bought": "2026-12-25T17:20:46Z",
+"tokens": 15379,
+"before": "2026-12-25T16:41:26Z",
+"desk": [
+"desk: slide 6: Use the full company name, drop the doubled GAIL, and say who qualifies by December 22.",
+"desk: slide 4: Fix the muddled bond definition; say which yield rose, when, how much and to what.",
+"desk: slide 2: Indices close below the open, investors do not; correct the headline."
+],
+"other": [
+"slide 2: ‘Indian retail investors finish below the open across three i’ — Investors do not finish below an open, indices do. I had to guess that it means the three ",
+"slide 3: ‘The target range is now 4% to 4.25% of overnight US lending.’ — It reads as if 4% to 4.25% is a share of all overnight lending. I had to guess that it mea",
+"slide 4: ‘A bond yield is the return on a government bond (loans to a ’ — The bracket says a government bond is a loan to a government or a company, so I could not ",
+"slide 4: ‘Yields rose as oil and US Treasury yields rebounded.’ — It does not say which yields rose first (presumably Indian government bond yields), by how",
+"slide 6: ‘Shares bought that day arrive late’ — It does not say what they are late for. I had to guess that shares bought on 22 December d",
+"slide 7: ‘Prasaditya ARC files for its first public share sale’ — ARC is never expanded. The bullets describe buying and recovering bad loans but do not say",
+"reader score 3 < 4"
+],
+"commit": "761e622dab69121c349f1b03bf515e560d0a7d8e",
+"fixes": [
+{
+"slide": 6,
+"change": "Use the full company name, drop the doubled GAIL, and say who qualifies by December 22.",
+"set": {
+"headline": "GAIL (India) declares ₹5 dividend per share",
+"dek": "GAIL shareholders on record on December 22 qualify for this interim dividend.",
+"body": [
+"Interim dividend for FY27",
+"Shares bought before December 22 can qualify",
+"Shares bought on December 22 arrive too late to qualify"
+]
+}
+},
+{
+"slide": 4,
+"change": "Fix the muddled bond definition; say which yield rose, when, how much and to what.",
+"set": {
+"dek": "A bond is a loan; its yield is the return. Yields rise when prices fall.",
+"body": [
+"On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%. Rebounding oil and US government bond yields weighed on bonds."
+]
+}
+},
+{
+"slide": 2,
+"change": "Indices close below the open, investors do not; correct the headline.",
+"set": {
+"headline": "Indian retail investors see three indices close below the open"
+}
+}
+],
+"figures": [],
+"state": "761e622dab69121c349f1b03bf515e560d0a7d8e",
+"quoted": [
+4,
+6
+]
+},
+{
+"slug": "postmarket-2026-12-16-v2",
+"bought": "2026-12-25T18:22:12Z",
+"tokens": 10926,
+"before": "2026-12-25T17:22:43Z",
+"desk": [
+"desk: slide 4: Say that oil and US yields rose; shorten the headline to stay within 50 words."
+],
+"other": [
+"slide 4: ‘Oil prices and US yields made bonds less attractive.’ — It does not say whether oil prices and US yields went up or down, so I had to guess that b",
+"reader score 3 < 4"
+],
+"commit": "4d20d5122d3d90478a1d371844bf8e24bf69fdd4",
+"fixes": [
+{
+"slide": 4,
+"change": "Say that oil and US yields rose; shorten the headline to stay within 50 words.",
+"set": {
+"headline": "Indian bondholders lose value as 2036 bond yield rises",
+"body": [
+"On 16 December, India's 2036 government bond yield rose about 0.02 percentage points to 7.2115%. Costlier oil and higher US yields made these bonds less attractive."
+]
+}
+}
+],
+"figures": [],
+"state": "4d20d5122d3d90478a1d371844bf8e24bf69fdd4",
+"quoted": [
+1,
+1
+]
+},
+{
+"slug": "postmarket-2026-12-16-v2",
+"bought": "2026-12-25T21:10:52Z",
+"tokens": 10249,
+"before": "2026-12-25T18:22:12Z",
+"desk": [
+"desk: slide 4: Add that oil and US bond yields rose, and explain what 2036 means."
+],
+"other": [
+"slide 4: ‘India's 2036 government bond’ — The slide never says what 2036 refers to, so I had to guess it is the year the loan is rep"
+],
+"commit": "529e2bedc1d5a1365b5791f42021f06eb68a72ef",
+"fixes": [
+{
+"slide": 4,
+"change": "Add that oil and US bond yields rose, and explain what 2036 means.",
+"set": {
+"dek": "A bond is a loan; this one is repaid in 2036. Yields rise when prices fall.",
+"body": [
+"Oil and US bond yields rebounded, ending recent bond gains. The yield rose about 0.02 percentage points to 7.2115% on 16 December."
+]
+}
+}
+],
+"figures": [],
+"state": "529e2bedc1d5a1365b5791f42021f06eb68a72ef",
+"quoted": [
+0,
+1
+]
+},
+{
+"slug": "postmarket-2026-12-21-v2",
+"bought": "2026-12-25T04:13:14Z",
+"tokens": 25529,
+"before": "2026-12-25T04:10:54Z",
+"desk": [
+"desk: slide 6: Remove the unverified share-price, volatility and Regulation 15 causes; explain the buyback using confirmed facts.",
+"desk: slide 4: Remove the unverified claim that costly oil strained the import bill.",
+"desk: slide 5: Remove the unverified defence claim and investor reaction; explain aerostructures and mark the deal value as approximate."
+],
+"other": [
+"slide 3: ‘disruptions to shipping matter to Indian importers’ — No shipping disruption has been mentioned, so I had to guess that one pushed Brent up, and",
+"slide 4: ‘as costly oil strained the import bill’ — It does not say how a strained import bill relates to higher inflation. I had to guess tha",
+"slide 6: ‘Regulation 15 forced the halt after the price drop.’ — Regulation 15 is never explained: whose rule it is, what it requires, or why a price drop ",
+"slide 7: ‘Gold investors are watching US inflation data after the doll’ — The dollar's climb was not mentioned before, and the slide does not say how the dollar or ",
+"slide 7: ‘Gold itself pays no interest’ — It appears without any link to the price rise or US inflation data, so I had to guess that",
+"reader score 3 < 4",
+"cover loop: fail: The ribbon reshapes into large curls that reach the headline, and the dancer's arm moves instead of holding still."
+],
+"commit": null,
+"fixes": [],
+"figures": [],
+"state": null,
+"quoted": [
+3,
+5
+]
+},
+{
+"slug": "premarket-2026-12-24",
+"bought": "2026-12-24T03:31:32Z",
+"tokens": 47913,
+"before": "2026-12-24T02:35:12Z",
+"desk": [
+"desk: slide 3: Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer.",
+"desk: slide 3: Replace the dek with: 'For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids.'",
+"desk: slide 7: Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85% odds on a January hike of at least 0.25 percentage points.'"
+],
+"other": [
+"slide 2: ‘GIFT Nifty (overnight Nifty futures) was at 25,472.50, -0.06’ — It jumps from US growth to Nifty futures without saying whether the two are connected, and",
+"slide 3: ‘RBI rejects bids for government bills’ — The slide never explains what bills or bids are, or why bids were turned down. It only giv",
+"slide 3: ‘Indian bond market investors buy bonds, which are loans to g’ — It explains bonds when the story is about bills, then jumps to 'Wednesday's decision' and ",
+"slide 4: ‘US inflation rose 3.8% in the 12 months through November, af’ — 'Inflation rose' under a headline saying inflation slows reads as a contradiction. I had t",
+"slide 7: ‘Hotter-than-expected inflation left 85% odds of a January hi’ — It does not say which inflation or which month was hotter than expected, and it seems to c",
+"slide 7: ‘FEDERAL BANAL BANK’ — The banner in the picture is garbled, and 'United States Federal Bank' on the building doe",
+"reader score 3 < 4",
+"cover loop: fail: the mitt's fingers fold over the ball and reopen as planned against a still backdrop, but the cover shows faint see-through copies of the fingers and glove edge beside the mitt, which read as half-objects left behind.",
+"measured close to evening-2026-12-11 (top-3 0.737) but the review names nothing they share — look again at slide 05 vs evening-2026-12-11 06"
+],
+"commit": "eb1b59880763b8b079c6111ad8a2ac6b891b716f",
+"fixes": [
+{
+"slide": 3,
+"change": "Recompose the picture so the whole mitt and ball show clearly in a new pose, fully inside the picture band, in place of the cut-off orange sliver. Keep the follow footer."
+},
+{
+"slide": 3,
+"change": "Replace the dek with: 'For Indian bond market investors, Treasury bills are short-term government loans. The RBI rejected 182-day and 364-day bids.'"
+},
+{
+"slide": 7,
+"change": "Regenerate the picture with no lettering on the building or banner, removing 'FEDERAL BANAL BANK' and 'UNITED STATES FEDERAL BANK'. Replace the body with: 'Markets put 85% odds on a January hike of at least 0.25 percentage points.'"
+}
+],
+"figures": [],
+"state": "eb1b59880763b8b079c6111ad8a2ac6b891b716f",
+"quoted": [
+4,
+5
+]
+}
+]
