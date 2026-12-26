@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 9,
+  "SUBMITTED": 10,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -2541,6 +2541,49 @@
    ]
   },
   {
+   "id": "A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t",
+   "title": "A changed direction and a possibility told as certain pass the words check",
+   "area": "engine/meaning_words.py, engine/claims.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261226-catch-a-changed-direction-and-a-possibility-told-as-certain",
+   "submitted_at": "2026-12-26T08:22:03+00:00",
+   "updated_at": "2026-12-26T08:22:03+00:00",
+   "revision": 1,
+   "key": "f08fb92841191936",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/test_line_way.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/line-way.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/altered_lines_labelled.json",
+     "benchmarks/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/changed_slides.py",
+     "benchmarks/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/corpus.py",
+     "benchmarks/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/dirsure.py",
+     "benchmarks/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/hist.py",
+     "benchmarks/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/mutate.py",
+     "benchmarks/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/older.py",
+     "benchmarks/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/reg.py",
+     "benchmarks/A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t/true2.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:22:03+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
    "id": "A2-20261226-a-financial-year-written-in-full-loses-its-capitals-on-the-s",
    "title": "A financial year written in full loses its capitals on the slide",
    "area": "engine/carousel.py (CAPS_OK), engine/preflight.py",
@@ -3606,9 +3649,9 @@
    "title": "Catch a changed direction and a possibility told as certain",
    "area": "engine/meaning_words.py, engine/claims.py",
    "priority": "P1",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t",
    "assigned_at": "2026-12-26T06:55:14+00:00"
   },
   {

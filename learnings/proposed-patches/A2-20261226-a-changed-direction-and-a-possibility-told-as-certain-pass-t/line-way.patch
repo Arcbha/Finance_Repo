@@ -1,0 +1,293 @@
+diff --git a/engine/claims.py b/engine/claims.py
+index cf5a4166..43731fcb 100644
+--- a/engine/claims.py
++++ b/engine/claims.py
+@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "engine"))
+ 
+ import fig_meaning  # noqa: E402
++import line_way  # noqa: E402
+ import meaning_words  # noqa: E402
+ 
+ # words of a company's name that name no company on their own
+@@ -853,6 +854,9 @@ def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "i
+             out += [f"{k}: {x}" for x in fig_meaning.compare(text, refs) + owner(text, refs, every, head) + not_close(text, refs) + quarter(text, refs) + span(text, refs) + [why for _, why, bad in distance(text, every, head) if bad]]
+             told = refs + [str(r.get(x) or "") for r in rows for x in ("why", "background", "compare")]
+             out += [f"{k}: {x}" for x in meaning_words.swapped(text, told, edition_year(pack), slide=True, head=k in ("heading", "rows"), table=every)]
++            if k != "kicker" and not any(x.startswith(f"{k}: “") for x in out):               # one word, one message
++                beside = [field_text(s.get(o)) for o in fields if o not in (k, "kicker", "title") and s.get(o)]
++                out += [f"{k}: {x}" for x in line_way.turned(text, told, beside) + line_way.promised(text, told, every)]
+     return out + forecast(s, rows)
+ 
+ 
+diff --git a/engine/line_way.py b/engine/line_way.py
+new file mode 100644
+index 00000000..7fd149a1
+--- /dev/null
++++ b/engine/line_way.py
+@@ -0,0 +1,192 @@
++"""a slide's line against the clause of its fact that it stands on: which way it went, and whether it is sure (E-512)
++
++    turned(text, facts, beside)     the line says "rose" and its fact says "fell" of the same figure or thing. meaning_words.swapped asks only whether the
++                                    fact holds the other word anywhere, so "profit-booking after a rally" let both "rose" and "fell" pass
++    promised(text, facts, table)    the line says "will" and no fact of the post says it will, must or is due to
++
++One comparison per clause; a line whose clauses fit both ways, a rule of the market and a line no fact covers are left alone."""
++import re
++
++from meaning_words import GENERAL, MINUS, PLUS, UNSURE, VALUES, W, money
++
++# ------------------------------------------------------------------ the sentence against the fact's own sentence (not word lists against the whole text)
++RISE = r"rose|risen|ris(?:es?|ing)|gain(?:s|ed|ing)?|jump(?:s|ed|ing)?|climb(?:s|ed|ing)?|surg(?:es?|ed|ing)|advanc(?:es?|ed|ing)|rall(?:y(?! (?:pushed|sent|took|led)\b)|ies|ied|ying)|increas(?:es?|ed|ing)|grew|grow(?:s|n|ing)?|(?<!topping )(?<!line )(?<!lines )(?<!lined )(?<!set )(?<!make )(?<!made )(?<!size )(?<!back )(?<!opened )(?<!opens )up(?! to\b)" \
++       r"|higher|stronger|strengthen\w*|rebound\w*|recover(?:s|ed|ing|y)?|soar\w*|upgrad\w+|rais(?:es?|ed|ing)|added|adds|dearer|costlier|widen\w*|deepen\w*|expand\w*|upside gap|(?:push|took|sent|drove|driv)\w*(?: [\w']+){1,4} up(?= to)|lift(?:s|ed)?|doubled|tripled"
++DROP = r"fell|fall(?:s|en|ing)?|los(?:t|es|ing)|drop(?:s|ped|ping)?|declin\w+|slid(?:es?|ing)?|slip(?:s|ped|ping)?|slump\w*|plung\w+|decreas\w+|tumbl\w+|sank|sinks?|shed|sheds|dip(?:s|ped)?|(?<!size )(?<!come )(?<!break )down|lower(?:s|ed)?" \
++       r"|weak(?:er|en\w*)|downgrad\w+|cut|cuts|cheaper|downside gap|contracted|(?:biggest|largest|sharpest|steepest|worst|daily|single-day|intraday) loss|loss(?:es)?(?= of [₹$€£]?\d)|narrow\w*|shr[aiu]nk\w*|halved"
++MOVES = {"+": W(rf"(?<!-)(?:{RISE})(?!-)"), "-": W(rf"(?<!-)(?:{DROP})(?!-)(?! to (?:unpaid|non))")}
++PACE = {"+": W(r"accelerat\w+|quicken\w*|faster|quicker"), "-": W(r"slow(?:s|ed|er|ing)?|moderat(?:es?|ed|ing)|eas(?:es|ed|ing)|cool(?:s|ed|ing)?")}
++PLACE = {"+": W(r"above|over(?= ?[₹$€£\d])|higher than|more than|exceed\w*|beyond"), "-": W(r"below|under(?= ?[₹$€£\d])|lower than|less than|fewer than|beneath")}
++MORE = {"+": W(r"more(?! than\b)"), "-": W(r"less(?! than\b)|fewer(?! than\b)")}
++# a profit or a loss is no direction ("a loss on the books"); it is held only beside the same figure
++RESULT = {"+": W(r"profits?|gains?"), "-": W(r"loss|losses")}
++AWAY = re.compile(r"(?i)\b(?:usually|generally|typically|to (?:stop|end|pause|reverse)|not|no|never|without|whether(?!.*\b(?:keeps?|continues?)\b)|if|cannot)\b|n't\b|\?")
++# "its price falls when yields rise" is a rule of the market, no event of the day
++ALWAYS = re.compile(r"(?i)\b(?:falls?|drops?|declines?|slips?|rises?|climbs?|gains?|lose|loses|cheaper|dearer|higher|lower)\b[^.]*\b(?:when|whenever|if)\b|^(?:when|whenever|if)\b")
++BREAK = re.compile(r"(?<=[.!?;:])\s+|\n|,\s(?!\d{3})|\s(?:and|but|while|whereas|after|before|as|when|because|though|although|despite|versus|vs\.?|amid|on(?= (?:fears|worries|hopes))|following|citing|from(?= (?:the )?(?:previous|yesterday|monday|tuesday|wednesday|thursday|friday)))\s|\s\|\s", re.I)
++PLAIN = GENERAL - {"price", "prices"} | set("the and for its has had was are not but all one see next whether keep keeps kept per about around nearly almost than into over under their there they those these which while been were have what when where more less much many some other only also just even still again says said could would will likely expected"
++                      " higher lower today percent percentage points point level levels group company business part".split())
++
++
++# one thing, two words
++ALIKE = {"revenue": "sale", "revenu": "sale", "turnove": "sale", "sal": "sale", "inflati": "price", "pric": "price", "bullion": "gold", "brent": "crude", "earning": "profit", "pat": "profit"}
++GROWTH = re.compile(r"(?i)\b(?:(faster|quicker|stronger|higher)|(slower|weaker|lower))(?= (?:[a-z]+ )?growth\b)")
++VERSUS = re.compile(r"(?i)\b(?:at|to|was|of|stood at) ([₹$€£]?\d[\d,.]*%?)[^.;₹$€£%]{0,60}?(?:, )?(?:after (?:ending|closing|settling)|having (?:ended|closed)|from (?:a |its |the )?(?:previous|earlier)?)\b[^.;₹$€£\d]{0,40}?([₹$€£]?\d[\d,.]*%?)(?= |$|[,.;)])")
++
++
++# "over 9% below" is one way, not two
++SIZE = re.compile(r"(?i)\b(?:over|under|more than|less than) (?=\d[\d.]*% (?:above|below|higher|lower|up|down)\b)")
++FROM_TO = re.compile(r"(?i)\bfrom (?:about |nearly )?([₹$€£]?)(\d[\d,.]*)((?: lakh| crore| million| billion|%){0,2})\b[^.;₹$€£\d]{0,30}(?:\d{4} )?to (?:about |nearly |over )?([₹$€£]?)(\d[\d,.]*)((?: lakh| crore| million| billion|%){0,2})(?![\d,]*\d)")
++MONEYS = re.compile(r"(?i)\b(?:rupee|dollar|yen|euro|currency|paise)\b")       # "gained from 92.79 to 92.71": fewer rupees a dollar
++
++
++def crossed(text):
++    """a line whose own two figures say the other way: "fell from 27 crore to 28 crore\""""
++    out = []
++    for sent in re.split(r"(?<=[.!?])\s+|\n", text):
++        m = None if MONEYS.search(sent) else FROM_TO.search(sent)
++        if m and (m[1], m[3].strip()) == (m[4], m[6].strip()) and (a := float(m[2].strip(".,").replace(",", ""))) != (b := float(m[5].strip(".,").replace(",", ""))):
++            said = {way: rx.search(sent[:m.start()].split(",")[-1]) for way, rx in MOVES.items()}
++            if bool(said["+"]) != bool(said["-"]) and bool(said["+"]) != (b > a):
++                out.append(f"“{(said['+'] or said['-'])[0]}” can't be “{m[0]}”")
++    return out
++
++
++def stems(text):
++    """the words that say what a clause is about, cut to a stem, and its figures"""
++    got = {re.sub(r"(?:'s|ies|es|s|ing|ed)$", "", w.lower())[:7] for w in re.findall(r"[A-Za-z][A-Za-z&'-]{2,}", text) if w.lower() not in PLAIN and not any(p.fullmatch(w) for p in MOVES.values())}
++    return {ALIKE.get(x, x) for x in got if len(x) > 2}, {n for n, unit, coin, _ in money(text) if (unit or coin or n > 31) and not 2000 <= n < 2100}
++
++
++def share(text):
++    return {n for n, unit, coin, _ in money(text) if unit in ("%", "percentage points", "basis points")}
++
++
++def moves(text, kinds=(MOVES, PACE, PLACE, MORE, RESULT)):
++    """[(kind, way, word, stems, figures, clause)] for each clause that says one way and not the other"""
++    out = []
++    text = GROWTH.sub(lambda m: "stronger" if m[1] else "weaker", PLUS.sub("up ", MINUS.sub("down ", SIZE.sub("", text))))
++    for sent in re.split(r"(?<=[.!?])\s+|\n", text):
++        whole = stems(sent)
++        last, some = set(), False
++        for clause in BREAK.split("" if ALWAYS.search(sent) else sent):
++            if not clause:
++                continue
++            about, figures = stems(clause)
++            about = last = about or last                       # "revenue of ₹3,482.79 crore in FY26, up 20.34%": the second half is about the first
++            if AWAY.search(clause):
++                continue
++            for i, kind in enumerate(kinds):
++                hit = {way: rx.search(clause) for way, rx in kind.items()}
++                if bool(hit["+"]) != bool(hit["-"]):
++                    way = "+" if hit["+"] else "-"
++                    # "0.27 percentage points above April to September" is a rise, "above ₹400" is a place
++                    k = 0 if kind is PLACE and hit[way][0].lower() in ("above", "below") and (share(clause) or not figures and not MARK.search(clause)) else i
++                    out.append((k, way, hit[way][0], about, figures, clause.strip(), whole[0]))
++                    some = some or k == 0
++        m = None if some or AWAY.search(sent) or ALWAYS.search(sent) else VERSUS.search(sent)       # "at 7.2355% after ending Wednesday at 7.2115%": two figures and no word
++        if m and m[1][0] == m[2][0] or m and (m[1][0].isdigit() and m[2][0].isdigit() and m[1].endswith("%") == m[2].endswith("%")):
++            a, b = (float(re.sub(r"[^\d.]", "", x).rstrip(".") or 0) for x in (m[1], m[2]))
++            if a != b and min(a, b) > 0 and max(a, b) < 3 * min(a, b):
++                out.append((0, "+" if a > b else "-", f"{m[1]} against {m[2]}", *whole, sent.strip(), whole[0]))
++    return out
++
++
++# "the yield fell above Wednesday's close": the move and the place it left it at can't both be right
++THERE = re.compile(r"(?i)\b(above|over|below|under)\s(?:its |the |their |yesterday's |last |previous |(?:mon|tues|wednes|thurs|fri)day'?s? |day's ){1,3}(?:previous |last )?(?:close|closing|open(?:ing)?|session|level)\b")
++
++
++# a word that is a subject by itself: one of these shared is enough
++NAMED = set("sensex nifty nasdaq kospi nikkei brent rupee vix".split())
++
++
++# "a stronger dollar presses on gold": the word belongs to the dollar, not to gold
++OWN = re.compile(r"(?i)^(?:stronger|weaker|higher|lower|dearer|cheaper|faster|slower|more|less) (?:[a-z&]+ )?([a-z]{3,})")
++# "below its record" says where, not which way
++MARK = re.compile(r"(?i)\b(?:records?|peak|highs?|lows?|average|estimates?|forecasts?|expectations?)\b")
++LONG = re.compile(r"(?i)\b(?:weekly|week|month(?:ly)?|year-to-date|since|from (?:its|their|the|a) (?:record|peak|all-time|\w+ (?:high|low|peak)))\b")
++
++
++def fitting(line, theirs):
++    """the clauses that speak of the same thing as this one: [(how well, way, word, clause)]"""
++    kind, _, word, about, figures, clause, sent = line
++    own = OWN.match(clause[clause.find(word):])
++    own = stems(own[0])[0] if own else set()
++    fits = []
++    for k, way, word, a, n, c, whole in theirs:
++        if k != kind or figures and n and not figures & n or kind == 4 and not figures & n:       # "down 15% this year" beside "rose 0.1% on Monday"
++            continue
++        if ("yield" in about) != ("yield" in a) and "price" in about ^ a:                        # a bond's yield and its price go opposite ways
++            continue
++        same = len(about & a)
++        if own and not own & a and not figures & n:
++            continue
++        if not LONG.search(clause) and LONG.search(c) and not figures & n:                   # "a Friday gain" beside "down 0.75% on the week"
++            continue
++        alone = about & a & NAMED and ("gift" in about) == ("gift" in a)
++        if figures & n or alone or same >= (1 if len(about) == 1 or len(about) == 2 and not (about - a and a - about and len(a) <= 3) else 2):
++            fits.append((3 * len(figures & n) + 2 * same + 0.5 * len(sent & whole), way, word, c))
++    return fits
++
++
++def turned(text, facts, beside=()):
++    """a line that says the opposite way of the clause of its fact that it stands on, or, where the fact is silent, of another line of its slide.
++    The clause is found by what both are about: the same figure, or the same words. When clauses that fit equally well say both ways, nothing is said"""
++    plain = lambda x: VALUES.sub("", str(x or "")).replace("*", "").replace("’", "'")  # noqa: E731
++    out = crossed(plain(text))
++    lines = moves(plain(text))
++    for line in lines:
++        kind, way, word, *_, clause, _ = line
++        if not line[4] and re.search(rf"(?i)\b(?:the|that|this) {re.escape(word)}\b(?! \w+ (?:prices?|rates?))", clause):       # "the gain", "that rally": a noun that points back
++            continue
++        there = None if re.match(r"(?i)rall|gain|jump", word) else THERE.search(clause)
++        if kind == 0 and there and word.lower() not in ("above", "over", "below", "under") and (there[1].lower() in ("above", "over")) != (way == "+"):
++            out.append(f"“{clause[:70]}” ({word}) can't end “{there[0]}”")
++            continue
++        for whose, texts in (("its source", facts), ("the same slide", beside)):
++            fits = fitting(line, [m for t in texts for m in moves(plain(t))])
++            fits = [f for f in fits if whose == "its source" or f[0] >= 4]
++            if fits:
++                best = max(f[0] for f in fits)
++                # "Nifty gained on Friday but lost ground over the week": the line itself tells the fact's way as well
++                both = best < 3 and any(x[1] != way and x[0] == kind and x[6] == line[6] for x in lines)
++                if not both and way not in {f[1] for f in fits if f[0] >= best - 0.5}:
++                    out.append(f"“{clause[:70]}” ({word}) where {whose} says “{max(fits)[3][:90]}”")
++                break
++    return out
++
++
++SURELY = re.compile(r"(?i)\b(?:replac(?:es?|ing)|effective|agree[sd]? to|to be [a-z]+ed|will|shall|must|has to|have to|is to|are to|scheduled|due|slated|binding|requires?|required)\b")
++MAYBE = re.compile(rf"(?i)\b(?:{UNSURE}|could|may|might|expects?|expected|estimat\w+|predict\w*|project(?:s|ed)|forecast\w*|likely|possib\w+|plan(?:s|ned)?|propos\w+|seen|sees|would|aims?|if)\b")
++PROMISE = re.compile(r"(?i)\bwill (?!have to wait\b|(?:get|see) an? (?:breakdown|look|view|sense|idea|picture|change)\b)(?:(?:now|also|soon|then|likely|again|still|only|be) )*(?!not\b)([a-z]{3,})")
++# "the price band will show what each share costs": tells where a thing can be read, no event
++TELLS = re.compile(r"(?i)^(?:show|tell|weigh|consider|discuss|meet|reveal|learn|help|watch|want|know|say|need|decide|depend|carry|matter|explain|disclose|find)(?:ing)?$")
++ASKED = re.compile(r"(?i)\b(?:whether|if|how|what|when|where|who|which|why|until|unless|once|cannot assume|the (?:most|least|maximum|highest))\b[^.!?;]*$")
++
++
++OPEN = re.compile(r"(?i)\b(?:uncertain|unclear|not (?:yet )?(?:known|decided|said|clear|given))\b")
++
++
++def promised(text, facts, table=()):
++    """a "will" its own source never says. "Gold will fall" for "JPMorgan estimates gold could decline": the slide's fact has to say will, must or
++    due of the same thing, or another fact of the post has to say it of the very deed or figure"""
++    plain = lambda ts: [s for t in dict.fromkeys(ts) for s in re.split(r"(?<=[.!?])\s+|\n", VALUES.sub("", str(t or "")))]  # noqa: E731
++    own, others, out = plain(facts), plain(table), []
++    for sent in re.split(r"(?<=[.!?])\s+|\n", str(text or "").replace("*", "")):
++        m = PROMISE.search(sent)
++        if not m or TELLS.match(m[1]) or ASKED.search(sent[:m.start()]) or OPEN.search(sent) or sent.rstrip().endswith("?"):
++            continue
++        about, figures = stems(sent)
++        verb = re.sub(r"(?:es|e|s|ing|ed)$", "", m[1].lower())[:6]
++
++        def sure(s, need):
++            words, theirs = stems(s)
++            does = verb in {x[:6] for x in words}
++            return SURELY.search(s) and (figures & theirs or len(about & words) >= need or does and (need < 3 or len(about & words) >= 2))
++        # "will reach 1% of GDP" for "could rise by up to 1%": where the fact hedges that very figure, only the figure or the deed told as sure excuses it
++        hedged = any(MAYBE.search(s) and figures & stems(s)[1] for s in own)
++        if any(sure(s, 99 if hedged else 2) for s in own) or any(sure(s, 4) for s in others):
++            continue
++        maybe = next((s for s in own + others if MAYBE.search(s) and (about & stems(s)[0] or figures & stems(s)[1])), "")
++        out.append(f"“{m[0]}” is told as certain" + (f"; its source says “{MAYBE.search(maybe)[0]}”" if maybe else " and no fact says it will happen") + ": say could, may or is expected to")
++    return out
+diff --git a/engine/test_line_way.py b/engine/test_line_way.py
+new file mode 100644
+index 00000000..aa38d225
+--- /dev/null
++++ b/engine/test_line_way.py
+@@ -0,0 +1,67 @@
++"""a line held to the way its fact went, and to how sure the fact is (E-512). Facts and true lines are saved ones; the altered lines are made up"""
++import claims
++import line_way
++import pytest
++
++BOSCH = "Bosch shares opened with a downside gap at ₹3,075 on 24 December 2026 and touched an intraday low of ₹2,955 per share, over 9% below the previous day's close of ₹3,270."
++WHY = "profit-booking after a post-adjustment rally on the bonus and split record date"
++YIELD = "On 17 December 2026, India's benchmark 6.94% 2036 bond yield was at 7.2355% as of 0950 IST, after ending Wednesday at 7.2115%."
++NSE = "Total client codes registered with NSE crossed 28 crore as of December 17, 2026, compared with 27 crore in September 2026."
++PAY = ["Morgan Stanley estimates the Centre's salary and pension bill could rise by up to 1% of GDP under the Eighth Pay Commission.",
++       "the Eighth Pay Commission will revise government pay and pensions, with arrears largely driving the cost"]
++TURNED = [
++    ("Bosch Limited shares open higher at ₹3,075", [BOSCH, WHY]),                         # the fact's reason says "rally": both ways passed
++    ("Profit-booking pushed the price over 9% higher.", [BOSCH, WHY]),
++    ("For bond investors, the yield fell above Wednesday's close.", [YIELD]),
++    ("The yield on government bonds fell in morning trade.", [YIELD]),                    # two figures and no word of direction
++    ("They fell from 27 crore in September 2026 to 28 crore by December 17, 2026.", [NSE]),
++    ("That is the biggest single-day loss since Belrise Industries listed.", ["Belrise Industries shares closed at ₹279, up 15.6%, the stock's biggest single-day gain since its listing."]),
++    ("Nasdaq 23,448.50, a loss of 1.48%.", ["Sensex 83,537.32 fell 1.09%; Nasdaq 23,448.50 rose 1.48%."]),
++]
++TRUE = [
++    ("Bosch Limited shares open lower at ₹3,075", [BOSCH, WHY]),
++    ("Profit-booking after the bonus rally pushed the price over 9% below the previous close of ₹3,270.", [BOSCH, WHY]),
++    ("This 2036 bond is a loan to India's government. Its price falls when yields rise.", [YIELD, "a rebound in crude oil prices sapped the momentum"]),
++    ("Gold is down about 15% this year", ["Spot gold rose 0.1% to $3,662.08 an ounce on 21 December 2026."]),
++    ("Loan balances could grow 3% versus the previous quarter", ["Gold AUM growth is seen moderating to 3% quarter-on-quarter.", "JPMorgan expects weak gold prices to weigh on loan growth"]),
++    ("Line up registered NSE investors by age and the person in the middle is younger.", ["The median age of NSE's registered investors declined to 33 years from 38 years in FY20."]),
++    ("A loss on the books, a gain on the screen.", ["Close ₹103.24, a rise of 4.75%; the stock ran up 12% the day before; net loss ₹26.3 crore"]),
++    ("Bad-loan cost is the share of loans lost to non-payment.", ["JPMorgan expects credit costs to rise to 1.5% in the second half of FY27."]),
++    ("The rupee gained from 92.79 to 92.71 a dollar.", ["The rupee gained 8 paise to 92.71 against the US dollar."]),
++]
++
++
++@pytest.mark.parametrize("line, facts", TURNED)
++def test_the_opposite_way_is_named(line, facts):
++    assert line_way.turned(line, facts), line
++
++
++@pytest.mark.parametrize("line, facts", TRUE)
++def test_a_true_line_passes(line, facts):
++    assert not line_way.turned(line, facts), line
++
++
++def test_another_line_of_the_slide_speaks_where_the_fact_is_silent():
++    assert line_way.turned("Module offers fell for FY28 delivery", ["JM Financial checked quotes"], ["Module offers rose for FY28 delivery"])
++    assert not line_way.turned("Bond investors faced lower prices", ["JM Financial checked quotes"], ["India's benchmark bond yield rises to 7.2355%"])
++
++
++def test_a_possibility_is_not_told_as_certain():
++    assert "could" in line_way.promised("The extra salary and pension costs will reach 1% of GDP.", PAY)[0]        # its reason says "will" of something else
++    assert line_way.promised("Trouble in the Americas will hit most sales.", ["Straive earned 77% of its revenue in the Americas"])
++    assert line_way.promised("Index funds will buy about $320 million.", ["Funds could buy approximately $320 million of shares"], ["The board will meet on 22 December 2026"])
++
++
++@pytest.mark.parametrize("line, facts", [
++    ("The pay panel will revise government pay.", PAY), ("The price band will show what each share costs.", ["The draft papers give no price"]),
++    ("The board will weigh a buyback.", ["The board will meet on 22 December 2026 to consider a proposal to buy back shares"]),
++    ("Which stocks will gain?", ["Nothing is said"]), ("Watch whether lenders will keep adding loans.", ["Growth is seen moderating"]), ("The deal will not change prices.", ["It could"])])
++def test_a_will_that_is_told_or_asked_passes(line, facts):
++    assert not line_way.promised(line, facts), line
++
++
++def test_the_slide_check_names_it_once():
++    pack = {"F01": {"text": BOSCH, "why": WHY}}
++    said = [x for x in claims.slide({"heading": "Bosch Limited shares open higher at ₹3,075", "dek": "Sellers led the day."}, [pack["F01"]], pack) if x.startswith("heading: “")]
++    assert len(said) == 1, said
++    assert not [x for x in claims.slide({"heading": "Bosch Limited shares open lower at ₹3,075"}, [pack["F01"]], pack) if x.startswith("heading: “")]
