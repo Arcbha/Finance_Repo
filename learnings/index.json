@@ -6,8 +6,8 @@
   "CLOSED": 51,
   "DEFERRED": 9,
   "IMPLEMENTED": 6,
-  "REVIEWED": 8,
-  "SUBMITTED": 2,
+  "REVIEWED": 9,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2696,7 +2696,7 @@
    "title": "A fact about another company, without its name, was added to the Jakson Powergen story",
    "area": "engine/fact_pack.py (top_up)",
    "priority": "P0",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2704,7 +2704,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:07:21+00:00",
-   "updated_at": "2026-12-26T10:20:31+00:00",
+   "updated_at": "2026-12-26T10:21:24+00:00",
    "revision": 3,
    "key": "2fd32a01031f8753",
    "files": {
@@ -2733,9 +2733,9 @@
      "by": "account-1"
     },
     {
-     "status": "SUBMITTED",
-     "at": "2026-12-26T10:20:31+00:00",
-     "by": "account-2"
+     "status": "REVIEWED",
+     "at": "2026-12-26T10:21:24+00:00",
+     "by": "account-1"
     }
    ]
   },

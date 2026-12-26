@@ -9,6 +9,15 @@
    "finding_commit": "627d31ebc449849ec240b1d30a7936f2a306544d",
    "reproduced": "Yes: F07 in the saved facts of midday-2026-12-26-v6 is Baanganga Gold's offer, from S02",
    "overlap": "PR 763 (E-514)"
+  },
+  {
+   "at": "2026-12-26T10:21:24+00:00",
+   "status": "REVIEWED",
+   "key": "2fd32a01031f8753",
+   "reason": "Sent to the thread: Cut midday and evening post costs v2, which already filters the saved facts in PR 763",
+   "finding_commit": "0cab5085fd34dfcc9e1d374028cec6987d3fe91c",
+   "reproduced": "Yes, independently: PR 763 at 24a53740 put F07 back; at ab6699e8 it does not",
+   "overlap": "PR 763 (E-514)"
   }
  ]
 }
