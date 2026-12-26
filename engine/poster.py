@@ -255,6 +255,12 @@ async def shoot(d, spec, out_png):
         if spec.get("for") == "carousel-cover":
             from editorial import inspect_cover
             m["readerIssues"] = await inspect_cover(pg, m, out_png, int(spec["scale"]))
+            if m["readerIssues"]:
+                # a tile of the first picture not drawn yet reads as words without contrast: evening-2026-12-24-v4 stopped on a line that
+                # reads 8:1, with both covers paid for, and never again in 110 looks (E-489). A real fault is there the second time too
+                await pg.wait_for_timeout(400)
+                await pg.screenshot(path=str(out_png), type="png")
+                m["readerIssues"] = await inspect_cover(pg, m, out_png, int(spec["scale"]))
         await b.close()
     return m
 

@@ -219,25 +219,6 @@ def test_a_slide_picture_is_ordered_in_the_shape_it_is_shown(tmp_path, monkeypat
     assert name != "x-1-s3" and size == "2048x1152"                             # another request: wide, under its own name
 
 
-def test_the_end_of_one_line_over_dark_art_gets_a_plate():
-    """one line of five ended on a grey coin, and the pixel gate stopped the post (evening-2026-12-24-v4, E-489)"""
-    import cover_build as cb
-    from PIL import Image
-    color = {"plate": "#FFFFFF", "base": "#FFFFFF", "type": "#14213D", "type_soft": "#14213D"}
-    said = ["Traders point to companies", "buying dollars for", "royalties and dividends.", "Cheaper crude did not", "stop the slip."]
-
-    def dek(shade):
-        page = Image.new("RGB", (cb.W, cb.H), (170, 205, 235))
-        b = {"lines": said, "x": 60, "y": 616, "w": 590, "size": 44, "ink": "type"}
-        x, y, w, h = cb.box({k: v for k, v in b.items() if k != "w"} | {"lines": [said[3]]}, "dek")
-        top = 616 + 3 * cb.box(b, "dek")[3] // 5
-        page.paste((shade,) * 3, (x + w - 60, top - 10, cb.W, top + h - 6))
-        o = {"id": "c", "dek": b}
-        cb.settle(o, page, color)
-        return o["dek"]
-    assert dek(112).get("plate") and not dek(200).get("plate")
-
-
 def test_a_dek_sentence_about_what_did_not_happen_is_left_out():
     """refused by the render after eight pictures (evening-2026-12-24-v4, E-490)"""
     import cover_build as cb
@@ -290,3 +271,12 @@ def test_a_gap_below_the_last_close_is_a_fall():
     assert not mw.swapped("Bosch shares open lower at ₹3,075", [down], slide=True, head=True)
     assert mw.swapped("Bosch shares open lower at ₹3,075", ["Bosch shares opened at ₹3,075 in a rally."], slide=True, head=True)
     assert mw.swapped("Bosch shares rose at the open to ₹3,075", ["Bosch shares opened at ₹3,075, over 9% below the previous day's close."], slide=True, head=True)
+
+
+def test_another_company_of_the_same_house_is_no_short_name():
+    """"Tata Steel rose" in a post on Tata Motors was sent back as "write 'Tata Motors'" (E-494)"""
+    import carousel
+    said = lambda line: carousel.short_names(["Tata Motors"], [(4, line)], "")  # noqa: E731
+    assert not said("Tata Steel rose 2%") and not said("Shares of Tata Consumer Products fell")
+    for line in ("Tata rose 2%", "Tata Shares fell 2%", "On Friday Tata Q3 sales fell", "Tata. Steel prices fell"):
+        assert said(line), line

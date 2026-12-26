@@ -81,6 +81,9 @@ class alone:
         # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
         # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
         other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
+        # "Tata Steel rose" in a post on Tata Motors is another company, listed or not: filled up, it named the wrong one (E-494)
+        import fig_meaning
+        other += rf"(?!\s+(?!(?:{'|'.join(sorted(map(re.escape, fig_meaning.NOT_NAME - {'Consumer', 'Retail', 'Core'})))}|Shareholders?|Investors?|Board|Results?|Sales|Revenue|Profits?|Margins?)\b)[A-Z][a-z]+)"
         self.name = re.compile(r"(?!)" if first in PLAIN_FIRST else rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}{tail}")
 
     def finditer(self, text):

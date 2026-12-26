@@ -3361,10 +3361,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a slide's picture is ordered in the shape it is shown, 2048×1152 (`slide_build.order`). A 4:5 picture already bought for the same words is still used, so nothing is bought twice. Covers stay 4:5.
 - Check: engine/test_figure_stays.py.
 
-## E-489 · 2026-12-26 · The end of one line over dark art was lost in the measure of the whole block
-- Symptom: evening-2026-12-24-v4 stopped at its cover options: on the option nobody had picked, "Cheaper crude did not" ended on a grey coin. The layout had measured the five lines as one block on blue sky and found them readable; the pixel gate measures small tiles.
-- Rule: small type on a cover is measured line by line, each at its own width (`cover_build.settle`). On 46 saved options this changes one block, the one that failed. A cover whose clip was filmed stays as it is.
-- Check: engine/test_figure_stays.py.
+## E-489 · 2026-12-26 · One undrawn screen tile stopped a good cover
+- Symptom: evening-2026-12-24-v4 stopped at its cover options with both pictures bought: "local contrast below 4.5:1 on ‘Cheaper crude did not’". That line reads 8:1. On the saved files the check passes every time (110 looks by Account 2, two here); leaving one 256 px tile of the first screenshot without its words gives the exact message.
+- Corrected the same day: the first fix measured small type line by line. It put a plate on this cover for another line, through an estimated box wider than its words, and is taken out again.
+- Rule: a cover the reader check refuses is photographed once more after 0.4 s and judged again (`poster.shoot`). A real fault is there both times.
+- Check: engine/test_cover_second_look.py. Found by Account 2.
 
 ## E-490 · 2026-12-26 · A cover line about what did not happen was refused only at the render
 - Symptom: the rehearsal of evening-2026-12-24-v4 bought both covers and six slide pictures (stand-ins), then failed gate "Say what happened" on the dek's "Cheaper crude did not stop the slip." The repair had no words for it.
@@ -3384,4 +3385,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-493 · 2026-12-26 · "Opens lower" refused although the fact says "a downside gap, 9% below the previous close"
 - Symptom: midday-2026-12-24-v2 (Bosch) stopped at its plan after two calls: "“lower” where its source says “rally”". The fact's own words for the fall were not among the words read as a fall; the only move word found was the rally of the day before.
 - Rule: a downside or upside gap, and below or above the previous close, are read as a fall or a rise (`meaning_words.swapped`).
+- Check: engine/test_figure_stays.py.
+
+## E-494 · 2026-12-26 · A sister company was "corrected" into the post's own company
+- Symptom: found on review by Account 2 and the learnings thread: "Tata Steel rose" in a post on Tata Motors was sent back with "write 'Tata Motors'", which would put the wrong company beside the move.
+- Rule: a first word followed by another name is another company (`carousel.alone`). "Tata rose", "Tata Shares" and "Tata Q3" are still sent back.
 - Check: engine/test_figure_stays.py.
