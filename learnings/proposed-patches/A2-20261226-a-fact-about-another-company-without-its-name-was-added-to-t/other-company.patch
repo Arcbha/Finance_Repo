@@ -1,0 +1,68 @@
+diff --git a/engine/fact_pack.py b/engine/fact_pack.py
+index 23dc5ff9a..82e6ba68a 100644
+--- a/engine/fact_pack.py
++++ b/engine/fact_pack.py
+@@ -885,6 +885,21 @@ def saved_rows(slug):
+         return []
+ 
+ 
++BODIES = {"sebi", "rbi", "nse", "bse", "nifty", "sensex", "india", "indian", "government", "ipo", "drhp", "ofs"}      # named in any market story: no proof two are one
++
++
++def of_the_story(sentence, sid, texts):
++    """may this sentence of article `sid` stand alone as a fact of this post? One from the story's own article may. One from another article
++    has to name the story's company itself: midday-2026-12-26-v6 (Jakson Powergen) took "Under the OFS, promoter Navratanmal Jeetmal Ganna will
++    sell shares worth up to ₹120 crore" from an article about Baanganga Gold, and the planner was told to use it (E-524)"""
++    lead = next(iter(source for source in sorted(texts)), "")
++    if sid == lead:
++        return True
++    title = texts[lead].split("\n", 1)[0].lstrip("# ")
++    mine = {w.lower() for w in names(title)} - BODIES
++    return bool(mine & {w.lower() for w in names(sentence)})
++
++
+ def top_up(slug, rows, before, need):
+     """a deep dive short of its facts gets them without another call: first the facts an earlier draft of the same article had, checked
+     again, then the article's own sentences. evening-2026-12-21-v5 stopped on "4 of 5" twice: the second draft left out a good fact of
+@@ -892,10 +907,11 @@ def top_up(slug, rows, before, need):
+     ok = lambda: [r for r in rows if r.get("status") == "OK"]  # noqa: E731
+     if len(ok()) >= need:
+         return rows
+-    texts = independent_sources(source_texts(slug))
++    every = source_texts(slug)
++    texts = independent_sources(every)
+     plain = [{"text": x, "sources": [sid], "own_sentence": True} for sid, t in texts.items() for x in sentences(t)[2 if t.startswith("# ") else 1:]
+              if 9 <= len(x.split()) <= 32 and names(x[1:]) and x.endswith(".") and x.count("“") == x.count("”") and x.count('"') % 2 == 0
+-             and not ALONE.search(x) and not GLUED.search(x) and not TARGET.search(x) and not ADVICE.search(x)]
++             and not ALONE.search(x) and not GLUED.search(x) and not TARGET.search(x) and not ADVICE.search(x) and of_the_story(x, sid, every)]
+     for f in [*({k: v for k, v in r.items() if k not in ("status", "reason", "id")} for r in before if r.get("status") == "OK"), *plain]:
+         if len(ok()) >= need:
+             break
+diff --git a/engine/test_trial_facts.py b/engine/test_trial_facts.py
+index e53b57643..7354ffc0f 100644
+--- a/engine/test_trial_facts.py
++++ b/engine/test_trial_facts.py
+@@ -137,3 +137,23 @@ def test_a_deep_dive_one_fact_short_is_topped_up_without_a_call(tmp_path, monkey
+     assert not any("you should" in x or x.startswith("It ") for x in said) and len({r["id"] for r in got}) == 3
+     assert fact_pack.top_up("evening-2099-01-05", got, [], 3) == got
+     assert sum(r["status"] == "OK" for r in fact_pack.top_up("evening-2099-01-05", got, [], 9)) < 9          # an article with no more to say stays short
++
++
++def test_a_sentence_about_another_company_is_never_added_to_the_post(tmp_path, monkeypatch):
++    """midday-2026-12-26-v6: a related article about another company's IPO lent its promoters' share sale, which names no company (E-524)"""
++    import json
++    import fact_pack
++    d = tmp_path / "studio/carousels/evening-2099-01-05"
++    d.mkdir(parents=True)
++    monkeypatch.setattr(fact_pack, "folder", lambda s: d)
++    own = "# Acme Powergen files IPO papers with Sebi\n2099-01-05T09:00:00+05:30\n\nAcme Powergen filed draft IPO papers with Sebi through the confidential route."
++    other = ("# Borel Gold gets Sebi nod for IPO\n2099-01-05T09:00:00+05:30\n\nBorel Gold received final observations from Sebi. Under the OFS, promoter Navin Mehta "
++             "will sell shares worth up to ₹120 crore, while Jinesh Mehta will offload shares worth up to ₹60 crore. "
++             "Rival Acme Powergen has two factories in Gujarat and Maharashtra with 700 workers in all.")
++    monkeypatch.setattr(fact_pack, "source_texts", lambda s: {"S01": own, "S02": other})
++    monkeypatch.setattr(fact_pack, "independent_sources", lambda t: t)
++    (d / "facts.json").write_text(json.dumps({"facts": []}))
++    (d / "sources.json").write_text(json.dumps([{"id": "S01", "url": "https://a.example/1"}, {"id": "S02", "url": "https://b.example/2"}]))
++    said = [r["text"] for r in fact_pack.top_up("evening-2099-01-05", [], [], 6) if r["status"] == "OK"]
++    assert not any("OFS" in x or "Borel" in x for x in said)
++    assert any("two factories" in x for x in said)       # the same article may speak of the post's own company by name
