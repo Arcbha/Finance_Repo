@@ -1,0 +1,213 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 8a257028..44c990fe 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3764,3 +3764,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Rule: "capped" followed by sessions, a run, a rally, a streak or gains ends them and needs no "of what". A limit still does.
+ - Measured: on the saved reply both lines are printed now. Whether the next look would have passed is unknown; the cover had an open question too (E-508).
+ - Check: engine/test_capped_run.py.
++
++## E-548 · 2026-12-26 · Five right sentences of the paid review were refused by checks that misread them
++- Symptom: of 153 slides the review's desk reworded since 25 December, 13 were still refused in whole or in part. Eight refusals were right or a matter of length. Five were wrong: "gaining over 18%" read as "% of what", "₹26,300 crore of that" under one sum, "cash-free" said as "without its cash", six IPOs' joint sum taken for the heading's company, and a table's row of words moved into the line above.
++- Rule: each check knows that one case and still refuses its neighbours: two sums above "that", any other "without" beside a figure, a sum the line does not count itself, a table row with a figure.
++- Measured: 845 saved slides give the same 1,112 findings before and after. No saved look is counted: only one of the five was followed by a look on the same line.
++- Check: engine/test_paid_words_kept.py.
+diff --git a/engine/carousel.py b/engine/carousel.py
+index d4cadfec..03fd9945 100644
+--- a/engine/carousel.py
++++ b/engine/carousel.py
+@@ -1463,7 +1463,9 @@ def negative_lines(s):
+ # which the reader called muddled; E-196)
+ MOVED = re.compile(r"\b(?:rose|rises?|risen|fell|falls?|fallen|gained|gains?|lost|loses?|jumped|jumps?|climbed|climbs?|dropped|drops?|"
+                    r"slipped|slips?|grew|grows?|grown|declined|declines?|surged|surges?|slid|slides?|plunged|plunges?|soared|soars?|"
+-                   r"tumbled|tumbles?|eased|eases?|advanced|advances?|increased|increases?|decreased|decreases?|up|down)\s+"
++                   r"tumbled|tumbles?|eased|eases?|advanced|advances?|increased|increases?|decreased|decreases?|up|down|"
++                   # "The stock reached ₹2,749 after rising nine sessions in a row, gaining over 18%" (evening-2026-12-18-v2 slide 3)
++                   r"rising|falling|gaining|losing|jumping|climbing|dropping|slipping|growing|declining|surging|sliding|adding)\s+"
+                    r"(?:by\s+|about\s+|nearly\s+|almost\s+|over\s+|around\s+|more than\s+|as much as\s+|up to\s+)?"
+                    r"(?:[₹$]?\d[\d.,]*(?:\s+points?)?(?:,?\s+or\s+|\s*\())?"          # "gained 58.08 points, or 0.24%" is the same move (test 41)
+                    r"[+−-]?\d[\d.,]*\s?%|%\s+(?:lower|higher)\b|%\s+(?:from|above|below|vs\.?|versus)\s+(?:its\b|the\b|their\b|previous\b|\w+day['’]s\b)[^.]*\bclose\b", re.I)
+diff --git a/engine/claims.py b/engine/claims.py
+index 468b1aa5..e4bbdde9 100644
+--- a/engine/claims.py
++++ b/engine/claims.py
+@@ -75,6 +75,11 @@ DESCRIBED = r"(?i)\b(?:an?|another|the)\s+(?:[\w'’-]+\s+){0,4}?(?:business|com
+             r"(?:that|which|whose|with|earning|making|selling|worth)\b[^,;]*?"
+ 
+ 
++# a sum of several, told of a group the line counts itself: "three … IPOs open this week, together seeking ₹4,089 crore" stood under a heading that
++# names one company and was refused as that company's (evening-2026-12-21-v4 slide 7)
++COUNTED = re.compile(r"(?i)\b(?:two|three|four|five|six|seven|eight|nine|ten|\d+)\b[^.;]{0,60}?\b(?:ipos|issues|companies|banks|funds|deals|bonds)\b[^.;]*\b(?:together|combined|collectively|in all|in total)\b")
++
++
+ def owner(text, refs, pack_texts, subject=""):
+     """text: one field of a slide, a line per row or sentence. refs: the slide's own facts. subject: the slide's heading, whose company a line
+     without a name speaks of. A figure is refused when the fact gives it to a name the line does not speak of, and the line's own name
+@@ -91,6 +96,9 @@ def owner(text, refs, pack_texts, subject=""):
+         mine = about if about and OF_IT.match(f["clause"]) else own(f["names"]) & known or about
+         if not mine or f["unit"] == "" and not f["cur"]:              # a bare number ("364-day bills") has no owner to mix up
+             continue
++        if mine is about and COUNTED.search(next((x for x in SENTENCES.split(text) if f["clause"][:40] in x), "")) and any(
++                COUNTED.search(t) and any(r["unit"] == f["unit"] and fig_meaning.same_number(r["num"], f["num"]) for r in fig_meaning.read(plain(t), NOT_FIGURES)) for t in refs):
++            continue                         # "Three large-company and three small-business IPOs …, together seeking ₹4,089 crore": the IPOs' own sum
+         found, fine = [], False
+         described = re.search(DESCRIBED + re.escape(f["num"]), f["clause"].replace(",", ""))
+         me = runs(subject) if mine is about else runs(f["clause"])
+diff --git a/engine/editorial.py b/engine/editorial.py
+index d563434c..837eae90 100644
+--- a/engine/editorial.py
++++ b/engine/editorial.py
+@@ -185,6 +185,12 @@ def headline_issues(headlines, all_lines, companies=()):
+             f"(‘{h[:60]}’)" for n, h in headlines if str(h).strip() and not has_anchor(h, names, companies)]
+ 
+ 
++# "Pending orders totalled ₹45,000 crore. Its Mobility business accounted for ₹26,300 crore of that.": the one sum told above it is what "that"
++# names (midday-2026-12-17-v3 slide 3). With two sums above, it could be either
++SUM = r"([₹$€]\d[\d,.]*\d(?: (?:crore|lakh|million|billion|trillion))*)"
++PART_OF_THAT = re.compile(SUM + r" of that[.!?…]?$")
++
++
+ def referent_issues(slide_lines):
+     """slide_lines: [(slide no., [lines in reading order])]. 'This', 'that', 'it' must point back to a thing already named
+     on the same slide; a slide's first sentence starting with one, or a verb ending in 'this/that', points at nothing."""
+@@ -193,8 +199,13 @@ def referent_issues(slide_lines):
+         lines = [" ".join(str(t).replace("*", "").split()) for t in lines if str(t).strip()]
+         if lines and re.match(r"(?i)(this|that|these|those|it)\b", lines[0]):
+             out.append(f"slide {n}: the slide opens on ‘{lines[0].split()[0]}’ — name the thing first (‘{lines[0][:50]}’)")
++        above = set()
+         for t in lines:
+             for sent in _sentences(t):
++                whole = {x for x in above if x[0] == part[1][0]} if (part := PART_OF_THAT.search(sent)) else set()
++                above |= set(re.findall(SUM, sent))
++                if len(whole) == 1:
++                    continue
+                 if (re.search(r"\b[a-z]+(?:ed|s)?\s+(?:this|that)\s*[.!?…]?$", sent)
+                         or re.search(r"\b[a-z]+(?:ed|s)?\s+this\s+(?:in|as|for|on|with|to|into)\b", sent)) \
+                         and not re.search(r"\b(?:like|as)\s+(?:this|that)\s*[.!?…]?$", sent):
+diff --git a/engine/repair.py b/engine/repair.py
+index b45ef141..7f124f51 100644
+--- a/engine/repair.py
++++ b/engine/repair.py
+@@ -42,6 +42,7 @@ UP = re.compile(r"\b(rose|rise|rises|rising|up|gain|gains|gained|higher|jump|jum
+ DOWN = re.compile(r"\b(fell|fall|falls|falling|down|drop|dropped|drops|lower|decline|declined|slump|slumped|slid|slide|lose|lost|"
+                   r"loss|losses|cut|shrank|shrink|miss|missed|weak|weaker|plunge|plunged|sank|sink|tumble|tumbled|cooled|warning)\b", re.I)
+ NEG = re.compile(r"\b(not|no|never|none|without)\b|n't", re.I)
++FREE = re.compile(r"(?i)\b([a-z]+)-free\b")
+ SYSTEM = """You fix the words of ONE slide of an Instagram carousel for Indian retail investors (The Rupee Magazine).
+ Return ONLY a JSON object, no prose: {"set": {"<field>": <new value>}, "why": "<one line>"}.
+ Change only the fields needed to clear the listed failures; leave everything else out of "set".
+@@ -132,6 +133,8 @@ def meaning_problem(s, clean, sources):
+         old = old if isinstance(old, str) else json.dumps(old, ensure_ascii=False)
+         with_fig = " ".join(x for x in fig_meaning.clauses(new) if NUM.search(x))
+         old_fig = " ".join(x for x in fig_meaning.clauses(old) if NUM.search(x))
++        for x in FREE.findall(" ".join([old_fig, *refs])):      # "a cash-free, debt-free basis" → "without its cash or debt": the same thing said plainly
++            with_fig = re.sub(rf"(?i)\bwithout\b(?=(?:\W+\w+){{0,3}}?\W+{re.escape(x)}\b)", "free of", with_fig)
+         if with_fig and len(NEG.findall(with_fig)) > len(NEG.findall(old_fig)):
+             return f"field {field} adds a negation next to a figure"
+     return ""
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index 043ab0a1..412e8c62 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -1684,6 +1684,19 @@ def with_meaning(old, new, worse):
+     return out
+ 
+ 
++def rows_kept(s, patch):
++    """the review moved a table's row of words into the line above and left the rows with figures: "EBITDA · Profit before interest …" went to
++    the dek, and its two relabelled rows were refused for their count (evening-2026-12-25-v2 slide 5) → the slide's rows that stay, or []"""
++    rows, new = s.get("rows") or [], patch.get("rows") or []
++    if not (isinstance(new, list) and 2 <= len(new) < len(rows) and all(isinstance(r, dict) for r in [*rows, *new])):
++        return []
++    left = [r for r in rows if repair.numbers(r)]
++    gone = [r for r in rows if not repair.numbers(r)]
++    dek = str(patch.get("dek") or s.get("dek") or "").lower()
++    same = len(left) == len(new) and all(repair.numbers(a.get("value")) == repair.numbers(b.get("value")) for a, b in zip(left, new))
++    return left if same and all(str(r.get("name") or "?").lower() in dek for r in gone) else []
++
++
+ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+     """one slide's answer, checked and put on the slide → (what changed, why it was refused). theirs: the review's own words, written with
+     every confirmed fact beside it. Its "closed at ₹349.80 on 18 December" was refused because slide 6 cites another fact, and the
+@@ -1738,6 +1751,12 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+         patch = {k: v for k, v in patch.items() if v != s.get(k)}
+         if set(patch) - {"heading", "dek", body}:
+             return "", "changed a field that is not printed"
++        if theirs and body == "rows" and (left := rows_kept(s, patch)):
++            spec["slides"][n - 1] = {**s, "rows": left}
++            note, why = one_answer(spec, n, found, patch, pack, cover, True)
++            if why:
++                spec["slides"][n - 1] = s
++            return note, why
+         if body in patch:
+             old, new = len(s.get(body) or []), len(patch[body]) if isinstance(patch[body], list) else 0
+             if new != old and not (body == "copy" and 0 < new <= max(old, 2)):
+diff --git a/engine/test_paid_words_kept.py b/engine/test_paid_words_kept.py
+new file mode 100644
+index 00000000..0cfbebb1
+--- /dev/null
++++ b/engine/test_paid_words_kept.py
+@@ -0,0 +1,63 @@
++"""the review's finished words, paid for and right, refused by a check that misread them; and what each check still has to refuse"""
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import carousel  # noqa: E402
++import claims  # noqa: E402
++import editorial  # noqa: E402
++import repair  # noqa: E402
++import repair_round  # noqa: E402
++
++
++def test_a_stock_gaining_18_percent_is_a_move():
++    """evening-2026-12-18-v2 slide 3: the old line stayed, and two more looks asked about it"""
++    asks = lambda t: any("% of what" in x for x in carousel.english_problems({"slot": "data", "type": "clip"}, [t]))  # noqa: E731
++    assert not asks("The stock reached ₹2,749 after rising nine sessions in a row, gaining over 18%.")
++    assert asks("Revenue was 5% in the quarter.")
++    assert asks("For shareholders, that part nearly doubled, to 18.45% from 9.49%.")
++    assert asks("Lending is gaining ground, with 18% in the quarter.")
++
++
++def test_part_of_the_one_sum_above():
++    """midday-2026-12-17-v3 slide 3"""
++    bad = lambda *t: editorial.referent_issues([(3, ["Siemens has work.", *t])])  # noqa: E731
++    line = "Its Mobility business accounted for ₹26,300 crore of that."
++    assert not bad("As of March 2026, pending orders totalled ₹45,000 crore.", line)
++    assert bad(line)                                                                          # nothing above it
++    assert bad("Orders were ₹45,000 crore and sales ₹17,000 crore.", line)                    # either sum
++    assert bad("It raised $40 million.", line) and bad("Orders were ₹45,000 crore.", "They pay extra for that.")
++
++
++def test_free_of_cash_is_without_cash():
++    """midday-2026-12-20-v2 slide 2"""
++    fact = "Lupin Ltd agreed to sell its subsidiary for $40 million on a cash-free and debt-free basis."
++    s = {"dek": "The agreed price is $40 million on a cash-free, debt-free basis."}
++    ok = lambda t: repair.meaning_problem(s, {"dek": t}, [fact])  # noqa: E731
++    assert not ok("The $40 million price assumes the business is handed over without its cash or debt.")
++    assert "negation" in ok("The $40 million price is handed over without its staff.")
++    assert "negation" in ok("The price is not $40 million, without its cash or debt.")
++    assert "negation" in ok("The $40 million price does not cover the cash.")
++
++
++def test_several_companies_sum_under_one_companys_heading():
++    """evening-2026-12-21-v4 slide 7"""
++    fact = "Three mainboard and three SME IPOs are scheduled to open this week, collectively seeking to raise ₹4,089 crore."
++    other = "Pernod Ricard India plans an IPO of ₹6,000 crore."
++    own = lambda t, facts=(fact,): claims.owner(t, facts, [fact, other], "Pernod Ricard India’s IPO bidding dates are still awaited")  # noqa: E731
++    assert not own("Separately, three large-company and three small-business IPOs open this week, together seeking ₹4,089 crore.")
++    assert own("It is seeking ₹4,089 crore.")
++    assert own("Pernod Ricard India is seeking ₹4,089 crore.")
++
++
++def test_a_row_of_words_that_moved_into_the_line_above():
++    """evening-2026-12-25-v2 slide 5"""
++    row = lambda n, v, c="FY26": {"name": n, "value": v, "change": c}  # noqa: E731
++    s = {"dek": "Margin means profit as a share of sales.", "rows": [row("Reported EBITDA margin", "23.09%"), row("Adjusted EBITDA margin", "25.11%"),
++                                                                    row("EBITDA", "Profit before interest and tax", "")]}
++    new = [row("Reported", "23.09%", "EBITDA margin, FY26"), row("Adjusted", "25.11%", "EBITDA margin, FY26")]
++    dek = "EBITDA is profit before interest, tax and asset wear costs."
++    assert repair_round.rows_kept(s, {"dek": dek, "rows": new}) == s["rows"][:2]
++    assert not repair_round.rows_kept(s, {"rows": new})                                       # the term's meaning would be gone
++    assert not repair_round.rows_kept(s, {"dek": dek, "rows": new[:1]})                       # a figure would be gone
++    assert not repair_round.rows_kept(s, {"dek": dek, "rows": [new[0], row("Adjusted", "26.11%")]})

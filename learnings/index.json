@@ -5,7 +5,7 @@
   "DEFERRED": 9,
   "REJECTED": 1,
   "REVIEWED": 4,
-  "SUBMITTED": 10,
+  "SUBMITTED": 11,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4625,6 +4625,43 @@
      "status": "CLOSED",
      "at": "2026-12-26T12:34:54+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-right-sentences-the-paid-review-wrote-were-refused-by-checks",
+   "title": "Right sentences the paid review wrote were refused by checks that misread them",
+   "area": "engine/repair_round.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T13:23:39+00:00",
+   "updated_at": "2026-12-26T13:23:39+00:00",
+   "revision": 1,
+   "key": "5f08ee12e26668d7",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-right-sentences-the-paid-review-wrote-were-refused-by-checks/test_paid_words_kept.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-right-sentences-the-paid-review-wrote-were-refused-by-checks/paid-words.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-right-sentences-the-paid-review-wrote-were-refused-by-checks/read_looks.py",
+     "benchmarks/A2-20261226-right-sentences-the-paid-review-wrote-were-refused-by-checks/replay_desk_words.py",
+     "benchmarks/A2-20261226-right-sentences-the-paid-review-wrote-were-refused-by-checks/scan_saved_slides.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T13:23:39+00:00",
+     "by": "account-2"
     }
    ]
   },
