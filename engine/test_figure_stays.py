@@ -250,3 +250,24 @@ def test_a_dek_sentence_about_what_did_not_happen_is_left_out():
     for dek in (["Crude did not help.", "It fell for a second day this week."], ["The board did not meet."]):       # nothing left that stands alone
         o["dek"]["lines"] = list(dek)
         assert cb.only_what_happened({"options": [o]}) == [] and len(cb.told_negatives(o)) == 1
+
+
+def test_a_small_amount_of_money_is_a_figure():
+    """a ₹3 dividend was held as a fact without a figure (midday-2026-12-26-v2, E-491)"""
+    import fact_pack
+    src = ("# Record dates next week : Indian Oil and RVNL\n2026-12-25T21:15:13+05:30\n\nIndian Oil dividend record dateThe oil and gas PSU has announced ₹3 per equity share "
+           "interim dividend for financial year 2026-27. It has fixed Wednesday, December 30, as the record date. RVNL has 3 plants.")
+    say = lambda t: fact_pack.check([{"id": "F01", "text": t, "sources": ["S01"]}], {"S01": src}, single_source=True, dates=True)[0]["status"]  # noqa: E731
+    assert say("Indian Oil Corporation has announced a ₹3 per equity share interim dividend for financial year 2026-27.") == "OK"
+    assert say("Indian Oil Corporation has announced a ₹5 per equity share interim dividend for financial year 2026-27.") == "DROPPED"
+    assert fact_pack.norm_figs("3 banks") == set() and fact_pack.norm_figs("₹3 a share") == {("3", "")}
+
+
+def test_a_shared_or_plain_first_word_is_no_short_name():
+    """'Indian Oil Corporation' was read as 'Indian Railway' cut short (midday-2026-12-26-v2, E-491)"""
+    import carousel
+    said = lambda names, line: carousel.short_names(names, [(4, line)], "")  # noqa: E731
+    both = ["Indian Oil Corporation", "Indian Railway Catering and Tourism Corporation"]
+    assert not said(both, "Indian Oil Corporation closes at ₹146.70") and not said(both, "Indian investors get ₹3 a share")
+    assert not said(["Bajaj Finance", "Bajaj Finserv"], "Bajaj Finserv rose 2%") and said(["Bajaj Finance", "Bajaj Finserv"], "Bajaj rose 2%")
+    assert said(["Belrise Industries"], "Belrise rose 2%")

@@ -3363,3 +3363,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the rehearsal of evening-2026-12-24-v4 bought both covers and six slide pictures (stand-ins), then failed gate "Say what happened" on the dek's "Cheaper crude did not stop the slip." The repair had no words for it.
 - Rule: a dek's last sentence that tells what did not happen is left out by code when the rest stands alone (`cover_build.only_what_happened`); any other such headline or dek goes back in the creative call's own correction, before a picture is bought (`told_negatives`).
 - Check: engine/test_figure_stays.py.
+
+## E-491 · 2026-12-26 · A ₹3 dividend was no figure, and Indian Oil was read as Indian Railway
+- Symptom: midday-2026-12-26-v2 (PSU dividends) stopped at its plan. Its main fact, a ₹3 dividend, was held as "no checkable figure", because one-digit numbers without a unit were skipped, money included; ₹5 in its place would not have been noticed either. The plan was then refused twice for "'Indian' alone, write 'Indian Railway'" on "Indian Oil Corporation".
+- Rule: a one-digit amount with a currency sign is a figure (`fact_pack.norm_figs`, `fig_meaning.read`), and "PSU" names no company. A first word that is plain English, or that another company of the post shares, is not a short name (`carousel.alone`, `short_names`). On 301 saved facts only the ₹3 one changes.
+- Check: engine/test_figure_stays.py.
