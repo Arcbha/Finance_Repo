@@ -245,3 +245,4 @@
 {"at": "2026-12-26T06:39:21+00:00", "slug": "midday-2026-12-25-v7", "kind": "waiting-provider", "why": "readiness: DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)"}
 {"at": "2026-12-26T06:45:36+00:00", "slug": "postmarket-2026-12-17-v2", "kind": "waiting-provider", "why": "readiness: market data: before 16:00 IST: the post-market edition starts at 16:00 (mode enforce)"}
 {"at": "2026-12-26T06:45:39+00:00", "slug": "postmarket-2026-12-17-v2", "kind": "waiting-provider", "why": "readiness: DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action); market data: before 16:00 IST: the post-market edition starts at 16:00 (mode enforce)"}
+{"at": "2026-12-26T07:13:02+00:00", "slug": "evening-2026-12-24-v2", "kind": "waiting-provider", "why": "readiness: DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)"}

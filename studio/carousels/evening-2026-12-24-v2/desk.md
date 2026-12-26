@@ -97,3 +97,14 @@ Why: Figures and period match the pack, and the last review's points are settled
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T07:14:22+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: c1133002c8b17868
+
+
+Why: Slide 3's figures and period match the pack, and the unclear onlooker wording is gone.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS
