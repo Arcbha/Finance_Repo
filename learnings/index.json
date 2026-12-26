@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 6,
+  "SUBMITTED": 7,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2596,6 +2596,38 @@
      "status": "CLOSED",
      "at": "2026-12-26T10:35:18+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-bought-clip-broke-the-cover-s-road-barrier-over-the-headli",
+   "title": "A bought clip broke the cover's road barrier over the headline; code can lift the bar for nothing",
+   "area": "engine/soft_motion.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T16:42:43+00:00",
+   "updated_at": "2026-12-26T16:42:43+00:00",
+   "revision": 1,
+   "key": "c4de032068375b78",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-bought-clip-broke-the-cover-s-road-barrier-over-the-headli/test_barrier_boom.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-bought-clip-broke-the-cover-s-road-barrier-over-the-headli/barrier-lifts-free.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T16:42:43+00:00",
+     "by": "account-2"
     }
    ]
   },
