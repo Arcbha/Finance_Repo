@@ -26,6 +26,13 @@
    "pr": "766",
    "commit": "c831bb7b1f655ee72dfba99d393924616850ad5c",
    "outcome": "Offline only"
+  },
+  {
+   "at": "2026-12-26T11:34:00+00:00",
+   "status": "ACCEPTED",
+   "key": "2d54dfa0585f9f66",
+   "reason": "Second half in PR 768 (E-543)",
+   "finding_commit": "ca6ff447d3668128fe9ed6b0582a7269c314a495"
   }
  ]
 }
