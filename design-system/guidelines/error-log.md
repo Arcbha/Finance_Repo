@@ -3495,3 +3495,5 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: postmarket-2026-12-17-v2 stopped at the render: slide 6 "numbered with 2 items (3–5)". The plan had three lines, the words call wrote two, and nothing counted them until both covers and six pictures were bought.
 - Rule: the words stage counts a list as the audit does, on every slide before the closing pair (`slide_build.list_count`). A list one or two short takes the plan's own line whose figures the slide does not tell yet (`fill_list`, free); only when none fits is the writer asked again.
 - Check: engine/test_list_count.py.
+
+- E-503, second half (Account 2, A2-20261226-what-the-minor-reader-question-rule-saves): on 159 labelled reader questions the code's own veto let 19 of 80 serious ones through, had the desk called them minor. It now refuses all 80; 16 of 73 minor ones may still pass. The desk is asked for anything the line needs, whether or not the facts hold it.

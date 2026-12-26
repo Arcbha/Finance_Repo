@@ -20,8 +20,8 @@ Every line of your own reading's confusions and repeats that no fix covers gets 
 entry there is help for the reader, not a fault: it leaves the verdict PASS. The two follow lines are the house's: never a repeat.
 '''
 QUESTION = '''When your own reading left exactly one confusion, add "question" about it, now that you know the facts: "understood" true only if your
-reading had the line's meaning right, in one reading; "missing" what the pack holds that the slides leave out and the line needs, or
-"none"; "kind" "minor" only when it was understood, nothing is missing and the line can mislead nobody. A figure, date, period, company or
+reading had the line's meaning right, in one reading; "missing" what the line needs and the slides leave out, whether or not the pack holds
+it: a figure's base or period, a date, a name, a status, a cause, a term's meaning; or "none"; "kind" "minor" only when it was understood, nothing is missing and the line can mislead nobody. A figure, date, period, company or
 cause in doubt, or two possible meanings, is "blocking".
 '''
 PAIRS = (("- dates and IST times are right;", "- dates and IST times are right, read as of the edition day the pack names, whatever today is;"),

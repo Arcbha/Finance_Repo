@@ -58,6 +58,16 @@ def test_everything_he_named_still_blocks(tmp_path, rec):
     assert cold_read.verdict(tmp_path, rec)
 
 
+@pytest.mark.parametrize("why", [                       # questions labelled serious in Account 2's test of 26 December, in the readers' words
+    "'Repo' is never explained.", "Neither seller is introduced or linked to EQT.", "It does not say what this is a share of.",
+    "The next line calls this slower growth, but no earlier growth figure is given to compare it with.",
+    "It reads as if gold rose only for these borrowers.", "It could sound as if nobody can trade the shares.",
+    "At first read, the parent's shares sounded like shares in the French parent company.", "The year is not given.",
+    "The trailing words are unclear to me."])
+def test_code_refuses_a_serious_question_the_desk_called_minor(tmp_path, why):
+    assert cold_read.minor_question(tmp_path, changed(confusions__0__why=why)) is None
+
+
 def test_a_review_from_before_the_question_was_asked_stays_blocked():
     root = Path(__file__).resolve().parents[1] / "studio/carousels/evening-2026-12-21-v5"
     rec = cold_read.latest(root)
