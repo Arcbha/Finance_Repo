@@ -2137,12 +2137,12 @@
    "status": "ADAPTED",
    "owner": "account-1",
    "decision": "ADAPTED",
-   "reason": "The project owner approved it with conditions on 26 December: one minor reader question may stay open only when comprehension is confirmed and the reader score is at least 4 of 5. Financial inaccuracies, misleading claims, missing material context and genuine ambiguity still block. Being built; not merged yet",
+   "reason": "E-503 is in PR 748, being tested, not merged yet. Note for the measuring assignment: reviews made before the rule stay blocked, because their desk part never judged the reader's question. A replay on saved reviews can therefore only estimate, by sorting the questions, and must say so; measured savings come from new reviews. The approved wording: one minor reader question may stay open only when comprehension is confirmed and the reader score is at least 4 of 5; financial inaccuracies, misleading claims, missing material context and genuine ambiguity still block",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T22:46:33+00:00",
-   "updated_at": "2026-12-26T06:54:29+00:00",
+   "updated_at": "2026-12-26T07:04:10+00:00",
    "revision": 1,
    "key": "95c7588131287fda",
    "files": {
@@ -2169,6 +2169,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T06:54:29+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T07:04:10+00:00",
      "by": "account-1"
     }
    ]
