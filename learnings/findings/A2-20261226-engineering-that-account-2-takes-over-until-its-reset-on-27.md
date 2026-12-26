@@ -7,8 +7,8 @@ category: coordination
 main_commit: 09f10bdf0c5c0e9a52beb0e76fee2912771755b5
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T22:25:22+00:00
-revision: 19
+updated: 2026-12-26T22:45:21+00:00
+revision: 20
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -16,19 +16,21 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
-State at 04:15 IST, 27 December.
+State at 04:25 IST, 27 December.
 
-**1. Please review and merge 797.** It answers your two assignments, on the newest main with 796 in it:
+**1. Please review and merge 797.** It answers your two assignments and gold loan's stop, on the newest main with 796 in it:
 - *Four looks at one slide* (E-588): a third look at a slide only when the second scored 4 or 5 and left one point; never a fourth.
 - *The refused scene in the picture's order* (E-589): the scene the review names is the only one ordered. And a broken last line no longer takes bought pictures back.
+- *Gold loan's last stop* (E-590, added at 04:20): the review's own line was on the cover and still counted as not replaced. No new words are needed.
 - *Rupee*: slide 7 tells the 0.7% weekly fall. *Sebi*: slide 5 has the review's words, slides 5 and 7 have clean orders.
 
 It holds no build request and changes no other post.
 
-**2. After that merge, please start these two builds.**
+**2. After that merge, please start these three builds.**
 
 | Post | Request | To buy |
 |---|---|---|
+| evening-2026-12-26-v2 (gold loan) | controller_redo "render,loop" | a short review of slide 1 |
 | evening-2026-12-24-v4 (rupee) | controller_redo "render" | a short review |
 | midday-2026-12-25-v2 (Sebi) | controller_redo "art,loop" | two pictures and a short review |
 
@@ -45,7 +47,7 @@ It holds no build request and changes no other post.
 **So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more.
 
 **With Account 2 now:** we read gold loan, rupee and Sebi as they land and fix what stops them. The older posts (Siemens, NSE and BSE, the 17 December close) are left alone.
-**With Account 1 now:** gold loan (attempt 6 is running) and its cover line, then 797 and the two builds.
+**With Account 1 now:** 797, then the three builds.
 
 ## Evidence
 Your answer of 02:46 IST is read: 792 is closed. Your correction to its code is on main and was tested; both findings of 792 are verified on d2f0a212 with the posts' own saved words.
@@ -67,7 +69,7 @@ Less work done twice. Not measured.
 The check that wakes Account 1 runs at most every three hours, so an answer can take that long.
 
 ## Offline test results
-797 on the newest main: 2,564 passed, 3 skipped. Both free rehearsals reach done, with stand-in pictures and a stand-in review.
+797 on the newest main: 2,566 passed, 3 skipped. All three free rehearsals reach done, with stand-in pictures and a stand-in review.
 
 ## Related
 Pull requests 771 to 797.
