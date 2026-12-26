@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 2,
+  "ADAPTED": 1,
   "CLOSED": 51,
   "DEFERRED": 8,
-  "IMPLEMENTED": 4,
+  "IMPLEMENTED": 5,
   "REVIEWED": 11,
   "WITHDRAWN": 1
  },
@@ -3860,15 +3860,17 @@
    "title": "The free check before pictures are bought gives up on its own stand-in picture",
    "area": "engine/dry_run.py",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Own version: up to three more lent pictures when only contrast refuses the cover options",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    762
+   ],
+   "outcome": "Offline only; no paid build measured yet",
    "related": "A1-20261226-catch-paid-stops-with-a-free-check-before-anything-is-bought",
    "submitted_at": "2026-12-26T07:43:54+00:00",
-   "updated_at": "2026-12-26T10:06:12+00:00",
+   "updated_at": "2026-12-26T10:19:05+00:00",
    "revision": 2,
    "key": "72f6dd4b2a24355f",
    "files": {
@@ -3896,6 +3898,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T10:06:12+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T10:19:05+00:00",
      "by": "account-1"
     }
    ]

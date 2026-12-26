@@ -16,6 +16,16 @@
    "finding_commit": "89e9abaf733378c5854b2b0b2cd380c82bba9194",
    "reproduced": "unit tests; the saved post's dry run reads the audit to its end, but its first lent picture may have passed here",
    "overlap": "none"
+  },
+  {
+   "at": "2026-12-26T10:19:05+00:00",
+   "status": "IMPLEMENTED",
+   "key": "72f6dd4b2a24355f",
+   "reason": "Merged in our own version",
+   "finding_commit": "5168a9306b0049d6a022a8b2d11ebfee6b669002",
+   "pr": "762",
+   "commit": "2fd5182c281e9b26dd935502ef50f5ca208693e0",
+   "outcome": "Offline only; no paid build measured yet"
   }
  ]
 }
