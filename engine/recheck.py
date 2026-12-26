@@ -63,7 +63,7 @@ The DESK FINAL{pack}. You are the desk editor who knows the story. Judge {these}
 - what the last review asked for is settled, in its words or in others: {asked}
   Wording that broke a rule below was changed on purpose: judge what the slide says now, never ask for the same words again.
 {changes}At most 3 fixes, each naming the slide and the exact change. Wording you propose is checked by code: it uses only figures of CONFIRMED
-facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's word limit
+facts, keeps the slide's `who`, when the pack gives one, in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's word limit
 given in the pack, and prints no figure another inner slide already prints; a headline holds a name or a figure. The sentence that starts
 "GIFT Nifty" is written by code from market data and stands in every pre-market post: check its figures, do not ask to reword or delete
 it. Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not

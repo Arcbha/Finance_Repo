@@ -66,4 +66,4 @@ def pack_words(slide, slug):
         return []
     import repair_round
     return [f"body: {json.dumps(v, ensure_ascii=False)}"[:600] for k, v in repair_round.printed(slide).items() if k not in ("heading", "dek")] \
-        + ([f"who: {slide['who']}"] if slide.get("who") else [])
+        + ([f"who: {slide['who']}"] if slide.get("who") and not slide.get("whoTold") else [])

@@ -83,7 +83,7 @@ Rules (the engine checks every one; a failure costs a repair call):
 - Slide 2 is the dense payoff: it prints the key figure of its cited fact. On a pre-market post the engine adds the GIFT Nifty
   line (fact F90, NSE market data) to slide 2 itself: never print GIFT Nifty figures anywhere, and keep slide 2's copy short.
 - Pre/post-market roundups go wide: each story slide (2 to the second-last minus one) cites a different fact, and no one
-  company takes more than two story slides; the closing may look back at any of them.
+  company takes more than two story slides. The closing takes a fact of its own too, while one is left.
 - Exactly {{N}} slides, n = 1..{{N}}; slide 1 is the cover (HOOK), the last slide is the follow slide (no block); the
   second-last is the closing, no CTA line on it. {{FORMAT}}
 - Every number you print (heading, dek, rows, items, copy) is in that slide's cited fact as written or rounded from it; never add
@@ -207,9 +207,11 @@ def slide_count(slug, spec):
 EVERY_WHO = """- Every slide from 2 names its affected group (who) inside the heading, dek or copy, as the subject or object of a sentence
   ("Bond investors lost …"); never as a label and never as an opening "For <group>, …".
 """
-ONE_WHO = """- Every slide from 2 fills "who". One slide, the one where the news reaches those people, names them in its heading or dek with what changes
-  for them ("Bond investors lost …"); never as a label, never as an opening "For <group>, …". The other slides tell what happened and
-  never add shareholders or investors to a sentence that isn't about them.
+# a deep dive never hears this older line: beside ONE_WHO it brought "valuation watchers", "order watchers" and "chart watchers", one a slide (E-516)
+WORD_WHO = RULES[RULES.index("- The `who` text of a slide"):RULES.index("- A dek is 1-2 sentences")]
+ONE_WHO = """- One slide from 2 on fills "who": the one where the news reaches those people. It names them in its heading or dek with what changes for them
+  ("Bond investors lost …"); never as a label, never as an opening "For <group>, …". The other slides leave "who" empty and tell what
+  happened to the company, the regulator or the price; never invent a group, never add shareholders to a sentence that isn't about them.
 """
 
 
@@ -232,14 +234,14 @@ def prompt_for(slug, problems=None, previous=None):
     text = (RULES + (COPY_RULES if copy_rules_on(slug) else "")).replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
     import edition_flow
     if edition_flow.deep(slug):                           # one story, one affected group: named once, where the news reaches it (E-437)
-        text = text.replace(EVERY_WHO, ONE_WHO)
+        text = text.replace(WORD_WHO, "").replace(EVERY_WHO, ONE_WHO)
     text += edition_plan.rules(slug)
     if clear_copy.on(slug):
         text += clear_copy.plan_text(slug)
     if event_words.on(slug):
         text += event_words.rules(slug, fact_index(notes).values())
     if early_checks.on(slug):
-        text = text.replace("company takes more than two story slides; the closing may look back at any of them.",
+        text = text.replace("company takes more than two story slides. The closing takes a fact of its own too, while one is left.",
                             "company takes more than two story slides; the closing looks ahead and tells no earlier slide's story again.")
         text += early_checks.plan_text(notes, slug)
     import codex_lean
@@ -447,6 +449,53 @@ def body_to_words(plan, problems, n, again, slug, say=print):
     return plan, problems
 
 
+TOLD_AGAIN = re.compile(r"slide (\d+): (?:(?:main fact )?F\d+ is already slide \d+'s\b|tells slide \d+'s story again while another waits)")
+
+
+def own_facts(plan, problems, n, again, slug, notes):
+    """one fact on two slides while another has none bought a second Sol call for 8 of 33 saved first plans (Account 2, E-515). The later slide
+    takes the untold fact nearest to what it said, and the slide words call, which writes that slide next anyway, writes its headline and dek
+    from it. Only when the planner has nothing else to settle → (plan, problems, {slide: {field: [why]}})"""
+    import allocation
+    import codex_lean
+    import post_budget
+    import slide_build
+    same = (plan, problems, {})
+    due = sorted({int(m[1]) for p in problems if (m := TOLD_AGAIN.match(p))})
+    if not due or any(not 1 < k < n for k in due) or not codex_lean.on(slug) or not post_budget.phase_on("2_slide_build", slug):
+        return same
+    good = fact_status(notes)
+    facts = {k: allocation._said(row) for k, row in fact_index(notes).items() if re.fullmatch(r"F(?!9\d)\d+", k) and good.get(k, "confirmed") == "confirmed"
+             and not re.search(r"\|\s*(?:HOLD|DROPPED)\b[^|]*\|?\s*$", row)}
+    who = {k: ([c.strip() for c in row.strip("| ").split("|")] + ["", "", ""])[2] for k, row in fact_index(notes).items()}
+    trial, moved = json.loads(json.dumps(plan)), {}
+    slides = {s.get("n"): s for s in trial["slides"]}
+    for k in due:
+        s = slides[k]
+        told = {x.get("cite") for x in trial["slides"][1:-1] if x is not s}
+        spare = [f for f in facts if f not in told | {s.get("cite")}]
+        if edition_plan.asks(slug) is False:                                # a roundup: a story nobody tells yet comes first
+            fresh = {f for story in allocation.stories(notes) if not told & set(story) for f in story}
+            spare = [f for f in spare if f in fresh] or spare
+        if not spare:
+            return same
+        said = allocation.topic(f"{s.get('heading')} {s.get('dek')}")
+        s["cite"] = max(spare, key=lambda f: len(said & allocation.topic(facts[f])))
+        moved[k] = {f: [f"{slide_build.RETOLD}“{s[f]}”"] for f in ("heading", "dek") if s.get(f)}
+        for f in (*BODY, "picture", "who", "kind", "openLine", "pays"):     # they belong to the old fact
+            s.pop(f, None)
+        s.update({"block": "para"}, **({"who": who[s["cite"]]} if who[s["cite"]] else {}))
+    cited = {x.get("cite") for x in trial["slides"]}
+    trial["picks"] = [p for p in trial.get("picks") or [] if not isinstance(p, dict) or p.get("key") in cited]
+    now = [p for p in again(trial) if TOLD_AGAIN.match(p) or not ((m := re.match(r"slide (\d+): ", p)) and int(m[1]) in moved)]      # its lines are written new
+    hard = [p for p in now if not p.startswith(NOTES)]
+    if set(hard) - set(problems) or hard and left_to_words(trial, hard, slug, n) is None:
+        return same
+    for k in moved:
+        print(f"· slide {k}: takes {slides[k]['cite']}, a fact no slide told; the slide words call writes it, no second plan call")
+    return trial, now, moved
+
+
 EXPLAIN = re.compile(r"\bexplain .+ at first use")
 
 
@@ -492,8 +541,10 @@ def left_to_words(plan, problems, slug, n):
 
 def still_open(slides, problems):
     """the preflight reads the merged plan again: what it says of a line the words call is about to write is no new fault"""
+    import slide_build
     left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
-    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and LONG_DEK.match(p[m.start():]) or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
+    new = {k for k, r in left.items() if slide_build.retold(r)}             # written whole from another fact
+    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and LONG_DEK.match(p[m.start():]) or int(m[1]) in new or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
 
 
 PREVIOUS_CLOSE = re.compile(r"(?i)(\d%) (below|above) (?:its|the|their) previous close\b")
@@ -1416,6 +1467,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         problems = validate(plan, n, notes, slug, spec.get("slides"))
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
         plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug)
+        plan, problems, moved = own_facts(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug, notes)
         previous = plan
         if problems and all(x.startswith("clarity: ") for x in problems):     # a repeated line rides along with a repair the plan
             for x in problems:                                                 # needs anyway; it never buys a planner call alone
@@ -1439,6 +1491,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             problems = []
         if problems:
             continue
+        for k, fields in moved.items():
+            next(x for x in plan["slides"] if x["n"] == k)["reword"] = fields
         if not write:
             break
         terms_to_words(plan, slug, n)

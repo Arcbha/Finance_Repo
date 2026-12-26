@@ -209,8 +209,11 @@ def group_told_once(slug, slides):
         return slides
     story = inner[:-1]
     home = next((s for s in story if group_named(norm(s.get("who", "")), {k: s.get(k) or "" for k in ("heading", "dek")})), None) \
-        or next((s for s in story if group_named(norm(s.get("who", "")), {**s, "heading": s.get("heading") or "", "dek": s.get("dek") or ""})), story[0])
+        or next((s for s in story if group_named(norm(s.get("who", "")), {**s, "heading": s.get("heading") or "", "dek": s.get("dek") or ""})), None) \
+        or next((s for s in story if str(s.get("who") or "").strip()), story[0])
     for s in inner:
+        if home.get("who") and not str(s.get("who") or "").strip():     # left empty on purpose; the later checks read it (E-516)
+            s["who"] = home["who"]
         if s is home:
             s.pop("whoTold", None)
         else:
