@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 4,
   "REVIEWED": 1,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3160,6 +3160,41 @@
      "status": "REVIEWED",
      "at": "2026-12-26T07:25:22+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa",
+   "title": "The dry run gives up on a cover contrast refusal and then says nothing about the slides",
+   "area": "engine/dry_run.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A2-20261226-a-list-of-two-points-passes-every-free-check-and-stops-the-p",
+   "submitted_at": "2026-12-26T07:43:54+00:00",
+   "updated_at": "2026-12-26T07:43:54+00:00",
+   "revision": 1,
+   "key": "bbd67f8a1e0e6550",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa/test_dry_contrast.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa/dry-contrast.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa/contrast_standins.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T07:43:54+00:00",
+     "by": "account-2"
     }
    ]
   },
