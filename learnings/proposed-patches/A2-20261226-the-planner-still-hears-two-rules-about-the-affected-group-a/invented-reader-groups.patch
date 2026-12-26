@@ -1,0 +1,167 @@
+diff --git a/engine/cold_read.py b/engine/cold_read.py
+index 2825766d..99950ab3 100644
+--- a/engine/cold_read.py
++++ b/engine/cold_read.py
+@@ -92,7 +92,7 @@ already saw against the pack:
+   (no buy/sell/target, nothing SEBI would read as a tip); the source outlet is never named;
+ - the cover's claim is paid off; slide 3 carries the follow footer; the post ends on the closing slide then the solo follow slide.
+ At most 3 fixes, each naming the slide and the exact change. Wording you propose is checked by code: it uses only figures of
+-CONFIRMED facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's
++CONFIRMED facts, keeps the slide's `who`, when the pack gives one, in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's
+ word limit given in the pack, and prints no figure another inner slide already prints; a headline holds a name or a figure. The
+ sentence that starts "GIFT Nifty" is written by code from market data and stands in every pre-market post: check its figures, do not ask
+ to reword or delete it. Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not
+diff --git a/engine/edition.py b/engine/edition.py
+index 5eb691ee..be3104b2 100644
+--- a/engine/edition.py
++++ b/engine/edition.py
+@@ -209,8 +209,11 @@ def group_told_once(slug, slides):
+         return slides
+     story = inner[:-1]
+     home = next((s for s in story if group_named(norm(s.get("who", "")), {k: s.get(k) or "" for k in ("heading", "dek")})), None) \
+-        or next((s for s in story if group_named(norm(s.get("who", "")), {**s, "heading": s.get("heading") or "", "dek": s.get("dek") or ""})), story[0])
++        or next((s for s in story if group_named(norm(s.get("who", "")), {**s, "heading": s.get("heading") or "", "dek": s.get("dek") or ""})), None) \
++        or next((s for s in story if str(s.get("who") or "").strip()), story[0])
+     for s in inner:
++        if home.get("who") and not str(s.get("who") or "").strip():
++            s["who"] = home["who"]                          # the plan leaves it empty where the slide is not about those people
+         if s is home:
+             s.pop("whoTold", None)
+         else:
+diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
+index 955bd3dc..23636b37 100644
+--- a/engine/editorial_coordinator.py
++++ b/engine/editorial_coordinator.py
+@@ -207,9 +207,12 @@ def slide_count(slug, spec):
+ EVERY_WHO = """- Every slide from 2 names its affected group (who) inside the heading, dek or copy, as the subject or object of a sentence
+   ("Bond investors lost …"); never as a label and never as an opening "For <group>, …".
+ """
+-ONE_WHO = """- Every slide from 2 fills "who". One slide, the one where the news reaches those people, names them in its heading or dek with what changes
+-  for them ("Bond investors lost …"); never as a label, never as an opening "For <group>, …". The other slides tell what happened and
+-  never add shareholders or investors to a sentence that isn't about them.
++# the older line a deep dive must not hear beside ONE_WHO: it asked for a group, word for word, on every slide (E-437 left it in the request)
++WORD_WHO = RULES[RULES.index("- The `who` text of a slide appears WORD FOR WORD"):RULES.index("- A dek is 1-2 sentences, EACH")]
++ONE_WHO = """- Only one inner slide, the one where the news reaches those people, fills "who" and names them in its heading or dek with what changes
++  for them ("Bond investors lost …"); never as a label, never as an opening "For <group>, …". Every other slide leaves "who" as "" and tells
++  what happened, with the company, the regulator or the price as its subject. Never add shareholders, buyers or invented "watchers",
++  "trackers" or "readers" of a company to a sentence that isn't about them.
+ """
+ 
+ 
+@@ -232,7 +235,7 @@ def prompt_for(slug, problems=None, previous=None):
+     text = (RULES + (COPY_RULES if copy_rules_on(slug) else "")).replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
+     import edition_flow
+     if edition_flow.deep(slug):                           # one story, one affected group: named once, where the news reaches it (E-437)
+-        text = text.replace(EVERY_WHO, ONE_WHO)
++        text = text.replace(WORD_WHO, "").replace(EVERY_WHO, ONE_WHO)
+     text += edition_plan.rules(slug)
+     if clear_copy.on(slug):
+         text += clear_copy.plan_text(slug)
+@@ -296,6 +299,7 @@ def correction(slug, notes, problems, previous, named):
+     want = {c for sl in slides for c in codes_in(json.dumps(sl, ensure_ascii=False)) | {str(sl.get("cite") or "")}} & set(idx)
+     facts = "\n".join(idx[k].strip() for k in sorted(want))
+     when = edition_clock.line(slug)
++    slides = [{**{k: v for k, v in sl.items() if k != "whoTold"}, **({"who": ""} if sl.get("whoTold") else {})} for sl in slides]
+     part = {"slides": slides, **{k: previous[k] for k in parts if k in previous}}
+     return (f"\n\nPOST: {slug}{when and chr(10) + when}\nVERIFIED FACT IDS (cite and pick only these, exactly as written): "
+             f"{', '.join(sorted(idx))}\nTHE FACTS THESE PARTS CITE:\n{facts or '(none)'}"
+diff --git a/engine/recheck.py b/engine/recheck.py
+index fd4d5701..69b09a2b 100644
+--- a/engine/recheck.py
++++ b/engine/recheck.py
+@@ -63,7 +63,7 @@ The DESK FINAL{pack}. You are the desk editor who knows the story. Judge {these}
+ - what the last review asked for is settled, in its words or in others: {asked}
+   Wording that broke a rule below was changed on purpose: judge what the slide says now, never ask for the same words again.
+ {changes}At most 3 fixes, each naming the slide and the exact change. Wording you propose is checked by code: it uses only figures of CONFIRMED
+-facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's word limit
++facts, keeps the slide's `who`, when the pack gives one, in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's word limit
+ given in the pack, and prints no figure another inner slide already prints; a headline holds a name or a figure. The sentence that starts
+ "GIFT Nifty" is written by code from market data and stands in every pre-market post: check its figures, do not ask to reword or delete
+ it. Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index f8f7105d..c2d6f76f 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -59,7 +59,7 @@ Each slide lists what is wrong with it and the fields you may change. Change onl
+ field out of "set".
+ Rules: every figure exactly as the slide or its facts print it (no new number, not even one you
+ worked out, no rounding, no new date or clock time), and keep every figure
+-unless a finding asks to remove it; keep a figure's direction; keep company names in full and the slide's `who` in the words;
++unless a finding asks to remove it; keep a figure's direction; keep company names in full and the slide's `who`, when it has one, in the words;
+ never name or hint at a news outlet; plain full sentences a 12-year-old could repeat; a heading is at most 12 words, says what
+ happened and holds a name (a company, an index, a commodity such as Brent) or a figure: when its figure has to go, its name stays; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; all the fields
+ in may_change together stay within words_for_may_change (count the ones you leave as they are) and each within its number in word_limits: count the words before you answer, and drop an explanation rather than go over; sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
+@@ -1038,7 +1038,7 @@ def request(spec, per_slide, pack, cover=None, again=None):
+             shown["copy"] = [x for x in shown.get("copy") or [] if x != kept]
+         may = [k for k in ("heading", "dek") if s.get(k) and (k not in (s.get("lockedCopy") or {}) or k in opened(s, found))]
+         rows.append({"n": n, "findings": what, "may_change": may + ([body] if s.get(body) else []),
+-                     "word_limit": slide_build.slide_word_limit(s), "words_now": slide_build.visible_words(s), "who": s.get("who"),
++                     "word_limit": slide_build.slide_word_limit(s), "words_now": slide_build.visible_words(s), "who": None if s.get("whoTold") else s.get("who"),
+                      "slide": shown, "facts": fact_rows(s, pack) + list(named_facts(s, found, pack).values())})
+         fixed = {k: v for k, v in s.items() if k not in rows[-1]["may_change"]}
+         rows[-1]["words_for_may_change"] = rows[-1]["word_limit"] - slide_build.visible_words({**fixed, "block": s.get("block")}) \
+diff --git a/engine/reviewer_words.py b/engine/reviewer_words.py
+index 22b39908..c93186d9 100644
+--- a/engine/reviewer_words.py
++++ b/engine/reviewer_words.py
+@@ -66,4 +66,4 @@ def pack_words(slide, slug):
+         return []
+     import repair_round
+     return [f"body: {json.dumps(v, ensure_ascii=False)}"[:600] for k, v in repair_round.printed(slide).items() if k not in ("heading", "dek")] \
+-        + ([f"who: {slide['who']}"] if slide.get("who") else [])
++        + ([f"who: {slide['who']}"] if slide.get("who") and not slide.get("whoTold") else [])
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index 8473d1bc..440f2cf0 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -699,7 +699,7 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
+     want = []
+     for n in nums:
+         s = sl[n - 1]
+-        row = {"n": n, "word_limit": copy_limit(s), "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": s.get("who"),
++        row = {"n": n, "word_limit": copy_limit(s), "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": None if s.get("whoTold") else s.get("who"),
+                "fixed_block": s.get("block") if s.get("blockFixed") else None,
+                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
+         import allocation
+diff --git a/engine/test_group_told_once.py b/engine/test_group_told_once.py
+index 91fccf11..a21153d2 100644
+--- a/engine/test_group_told_once.py
++++ b/engine/test_group_told_once.py
+@@ -49,3 +49,37 @@ def test_the_writer_is_told_where_the_group_may_stay_away():
+     edition.group_told_once("midday-2026-12-26", s)
+     said = clear_copy.words_text({"slides": s}, [2, 3], {})
+     assert "Slide(s) 2:" in said and "Slide(s) 2, 3" not in said
++
++
++def test_a_deep_dive_is_not_told_two_rules_about_its_group(monkeypatch):
++    """E-437 kept "word for word inside its heading or dek" beside "one slide names them": Sol answered with "Siemens Limited valuation
++    watchers", "order watchers" and "chart watchers", one a slide (midday-2026-12-17-v3)"""
++    monkeypatch.setattr(ec, "notes_text", lambda d: "| F01 | Lupin sells its Brazil unit. | investors | S01 | — | OK |")
++    deep, roundup = ec.prompt_for("midday-2099-12-17"), ec.prompt_for("postmarket-2099-12-17")
++    assert "WORD FOR WORD inside" not in deep and ec.ONE_WHO in deep and "- A dek is 1-2 sentences, EACH" in deep
++    assert "WORD FOR WORD inside" in roundup and ec.EVERY_WHO in roundup and ec.ONE_WHO not in roundup
++
++
++def test_an_empty_group_is_filled_from_the_slide_that_names_it():
++    s = slides(PLAIN, NAMED, PLAIN)
++    s[1]["who"] = s[3]["who"] = ""
++    edition.group_told_once("midday-2026-12-26", s)
++    assert [x["who"] for x in s[1:]] == ["Lupin shareholders"] * 4 and asks_for_group(s) == []
++
++
++def test_the_only_slide_with_a_group_keeps_the_duty():
++    s = slides(PLAIN, PLAIN, PLAIN)
++    s[1]["who"] = s[2]["who"] = ""
++    edition.group_told_once("midday-2026-12-26", s)
++    assert asks_for_group(s) == [4]
++
++
++def test_no_later_step_is_shown_the_group_of_a_slide_that_does_without(monkeypatch):
++    import reviewer_words
++    monkeypatch.setattr(reviewer_words, "on", lambda slug: True)
++    s = {"heading": "Lupin sells", "who": "Lupin shareholders"}
++    assert any("who:" in x for x in reviewer_words.pack_words(s, "midday-2026-12-26"))
++    assert not any("who:" in x for x in reviewer_words.pack_words({**s, "whoTold": True}, "midday-2026-12-26"))
++    told = {"slides": [{"n": 4, "who": "Lupin shareholders", "whoTold": True, "cite": "F01"}]}
++    said = ec.correction("midday-2026-12-26", "", ["slide 4: too long"], told, ([4], []))
++    assert '"who":""' in said and "whoTold" not in said

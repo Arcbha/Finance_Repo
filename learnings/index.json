@@ -7,7 +7,7 @@
   "DEFERRED": 9,
   "IMPLEMENTED": 6,
   "REVIEWED": 10,
-  "SUBMITTED": 2,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4105,6 +4105,38 @@
      "status": "REVIEWED",
      "at": "2026-12-26T09:36:57+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-planner-still-hears-two-rules-about-the-affected-group-a",
+   "title": "The planner still hears two rules about the affected group, and invents \"valuation watchers\"",
+   "area": "engine/editorial_coordinator.py, engine/edition.py, engine/slide_build.py, engine/repair_round.py, engine/reviewer_words.py, engine/recheck.py, engine/cold_read.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T10:31:24+00:00",
+   "updated_at": "2026-12-26T10:31:24+00:00",
+   "revision": 1,
+   "key": "3a581aa1a4e48ea9",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-the-planner-still-hears-two-rules-about-the-affected-group-a/invented-reader-groups.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-the-planner-still-hears-two-rules-about-the-affected-group-a/group_lines.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:31:24+00:00",
+     "by": "account-2"
     }
    ]
   },
