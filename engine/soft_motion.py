@@ -207,7 +207,7 @@ def make(plate, action, out):
         else "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot")
     rest = "what holds it follows a little, everything else" if hold[:, 0].max() == 0 else "everything else"
     return {"action": f"The {word} {does} where {'they stand' if many else 'it stands'}, in one steady repeating breath; {rest} stays still.",
-            "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3)}
+            "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": how == "press"}
 
 
 def possible(pdir, action):

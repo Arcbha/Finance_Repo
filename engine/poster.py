@@ -1102,7 +1102,7 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
     window = rect_fill >= 0.92
     sliding = slide[0] >= 0.35 and abs(slide[2]) + abs(slide[3]) >= 4
     aligned = delta0 is None or delta0 <= 9      # registered: compression + colour read ≈ 5–7; a restyled take far higher
-    pingpong = m.get("loop") == "pingpong"
+    pingpong = m.get("loop") == "pingpong" or bool(free and free[1].get("returns"))
     progresses = retrace >= 0.16 or pingpong     # a pingpong is an oscillation by design (sway, bob, flicker): it may mirror
     seamless = seam is None or seam <= SEAM_MAX
     lively = not new or alive >= LOOP_ALIVE
