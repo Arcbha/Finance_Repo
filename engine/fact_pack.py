@@ -614,6 +614,15 @@ def unsure(sentence, want):
     return any(MAYBE.search(c) and len(want & content(c)) >= 0.5 * max(1, len(content(MAYBE.sub(" ", c)))) for c in re.split(r"[,;:—]| as | and | but ", sentence))
 
 
+def denies_as(text, part):
+    """the sentence denies the same thing of the same one: the two words before its "not" and the one after are the fact's. "Lenders have not asked the
+    RBI for relief" holds every word of "The RBI has not asked lenders for relief" """
+    def around(t):
+        ws = re.findall(r"[a-z]+", re.sub(r"n['’]t\b", " not", t.lower()))
+        return [(ws[max(0, i - 2):i], ws[i + 1:i + 2]) for i, w in enumerate(ws) if fig_meaning.NEG.fullmatch(w)]
+    return any(a == b for a in around(text) for b in around(part))
+
+
 def stated(text, source):
     """a fact without a figure ("not all of these shares will come for sale, promoters hold a sizable portion"): one passage of the
     source, two sentences at most, holds four in five of its words and every name and day in it, is as sure as it is, and says yes or no, up
@@ -639,7 +648,7 @@ def stated(text, source):
     # what has NOT happened is short: "The RBI has not committed to introducing any of these changes so far" has four words to look for, and a
     # post about relief that is only being weighed lost the line that says so. All of them, in one sentence that denies it too
     return bool(fig_meaning.NEG.search(text)) and 3 <= len(full) < 6 and any(
-        full <= content(p) and way(text) == way(p) and same_order(who, p, title) and same_days(text, p, at) and not opposite(text, p) for p in parts)
+        full <= content(p) and denies_as(text, p) and way(text) == way(p) and same_order(who, p, title) and same_days(text, p, at) and not opposite(text, p) for p in parts)
 
 
 # a sentence of the article that can't stand alone on a slide or in a fact table

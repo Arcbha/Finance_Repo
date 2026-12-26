@@ -31,3 +31,12 @@ def test_slower_is_no_company():
 def test_both_ends_of_one_change_are_points():
     assert fact_pack.plain_points("a fall by 250 bps to 300 bps") == "a fall by 2.5 percentage points to 3 percentage points"
     assert fact_pack.plain_points("credit costs rise to 150 bps") == "credit costs rise to 1.5%"
+
+
+def test_who_has_not_done_what_is_the_articles():
+    """every word of the fact stands in the sentence, but someone else is denied, or something else"""
+    import fact_pack as fp
+    assert fp.stated("The RBI has not committed to introducing any changes.", RBI)
+    said = "The RBI said lenders have not asked for relief."
+    assert not fp.stated("The RBI has not asked lenders for relief.", said)
+    assert not fp.stated("The RBI has not committed to the relief.", "The RBI has committed to the relief but has not published the rules.")

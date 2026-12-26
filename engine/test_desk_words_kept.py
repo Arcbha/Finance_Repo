@@ -102,3 +102,9 @@ def test_a_fixed_dek_opens_when_the_headline_tells_the_same_date():
     twice = {**rr.finding("copy", "October 1, 2027 is told twice on this slide: say it once", 2), "once": ["October 1, 2027"]}
     assert rr.opened(s, [twice]) == {"dek"}
     assert rr.opened({**s, "dek": "They start later."}, [twice]) == set()
+
+
+def test_an_approval_that_moved_a_price_stays_the_cause():
+    text = "Steel shares rose 4% on Friday. The government approved a 12% safeguard duty on steel imports, which is why the shares rose."
+    row = {"id": "F01", "text": "Steel shares rose 4% on Friday.", "cited": ["S01"], "why": "The government approved a 12% safeguard duty on steel imports."}
+    assert clear_copy.own_reason(dict(row), {"S01": text})["why"] == row["why"]

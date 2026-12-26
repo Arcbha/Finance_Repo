@@ -57,3 +57,14 @@ def test_words_of_a_lender_are_offered_in_the_lenders_sense():
     first = json.loads((rehearse.ROOT / "studio/glossary.json").read_text())["first_draft"]
     assert "pledged" in first["margin call"] and "not a bank" in first["NBFC"] and "losses first" in first["Tier I capital"]
     assert "profit" in first["margin"]
+
+
+def test_a_promise_behind_a_no_is_still_a_promise():
+    for t in ("Not only does the RBI guarantee relief for every lender.", "There is no doubt the RBI guarantees relief for lenders.",
+              "Nothing can stop the guaranteed relief."):
+        assert [x for x in claims.stronger(slide(t), SOURCE) if "promises more" in x], t
+
+
+def test_a_line_that_only_sets_up_a_subject_tells_no_event():
+    for t in ("What *weighs* on the Nifty", "Everyone *asks* about gold", "A look at what the RBI *allows*", "Nifty *never* stops"):
+        assert not creative_director.says_what_changed(t), t

@@ -153,6 +153,8 @@ def gives_reason(line, fact, source):
 # "Sebi proposed a phased rollout", "The board approved the dividend": the news once more, not what brought it about. Asked to print such a "cause", the
 # writer replaced a clear line with it, and the paid reader could follow neither (midday-2026-12-25-v2 slide 2)
 ANNOUNCED = re.compile(r"^(?:(?:The|A|An|Its|Their) )?(?:[\w&.’'-]+ ){1,5}?(?:has |have |had )?(?:proposed|announced|approved|declared) (?!to\b)")
+MOVES = re.compile(r"(?i)\b(?:rose|risen|rises?|rising|fell|fallen|falls?|falling|jump\w*|gain\w*|lost|loses?|surg\w*|slid|slides?|slump\w*|tumbl\w*|rall(?:y|ied|ies)|"
+                   r"climb\w*|declin\w*|drop\w*|soar\w*|plung\w*|crash\w*|up|down|higher|lower)\b")      # an approval or a new duty does move a price: there it is the cause
 PURPOSE = re.compile(r"(?i)\b(?:because|ahead of|due to|owing to|so that|in order to|citing|since|amid|to (?!the\b|be\b|\d)[a-z]+|could|would|may|aim\w*|concerns?|fears?)\b")
 
 
@@ -165,7 +167,7 @@ def own_reason(r, texts):
         return r
     if len(content(why) - content(r.get("text"))) < 0.35 * len(content(why)):
         r.pop("why")
-    elif ANNOUNCED.search(why) and not PURPOSE.search(why):
+    elif ANNOUNCED.search(why) and not PURPOSE.search(why) and not MOVES.search(str(r.get("text") or "")):
         r.pop("why")
         r["background"] = f"{r['background'].rstrip(' .')}; {why}" if r.get("background") else why
     elif not any(gives_reason(why, r["text"], texts[s]) for s in ids if said(why, texts[s])):

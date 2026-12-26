@@ -454,10 +454,13 @@ CHANGE = re.compile(
 EVENT_VERB = re.compile(r"\b(?:files|filed|filing|goes public|go(?:es|ing)? public|agree[sd]?|agreeing|appoint(?:s|ed|ing)?|"
                         r"revers(?:e|es|ed|ing)|names? (?:a |its )?new|"
                         # E-573: "RBI weighs relief for gold loan lenders" and "IIFL Finance suspends gold auctions" were no event
-                        r"weigh(?:s|ed|ing)?|consider(?:s|ed|ing)?|explor(?:es|ed|ing)|asks?|asked|seeks?|sought|urge[sd]?|propos(?:es|ed)|"
+                        r"weigh(?:s|ed)?(?! on\b)|consider(?:s|ed)|explor(?:es|ed)|asks?(?! about\b)|asked|seeks?|sought|urge[sd]?|propos(?:es|ed)|"
                         r"plans to|relax(?:es|ed)?|stops?|stopped|suspend(?:s|ed)?|allow(?:s|ed)|reject(?:s|ed)?|refuse[sd]?)\b", re.I)   # E-423: verb forms only, so "keeps a file" tells no event
 NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|half|twice|"
                     r"triple|quarter|hundred|thousand|lakh|crore|million|billion)\b", re.I)
+
+
+NO_EVENT = re.compile(r"(?i)^(?:a look at |here['’]s )?(?:what|how|why|who)\b|\b(?:never|here|where)\b(?: \w+)?$")      # these set up a subject, they tell nothing
 
 
 def says_what_changed(head):
@@ -465,7 +468,7 @@ def says_what_changed(head):
     refused "Manappuram Finance lends against a moving gold price", though the facts held the event (JPMorgan cut the stock to
     Neutral), E-244"""
     t = head.replace("*", "")
-    return bool(NUMBER.search(t) or CHANGE.search(t) or EVENT_VERB.search(t))
+    return bool(NUMBER.search(t) or CHANGE.search(t) or EVENT_VERB.search(t) and not NO_EVENT.search(t))
 
 
 def problems(reply, slug):

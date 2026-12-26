@@ -637,7 +637,8 @@ def awaited(sentence, deed):
     return bool(STILL_OPEN.search(sentence[start:deed.end()]) or re.match(r"(?i)[^,;:]{0,30}\b(?:is |are )?(?:pending|awaited|required|needed)\b", sentence[deed.end():min(ends, default=len(sentence))]))
 
 
-NOTHING = re.compile(r"(?i)\b(?:no|not|nothing|never)\b[^.;,]{0,30}?\b(?:promis|guarante|commit)\w*")          # "No change is promised yet" promises nothing
+NOTHING = re.compile(r"(?i)\b(?:no|nothing) (?:[\w-]+ ){0,3}?(?:is|are|was|were|has been|have been) (?:yet |being |so far )?(?:promised|guaranteed|assured)\b|"
+                     r"\b(?:not|never) (?:yet |been |being )?(?:promised?|guaranteed?|committed)\b")          # "No change is promised yet" promises nothing
 
 
 def stronger(s, articles):
