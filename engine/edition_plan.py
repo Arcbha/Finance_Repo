@@ -163,6 +163,18 @@ def on_slide(plan, part):
     return bool(text) and isinstance(n, int) and 1 <= n <= len(slides) and text in " ".join(lines(slides[n - 1]))
 
 
+def effect_stands(plan, new=()):
+    """the line the plan named as the story's effect went with a slide that was written again: the slide that names whom the story hits
+    says it instead (new: slides whose lines are still to be written). Jakson Powergen's second plan was refused for the lost pointer alone (midday-2026-12-26-v6, E-550)"""
+    deep = plan.get("deep") if isinstance(plan.get("deep"), dict) else {}
+    part = deep.get("effect") if isinstance(deep.get("effect"), dict) else {}
+    if not str(part.get("text") or "").strip() or on_slide(plan, part) and part.get("slide") not in new:
+        return
+    s = next((s for s in plan["slides"][1:-1] if s.get("n") not in new and str(s.get("who") or "").strip() and not s.get("whoTold") and str(s.get("dek") or "").strip()), None)
+    if s and isinstance(s.get("n"), int):
+        deep["effect"] = {"slide": s["n"], "text": str(s["dek"]).replace("*", "").strip()}
+
+
 def check(slug, plan, found):
     """`found` (the shared checks) plus this edition's own"""
     if closing(slug) and len(plan.get("slides") or []) > 1:

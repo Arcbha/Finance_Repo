@@ -250,11 +250,22 @@ def money_gate(slug):
         return [f"preflight could not read the post: {type(exc).__name__} {exc}"]
 
 
+LABEL = re.compile(r"\W*\d{1,2} [A-Z][a-z]+(?: 20\d\d)?\s*[·•|–-]\s*(?:Open|Close|Midday|Evening)\W*")
+
+
+def without_label(desk):
+    """the desk listed the cover's own date label ("24 December · Evening") among the figures and found no fact for it. Code writes that label,
+    no fact holds it, and the post stopped with a reader at 5 of 5 (evening-2026-12-24-v2, E-551) → the desk's answer without that row"""
+    if not isinstance(desk, dict) or not isinstance(desk.get("figures"), list):
+        return desk
+    return {**desk, "figures": [f for f in desk["figures"] if not (isinstance(f, dict) and LABEL.fullmatch(str(f.get("figure") or "")))]}
+
+
 def save_desk(slug, desk, reader_bad, reader="claude", gates=()):
     """the desk half of a combined reply → desk.md '## Final' in the form jobs.py done reads. PASS only when the desk passes AND
     the fresh read passes (the desk never passes a post whose fresh read fails, E-105) AND every printed figure has a fact."""
     d = ROOT / "studio/carousels" / slug
-    desk = desk if isinstance(desk, dict) else {}
+    desk = without_label(desk) if isinstance(desk, dict) else {}
     fixes = [f for f in (desk.get("fixes") or []) if isinstance(f, dict)][:3]
     unbacked = [f for f in (desk.get("figures") or []) if isinstance(f, dict)
                 and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none"))]
