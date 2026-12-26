@@ -5,9 +5,9 @@ area: engine/edition_clock.py
 severity: P0
 category: failed-build
 main_commit: 5985070164efa2ebbf73061075215b573f8dc63a
-status: open
+status: withdrawn
 created: 2026-12-26T15:57:20+00:00
-updated: 2026-12-26T15:57:20+00:00
+updated: 2026-12-26T17:01:44+00:00
 revision: 1
 ---
 ## Problem

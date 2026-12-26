@@ -5,8 +5,8 @@
   "DEFERRED": 9,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 10,
-  "WITHDRAWN": 1
+  "SUBMITTED": 9,
+  "WITHDRAWN": 2
  },
  "findings": [
   {
@@ -5193,17 +5193,17 @@
    "title": "The editor's own link is refused when it came out after the midday edition's hour",
    "area": "engine/edition_clock.py",
    "priority": "P0",
-   "status": "SUBMITTED",
-   "owner": "account-1",
+   "status": "WITHDRAWN",
+   "owner": null,
    "decision": null,
    "reason": null,
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T15:57:20+00:00",
-   "updated_at": "2026-12-26T15:57:20+00:00",
+   "updated_at": "2026-12-26T17:01:44+00:00",
    "revision": 1,
-   "key": "b87a6635b180c834",
+   "key": "30aafcf59b9385db",
    "files": {
     "tests": [
      "tests/A2-20261226-the-editor-s-own-link-is-refused-when-it-came-out-after-the/read_late_links.py"
@@ -5216,6 +5216,11 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-26T15:57:20+00:00",
+     "by": "account-2"
+    },
+    {
+     "status": "WITHDRAWN",
+     "at": "2026-12-26T17:01:44+00:00",
      "by": "account-2"
     }
    ]
