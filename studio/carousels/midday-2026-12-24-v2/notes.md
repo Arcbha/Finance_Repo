@@ -15,10 +15,10 @@
 
 ## Structure
 
-HOOK: How far did Bosch Limited shares fall?
+HOOK: Bosch Limited regains ₹3,000 but still down over 6%
 LOCK-IN (contrast): The rebound still left a loss of slightly above 6% vs the previous close.
 BODY 1 — slides 4 — insight: The split changes the printed value per share, not the price you can trade it at.
-REHOOK 1: A split changes what each old share becomes.
+REHOOK 1: Bosch Limited splits each old share
 BODY 2 — slides 5, 6 — insight: The larger share count is separate from company profit and from the price moves during trading.
 CLOSING: The session is still open, so the loss can change.
 CTA: Follow The Rupee Magazine for the next share split explained.

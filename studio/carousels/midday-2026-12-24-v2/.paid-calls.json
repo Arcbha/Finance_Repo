@@ -35,19 +35,374 @@
  "plan-74b3cfb64defe8ac6609": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2026-12-26T04:01:11+00:00",
   "req": "build-20261226-082613-midday-2026-12-24-v2",
   "attempt": "51893351370.1",
-  "refused_reply": "{\n  \"picks\": [\n    {\"key\": \"F02\", \"why\": \"Shows how much of the intraday loss remained after buyers returned.\"},\n    {\"key\": \"F06\", \"why\": \"Separates the day eligibility was decided from the session when shares fell.\"},\n    {\"key\": \"F03\", \"why\": \"Explains why the amount printed on each share changed without tracking its market price.\"},\n    {\"key\": \"F05\", \"why\": \"Shows how much the share count changed without implying any extra profit.\"},\n    {\"key\": \"F01\", \"why\": \"Puts the rebound in context with the opening price and intraday low.\"},\n    {\"key\": \"F04\", \"why\": \"Shows why bonus shares go to eligible holders rather than buyers in the current session.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"How far did Bosch Limited shares fall?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"The rebound still left a loss of slightly above 6% vs the previous close.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"The split changes the printed value per share, not the price you can trade it at.\"\n    },\n    \"REHOOK 1\": \"A split changes what each old share becomes.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"The larger share count is separate from company profit and from the price moves during trading.\"\n    },\n    \"CLOSING\": \"The session is still open, so the loss can change.\",\n    \"CTA\": \"Follow The Rupee Magazine for the next share split explained.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F02\",\n      \"who\": \"people trading the stock\",\n      \"heading\": \"How far did Bosch Limited shares fall?\",\n      \"dek\": \"The auto parts maker's stock rebounded from its low, but people trading the stock still faced a loss.\",\n      \"picture\": {\"subject\": \"Bosch Limited automotive components\", \"kind\": \"product\", \"why\": \"The parts show what the company makes without relying on a logo.\"}\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F02\",\n      \"who\": \"buyers of Bosch Limited shares\",\n      \"heading\": \"Bosch Limited shares regain ₹3,000 on Thursday, 24 December\",\n      \"dek\": \"The rebound still left a loss of slightly above 6% vs the previous close.\",\n      \"block\": \"para\",\n      \"copy\": [\"The rebound came as buyers of Bosch Limited shares stepped in after eligibility had been set.\"],\n      \"picture\": {\"subject\": \"Intraday Bosch Limited share-price line without labels\", \"kind\": \"market\", \"why\": \"The line shows a partial recovery rather than a return to the previous close.\"},\n      \"kind\": \"number\",\n      \"openLine\": \"The rebound came as buyers of Bosch Limited shares stepped in after eligibility had been set.\",\n      \"pays\": \"Quantifies the intraday loss that remained after the rebound.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F06\",\n      \"who\": \"its shareholders\",\n      \"heading\": \"Bosch Limited set who qualified on Wednesday\",\n      \"dek\": \"The record date is Wednesday, 23 December. Shares had to be in the accounts of its shareholders to qualify.\",\n      \"block\": \"para\",\n      \"copy\": [\"A split changes what each old share becomes.\"],\n      \"picture\": {\"subject\": \"A gate separating shares already in an account from shares still arriving\", \"kind\": \"metaphor\", \"why\": \"The gate shows why being in the account on the record date matters.\"},\n      \"kind\": \"data-art\",\n      \"openLine\": \"A split changes what each old share becomes.\",\n      \"pays\": \"Identifies the earlier date that decided who qualified.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F03\",\n      \"who\": \"holders eligible for the Bosch Limited split\",\n      \"heading\": \"Bosch Limited splits each old share\",\n      \"dek\": \"Face value is the amount printed on a share, not its market price.\",\n      \"block\": \"para\",\n      \"copy\": [\"Face value example: holders eligible for the Bosch Limited split got five ₹2 shares per ₹10 share.\"],\n      \"picture\": {\"subject\": \"Unlabelled share certificates representing the old and split Bosch Limited shares\", \"kind\": \"literal\", \"why\": \"The certificates show one old share being divided into several without displaying text.\"},\n      \"kind\": \"steps\",\n      \"openLine\": \"Face value example: holders eligible for the Bosch Limited split got five ₹2 shares per ₹10 share.\",\n      \"pays\": \"Shows what the split did to each old share.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"eligible owners of Bosch Limited shares\",\n      \"heading\": \"One old Bosch Limited share becomes 20 shares\",\n      \"dek\": \"After the split, bonus shares gave eligible owners of Bosch Limited shares extra units without another purchase.\",\n      \"block\": \"para\",\n      \"copy\": [\"More shares don't by themselves change company profit or tell you where the stock traded.\"],\n      \"picture\": {\"subject\": \"Bosch Limited automotive parts on a production line\", \"kind\": \"product\", \"why\": \"The factory shows the business behind the shares, separate from how many shares exist.\"},\n      \"kind\": \"answer\",\n      \"openLine\": \"More shares don't by themselves change company profit or tell you where the stock traded.\",\n      \"pays\": \"Shows the combined share count and separates it from company profit.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F01\",\n      \"who\": \"sellers of Bosch Limited shares\",\n      \"heading\": \"Bosch Limited shares open lower at ₹3,075\",\n      \"dek\": \"Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share.\",\n      \"block\": \"para\",\n      \"copy\": [\"The low was over 9% below the ₹3,270 close on Wednesday, 23 December.\"],\n      \"picture\": {\"subject\": \"Bosch Limited price chart showing the opening gap and intraday low without labels\", \"kind\": \"market\", \"why\": \"The chart shows that the price fell further after the lower opening.\"},\n      \"kind\": \"chart\",\n      \"pays\": \"Shows what the stock actually traded at during the session.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F04\",\n      \"who\": \"new buyers of Bosch Limited shares\",\n      \"heading\": \"Bosch Limited bonus excludes new buyers\",\n      \"dek\": \"New buyers of Bosch Limited shares pay the market price without getting the extra shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"The session is still open, so the loss can change.\"],\n      \"picture\": {\"subject\": \"Live Bosch Limited share-price line without labels or a closing marker\", \"kind\": \"market\", \"why\": \"An unfinished line shows that the session has not ended.\"},\n      \"kind\": \"sentence\",\n      \"pays\": \"Separates what buyers get now from what eligible holders received.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F03\",\n      \"who\": \"readers tracking Bosch Limited shares\",\n      \"heading\": \"Follow The Rupee Magazine for the next share split explained.\",\n      \"dek\": \"Readers tracking Bosch Limited shares can separate price moves from split maths.\",\n      \"picture\": {\"subject\": \"Bosch Limited share-price chart without labels\", \"kind\": \"market\", \"why\": \"The chart ties the follow line to reading share prices after a split.\"}\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for record dates in plain English.\",\n    \"last\": \"Follow The Rupee Magazine for the next share split explained.\"\n  },\n  \"caption\": \"Bosch Limited shares fell during trading, even as eligible holders ended up with more shares.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"The cover frames the intraday move, then each slide isolates the rebound, eligibility, share maths or trading evidence.\",\n    \"companies\": [\"Bosch Limited\"],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"More shares don't by themselves change company profit or tell you where the stock traded.\"\n    },\n    \"insight\": {\n      \"line\": \"The price rebounded after eligibility had already been decided.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"One old Bosch Limited share becomes 20 shares\",\n      \"slide\": 5\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Face value example: holders eligible for the Bosch Limited split got five ₹2 shares per ₹10 share.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 5,\n      \"why\": \"It names the company, gives the before-and-after share count and explains why that alone doesn't change profit.\"\n    }\n  }\n}"
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F02\", \"why\": \"Shows how much of the intraday loss remained after buyers returned.\"},\n    {\"key\": \"F06\", \"why\": \"Separates the day eligibility was decided from the session when shares fell.\"},\n    {\"key\": \"F03\", \"why\": \"Explains why the amount printed on each share changed without tracking its market price.\"},\n    {\"key\": \"F05\", \"why\": \"Shows how much the share count changed without implying any extra profit.\"},\n    {\"key\": \"F01\", \"why\": \"Puts the rebound in context with the opening price and intraday low.\"},\n    {\"key\": \"F04\", \"why\": \"Shows why bonus shares go to eligible holders rather than buyers in the current session.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"How far did Bosch Limited shares fall?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"The rebound still left a loss of slightly above 6% vs the previous close.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"The split changes the printed value per share, not the price you can trade it at.\"\n    },\n    \"REHOOK 1\": \"A split changes what each old share becomes.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"The larger share count is separate from company profit and from the price moves during trading.\"\n    },\n    \"CLOSING\": \"The session is still open, so the loss can change.\",\n    \"CTA\": \"Follow The Rupee Magazine for the next share split explained.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F02\",\n      \"who\": \"people trading the stock\",\n      \"heading\": \"How far did Bosch Limited shares fall?\",\n      \"dek\": \"The auto parts maker's stock rebounded from its low, but people trading the stock still faced a loss.\",\n      \"picture\": {\"subject\": \"Bosch Limited automotive components\", \"kind\": \"product\", \"why\": \"The parts show what the company makes without relying on a logo.\"}\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F02\",\n      \"who\": \"buyers of Bosch Limited shares\",\n      \"heading\": \"Bosch Limited shares regain ₹3,000 on Thursday, 24 December\",\n      \"dek\": \"The rebound still left a loss of slightly above 6% vs the previous close.\",\n      \"block\": \"para\",\n      \"copy\": [\"The rebound came as buyers of Bosch Limited shares stepped in after eligibility had been set.\"],\n      \"picture\": {\"subject\": \"Intraday Bosch Limited share-price line without labels\", \"kind\": \"market\", \"why\": \"The line shows a partial recovery rather than a return to the previous close.\"},\n      \"kind\": \"number\",\n      \"openLine\": \"The rebound came as buyers of Bosch Limited shares stepped in after eligibility had been set.\",\n      \"pays\": \"Quantifies the intraday loss that remained after the rebound.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F06\",\n      \"who\": \"its shareholders\",\n      \"heading\": \"Bosch Limited set who qualified on Wednesday\",\n      \"dek\": \"The record date is Wednesday, 23 December. Shares had to be in the accounts of its shareholders to qualify.\",\n      \"block\": \"para\",\n      \"copy\": [\"A split changes what each old share becomes.\"],\n      \"picture\": {\"subject\": \"A gate separating shares already in an account from shares still arriving\", \"kind\": \"metaphor\", \"why\": \"The gate shows why being in the account on the record date matters.\"},\n      \"kind\": \"data-art\",\n      \"openLine\": \"A split changes what each old share becomes.\",\n      \"pays\": \"Identifies the earlier date that decided who qualified.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F03\",\n      \"who\": \"holders eligible for the Bosch Limited split\",\n      \"heading\": \"Bosch Limited splits each old share\",\n      \"dek\": \"Face value is the amount printed on a share, not its market price.\",\n      \"block\": \"para\",\n      \"copy\": [\"Face value example: holders eligible for the Bosch Limited split got five ₹2 shares per ₹10 share.\"],\n      \"picture\": {\"subject\": \"Unlabelled share certificates representing the old and split Bosch Limited shares\", \"kind\": \"literal\", \"why\": \"The certificates show one old share being divided into several without displaying text.\"},\n      \"kind\": \"steps\",\n      \"openLine\": \"Face value example: holders eligible for the Bosch Limited split got five ₹2 shares per ₹10 share.\",\n      \"pays\": \"Shows what the split did to each old share.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"eligible owners of Bosch Limited shares\",\n      \"heading\": \"One old Bosch Limited share becomes 20 shares\",\n      \"dek\": \"After the split, bonus shares gave eligible owners of Bosch Limited shares extra units without another purchase.\",\n      \"block\": \"para\",\n      \"copy\": [\"More shares don't by themselves change company profit or tell you where the stock traded.\"],\n      \"picture\": {\"subject\": \"Bosch Limited automotive parts on a production line\", \"kind\": \"product\", \"why\": \"The factory shows the business behind the shares, separate from how many shares exist.\"},\n      \"kind\": \"answer\",\n      \"openLine\": \"More shares don't by themselves change company profit or tell you where the stock traded.\",\n      \"pays\": \"Shows the combined share count and separates it from company profit.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F01\",\n      \"who\": \"sellers of Bosch Limited shares\",\n      \"heading\": \"Bosch Limited shares open lower at ₹3,075\",\n      \"dek\": \"Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share.\",\n      \"block\": \"para\",\n      \"copy\": [\"The low was over 9% below the ₹3,270 close on Wednesday, 23 December.\"],\n      \"picture\": {\"subject\": \"Bosch Limited price chart showing the opening gap and intraday low without labels\", \"kind\": \"market\", \"why\": \"The chart shows that the price fell further after the lower opening.\"},\n      \"kind\": \"chart\",\n      \"pays\": \"Shows what the stock actually traded at during the session.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F04\",\n      \"who\": \"new buyers of Bosch Limited shares\",\n      \"heading\": \"Bosch Limited bonus excludes new buyers\",\n      \"dek\": \"New buyers of Bosch Limited shares pay the market price without getting the extra shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"The session is still open, so the loss can change.\"],\n      \"picture\": {\"subject\": \"Live Bosch Limited share-price line without labels or a closing marker\", \"kind\": \"market\", \"why\": \"An unfinished line shows that the session has not ended.\"},\n      \"kind\": \"sentence\",\n      \"pays\": \"Separates what buyers get now from what eligible holders received.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F03\",\n      \"who\": \"readers tracking Bosch Limited shares\",\n      \"heading\": \"Follow The Rupee Magazine for the next share split explained.\",\n      \"dek\": \"Readers tracking Bosch Limited shares can separate price moves from split maths.\",\n      \"picture\": {\"subject\": \"Bosch Limited share-price chart without labels\", \"kind\": \"market\", \"why\": \"The chart ties the follow line to reading share prices after a split.\"}\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for record dates in plain English.\",\n    \"last\": \"Follow The Rupee Magazine for the next share split explained.\"\n  },\n  \"caption\": \"Bosch Limited shares fell during trading, even as eligible holders ended up with more shares.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"The cover frames the intraday move, then each slide isolates the rebound, eligibility, share maths or trading evidence.\",\n    \"companies\": [\"Bosch Limited\"],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"More shares don't by themselves change company profit or tell you where the stock traded.\"\n    },\n    \"insight\": {\n      \"line\": \"The price rebounded after eligibility had already been decided.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"One old Bosch Limited share becomes 20 shares\",\n      \"slide\": 5\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Face value example: holders eligible for the Bosch Limited split got five ₹2 shares per ₹10 share.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 5,\n      \"why\": \"It names the company, gives the before-and-after share count and explains why that alone doesn't change profit.\"\n    }\n  }\n}"
  },
  "plan-200055cec6ccfdee3b0b": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2026-12-26T04:02:13+00:00",
   "req": "build-20261226-082613-midday-2026-12-24-v2",
   "attempt": "51893351370.1",
-  "refused_reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F02\",\n      \"who\": \"people trading the stock\",\n      \"heading\": \"How far did Bosch Limited shares fall?\",\n      \"dek\": \"The auto parts maker's stock rebounded. But people trading the stock still faced a loss.\",\n      \"picture\": {\n        \"subject\": \"Bosch Limited automotive components\",\n        \"kind\": \"product\",\n        \"why\": \"The parts show what the company makes without relying on a logo.\"\n      }\n    }\n  ]\n}"
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F02\",\n      \"who\": \"people trading the stock\",\n      \"heading\": \"How far did Bosch Limited shares fall?\",\n      \"dek\": \"The auto parts maker's stock rebounded. But people trading the stock still faced a loss.\",\n      \"picture\": {\n        \"subject\": \"Bosch Limited automotive components\",\n        \"kind\": \"product\",\n        \"why\": \"The parts show what the company makes without relying on a logo.\"\n      }\n    }\n  ]\n}"
+ },
+ "slides-994fa881e738bc12b606": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T06:05:22+00:00",
+  "req": "build-20261226-094003-midday-2026-12-24-v2",
+  "attempt": "51905849967.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "stack-top-left",
+     "kicker": "Bosch rebound",
+     "heading": "Bosch Limited shares regain ₹3,000 on Thursday, 24 December",
+     "dek": "The rebound still left a loss of slightly above 6% vs the previous close.",
+     "block": "para",
+     "copy": [
+      "Buyers stepped in at lower levels. Against the previous day's close of ₹3,270, the loss was slightly above 6%."
+     ],
+     "picture": {
+      "subject": "Bosch auto-component factory gate with trucks",
+      "kind": "place",
+      "why": "Shows the real company whose shares buyers picked up.",
+      "medium": "photo"
+     },
+     "art": "Bosch-style auto-component factory entrance with delivery trucks, morning light, wide outdoor shot, no text or logos",
+     "motif": "factory gate",
+     "answers": {
+      "what": "Bosch shares regained the ₹3,000 level through value buying",
+      "why": null,
+      "care": "The rebound still left a loss of slightly above 6% for the day",
+      "compared_with": "previous day's close of ₹3,270",
+      "fact": "F02"
+     }
+    },
+    "3": {
+     "layout": "split-vertical",
+     "kicker": "Record date",
+     "heading": "Bosch Limited set who qualified on Wednesday",
+     "dek": "The record date is Wednesday, 23 December. Shares had to be in the accounts of its shareholders to qualify.",
+     "block": "para",
+     "copy": [
+      "Shares bought on the record date arrive a day late in the account."
+     ],
+     "picture": {
+      "subject": "Bank share-account counter with a computer",
+      "kind": "place",
+      "why": "Shows where shares sit in an account, the thing the record date checks.",
+      "medium": "photo"
+     },
+     "art": "Bank counter with computer screen, clerk's desk, daylight, no text or logos",
+     "motif": "the account",
+     "answers": {
+      "what": "Bosch set 23 December 2026 as record date for bonus and split",
+      "why": null,
+      "care": "Shares had to already be in the account on that day",
+      "compared_with": null,
+      "fact": "F06"
+     }
+    },
+    "4": {
+     "layout": "annotated-object",
+     "kicker": "Stock split",
+     "heading": "Bosch Limited splits each old share",
+     "dek": "Face value is the amount printed on a share, not its market price.",
+     "block": "para",
+     "copy": [
+      "Each existing equity share of face value ₹10 became five equity shares of face value ₹2 each."
+     ],
+     "picture": {
+      "subject": "Share certificate paper stack and a printing press",
+      "kind": "document",
+      "why": "Shows the printed shares whose face value changed.",
+      "medium": "photo"
+     },
+     "art": "Close-up of a share certificate stack beside a printing press, warm light, no readable text or logos",
+     "motif": "printed share",
+     "answers": {
+      "what": "Bosch's 1:5 stock split subdivided each existing share",
+      "why": null,
+      "care": "Holders got five shares where there was one",
+      "compared_with": null,
+      "fact": "F03"
+     }
+    },
+    "5": {
+     "layout": "split-horizontal",
+     "kicker": "Twenty shares",
+     "heading": "One old Bosch Limited share becomes 20 shares",
+     "dek": "Bonus shares gave eligible owners of Bosch Limited shares extra units without another purchase.",
+     "block": "para",
+     "copy": [
+      "Split and bonus together turn one share held before into 20."
+     ],
+     "picture": {
+      "subject": "Bosch auto-component assembly line",
+      "kind": "place",
+      "why": "Shows the real company the extra shares are in.",
+      "medium": "photo"
+     },
+     "art": "Auto-component assembly line with robots, factory hall, bright light, no text or logos",
+     "motif": "assembly line",
+     "answers": {
+      "what": "Bosch's bonus and split mean one share becomes 20",
+      "why": null,
+      "care": "Eligible owners hold more shares for the same stake",
+      "compared_with": "one share held before the corporate actions",
+      "fact": "F05"
+     }
+    },
+    "6": {
+     "layout": "diagonal",
+     "kicker": "Opening gap",
+     "heading": "Bosch Limited shares open lower at ₹3,075",
+     "dek": "Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share.",
+     "block": "para",
+     "copy": [
+      "Profit-booking after the bonus rally pushed the price over 9% below the previous close of ₹3,270."
+     ],
+     "picture": {
+      "subject": "Stock exchange trading screen showing a falling line",
+      "kind": "market",
+      "why": "Shows the market where the opening gap happened.",
+      "medium": "photo"
+     },
+     "art": "Stock exchange trading floor with large price screens showing a downward line, cool light, no readable text or logos",
+     "motif": "trading screen",
+     "answers": {
+      "what": "Bosch shares opened with a downside gap and fell over 9% below the previous close",
+      "why": "profit-booking after a post-adjustment rally on the bonus and split record date",
+      "care": "Sellers saw a low of ₹2,955, over 9% below the previous close",
+      "compared_with": "previous day's close of ₹3,270",
+      "fact": "F01"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Bonus rule",
+     "heading": "Bosch Limited bonus excludes new buyers",
+     "dek": "New buyers of Bosch Limited shares pay the market price without getting the extra shares.",
+     "block": "para",
+     "copy": [
+      "The 3:1 bonus went to shareholders on the record date. Check the record date before buying."
+     ],
+     "picture": {
+      "subject": "Broker trading desk with phone and screen",
+      "kind": "place",
+      "why": "Shows where a new buyer places the order.",
+      "medium": "photo"
+     },
+     "art": "Broker trading desk with phone and monitor, evening light, no text or logos",
+     "motif": "trading desk",
+     "answers": {
+      "what": "Bonus shares went only to eligible shareholders",
+      "why": null,
+      "care": "New buyers pay market price with no extra shares",
+      "compared_with": null,
+      "fact": "F04"
+     }
+    }
+   },
+   {
+    "input_tokens": 2157,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1550,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-af4bf34529a0417b311e": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T06:05:38+00:00",
+  "req": "build-20261226-094003-midday-2026-12-24-v2",
+  "attempt": "51905849967.1",
+  "reply": [
+   {
+    "2": {
+     "copy": [
+      "Buyers stepped in at lower levels on 24 December 2026, paring the intraday loss to slightly above 6%."
+     ]
+    },
+    "6": {
+     "copy": [
+      "Profit-booking after the bonus and split record date, the day that decides who qualifies, pushed the price over 9% lower."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1118,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 76,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-dfa3aec7366eef48f1c5": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T06:05:47+00:00",
+  "req": "build-20261226-094003-midday-2026-12-24-v2",
+  "attempt": "51905849967.1",
+  "reply": [
+   {
+    "2": {
+     "copy": [
+      "Buyers stepped in at lower levels on 24 December 2026, paring the intraday loss to slightly above 6% of the previous day's close."
+     ]
+    }
+   },
+   {
+    "input_tokens": 755,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 44,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-c5f3f42ab6226ed94e61": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-26T06:06:08+00:00",
+  "req": "build-20261226-094003-midday-2026-12-24-v2",
+  "attempt": "51905849967.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A sharp morning fall, half repaired by midday: an elastic, bouncy palette with a crimson sting, never a full celebration.\",\"news\":\"Bosch Limited, 24 Dec: opened at ₹3,075, touched ₹2,955 (over 9% below the ₹3,270 close), then regained ₹3,000, still down slightly above 6%.\",\"brand\":\"Taste picture 20261128-191440-shots-42 (a dancer with looping ribbons): flat limbs, springy curves, bright paint on a clean field.\",\"sector\":\"Cobalt and vermilion as painted workshop metal, for an auto parts maker; object paint only.\",\"moment\":\"Midday: flat, bright, shadow-light colour with no dusk and no noir.\",\"hook_word\":\"'still' in crimson on pink (about 4.8:1); the rest of the claim in navy ink (about 8:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0469\",\"p0002\"],\"how\":\"p0469: the hot pink is lightened into a cover field and the navy is warmed into ink. p0002: the crimson is deepened towards berry for losses. Cobalt, marigold and periwinkle are added, so neither seed is copied.\"},\"theme\":\"pink-field-cobalt-spring\",\"accent\":\"#E8472F\",\"accent_text\":\"#8E0F2E\",\"accent_hi\":\"#E8472F\",\"counter\":\"#2F55D4\",\"counter_text\":\"#2443B8\",\"counter_hi\":\"#2F55D4\",\"gain\":\"#0B6650\",\"loss\":\"#8E0F2E\",\"ground\":[\"#F8F8FC\",\"#FFE3EE\",\"#DFE4FF\"],\"base\":\"#F8F8FC\",\"type\":\"#1B1F47\",\"type_soft\":\"#454B73\",\"scrim\":\"rgba(248,248,252,0.92)\",\"hairline\":\"rgba(27,31,71,0.16)\",\"roles\":{\"pink\":{\"hex\":\"#FF9EC4\",\"role\":\"Cover a FIELD only; navy ink and crimson emphasis sit on it. Never type_soft on this field.\"},\"periwinkle\":{\"hex\":\"#C9D3FF\",\"role\":\"Cover c FIELD: the seamless studio sweep.\"},\"cobalt\":{\"hex\":\"#2F55D4\",\"role\":\"OBJECT paint: the coil spring, the series' main object.\"},\"marigold\":{\"hex\":\"#FFC23D\",\"role\":\"OBJECT paint: the mechanic's overalls; small highlights in pictures, never text.\"},\"vermilion\":{\"hex\":\"#E8472F\",\"role\":\"OBJECT paint: the high ledge on cover a and the car on cover c; never small text.\"},\"crimson\":{\"hex\":\"#8E0F2E\",\"role\":\"Every fall as text: over 9%, slightly above 6%, the ₹2,955 low.\"},\"green\":{\"hex\":\"#0B6650\",\"role\":\"The rebound to ₹3,000 as text, on light grounds only.\"}},\"chromeColors\":{\"swipe\":\"#1B1F47\",\"wordmark\":\"#1B1F47\",\"date\":\"#1B1F47\",\"note\":\"Navy ink chrome on every slide, no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#F8F8FC\",\"#DFE4FF\"],\"type\":\"#1B1F47\",\"type_soft\":\"#454B73\",\"accent_role\":\"8E0F2E for falls\",\"counter_role\":\"2443B8 for split and bonus share counts\",\"hairline\":\"rgba(27,31,71,0.16)\"},\"seedream\":\"Flat contemporary editorial illustration, smooth rounded shapes, elastic curves, crisp edges, very light paper grain, clean single-colour pink background, cobalt blue, marigold and vermilion paint, bright even midday light, no text, no letters, no logos\",\"seedream_c\":\"Real studio photograph, seamless periwinkle blue sweep, large soft daylight, crisp true materials, vermilion painted metal, gentle contact shadow, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#FF9EC4\",\"accent\":\"#8E0F2E\"},\"note\":\"Cover a: pink field, cobalt spring, navy type. Cover c: periwinkle #C9D3FF sweep, vermilion car, same inks.\"},\"2\":{\"palette\":{\"ground\":\"#F8F8FC\",\"accent\":\"#8E0F2E\"}},\"3\":{\"palette\":{\"ground\":\"#DFE4FF\",\"accent\":\"#2443B8\"}},\"4\":{\"palette\":{\"ground\":\"#F8F8FC\",\"accent\":\"#2443B8\"}},\"5\":{\"palette\":{\"ground\":\"#FFE3EE\",\"accent\":\"#2443B8\"}},\"6\":{\"palette\":{\"ground\":\"#F8F8FC\",\"accent\":\"#8E0F2E\"}},\"7\":{\"palette\":{\"ground\":\"#DFE4FF\",\"accent\":\"#8E0F2E\"}},\"8\":{\"palette\":{\"ground\":\"#FFE3EE\",\"accent\":\"#2443B8\"}}},\"rhythm\":\"1 pink · 2 paper · 3 periwinkle · 4 paper · 5 blush · 6 paper · 7 periwinkle · 8 blush\",\"rejected\":\"Peach, sky blue, yellow, olive, teal and lilac cover fields (all on the recent sheet); cream, tan and near-black grounds (house rule); a green cover (the stock is still down).\",\"approved\":[\"#1B1F47\",\"#454B73\",\"#8E0F2E\",\"#2443B8\",\"#0B6650\",\"#F8F8FC\",\"#FFE3EE\",\"#DFE4FF\",\"#FF9EC4\",\"#C9D3FF\",\"#2F55D4\",\"#FFC23D\",\"#E8472F\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The half-risen spring\",\"idea\":\"A mechanic rides a giant car suspension spring that has bounced back only part of the way. The high ledge beside her is the previous close, and she is still below it.\",\"beats\":\"The spring says auto parts and rebound at once; the ledge above her head shows the loss that remains; the claim gives the figures.\",\"alt\":\"Illustration of an Indian woman mechanic in marigold overalls sitting on a giant cobalt car spring, looking up at a higher vermilion ledge, on a pink background.\",\"art\":{\"prompt\":\"Flat contemporary editorial illustration, vertical 4:5 poster. The whole upper half of the picture is empty, plain, even bubblegum pink (#FF9EC4), with nothing in it. In the lower half, centred slightly left, one giant thick cobalt blue car suspension coil spring stands upright on the pink floor, partly squashed, with five fat, clearly separated coils. An Indian woman mechanic in marigold yellow overalls, with a dark braid, sits on top of the spring, holding its top coil with both hands and looking up to the right. At the right edge stands a solid vermilion block, a ledge whose flat top is a little higher than her head, clearly out of her reach. All of her head and the ledge stay below the middle of the picture. Smooth rounded shapes, long elastic curves, crisp edges, light paper grain, bright even midday light, few details. No text, no letters, no logos, no numbers, no arrows, no charts.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"24 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Bosch Limited\",\"rebounds to ₹3,000,\",\"*still* down over 6%\"],\"x\":60,\"y\":222,\"w\":970,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The auto parts maker's shares fell over 9%\",\"before buyers stepped in at lower prices.\"],\"x\":60,\"y\":548,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"flat editorial illustration\",\"kept\":\"the taste picture's springy curves, simplified limbs and bright paint on a clean field\",\"fresh\":\"a new subject, a giant car spring with a rider, on a pink field with a high ledge as the previous close\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"No offered picture shows an auto parts maker or a partial rebound. The closest, the ribbon dancer in shots-42, fills its frame with ribbons and leaves no clear field for the claim, so it serves as taste only.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"looping elastic curves, simplified limbs and bright paint on a clean ground\"}}},\"motion\":{\"action\":\"The giant cobalt spring slowly presses down a little and rises back with the mechanic seated on it, in one smooth, steady repeating cycle.\",\"still\":\"The text fields, the pink ground and the vermilion ledge stay still.\"},\"echo\":{\"element\":\"the giant cobalt car spring\",\"s3\":\"The spring lies on its side inside an open vermilion locker, safely stored before the door closes.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Halfway out of the dip\",\"idea\":\"A small vermilion car has climbed partway out of a deep, smooth hollow in the floor. It has recovered ground, but it is still below the rim where it began.\",\"beats\":\"The hollow is the morning fall; the raised nose is the rebound; the rim still above the car is the remaining loss.\",\"alt\":\"Studio photograph of a small vintage vermilion car, nose up, partway out of a smooth hollow in a periwinkle blue floor.\",\"art\":{\"prompt\":\"Real studio photograph, vertical 4:5. The whole upper half of the picture is an empty, plain, evenly lit periwinkle blue seamless backdrop (#C9D3FF). In the lower half, the same periwinkle floor dips into one wide, smooth, rounded hollow, seen from the side in cutaway. One small generic vintage hatchback car, glossy vermilion red, stands on the right slope of the hollow, nose pointing up, partway to the rim, its roof still just below the rim. The car is large, about two thirds of the picture width. No people. Large soft daylight, crisp real metal, glass and rubber, gentle contact shadow, simple and uncluttered. No text, no letters, no logos, no badges, no number plate.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"24 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Bosch Limited\",\"rebounds to ₹3,000,\",\"*still* down over 6%\"],\"x\":60,\"y\":222,\"w\":970,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The auto parts maker's shares fell over 9%\",\"before buyers stepped in at lower prices.\"],\"x\":60,\"y\":548,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"studio photograph of a built set\",\"kept\":\"one bold object on one clean colour field, as in the taste sheet's single-subject posters\",\"fresh\":\"a car caught partway out of a sculpted hollow in the floor\"},\"artwork\":{\"offered\":[],\"chose\":null,\"why\":\"The wild option is a new photograph, so no editor picture is its base.\",\"taste\":{\"from\":\"20261128-191440-shots-12\",\"took\":\"a red car as the single strong colour mass\"}}},\"motion\":{\"action\":\"The vermilion car's body slowly dips and rises on its suspension where it stands, in one gentle, steady repeating cycle.\",\"still\":\"The text fields, the backdrop, the hollow and the wheels stay still.\"},\"echo\":{\"element\":\"the small vermilion car\",\"s3\":\"The car is parked level inside an open garage, seen from the front, already in before the shutter closes.\"}}],\"chosen\":\"a\",\"why\":\"The spring says auto parts and rebound in one object, and the ledge above the rider shows the loss that remains. Its slow press and rise is also a large, simple movement that stays clear of the words.\"},\"strategy\":\"## Idea\\nBosch Limited bounced, but not all the way. A giant car suspension spring carries a mechanic partway up, and the ledge beside her, the previous close, is still above her head.\\n\\n## Why this picture tells the news\\n- The spring is an auto part and a rebound in one object.\\n- The ledge stands for the ₹3,270 close; her seat below it stands for ₹3,000.\\n- The claim replaces the planner's question with what happened: back to ₹3,000, still down over 6%.\\n- The dek gives the earlier fall of over 9% and the buying at lower prices.\\n\\n## Palette story\\n- A bubblegum pink field gives the feed a cover colour the recent posts have not used.\\n- Cobalt is the spring, and its text shade marks split and bonus counts.\\n- Crimson marks every fall. Green appears only for the rebound, on light grounds.\\n- Marigold and vermilion stay as object paint, never as text.\\n\\n## The series\\n- Slide 2: paper ground; ₹3,000 in green, slightly above 6% in crimson.\\n- Slide 3: the spring returns on its side in an open locker, stored before the door closes: shares had to be in the account by the record date, 23 December.\\n- Slide 4: one cobalt block cut into five equal parts, for ₹10 into five of ₹2.\\n- Slide 5: show the steps: 1 share becomes 5 after the split; each of the 5 earns 3 more, making 20.\\n- Slide 6: ₹3,270 close, ₹3,075 open and ₹2,955 low as three clear rows, with the low in crimson.\\n- Slide 7: periwinkle ground; a new buyer outside the closed vermilion locker.\\n- Slide 8: blush ground, navy type, no new picture idea.\\n\\n## Watch\\n- Keep 'over 9%' and 'slightly above 6%' as worded in the facts; do not round them to exact figures.\\n- Keep the price fall apart from the split maths: the 20 shares do not explain the 6% loss.\\n- If the picture puts the rider's head or the ledge above mid-frame, regenerate it before setting type.\"}"
+ },
+ "creative-8606694a1b39b6d993ff": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-26T06:07:37+00:00",
+  "req": "build-20261226-094003-midday-2026-12-24-v2",
+  "attempt": "51905849967.1",
+  "reply": "{\"cover_spec\":{\"options\":[{\"id\":\"a\",\"claim\":{\"lines\":[\"Bosch Limited\",\"regains ₹3,000 but\",\"*still* down over 6%\"]}},{\"id\":\"c\",\"claim\":{\"lines\":[\"Bosch Limited\",\"regains ₹3,000 but\",\"*still* down over 6%\"]}}]}}"
+ },
+ "review-309ba9c597d9ec8cb920": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T06:17:24+00:00",
+  "req": "build-20261226-094003-midday-2026-12-24-v2",
+  "attempt": "51905849967.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"On 24 December, Bosch Limited shares fell over 9% to ₹2,955, then climbed back above ₹3,000 but were still down a little over 6%, just after the 23 December record date for a share split and bonus.\",\n\"why\": \"The slides say holders booked profits once the record date had passed, pushing the price down, and buyers then stepped in at lower prices.\",\n\"soWhat\": \"Anyone buying now won't get the bonus shares, so I should check the record date before buying, while those who qualified end up with 20 shares for each old one.\",\n\"confusions\": [\n{\"slide\": 2, \"line\": \"stepped in after eligibility had been set\", \"why\": \"At this point no bonus or split has been mentioned, so I did not know what people were eligible for.\"},\n{\"slide\": 3, \"line\": \"Bosch Limited set who qualified on Wednesday\", \"why\": \"It does not say what shareholders qualified for. The split only appears on slide 4 and the bonus on slide 5.\"},\n{\"slide\": 5, \"line\": \"Split and bonus together turn one share held before into 20.\", \"why\": \"The split gives 5 shares, but the 3:1 bonus ratio is not given until slide 7, so I could not work out how 5 becomes 20.\"},\n{\"slide\": 6, \"line\": \"Bosch Limited shares open lower at ₹3,075\", \"why\": \"No previous close is shown, so I had to guess what it was lower than. With one share becoming 20, I also could not tell whether this price was before or after the adjustment.\"},\n{\"slide\": 6, \"line\": \"Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share.\", \"why\": \"'Sellers faced a low' is an unclear way to say the price fell to ₹2,955 during the day.\"},\n{\"slide\": 6, \"line\": \"Profit-booking after the bonus and split record date\", \"why\": \"'Profit-booking' is never explained as holders selling to lock in gains.\"},\n{\"slide\": 7, \"line\": \"The 3:1 bonus went to shareholders on the record date.\", \"why\": \"'3:1' is not explained as three free shares for every one held, or whether it counts shares before or after the split.\"},\n{\"slide\": 8, \"line\": \"separate price moves from split maths\", \"why\": \"'Split maths' was never tied to the price, so I had to guess whether any of the 6% or 9% fall came from the split or bonus adjustment.\"}\n],\n\"repeats\": [\n{\"slides\": [1, 2], \"figure\": \"₹3,000 regained, still down over 6%\", \"why\": \"Slide 2 largely retells the cover, adding mainly the weekday and that the comparison is with the previous close.\"},\n{\"slides\": [1, 6], \"figure\": \"over 9%\", \"why\": \"The fall is told again. Slide 6 adds the prices and the reason, but the percentage itself is not new.\"},\n{\"slides\": [3, 6], \"figure\": \"record date\", \"why\": \"Slide 6 explains again that it is the day that decides who qualifies.\"},\n{\"slides\": [3, 8], \"figure\": \"Follow The Rupee Magazine\", \"why\": \"The follow request appears twice, and the one on slide 3 interrupts the story.\"}\n],\n\"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"blue coil spring with a climbing woman beside a red ledge, lower half of cover\",\"headline top-left over art at the foot\",\"picture band along the foot of the slide under text\",\"logistics plant with parked trucks in a foot band, slide 2\",\"blue coil spring lying inside an open red cabinet, slide 3\",\"picture band across the top under the wordmark\",\"printing press feeding a stack of share certificates, slide 4\",\"robot arm assembly line in a picture band, slide 5\",\"trading floor with a wall of chart screens, slide 6\",\"bank of monitors on a desk before a night skyline, slide 7\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The spring story is new, and the shared picture-band layouts are not on the resting list.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":3,\"change\":\"Say what shareholders qualified for, and put the record date in the past tense.\",\"set\":{\"headline\":\"Bosch Limited fixed who got new shares Wednesday\",\"dek\":\"The stock split and bonus record date was Wednesday, 23 December. Shares had to be in the accounts of its shareholders to qualify.\"}},{\"slide\":6,\"change\":\"State the fall plainly, show the previous close, and explain profit-booking.\",\"set\":{\"dek\":\"Sellers of Bosch Limited shares pushed the price down to ₹2,955 during the day.\",\"body\":[\"That low was over 9% below Wednesday's ₹3,270 close. Holders sold to lock in gains after a rally.\"]}},{\"slide\":7,\"change\":\"Remove the buying instruction, which reads like advice; the bonus ratio moves to slide 5.\",\"set\":{\"dek\":\"New buyers of Bosch Limited shares pay the market price without getting these extra shares.\",\"body\":[\"The bonus went to people who already qualified on the record date.\"]}}],\"clearer\":[{\"slide\":2,\"set\":{\"body\":[\"Buyers of Bosch Limited shares stepped in at lower prices, seeing value there.\"]}},{\"slide\":5,\"set\":{\"body\":[\"Each share from the split then got three bonus shares, making 20 in all.\"]}},{\"slide\":8,\"set\":{\"dek\":\"Readers tracking Bosch Limited shares can see Thursday's fall as selling after a rally.\"}}],\"slide3\":\"The blue spring lies in an open red cabinet above the words, and every line reads in full.\",\"rule\":\"I checked the no-advice rule hardest; slide 7's \\\"Check the record date before buying\\\" steers readers' buying.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates hold, but slides 3, 6 and 7 need clearer, advice-free wording.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 7011,
+        "cache_read": 0,
+        "cache_write": 23220,
+        "total": 30235
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.8,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-217e5bdf28e29b15c460": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T06:18:32+00:00",
+  "req": "build-20261226-094003-midday-2026-12-24-v2",
+  "attempt": "51905849967.1",
+  "reply": [
+   {
+    "6": {
+     "set": {
+      "heading": "Bosch Limited shares open lower at ₹3,075, after a 1:20 change",
+      "copy": [
+       "The price fell to ₹2,955 during the day, over 9% below the previous close of ₹3,270.",
+       "Holders sold to lock in gains after the 3:1 bonus and 1:5 split turned one share into 20."
+      ]
+     },
+     "why": "Shows the previous close and that the change came first, states the fall plainly, says record date once, and explains profit-booking; heading stays within 8 words and copy within 25, total 36."
+    }
+   },
+   {
+    "input_tokens": 807,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 135,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-ab9001a838eae8673bb0": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T06:18:36+00:00",
+  "req": "build-20261226-094003-midday-2026-12-24-v2",
+  "attempt": "51905849967.1",
+  "reply": [
+   {
+    "6": {
+     "set": {
+      "heading": "Bosch Limited shares open lower at ₹3,075",
+      "copy": [
+       "The price fell to ₹2,955 during the day, over 9% below the previous close of ₹3,270.",
+       "Holders sold to lock in gains after the 3:1 bonus and 1:5 split turned one share into 20."
+      ]
+     },
+     "why": "Previous close is shown, the 1:20 phrase that muddled the adjusted price is gone, the fall is stated plainly, and the record date is removed as told twice; profit-booking is explained."
+    }
+   },
+   {
+    "input_tokens": 173,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 125,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

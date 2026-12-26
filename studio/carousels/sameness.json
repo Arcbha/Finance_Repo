@@ -553,7 +553,8 @@
     "trading floor photo band along the foot under text",
     "photo band of a lit desk lamp and chart screens across the top over the headline",
     "photo band across the top over headline and two text blocks",
-    "headline and table over a photo band at the foot"
+    "headline and table over a photo band at the foot",
+    "robot arm assembly line in a picture band, slide 5"
    ],
    "concepts": [
     "block",
@@ -660,7 +661,9 @@
     "office chair with towel before a steel desk in the picture band",
     "small round house seal centred at the foot",
     "photo band along the foot under figure rows",
-    "round seal centred below body text"
+    "round seal centred below body text",
+    "trading floor with a wall of chart screens, slide 6",
+    "bank of monitors on a desk before a night skyline, slide 7"
    ],
    "concepts": [
     "block",
@@ -11520,6 +11523,58 @@
     "station",
     "steel",
     "trolley"
+   ]
+  },
+  "E1183": {
+   "name": "blue coil spring with a climbing woman beside a red ledge, lower half of cover",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "climb",
+    "coil",
+    "cover",
+    "figure",
+    "ledge",
+    "red",
+    "spr"
+   ]
+  },
+  "E1184": {
+   "name": "logistics plant with parked trucks in a foot band, slide 2",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "logistic",
+    "park",
+    "plant",
+    "truck",
+    "zone"
+   ]
+  },
+  "E1185": {
+   "name": "blue coil spring lying inside an open red cabinet, slide 3",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "cabinet",
+    "coil",
+    "inside",
+    "ly",
+    "open",
+    "red",
+    "spr"
+   ]
+  },
+  "E1186": {
+   "name": "printing press feeding a stack of share certificates, slide 4",
+   "aliases": [],
+   "concepts": [
+    "certificat",
+    "feed",
+    "pres",
+    "print",
+    "share",
+    "stack"
    ]
   }
  },
