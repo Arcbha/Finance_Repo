@@ -3327,3 +3327,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-24-v3 was otherwise finished at the first attempt (reader 5, desk PASS). Its motion brief said "The lemon field … stay still" of a plain yellow ground, and the video model drew lemons with lettering on them; the clip was refused.
 - Rule: in a new cover's motion brief, a flat ground named after a colour that is also a thing becomes "plain background" (`creative_director.plain_ground`). Saved briefs stay, because a bought clip is matched by its prompt.
 - Check: engine/test_figure_stays.py.
+
+## E-485 · 2026-12-26 · "Skyline of bars" stopped a post that shows no bars
+- Symptom: midday-2026-12-24-v3 had reader 5, desk PASS and a freshness PASS, and the engine's own ledger refused it: "skyline of bars along the foot" had taken in office towers, a tree-lined street and "empty boardroom with city window".
+- Rule: a phrase is a skyline only when that is what it is about, and a drawn skyline of bars is never a photo of buildings (`sameness.is_of`); old phrases are moved out once (`unzone`). Tower photos have their own element, so a true repeat still rests.
+- Check: engine/test_figure_stays.py.

@@ -153,3 +153,19 @@ def test_a_ground_is_never_named_after_a_thing():
         assert cd.plain_ground(was) == now
     for real in ("Two oranges roll on the table", "the wheat field sways", "the brick wall stays", "waves cross the sea", "the green phone tilts"):
         assert cd.plain_ground(real) == real
+
+
+def test_a_drawn_skyline_of_bars_is_no_photo_of_a_street():
+    """one merged name stopped a finished post (midday-2026-12-24-v3, E-485); the same look twice is still one element"""
+    import sameness
+    bars = "skyline of bars along the foot"
+    L = {"elements": {"E008": {"name": bars, "aliases": ["glass office towers at dusk", "bar skyline along the foot"], "concepts": []},
+                      "E041": {"name": "top-left headline stack over body", "aliases": ["glass office building photo above the headline"], "concepts": []}},
+         "posts": {"a": {"phrases": ["glass office towers at dusk"], "elements": ["E008"]}, "b": {"phrases": ["bar skyline along the foot"], "elements": ["E008"]}}}
+    sameness.unzone(L)
+    towers = L["posts"]["a"]["elements"][0]
+    assert towers not in ("E008", "E041") and L["posts"]["b"]["elements"] == ["E008"]
+    assert sameness.match(L, "skyline of rising bars along the foot")[0] == "E008"
+    assert sameness.match(L, "tall glass office towers at dusk")[0] == towers
+    assert sameness.match(L, "tree-lined road beside glass office towers")[0] != "E008"
+    assert sameness.unzone(L) == []
