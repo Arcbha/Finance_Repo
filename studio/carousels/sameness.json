@@ -12607,6 +12607,32 @@
     "pale",
     "zone"
    ]
+  },
+  "E1263": {
+   "name": "modern glass office block with empty plaza, top band",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "empty",
+    "glas",
+    "modern",
+    "office",
+    "plaza",
+    "zone"
+   ]
+  },
+  "E1264": {
+   "name": "modern glass office block with empty plaza, top band",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "empty",
+    "glas",
+    "modern",
+    "office",
+    "plaza",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -15358,38 +15384,6 @@
     "brass exchange bell before blue chart screens in a foot band"
    ]
   },
-  "evening-2026-12-26-v3": {
-   "elements": [
-    "E1251",
-    "E1255",
-    "E1252",
-    "E433",
-    "E836",
-    "E039",
-    "E041",
-    "E1051",
-    "E1253",
-    "E1258",
-    "E603"
-   ],
-   "phrases": [
-    "open miniature shipping container holding a tiny office, lower half of cover",
-    "figurine woman at a laptop under a desk lamp, inside the container",
-    "ring of gold stars on a container wall",
-    "looping video cover over a photograph",
-    "bold cover headline over art",
-    "headline and text over a busy open-plan office photo at foot",
-    "two hands signing one sheet on a container top",
-    "photo band across the top over the headline",
-    "warehouse of cartons and sacks at sunset, top band",
-    "headline over a three-row list block on a light ground",
-    "two men sharing monitors in a dim office, foot photo",
-    "headline and two text paragraphs over a foot photo",
-    "glass-walled office floor with seated workers, slide 6",
-    "modern glass office block with empty plaza, top band",
-    "follow slide with brand lockup and plain headline"
-   ]
-  },
   "evening-2026-12-26-v2": {
    "elements": [
     "E1259",
@@ -15435,6 +15429,38 @@
     "single-row data list with label, rupee value and thin rules",
     "trading floor photo band along the foot under text",
     "photo band of a lit desk lamp and chart screens across the top over the headline"
+   ]
+  },
+  "evening-2026-12-26-v3": {
+   "elements": [
+    "E1251",
+    "E1255",
+    "E1252",
+    "E433",
+    "E836",
+    "E039",
+    "E041",
+    "E1051",
+    "E1253",
+    "E1264",
+    "E603"
+   ],
+   "phrases": [
+    "open miniature shipping container holding a tiny office, lower half of cover",
+    "figurine woman at a laptop under a desk lamp, inside the container",
+    "ring of gold stars on a container wall",
+    "looping video cover over a photograph",
+    "bold cover headline over art",
+    "headline and text over a busy open-plan office photo at foot",
+    "two hands signing one sheet on a container top",
+    "photo band across the top over the headline",
+    "warehouse of cartons and sacks at sunset, top band",
+    "headline over a three-row list block on a light ground",
+    "two men sharing monitors in a dim office, foot photo",
+    "headline and two text paragraphs over a foot photo",
+    "glass-walled office floor with seated workers, slide 6",
+    "modern glass office block with empty plaza, top band",
+    "follow slide with brand lockup and plain headline"
    ]
   }
  }

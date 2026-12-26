@@ -46,3 +46,25 @@ Why: Slide 2 matches F03, and the earlier unclear line about covered services is
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T19:04:24+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 97c97efbaf5b8835
+
+
+Why: Slide 1's figure and date are correct, and the new picture suits Indian IT services without misleading.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-26T19:05:48+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 6028af984dd38dc2
+
+
+Why: The figure matches F03, and the remaining wording points are small clarity improvements.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

@@ -357,68 +357,18 @@
  "repair-round-a262194dd086453005e3": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T17:46:29+00:00",
   "req": "build-20261226-221103-evening-2026-12-26-v3",
-  "attempt": "51982048137.1",
-  "reply": [
-   {
-    "2": {
-     "set": {
-      "dek": "Indian IT and professional services firms get access to 144 service subsectors with fewer sudden rule changes.",
-      "copy": [
-       "The EU pledged this under its trade agreement with India.",
-       "It covers IT, IT-enabled and professional services."
-      ]
-     },
-     "why": "Dek now explains what more predictable access means, in plain words naming the firms; copy stays within limits."
-    }
-   },
-   {
-    "input_tokens": 481,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 82,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51982048137.1"
  },
  "repair-round-again-e48d514251babbf5434a": {
   "step": "repair-round-again",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T17:46:34+00:00",
   "req": "build-20261226-221103-evening-2026-12-26-v3",
-  "attempt": "51982048137.1",
-  "reply": [
-   {
-    "2": {
-     "set": {
-      "dek": "Indian IT and professional services firms get more predictable access to the EU market under trade rules.",
-      "copy": [
-       "The EU pledged this access under its trade agreement with India.",
-       "It covers IT, IT-enabled and professional services."
-      ]
-     },
-     "why": "Dek now says what becomes predictable (access to the EU market under trade rules) and stays within 16 words per sentence, 26 total, and avoids repeating 144."
-    }
-   },
-   {
-    "input_tokens": 302,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 768,
-    "output_tokens": 95,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51982048137.1"
  },
  "repair-round-short-4b569f3708955dd5da65": {
   "step": "repair-round-short",
@@ -493,11 +443,11 @@
  "recheck-ae6487c8fd2e5b2bd21b": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T17:49:16+00:00",
   "req": "build-20261226-221103-evening-2026-12-26-v3",
   "attempt": "51982048137.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"Under its trade agreement with India, the EU has made commitments across 144 service subsectors, including IT, IT-enabled and professional services.\",\"why\":\"The two sides signed a Free Trade Agreement after nearly two decades of negotiations, and in it each promises the other more predictable access to services.\",\"soWhat\":\"Indian IT and professional services companies could get steadier access to the EU market, but the European Parliament must still agree, with provisional use targeted for around summer 2027.\",\"confusions\":[{\"slide\":2,\"line\":\"EU makes commitments across 144 service subsectors\",\"why\":\"\\\"Service subsectors\\\" is not explained here, so I had to guess that it means smaller branches of service industries until slide 6 defined it.\"}],\"repeats\":[],\"score\":4}",
@@ -513,6 +463,154 @@
         "cache_read": 0,
         "cache_write": 6486,
         "total": 8547
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-4b7df07e9efe39da89bc": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T19:04:04+00:00",
+  "req": "build-20261226-233645-evening-2026-12-26-v3",
+  "attempt": "51993233029.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"The EU has promised Indian IT and other service firms more predictable access to its market across 144 service subsectors, as part of a trade agreement with India that still needs European Parliament approval.\",\"why\":\"It happened because India and the EU signed a Free Trade Agreement on 16 December 2026, after nearly two decades of negotiations, with commitments running both ways.\",\"soWhat\":\"Indian IT, professional services and goods exporters such as textile firms could benefit once the deal starts, possibly provisionally around summer 2027, so I should not expect an immediate effect on their earnings.\",\"confusions\":[{\"slide\":1,\"line\":\"The European Parliament must still agree.\",\"why\":\"Slide 1 never mentions a trade agreement or India-EU deal, so I had to guess what the Parliament must agree to.\"},{\"slide\":1,\"line\":\"EU pledges steadier access\",\"why\":\"The headline does not say access to what or for whom, or steadier than what; I had to guess it means Indian firms selling services into the EU market.\"}],\"repeats\":[],\"score\":3}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"144\",\"fact\":\"F03\",\"ok\":true},{\"slide\":1,\"figure\":\"26 December\",\"fact\":\"none\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":1,\"change\":\"In the dek, name the India–EU trade agreement as what the European Parliament must still approve.\"},{\"slide\":1,\"change\":\"Make clear the steadier access is for Indian businesses selling services in the EU.\"}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 1's figure and date are correct, and the new picture suits Indian IT services without misleading.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1710,
+        "cache_read": 0,
+        "cache_write": 6591,
+        "total": 8305
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-9436af1b2523924a86b9": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T19:04:27+00:00",
+  "req": "build-20261226-233645-evening-2026-12-26-v3",
+  "attempt": "51993233029.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "claim": [
+       "EU *deal* gives Indian",
+       "firms steadier access",
+       "across 144 services"
+      ],
+      "dek": [
+       "The EU promised Indian firms more predictable access to 144 services, including IT.",
+       "The European Parliament must still agree."
+      ]
+     },
+     "why": "Names the EU deal and Indian firms so readers know what the Parliament must agree to and who gets the access."
+    }
+   },
+   {
+    "input_tokens": 443,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 91,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-079d181d8bf725855373": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T19:04:30+00:00",
+  "req": "build-20261226-233645-evening-2026-12-26-v3",
+  "attempt": "51993233029.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "claim": [
+       "EU *deal* promises",
+       "Indian firms steadier",
+       "access to 144 services"
+      ],
+      "dek": [
+       "The EU promised Indian businesses steadier access to 144 services, including IT.",
+       "The European Parliament must still agree to this trade agreement."
+      ]
+     },
+     "why": "Names the trade agreement the Parliament must agree to; claim lines fit 19 characters and dek lines stay within limits."
+    }
+   },
+   {
+    "input_tokens": 175,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 87,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-15f8e4b51d6fffb16f55": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T19:05:23+00:00",
+  "req": "build-20261226-233645-evening-2026-12-26-v3",
+  "attempt": "51993233029.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The EU has committed to giving Indian firms, including IT and professional services firms, more predictable access across 144 service subsectors under a trade agreement with India.\", \"why\": \"It is part of the India-EU Free Trade Agreement signed in Brussels, where the commitments run both ways after nearly two decades of negotiations.\", \"soWhat\": \"Indian IT and professional services companies may get steadier business access to the EU once the deal takes effect, though the European Parliament still has to agree.\", \"confusions\": [{\"slide\": 2, \"line\": \"Indian IT and professional services firms get a promise of more predictable access.\", \"why\": \"The sentence does not say access to what or where, or what makes it more predictable, so I had to infer that it means doing business in the EU market.\"}], \"repeats\": [{\"slides\": [2, 6], \"figure\": \"Definition of a subsector\", \"why\": \"Slide 2 already says subsectors are narrower service areas, and slide 6 explains the same term again with nothing new.\"}], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"144\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"Indian IT and professional services firms are promised more predictable access to EU markets.\",\"body\":[\"The EU pledged this access under its trade agreement with India.\",\"The pledge covers IT, IT-enabled services and professional services.\"]}}],\"question\":{\"slide\":2,\"understood\":true,\"missing\":\"none\",\"kind\":\"minor\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"The figure matches F03, and the remaining wording points are small clarity improvements.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2489,
+        "cache_read": 0,
+        "cache_write": 6610,
+        "total": 9103
        },
        "turns": 2,
        "requests": 2,

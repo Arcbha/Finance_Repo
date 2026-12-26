@@ -1,25 +1,26 @@
 {
   "step": "review",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "slide 1: ‘EU pledges steadier access’ — The headline does not say access to what or for whom, or steadier than what; I had to gues",
+    "slide 2: ‘Indian IT and professional services firms get a promise of m’ — The sentence does not say access to what or where, or what makes it more predictable, so I",
+    "slides [2, 6]: Definition of a subsector told twice"
+  ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 25.8,
+      "seconds": 27.0,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/audit.txt": "22261d7cd6d9aceef5a724514cafe4ebd1bdb3663a6300fc683d152426372846"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/audit.txt": "bc2b4840cdb8b89b7e7af890b531606cf8d6919ceb4f80a2699cca15c0fe41c6"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/desk.md": "6de2a4ed7a324ae09b73398c76456d637e62d6665ca2383ca5c6deb8b7543daf",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/cold-read.json": "4ef22fd9657cfd064b8881e7059f07979e922dc9f8417199e8a64d717553ec7f"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/desk.md": "57ae17cbb1792255625c337a2c47cf10204c651e7dc7225b4d5a6b1b8e68cdef",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/cold-read.json": "c2385d3b9a44635bface8e5c4e7446ae9b646094a05d074c6c09cda9209a1b66"
   },
-  "at": "2026-12-26T17:49:40+00:00",
-  "req": "build-20261226-221103-evening-2026-12-26-v3",
-  "attempt": "51982048137.1",
-  "needs_repair": [
-    "slide 2: ‘EU makes commitments across 144 service subsectors’ — \"Service subsectors\" is not explained here, so I had to guess that it means smaller branch"
-  ]
+  "at": "2026-12-26T19:05:49+00:00",
+  "req": "build-20261226-233645-evening-2026-12-26-v3",
+  "attempt": "51993233029.1"
 }

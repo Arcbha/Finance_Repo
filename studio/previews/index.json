@@ -810,6 +810,121 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-26-v3",
+   "kind": "carousel",
+   "title": "EU pledges steadier access across 144 service subsectors",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-26-v3/01.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/02.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/03.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/04.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/05.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/06.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/07.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v3/08.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v3/out/08.png"
+    }
+   ],
+   "caption": "The trade deal is about more than what you pay to bring goods across a border.",
+   "rendered": "2026-12-26T19:05:21Z",
+   "created": "2026-12-26T17:31:20Z",
+   "postDate": "2026-12-26",
+   "coverOptions": {
+    "poster": "evening-2026-12-26-v3-cover",
+    "chosen": "c",
+    "why": "The container says trade at once and the office inside says services, so the picture answers 'beyond tax cuts' before the words do. It also leaves a clean upper field for the type and has one large part that can move. Option a is warmer, but a pass could be misread as a visa story.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The giant pass",
+      "idea": "An Indian professional wears an oversized blank work pass on a blue ribbon with yellow stars. The pass stands for access, which is what the EU promised beyond lower import taxes.",
+      "beats": "Read the claim, meet the professional, notice the huge pass, then read that consent is still pending.",
+      "src": "studio/posters/evening-2026-12-26-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The office in the container",
+      "idea": "A shipping container is the usual sign of goods trade. Its doors open on a working Indian office, so the thing being exported is a service.",
+      "beats": "See a cargo container, look inside, find an office and a professional at work, then read the 144 subsectors.",
+      "src": "studio/posters/evening-2026-12-26-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.5
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 4199,
+     "cache_read": 0,
+     "cache_write": 13201,
+     "total": 17408
+    },
+    "minutes": 0.5,
+    "failovers": 0,
+    "finished": "2026-12-26T19:05:43+00:00",
+    "kind": "evening",
+    "total_pct": 2.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 1: ‘EU pledges steadier access’ — The headline does not say access to what or for whom, or steadier than what; I had to gues",
+    "slide 2: ‘Indian IT and professional services firms get a promise of m’ — The sentence does not say access to what or where, or what makes it more predictable, so I",
+    "slides [2, 6]: Definition of a subsector told twice"
+   ]
+  },
+  {
    "slug": "midday-2026-12-25-v2",
    "kind": "carousel",
    "title": "Sebi seeks wider trading freeze for company staff",
@@ -1143,116 +1258,6 @@
     "minutes": 2.6,
     "failovers": 0,
     "finished": "2026-12-26T18:25:03+00:00",
-    "kind": "evening"
-   }
-  },
-  {
-   "slug": "evening-2026-12-26-v3",
-   "kind": "carousel",
-   "title": "EU pledges steadier access across 144 service subsectors",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/evening-2026-12-26-v3/01.mp4",
-     "poster": "studio/previews/carousels/evening-2026-12-26-v3/01.jpg",
-     "full": "studio/carousels/evening-2026-12-26-v3/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-26-v3/02.jpg",
-     "full": "studio/carousels/evening-2026-12-26-v3/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-26-v3/03.jpg",
-     "full": "studio/carousels/evening-2026-12-26-v3/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-26-v3/04.jpg",
-     "full": "studio/carousels/evening-2026-12-26-v3/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-26-v3/05.jpg",
-     "full": "studio/carousels/evening-2026-12-26-v3/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-26-v3/06.jpg",
-     "full": "studio/carousels/evening-2026-12-26-v3/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-26-v3/07.jpg",
-     "full": "studio/carousels/evening-2026-12-26-v3/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-26-v3/08.jpg",
-     "full": "studio/carousels/evening-2026-12-26-v3/out/08.png"
-    }
-   ],
-   "caption": "The trade deal is about more than what you pay to bring goods across a border.",
-   "rendered": "2026-12-26T17:49:15Z",
-   "created": "2026-12-26T17:31:20Z",
-   "postDate": "2026-12-26",
-   "coverOptions": {
-    "poster": "evening-2026-12-26-v3-cover",
-    "chosen": "c",
-    "why": "The container says trade at once and the office inside says services, so the picture answers 'beyond tax cuts' before the words do. It also leaves a clean upper field for the type and has one large part that can move. Option a is warmer, but a pass could be misread as a visa story.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The giant pass",
-      "idea": "An Indian professional wears an oversized blank work pass on a blue ribbon with yellow stars. The pass stands for access, which is what the EU promised beyond lower import taxes.",
-      "beats": "Read the claim, meet the professional, notice the huge pass, then read that consent is still pending.",
-      "src": "studio/posters/evening-2026-12-26-v3-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The office in the container",
-      "idea": "A shipping container is the usual sign of goods trade. Its doors open on a working Indian office, so the thing being exported is a service.",
-      "beats": "See a cargo container, look inside, find an office and a professional at work, then read the 144 subsectors.",
-      "src": "studio/posters/evening-2026-12-26-v3-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "fresh reader: slide 2: ‘EU makes commitments across 144 service subsectors’ — \"Service subsectors\" is not explained here, so I had to guess that it means smaller branch"
-   ],
-   "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 0.0,
-      "minutes": 3.0
-     }
-    },
-    "tokens": {
-     "input": 18,
-     "output": 22495,
-     "cache_read": 0,
-     "cache_write": 70263,
-     "total": 92776
-    },
-    "minutes": 3.0,
-    "failovers": 0,
-    "finished": "2026-12-26T17:49:35+00:00",
     "kind": "evening"
    }
   },

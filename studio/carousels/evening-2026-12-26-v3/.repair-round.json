@@ -1,22 +1,33 @@
 {
- "at": "2026-12-26T17:49:15+00:00",
- "req": "build-20261226-221103-evening-2026-12-26-v3",
- "attempt": "51982048137.1",
+ "at": "2026-12-26T19:05:22+00:00",
+ "req": "build-20261226-233645-evening-2026-12-26-v3",
+ "attempt": "51993233029.1",
  "asked": true,
  "stages": {
   "review": {
    "status": "done",
-   "second": true,
-   "open": 1,
    "fixed": [
     "slide 2: copy rewritten in the review's own words"
    ],
-   "left": [],
-   "asked": false,
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "reader: “The European Parliament must still agree.” — Slide 1 never mentions a trade agreement or India-EU deal, so I had to guess what the Parliament must agree to. [repair refused: the new claim does not fit where the old one stood: at most 3 line(s) of 19 characters, and ‘access to 144 services’ has 22]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "reader: “EU pledges steadier access” — The headline does not say access to what or for whom, or steadier than what; I had to guess it means Indian firms selling services into the EU market. [repair refused: the new claim does not fit where the old one stood: at most 3 line(s) of 19 characters, and ‘access to 144 services’ has 22]",
+     "drop": []
+    }
+   ],
+   "asked": true,
    "retry": true,
    "seen": {
-    "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
-    "02.png": "c5d64b3bbc87b133ea690f5dbf873de35d2c517bece1f20d6ac8f94b93f4a911",
+    "01.mp4": "28bbe196f393aed0469b57d4ef5d76e4e2af239be8cd250434c2be2ab1ae1ffc",
+    "02.png": "7e2b10b220494dd94f34b9416609be20382f6a0ce737c7d349b8d153eb660e7a",
     "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
     "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
     "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",

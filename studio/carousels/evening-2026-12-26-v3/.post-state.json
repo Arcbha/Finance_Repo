@@ -1,7 +1,7 @@
 {
  "counts": {
   "full": 2,
-  "changed": 2
+  "changed": 4
  },
  "decisions": [
   {
@@ -46,6 +46,26 @@
    "at": "2026-12-26T17:49:15+00:00",
    "req": "build-20261226-221103-evening-2026-12-26-v3",
    "attempt": "51982048137.1",
+   "action": "changed",
+   "why": "slides 2 changed since the last look",
+   "slides": [
+    2
+   ]
+  },
+  {
+   "at": "2026-12-26T19:04:03+00:00",
+   "req": "build-20261226-233645-evening-2026-12-26-v3",
+   "attempt": "51993233029.1",
+   "action": "changed",
+   "why": "slides 1 changed since the last look",
+   "slides": [
+    1
+   ]
+  },
+  {
+   "at": "2026-12-26T19:05:22+00:00",
+   "req": "build-20261226-233645-evening-2026-12-26-v3",
+   "attempt": "51993233029.1",
    "action": "changed",
    "why": "slides 2 changed since the last look",
    "slides": [
@@ -230,6 +250,70 @@
      "EU makes commitments across 144 service subsectors"
     ]
    ]
+  },
+  {
+   "at": "2026-12-26T19:04:24+00:00",
+   "req": "build-20261226-233645-evening-2026-12-26-v3",
+   "attempt": "51993233029.1",
+   "action": "changed",
+   "slides": [
+    1
+   ],
+   "engine": "f4c577760bec",
+   "files": {
+    "01.mp4": "28bbe196f393aed0469b57d4ef5d76e4e2af239be8cd250434c2be2ab1ae1ffc",
+    "02.png": "7e2b10b220494dd94f34b9416609be20382f6a0ce737c7d349b8d153eb660e7a",
+    "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
+    "06.png": "1a3aa767ed5e70dff8d93c52176ca90d9935d91aae87b65ce3b331999fff55f8",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     1,
+     "The European Parliament must still agree."
+    ],
+    [
+     1,
+     "EU pledges steadier access"
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-26T19:05:49+00:00",
+   "req": "build-20261226-233645-evening-2026-12-26-v3",
+   "attempt": "51993233029.1",
+   "action": "changed",
+   "slides": [
+    2
+   ],
+   "engine": "f4c577760bec",
+   "files": {
+    "01.mp4": "28bbe196f393aed0469b57d4ef5d76e4e2af239be8cd250434c2be2ab1ae1ffc",
+    "02.png": "f71d04a0a662e5f4fd155831a565599688739e75743290c6076e9c974ba58301",
+    "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
+    "06.png": "1a3aa767ed5e70dff8d93c52176ca90d9935d91aae87b65ce3b331999fff55f8",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   },
+   "blocking": [
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "Definition of a subsector is told twice (slides [2, 6]): remove it here and say something new from the slide's facts"
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "Indian IT and professional services firms get a promise of more predictable access."
+    ]
+   ]
   }
  ],
  "rounds": [
@@ -296,6 +380,27 @@
    "files": {
     "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
     "02.png": "7e2b10b220494dd94f34b9416609be20382f6a0ce737c7d349b8d153eb660e7a",
+    "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
+    "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
+    "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
+    "06.png": "1a3aa767ed5e70dff8d93c52176ca90d9935d91aae87b65ce3b331999fff55f8",
+    "07.png": "ff30e64c7a71993729e8b21eca1f90dfe120cca890469e6680fb9b81d0881633",
+    "08.png": "088666e4fa9010a47e0b057b39fc260de54c47dda8685ab840cedde992abc96d"
+   }
+  },
+  {
+   "at": "2026-12-26T19:05:22+00:00",
+   "req": "build-20261226-233645-evening-2026-12-26-v3",
+   "attempt": "51993233029.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "28bbe196f393aed0469b57d4ef5d76e4e2af239be8cd250434c2be2ab1ae1ffc",
+    "02.png": "f71d04a0a662e5f4fd155831a565599688739e75743290c6076e9c974ba58301",
     "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
     "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
     "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",

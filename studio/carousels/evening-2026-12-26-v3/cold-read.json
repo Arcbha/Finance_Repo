@@ -1,23 +1,54 @@
 {
-  "export": "f06f9409fe96aa184b04ef394925dca3743a01cd313f113443dd2d7890e57c6f",
+  "export": "6028af984dd38dc23f7ff8f127afed3fd87b38063157b38113ddcfbd9f944e0d",
   "reader": "sonnet",
-  "at": "2026-12-26T17:49:38+00:00",
-  "what": "Under its trade agreement with India, the EU has made commitments across 144 service subsectors, including IT, IT-enabled and professional services.",
-  "why": "The two sides signed a Free Trade Agreement after nearly two decades of negotiations, and in it each promises the other more predictable access to services.",
-  "soWhat": "Indian IT and professional services companies could get steadier access to the EU market, but the European Parliament must still agree, with provisional use targeted for around summer 2027.",
+  "at": "2026-12-26T19:05:46+00:00",
+  "what": "The EU has committed to giving Indian firms, including IT and professional services firms, more predictable access across 144 service subsectors under a trade agreement with India.",
+  "why": "It is part of the India-EU Free Trade Agreement signed in Brussels, where the commitments run both ways after nearly two decades of negotiations.",
+  "soWhat": "Indian IT and professional services companies may get steadier business access to the EU once the deal takes effect, though the European Parliament still has to agree.",
   "score": 4,
   "confusions": [
     {
+      "slide": 1,
+      "line": "The European Parliament must still agree.",
+      "why": "Slide 1 never mentions a trade agreement or India-EU deal, so I had to guess what the Parliament must agree to."
+    },
+    {
+      "slide": 1,
+      "line": "EU pledges steadier access",
+      "why": "The headline does not say access to what or for whom, or steadier than what; I had to guess it means Indian firms selling services into the EU market."
+    },
+    {
       "slide": 2,
-      "line": "EU makes commitments across 144 service subsectors",
-      "why": "\"Service subsectors\" is not explained here, so I had to guess that it means smaller branches of service industries until slide 6 defined it."
+      "line": "Indian IT and professional services firms get a promise of more predictable access.",
+      "why": "The sentence does not say access to what or where, or what makes it more predictable, so I had to infer that it means doing business in the EU market."
     }
   ],
-  "repeats": [],
+  "repeats": [
+    {
+      "slides": [
+        2,
+        6
+      ],
+      "figure": "Definition of a subsector",
+      "why": "Slide 2 already says subsectors are narrower service areas, and slide 6 explains the same term again with nothing new."
+    }
+  ],
   "desk": {
     "rule": "I checked dates and status hardest; slide 3's present-tense tax cut overstated an agreement still awaiting consent.",
     "slide3": "Two hands sign a sheet on the cover's EU container above the words, and every line reads fully.",
     "figures": [
+      {
+        "slide": 1,
+        "figure": "144",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "26 December",
+        "fact": "none",
+        "ok": true
+      },
       {
         "slide": 2,
         "figure": "144",
@@ -28,11 +59,20 @@
     "fixes": [],
     "clearer": [
       {
+        "slide": 1,
+        "change": "In the dek, name the India–EU trade agreement as what the European Parliament must still approve."
+      },
+      {
+        "slide": 1,
+        "change": "Make clear the steadier access is for Indian businesses selling services in the EU."
+      },
+      {
         "slide": 2,
         "set": {
+          "dek": "Indian IT and professional services firms are promised more predictable access to EU markets.",
           "body": [
             "The EU pledged this access under its trade agreement with India.",
-            "Subsectors are narrower service areas, including IT, IT-enabled and professional services."
+            "The pledge covers IT, IT-enabled services and professional services."
           ]
         }
       }
@@ -45,7 +85,7 @@
     },
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 2 matches F03, and the earlier unclear line about covered services is now settled."
+    "why": "The figure matches F03, and the remaining wording points are small clarity improvements."
   },
   "freshness": {
     "elements": [
@@ -73,11 +113,11 @@
     "slides": [
       2
     ],
-    "first": "516af65e96c34cb8"
+    "first": "97c97efbaf5b8835"
   },
   "files": {
-    "01.mp4": "51bf95fc4e30cb29c81328f68856956fb305295b6b647771c27b49ad30d1469a",
-    "02.png": "7e2b10b220494dd94f34b9416609be20382f6a0ce737c7d349b8d153eb660e7a",
+    "01.mp4": "28bbe196f393aed0469b57d4ef5d76e4e2af239be8cd250434c2be2ab1ae1ffc",
+    "02.png": "f71d04a0a662e5f4fd155831a565599688739e75743290c6076e9c974ba58301",
     "03.png": "11cffff700bb6db90bab2e1c22b6ccb939a0f8721d3c8bf3883e58ef8163bf45",
     "04.png": "b321d833a0a7ea737ce69c453e755c1fc389b0bc20d094cd7230e3fc7b6cbb7c",
     "05.png": "b0f746057e105d42e86f6ae0ace6db43f279dcc3ac686081b3ec67b496e2a568",
