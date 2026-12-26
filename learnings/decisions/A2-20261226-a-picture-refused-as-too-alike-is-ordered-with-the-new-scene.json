@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-picture-refused-as-too-alike-is-ordered-with-the-new-scene",
+ "history": [
+  {
+   "at": "2026-12-26T23:16:40+00:00",
+   "status": "ADAPTED",
+   "key": "4eaba9f6846c2e6e",
+   "reason": "Comes in through PR 799. Corrected: N/A, something else, a different picture were taken as a named scene and would have been bought",
+   "finding_commit": "9bee08d35110110228c7d3b0455859833bc1dc0e",
+   "reproduced": "yes"
+  }
+ ]
+}
