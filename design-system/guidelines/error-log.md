@@ -3241,3 +3241,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-19-v3 passed everything on its first attempt, but both cover clips were refused: the painter set the chair higher than asked, the headline's box covered its back, and the towel moved under it. The other cover had room for its words.
 - Rule: the studio's own pick (test builds, or no editor pick in time) takes a cover whose claim and dek need no box, when the director's choice needs one (`produce_end.clear_choice`). In 18 saved posts 3 of 4 boxed covers had their clips refused, 1 of 14 clear ones. The editor's tap is never changed.
 - Check: engine/test_clear_choice.py.
+
+## E-450 · 2026-12-26 · Two false alarms stopped a post's slide words
+- Symptom: midday-2026-12-25-v4 stopped after three words calls. "A measure of profit before interest, tax and depreciation, called EBITDA" counted as unexplained, and "day-to-day operations" as lifted from a newspaper page.
+- Rule: an explanation followed by "called <term>" or "known as <term>" counts (`editorial.jargon_issues`); fixed everyday terms such as "day-to-day" and "year on year" count as one word when runs are compared (`voice.NAMES`).
+- Check: engine/test_plain_enough.py.
