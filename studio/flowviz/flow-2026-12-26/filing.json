@@ -1,0 +1,99 @@
+{
+ "by": "flow-build",
+ "name": "Mahindra & Mahindra",
+ "symbol": "M&M",
+ "pack": {
+  "symbol": "M&M",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · M&M · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/M%26M/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 57553.0,
+    "expenses": 47332.0,
+    "expense_lines": {
+     "Material Cost": 37199.0,
+     "Employee Cost": 3303.0,
+     "Other Expenses": 6830.0
+    },
+    "operating_profit": 10221.0,
+    "other_income": 1657.0,
+    "interest": 2682.0,
+    "depreciation": 1832.0,
+    "pbt": 7365.0,
+    "net_profit": 5167.0,
+    "per_100": {
+     "expenses": 82.2,
+     "Material Cost": 64.6,
+     "Employee Cost": 5.7,
+     "Other Expenses": 11.9,
+     "operating_profit": 17.8,
+     "net_profit": 9.0
+    }
+   },
+   "Sep 2025": {
+    "revenue": 46106.0,
+    "expenses": 37166.0,
+    "expense_lines": {
+     "Material Cost": 28109.0,
+     "Employee Cost": 3112.0,
+     "Other Expenses": 5944.0
+    },
+    "operating_profit": 8940.0,
+    "other_income": 1134.0,
+    "interest": 2347.0,
+    "depreciation": 1669.0,
+    "pbt": 6058.0,
+    "net_profit": 3964.0,
+    "per_100": {
+     "expenses": 80.6,
+     "Material Cost": 61.0,
+     "Employee Cost": 6.7,
+     "Other Expenses": 12.9,
+     "operating_profit": 19.4,
+     "net_profit": 8.6
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "crore",
+  "page": 2,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 57553.13,
+    "staff": 3303.26,
+    "depreciation": 1831.88,
+    "pbt": 7364.7,
+    "net_profit": 5166.77,
+    "finance": 2681.93,
+    "total_expenses": 51845.48,
+    "other_income": null,
+    "materials": 37198.66
+   },
+   "Sep 2025": {
+    "revenue": 46105.67,
+    "staff": 3111.99,
+    "depreciation": 1668.89,
+    "pbt": 6057.93,
+    "net_profit": 3963.75,
+    "finance": 2347.03,
+    "total_expenses": 41192.5,
+    "other_income": null,
+    "materials": 28109.48
+   }
+  },
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/97801bef-e789-40b7-a87d-9f43892ad67d.pdf",
+  "read": "text"
+ },
+ "tried": [
+  "ADANIPORTS: look A would run a third day and look B does not fit this company",
+  "SWIGGY: look A would run a third day and look B does not fit this company",
+  "ATHERENERG: look A would run a third day and look B does not fit this company"
+ ]
+}

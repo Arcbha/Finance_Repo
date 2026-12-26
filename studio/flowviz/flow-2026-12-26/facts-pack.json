@@ -1,0 +1,60 @@
+{
+ "slug": "flow-2026-12-26",
+ "subject": "Mahindra & Mahindra",
+ "symbol": "M&M",
+ "basis": "consolidated",
+ "unit": "₹ crore",
+ "source": {
+  "name": "Screener.in · M&M · quarterly results (consolidated)",
+  "url": "https://www.screener.in/company/M%26M/consolidated/#quarters"
+ },
+ "quarters": {
+  "Sep 2026": {
+   "revenue": 57553.0,
+   "expenses": 47332.0,
+   "expense_lines": {
+    "Material Cost": 37199.0,
+    "Employee Cost": 3303.0,
+    "Other Expenses": 6830.0
+   },
+   "operating_profit": 10221.0,
+   "other_income": 1657.0,
+   "interest": 2682.0,
+   "depreciation": 1832.0,
+   "pbt": 7365.0,
+   "net_profit": 5167.0,
+   "per_100": {
+    "expenses": 82.2,
+    "Material Cost": 64.6,
+    "Employee Cost": 5.7,
+    "Other Expenses": 11.9,
+    "operating_profit": 17.8,
+    "net_profit": 9.0
+   }
+  },
+  "Sep 2025": {
+   "revenue": 46106.0,
+   "expenses": 37166.0,
+   "expense_lines": {
+    "Material Cost": 28109.0,
+    "Employee Cost": 3112.0,
+    "Other Expenses": 5944.0
+   },
+   "operating_profit": 8940.0,
+   "other_income": 1134.0,
+   "interest": 2347.0,
+   "depreciation": 1669.0,
+   "pbt": 6058.0,
+   "net_profit": 3964.0,
+   "per_100": {
+    "expenses": 80.6,
+    "Material Cost": 61.0,
+    "Employee Cost": 6.7,
+    "Other Expenses": 12.9,
+    "operating_profit": 19.4,
+    "net_profit": 8.6
+   }
+  }
+ },
+ "latest": "Sep 2026"
+}
