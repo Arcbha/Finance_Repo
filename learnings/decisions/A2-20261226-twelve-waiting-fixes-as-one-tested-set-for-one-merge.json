@@ -21,6 +21,15 @@
    "key": "d8d19bd05fe1542d",
    "reason": "The three left are in PR 770, the first and third in part",
    "finding_commit": "c29c4c58ed0a79664a58ba05f73ccd9a7f47fc1f"
+  },
+  {
+   "at": "2026-12-26T12:15:07+00:00",
+   "status": "IMPLEMENTED",
+   "key": "d8d19bd05fe1542d",
+   "reason": "PR 768 (parts 1 to 11), PR 767 (12, 15), PR 770 (13, 14, 16). Left out: the list of repeated picture names, since none repeats on the 17 posts with a pairs sheet",
+   "finding_commit": "9d9df236f63e642f59a75931e66927391057deec",
+   "pr": "770",
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet"
   }
  ]
 }
