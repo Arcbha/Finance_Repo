@@ -35,19 +35,286 @@
  "plan-875c114ae8613215548b": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2026-12-26T01:05:01+00:00",
   "req": "build-20261226-053050-evening-2026-12-24-v4",
   "attempt": "51874217249.1",
-  "refused_reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"The weekly fall shows how much ground the rupee lost beyond Thursday’s move.\"},\n    {\"key\": \"F04\", \"why\": \"The early gain shows why the opening quote didn’t tell the whole story.\"},\n    {\"key\": \"F02\", \"why\": \"Company payments explain why demand for dollars can stay strong even when oil slips.\"},\n    {\"key\": \"F05\", \"why\": \"Cheaper oil offered some relief, but it wasn’t enough to explain the rupee’s close.\"},\n    {\"key\": \"F06\", \"why\": \"Foreign share purchases show that money was also moving in the opposite direction.\"},\n    {\"key\": \"F03\", \"why\": \"The cost of booking dollars ahead fell even as the rupee weakened over the week.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Why did the rupee fall as oil eased?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"The rupee fell 0.7% against the dollar from a week earlier by Thursday’s close.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"Indian units can need dollars for payments to overseas owners regardless of where oil trades.\"\n    },\n    \"REHOOK 1\": \"Oil wasn’t the only reason companies needed dollars.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"Cheaper oil and foreign buying of Indian shares can coexist with a weaker rupee.\"\n    },\n    \"CLOSING\": \"For Indian companies booking dollars, watch the extra cost of fixing an exchange rate today.\",\n    \"CTA\": \"Follow The Rupee Magazine for the next rupee move.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian companies paying dollar bills\",\n      \"heading\": \"Why did the rupee fall as oil eased?\",\n      \"dek\": \"Indian companies paying dollar bills could still need more rupees even when crude gets cheaper.\",\n      \"block\": \"para\",\n      \"copy\": [\"The price of crude and the price of a dollar can move in different directions.\"],\n      \"picture\": {\n        \"subject\": \"An oil tanker unloading crude at an Indian port\",\n        \"kind\": \"place\",\n        \"why\": \"Shows where a global oil price becomes an Indian import bill, with no readable markings.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian importers paying in dollars\",\n      \"heading\": \"The rupee closes at ₹92.93 per dollar\",\n      \"dek\": \"The rupee fell 0.7% against the dollar from a week earlier by Thursday’s close.\",\n      \"block\": \"para\",\n      \"copy\": [\"Indian importers paying in dollars faced their sharpest weekly currency setback since mid-September. Thursday started differently.\"],\n      \"picture\": {\n        \"subject\": \"An Indian port handling imported cargo\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the trade behind the exchange rate without visible signage.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"Thursday started differently.\",\n      \"pays\": \"Puts a closing rate and a weekly loss on the cover’s puzzle.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F04\",\n      \"who\": \"Indian importers buying dollars early\",\n      \"heading\": \"Rupee gains 8 paise from previous close early Thursday\",\n      \"dek\": \"Indian importers buying dollars early needed fewer rupees at the quoted rate.\",\n      \"block\": \"para\",\n      \"copy\": [\"Oil wasn’t the only reason companies needed dollars.\"],\n      \"picture\": {\n        \"subject\": \"An unmarked oil barrel beside a second, plain payment counter\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Separates the oil bill from other reasons to buy dollars without using text.\"\n      },\n      \"kind\": \"versus\",\n      \"openLine\": \"Oil wasn’t the only reason companies needed dollars.\",\n      \"pays\": \"Shows that the rupee initially moved in the opposite direction.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian units of overseas firms\",\n      \"heading\": \"Company payments add to demand for dollars\",\n      \"dek\": \"Indian units of overseas firms needed dollars for payments including royalties and dividends.\",\n      \"block\": \"para\",\n      \"copy\": [\"Buying dollars puts pressure on the rupee. Meanwhile, oil was moving the other way.\"],\n      \"picture\": {\n        \"subject\": \"A bank employee processing a company payment\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the payment mechanism with the screen facing away.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Meanwhile, oil was moving the other way.\",\n      \"pays\": \"Names the payments behind some of the extra demand for dollars.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"Indian crude importers\",\n      \"heading\": \"Brent falls about 3.5% from Tuesday’s close on Wednesday\",\n      \"dek\": \"Brent is the world oil price Indian crude importers use as a benchmark.\",\n      \"block\": \"para\",\n      \"copy\": [\"Cheaper crude could ease import costs. Oil wasn’t the only market moving in the rupee’s favour.\"],\n      \"picture\": {\n        \"subject\": \"Crude oil being unloaded through a tanker hose\",\n        \"kind\": \"product\",\n        \"why\": \"Makes the benchmark tangible without a chart or readable text.\"\n      },\n      \"kind\": \"chart\",\n      \"openLine\": \"Oil wasn’t the only market moving in the rupee’s favour.\",\n      \"pays\": \"Shows that oil prices did not keep climbing.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"foreign institutional investors\",\n      \"heading\": \"Foreign funds buy Indian shares on Wednesday\",\n      \"dek\": \"The trades by foreign institutional investors went the other way: money went into Indian shares.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Rupee example\", \"value\": \"Foreign institutions bought ₹14.33 crore worth of Indian shares.\"},\n        {\"name\": \"Date\", \"value\": \"23 December 2026\"}\n      ],\n      \"picture\": {\n        \"subject\": \"An Indian equities trading desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where the share purchases took place, with screens blurred beyond readability.\"\n      },\n      \"kind\": \"data-art\",\n      \"pays\": \"Gives a dated example of money moving into Indian shares rather than out.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F03\",\n      \"who\": \"Indian companies booking dollars\",\n      \"heading\": \"Cost of booking dollars a year ahead dips\",\n      \"dek\": \"For Indian companies booking dollars, watch the extra cost of fixing an exchange rate today.\",\n      \"block\": \"para\",\n      \"copy\": [\"That annual rate dipped below 4% on 24 December 2026, the first time in over a month.\"],\n      \"picture\": {\n        \"subject\": \"A currency dealer on the phone at a bank trading desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where future exchange rates are agreed, without readable screens or papers.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Separates the price of booking dollars ahead from the price of buying them now.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian readers tracking the rupee\",\n      \"heading\": \"Follow The Rupee Magazine for the next rupee move.\",\n      \"dek\": \"Indian readers tracking the rupee get the reasons behind the rate.\",\n      \"picture\": {\n        \"subject\": \"Indian rupee coins viewed edge-on\",\n        \"kind\": \"literal\",\n        \"why\": \"Returns to the currency without showing readable denominations or lettering.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for what moves the rupee.\",\n    \"last\": \"Follow The Rupee Magazine for the next rupee move.\"\n  },\n  \"caption\": \"Oil got cheaper, but companies still needed dollars.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"versus\",\n    \"shapeWhy\": \"Cheaper oil and foreign share buying pull one way; company demand for dollars pulls the other.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"That annual rate dipped below 4% on 24 December 2026, the first time in over a month.\"\n    },\n    \"insight\": {\n      \"line\": \"Oil wasn’t the only reason companies needed dollars.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹92.93 per dollar\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Foreign institutions bought ₹14.33 crore worth of Indian shares.\",\n      \"slide\": 6\n    },\n    \"screenshot\": {\n      \"slide\": 2,\n      \"why\": \"It gives you the closing exchange rate, the weekly comparison and who faced the weaker rupee.\"\n    }\n  }\n}"
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"The weekly fall shows how much ground the rupee lost beyond Thursday’s move.\"},\n    {\"key\": \"F04\", \"why\": \"The early gain shows why the opening quote didn’t tell the whole story.\"},\n    {\"key\": \"F02\", \"why\": \"Company payments explain why demand for dollars can stay strong even when oil slips.\"},\n    {\"key\": \"F05\", \"why\": \"Cheaper oil offered some relief, but it wasn’t enough to explain the rupee’s close.\"},\n    {\"key\": \"F06\", \"why\": \"Foreign share purchases show that money was also moving in the opposite direction.\"},\n    {\"key\": \"F03\", \"why\": \"The cost of booking dollars ahead fell even as the rupee weakened over the week.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Why did the rupee fall as oil eased?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"The rupee fell 0.7% against the dollar from a week earlier by Thursday’s close.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"Indian units can need dollars for payments to overseas owners regardless of where oil trades.\"\n    },\n    \"REHOOK 1\": \"Oil wasn’t the only reason companies needed dollars.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"Cheaper oil and foreign buying of Indian shares can coexist with a weaker rupee.\"\n    },\n    \"CLOSING\": \"For Indian companies booking dollars, watch the extra cost of fixing an exchange rate today.\",\n    \"CTA\": \"Follow The Rupee Magazine for the next rupee move.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian companies paying dollar bills\",\n      \"heading\": \"Why did the rupee fall as oil eased?\",\n      \"dek\": \"Indian companies paying dollar bills could still need more rupees even when crude gets cheaper.\",\n      \"block\": \"para\",\n      \"copy\": [\"The price of crude and the price of a dollar can move in different directions.\"],\n      \"picture\": {\n        \"subject\": \"An oil tanker unloading crude at an Indian port\",\n        \"kind\": \"place\",\n        \"why\": \"Shows where a global oil price becomes an Indian import bill, with no readable markings.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian importers paying in dollars\",\n      \"heading\": \"The rupee closes at ₹92.93 per dollar\",\n      \"dek\": \"The rupee fell 0.7% against the dollar from a week earlier by Thursday’s close.\",\n      \"block\": \"para\",\n      \"copy\": [\"Indian importers paying in dollars faced their sharpest weekly currency setback since mid-September. Thursday started differently.\"],\n      \"picture\": {\n        \"subject\": \"An Indian port handling imported cargo\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the trade behind the exchange rate without visible signage.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"Thursday started differently.\",\n      \"pays\": \"Puts a closing rate and a weekly loss on the cover’s puzzle.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F04\",\n      \"who\": \"Indian importers buying dollars early\",\n      \"heading\": \"Rupee gains 8 paise from previous close early Thursday\",\n      \"dek\": \"Indian importers buying dollars early needed fewer rupees at the quoted rate.\",\n      \"block\": \"para\",\n      \"copy\": [\"Oil wasn’t the only reason companies needed dollars.\"],\n      \"picture\": {\n        \"subject\": \"An unmarked oil barrel beside a second, plain payment counter\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Separates the oil bill from other reasons to buy dollars without using text.\"\n      },\n      \"kind\": \"versus\",\n      \"openLine\": \"Oil wasn’t the only reason companies needed dollars.\",\n      \"pays\": \"Shows that the rupee initially moved in the opposite direction.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian units of overseas firms\",\n      \"heading\": \"Company payments add to demand for dollars\",\n      \"dek\": \"Indian units of overseas firms needed dollars for payments including royalties and dividends.\",\n      \"block\": \"para\",\n      \"copy\": [\"Buying dollars puts pressure on the rupee. Meanwhile, oil was moving the other way.\"],\n      \"picture\": {\n        \"subject\": \"A bank employee processing a company payment\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the payment mechanism with the screen facing away.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Meanwhile, oil was moving the other way.\",\n      \"pays\": \"Names the payments behind some of the extra demand for dollars.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"Indian crude importers\",\n      \"heading\": \"Brent falls about 3.5% from Tuesday’s close on Wednesday\",\n      \"dek\": \"Brent is the world oil price Indian crude importers use as a benchmark.\",\n      \"block\": \"para\",\n      \"copy\": [\"Cheaper crude could ease import costs. Oil wasn’t the only market moving in the rupee’s favour.\"],\n      \"picture\": {\n        \"subject\": \"Crude oil being unloaded through a tanker hose\",\n        \"kind\": \"product\",\n        \"why\": \"Makes the benchmark tangible without a chart or readable text.\"\n      },\n      \"kind\": \"chart\",\n      \"openLine\": \"Oil wasn’t the only market moving in the rupee’s favour.\",\n      \"pays\": \"Shows that oil prices did not keep climbing.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"foreign institutional investors\",\n      \"heading\": \"Foreign funds buy Indian shares on Wednesday\",\n      \"dek\": \"The trades by foreign institutional investors went the other way: money went into Indian shares.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Rupee example\", \"value\": \"Foreign institutions bought ₹14.33 crore worth of Indian shares.\"},\n        {\"name\": \"Date\", \"value\": \"23 December 2026\"}\n      ],\n      \"picture\": {\n        \"subject\": \"An Indian equities trading desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where the share purchases took place, with screens blurred beyond readability.\"\n      },\n      \"kind\": \"data-art\",\n      \"pays\": \"Gives a dated example of money moving into Indian shares rather than out.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F03\",\n      \"who\": \"Indian companies booking dollars\",\n      \"heading\": \"Cost of booking dollars a year ahead dips\",\n      \"dek\": \"For Indian companies booking dollars, watch the extra cost of fixing an exchange rate today.\",\n      \"block\": \"para\",\n      \"copy\": [\"That annual rate dipped below 4% on 24 December 2026, the first time in over a month.\"],\n      \"picture\": {\n        \"subject\": \"A currency dealer on the phone at a bank trading desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where future exchange rates are agreed, without readable screens or papers.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Separates the price of booking dollars ahead from the price of buying them now.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian readers tracking the rupee\",\n      \"heading\": \"Follow The Rupee Magazine for the next rupee move.\",\n      \"dek\": \"Indian readers tracking the rupee get the reasons behind the rate.\",\n      \"picture\": {\n        \"subject\": \"Indian rupee coins viewed edge-on\",\n        \"kind\": \"literal\",\n        \"why\": \"Returns to the currency without showing readable denominations or lettering.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for what moves the rupee.\",\n    \"last\": \"Follow The Rupee Magazine for the next rupee move.\"\n  },\n  \"caption\": \"Oil got cheaper, but companies still needed dollars.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"versus\",\n    \"shapeWhy\": \"Cheaper oil and foreign share buying pull one way; company demand for dollars pulls the other.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"That annual rate dipped below 4% on 24 December 2026, the first time in over a month.\"\n    },\n    \"insight\": {\n      \"line\": \"Oil wasn’t the only reason companies needed dollars.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹92.93 per dollar\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Foreign institutions bought ₹14.33 crore worth of Indian shares.\",\n      \"slide\": 6\n    },\n    \"screenshot\": {\n      \"slide\": 2,\n      \"why\": \"It gives you the closing exchange rate, the weekly comparison and who faced the weaker rupee.\"\n    }\n  }\n}"
  },
  "plan-5453382beb4d543804a9": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2026-12-26T01:05:59+00:00",
   "req": "build-20261226-053050-evening-2026-12-24-v4",
   "attempt": "51874217249.1",
-  "refused_reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian companies paying dollar bills\",\n      \"heading\": \"Why did the rupee close 0.1% below its previous close?\",\n      \"dek\": \"Indian companies paying dollar bills could still need more rupees even when crude gets cheaper.\",\n      \"block\": \"para\",\n      \"copy\": [\"The price of crude and the price of a dollar can move in different directions.\"],\n      \"picture\": {\n        \"subject\": \"An oil tanker unloading crude at an Indian port\",\n        \"kind\": \"place\",\n        \"why\": \"Shows where a global oil price becomes an Indian import bill, with no readable markings.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian importers paying in dollars\",\n      \"heading\": \"The rupee closes at 92.93 per dollar\",\n      \"dek\": \"Indian importers paying in dollars needed more local currency than a week earlier.\",\n      \"block\": \"para\",\n      \"copy\": [\"Down 0.7% against the dollar from a week earlier, the sharpest weekly fall since mid-September. Thursday started differently.\"],\n      \"picture\": {\n        \"subject\": \"An Indian port handling imported cargo\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the trade behind the exchange rate without visible signage.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"Thursday started differently.\",\n      \"pays\": \"Puts a closing rate and a weekly loss on the cover’s puzzle.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian units of overseas firms\",\n      \"heading\": \"Royalties and dividends added to demand for US dollars\",\n      \"dek\": \"Traders said Indian units of overseas firms needed more foreign currency over recent sessions.\",\n      \"block\": \"para\",\n      \"copy\": [\"Buying dollars puts pressure on the rupee. Meanwhile, oil was moving the other way.\"],\n      \"picture\": {\n        \"subject\": \"A bank employee processing a company payment\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the payment mechanism with the screen facing away.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Meanwhile, oil was moving the other way.\",\n      \"pays\": \"Names the payments behind some of the extra demand for dollars.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F03\",\n      \"who\": \"Indian companies booking dollars\",\n      \"heading\": \"The one-year dollar booking rate dipped below 4%\",\n      \"dek\": \"Indian companies booking dollars faced a lower extra cost to fix a future exchange rate.\",\n      \"block\": \"para\",\n      \"copy\": [\"The rate crossed below that level on 24 December 2026. Watch whether the extra cost stays lower.\"],\n      \"picture\": {\n        \"subject\": \"A currency dealer on the phone at a bank trading desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where future exchange rates are agreed, without readable screens or papers.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Separates the price of booking dollars ahead from the price of buying them now.\",\n      \"whoTold\": true\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"versus\",\n    \"shapeWhy\": \"Cheaper oil and foreign share buying pull one way; company demand for dollars pulls the other.\",\n    \"companies\": [],\n    \"group\": \"Indian companies with dollar payments\",\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"Indian companies booking dollars faced a lower extra cost to fix a future exchange rate.\"\n    },\n    \"insight\": {\n      \"line\": \"Oil wasn’t the only reason companies needed dollars.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"92.93 per dollar\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Foreign institutions bought ₹14.33 crore worth of Indian shares.\",\n      \"slide\": 6\n    },\n    \"screenshot\": {\n      \"slide\": 2,\n      \"why\": \"It gives you the closing exchange rate, the weekly comparison and who faced the weaker rupee.\"\n    }\n  }\n}"
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian companies paying dollar bills\",\n      \"heading\": \"Why did the rupee close 0.1% below its previous close?\",\n      \"dek\": \"Indian companies paying dollar bills could still need more rupees even when crude gets cheaper.\",\n      \"block\": \"para\",\n      \"copy\": [\"The price of crude and the price of a dollar can move in different directions.\"],\n      \"picture\": {\n        \"subject\": \"An oil tanker unloading crude at an Indian port\",\n        \"kind\": \"place\",\n        \"why\": \"Shows where a global oil price becomes an Indian import bill, with no readable markings.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian importers paying in dollars\",\n      \"heading\": \"The rupee closes at 92.93 per dollar\",\n      \"dek\": \"Indian importers paying in dollars needed more local currency than a week earlier.\",\n      \"block\": \"para\",\n      \"copy\": [\"Down 0.7% against the dollar from a week earlier, the sharpest weekly fall since mid-September. Thursday started differently.\"],\n      \"picture\": {\n        \"subject\": \"An Indian port handling imported cargo\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the trade behind the exchange rate without visible signage.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"Thursday started differently.\",\n      \"pays\": \"Puts a closing rate and a weekly loss on the cover’s puzzle.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian units of overseas firms\",\n      \"heading\": \"Royalties and dividends added to demand for US dollars\",\n      \"dek\": \"Traders said Indian units of overseas firms needed more foreign currency over recent sessions.\",\n      \"block\": \"para\",\n      \"copy\": [\"Buying dollars puts pressure on the rupee. Meanwhile, oil was moving the other way.\"],\n      \"picture\": {\n        \"subject\": \"A bank employee processing a company payment\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the payment mechanism with the screen facing away.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Meanwhile, oil was moving the other way.\",\n      \"pays\": \"Names the payments behind some of the extra demand for dollars.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F03\",\n      \"who\": \"Indian companies booking dollars\",\n      \"heading\": \"The one-year dollar booking rate dipped below 4%\",\n      \"dek\": \"Indian companies booking dollars faced a lower extra cost to fix a future exchange rate.\",\n      \"block\": \"para\",\n      \"copy\": [\"The rate crossed below that level on 24 December 2026. Watch whether the extra cost stays lower.\"],\n      \"picture\": {\n        \"subject\": \"A currency dealer on the phone at a bank trading desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where future exchange rates are agreed, without readable screens or papers.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Separates the price of booking dollars ahead from the price of buying them now.\",\n      \"whoTold\": true\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"versus\",\n    \"shapeWhy\": \"Cheaper oil and foreign share buying pull one way; company demand for dollars pulls the other.\",\n    \"companies\": [],\n    \"group\": \"Indian companies with dollar payments\",\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"Indian companies booking dollars faced a lower extra cost to fix a future exchange rate.\"\n    },\n    \"insight\": {\n      \"line\": \"Oil wasn’t the only reason companies needed dollars.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"92.93 per dollar\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Foreign institutions bought ₹14.33 crore worth of Indian shares.\",\n      \"slide\": 6\n    },\n    \"screenshot\": {\n      \"slide\": 2,\n      \"why\": \"It gives you the closing exchange rate, the weekly comparison and who faced the weaker rupee.\"\n    }\n  }\n}"
+ },
+ "slides-af5d2024e6272efa0605": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-26T02:17:24+00:00",
+  "req": "build-20261226-064048-evening-2026-12-24-v4",
+  "attempt": "51881608113.1",
+  "refused_reply": [
+   {
+    "2": {
+     "layout": "split-vertical",
+     "kicker": "Rupee close",
+     "heading": "The rupee closes at 92.93 per dollar",
+     "dek": "Indian importers paying in dollars needed more local currency than a week earlier.",
+     "block": "para",
+     "copy": [
+      "The rupee fell 0.1% from the previous close and 0.7% over the week, its steepest weekly fall since mid-September.",
+      "Costlier oil, a firm dollar and corporate buying pushed it down."
+     ],
+     "picture": {
+      "subject": "A currency exchange counter at a Delhi bank, dollars being counted",
+      "kind": "literal",
+      "why": "The counter is where an importer turns rupees into dollars and sees the rate.",
+      "medium": "photo"
+     },
+     "art": "A bank currency exchange counter in Delhi, a clerk counting US dollar notes beside a rate board with no readable characters, warm indoor light, wide shot, eye level.",
+     "motif": "rupee note close-ups",
+     "answers": {
+      "what": "The rupee closed at 92.93 per dollar on 24 December 2026, down 0.1% from the previous close and 0.7% week-on-week.",
+      "why": "A jump in oil prices, a stronger dollar and upbeat corporate dollar demand weighed on the rupee.",
+      "care": "Indian importers paying in dollars spent more rupees for the same dollar than a week earlier.",
+      "compared_with": "Previous close and the week-earlier level.",
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "stack-bottom",
+     "kicker": "Early Thursday trade",
+     "heading": "Rupee gains 8 paise from previous close early Thursday",
+     "dek": "Indian importers buying dollars early needed fewer rupees at the quoted rate.",
+     "block": "para",
+     "copy": [
+      "The rupee opened at 92.71 against the US dollar, up from 92.79 at the previous close.",
+      "Brent crude (the world oil price India imports against) dropped roughly 3.5 per cent after the US President signaled no immediate plans for more military action against Iran."
+     ],
+     "picture": {
+      "subject": "A trading desk screen at a Mumbai forex brokerage before the market opens",
+      "kind": "market",
+      "why": "Early trade is where the 8 paise gain showed up.",
+      "medium": "photo"
+     },
+     "art": "A Mumbai forex trading desk in early morning light, blank monitors showing abstract charts without letters, a dealer at the desk, shallow depth of field, side light through windows.",
+     "motif": "rupee note close-ups",
+     "answers": {
+      "what": "The rupee gained 8 paise to 92.71 against the US dollar in early trade on 24 December 2026, from its previous close of 92.79.",
+      "why": "Brent crude dropped roughly 3.5 per cent after the US President signaled no immediate plans for further military action against Iran.",
+      "care": "Indian importers buying dollars early paid fewer rupees per dollar than at the previous close.",
+      "compared_with": "Previous close of 92.79.",
+      "fact": "F04"
+     }
+    },
+    "4": {
+     "layout": "centered-poster",
+     "kicker": "Dollar demand",
+     "heading": "Royalties and dividends added to demand for US dollars",
+     "dek": "Traders said Indian units of overseas firms needed more foreign currency over recent sessions.",
+     "block": "para",
+     "copy": [
+      "Traders linked the buying to royalty and dividend payments overseas firms' Indian units send to their parents.",
+      "That extra dollar demand was one of the pressures that pushed the rupee down this week."
+     ],
+     "picture": {
+      "subject": "An Indian plant of an overseas firm, workers on the floor",
+      "kind": "place",
+      "why": "The Indian unit is what pays the royalty and dividend in dollars.",
+      "medium": "photo"
+     },
+     "art": "An Indian factory floor of a multinational subsidiary, workers in uniform beside machinery, large windows with soft daylight, wide angle, no signs or logos visible.",
+     "motif": "rupee note close-ups",
+     "answers": {
+      "what": "Traders pointed to heightened corporate dollar demand over recent sessions, partly linked to royalty and dividend payments of overseas firms' Indian units.",
+      "why": null,
+      "care": "Dollar demand from these payments adds to the rupee's weakness.",
+      "compared_with": null,
+      "fact": "F02"
+     }
+    },
+    "5": {
+     "layout": "full-bleed-caption",
+     "kicker": "Brent slides",
+     "heading": "Brent falls about 3.5% from Tuesday’s close on Wednesday",
+     "dek": "Brent is the world oil price Indian crude importers use as a benchmark.",
+     "block": "para",
+     "copy": [
+      "Brent settled at USD 90.65 per barrel on Wednesday, 23 December 2026, after five straight sessions of gains.",
+      "In futures trade on Thursday it was 0.67% lower at USD 90.04 per barrel."
+     ],
+     "picture": {
+      "subject": "An oil tanker docked at an Indian port at dusk",
+      "kind": "place",
+      "why": "Crude arrives by tanker, and the benchmark price is what Indian importers pay against.",
+      "medium": "photo"
+     },
+     "art": "A crude oil tanker berthed at an Indian port at dusk, cranes and storage tanks behind, amber sky reflected on water, wide shot, no letters or logos.",
+     "motif": "rupee note close-ups",
+     "answers": {
+      "what": "Brent crude fell around 3.5% to settle at USD 90.65 per barrel on Wednesday, 23 December 2026, and was trading 0.67% lower at USD 90.04 per barrel on Thursday.",
+      "why": null,
+      "care": "Indian crude importers pay a benchmark-linked price; a lower oil price eases the import bill.",
+      "compared_with": "After five consecutive sessions of gains.",
+      "fact": "F05"
+     }
+    },
+    "6": {
+     "layout": "diagonal",
+     "kicker": "Foreign funds buy",
+     "heading": "Foreign funds buy Indian shares on Wednesday",
+     "dek": "The trades by foreign institutional investors went the other way: money went into Indian shares.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Foreign institutional investors",
+       "value": "₹14.33 crore bought in equities"
+      }
+     ],
+     "picture": {
+      "subject": "A broking floor of a Mumbai exchange with a large blank ticker board",
+      "kind": "market",
+      "why": "Exchange data is where the buying figure comes from; the floor is the market itself.",
+      "medium": "photo"
+     },
+     "art": "A Mumbai stock exchange broking floor, traders at terminals, a large unlit board above with no readable characters, cool overhead light, diagonal camera angle.",
+     "motif": "rupee note close-ups",
+     "answers": {
+      "what": "Foreign institutional investors bought equities worth ₹14.33 crore on Wednesday, 23 December 2026, according to exchange data.",
+      "why": null,
+      "care": "Foreign buying adds demand for Indian shares though the amount is small.",
+      "compared_with": null,
+      "fact": "F06"
+     }
+    },
+    "7": {
+     "layout": "split-horizontal",
+     "kicker": "Forward premiums",
+     "heading": "The one-year dollar booking rate dipped below 4%",
+     "dek": "Indian companies booking dollars faced a lower extra cost to fix a future exchange rate.",
+     "block": "para",
+     "copy": [
+      "Dollar-rupee forward premiums (the extra cost of booking a dollar for future delivery) fell on 24 December, with the 1-year implied yield below 4% for the first time in over a month."
+     ],
+     "picture": {
+      "subject": "An Indian company finance office with a forward contract desk, calculator and ledger in hand",
+      "kind": "literal",
+      "why": "Booking dollars forward is done at a treasury desk; that is where the premium is paid.",
+      "medium": "photo"
+     },
+     "art": "An Indian company treasury desk, a finance officer writing beside a calculator and phone, papers with no readable characters, daylight from a window, medium close shot.",
+     "motif": "rupee note close-ups",
+     "answers": {
+      "what": "Dollar-rupee forward premiums fell on Thursday, 24 December 2026, with the 1-year implied yield dipping below 4% for the first time in over one month.",
+      "why": "Forward premiums took a leg lower on Thursday.",
+      "care": "Indian companies booking dollars face a lower extra cost to lock a future exchange rate.",
+      "compared_with": "The first time in over one month.",
+      "fact": "F03"
+     }
+    }
+   },
+   {
+    "input_tokens": 2242,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2043,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-60a70ab75884e9e351c2": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-26T02:17:42+00:00",
+  "req": "build-20261226-064048-evening-2026-12-24-v4",
+  "attempt": "51881608113.1",
+  "refused_reply": [
+   {
+    "2": {
+     "kicker": "Rupee close",
+     "heading": "The rupee closes at 92.93 per dollar",
+     "dek": "Indian importers paying in dollars needed more local currency than a week earlier.",
+     "block": "para",
+     "copy": [
+      "A jump in oil prices, a stronger dollar and corporate dollar demand weighed on the rupee this week."
+     ]
+    },
+    "3": {
+     "kicker": "Early Thursday trade",
+     "heading": "Rupee gains 8 paise from previous close early Thursday",
+     "dek": "Indian importers buying dollars early needed fewer rupees at the quoted rate.",
+     "block": "para",
+     "copy": [
+      "The rupee fetched 92.71 per dollar in early trade, up from 92.79 at the previous close."
+     ]
+    },
+    "5": {
+     "kicker": "Brent slides",
+     "heading": "Brent falls about 3.5% from Tuesday’s close on Wednesday",
+     "dek": "Brent is the world oil price Indian crude importers use as a benchmark.",
+     "block": "para",
+     "copy": [
+      "Brent settled at USD 90.65 per barrel on Wednesday. In futures trade on Thursday it was 0.67% lower at USD 90.04 per barrel."
+     ]
+    },
+    "7": {
+     "kicker": "Forward premiums",
+     "heading": "The one-year dollar booking rate dipped below 4%",
+     "dek": "Indian companies booking dollars faced a lower extra cost to fix a future exchange rate.",
+     "block": "para",
+     "copy": [
+      "Dollar-rupee forward premiums fell on 24 December, with the 1-year implied yield (the annual gain from the rate difference) at its lowest in over a month."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2337,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 324,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-31176d6bc2367cd5f192": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-26T02:17:49+00:00",
+  "req": "build-20261226-064048-evening-2026-12-24-v4",
+  "attempt": "51881608113.1",
+  "refused_reply": [
+   {
+    "7": {
+     "copy": [
+      "The one-year implied yield, the extra cost of fixing a future dollar rate, fell on 24 December."
+     ]
+    }
+   },
+   {
+    "input_tokens": 659,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 34,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }
