@@ -3555,3 +3555,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the free look before a test build counts the different checkable statements of the article (`article.checkable`): a new figure, something that happened, what somebody named said. Fewer than four, and the story is set aside with no model call. Written by Account 2 (A2-20261226-refuse-an-article-with-fewer-than-four-checkable-statements).
 - Left out of its patch: the same stop in the facts stage. It would reach the live midday and evening posts, and the margin is one statement (three refused, four and five finished).
 - Check: engine/test_thin_story.py.
+
+## E-508 · 2026-12-26 · The cover's headline and dek told two companies' stories
+- Symptom: evening-2026-12-18-v2 printed "National Stock Exchange of India hits record ₹2,749" over "BSE Limited will cut share trading fees". The reader could not join them, the repair could not rewrite it, and the post stopped at 110,446 tokens.
+- Rule: the dek's first sentence may not name only companies the headline does not (`cover_build.split_story`, read with the facts check before a picture is bought). On all saved covers it refuses this one alone.
+- Check: engine/test_split_story.py.
