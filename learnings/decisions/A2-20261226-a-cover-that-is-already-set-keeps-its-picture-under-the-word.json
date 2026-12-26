@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-cover-that-is-already-set-keeps-its-picture-under-the-word",
+ "history": [
+  {
+   "at": "2026-12-26T15:03:41+00:00",
+   "status": "ADAPTED",
+   "key": "77e254b0eadfcbe9",
+   "reason": "In PR 773 (E-562), corrected: mended slides were lost when the slides were read again",
+   "finding_commit": "f2ddd2042e0aee605be8770f8a5148d5c3690be6"
+  }
+ ]
+}
