@@ -4,7 +4,8 @@
   "CLOSED": 61,
   "DEFERRED": 10,
   "REJECTED": 1,
-  "REVIEWED": 6,
+  "REVIEWED": 5,
+  "SUBMITTED": 1,
   "VERIFIED": 18,
   "WITHDRAWN": 1
  },
@@ -5358,7 +5359,7 @@
    "title": "What the paid looks after the first one were bought for, 25 and 26 December",
    "area": "engine/cold_read.py",
    "priority": "P3",
-   "status": "REVIEWED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -5366,12 +5367,14 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:42:40+00:00",
-   "updated_at": "2026-12-26T11:54:50+00:00",
-   "revision": 1,
-   "key": "d38bf45abba6b333",
+   "updated_at": "2026-12-26T12:23:51+00:00",
+   "revision": 2,
+   "key": "8666e7334efb0772",
    "files": {
     "benchmarks": [
+     "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/code_only.py",
      "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/desk_words.py",
+     "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/eight_looks.py",
      "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/lookers.py",
      "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/periods.py",
      "benchmarks/A2-20261226-what-the-paid-looks-after-the-first-one-were-bought-for-25-a/read_looks.py",
@@ -5388,6 +5391,11 @@
      "status": "REVIEWED",
      "at": "2026-12-26T11:54:50+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T12:23:51+00:00",
+     "by": "account-2"
     }
    ]
   }
