@@ -893,7 +893,33 @@
     "fresh reader: slide 2: ‘Thursday’s close differed by 0.61% from the previous session’ — It does not say whether the share price rose or fell, so I cannot tell if this was good or",
     "fresh reader: slide 2: ‘What matters to its shareholders:’ — Coming right after a cover about an app pause, I had to guess why a 0.61% price move is wh",
     "fresh reader: reader score 3 < 4"
-   ]
+   ],
+   "cost": {
+    "session_pct": 4.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 4.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.8
+     }
+    },
+    "tokens": {
+     "input": 22,
+     "output": 23200,
+     "cache_read": 0,
+     "cache_write": 63309,
+     "total": 86531
+    },
+    "minutes": 2.8,
+    "failovers": 0,
+    "finished": "2026-12-26T10:57:39+00:00",
+    "kind": "midday"
+   }
   },
   {
    "slug": "evening-2026-12-21-v5",
