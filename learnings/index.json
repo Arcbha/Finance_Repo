@@ -6,8 +6,7 @@
   "IMPLEMENTED": 4,
   "REJECTED": 1,
   "REOPENED": 1,
-  "REVIEWED": 6,
-  "SUBMITTED": 1,
+  "REVIEWED": 7,
   "VERIFIED": 13,
   "WITHDRAWN": 1
  },
@@ -4912,7 +4911,7 @@
    "title": "The recheck sends every fact and slide though one slide changed",
    "area": "engine/recheck.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -4920,7 +4919,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T12:03:24+00:00",
-   "updated_at": "2026-12-26T12:03:24+00:00",
+   "updated_at": "2026-12-26T12:15:11+00:00",
    "revision": 1,
    "key": "6e17a38e7445058a",
    "files": {
@@ -4942,6 +4941,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T12:03:24+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T12:15:11+00:00",
+     "by": "account-1"
     }
    ]
   },
