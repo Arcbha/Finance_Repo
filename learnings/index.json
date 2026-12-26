@@ -5,12 +5,12 @@
   "ADAPTED": 2,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 6,
+  "IMPLEMENTED": 5,
   "REJECTED": 1,
   "REOPENED": 1,
   "REVIEWED": 6,
   "SUBMITTED": 2,
-  "VERIFIED": 7,
+  "VERIFIED": 8,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4108,8 +4108,8 @@
    "title": "One word too many on the last slide sends a plan back to Sol",
    "area": "engine/editorial_coordinator.py, engine/meaning_words.py",
    "priority": "P2",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "In PR 768 (E-532)",
    "prs": [
@@ -4118,7 +4118,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:57:52+00:00",
-   "updated_at": "2026-12-26T12:01:49+00:00",
+   "updated_at": "2026-12-26T12:09:38+00:00",
    "revision": 1,
    "key": "4d48e3deaff4dcfb",
    "files": {
@@ -4144,6 +4144,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T12:01:49+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T12:09:38+00:00",
+     "by": "account-2"
     }
    ]
   },
