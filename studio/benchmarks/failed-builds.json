@@ -1290,6 +1290,36 @@
    "cause": "slide 7 as written: {\"kicker\": \"Family dispute\", \"heading\": \"Sundaram-Clayton Ltd faces a separate family dispute\", \"dek\": \"Lakshmi Venu seeks an equal share of family assets, a separate issue for its",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-041617-evening-2026-12-25-v2",
+   "slug": "evening-2026-12-25-v2",
+   "at": "2026-12-26T05:07:42+05:30",
+   "stage": "review",
+   "commit": "2b69f2b7cc04bc7b0b8c6089d83d3115e05d18e5",
+   "cause": "d ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plain words; slide 5: ‘EBITDA is profit before interest, tax, depreciation and’ is a standalone definiti animation: slide 1: cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible. [no new clip: other findings are open] engine: still open: ✗ Cover motion reviewed",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-042504-evening-2026-12-24-v2",
+   "slug": "evening-2026-12-24-v2",
+   "at": "2026-12-26T05:16:59+05:30",
+   "stage": "dry",
+   "commit": "b94f774c9706a4883d79288c5b9bb63bfb354f15",
+   "cause": "✗ preflight (financial): slide 1: numbers outside fact ['2027'] — fix the copy or the facts; nothing was rendered; dry run evening-2026-12-24-v2: 1 problem(s) before any picture is bought · 61 s · 0 b",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-043315-evening-2026-12-24-v3",
+   "slug": "evening-2026-12-24-v3",
+   "at": "2026-12-26T05:30:19+05:30",
+   "stage": "facts",
+   "commit": "513f890cd9134859da75b66288ba497a6445057f",
+   "cause": "fresh sources: 1 of 1 link(s) read; 1 fact(s): 1 OK · 0 HOLD · 0 dropped · 1 DeepSeek call (551 in, 125 out) → facts.json, facts.md; Fact pack drafted 1 rows but only 1 are printed in a fetched articl",
+   "outage": false,
+   "testable": true
   }
  ]
 }
