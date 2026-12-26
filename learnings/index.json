@@ -3,10 +3,10 @@
  "totals": {
   "CLOSED": 61,
   "DEFERRED": 10,
-  "IMPLEMENTED": 5,
+  "IMPLEMENTED": 4,
   "REJECTED": 1,
   "REVIEWED": 6,
-  "VERIFIED": 13,
+  "VERIFIED": 14,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2994,8 +2994,8 @@
    "title": "A headline that opens with the company's name is refused as naming nothing",
    "area": "engine/editorial.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "The possessive half is already on main. The other half, a capital inside a word such as PhonePe, is taken",
    "prs": [
@@ -3004,7 +3004,7 @@
    "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T11:36:19+00:00",
-   "updated_at": "2026-12-26T12:14:28+00:00",
+   "updated_at": "2026-12-26T12:23:29+00:00",
    "revision": 1,
    "key": "a3f65c58aea676e1",
    "files": {
@@ -3033,6 +3033,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T12:14:28+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T12:23:29+00:00",
+     "by": "account-2"
     }
    ]
   },

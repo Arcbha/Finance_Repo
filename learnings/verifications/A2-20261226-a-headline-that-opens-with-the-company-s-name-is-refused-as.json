@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-headline-that-opens-with-the-company-s-name-is-refused-as",
+ "history": [
+  {
+   "at": "2026-12-26T12:23:29+00:00",
+   "status": "VERIFIED",
+   "main_commit": "f3a3b66d38dd73f94903b8ade69e9a421c406e46",
+   "reason": "Offline: engine/test_possessive_name.py passes, with the actual PhonePe headline; no paid build yet.",
+   "after": 2
+  }
+ ]
+}
