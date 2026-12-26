@@ -1569,6 +1569,25 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     return 0 if not fails else 3
 
 
+UPRIGHT = re.compile(r"(?i),?\s*\b(?:4:5(?: (?:vertical|portrait|upright))?|(?:wide |deep |tall )?(?:vertical|portrait) (?:framing|frame|format|composition|crop))\b")
+WIDE = "2048x1152"
+
+
+def order(slug, n, s, refs):
+    """the picture request for slide n → its file name, words and size. 148 of 170 slide pictures measured on 26 December stand in a band at
+    least 1.6 times as wide as high, and every one was bought 4:5: more than half was cut away, and PhonePe's phone lost both ends in three
+    pictures of a whole phone (evening-2026-12-24-v2, E-488). A picture already bought 4:5 for the same words is still the one used"""
+    import seedream
+    at, base = folder(slug) / "assets/seedream", f"{slug}-s{n}"[:80].lower()
+    ask = {"target": "slide", "slide_number": n, "prompt": s["art"], "refs": refs}
+    name = seedream.asset_name(ROOT, at, base, ask)
+    if any((at / f"{name}{x}").exists() for x in (".png", ".tmp", ".seedream-sent.json")):
+        return name, s["art"], seedream.SIZES[0]
+    words = (UPRIGHT.sub("", s["art"]).strip()[:5700] + " Wide landscape picture, 16:9: the whole subject stands well inside the frame, with clear space "
+             "above and below it.")
+    return seedream.asset_name(ROOT, at, base, {**ask, "prompt": words, "size": WIDE}), words, WIDE
+
+
 def art(slug, nums=None):
     """one Seedream image per open slide (images are billed separately, studio/model-usage)"""
     spec = load(slug)
@@ -1601,11 +1620,9 @@ def art(slug, nums=None):
                 image_trial.record(folder(slug), n, "cover-echo", echo)
                 continue
         refs = [r for r in (s.get("artRefs") or []) if (ROOT / r).exists()]
-        import seedream
-        name = seedream.asset_name(ROOT, folder(slug) / "assets/seedream", f"{slug}-s{n}"[:80].lower(),
-                                   {"target": "slide", "slide_number": n, "prompt": s["art"], "refs": refs})
-        cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "slide", name, "--slide-number", str(n),
-               "--prompt", s["art"]] + sum((["--ref", r] for r in refs), [])
+        name, words, size = order(slug, n, s, refs)
+        cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "slide", name, "--slide-number", str(n), "--size", size,
+               "--prompt", words] + sum((["--ref", r] for r in refs), [])
         r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
         if r.returncode:
             why = f"slide {n}: Seedream failed: {(r.stderr or r.stdout).strip()[-200:]}"

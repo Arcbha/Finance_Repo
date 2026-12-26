@@ -1,0 +1,134 @@
+{
+ "slug": "midday-2026-12-24-v2",
+ "at": "2026-12-26T09:31:09",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Bosch shares opened with a downside gap at ₹3,075 on 24 December 2026 and touched an intraday low of ₹2,955 per share, over 9% below the previous day's close of ₹3,270.",
+   "who": "Bosch shareholders and retail investors tracking the stock",
+   "sources": [
+    "S01"
+   ],
+   "why": "profit-booking after a post-adjustment rally on the bonus and split record date",
+   "figures": [
+    "2955",
+    "3075",
+    "3270",
+    "9%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "Bosch shares regained the ₹3,000 per share level on 24 December 2026 through value buying at lower levels, paring the intraday loss to slightly above 6% from the previous day's close (compare: previous day's close of ₹3,270).",
+   "who": "Bosch shareholders and retail investors watching the ₹3,000 level",
+   "sources": [
+    "S01"
+   ],
+   "compare": "previous day's close of ₹3,270",
+   "figures": [
+    "3000",
+    "6%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Bosch's 1:5 stock split subdivided each existing equity share of face value ₹10 into five equity shares of face value ₹2 each.",
+   "who": "Bosch shareholders eligible for the corporate actions",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "10"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "Under Bosch's 3:1 bonus issue, eligible shareholders received three additional equity shares of ₹2 each for every one share held after the split.",
+   "who": "Bosch shareholders holding the stock on the record date",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F05",
+   "text": "Together, Bosch's 3:1 bonus shares and 1:5 stock split mean one existing Bosch share effectively becomes 20 shares.",
+   "who": "Bosch shareholders holding the stock until the record date of 23 December 2026",
+   "sources": [
+    "S01"
+   ],
+   "compare": "one share held before the corporate actions",
+   "figures": [
+    "20"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Bosch's 3:1 bonus shares and 1:5 stock split had a record date of 23 December 2026.",
+   "who": "Bosch shareholders eligible for the bonus and split",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "dated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 2089,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 698,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

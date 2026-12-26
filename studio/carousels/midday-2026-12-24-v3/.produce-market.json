@@ -5,7 +5,7 @@
   "calls": [
     {
       "model": "none",
-      "seconds": 0.1,
+      "seconds": 0.0,
       "rc": 0
     }
   ],
@@ -13,7 +13,7 @@
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/market-gate.json": "fd553b272ae4e7cd41016241e028b4e1e1f31bce7b2dd65b7e6b8dea29198518"
   },
-  "at": "2026-12-26T02:24:14+00:00",
-  "req": "build-20261226-065022-midday-2026-12-24-v3",
-  "attempt": "51882933696.1"
+  "at": "2026-12-26T03:27:41+00:00",
+  "req": "build-20261226-082610-midday-2026-12-24-v3",
+  "attempt": "51889883849.1"
 }

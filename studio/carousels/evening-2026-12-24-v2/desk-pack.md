@@ -10,7 +10,7 @@ A background or compare line under a fact stands in the fact's own article: a sl
   background: PhonePe is an IPO-bound Indian fintech firm; H1FY27 is April-September 2026.
 - F03: | F03 | PhonePe's gross margin rose to ₹3,781 crore in H1FY27 from ₹2,828 crore. | Investors analysing PhonePe's profitability | S01 | — | OK |
   background: PhonePe is an IPO-bound Indian fintech firm; H1FY27 is April-September 2026; The share of lending services nearly doubled
-- F04: | F04 | PhonePe's share of lending services nearly doubled to 18.45% in H1FY27 from 9.49%. | Investors assessing PhonePe's business mix | S01 | — | OK |
+- F04: | F04 | Lending services' share of PhonePe's revenue nearly doubled to 18.45% in H1FY27 from 9.49%. | Investors assessing PhonePe's business mix | S01 | — | OK |
   background: PhonePe is an IPO-bound Indian fintech firm; H1FY27 is April-September 2026.
 - F05: | F05 | PhonePe filed an addendum-cum-corrigendum to its existing UDRHP-I on December 8, 2026, including revised financial information. | IPO investors | S01 | — | OK |
   why: The company included its September 2026 half-year results.
@@ -26,7 +26,7 @@ A background or compare line under a fact stands in the fact's own article: a sl
 ## Planned words, slide by slide
 1. PhonePe swings to a ₹201 crore net profit | It lost ₹1,684 crore a year earlier. An IPO could follow in early 2027. | It lost ₹1,684 crore a year earlier. An IPO could follow in early 2027. | who: its shareholders  [cites F01]
 2. PhonePe reverses its net loss | PhonePe’s shareholders can see April–September 2026 profit set against the same months’ loss a year earlier. | body: [{"name": "Net profit", "value": "₹201 crore"}, {"name": "Earlier net loss", "value": "₹1,684 crore"}, {"name": "Period covered", "value": "April–September 2026"}] | who: Its shareholders  [cites F01]  [36 of at most 50 words]
-3. PhonePe grows half-year sales | Revenue was ₹4,889 crore, up 24.9% from a year earlier. | body: ["This covers April–September 2026.", "Shareholders saw lending services’ share of PhonePe’s business nearly double, to 18.45% from 9.49%."] | who: shareholders  [cites F02]  [33 of at most 50 words]
+3. PhonePe grows half-year sales | Revenue was ₹4,889 crore, up 24.9% from a year earlier. | body: ["Lending services brought in 18.45% of that revenue in April–September 2026."] | who: shareholders  [cites F02]  [26 of at most 50 words]
 4. PhonePe keeps more after direct costs | Shareholders see this profit margin in rupees: PhonePe’s sales minus the direct costs of its services. | body: [{"name": "Gross profit margin, April–September 2026", "value": "₹3,781 crore"}, {"name": "Gross profit margin, a year earlier", "value": "₹2,828 crore"}] | who: shareholders  [cites F03]  [38 of at most 50 words]
 5. PhonePe’s fintech IPO funds sellers, not the company | Its shareholders are selling 50,660,446 existing shares, and those sellers get the money. | body: ["This kind of IPO is called an offer for sale."] | who: its shareholders  [cites F06]  [31 of at most 50 words]
 6. PhonePe updates its IPO paperwork | Prospective shareholders got revised financial information in the December 8, 2026 filing. | body: ["The company added its September 2026 half-year results to its draft IPO papers."] | who: prospective shareholders  [cites F05]  [30 of at most 38 words]

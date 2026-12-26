@@ -36,3 +36,14 @@ Why: Slide 2 matches F02, drops the founding year, and slide 4's date matches F0
 Cold read: PASS
 Voice: PASS
 Verdict: PASS
+
+## Final · combined review (2026-12-26T03:30:01+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 079ddcdd4b4de0dd
+
+
+Why: Slide 1 agrees with F01, uses the edition date, and carries no unconfirmed figure or hype.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

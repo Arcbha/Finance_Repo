@@ -1,10 +1,10 @@
 {
-  "export": "f077ea3cacd1756144faa05aeeb9a0665c5f7a33763955e22133b242414a5a43",
+  "export": "079ddcdd4b4de0dde6aade27c01bf73398bdfc3e08e0770a58e37e93e21051cd",
   "reader": "sonnet",
-  "at": "2026-12-26T02:40:12+00:00",
-  "what": "Scripbox Wealth Managers, a Bengaluru firm that helps families invest, has privately filed its draft IPO papers with Sebi.",
-  "why": "The slides give no direct reason for the IPO, but explain that Sebi's pre-filing route lets a company submit its draft confidentially and that the firm was already preparing to list in April 2025.",
-  "soWhat": "I may get a chance to invest in the proposed IPO, but I need to wait for the published offer documents to see the details and terms.",
+  "at": "2026-12-26T03:29:53+00:00",
+  "what": "Scripbox Wealth Managers, a Bengaluru firm that helps clients invest online, has privately filed its IPO papers, so investors cannot read the draft yet.",
+  "why": "It was already preparing an IPO by April 2025, and it has since had shareholders approve a public company name and used Sebi's confidential pre-filing route to submit its draft.",
+  "soWhat": "I cannot read or judge the offer yet, but an IPO may come, and I should wait for the public documents to see the details and terms.",
   "score": 5,
   "confusions": [],
   "repeats": [],
@@ -59,7 +59,7 @@
     "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 2 matches F02, drops the founding year, and slide 4's date matches F03."
+    "why": "Slide 1 agrees with F01, uses the edition date, and carries no unconfirmed figure or hype."
   },
   "freshness": {
     "elements": [
@@ -80,17 +80,17 @@
     "verdict": "PASS",
     "why": "The folder-hugging cover character and story pictures are new; the shared band layouts are ordinary house structure."
   },
+  "motion": {
+    "review": "pass: Both hands tilt the shut folder and bow and bring them back, with a brief faint blend on return."
+  },
   "recheck": {
     "slides": [
-      2
+      1
     ],
-    "own": [
-      4
-    ],
-    "first": "23b0a66c7ef29a44"
+    "first": "f077ea3cacd17561"
   },
   "files": {
-    "01.png": "f6901178e756e3feb6b33f289fa66e5ff3b6b9e0785523ea83ce4cd360b22b3a",
+    "01.mp4": "f4a37338d32b6bf98800dbe30b7acc10ac139b35d2317cdfdf0d6992e5e0e6c3",
     "02.png": "a9469899e35f5f008a62e1c48cb5c0d22bde3d7e1aeec3fbf336af27a57b5322",
     "03.png": "be8e98d5019ded50ababbd80f291bb243a6340427b7df6b0e62c070cc823bbf2",
     "04.png": "fb1772673277b5f4e53094a53812bea1c598466333e7ca035a0b0b57d6fd493e",

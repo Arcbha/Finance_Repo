@@ -412,6 +412,15 @@ def crop_at(path, ratio, accent=None):
     return tall, round(100 * int(np.argmin(cost)) / room)
 
 
+def nudged(path, ratio, at, by):
+    """the cut moved by `by` % of the box's height, on the side that is cut: a review said the edge takes something off the subject (E-486)"""
+    from PIL import Image
+    with Image.open(path) as im:
+        shape = im.width / im.height
+    room = ratio / shape - 1 if shape < ratio else shape / ratio - 1          # what is cut away, in boxes
+    return at if room <= 0 else max(0, min(100, round(at + by / room)))
+
+
 def aim(pg, d, spec):
     """set each picture's cut on the fitted page (its box is known only now)"""
     color = json.loads((d / "color.json").read_text())
@@ -423,6 +432,7 @@ def aim(pg, d, spec):
         accent = color.get("accent") if b["n"] == 3 and s.get("coverEcho") else None
         tall, at = crop_at(d / "build" / pic, b["w"] / b["h"], accent)
         at = s["cutAt"] if isinstance(s.get("cutAt"), int) else at          # set by hand on a slide whose cut still shows half an object
+        at = nudged(d / "build" / pic, b["w"] / b["h"], at, s["cutNudge"]) if tall and isinstance(s.get("cutNudge"), int) else at
         pg.evaluate("([n, at]) => { document.querySelector(`#s${n} .cz-pic`).style.objectPosition = at; }", [b["n"], f"50% {at}%" if tall else f"{at}% 50%"])
 
 

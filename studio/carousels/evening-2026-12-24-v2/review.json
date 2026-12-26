@@ -1,31 +1,21 @@
 {
  "slug": "evening-2026-12-24-v2",
- "export": "38d150122aa9735b",
+ "export": "f271bac53b7024e3",
  "defects": [
   {
    "slide": 3,
    "area": "reader",
-   "what": "“lending services’ share of PhonePe’s business nearly double, to 18.45% from 9.49%”: 'Share of PhonePe's business' does not say what is measured, such as revenue, loans or customers, and the period for 9.49% is not stated, so I had to guess it means share of revenue a year earlier."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“Shareholders saw lending services’ share”: I could not tell which shareholders are meant or what 'saw' means here, such as whether this was disclosed to them or they benefited from it."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“Picture of a hand holding a phone”: The phone looks like a see-through red pane with fingers showing through it instead of a screen, so I could not tell what the picture is meant to show."
-  },
-  {
-   "slide": 3,
-   "area": "repeat",
-   "what": "April–September 2026 told on slides [2, 3]: Slide 2 already gave the period twice, and slide 3 spends a full sentence restating it with nothing new."
+   "what": "“[Picture: close-up of a hand holding a phone filled with a red, glossy, fabric-like shape]”: The large phone in the picture shows no app, payment or text, only a red shape that looks like plastic film or liquid, so I could not tell what it was meant to show about PhonePe's sales."
   },
   {
    "slide": 3,
    "area": "desk",
-   "what": "Show the whole phone and both ends uncropped, with a clear liquid level so it reads as a filled phone."
+   "what": "Name shareholders in the body line, as the last review asked."
+  },
+  {
+   "slide": 3,
+   "area": "desk",
+   "what": "Show the whole phone, smaller, with both ends inside the photo band. Fill it with level red liquid, without folds or drips."
   }
  ]
 }

@@ -169,3 +169,51 @@ def test_a_drawn_skyline_of_bars_is_no_photo_of_a_street():
     assert sameness.match(L, "tall glass office towers at dusk")[0] == towers
     assert sameness.match(L, "tree-lined road beside glass office towers")[0] != "E008"
     assert sameness.unzone(L) == []
+
+
+def test_a_head_cut_off_moves_the_cut_and_buys_nothing(tmp_path):
+    """the clerk's whole head was in the picture (midday-2026-12-19-v3, E-486)"""
+    import compose
+    says = lambda x: rr.cut_moves([rr.finding("picture", "desk: " + x, 3)])  # noqa: E731
+    assert says("Reframe the picture so the clerk's whole head shows; the top edge currently cuts off his forehead.") == -1
+    assert says("The lower edge cuts off the feet; show the whole figure.") == 1
+    for other in ("Redo or recrop the picture so the cut-off black shapes above the ribbon disappear, keeping dancer and tanker.",
+                  "Replace the tail-fluke picture with the cover's hands and liquid-filled phone in a new pose, shown uncropped.",
+                  "Redraw the picture to show the cover's winged car in a new pose beside the signing hand. Remove the cropped orange sliver.",
+                  "The picture shows a crop field under a full moon.", "Show who gets the full amount."):
+        assert says(other) == 0
+    Image.new("RGB", (1080, 1350)).save(tmp_path / "a.png")
+    assert compose.nudged(tmp_path / "a.png", 1080 / 517, 45, -30) == 26              # 155 px up of the 833 cut away
+    assert compose.nudged(tmp_path / "a.png", 1080 / 517, 5, -30) == 0 and compose.nudged(tmp_path / "a.png", 0.8, 45, -30) == 45
+
+
+def test_an_amount_a_slide_never_prints_is_not_told_twice(tmp_path):
+    """120 and 60 crore were read as 180 told twice (midday-2026-12-25-v4, E-487)"""
+    import cold_read
+    sellers = {"type": "photo", "heading": "Its sellers", "rows": [{"name": "A", "value": "up to ₹120 crore"}, {"name": "B", "value": "₹1,060.50 crore"}]}
+    offer = {"type": "photo", "heading": "Two kinds of shares", "rows": [{"name": "Offer for sale", "value": "up to ₹180 crore"}]}
+    (tmp_path / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, sellers, offer]}))
+    told = lambda figure: cold_read.told_twice({"repeats": [{"slides": [2, 3], "figure": figure, "why": "again"}]}, tmp_path)  # noqa: E731
+    assert told("up to ₹180 crore") == [] and told("₹1,060.5 crore") == []
+    assert told("₹800") and told("sellers are paid") and told("₹180 crore / offer")      # on neither slide, or an idea: still counted
+    offer["dek"] = "₹120 crore goes to one holder."
+    (tmp_path / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, sellers, offer]}))
+    assert told("₹120 crore")
+
+
+def test_a_slide_picture_is_ordered_in_the_shape_it_is_shown(tmp_path, monkeypatch):
+    """three pictures of a whole phone were bought 4:5 and cut at both ends by a wide band (evening-2026-12-24-v2, E-488)"""
+    import seedream
+    import slide_build as sb
+    monkeypatch.setattr(sb, "folder", lambda slug: tmp_path)
+    at = tmp_path / "assets/seedream"
+    at.mkdir(parents=True)
+    s = {"art": "A phone held upright, soft light, 4:5 vertical. No text."}
+    name, words, size = sb.order("x-1", 3, s, [])
+    assert (name, size) == ("x-1-s3", "2048x1152") and "4:5" not in words and "held upright, soft light. No text." in words and size in seedream.SIZES
+    (at / "x-1-s3.png").write_bytes(b"x")                                       # the same words, already bought 4:5: that picture is used
+    monkeypatch.setattr(seedream, "verified_metadata", lambda p: {"request_sha256": seedream.request_digest(
+        sb.ROOT, seedream.FLASH, "1280x1600", s["art"], []), "model": seedream.FLASH} if p.exists() else None)
+    assert sb.order("x-1", 3, s, []) == ("x-1-s3", s["art"], "1280x1600")
+    name, words, size = sb.order("x-1", 3, {"art": s["art"] + " This replaces a picture that was refused: cut off"}, [])
+    assert name != "x-1-s3" and size == "2048x1152"                             # another request: wide, under its own name

@@ -1,45 +1,30 @@
 {
- "at": "2026-12-26T02:02:53+00:00",
- "req": "build-20261226-064047-evening-2026-12-24-v2",
- "attempt": "51879980434.1",
- "asked": false,
+ "at": "2026-12-26T03:21:53+00:00",
+ "req": "build-20261226-080243-evening-2026-12-24-v2",
+ "attempt": "51888572832.1",
+ "asked": true,
  "stages": {
-  "render": {
-   "status": "done",
-   "fixed": [
-    "slide 1: chrome ink #000000 on the header band (13.7:1), footer #000000"
-   ],
-   "left": [],
-   "asked": false,
-   "retry": true,
-   "seen": {
-    "01.png": "adbc5e92ca1453fae0be4907bb7bd8d391f59e39c6d91e6112eb70241d0363c5",
-    "02.png": "ad20e25f24a96cf49dc64a3ec8f1f30293c5afd9c562b7e4b1228888aced7880",
-    "03.png": "aacb6456cf597d1a5079d79cf374c3f8d8feb690fcee7beed5a91f0ae1d37e3e",
-    "04.png": "51bd8df61c71b562c36272e58943266f9ef917a7d93b93bb2a4b536b4e29fee8",
-    "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
-    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
-    "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
-    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
-   },
-   "pictures": []
-  },
   "review": {
    "status": "done",
    "fixed": [
-    "slide 3: the follow line in its plain form; copy rewritten in the review's own words",
-    "slide 2: dek rewritten in the review's own words",
-    "slide 4: dek rewritten in the review's own words",
+    "slide 3: copy rewritten",
     "slide 3: a new picture"
    ],
-   "left": [],
-   "asked": false,
+   "left": [
+    {
+     "owner": "art or engine",
+     "slide": 3,
+     "what": "reader: “Picture: a hand holding a phone filled with red liquid that drips down its side” — I could not tell what the red, leaking phone has to do with higher sales or lending. Red and dripping suggests losses or trouble, which clashes with the headline about growth.",
+     "drop": []
+    }
+   ],
+   "asked": true,
    "retry": true,
    "seen": {
     "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
-    "02.png": "ad20e25f24a96cf49dc64a3ec8f1f30293c5afd9c562b7e4b1228888aced7880",
-    "03.png": "aacb6456cf597d1a5079d79cf374c3f8d8feb690fcee7beed5a91f0ae1d37e3e",
-    "04.png": "51bd8df61c71b562c36272e58943266f9ef917a7d93b93bb2a4b536b4e29fee8",
+    "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
+    "03.png": "2256daf7bcb154dcd9b176f7699760d8771762b974820d4133fb71d56e263070",
+    "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
     "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
     "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
     "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",

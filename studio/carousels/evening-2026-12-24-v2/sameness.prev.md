@@ -18,10 +18,17 @@ Elements:
 - hanging exchange bell before a screen wall
 - centred headline and text under a top photo band
 - round seal centred below body text
+- hand holding up a see-through liquid-filled phone
+- crowd of people with phones behind
+- full-width photo band between text and follow line
+- upright liquid-filled glass phone held in one hand
+- drip running down the phone's side
+- street-shop crowd looking at phones
+- picture band across the top under the wordmark
 
 Resting hits:
 - none
 
-Why: The liquid-filled phone cover and tail illustration set it apart, and no resting element appears.
+Why: The new picture shows no resting element.
 
 Verdict: PASS

@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "slides [2, 3]: April–September 2026 told twice",
-    "reader score 3 < 4",
-    "desk: slide 3: Show the whole phone and both ends uncropped, with a clear liquid level so it reads as a filled phone."
+    "slide 3: ‘[Picture: close-up of a hand holding a phone filled with a r’ — The large phone in the picture shows no app, payment or text, only a red shape that looks ",
+    "desk: slide 3: Name shareholders in the body line, as the last review asked.",
+    "desk: slide 3: Show the whole phone, smaller, with both ends inside the photo band. Fill it with level red liquid, without folds or drips."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 46.1,
+      "seconds": 41.4,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/audit.txt": "fe475976df28280b73d5af8f55093a0c7f19fb7e6f581ffec203c5e879c589a5"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/audit.txt": "0a5cb38d48740f09b5c2be9c6294a76eab37edfaf714615493f289d778eae688"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/desk.md": "7ad2d3401a87fb2cb2215c3cc3a7206138fde6c3350e39ff563949fef8bc57c1",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/cold-read.json": "45a2c16e272b4a37d664bd0c8a135fb23a79e11ddcfa8b7c0913476ac41e8191"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/desk.md": "f8d11087ab0c88640aa1dd5a5c01c5a7420f5126b4b6a454d73ec29762b57c0b",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/cold-read.json": "039e13fbfb2f2f84000a6fdf022843345dac900b72fb85dd5f51e8d18c1dc550"
   },
-  "at": "2026-12-26T02:03:39+00:00",
-  "req": "build-20261226-064047-evening-2026-12-24-v2",
-  "attempt": "51879980434.1"
+  "at": "2026-12-26T03:22:35+00:00",
+  "req": "build-20261226-080243-evening-2026-12-24-v2",
+  "attempt": "51888572832.1"
 }

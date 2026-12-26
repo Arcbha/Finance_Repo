@@ -2,9 +2,18 @@
 
 Plan: Archit's Account 1 brief (25 Dec 09:32 IST), on top of the Carousel Optimisation Plan (24 Dec). This file is the one backlog
 and the handoff. One editor: the "Optimise Sol, Sonnet and Opus usage" thread (primary); the midday thread ("Cut midday and
-evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-26 04:10 IST.
+evening post costs") and the leaks thread ("Find the next token and call leaks") send it their entries. Last update: 2026-12-26 09:30 IST.
 
 ## Handoff (read first)
+
+- 26 Dec 09:30 IST: SCORE (tools/report/overnight_table.py). Publishable carousels tonight: midday-2026-12-24-v3 (Q9 Scripbox,
+  FRESH, 2 attempts, 110,025 tokens, $0.249), midday-2026-12-20-v3 (R1, 6 attempts, 118,354, $0.179), postmarket-2026-12-16-v2
+  (9 attempts, 205,752, $0.210). Needs-repair: evening-2026-12-21-v5, evening-2026-12-19-v2, midday-2026-12-19-v3. Stopped before
+  a model on too little text (cost 764-840 tokens each): midday-2026-12-25-v5, -v6, evening-2026-12-24-v3. Reels: 5 publishable of
+  6 builds, about 4.7K tokens each, $0. Recovery card 07:12 IST (engine ae525cdbd): 136 failed builds of 26 posts, 33 cleared,
+  7 of 26 posts finish offline; comparable only with 06:39 IST (31, 6 of 25). Wake trial: 2 timed runs since 26 Dec 00:00 IST
+  (21:54Z, 02:11Z) against about 57 the cron asks for; GitHub fires few timers, continuation relies on the end-of-run chain.
+  Error blocks: midday E-400–409/450–459/480–489, leaks E-410–419/440–449/460–469, mine E-420–429, reel E-430–439/470–479.
 
 - 26 Dec 04:10 IST: SCORE SO FAR (tools/report/overnight_table.py, from the build records). Clean carousels: 2 (Lupin, gold
   loans). Needs-repair, not counted: Pernod; banks' cash evening-2026-12-21-v5 (6 attempts, 129,024 tokens, $0.170, one reader

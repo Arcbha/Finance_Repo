@@ -94,11 +94,33 @@
     "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
     "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
    }
+  },
+  {
+   "at": "2026-12-26T03:21:53+00:00",
+   "req": "build-20261226-080243-evening-2026-12-24-v2",
+   "attempt": "51888572832.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: copy rewritten",
+    "slide 3: a new picture"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
+    "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
+    "03.png": "4f45c2abef91a9a621bd9bfa90f7a0c66b67878c9a0482f17a880d8c4e26e44e",
+    "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
+    "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+   }
   }
  ],
  "counts": {
   "full": 2,
-  "changed": 2
+  "changed": 4
  },
  "decisions": [
   {
@@ -147,6 +169,26 @@
    "own": [
     2,
     4
+   ]
+  },
+  {
+   "at": "2026-12-26T03:19:48+00:00",
+   "req": "build-20261226-080243-evening-2026-12-24-v2",
+   "attempt": "51888572832.1",
+   "action": "changed",
+   "why": "slides 3 changed since the last look",
+   "slides": [
+    3
+   ]
+  },
+  {
+   "at": "2026-12-26T03:21:54+00:00",
+   "req": "build-20261226-080243-evening-2026-12-24-v2",
+   "attempt": "51888572832.1",
+   "action": "changed",
+   "why": "slides 3 changed since the last look",
+   "slides": [
+    3
    ]
   }
  ],
@@ -276,6 +318,70 @@
      "id": "s3-copy-repeat",
      "slide": 3,
      "what": "April–September 2026 is told twice (slides [2, 3]): remove it here and say something new from the slide's facts"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T03:20:36+00:00",
+   "req": "build-20261226-080243-evening-2026-12-24-v2",
+   "attempt": "51888572832.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "30ac1751dc41",
+   "files": {
+    "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
+    "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
+    "03.png": "2256daf7bcb154dcd9b176f7699760d8771762b974820d4133fb71d56e263070",
+    "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
+    "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Remove the repeated April–September 2026, drop the vague 'earlier share' wording, and name shareholders."
+    },
+    {
+     "id": "s3-picture-desk",
+     "slide": 3,
+     "what": "desk: Reframe the same phone smaller, showing both ends uncropped inside the photo band. Keep the liquid level and remove the drip."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T03:22:35+00:00",
+   "req": "build-20261226-080243-evening-2026-12-24-v2",
+   "attempt": "51888572832.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "30ac1751dc41",
+   "files": {
+    "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
+    "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
+    "03.png": "4f45c2abef91a9a621bd9bfa90f7a0c66b67878c9a0482f17a880d8c4e26e44e",
+    "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
+    "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Name shareholders in the body line, as the last review asked."
+    },
+    {
+     "id": "s3-picture-desk",
+     "slide": 3,
+     "what": "desk: Show the whole phone, smaller, with both ends inside the photo band. Fill it with level red liquid, without folds or drips."
     }
    ]
   }

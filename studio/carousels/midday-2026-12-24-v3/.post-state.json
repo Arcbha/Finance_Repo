@@ -75,7 +75,7 @@
  ],
  "counts": {
   "full": 1,
-  "changed": 2
+  "changed": 3
  },
  "decisions": [
   {
@@ -113,6 +113,16 @@
    ],
    "own": [
     4
+   ]
+  },
+  {
+   "at": "2026-12-26T03:29:37+00:00",
+   "req": "build-20261226-082610-midday-2026-12-24-v3",
+   "attempt": "51889883849.1",
+   "action": "changed",
+   "why": "slides 1 changed since the last look",
+   "slides": [
+    1
    ]
   }
  ],
@@ -197,6 +207,27 @@
    "engine": "5e7d73ef6091",
    "files": {
     "01.png": "f6901178e756e3feb6b33f289fa66e5ff3b6b9e0785523ea83ce4cd360b22b3a",
+    "02.png": "a9469899e35f5f008a62e1c48cb5c0d22bde3d7e1aeec3fbf336af27a57b5322",
+    "03.png": "be8e98d5019ded50ababbd80f291bb243a6340427b7df6b0e62c070cc823bbf2",
+    "04.png": "fb1772673277b5f4e53094a53812bea1c598466333e7ca035a0b0b57d6fd493e",
+    "05.png": "5e66e9bf93a088c779204afd8135581922dfbd89865047554d13494e6ad8e7ee",
+    "06.png": "49174dd0d4d7b771ec239bd65474293dd36306ee86cf42619558d47a1ad01825",
+    "07.png": "2fafdfbb61d9051b3eef4b81424ac2aca61d5abe4a2f20776653f8e5b1d0613f",
+    "08.png": "6f4644861f87fccf1ce8535fd1956b9d1819830666a80d2a0be0012f51eec18a"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-26T03:30:01+00:00",
+   "req": "build-20261226-082610-midday-2026-12-24-v3",
+   "attempt": "51889883849.1",
+   "action": "changed",
+   "slides": [
+    1
+   ],
+   "engine": "30ac1751dc41",
+   "files": {
+    "01.mp4": "f4a37338d32b6bf98800dbe30b7acc10ac139b35d2317cdfdf0d6992e5e0e6c3",
     "02.png": "a9469899e35f5f008a62e1c48cb5c0d22bde3d7e1aeec3fbf336af27a57b5322",
     "03.png": "be8e98d5019ded50ababbd80f291bb243a6340427b7df6b0e62c070cc823bbf2",
     "04.png": "fb1772673277b5f4e53094a53812bea1c598466333e7ca035a0b0b57d6fd493e",

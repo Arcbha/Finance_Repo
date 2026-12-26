@@ -29,7 +29,10 @@
         "wmBg": "#FBE56B",
         "swipeBg": "#F0523D"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/midday-2026-12-24-v3-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -471,8 +474,5 @@
   "artShelf": {
     "bookmark": "none",
     "why": "No offered picture shows a document that is present but closed to the reader. The nearest, the seated reader in shots-43, shows open reading in a busy scene with no quiet field for the claim, so it lends its language only."
-  },
-  "editorOverrides": {
-    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves; the words sit over the moving part"
   }
 }

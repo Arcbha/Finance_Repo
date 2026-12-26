@@ -179,16 +179,7 @@
    "aliases": [
     "skyline of rising bars along the foot",
     "bar skyline along the foot",
-    "faint city skyline at the end of a road",
-    "stone city gate behind an object handoff",
-    "skyline of rising vertical bars behind a figure",
-    "full-bleed painted harbour panorama of quay buildings and crane rigging over kelp water (cover)",
-    "early-morning financial district skyline",
-    "rooftop skyline with water tanks and two lit windows along the foot of the cover",
-    "glass office towers at dusk",
-    "empty boardroom with city window photo across the upper half",
-    "office tower and tree photo in an upper band",
-    "tree-lined road beside glass office towers"
+    "skyline of rising vertical bars behind a figure"
    ],
    "concepts": [
     "bars",
@@ -551,7 +542,8 @@
     "centred headline and text under a top photo band",
     "full-width photo band between text and follow line",
     "headline plus body text block on top with a photo band at the foot",
-    "picture band along the foot of the slide under text"
+    "picture band along the foot of the slide under text",
+    "upright liquid-filled glass phone held in one hand"
    ],
    "concepts": [
     "block",
@@ -8915,7 +8907,9 @@
   },
   "E981": {
    "name": "early-morning financial district skyline photo across the cover",
-   "aliases": [],
+   "aliases": [
+    "early-morning financial district skyline"
+   ],
    "concepts": [
     "cover",
     "district",
@@ -10642,7 +10636,10 @@
   },
   "E1112": {
    "name": "apartment rooftops with water tanks and lit windows along the cover foot",
-   "aliases": [],
+   "aliases": [
+    "rooftop skyline with water tanks and two lit windows along the foot of the cover",
+    "empty boardroom with city window photo across the upper half"
+   ],
    "concepts": [
     "apartment",
     "cover",
@@ -11196,7 +11193,9 @@
   },
   "E1156": {
    "name": "hand holding up a see-through liquid-filled phone",
-   "aliases": [],
+   "aliases": [
+    "hand holding up an upright phone filled with glossy red film"
+   ],
    "concepts": [
     "hand",
     "hold",
@@ -11309,6 +11308,95 @@
     "read",
     "seat",
     "sheet"
+   ]
+  },
+  "E1166": {
+   "name": "glass office towers at dusk",
+   "aliases": [
+    "office tower and tree photo in an upper band"
+   ],
+   "concepts": [
+    "glas",
+    "office",
+    "skyline",
+    "time"
+   ]
+  },
+  "E1167": {
+   "name": "tree-lined road beside glass office towers",
+   "aliases": [],
+   "concepts": [
+    "glas",
+    "office",
+    "road",
+    "skyline",
+    "tree-lin"
+   ]
+  },
+  "E1168": {
+   "name": "drip running down the phone's side",
+   "aliases": [],
+   "concepts": [
+    "down",
+    "drip",
+    "phone",
+    "runn",
+    "s",
+    "side"
+   ]
+  },
+  "E1169": {
+   "name": "street-shop crowd looking at phones",
+   "aliases": [],
+   "concepts": [
+    "crowd",
+    "look",
+    "phon",
+    "street-shop"
+   ]
+  },
+  "E1170": {
+   "name": "young woman looking at her phone at a shop counter",
+   "aliases": [],
+   "concepts": [
+    "counter",
+    "figure",
+    "look",
+    "phone",
+    "shop",
+    "young"
+   ]
+  },
+  "E1171": {
+   "name": "blurred crowd of men with phones",
+   "aliases": [],
+   "concepts": [
+    "blurr",
+    "crowd",
+    "men",
+    "phon"
+   ]
+  },
+  "E1172": {
+   "name": "photo of a woman with a magnifying glass in a top picture band",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "glas",
+    "magnify",
+    "photo",
+    "zone"
+   ]
+  },
+  "E1173": {
+   "name": "tree-lined road beside glass office towers",
+   "aliases": [],
+   "concepts": [
+    "glas",
+    "office",
+    "road",
+    "skyline",
+    "tree-lin"
    ]
   }
  },
@@ -13273,13 +13361,13 @@
     "E953",
     "E1047",
     "E039",
-    "E008",
     "E269",
     "E271",
     "E300",
     "E301",
     "E518",
-    "E981"
+    "E981",
+    "E1166"
    ],
    "phrases": [
     "two hands passing a flower bouquet, flat illustration, lower half of cover",
@@ -13455,7 +13543,6 @@
     "E1051",
     "E1052",
     "E1053",
-    "E008",
     "E002",
     "E162",
     "E269",
@@ -13466,7 +13553,8 @@
     "E518",
     "E981",
     "E1054",
-    "E039"
+    "E039",
+    "E1166"
    ],
    "phrases": [
     "painted hands cradling a faceted amber tumbler on the cover",
@@ -13614,8 +13702,8 @@
     "E041",
     "E1066",
     "E1067",
-    "E008",
-    "E603"
+    "E603",
+    "E1112"
    ],
    "phrases": [
     "painted man pulling out huge empty pockets like wings, centred under the cover headline",
@@ -13750,57 +13838,17 @@
     "photographic jewellery-making world of hands, storeroom, molten pour and workshop aisle"
    ]
   },
-  "evening-2026-12-24-v2": {
-   "elements": [
-    "E039",
-    "E433",
-    "E573",
-    "E171",
-    "E041",
-    "E1153",
-    "E005",
-    "E1116",
-    "E1121",
-    "E1154",
-    "E1139",
-    "E1155",
-    "E884",
-    "E1141",
-    "E1156",
-    "E1157"
-   ],
-   "phrases": [
-    "two hands tilting a liquid-filled glass phone, filling the cover above the headline",
-    "looping video cover on a plain studio backdrop",
-    "boxed date kicker above a three-line headline, lower left",
-    "ruled label-and-figure rows under the headline and dek",
-    "photo band along the foot under figure rows",
-    "shopkeeper scanning a phone at a counter",
-    "headline and text block above a narrow painted band",
-    "giant tail fluke pouring water amid a phone-holding crowd",
-    "phone and card terminal flat on a counter, top band",
-    "photo band across the top over the headline",
-    "seated signer and standing phone user at a desk",
-    "open laptop on a desk beside a plant",
-    "hanging exchange bell before a screen wall",
-    "centred headline and text under a top photo band",
-    "round seal centred below body text",
-    "hand holding up a see-through liquid-filled phone",
-    "crowd of people with phones behind",
-    "full-width photo band between text and follow line"
-   ]
-  },
   "midday-2026-12-24-v3": {
    "elements": [
     "E1158",
     "E573",
     "E039",
-    "E1164",
+    "E1172",
     "E1160",
     "E921",
     "E1161",
     "E1162",
-    "E008"
+    "E1173"
    ],
    "phrases": [
     "painted woman in glasses hugging a ribbon-tied blue folder, rising from the cover's foot",
@@ -13846,6 +13894,57 @@
     "seated bespectacled clerk reading a large paper sheet",
     "office desks with stacked files and colleagues behind",
     "picture band across the top under the wordmark"
+   ]
+  },
+  "evening-2026-12-24-v2": {
+   "elements": [
+    "E039",
+    "E433",
+    "E573",
+    "E171",
+    "E041",
+    "E1153",
+    "E005",
+    "E1116",
+    "E1121",
+    "E1154",
+    "E1139",
+    "E1155",
+    "E884",
+    "E1141",
+    "E1156",
+    "E1157",
+    "E1168",
+    "E1169",
+    "E1170",
+    "E1171"
+   ],
+   "phrases": [
+    "two hands tilting a liquid-filled glass phone, filling the cover above the headline",
+    "looping video cover on a plain studio backdrop",
+    "boxed date kicker above a three-line headline, lower left",
+    "ruled label-and-figure rows under the headline and dek",
+    "photo band along the foot under figure rows",
+    "shopkeeper scanning a phone at a counter",
+    "headline and text block above a narrow painted band",
+    "giant tail fluke pouring water amid a phone-holding crowd",
+    "phone and card terminal flat on a counter, top band",
+    "photo band across the top over the headline",
+    "seated signer and standing phone user at a desk",
+    "open laptop on a desk beside a plant",
+    "hanging exchange bell before a screen wall",
+    "centred headline and text under a top photo band",
+    "round seal centred below body text",
+    "hand holding up a see-through liquid-filled phone",
+    "crowd of people with phones behind",
+    "full-width photo band between text and follow line",
+    "upright liquid-filled glass phone held in one hand",
+    "drip running down the phone's side",
+    "street-shop crowd looking at phones",
+    "picture band across the top under the wordmark",
+    "hand holding up an upright phone filled with glossy red film",
+    "young woman looking at her phone at a shop counter",
+    "blurred crowd of men with phones"
    ]
   }
  }
