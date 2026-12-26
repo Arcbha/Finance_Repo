@@ -26,9 +26,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
+import cover_ready  # noqa: E402
 import edition_plan  # noqa: E402
 
-SHEETS = ("taste-sheet.jpg", "recent.jpg", "palette-seeds.jpg")
+SHEETS = ("taste-sheet.jpg", "cover-offer.jpg", "recent.jpg", "palette-seeds.jpg")
 HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
 COLOR_KEYS = ("theme", "signals", "seeds", "accent", "accent_text", "counter", "counter_text", "gain", "loss", "ground", "base",
               "type", "type_soft", "scrim", "hairline", "roles", "chromeColors", "seedream", "seedream_c", "grade_vf", "slides",
@@ -44,6 +45,9 @@ RULES = """House rules for the cover (COVER-PLAYBOOK, condensed; the engine chec
   3D, collage, engraving). Pictures are pixels: never an SVG or code-drawn figure, face, prop or scene.
 - An editor picture is either the BASE (coverTest.artwork.chose = it = art.src; mode keep|reimagine) or only TASTE (chose null,
   it may sit in a Seedream art.ref as inspiration, mode "own", coverTest.artwork.taste says what it lent). Never both.
+- A saved picture need not show the company or the product: a charged metaphor for what happened is enough, and it is the editor's own
+  taste. Look for that link first; chose null only when none of the offered ones can carry the news. Never one with lettering in it, and a
+  real person's portrait only when the news is about that person.
 - The cover drives the story: its overall picture gives the context of the news (literal, a charged metaphor, or a mix).
 - Claim: ≤ 9 words, one tension word marked *like this*, and it names a company, an index or a figure a reader can check
   ("Sensex sinks for a *third* day", never a mood like "Three falls. Now the open."), and it says what happened: the move,
@@ -149,6 +153,15 @@ def offered_art(slug):
     return out
 
 
+def cover_offer(slug, d, story):
+    """the saved pictures this cover can really use (engine/cover_ready.py) and their sheet; none → no sheet, no old one left"""
+    arts, to = cover_ready.offer(slug, story), d / "cover-offer.jpg"
+    to.unlink(missing_ok=True)
+    cover_ready.sheet(arts, to)
+    to.with_suffix(".json").write_text(json.dumps([a["id"] for a in arts]) + "\n")
+    return arts
+
+
 def shape(value, longest=60):
     """an example shown for its shape only: long strings are cut, lists keep three items"""
     if isinstance(value, dict):
@@ -179,18 +192,6 @@ def sheets_ready(slug, d):
                 print(f"{name} not made ({' '.join(cmd)} exit {r.returncode}): {(r.stderr or r.stdout).strip()[-160:]}", file=sys.stderr)
 
 
-def art_lines(arts):
-    """the offered pictures by path, one line per upload: 40 paths that differ in two digits were 1,900 of the prompt's 17,000 characters"""
-    groups, single = {}, []
-    for a in arts:
-        m = re.fullmatch(r"(studio/artwork/bm-.+-)(\d+)(/\S+)", a["src"])
-        if m and not a["note"]:
-            groups.setdefault((m[1], m[3]), []).append(m[2])
-        else:
-            single.append(f"- {a['src']}" + (f" · note: {a['note']}" if a["note"] else ""))
-    return single + [f"- {a}NN{b}, NN = {' '.join(ns)}" for (a, b), ns in groups.items()]
-
-
 def short_answer(slug):
     """switch 25_short_cover_answer: the answer leaves out what code can write or nobody reads. The saved answers copy the ids of all offered
     pictures twice (1,600 of 13,300 characters), and the strategy describes slides whose words are finished before this call"""
@@ -219,11 +220,11 @@ def brief(slug):
     seeds = json.loads((d / "palette-seeds.json").read_text()).get("seeds", []) if (d / "palette-seeds.json").is_file() else []
     fresh = (d / "fresh-brief.md").read_text()[:2500] if (d / "fresh-brief.md").is_file() else ""
     m = re.match(r"(premarket|postmarket|midday|evening)-(\d{4}-\d{2}-\d{2})", slug)
+    arts = cover_offer(slug, d, " ".join(story))
     sheets = [str(d / s) for s in SHEETS if (d / s).is_file()]
     facts = confirmed_facts(notes)
     leader = spec.get("leaderFace")
     slim, short = lean(slug), short_answer(slug)
-    arts = offered_art(slug)[:40]
     example = shape(example_color(slug)) if slim else example_color(slug)
     if short:
         example = {k: v for k, v in example.items() if k not in UNREAD_KEYS}
@@ -232,8 +233,9 @@ def brief(slug):
         "Make this post's palette and its two cover options as DATA. The engine buys the pictures, sets the type and renders.",
         "",
         ("FIRST look at the sheets above, each under its file name: " + ", ".join(Path(s).name for s in sheets) + "." if slim else
-         "FIRST, in ONE turn, Read these sheets together (three Read calls in the same reply): " + ", ".join(sheets) + "."),
+         "FIRST, in ONE turn, Read these sheets together (one reply): " + ", ".join(sheets) + "."),
         "  taste-sheet.jpg = the editor's taste (every bookmark picture; ≥ 60 % of posts take one as the cover's base),",
+        "  cover-offer.jpg = the saved pictures a cover can use today, whole,",
         "  recent.jpg = the last posts (what rests), palette-seeds.jpg = today's palette library (ids on the swatches).",
         "THEN answer with ONE JSON object and nothing else: no prose before or after, no code fence, keys exactly color,",
         "cover_spec and strategy at the top level. No other tool, no second look.",
@@ -248,10 +250,11 @@ def brief(slug):
         "VERIFIED FACTS (only these may appear as figures):",
         *[fact_line(k, v)[:240] if slim else f"- {k}: {v[:220]}" for k, v in list(facts.items())[:30]],
         "",
-        "EDITOR ARTWORK OFFERED (unused; option a may take one as art.src, by its path):",
-        *(["(a picture's id is its folder name without bm-)", *(art_lines(arts) if short else
-           [f"- {a['src']}" + (f" · note: {a['note']}" if a["note"] else "") for a in arts])]
-          if slim and arts else [f"- {a['id']} · {a['src']} · note: {a['note'] or '—'}" for a in arts] or ["- none"]),
+        "EDITOR ARTWORK OFFERED (cover-offer.jpg, unused; option a may take one as art.src, by its path; its id is the folder name",
+        "without bm-). \"words top at 50% 0%\" = with that art.position the claim and dek stand on calm ground there. \"on a ground\" =",
+        "add art.ground (a color.json token): the engine stands the picture at the foot on that flat colour, words y 132-590. \"as a strip\" =",
+        "the same, but its busy top edge shows under the words: only when none of the others carries the news as well:",
+        *([cover_ready.line(a) for a in arts] or ["- none"]),
         "",
         "PALETTE SEEDS (id: hexes):",
         *[f"- {s['id']}: {' '.join(s['hex'])}" for s in seeds[:24]],
@@ -265,13 +268,13 @@ def brief(slug):
         "ANSWER SHAPE:",
         '{"color": <color.json: every key of the example below, chosen_by "colorist", seeds {"used": [ids], "how": "…"}>,',
         ' "cover_spec": {"options": [{"id": "a", "kind": "same-art", "title": "…", "idea": "…", "beats": "…", "alt": "…",',
-        '     "art": {"src": "<an offered artwork path>", "position": "50% 0%"}',
+        '     "art": {"src": "<an offered artwork path>", "position": "50% 0%", "ground": "<token, only for \\"on a ground\\" and \\"as a strip\\">"}',
         '        or {"prompt": "…", "ref": ["<artwork path>"], "size": "1280x1600", "position": "50% 50%"},',
         '     "label": {"text": "…", "x": 60, "y": 150, "size": 28},',
         '     "claim": {"lines": ["…"], "x": 60, "y": 222, "w": 600, "size": 96, "ink": "type", "emph": "accent_text"},',
         '     "dek": {"lines": ["…"], "x": 60, "y": 980, "w": 520, "size": 44, "ink": "type"},',
         '     "coverTest": {"mode": "keep|reimagine|own", "language": {"medium": "…", "kept": "…", "fresh": "…"},',
-        '       "artwork": {' + ("" if short else '"offered": [<offered ids>], ') + '"chose": "<art.src path or null>", "why": "…",',
+        '       "artwork": {"chose": "<art.src path or null>", "why": "…",',
         '                   "taste": {"from": "<taste-sheet picture id>", "took": "<what you took from it>"}}},',
         '     "motion": {"action": "<the cover loop: one sentence naming what physically moves in THIS picture and how, in a',
         '                steady repeating cycle>", "still": "<what stays still: the text fields, the ground>"},',
@@ -365,7 +368,8 @@ def normalize(reply):
 
 def offered_ids(reply, slug):
     """coverTest.artwork.offered is the engine's own list, no answer has to copy it"""
-    ids = [a["id"] for a in offered_art(slug)[:40]]
+    kept = ROOT / "studio/carousels" / slug / "cover-offer.json"
+    ids = json.loads(kept.read_text()) if kept.is_file() else []
     recs = [ct["artwork"] for o in ((reply or {}).get("cover_spec") or {}).get("options") or [] if isinstance(o, dict)
             and isinstance(ct := o.get("coverTest"), dict) and isinstance(ct.get("artwork"), dict) and not isinstance(ct["artwork"].get("offered"), list)]
     for r in recs:

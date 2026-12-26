@@ -280,6 +280,8 @@ def problems(spec, color, kind_of_post=""):
         if art.get("prompt") and re.search(r"\b(text|letters|words|logo|headline|caption)\b(?! *(?:free|less))", art["prompt"], re.I) \
                 and not re.search(r"\bno (text|letters|words|logos?)\b", art["prompt"], re.I):
             out.append(f"{oid}: the picture must carry no letters — say \"no text, no letters, no logos\" in the prompt")
+        if art.get("ground") and not (art.get("src") and ink(color, art["ground"])):
+            out.append(f"{oid}: art.ground is a color.json token under an editor picture (art.src)")
         claim, dek, label = o.get("claim") or {}, o.get("dek") or {}, o.get("label") or {}
         if not claim.get("lines"):
             out.append(f"{oid}: no claim lines")
@@ -332,6 +334,73 @@ def placed(img_path, position="50% 50%"):
     px, py = (float(p.rstrip("%")) / 100 for p in (position.split() + ["50%"])[:2])
     left, top = round((im.width - W) * px), round((im.height - H) * py)
     return im.crop((left, top, left + W, top + H))
+
+
+STANDS = (560, 740)         # px: how tall a picture on a flat ground is at the foot of the cover; the words have what is above it
+PLAIN = 6                   # 0-255: a picture whose rim varies less than this ends in one colour, and the ground takes that colour
+
+
+def words_end(o):
+    """where the words over a picture on a flat ground end: as planned when that leaves the picture its height, else label, claim and dek
+    stacked from the top (make_room's own places)"""
+    dek = o.get("dek") or {}
+    planned = box(dek, "dek")[1] + box(dek, "dek")[3] if dek.get("lines") and dek.get("y") else H
+    if planned <= H - STANDS[0] - AIR - LIFT_GAPS[0]:
+        return planned
+    y = BAND + 8
+    for kind, gap in (("label", LIFT_GAPS[0]), ("claim", LIFT_GAPS[1]), ("dek", 0)):
+        if (o.get(kind) or {}).get("lines") or (o.get(kind) or {}).get("text"):
+            y += box(o[kind], kind)[3] + gap
+    return y
+
+
+def grounded(src, o, color):
+    """art.ground = a color.json token: the editor's picture at the foot of the cover on that flat colour, the words above it. For a
+    picture with no calm part of its own (31 of 74 saved ones, most of them wide): cut to 4:5 it lost half of itself and still had no
+    room for a claim, so every cover turned it down. A picture that ends in one plain colour is shown whole and its ground goes on in
+    that colour, with no seam. Made once as pixels, so the page, the loop and the gates see one 4:5 picture."""
+    from PIL import Image, ImageStat
+    hexed = ink(color, (o.get("art") or {}).get("ground") or "")
+    if not hexed or not (ROOT / src).is_file():
+        return src
+    p = ROOT / src
+    with Image.open(p) as im:
+        im = im.convert("RGB")
+    k = 2 if min(im.size) >= 1000 else 1
+    e = max(2, min(im.size) // 60)
+    rim = Image.new("RGB", (im.width, 4 * e))
+    for n, part in enumerate(((0, e, im.width, 2 * e), (0, im.height - 2 * e, im.width, im.height - e))):
+        rim.paste(im.crop(part), (0, n * e))
+    for n, x in enumerate((e, im.width - 2 * e)):
+        rim.paste(im.crop((x, 0, x + e, im.height)).resize((im.width, e)), (0, (n + 2) * e))
+    stat = ImageStat.Stat(rim)
+    plain = max(stat.stddev) < PLAIN
+    # only the top edge meets the ground: when that is one colour the ground goes on in it and the picture keeps its top (a hand that runs
+    # out of the frame at the sides made 20261130-173110-shots-13 a pasted strip with its flowers cut off)
+    top_edge = ImageStat.Stat(im.crop((0, e, im.width, 2 * e)))
+    open_top = not plain and max(top_edge.stddev) < PLAIN
+    ground = tuple(round(v) for v in stat.mean) if plain else tuple(round(v) for v in top_edge.mean) if open_top else tuple(int(hexed[i:i + 2], 16) for i in (1, 3, 5))
+    tall = max(STANDS[0], min(STANDS[1], round(W * im.height / im.width), H - words_end(o) - AIR - LIFT_GAPS[0])) * k
+    out = p.with_name(f"{p.stem}-on-{'%02x%02x%02x' % ground}-{tall}.png")
+    if not out.is_file():
+        s = (min if plain else max)(W * k / im.width, tall / im.height)
+        im = im.crop((e, e, im.width - e, im.height - e)) if plain or open_top else im      # a screenshot's hairline border would show as a frame
+        im = im.resize((round(im.width * s), round(im.height * s)) if plain else (max(W * k, round(im.width * s)), max(tall, round(im.height * s))),
+                       Image.LANCZOS)
+        px, py = (float(v.rstrip("%")) / 100 for v in ((o["art"].get("position") or "50% 50%").split() + ["50%"])[:2])
+        page_ = Image.new("RGB", (W * k, H * k), ground)
+        if plain:
+            page_.paste(im, ((W * k - im.width) // 2, H * k - tall + (tall - im.height) // 2))
+        else:
+            left, top = round((im.width - W * k) * px), 0 if open_top else round((im.height - tall) * py)
+            part, fade = im.crop((left, top, left + W * k, top + tall)), None
+            if open_top:                            # the upscaler tints a flat edge a little: over 1/8 of its height the picture comes out of the ground
+                fade = Image.new("L", (1, tall), 255)
+                fade.putdata([min(255, y * 8 * 255 // tall) for y in range(tall)])
+                fade = fade.resize(part.size)
+            page_.paste(part, (0, H * k - tall), fade)
+        page_.save(out)
+    return out.relative_to(ROOT).as_posix()
 
 
 def ground_under(page, b, kind):
@@ -625,7 +694,7 @@ def preflight(spec, color, slug=None, fit=False):
         pages = {}
         for o in json.loads(json.dumps(spec.get("options") or [])):
             src = (o.get("art") or {}).get("src")
-            src = src if src and (ROOT / src).is_file() else stand_in
+            src = grounded(src, o, color) if src and (ROOT / src).is_file() else stand_in
             if src != stand_in:
                 settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
             (tmp / f"{o.get('id', 'x')}.html").write_text(page(o, color, src, "preflight"))
@@ -1168,8 +1237,9 @@ def options(slug):
     concepts, notes = [], []
     for o in spec["options"]:
         src = picture(slug, o)
-        notes += settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
-        (cd / f"{o['id']}.html").write_text(page(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
+        shown = grounded(src, o, color)
+        notes += settle(o, placed(ROOT / shown, (o.get("art") or {}).get("position", "50% 50%")), color)
+        (cd / f"{o['id']}.html").write_text(page(o, color, shown, " ".join(o["claim"]["lines"]).replace("*", "")))
         concepts.append({"id": o["id"], "kind": o["kind"], "from": "art" if o["kind"] == "same-art" else "story",
                          "title": o.get("title", ""), "idea": o.get("idea", ""), "beats": o.get("beats", ""),
                          "html": f"{o['id']}.html", **provenance(slug, src), "builtBy": "cover_build"})
@@ -1227,7 +1297,7 @@ def finish(slug, pick=None):
     cj = d / "concepts/concepts.json"
     src = next((c.get("seedreamAsset") or c.get("artworkReference") for c in json.loads(cj.read_text())["concepts"] if c["id"] == pick), None) if cj.exists() else None
     src = src or picture(slug, o)
-    shown = sharpen(src, slug=post_slug(d.name))      # the page shows the upscaled copy; provenance keeps the bought file
+    shown = grounded(sharpen(src, slug=post_slug(d.name)), o, color)      # the page shows the upscaled copy; provenance keeps the bought file
     if down := standing(d, shown):
         o["art"] = {**(o.get("art") or {}), "shift": down}
     elif filmed_as_is(d, shown):

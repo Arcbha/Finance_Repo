@@ -17,23 +17,18 @@ def on(monkeypatch, short=True):
     monkeypatch.setattr(post_budget, "phase_on", lambda name, slug=None: name == "13_lean_creative" or short and name == "25_short_cover_answer")
 
 
-def test_code_writes_the_offered_ids_and_the_approved_colours(monkeypatch):
-    monkeypatch.setattr(cd, "offered_art", lambda slug: [{"id": f"up-{n:02}", "note": "", "src": f"studio/artwork/bm-up-{n:02}/01.jpg"} for n in range(50)])
+def test_code_writes_the_offered_ids_and_the_approved_colours(monkeypatch, tmp_path):
+    monkeypatch.setattr(cd, "ROOT", tmp_path)
+    (tmp_path / "studio/carousels/s").mkdir(parents=True)
+    (tmp_path / "studio/carousels/s/cover-offer.json").write_text('["up-01", "up-02"]')
     got = answer()
     cd.offered_ids(got, "s")
     cd.normalize(got)
-    assert all(len(o["coverTest"]["artwork"]["offered"]) == 40 for o in got["cover_spec"]["options"])
+    assert all(o["coverTest"]["artwork"]["offered"] == ["up-01", "up-02"] for o in got["cover_spec"]["options"])
     assert got["color"]["approved"] == ["#2F5BEA", "#121A2E", "#4B74F5", "#FBE56B"]      # no colour from the prose, none twice
     got["color"]["approved"] = ["#121A2E"]
     cd.normalize(got)
     assert got["color"]["approved"] == ["#121A2E"]                                        # an answer's own list stands
-
-
-def test_every_offered_picture_can_still_be_named():
-    arts = [{"src": f"studio/artwork/bm-20261128-1-shots-{n:02}/01.jpg", "note": ""} for n in (3, 5, 43)] + [
-        {"src": "studio/artwork/bm-x/01.jpg", "note": ""}, {"src": "studio/artwork/bm-20261128-1-shots-44/01.jpg", "note": "for gold"}]
-    assert cd.art_lines(arts) == ["- studio/artwork/bm-x/01.jpg", "- studio/artwork/bm-20261128-1-shots-44/01.jpg · note: for gold",
-                                  "- studio/artwork/bm-20261128-1-shots-NN/01.jpg, NN = 03 05 43"]
 
 
 def test_a_correction_sees_the_option_its_facts_and_the_palette(monkeypatch):

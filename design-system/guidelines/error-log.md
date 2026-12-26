@@ -3818,3 +3818,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a figure told twice on one slide keeps one telling. An order to swap what only the picture shows goes to the picture. An announcement without a purpose is background. "The next 1,000" is another group. Five market terms get plain words in the glossary.
 - Measured: all five rewrites print with no writer call. Whether the reader would pass the post is unknown.
 - Check: engine/test_desk_words_kept.py.
+
+## E-565 · 2026-12-26 · The editor's saved pictures were offered by age, and nearly every cover turned them down
+- Symptom: of 29 covers two took a saved picture, the same one. The rest said that the picture has no calm ground for the words or is a page of someone else's lettering.
+- Cause: the cover call was offered the 40 oldest unused pictures by path, beside a sheet that shows each about 76 px wide.
+- Rule: code measures which pictures can carry a cover (`engine/cover_ready.py`) and offers at most 16, whole and large enough to judge. A picture without a calm part stands at the foot of the cover on a flat ground. Those that blend in come first, busy ones after them (the editor on 26 December: both may be used).
+- Unknown: whether the cover call takes them more often, and how the clip looks on a flat ground. No paid cover has been made with it.
+- Check: engine/test_cover_ready.py.
