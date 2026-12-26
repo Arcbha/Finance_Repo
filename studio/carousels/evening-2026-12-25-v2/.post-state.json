@@ -100,6 +100,38 @@
     "07.png": "6dadcccc7b43ae30c1f214ec27613a0974c7fa9e1c86a16e54e7c9f6cdb65891",
     "08.png": "f96a9b6d34a62d970f4f0f115d6546faac58f341f508aedfb5926d9664e617a3"
    }
+  },
+  {
+   "at": "2026-12-26T00:37:55+00:00",
+   "req": "build-20261226-052117-evening-2026-12-25-v2",
+   "attempt": "51870961263.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: copy rewritten in the review's own words",
+    "slide 5: dek, rows rewritten in the review's own words",
+    "slide 3: who backs the company is told once; who backs the company is told once",
+    "slide 4: who backs the company is told once; who backs the company is told once",
+    "slide 6: who backs the company is told once; who backs the company is told once",
+    "slide 7: who backs the company is told once"
+   ],
+   "open": [
+    {
+     "id": "s1-animation-cover-loop",
+     "slide": 1,
+     "what": "cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible. [cover put back:   review studio/posters/evening-2026-12-25-v2-cover/loop-strip.jpg at phone size: is it the named action — \"The broad crown of the mango tree sways gently from its trunk where it stands a"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.mp4": "45515b2b817d133a929d1db4f8b49ec719f6ae80f59a95baaafad70a5bbf5376",
+    "02.png": "383685ebc3408d69f25c4b13c60ed88d51480fa6eb86904d793a734f709019fd",
+    "03.png": "b3b4dc1cad397080172251bd1f847bfc1df6ae9823a4e80c85220da8b7a4ec12",
+    "04.png": "cbd57fa99b996adfb63315ea58de0f77c18e00592c32e87a6672140a4da9c387",
+    "05.png": "c94c530b189291ea2e0f193f061366e54cb477f8bf07b84c0dd2446d536fc41d",
+    "06.png": "03ac1b0600cef56c9a56c4a467ebef20cbdd99b94ebfa85065763732aee75365",
+    "07.png": "6c110604a71b8722ef67e7dd20105026e057a298b0f5d0339c2d17d9d849acab",
+    "08.png": "f96a9b6d34a62d970f4f0f115d6546faac58f341f508aedfb5926d9664e617a3"
+   }
   }
  ]
 }
