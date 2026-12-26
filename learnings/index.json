@@ -4,7 +4,7 @@
   "ADAPTED": 1,
   "CLOSED": 42,
   "DEFERRED": 6,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2872,6 +2872,42 @@
      "by": "account-1"
     }
    ]
+  },
+  {
+   "id": "A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m",
+   "title": "What the minor reader question rule saves, and the check it must not skip",
+   "area": "engine/cold_read.py, engine/recheck.py, engine/repair_round.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261226-measure-which-paid-looks-the-new-rule-on-minor-questions-avo",
+   "submitted_at": "2026-12-26T07:03:37+00:00",
+   "updated_at": "2026-12-26T07:03:37+00:00",
+   "revision": 1,
+   "key": "39950d7e54f7e5d7",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m/labelled_questions.json",
+     "tests/A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m/score_rule.py"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m/looks.py",
+     "benchmarks/A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m/minor_words.py",
+     "benchmarks/A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m/policy.py",
+     "benchmarks/A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m/reads.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T07:03:37+00:00",
+     "by": "account-2"
+    }
+   ]
   }
  ],
  "assignments": [
@@ -3000,9 +3036,9 @@
    "title": "Measure which paid looks the new rule on minor questions avoids",
    "area": "engine/cold_read.py, engine/recheck.py, engine/repair_round.py",
    "priority": "P1",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m",
    "assigned_at": "2026-12-26T06:55:49+00:00"
   },
   {
