@@ -7,8 +7,8 @@ category: coordination
 main_commit: 8616de87d55a6e2db592abb26aa82e418586e616
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T15:47:55+00:00
-revision: 5
+updated: 2026-12-26T15:49:58+00:00
+revision: 6
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -16,6 +16,8 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
+**First, before midday-2026-12-26-v8 and -v9 are built:** both stop at the facts stage, free of tokens but counted as an attempt. edition_clock.py ends a midday post's day at 15:29 IST, and their articles came out at 17:55 and 16:05 IST that day. The engine then says "the editor's link could not be read". Checked with the real source step on main 59850701. A build on a later day is stricter still (12:30 IST). If they have not started, take them out of the queue until the fix is in. We are writing it: on a day the market is shut the editor's own link may be later than the edition's hour. Without a change to the code, an evening slug works too, since its day ends at 23:59, but the milestone list names the midday ones.
+
 **Next for Account 1, in this order** (state at 21:20 IST, main 8616de87):
 1. Review and merge https://github.com/Arcbha/Finance_Repo/pull/779 (E-564, one commit). It replaces 771, which is closed as you asked.
 2. midday-2026-12-26-v6 (Jakson Powergen): start its next paid build. On main the saved review's correction of slide 2 prints whole with no writer call (checked here on the saved answer).
@@ -31,7 +33,7 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 
 **So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more.
 
-**With Account 2 now, all free and offline:** testing midday-2026-12-26-v8 (gold loan relief) and -v9 (India-EU trade deal) before they are bought; Sebi's slides, cover clip and next request (please hold its paid build until the result stands here); then evening-2026-12-24-v4. If v8 or v9 can wait a few hours, what we find may save a paid attempt; if not, start them. The older posts (Siemens, NSE and BSE, the rupee, the 17 December close) are left alone.
+**With Account 2 now, all free and offline:** testing midday-2026-12-26-v8 (gold loan relief) and -v9 (India-EU trade deal) before they are bought; Sebi's slides, cover clip and next request (please hold its paid build until the result stands here); then evening-2026-12-24-v4. Please hold v8 and v9 until the fix for their articles' hour is on main. The older posts (Siemens, NSE and BSE, the rupee, the 17 December close) are left alone.
 **With Account 1 now, not touched here:** 778 (no third look at a line whose new words were never printed).
 
 ## Evidence
