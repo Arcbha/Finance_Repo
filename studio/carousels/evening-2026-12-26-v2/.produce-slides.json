@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 7 as written: {\"kicker\": \"What to watch\", \"heading\": \"RBI weighs relief as retail credit faces slower growth\", \"dek\": \"After December’s gold price fall, watch whether slower gold lending pulls down retail credit growth.\", \"copy\": [\"Jefferies sees gold loan growth slowing, cutting retail credit growth by 2.5 percentage points or more.\"]}",
+    "3 DeepSeek call(s), 4319 in / 1738 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 7: 40 words on the slide (≤ 38)"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 34.4,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/facts.json": "6b373fd6ea41aa3de6d592b6567ca6d1b8aaf4537f40b49b930f9a1c717bc3b2",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/carousel.json": "4e9c730a09a4182d1af95ba41a1dd9889bd889d55b60bd64082058a5188ac246"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/carousel.json": "4e9c730a09a4182d1af95ba41a1dd9889bd889d55b60bd64082058a5188ac246"
+  },
+  "at": "2026-12-26T17:22:57+00:00",
+  "req": "build-20261226-221102-evening-2026-12-26-v2",
+  "attempt": "51981005993.1"
+}

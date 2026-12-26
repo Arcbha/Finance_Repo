@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T17:05:17+00:00",
+ "at": "2026-12-26T17:23:18+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,9 +24,9 @@
  "all": {
   "stories": 7,
   "certified": 3,
-  "attempts": 17,
-  "tokens_per_post": 134351,
-  "usd_per_post": 0.2052,
+  "attempts": 18,
+  "tokens_per_post": 141545,
+  "usd_per_post": 0.2058,
   "reader_lowest": 5,
   "repeats": 0
  },
@@ -89,13 +89,13 @@
   {
    "slug": "evening-2026-12-26-v2",
    "title": "RBI weighs relief for gold loan lenders",
-   "state": "queued",
-   "attempts": 1,
-   "tokens": 0,
-   "usd": 0,
+   "state": "failed",
+   "attempts": 2,
+   "tokens": 21582,
+   "usd": 0.0019,
    "reader": null,
    "repeats": 0,
-   "why": ""
+   "why": "readiness done market done selection done facts done plan done slides failed slide 7 as written: {\"kicker\": \"What to watch\", \"heading\": \"RBI weighs relief as retail credit faces slower growth\", \"dek\":"
   },
   {
    "slug": "evening-2026-12-26-v3",
