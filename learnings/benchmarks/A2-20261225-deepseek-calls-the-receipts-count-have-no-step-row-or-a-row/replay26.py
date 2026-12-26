@@ -5,7 +5,7 @@ sys.path.insert(0,'engine')
 import post_cost,run_report as rr,step_gaps as g,step_result as sr
 root=Path('.').resolve(); post_cost.ROOT=root; runs=post_cost.receipts(); tot=[0,0,0,0]; n=0
 for k,r in sorted(runs.items()):
-    if not k.startswith('build-20261225'): continue
+    if not k.startswith('build-20261226'): continue
     run=k[:-2]; s=rr.post_of(run,r,root); d=root/'studio/carousels'/s
     dm=[m for m in r['measurements'] if m['model']=='deepseek' and m.get('tokens')]
     if not dm or not d.is_dir(): continue

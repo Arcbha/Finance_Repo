@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "CLOSED": 79,
-  "DEFERRED": 10,
+  "DEFERRED": 9,
   "REJECTED": 1,
   "REVIEWED": 4,
-  "SUBMITTED": 9,
+  "SUBMITTED": 10,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -1176,10 +1176,10 @@
   },
   {
    "id": "A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row",
-   "title": "DeepSeek calls the receipts count have no step row, or a row without the cached input",
+   "title": "DeepSeek calls have no step row: patch renewed for newest main, measured on 26 December",
    "area": "engine/run_report.py",
    "priority": "P2",
-   "status": "DEFERRED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": "DEFERRED",
    "reason": "Accepted in substance; integration deferred to a quiet window. The patch touches fact_pack, slide_build and repair_round, which two threads are changing tonight for the overnight builds (E-38x), and it saves no tokens: totals and the morning report come from receipts, which are complete. Revisit 27 Dec: write our own step_result.deepseek_call from it and check 'deepseek n = n' on the first paid build.",
@@ -1187,19 +1187,16 @@
    "outcome": null,
    "related": "A1-20261225-step-rows-miss-model-calls-that-the-receipts-count",
    "submitted_at": "2026-12-25T18:53:02+00:00",
-   "updated_at": "2026-12-25T19:00:48+00:00",
-   "revision": 1,
-   "key": "545f610a83e29a7f",
+   "updated_at": "2026-12-26T13:23:20+00:00",
+   "revision": 2,
+   "key": "fe61f430c04bfd05",
    "files": {
     "patches": [
-     "proposed-patches/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/step-rows.patch"
+     "proposed-patches/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/step-rows-v2.patch"
     ],
     "benchmarks": [
-     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/all_gaps.py",
-     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/fixture-gaps.txt",
-     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/gaps-22-to-25-dec.txt",
-     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/replay-13-builds.txt",
-     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/replay_rows.py"
+     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/replay-40-builds-26-dec.txt",
+     "benchmarks/A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row/replay26.py"
     ]
    },
    "events": [
@@ -1217,6 +1214,11 @@
      "status": "DEFERRED",
      "at": "2026-12-25T19:00:48+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T13:23:20+00:00",
+     "by": "account-2"
     }
    ]
   },

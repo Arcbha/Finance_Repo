@@ -1,8 +1,8 @@
 diff --git a/engine/fact_pack.py b/engine/fact_pack.py
-index 11706bf..3c89295 100644
+index 24c89825..896c6573 100644
 --- a/engine/fact_pack.py
 +++ b/engine/fact_pack.py
-@@ -823,9 +823,12 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
+@@ -860,9 +860,12 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
              brief += f"\n{q['name']} close {q['close']} on {q['date']}"
      when = edition_clock.line(slug)
      msg = (f"Edition: {slug}. {when and when + ' '}{brief}{clear_copy.FACT_RULES if clear else ''}\n\n{body}\n\nReturn the JSON object now.")
@@ -16,7 +16,7 @@ index 11706bf..3c89295 100644
      text = json.dumps({"facts": facts_in("".join(b.get("text", "") for b in r.get("content") or [] if b.get("type") == "text"))}, ensure_ascii=False)
      m = re.search(r"\{.*\}", text, re.S)
      data = json.loads(m.group(0)) if m else {}
-@@ -901,6 +904,7 @@ def supplement(slug, links, rows, single_source):
+@@ -946,6 +949,7 @@ def supplement(slug, links, rows, single_source):
      earlier row changes. → all rows (unchanged when nothing could be read)"""
      import flash_agent
      import paid_calls
@@ -24,7 +24,7 @@ index 11706bf..3c89295 100644
      d = folder(slug)
      reg_f = d / "sources.json"
      before = json.loads(reg_f.read_text())
-@@ -918,8 +922,10 @@ def supplement(slug, links, rows, single_source):
+@@ -963,8 +967,10 @@ def supplement(slug, links, rows, single_source):
      msg = (f"Edition: {slug}. These stories are already covered, do not repeat them: {known or 'none'}. Give one or two facts for each "
             "article below, each a different story." + (clear_copy.FACT_RULES if clear else "") + "\n\n" + "\n\n".join(f"=== {k} ===\n{cut(t)}" for k, t in new.items())
             + "\n\nReturn the JSON object now.")
@@ -37,7 +37,7 @@ index 11706bf..3c89295 100644
      paid_calls.settle(d, [key], bool(got))
      top = max([int(re.sub(r"\D", "", x["id"]) or 0) for x in rows], default=0)
 diff --git a/engine/planner_studio_run.sh b/engine/planner_studio_run.sh
-index fc27888..14d4a2c 100644
+index fc278886..14d4a2c5 100644
 --- a/engine/planner_studio_run.sh
 +++ b/engine/planner_studio_run.sh
 @@ -122,6 +122,7 @@ for _ in 1 2 3 4 5; do
@@ -49,10 +49,10 @@ index fc27888..14d4a2c 100644
  fi
  
 diff --git a/engine/repair_round.py b/engine/repair_round.py
-index f9cc652..b899fc3 100644
+index 043ab0a1..4246bde7 100644
 --- a/engine/repair_round.py
 +++ b/engine/repair_round.py
-@@ -1035,13 +1035,8 @@ def send(message):
+@@ -1121,13 +1121,8 @@ def send(message):
  
  def book(d, name, usage):
      """the call in the post's step ledger: test 18's was billed and in no stage record"""
@@ -69,7 +69,7 @@ index f9cc652..b899fc3 100644
  
  TOO_LONG = re.compile(r"\d+ words (?:on the slide|exceed)|the headline names nothing a reader can check")
 diff --git a/engine/run_report.py b/engine/run_report.py
-index d564aef..ec8bd0b 100644
+index d564aef6..ec8bd0b5 100644
 --- a/engine/run_report.py
 +++ b/engine/run_report.py
 @@ -151,7 +151,7 @@ def report(name, root=HERE):
@@ -135,18 +135,18 @@ index d564aef..ec8bd0b 100644
      for c in post_cost.rj(d / ".paid-calls.json", {}).values():
          if c.get("req") == run and inside(c.get("at"), span) and c.get("provider") == "deepseek" and str(c.get("step")).startswith("facts"):
 diff --git a/engine/slide_build.py b/engine/slide_build.py
-index af3833e..9206aa1 100644
+index 6c2a922c..17b9c2a5 100644
 --- a/engine/slide_build.py
 +++ b/engine/slide_build.py
-@@ -35,6 +35,7 @@ import event_words  # noqa: E402
- import early_checks  # noqa: E402
+@@ -36,6 +36,7 @@ import early_checks  # noqa: E402
  import paid_calls  # noqa: E402
+ import period_months  # noqa: E402
  import post_budget  # noqa: E402
 +import step_result  # noqa: E402
  
  BLOCKS = ("rows", "numbered", "bullets", "para")
  FIELDS = ("layout", "kicker", "heading", "dek", "block", "rows", "items", "bullets", "copy", "picture", "art", "motif")
-@@ -1159,6 +1160,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+@@ -1576,6 +1577,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
          else:
              (answer, u), key, reused = paid_calls.ask(folder(slug), "slides", "deepseek", [SYSTEM, msg], lambda: list(ask(msg)))
              keys.append(key)
@@ -157,7 +157,7 @@ index af3833e..9206aa1 100644
          used["output"] += int(u.get("output_tokens") or 0)
 diff --git a/engine/step_gaps.py b/engine/step_gaps.py
 new file mode 100644
-index 0000000..a50ab5f
+index 00000000..a50ab5fe
 --- /dev/null
 +++ b/engine/step_gaps.py
 @@ -0,0 +1,203 @@
@@ -365,7 +365,7 @@ index 0000000..a50ab5f
 +if __name__ == "__main__":
 +    main(sys.argv)
 diff --git a/engine/step_result.py b/engine/step_result.py
-index b4b19e6..820f13e 100644
+index b4b19e69..820f13e0 100644
 --- a/engine/step_result.py
 +++ b/engine/step_result.py
 @@ -107,6 +107,20 @@ def call(provider, role, *, model="", purpose="production", tokens=None, session
@@ -403,7 +403,7 @@ index b4b19e6..820f13e 100644
          sys.exit(__doc__)
      print("\n".join(report(sys.argv[1]) + [""] + scorecard_lines(sys.argv[1])))
 diff --git a/engine/test_slide_build.py b/engine/test_slide_build.py
-index 4d0d516..d29d7ac 100644
+index b0e0ffe4..f31e8c78 100644
 --- a/engine/test_slide_build.py
 +++ b/engine/test_slide_build.py
 @@ -117,14 +117,15 @@ class SlideBuild(unittest.TestCase):
@@ -427,7 +427,7 @@ index 4d0d516..d29d7ac 100644
          self.assertEqual(spec["slides"][0], self.spec["slides"][0])          # the cover is never touched
 diff --git a/engine/test_step_gaps.py b/engine/test_step_gaps.py
 new file mode 100644
-index 0000000..ae4a3d7
+index 00000000..ae4a3d75
 --- /dev/null
 +++ b/engine/test_step_gaps.py
 @@ -0,0 +1,120 @@
