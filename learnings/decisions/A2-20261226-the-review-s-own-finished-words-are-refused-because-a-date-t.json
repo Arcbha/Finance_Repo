@@ -8,6 +8,15 @@
    "reason": "Taken with one correction: an approval stays the cause when the fact is a price move (steel duty)",
    "finding_commit": "91578adec9ba1071b488f2458f0a6f55e4607e8a",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T17:15:07+00:00",
+   "status": "IMPLEMENTED",
+   "key": "ce10e81432045386",
+   "reason": "Merged in PR 781",
+   "finding_commit": "4720810ee145ea96f175a061a961a7027ac04811",
+   "pr": "781",
+   "outcome": "Offline tests only; no paid build has used it yet"
   }
  ]
 }
