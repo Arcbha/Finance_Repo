@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import compose  # noqa: E402
+from slide_fields import REGIONS  # noqa: E402
 
 LAYOUT_GATES = ("Spacing", "Paragraphs", "Text on clear ground", "Picture sandwich", "Header band", "Whitespace", "Text fits its box",
                 "Safe area")
@@ -79,6 +80,18 @@ def band_pixels(d, n, box):
     return np.concatenate([np.asarray(im.convert("RGB").resize((1080, 1350)))[y0:y1, x0:x1].reshape(-1, 3) for im in frames])
 
 
+def around(d, n, box, pad=14):
+    """the rendered pixels round the words in box, without the words themselves: the same ring gate "Header contrast (pixels)" reads"""
+    import numpy as np
+    x0, y0, x1, y1 = box
+    px = band_pixels(d, n, box)
+    if px is None:
+        return None
+    ring = np.ones((y1 - y0, x1 - x0), bool)
+    ring[pad:-pad, pad:-pad] = False
+    return px.reshape(-1, y1 - y0, x1 - x0, 3)[:, ring].reshape(-1, 3)
+
+
 def best_ink(pixels, pool):
     """the approved ink with the best 10th-percentile contrast against these pixels, and the approved hex nearest their median"""
     import numpy as np
@@ -123,11 +136,13 @@ def main():
                 recompose.add(n)
                 continue
             top, foot = band_pixels(d, n, (40, 40, 700, 124)), band_pixels(d, n, (40, 1240, 1040, 1320))
+            if n == 1 and top is not None:                         # a picture differs from place to place: measure where the words stand (E-467)
+                top, foot = around(d, n, REGIONS["wm"]), around(d, n, REGIONS["swipe"])
             if top is None:
                 continue
             wm, wm_bg, score = best_ink(top, pool)
             sw, sw_bg, seen = best_ink(foot, pool) if foot is not None else (wm, wm_bg, 0)
-            if n == 1 and foot is not None and seen < 3:           # no ink reads on a busy foot, and a box there is refused (E-092): the
+            if n == 1 and foot is not None and seen < 3.2:           # no ink reads on a busy foot, and a box there is refused (E-092): the
                 s["swipe"] = False                                # picture goes without the cue (E-399)
             s["chromeColors"] = {"wm": wm, "brand": wm, "swipe": sw, "wmBg": wm_bg, "swipeBg": sw_bg}
             s.pop("chromeInk", None)

@@ -3226,6 +3226,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a replay does the free, code-only half of the repair round once, then renders again. The half that asks a model stays out, so nothing is cleared on words nobody wrote.
 - Check: engine/test_borrowed_cover.py (`test_a_failed_render_first_gets_what_code_settles_free`).
 
+## E-467 · 2026-12-26 · The free repair kept a "Swipe →" the next check refused
+- Symptom: premarket-2026-12-18-v2: after the repair the cue still read 2.5:1 on the cover and the render stopped again.
+- Cause: `engine/autofix.py` measured the whole foot of the picture (3.3:1), the gate only the ring round the words. It also counted the printed words themselves as background.
+- Rule: on a cover the repair measures where the words stand, without the words (`around`, the same boxes as `slide_fields.REGIONS`), and leaves the cue off below 3.2:1. A wordmark no ink makes readable still stops the post.
+- Check: engine/test_structure_after_repair.py (`test_the_cue_is_judged_where_it_stands`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.

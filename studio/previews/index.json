@@ -2,6 +2,48 @@
  "version": 1,
  "reels": [
   {
+   "slug": "flow-2026-12-26",
+   "title": "Mahindra &amp; Mahindra keeps ₹17.8 of every ₹100 as operating profit",
+   "angle": "For every ₹100 of sales, ₹64.6 goes to materials and goods, ₹11.9 to other running costs, and ₹5.7 to staff. The operating profit left is ₹17.8 for every ₹100 of sales. A year ago the operating profit was ₹19.4 for every ₹100 of sales.",
+   "theme": "flowviz",
+   "captions": "none",
+   "moves": 0,
+   "duration": 6.25,
+   "timing": "loop",
+   "audit": "PASS",
+   "critic": "—",
+   "mp4": "studio/previews/flow-2026-12-26.mp4",
+   "poster": "studio/previews/flow-2026-12-26.jpg",
+   "mb": 0.4,
+   "rendered": "2026-12-26T06:28:44Z",
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.1
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 430,
+     "cache_read": 0,
+     "cache_write": 3823,
+     "total": 4255
+    },
+    "minutes": 0.1,
+    "failovers": 0,
+    "finished": "2026-12-26T06:26:15+00:00",
+    "kind": "flowviz"
+   }
+  },
+  {
    "slug": "flow-2026-12-25-v6",
    "title": "Vodafone Idea loses ₹50.3 for every ₹100 that comes in",
    "angle": "For every ₹100 of sales, other running costs take ₹53 and staff takes ₹5.1. Depreciation takes ₹46.3 and interest and other costs take ₹45.9. The loss is ₹50.3 for every ₹100 that comes in, against ₹49.3 a year ago.",
