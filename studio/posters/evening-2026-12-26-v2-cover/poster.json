@@ -90,10 +90,9 @@
   "engine": "seedance",
   "action": "The giant gold bangle, with the woman seated in it, rocks gently a few degrees to the left and back to the right where it floats, in one slow, steady repeating movement.",
   "still": "The label, claim and dek, the empty aqua field above and below, and the camera all stay still. The empty area at the top of the picture stays empty from the first second to the last: nothing rises, leans, swings or grows into it",
-  "refusals": [
-   "the bangle lifts clear of the water and changes shape mid-loop, instead of gently rocking where it floats."
-  ],
-  "free": true
+  "free": true,
+  "review": "pass: The gold bangle and woman gently rock and dip on the water, while text and background stay still.",
+  "reviewed": "f6322d76aefd75e1"
  },
  "seedreamAsset": "studio/posters/evening-2026-12-26-v2-cover/assets/seedream/option-a.png",
  "chosenOption": "a"

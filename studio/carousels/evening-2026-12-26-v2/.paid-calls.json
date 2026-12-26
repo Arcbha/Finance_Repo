@@ -341,42 +341,19 @@
  "repair-round-60e793c73e71f7da1043": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T18:23:37+00:00",
   "req": "build-20261226-232448-evening-2026-12-26-v2",
-  "attempt": "51987104385.1",
-  "reply": [
-   {
-    "3": {
-     "set": {
-      "copy": [
-       "Lenders could also hold less capital under the proposals. They could also get temporary relief from rules on bad loans."
-      ]
-     },
-     "why": "Explains capital and bad-loan rules in plain words, stays within 26 words and adds no figures."
-    }
-   },
-   {
-    "input_tokens": 412,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 60,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51987104385.1"
  },
  "recheck-6c953f4b171988d5b974": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T18:24:41+00:00",
   "req": "build-20261226-232448-evening-2026-12-26-v2",
   "attempt": "51987104385.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Gold loan growth slowed to about 67% in October 2026, and the RBI is considering relief such as more time for borrowers to repay and easier capital and bad-loan rules for lenders, none of it final.\", \"why\": \"Gold has become cheaper, so pledged jewellery can cover less of what borrowers owe, which puts pressure on both borrowers and lenders.\", \"soWhat\": \"If I invest in banks or gold loan NBFCs, I should expect slower gold loan growth (Jefferies says possibly 25% to 30%) and watch which RBI proposals actually become rules.\", \"confusions\": [{\"slide\": 3, \"line\": \"Lenders could also hold less capital under the proposals.\", \"why\": \"At this point I did not know what capital a lender holds or why holding less would be relief; it is only explained on slide 5.\"}], \"repeats\": [], \"score\": 4}",
@@ -405,5 +382,113 @@
     }
    ]
   }
+ },
+ "recheck-92b972df4a0bf255d11d": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T20:14:26+00:00",
+  "req": "build-20261227-013641-evening-2026-12-26-v2",
+  "attempt": "52001712189.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The RBI is considering relief for gold loan borrowers, including more time to repay and temporarily easier rules on when a late loan counts as bad, while gold loan growth has slowed.\", \"why\": \"Gold has become cheaper, so pledged jewellery may no longer cover what borrowers owe, which can leave lenders free to sell it.\", \"soWhat\": \"If I hold shares in gold lenders or banks, I should expect slower gold loan growth and watch which proposals become rules, since they affect how repayments and bad loans are handled.\", \"confusions\": [{\"slide\": 1, \"line\": \"Gold loan growth falls to about 67%\", \"why\": \"The cover gives no period or starting point, and slide 2 then says the gold loan book grew 61%, so 67% looks like a rise until slide 6 explains it is a drop from March's 101% to October.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"about 67%\",\"fact\":\"F05\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":1,\"change\":\"Say this is October 2026 growth, down from 101% in March.\"}],\"question\":{\"slide\":1,\"understood\":true,\"missing\":\"The period, October 2026, and the comparison, 101% growth in March.\",\"kind\":\"blocking\"},\"slide3\":\"The cover's woman climbs within the floating gold bangle before a lending counter, between the words above and follow line below, all fully readable.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"The figure and date match the pack, and slide 3's unclear capital line is gone.\"},\"motion\":{\"review\":\"pass: The gold bangle and woman gently rock and dip on the water, while text and background stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2237,
+        "cache_read": 0,
+        "cache_write": 9899,
+        "total": 12140
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-2c6837b1b15623dea3af": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T20:14:54+00:00",
+  "req": "build-20261227-013641-evening-2026-12-26-v2",
+  "attempt": "52001712189.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "claim": [
+       "Gold loan",
+       "growth *falls*",
+       "to about 67%",
+       "from March's 101%"
+      ]
+     },
+     "why": "Adds the starting point so 67% reads as a drop, not a rise, within 9 words and 14 characters a line; dek left as is."
+    }
+   },
+   {
+    "input_tokens": 431,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 77,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-218cc006d4408da1f920": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T20:14:58+00:00",
+  "req": "build-20261227-013641-evening-2026-12-26-v2",
+  "attempt": "52001712189.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "claim": [
+       "Gold loan growth",
+       "slows to 67%",
+       "from March's *101%*"
+      ],
+      "dek": [
+       "It was 101% in March and about 67% in October.",
+       "RBI is weighing relief for lenders."
+      ]
+     },
+     "why": "The claim names the 101% starting point and stays in three lines of 14 characters, while the dek carries the period that clears the finding."
+    }
+   },
+   {
+    "input_tokens": 134,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 124,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

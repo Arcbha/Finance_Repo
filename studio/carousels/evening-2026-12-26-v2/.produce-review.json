@@ -5,21 +5,21 @@
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 30.9,
+      "seconds": 28.3,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/audit.txt": "82aa6ad6a6fd682d8b5dd12537a32479bbae5d875a87204f148866c695e116c7"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/audit.txt": "64e18bc42a57abec0960d4aac8adaf7303901947cdcd6bbbe2cbb827736a5b09"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/desk.md": "f2d79c6ab1d4fcf4dd63eb2a6ba00ba94391f3a65de4433b0f76a5b2ce522d13",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/cold-read.json": "157b7018d3a0bf691b2a291b9ae9a55c1a9d6b543b011376eec66d97b4592688"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/desk.md": "c357ad51ce7fe011dd2c444ffd832a9327f2bb16c5f2fe8814e2d9aeb41f8674",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/cold-read.json": "710188827d35634dbfe1ca3fc42baa5740d7210b7610a20d5fc1fd86d00b5237"
   },
-  "at": "2026-12-26T18:25:10+00:00",
-  "req": "build-20261226-232448-evening-2026-12-26-v2",
-  "attempt": "51987104385.1",
+  "at": "2026-12-26T20:14:52+00:00",
+  "req": "build-20261227-013641-evening-2026-12-26-v2",
+  "attempt": "52001712189.1",
   "needs_repair": [
-    "slide 3: ‘Lenders could also hold less capital under the proposals.’ — At this point I did not know what capital a lender holds or why holding less would be reli"
+    "slide 1: ‘Gold loan growth falls to about 67%’ — The cover gives no period or starting point, and slide 2 then says the gold loan book grew"
   ]
 }

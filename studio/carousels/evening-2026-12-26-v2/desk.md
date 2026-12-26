@@ -23,3 +23,14 @@ Why: Figures and dates on slides 1 and 3 match the pack, and only the capital te
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T20:14:52+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: e1bafdb8b620c14e
+
+
+Why: The figure and date match the pack, and slide 3's unclear capital line is gone.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
