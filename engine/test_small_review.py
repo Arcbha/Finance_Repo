@@ -53,6 +53,18 @@ def test_the_second_question_gets_every_slide_once_on_a_sheet(post):
     assert second["text"].index("Be brief") < second["text"].index("=== DESK PACK")
 
 
+def test_the_measured_pairs_come_small(post, monkeypatch):
+    pairs = post / "studio/carousels/p/cold-read/measured-pairs.jpg"
+
+    def measured(*a):
+        pairs.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (990, 1920)).save(pairs)
+        return 'The sheet "Measured pairs" above shows each pair.', pairs
+    monkeypatch.setattr(cold_read, "echo_part", measured)
+    second = cold_read.inline_messages("p", True)[1]
+    assert Image.open(post / {i["label"]: i for i in second["images"]}["Measured pairs"]["path"]).size == (660, 1280)
+
+
 def test_a_recheck_of_two_slides_is_under_its_target(post):
     folder = post / "studio/carousels/p/cold-read"
     cold_read.frames(folder.parent)

@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 
 PHASE = "21_small_review"
 SLIDE_W, RECENT_W, TILE_W, ACROSS = 768, 1120, 380, 4
+PAIRS_W = 660                                          # two slides a row: 330 px each, still larger than on the sheet of recent posts
 AGAIN = "Your blind reading is saved and stays as it is. Now judge the same slides against what you could not see before."
 SHORT = "\nBe brief: every sentence you write has at most 20 words, and nothing comes before or after the JSON object."
 
@@ -80,8 +81,8 @@ def shrink(messages, folder):
         return out
     second = rest[0]
     third = [{"label": "Slide 3", "path": rel(reading[3])}] if 3 in reading else []
-    others = [{**im, "path": rel(small(full(im["path"]), folder, RECENT_W, "recent-small.jpg"))} if im["label"] == "Recent posts" else im
-              for im in second["images"]]
+    size = {"Recent posts": (RECENT_W, "recent-small.jpg"), "Measured pairs": (PAIRS_W, "pairs-small.jpg")}
+    others = [{**im, "path": rel(small(full(im["path"]), folder, *size[im["label"]]))} if im["label"] in size else im for im in second["images"]]
     nums = ", ".join(str(n) for n, _ in slides)
     intro = (f"You read slide(s) {nums} of this carousel blind; that reading is saved, stays as it is, and stands at the end of this message. "
              f"The sheet \"Slides\" above shows slide(s) {nums} again, small: judge the pictures on it{', and slide 3 on its larger copy' if third else ''}, "

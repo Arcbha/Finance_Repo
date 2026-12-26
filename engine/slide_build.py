@@ -956,6 +956,17 @@ def leans_back(lines, i):
     return i + 1 < len(lines) and bool(re.search(r"(?<=[a-z] )(?:it|them)\b", lines[i + 1]))
 
 
+def untold(line, above):
+    """a line without the phrase between two commas that the headline or dek above it says already: "short loans it auctions to banks, of
+    different durations, over its other tools" under "RBI to favour repo loans of different durations". A phrase with a figure, a name, a
+    "not", or that opens the next clause stays"""
+    stem = lambda x: {w[:5] for w in re.findall(r"[a-z]{4,}", x.lower())}  # noqa: E731
+    for m in re.finditer(r", (of|with|in|on|from|for|at) ([a-z][a-z '’-]{3,60}),(?= )", line):
+        if stem(m[2]) and stem(m[2]) <= stem(above) and not re.search(r"\b(?:not|no|never|without|only|and|or)\b", m[2]):
+            return line[:m.start()] + line[m.end():]
+    return line
+
+
 def shorten(spec, n, check):
     """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
@@ -1003,6 +1014,7 @@ def shorten(spec, n, check):
     bare = [re.sub(r"\s*\([^()]*\)", "", x) for x in whole]
     asides = sorted({m for x in whole for m in re.findall(r"\s*\([^()]*\)", x)}, key=len)
     tries = [t for t in [[tight(x) for x in whole]] if t != whole]
+    tries += [t for t in [[untold(x, f"{s.get('heading')} . {dek}") for x in whole]] if t != whole]
     tries += [[x.replace(a, "") for x in whole] for a in asides] if len(asides) > 1 else []        # one aside may be enough
     tries += [bare] if bare != whole else []
     for keep in ([whole, bare] if asides else [whole]):

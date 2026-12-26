@@ -168,6 +168,8 @@ def has_anchor(headline, names, companies=()):
         w = re.sub(r"['’]s$", "", w.strip(".’'"))         # "Sebi’s proposal …" names Sebi: read whole it stopped a post with its art bought (E-518)
         if (len(w) >= 2 and w.isupper() and w not in ANCHOR_STOP) or (w in names and w.lower() not in STARTERS):
             return True
+        if re.search(r"[a-z][A-Z]", w):                   # a capital inside a word is a name wherever it stands: PhonePe, opening the line (E-544)
+            return True
     return False
 
 
