@@ -1,0 +1,200 @@
+diff --git a/engine/edition.py b/engine/edition.py
+index 8fa37cb1..aec8ae40 100644
+--- a/engine/edition.py
++++ b/engine/edition.py
+@@ -47,6 +47,8 @@ NUMBER = re.compile(r"[+−-]?₹?\d+(?:,\d+)*(?:\.\d+)?%?")
+ def in_rupees(text):
+     """"3 trillion rupees" and "Rs 3 trillion" are "₹3 trillion": a cover was refused for writing the fact's own sum with the sign (E-381)"""
+     text = re.sub(r"\bRs\.?\s*(?=\d)", "₹", str(text))
++    # "closes at 92.93 per dollar" and "₹92.93 per dollar" are one rate: a slide's sign sent a plan back to Sol (evening-2026-12-24-v4)
++    text = re.sub(r"(?i)(?<![₹$€\d.,])(\d{2,3}\.\d+)(?= (?:per|to the|to a|against the) (?:US )?dollar\b)", r"₹\1", text)
+     return re.sub(r"(?i)(?<![₹$€\d.,])(\d[\d,]*(?:\.\d+)?(?:\s+(?:lakh|crore|million|billion|trillion))*)\s+rupees?\b", r"₹\1", text)
+ 
+ 
+diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
+index 7b941b34..bfcceec7 100644
+--- a/engine/editorial_coordinator.py
++++ b/engine/editorial_coordinator.py
+@@ -330,6 +330,8 @@ def price_headlines(plan, notes):
+ 
+ 
+ LONG_DEK = re.compile(r"slide (\d+): a dek sentence of \d+ words")
++# the cover call writes the cover's headline and is held to this same rule there (creative_director.cover_headlines): the plan's only points it
++COVER_NOTE = re.compile(r"slide 1: (?:a dek sentence of \d+ words|the headline names nothing a reader can check)")
+ JOINT = re.compile(r"(?:, (?:but|and|while|so)| while) (?=(?:the|a|an|their|its|his|her|they|it|[A-Z])\b)")
+ 
+ 
+@@ -550,7 +552,7 @@ def left_to_words(plan, problems, slug, n):
+         return None
+     out = {}
+     for x in problems:
+-        if x.startswith(("clarity: ", "house style: ", "slide 1: ")) and (x[0] != "s" or LONG_DEK.match(x)) or plan.get("deep") and edition_plan.left_to_words(plan, x):
++        if x.startswith(("clarity: ", "house style: ", "slide 1: ")) and (x[0] != "s" or COVER_NOTE.match(x)) or plan.get("deep") and edition_plan.left_to_words(plan, x):
+             continue                                        # a taste note, or a rule on the body that call writes and is held to
+         m = re.match(r"slide (\d+): ", x)
+         k = int(m[1]) if m else 0
+@@ -570,7 +572,7 @@ def still_open(slides, problems):
+     import slide_build
+     left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
+     new = {k for k, r in left.items() if slide_build.retold(r)}             # written whole from another fact
+-    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and LONG_DEK.match(p[m.start():]) or int(m[1]) in new or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
++    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and COVER_NOTE.match(p[m.start():]) or int(m[1]) in new or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
+ 
+ 
+ PREVIOUS_CLOSE = re.compile(r"(?i)(\d%) (below|above) (?:its|the|their) previous close\b")
+@@ -880,12 +882,17 @@ def same_label(a, b):
+ 
+ def bound(low, lab):
+     """the figures the fact ties to a label: the label, at most two words (a verb: "rose", "fell by"), then the figure"""
+-    return [m[1].lstrip("+−-") for m in re.finditer(r"\b" + re.escape(lab.rstrip("s")) + r"s?" + TIGHT, low)]
++    # "the previous record of ₹1.76 lakh crore" is not this year's record: "a record ₹1.93" was refused for it (midday-2026-12-26-v6)
++    old = lab.rstrip("s") in ("record", "high", "low", "peak")
++    return [m[1].lstrip("+−-") for m in re.finditer(r"\b" + re.escape(lab.rstrip("s")) + r"s?" + TIGHT, low)
++            if not (old and (re.search(r"\b(?:previous|earlier|prior|last|old) $", low[:m.start()]) or re.search(r"\byears?\b", m[0])))]
+ 
+ 
+ def bound_elsewhere(low, lab, bare):
+     """another label the fact ties this figure to ("revenue fell 33%" when the slide says "profit −33%")"""
+     for m in re.finditer(r"\b([a-z][a-z&'-]{2,})" + TIGHT, low):
++        if re.search(r"\bplus\b", m[0]):                   # "0.2% of GDP plus 0.3% from arrears": what follows owns it (midday-2026-12-19-v3)
++            continue
+         if not same_label(m[1], lab) and m[1] not in STOP | UNIT and not LABEL_SKIP.match(m[1]) and m[2].lstrip("+−-") == bare:
+             return m[1]
+     return None
+diff --git a/engine/follow.py b/engine/follow.py
+index 0e0d4a4a..502141ec 100644
+--- a/engine/follow.py
++++ b/engine/follow.py
+@@ -188,9 +188,18 @@ def follow_texts(spec):
+     return {k: v for k, v in out.items() if v.strip()}
+ 
+ 
++def job_of(k):
++    try:
++        return json.loads((ROOT / f"studio/jobs/{k}.json").read_text())
++    except (OSError, ValueError):
++        return {}
++
++
+ def history(slug, n=WINDOW):
+-    """the follow lines of the last n OTHER posts (newest first): carousel.json files + the used.json ledger"""
+-    rows = {}
++    """the follow lines of the last n OTHER posts (newest first): carousel.json files + the used.json ledger. A post without a postDate took its
++    file's time, and a fresh checkout stamps every file with today: November's posts filled the fifteen places, a plan was refused for echoing one
++    (premarket-2026-12-24-v2) and midday-2026-12-26-v5 repeated the day before's line unseen"""
++    rows, ledger = {}, used()
+     for cj in CAROUSELS.glob("*/carousel.json"):
+         k = cj.parent.name
+         if post_id(k) == post_id(slug):
+@@ -199,16 +208,21 @@ def history(slug, n=WINDOW):
+             sp = json.loads(cj.read_text())
+         except Exception:  # noqa: BLE001
+             continue
++        job = job_of(k)
++        if job.get("status") == "dead" and k not in ledger:            # it stopped before any reader saw it
++            continue
+         t = follow_texts(sp)
+-        if t:                                        # newest first: the post date, then the file's time
++        if t:                                        # newest first: the post's own day, never the file's (below)
+             mt = datetime.fromtimestamp(cj.stat().st_mtime, timezone.utc)
+-            rows[k] = ((str(sp.get("postDate") or mt.date()) + mt.strftime("T%H:%M:%S")), t)
+-    for k, v in used().items():
++            named = re.search(r"(20\d\d)-?([01]\d)-?([0-3]\d)(?!\d)", k)
++            day = sp.get("postDate") or named and "-".join(named.groups()) or str((ledger.get(k) or {}).get("at") or job.get("started") or mt.date())[:10]
++            rows[k] = (str(day) + mt.strftime("T%H:%M:%S"), t)
++    for k, v in ledger.items():
+         if post_id(k) == post_id(slug):
+             continue
+         t = {x: v[x] for x in ("head", "sub", "s3") if v.get(x)}
+         if t:
+-            rows[k] = (max(v.get("at", ""), rows.get(k, ("", {}))[0]), {**rows.get(k, ("", {}))[1], **t})
++            rows[k] = (rows[k][0] if k in rows else v.get("at", ""), {**rows.get(k, ("", {}))[1], **t})
+     return [(k, at, t) for k, (at, t) in sorted(rows.items(), key=lambda kv: kv[1][0], reverse=True)[:n]]
+ 
+ 
+diff --git a/engine/test_plan_false_refusals.py b/engine/test_plan_false_refusals.py
+new file mode 100644
+index 00000000..22b432b1
+--- /dev/null
++++ b/engine/test_plan_false_refusals.py
+@@ -0,0 +1,80 @@
++"""plans sent back to Sol for a right figure, a cover line the cover call rewrites, or a closing line that echoed a post of last month"""
++import json
++import os
++
++import pytest
++
++import edition
++import editorial_coordinator as ec
++import follow
++
++IPO = ("IPO fundraising in India has reached ₹1.93 lakh crore this calendar year, nearly 10% higher than the previous record of ₹1.76 lakh crore in 2025, "
++       "marking a third consecutive record year after ₹1.6 lakh crore in 2024.")
++PAY = ("A 10% increase in the wage and pension bill could mean a gross fiscal cost of around 0.5% of GDP over FY2028-29, including arrears "
++       "(compare: about 0.2% of GDP annualised plus 0.3% from arrears).")
++
++
++def owner(heading, fact):
++    return [p for p in ec.figure_problems(2, {"heading": heading}, fact, "F05") if "keeps its owner" in p]
++
++
++def test_a_new_record_is_not_the_previous_one():
++    assert not owner("India’s IPOs raise a record ₹1.93 lakh crore", IPO)
++
++
++def test_what_comes_on_top_belongs_to_what_follows():
++    assert not owner("Back pay could cost 0.3% of GDP", PAY)
++
++
++def test_a_moved_figure_is_still_caught():
++    assert owner("Profit fell 33%", "Revenue fell 33% while profit rose 10%.")
++    assert owner("A record ₹300", "The stock hit a record ₹400 after volume of ₹300 crore.")
++
++
++def test_a_rate_is_the_same_with_and_without_its_sign():
++    f = lambda x: ec.nums(edition.in_rupees(x))  # noqa: E731
++    assert f("The rupee closes at ₹92.93 per dollar") <= f("The rupee closed at 92.93 per dollar on Thursday")
++    assert not f("₹94.93 per dollar") <= f("The rupee closed at 92.93 per dollar")
++    assert edition.in_rupees("$2.50 per dollar of sales, 40 per dollar") == "$2.50 per dollar of sales, 40 per dollar"
++
++
++def test_the_covers_plan_line_is_a_note_and_a_wrong_figure_is_not(monkeypatch):
++    import codex_lean
++    import post_budget
++    monkeypatch.setattr(codex_lean, "on", lambda s: True)
++    monkeypatch.setattr(post_budget, "phase_on", lambda *a, **k: True)
++    plan = {"slides": [{"n": k, "cite": "F01"} for k in range(1, 9)]}
++    vague = "slide 1: the headline names nothing a reader can check — say who did what, with the name or the number (‘Why did it fall?’)"
++    assert ec.left_to_words(plan, [vague], "midday-2026-12-26", 8) == {}
++    assert ec.still_open(plan["slides"], ["Writing: " + vague]) == []
++    assert ec.left_to_words(plan, [vague, "slide 1: numbers not in any picked fact: ['7%']"], "midday-2026-12-26", 8) is None
++
++
++@pytest.fixture
++def posts(monkeypatch, tmp_path):
++    def add(slug, line, status="done", **spec):
++        d = tmp_path / "studio/carousels" / slug
++        d.mkdir(parents=True)
++        (d / "carousel.json").write_text(json.dumps({**spec, "slides": [{"type": "cover"}, {}, {}, {"type": "end", "line": line, "cta": "x"}]}))
++        os.utime(d / "carousel.json", (2e9, 2e9))               # a fresh checkout: every file is as new as the clone
++        (tmp_path / f"studio/jobs/{slug}.json").write_text(json.dumps({"status": status, "started": "2026-11-26T15:25:29Z"}))
++    (tmp_path / "studio/jobs").mkdir(parents=True)
++    monkeypatch.setattr(follow, "ROOT", tmp_path)
++    monkeypatch.setattr(follow, "CAROUSELS", tmp_path / "studio/carousels")
++    monkeypatch.setattr(follow, "used", lambda: {"trump-tariff": {"at": "2026-11-26T21:14:05+00:00", "head": "Old line"}})
++    return add
++
++
++def test_the_last_posts_are_the_newest_by_their_own_day(posts):
++    posts("trump-tariff", "Old line")
++    posts("news-tariff", "No day in its name")
++    posts("premarket-2026-12-02", "December line")
++    posts("midday-2026-12-25-v4", "Yesterday's line", postDate="2026-12-25")
++    seen = [k for k, _, _ in follow.history("midday-2026-12-26-v5")]
++    assert seen[:2] == ["midday-2026-12-25-v4", "premarket-2026-12-02"] and set(seen[2:]) == {"trump-tariff", "news-tariff"}
++
++
++def test_a_post_that_died_takes_no_line(posts):
++    posts("premarket-2026-12-22", "Never seen", status="dead")
++    posts("midday-2026-12-24", "Seen")
++    assert [k for k, _, _ in follow.history("midday-2026-12-26")][:1] == ["midday-2026-12-24"] and len(follow.history("midday-2026-12-26")) == 2

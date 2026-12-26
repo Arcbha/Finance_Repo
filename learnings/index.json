@@ -7,6 +7,7 @@
   "DEFERRED": 9,
   "IMPLEMENTED": 5,
   "REVIEWED": 10,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3448,6 +3449,38 @@
      "status": "REVIEWED",
      "at": "2026-12-26T10:56:23+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-five-first-plans-went-back-to-sol-for-faults-that-were-none",
+   "title": "Five first plans went back to Sol for faults that were none, and closing lines are compared with the wrong posts",
+   "area": "engine/follow.py, engine/editorial_coordinator.py, engine/edition.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T10:57:48+00:00",
+   "updated_at": "2026-12-26T10:57:48+00:00",
+   "revision": 1,
+   "key": "d95773d0bb4ff8b0",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-five-first-plans-went-back-to-sol-for-faults-that-were-none/plan-false-refusals.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-five-first-plans-went-back-to-sol-for-faults-that-were-none/replay_first_plans.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:57:48+00:00",
+     "by": "account-2"
     }
    ]
   },
