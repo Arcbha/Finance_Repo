@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-tell-a-financial-period-in-months-only-where-the-article-sho",
+ "history": [
+  {
+   "at": "2026-12-26T10:32:06+00:00",
+   "status": "VERIFIED",
+   "main_commit": "040b018b2d363b4dc52dd50080c5e3a8edbb9bc7",
+   "reason": "Replay of 35 saved posts on actual facts: 42 facts hold a period code, 10 get their months, 2 slide lines change, no new finding opens. Siemens gets none. No evidence means no months, as asked.",
+   "after": 3
+  }
+ ]
+}
