@@ -510,6 +510,26 @@ def builder():
 
 
 STAMP = "build/.builder"
+SET = "build/.set.json"        # {slide: hash of the page its picture was taken of}
+
+
+def pages(spec, d):
+    """{slide: hash of its page as this carousel.json makes it now}"""
+    import hashlib
+    S = spec.get("slides") or []
+    return {str(n): hashlib.sha256(page(spec, Path(d), [n]).encode()).hexdigest()[:16] for n in range(1, len(S) + 1) if composable(S[n - 1], n, len(S))}
+
+
+def reworded(d):
+    """slides whose words or picture changed in carousel.json after their picture was taken, by a person or another thread. The render stage took the
+    old picture again, so the review's old findings still stood and its old words went over the corrected ones (evening-2026-12-24-v4,
+    midday-2026-12-25-v2, E-575). [] for a post set before this record existed"""
+    try:
+        was = json.loads((Path(d) / SET).read_text())
+        now = pages(json.loads((Path(d) / "carousel.json").read_text()), d)
+    except (OSError, ValueError, KeyError, SystemExit):      # a picture that is missing is the art stage's to report
+        return []
+    return [int(n) for n in now if was.get(n) != now[n]]
 
 
 def stale(d):
@@ -554,6 +574,10 @@ def main():
             changed = True
     if changed:
         cj.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
+    now = pages(spec, d)
+    was = json.loads((d / SET).read_text()) if (d / SET).is_file() else {}
+    if nums == all_nums or was:                # a partial run on an old post cannot vouch for the slides it did not set
+        (d / SET).write_text(json.dumps({n: now[n] if int(n) in nums else was.get(n) for n in now}) + "\n")
     if nums == all_nums:                       # every page set by this builder; a partial run leaves the older stamp
         (d / STAMP).write_text(builder() + "\n")
     print(f"rendered {len(files)} slide(s) → build/slide-<n>.png")

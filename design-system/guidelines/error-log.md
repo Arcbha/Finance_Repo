@@ -3880,3 +3880,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a road barrier named first in the action lifts from the cover's own pixels. Code finds the striped bar and the end its post holds, turns it straight, covers what is above and closes the strip below. Refused when only a part of the bar is found, the post's end is unclear, or the bar would rise behind the words; then a clip is bought as before.
 - Measured on the saved cover, in rehearsal: poster.py passes it, peak 7.7 %, mean 4.6 %, 0 % of the words covered. Of three saved barrier covers it lifts this one and refuses two, which keep their bought clip.
 - Check: engine/test_barrier_boom.py.
+
+## E-575 · 2026-12-26 · Words corrected in a saved post were not drawn, and the review's old words replaced them
+
+- Symptom: slides 2 and 6 of midday-2026-12-25-v2 were corrected by hand after its review. In rehearsal the next request took the slide pictures from before the correction, saw "nothing changed" there, let the old findings stand and printed the review's own old words over the corrected ones. evening-2026-12-24-v4 slide 7 the same.
+- Cause: the render stage sets the pages again only when the page builder changed or code itself fixed a line. A correction by a person or another thread was invisible to it.
+- Rule: a slide's picture carries a record of the page it was taken of (build/.set.json). When carousel.json would make another page now, the render stage runs, whatever the request names, and the slide is set again, free; slides nobody touched keep the picture their review passed. The review's findings on it then belong to words that are gone. Posts set before this record behave as before.
+- Check: engine/test_reworded_slides.py.
