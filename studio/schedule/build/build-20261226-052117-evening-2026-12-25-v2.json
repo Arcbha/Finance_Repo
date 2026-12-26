@@ -1,10 +1,13 @@
 {
- "slug": "evening-2026-12-25-v2",
- "kind": "evening",
- "note": "Editor's story link: https://www.livemint.com/companies/news/eqtbacked-straive-files-drhp-for-rs-3-000-crore-ipo-entire-issue-to-be-ofs-check-details-11798201224079.html",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T05:21:17+05:30",
- "status": "pending",
- "why": "RESERVE weekend test 3, attempt 4: every line the first review asked for is printed by code (E-433, E-434); a new take of the still cover, then one look."
+  "slug": "evening-2026-12-25-v2",
+  "kind": "evening",
+  "note": "Editor's story link: https://www.livemint.com/companies/news/eqtbacked-straive-files-drhp-for-rs-3-000-crore-ipo-entire-issue-to-be-ofs-check-details-11798201224079.html",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T05:21:17+05:30",
+  "status": "running",
+  "why": "RESERVE weekend test 3, attempt 4: every line the first review asked for is printed by code (E-433, E-434); a new take of the still cover, then one look.",
+  "started": "2026-12-26T06:02:08+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
