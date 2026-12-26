@@ -1,0 +1,151 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No price move: a regulator's draft that would make covered staff wait. The colour is bright and alert, not alarmed.",
+  "news": "Sebi proposed on 24 December 2026 to extend automated PAN freezes to all unpublished price-sensitive information; the top 1,000 listed companies, excluding benchmark constituents, start on July 1, 2027.",
+  "brand": "Taste sheet 20261128-191440-shots-43: outlined commuters in flat, cheerful colour, borrowed as drawing language only.",
+  "sector": "Signal yellow stands for 'wait'; violet is the barrier that does the blocking.",
+  "moment": "Midday: flat, clear light, no dusk and no gloom.",
+  "hook_word": "'freeze' or 'block' in deep violet on signal yellow, about 7:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0462",
+   "p0466"
+  ],
+  "how": "p0462: amber FAB95B pushed to a cleaner signal yellow FFD84A, and navy 1A3263 lifted to the blue 1F4FA3. p0466: pale yellow FFFDCE deepened to the lemon tint FFF7B8. Violet is added as the yellow's opposite; no seed is copied."
+ },
+ "theme": "signal-yellow-violet-barrier",
+ "accent": "#7C4DDB",
+ "accent_text": "#55259A",
+ "accent_hi": "#7C4DDB",
+ "counter": "#1F4FA3",
+ "counter_text": "#1F4FA3",
+ "counter_hi": "#1F4FA3",
+ "gain": "#0B6B4F",
+ "loss": "#A8231C",
+ "ground": [
+  "#FBFCFD",
+  "#FFF7B8",
+  "#E9EDF2"
+ ],
+ "base": "#FBFCFD",
+ "type": "#17182B",
+ "type_soft": "#4A4C63",
+ "scrim": "rgba(251,252,253,0.92)",
+ "hairline": "rgba(23,24,43,0.16)",
+ "roles": {
+  "signal_yellow": {
+   "hex": "#FFD84A",
+   "role": "cover FIELD and the closing slide's ground; ink and deep violet both read on it"
+  },
+  "barrier_violet": {
+   "hex": "#7C4DDB",
+   "role": "OBJECT paint only: the boom's stripes or the window shutters; never small text"
+  },
+  "deep_violet": {
+   "hex": "#55259A",
+   "role": "the tension word and key dates as text"
+  },
+  "blue": {
+   "hex": "#1F4FA3",
+   "role": "secondary text accent for dates and the scooter's paint"
+  },
+  "lemon_tint": {
+   "hex": "#FFF7B8",
+   "role": "inner slide ground, a pale echo of the cover"
+  },
+  "silver": {
+   "hex": "#E9EDF2",
+   "role": "cool neutral inner slide ground"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#17182B",
+  "wordmark": "#17182B",
+  "date": "#17182B",
+  "note": "Ink chrome on every slide, with no box behind it."
+ },
+ "explainer": {
+  "ground": [
+   "#FBFCFD",
+   "#FFF7B8"
+  ],
+  "type": "#17182B",
+  "type_soft": "#4A4C63",
+  "accent_role": "55259A for what would be blocked",
+  "counter_role": "1F4FA3 for dates and next steps",
+  "hairline": "rgba(23,24,43,0.16)"
+ },
+ "seedream": "Contemporary editorial illustration, confident dark ink outlines, flat cheerful colour with light paper grain, simple rounded figures, signal yellow field, violet and white barrier, blue and white accents, even midday light, no text, no letters, no logos",
+ "seedream_c": "Real architectural photograph, painted wooden shutters on a smooth signal yellow wall, crisp midday sun, natural wood and paint texture, violet and yellow only, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FFD84A",
+    "accent": "#55259A"
+   },
+   "note": "cover a: yellow field, violet boom, ink type. cover c: yellow wall, violet shutters, ink type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBFCFD",
+    "accent": "#1F4FA3"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFF7B8",
+    "accent": "#55259A"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E9EDF2",
+    "accent": "#55259A"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FBFCFD",
+    "accent": "#1F4FA3"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FFF7B8",
+    "accent": "#1F4FA3"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E9EDF2",
+    "accent": "#55259A"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FFD84A",
+    "accent": "#55259A"
+   }
+  }
+ },
+ "rhythm": "1 yellow · 2 paper · 3 lemon · 4 silver · 5 paper · 6 lemon · 7 silver · 8 yellow",
+ "rejected": "Pink, magenta, peach, leaf green and teal covers rest after the recent posts, as do lavender and mint inner grounds. Red is kept for losses because a draft rule is not a fall. Cream, tan and brown are out by house rule.",
+ "approved": [
+  "#17182B",
+  "#4A4C63",
+  "#FFD84A",
+  "#7C4DDB",
+  "#55259A",
+  "#1F4FA3",
+  "#FBFCFD",
+  "#FFF7B8",
+  "#E9EDF2",
+  "#0B6B4F",
+  "#A8231C"
+ ],
+ "madeBy": "creative-director"
+}

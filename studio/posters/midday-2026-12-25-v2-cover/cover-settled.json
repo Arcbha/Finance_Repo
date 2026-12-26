@@ -1,0 +1,197 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The family at the barrier",
+   "idea": "An office worker, spouse and child sit on one scooter, stopped by a huge lowered barrier. The proposal covers designated persons and their immediate relatives, so the whole family waits together.",
+   "beats": "First the giant violet boom, then the family stuck behind it, then the word 'freeze'.",
+   "alt": "Illustration of an Indian office worker with spouse and child on a blue scooter, waiting behind a giant violet and white striped barrier on a yellow background.",
+   "art": {
+    "prompt": "Contemporary editorial illustration with confident dark ink outlines, flat cheerful colour and light paper grain. An Indian office worker in a white shirt with a plain blank lanyard sits on a blue scooter, spouse and small child seated behind, all three looking patiently at a gigantic lowered road barrier boom right in front of them. The boom is very thick, striped violet and white, spans almost the full width of the picture and is hinged on a sturdy violet post at the right. The whole scene sits in the upper half of the frame, below a narrow empty strip at the very top. The entire lower half is one flat, empty, uniform signal yellow field, hex FFD84A, and the background behind the figures is the same yellow. Even midday light, simple shapes, only one vehicle, no other people, no text, no letters, no logos.",
+    "ref": [
+     "studio/editor-assets/midday-2026-12-25-v2/taste-20261128-191440-shots-43-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 0%"
+   },
+   "label": {
+    "text": "25 December · Midday",
+    "x": 60,
+    "y": 700,
+    "size": 28,
+    "w": 336,
+    "plate": "base"
+   },
+   "claim": {
+    "lines": [
+     "Sebi seeks wider",
+     "trading *freeze* for",
+     "company staff"
+    ],
+    "x": 60,
+    "y": 768,
+    "w": 966,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Some staff and close relatives would pause",
+     "trades in their company’s shares. The draft",
+     "covers all unpublished price-sensitive news."
+    ],
+    "x": 60,
+    "y": 1090,
+    "w": 966,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Ink-outlined flat editorial illustration",
+     "kept": "The friendly outlined commuters and flat, bright colour of the bookmark",
+     "fresh": "A new scene, a new palette and one oversized barrier that carries the news"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "No offered picture clearly shows people being stopped or made to wait, so using one as the base would hide the news. The commuter picture lends its drawing style instead.",
+     "taste": {
+      "from": "20261128-191440-shots-43",
+      "took": "Dark outlines, flat cheerful colour and ordinary people sharing a journey"
+     }
+    }
+   },
+   "motion": {
+    "action": "The giant striped boom sways gently on its post, its free end rising a few degrees and settling back, in one slow, steady repeating cycle.",
+    "still": "The family, the scooter, the yellow ground and all text fields stay still."
+   },
+   "echo": {
+    "element": "The scooter family and the violet striped barrier",
+    "s3": "Off the parked scooter, the family sits beside the closed barrier sharing a tiffin, settled in for a longer wait."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The trading window is shut",
+   "idea": "Companies call the no-trade period a 'trading window closure'. A real window with heavy violet shutters makes that phrase literal.",
+   "beats": "First the yellow wall, then the big violet shutters, then the word 'block'.",
+   "alt": "Photograph of a wide window with violet wooden shutters pulled almost shut on a bright yellow wall.",
+   "art": {
+    "prompt": "Real architectural photograph, straight-on view of one wide window in a smooth signal yellow painted wall, hex FFD84A. Two large, heavy violet wooden shutters are pulled almost shut, the right leaf slightly ajar on strong iron hinges. The window is centred in the middle band of the frame, wide and imposing. The top two fifths and the bottom fifth of the frame are plain, empty, evenly lit yellow wall. Crisp midday sun, a short soft shadow beneath the sill, real paint and wood grain, no people, no plants, no curtains, no text, no letters, no logos.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "25 December · Midday",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 336
+   },
+   "claim": {
+    "lines": [
+     "Sebi would *block*",
+     "more staff trades",
+     "from July 2027"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 966,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "Some staff and close relatives would pause",
+     "trades in their company’s shares. The draft",
+     "covers all unpublished price-sensitive news."
+    ],
+    "x": 60,
+    "y": 1090,
+    "w": 966,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Real architectural photograph",
+     "kept": "One bold object on one saturated colour field, as on many taste-sheet posters",
+     "fresh": "The market term 'trading window' shown as a real shuttered window"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-43",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-12"
+     ],
+     "chose": null,
+     "why": "The wild option needs a literal window, and no offered picture clearly shows one.",
+     "taste": {
+      "from": "20261130-173110-shots-03",
+      "took": "A single calm subject with generous empty space around it"
+     }
+    }
+   },
+   "motion": {
+    "action": "The large right shutter leaf swings slowly on its hinges a few degrees outward and back, in one steady repeating cycle.",
+    "still": "The left shutter, the wall, the window frame and all text fields stay still."
+   },
+   "echo": {
+    "element": "The violet window shutters",
+    "s3": "Seen from inside an office, the shutters are fully closed, with thin sunlight falling across an empty chair."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The barrier says 'blocked' at a glance, and the family adds the detail that relatives are covered too. The boom is one large object with one simple movement. Option c is cleaner, but it relies on readers knowing the phrase 'trading window'."
+}

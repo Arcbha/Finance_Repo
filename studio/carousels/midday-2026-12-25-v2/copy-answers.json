@@ -1,0 +1,52 @@
+{
+ "slug": "midday-2026-12-25-v2",
+ "answers": {
+  "2": {
+   "what": "Sebi proposed that the top 1,000 listed companies outside benchmark indices come under the extended framework from July 1, 2027.",
+   "why": "Sebi proposed a phased rollout after index constituents.",
+   "care": "The rule would reach many more listed companies, so more people's trading pauses would be tied to raw information events.",
+   "compared_with": "Benchmark constituents, who are covered first.",
+   "fact": "F04"
+  },
+  "3": {
+   "what": "Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level to all unpublished price-sensitive information events.",
+   "why": "Sebi sought to prevent insider trading during trading window closures linked to such events.",
+   "care": "Staff and their immediate relatives would lose the ability to trade through more pauses than just results season.",
+   "compared_with": "Closures for declaring financial results of listed companies only.",
+   "fact": "F01"
+  },
+  "4": {
+   "what": "The proposed framework freezes PANs at the securities level during trading window closures for unpublished price-sensitive information events.",
+   "why": "To stop insider trading while a company's information is not yet public.",
+   "care": "Anyone with a flagged PAN cannot trade that company's shares during the pause.",
+   "compared_with": null,
+   "fact": "F01"
+  },
+  "5": {
+   "what": "Companies listing after the circular's issuance would be covered from the first day of the second quarter following their listing quarter.",
+   "why": "Sebi proposed a phased rollout.",
+   "care": "Newly listed companies would know their start date from the quarter they list in.",
+   "compared_with": "The listing quarter itself.",
+   "fact": "F07"
+  },
+  "6": {
+   "what": "The next 1,000 companies would come under the extended framework from October 1, 2027.",
+   "why": "Sebi proposed a phased rollout.",
+   "care": "Investors in these companies face the extended trading pauses three months after the first batch.",
+   "compared_with": "The first 1,000 companies, starting July 1, 2027.",
+   "fact": "F05"
+  },
+  "7": {
+   "what": "Sebi has sought public comments on the proposals and the draft circular by January 14, 2027.",
+   "why": null,
+   "care": "Investors and listed companies can still shape the rules before they take effect.",
+   "compared_with": null,
+   "fact": "F08"
+  }
+ },
+ "left": {
+  "4": [
+   "“UPSI” is an abbreviation nobody explains: say what it is in a few words, or leave it out"
+  ]
+ }
+}
