@@ -7,6 +7,15 @@
    "key": "72f6dd4b2a24355f",
    "reason": "Sent to the thread: Find the next token and call leaks v2",
    "finding_commit": "aaefe3dc806b8551da215c678fb752a258352427"
+  },
+  {
+   "at": "2026-12-26T10:06:12+00:00",
+   "status": "ADAPTED",
+   "key": "72f6dd4b2a24355f",
+   "reason": "Own version: up to three more lent pictures when only contrast refuses the cover options",
+   "finding_commit": "89e9abaf733378c5854b2b0b2cd380c82bba9194",
+   "reproduced": "unit tests; the saved post's dry run reads the audit to its end, but its first lent picture may have passed here",
+   "overlap": "none"
   }
  ]
 }
