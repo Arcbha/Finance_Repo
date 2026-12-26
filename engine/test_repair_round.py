@@ -1686,3 +1686,52 @@ def test_the_desks_own_telling_of_the_move_is_no_next_definition(post, own):
     assert not worn()
     look("FIX", "A slice is your part of the company.")                      # a definition again, without the slide's figure
     assert worn()
+
+
+def test_the_reviews_will_becomes_the_articles_plans_to():
+    """"says it will prioritise these" was refused where the source says "plans to", and three paid answers after it were two words too long
+    (evening-2026-12-21-v5, slide 7). A promise no word of the source replaces stays refused"""
+    fact = "The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said."
+    s = {"type": "clip", "heading": "RBI to favour repo loans of different durations", "dek": "Bank funding teams have certificates of deposit coming due.", "block": "para",
+         "copy": ["The RBI plans to favour these loans over its other cash tools."], "fact": fact, "who": "bank funding teams"}
+    said = {"copy": ["A person familiar with RBI thinking says it will prioritise these over other cash tools."]}
+    spec = {"slug": "x", "slides": [{"type": "cover"}, s, {"type": "end"}]}
+    note, why = rr.one_answer(spec, 2, [rr.finding("copy", "desk: replace the body", 2)], said, {}, None, theirs=True)
+    assert not why and spec["slides"][1]["copy"] == ["A person familiar with RBI thinking says it plans to prioritise these over other cash tools."]
+
+
+def phonepe():
+    o = {"claim": {"lines": ["PhonePe *swings*", "to a ₹201 crore", "net profit"], "x": 60, "w": 800, "size": 96},
+         "dek": {"lines": ["It lost ₹1,684 crore a year earlier.", "An IPO could follow in early 2027."], "x": 60, "w": 800, "size": 44}}
+    fact = "F01 | PhonePe reported a ₹201 crore net profit in H1FY27 (compare: A loss of ₹1,684 crore a year earlier). | S01 · values 27 ₹1,684 ₹201 · F07 | PhonePe's IPO is likely in early 2027. · values 2027"
+    slides = [{"type": "cover", "fact": fact, "cite": "F01"},
+              {"type": "clip", "cite": "F01", "block": "rows", "heading": "PhonePe reverses its loss", "rows": [{"name": "Period covered", "value": "April–September 2026"}, {"name": "Loss", "value": "₹1,684 crore"}]},
+              {"type": "clip", "cite": "F07", "block": "para", "heading": "PhonePe could list in early 2027", "copy": ["It may list by February 2027."]}, {"type": "end"}]
+    return o, {"slug": "x", "slides": slides}
+
+
+def test_a_cover_takes_the_months_the_review_asks_for():
+    """the review asked which months the profit covers. No answer could pass: a new figure was refused in a cover dek, and both answers kept
+    the old loss and the old IPO date beside the months, too long for their seat (evening-2026-12-24-v2 ended needs-repair)"""
+    o, spec = phonepe()
+    answer = {"dek": ["The ₹201 crore profit covers April–September 2026.", "It lost ₹1,684 crore a year earlier, and an IPO could follow in early 2027."]}
+    note, why = rr.one_answer(spec, 1, [rr.finding("copy", "desk: say the profit covers April–September 2026", 1)], answer, {}, {"option": o})
+    assert not why and rr.said(o["dek"]["lines"]) == "The profit covers April–September 2026. It lost ₹1,684 crore a year earlier."
+    assert spec["slides"][0]["fact"].endswith(" 2026")                                         # the render reads the figures there
+
+
+@pytest.mark.parametrize("dek", [["The profit covers April–September 2025.", "It lost ₹1,684 crore a year earlier."],            # months no slide prints
+                                 ["The profit covers April–September 2026.", "It lost ₹1,900 crore a year earlier."],            # a figure no fact has
+                                 ["It lost money a year earlier.", "An IPO could follow in early 2027."]])                       # a figure gone, nothing dated
+def test_a_covers_other_figures_stay_locked(dek):
+    o, spec = phonepe()
+    before = json.dumps(o)
+    assert rr.one_answer(spec, 1, [rr.finding("copy", "desk: say which months", 1)], {"dek": dek}, {}, {"option": o})[1] and json.dumps(o) == before
+
+
+def test_a_figure_only_the_cover_tells_is_not_cut_to_make_room():
+    o, spec = phonepe()
+    spec["slides"][2] = {"type": "clip", "cite": "F07", "block": "para", "heading": "PhonePe could list soon", "copy": ["It may list."]}        # 2027 stands nowhere else
+    answer = {"dek": ["The ₹201 crore profit covers April–September 2026.", "It lost ₹1,684 crore a year earlier, and an IPO could follow in early 2027."]}
+    assert not rr.one_answer(spec, 1, [rr.finding("copy", "desk: say which months", 1)], answer, {}, {"option": o})[1]
+    assert rr.said(o["dek"]["lines"]) == "The profit covers April–September 2026. An IPO could follow in early 2027."            # slide 2 has the loss
