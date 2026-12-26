@@ -99,3 +99,31 @@ def test_capital_is_explained_where_a_lender_holds_less_of_it():
     assert "less capital" in cc.unexplained(s("Lenders could also hold less capital under the proposals."))[2][0]
     assert not cc.unexplained(s("Lenders could also hold less capital, their own money set aside for losses."))
     assert not cc.unexplained(s("The company raised venture capital."))
+
+
+def test_the_writers_loop_moves_it_and_asks_only_for_the_later_slide(post, tmp_path, monkeypatch):
+    import json
+
+    import slide_build as sb
+    slides = post
+    for n, s in enumerate(slides[1:-1], 2):
+        s.update(type="clip", component=f"BODY {n}", cite="F01", kicker="Trade pact terms", layout="stack-bottom", art="a harbour at work",
+                 picture={"subject": "a harbour", "kind": "literal", "why": "trade moves by sea"})
+        s["said"] = s.pop("copy")
+    slides[1]["lockedCopy"] = {k: slides[1][k] for k in ("heading", "dek")}
+    said = {str(n): {"kicker": s["kicker"], "art": s["art"], "picture": s["picture"], "copy": s.pop("said")} for n, s in enumerate(slides[1:-1], 2)}
+    (tmp_path / "carousel.json").write_text(json.dumps({"slug": "p", "plannedBy": "editorial-coordinator", "slides": slides}))
+    (tmp_path / "facts.json").write_text(json.dumps({"facts": [{"id": "F01", "text": "The EU and India signed.", "status": "OK"}]}))
+    monkeypatch.setattr(sb, "folder", lambda slug: tmp_path)
+    monkeypatch.setattr(sb, "check_all", lambda sp, nums, pack, allowed: {n: ["no copy"] for n in nums if not sp["slides"][n - 1].get("copy")})
+    monkeypatch.setattr(cc, "on", lambda slug: True)
+    monkeypatch.setattr(cc, "read", lambda sl, pack=None, nums=None, slug="": {n: p for n, p in {**cc.unexplained(sl[:-1]), **cc.repeats(sl[:-1])}.items() if nums is None or n in nums})
+    new, asked = "EU businesses gain a clearer view of the Indian market.", []
+
+    def ask(msg):
+        asked.append(msg)
+        return (said if len(asked) == 1 else {"4": {"copy": [new]}}), {}
+    assert sb.plan("p", ask_fn=ask) == 0
+    done = json.loads((tmp_path / "carousel.json").read_text())["slides"]
+    assert SUB in " ".join(done[1]["copy"]) and done[3]["copy"] == [new]
+    assert len(asked) == 2 and "says slide 2 again" in asked[1] and "explained only on" not in asked[1]
