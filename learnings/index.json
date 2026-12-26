@@ -7,7 +7,7 @@
   "DEFERRED": 9,
   "IMPLEMENTED": 2,
   "REVIEWED": 7,
-  "SUBMITTED": 2,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4430,6 +4430,31 @@
      "status": "CLOSED",
      "at": "2026-12-26T08:40:44+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-urgent-the-running-karur-vysya-post-tells-last-year-s-low-as",
+   "title": "Urgent - the running Karur Vysya post tells last year's low as this week's",
+   "area": "engine/slide_build.py, engine/meaning_words.py",
+   "priority": "P0",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T10:43:49+00:00",
+   "updated_at": "2026-12-26T10:43:49+00:00",
+   "revision": 1,
+   "key": "bf6d07d9a723f222",
+   "files": {},
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:43:49+00:00",
+     "by": "account-2"
     }
    ]
   },
