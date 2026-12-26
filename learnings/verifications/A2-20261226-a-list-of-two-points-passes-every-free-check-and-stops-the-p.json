@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-list-of-two-points-passes-every-free-check-and-stops-the-p",
+ "history": [
+  {
+   "at": "2026-12-26T07:43:58+00:00",
+   "status": "VERIFIED",
+   "main_commit": "8f798368a5698665638f7ca382e745e9c17e3c33",
+   "reason": "Main 8f798368, actual saved slide 6 of postmarket-2026-12-17-v2: the words check now refuses the two-line list ('numbered with 2 items (3-5)'), and the slide on main has its third line back, a 2.16% slump the session before, which its fact F04 states. The dry-run part is a separate finding.",
+   "after": 3
+  }
+ ]
+}
