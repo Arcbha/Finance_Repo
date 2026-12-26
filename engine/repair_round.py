@@ -1170,7 +1170,7 @@ def without_gift(lines):
     premarket-2026-12-23 answered in one paragraph, and the Brent sentence would have gone with the GIFT one, E-166)"""
     if not any("GIFT Nifty" in str(x) for x in lines):
         return list(lines)
-    kept = [" ".join(t for t in re.split(r"(?<=[.!?])\s+", str(x)) if "GIFT Nifty" not in t).strip() for x in lines]
+    kept = [" ".join(t for t in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", str(x)) if "GIFT Nifty" not in t).strip() for x in lines]
     return [x for x in kept if x]
 
 
@@ -1366,7 +1366,7 @@ def without_worn(s, found):
     if BODY.get(s.get("block"), "copy") != "copy" or not isinstance(body, list):
         return []
     gone = [repair.flat(f["what"].split("”")[0].removeprefix("reader: “")) for f in found if f.get("worn")]
-    parts = [re.split(r"(?<=[.!?])\s+", str(x)) for x in body]
+    parts = [re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", str(x)) for x in body]
     left = [[y for y in p if repair.flat(y) not in gone] for p in parts]
     out = [" ".join(p) for p in left if p]
     if left == parts or not out or len(" ".join(out).split()) < 8 or not repair.numbers(" ".join(out)):
@@ -1534,7 +1534,7 @@ def on_follow_slide(s, dek):
     """whole sentences only, as many as the follow slide holds beside its follow line: one word over cost the round its other repairs too
     (midday-2026-12-20-v2, E-341)"""
     from carousel import words
-    parts = re.split(r"(?<=[.!?])\s+", dek.strip())
+    parts = re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", dek.strip())
     while len(parts) > 1 and words(f"{s.get('line', '')} {' '.join(parts)}") > FOLLOW_WORDS:
         parts.pop()
     return " ".join(parts)
@@ -1550,7 +1550,7 @@ def with_meaning(old, new, worse):
     terms = {(a or b).lower().rstrip("s") for x in worse for a, b in UNEXPLAINED.findall(x)}
     if not terms or any(not UNEXPLAINED.search(x) for x in worse) or not isinstance(old, str):
         return []
-    lines, out = re.split(r"(?<=[.!?])\s+", new.strip()), []
+    lines, out = re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", new.strip()), []
     for clause in re.split(r"[;.!?]\s*", old):
         if not (hit := [x for x in terms if re.search(rf"\b{x}s?\b", clause, re.I)]) or not re.search(r"\b(?:is|are|means?)\b", clause):
             continue

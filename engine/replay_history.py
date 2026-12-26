@@ -355,13 +355,17 @@ def child(row, fast, env):
     t0 = time.time()
     if not row["testable"]:
         return one(row)
-    try:
-        r = subprocess.run([sys.executable, "-W", "ignore", __file__, "one", row["id"], *(["--fast"] if fast else [])], cwd=ROOT, env=env,
-                           capture_output=True, text=True, timeout=LIMIT_S)
-        got = next((json.loads(x[7:]) for x in r.stdout.splitlines() if x.startswith("RESULT ")), None)
-        why = (r.stderr.strip().splitlines() or ["no output"])[-1][:240]
-    except subprocess.TimeoutExpired:
-        got, why = None, f"no result in {LIMIT_S // 60} minutes"
+    for wait in (5, 20, 0):             # git was busy elsewhere for a moment: the card of 26 Dec 04:50 IST counted a build as broken for it (E-443)
+        try:
+            r = subprocess.run([sys.executable, "-W", "ignore", __file__, "one", row["id"], *(["--fast"] if fast else [])], cwd=ROOT, env=env,
+                               capture_output=True, text=True, timeout=LIMIT_S)
+            got = next((json.loads(x[7:]) for x in r.stdout.splitlines() if x.startswith("RESULT ")), None)
+            why = (r.stderr.strip().splitlines() or ["no output"])[-1][:240]
+        except subprocess.TimeoutExpired:
+            got, why = None, f"no result in {LIMIT_S // 60} minutes"
+        if got or not wait or "git process" not in why:
+            break
+        time.sleep(wait)
     got = got or {"id": row["id"], "original": "untested", "completed": False, "stopped_at": "", "lines": ["the replay itself broke: " + why], "broken": True}
     return {**got, "seconds": round(time.time() - t0)}
 
