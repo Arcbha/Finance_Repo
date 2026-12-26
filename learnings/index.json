@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 2,
+  "ADAPTED": 1,
   "CLOSED": 57,
   "DEFERRED": 9,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "REVIEWED": 11,
   "SUBMITTED": 2,
   "WITHDRAWN": 1
@@ -2698,15 +2698,17 @@
    "title": "A cover call that broke in the role server ended the build as an unreadable answer",
    "area": "engine/studio_role.py (handle, call_role_server)",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Own fix, E-509: one RoleFailure class, and the server always answers; a call left as sent does not block another run (paid_calls.dead)",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    763
+   ],
+   "outcome": "a limit parks the build until its reset; test in engine/test_limit_not_crash.py",
    "related": null,
    "submitted_at": "2026-12-26T10:07:23+00:00",
-   "updated_at": "2026-12-26T10:39:12+00:00",
+   "updated_at": "2026-12-26T10:39:17+00:00",
    "revision": 1,
    "key": "cf11d28aa61e837a",
    "files": {
@@ -2728,6 +2730,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T10:39:12+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T10:39:17+00:00",
      "by": "account-1"
     }
    ]

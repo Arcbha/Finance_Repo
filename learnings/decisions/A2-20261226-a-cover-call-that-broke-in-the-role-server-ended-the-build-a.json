@@ -16,6 +16,16 @@
    "reason": "Own fix, E-509: one RoleFailure class, and the server always answers; a call left as sent does not block another run (paid_calls.dead)",
    "finding_commit": "f8649bdb84411f84eea44981b3c7e8f90fc60c14",
    "reproduced": "yes, from the run's log"
+  },
+  {
+   "at": "2026-12-26T10:39:17+00:00",
+   "status": "IMPLEMENTED",
+   "key": "cf11d28aa61e837a",
+   "reason": "Merged",
+   "finding_commit": "1a046416288ce24a2a4c6a2917954f05ae1b6e14",
+   "pr": "763",
+   "commit": "5fdf27138b68409b18d1446885c232ffa4023dd4",
+   "outcome": "a limit parks the build until its reset; test in engine/test_limit_not_crash.py"
   }
  ]
 }
