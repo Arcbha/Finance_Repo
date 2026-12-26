@@ -1,0 +1,14 @@
+{
+ "finding": "A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t",
+ "history": [
+  {
+   "at": "2026-12-26T10:12:55+00:00",
+   "status": "REVIEWED",
+   "key": "f9556e4820fd6b93",
+   "reason": "Sent to the thread: Cut midday and evening post costs v2",
+   "finding_commit": "627d31ebc449849ec240b1d30a7936f2a306544d",
+   "reproduced": "Yes: F07 in the saved facts of midday-2026-12-26-v6 is Baanganga Gold's offer, from S02",
+   "overlap": "PR 763 (E-514)"
+  }
+ ]
+}
