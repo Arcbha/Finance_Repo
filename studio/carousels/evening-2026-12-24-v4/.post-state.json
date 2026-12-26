@@ -141,11 +141,74 @@
     "07.png": "507d9e5fd9cb8da481d4cbb7c7ef123131dcb21dff36aed421bb0d073cf235c6",
     "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
    }
+  },
+  {
+   "at": "2026-12-26T20:23:59+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "stage": "review",
+   "fixed": [
+    "slide 7: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "97d00514278a15848fed66752c0cf51aa7e98ee6320c2b7c710acc2d57802e01",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   }
+  },
+  {
+   "at": "2026-12-26T20:25:14+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "stage": "review",
+   "fixed": [
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "2392efbe6331b7dd7332d1c01f7e803ae5524e0796b8d19b82288ee3a54f1d6e",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   }
+  },
+  {
+   "at": "2026-12-26T20:26:32+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "stage": "review",
+   "fixed": [
+    "slide 7: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "fb227396bb8499217f74156b651e82f4ce609331dc9ff44297574e7a33d82e5b",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 5,
+  "changed": 9,
   "repair": 1
  },
  "decisions": [
@@ -223,6 +286,47 @@
    "why": "slides 1, 7 changed since the last look",
    "slides": [
     1,
+    7
+   ]
+  },
+  {
+   "at": "2026-12-26T20:22:42+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "action": "changed",
+   "why": "slides 1, 7 changed since the last look",
+   "slides": [
+    1,
+    7
+   ]
+  },
+  {
+   "at": "2026-12-26T20:24:00+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "action": "changed",
+   "why": "slides 7 changed since the last look",
+   "slides": [
+    7
+   ]
+  },
+  {
+   "at": "2026-12-26T20:25:14+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "action": "changed",
+   "why": "slides 7 changed since the last look",
+   "slides": [
+    7
+   ]
+  },
+  {
+   "at": "2026-12-26T20:26:33+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "action": "changed",
+   "why": "slides 7 changed since the last look",
+   "slides": [
     7
    ]
   }
@@ -410,6 +514,122 @@
      "Fixing next year’s dollar price costs under 4% extra"
     ]
    ]
+  },
+  {
+   "at": "2026-12-26T20:23:12+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "action": "changed",
+   "slides": [
+    1,
+    7
+   ],
+   "engine": "2c303520bdcb",
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "1b385452517728ffabf2e138ac37196232358938aa3dcb34a901f4ac8e283738",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     7,
+     "Thursday’s gap was the smallest in over a month."
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-26T20:24:24+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "2c303520bdcb",
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "97d00514278a15848fed66752c0cf51aa7e98ee6320c2b7c710acc2d57802e01",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Introduce the extra cost before referring back to it."
+    }
+   ],
+   "asked": [
+    [
+     7,
+     "On Thursday, that extra over today’s price was the lowest in over a month."
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-26T20:25:41+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "2c303520bdcb",
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "2392efbe6331b7dd7332d1c01f7e803ae5524e0796b8d19b82288ee3a54f1d6e",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     7,
+     "Fixing a dollar rate for one year costs under 4%"
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-26T20:26:53+00:00",
+   "req": "build-20261227-013642-evening-2026-12-24-v4",
+   "attempt": "52002801556.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "2c303520bdcb",
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "fb227396bb8499217f74156b651e82f4ce609331dc9ff44297574e7a33d82e5b",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "paying extra is told twice (slides [7, 7]): remove it here and say something new from the slide's facts"
+    }
+   ],
+   "asked": []
   }
  ]
 }

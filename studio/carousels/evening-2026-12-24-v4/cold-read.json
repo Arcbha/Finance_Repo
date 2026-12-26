@@ -1,23 +1,12 @@
 {
-  "export": "a0808c8cb6668537da5da3fa97ee3b58344c74d2541e0aaeccc06280551eb098",
+  "export": "5eaed497040b9cd8d1441b6c77b2c46d551aa938c2a7a1163c26a54f1d151aca",
   "reader": "sonnet",
-  "at": "2026-12-26T18:37:07+00:00",
-  "what": "The rupee closed 0.1% lower on Thursday, 24 December, at 92.93 per dollar, after gaining in early trade.",
-  "why": "A stronger dollar and companies buying dollars, partly to pay royalties and dividends to overseas parents, outweighed early help from cheaper Brent crude.",
-  "soWhat": "A weaker rupee makes paying in dollars costlier, and companies that need dollars next year can lock in a rate now for under 4% above today's.",
-  "score": 3,
-  "confusions": [
-    {
-      "slide": 7,
-      "line": "It slipped below that level on Thursday, after over a month above.",
-      "why": "\"It\" has no clear subject and \"that level\" is not named. I had to guess that the extra cost of fixing the rate fell below 4% after more than a month above it."
-    },
-    {
-      "slide": 7,
-      "line": "Fixing next year’s dollar price costs under 4% extra",
-      "why": "I had to guess whether \"next year’s dollar price\" means a rate for a date one year from now or for any time in calendar 2027."
-    }
-  ],
+  "at": "2026-12-26T20:26:51+00:00",
+  "what": "The rupee closed 0.1% lower at 92.93 per dollar on Thursday, after giving up an early gain.",
+  "why": "Companies bought dollars, partly to pay royalties and dividends to parent firms abroad, and a stronger dollar added pressure that cheaper crude and a small foreign purchase of shares did not offset.",
+  "soWhat": "A weaker rupee makes paying in dollars costlier, and companies that want to lock in a rate for a year ahead must pay a bit under 4% above today's rate.",
+  "score": 4,
+  "confusions": [],
   "repeats": [
     {
       "slides": [
@@ -26,6 +15,14 @@
       ],
       "figure": "Follow The Rupee Magazine",
       "why": "Slide 3 asks readers to follow the page for what moves the rupee, and slide 8 makes the same request again with nothing new."
+    },
+    {
+      "slides": [
+        7,
+        7
+      ],
+      "figure": "paying extra",
+      "why": "\"They pay extra over the current rate.\" says again what \"can fix the rate now by paying extra\" had just said, adding only that the extra is measured against the current rate."
     }
   ],
   "desk": {
@@ -106,40 +103,31 @@
       },
       {
         "slide": 7,
-        "figure": "next year (one year ahead)",
-        "fact": "F03",
-        "ok": false
-      },
-      {
-        "slide": 7,
         "figure": "under 4%",
         "fact": "F03",
         "ok": true
       },
       {
         "slide": 7,
-        "figure": "over a month",
+        "figure": "one year",
         "fact": "F03",
         "ok": true
       }
     ],
-    "fixes": [
+    "fixes": [],
+    "clearer": [
       {
         "slide": 7,
-        "change": "State the one-year period, and replace the unclear \"It\" and \"that level\" with named words.",
         "set": {
-          "headline": "Dollars a year ahead cost under 4% extra",
-          "dek": "Indian companies needing dollars in one year can fix the rate today.",
           "body": [
-            "That extra over today's rate fell below 4% Thursday, a first in over a month."
+            "On Thursday, this extra cost fell below that level, a first in over a month."
           ]
         }
       }
     ],
-    "clearer": [],
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 7's \"next year\" can mean calendar 2027, and its body line has no clear subject."
+    "verdict": "PASS",
+    "why": "The figure matches F03 and the rewritten dek explains the headline; only one line repeats it."
   },
   "freshness": {
     "elements": [
@@ -159,19 +147,18 @@
   },
   "recheck": {
     "slides": [
-      1,
       7
     ],
-    "first": "275b475b928da708"
+    "first": "bb3a7a06b18775b0"
   },
   "files": {
-    "01.mp4": "ee0907642a5da73734e5617910d5f05ec235d619d0894592ea7d34f2c8f2322a",
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
     "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
     "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
     "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
     "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
     "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
-    "07.png": "4b7c1f5fd22c1bfafac542193d6f8b3ec3281a568b34867ef5492ea4bc609cc4",
+    "07.png": "fb227396bb8499217f74156b651e82f4ce609331dc9ff44297574e7a33d82e5b",
     "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
   },
   "looks": {

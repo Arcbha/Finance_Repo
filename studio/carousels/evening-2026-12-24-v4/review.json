@@ -1,26 +1,11 @@
 {
  "slug": "evening-2026-12-24-v4",
- "export": "a0808c8cb6668537",
+ "export": "5eaed497040b9cd8",
  "defects": [
   {
    "slide": 7,
-   "area": "reader",
-   "what": "“It slipped below that level on Thursday, after over a month above.”: \"It\" has no clear subject and \"that level\" is not named. I had to guess that the extra cost of fixing the rate fell below 4% after more than a month above it."
-  },
-  {
-   "slide": 7,
-   "area": "reader",
-   "what": "“Fixing next year’s dollar price costs under 4% extra”: I had to guess whether \"next year’s dollar price\" means a rate for a date one year from now or for any time in calendar 2027."
-  },
-  {
-   "slide": 7,
-   "area": "desk",
-   "what": "next year (one year ahead) does not match a confirmed fact (named: F03)"
-  },
-  {
-   "slide": 7,
-   "area": "desk",
-   "what": "State the one-year period, and replace the unclear \"It\" and \"that level\" with named words."
+   "area": "repeat",
+   "what": "paying extra told on slides [7, 7]: \"They pay extra over the current rate.\" says again what \"can fix the rate now by paying extra\" had just said, adding only that the extra is measured against the current rate."
   }
  ]
 }

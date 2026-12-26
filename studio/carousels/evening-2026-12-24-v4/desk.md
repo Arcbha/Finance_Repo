@@ -72,3 +72,48 @@ Why: Slide 7's "next year" can mean calendar 2027, and its body line has no clea
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-26T20:23:11+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 8202822ebf3a5b46
+
+
+Why: Figures and dates match the pack, and the last review's slide 7 points are settled.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-26T20:24:24+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: c8df25b66be75774
+
+- Fix slide 7: Introduce the extra cost before referring back to it.
+
+Why: Slide 7's figures match F03, but “that extra” refers to something the slide never introduced.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T20:25:40+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: bb3a7a06b18775b0
+
+
+Why: The figure matches F03 and the extra cost is now introduced; the added Thursday context only helps readers.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-26T20:26:53+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 5eaed497040b9cd8
+
+
+Why: The figure matches F03 and the rewritten dek explains the headline; only one line repeats it.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

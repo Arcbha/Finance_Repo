@@ -649,11 +649,11 @@
  "recheck-4d9ed3a8746fa175cc9c": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T18:36:40+00:00",
   "req": "build-20261226-232449-evening-2026-12-24-v4",
   "attempt": "51989734424.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"The rupee closed 0.1% lower on Thursday, 24 December, at 92.93 per dollar, after gaining in early trade.\", \"why\": \"A stronger dollar and companies buying dollars, partly to pay royalties and dividends to overseas parents, outweighed early help from cheaper Brent crude.\", \"soWhat\": \"A weaker rupee makes paying in dollars costlier, and companies that need dollars next year can lock in a rate now for under 4% above today's.\", \"confusions\": [{\"slide\": 7, \"line\": \"It slipped below that level on Thursday, after over a month above.\", \"why\": \"\\\"It\\\" has no clear subject and \\\"that level\\\" is not named. I had to guess that the extra cost of fixing the rate fell below 4% after more than a month above it.\"}, {\"slide\": 7, \"line\": \"Fixing next year’s dollar price costs under 4% extra\", \"why\": \"I had to guess whether \\\"next year’s dollar price\\\" means a rate for a date one year from now or for any time in calendar 2027.\"}], \"repeats\": [], \"score\": 3}",
@@ -674,6 +674,154 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-cb5ce4523667bc942c27": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T20:22:43+00:00",
+  "req": "build-20261227-013642-evening-2026-12-24-v4",
+  "attempt": "52002801556.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"On Thursday 24 December the rupee gained early but then closed 0.1% lower, at 92.93 per dollar.\", \"why\": \"Traders point to companies buying dollars, partly to pay royalties and dividends to overseas parents, and a stronger dollar and company buying weighed on the rupee this week, despite help from cheaper oil early on Thursday.\", \"soWhat\": \"A weaker rupee makes dollar payments costlier, and locking in a dollar rate for a year ahead means paying somewhat under 4% above today's rate.\", \"confusions\": [{\"slide\": 7, \"line\": \"Thursday’s gap was the smallest in over a month.\", \"why\": \"I had to guess that the \\\"gap\\\" is the difference between the one-year price and today's price, and that it is the same thing as the \\\"under 4%\\\" cost in the headline.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"24 December\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"0.1%\",\"fact\":\"F01\",\"ok\":true},{\"slide\":7,\"figure\":\"one year\",\"fact\":\"F03\",\"ok\":true},{\"slide\":7,\"figure\":\"under 4%\",\"fact\":\"F03\",\"ok\":true},{\"slide\":7,\"figure\":\"over a month\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":7,\"set\":{\"body\":[\"On Thursday, that extra over today’s price was the lowest in over a month.\"]}}],\"question\":{\"slide\":7,\"understood\":true,\"missing\":\"none\",\"kind\":\"minor\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates match the pack, and the last review's slide 7 points are settled.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2863,
+        "cache_read": 0,
+        "cache_write": 8218,
+        "total": 11085
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.4,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-8f58eaf65e0c0b016585": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T20:24:01+00:00",
+  "req": "build-20261227-013642-evening-2026-12-24-v4",
+  "attempt": "52002801556.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The rupee closed 0.1% lower at 92.93 per dollar on Thursday, after gaining a little in early trade.\", \"why\": \"Traders point to companies buying dollars, partly to pay royalties and dividends to parents abroad, along with a stronger dollar, which outweighed the help from cheaper crude.\", \"soWhat\": \"Dollar costs are slightly higher in rupee terms, while companies that need dollars in a year can lock in a rate at under 4% above today's price.\", \"confusions\": [{\"slide\": 7, \"line\": \"On Thursday, that extra over today’s price was the lowest in over a month.\", \"why\": \"No \\\"extra\\\" had been introduced. I had to guess that it means the under-4% cost in the headline, charged as a premium on top of today's dollar rate.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\": {\"figures\": [{\"slide\": 7, \"figure\": \"under 4%\", \"fact\": \"F03\", \"ok\": true}, {\"slide\": 7, \"figure\": \"one year\", \"fact\": \"F03\", \"ok\": true}, {\"slide\": 7, \"figure\": \"over a month\", \"fact\": \"F03\", \"ok\": true}], \"fixes\": [{\"slide\": 7, \"change\": \"Introduce the extra cost before referring back to it.\", \"set\": {\"dek\": \"Indian companies can fix today the price of future dollar needs.\", \"body\": [\"They pay extra over the current rate. On Thursday, that extra was the lowest in over a month.\"]}}], \"clearer\": [], \"question\": {\"slide\": 7, \"understood\": true, \"missing\": \"A plain statement that fixing the rate costs extra over today's price, before “that extra”.\", \"kind\": \"blocking\"}, \"voice\": \"PASS\", \"verdict\": \"FIX\", \"why\": \"Slide 7's figures match F03, but “that extra” refers to something the slide never introduced.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2305,
+        "cache_read": 0,
+        "cache_write": 6864,
+        "total": 9173
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-f67f70b8608182cfffb8": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T20:25:15+00:00",
+  "req": "build-20261227-013642-evening-2026-12-24-v4",
+  "attempt": "52002801556.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The rupee closed 0.1% lower at 92.93 per dollar on Thursday, after gaining a little in early trade.\", \"why\": \"Companies bought dollars, partly to pay royalties and dividends to parent firms abroad, and a stronger dollar also weighed, outweighing the help from cheaper crude.\", \"soWhat\": \"A weaker rupee makes dollar payments costlier, and Indian companies that want to lock in a rate for a year ahead pay under 4% above today's rate.\", \"confusions\": [{\"slide\": 7, \"line\": \"Fixing a dollar rate for one year costs under 4%\", \"why\": \"The slide explains that companies pay extra over the current rate, but not how this connects to the rupee's fall that day, so I had to guess why it is in the story.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":7,\"figure\":\"under 4% (one year)\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":7,\"set\":{\"dek\":\"Companies needing dollars later can fix the rate now by paying extra.\",\"body\":[\"This cost fell on Thursday, going below 4% for the first time in over a month.\"]}}],\"question\":{\"slide\":7,\"understood\":true,\"missing\":\"Thursday's fall below 4%, the first in over a month, which shows why it is news.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"The figure matches F03 and the extra cost is now introduced; the added Thursday context only helps readers.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2463,
+        "cache_read": 0,
+        "cache_write": 6872,
+        "total": 9339
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-867e67e1e79c61a1d0e5": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T20:26:34+00:00",
+  "req": "build-20261227-013642-evening-2026-12-24-v4",
+  "attempt": "52002801556.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The rupee closed 0.1% lower at 92.93 per dollar on Thursday, after giving up an early gain.\", \"why\": \"Companies bought dollars, partly to pay royalties and dividends to parent firms abroad, and a stronger dollar added pressure that cheaper crude and a small foreign purchase of shares did not offset.\", \"soWhat\": \"A weaker rupee makes paying in dollars costlier, and companies that want to lock in a rate for a year ahead must pay a bit under 4% above today's rate.\", \"confusions\": [], \"repeats\": [{\"slides\": [7, 7], \"figure\": \"paying extra\", \"why\": \"\\\"They pay extra over the current rate.\\\" says again what \\\"can fix the rate now by paying extra\\\" had just said, adding only that the extra is measured against the current rate.\"}], \"score\": 4}",
+    "{\"desk\": {\"figures\": [{\"slide\": 7, \"figure\": \"under 4%\", \"fact\": \"F03\", \"ok\": true}, {\"slide\": 7, \"figure\": \"one year\", \"fact\": \"F03\", \"ok\": true}], \"fixes\": [], \"clearer\": [{\"slide\": 7, \"set\": {\"body\": [\"On Thursday, this extra cost fell below that level, a first in over a month.\"]}}], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"The figure matches F03 and the rewritten dek explains the headline; only one line repeats it.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1591,
+        "cache_read": 0,
+        "cache_write": 6894,
+        "total": 8489
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }
