@@ -3150,6 +3150,16 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: that build is tried again after a short wait, twice at most.
 - Check: engine/test_whole_sentence.py (`test_a_busy_git_is_no_broken_replay`).
 
+## E-444 · 2026-12-26 · A correction could not change what it was refused for
+- Symptom: premarket-2026-12-18-v2 stopped at slide words on "layout split-horizontal repeats the next slide's". Code gives a free layout only to an answer that names a layout, and a correction asks for words. Past that, the same build stopped on slide 4's saved picture order, which asked for a readable index level, for the same reason.
+- Rule: a slide being written that has a neighbour's layout gets a free one by code, and a saved picture order that asks for text is cleaned when nothing was bought on it, whatever the answer holds.
+- Check: engine/test_rate_range.py (`test_a_repeated_layout_is_changed_by_code`, `test_a_saved_picture_order_is_cleaned`).
+
+## E-445 · 2026-12-26 · "% of what?" asked of an interest rate
+- Symptom: postmarket-2026-12-16-v2 lost three calls on "the Fed … lifted its target range to 4% to 4.25%".
+- Rule: a target range, or a rate "to", "at" or "from" a percentage, is its own base, as an interest rate already was.
+- Check: engine/test_rate_range.py (`test_a_target_range_needs_no_base`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
