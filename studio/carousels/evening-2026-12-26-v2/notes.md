@@ -15,7 +15,7 @@
 
 ## Structure
 
-HOOK: Gold loan growth falls to about 67%
+HOOK: Gold loan growth falls from 101% to about 67%
 LOCK-IN (proof): Gold loans made up 13% of retail credit in the September quarter.
 BODY 1 — slides 4 — insight: A fall in the value of pledged jewellery can create a shortfall even before a borrower misses a payment.
 REHOOK 1: Lenders want RBI to let borrowers first pay extra to cover that shortfall.
