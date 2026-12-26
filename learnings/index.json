@@ -3107,12 +3107,13 @@
    "decision": "ACCEPTED",
    "reason": "Reproduced on main 310f9a3a; the bare noun leaves the change words",
    "prs": [
+    759,
     760
    ],
-   "outcome": "test_filing_is_an_event passes; engine check green on PR 760",
+   "outcome": "test_filing_is_an_event passes on main de77d976",
    "related": null,
    "submitted_at": "2026-12-26T08:21:41+00:00",
-   "updated_at": "2026-12-26T09:46:34+00:00",
+   "updated_at": "2026-12-26T09:46:44+00:00",
    "revision": 1,
    "key": "206d7688826c3484",
    "files": {
@@ -3139,6 +3140,11 @@
     {
      "status": "IMPLEMENTED",
      "at": "2026-12-26T09:46:34+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T09:46:44+00:00",
      "by": "account-1"
     }
    ]

@@ -24,6 +24,15 @@
    "finding_commit": "87dd3eadd44e525562a2d157d97873d77f0e1cf8",
    "pr": "760",
    "outcome": "test_filing_is_an_event passes; engine check green on PR 760"
+  },
+  {
+   "at": "2026-12-26T09:46:44+00:00",
+   "status": "IMPLEMENTED",
+   "key": "206d7688826c3484",
+   "reason": "The same one-word fix was made in two threads; it reached main through PR 759, and PR 760 merged after it with only the error-log note",
+   "finding_commit": "90c4f6fc0724e2db861ab923ab72bec49f61166b",
+   "pr": "759",
+   "outcome": "test_filing_is_an_event passes on main de77d976"
   }
  ]
 }
