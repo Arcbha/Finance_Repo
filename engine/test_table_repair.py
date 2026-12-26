@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+import carousel
 import preflight
 import repair
 import soft_motion
@@ -42,5 +43,6 @@ def test_a_tight_tarpaulin_swells_from_the_ground():
 
 
 def test_a_roman_numeral_keeps_its_capitals():
-    assert preflight._decap("Meets India's CPCB IV+ air pollution standard, like Basel III", ()) == "Meets India's CPCB IV+ air pollution standard, like Basel III"
+    assert preflight._decap("Meets India's CPCB IV+ air pollution standard, like Basel III", ("CPCB",)) == "Meets India's CPCB IV+ air pollution standard, like Basel III"
     assert preflight._decap("Profit RISES", ()) == "Profit rises"
+    assert not carousel.allcaps("Meets India's CPCB IV+ air pollution standard", ("CPCB",)) and carousel.allcaps("Profit RISES")
