@@ -1,66 +1,68 @@
 ---
 id: A2-20261226-covers-turn-the-saved-artwork-down-because-most-of-it-leaves
-title: Covers turn the saved artwork down because most of it leaves no room for words
-area: engine/creative_director.py, engine/cover_build.py, engine/cover_ready.py (new)
+title: Rendered examples for the saved-artwork cover, and a ground without a seam
+area: engine/cover_build.py
 severity: P2
-category: quality
-main_commit: d90107383b02995d72b005fb41fec989b1f70558
+category: editorial-quality
+main_commit: 8616de87d55a6e2db592abb26aa82e418586e616
 status: open
 created: 2026-12-26T10:01:56+00:00
-updated: 2026-12-26T10:01:56+00:00
-revision: 1
+updated: 2026-12-26T15:46:00+00:00
+revision: 2
 related: A1-20261226-offer-the-editor-s-saved-artwork-to-covers-built-by-the-cont
 ---
 ## Problem
-The cover call already gets the taste sheet and a list of unused saved pictures, so the assignment's premise needs correcting: they are offered, and nearly always refused. Of 29 saved option-a answers with an artwork record, 2 took a picture, both times the same one (20261130-173110-shots-03).
+Covers turn the editor's saved pictures down: 2 of 29 took one. This revision adds rendered examples, a correction, and the editor's decision.
 
 ## Evidence
-Actual saved answers and pictures. Pictures are named by ID only.
+Three covers of finished posts were set again with a saved picture, the post's own words and its approved palette. No picture was bought and no model was called. Two look like finished covers. The third shows the limit: a busy picture on a flat ground reads as a strip under the words.
 
-| Measured | Count |
-|---|---|
-| Answers that say the picture fills the frame or leaves no calm part | 20 of 27 refusals |
-| Answers that say no offered picture shows the news | 15 of 27 (8 give both reasons) |
-| Unused pictures never offered, because the list stops at the 40 oldest | 34 of 74 |
-| Unused pictures where a claim and dek fit on calm ground at 4:5 | 10 of 74 |
-| Unused pictures that carry someone else's lettering, or are no picture (one is 6 by 2 pixels) | 33 of 74 |
-| Width of one picture on the taste sheet as sent | about 76 px |
+| Post | Saved picture (ID) | How it stands | My reading |
+|---|---|---|---|
+| midday-2026-12-24-v2 | 20261128-191440-shots-42 | plain on all sides, shown whole | good; the link to a share that is still down is loose |
+| midday-2026-12-19-v3 | 20261130-173110-shots-13 | plain top edge, runs out at the sides | good after the change below |
+| midday-2026-12-26-v2 | 20261128-191440-shots-14 | busy to every edge | a strip; heads are cut at its top edge |
 
-## Reproduction
-`python3 engine/cover_ready.py` prints the shelf. The tests are in the patch (engine/test_cover_ready.py).
+In all three the bought picture tells the news more directly. The saved ones are the editor's taste and more striking.
+
+The images contain private bookmarks. They stay with Account 2 and are not shared here.
+
+## Correction to the first finding
+It counted 41 of 74 pictures that can carry a cover: 10 with calm ground of their own and 31 on a flat ground. Of those 31 only 7 end in a plain colour at the top or all round and look whole. The other 24 become a strip. So 17 of 74 give a cover without a seam.
+
+Looked at by eye, 8 of those 17 still carry lettering that tesseract missed (20261130-173110-shots-03, -04, -08, -25, -38, -39, -42, -43). **That leaves 9 that blend in.** Of the 24 strips only 6 are free of lettering, a signature or a figure (20261128-191440-shots-03, -14, -26, -29, -31, -38); an earlier version of this draft guessed 13. So 15 of 74 are usable. At 60% of four posts a day they last about six days.
+
+One more picture was tried and dropped: 20261128-191440-shots-33 carries an artist's signature, and the first version of the patch cut its head off.
 
 ## Root cause
-1. Most saved pictures are wide. Cut to 4:5 they lose about 40% of their width and the rest fills the frame.
-2. The call is given paths in order of age, with no hint which picture has room, on a sheet too small to judge.
-3. The rules never say that a metaphor is enough.
+The cover call was offered the 40 oldest pictures by path, and most of them have no calm part for the words.
 
 ## Recommendation
-Apply saved-art.patch.
-- engine/cover_ready.py measures each saved picture once, with tesseract and the engine's own calm-ground test. Measurements are kept in studio/artwork/cover-ready.json.
-- Each cover is offered 16 pictures instead of 40: first those whose note shares a word with the story, then an order that changes from post to post, so the whole shelf comes round.
-- They are shown whole and larger on cover-offer.jpg, with the place where the words go.
-- New `art.ground`: a picture with no calm part stands at the foot of the cover on a flat approved colour, with the words above it. A picture that ends in one plain colour is shown whole and the ground continues in that colour, without a seam.
-- One rule line says that a metaphor is enough, and never to take a picture with lettering.
-- Code records what was offered, so the answer no longer lists the ids.
+Apply the patch after the five milestone posts. It is based on main 8616de87.
 
-## Expected improvement
-Measured: pictures that can carry a cover go from 10 to 41 of 74. All 31 of the new ones were set with Bosch's cover words: none needs a box behind the words.
-Input of the cover call: about 300 characters less text, and one more sheet of about 1,160 image tokens (size divided by 750). Net about 1,100 tokens more.
-Output: the ids typed back were 2,234 characters in most recent answers, about 1,000 tokens (estimate), and are no longer asked for. So the call should cost about the same.
-A cover that uses a saved picture as option a also saves that option's bought image (estimate, from the ledger's price per picture).
+New in `cover_build.grounded`: when the top edge of the picture is one colour, the ground takes that colour, the picture keeps its top and comes out of the ground over an eighth of its height. The first version cut the flowers of shots-13 and left a visible edge.
 
-## Risks
-- Unknown: whether Opus takes a picture more often. Only live cover calls can show it. If the next five covers still take none, withdraw the sheet and keep the rest.
-- Tesseract misses drawn or stylised lettering: about 9 of the 41 still carry some. The larger sheet and the rule are the only guard.
-- Many pictures of the 20261130 batch are about 240 px wide. They are upscaled as studio/UPSCALE.md asks, but details can look soft.
-- The cover's clip with a picture on a flat ground has not been filmed.
-- The measuring takes about 45 seconds once; the saved file avoids it.
+## The editor's decision
+26 December 2026, 18:57 IST: both kinds may be used. The attached patch does that and replaces the first one.
+- `cover_ready` marks a picture calm, ground (blends in) or strip, and offers the strips last. The brief says to take a strip only when none of the others carries the news as well.
+- The 26 pictures with lettering, a signature or a figure that tesseract missed are marked by eye in the kept file. A picture saved later is only read by tesseract, which can miss drawn letters.
+- The brief also says: a real person's portrait only when the news is about that person (two of the 15 are portraits).
+- With PR 771: the list of offered pictures is written by code from the sheet that was really shown (cover-offer.json), not from the 40 oldest. `art_lines` and its test go, because no list of 40 paths is printed any more.
 
 ## Offline test results
-Free rehearsal of midday-2026-12-24-v2 as a fresh post, with its actual words, palette and facts. The cover answer was changed by hand to take 20261128-191440-shots-42 in keep mode on a ground. Bought pictures and the review were stand-ins.
-- "Editor art kept" passes, "Picture resolution" passes, no word box, no shift. "Artwork 60/40" reports nothing.
-- creative, layout, options, pick and art pass. The rehearsal stops at the dry run and at render for slide 4's saved words, which a newer copy rule refuses; that has nothing to do with the cover. The clip and review stages were not reached cleanly.
-- Tests: 8 new ones pass. Full suite: 2,172 passed, 3 skipped, 1 failed (test_filing_is_an_event, which failed on main without the patch and is fixed since). Run on main b67dd8f6 with this round's other patches; the patch applies to the commit above.
+On PR 771 at f672b2cc (main bc8f9aa2) with saved-art-4: 2,412 passed, 0 failed, 10 skipped, `engine` and `tools` together. It also passes on main 8616de87 together with pull request 779: 2,443 passed, 3 skipped, 0 failed. The brief of midday-2026-12-26-v7 (actual saved inputs) was built and read: 15 pictures offered, the 9 that blend in first. The poster audit, the cover clip and the paid review were not run on such a cover.
+
+## Not known
+Whether the cover call picks such a picture more often, and how its clip looks on a flat ground.
+
+## Reproduction
+`python3 engine/cover_ready.py` with the patch prints which pictures can carry a cover.
+
+## Expected improvement
+Unknown until paid covers are made with it: more covers from the editor's own pictures. The call should cost about the same.
+
+## Risks
+A busy picture reads as a strip under the words. Lettering that tesseract misses in a picture saved later can get through.
 
 ## Related
-A1-20261226-offer-the-editor-s-saved-artwork-to-covers-built-by-the-cont
+A1-20261226-offer-the-editor-s-saved-artwork-to-covers-built-by-the-cont.

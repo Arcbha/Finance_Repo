@@ -30,7 +30,9 @@ def pictures(tmp_path, monkeypatch):
     monkeypatch.setattr(cover_ready, "lettering", lambda p: 9 if "page" in str(p) else 0)
     calm = Image.new("RGB", (800, 1000), "#CFE0F0")
     ImageDraw.Draw(calm).ellipse((250, 560, 550, 960), fill="#A03020")
-    made = {"calm": calm, "busy": busy((960, 720)), "page": calm.rotate(180), "plain": Image.new("RGB", (800, 1000), "#80A050"),
+    topped = busy((960, 720))
+    ImageDraw.Draw(topped).rectangle((0, 0, 960, 120), fill="#F8F4F0")
+    made = {"calm": calm, "busy": topped, "strip": busy((960, 720)), "page": calm.rotate(180), "plain": Image.new("RGB", (800, 1000), "#80A050"),
             "crumb": busy((90, 60))}
     for n, im in made.items():
         im.save(tmp_path / f"{n}.png")
@@ -40,9 +42,9 @@ def pictures(tmp_path, monkeypatch):
 
 def test_each_picture_is_offered_for_what_it_can_carry(pictures):
     rows = {r["id"]: r for r in cover_ready.shelf(pictures)}
-    assert set(rows) == {"calm", "busy"}                 # a page of lettering, a plain colour and a crumb are taste only
+    assert set(rows) == {"calm", "busy", "strip"}        # a page of lettering, a plain colour and a crumb are taste only
     assert rows["calm"]["use"] == "calm" and any(z.startswith("top") for z in rows["calm"]["calm"])
-    assert rows["busy"]["use"] == "ground"
+    assert rows["busy"]["use"] == "ground" and rows["strip"]["use"] == "strip" and "as a strip" in cover_ready.line(rows["strip"])
 
 
 def test_a_picture_is_measured_once(pictures, monkeypatch):
@@ -57,12 +59,14 @@ def test_without_tesseract_nothing_is_offered_and_nothing_is_kept(pictures, monk
 
 
 def test_the_offer_is_short_differs_by_post_and_puts_a_fitting_note_first(monkeypatch):
-    many = [{"id": f"p{i}", "note": "the bridge opens" if i == 29 else "", "src": f"s{i}", "use": "ground" if i % 3 else "calm", "calm": []} for i in range(40)]
+    many = [{"id": f"p{i}", "note": "the bridge opens" if i == 29 else "", "src": f"s{i}", "use": ("calm", "ground", "strip", "strip", "strip")[i % 5], "calm": []} for i in range(40)]
     monkeypatch.setattr(cover_ready, "unused", lambda: many)
     monkeypatch.setattr(cover_ready, "shelf", lambda p: p)
     a, b = cover_ready.offer("midday-2026-12-24"), cover_ready.offer("evening-2026-12-24")
     assert len(a) == len(b) == cover_ready.MOST and [x["id"] for x in a] != [x["id"] for x in b]
-    assert "p29" in [x["id"] for x in cover_ready.offer("midday-2026-12-24", "A new bridge for Mumbai")]
+    assert [x["use"] == "strip" for x in a] == sorted(x["use"] == "strip" for x in a) and len([x for x in a if x["use"] != "strip"]) == cover_ready.MOST
+    many[29]["use"] = "ground"
+    assert "p29" == cover_ready.offer("midday-2026-12-24", "A new bridge for Mumbai")[0]["id"]
 
 
 def test_a_wide_picture_stands_whole_under_the_words(tmp_path, monkeypatch):
@@ -109,3 +113,20 @@ def test_a_picture_that_ends_in_one_colour_is_shown_whole_with_no_seam(tmp_path,
     assert got.getpixel((20, 100)) == got.getpixel((20, 1000)) == (0xF8, 0xF4, 0xF0)                    # the ground is the picture's own
     red = [y for y in range(1350) if got.getpixel((540, y))[0] == 0xC0]
     assert red and red[0] > cover_build.words_end(o) + cover_build.AIR and red[-1] < 1349               # whole, clear of the words
+
+
+def test_a_picture_with_a_plain_top_keeps_it_and_shows_no_seam(tmp_path, monkeypatch):
+    """a hand that runs out of the frame at the sides: the ground takes the colour of the top edge, and the flowers are not cut off"""
+    monkeypatch.setattr(cover_build, "ROOT", tmp_path)
+    im = Image.new("RGB", (900, 700), "#FDF5E9")
+    ImageDraw.Draw(im).rectangle((0, 420, 900, 700), fill="#F0B090")
+    ImageDraw.Draw(im).ellipse((400, 90, 500, 190), fill="#C03020")
+    im.save(tmp_path / "hand.png")
+    o = {"id": "a", "art": {"src": "hand.png", "ground": "base"}, "label": {"text": "2 January", "x": 60, "y": 150, "size": 28},
+         "claim": {"lines": ["Pay bill *up*."], "x": 60, "y": 222, "w": 700, "size": 96}, "dek": {"lines": ["A forecast."], "x": 60, "y": 546, "w": 800, "size": 44}}
+    shown = Image.open(tmp_path / cover_build.grounded("hand.png", o, COLOR)).convert("RGB")
+    column = [shown.getpixel((20, y)) for y in range(round(shown.height * 0.62))]
+    assert max(abs(i - j) for x, y in zip(column, column[1:]) for i, j in zip(x, y)) <= 3        # no edge where the picture begins
+    assert shown.getpixel((20, 20)) == (253, 245, 233)
+    reds = [y for y in range(shown.height) if shown.getpixel((shown.width // 2, y))[0] < 215 and shown.getpixel((shown.width // 2, y))[1] < 90]
+    assert reds and reds[-1] - reds[0] > 100                    # the whole flower
