@@ -117,15 +117,20 @@ def note(motion, why):
 
 
 def forget(pdir):
-    """a new clip was asked for by name"""
+    """a new clip was asked for by name. The bought one that was refused is still the one its plate and action would give, so it came back
+    unchanged; where code can move the subject, its free loop takes that turn (E-580)"""
     import paid_calls
+    import soft_motion
     f = Path(pdir) / "poster.json"
     try:
         p = json.loads(f.read_text())
     except (OSError, ValueError):
         return
     m = p.get("motion") or {}
+    ours = bool(m.get("refusals")) and bool(filmed(pdir)) and soft_motion.on(Path(pdir).name) and soft_motion.possible(pdir, m.get("action"))
     if any([m.pop("refusals", None), m.pop("cut", None), m.pop("free", None)]):
+        if ours:
+            m["free"] = True
         paid_calls.write_json(f, p)
 
 

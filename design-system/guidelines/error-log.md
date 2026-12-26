@@ -3917,6 +3917,20 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Measured: on the saved post, one request for one slide, and a dek written by hand for the test passes. No paid answer has shown it.
 - Check: engine/test_closing_dek_room.py.
 
+## E-580 · 2026-12-27 · A bought clip lifted a floating bangle out of the water, and the cover stayed still
+
+- Symptom: evening-2026-12-26-v2 asked for a gold bangle that "rocks gently a few degrees where it floats". The bought clip raised it out of the water and bent it. The post finished with a still cover, as needs-repair.
+- Cause: code moved cloth, plants, springs and a barrier's bar only. A rigid thing that floats went to a bought clip, although the water around it is soft and can give way.
+- Rule: when the first thing in the action floats and rocks, bobs or tilts, code turns it a few degrees whole, with everything it holds, dips it a little, and lets the water within a seventh of the picture give way. Refused when it runs out of the picture, something else stands beside it, it lies behind the words, or the water between would crease; then a clip is bought as before. A refused bought clip gets this one free try before the still. "loop" asked for by name after such a refusal takes the free loop too: the refused clip fitted its plate and action, so it was used again.
+- Measured on the saved cover: 7.3 % of the picture moves at the peak, in every frame. Of two saved covers with such an action it moves this one and refuses the other, where two boats run out of the picture.
+- Check: engine/test_afloat.py.
+
+## E-581 · 2026-12-27 · A stray piece in a bought picture could not be painted out
+
+- Symptom: midday-2026-12-25-v2's cover picture has a second, short striped piece under the barrier. When code lifted the bar, the review read the piece as "left behind" and refused the loop; the desk asked for it to go from slide 3 too. The cleaned slide picture was then refused as no verified source.
+- Cause: a bought slide picture is known by its hash alone, so the house rule for marks and stray objects (clean a copy, keep the original) had no way through.
+- Rule: a cleaned picture is a verified source when its record says what was painted out and the picture as it was bought stands beside it as `<name>-bought.png`. Without either it is refused as before. A picture is cleaned before its loop is made, never after.
+- Check: engine/test_retouched_picture.py.
 ## E-579 · 2026-12-27 · A rehearsal stopped on a finding that a hand edit had answered
 - Symptom: evening-2026-12-26-v3, slides 1, 2 and 6 rewritten after the review. The free rehearsal saw only slide 1 as changed and stopped on slide 6's old finding.
 - Cause: `rehearse.same_machine` renders the post once to give the saved look this container's file hashes. It rendered the edited slides, so they counted as the ones the look had seen.
