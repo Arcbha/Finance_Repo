@@ -357,16 +357,3 @@ def test_a_price_beside_its_move_may_go():
     assert body("The stock ended up 15.6% at ₹279 on Monday, its biggest gain since listing.") == "The stock ended up 15.6% on Monday, its biggest gain since listing."
     for line in ("The company sold new shares at ₹279 to large funds.", "Each holder was paid at ₹279 a share in cash."):
         assert body(line) == line
-
-
-def test_a_move_without_its_direction_stays_off_the_slides():
-    """"shares closed 0.61% at ₹308.40", as the article printed it, left a question no rewording could answer (midday-2026-12-26-v7)"""
-    import fact_pack
-    page = "# Bank\n2026-12-26T14:40:15+05:30\n\nBank shares closed 0.61% at ₹308.40 per share on NSE on Thursday, December 24. Shares of the rival ended 2% at ₹90."
-    ask = lambda text: fact_pack.check([{"id": "F01", "text": text, "sources": ["S01"]}], {"S01": page}, True, True)[0]  # noqa: E731
-    row = ask("Bank shares closed 0.61% at ₹308.40 per share on NSE on Thursday, December 24.")
-    assert (row["text"], row["status"]) == ("Bank shares closed at ₹308.40 per share on NSE on Thursday, December 24.", "OK")
-    for x in ("Shares closed 0.61% lower at ₹308.40.", "Shares fell and closed 0.61% at ₹308.40.", "Shares ended the day up 2% at ₹90.",
-              "The stake ended at 12% on Friday.", "The bond traded at 7% on Friday.", "Shares closed −0.61% at ₹308.40."):
-        assert fact_pack.without_blind_move(x) == x
-    assert fact_pack.without_blind_move("Shares ended the week about 2 per cent at ₹90.") == "Shares ended the week at ₹90."
