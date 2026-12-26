@@ -3757,3 +3757,20 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the desk listed the label code writes among the figures.
 - Rule: the label (day · edition) is never a figure to source. A bare date still is.
 - Check: engine/test_own_facts.py (`cold_read.without_label`).
+
+## E-552 · 2026-12-26 · A finished post read failed, and its awning blew over the words
+- Symptom: midday-2026-12-26-v5 passed every review (reader 5 of 5); its build said "the assigned poster-artist stage did not complete". Its bought clip swelled behind 61 % of the cover's words, so the cover stood still.
+- Cause: the saved cover answer, refused once and accepted later (E-530), writes no new step, so the newest step on file was the refused one. "Awning" was not among the soft things code moves for free, so a clip was bought and nothing free was tried after it.
+- Rule: the paid cover answer that stands says who made it. An awning sways from the cover's own pixels, away from the words.
+- Check: engine/test_told_and_kept.py.
+
+## E-553 · 2026-12-26 · An office tower counted as a fuel station, because both were seen at dusk
+- Symptom: midday-2026-12-26-v7 (Karur Vysya Bank) passed its reader, desk and freshness reviewer and stopped on "resting: empty fuel station forecourt at dusk".
+- Cause: the hour was read as the defining shape of the picture.
+- Rule: "at dusk" or "before a night skyline" says when, not what. A picture of the sky or the hour itself is still named by it.
+- Check: engine/test_told_and_kept.py (`sameness.HOUR`).
+
+## E-554 · 2026-12-26 · A slide stopped over a figure the slide before it had told
+- Symptom: midday-2026-12-26-v6 slide 7: "higher than the previous record of ₹1.76 lakh crore in 2025" was one word over and repeated slide 6; three paid answers, none accepted.
+- Rule: a figure the check names as told on another slide leaves "the previous record of …", where the sentence is whole without it. It stays everywhere else, and every check runs again.
+- Check: engine/test_told_and_kept.py (`slide_build.drop_told`).
