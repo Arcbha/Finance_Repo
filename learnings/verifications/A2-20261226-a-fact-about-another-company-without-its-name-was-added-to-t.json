@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t",
+ "history": [
+  {
+   "at": "2026-12-26T11:16:46+00:00",
+   "status": "VERIFIED",
+   "main_commit": "ad6eb8c49cc41298870f62f57aa59d4c780345df",
+   "reason": "Actual saved article and answer of midday-2026-12-26-v6, facts read again on main: seven rows, the Baanganga Gold line is no longer added. The post's saved facts.json still holds it as F07, so v6 must read its facts again before a retry.",
+   "after": 4
+  }
+ ]
+}
