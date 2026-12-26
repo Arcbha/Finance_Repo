@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 7 as written: {\"kicker\": \"What the record divides\", \"heading\": \"IPO fundraising of ₹1.93 lakh crore beats 2025's record\", \"dek\": \"This calendar year's IPO fundraising is nearly 10% higher than the previous record of ₹1.76 lakh crore in 2025.\", \"copy\": [\"This market-wide total shows how much cash came to Indian markets.\"]}",
+    "3 DeepSeek call(s), 6069 in / 2462 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 7: dek 1 sentence(s) / 19 words (≤ 2 / ≤ 26, ≤ 16 a sentence) · 39 words on the slide (≤ 38) · 1.76 lakh already said on slide 6 — give it one home and say something new · ₹1.76 is already on slide 6: this slide looks ahead, so say what to watch and why, without that figure"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 39.2,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/facts.json": "86d01eff3dfbf27fd693c7365c04a640f20dd8b50bedcd121638c9b71c926345",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/carousel.json": "127b9b53f13ae7c2db40bb3f08fe85184876fe162aa2cd4c15daf056fea3d4e7"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/carousel.json": "127b9b53f13ae7c2db40bb3f08fe85184876fe162aa2cd4c15daf056fea3d4e7"
+  },
+  "at": "2026-12-26T12:27:15+00:00",
+  "req": "build-20261226-173002-midday-2026-12-26-v6",
+  "attempt": "51946829296.1"
+}

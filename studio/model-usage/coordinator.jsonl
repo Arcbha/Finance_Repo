@@ -66,3 +66,4 @@
 {"slug": "midday-2026-12-26-v7", "at": "2026-12-26T09:03:01Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 50}, {"provider": "sol", "rc": 0, "seconds": 19}]}
 {"slug": "midday-2026-12-25-v2", "at": "2026-12-26T09:56:11Z", "calls": 1, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 53}]}
 {"slug": "midday-2026-12-26-v6", "at": "2026-12-26T11:29:19Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 3, "attempts": [{"provider": "sol", "rc": 0, "seconds": 51}, {"provider": "sol", "rc": 0, "seconds": 14}]}
+{"slug": "midday-2026-12-26-v6", "at": "2026-12-26T12:26:33Z", "calls": 0, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 0, "reused": true}]}

@@ -1,0 +1,336 @@
+{
+  "slug": "midday-2026-12-26-v6",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "dek": "The diesel generator maker is seeking a stock exchange listing through a private route.",
+      "picture": {
+        "subject": "A Jakson Powergen diesel generator set",
+        "kind": "product",
+        "why": "It shows what the company makes, with all labels out of view."
+      },
+      "title": "What has Jakson Powergen filed without going public?",
+      "sub": "The diesel generator maker is seeking a stock exchange listing through a private route.",
+      "fact": "F01 | Jakson Powergen filed a pre-filed draft red herring prospectus with Sebi and the stock exchanges for its proposed main-board IPO through the confidential route. | Indian retail investors tracking new main-board IPOs | S01 | — | OK · values 01 1",
+      "layout": "full-bleed-caption",
+      "medium": "photo"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F04",
+      "who": "Indian retail investors assessing the Jakson Powergen offer",
+      "whoTold": true,
+      "dek": "Jakson Powergen makes diesel generator sets rated up to 3,750 kVA. The manufacturer’s draft is already with the regulator.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Engine source",
+          "value": "Cummins",
+          "change": "Power source"
+        },
+        {
+          "name": "Power ratings",
+          "value": "5 kVA to the top rating"
+        },
+        {
+          "name": "Emissions",
+          "value": "India's air pollution standard"
+        },
+        {
+          "name": "Head office",
+          "value": "Noida"
+        }
+      ],
+      "picture": {
+        "subject": "A row of white diesel generator canopies on a factory yard",
+        "kind": "product",
+        "why": "Shows the actual generator sets Jakson Powergen builds, from small to large units, just as the range describes.",
+        "medium": "photographic"
+      },
+      "heading": "Jakson Powergen builds diesel generators across power ratings",
+      "fact": "F04 | Jakson Powergen's diesel generator portfolio, powered by Cummins engines, ranges from 5 kVA to 3,750 kVA and complies with CPCB IV+ emission standards. | Indian retail investors assessing Jakson Powergen's product range | S01 | — | OK · values 01 04 1 3,750 4 5",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The manufacturer’s draft is already with the regulator.",
+      "pays": "It shows what the business behind the proposed listing makes.",
+      "artFact": "Jakson Powergen diesel generator sets of different sizes: The equipment shows the product range without readable labels.",
+      "layout": "split-horizontal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Jakson Powergen builds diesel generators across power ratings",
+        "dek": "Jakson Powergen makes diesel generator sets rated up to 3,750 kVA. The manufacturer’s draft is already with the regulator."
+      },
+      "blockFixed": true,
+      "kicker": "Generator maker draft",
+      "art": "Wide shot of a row of white outdoor diesel generator canopies in a factory yard, sizes increasing from small to very large, clean industrial ground, soft overcast daylight, plain sky, no people. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "Quiet blue-grey industrial yard",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F01",
+      "who": "Indian retail investors assessing the Jakson Powergen offer",
+      "whoTold": true,
+      "dek": "The market regulator and stock exchanges received papers for a proposed main board listing.",
+      "block": "para",
+      "copy": [
+        "A Noida-based Jakson Group subsidiary filed its early IPO paperwork, kept private for now, through the confidential route."
+      ],
+      "picture": {
+        "subject": "A factory floor where diesel generator sets are assembled",
+        "kind": "place",
+        "why": "Shows the real business the confidential filing is about: a Noida generator manufacturer.",
+        "medium": "photographic"
+      },
+      "heading": "Jakson Powergen submits its draft privately",
+      "fact": "F01 | Jakson Powergen filed a pre-filed draft red herring prospectus with Sebi and the stock exchanges for its proposed main-board IPO through the confidential route. | Indian retail investors tracking new main-board IPOs | S01 | — | OK · values 01 1",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for how private drafts become public.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "photo",
+      "openLine": "The route decides who sees the draft first.",
+      "pays": "It identifies what the manufacturer sent and who received it.",
+      "artFact": "A Jakson Powergen generator inside an unmarked enclosure: The enclosure illustrates restricted access without showing a document.",
+      "textOn": "plate",
+      "layout": "stack-bottom",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Jakson Powergen submits its draft privately",
+        "dek": "The market regulator and stock exchanges received papers for a proposed main board listing."
+      },
+      "blockFixed": true,
+      "kicker": "Confidential filing begins",
+      "art": "Interior of a clean diesel generator assembly hall, rows of green-and-white generator frames, overhead crane, workers in helmets at a distance, deep focus, cool daylight. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "Quiet blue-grey industrial yard",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F03",
+      "who": "Indian retail investors assessing the Jakson Powergen offer",
+      "whoTold": true,
+      "dek": "The regulator reviews privately first; a public filing follows.",
+      "block": "numbered",
+      "picture": {
+        "subject": "A regulator's public office entrance",
+        "kind": "place",
+        "why": "The place where the private review happens before the public document.",
+        "medium": "photographic"
+      },
+      "heading": "Jakson Powergen can get feedback before disclosure",
+      "fact": "F03 | The confidential route lets issuers submit draft offer documents to Sebi for review without immediately making them publicly available, before filing an updated draft red herring prospectus. | Indian retail investors following confidential IPO filings | S01 | — | OK · values 01 03 1 3",
+      "kind": "steps",
+      "openLine": "The public version comes later, if the company files an updated draft.",
+      "pays": "It explains why the regulator gets to read the draft before you do.",
+      "artFact": "The exterior of the market regulator’s office: It shows where regulatory review happens, with signs out of frame.",
+      "layout": "cards-grid",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Jakson Powergen can get feedback before disclosure"
+      },
+      "blockFixed": true,
+      "kicker": "Review before public",
+      "items": [
+        "Company files early draft with Sebi",
+        "Sebi reviews it privately and gives feedback",
+        "Company's updated draft goes public"
+      ],
+      "art": "Exterior of a modern Indian financial regulator building entrance, glass and stone, morning light, clean pavement, no readable signage or words, calm composition. No readable text, no numbers, no names, no logos.",
+      "motif": "Quiet blue-grey industrial yard",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F02",
+      "who": "Indian retail investors assessing the Jakson Powergen offer",
+      "dek": "The filing shows no issue size or structure, so buyers cannot yet judge the offer.",
+      "block": "para",
+      "copy": [
+        "Jakson Powergen disclosed neither its issue size nor its structure in the draft. Retail investors weighing the offer have no terms to compare against."
+      ],
+      "picture": {
+        "subject": "An empty price-board frame above a stock exchange trading ring",
+        "kind": "market",
+        "why": "Shows the market where an offer would list, with the terms not yet shown.",
+        "medium": "photographic"
+      },
+      "heading": "Jakson Powergen keeps offer terms private",
+      "fact": "F02 | Jakson Powergen did not disclose the issue size, structure or other details of its proposed IPO. | Indian retail investors assessing the IPO's terms | S01 | — | OK · values 01 02 1 2",
+      "kind": "versus",
+      "openLine": "India’s past fundraising records give you a comparison, not a deal size.",
+      "pays": "It spells out what you still cannot see after the filing.",
+      "artFact": "An unlabelled Jakson Powergen diesel generator cabinet: It keeps the focus on the business rather than depicting undisclosed terms.",
+      "layout": "statement",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Jakson Powergen keeps offer terms private"
+      },
+      "blockFixed": true,
+      "kicker": "Issue terms hidden",
+      "art": "A stock exchange trading ring with a large blank electronic board above, empty desks, muted tones, dramatic side light on the board. No readable text, no numbers, no names, no logos.",
+      "motif": "Quiet blue-grey industrial yard",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 3",
+      "cite": "F08",
+      "who": "Indian retail investors assessing the Jakson Powergen offer",
+      "whoTold": true,
+      "dek": "Money raised through IPOs reached ₹1.76 lakh crore. That is a market total, not a target for Jakson Powergen.",
+      "block": "para",
+      "copy": [
+        "For comparison, Indian IPOs raised ₹1.6 lakh crore in 2024."
+      ],
+      "picture": {
+        "subject": "A busy stock exchange floor with traders and screens",
+        "kind": "market",
+        "why": "Reflects total money raised across India's primary market.",
+        "medium": "photographic"
+      },
+      "heading": "India sets a second fundraising record in 2025",
+      "fact": "F08 | This would mark the third consecutive year of record IPO fundraising for India, following ₹1.6 lakh crore in 2024 and ₹1.76 lakh crore in 2025. | Indian retail investors tracking primary market activity | S01 | — | OK · values 01 08 1 2024 2025 8 ₹1.6 ₹1.76 2026",
+      "kind": "chart",
+      "pays": "It gives a historical rupee comparison without treating a market total as company funding.",
+      "artFact": "An Indian stock exchange trading floor: It represents the wider market, with screens out of focus.",
+      "layout": "inset-zoom",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "India sets a second fundraising record in 2025",
+        "dek": "Money raised through IPOs reached ₹1.76 lakh crore. That is a market total, not a target for Jakson Powergen."
+      },
+      "blockFixed": true,
+      "kicker": "Third record year",
+      "art": "Wide angle of a busy Indian stock exchange floor, traders at terminals, banks of screens with abstract bars, warm indoor light, motion blur. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "Quiet blue-grey industrial yard",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "reword": {
+        "heading": [
+          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “Jakson Powergen has yet to disclose funding terms”"
+        ],
+        "dek": [
+          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “Without the offer structure, you cannot tell how much money would go to the company.”"
+        ]
+      },
+      "component": "CLOSING",
+      "cite": "F07",
+      "who": "Indian retail investors tracking primary market activity",
+      "whoTold": true,
+      "dek": "Without the offer structure, you cannot tell how much money would go to the company.",
+      "block": "para",
+      "heading": "Jakson Powergen has yet to disclose funding terms",
+      "fact": "F07 | IPO fundraising of ₹1.93 lakh crore this calendar year is nearly 10% higher than the previous record of ₹1.76 lakh crore in 2025. | Indian retail investors tracking primary market activity | S01 | — | OK · values +10% 01 07 1 10% 2025 7 ₹1.76 ₹1.93",
+      "kind": "answer",
+      "pays": "It separates the wider fundraising record from what the company itself might receive.",
+      "artFact": "",
+      "layout": "stack-bottom",
+      "medium": "engraving",
+      "lockedCopy": {},
+      "blockFixed": true
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for the next Jakson Powergen filing.",
+      "component": "CTA",
+      "cite": "F01",
+      "who": "Indian retail investors assessing the Jakson Powergen offer",
+      "whoTold": true,
+      "dek": "See what becomes public if the listing moves ahead.",
+      "picture": {
+        "subject": "A row of Jakson Powergen diesel generator sets",
+        "kind": "product",
+        "why": "The equipment identifies the business without readable branding."
+      },
+      "heading": "Jakson Powergen starts with a private draft",
+      "fact": "F01 | Jakson Powergen filed a pre-filed draft red herring prospectus with Sebi and the stock exchanges for its proposed main-board IPO through the confidential route. | Indian retail investors tracking new main-board IPOs | S01 | — | OK · values 01 1",
+      "follow": true,
+      "cta": "See what becomes public if the listing moves ahead.",
+      "layout": "centered-poster",
+      "medium": "collage"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": 4,
+    "BODY 2": [
+      4,
+      5
+    ],
+    "REHOOK 2": null,
+    "BODY 3": [
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-26",
+  "edition": "explained",
+  "lens": "sector",
+  "shape": "versus",
+  "shapeWhy": "The story contrasts what the regulator can review now with what you can check only after disclosure.",
+  "insight": {
+    "line": "The route decides who sees the draft first.",
+    "slide": 3
+  },
+  "screenshot": {
+    "slide": 5,
+    "why": "It names the company, tells you which offer terms are missing and separates them from market fundraising totals."
+  },
+  "dinnerNumber": {
+    "text": "3,750 kVA",
+    "slide": 2,
+    "cite": "F04"
+  },
+  "rupeeMaths": {
+    "text": "For comparison, Indian IPOs raised ₹1.6 lakh crore in 2024.",
+    "slide": 6,
+    "cite": "F08"
+  },
+  "practical": {
+    "companies": [
+      "Jakson Powergen"
+    ],
+    "effectSlide": 5
+  },
+  "caption": "Jakson Powergen has filed for a listing, but the first draft isn’t for you to read yet.",
+  "picks": [
+    {
+      "key": "F01",
+      "why": "Confirms the proposed listing has reached the draft filing stage."
+    },
+    {
+      "key": "F04",
+      "why": "Shows the range of diesel generators behind the proposed listing."
+    },
+    {
+      "key": "F03",
+      "why": "Explains how regulatory review can start before investors see a draft."
+    },
+    {
+      "key": "F02",
+      "why": "Shows which terms investors still need to assess the proposed offer."
+    },
+    {
+      "key": "F08",
+      "why": "Puts the filing in the context of successive fundraising records."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "CPCB"
+  ]
+}
