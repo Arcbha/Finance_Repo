@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "FAIL coordinator midday-2026-12-26-v3: 2 call(s), 2 problem(s) left — fix these lines only:",
+    "✗ clarity: slide 5: “Gold funds track the metal without physical delivery” says slide 4 again (“Gold funds track the metal without taking delivery”): say something new",
+    "✗ slide 5: F07 is already slide 4's fact, and F06 has no slide: tell one of those"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 78.0,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v3/facts.json": "08906603ecab512dab05fca516ecc880021acb13a627d5c1c5252f9e52beba12"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v3/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v3/notes.md": "e58e9b6cba5739784f73a1f0f06f55875ed85d28d2f0b2d80623a2005f6504f1"
+  },
+  "at": "2026-12-26T04:09:13+00:00",
+  "req": "build-20261226-082614-midday-2026-12-26-v3",
+  "attempt": "51894082421.1"
+}

@@ -1,0 +1,169 @@
+{
+ "slug": "midday-2026-12-26-v3",
+ "at": "2026-12-26T09:37:53",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Gold has lost nearly 30% from its January 2026 peak of ₹1.76 lakh per 10 grams.",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Gold is widely treated as a safe-haven asset in Indian investment portfolios; Gold prices were volatile through 2026 as global economic conditions shifted",
+   "figures": [
+    "1.76lakh",
+    "10",
+    "30%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "24k gold prices per 10 grams hover around ₹1.25 lakh, according to MCX data (compare: January 2026 peak of ₹1.76 lakh per 10 grams).",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Prices fluctuate with global economic conditions, interest rates and currency movements",
+   "background": "MCX is India's commodity exchange where gold futures are traded",
+   "compare": "January 2026 peak of ₹1.76 lakh per 10 grams",
+   "figures": [
+    "1.25lakh",
+    "10",
+    "24"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "If gold finishes 2026 in the red, it will be the first negative calendar year since 2021.",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Gold's last down calendar year was 2021",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F04",
+   "text": "Gold prices are likely to remain choppy in the first half of 2027, with the Fed possibly raising interest rates again in January 2027 and signalling two more hikes in 2027.",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F05",
+   "text": "Short to medium term investors should consider buying gold in three or four tranches, Ashish Rajodiya, Head of Commodities at PL Capital, said.",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Prices are expected to stay choppy in the first half of 2027",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F06",
+   "text": "Gold should be part of a diversified portfolio with an allocation of approximately 5% to 10% and a holding horizon of at least three to five years, said Kaynat Chainwala, AVP - Commodity Research at Kotak Neo.",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "10%",
+    "5%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Gold ETFs and gold mutual funds offer a transparent and convenient route without the storage and purity concerns of physical gold.",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Gold ETFs and gold mutual funds track gold prices without physical delivery",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "text": "MCX gold price down nearly 30%Notably, Gold has witnessed significant volatility in 2026, with prices experiencing sharp movements.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F08",
+   "figures": [
+    "30%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1069,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 711,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
