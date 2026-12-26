@@ -1780,6 +1780,16 @@
    "cause": "slide 6: desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope. [repair refused: the figure is still there: 1, 2027] picture: slide 6: seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope. [no new picture: other findings are open]",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-191903-midday-2026-12-26-v6",
+   "slug": "midday-2026-12-26-v6",
+   "at": "2026-12-26T19:56:41+05:30",
+   "stage": "review",
+   "commit": "41f1c95207277c5087831e65213c3d75ee707f32",
+   "cause": "slide 2: ‘builds diesel generators across power ratings’ — 'Across power ratings' names no range or number of ratings, so the headline reads as unfin; reader score 3 < 4; desk: slide 2: Remove stray '",
+   "outage": false,
+   "testable": true
   }
  ]
 }
