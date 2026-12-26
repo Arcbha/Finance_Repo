@@ -1,10 +1,13 @@
 {
- "slug": "postmarket-2026-12-17-v2",
- "kind": "postmarket",
- "note": "",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T06:50:23+05:30",
- "status": "pending",
- "why": "Reserve R3, attempt 1: the 17 December session from its saved candidates."
+  "slug": "postmarket-2026-12-17-v2",
+  "kind": "postmarket",
+  "note": "",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T06:50:23+05:30",
+  "status": "running",
+  "why": "Reserve R3, attempt 1: the 17 December session from its saved candidates.",
+  "started": "2026-12-26T08:14:34+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
