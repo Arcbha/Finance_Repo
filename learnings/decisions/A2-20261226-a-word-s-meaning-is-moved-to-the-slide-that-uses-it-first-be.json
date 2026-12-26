@@ -8,6 +8,15 @@
    "reason": "Read and tested; merging as PR 795",
    "finding_commit": "ce8e2aed01a0707f18e63b7066a19d997d006298",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T21:40:27+00:00",
+   "status": "IMPLEMENTED",
+   "key": "da15d330dd2d2edd",
+   "reason": "Merged in PR 795",
+   "finding_commit": "f393aa8bf3690f7a2e6cb77552c3bf09df4019c8",
+   "pr": "795",
+   "outcome": "Offline tests only; no paid build has used it yet"
   }
  ]
 }
