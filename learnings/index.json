@@ -5,8 +5,8 @@
   "ADAPTED": 1,
   "CLOSED": 57,
   "DEFERRED": 9,
-  "REVIEWED": 10,
-  "SUBMITTED": 3,
+  "REVIEWED": 11,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4193,7 +4193,7 @@
    "title": "The planner still hears two rules about the affected group, and invents \"valuation watchers\"",
    "area": "engine/editorial_coordinator.py, engine/edition.py, engine/slide_build.py, engine/repair_round.py, engine/reviewer_words.py, engine/recheck.py, engine/cold_read.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -4201,7 +4201,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:31:24+00:00",
-   "updated_at": "2026-12-26T10:31:24+00:00",
+   "updated_at": "2026-12-26T10:35:43+00:00",
    "revision": 1,
    "key": "3a581aa1a4e48ea9",
    "files": {
@@ -4217,6 +4217,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T10:31:24+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T10:35:43+00:00",
+     "by": "account-1"
     }
    ]
   },
