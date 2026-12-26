@@ -3782,3 +3782,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the clip model gets the picture without its words, and its order said only that "the text fields" stay still.
 - Rule: a new cover's order says which area stays empty. A clip already bought keeps its order, so none is bought twice. How many refusals this prevents is unknown until new clips are bought.
 - Check: engine/test_cover_build.py.
+
+## E-553 · 2026-12-26 · An awning could not move for free
+- Symptom: midday-2026-12-26-v5 passed everything but its bought clip, which lifted the whole awning through the headline.
+- Cause: the free movement knew cloth, curtain, flag and tent, not awning, and would have bent the seller's face under it.
+- Rule: awning, marquee, parasol and umbrella move for free. Code finds the cloth by its own colours and moves only that; the hem drops and comes back, so nothing behind it has to be invented.
+- Check: engine/test_soft_motion.py, on the post's own picture at half size.
