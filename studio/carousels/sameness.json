@@ -667,7 +667,9 @@
     "trading floor with a wall of chart screens, slide 6",
     "bank of monitors on a desk before a night skyline, slide 7",
     "twin trading monitors photo band at the foot",
-    "centred headline and text under a photo, round seal at the foot"
+    "centred headline and text under a photo, round seal at the foot",
+    "trading desk with many monitors in a picture band along the foot",
+    "equipment hall with transformer cabinets in a picture band along the foot"
    ],
    "concepts": [
     "block",
@@ -6328,7 +6330,8 @@
     "three bullet rows divided by hairline rules",
     "headline, dek and ruled three-bullet list",
     "bulleted three-row list under hairline rules",
-    "centred headline over three ruled bullet rows"
+    "centred headline over three ruled bullet rows",
+    "three-bullet list between thin rules beside a picture"
    ],
    "concepts": [
     "bullet",
@@ -9456,7 +9459,9 @@
     "two-row data list with thin rules below the headline (slide 6)",
     "headline over two-row label and value list",
     "two-row label and value list with thin rules",
-    "single-row data list with label, rupee value and thin rules"
+    "single-row data list with label, rupee value and thin rules",
+    "two-row data list with labels, large values and thin rules",
+    "three-row data list with labels, values and notes"
    ],
    "concepts": [
     "data",
@@ -11677,6 +11682,80 @@
     "fac",
     "photo",
     "ticker",
+    "zone"
+   ]
+  },
+  "E1194": {
+   "name": "electric locomotive climbing a sloped hillside track, lower half of cover",
+   "aliases": [],
+   "concepts": [
+    "climb",
+    "cover",
+    "electric",
+    "hillside",
+    "locomotive",
+    "slop",
+    "track"
+   ]
+  },
+  "E1195": {
+   "name": "locomotive under a steel shed roof in a tall right-hand column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "locomotive",
+    "right-hand",
+    "roof",
+    "shed",
+    "steel",
+    "tall"
+   ]
+  },
+  "E1196": {
+   "name": "steel shed and equipment cabinet in a top photo band",
+   "aliases": [],
+   "concepts": [
+    "cabinet",
+    "equipment",
+    "photo",
+    "shed",
+    "steel",
+    "zone"
+   ]
+  },
+  "E1197": {
+   "name": "workers loading cabinets onto a truck in a top photo band",
+   "aliases": [],
+   "concepts": [
+    "cabinet",
+    "load",
+    "onto",
+    "photo",
+    "truck",
+    "worker",
+    "zone"
+   ]
+  },
+  "E1198": {
+   "name": "hand pointing at a candlestick chart screen",
+   "aliases": [],
+   "concepts": [
+    "candlestick",
+    "chart",
+    "hand",
+    "point",
+    "screen"
+   ]
+  },
+  "E1199": {
+   "name": "logistics plant with parked trucks in a foot band, slide 2",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "logistic",
+    "park",
+    "plant",
+    "truck",
     "zone"
    ]
   }
@@ -14177,25 +14256,6 @@
     "picture band across the top under the wordmark"
    ]
   },
-  "evening-2026-12-24-v4": {
-   "elements": [
-    "E006",
-    "E1025",
-    "E039",
-    "E1018"
-   ],
-   "phrases": [
-    "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover",
-    "cover headline and dek stacked above a single large object on a plain ground",
-    "photo band of a teller counting notes across the top over the headline",
-    "short picture band of the hand-held balance over a trading desk, above centred text and logo badge",
-    "photo band of a factory floor across the top over the headline",
-    "tanker and port cranes photo band along the foot under text",
-    "single-row data list with label, rupee value and thin rules",
-    "trading floor photo band along the foot under text",
-    "photo band of a lit desk lamp and chart screens across the top over the headline"
-   ]
-  },
   "evening-2026-12-24-v2": {
    "elements": [
     "E039",
@@ -14279,6 +14339,79 @@
     "picture band across the top under the wordmark",
     "centred headline and text under a photo, round seal at the foot",
     "picture band along the foot of the slide under text"
+   ]
+  },
+  "evening-2026-12-24-v4": {
+   "elements": [
+    "E006",
+    "E1025",
+    "E039",
+    "E1018"
+   ],
+   "phrases": [
+    "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover",
+    "cover headline and dek stacked above a single large object on a plain ground",
+    "photo band of a teller counting notes across the top over the headline",
+    "short picture band of the hand-held balance over a trading desk, above centred text and logo badge",
+    "photo band of a factory floor across the top over the headline",
+    "tanker and port cranes photo band along the foot under text",
+    "single-row data list with label, rupee value and thin rules",
+    "trading floor photo band along the foot under text",
+    "photo band of a lit desk lamp and chart screens across the top over the headline"
+   ]
+  },
+  "midday-2026-12-26-v2": {
+   "elements": [
+    "E122",
+    "E1177",
+    "E1178",
+    "E039",
+    "E1179",
+    "E006",
+    "E1180",
+    "E151",
+    "E1112",
+    "E1173",
+    "E1181",
+    "E1182"
+   ],
+   "phrases": [
+    "headline top-left over art at the foot",
+    "illustrated fuel nozzle pouring golden liquid into a brass pot",
+    "woman in a saree holding a big brass pot",
+    "photo band across the top over headline and two text blocks",
+    "empty fuel station forecourt at dusk",
+    "woman tipping a pot with one coin beside rail tracks",
+    "modern stone office building frontage",
+    "label and value table rows under a headline",
+    "refinery towers and storage tanks",
+    "headline and table over a photo band at the foot",
+    "rail tracks under a signal gantry",
+    "steel food trolley on a station platform"
+   ]
+  },
+  "midday-2026-12-24-v2": {
+   "elements": [
+    "E1183",
+    "E122",
+    "E039",
+    "E1199",
+    "E1185",
+    "E1186",
+    "E041",
+    "E1179"
+   ],
+   "phrases": [
+    "blue coil spring with a climbing woman beside a red ledge, lower half of cover",
+    "headline top-left over art at the foot",
+    "picture band along the foot of the slide under text",
+    "logistics plant with parked trucks in a foot band, slide 2",
+    "blue coil spring lying inside an open red cabinet, slide 3",
+    "picture band across the top under the wordmark",
+    "printing press feeding a stack of share certificates, slide 4",
+    "robot arm assembly line in a picture band, slide 5",
+    "trading floor with a wall of chart screens, slide 6",
+    "bank of monitors on a desk before a night skyline, slide 7"
    ]
   }
  }

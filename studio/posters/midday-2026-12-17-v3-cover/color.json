@@ -1,0 +1,153 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A fourth day of gains, with most of an early jump of nearly 8% handed back: bright and upbeat, but not a victory green.",
+  "news": "Midday 17 Dec 2026: Siemens Limited trades about 2% higher after climbing nearly 8%; intraday high ₹4,063, low ₹3,786.35.",
+  "brand": "Editor bookmark 20261128-191440-shots-43 (train passenger in clean ink line and flat colour) lends the drawing language.",
+  "sector": "Marigold is the machine: the locomotive on cover a, the motor housing on cover c. It is object paint only.",
+  "moment": "Midday: flat, even daylight, no dusk and no gradient sky.",
+  "hook_word": "'fourth' in violet on pink, about 6.4:1; the rest of the claim in ink, about 11.7:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0003",
+   "p0469",
+   "p0462"
+  ],
+  "how": "p0003: its pink becomes the cover field and its lilac is lightened for cover c and the inner slides. p0469: the navy is pushed to a violet-black ink. p0462: the soft orange is saturated into marigold object paint. Violet, green and brick are added for text roles."
+ },
+ "theme": "pink-midday-marigold-engine",
+ "accent": "#F4A91F",
+ "accent_text": "#5B21A6",
+ "accent_hi": "#7A3FD0",
+ "counter": "#0A5C44",
+ "counter_text": "#0A5C44",
+ "counter_hi": "#0A5C44",
+ "gain": "#0A5C44",
+ "loss": "#A32020",
+ "ground": [
+  "#FCF9FB",
+  "#FCE6EF",
+  "#EAE0F6"
+ ],
+ "base": "#FCF9FB",
+ "type": "#1E1638",
+ "type_soft": "#51486B",
+ "scrim": "rgba(252,249,251,0.92)",
+ "hairline": "rgba(30,22,56,0.16)",
+ "roles": {
+  "pink": {
+   "hex": "#F8C6DA",
+   "role": "cover a FIELD, one flat sky behind all type; ink text only, plus violet for the tension word"
+  },
+  "lilac": {
+   "hex": "#D9C8EE",
+   "role": "cover c FIELD, the seamless studio backdrop"
+  },
+  "marigold": {
+   "hex": "#F4A91F",
+   "role": "OBJECT paint only: locomotive and motor housing; never text"
+  },
+  "violet": {
+   "hex": "#5B21A6",
+   "role": "tension word and key figures as text"
+  },
+  "green": {
+   "hex": "#0A5C44",
+   "role": "rises as text"
+  },
+  "brick": {
+   "hex": "#A32020",
+   "role": "falls and gains given back, as text"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1E1638",
+  "wordmark": "#1E1638",
+  "date": "#1E1638",
+  "note": "Ink chrome on every slide, no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FCF9FB",
+   "#EAE0F6"
+  ],
+  "type": "#1E1638",
+  "type_soft": "#51486B",
+  "accent_role": "5B21A6 for key figures, A32020 for falls",
+  "counter_role": "0A5C44 for rises",
+  "hairline": "rgba(30,22,56,0.16)"
+ },
+ "seedream": "Clean-line editorial illustration, even dark violet-black ink contours, flat unshaded colour, marigold machine on a flat pale pink field, small touches of violet and white, light paper grain, no text, no letters, no logos",
+ "seedream_c": "Real studio product photograph, one large industrial object on a seamless pale lilac backdrop, soft even daylight, crisp copper and marigold enamel detail, soft contact shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#F8C6DA",
+    "accent": "#F4A91F"
+   },
+   "note": "cover a: flat pink field, marigold locomotive, ink type, violet tension word. cover c: lilac field #D9C8EE, marigold and copper motor."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FCF9FB",
+    "accent": "#A32020"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FCE6EF",
+    "accent": "#5B21A6"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#EAE0F6",
+    "accent": "#5B21A6"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FCF9FB",
+    "accent": "#5B21A6"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FCE6EF",
+    "accent": "#0A5C44"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#EAE0F6",
+    "accent": "#5B21A6"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FCF9FB",
+    "accent": "#5B21A6"
+   }
+  }
+ },
+ "rhythm": "1 pink · 2 paper · 3 blush · 4 lilac · 5 paper · 6 blush · 7 lilac · 8 paper",
+ "rejected": "Peach, sky blue, leaf green, yellow and teal cover fields all rest because they are on the recent sheet. Green, blue and magenta tension words rest too. Cream, tan and espresso seeds are out by house rule.",
+ "approved": [
+  "#1E1638",
+  "#51486B",
+  "#F8C6DA",
+  "#D9C8EE",
+  "#FCF9FB",
+  "#FCE6EF",
+  "#EAE0F6",
+  "#F4A91F",
+  "#5B21A6",
+  "#7A3FD0",
+  "#0A5C44",
+  "#A32020"
+ ],
+ "madeBy": "creative-director"
+}

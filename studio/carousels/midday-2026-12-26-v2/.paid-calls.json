@@ -539,5 +539,42 @@
     }
    }
   ]
+ },
+ "recheck-6fc1cab384eee5724c66": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T08:18:32+00:00",
+  "req": "build-20261226-115601-midday-2026-12-26-v2",
+  "attempt": "51920039943.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Indian Oil Corporation has announced a ₹3 per share dividend, and the shares must be in your account by 30 December to get it.\", \"why\": \"The slides give no reason for the payout itself; they only explain that the company set 30 December as the record date and pays those who are shareholders then.\", \"soWhat\": \"If I want the ₹3 per share, I need to buy before 30 December so the shares are in my account by that day.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"₹3\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"30 December\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 1 matches F01, and the other slides show no wrong figure, date, name or misleading line.\"},\"motion\":{\"review\":\"pass: The golden stream pours into the pot; the nozzle also bobs slightly, briefly crowding “cutoff”, which stays readable.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2839,
+        "cache_read": 0,
+        "cache_write": 8085,
+        "total": 10928
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.4,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

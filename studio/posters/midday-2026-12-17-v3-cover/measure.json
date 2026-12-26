@@ -1,0 +1,176 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "17 December · Midday",
+   "px": 28,
+   "l": 60,
+   "r": 396,
+   "t": 132,
+   "b": 166,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Siemens Limited",
+   "px": 118,
+   "l": 60,
+   "r": 1020,
+   "t": 197,
+   "b": 315,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "rises for a",
+   "px": 118,
+   "l": 60,
+   "r": 1020,
+   "t": 315,
+   "b": 433,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "fourth day",
+   "px": 118,
+   "l": 60,
+   "r": 1020,
+   "t": 433,
+   "b": 551,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The equipment maker jumped nearly 8%,",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 583,
+   "b": 636,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "then gave back most of the gain.",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 636,
+   "b": 689,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 969.90625,
+   "t": 185,
+   "b": 327,
+   "family": "Inter",
+   "bridge": 5.74
+  },
+  {
+   "l": 60,
+   "r": 601.0625,
+   "t": 303,
+   "b": 445,
+   "family": "Inter",
+   "bridge": 5.74
+  },
+  {
+   "l": 60,
+   "r": 404.765625,
+   "t": 421,
+   "b": 563,
+   "family": "Inter",
+   "bridge": 5.74
+  },
+  {
+   "l": 404.765625,
+   "r": 631.609375,
+   "t": 421,
+   "b": 563,
+   "family": "Inter",
+   "bridge": 5.74
+  }
+ ],
+ "readerIssues": []
+}

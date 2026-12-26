@@ -54,7 +54,9 @@
  "motion": {
   "engine": "seedance",
   "action": "The scale's long beam slowly tilts a few degrees and back in the steady hand, and both hanging pans rise and dip with it, in one steady repeating cycle.",
-  "still": "The hand, the sleeve, the notes and coins within their pans, the plain background and all text fields stay still."
+  "still": "The hand, the sleeve, the notes and coins within their pans, the plain background and all text fields stay still.",
+  "review": "pass: The beam tilts back and forth and both pans rise and dip, while the hand and text stay still.",
+  "reviewed": "76bbb3c7bc03dedc"
  },
  "seedreamAsset": "studio/posters/evening-2026-12-24-v4-cover/assets/seedream/option-a.png",
  "chosenOption": "a"

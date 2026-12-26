@@ -1,0 +1,58 @@
+{
+ "at": "2026-12-26T08:00:52+00:00",
+ "req": "build-20261226-105001-midday-2026-12-17-v3",
+ "attempt": "51916620663.1",
+ "asked": true,
+ "stages": {
+  "review": {
+   "status": "done",
+   "fixed": [
+    "slide 2: dek, rows rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 4: heading rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words",
+    "slide 8: dek rewritten in the review's own words"
+   ],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 3,
+     "what": "reader: “Siemens Limited order watchers can separate work lined up from profit already earned.” — 'Order watchers' and 'separate' are unclear. I had to guess it means that pending orders are not yet profit. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 3,
+     "what": "reader: “Pending work totals the March 2026 figure.” — It reads backwards. I had to guess it means ₹45,000 crore was the pending order total as of March 2026. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 3,
+     "what": "reader: “Orders count only once delivered and billed.” — It does not say what they count as. I had to guess it means they count as revenue. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 3,
+     "what": "desk: Date the order total plainly, give the Mobility amount and say what delivered orders become. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]",
+     "drop": []
+    }
+   ],
+   "asked": true,
+   "retry": false,
+   "seen": {
+    "01.mp4": "beceb7fb7cb6471bc8cc8f950701b5d9253d38e4bed63eeaf236d64a0353bacc",
+    "02.png": "e24e881f4b9c02b1d00b58a3474c35e1b9c8fe155fc14ee1ede6c858553b1287",
+    "03.png": "f9f94f8e612c7cb14ac1dd80353f637062bfbb9aceb63368ccd023de88c57a0b",
+    "04.png": "88cec7323779646f073cf9034d3cbdfe9afb70c9e709f641540f398c103b0b11",
+    "05.png": "e9e52e208e6af03f5f7bcd649a012923a09ed51c66ce98bef77579b330afe668",
+    "06.png": "5d8d9d7bf3a4cccd1836904e2d811ce67b68c56d24ea770e6a0a4b1876fc631f",
+    "07.png": "c48ffdd1d1e4964c61c2c19bda1f1c2fde9b30cd5f472028a3ddcf748784e351",
+    "08.png": "dc7d7ba299df80ec0dc0ebe0f70c6ea9c949fc47f107724690ba0739799b942c"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}

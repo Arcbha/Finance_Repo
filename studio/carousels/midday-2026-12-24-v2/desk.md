@@ -12,3 +12,14 @@ Why: Figures and dates hold, but slides 3, 6 and 7 need clearer, advice-free wor
 Cold read: FAIL — 10 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-26T08:29:10+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 990fcc0906016ff1
+
+
+Why: Slide 1's figures, date and company name match the pack, with no advice, hype or source named.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

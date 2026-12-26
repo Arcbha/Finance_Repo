@@ -1560,6 +1560,26 @@
    "cause": "sed: paragraph repair must preserve nonempty lines] copy: slide 6: record date is told twice (slides [3, 6]): remove it here and say something new from the slide's facts [repair refused: paragraph repair must preserve nonempty lines] copy: slide 6: desk: State the fall plainly, show the previous close, and explain profit-booking. [repair refused: paragraph repair must preserve nonempty lines]",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-100500-midday-2026-12-25-v7",
+   "slug": "midday-2026-12-25-v7",
+   "at": "2026-12-26T12:09:43+05:30",
+   "stage": "facts",
+   "commit": "f477e949f60d495d5e73d90a06c83adbbe46dc76",
+   "cause": "1 source(s) in studio/carousels/midday-2026-12-25-v7/sources (0 refused); fresh sources: 1 of 1 link(s) read; Fact pack could not draft (the fetched page gives 46 words of story (fewer than 120): noth",
+   "outage": false,
+   "testable": false
+  },
+  {
+   "id": "build-20261226-103400-postmarket-2026-12-17-v2",
+   "slug": "postmarket-2026-12-17-v2",
+   "at": "2026-12-26T12:23:50+05:30",
+   "stage": "render",
+   "commit": "de0fe0c4e966b77f0b82487be7050a4ee406841e",
+   "cause": "✓ 8 slides → studio/carousels/postmarket-2026-12-17-v2/out/ · contact.jpg; ✓ preview → studio/previews/carousels/postmarket-2026-12-17-v2/ (8 slides) + studio/previews/index.json; ✗ Body block repair failed left: art or engine: Body block · slide 6: numbered with 2 items (3–5) ◌ Cover moves ✗ Body block ◌ Sameness review",
+   "outage": false,
+   "testable": true
   }
  ]
 }

@@ -1,21 +1,21 @@
 {
  "slug": "evening-2026-12-24-v4",
- "export": "10be92ae1bc849b3",
+ "export": "275b475b928da708",
  "defects": [
   {
    "slide": 7,
    "area": "reader",
-   "what": "“The one-year dollar booking rate dipped below 4%”: I don't know what a 'dollar booking rate' is. I had to guess it means the forward premium, and the slide does not say how it connects to the rupee's fall."
+   "what": "“1-year cost of locking dollars fell below 4%”: I had to guess that the cost is an extra charge over today's exchange rate for fixing a rate one year ahead. It does not say what the 4% is a percentage of or whether it is a yearly rate."
   },
   {
    "slide": 7,
    "area": "reader",
-   "what": "“Indian companies booking dollars faced a lower yearly extra cost to fix a future rate.”: 'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess it means paying a premium over today's price to lock in an exchange rate for later."
+   "what": "“Indian companies booking dollars lock a future exchange rate today.”: \"Booking dollars\" is unexplained jargon. The line does not say what the cost is or how its fall affects companies or the rupee's slip."
   },
   {
    "slide": 7,
    "area": "desk",
-   "what": "Explain booking as locking a future exchange rate, and the rate as its extra cost."
+   "what": "Replace the dek to explain booking dollars and what the 4% is measured against."
   }
  ]
 }

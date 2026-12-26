@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "slide 7: ‘Indian companies booking dollars faced a lower yearly extra ’ — 'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess ",
+    "slide 7: ‘Indian companies booking dollars lock a future exchange rate’ — \"Booking dollars\" is unexplained jargon. The line does not say what the cost is or how its",
     "reader score 3 < 4",
-    "desk: slide 7: Explain booking as locking a future exchange rate, and the rate as its extra cost."
+    "desk: slide 7: Replace the dek to explain booking dollars and what the 4% is measured against."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 47.6,
+      "seconds": 31.5,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/audit.txt": "43e484abfe4091c6e638ecfdcdabbc4eed07ffa2554ba88be927812ad63ac31c"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/audit.txt": "1397f5161801dc4b3a481cd9bbcc13f1238fd13a9ae1a4de638f6c390511d897"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/desk.md": "23306fb665ba26eb6d99fc421bf920d6b70ed4621ed51b68db0128c4761f536d",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/cold-read.json": "a40ccf45dfd253109e7413ea71bd93bd3fac01c08d81879f07d5aa1f60353f9f"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/desk.md": "4b1b0d1d88358e21c80d6fe421b7c3e6e58a9a5f17270c37dc045c8132d50773",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/cold-read.json": "cd117c6c32afc9cdde9dd15373e0cfc95651bca1250dcc6a08110a62892c990c"
   },
-  "at": "2026-12-26T05:30:38+00:00",
-  "req": "build-20261226-094001-evening-2026-12-24-v4",
-  "attempt": "51900655628.1"
+  "at": "2026-12-26T08:11:03+00:00",
+  "req": "build-20261226-115600-evening-2026-12-24-v4",
+  "attempt": "51918949114.1"
 }

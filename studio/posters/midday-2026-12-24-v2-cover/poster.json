@@ -97,7 +97,10 @@
  "motion": {
   "engine": "seedance",
   "action": "The giant cobalt spring slowly presses down a little and rises back with the mechanic seated on it, in one smooth, steady repeating cycle.",
-  "still": "The text fields, the pink ground and the vermilion ledge stay still."
+  "still": "The text fields, the pink ground and the vermilion ledge stay still.",
+  "free": true,
+  "review": "pass: The spring and rider dip and rise gently in place, while the ledge, text and background stay still.",
+  "reviewed": "c34c20a3bc0d2a31"
  },
  "seedreamAsset": "studio/posters/midday-2026-12-24-v2-cover/assets/seedream/option-a.png",
  "chosenOption": "a"

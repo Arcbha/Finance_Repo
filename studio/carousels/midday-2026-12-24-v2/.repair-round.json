@@ -1,93 +1,29 @@
 {
- "at": "2026-12-26T06:19:33+00:00",
- "req": "build-20261226-094003-midday-2026-12-24-v2",
- "attempt": "51905849967.1",
- "asked": true,
+ "at": "2026-12-26T08:28:33+00:00",
+ "req": "build-20261226-115602-midday-2026-12-24-v2",
+ "attempt": "51921047455.1",
+ "asked": false,
  "stages": {
-  "loop": {
-   "status": "done",
-   "fixed": [],
-   "left": [
-    {
-     "owner": "animation",
-     "slide": 1,
-     "what": "the action stopped for part of the clip; the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
-     "drop": []
-    }
-   ],
-   "asked": false,
-   "retry": false,
-   "seen": {
-    "01.png": "26c48b83db558d994818a503af6a9b251dade554b9da05f17307aef2be7d2fcd",
-    "02.png": "288dc6753ebf505e2ed826dba1f852fda7e86883a4fd3bdedf9abd863d1989fb",
-    "03.png": "976b93f70c38ddb32a12810f6e2ac2bcd0c572a8cfee2c3f0083850c89c62314",
-    "04.png": "d7117457b7be4ffbbf02a126d4915ca90eb54e9fe85df4c15c12e697027ba5f3",
-    "05.png": "8c189a4fea4b33a5c0120a16c1eb02481c0ae152b3597be2070d9b271d3339f9",
-    "06.png": "93543f15ec0e1a625d81b41e8ff5cdd8c1a9a9d29e094fae6200f4d8d2508b4e",
-    "07.png": "fed1e636e0ac5dadfadd122ef3817b3c944816b20d871c4236c303239fbafb7a",
-    "08.png": "ddc5bb42f60af4bb58fd38757588d27f04013d8bb26fc30aaeb4dd5af3662fc2"
-   },
-   "pictures": [],
-   "clips_refused": "the action stopped for part of the clip; the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
-  },
   "review": {
    "status": "done",
    "fixed": [
-    "slide 2: copy rewritten in the review's own words",
-    "slide 3: heading, dek rewritten in the review's own words",
-    "slide 5: copy rewritten in the review's own words",
-    "slide 6: dek rewritten in the review's own words",
-    "slide 7: dek, copy rewritten in the review's own words",
-    "slide 8: dek rewritten in the review's own words"
+    "slide 6: copy rewritten in the review's own words"
    ],
-   "left": [
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “Bosch Limited shares open lower at ₹3,075” — No previous close is shown, so I had to guess what it was lower than. With one share becoming 20, I also could not tell whether this price was before or after the adjustment. [repair refused: paragraph repair must preserve nonempty lines]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share.” — 'Sellers faced a low' is an unclear way to say the price fell to ₹2,955 during the day. [repair refused: paragraph repair must preserve nonempty lines]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “Profit-booking after the bonus and split record date” — 'Profit-booking' is never explained as holders selling to lock in gains. [repair refused: paragraph repair must preserve nonempty lines]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "record date is told twice (slides [3, 6]): remove it here and say something new from the slide's facts [repair refused: paragraph repair must preserve nonempty lines]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "desk: State the fall plainly, show the previous close, and explain profit-booking. [repair refused: paragraph repair must preserve nonempty lines]",
-     "drop": []
-    }
-   ],
-   "asked": true,
-   "retry": false,
+   "left": [],
+   "asked": false,
+   "retry": true,
    "seen": {
-    "01.png": "26c48b83db558d994818a503af6a9b251dade554b9da05f17307aef2be7d2fcd",
-    "02.png": "288dc6753ebf505e2ed826dba1f852fda7e86883a4fd3bdedf9abd863d1989fb",
-    "03.png": "976b93f70c38ddb32a12810f6e2ac2bcd0c572a8cfee2c3f0083850c89c62314",
+    "01.mp4": "9fd7e29361bfda6815f03b8340580afd9323a186e6a379f1e5cfa9240be6f805",
+    "02.png": "c4cdbf93d226f78753c5ad8d10d3196c7f2a822141e06565f923e0ce4b987a6a",
+    "03.png": "32f7acc79640af48beeca9df9b2e5b489408c216a3f347f8d0a8ad8015570e1a",
     "04.png": "d7117457b7be4ffbbf02a126d4915ca90eb54e9fe85df4c15c12e697027ba5f3",
-    "05.png": "8c189a4fea4b33a5c0120a16c1eb02481c0ae152b3597be2070d9b271d3339f9",
-    "06.png": "93543f15ec0e1a625d81b41e8ff5cdd8c1a9a9d29e094fae6200f4d8d2508b4e",
-    "07.png": "fed1e636e0ac5dadfadd122ef3817b3c944816b20d871c4236c303239fbafb7a",
-    "08.png": "ddc5bb42f60af4bb58fd38757588d27f04013d8bb26fc30aaeb4dd5af3662fc2"
+    "05.png": "8416cd7095f2b8056ce58ac0bc917e0650a835f6d8ccdc4957f8a0a4b75b8d9f",
+    "06.png": "156a928349c1d90799b7e8d615fed835d906423a3ddb41a86a573724a5f62e56",
+    "07.png": "f378b8f04cfe0fd14672d5ddc0b1c449e258e9fc6482edadc5aabe60ff81db75",
+    "08.png": "48fec4af5a24c0316db5bea43286398a91eca46b2aea1219d796f0d2866c8092"
    },
    "pictures": []
   }
  },
- "bought": [
-  "clip"
- ]
+ "bought": []
 }

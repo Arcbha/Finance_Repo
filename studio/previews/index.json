@@ -810,6 +810,455 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-24-v2",
+   "kind": "carousel",
+   "title": "Bosch Limited regains ₹3,000 but still down over 6%",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-24-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v2/out/08.png"
+    }
+   ],
+   "caption": "Bosch Limited shares fell during trading, even as eligible holders ended up with more shares.",
+   "rendered": "2026-12-26T08:28:33Z",
+   "created": "2026-12-26T04:01:01Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "midday-2026-12-24-v2-cover",
+    "chosen": "a",
+    "why": "The spring says auto parts and rebound in one object, and the ledge above the rider shows the loss that remains. Its slow press and rise is also a large, simple movement that stays clear of the words.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The half-risen spring",
+      "idea": "A mechanic rides a giant car suspension spring that has bounced back only part of the way. The high ledge beside her is the previous close, and she is still below it.",
+      "beats": "The spring says auto parts and rebound at once; the ledge above her head shows the loss that remains; the claim gives the figures.",
+      "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Halfway out of the dip",
+      "idea": "A small vermilion car has climbed partway out of a deep, smooth hollow in the floor. It has recovered ground, but it is still below the rim where it began.",
+      "beats": "The hollow is the morning fall; the raised nose is the rebound; the rim still above the car is the remaining loss.",
+      "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.3
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 1998,
+     "cache_read": 0,
+     "cache_write": 7804,
+     "total": 9806
+    },
+    "minutes": 0.3,
+    "failovers": 0,
+    "finished": "2026-12-26T08:28:52+00:00",
+    "kind": "midday",
+    "total_pct": 2.0,
+    "runs": 2
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
+   "slug": "midday-2026-12-26-v2",
+   "kind": "carousel",
+   "title": "Indian Oil Corporation sets ₹3 dividend cutoff",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-26-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-26-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-26-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-26-v2/out/08.png"
+    }
+   ],
+   "caption": "Buying a share on the record date is too late for the dividend.",
+   "rendered": "2026-12-26T08:18:30Z",
+   "created": "2026-12-26T03:53:58Z",
+   "postDate": "2026-12-26",
+   "coverOptions": {
+    "poster": "midday-2026-12-26-v2-cover",
+    "chosen": "a",
+    "why": "Option a answers the reader's question at a glance: the oil company pays, and the person already in place collects. It has a human face, one large simple movement and a pot that can return on slide 3. Option c shows the deadline well but says less about the money.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The payout pour",
+      "idea": "A giant fuel nozzle pours a broad golden payout into one shareholder's brass pot. The oil company pays, and only the person already in place collects.",
+      "beats": "Read the claim, follow the nozzle in from the right edge, fall with the gold into the pot, then land on the dek beside it: be in place by 30 December.",
+      "src": "studio/posters/midday-2026-12-26-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The barrier comes down",
+      "idea": "A railway boom barrier closes in front of an oil tank wagon. The cutoff becomes a physical gate, and one picture joins the oil company to the railway companies in the post.",
+      "beats": "See the striped boom across the frame, spot the oil wagon behind it, then read the claim and the date below.",
+      "src": "studio/posters/midday-2026-12-26-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.4
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 2839,
+     "cache_read": 0,
+     "cache_write": 8085,
+     "total": 10928
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-26T08:18:57+00:00",
+    "kind": "midday",
+    "total_pct": 2.0,
+    "runs": 2
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
+   "slug": "evening-2026-12-24-v4",
+   "kind": "carousel",
+   "title": "Why did the rupee close 0.1% lower?",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-24-v4/01.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/02.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/03.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/04.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/05.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/06.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/07.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v4/08.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v4/out/08.png"
+    }
+   ],
+   "caption": "Oil got cheaper, but companies still needed dollars.",
+   "rendered": "2026-12-26T08:10:31Z",
+   "created": "2026-12-26T01:04:50Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "evening-2026-12-24-v4-cover",
+    "chosen": "a",
+    "why": "The scale shows both sides of the exchange rate at once, dollars outweighing rupees, so the picture helps answer the question. The spring shows the fall but not its cause.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The dollar side weighs more",
+      "idea": "A hand holds up an Indian market balance. A bundle of blank green notes pulls one pan down, while a stack of silver coins rides high on the other: dollars are in demand, so it takes more rupees to match them.",
+      "beats": "Read the question, see the green notes outweigh the coins, then learn from the dek who is buying dollars.",
+      "src": "studio/posters/evening-2026-12-24-v4-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The coin on a stretched spring",
+      "idea": "A heavy silver coin hangs low on a stretched note-green spring. The rupee has sagged under a steady pull, but the spring has not snapped: a small drop, shown as weight.",
+      "beats": "Read the question on the left, follow the spring down on the right, land on the big low coin.",
+      "src": "studio/posters/evening-2026-12-24-v4-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 7: ‘Indian companies booking dollars lock a future exchange rate’ — \"Booking dollars\" is unexplained jargon. The line does not say what the cost is or how its",
+    "reader score 3 < 4",
+    "desk: slide 7: Replace the dek to explain booking dollars and what the 4% is measured against."
+   ],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 1.0,
+      "minutes": 0.9
+     }
+    },
+    "tokens": {
+     "input": 12,
+     "output": 7128,
+     "cache_read": 0,
+     "cache_write": 23489,
+     "total": 30629
+    },
+    "minutes": 0.9,
+    "failovers": 0,
+    "finished": "2026-12-26T08:10:52+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 3
+   }
+  },
+  {
+   "slug": "midday-2026-12-17-v3",
+   "kind": "carousel",
+   "title": "Siemens Limited rises for a fourth day",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-17-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/08.png"
+    }
+   ],
+   "caption": "Siemens Limited shares moved higher, but the order book and the share price tell you different things.",
+   "rendered": "2026-12-26T08:00:52Z",
+   "created": "2026-12-26T05:03:46Z",
+   "postDate": "2026-12-17",
+   "coverOptions": {
+    "poster": "midday-2026-12-17-v3-cover",
+    "chosen": "a",
+    "why": "The locomotive tells the whole morning without a chart: it climbs, eases back and is still on the hill. It also leads into the order book on slide 3, where Mobility is the largest named part. The motor is handsome but says what the company makes better than what the shares did.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The engine on the hill",
+      "idea": "A big marigold electric locomotive climbs a steep hill, eases back a little and holds. That is the morning in one picture: a strong climb, part of it given back, still up. Trains also belong to the company's own Mobility order book.",
+      "beats": "Read the company and the fourth day, see the engine straining uphill, then learn from the dek that most of the jump was given back.",
+      "src": "studio/posters/midday-2026-12-17-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The motor behind the move",
+      "idea": "A real, heavy electric motor stands alone like a museum piece, its copper heart turning. It says what the company makes and gives the question 'what drove it?' a literal answer: a drive.",
+      "beats": "Read that the jump was pared, see the copper rotor still turning, then get the price high and the smaller gain below.",
+      "src": "studio/posters/midday-2026-12-17-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "copy: slide 3: reader: “Siemens Limited order watchers can separate work lined up from profit already earned.” — 'Order watchers' and 'separate' are unclear. I had to guess it means that pending order",
+    "copy: slide 3: reader: “Pending work totals the March 2026 figure.” — It reads backwards. I had to guess it means ₹45,000 crore was the pending order total as of March 2026. [repair refused: adds: 450",
+    "copy: slide 3: reader: “Orders count only once delivered and billed.” — It does not say what they count as. I had to guess it means they count as revenue. [repair refused: adds: 45000 crore appears in",
+    "copy: slide 3: desk: Date the order total plainly, give the Mobility amount and say what delivered orders become. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore "
+   ],
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.1
+     }
+    },
+    "tokens": {
+     "input": 6,
+     "output": 15420,
+     "cache_read": 0,
+     "cache_write": 37380,
+     "total": 52806
+    },
+    "minutes": 2.1,
+    "failovers": 0,
+    "finished": "2026-12-26T07:59:37+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "evening-2026-12-18-v2",
    "kind": "carousel",
    "title": "National Stock Exchange of India hits record ₹2,749",
@@ -1141,240 +1590,6 @@
     "failovers": 0,
     "finished": "2026-12-26T06:47:25+00:00",
     "kind": "postmarket"
-   }
-  },
-  {
-   "slug": "midday-2026-12-24-v2",
-   "kind": "carousel",
-   "title": "Bosch Limited regains ₹3,000 but still down over 6%",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-24-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-24-v2/out/08.png"
-    }
-   ],
-   "caption": "Bosch Limited shares fell during trading, even as eligible holders ended up with more shares.",
-   "rendered": "2026-12-26T06:19:33Z",
-   "created": "2026-12-26T04:01:01Z",
-   "postDate": "2026-12-24",
-   "coverOptions": {
-    "poster": "midday-2026-12-24-v2-cover",
-    "chosen": "a",
-    "why": "The spring says auto parts and rebound in one object, and the ledge above the rider shows the loss that remains. Its slow press and rise is also a large, simple movement that stays clear of the words.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The half-risen spring",
-      "idea": "A mechanic rides a giant car suspension spring that has bounced back only part of the way. The high ledge beside her is the previous close, and she is still below it.",
-      "beats": "The spring says auto parts and rebound at once; the ledge above her head shows the loss that remains; the claim gives the figures.",
-      "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Halfway out of the dip",
-      "idea": "A small vermilion car has climbed partway out of a deep, smooth hollow in the floor. It has recovered ground, but it is still below the rim where it began.",
-      "beats": "The hollow is the morning fall; the raised nose is the rebound; the rim still above the car is the remaining loss.",
-      "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "copy: slide 6: reader: “Bosch Limited shares open lower at ₹3,075” — No previous close is shown, so I had to guess what it was lower than. With one share becoming 20, I also could not tell whether thi",
-    "copy: slide 6: reader: “Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share.” — 'Sellers faced a low' is an unclear way to say the price fell to ₹2,955 during the day. [repair re",
-    "copy: slide 6: reader: “Profit-booking after the bonus and split record date” — 'Profit-booking' is never explained as holders selling to lock in gains. [repair refused: paragraph repair must preserve",
-    "copy: slide 6: record date is told twice (slides [3, 6]): remove it here and say something new from the slide's facts [repair refused: paragraph repair must preserve nonempty lines]",
-    "copy: slide 6: desk: State the fall plainly, show the previous close, and explain profit-booking. [repair refused: paragraph repair must preserve nonempty lines]"
-   ],
-   "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 0.0,
-      "minutes": 2.3
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 17222,
-     "cache_read": 649,
-     "cache_write": 43377,
-     "total": 61256
-    },
-    "minutes": 2.3,
-    "failovers": 0,
-    "finished": "2026-12-26T06:18:13+00:00",
-    "kind": "midday"
-   }
-  },
-  {
-   "slug": "midday-2026-12-26-v2",
-   "kind": "carousel",
-   "title": "Indian Oil Corporation sets ₹3 dividend cutoff",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v2/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-26-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-26-v2/out/08.png"
-    }
-   ],
-   "caption": "Buying a share on the record date is too late for the dividend.",
-   "rendered": "2026-12-26T05:55:24Z",
-   "created": "2026-12-26T03:53:58Z",
-   "postDate": "2026-12-26",
-   "coverOptions": {
-    "poster": "midday-2026-12-26-v2-cover",
-    "chosen": "a",
-    "why": "Option a answers the reader's question at a glance: the oil company pays, and the person already in place collects. It has a human face, one large simple movement and a pot that can return on slide 3. Option c shows the deadline well but says less about the money.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The payout pour",
-      "idea": "A giant fuel nozzle pours a broad golden payout into one shareholder's brass pot. The oil company pays, and only the person already in place collects.",
-      "beats": "Read the claim, follow the nozzle in from the right edge, fall with the gold into the pot, then land on the dek beside it: be in place by 30 December.",
-      "src": "studio/posters/midday-2026-12-26-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The barrier comes down",
-      "idea": "A railway boom barrier closes in front of an oil tank wagon. The cutoff becomes a physical gate, and one picture joins the oil company to the railway companies in the post.",
-      "beats": "See the striped boom across the frame, spot the oil wagon behind it, then read the claim and the date below.",
-      "src": "studio/posters/midday-2026-12-26-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "engine: the repair was taken back, it opened: ✗ Follow visible; ✗ Follow slide",
-    "copy: slide 2: reader: “Only its shareholders who qualify get the cash.” — The slide does not say what makes a shareholder qualify, and 'record date' is named below without being tied to that rule. I ",
-    "copy: slide 3: reader: “Rail Vikas share buyers can qualify for Re 1 per share” — It does not say how or by when a buyer qualifies. 'Record date' is given, but this slide never says whether buying on ",
-    "copy: slide 4: reader: “Share face value ₹2 per share a 100% payout” — 'Face value' is never explained, and '100% payout' does not say 100% of what. It could be read as the company paying out all its ",
-    "copy: slide 5: reader: “Indian Oil Corporation share buyers had a market price of ₹146.70 per share at Thursday's close.” — 'Share buyers had a market price' is awkward, and I had to work out that it ",
-    "copy: slide 5: reader: “That was up 0.48% from its previous close on BSE on Thursday, 24 December 2026.” — It reads as if 24 December could be the date of the previous close rather than the date of th",
-    "copy: slide 6: reader: “The dividend is separate from the price loss for owners of Rail Vikas shares.” — 'The price loss' appears before any fall has been described in the body, and I had to guess why",
-    "copy: slide 7: reader: “The railway caterer's board meets on 28 December for a FY27 payout.” — 'Meets for a payout' does not clearly say whether a payout is being considered or already agreed, and I n",
-    "plan: 2.34% and 46.89% is told twice (slides [6, 6]): remove it here and say something new from the slide's facts",
-    "copy: slide 8: the closing promises what slide 7 already told (IRCTC dividend decision pending): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in t",
-    "copy: slide 4: desk: Say the 100% is of face value, so nobody reads it as all profit."
-   ],
-   "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 2.0,
-      "weekly_pct": 0.0,
-      "minutes": 2.3
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 16903,
-     "cache_read": 649,
-     "cache_write": 44209,
-     "total": 61769
-    },
-    "minutes": 2.3,
-    "failovers": 0,
-    "finished": "2026-12-26T05:53:33+00:00",
-    "kind": "midday"
    }
   },
   {

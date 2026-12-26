@@ -1,0 +1,21 @@
+{
+  "step": "certify",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 56.5,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/cold-read.json": "1c6ffdc19cce8620a0449c217d1af693a587d801ba31e0726a89a91110c4c7d8"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/audit.txt": "8588e5deda8c81bb83ff83cf9842112e9f20346bd6ed3b8e85815f60b90ebc55"
+  },
+  "at": "2026-12-26T08:30:09+00:00",
+  "req": "build-20261226-115602-midday-2026-12-24-v2",
+  "attempt": "51921047455.1"
+}

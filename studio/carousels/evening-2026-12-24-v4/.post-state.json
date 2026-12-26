@@ -50,11 +50,76 @@
     "07.png": "8b9055dc1bcdd86fbea77c9f2a775f06e8a97a6adc36b39bf76a8c47d360ea72",
     "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
    }
+  },
+  {
+   "at": "2026-12-26T08:07:41+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "stage": "review",
+   "fixed": [
+    "slide 7: copy rewritten in the review's own words",
+    "slide 7: heading, dek, copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "6f86773153b263fe33c8642a95b71b2d8aa8cd4b1aaba7aabb9f28f28f249898",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   }
+  },
+  {
+   "at": "2026-12-26T08:09:07+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "stage": "review",
+   "fixed": [
+    "slide 7: heading, dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "d58fc598de582de9b95afd8bdfc06630210133f1f23890985b7d6d699ec92942",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   }
+  },
+  {
+   "at": "2026-12-26T08:10:31+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "stage": "review",
+   "fixed": [
+    "slide 7: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "093e14c4a21b94ea1f7b1fb5a429fdcadaec5bc05d025cdaf4d6df60a34ed106",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 1
+  "changed": 4,
+  "repair": 1
  },
  "decisions": [
   {
@@ -80,6 +145,47 @@
     2,
     4,
     5
+   ]
+  },
+  {
+   "at": "2026-12-26T08:06:42+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "action": "repair",
+   "why": "slides 1 changed, but 1 finding(s) of the last look are still open",
+   "slides": [
+    1
+   ]
+  },
+  {
+   "at": "2026-12-26T08:07:41+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "action": "changed",
+   "why": "slides 1, 7 changed since the last look",
+   "slides": [
+    1,
+    7
+   ]
+  },
+  {
+   "at": "2026-12-26T08:09:07+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "action": "changed",
+   "why": "slides 7 changed since the last look",
+   "slides": [
+    7
+   ]
+  },
+  {
+   "at": "2026-12-26T08:10:32+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "action": "changed",
+   "why": "slides 7 changed since the last look",
+   "slides": [
+    7
    ]
   }
  ],
@@ -145,6 +251,82 @@
      "id": "s7-copy-desk",
      "slide": 7,
      "what": "desk: Explain booking as locking a future exchange rate, and the rate as its extra cost."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T08:08:15+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "action": "changed",
+   "slides": [
+    1,
+    7
+   ],
+   "engine": "3a6599f3b680",
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "6f86773153b263fe33c8642a95b71b2d8aa8cd4b1aaba7aabb9f28f28f249898",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Explain booking as locking a future exchange rate, and 4% as the extra cost of doing so."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T08:09:37+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "3a6599f3b680",
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "d58fc598de582de9b95afd8bdfc06630210133f1f23890985b7d6d699ec92942",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-26T08:11:03+00:00",
+   "req": "build-20261226-115600-evening-2026-12-24-v4",
+   "attempt": "51918949114.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "3a6599f3b680",
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "093e14c4a21b94ea1f7b1fb5a429fdcadaec5bc05d025cdaf4d6df60a34ed106",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Replace the dek to explain booking dollars and what the 4% is measured against."
     }
    ]
   }

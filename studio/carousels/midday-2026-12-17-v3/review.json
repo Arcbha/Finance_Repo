@@ -1,0 +1,61 @@
+{
+ "slug": "midday-2026-12-17-v3",
+ "export": "d3dbddacf93ccdb0",
+ "defects": [
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Early trade vs previous close Up around 2%”: The cover says it jumped nearly 8% and gave back most of it, but this shows only 'around 2%' and calls it early trade. I had to guess whether 2% was the opening move, the peak or what was left."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Trade deal hopes and positive views on equipment makers lifted sentiment.”: The trade deal is never named, and it is not said whose views were positive."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Siemens Limited traders have orders to look at beyond the price.”: 'Orders' could mean traders' buy and sell orders or the company's order book, which is only explained on the next slide."
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "Say what the 2% compares with, whose views were positive, and drop the ambiguous 'orders' line."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“Siemens Limited order watchers can separate work lined up from profit already earned.”: 'Order watchers' and 'separate' are unclear. I had to guess it means that pending orders are not yet profit."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“Pending work totals the March 2026 figure.”: It reads backwards. I had to guess it means ₹45,000 crore was the pending order total as of March 2026."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“Orders count only once delivered and billed.”: It does not say what they count as. I had to guess it means they count as revenue."
+  },
+  {
+   "slide": 3,
+   "area": "desk",
+   "what": "Date the order total plainly, give the Mobility amount and say what delivered orders become."
+  },
+  {
+   "slide": 4,
+   "area": "desk",
+   "what": "The plant is still being set up, so the headline must not say it is added."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“Siemens Limited valuation watchers pay about that many rupees per rupee of profit per share.”: People who watch a valuation are not the ones paying, and 'that many' makes me look back to the headline."
+  },
+  {
+   "slide": 8,
+   "area": "reader",
+   "what": "“Siemens Limited readers can see what the next results change about the price-to-profit comparison.”: The sentence is hard to parse. I had to guess it means the next results may change the 94 times earnings figure relative to peers."
+  }
+ ]
+}

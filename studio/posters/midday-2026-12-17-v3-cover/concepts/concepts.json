@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The engine on the hill",
+   "idea": "A big marigold electric locomotive climbs a steep hill, eases back a little and holds. That is the morning in one picture: a strong climb, part of it given back, still up. Trains also belong to the company's own Mobility order book.",
+   "beats": "Read the company and the fourth day, see the engine straining uphill, then learn from the dek that most of the jump was given back.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-17-v3-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-17-v3-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The motor behind the move",
+   "idea": "A real, heavy electric motor stands alone like a museum piece, its copper heart turning. It says what the company makes and gives the question 'what drove it?' a literal answer: a drive.",
+   "beats": "Read that the jump was pared, see the copper rotor still turning, then get the price high and the smaller gain below.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-17-v3-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-17-v3-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The locomotive tells the whole morning without a chart: it climbs, eases back and is still on the hill. It also leads into the order book on slide 3, where Mobility is the largest named part. The motor is handsome but says what the company makes better than what the shares did."
+}

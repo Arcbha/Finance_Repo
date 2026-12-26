@@ -1,0 +1,85 @@
+{
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T07:58:35+00:00",
+   "req": "build-20261226-105001-midday-2026-12-17-v3",
+   "attempt": "51916620663.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T07:59:49+00:00",
+   "req": "build-20261226-105001-midday-2026-12-17-v3",
+   "attempt": "51916620663.1",
+   "action": "full",
+   "slides": [],
+   "engine": "3a6599f3b680",
+   "files": {
+    "01.mp4": "beceb7fb7cb6471bc8cc8f950701b5d9253d38e4bed63eeaf236d64a0353bacc",
+    "02.png": "e24e881f4b9c02b1d00b58a3474c35e1b9c8fe155fc14ee1ede6c858553b1287",
+    "03.png": "f9f94f8e612c7cb14ac1dd80353f637062bfbb9aceb63368ccd023de88c57a0b",
+    "04.png": "88cec7323779646f073cf9034d3cbdfe9afb70c9e709f641540f398c103b0b11",
+    "05.png": "e9e52e208e6af03f5f7bcd649a012923a09ed51c66ce98bef77579b330afe668",
+    "06.png": "5d8d9d7bf3a4cccd1836904e2d811ce67b68c56d24ea770e6a0a4b1876fc631f",
+    "07.png": "c48ffdd1d1e4964c61c2c19bda1f1c2fde9b30cd5f472028a3ddcf748784e351",
+    "08.png": "dc7d7ba299df80ec0dc0ebe0f70c6ea9c949fc47f107724690ba0739799b942c"
+   },
+   "blocking": [
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Say what the 2% compares with, whose views were positive, and drop the ambiguous 'orders' line."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Date the order total plainly, give the Mobility amount and say what delivered orders become."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: The plant is still being set up, so the headline must not say it is added."
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-26T08:00:52+00:00",
+   "req": "build-20261226-105001-midday-2026-12-17-v3",
+   "attempt": "51916620663.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek, rows rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 4: heading rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words",
+    "slide 8: dek rewritten in the review's own words"
+   ],
+   "open": [
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Date the order total plainly, give the Mobility amount and say what delivered orders become. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]"
+    }
+   ],
+   "asked": true,
+   "files": {
+    "01.mp4": "beceb7fb7cb6471bc8cc8f950701b5d9253d38e4bed63eeaf236d64a0353bacc",
+    "02.png": "af75881e60b28c7abb9da048624b28e5ffd98c2c7a78ecc66646ef5853ed4515",
+    "03.png": "c734c64f701ac336c576eb409127a719848cb4d750579bd32f9941a423752095",
+    "04.png": "b159f771afa55b8aa838c8ecaf6835da1cfa47d3fe7fe108ca87da0e8867bfa9",
+    "05.png": "e9e52e208e6af03f5f7bcd649a012923a09ed51c66ce98bef77579b330afe668",
+    "06.png": "5d8d9d7bf3a4cccd1836904e2d811ce67b68c56d24ea770e6a0a4b1876fc631f",
+    "07.png": "c2a60f2b9a9bed2c333e5f4dd3e1d6aad5465d9ce8d10eab9f0b630a60010eec",
+    "08.png": "2d3db995826b2464cb57d8981b019a4d802575789b096324b2210440b8c25476"
+   }
+  }
+ ]
+}
