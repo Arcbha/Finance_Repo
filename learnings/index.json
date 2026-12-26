@@ -5,7 +5,7 @@
   "CLOSED": 48,
   "DEFERRED": 6,
   "REVIEWED": 1,
-  "SUBMITTED": 14,
+  "SUBMITTED": 15,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2831,6 +2831,43 @@
    ]
   },
   {
+   "id": "A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s",
+   "title": "A plan that uses one fact twice is settled by code and the slide words call",
+   "area": "engine/editorial_coordinator.py, engine/slide_build.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261226-settle-a-plan-that-uses-one-fact-twice-and-leaves-another-ou",
+   "submitted_at": "2026-12-26T08:53:56+00:00",
+   "updated_at": "2026-12-26T08:53:56+00:00",
+   "revision": 1,
+   "key": "2177b549fcc561aa",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s/moved_words.py",
+     "tests/A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s/replay_plan.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s/own-facts.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s/after.txt",
+     "benchmarks/A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s/before.txt"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:53:56+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
    "id": "A2-20261226-a-price-or-a-move-told-without-its-base-reaches-the-paid-rev",
    "title": "A price or a move told without its base reaches the paid review",
    "area": "engine/slide_build.py, new engine/base_told.py",
@@ -3893,9 +3930,9 @@
    "title": "Settle a plan that uses one fact twice and leaves another out",
    "area": "engine/editorial_coordinator.py, engine/edition_plan.py",
    "priority": "P1",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s",
    "assigned_at": "2026-12-26T07:19:49+00:00"
   },
   {

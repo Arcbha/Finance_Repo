@@ -1,0 +1,294 @@
+diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
+index 955bd3dc..79e38323 100644
+--- a/engine/editorial_coordinator.py
++++ b/engine/editorial_coordinator.py
+@@ -83,7 +83,7 @@ Rules (the engine checks every one; a failure costs a repair call):
+ - Slide 2 is the dense payoff: it prints the key figure of its cited fact. On a pre-market post the engine adds the GIFT Nifty
+   line (fact F90, NSE market data) to slide 2 itself: never print GIFT Nifty figures anywhere, and keep slide 2's copy short.
+ - Pre/post-market roundups go wide: each story slide (2 to the second-last minus one) cites a different fact, and no one
+-  company takes more than two story slides; the closing may look back at any of them.
++  company takes more than two story slides. The closing takes a fact of its own too, while one is left.
+ - Exactly {{N}} slides, n = 1..{{N}}; slide 1 is the cover (HOOK), the last slide is the follow slide (no block); the
+   second-last is the closing, no CTA line on it. {{FORMAT}}
+ - Every number you print (heading, dek, rows, items, copy) is in that slide's cited fact as written or rounded from it; never add
+@@ -447,6 +447,66 @@ def body_to_words(plan, problems, n, again, slug, say=print):
+     return plan, problems
+ 
+ 
++TWICE = re.compile(r"slide (?P<n>\d+): (?:(?:main fact )?F\d+ is already slide \d+'s\b|tells slide \d+'s story again while another waits)")
++NO_FACT = re.compile(r"slide (?P<n>\d+): cite '[^']*' is not a verified fact ID")
++
++
++def own_facts(plan, problems, n, again, slug, notes):
++    """one fact on two slides while a confirmed fact has none was the commonest fault left in a first plan (8 of 17 saved ones that bought a
++    second Sol call). Code gives the later slide a fact nobody tells; the slide words call, which writes that slide next anyway, writes its
++    headline and dek from it. Only when nothing else is left for the planner → (plan, problems, {slide: {field: [why]}})"""
++    import codex_lean
++    import post_budget
++    import slide_build
++    due = sorted({int(m["n"]) for p in problems if (m := TWICE.match(p) or NO_FACT.match(p))})
++    if not due or not codex_lean.on(slug) or not post_budget.phase_on("2_slide_build", slug) or any(not 1 < k < n for k in due):
++        return plan, problems, {}
++    rows = fact_index(notes)
++    trial, moved = json.loads(json.dumps(plan)), {}
++    slides = {s.get("n"): s for s in trial["slides"]}
++    for k in due:
++        s = slides[k]
++        spare = [f for f in rows if re.fullmatch(r"F(?!9\d)\d+", f) and f not in {x.get("cite") for x in trial["slides"][1:-1]}]
++        if edition_plan.asks(slug) is False:                        # a roundup: a story nobody tells yet comes first
++            import allocation
++            told = {x.get("cite") for x in trial["slides"][1:-1] if x is not s}
++            fresh = [f for story in allocation.stories(notes) if not told & set(story) for f in story]
++            spare = [f for f in spare if f in fresh] or spare
++        if not spare:
++            return plan, problems, {}
++        said = _topic(f"{s.get('heading')} {s.get('dek')}")
++        s["cite"] = max(spare, key=lambda f: len(said & _topic(status_free(rows[f]))))      # the first of the best: the notes' order breaks a tie
++        moved[k] = {f: [f"{slide_build.RETOLD}“{s[f]}”"] for f in ("heading", "dek") if s.get(f)}
++        for f in (*BODY, "picture", "who", "kind", "openLine", "pays"):          # all of them belong to the old fact
++            s.pop(f, None)
++        s["block"] = "para"                                                   # one fact, one line: a list of three would be padding
++        if len(cells := [c.strip() for c in rows[s["cite"]].strip("| ").split("|")]) > 2 and cells[2]:
++            s["who"] = cells[2]
++    if slides[n].get("cite") not in rows:
++        slides[n]["cite"] = slides[n - 1].get("cite")                # the follow slide prints no fact
++    told = {x.get("cite") for x in trial["slides"]}
++    trial["picks"] = [p for p in trial.get("picks") or [] if not isinstance(p, dict) or p.get("key") in told]      # a pick needs its slide; validate() wants three
++    own = lambda p: (m := re.match(r"slide (\d+): ", p)) and int(m[1]) in moved and not TWICE.match(p) and not NO_FACT.match(p)  # noqa: E731
++    now = [p for p in again(trial) if not own(p)]                    # those lines are written new and checked then
++    hard = [p for p in now if not p.startswith(NOTES)]
++    if set(hard) - set(problems) or hard and left_to_words(trial, hard, slug, n) is None:
++        return plan, problems, {}
++    for k in moved:
++        print(f"· slide {k}: gets {slides[k]['cite']}, a fact no slide told, and the slide words call writes it, no second plan call")
++    return trial, now, moved
++
++
++def _topic(text):
++    import allocation
++    return allocation.topic(text)
++
++
++def status_free(row):
++    """the fact itself, without its key, its readers and its sources"""
++    cells = [c.strip() for c in str(row).strip("| ").split("|")]
++    return cells[1] if len(cells) > 2 else str(row)
++
++
+ EXPLAIN = re.compile(r"\bexplain .+ at first use")
+ 
+ 
+@@ -465,6 +525,24 @@ def terms_to_words(plan, slug, n):
+             print(f"· slide {k}: {term} is left to the slide words call to explain, no second plan call")
+ 
+ 
++OUTSIDE = re.compile(r"numbers not in fact `[^`]+`: \[(?P<figs>[^\]]+)\]|(?P<field>heading|dek): “[^”]+” is a (?:month|day) its source does not name")
++
++
++OUTSIDE_TOO = re.compile(r"numbers outside fact|is a (?:month|day) its source does not name")          # the preflight's words for the same fault
++
++
++def outside(s, problem):
++    """a figure or a day that only the headline or only the dek adds to a right fact: that one line is written new from the fact → (field, match)"""
++    m = OUTSIDE.search(problem or "")
++    if not m or not s:
++        return None
++    if m["field"]:
++        return m["field"], m
++    figs, digits = re.findall(r"'([^']+)'", m["figs"]), lambda t: {x.strip(".,") for x in re.findall(r"[\d.,]*\d", str(t or ""))}  # noqa: E731
++    at = [f for f in ("heading", "dek", *BODY) if any(x in digits(json.dumps(s.get(f), ensure_ascii=False) if f in BODY else s.get(f)) for g in figs for x in digits(g))]
++    return (at[0], m) if at in (["heading"], ["dek"]) else None
++
++
+ def left_to_words(plan, problems, slug, n):
+     """the first plan's faults, when every one is wording the slide words call can put right → {slide: {field: [why]}}, else None. In 18 of 19
+     saved builds the first plan bought a second Sol call, 7,400 to 9,700 tokens on 24 December, often for one dek (E-310). A wrong fact, story,
+@@ -480,7 +558,7 @@ def left_to_words(plan, problems, slug, n):
+         m = re.match(r"slide (\d+): ", x)
+         k = int(m[1]) if m else 0
+         s = next((y for y in plan["slides"] if y.get("n") == k), None)
+-        hit = next(((f, h) for pat, f in REWORD if (h := pat.search(x))), None)
++        hit = next(((f, h) for pat, f in REWORD if (h := pat.search(x))), None) or outside(s, x)
+         if not s or not 1 < k < n or not hit:
+             return None
+         field = hit[0] or next((f for f in ("dek", "heading") if hit[1]["said"].rstrip(".…") in str(s.get(f) or "").replace("*", "")), "")
+@@ -492,8 +570,12 @@ def left_to_words(plan, problems, slug, n):
+ 
+ def still_open(slides, problems):
+     """the preflight reads the merged plan again: what it says of a line the words call is about to write is no new fault"""
+-    left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
+-    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and LONG_DEK.match(p[m.start():]) or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
++    import slide_build
++    left = {k: [w for why in s["reword"].values() for w in why] for k, s in enumerate(slides, 1) if s.get("reword")}
++
++    def written_next(k, p):
++        return any(w.startswith(slide_build.RETOLD) or OUTSIDE.search(w) and OUTSIDE_TOO.search(p) for w in left[k]) or EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD)
++    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and LONG_DEK.match(p[m.start():]) or int(m[1]) in left and written_next(int(m[1]), p)))]
+ 
+ 
+ PREVIOUS_CLOSE = re.compile(r"(?i)(\d%) (below|above) (?:its|the|their) previous close\b")
+@@ -1416,6 +1498,9 @@ def plan_post(slug, *, write=True, context="production", replies=None):
+         problems = validate(plan, n, notes, slug, spec.get("slides"))
+         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
+         plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug)
++        moved = {}
++        if problems:
++            plan, problems, moved = own_facts(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug, notes)
+         previous = plan
+         if problems and all(x.startswith("clarity: ") for x in problems):     # a repeated line rides along with a repair the plan
+             for x in problems:                                                 # needs anyway; it never buys a planner call alone
+@@ -1439,6 +1524,8 @@ def plan_post(slug, *, write=True, context="production", replies=None):
+             problems = []
+         if problems:
+             continue
++        for k, fields in moved.items():
++            next(x for x in plan["slides"] if x["n"] == k)["reword"] = fields
+         if not write:
+             break
+         terms_to_words(plan, slug, n)
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index 8473d1bc..4f523621 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -123,6 +123,9 @@ def briefs(slug):
+     return out
+ 
+ 
++RETOLD = "the plan gave this slide a fact another slide tells, so its own fact is another one now: write this line new from that fact. The old line was "
++
++
+ def cites(s):
+     c = s.get("cite") or []
+     return [c] if isinstance(c, str) else list(c)
+@@ -347,6 +350,8 @@ def problems(n, s, prev, nxt, pack, allowed):
+         out.append(pp)
+     if not s.get("art") and not s.get("seedreamAssets"):
+         out.append("no art prompt")
++    out += [f"the {k} still tells the fact another slide tells: write it new from this slide's own fact" for k, why in (s.get("reword") or {}).items()
++            if any(str(w).startswith(RETOLD) and str(w).endswith(f"“{s.get(k)}”") for w in why)]
+     rows = [pack[c] for c in cites(s) if c in pack]
+     missing = [c for c in cites(s) if c not in pack]
+     if missing:
+@@ -723,6 +728,8 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
+                 row["heading_and_dek_print_these_never_in_this_body"] = told
+             if told := told_elsewhere(spec, n):
+                 row["another_slide_prints_these_never_in_this_body"] = told
++        elif s.get("reword"):                 # a slide that got another fact: nothing of it is locked (own_facts)
++            row["write_new_from_this_slides_fact"] = list(s["reword"])
+         if fails:
+             named = " ".join(fails.get(n) or [])
+             looks = re.search(r"(?i)layout|picture|art prompt|metaphor", named)
+@@ -750,8 +757,9 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
+     from editorial_trial import voice_hints
+     import edition_clock
+     when = edition_clock.line(slug)
+-    again = ("One exception: a line under write_this_line_again comes back too, new, from the slide's own fact, with what is wrong put right. "
+-             if any(sl[n - 1].get("reword") for n in nums) else "")
++    again = ("Lines named under write_new_from_this_slides_fact come back too. " if any(not sl[n - 1].get("lockedCopy") and sl[n - 1].get("reword") for n in nums) else "") + (
++        "One exception: a line under write_this_line_again comes back too, new, from the slide's own fact, with what is wrong put right. "
++             if any(sl[n - 1].get("lockedCopy") and sl[n - 1].get("reword") for n in nums) else "")
+     return (f"{voice_hints()}\nFor keep_verbatim fields, omit heading and dek in your reply. They are locked. {again}Body only: stay below body_target. Count ALL cells including changes. Never repeat the heading or dek. Use a short para for tight space unless the role requires a list. Keep every required story. No numeric prefixes on numbered items.\n"
+             f"{clear_copy.words_text(spec, nums, pack) if clear else ''}"
+             f"{event_words.rules(slug, [x for n in nums for x in event_words.facts_of(spec['slides'][n - 1], pack, False)]) if event_words.on(slug) else ''}"
+diff --git a/engine/test_own_facts.py b/engine/test_own_facts.py
+new file mode 100644
+index 00000000..d0f09fe7
+--- /dev/null
++++ b/engine/test_own_facts.py
+@@ -0,0 +1,96 @@
++"""a plan that gives one fact two slides while another fact has none is settled by code and the slide words call"""
++import json
++
++import pytest
++
++import codex_lean
++import edition_plan
++import editorial_coordinator as ec
++import post_budget
++import slide_build
++
++NOTES = """## Facts
++
++| key | fact (as it goes on screen) | who | source 1 | source 2 | status |
++|---|---|---|---|---|---|
++| F01 | Patanjali Foods put its ₹965-crore share buyback on hold and will revisit its terms. | Patanjali Foods shareholders | S01 | — | OK |
++| F02 | Patanjali Foods shares closed at ₹311.40 on 18 December 2026. | Patanjali Foods shareholders | S01 | — | OK |
++| F03 | Patanjali Foods will tell the exchanges the revised buyback terms after its board meets. | People who hold Patanjali Foods shares | S01 | — | OK |
++| F04 | Patanjali Foods had to spend at least ₹723.75 crore. | Patanjali Foods shareholders | S01 | — | OK |
++"""
++AGAIN = "slide 4: F01 is already slide 2's fact, and F03, F04 have no slide: tell one of those"
++
++
++@pytest.fixture(autouse=True)
++def on(monkeypatch):
++    monkeypatch.setattr(codex_lean, "on", lambda slug: True)
++    monkeypatch.setattr(post_budget, "phase_on", lambda *a, **k: True)
++    monkeypatch.setattr(edition_plan, "asks", lambda slug: True)
++
++
++def plan():
++    s = lambda n, cite, head, **x: {"n": n, "cite": cite, "heading": head, "dek": f"Its shareholders wait, line {n}.", "block": "bullets", "bullets": ["a", "b", "c"], "picture": {"subject": "x", "kind": "place"}, **x}  # noqa: E731
++    return {"picks": [{"key": k} for k in ("F01", "F02", "F09", "F03")], "slides": [
++        s(1, "F01", "Cover"), s(2, "F01", "Patanjali Foods holds its buyback"), s(3, "F02", "Shares close at ₹311.40"),
++        s(4, "F01", "Patanjali Foods will revisit the buyback terms", kind="steps"), s(5, "F01", "Follow")]}
++
++
++def settle(problems, after=()):
++    return ec.own_facts(plan(), list(problems), 5, lambda p: list(after), "midday-2099-01-01", NOTES)
++
++
++def test_the_later_slide_gets_the_closest_fact_nobody_tells():
++    got, left, moved = settle([AGAIN])
++    s = got["slides"][3]
++    assert s["cite"] == "F03" and s["who"] == "People who hold Patanjali Foods shares" and left == []      # "revised buyback terms", not F04
++    assert set(moved) == {4} and set(moved[4]) == {"heading", "dek"}
++    assert s["block"] == "para" and not {"bullets", "picture", "kind"} & set(s)                             # they belonged to the old fact
++    assert s["heading"] == "Patanjali Foods will revisit the buyback terms"                                 # code writes no line
++    assert [p["key"] for p in got["picks"]] == ["F01", "F02", "F03"]
++
++
++def test_a_slide_without_a_verified_fact_gets_one():
++    got, _, moved = settle(["slide 3: cite 'F09' is not a verified fact ID (one of the backticked keys in notes.md)"])
++    assert got["slides"][2]["cite"] in ("F03", "F04") and set(moved) == {3}
++
++
++def test_what_only_the_planner_can_settle_still_goes_back():
++    other = "slide 3: \"cost 0.3%\" — fact `F02` gives cost 0.5%; a figure keeps its owner"
++    assert settle([AGAIN, other], [other])[2] == {}
++    assert settle([AGAIN], ["structure: CLOSING must stand on a slide"])[2] == {}                           # the move opened a fault
++    assert settle([AGAIN], ["house style: deep: a shape"])[2] != {}                                        # taste never buys a call
++    assert settle(["slide 1: cite 'F09' is not a verified fact ID"])[2] == {}                               # the cover is the planner's
++
++
++def test_no_fact_left_means_no_move(monkeypatch):
++    used = plan()
++    used["slides"][2]["cite"] = "F02"
++    few = "\n".join(x for x in NOTES.splitlines() if not x.startswith(("| F03", "| F04")))
++    assert ec.own_facts(used, [AGAIN], 5, lambda p: [], "midday-2099-01-01", few)[2] == {}
++
++
++def test_the_writer_is_asked_for_new_lines_and_the_old_ones_are_refused():
++    got, _, moved = settle([AGAIN])
++    s = {**got["slides"][3], "reword": moved[4], "copy": ["x"]}
++    spec = {"slug": "midday-2099-01-01", "slides": [{}, {}, {}, s, {}], "plannedBy": "editorial-coordinator"}
++    pack = {"F03": {"id": "F03", "text": "Patanjali Foods will tell the exchanges the revised buyback terms after its board meets.", "status": "OK"}}
++    ask = slide_build.request(spec, [4], pack, ["stack-bottom"], {}, None, "midday-2099-01-01")
++    assert '"write_new_from_this_slides_fact"' in ask and "will revisit the buyback terms" not in ask
++    old = lambda: [p for p in slide_build.check_all(spec, [4], pack, ["stack-bottom"])[4] if "still tells the fact another slide tells" in p]  # noqa: E731
++    assert len(old()) == 2
++    s["heading"], s["dek"] = "Patanjali Foods will tell exchanges its new terms", "Shareholders hear them after the board meets."
++    assert old() == []
++
++
++def test_a_figure_only_the_dek_adds_is_the_words_calls():
++    why = "slide 3: numbers not in fact `F02`: ['28'] — print only numbers that fact holds"
++    p = plan()
++    p["slides"][2]["dek"] = "The board meets on 28 December."
++    assert set(ec.left_to_words(p, [why], "midday-2099-01-01", 5)[3]) == {"dek"}
++    p["slides"][2]["bullets"][0] = "28 December"                                                            # in the body too: not one line's fault
++    assert ec.left_to_words(p, [why], "midday-2099-01-01", 5) is None
++    assert set(ec.left_to_words(plan(), ["slide 3: heading: “December” is a month its source does not name"], "midday-2099-01-01", 5)[3]) == {"heading"}
++    s = [{}, {}, {"reword": {"dek": [why[9:]]}}]
++    assert ec.still_open(s, ["Edition copy: slide 3: numbers outside fact ['28']"]) == []
++    assert ec.still_open([{}, {}, {}], ["Edition copy: slide 3: numbers outside fact ['28']"]) != []
++    assert json.dumps(s)
