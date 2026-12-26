@@ -2932,6 +2932,12 @@ a loss in crore against a loss per ₹100.
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
 - Check: engine/test_assurance.py.
 
+## E-510 · 2026-12-26 · The live 11:00 reel waited behind six test posts
+**Symptom.** At 11:15 the day's flow reel was still pending: one test carousel was running and six were ahead of it, about two hours of builds.
+**Cause.** The queue ran strictly oldest first and did not tell a live post from a development build.
+**Rule.** Requests from the scheduler and the app run before those a chat queued; oldest first within each.
+**Check.** `test_the_days_post_goes_before_development_builds` (engine/test_failure_paths.py).
+
 ## E-430 · 2026-12-26 · Two of the largest costs shared one band called "etc."
 **Symptom.** Vodafone Idea's reel drew one ₹92 band, "Depreciation, interest, etc.", and hid that interest alone takes ₹45 of every ₹100. Found by Account 2.
 **Cause.** The two lines were added before the size of each was looked at. Also, last year's loss was per ₹100 of sales and other income while this year's was per ₹100 of sales.
