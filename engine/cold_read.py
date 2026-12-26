@@ -605,6 +605,20 @@ def introduces(s, phrase):
     return bool(p) and not re.search(r"\d", p) and text.count(p) == 1 and bool(re.search(rf", (?:an?|the) {re.escape(p)}\b", text))
 
 
+AMOUNT = re.compile(r"(?i)\W*(?:(?:up to|about|nearly|almost|over|around|more than) )?(?:₹|rs\.? ?|\$|usd ?)?(\d[\d,]*(?:\.\d+)?) ?(?:%|(?:lakh |thousand )?(?:crore|cr|lakh|million|billion|bn|per ?cent))?\W*")
+
+
+def prints(s, told):
+    """does the slide print this amount? None: what is told is no plain amount, so the slide may say it in words"""
+    m = AMOUNT.fullmatch(str(told or ""))
+    if not m:
+        return None
+    digits = m[1].replace(",", "")
+    digits = digits.rstrip("0").rstrip(".") if "." in digits else digits
+    text = json.dumps({k: s.get(k) for k in ("kicker", "heading", "dek", "copy", "rows", "items", "bullets", "hero", "foot", "line", "cta")}, ensure_ascii=False)
+    return bool(re.search(rf"(?<![\d.]){re.escape(digits)}{'0*' if '.' in digits else '(?:[.]0+)?'}(?!\d|\.\d)", text.replace(",", "")))
+
+
 def never_shown(s, told):
     """the follow slide prints its `line` and `cta`, never its heading: a look told the heading as words found it a third telling, and a
     finished post stopped (midday-2026-12-20-v2, E-342). True when what is said to repeat stands in that heading alone"""
@@ -627,8 +641,11 @@ def told_twice(rec, d=None):
         slides = json.loads((Path(d) / "carousel.json").read_text()).get("slides") or []
 
     def telling(r):                                 # without the slides that only introduce the company by it (test 39, E-236)
+        # 120 and 60 crore were read as the next slide's 180 crore told twice, and nothing could be removed (midday-2026-12-25-v4, E-487)
+        body = [x for x in r.get("slides") or [] if isinstance(x, int) and 1 < x <= len(slides)]
+        summed = [x for x in body if prints(slides[x - 1], r.get("figure")) is False] if any(prints(slides[x - 1], r.get("figure")) for x in body) else []
         at = [x for x in r.get("slides") or [] if not (isinstance(x, int) and 1 < x <= len(slides)
-                                                       and (introduces(slides[x - 1], r.get("figure")) or never_shown(slides[x - 1], r.get("figure"))))]
+                                                       and (x in summed or introduces(slides[x - 1], r.get("figure")) or never_shown(slides[x - 1], r.get("figure"))))]
         return r if len(at) == len(r.get("slides") or []) else {**r, "slides": at}
     kept = [t for r in rec.get("repeats") or [] for t in [telling(r)] if t is r or len(t["slides"]) > 1]
     return [r for r in kept if not preview(r) and not re.match(r"\W*follow\b[^\d]*$", str(r.get("figure") or ""), re.I)]

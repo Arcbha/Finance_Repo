@@ -185,3 +185,17 @@ def test_a_head_cut_off_moves_the_cut_and_buys_nothing(tmp_path):
     Image.new("RGB", (1080, 1350)).save(tmp_path / "a.png")
     assert compose.nudged(tmp_path / "a.png", 1080 / 517, 45, -30) == 26              # 155 px up of the 833 cut away
     assert compose.nudged(tmp_path / "a.png", 1080 / 517, 5, -30) == 0 and compose.nudged(tmp_path / "a.png", 0.8, 45, -30) == 45
+
+
+def test_an_amount_a_slide_never_prints_is_not_told_twice(tmp_path):
+    """120 and 60 crore were read as 180 told twice (midday-2026-12-25-v4, E-487)"""
+    import cold_read
+    sellers = {"type": "photo", "heading": "Its sellers", "rows": [{"name": "A", "value": "up to ₹120 crore"}, {"name": "B", "value": "₹1,060.50 crore"}]}
+    offer = {"type": "photo", "heading": "Two kinds of shares", "rows": [{"name": "Offer for sale", "value": "up to ₹180 crore"}]}
+    (tmp_path / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, sellers, offer]}))
+    told = lambda figure: cold_read.told_twice({"repeats": [{"slides": [2, 3], "figure": figure, "why": "again"}]}, tmp_path)  # noqa: E731
+    assert told("up to ₹180 crore") == [] and told("₹1,060.5 crore") == []
+    assert told("₹800") and told("sellers are paid") and told("₹180 crore / offer")      # on neither slide, or an idea: still counted
+    offer["dek"] = "₹120 crore goes to one holder."
+    (tmp_path / "carousel.json").write_text(json.dumps({"slides": [{"type": "cover"}, sellers, offer]}))
+    assert told("₹120 crore")

@@ -3343,3 +3343,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-19-v3 (reader 5) got the desk's "the top edge currently cuts off his forehead". The bought picture shows his whole head; the slide's strip began at his eyebrows. The repair would have bought another picture and cut it the same way.
 - Rule: when a review only says that the picture's edge takes something off its subject, code moves the cut 30 % of the box towards it, once, and buys nothing (`repair_round.cut_moves`, `compose.nudged`).
 - Check: engine/test_figure_stays.py.
+
+## E-487 · 2026-12-26 · "₹180 crore is told twice" on a slide that never prints it
+- Symptom: midday-2026-12-25-v4 slide 3 lists its two sellers, ₹120 crore and ₹60 crore; the reader added them up and called slide 4's ₹180 crore a repeat. Nothing on slide 3 could be removed, so the post stopped after its new clip had passed.
+- Rule: a slide does not repeat an amount that another slide prints and it does not (`cold_read.told_twice`, `prints`). A repeated idea told in words still counts.
+- Check: engine/test_figure_stays.py.
