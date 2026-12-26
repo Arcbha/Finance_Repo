@@ -235,7 +235,10 @@ def words_text(spec, nums, pack):
     seen = json.dumps([[sl[n - 1].get("heading"), sl[n - 1].get("dek")] + [[pack[c].get("text"), context(pack[c])] for c in cited(sl[n - 1]) if c in pack]
                        for n in nums], ensure_ascii=False)
     use = explain(seen)
-    return WORD_RULES + ("Terms to explain: " + "; ".join(f"{t} = {p}" for t, p in use.items()) + "\n" if use else "")
+    free = [n for n in nums if sl[n - 1].get("whoTold")]
+    alone = f"- Slide(s) {', '.join(map(str, free))}: another slide names the affected people. Never add shareholders or investors to a sentence " \
+            "that isn't about them.\n" if free else ""
+    return WORD_RULES + alone + ("Terms to explain: " + "; ".join(f"{t} = {p}" for t, p in use.items()) + "\n" if use else "")
 
 
 # ------------------------------------------------------------------ checks

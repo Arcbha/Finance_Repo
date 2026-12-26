@@ -193,6 +193,18 @@ def takes(slug, req):
     return r.get("kind") != "revise" or bool(wanted_pick(req)) or any(str(k).startswith("controller_") for k in r)
 
 
+def clear_choice(cover, first):
+    """the studio's own pick, once both covers are painted: the painter sets a subject higher than asked, its words then need a box laid over
+    it, and the clip moves under that box. Of 18 saved posts, 3 of 4 whose chosen cover needed a box had their clips refused, 1 of 14
+    without (midday-2026-12-19-v3, E-439). A cover whose words stand clear comes first; the editor's tap is never changed"""
+    try:
+        options = json.loads((cover / "cover-settled.json").read_text()).get("options") or []
+    except (OSError, ValueError):
+        return first
+    boxed = {o.get("id"): any((o.get(k) or {}).get("plate") for k in ("claim", "dek")) for o in options}
+    return next((i for i, b in boxed.items() if not b), first) if boxed.get(first) else first
+
+
 def pick(slug):
     """the cover pick before any art is finished. A live post waits for the editor (COVER-PLAYBOOK §11); a test build takes the
     studio's pick (Archit 2026-12-22: tests never wait)."""
@@ -206,8 +218,11 @@ def pick(slug):
         print(f"cover: option {want} (the editor's pick)")
         return 0
     if os.environ.get("RM_CONTROLLER_TEST") == "1" or os.environ.get("RM_COVER_AUTO") == "1":
-        out.write_text(str(spec.get("chosen")) + "\n")
-        print(f"cover: option {spec.get('chosen')} (the studio's pick — {'test build' if os.environ.get('RM_CONTROLLER_TEST') == '1' else 'no editor pick in time'})")
+        mine = clear_choice(spec_p.parent, spec.get("chosen"))
+        if mine != spec.get("chosen"):
+            print(f"cover: the words of option {spec.get('chosen')} need a box over its picture, option {mine}'s stand clear")
+        out.write_text(str(mine) + "\n")
+        print(f"cover: option {mine} (the studio's pick — {'test build' if os.environ.get('RM_CONTROLLER_TEST') == '1' else 'no editor pick in time'})")
         return 0
     import cover_build
     cover_build.link_cover(slug)

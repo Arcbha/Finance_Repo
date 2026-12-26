@@ -32,10 +32,10 @@ These rules replace the roundup and pre-market rules above:
 - Every headline, slide 1's too, names a company or prints a figure: "How much stock could early investors unlock?" is refused,
   "Early owners of 142 companies can soon sell" passes. A dek adds to its headline and never says its words again.
 - A reader who sees only this post must never guess. The first time a company is printed, its slide says what it does and why it is
-  here. A rise or fall says from what and when in the same line ("up 552% on its IPO price"). "who" is a group with a name on that
-  slide ("early owners of National Stock Exchange of India shares"), never bare "stockholders" or "early investors". Where the heading
-  names the company, the dek says "shareholders" ("its shareholders" only of the company named just before): never the same "<company> shareholders" on slide after slide,
-  never "For <group>," as an opening. A total that adds two
+  here. A rise or fall says from what and when in the same line ("up 552% on its IPO price"). "who" is a group with a name
+  ("early owners of National Stock Exchange of India shares"), never bare "stockholders" or "early investors". One slide prints it, with what
+  changes for them, as "its shareholders" only of the company named just before. The other slides do without: never the same "<company>
+  shareholders" on slide after slide, never "For <group>," as an opening. A total that adds two
   companies comes after both were introduced. Each point is made on one slide only, and each figure
   is printed on one of slides 2-7 only, also when it means something else there (gold down 10%, loans up 10%). An openLine is a whole plain sentence.
 - Count the words before you answer: a dek of 22 words at most in one or two sentences, a heading of 10 at most. The subject's own trade

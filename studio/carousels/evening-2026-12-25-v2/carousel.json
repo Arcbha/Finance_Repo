@@ -90,8 +90,8 @@
       "type": "clip",
       "component": "REHOOK 1",
       "cite": "F13",
-      "who": "people applying for EQT-backed Straive shares",
-      "dek": "Lead managers handle which people applying for EQT-backed Straive shares get them.",
+      "who": "people applying for Straive shares",
+      "dek": "Lead managers handle which people applying for Straive shares get them.",
       "block": "para",
       "copy": [
         "Axis Capital, BofA Securities India, Goldman Sachs (India) Securities and IIFL Capital Services run the offer."
@@ -102,7 +102,7 @@
         "why": "The book-running lead managers, not the company, handle allotment and listing in Mumbai's market.",
         "medium": "documentary street photograph, natural light"
       },
-      "heading": "EQT-backed Straive has managers for its listing",
+      "heading": "Straive has managers for its listing",
       "fact": "F13 | Axis Capital, BofA Securities India, Goldman Sachs (India) Securities and IIFL Capital Services are the book-running lead managers to Straive's IPO. | Retail investors checking who is managing the offer | S01 | S02 | OK · values 01 02 1 13 2",
       "slot": "signature-follow",
       "follow": "Follow The Rupee Magazine for IPO allotment and funding explained.",
@@ -115,8 +115,8 @@
       "layout": "map-callouts",
       "medium": "3d",
       "lockedCopy": {
-        "heading": "EQT-backed Straive has managers for its listing",
-        "dek": "Lead managers handle which people applying for EQT-backed Straive shares get them."
+        "heading": "Straive has managers for its listing",
+        "dek": "Lead managers handle which people applying for Straive shares get them."
       },
       "blockFixed": true,
       "kicker": "Lead managers named",
@@ -155,11 +155,11 @@
       "type": "clip",
       "component": "BODY 1",
       "cite": "F02",
-      "who": "buyers of EQT-backed Straive shares",
-      "dek": "Successful buyers of EQT-backed Straive shares pay the selling shareholders, not the company. The company gets no fresh funding from the sale.",
+      "who": "buyers of Straive shares",
+      "dek": "Successful buyers of Straive shares pay the selling shareholders, not the company. The company gets no fresh funding from the sale.",
       "block": "para",
       "copy": [
-        "EQT-backed SPI Global Content Holding sells up to ₹2,051 crore. EQT-backed Starnmeer bv sells up to ₹949 crore."
+        "EQT-backed SPI Global Content Holding sells up to ₹2,051 crore. EQT-backed Starnmeer BV sells up to ₹949 crore."
       ],
       "picture": {
         "subject": "Straive's data analytics office floor where analysts work on screens",
@@ -167,7 +167,7 @@
         "why": "The company whose shares are sold is the working office, not the sellers' paperwork.",
         "medium": "reportage photograph, cool indoor light"
       },
-      "heading": "EQT-backed Straive gets none of the sale money",
+      "heading": "Straive gets none of the sale money",
       "fact": "F02 | In the Straive IPO, SPI Global Content Holding and Starnmeer BV will sell shares worth up to ₹2,051 crore and ₹949 crore, respectively. | Retail investors tracking who is exiting Straive | S01 | — | OK · values 01 02 1 2 ₹2,051 ₹949",
       "kind": "steps",
       "openLine": "The sale terms tell you where the money goes, not how profitable the business is.",
@@ -176,8 +176,8 @@
       "layout": "split-horizontal",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "EQT-backed Straive gets none of the sale money",
-        "dek": "Successful buyers of EQT-backed Straive shares pay the selling shareholders, not the company. The company gets no fresh funding from the sale."
+        "heading": "Straive gets none of the sale money",
+        "dek": "Successful buyers of Straive shares pay the selling shareholders, not the company. The company gets no fresh funding from the sale."
       },
       "blockFixed": true,
       "kicker": "Selling shareholders",
@@ -207,18 +207,18 @@
       "component": "BODY 2",
       "cite": "F04",
       "who": "investors weighing Straive shares",
-      "dek": "The company's profit as a share of sales was higher on an adjusted basis than reported.",
+      "dek": "EBITDA is profit before interest, tax and asset wear costs. Investors weighing Straive shares see it higher after adjustments.",
       "block": "rows",
       "rows": [
         {
           "name": "Reported",
           "value": "23.09%",
-          "change": "profit as a share of sales"
+          "change": "EBITDA margin, FY26"
         },
         {
           "name": "Adjusted",
           "value": "25.11%",
-          "change": "above reported FY26"
+          "change": "EBITDA margin, FY26"
         }
       ],
       "picture": {
@@ -256,18 +256,21 @@
       "chromeColors": {
         "wm": "#12213F",
         "brand": "#1F5FBF",
-        "swipe": "#12213F",
+        "swipe": "#43506B",
         "wmBg": "#F8FBFF",
         "swipeBg": "#F8FBFF"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "explains": [
+        "EBITDA is profit before interest, tax and asset wear costs."
+      ]
     },
     {
       "type": "clip",
       "component": "BODY 2",
       "cite": "F03",
-      "who": "investors judging EQT-backed Straive’s growth",
-      "dek": "Straive has focused on AI since EQT bought it in 2021. Investors judging EQT-backed Straive's growth can compare FY26 with the year before.",
+      "who": "investors judging Straive’s growth",
+      "dek": "Straive has focused on AI since EQT bought it in 2021. Investors judging Straive's growth can compare FY26 with the year before.",
       "block": "rows",
       "rows": [
         {
@@ -282,7 +285,7 @@
         "why": "The company's AI-focused repositioning drove its sales growth, so the studio where that work happens is the real subject.",
         "medium": "cinematic documentary photograph, cool light"
       },
-      "heading": "EQT-backed Straive grows sales as it focuses on AI",
+      "heading": "Straive grows sales as it focuses on AI",
       "fact": "F03 | Straive reported revenue from operations of ₹3,482.79 crore in FY26, up 20.34% (compare: 20.34% growth over the previous year's revenue). | Investors assessing Straive's growth before the listing | S02 | S03 | OK · values +20.34% 02 03 2 20.34% 26 3 ₹3,482.79 2021",
       "kind": "chart",
       "pays": "Adds the sales growth behind the profitability comparison.",
@@ -290,8 +293,8 @@
       "layout": "stack-top-left",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "EQT-backed Straive grows sales as it focuses on AI",
-        "dek": "Straive has focused on AI since EQT bought it in 2021. Investors judging EQT-backed Straive's growth can compare FY26 with the year before."
+        "heading": "Straive grows sales as it focuses on AI",
+        "dek": "Straive has focused on AI since EQT bought it in 2021. Investors judging Straive's growth can compare FY26 with the year before."
       },
       "blockFixed": true,
       "kicker": "Sales over FY26",
@@ -321,7 +324,7 @@
       "type": "clip",
       "component": "CLOSING",
       "cite": "F06",
-      "who": "investors tracking EQT-backed Straive",
+      "who": "investors tracking Straive",
       "dek": "Trouble in the Americas could hit most sales.",
       "block": "para",
       "picture": {
@@ -330,7 +333,7 @@
         "why": "Straive sells data and AI services to clients across regions, so the operations room where those calls happen shows the geography.",
         "medium": "documentary photograph, evening light"
       },
-      "heading": "EQT-backed Straive relies most on the Americas",
+      "heading": "Straive relies most on the Americas",
       "fact": "F06 | For the six months ended September 30, 2026, the Americas accounted for 66.99% of Straive's revenue, Europe 28.36% and other geographies 4.65%. | Investors assessing Straive's revenue concentration by geography | S02 | S03 | OK · values 02 03 06 2 2026 28.36% 3 30 4.65% 6 66.99%",
       "kind": "sentence",
       "pays": "Shows where the sales come from and what could change in the next update.",
@@ -338,7 +341,7 @@
       "layout": "diagonal",
       "medium": "engraving",
       "lockedCopy": {
-        "heading": "EQT-backed Straive relies most on the Americas",
+        "heading": "Straive relies most on the Americas",
         "dek": "Trouble in the Americas could hit most sales."
       },
       "blockFixed": true,
@@ -471,6 +474,7 @@
   "plannedBy": "editorial-coordinator",
   "engineFields": true,
   "acronyms": [
+    "BV",
     "DRHP",
     "EQT",
     "IIFL",
