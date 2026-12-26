@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-one-word-too-many-on-the-last-slide-sends-a-plan-back-to-sol",
+ "history": [
+  {
+   "at": "2026-12-26T11:33:43+00:00",
+   "status": "ACCEPTED",
+   "key": "4d48e3deaff4dcfb",
+   "reason": "In PR 768 (E-532)",
+   "finding_commit": "219723136d3eb1c26629582f25ecde01ba249bb1"
+  }
+ ]
+}

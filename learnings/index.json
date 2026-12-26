@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 2,
+  "ACCEPTED": 3,
   "ADAPTED": 2,
   "CLOSED": 61,
   "DEFERRED": 9,
   "REOPENED": 1,
   "REVIEWED": 10,
-  "SUBMITTED": 5,
+  "SUBMITTED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3904,15 +3904,15 @@
    "title": "One word too many on the last slide sends a plan back to Sol",
    "area": "engine/editorial_coordinator.py, engine/meaning_words.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "In PR 768 (E-532)",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:57:52+00:00",
-   "updated_at": "2026-12-26T10:57:52+00:00",
+   "updated_at": "2026-12-26T11:33:43+00:00",
    "revision": 1,
    "key": "4d48e3deaff4dcfb",
    "files": {
@@ -3928,6 +3928,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T10:57:52+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T11:33:43+00:00",
+     "by": "account-1"
     }
    ]
   },
