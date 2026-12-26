@@ -5,7 +5,7 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-## Loop type clear — failed in 3 of the last 10 posts
+## Loop type clear — failed in 4 of the last 10 posts
 - **Last seen:** midday-2026-12-19-v3 — type over motion 0.222
 - **Cleared before** on premarket-2026-12-23-cover by changing: `(no spec change: assets, page or engine)`
 - **Cleared before** on midday-2026-12-20-v2-cover by changing: `motion.free` → True

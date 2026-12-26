@@ -768,6 +768,125 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-25-v2",
+   "kind": "carousel",
+   "title": "EQT-backed Straive files ₹3,000 crore IPO to pay owners",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-25-v2/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-25-v2/01.jpg",
+     "full": "studio/carousels/evening-2026-12-25-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-25-v2/02.jpg",
+     "full": "studio/carousels/evening-2026-12-25-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-25-v2/03.jpg",
+     "full": "studio/carousels/evening-2026-12-25-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-25-v2/04.jpg",
+     "full": "studio/carousels/evening-2026-12-25-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-25-v2/05.jpg",
+     "full": "studio/carousels/evening-2026-12-25-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-25-v2/06.jpg",
+     "full": "studio/carousels/evening-2026-12-25-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-25-v2/07.jpg",
+     "full": "studio/carousels/evening-2026-12-25-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-25-v2/08.jpg",
+     "full": "studio/carousels/evening-2026-12-25-v2/out/08.png"
+    }
+   ],
+   "caption": "You can buy shares in the EQT-backed Straive IPO without putting any cash into the business.",
+   "rendered": "2026-12-26T00:37:55Z",
+   "created": "2026-12-25T21:18:54Z",
+   "postDate": "2026-12-25",
+   "coverOptions": {
+    "poster": "evening-2026-12-25-v2-cover",
+    "chosen": "a",
+    "why": "The tree answers 'who gets paid' at a glance: two owners hold the fruit and the computer has none. It has human figures, a clear link to the AI firm and one large, safe movement. Option c is the bolder object, but honey from a server needs a second look.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The owners take the harvest",
+      "idea": "A mango tree grows out of a chunky desktop computer, the data and AI firm. Two owners stand beside it with full baskets, while the computer keeps no fruit.",
+      "beats": "1 the claim says who is paid; 2 the heavy tree and two full baskets show the payout; 3 the bare computer at the root shows the firm gets nothing; 4 the dek confirms it.",
+      "src": "studio/posters/evening-2026-12-25-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Honey for two jars",
+      "idea": "A server cabinet works like a beehive: thick honey runs out of it into two jars, one larger than the other, for the two selling shareholders. The machine keeps none.",
+      "beats": "1 the claim runs down the left; 2 the tall honey flow leads the eye down the right; 3 two unequal jars show two sellers paid; 4 the dek says the company gets no new money.",
+      "src": "studio/posters/evening-2026-12-25-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "B",
+     "main"
+    ],
+    "by_account": {
+     "B": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.5
+     },
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 1.0,
+      "minutes": 0.8
+     }
+    },
+    "tokens": {
+     "input": 6,
+     "output": 18169,
+     "cache_read": 0,
+     "cache_write": 37946,
+     "total": 56121
+    },
+    "minutes": 2.3,
+    "failovers": 0,
+    "finished": "2026-12-25T23:36:28+00:00",
+    "kind": "evening"
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "Refused: Cover motion reviewed",
+    "animation: slide 1: cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible. [cover put back:   review studio/posters/evening-2026-12-25-v2-cover/loop-strip.jpg ",
+    "engine: still open: ✗ Cover motion reviewed"
+   ]
+  },
+  {
    "slug": "midday-2026-12-19-v3",
    "kind": "carousel",
    "title": "Morgan Stanley sees pay bill rising up to 20%",
@@ -985,129 +1104,6 @@
    },
    "state": "ready",
    "issues": []
-  },
-  {
-   "slug": "evening-2026-12-25-v2",
-   "kind": "carousel",
-   "title": "EQT-backed Straive files ₹3,000 crore IPO to pay owners",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/evening-2026-12-25-v2/01.mp4",
-     "poster": "studio/previews/carousels/evening-2026-12-25-v2/01.jpg",
-     "full": "studio/carousels/evening-2026-12-25-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-25-v2/02.jpg",
-     "full": "studio/carousels/evening-2026-12-25-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-25-v2/03.jpg",
-     "full": "studio/carousels/evening-2026-12-25-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-25-v2/04.jpg",
-     "full": "studio/carousels/evening-2026-12-25-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-25-v2/05.jpg",
-     "full": "studio/carousels/evening-2026-12-25-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-25-v2/06.jpg",
-     "full": "studio/carousels/evening-2026-12-25-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-25-v2/07.jpg",
-     "full": "studio/carousels/evening-2026-12-25-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-25-v2/08.jpg",
-     "full": "studio/carousels/evening-2026-12-25-v2/out/08.png"
-    }
-   ],
-   "caption": "You can buy shares in the EQT-backed Straive IPO without putting any cash into the business.",
-   "rendered": "2026-12-25T23:37:35Z",
-   "created": "2026-12-25T21:18:54Z",
-   "postDate": "2026-12-25",
-   "coverOptions": {
-    "poster": "evening-2026-12-25-v2-cover",
-    "chosen": "a",
-    "why": "The tree answers 'who gets paid' at a glance: two owners hold the fruit and the computer has none. It has human figures, a clear link to the AI firm and one large, safe movement. Option c is the bolder object, but honey from a server needs a second look.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The owners take the harvest",
-      "idea": "A mango tree grows out of a chunky desktop computer, the data and AI firm. Two owners stand beside it with full baskets, while the computer keeps no fruit.",
-      "beats": "1 the claim says who is paid; 2 the heavy tree and two full baskets show the payout; 3 the bare computer at the root shows the firm gets nothing; 4 the dek confirms it.",
-      "src": "studio/posters/evening-2026-12-25-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Honey for two jars",
-      "idea": "A server cabinet works like a beehive: thick honey runs out of it into two jars, one larger than the other, for the two selling shareholders. The machine keeps none.",
-      "beats": "1 the claim runs down the left; 2 the tall honey flow leads the eye down the right; 3 two unequal jars show two sellers paid; 4 the dek says the company gets no new money.",
-      "src": "studio/posters/evening-2026-12-25-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "Refused: Cover motion reviewed",
-    "copy: slide 5: reader: “Straive reports a higher adjusted profit margin” — 'Adjusted' is never explained, so I don't know what was added or removed. 'Higher' also sounds like growth over time until th",
-    "copy: slide 5: reader: “above reported FY26” — This is a broken phrase next to 25.11%. I had to guess that it means higher than the reported FY26 margin. [repair refused: adds: 'ebitda' unexplained ('",
-    "copy: slide 5: reader: “23.09% profit as a share of sales” — It does not say which profit is measured, such as operating profit or net profit. [repair refused: adds: 'ebitda' unexplained ('Straive rep",
-    "copy: slide 5: desk: Explain EBITDA and repair the broken row labels. [repair refused: adds: 'ebitda' unexplained ('Straive reports a higher adjusted EBITDA') — say on this slide what it does, in plai",
-    "animation: slide 1: cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible. [no new clip: other findings are open]",
-    "engine: still open: ✗ Cover motion reviewed"
-   ],
-   "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-     "B",
-     "main"
-    ],
-    "by_account": {
-     "B": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.5
-     },
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 1.0,
-      "minutes": 0.8
-     }
-    },
-    "tokens": {
-     "input": 6,
-     "output": 18169,
-     "cache_read": 0,
-     "cache_write": 37946,
-     "total": 56121
-    },
-    "minutes": 2.3,
-    "failovers": 0,
-    "finished": "2026-12-25T23:36:28+00:00",
-    "kind": "evening"
-   }
   },
   {
    "slug": "postmarket-2026-12-16-v2",
