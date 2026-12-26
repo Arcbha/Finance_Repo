@@ -26,6 +26,16 @@
    "pr": "731",
    "commit": "171a4e7a",
    "outcome": "No finished paid build has met it yet"
+  },
+  {
+   "at": "2026-12-26T04:38:52+00:00",
+   "status": "IMPLEMENTED",
+   "key": "3afbda345fdae609",
+   "reason": "The remaining gap is closed too: a sister company the post does not list is left alone (E-494)",
+   "finding_commit": "47ac121fca72108c9662a30555406bc290cb7b8c",
+   "pr": "733",
+   "commit": "77e01271",
+   "outcome": "No finished paid build has met it yet"
   }
  ]
 }

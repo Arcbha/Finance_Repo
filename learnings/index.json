@@ -2712,12 +2712,13 @@
    "decision": "ADAPTED",
    "reason": "Already fixed on main in our own way while the finding was being written (E-491). The refused Indian Oil lines, Indian shareholders, and two listed Tata companies pass. Still open: a sister company the post does not list, such as Tata Steel in a Tata Motors post, is still refused",
    "prs": [
-    731
+    731,
+    733
    ],
    "outcome": "No finished paid build has met it yet",
    "related": null,
    "submitted_at": "2026-12-26T04:10:39+00:00",
-   "updated_at": "2026-12-26T04:18:14+00:00",
+   "updated_at": "2026-12-26T04:38:52+00:00",
    "revision": 1,
    "key": "3afbda345fdae609",
    "files": {
@@ -2750,6 +2751,11 @@
     {
      "status": "IMPLEMENTED",
      "at": "2026-12-26T04:18:14+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T04:38:52+00:00",
      "by": "account-1"
     }
    ]
