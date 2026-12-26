@@ -7,6 +7,14 @@
    "key": "0bbf53884d6762ba",
    "reason": "Sent to the thread: Cut midday and evening post costs",
    "finding_commit": "557270152a1eca2339caa35e895df0d4b15f0e8c"
+  },
+  {
+   "at": "2026-12-26T04:25:59+00:00",
+   "status": "ACCEPTED",
+   "key": "0bbf53884d6762ba",
+   "reason": "Taken with its three browser tests, in a pull request that is not merged yet. Our own first fix (E-489, PR 731) had flagged a different line, because its estimated box is wider than the words, and is taken out",
+   "finding_commit": "d69214f7f9c66318a0faee8005b01b3a168306f0",
+   "reproduced": "The refused line reads 8:1 on the saved picture and the check passed both times it was run again"
   }
  ]
 }
