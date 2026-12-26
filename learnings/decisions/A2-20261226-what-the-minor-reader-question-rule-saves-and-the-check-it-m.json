@@ -25,6 +25,13 @@
    "pr": "752",
    "commit": "11d90132",
    "outcome": "Veto by code refuses all 80 serious labelled questions, 16 of 73 minor ones can still pass; a fresh labelled set is the fair test"
+  },
+  {
+   "at": "2026-12-26T08:40:44+00:00",
+   "status": "CLOSED",
+   "key": "39950d7e54f7e5d7",
+   "reason": "independently verified",
+   "finding_commit": "8545c81ec9ca2ee8c96d8a4fe6eb912ea3bde07f"
   }
  ]
 }

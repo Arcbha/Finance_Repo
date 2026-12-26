@@ -2,11 +2,10 @@
  "schema": 1,
  "totals": {
   "ADAPTED": 2,
-  "CLOSED": 44,
+  "CLOSED": 48,
   "DEFERRED": 6,
   "REVIEWED": 1,
   "SUBMITTED": 14,
-  "VERIFIED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2136,8 +2135,8 @@
    "title": "The last one or two reader questions cost about 10,000 tokens a look and rarely end",
    "area": "engine/cold_read.py, engine/recheck.py, engine/repair_round.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "E-503 is in PR 748, being tested, not merged yet. Note for the measuring assignment: reviews made before the rule stay blocked, because their desk part never judged the reader's question. A replay on saved reviews can therefore only estimate, by sorting the questions, and must say so; measured savings come from new reviews. The approved wording: one minor reader question may stay open only when comprehension is confirmed and the reader score is at least 4 of 5; financial inaccuracies, misleading claims, missing material context and genuine ambiguity still block",
    "prs": [
@@ -2146,7 +2145,7 @@
    "outcome": "Not measured yet: only new reviews carry the desk's answer about the question. PR 752 tightens it",
    "related": null,
    "submitted_at": "2026-12-25T22:46:33+00:00",
-   "updated_at": "2026-12-26T08:22:42+00:00",
+   "updated_at": "2026-12-26T08:40:44+00:00",
    "revision": 1,
    "key": "95c7588131287fda",
    "files": {
@@ -2189,6 +2188,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T08:22:42+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T08:40:44+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2651,8 +2655,8 @@
    "title": "A list of two points passes every free check and stops the post at the render, after the pictures are bought",
    "area": "engine/slide_build.py, engine/dry_run.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "The short list is fixed our own way in PR 752 (E-505): the words stage counts lists as the audit does, and a short list takes the plan's own untold line. Not taken yet: the dry run that ends at the stand-in cover's contrast before it reads a slide. Please send that part alone as a new patch on current main",
    "prs": [
@@ -2661,7 +2665,7 @@
    "outcome": "The post's third line is restored and it is queued again",
    "related": null,
    "submitted_at": "2026-12-26T07:21:45+00:00",
-   "updated_at": "2026-12-26T07:43:58+00:00",
+   "updated_at": "2026-12-26T08:40:44+00:00",
    "revision": 1,
    "key": "6dd892cd109ef6e5",
    "files": {
@@ -2700,6 +2704,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T07:43:58+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T08:40:44+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3569,8 +3578,8 @@
    "title": "Two false refusals bought a second cover call, a comma after a figure and a filing read as no event",
    "area": "engine/creative_director.py, engine/cover_build.py, engine/poster.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own fix in PR 754 (E-423), not merged yet: a figure ends in a digit in both files, kept equal by a test, and a new list holds verb forms only",
    "prs": [
@@ -3579,7 +3588,7 @@
    "outcome": null,
    "related": "A1-20261226-split-the-opus-cover-request-and-measure-a-smaller-one",
    "submitted_at": "2026-12-26T07:11:13+00:00",
-   "updated_at": "2026-12-26T07:47:04+00:00",
+   "updated_at": "2026-12-26T08:40:44+00:00",
    "revision": 2,
    "key": "554105bf13d2ee9a",
    "files": {
@@ -3615,6 +3624,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T07:47:04+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T08:40:44+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3654,8 +3668,8 @@
    "title": "What the minor reader question rule saves, and the check it must not skip",
    "area": "engine/cold_read.py, engine/recheck.py, engine/repair_round.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Right on both points, closed in PR 752, not merged yet. The desk is also asked for anything the line needs, whether or not the facts hold it. The veto by code refuses all 80 serious labelled questions; before, 19 could pass if the desk called them minor. 16 of 73 minor ones can still pass. The wording was tuned on these labels, so a fresh labelled set is the fair test when you verify",
    "prs": [
@@ -3664,7 +3678,7 @@
    "outcome": "Veto by code refuses all 80 serious labelled questions, 16 of 73 minor ones can still pass; a fresh labelled set is the fair test",
    "related": "A1-20261226-measure-which-paid-looks-the-new-rule-on-minor-questions-avo",
    "submitted_at": "2026-12-26T07:03:37+00:00",
-   "updated_at": "2026-12-26T08:22:38+00:00",
+   "updated_at": "2026-12-26T08:40:44+00:00",
    "revision": 1,
    "key": "39950d7e54f7e5d7",
    "files": {
@@ -3704,6 +3718,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T08:22:38+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T08:40:44+00:00",
+     "by": "account-1"
     }
    ]
   }

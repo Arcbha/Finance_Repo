@@ -22,6 +22,13 @@
    "reason": "Own fix E-423, merged; engine check passed. Figures end in a digit in both files; verb-only event list.",
    "finding_commit": "1efc907f40206e972f986b1f84b824def1502eea",
    "pr": "754"
+  },
+  {
+   "at": "2026-12-26T08:40:44+00:00",
+   "status": "CLOSED",
+   "key": "554105bf13d2ee9a",
+   "reason": "independently verified",
+   "finding_commit": "8545c81ec9ca2ee8c96d8a4fe6eb912ea3bde07f"
   }
  ]
 }
