@@ -1,0 +1,36 @@
+diff --git a/engine/clear_copy.py b/engine/clear_copy.py
+index 4ed2a917..e8c2ca77 100644
+--- a/engine/clear_copy.py
++++ b/engine/clear_copy.py
+@@ -447,11 +447,30 @@ def one(n, s, pack):
+     return out
+ 
+ 
++# the reason a confirmed fact gives for its own event, in the fact's words ("due to mature" is a date)
++GIVEN = re.compile(r"(?i)\b(?:citing|because(?: of)?|owing to|on account of|blaming|prompted by|due to (?!(?:mature|open|close|be|list|start|end|begin|pay|report)\b)) ?([^.;]{8,140})")
++PLAIN = set("that this with from their they them have been were will would could which into over more than company shares share stock price market after before".split())
++
++
++def reason_lost(slides, pack):
++    """evening-2026-12-19-v2 told the pause of a buyback on eight slides and never why, though the cover's own fact says "citing volatility
++    and a decline in the share price"; it finished with PASS while its reader wrote "the slides give no reason" → {2: [problem]}"""
++    stem = lambda t: {re.sub(r"(?:ity|ile|ing|ed|es|s|e)$", "", w.lower())[:7] for w in re.findall(r"[A-Za-z]{4,}", t) if w.lower() not in PLAIN}  # noqa: E731
++    told = stem(" ".join(" ".join(lines(s)) for s in slides[:-1]))
++    for f in cited(slides[0]):
++        fact = str((pack.get(f) or {}).get("text") or "")
++        m = GIVEN.search(fact)
++        why = stem(m[1]) - stem(fact[:m.start()]) if m else set()
++        if why and not why & told:
++            return {2: [f"no slide says why: the cover's fact gives the reason, “{m[0].strip()}”"]}
++    return {}
++
++
+ def read(slides, pack=None, nums=None, slug=""):
+     """everything the checks find on the story slides → {n: [problem]}; the last slide is the follow slide"""
+     pack, last = pack or {}, len(slides)
+     out = {}
+-    for found in (repeats(slides[:-1]), unexplained(slides[:-1]), spans_twice(slides[:-1], pack)):
++    for found in (repeats(slides[:-1]), unexplained(slides[:-1]), spans_twice(slides[:-1], pack), reason_lost(slides, pack) if last > 2 else {}):
+         for n, p in found.items():
+             out.setdefault(n, []).extend(p)
+     import event_words                             # wording of a buyback date, a close, a cost …; code has put right what it can by now

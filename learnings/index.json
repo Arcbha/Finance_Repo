@@ -6,6 +6,7 @@
   "DEFERRED": 8,
   "IMPLEMENTED": 6,
   "REVIEWED": 11,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2785,6 +2786,42 @@
      "status": "CLOSED",
      "at": "2026-12-26T04:06:32+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-finished-carousel-never-says-why-its-story-happened-though",
+   "title": "A finished carousel never says why its story happened, though its own fact does",
+   "area": "engine/clear_copy.py (read)",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T10:20:28+00:00",
+   "updated_at": "2026-12-26T10:20:28+00:00",
+   "revision": 1,
+   "key": "10369404983a9df7",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-finished-carousel-never-says-why-its-story-happened-though/test_a2_reason_lost.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-finished-carousel-never-says-why-its-story-happened-though/reason-lost.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-finished-carousel-never-says-why-its-story-happened-though/lead_reason.py",
+     "benchmarks/A2-20261226-a-finished-carousel-never-says-why-its-story-happened-though/saved_posts.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:20:28+00:00",
+     "by": "account-2"
     }
    ]
   },
