@@ -17,6 +17,8 @@ Rules: studio/follow/README.md; gates "Follow slide" / "Follow on slide 3" in en
 import argparse, json, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import story  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "studio/follow"
@@ -169,7 +171,7 @@ def taken(slug, n=WINDOW):
 
 
 def post_id(slug):
-    return re.sub(r"-v\d+$", "", str(spec_of(slug).get("replaces") or slug))
+    return story.story(slug, CAROUSELS.parent.parent)
 
 
 def follow_texts(spec):

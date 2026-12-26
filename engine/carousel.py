@@ -19,6 +19,8 @@ import argparse, asyncio, glob, html, json, math, os, re, shutil, subprocess, sy
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import story  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
@@ -415,7 +417,7 @@ def artwork_share(slug, slides):
     reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
     keep, tests = {}, unpublished_tests()
     for k in reg:
-        b = re.sub(r"-v\d+$", "", k)
+        b = story.story(k, ROOT)
         if k not in tests and not same_post(k, slug):
             keep.pop(b, None); keep[b] = k
     prev = list(keep.values())[-(ART_WINDOW - 1):]
@@ -1211,36 +1213,11 @@ def delta_e(a, b):
     return sum((p - q) ** 2 for p, q in zip(_lab(a), _lab(b))) ** .5
 
 
-_REPL = None
-
-
-def replaced_by():
-    """a redo under a new name (editor 2026-11-30: the tariff deep dive redone as india-us-tariff-25-or-17, "save it without the
-    date"): carousel.json / poster.json "replaces": "<old slug>" makes the old one a draft of the new — never a rival post"""
-    global _REPL
-    if _REPL is None:
-        _REPL = {}
-        for d_, name in ((ROOT / "studio/carousels", "carousel.json"), (ROOT / "studio/posters", "poster.json")):
-            for f_ in d_.glob(f"*/{name}"):
-                try:
-                    r_ = json.loads(f_.read_text()).get("replaces")
-                except Exception:  # noqa: BLE001
-                    continue
-                for old_ in ([r_] if isinstance(r_, str) else (r_ or [])):
-                    _REPL[re.sub(r"-v\d+$", "", old_)] = f_.parent.name
-    return _REPL
-
-
-def post_id(x):
-    b_ = re.sub(r"-v\d+$", "", str(x))
-    return replaced_by().get(b_, b_)
-
-
 def same_post(a, b):
-    """a rebuild (<slug>-v2, -v3, or a renamed redo with "replaces") replaces its earlier versions, which never publish: rotation
-    gates compare a post with OTHER posts, never with its own drafts (2026-11-29: midday-2026-11-29-v2 failed font/follow rotation
-    against v1, the draft it replaces)"""
-    return post_id(a) == post_id(b)
+    """a rebuild, or a renamed redo with "replaces", replaces its earlier versions, which never publish: rotation gates compare a post
+    with OTHER posts, never with its own drafts (2026-11-29: midday-2026-11-29-v2 failed font/follow rotation against v1, the draft it
+    replaces). Two stories of one day are two posts, whatever their numbers (engine/story.py)"""
+    return story.same(a, b, ROOT)
 
 
 def palette_history(slug, n_posts=5, n_reels=5):
