@@ -1,12 +1,13 @@
 {
  "schema": 1,
  "totals": {
+  "ACCEPTED": 1,
   "CLOSED": 84,
   "DEFERRED": 9,
   "IMPLEMENTED": 2,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 6,
+  "SUBMITTED": 5,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -5357,15 +5358,15 @@
    "title": "The India-EU trade deal story: a right date, a right explanation and a printed comparison were refused",
    "area": "engine/editorial_coordinator.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Read and tested as sent",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T16:42:52+00:00",
-   "updated_at": "2026-12-26T16:42:52+00:00",
+   "updated_at": "2026-12-26T17:14:43+00:00",
    "revision": 1,
    "key": "0746f52c7edf76c3",
    "files": {
@@ -5390,6 +5391,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T16:42:52+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T17:14:43+00:00",
+     "by": "account-1"
     }
    ]
   },
