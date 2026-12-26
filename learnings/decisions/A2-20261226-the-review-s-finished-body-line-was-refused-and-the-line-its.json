@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-the-review-s-finished-body-line-was-refused-and-the-line-its",
+ "history": [
+  {
+   "at": "2026-12-26T21:16:35+00:00",
+   "status": "ADAPTED",
+   "key": "45bc994db98253be",
+   "reason": "Taken with one correction: 'that level' only when one percentage stands above it; merging as PR 795",
+   "finding_commit": "c0c219d56e735c7f574cb991297c39c07e0ada5b",
+   "reproduced": "yes"
+  }
+ ]
+}
