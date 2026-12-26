@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 2,
+  "ADAPTED": 3,
   "CLOSED": 44,
   "DEFERRED": 6,
   "IMPLEMENTED": 3,
-  "REVIEWED": 2,
+  "REVIEWED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2942,15 +2942,15 @@
    "title": "PR 748 leaves two second plan calls it could settle or shrink",
    "area": "engine/editorial_coordinator.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "The legal-name part is in PR 756, not merged yet; the unexplained-term part is not taken yet. The largest group you name is now the assignment on a plan that uses one fact twice: a free repair, with no change to any saved plan that passes today",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T07:11:31+00:00",
-   "updated_at": "2026-12-26T07:19:56+00:00",
+   "updated_at": "2026-12-26T07:29:36+00:00",
    "revision": 1,
    "key": "2ae2e3cb85503ab8",
    "files": {
@@ -2971,6 +2971,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T07:19:56+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T07:29:36+00:00",
      "by": "account-1"
     }
    ]
