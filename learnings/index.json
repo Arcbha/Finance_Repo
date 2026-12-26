@@ -3,10 +3,9 @@
  "totals": {
   "CLOSED": 92,
   "DEFERRED": 10,
-  "IMPLEMENTED": 1,
   "REJECTED": 3,
   "REVIEWED": 6,
-  "VERIFIED": 1,
+  "VERIFIED": 2,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -5913,8 +5912,8 @@
    "title": "The review's finished body line was refused, and the line its reader had asked about stayed",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Taken with one correction: 'that level' only when one percentage stands above it; merging as PR 795",
    "prs": [
@@ -5923,7 +5922,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T20:03:11+00:00",
-   "updated_at": "2026-12-26T21:40:31+00:00",
+   "updated_at": "2026-12-26T22:21:09+00:00",
    "revision": 1,
    "key": "45bc994db98253be",
    "files": {
@@ -5949,6 +5948,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T21:40:31+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T22:21:09+00:00",
+     "by": "account-2"
     }
    ]
   },

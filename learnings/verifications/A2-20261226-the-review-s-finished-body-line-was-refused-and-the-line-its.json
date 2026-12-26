@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-the-review-s-finished-body-line-was-refused-and-the-line-its",
+ "history": [
+  {
+   "at": "2026-12-26T22:21:09+00:00",
+   "status": "VERIFIED",
+   "main_commit": "d2f0a21226e2767421b4e1e119610d8b88d5fe97",
+   "reason": "Offline, with the rupee post's own lines (evening-2026-12-24-v4, slide 7 as saved at 8f7607db and the line its review wrote): the review's line is now taken, the level pointed at instead of printed twice. Your change (no pointing when two percentages stand above) read and tested. test_that_level.py passes. No paid build has met the case since; tokens saved are not measured.",
+   "after": 2
+  }
+ ]
+}
