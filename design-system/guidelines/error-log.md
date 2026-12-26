@@ -3260,6 +3260,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: every first and second look of an enrolled post hears the house design. A follow line whose own words make no sense still counts, and the plan is asked to name only what slides 1 to 3 have told.
 - Check: engine/test_early_checks.py (`test_every_look_at_every_edition_is_told_the_house_design`).
 
+## E-520 · 2026-12-26 · Opus asked twice for what code can settle
+- Symptom: the cover call of Bosch, PSU dividends and Scripbox (midday-2026-12-24-v2, -26-v2, -24-v3) went out twice. The second one cost about 9,500 tokens in the two measured runs.
+- Cause: our own checks. "₹3,000," was read with its comma and matched no fact. A dek 22 px wider than the box Opus gave it could only shrink, below the size the ladder allows. "privately files to go public" was no event, because "file" was missing from the list of moves.
+- Rule: a figure ends before its comma, a label or dek box grows into free room before anyone is asked, and a filing is an event. The usage ledger now keeps what each cover answer was refused for, so the next repeat names its reason.
+- Check: engine/test_cover_build.py (`test_a_box_too_narrow_for_its_dek_grows_when_smaller_type_is_refused`, `test_a_comma_after_a_figure_is_no_part_of_it`).
+
+## E-521 · 2026-12-26 · A second plan call for one unexplained word
+- Symptom: postmarket-2026-12-17-v2's plan was bought twice for three long deks and an unexplained "bond yield".
+- Cause: long deks already go to the slide words call (E-310), an unexplained word did not, though that call is held to the same check and code can add the bracket.
+- Rule: an unexplained trade word on a story slide goes to the slide words call, like a long dek.
+- Check: engine/test_plan_wording.py (`test_an_unexplained_word_buys_no_second_plan`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
@@ -3519,6 +3531,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Measured on every saved plan answer: of the nine recent stories that stopped at the plan on their first attempt, all but the thin gold one (midday-2026-12-26-v3) pass today's checks.
 - Check: engine/test_cover_pointer.py.
 
+## E-520 · 2026-12-26 · Five stories of one day were shown as one failed post
+- Symptom: RM Inbox → Usage by post showed Baanganga Gold with 8 attempts, 127.9K tokens and "failed". It was certified in 4 attempts and 102,614 tokens; the rest belonged to midday-2026-12-25-v3, -v5, -v6 and -v7.
+- Cause: a usage receipt keeps the slug without its -v number and took its title from any post of that day. "5/3 attempts measured" came from counting readings, not attempts.
+- Rule: a story is its whole slug, read from the build id. The page groups by that, and `carousel_usage.story_title` never borrows a neighbour's title. The result, the latest attempt and the cost against target are shown apart.
+- Check: engine/test_studio_routing.py; rm-inbox tests/studio.py.
 ## E-505 · 2026-12-26 · A list of two was refused only after the pictures were paid for
 - Symptom: postmarket-2026-12-17-v2 stopped at the render: slide 6 "numbered with 2 items (3–5)". The plan had three lines, the words call wrote two, and nothing counted them until both covers and six pictures were bought.
 - Rule: the words stage counts a list as the audit does, on every slide before the closing pair (`slide_build.list_count`). A list one or two short takes the plan's own line whose figures the slide does not tell yet (`fill_list`, free); only when none fits is the writer asked again.

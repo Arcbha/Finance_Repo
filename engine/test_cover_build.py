@@ -279,6 +279,23 @@ class CoverBuild(unittest.TestCase):
         self.assertTrue(left and all(x.startswith("c:") for x in left), left)
         self.assertLessEqual(len(spec["options"][0]["claim"]["lines"]), 4)                  # a kept as fitted
 
+    def test_a_box_too_narrow_for_its_dek_grows_when_smaller_type_is_refused(self):
+        """E-520: a dek 22 px wider than its box asked Opus a second time (9,500 tokens), with half the cover free beside it"""
+        spec = {"options": [option("a", "same-art")]}
+        spec["options"][0]["dek"].update(lines=["Shares must be in your", "account by 30 December."], w=470, size=44, x=60)
+        if not cover_build.preflight(json.loads(json.dumps(spec)), COLOR):
+            self.skipTest("no browser here")
+        full = lambda s: [f"{o['id']}: dek too small" for o in s["options"] if o["dek"]["size"] < 44]  # noqa: E731
+        self.assertEqual(cover_build.fit_type(spec, COLOR, None, full), [])
+        self.assertTrue(spec["options"][0]["dek"]["size"] == 44 and spec["options"][0]["dek"]["w"] > 470)
+
+    def test_a_comma_after_a_figure_is_no_part_of_it(self):
+        """E-520: "regains ₹3,000," was refused as a figure no fact holds"""
+        self.assertEqual(cover_build.cover_figures({"claim": {"lines": ["Bosch regains ₹3,000,", "still *down* over 6%"]}}), ["₹3,000", "6%"])
+        import creative_director
+        self.assertTrue(creative_director.says_what_changed("Scripbox Wealth Managers privately files to go public"))
+        self.assertFalse(creative_director.says_what_changed("Manappuram Finance lends against gold"))
+
     def test_broken_lines_keep_words_order_and_marks(self):
         self.assertEqual(cover_build.broken(["Oil *fell", "again* today"], 2), ["Oil *fell*", "*again* today"])
         self.assertIsNone(cover_build.broken(["One", "two"], 3))

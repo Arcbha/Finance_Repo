@@ -416,7 +416,7 @@ def legal_once(plan, problems, again):
 
 # faults of one line's wording under a right fact: the slide words call, which writes that slide next anyway, writes the line too
 REWORD = ((re.compile(r"a dek sentence of \d+ words|dek \d+ sentences / \d+ words|the dek repeats its headline|name the affected group|"
-                      r"the group goes inside the sentence"), "dek"),
+                      r"the group goes inside the sentence|slide \d+: '[^']+' unexplained"), "dek"),
           (re.compile(r"the headline (?:names nothing a reader can check|gives the group)"), "heading"),
           (re.compile(r"[‘“](?P<said>[^’”]{12,})[’”] is a standalone definition"), ""))
 
@@ -475,7 +475,7 @@ def left_to_words(plan, problems, slug, n):
         return None
     out = {}
     for x in problems:
-        if x.startswith(("clarity: ", "house style: ")) or plan.get("deep") and edition_plan.left_to_words(plan, x):
+        if x.startswith(("clarity: ", "house style: ", "slide 1: ")) and (x[0] != "s" or LONG_DEK.match(x)) or plan.get("deep") and edition_plan.left_to_words(plan, x):
             continue                                        # a taste note, or a rule on the body that call writes and is held to
         m = re.match(r"slide (\d+): ", x)
         k = int(m[1]) if m else 0
@@ -493,7 +493,7 @@ def left_to_words(plan, problems, slug, n):
 def still_open(slides, problems):
     """the preflight reads the merged plan again: what it says of a line the words call is about to write is no new fault"""
     left = {k: s["reword"] for k, s in enumerate(slides, 1) if s.get("reword")}
-    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD)))]
+    return [p for p in problems if not ((m := re.search(r"\bslide (\d+): ", p)) and (m[1] == "1" and LONG_DEK.match(p[m.start():]) or int(m[1]) in left and (EXPLAIN.search(p) or any(pat.search(p) for pat, _ in REWORD))))]
 
 
 PREVIOUS_CLOSE = re.compile(r"(?i)(\d%) (below|above) (?:its|the|their) previous close\b")

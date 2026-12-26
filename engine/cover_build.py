@@ -683,7 +683,7 @@ def cover_figures(o):
     for kind in ("label", "claim", "dek"):
         b = o.get(kind) or {}
         for line in b.get("lines") or ([b["text"]] if b.get("text") else []):
-            out += [t.strip() for t in FIG.findall(str(line).replace("*", ""))]
+            out += [t.strip().rstrip(",") for t in FIG.findall(str(line).replace("*", ""))]
     return out
 
 
@@ -936,6 +936,15 @@ def fit_type(spec, color, slug, check):
         return []
     trial = json.loads(json.dumps(spec))
     if not preflight(trial, color, slug, fit=True) and not check(trial):
+        spec["options"] = trial["options"]
+        return []
+    # a dek 22 px wider than the box Opus gave it, too small once shrunk, beside 400 free px: the box grows, no second call (E-520)
+    trial, freed = json.loads(json.dumps(spec)), False
+    for o in trial["options"]:
+        for k in ("label", "dek"):
+            if (o.get(k) or {}).get("w") and any(b.startswith(f"{o.get('id')}: {k} ") for b in bad):
+                freed = bool(o[k].pop("w"))
+    if freed and not preflight(trial, color, slug, fit=True) and not check(trial):
         spec["options"] = trial["options"]
         return []
     trial = json.loads(json.dumps(spec))
