@@ -4,8 +4,11 @@
   "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms",
   "by": "chat",
   "controller_test": true,
-  "status": "pending",
+  "status": "running",
   "controller_redo": "render,loop",
   "why": "Older Sebi post, not in the milestone: the stray striped piece is out of the cover and slide 3 (PR 791). Rehearsed free by Account 2.",
-  "added": "2026-12-27T01:36:43+05:30"
+  "added": "2026-12-27T01:36:43+05:30",
+  "started": "2026-12-27T02:00:50+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
