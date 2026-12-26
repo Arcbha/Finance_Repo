@@ -3226,3 +3226,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: PhonePe's slide 2 had "The company made a net profit of ₹201 crore." as a table value; its label was squeezed onto four lines and the "Paragraphs" gate stopped the render. Found in a free rehearsal.
 - Rule: code writes such a cell as figure and name, "₹201 crore net profit", and the post's own notes quoting the line follow (`claims.short_cells`). A sentence that says more than the figure stays.
 - Check: engine/test_short_cells.py.
+
+## E-439 · 2026-12-26 · The studio picked the cover whose words needed a box over the picture
+- Symptom: midday-2026-12-19-v3 passed everything on its first attempt, but both cover clips were refused: the painter set the chair higher than asked, the headline's box covered its back, and the towel moved under it. The other cover had room for its words.
+- Rule: the studio's own pick (test builds, or no editor pick in time) takes a cover whose claim and dek need no box, when the director's choice needs one (`produce_end.clear_choice`). In 18 saved posts 3 of 4 boxed covers had their clips refused, 1 of 14 clear ones. The editor's tap is never changed.
+- Check: engine/test_clear_choice.py.
