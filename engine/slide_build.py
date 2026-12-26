@@ -984,6 +984,10 @@ def shorter_rows(n, s, check):
 WHEN_FIRST = re.compile(r"(?:For|In|On|By|At the end of) ((?:the )?(?:H[12] |Q[1-4] )?(?:FY ?\d\d|20\d\d|\d{1,2} [A-Z][a-z]+|[A-Z][a-z]+ \d{1,2}|(?:Mon|Tues|Wednes|Thurs|Fri)day)), (?=\w)")
 
 
+# "After December's gold price fall, watch whether …" was two words over, three calls in a row (evening-2026-12-26-v2 slide 7, E-559)
+SIDE_FIRST = re.compile(r"(?:After|Following|With|Amid|As) [^,.;:\d]{3,60}, (?=[a-z])")
+
+
 def leans_back(lines, i):
     """the sentence after this one says "it" or "them" of something named here: alone, it means nothing. "The CareEdge industry report puts it
     at 33 days" stood without the sentence that named the cash cycle (midday-2026-12-25-v4, E-457)"""
@@ -1067,6 +1071,18 @@ def shorten(spec, n, check):
             print(f"slide {n}: shortened by code to {visible_words(s)} words")
             return True
     s["copy"] = had
+    # last: the dek's opening side clause, which holds no figure and no limit (E-559)
+    m = SIDE_FIRST.match(dek)
+    if m and not LIMITS.search(m[0]) and len(dek[m.end():].split()) >= 7:
+        s["dek"] = dek[m.end()].upper() + dek[m.end() + 1:]
+        for body in [had, *([" ".join(b)] if len(had) == 1 else b for b in tries)]:
+            s["copy"] = body
+            if visible_words(s) <= copy_limit(s) and not check():
+                if (s.get("lockedCopy") or {}).get("dek") == dek:
+                    s["lockedCopy"]["dek"] = s["dek"]
+                print(f"slide {n}: the dek's opening “{m[0].strip()}” goes, {visible_words(s)} words are left")
+                return True
+        s["dek"], s["copy"] = dek, had
     return False
 
 
