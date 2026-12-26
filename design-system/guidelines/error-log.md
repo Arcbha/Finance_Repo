@@ -3226,3 +3226,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: PhonePe's draft slide 3 said "Its shareholders got ₹4,889 crore in reported revenue". Nobody was paid it; the line had to name its readers. Found in a free rehearsal, before any review.
 - Rule: "<owners> got ₹X in revenue / sales / profit" becomes "The company reported ₹X in …" by code (`claims.companys_own`). Dividends, buyback and sale money stay with the people who get them.
 - Check: engine/test_companys_own.py.
+
+## E-437 · 2026-12-26 · A one-story post named its affected group on every slide
+- Symptom: 79 of 416 questions in the saved fresh-reader reviews stood on lines carrying "its shareholders" or the like. The playbook asks for one affected group per story; the code asked for it on every slide, and a deep dive is one story.
+- Rule: in a midday or evening post one slide names the group, with what changes for it (`edition.group_told_once`); the others tell what happened. None naming it still fails. Pre- and post-market posts, one story a slide, are unchanged.
+- Check: engine/test_group_told_once.py.
+
+## E-438 · 2026-12-26 · A whole sentence in a table cell
+- Symptom: PhonePe's slide 2 had "The company made a net profit of ₹201 crore." as a table value; its label was squeezed onto four lines and the "Paragraphs" gate stopped the render. Found in a free rehearsal.
+- Rule: code writes such a cell as figure and name, "₹201 crore net profit", and the post's own notes quoting the line follow (`claims.short_cells`). A sentence that says more than the figure stays.
+- Check: engine/test_short_cells.py.
+
+## E-439 · 2026-12-26 · The studio picked the cover whose words needed a box over the picture
+- Symptom: midday-2026-12-19-v3 passed everything on its first attempt, but both cover clips were refused: the painter set the chair higher than asked, the headline's box covered its back, and the towel moved under it. The other cover had room for its words.
+- Rule: the studio's own pick (test builds, or no editor pick in time) takes a cover whose claim and dek need no box, when the director's choice needs one (`produce_end.clear_choice`). In 18 saved posts 3 of 4 boxed covers had their clips refused, 1 of 14 clear ones. The editor's tap is never changed.
+- Check: engine/test_clear_choice.py.

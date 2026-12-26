@@ -336,6 +336,10 @@ NOT_THEIRS = re.compile(r"\b(?:[Ii]ts |[Tt]he |[A-Z]\w+(?:[’']s)? )?(?:(?:[Ss]
                         r"(₹[\d.,]+(?: (?:lakh )?crore| lakh)?) (?:in|of|as) (?:reported )?((?:[a-z-]+ )?(?:revenue|sales|turnover)|net (?:profit|income))\b")
 
 
+OWNERS_TURNED = re.compile(r"\b(?:[Ii]ts |[Tt]he )?(?:(?:[Ss]hare|[Ss]tock)holders|[Ii]nvestors|[Oo]wners) (went|moved|swung|turned) (from (?:a )?(?:net )?"
+                           r"(?:loss|profit)\b[^.]*? to (?:a )?(?:net )?(?:loss|profit)\b)")
+
+
 def companys_own(s):
     """"Its shareholders got ₹4,889 crore in reported revenue": revenue and profit are the company's, nobody was paid them. The line had to
     name its readers and gave them the company's sales (evening-2026-12-24-v2, E-436) → [what changed]"""
@@ -343,12 +347,34 @@ def companys_own(s):
     for box, k in [(s, k) for k in ("heading", "dek") if isinstance(s.get(k), str)] + [
             (s[k], i) for k in ("copy", "bullets", "items") if isinstance(s.get(k), list) for i, x in enumerate(s[k]) if isinstance(x, str)]:
         new = NOT_THEIRS.sub(lambda m: ("The company" if not m.start() or m.string[:m.start()].rstrip()[-1:] in ".!?" else "the company") + f" reported {m[1]} in {m[2]}", box[k])
+        new = OWNERS_TURNED.sub(lambda m: ("The company" if not m.start() or m.string[:m.start()].rstrip()[-1:] in ".!?" else "the company") + f" {m[1]} {m[2]}", new)
         if new != box[k]:
             out.append(f"“{box[k]}” gives the company's own figure to its owners: “{new}”")
             box[k] = new
             s["whoTold"] = True                        # the group it named by force stands on the other slides (edition.copy_errors)
             if box is s and (s.get("lockedCopy") or {}).get(k):
                 s["lockedCopy"][k] = new
+    return out
+
+
+CELL = re.compile(r"^(?:The company|It|[A-Z][\w&’'.-]*(?: [A-Z][\w&’'.-]*){0,3}) (?:made|reported|posted|had|recorded) (?:an? )?"
+                  r"((?:[a-z]+ ){0,2}(?:profit|loss|revenue|sales|income|turnover)) of ((?:₹|\$)?[\d.,]*\d(?: (?:lakh )?(?:crore|lakh|million|billion|trillion))?)\.?$")
+
+
+def short_cells(spec):
+    """a table cell holds a figure and what it is: "The company made a net profit of ₹201 crore." stood in one, squeezed its label onto four
+    lines and stopped the render (evening-2026-12-24-v2, E-438) → "₹201 crore net profit", and the post's notes that quote it follow
+    → [what changed]"""
+    out = []
+    for s in spec.get("slides") or []:
+        for r in s.get("rows") or [] if s.get("block") == "rows" else []:
+            m = CELL.match(r["value"].strip()) if isinstance(r, dict) and isinstance(r.get("value"), str) else None
+            if m:
+                old, r["value"] = r["value"], f"{m[2]} {m[1]}"
+                out.append(f"“{old}” is a sentence in a table cell: “{r['value']}”")
+                for k in ("dinnerNumber", "rupeeMaths"):
+                    if isinstance(spec.get(k), dict) and str(spec[k].get("text") or "").strip() == old.strip():
+                        spec[k]["text"] = r["value"]
     return out
 
 

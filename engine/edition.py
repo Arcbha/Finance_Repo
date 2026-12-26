@@ -191,6 +191,25 @@ def group_named(who, slide):
     return bool(who) and all(re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", said) for w in who.split())
 
 
+def group_told_once(slug, slides):
+    """a deep dive is one story, and the rule is one affected group per story (PLAYBOOK P17): named on one slide, not on each. 79 of 416
+    questions of the fresh reader stood on lines that had to fit "its shareholders" in ("giving its shareholders his account"). The first
+    inner slide whose headline or dek names its group keeps the duty; roundups tell a story a slide and stay as they are (E-437)"""
+    import edition_flow
+    inner = [s for s in slides[1:] if isinstance(s, dict)]
+    if not edition_flow.deep(slug or "") or len(inner) < 3:
+        return slides
+    story = inner[:-1]
+    home = next((s for s in story if group_named(norm(s.get("who", "")), {k: s.get(k) or "" for k in ("heading", "dek")})), None) \
+        or next((s for s in story if group_named(norm(s.get("who", "")), {**s, "heading": s.get("heading") or "", "dek": s.get("dek") or ""})), story[0])
+    for s in inner:
+        if s is home:
+            s.pop("whoTold", None)
+        else:
+            s["whoTold"] = True
+    return slides
+
+
 def copy_errors(n, slide):
     errors = grammar.dek_problems(n, slide, None)
     who = norm(slide.get("who", ""))
@@ -219,8 +238,9 @@ def copy_errors(n, slide):
     ):
         errors.append(f"slide {n}: remove advice or certainty")
     from editorial_coordinator import INDEX_NAME            # "Nifty 50" names an index, it is no figure (as slide_build reads it)
-    extra = ({same_number(x) for x in NUMBER.findall(INDEX_NAME.sub(r"\1", in_rupees(text)))}
-             - {same_number(x) for x in NUMBER.findall(in_rupees(slide["fact"]))})
+    import fig_meaning                                      # "10–20%" is 10% and 20%, as the plan's own check reads it (E-439)
+    extra = ({same_number(x) for x in NUMBER.findall(INDEX_NAME.sub(r"\1", in_rupees(fig_meaning.ranges(text))))}
+             - {same_number(x) for x in NUMBER.findall(in_rupees(fig_meaning.ranges(slide["fact"])))})
     if extra:
         errors.append(f"slide {n}: numbers outside fact {sorted(extra)}")
     return errors
