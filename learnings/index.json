@@ -1,11 +1,12 @@
 {
  "schema": 1,
  "totals": {
+  "ACCEPTED": 1,
   "CLOSED": 90,
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 2,
+  "SUBMITTED": 1,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -3647,15 +3648,15 @@
    "title": "A planned second line that leaves the body no room stops the post at its slide words (gold loan relief, slide 7)",
    "area": "engine/slide_build.py (plan, request, earlier_answers)",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Read and tested on main with E-559; merging as PR 788",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T17:51:36+00:00",
-   "updated_at": "2026-12-26T17:51:36+00:00",
+   "updated_at": "2026-12-26T18:10:41+00:00",
    "revision": 1,
    "key": "2260497b9c0df527",
    "files": {
@@ -3671,6 +3672,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T17:51:36+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T18:10:41+00:00",
+     "by": "account-1"
     }
    ]
   },

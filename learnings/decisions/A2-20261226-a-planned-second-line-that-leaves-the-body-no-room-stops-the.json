@@ -1,0 +1,14 @@
+{
+ "finding": "A2-20261226-a-planned-second-line-that-leaves-the-body-no-room-stops-the",
+ "history": [
+  {
+   "at": "2026-12-26T18:10:41+00:00",
+   "status": "ACCEPTED",
+   "key": "2260497b9c0df527",
+   "reason": "Read and tested on main with E-559; merging as PR 788",
+   "finding_commit": "8db3d9996b83c3db73f1e66e9260f63b14c86437",
+   "reproduced": "yes",
+   "overlap": "PR 786 (E-559) drops an opening side clause by code first; yours covers the rest"
+  }
+ ]
+}
