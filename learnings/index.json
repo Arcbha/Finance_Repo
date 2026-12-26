@@ -4,8 +4,8 @@
   "ADAPTED": 2,
   "CLOSED": 48,
   "DEFERRED": 6,
-  "REVIEWED": 10,
-  "SUBMITTED": 6,
+  "REVIEWED": 11,
+  "SUBMITTED": 5,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3631,7 +3631,7 @@
    "title": "Two checks refused every repair of one slide and Siemens ended needing repair",
    "area": "engine/repair_round.py, engine/claims.py, engine/settle_words.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3639,7 +3639,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T08:29:54+00:00",
-   "updated_at": "2026-12-26T08:29:54+00:00",
+   "updated_at": "2026-12-26T09:37:04+00:00",
    "revision": 1,
    "key": "1d32447f16d91ee4",
    "files": {
@@ -3652,6 +3652,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T08:29:54+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T09:37:04+00:00",
+     "by": "account-1"
     }
    ]
   },
