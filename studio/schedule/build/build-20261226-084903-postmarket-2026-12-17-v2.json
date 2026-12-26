@@ -5,6 +5,9 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T08:49:03+05:30",
-  "status": "pending",
-  "why": "Attempt 2: the plan stop is fixed (E-449); starts at the plan with the saved facts."
+  "status": "running",
+  "why": "Attempt 2: the plan stop is fixed (E-449); starts at the plan with the saved facts.",
+  "started": "2026-12-26T10:02:05+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
