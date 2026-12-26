@@ -3,7 +3,7 @@
 | F01 | PhonePe reported a ₹201 crore net profit in H1FY27 (compare: A loss of ₹1,684 crore in the same period of the previous financial year). | IPO investors and retail investors tracking PhonePe | S01 | — | OK |
 | F02 | PhonePe's revenue grew 24.9% to ₹4,889 crore in H1FY27. | Investors tracking PhonePe's growth | S01 | — | OK |
 | F03 | PhonePe's gross margin rose to ₹3,781 crore in H1FY27 from ₹2,828 crore. | Investors analysing PhonePe's profitability | S01 | — | OK |
-| F04 | Lending services' share of PhonePe's revenue nearly doubled to 18.45% in H1FY27 from 9.49%. | Investors assessing PhonePe's business mix | S01 | — | OK |
+| F04 | PhonePe's share of lending services nearly doubled to 18.45% in H1FY27 from 9.49%. | Investors assessing PhonePe's business mix | S01 | — | OK |
 | F05 | PhonePe filed an addendum-cum-corrigendum to its existing UDRHP-I on December 8, 2026, including revised financial information. | IPO investors | S01 | — | OK |
 | F06 | PhonePe's IPO is a complete offer for sale of 50,660,446 shares with a face value of Re 1 each. | IPO investors | S01 | — | OK |
 | F07 | PhonePe's IPO is likely to list in late January or early February 2027. | IPO investors | S01 | — | OK |

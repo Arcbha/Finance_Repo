@@ -27,3 +27,5 @@ BODY 3 — slides 6 — insight: The revised IPO paperwork includes the half-yea
 CLOSING: You’ll know when trading can start once a listing date is confirmed.
 CTA: Follow The Rupee Magazine to see where IPO money goes.
 4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓
+
+F04, the whole: an earlier copy of the same article (studio/carousels/premarket-2026-12-24-v2/sources/S01.md) says “PhonePe’s revenue grew 24.9% to ₹4,889 crore. Lending services' share of it nearly doubled, from 9.49% to 18.45%.”
