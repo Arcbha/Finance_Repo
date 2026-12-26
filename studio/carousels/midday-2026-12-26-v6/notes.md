@@ -15,12 +15,12 @@
 
 ## Structure
 
-HOOK: What has Jakson Powergen filed without going public?
+HOOK: Jakson Powergen files IPO papers privately
 LOCK-IN (proof): Jakson Powergen makes diesel generator sets rated up to 3,750 kVA.
 BODY 1 — slides 3 — insight: The company has submitted a draft for a proposed listing, not opened an offer.
-REHOOK 1: The route decides who sees the draft first.
+REHOOK 1: A Noida-based Jakson Group subsidiary filed its early IPO paperwork, kept private for now, through the confidential route.
 BODY 2 — slides 4, 5 — insight: Regulatory review and public disclosure are separate steps, so a filing does not give investors offer terms.
-REHOOK 2: India’s past fundraising records give you a comparison, not a deal size.
+REHOOK 2: Jakson Powergen has kept both private. Indian retail investors assessing the Jakson Powergen offer await them.
 BODY 3 — slides 6 — insight: Market-wide fundraising totals put the filing in context without telling you what the company will raise.
 CLOSING: The updated draft is the next document to watch for funding terms.
 CTA: Follow The Rupee Magazine for the next Jakson Powergen filing.

@@ -1,0 +1,231 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Under the green sheet",
+      "idea": "A huge diesel generator stands under a green tarpaulin while its engineer holds a finger to her lips. We know what the company makes and that something is coming, but the details stay covered.",
+      "beats": "See the big covered shape; spot the generator grille at the lifted corner; meet the engineer's hush; read 'privately'.",
+      "alt": "Illustration of a large diesel generator mostly hidden under a green tarpaulin on a yellow ground, with an engineer beside it holding a finger to her lips.",
+      "art": {
+        "prompt": "Flat editorial illustration, confident dark navy ink outlines, large clean colour shapes, light print grain. One enormous industrial diesel generator almost completely covered by a big leaf green tarpaulin with broad soft folds. The front lower corner of the sheet is folded back to reveal a sky blue steel housing, a radiator grille and part of the engine. The covered machine is wide and fills most of the upper half of the frame, starting below a clear strip at the top edge. At its right side stands one fictional Indian woman engineer in a white shirt, navy trousers and a plain white safety helmet, holding one finger to her lips with a small knowing smile. All objects and feet end above the middle of the frame, at about 52 percent of the height. The entire lower 45 percent is perfectly plain, flat sun yellow ground, empty, with no shadow or texture. The same flat sun yellow fills the background. Bright midday light, vertical 4:5 composition, no text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/midday-2026-12-26-v6/taste-20261128-191440-shots-43-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "26 December · Midday",
+        "x": 60,
+        "y": 760,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Jakson Powergen",
+          "files IPO papers",
+          "*privately*"
+        ],
+        "x": 60,
+        "y": 828,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The generator maker sent Sebi a draft.",
+          "Buyers cannot read it yet."
+        ],
+        "x": 60,
+        "y": 1150,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat ink-outlined editorial illustration",
+          "kept": "The bookmark's firm outline, flat colour and quiet everyday character",
+          "fresh": "A tarpaulin-covered generator, a sun yellow field, and the picture above the words instead of below them"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "None of the offered pictures shows a generator, a filing or something kept under cover, so using one as the base would leave the news unexplained.",
+          "taste": {
+            "from": "20261128-191440-shots-43",
+            "took": "Clean ink outlines, flat colour shapes and one calm, absorbed figure"
+          }
+        }
+      },
+      "motion": {
+        "action": "The big green tarpaulin swells gently outward over the generator and settles back where it hangs, in one slow, steady repeating breath.",
+        "still": "The engineer, the generator, the yellow ground and all text fields stay still."
+      },
+      "echo": {
+        "element": "The generator under the green tarpaulin",
+        "s3": "Seen from behind on a regulator's desk, as an official lifts the sheet's edge and looks underneath."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The door left ajar",
+      "idea": "A real-looking yellow generator has its wide service door slightly open. Inside, where the engine should be, sits a thick stack of blank papers: the filing exists, but outsiders get only a glimpse.",
+      "beats": "See a yellow generator; notice the open door; find papers where the engine should be; read 'privately'.",
+      "alt": "Studio photograph of a yellow diesel generator on a sky blue ground, its wide door ajar to show a stack of blank white papers inside.",
+      "art": {
+        "prompt": "Real studio product photograph of one wide industrial diesel generator in a smooth sun yellow painted steel housing, seen from the front at a slight angle, with a short exhaust pipe and side ventilation grille. One very large hinged service door covers most of the front and stands partly open. Inside the housing, in place of the engine, sits a thick neat stack of completely blank white papers, partly hidden by the door. The generator spans almost the full width and sits in the middle band of the frame, between 46 and 80 percent of the height. Perfectly plain seamless sky blue backdrop fills the top 44 percent, and plain empty sky blue floor fills the bottom 18 percent. Soft bright midday light, small contact shadow, crisp steel and paper detail, vertical 4:5 composition, no people, no text, no letters, no logos.",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "26 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Jakson",
+          "Powergen",
+          "files for",
+          "IPO *privately*"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "Its draft papers are with the regulator.",
+          "Buyers cannot read them yet."
+        ],
+        "x": 60,
+        "y": 1130,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio product photograph",
+          "kept": "The taste sheet's single bold object on a clean colour field",
+          "fresh": "A generator that holds papers instead of an engine, with the words split above and below it"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "The wild option needs a photographic generator, which no offered picture provides.",
+          "taste": {
+            "from": "20261127-122411-shots",
+            "took": "One plainly lit subject centred on a saturated blue field"
+          }
+        }
+      },
+      "motion": {
+        "action": "The generator's large yellow door swings a few degrees wider on its hinge and eases back to where it began, in one slow, steady repeating swing.",
+        "still": "The generator body, the paper stack, the plain background and all text fields stay still."
+      },
+      "echo": {
+        "element": "The yellow generator with papers inside",
+        "s3": "Seen from the side with its door wide open, as an official's hands lift out the blank paper stack."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "The covered generator shows the business and the secrecy in one glance, the engineer adds a human hook, and a swelling tarpaulin is a large, simple movement. Its yellow field and words-below layout also break from the recent covers."
+}

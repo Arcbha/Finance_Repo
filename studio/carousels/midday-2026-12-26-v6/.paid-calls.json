@@ -365,5 +365,208 @@
     }
    }
   ]
+ },
+ "creative-561c720b63e1055b0a4f": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-26T14:12:06+00:00",
+  "req": "build-20261226-191903-midday-2026-12-26-v6",
+  "attempt": "51958731486.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No price move: a filing kept out of public view. Bright, curious and playful, not alarmed.\",\"news\":\"Jakson Powergen filed a pre-filed draft with Sebi and the exchanges for a main-board IPO through the confidential route; issue size and structure are undisclosed.\",\"brand\":\"Taste sheet 20261128-191440-shots-43: flat colour, confident ink outline, one absorbed everyday figure.\",\"sector\":\"Diesel generators: the green of a site tarpaulin and the sky blue of a machine housing, as object paint.\",\"moment\":\"Midday: flat, high daylight yellow with almost no shadow.\",\"hook_word\":\"'privately' in leaf green on sun yellow, about 5:1, the same family as the sheet that hides the machine.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0028\",\"p0019\"],\"how\":\"p0028: the yellow is lightened to FFD94A for a cover field and its navy greyed into the ink 0E1B33. p0019: the bottle green is pushed to a leafier 1B6420 for text and 2E9E4F for cloth; its red, pale yellow and brown are dropped. Sky blue is added as the machine's colour.\"},\"theme\":\"midday-yellow-green-tarpaulin\",\"accent\":\"#FFD94A\",\"accent_text\":\"#1B6420\",\"accent_hi\":\"#FFE680\",\"counter\":\"#1F5F99\",\"counter_text\":\"#1F5F99\",\"counter_hi\":\"#1F5F99\",\"gain\":\"#1B6420\",\"loss\":\"#B3261E\",\"ground\":[\"#F9FBFC\",\"#E9F6DC\",\"#DFF0FC\"],\"base\":\"#F9FBFC\",\"type\":\"#0E1B33\",\"type_soft\":\"#3F4D66\",\"scrim\":\"rgba(249,251,252,0.92)\",\"hairline\":\"rgba(14,27,51,0.16)\",\"roles\":{\"sun\":{\"hex\":\"#FFD94A\",\"role\":\"Cover a field, and the generator housing in cover c. Never text.\"},\"tarpaulin\":{\"hex\":\"#2E9E4F\",\"role\":\"Object paint only: the sheet over the generator on the cover and slide 3.\"},\"leaf\":{\"hex\":\"#1B6420\",\"role\":\"Tension word, key words and the record fundraising figures as text.\"},\"sky\":{\"hex\":\"#BFE3FA\",\"role\":\"Cover c field; the generator's body paint in cover a.\"},\"blue\":{\"hex\":\"#1F5F99\",\"role\":\"Counter: the regulator and the process steps.\"},\"brick\":{\"hex\":\"#B3261E\",\"role\":\"Reserved for losses; this story has none, so it stays unused.\"}},\"chromeColors\":{\"swipe\":\"#0E1B33\",\"wordmark\":\"#0E1B33\",\"date\":\"#0E1B33\",\"note\":\"Ink chrome on every slide, with no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#F9FBFC\",\"#DFF0FC\"],\"type\":\"#0E1B33\",\"type_soft\":\"#3F4D66\",\"accent_role\":\"1B6420 for key words and record figures\",\"counter_role\":\"1F5F99 for the regulator and process steps\",\"hairline\":\"rgba(14,27,51,0.16)\"},\"seedream\":\"Flat editorial illustration with confident dark navy ink outlines, large clean colour shapes and light print grain, sun yellow FFD94A ground, leaf green 2E9E4F cloth, sky blue BFE3FA machine, white accents, bright midday light, no text, no letters, no logos\",\"seedream_c\":\"Real studio product photograph, seamless sky blue BFE3FA backdrop and floor, sun yellow painted steel, crisp white paper, soft bright midday light, fine natural detail, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#FFD94A\",\"accent\":\"#1B6420\"},\"note\":\"Cover a: sun yellow field, green tarpaulin, ink type. Cover c: use sky BFE3FA as the ground with a yellow generator.\"},\"2\":{\"palette\":{\"ground\":\"#F9FBFC\",\"accent\":\"#1B6420\"}},\"3\":{\"palette\":{\"ground\":\"#DFF0FC\",\"accent\":\"#1F5F99\"}},\"4\":{\"palette\":{\"ground\":\"#E9F6DC\",\"accent\":\"#1B6420\"}},\"5\":{\"palette\":{\"ground\":\"#F9FBFC\",\"accent\":\"#1F5F99\"}},\"6\":{\"palette\":{\"ground\":\"#DFF0FC\",\"accent\":\"#1F5F99\"}},\"7\":{\"palette\":{\"ground\":\"#E9F6DC\",\"accent\":\"#1B6420\"}},\"8\":{\"palette\":{\"ground\":\"#F9FBFC\",\"accent\":\"#1B6420\"}}},\"rhythm\":\"1 sun yellow · 2 paper · 3 pale sky · 4 pale leaf · 5 paper · 6 pale sky · 7 pale leaf · 8 paper\",\"rejected\":\"Purple, indigo, teal and pink covers, and lilac and mint inner grounds: all on the recent sheet. Maroon and brick accents rest too. Cream, tan and brown seeds are barred by the house rules.\",\"approved\":[\"#0E1B33\",\"#3F4D66\",\"#FFD94A\",\"#1B6420\",\"#2E9E4F\",\"#BFE3FA\",\"#1F5F99\",\"#F9FBFC\",\"#E9F6DC\",\"#DFF0FC\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Under the green sheet\",\"idea\":\"A huge diesel generator stands under a green tarpaulin while its engineer holds a finger to her lips. We know what the company makes and that something is coming, but the details stay covered.\",\"beats\":\"See the big covered shape; spot the generator grille at the lifted corner; meet the engineer's hush; read 'privately'.\",\"alt\":\"Illustration of a large diesel generator mostly hidden under a green tarpaulin on a yellow ground, with an engineer beside it holding a finger to her lips.\",\"art\":{\"prompt\":\"Flat editorial illustration, confident dark navy ink outlines, large clean colour shapes, light print grain. One enormous industrial diesel generator almost completely covered by a big leaf green tarpaulin with broad soft folds. The front lower corner of the sheet is folded back to reveal a sky blue steel housing, a radiator grille and part of the engine. The covered machine is wide and fills most of the upper half of the frame, starting below a clear strip at the top edge. At its right side stands one fictional Indian woman engineer in a white shirt, navy trousers and a plain white safety helmet, holding one finger to her lips with a small knowing smile. All objects and feet end above the middle of the frame, at about 52 percent of the height. The entire lower 45 percent is perfectly plain, flat sun yellow ground, empty, with no shadow or texture. The same flat sun yellow fills the background. Bright midday light, vertical 4:5 composition, no text, no letters, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-43/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"26 December · Midday\",\"x\":60,\"y\":760,\"size\":28},\"claim\":{\"lines\":[\"Jakson Powergen\",\"files IPO papers\",\"*privately*\"],\"x\":60,\"y\":828,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The generator maker sent Sebi a draft.\",\"Buyers cannot read it yet.\"],\"x\":60,\"y\":1150,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat ink-outlined editorial illustration\",\"kept\":\"The bookmark's firm outline, flat colour and quiet everyday character\",\"fresh\":\"A tarpaulin-covered generator, a sun yellow field, and the picture above the words instead of below them\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"None of the offered pictures shows a generator, a filing or something kept under cover, so using one as the base would leave the news unexplained.\",\"taste\":{\"from\":\"20261128-191440-shots-43\",\"took\":\"Clean ink outlines, flat colour shapes and one calm, absorbed figure\"}}},\"motion\":{\"action\":\"The big green tarpaulin swells gently outward over the generator and settles back where it hangs, in one slow, steady repeating breath.\",\"still\":\"The engineer, the generator, the yellow ground and all text fields stay still.\"},\"echo\":{\"element\":\"The generator under the green tarpaulin\",\"s3\":\"Seen from behind on a regulator's desk, as an official lifts the sheet's edge and looks underneath.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The door left ajar\",\"idea\":\"A real-looking yellow generator has its wide service door slightly open. Inside, where the engine should be, sits a thick stack of blank papers: the filing exists, but outsiders get only a glimpse.\",\"beats\":\"See a yellow generator; notice the open door; find papers where the engine should be; read 'privately'.\",\"alt\":\"Studio photograph of a yellow diesel generator on a sky blue ground, its wide door ajar to show a stack of blank white papers inside.\",\"art\":{\"prompt\":\"Real studio product photograph of one wide industrial diesel generator in a smooth sun yellow painted steel housing, seen from the front at a slight angle, with a short exhaust pipe and side ventilation grille. One very large hinged service door covers most of the front and stands partly open. Inside the housing, in place of the engine, sits a thick neat stack of completely blank white papers, partly hidden by the door. The generator spans almost the full width and sits in the middle band of the frame, between 46 and 80 percent of the height. Perfectly plain seamless sky blue backdrop fills the top 44 percent, and plain empty sky blue floor fills the bottom 18 percent. Soft bright midday light, small contact shadow, crisp steel and paper detail, vertical 4:5 composition, no people, no text, no letters, no logos.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"26 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Jakson Powergen\",\"files for IPO\",\"*privately*\"],\"x\":60,\"y\":222,\"w\":960,\"size\":118,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Its draft papers are with the regulator.\",\"Buyers cannot read them yet.\"],\"x\":60,\"y\":1130,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio product photograph\",\"kept\":\"The taste sheet's single bold object on a clean colour field\",\"fresh\":\"A generator that holds papers instead of an engine, with the words split above and below it\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The wild option needs a photographic generator, which no offered picture provides.\",\"taste\":{\"from\":\"20261127-122411-shots\",\"took\":\"One plainly lit subject centred on a saturated blue field\"}}},\"motion\":{\"action\":\"The generator's large yellow door swings a few degrees wider on its hinge and eases back to where it began, in one slow, steady repeating swing.\",\"still\":\"The generator body, the paper stack, the sky blue ground and all text fields stay still.\"},\"echo\":{\"element\":\"The yellow generator with papers inside\",\"s3\":\"Seen from the side with its door wide open, as an official's hands lift out the blank paper stack.\"}}],\"chosen\":\"a\",\"why\":\"The covered generator shows the business and the secrecy in one glance, the engineer adds a human hook, and a swelling tarpaulin is a large, simple movement. Its yellow field and words-below layout also break from the recent covers.\"},\"strategy\":\"## Idea\\nJakson Powergen's IPO draft exists, but the public cannot read it yet. The cover makes that literal: a diesel generator under a green tarpaulin, with one corner showing.\\n\\n## Why this picture tells the news\\n- The grille and engine say what the company makes.\\n- The sheet says the details are withheld.\\n- The engineer's finger to her lips says this is deliberate, not a scandal.\\n- The claim names the company and the act; the dek says who has the draft and who cannot read it.\\n\\n## Palette story\\n- Sun yellow is midday light and gives the feed a break from purple, teal and pink.\\n- Green belongs to the tarpaulin, so 'privately' takes a deeper green.\\n- Blue marks the regulator and the process.\\n- Red stays unused because nothing fell.\\n\\n## What each later slide carries\\n- **2:** A real generator photograph on paper white; 3,750 kVA in green.\\n- **3:** The covered generator returns on a regulator's desk, with an official lifting the sheet's edge.\\n- **4:** Two clear steps, private review and then public filing, with blue markers on pale leaf.\\n- **5:** Issue size and structure shown as undisclosed; no invented numbers.\\n- **6:** ₹1.76 lakh crore labelled as the 2025 market total, never as the company's target.\\n- **7:** ₹1.93 lakh crore against ₹1.76 lakh crore; green marks the new record.\\n- **8:** Paper white, ink type and one green accent for the follow line.\\n\\n## Series rules\\n- The tarpaulin appears only on the cover and slide 3.\\n- Other slides carry the story through colour, not repeated props.\\n- Write Jakson Powergen in full every time.\\n- If cover c is chosen, set slide 1's ground to sky and use its paper-stack echo on slide 3.\"}"
+ },
+ "review-d7dca2da872aa63810af": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T14:22:06+00:00",
+  "req": "build-20261226-191903-midday-2026-12-26-v6",
+  "attempt": "51958731486.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Jakson Powergen, a Noida-based diesel generator maker in the Jakson Group, has confidentially filed draft IPO papers for a proposed main board listing.\",\"why\":\"The slides say the confidential route lets the company get Sebi's feedback privately before it has to publish an updated draft; they give no reason for the IPO itself.\",\"soWhat\":\"I can't judge or compare the offer yet because its size and structure are not public, so I should wait for the public draft, even though IPO fundraising in India has been at record levels.\",\"confusions\":[{\"slide\":2,\"line\":\"Cummins Power source\",\"why\":\"'Power source' sits unattached beside 'Cummins' next to the 'Engine source' label. I could not tell if it is part of the company name, a column heading or a stray note.\"},{\"slide\":2,\"line\":\"5 kVA to the top rating\",\"why\":\"'The top rating' is not stated in the row. I had to guess it means the 3,750 kVA mentioned above, and kVA is never explained.\"},{\"slide\":2,\"line\":\"Emissions: India's air pollution standard\",\"why\":\"There is no verb and the standard is not named. I had to guess that the generators meet it.\"},{\"slide\":3,\"line\":\"proposed main board listing\",\"why\":\"'Main board' is a market term that is never explained.\"},{\"slide\":6,\"line\":\"India sets a second fundraising record in 2025\",\"why\":\"'Second' is unclear. I had to guess it means a second record year in a row, and the headline does not say at first that this is about IPOs.\"},{\"slide\":7,\"line\":\"beats 2025's record\",\"why\":\"The previous slide presents 2025 as the latest news, then this one jumps to a higher total without naming its year. I had to work out that 'this calendar year' means 2026.\"},{\"slide\":7,\"line\":\"This market-wide total shows how much cash came to Indian markets.\",\"why\":\"'Cash came to Indian markets' is vague. I could not tell whether it means IPO money only, who received it, or what it means for this filing.\"}],\"repeats\":[{\"slides\":[5,5],\"figure\":\"no issue size or structure\",\"why\":\"The subheading and body both say the size and structure are undisclosed and that buyers cannot judge the offer.\"},{\"slides\":[2,3],\"figure\":\"draft filed with the regulator\",\"why\":\"Slide 2 already says the draft is with the regulator. Slide 3 tells it again, adding the exchanges, the main board and the confidential route.\"}],\"score\":3}",
+    "{\"freshness\":{\"elements\":[\"giant green tarp draped over a generator, hard-hatted woman engineer beside it, filling the cover\",\"dateline plate over a headline stacked at the cover's foot\",\"row of boxed generator sets in a top picture band\",\"headline over ruled label-and-value rows\",\"engineer lifting the tarp off the generator in a factory hall, top band\",\"pale modern institutional building facade in a top band\",\"headline over a numbered three-step ruled list\",\"text-led slide with a dark blank display wall as a foot band\",\"busy trading floor photo band across the top over the headline\",\"headline and two text blocks over a foot photo band\",\"brass exchange bell before blue chart screens in a foot band\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"No resting element appears, and the draped generator gives the post its own identity.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":2,\"change\":\"Remove the stray 'Power source', state the full power range, explain kVA and name the emission standard.\",\"set\":{\"dek\":\"Jakson Powergen makes diesel generator sets. Their power is rated in kVA, a unit of capacity.\",\"body\":[{\"name\":\"Engine source\",\"value\":\"Cummins\"},{\"name\":\"Power ratings\",\"value\":\"5 kVA to 3,750 kVA\"},{\"name\":\"Emissions\",\"value\":\"Meets India's CPCB IV+ rules\"},{\"name\":\"Head office\",\"value\":\"Noida\"}]}},{\"slide\":6,\"change\":\"Make the headline say IPOs and the amount, and explain what 'second' means.\",\"set\":{\"headline\":\"India's IPOs raised a record ₹1.76 lakh crore in 2025\",\"dek\":\"That was a second record year in a row for money raised through IPOs.\",\"body\":[\"For comparison, Indian IPOs raised ₹1.6 lakh crore in 2024.\"]}},{\"slide\":7,\"change\":\"Name 2026 and replace the vague line about cash coming to markets.\",\"set\":{\"headline\":\"IPOs raised ₹1.93 lakh crore in 2026, a record\",\"dek\":\"That is nearly 10% above 2025's record, on course for a third straight record year.\",\"body\":[\"The total covers IPOs across India's market.\"]}}],\"clearer\":[{\"slide\":3,\"set\":{\"dek\":\"The main board is the stock exchanges' segment for larger companies. Sebi and the exchanges received papers.\"}},{\"slide\":5,\"set\":{\"dek\":\"Issue size means the money an IPO seeks. Structure means how its shares are offered.\",\"body\":[\"Jakson Powergen has kept both private. Indian retail investors assessing the Jakson Powergen offer await them.\"]}}],\"slide3\":\"The engineer lifts the green tarp to show the generator, echoing the private filing, and every line reads in full.\",\"rule\":\"I checked dated figures hardest; slide 7 matches F07 but leaves 2026 unnamed, which the fix corrects.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures match, but slide 2's table is garbled and slides 6 and 7 leave the record years unclear.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 5700,
+        "cache_read": 0,
+        "cache_write": 21960,
+        "total": 27664
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-aee3c8c61f5a9dcf92d9": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T14:22:54+00:00",
+  "req": "build-20261226-191903-midday-2026-12-26-v6",
+  "attempt": "51958731486.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "rows": [
+       {
+        "name": "Engine source",
+        "value": "Cummins"
+       },
+       {
+        "name": "Power ratings",
+        "value": "5 kVA to 3,750 kVA (kVA is a measure of power)"
+       },
+       {
+        "name": "Emissions",
+        "value": "Meets India's CPCB IV+ air pollution standard"
+       },
+       {
+        "name": "Head office",
+        "value": "Noida"
+       }
+      ]
+     },
+     "why": "Dropped the stray 'Power source', gave the full 5 kVA to 3,750 kVA range with kVA explained, and named CPCB IV+ with a verb."
+    }
+   },
+   {
+    "input_tokens": 667,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 125,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-67135f756d6cf17c9cae": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T14:23:44+00:00",
+  "req": "build-20261226-191903-midday-2026-12-26-v6",
+  "attempt": "51958731486.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Jakson Powergen, a Noida-based Jakson Group company that makes diesel generators, has privately filed draft IPO papers with Sebi.\", \"why\": \"The slides suggest the confidential route lets Sebi review the draft and give feedback before anything is made public, though they do not say why the company wants to raise money.\", \"soWhat\": \"I cannot assess or apply for the IPO yet, because the issue size and structure are private, although India's IPO market raised record sums in 2026.\", \"confusions\": [{\"slide\": 2, \"line\": \"Cummins Power source\", \"why\": \"\\\"Power source\\\" floats beside \\\"Cummins\\\" with no clear role. I could not tell whether it is part of a name, a second value or a repeat of the \\\"Engine source\\\" label.\"}, {\"slide\": 2, \"line\": \"5 kVA to the top rating\", \"why\": \"\\\"Top rating\\\" could mean a quality grade. I had to guess that it means the 3,750 kVA maximum mentioned above.\"}], \"repeats\": [{\"slides\": [2, 3], \"figure\": \"draft already with the regulator\", \"why\": \"The cover already previews the filing, and slides 2 and 3 both tell it again, with slide 2 adding nothing about it.\"}], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"3,750 kVA\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"5 kVA\",\"fact\":\"F04\",\"ok\":true},{\"slide\":6,\"figure\":\"₹1.76 lakh crore in 2025\",\"fact\":\"F08\",\"ok\":true},{\"slide\":6,\"figure\":\"₹1.6 lakh crore in 2024\",\"fact\":\"F08\",\"ok\":true},{\"slide\":7,\"figure\":\"₹1.93 lakh crore in 2026\",\"fact\":\"F07\",\"ok\":true},{\"slide\":7,\"figure\":\"nearly 10%\",\"fact\":\"F07\",\"ok\":true}],\"fixes\":[{\"slide\":2,\"change\":\"Remove stray 'Power source', explain the top rating and kVA, capitalise IV+, and drop the repeated filing line.\",\"set\":{\"dek\":\"Jakson Powergen's diesel generator sets have a top rating of 3,750 kVA. kVA measures generator capacity.\",\"body\":[{\"name\":\"Engine source\",\"value\":\"Cummins\"},{\"name\":\"Power ratings\",\"value\":\"5 kVA to the top rating\"},{\"name\":\"Emissions\",\"value\":\"Meets India's CPCB IV+ air pollution standard\"}]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 2 still shows a stray label, an unclear top rating and a repeated filing line.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 3186,
+        "cache_read": 0,
+        "cache_write": 7319,
+        "total": 10509
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.4,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-b38f7ed68cc4b4d62bbc": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T14:25:01+00:00",
+  "req": "build-20261226-191903-midday-2026-12-26-v6",
+  "attempt": "51958731486.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Jakson Powergen, a Noida-based Jakson Group company that makes diesel generators, has privately filed draft IPO papers with Sebi.\", \"why\": \"The slides say the confidential route lets Sebi review the draft and give feedback before it is made public, but they do not say why the company wants to raise money.\", \"soWhat\": \"As an Indian retail investor I can't judge or apply for the offer yet, because the issue size, structure and draft papers are still private, although the IPO market has been raising record sums.\", \"confusions\": [{\"slide\": 2, \"line\": \"Cummins Power source\", \"why\": \"\\\"Power source\\\" floats beside \\\"Cummins\\\" with no explanation. I couldn't tell whether it is part of the company's name, a column heading or a second label repeating \\\"Engine source\\\".\"}, {\"slide\": 2, \"line\": \"5 kVA to the top rating\", \"why\": \"The row doesn't give the upper figure, so I had to guess that \\\"the top rating\\\" means the 3,750 kVA mentioned in the text above.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"3,750 kVA\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"5 kVA\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"IV+\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[{\"slide\":2,\"change\":\"Remove the stray 'Power source', capitalise IV+, and tie the top rating directly to 3,750 kVA.\",\"set\":{\"dek\":\"The top rating for Jakson Powergen's diesel generator sets is 3,750 kVA. kVA measures generator capacity.\",\"body\":[{\"name\":\"Engine source\",\"value\":\"Cummins\"},{\"name\":\"Power ratings\",\"value\":\"5 kVA to the top rating\"},{\"name\":\"Emissions\",\"value\":\"Meets India's CPCB IV+ air pollution standard\"}]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 2 still shows the stray 'Power source' label and lowercase 'iv+', both flagged last review.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2400,
+        "cache_read": 0,
+        "cache_write": 7004,
+        "total": 9408
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-836052f2e93473bae5d7": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T14:26:12+00:00",
+  "req": "build-20261226-191903-midday-2026-12-26-v6",
+  "attempt": "51958731486.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Jakson Powergen, a Noida-based Jakson Group company that makes diesel generators, has privately filed draft IPO papers with Sebi and the stock exchanges.\", \"why\": \"The slides say the confidential route lets Sebi review the draft and give feedback before it is made public, though they do not say why the company wants to raise money.\", \"soWhat\": \"I cannot assess or apply to the offer yet because its size and structure are still private, though it may come in a market where IPO fundraising has hit records.\", \"confusions\": [{\"slide\": 2, \"line\": \"Power source\", \"why\": \"This loose label sits beside 'Cummins' with no column heading, and 'Engine source' already labels the row, so I had to guess whether it means Cummins supplies the engines or is something else.\"}, {\"slide\": 2, \"line\": \"5 kVA to the top rating\", \"why\": \"The row does not give the upper figure, so I had to assume 'the top rating' means the 3,750 kVA in the text above.\"}, {\"slide\": 2, \"line\": \"builds diesel generators across power ratings\", \"why\": \"'Across power ratings' names no range or number of ratings, so the headline reads as unfinished.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"3,750 kVA\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"5 kVA\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[{\"slide\":2,\"change\":\"Remove stray 'Power source', capitalise IV+, print 3,750 kVA in the ratings row, and complete the headline.\",\"set\":{\"headline\":\"Jakson Powergen makes diesel generators in many sizes\",\"dek\":\"Its diesel generator sets run on Cummins engines. kVA measures generator capacity.\",\"body\":[{\"name\":\"Engine source\",\"value\":\"Cummins\",\"change\":\"\"},{\"name\":\"Power ratings\",\"value\":\"5 kVA to 3,750 kVA\"},{\"name\":\"Emissions\",\"value\":\"Meets India's CPCB IV+ air pollution standard\"}]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 2 still shows a stray label, lowercase 'iv+' and an unstated top rating.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2107,
+        "cache_read": 0,
+        "cache_write": 7029,
+        "total": 9140
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }
