@@ -1,0 +1,97 @@
+{
+ "by": "flow-build",
+ "name": "IRCTC",
+ "symbol": "IRCTC",
+ "pack": {
+  "symbol": "IRCTC",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · IRCTC · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/IRCTC/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 1333.0,
+    "expenses": 925.0,
+    "expense_lines": {
+     "Material Cost": 65.0,
+     "Employee Cost": 89.0,
+     "Other Expenses": 771.0
+    },
+    "operating_profit": 408.0,
+    "other_income": -36.0,
+    "interest": 4.0,
+    "depreciation": 12.0,
+    "pbt": 356.0,
+    "net_profit": 264.0,
+    "per_100": {
+     "expenses": 69.4,
+     "Material Cost": 4.9,
+     "Employee Cost": 6.7,
+     "Other Expenses": 57.8,
+     "operating_profit": 30.6,
+     "net_profit": 19.8
+    }
+   },
+   "Sep 2025": {
+    "revenue": 1146.0,
+    "expenses": 742.0,
+    "expense_lines": {
+     "Material Cost": 57.0,
+     "Employee Cost": 81.0,
+     "Other Expenses": 604.0
+    },
+    "operating_profit": 404.0,
+    "other_income": 69.0,
+    "interest": 4.0,
+    "depreciation": 11.0,
+    "pbt": 457.0,
+    "net_profit": 342.0,
+    "per_100": {
+     "expenses": 64.7,
+     "Material Cost": 5.0,
+     "Employee Cost": 7.1,
+     "Other Expenses": 52.7,
+     "operating_profit": 35.3,
+     "net_profit": 29.8
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "lakh",
+  "page": 10,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 1333.07,
+    "staff": 89.01,
+    "depreciation": 12.0,
+    "pbt": 355.95,
+    "net_profit": 263.56,
+    "finance": 4.29,
+    "total_expenses": 941.4,
+    "other_income": null,
+    "exceptional": -116.3,
+    "materials": 65.61
+   },
+   "Sep 2025": {
+    "revenue": 1145.99,
+    "staff": 81.08,
+    "depreciation": 11.42,
+    "pbt": 457.21,
+    "net_profit": 342.02,
+    "finance": 4.39,
+    "total_expenses": 757.57,
+    "other_income": null,
+    "exceptional": 5.81,
+    "materials": 56.52
+   }
+  },
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/85fd0472-5794-49ac-9025-a7b18f17e91d.pdf",
+  "read": "text"
+ },
+ "tried": []
+}
