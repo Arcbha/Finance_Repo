@@ -1107,7 +1107,7 @@
    "kind": "carousel",
    "title": "Sebi clears Baanganga Gold’s ₹720 crore IPO",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -1207,12 +1207,8 @@
     "finished": "2026-12-26T01:50:02+00:00",
     "kind": "midday"
    },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "plan: up to ₹180 crore is told twice (slides [3, 4]): remove it here and say something new from the slide's facts"
-   ]
+   "state": "ready",
+   "issues": []
   },
   {
    "slug": "evening-2026-12-25-v2",

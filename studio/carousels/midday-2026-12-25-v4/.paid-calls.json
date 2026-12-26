@@ -340,11 +340,11 @@
  "recheck-2e89f90f350d03ae713e": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T01:49:36+00:00",
   "req": "build-20261226-061915-midday-2026-12-25-v4",
   "attempt": "51878018852.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Sebi has cleared Mumbai jewellery maker Baanganga Gold & Diamond's IPO of up to ₹720 crore, made up of up to ₹540 crore of new shares and up to ₹180 crore sold by existing shareholders, with the price band still to come.\", \"why\": \"The slides don't say why the company is raising money; they only explain that Sebi's final observations let the share sale move ahead.\", \"soWhat\": \"I may be able to buy shares once the price band is announced, knowing that only the new-share money goes to the company and that it reported collecting cash faster than its peers.\", \"confusions\": [{\"slide\": 5, \"line\": \"Its cash conversion cycle, from paying for stock to collecting cash, was 33 days.\", \"why\": \"No year or period is given, so I had to guess whether this is FY26 or some earlier time.\"}], \"repeats\": [{\"slides\": [1, 2], \"figure\": \"₹720 crore\", \"why\": \"Slide 1 already gives the IPO size and Sebi's clearance. Slide 2 tells both again, adding only that the price band comes later.\"}, {\"slides\": [3, 4], \"figure\": \"up to ₹180 crore\", \"why\": \"Slide 3 already shows the sellers' amounts (₹120 crore plus ₹60 crore) and says they are paid for the shares they sell. Slide 4 repeats that point, though the contrast with the fresh issue is new.\"}], \"score\": 4}",
@@ -365,6 +365,43 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.4,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-e343bc76a649fee7d028": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T04:26:07+00:00",
+  "req": "build-20261226-084902-midday-2026-12-25-v4",
+  "attempt": "51896026314.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Sebi has cleared Mumbai jewellery maker Baanganga Gold & Diamond to go ahead with a ₹720 crore IPO, though the price band has not been announced yet.\",\"why\":\"Sebi's final observations allow the sale, which combines up to ₹540 crore of new shares that fund the company with up to ₹180 crore of existing shares sold by current holders.\",\"soWhat\":\"I may get a chance to buy shares in a company that reportedly recovers cash faster than its peers, but I need to wait for the price band to know what each share costs.\",\"confusions\":[],\"repeats\":[],\"score\":5}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"₹720 crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"₹720 crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":4,\"figure\":\"₹540 crore\",\"fact\":\"F02\",\"ok\":true},{\"slide\":4,\"figure\":\"₹180 crore\",\"fact\":\"F02\",\"ok\":true},{\"slide\":5,\"figure\":\"33 days\",\"fact\":\"F09\",\"ok\":true},{\"slide\":5,\"figure\":\"60-day\",\"fact\":\"F09\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures match confirmed facts, and slide 5's cash cycle line now reads clearly.\"},\"motion\":{\"review\":\"pass: The gold jhumka and its chain swing gently right and left, while the woman, background and text stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2211,
+        "cache_read": 0,
+        "cache_write": 10380,
+        "total": 12595
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
        "account": "main",
        "outcome": "ok"
       }

@@ -1,24 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "plan: up to ₹180 crore is told twice (slides [3, 4]): remove it here and say something new from the slide's facts"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 1.1,
-      "rc": 1
+      "seconds": 38.3,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/audit.txt": "61ab26af9e40a88fda3ded891ef67d7db419ed31d844459b0eb00e9fc2e03abd"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/desk.md": "092a752a96a837910bc50eecc675440fac1163b6d28a720fe50896f7ac2106b5",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/cold-read.json": "c40f4951a0edc8ed90d818301d7822bd0203690bb3a94babb3508807964547aa"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/desk.md": "ef3cd2cc640ae3d62ec7cce3aaaed56a692a47be733b97f334d2a32e91ecee2b",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/cold-read.json": "55e0224d62cb8fe05da0b99deb229212f336a2d91678ede1552a866f99417f0f"
   },
-  "at": "2026-12-26T03:06:56+00:00",
-  "req": "build-20261226-080242-midday-2026-12-25-v4",
-  "attempt": "51887204073.1"
+  "at": "2026-12-26T04:26:43+00:00",
+  "req": "build-20261226-084902-midday-2026-12-25-v4",
+  "attempt": "51896026314.1"
 }
