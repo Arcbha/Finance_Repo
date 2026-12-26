@@ -1320,6 +1320,16 @@
    "cause": "fresh sources: 1 of 1 link(s) read; 1 fact(s): 1 OK · 0 HOLD · 0 dropped · 1 DeepSeek call (551 in, 125 out) → facts.json, facts.md; Fact pack drafted 1 rows but only 1 are printed in a fetched articl",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-043317-midday-2026-12-25-v4",
+   "slug": "midday-2026-12-25-v4",
+   "at": "2026-12-26T05:58:51+05:30",
+   "stage": "slides",
+   "commit": "77f1fa57da9d393a3fd645223e020a062e05f229",
+   "cause": "slide 6 as written: {\"kicker\": \"Profit before costs\", \"heading\": \"Baanganga Gold & Diamond earns more before key costs\", \"dek\": \"Its shareholders get a measure of profit before interest, tax and depre",
+   "outage": false,
+   "testable": true
   }
  ]
 }
