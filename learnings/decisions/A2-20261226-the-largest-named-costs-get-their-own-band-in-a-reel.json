@@ -7,6 +7,14 @@
    "key": "f787504b8e91eecb",
    "reason": "Sent to the thread: Cut flow reel AI calls v2",
    "finding_commit": "6f93a5e0e18c018a7b34db6b7a5b1c44b1786d51"
+  },
+  {
+   "at": "2026-12-26T10:20:47+00:00",
+   "status": "DEFERRED",
+   "key": "f787504b8e91eecb",
+   "reason": "Each named cost has one source, the filing; the house rule wants two for every figure on screen. Reopen with a second source per named line",
+   "finding_commit": "43507f4b05706f66d33f30f4af75ef07b15c63d4",
+   "revisit": "2027-01-25"
   }
  ]
 }
