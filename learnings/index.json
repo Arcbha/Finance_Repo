@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
   "CLOSED": 79,
   "DEFERRED": 11,
-  "IMPLEMENTED": 4,
+  "IMPLEMENTED": 5,
   "REJECTED": 3,
   "REVIEWED": 6,
   "WITHDRAWN": 1
@@ -1180,15 +1179,17 @@
    "title": "DeepSeek calls have no step row: patch renewed for newest main, measured on 26 December",
    "area": "engine/run_report.py",
    "priority": "P2",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Read and tested here; goes into the pull request after 773 (E-563). Karur Vysya's gap named without a rest: 9,481 of 133,453 tokens",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    776
+   ],
+   "outcome": "Merged; all engine tests pass. Open: 'deepseek n = n' in the report of the next paid build",
    "related": "A1-20261225-step-rows-miss-model-calls-that-the-receipts-count",
    "submitted_at": "2026-12-25T18:53:02+00:00",
-   "updated_at": "2026-12-26T15:09:14+00:00",
+   "updated_at": "2026-12-26T15:28:04+00:00",
    "revision": 2,
    "key": "fe61f430c04bfd05",
    "files": {
@@ -1224,6 +1225,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T15:09:14+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T15:28:04+00:00",
      "by": "account-1"
     }
    ]

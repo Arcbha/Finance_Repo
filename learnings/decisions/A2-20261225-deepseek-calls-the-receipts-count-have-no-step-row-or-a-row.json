@@ -31,6 +31,15 @@
    "reason": "Read and tested here; goes into the pull request after 773 (E-563). Karur Vysya's gap named without a rest: 9,481 of 133,453 tokens",
    "finding_commit": "c15e33325ee1b522fe6ad2d2a720ffd51f220d51",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T15:28:04+00:00",
+   "status": "IMPLEMENTED",
+   "key": "fe61f430c04bfd05",
+   "reason": "E-563",
+   "finding_commit": "074085d64dc1a8f96dc92641dfb7976060f1eae6",
+   "pr": "776",
+   "outcome": "Merged; all engine tests pass. Open: 'deepseek n = n' in the report of the next paid build"
   }
  ]
 }
