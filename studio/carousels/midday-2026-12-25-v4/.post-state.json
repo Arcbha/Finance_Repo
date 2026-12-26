@@ -49,11 +49,33 @@
     "07.png": "6e89d1a5a31007fdba061a6cf74dc31994997fc3008680e87d682d52ade80d64",
     "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
    }
+  },
+  {
+   "at": "2026-12-26T03:07:56+00:00",
+   "req": "build-20261226-080242-midday-2026-12-25-v4",
+   "attempt": "51887204073.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "b280c64b4dc57a14aae02798e69d00a337cc3dd7b8069688c908c29710383d56",
+    "02.png": "e36661539211b98a30732c919872e995ac3e7be623286664b42f1e0fdda4e56e",
+    "03.png": "1267a25bdb1b486dbe392cabddf706a5e54bd7bffc4ad48bfb94f550f5dcc545",
+    "04.png": "c9480d7e26eb4774bbef521a4b107f8d51feaf14d2bd23b0823d11a323ad6694",
+    "05.png": "f8c12553e9d930549ce6a4fc1d7796395e51504eaa97856633c4322a9dcfa9a5",
+    "06.png": "11198c116a395bd5ac517a22436c736c00f50e722b06339529b504d5e9d9f675",
+    "07.png": "6e89d1a5a31007fdba061a6cf74dc31994997fc3008680e87d682d52ade80d64",
+    "08.png": "58537b95feb1e0cda5197368fd083e3a95d018d7d0eea9a7f3e12ac854e2ab42"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 1
+  "changed": 1,
+  "repair": 1
  },
  "decisions": [
   {
@@ -78,6 +100,18 @@
    "own": [
     6,
     7
+   ]
+  },
+  {
+   "at": "2026-12-26T03:06:56+00:00",
+   "req": "build-20261226-080242-midday-2026-12-25-v4",
+   "attempt": "51887204073.1",
+   "action": "repair",
+   "why": "slides 1, 2, 5 changed, but 1 finding(s) of the last look are still open",
+   "slides": [
+    1,
+    2,
+    5
    ]
   }
  ],
