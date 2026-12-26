@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-main-s-test-for-a-file-is-no-event-fails-since-two-fixes-met",
+ "history": [
+  {
+   "at": "2026-12-26T10:07:29+00:00",
+   "status": "VERIFIED",
+   "main_commit": "d90107383b02995d72b005fb41fec989b1f70558",
+   "reason": "test_filing_is_an_event and the 11 other tests of the two related files pass on this commit, unpatched.",
+   "after": 4
+  }
+ ]
+}
