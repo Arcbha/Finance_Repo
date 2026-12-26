@@ -345,6 +345,8 @@ def unexplained(slides, names=()):
             done.add(ab)
             if not spelled(ab, text) and not any(ab in m[0].split() for m in COMPANY.finditer(text)):      # "IIFL Finance" is a name: its letters need no words
                 out.setdefault(n, []).append(f"“{ab}” is an abbreviation nobody explains: say what it is in a few words, or leave it out")
+    for t, n, late, sentence in late_meanings(slides, names):
+        out.setdefault(n, []).append(f"“{t}” is explained only on slide {late} (“{sentence}”): say what it means here, in the sentence that uses it")
     return out
 
 
@@ -361,6 +363,111 @@ WHOSE = re.compile(r"^(?:The (?:group|company|firm)\b|Its\b)")
 
 # "JPMorgan cites Manappuram's slower growth prospects" adds only "cites" to a fact that ends "citing slower growth prospects" (E-259)
 TELLS = re.compile(r"(?i)\b(?:cit(?:es?|ed|ing)|says?|said|expect\w*|anticipat\w*|estimat\w*|points? to|pointed to|believes?|sees?)\b")
+
+
+# "A subsector is a smaller branch …", "Back pay is money …", "A refund is tax handed back.": what a word means, never what happened
+# ("The plan is …", "This means …", "Signing is targeted …", "Gold is most of the loans", "The toll is a ticket you can't skip")
+MEANS = re.compile(r"(?P<a>An? )?(?P<t>[A-Za-z][\w’'-]*(?: [a-z][\w’'-]*){0,2}) (?:is|are|means?|refers? to) "
+                   r"(?=(?:an?|the|one|any|what|how|when) |(?:money|cash|tax|shares?|loans?|goods|people|companies|firms|[a-z]{4,}er) )(?P<d>[^.;:?!]+)\.?")
+NO_TERM = frozenset("the this that these those it its they their there he she we you your our what which who here some many most all each both no not now "
+                    "more less another other such one two three first next last".split())
+A_CLAIM = re.compile(r"(?:an?|the|one) (?:\w+ )?(?:steps?|signs?|risks?|tests?|chances?|ways?|wins?|blows?|boosts?|reminders?|matters?|questions?|starts?|bets?|"
+                     r"records?|half|third|quarter|fifth|tenth|part|most|main|biggest|largest|first|last|next|only|key|reason|result|goal|aim|problem|"
+                     r"days?|weeks?|months?|years?|good|bad|big|long|tickets?|story|bridge|race|game|door|key)\b")
+root = lambda w: re.sub(r"(?:ies|y|es|s)$", "", w.lower())  # noqa: E731
+
+
+def uses(term, text):
+    """the text says the term, one or many of it, also inside a longer name ("subsector" in "service subsectors")"""
+    want, have = [root(w) for w in term.split()], [root(w) for w in re.findall(r"[\w’'-]+", str(text))]
+    return any(have[i:i + len(want)] == want for i in range(len(have)))
+
+
+def meaning(sentence):
+    """(term, plain words) when the sentence only says what a common word means; None otherwise. One with a figure or a name in it tells
+    this story's facts too: it stays where its citation is"""
+    m = MEANS.fullmatch(str(sentence).replace("*", "").strip())
+    if not m or re.search(r"[\d₹$%]", m["d"]) or re.search(r" (?!I\b)[A-Z]", str(sentence)) or A_CLAIM.match(m["d"]):
+        return None
+    words = m["t"].split()
+    if root(words[0]) in NO_TERM or words[0].lower() in NO_TERM or not m["a"] and not words[0][0].isupper():
+        return None
+    if not m["a"] and (words[0].lower().endswith("ing") or len(words) == 1 and not words[0].endswith("s")):      # "Gold is the …", "Buying is a …"
+        return None
+    return " ".join([words[0].lower(), *words[1:]]), m["d"].strip()
+
+
+def told_here(term, plain, s):
+    """the slide already says what the term means, in these words or its own ("Subsectors are narrower service areas, …")"""
+    own = [m for line in lines(s) for x in re.split(r"(?<=[.!?])\s+", line) for m in [MEANS.match(x.replace("*", ""))] if m]
+    return explained(term, re.sub(r"\b(?:same|other|own)\b", "", plain), " ".join(lines(s))) or any([root(w) for w in m["t"].split()] == [root(w) for w in term.split()] and not A_CLAIM.match(m["d"]) for m in own)
+
+
+def late_meanings(slides, names=()):
+    """[(term, slide that uses it first, slide that says what it means, that sentence)]. The reader of evening-2026-12-26-v3 met "144 service
+    subsectors" on slide 2 and the meaning on slide 6, and the post was not certified for it (E-583). The cover may use the word: it raises
+    the question and slide 2 on answers it, as for the glossary's terms"""
+    out, gloss = [], terms()
+    known = {str(x).lower() for x in names}
+    for late in range(3, len(slides) + 1):
+        for sentence in (x for line in lines(slides[late - 1])[1:] for x in re.split(r"(?<=[.!?])\s+", line)):
+            found = meaning(sentence)
+            if not found or found[0] in known or any(root(found[0]) == root(t) for t in gloss):      # the glossary's own terms have their own check
+                continue
+            term, plain = found
+            first = next((n for n in range(2, late) if uses(term, " ".join(lines(slides[n - 1])))), None)
+            if first and not any(told_here(term, plain, slides[n - 1]) for n in range(first, late)):
+                out.append((term, first, late, sentence))
+    return out
+
+
+def told_elsewhere(slides, n):
+    """the body sentences of slide n that give way to a meaning: each word of them stands on this slide or another one, and they carry no
+    figure and no condition. The first of them goes, never two"""
+    import slide_build
+    copy = slides[n - 1]["copy"]
+    for i, line in enumerate(copy):
+        parts = re.split(r"(?<=[.!?])\s+", str(line))
+        for x in parts:
+            rest = [y for y in [" ".join(p for p in parts if p != x) if k == i else c for k, c in enumerate(copy)] if y]
+            others = " ".join(y for k, s in enumerate(slides, 1) for y in (lines({**s, "copy": rest}) if k == n else lines(s)))
+            if rest and not re.search(r"\d", x) and not slide_build.LIMITS.search(x) and content(x) <= content(others):
+                yield rest
+
+
+def meaning_first(slides, faults, nums=None, writer_next=False):
+    """the meaning goes where the reader meets the word, before anything is drawn or asked → what was done. It is printed after the body
+    line that uses the word, else first in the body, and the later slide gives it up: told twice, the paid reader named the repeat
+    (evening-2026-12-26-v3, third look). A later slide with no other line keeps it only while the writer is asked next, for a new line
+    there (repeats says so). nums: the slides that may change. Where it does not fit, one sentence the post tells elsewhere makes room; no figure and no condition is cut for it.
+    Where that is not enough either, the slide stays as it is and the writer is asked (unexplained)"""
+    done = []
+    for term, first, late, sentence in late_meanings(slides):
+        a, b = slides[first - 1], slides[late - 1]
+        if a.get("block") not in (None, "", "para") or not isinstance(a.get("copy"), list) or b.get("block") not in (None, "", "para"):
+            continue
+        if any("copy" in (s.get("lockedCopy") or {}) for s in (a, b)) or nums is not None and not {first, late} <= set(nums):
+            continue
+        old = {n: json.loads(json.dumps(slides[n - 1].get("copy"))) for n in (first, late)}
+        before = {n: set(faults(n)) for n in old}
+
+        def with_it(copy):
+            at = next((i for i, x in enumerate(copy) if uses(term, x)), None)
+            if at is not None:
+                return [f"{x} {sentence}" if i == at else x for i, x in enumerate(copy)]
+            return [sentence, *copy] if len(copy) < 2 else [f"{sentence} {copy[0]}", *copy[1:]]
+        left = [x for x in (" ".join(y for y in re.split(r"(?<=[.!?])\s+", str(line)) if y != sentence) for line in b["copy"]) if x]
+        full = len(" ".join(left).split()) >= 8
+        if left == old[late] or not full and not writer_next:            # it stands in the dek there, or would leave a slide with no line
+            continue
+        for x in [old[first], *told_elsewhere(slides[:-1], first)]:
+            a["copy"], b["copy"] = with_it(x), left if full else old[late]
+            new = {n: set(faults(n)) - before[n] for n in old}
+            if not new[first] and all(not full and f"says slide {first} again" in p for p in new[late]):
+                done.append(f"slide {first}: says what “{term}” means, where it is first used; " + (f"it moved from slide {late}" if full else f"slide {late} gets a new line"))
+                break
+            a["copy"], b["copy"] = old[first], old[late]
+    return done
 
 
 def told_once(slides, pack):

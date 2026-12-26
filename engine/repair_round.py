@@ -750,6 +750,28 @@ def told_once(s, patch, found):
     return {k: ([fix(x) for x in v] if isinstance(v, list) else fix(v)) if k in ("dek", body) else v for k, v in patch.items()}
 
 
+THRESHOLD = r"\b(below|above|under|over|beyond|past) "
+
+
+def that_level(s, patch):
+    """the review's body names again the level its own headline or dek prints: "That extra over today's rate fell below 4% Thursday" under
+    "… cost under 4% extra" was refused whole for the figure, and the line its reader could not follow stayed (evening-2026-12-24-v4, E-582).
+    Only a crossed level is told this way: "rose 4%" has no level to point at"""
+    import editorial
+    body = BODY.get(s.get("block"), "copy")
+    if body != "copy" or not isinstance(patch.get(body), list):
+        return patch
+    top = {k for f in ("heading", "dek") for k in editorial.figures(str(patch.get(f) or s.get(f) or "").replace("*", ""))}
+
+    def fix(x):
+        for m in reversed(list(re.finditer(THRESHOLD + r"(\d[\d,.]*\d|\d)(?:%| per cent\b)(?! (?:of|or|and|to|in)\b)", x))) if isinstance(x, str) else ():
+            told = set(editorial.figures(m[0]))
+            if told and told <= top and set(editorial.figures(x[:m.start()] + x[m.end():])).isdisjoint(told) and x[:m.start()].strip():
+                x = f"{x[:m.start()]}{m[1]} that level{x[m.end():]}"
+        return x
+    return {**patch, body: [fix(x) for x in patch[body]]}
+
+
 def leaves_out(s, patch, told):
     """the slide says this idea now and would not with the new words"""
     words = set(re.findall(r"[a-z]{2,}", told.lower())) - {"of", "the", "an", "and", "in", "to", "for", "is", "its", "by", "on", "at", "with"}
@@ -1615,7 +1637,7 @@ def print_reviewer_words(d, spec, per_slide):
         rest = {}
         if why and len(patch) > 1:
             note, why, rest = by_field(spec, n, mine, patch, pack, why, True)
-        if rest and not why and all(only_told_above(x, s) for x in rest.values()):
+        if rest and not why and all(only_told_above(x, s) and not asked_about(s, k, per_slide.get(n, [])) for k, x in rest.items()):
             rest = {}                          # its headline says it now: the old line below stands beside it (E-405)
         print(f"slide {n}: the review's own words " + (f"refused ({why})" if why else f"printed{'; not ' + str(rest) if rest else ''}"))
         if not why:
@@ -1643,6 +1665,12 @@ def print_reviewer_words(d, spec, per_slide):
     return notes, whole
 
 
+def asked_about(s, field, found):
+    """the line that stands in this field is the very one the reader could not follow: it is not settled by leaving it there (E-582)"""
+    lines = [repair.flat(x) for x in (s.get(field) if isinstance(s.get(field), list) else [s.get(field)]) if isinstance(x, str) and x.strip()]
+    return any(x in repair.flat(f["what"]) for f in found for x in lines)
+
+
 def only_told_above(why, s):
     """a line of the review's own is left out only for the figure its headline or dek prints, also in the review's words"""
     import editorial
@@ -1661,10 +1689,11 @@ def gone_with_its_fix(s, n, figure, fixes):
     """the desk refuses "six to eight months" and gives, in the same answer, the slide's new lines without it. The refusal was sent to the
     facts, where nothing can be done about it, and the build stopped although the desk's own fix settles it (E-409)"""
     said = lambda v: " ".join(str(v).lower().split())  # noqa: E731
+    figure = re.sub(r"\s*\([^()]*\)\s*$", "", figure)      # "next year (one year ahead)": what the review means by it is not on the slide (E-582)
     given = {}
     for x in fixes or []:
         if isinstance(x, dict) and x.get("slide") == n and isinstance(x.get("set"), dict):
-            given.update(x["set"])
+            given.update({"heading" if k == "headline" else k: v for k, v in x["set"].items()})       # the review's name for it (E-582)
     if not given or not figure.strip() or not isinstance(s, dict):
         return False
     after = {**{k: s.get(k) for k in ("kicker", "heading", "title", "dek", "rows", "items", "bullets", "copy", "caption")}, **given}
@@ -1808,6 +1837,7 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
         if body in ("bullets", "items") and isinstance(patch.get(body), list):
             patch = {**patch, body: [settle_words.dated(x, patch.get("heading") or s.get("heading")) for x in patch[body]]}
         patch = told_once(s, patch, found) if theirs or any(f.get("once") for f in found) else patch
+        patch = that_level(s, patch) if theirs else patch
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if set(patch) - {"heading", "dek", body}:
             return "", "changed a field that is not printed"
