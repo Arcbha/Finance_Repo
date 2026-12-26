@@ -3633,3 +3633,16 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a one-off, or an unusual share of associates, of 5 % of the profit before tax or more moves the reel to look B, whose operating profit comes before it; a company look B does not fit is skipped. Last year's profit with such a one-off is not compared. A page headed as the other statement is never read.
 - Checked back: the published reels of 23 to 26 December compare operating profit or name a cost, so none is affected.
 - Check: engine/test_flow_tables.py.
+## E-515 · 2026-12-26 · A fact told on two slides bought a second plan
+- Symptom: 8 of 33 saved first plans paid a second planner call (9,036 to 16,714 tokens) because one fact stood on two slides while another had none. Found and measured by Account 2 (A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s); this version is our own.
+- Rule: the later slide takes the untold confirmed fact nearest to what it said, and the slide words call writes its headline and dek from it (`editorial_coordinator.own_facts`). Only when nothing else is left for the planner, and never with a fact on hold. The old lines are refused if they come back.
+- Measured on every saved first plan: 15 need no second call, 11 before.
+- The request now tells the planner that the closing takes a fact of its own, as the check always asked.
+- Check: engine/test_own_facts.py.
+
+## E-516 · 2026-12-26 · The planner heard two rules about the affected group and invented "valuation watchers"
+- Symptom: Siemens (midday-2026-12-17-v3) named "order watchers", "chart watchers" and "valuation watchers", one a slide, and the reader stumbled on the lines built round them. In the first reviews since 25 December 16 of 136 questions came from a forced group (count by Account 2, A2-20261226-the-planner-still-hears-two-rules-about-the-affected-group-a).
+- Cause: E-437 replaced one of two sentences. "WORD FOR WORD inside its heading or dek", on every slide, stayed in the request.
+- Rule: a deep dive hears one rule: one slide fills `who`, the others leave it empty. Code fills it for the checks, and neither the writer, the repair nor the desk is shown it on a slide that does without. Roundups are unchanged.
+- Whether it saves a reader question shows on the next new plans; not measured yet.
+- Check: engine/test_own_facts.py.
