@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
+import clause_check  # noqa: E402
 import fig_meaning  # noqa: E402
 import meaning_words  # noqa: E402
 
@@ -852,7 +853,8 @@ def slide(s, rows, pack, fields=("kicker", "title", "heading", "dek", "rows", "i
         if text := field_text(s.get(k)):
             out += [f"{k}: {x}" for x in fig_meaning.compare(text, refs) + owner(text, refs, every, head) + not_close(text, refs) + quarter(text, refs) + span(text, refs) + [why for _, why, bad in distance(text, every, head) if bad]]
             told = refs + [str(r.get(x) or "") for r in rows for x in ("why", "background", "compare")]
-            out += [f"{k}: {x}" for x in meaning_words.swapped(text, told, edition_year(pack), slide=True, head=k in ("heading", "rows"), table=every)]
+            words = meaning_words.swapped(text, told, edition_year(pack), slide=True, head=k in ("heading", "rows"), table=every)
+            out += [f"{k}: {x}" for x in words or clause_check.opposite(text, told) + clause_check.promised(text, told)]          # one fault, one message
     return out + forecast(s, rows)
 
 

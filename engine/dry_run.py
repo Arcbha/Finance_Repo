@@ -64,6 +64,23 @@ def unbought(sb, slug):
 WORDS = re.compile(r"appears in both|replace the metaphor|remove the detached Fed")
 
 
+MORE_PICTURES = 3
+
+
+def picture_only(said):
+    """the cover options failed, each for contrast on the picture lent to it: that says nothing about this post's own picture (E-526)"""
+    refused = [x for x in said if "✗ cover option" in x]
+    return bool(refused) and all("local contrast below" in x for x in refused)
+
+
+def without_options(sb, slug):
+    """the drawn cover options and their lent pictures go, so the next run of the stage is lent others"""
+    cover = sb / "studio/posters" / f"{slug}-cover"
+    shutil.rmtree(cover / "concepts", ignore_errors=True)
+    for f in (cover / "assets/seedream").glob("option-*"):
+        f.unlink()
+
+
 def open_lines(audit):
     """the ✗ rows no picture can change, without their "want" half"""
     rows = [ln[2:] for ln in audit.splitlines() if ln.startswith("✗ ")]
@@ -98,7 +115,11 @@ def run(slug, keep=None, edit=None):
         for st in (s for s in produce.stages_for(slug) if s.name in ("options", "art", "render")):
             cmd = [produce.fill(x, slug) for x in st.cmd]
             cmd[0] = sys.executable if cmd[0] == "python3" else cmd[0]
-            r = subprocess.run(cmd, cwd=sb, env=env, capture_output=True, text=True)
+            for left in range(MORE_PICTURES if st.name == "options" else 0, -1, -1):
+                r = subprocess.run(cmd, cwd=sb, env=env, capture_output=True, text=True)
+                if not left or not r.returncode or not picture_only(rehearse.lines_of(sb, slug, st.name, r.stdout + r.stderr)):
+                    break
+                without_options(sb, slug)
             if r.returncode and st.name != "render":
                 said = rehearse.lines_of(sb, slug, st.name, r.stdout + r.stderr)[-4:]
                 STOPS.extend(x for x in said if WORDS.search(x))
