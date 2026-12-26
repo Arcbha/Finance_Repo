@@ -7,6 +7,15 @@
    "key": "511f5afe615a8f25",
    "reason": "Find the next token and call leaks v2",
    "finding_commit": "5f1d72edfb9290bbf2261971f41abb18c817fdf6"
+  },
+  {
+   "at": "2026-12-26T10:05:59+00:00",
+   "status": "ADAPTED",
+   "key": "511f5afe615a8f25",
+   "reason": "Own version, as advice in the fact's own words: it is asked once and never stops a post",
+   "finding_commit": "bf67e9d9883aed01078674e56b6f25144cfc5059",
+   "reproduced": "both named cases found, plus one line in 134 earlier post versions",
+   "overlap": "none"
   }
  ]
 }
