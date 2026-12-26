@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-cover-awning-or-umbrella-moves-for-free-as-cloth-already-d",
+ "history": [
+  {
+   "at": "2026-12-26T15:03:36+00:00",
+   "status": "DEFERRED",
+   "key": "a0d35642a0e2c912",
+   "reason": "Main moves an awning since PR 772 (E-552) and the three-IPO cover is certified with it. Your version moves the cloth alone and leaves people under it still, which is better in principle; take it up when a cover with people under an awning is refused",
+   "finding_commit": "2f57ccc6dfe63476774b20b8ff79ba02c410c996",
+   "overlap": "PR 772 (E-552)"
+  }
+ ]
+}

@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "CLOSED": 79,
-  "DEFERRED": 9,
+  "DEFERRED": 10,
   "REJECTED": 1,
   "REVIEWED": 4,
-  "SUBMITTED": 11,
+  "SUBMITTED": 10,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2720,15 +2720,15 @@
    "title": "A cover awning or umbrella moves for free, as cloth already does",
    "area": "engine/soft_motion.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "Main moves an awning since PR 772 (E-552) and the three-IPO cover is certified with it. Your version moves the cloth alone and leaves people under it still, which is better in principle; take it up when a cover with people under an awning is refused",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T13:23:04+00:00",
-   "updated_at": "2026-12-26T13:23:04+00:00",
+   "updated_at": "2026-12-26T15:03:36+00:00",
    "revision": 1,
    "key": "a0d35642a0e2c912",
    "files": {
@@ -2747,6 +2747,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T13:23:04+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2026-12-26T15:03:36+00:00",
+     "by": "account-1"
     }
    ]
   },
