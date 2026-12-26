@@ -60,3 +60,14 @@ Why: Slide 1 matches the pack, and slide 2's rewritten words and figures settle 
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T17:03:52+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 25a5dfab80f7b0e8
+
+
+Why: Slide 1 matches F01, prints no unconfirmed figure, and the new dek settles the earlier unclear line.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

@@ -4912,19 +4912,6 @@
   {
    "post": "midday-2026-12-19-cover",
    "kind": "loop",
-   "at": "2026-12-19T09:04:29Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "motion.action",
-     "from": "The chairman's chest rises and falls with a slow breath, his gaze drifts a littl",
-     "to": "The chairman slowly rocks his shoulders and head side to side without pause whil"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-19-cover",
-   "kind": "loop",
    "at": "2026-12-19T09:07:22Z",
    "changed": 1,
    "changes": [
@@ -4969,6 +4956,29 @@
      "path": "motion.free",
      "from": null,
      "to": "True"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-26-v6-cover",
+   "kind": "loop",
+   "at": "2026-12-26T17:00:23Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "motion.free",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "motion.refusals[0]",
+     "from": null,
+     "to": "the action stopped for part of the clip; a band of the picture slid as one piece"
+    },
+    {
+     "path": "motion.review",
+     "from": "pass: The green tarpaulin gently swells and settles, while the generator, engine",
+     "to": null
     }
    ]
   }

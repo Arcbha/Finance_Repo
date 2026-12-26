@@ -1,18 +1,12 @@
 {
-  "export": "0a68aec517eedb828117582c53d63b5a5b77e2d07e6932e488f479c209062318",
+  "export": "25a5dfab80f7b0e8bbe72d9edc332351e8fe40e6422eeacda20b40d728581328",
   "reader": "sonnet",
-  "at": "2026-12-26T15:57:22+00:00",
-  "what": "Jakson Powergen, a generator maker, has privately sent Sebi a draft of its IPO papers.",
-  "why": "It used the confidential filing route, where Sebi reviews the draft privately and gives feedback before an updated version is made public.",
-  "soWhat": "I can't yet read the draft or judge the offer, since its size and structure are still private, so I should wait for the public filing.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 1,
-      "line": "Buyers cannot read it yet.",
-      "why": "Coming right after \"The generator maker\", \"Buyers\" could mean generator customers, so I had to infer that it means people who might buy the IPO shares."
-    }
-  ],
+  "at": "2026-12-26T17:03:49+00:00",
+  "what": "Jakson Powergen, a maker of diesel generators, has sent Sebi a draft of its IPO papers through the private route, so investors cannot read it yet.",
+  "why": "The private route lets Sebi review the draft and give feedback before an updated version is made public.",
+  "soWhat": "I can't assess the offer yet, as its size and structure are still private, so I should wait for the public filing.",
+  "score": 5,
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "I checked dated figures hardest; slide 7 matches F07 but leaves 2026 unnamed, which the fix corrects.",
@@ -43,12 +37,6 @@
         "ok": true
       },
       {
-        "slide": 1,
-        "figure": "26 December",
-        "fact": "none",
-        "ok": true
-      },
-      {
         "slide": 2,
         "figure": "5 kVA",
         "fact": "F04",
@@ -68,23 +56,10 @@
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 1,
-        "set": {
-          "dek": "The generator maker sent Sebi a draft. It stays private from IPO investors for now."
-        }
-      }
-    ],
-    "question": {
-      "slide": 1,
-      "understood": true,
-      "missing": "none",
-      "kind": "blocking"
-    },
+    "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 1 matches the pack, and slide 2's rewritten words and figures settle the last review."
+    "why": "Slide 1 matches F01, prints no unconfirmed figure, and the new dek settles the earlier unclear line."
   },
   "freshness": {
     "elements": [
@@ -105,19 +80,16 @@
     "why": "No resting element appears, and the draped generator gives the post its own identity."
   },
   "motion": {
-    "review": "pass: The green tarpaulin gently swells and settles, while the generator, engineer, background and text stay still."
+    "review": "pass: The green tarpaulin sways and swells gently, while the generator, woman, background and text appear to stay still."
   },
   "recheck": {
     "slides": [
       1
     ],
-    "own": [
-      2
-    ],
-    "first": "442a1aee183f3dd8"
+    "first": "0a68aec517eedb82"
   },
   "files": {
-    "01.mp4": "ebb7094983b5769e4e6018204ca5d5806a82b1ed26e5fd7abee497d0ab05930e",
+    "01.mp4": "325845c608f2d57f908480eb631f02723d585da69435647618a8437db65687be",
     "02.png": "004126f78f9a768868b8aaf34dc94043ace9f6110f670ace3670d51045302e4f",
     "03.png": "ef5f1bd46060f01b28170f5a3463e8d3a1c337995fd1936865e0fa7d9c0b028c",
     "04.png": "d73a3b21cade9997104835ba42b76636bfb423002aa81f0e271668cda43484e3",
@@ -144,6 +116,6 @@
     "F07": "97465f323794ec55",
     "F08": "0b9ad3ec5c8acf4e"
   },
-  "cover": "fba8e2770e10072b",
+  "cover": "6f0e4e8e9b6c8833",
   "rules": 1
 }

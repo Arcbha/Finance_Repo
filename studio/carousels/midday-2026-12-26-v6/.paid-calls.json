@@ -572,11 +572,11 @@
  "recheck-a741fd9efc01d22e7737": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T15:56:57+00:00",
   "req": "build-20261226-210801-midday-2026-12-26-v6",
   "attempt": "51970466614.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Jakson Powergen, a generator maker, has privately sent Sebi a draft of its IPO papers.\", \"why\": \"It used the confidential filing route, where Sebi reviews the draft privately and gives feedback before an updated version is made public.\", \"soWhat\": \"I can't yet read the draft or judge the offer, since its size and structure are still private, so I should wait for the public filing.\", \"confusions\": [{\"slide\": 1, \"line\": \"Buyers cannot read it yet.\", \"why\": \"Coming right after \\\"The generator maker\\\", \\\"Buyers\\\" could mean generator customers, so I had to infer that it means people who might buy the IPO shares.\"}], \"repeats\": [], \"score\": 4}",
@@ -597,6 +597,43 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-f1b2e6dc7c6292ee48cd": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T17:03:32+00:00",
+  "req": "build-20261226-221101-midday-2026-12-26-v6",
+  "attempt": "51978227089.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Jakson Powergen, a maker of diesel generators, has sent Sebi a draft of its IPO papers through the private route, so investors cannot read it yet.\", \"why\": \"The private route lets Sebi review the draft and give feedback before an updated version is made public.\", \"soWhat\": \"I can't assess the offer yet, as its size and structure are still private, so I should wait for the public filing.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 1 matches F01, prints no unconfirmed figure, and the new dek settles the earlier unclear line.\"},\"motion\":{\"review\":\"pass: The green tarpaulin sways and swells gently, while the generator, woman, background and text appear to stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1300,
+        "cache_read": 0,
+        "cache_write": 7623,
+        "total": 8927
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }

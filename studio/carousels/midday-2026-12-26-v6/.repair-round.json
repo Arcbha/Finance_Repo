@@ -1,20 +1,20 @@
 {
- "at": "2026-12-26T15:56:55+00:00",
- "req": "build-20261226-210801-midday-2026-12-26-v6",
- "attempt": "51970466614.1",
+ "at": "2026-12-26T17:01:26+00:00",
+ "req": "build-20261226-221101-midday-2026-12-26-v6",
+ "attempt": "51978227089.1",
  "asked": false,
  "stages": {
-  "review": {
+  "loop": {
    "status": "done",
    "fixed": [
-    "slide 2: heading, dek, rows rewritten in the review's own words"
+    "slide 1: a new take of the loop"
    ],
    "left": [],
    "asked": false,
    "retry": true,
    "seen": {
     "01.mp4": "ebb7094983b5769e4e6018204ca5d5806a82b1ed26e5fd7abee497d0ab05930e",
-    "02.png": "aa82e9d9cf31ec7ce5697496df86f0602f7169e266daa3bb4760c4dc8f8057d4",
+    "02.png": "004126f78f9a768868b8aaf34dc94043ace9f6110f670ace3670d51045302e4f",
     "03.png": "ef5f1bd46060f01b28170f5a3463e8d3a1c337995fd1936865e0fa7d9c0b028c",
     "04.png": "d73a3b21cade9997104835ba42b76636bfb423002aa81f0e271668cda43484e3",
     "05.png": "0c5764f08dae0d774ec5563952dccedd8a310b17c86183fb92cc9eaf0d879a22",
@@ -25,5 +25,7 @@
    "pictures": []
   }
  },
- "bought": []
+ "bought": [
+  "clip"
+ ]
 }

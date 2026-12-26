@@ -814,7 +814,7 @@
    "kind": "carousel",
    "title": "Jakson Powergen files IPO papers privately",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -859,7 +859,7 @@
     }
    ],
    "caption": "Jakson Powergen has filed for a listing, but the first draft isn’t for you to read yet.",
-   "rendered": "2026-12-26T15:56:55Z",
+   "rendered": "2026-12-26T17:03:27Z",
    "created": "2026-12-26T08:54:41Z",
    "postDate": "2026-12-26",
    "coverOptions": {
@@ -916,14 +916,8 @@
     "total_pct": 3.0,
     "runs": 2
    },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "slide 1 · reader: “Buyers cannot read it yet.”: Coming right after \"The generator maker\", \"Buyers\" could mean generator customers, so I had to infer that it means people who might buy the IPO shares.",
-    "slide 1: ‘Buyers cannot read it yet.’ — Coming right after \"The generator maker\", \"Buyers\" could mean generator customers, so I ha",
-    "desk: slide 1: 26 December has no confirmed fact — cite one or remove it"
-   ]
+   "state": "ready",
+   "issues": []
   },
   {
    "slug": "evening-2026-12-24-v2",

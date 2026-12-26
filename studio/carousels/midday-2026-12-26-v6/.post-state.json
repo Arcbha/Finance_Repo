@@ -113,11 +113,32 @@
     "07.png": "81deb682c5a4af5955c0c2a6cef076cea9cc39425bf272a663b34b6c97f31cd4",
     "08.png": "3a8be6cab939395666b11fea9b20fea5a72e6cec3063177b65d2a42856d8d0c9"
    }
+  },
+  {
+   "at": "2026-12-26T17:01:26+00:00",
+   "req": "build-20261226-221101-midday-2026-12-26-v6",
+   "attempt": "51978227089.1",
+   "stage": "loop",
+   "fixed": [
+    "slide 1: a new take of the loop"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "325845c608f2d57f908480eb631f02723d585da69435647618a8437db65687be",
+    "02.png": "004126f78f9a768868b8aaf34dc94043ace9f6110f670ace3670d51045302e4f",
+    "03.png": "ef5f1bd46060f01b28170f5a3463e8d3a1c337995fd1936865e0fa7d9c0b028c",
+    "04.png": "d73a3b21cade9997104835ba42b76636bfb423002aa81f0e271668cda43484e3",
+    "05.png": "0c5764f08dae0d774ec5563952dccedd8a310b17c86183fb92cc9eaf0d879a22",
+    "06.png": "42c1f8fe3a7c062c6390af09fd2b0de8d0bdee1e5c7b60124b319c03de959fb7",
+    "07.png": "81deb682c5a4af5955c0c2a6cef076cea9cc39425bf272a663b34b6c97f31cd4",
+    "08.png": "3a8be6cab939395666b11fea9b20fea5a72e6cec3063177b65d2a42856d8d0c9"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 4,
+  "changed": 5,
   "repair": 1
  },
  "decisions": [
@@ -186,6 +207,16 @@
    ],
    "own": [
     2
+   ]
+  },
+  {
+   "at": "2026-12-26T17:03:31+00:00",
+   "req": "build-20261226-221101-midday-2026-12-26-v6",
+   "attempt": "51978227089.1",
+   "action": "changed",
+   "why": "slides 1 changed since the last look",
+   "slides": [
+    1
    ]
   }
  ],
@@ -347,6 +378,28 @@
      "what": "desk: 26 December has no confirmed fact: remove it"
     }
    ]
+  },
+  {
+   "at": "2026-12-26T17:03:52+00:00",
+   "req": "build-20261226-221101-midday-2026-12-26-v6",
+   "attempt": "51978227089.1",
+   "action": "changed",
+   "slides": [
+    1
+   ],
+   "engine": "3b863d7744cd",
+   "files": {
+    "01.mp4": "325845c608f2d57f908480eb631f02723d585da69435647618a8437db65687be",
+    "02.png": "004126f78f9a768868b8aaf34dc94043ace9f6110f670ace3670d51045302e4f",
+    "03.png": "ef5f1bd46060f01b28170f5a3463e8d3a1c337995fd1936865e0fa7d9c0b028c",
+    "04.png": "d73a3b21cade9997104835ba42b76636bfb423002aa81f0e271668cda43484e3",
+    "05.png": "0c5764f08dae0d774ec5563952dccedd8a310b17c86183fb92cc9eaf0d879a22",
+    "06.png": "42c1f8fe3a7c062c6390af09fd2b0de8d0bdee1e5c7b60124b319c03de959fb7",
+    "07.png": "81deb682c5a4af5955c0c2a6cef076cea9cc39425bf272a663b34b6c97f31cd4",
+    "08.png": "3a8be6cab939395666b11fea9b20fea5a72e6cec3063177b65d2a42856d8d0c9"
+   },
+   "blocking": [],
+   "asked": []
   }
  ]
 }
