@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 4,
+  "ADAPTED": 3,
   "CLOSED": 57,
   "DEFERRED": 9,
-  "IMPLEMENTED": 3,
+  "IMPLEMENTED": 4,
   "REVIEWED": 7,
   "SUBMITTED": 3,
   "WITHDRAWN": 1
@@ -3720,15 +3720,17 @@
    "title": "One unnamed person's word is told as a settled RBI plan",
    "area": "engine/clear_copy.py (one)",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Reproduced; our own version in PR 766",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    766
+   ],
+   "outcome": "Offline only",
    "related": null,
    "submitted_at": "2026-12-26T10:31:20+00:00",
-   "updated_at": "2026-12-26T10:42:04+00:00",
+   "updated_at": "2026-12-26T10:54:59+00:00",
    "revision": 1,
    "key": "2de901cbdedd757b",
    "files": {
@@ -3756,6 +3758,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T10:42:04+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T10:54:59+00:00",
      "by": "account-1"
     }
    ]
