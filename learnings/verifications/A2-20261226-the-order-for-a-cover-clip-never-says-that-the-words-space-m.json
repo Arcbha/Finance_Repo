@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-the-order-for-a-cover-clip-never-says-that-the-words-space-m",
+ "history": [
+  {
+   "at": "2026-12-26T15:46:15+00:00",
+   "status": "VERIFIED",
+   "main_commit": "8616de87d55a6e2db592abb26aa82e418586e616",
+   "reason": "Offline on main 8616de87: a new cover's order names the empty area and a bought clip keeps its order (engine/test_cover_build.py). The effect on refusals stays unknown until new clips are bought.",
+   "after": 2
+  }
+ ]
+}
