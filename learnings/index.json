@@ -5,8 +5,7 @@
   "ADAPTED": 1,
   "CLOSED": 57,
   "DEFERRED": 9,
-  "REVIEWED": 12,
-  "SUBMITTED": 1,
+  "REVIEWED": 13,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3653,7 +3652,7 @@
    "title": "One unnamed person's word is told as a settled RBI plan",
    "area": "engine/clear_copy.py (one)",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3661,7 +3660,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:31:20+00:00",
-   "updated_at": "2026-12-26T10:31:20+00:00",
+   "updated_at": "2026-12-26T10:35:51+00:00",
    "revision": 1,
    "key": "2de901cbdedd757b",
    "files": {
@@ -3680,6 +3679,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T10:31:20+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T10:35:51+00:00",
+     "by": "account-1"
     }
    ]
   },
