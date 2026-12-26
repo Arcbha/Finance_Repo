@@ -1,0 +1,145 @@
+diff --git a/engine/article.py b/engine/article.py
+index 0a9f57ff..63cc5789 100644
+--- a/engine/article.py
++++ b/engine/article.py
+@@ -228,6 +228,49 @@ def read(url):
+     raise ReadError("; ".join(errors))
+ 
+ 
++# ---------------------------------------------------------------- substance
++MIN_CHECKABLE = 4                     # different checkable statements; a deep dive fills six slides. Every finished post's article has 4 or more
++SENTENCE = re.compile(r"(?<=[.!?])[\"”’']?\s*(?=[A-Z“\"‘₹])")
++ADVICE = re.compile(r"(?i)\b(?:should|must|recommend|advis|consider(?:ing)? (?:buying|accumulating|investing)|warrants? caution|suitable|preferable|"
++                    r"disclaimer|educational|views (?:and|expressed)|experts said|financial goals|risk appetite|diversified portfolio|certified)")
++AMOUNT = re.compile(r"(?:₹|Rs\.?|\$|€|£)\s?\d[\d,.]*|\d[\d,]*(?:\.\d+)?\s?(?:%|per ?cent|crore|lakh|billion|million|trillion|bps|basis points|points)"
++                    r"|\b\d{2,}[\d,]*(?:\.\d+)?\b")
++HAPPENED = re.compile(r"\b(?:has|have|had|was|were) (?:also |been |since |already ){0,2}[a-z]+(?:ed|en|wn|ld|nt)\b|\b(?:filed|announced|approved|acquired|"
++                      r"agreed|signed|launched|raised|cut|closed|ended|fell|rose|gained|declined|dropped|reported|posted|appointed|resigned|won|sold|"
++                      r"bought|ordered|notified|ruled|settled|listed|reached|declared|fixed|began|started|completed|received|backed|founded|proposed|"
++                      r"plans to|will)\b")
++SAID = re.compile(r"\b(?:said|says|told|directed|clarified|cautioned|noted|highlighted|warned|added|flagged|confirmed|denied|asked|"
++                  r"(?:is|are) (?:considering|examining|reviewing|planning|seeking))\b")
++HEDGED = re.compile(r"(?i)\b(?:likely|could|may|might|would|if)\b")
++
++
++def checkable(text):
++    """the different statements a slide could stand on: a new figure, something that happened, or what somebody named said. Advice, forecasts,
++    disclaimers and a point told again count for nothing. midday-2026-12-26-v3 had 480 words, three of these, and paid for a plan"""
++    text = re.sub(r"(?m)^(?:<!--.*|#.*|(?:Link|Published|Headline|Standfirst): .*|\d{4}-\d\d-\d\dT\S*)$", "", text or "")
++    out, seen, told = [], set(), []
++    for s in (s.strip() for p in text.split("\n") for s in SENTENCE.split(p)):
++        if len(s.split()) < 5 or ADVICE.search(s):
++            continue
++        figures = {re.sub(r"[, ]", "", m[0]).rstrip(".") for m in AMOUNT.finditer(s)}
++        fresh = {f for f in figures if not re.fullmatch(r"(?:19|20)\d\d", f)} - seen
++        words = set(re.findall(r"[a-z]{4,}", s.lower()))
++        again = any(len(words & w) > .6 * max(1, min(len(words), len(w))) for w in told)
++        event = re.search(r"[A-Z][a-z]+", s[1:]) and (HAPPENED.search(s) or SAID.search(s) and not HEDGED.search(s))
++        if fresh or event and not again:
++            out.append(s)
++            seen |= fresh
++            told.append(words)
++    return out
++
++
++def too_thin(text):
++    """→ one line saying why this article can't fill a deep dive, or "". Free, no model"""
++    n = len(checkable(text))
++    return f"its page tells {n} different checkable thing{'' if n == 1 else 's'} (fewer than {MIN_CHECKABLE}); the rest is advice, forecast or repetition" \
++        if n < MIN_CHECKABLE else ""
++
++
+ # ---------------------------------------------------------------- write
+ def slugify(headline):
+     stop = {"a", "an", "the", "to", "of", "in", "on", "for", "and", "or", "is", "are", "as", "at", "by", "with", "after",
+diff --git a/engine/build_now.py b/engine/build_now.py
+index ade5f8e7..4eaeba47 100644
+--- a/engine/build_now.py
++++ b/engine/build_now.py
+@@ -204,7 +204,7 @@ def thin_story(r):
+         return f"its page gives {d.get('words', 0)} words of story (fewer than {article.MIN_WORDS})"
+     if not FIGURE.search(text):
+         return f"its page ({d.get('words', 0)} words) holds no money or percentage figure"
+-    return ""
++    return article.too_thin("\n".join(d.get("paragraphs") or []))
+ 
+ 
+ STUDIO_PROVIDER = "studio"   # the only provider (editor 2026-12-04): Sol coordinates, Opus does poster-artist + colorist, DeepSeek builds
+diff --git a/engine/fact_pack.py b/engine/fact_pack.py
+index 23dc5ff9..aaff377a 100644
+--- a/engine/fact_pack.py
++++ b/engine/fact_pack.py
+@@ -834,6 +834,8 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
+     told = sum(len(re.sub(r"(?m)^(?:# .*|\d{4}-\d\d-\d\dT\S*)$", "", t).split()) for t in texts.values())
+     if least == 1 and told < article.MIN_WORDS:
+         sys.exit(f"the fetched page gives {told} words of story (fewer than {article.MIN_WORDS}): nothing is asked, choose another story")
++    if least == 1 and (why := article.too_thin("\n".join(texts.values()))):
++        sys.exit(f"{why}: nothing is asked, choose another story")
+     # the newest sources first: sources.json only grows, so a re-run took the first run's articles and dropped the stories
+     # gathered since (test 11 run 3 of premarket-2026-12-22: 2 usable facts of 8)
+     ids = sorted(sorted(texts, key=lambda k: int(re.sub(r"\D", "", k) or 0))[-MAX_SOURCES:])
+diff --git a/engine/test_thin_story.py b/engine/test_thin_story.py
+index fcdb6873..7a7c433c 100644
+--- a/engine/test_thin_story.py
++++ b/engine/test_thin_story.py
+@@ -8,6 +8,8 @@ import pytest
+ 
+ import build_now
+ 
++GOOD = ("Sales rose 12% to ₹4,200 crore. The company opened 40 stores in October. Its profit fell to ₹310 crore on higher rents. "
++        "Chief executive Asha Rao said the board had approved a new plant.")
+ LINK = "Editor's story link: https://www.livemint.com/industry/rising-costs-fmcg-2027-1.html"
+ 
+ 
+@@ -37,7 +39,7 @@ def put(q, name, **r):
+ 
+ def test_a_thin_test_story_is_set_aside_and_the_next_runs(q, monkeypatch, capsys):
+     fake_article(monkeypatch, {"rising-costs-fmcg-2027-1.html": page(65, "Mumbai: consumer goods companies face a tougher 2027."),
+-                               "ok.html": page(600, "Sales rose 12% to ₹4,200 crore.")})
++                               "ok.html": page(600, GOOD)})
+     thin = put(q, "build-1-a", slug="midday-2026-12-25-v6", note=LINK, controller_test=True)
+     good = put(q, "build-2-b", slug="midday-2026-12-25-v5", note="Editor's story link: https://x.in/ok.html", controller_test=True)
+     build_now.prepare()
+@@ -79,3 +81,42 @@ def test_the_same_story_sent_again_after_it_was_set_aside_is_not_held_behind_it(
+     b = {**a, "status": "pending", "added": "2026-12-26T04:00:00+05:30"}
+     pa, pb = q / "studio/schedule/build/build-1-s.json", q / "studio/schedule/build/build-2-s.json"
+     assert build_now.same_ask(pb, b, [(pa, a), (pb, b)]) is None
++
++
++GOLD = ("Gold is widely considered a safe-haven asset. Experts said that investors should understand their financial goals. MCX gold price down nearly "
++        "30%Notably, Gold has witnessed significant volatility in 2026. The precious metal has lost nearly 30% from its January peak of ₹1.76 lakh. If "
++        "gold finishes 2026 in the red, it will be the first negative year since 2021. The Fed has also signalled two more hikes in 2027. Gold should "
++        "form part of a diversified portfolio, with an allocation of 5-10%. A holding horizon of three to five years would be preferable. Views and "
++        "recommendations above are those of analysts. We advise investors to check with certified financial experts.")
++ORDER = ("Sebi on Monday directed intermediaries to stop publishing grey market premiums. The regulator cautioned investors against relying on them. "
++         "The regulator clarified that these trades happen outside Indian exchanges. Chairman Tuhin Kanta Pandey said Sebi was examining a platform for "
++         "companies before their listing. A paper will be released soon by Sebi.")
++
++
++def test_many_words_of_advice_are_a_thin_story(q, monkeypatch):
++    """midday-2026-12-26-v3: 480 words, three things to check; its plan cost 19,836 tokens and stopped"""
++    import article
++    assert len(article.checkable(GOLD)) == 3 and "3 different checkable things" in article.too_thin(GOLD)
++    fake_article(monkeypatch, {"rising-costs-fmcg-2027-1.html": page(480, GOLD)})
++    assert "checkable" in build_now.thin_story({"slug": "s", "note": LINK, "controller_test": True})
++
++
++def test_a_story_without_a_figure_can_still_hold_enough():
++    """a regulator's order (evening-2026-11-29-2) or a filing carries a post on what was said and done"""
++    import article
++    assert article.too_thin(GOOD) == "" and article.too_thin(ORDER) == ""
++
++
++def test_a_point_told_again_counts_once():
++    import article
++    assert len(article.checkable("Sales rose 12% in the quarter to September. In the quarter to September, sales rose 12%.")) == 1
++
++
++def test_the_facts_stage_asks_nothing_about_a_page_of_advice(monkeypatch):
++    import fact_pack
++    import flash_agent
++    monkeypatch.setattr(fact_pack, "source_texts", lambda slug: {"S01": GOLD + "\n" + "Investors should stay patient with gold. " * 20})
++    monkeypatch.setattr(fact_pack, "independent_sources", lambda t: t)
++    monkeypatch.setattr(flash_agent, "call", lambda *a, **k: pytest.fail("a model was asked"))
++    with pytest.raises(SystemExit, match="3 different checkable things.*nothing is asked"):
++        fact_pack.draft("evening-2099-01-05", quotes={}, least=1)
