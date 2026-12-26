@@ -1330,6 +1330,36 @@
    "cause": "slide 6 as written: {\"kicker\": \"Profit before costs\", \"heading\": \"Baanganga Gold & Diamond earns more before key costs\", \"dek\": \"Its shareholders get a measure of profit before interest, tax and depre",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-052117-evening-2026-12-25-v2",
+   "slug": "evening-2026-12-25-v2",
+   "at": "2026-12-26T06:08:02+05:30",
+   "stage": "",
+   "commit": "88763ac06dfe5ae6417ee3088b81616467a925cf",
+   "cause": "h over time until th repair failed left: animation: slide 1: cover loop: fail: the frames look identical at phone size, so no tree sway or swell is visible. [cover put back: review studio/posters/evening-2026-12-25-v2-cover/loop-strip.jpg at phone size: is it the named action — \"The broad crown of the mango tree sways gently from its tru engine: still open: ✗ Cover motion reviewed",
+   "outage": false,
+   "testable": false
+  },
+  {
+   "id": "build-20261226-052118-evening-2026-12-24-v2",
+   "slug": "evening-2026-12-24-v2",
+   "at": "2026-12-26T06:24:16+05:30",
+   "stage": "review",
+   "commit": "f06aa7e80b5cbe867f01d2dbf193cb4d6d919d52",
+   "cause": "slide 8 · repeat: Who gets the IPO money told on slides [5, 8]: Slide 5 already says the selling shareholders get the money, yet slide 8 asks me to follow to learn who gets paid.; slide 3: ‘Lending",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-053050-evening-2026-12-24-v4",
+   "slug": "evening-2026-12-24-v4",
+   "at": "2026-12-26T06:36:37+05:30",
+   "stage": "plan",
+   "commit": "dfc44b853512f2bd808370c2b42032a0d39c20b6",
+   "cause": "slide 7: its body is left to the slide words call, no second plan call: slide 7: 40 words on the slide (≤ 38) — shorten the dek or the items; FAIL coordinator evening-2026-12-24-v4: 2 call(s), 1 pro",
+   "outage": false,
+   "testable": true
   }
  ]
 }
