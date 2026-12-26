@@ -1,14 +1,15 @@
 {
- "at": "2026-12-26T04:48:00+00:00",
- "req": "build-20261226-091000-evening-2026-12-24-v2",
- "attempt": "51897708045.1",
+ "at": "2026-12-26T07:13:55+00:00",
+ "req": "build-20261226-104100-evening-2026-12-24-v2",
+ "attempt": "51912222774.1",
  "asked": false,
  "stages": {
   "review": {
    "status": "done",
+   "second": true,
+   "open": 1,
    "fixed": [
-    "slide 3: copy rewritten in the review's own words",
-    "slide 3: a new picture"
+    "slide 3: “Shareholders can see …” told without its onlookers"
    ],
    "left": [],
    "asked": false,
@@ -16,19 +17,15 @@
    "seen": {
     "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
     "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
-    "03.png": "4f45c2abef91a9a621bd9bfa90f7a0c66b67878c9a0482f17a880d8c4e26e44e",
+    "03.png": "28f3f1f6cf08a4d58cc2cc21c2015579acc3c5ed6572f205b0fd11ff6ec38d0c",
     "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
     "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
     "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
     "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
     "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
    },
-   "pictures": [
-    3
-   ]
+   "pictures": []
   }
  },
- "bought": [
-  "picture-3"
- ]
+ "bought": []
 }

@@ -19,10 +19,16 @@ every figure of the old line kept unless it is wrong, and what did happen: a lin
 Every line of your own reading's confusions and repeats that no fix covers gets the same finished words in "clearer", one entry a slide. An
 entry there is help for the reader, not a fault: it leaves the verdict PASS. The two follow lines are the house's: never a repeat.
 '''
+QUESTION = '''When your own reading left exactly one confusion, add "question" about it, now that you know the facts: "understood" true only if your
+reading had the line's meaning right, in one reading; "missing" what the pack holds that the slides leave out and the line needs, or
+"none"; "kind" "minor" only when it was understood, nothing is missing and the line can mislead nobody. A figure, date, period, company or
+cause in doubt, or two possible meanings, is "blocking".
+'''
 PAIRS = (("- dates and IST times are right;", "- dates and IST times are right, read as of the edition day the pack names, whatever today is;"),
-         ("Slide 3 shows the cover's character or object again", RULE + "Slide 3 shows the cover's character or object again"),
+         ("Slide 3 shows the cover's character or object again", RULE + QUESTION + "Slide 3 shows the cover's character or object again"),
          ('"fixes": [{{"slide": 4, "change": "…"}}]',
-          '"fixes": [{{"slide": 4, "change": "…", "set": {{"dek": "…"}}}}], "clearer": [{{"slide": 5, "set": {{"body": ["…"]}}}}]'))
+          '"fixes": [{{"slide": 4, "change": "…", "set": {{"dek": "…"}}}}], "clearer": [{{"slide": 5, "set": {{"body": ["…"]}}}}], '
+          '"question": {{"slide": 5, "understood": true, "missing": "none", "kind": "minor or blocking"}}'))
 
 
 def on(slug):

@@ -365,6 +365,54 @@ def short_deks(plan, problems, again):
     return plan, problems
 
 
+def cover_dek(plan, problems, again):
+    """the plan's cover line is only a pointer: the cover call writes the printed one, held to the same 16 words (creative_director.py). One
+    word too many there was the lone fault that bought a second Sol call on midday-2026-12-24-v2 and premarket-2026-12-24-v2 (E-504). The line
+    splits at its own turn, or slide 2's first sentence takes its place; again(plan) judges each one"""
+    if not any(LONG_DEK.match(p) and p.startswith("slide 1:") for p in problems):
+        return plan, problems
+    cover = next((s for s in plan["slides"] if s.get("n") == 1), {})
+    was, two = str(cover.get("dek") or ""), str(next((s for s in plan["slides"] if s.get("n") == 2), {}).get("dek") or "")
+    turned = re.sub(r", (?:but|and|so) (\w)(?=\w* \w)", lambda m: ". " + m[1].upper(), was, count=1)
+    for t in dict.fromkeys([turned, re.split(r"(?<=[.!?])\s+", two)[0]]):
+        if not t.strip() or t == was:
+            continue
+        cover["dek"] = t
+        now = again(plan)
+        if len(now) < len(problems) and set(now) <= set(problems):
+            print(f"· slide 1: its line was too long, a shorter one points the cover call: {t}")
+            return plan, now
+    cover["dek"] = was
+    return plan, problems
+
+
+LEGAL_TWICE = re.compile(r"^'(.+?)' \d+× — the legal name once at most")
+
+
+def legal_once(plan, problems, again):
+    """"Rail Vikas Nigam Limited" four times: the first stays, "Limited" goes from the others. No word of the story changes (E-504)"""
+    from carousel import LEGAL
+    for full in [m[1] for m in map(LEGAL_TWICE.match, problems) if m]:
+        brand, trial, seen = LEGAL.sub("", full).strip(), json.loads(json.dumps(plan)), [0]
+        pat = re.compile(rf"\b({re.escape(brand)})\s+(?:Ltd\b\.?|Limited\b)", re.I)
+
+        def once(m):
+            seen[0] += 1
+            return m[0] if seen[0] == 1 else m[1]
+
+        def walk(v):
+            return pat.sub(once, v) if isinstance(v, str) else [walk(x) for x in v] if isinstance(v, list) else \
+                {k: walk(x) if k in ("heading", "dek", *BODY, "name", "value", "change", "text") else x for k, x in v.items()} if isinstance(v, dict) else v
+        trial["slides"] = [walk(s) for s in trial["slides"]]
+        if isinstance(trial.get("caption"), str):
+            trial["caption"] = walk(trial["caption"])
+        now = again(trial)
+        if len(now) < len(problems) and set(now) <= set(problems):
+            print(f"· {full}: the legal name stands once, '{brand}' after that")
+            plan, problems = trial, now
+    return plan, problems
+
+
 # faults of one line's wording under a right fact: the slide words call, which writes that slide next anyway, writes the line too
 REWORD = ((re.compile(r"a dek sentence of \d+ words|dek \d+ sentences / \d+ words|the dek repeats its headline|name the affected group|"
                       r"the group goes inside the sentence|^slide \d+: '[^']+' unexplained"), "dek"),
@@ -477,6 +525,8 @@ def local_repairs(plan, problems, n, notes, slug, skeleton):
                 break
     if any(map(LONG_DEK.match, problems)):
         plan, problems = short_deks(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
+    plan, problems = cover_dek(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
+    plan, problems = legal_once(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
     if any("slide 3's follow line repeats the last slide's head" in p for p in problems):      # "… order updates" beside "… earnings updates" (E-464)
         trial = json.loads(json.dumps(plan))
         was = str(trial["follow"]["last"])

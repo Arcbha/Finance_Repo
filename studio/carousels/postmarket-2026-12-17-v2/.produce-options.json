@@ -1,0 +1,22 @@
+{
+  "step": "options",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "seedream",
+      "seconds": 53.4,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/carousel.json": "ed50f93036550b660c71180eaf65a09db61280c4bb888e5c41bb9cb71507c2c3",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/postmarket-2026-12-17-v2-cover/cover-spec.json": "fc37494d46775e05e09baa31b9ce047fbdc17b144d7ee2f733101207dc1c8212"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/postmarket-2026-12-17-v2-cover/concepts/concepts.json": "d297c166f2e34bc7782c449e40e3035bb9b8f1d4ce047118998c329a33cdc071"
+  },
+  "at": "2026-12-26T06:48:53+00:00",
+  "req": "build-20261226-103400-postmarket-2026-12-17-v2",
+  "attempt": "51910503572.1"
+}

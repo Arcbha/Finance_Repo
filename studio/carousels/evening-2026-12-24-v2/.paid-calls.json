@@ -634,11 +634,11 @@
  "recheck-aa33cd3e258efd5d587c": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T04:48:08+00:00",
   "req": "build-20261226-091000-evening-2026-12-24-v2",
   "attempt": "51897708045.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"PhonePe made a ₹201 crore net profit in April–September 2026 after a ₹1,684 crore loss a year earlier, and has updated its IPO papers for a possible listing in early 2027.\",\"why\":\"The slides show revenue up 24.9% to ₹4,889 crore and sales minus direct costs up from ₹2,828 crore to ₹3,781 crore, but don't directly say what caused the swing to profit.\",\"soWhat\":\"If I apply to the IPO, my money would go to the existing shareholders selling their shares, not to PhonePe, so I should weigh the improved results with that in mind.\",\"confusions\":[{\"slide\":3,\"line\":\"Shareholders can see lending services brought in 18.45% of that revenue\",\"why\":\"I had to guess why this is framed around what shareholders can see, and whether it means existing shareholders, prospective investors or some special disclosure. The point seems to be simply that lending brought in 18.45% of revenue.\"}],\"repeats\":[],\"score\":4}",
@@ -659,6 +659,43 @@
        "requests": 2,
        "session_pct": 1.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-ff46524d8426fdf2f6f0": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T07:13:56+00:00",
+  "req": "build-20261226-104100-evening-2026-12-24-v2",
+  "attempt": "51912222774.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"PhonePe made a ₹201 crore net profit in April–September 2026 after a ₹1,684 crore loss a year earlier, with revenue up 24.9% to ₹4,889 crore, and it could list in early 2027.\", \"why\": \"The slides show that revenue grew and that more was left after direct costs (₹3,781 crore against ₹2,828 crore), but they don't directly say what caused the swing to profit.\", \"soWhat\": \"I may be able to trade PhonePe shares after a listing in early 2027, but the IPO money goes to the existing shareholders who are selling, not to the company.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"₹4,889 crore\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"24.9%\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"18.45%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":3,\"figure\":\"April–September 2026\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"slide3\":\"A giant phone holding red liquid stands between phone users and a shopkeeper, above clear text where every line reads in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 3's figures and period match the pack, and the unclear onlooker wording is gone.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1388,
+        "cache_read": 0,
+        "cache_write": 7889,
+        "total": 9281
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }

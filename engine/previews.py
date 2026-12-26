@@ -47,6 +47,15 @@ def remove_files(e):
             f.unlink(missing_ok=True)
 
 
+def replaced(slug):
+    """→ slugs this carousel says it replaces (carousel.json "replaces")"""
+    try:
+        old = json.loads((ROOT / "studio/carousels" / slug / "carousel.json").read_text()).get("replaces") or []
+    except Exception:
+        return []
+    return [old] if isinstance(old, str) else list(old)
+
+
 def prune_index(idx):
     """→ (idx, dropped entries): newest per family per list; a carousel's -cover poster goes when its carousel exists"""
     dropped = []
@@ -57,8 +66,12 @@ def prune_index(idx):
         slugs = {e["slug"] for e in lst}
         fams = {family(e["slug"]) for e in lst if not part(e["slug"])}
         keep, seen = [], set()
+        gone = {r for e in lst for r in replaced(e["slug"])} if key == "carousels" else set()
         for e in lst:
-            fam = family(e["slug"])
+            fam = family(e["slug"]) if key == "reels" else e["slug"]      # E-422: -v2, -v3 of one day are different stories; each keeps its card
+            if fam in gone:
+                dropped.append(e)                         # a redo that names it under "replaces" shows instead
+                continue
             m = part(e["slug"])
             if key == "carousels" and m and (m.group(1) in slugs or family(m.group(1)) in fams):
                 dropped.append(e)                         # its carousel shows it; a re-rendered cover never pushes the carousel out (2026-11-29)

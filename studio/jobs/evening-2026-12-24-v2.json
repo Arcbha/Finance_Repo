@@ -11,17 +11,22 @@
       "stage": "done",
       "at": "2026-12-26T04:49:25Z",
       "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T07:15:08Z",
+      "note": "controller"
     }
   ],
   "command": "/evening 2026-12-24",
   "pipeline": "carousel",
   "status": "done",
   "stage": "done",
-  "updated": "2026-12-26T04:49:25Z",
+  "updated": "2026-12-26T07:15:08Z",
   "branch": "main",
   "where": "github",
   "cost": {
-    "session_pct": 1.0,
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -29,27 +34,25 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 1.0,
+        "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.3
+        "minutes": 0.2
       }
     },
     "tokens": {
       "input": 4,
-      "output": 2038,
+      "output": 1388,
       "cache_read": 0,
-      "cache_write": 11285,
-      "total": 13327
+      "cache_write": 7889,
+      "total": 9281
     },
-    "minutes": 0.3,
+    "minutes": 0.2,
     "failovers": 0,
-    "finished": "2026-12-26T04:48:27+00:00",
+    "finished": "2026-12-26T07:14:10+00:00",
     "kind": "evening",
     "total_pct": 6.0,
-    "runs": 5
+    "runs": 6
   },
-  "publish": "needs-repair",
-  "issues": [
-    "fresh reader: slide 3: ‘Shareholders can see lending services brought in 18.45% of t’ — I had to guess why this is framed around what shareholders can see, and whether it means e"
-  ]
+  "publish": "ready",
+  "issues": []
 }

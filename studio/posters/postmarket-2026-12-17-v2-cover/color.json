@@ -1,0 +1,156 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A small intraday lift: Nifty 50 closed at 25,660.25, +0.25% vs its open. The colour is bright and calm, not a victory parade.",
+  "news": "Post-market 17 Dec: all three indices closed above their opens while Brent reached $88.1, the rupee fell to 92.41 and the bond yield rose to 7.2355%.",
+  "brand": "The taste sheet keeps returning to flat candy-pink fields with one clear object (the hot dog poster, the ribbon dancer).",
+  "sector": "Broad market, so no sector colour. Oil appears only as a deep ink-navy object paint.",
+  "moment": "Post-market without dusk: an even, bright orchid-pink studio field.",
+  "hook_word": "'above' in violet on orchid pink (about 5.2:1), the rest of the claim in ink navy (above 9:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0469",
+   "p0003"
+  ],
+  "how": "p0469: the hot pink is softened and cooled to F7A8CF for the cover field, and its navy is shifted towards violet as the ink 17143A. p0003: the lilac is pushed two ways, down to a deep violet 5B1FA6 for the tension word and up to a pale orchid F3E3FA for inner slides."
+ },
+ "theme": "orchid-rise-violet-mark",
+ "accent": "#6A35C9",
+ "accent_text": "#5B1FA6",
+ "accent_hi": "#8A5BE0",
+ "counter": "#0A5540",
+ "counter_text": "#0A5540",
+ "counter_hi": "#0A5540",
+ "gain": "#0A5540",
+ "loss": "#96102F",
+ "ground": [
+  "#FDF8FB",
+  "#FCE3EF",
+  "#F3E3FA"
+ ],
+ "base": "#FDF8FB",
+ "type": "#17143A",
+ "type_soft": "#4C4868",
+ "scrim": "rgba(253,248,251,0.92)",
+ "hairline": "rgba(23,20,58,0.16)",
+ "roles": {
+  "orchid": {
+   "hex": "#F7A8CF",
+   "role": "cover FIELD for both options; carries ink, violet, gain and loss text"
+  },
+  "violet": {
+   "hex": "#6A35C9",
+   "role": "OBJECT paint: the band on the jar, the dancer's ribbon; the opening-level marker through the series"
+  },
+  "violet_text": {
+   "hex": "#5B1FA6",
+   "role": "the tension word and key figures as text"
+  },
+  "green": {
+   "hex": "#0A5540",
+   "role": "rises that help the reader: index closes, gold's recovery"
+  },
+  "crimson": {
+   "hex": "#96102F",
+   "role": "pressure as text: the rupee's fall, dearer oil, the higher bond yield"
+  },
+  "blush": {
+   "hex": "#FCE3EF",
+   "role": "inner-slide ground"
+  },
+  "pale_orchid": {
+   "hex": "#F3E3FA",
+   "role": "inner-slide ground"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#17143A",
+  "wordmark": "#17143A",
+  "date": "#17143A",
+  "note": "Ink chrome on every slide, no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FDF8FB",
+   "#F3E3FA"
+  ],
+  "type": "#17143A",
+  "type_soft": "#4C4868",
+  "accent_role": "5B1FA6 for key figures and the opening-level marker",
+  "counter_role": "0A5540 for rises that help the reader; 96102F for pressure",
+  "hairline": "rgba(23,20,58,0.16)"
+ },
+ "seedream": "Flat contemporary editorial illustration, clean confident shapes, smooth curved limbs, minimal facial detail, fine paper grain, limited palette of orchid pink, deep violet, ink navy and white, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless orchid-pink backdrop, large soft daylight from the left, crisp natural texture, one clear object, gentle contact shadow, deep violet accent, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#F7A8CF",
+    "accent": "#6A35C9"
+   },
+   "note": "Both covers: orchid field, ink type, violet tension word, violet object accent."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FDF8FB",
+    "accent": "#0A5540"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FCE3EF",
+    "accent": "#96102F"
+   },
+   "note": "The cover object returns in a new action."
+  },
+  "4": {
+   "palette": {
+    "ground": "#F3E3FA",
+    "accent": "#96102F"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FDF8FB",
+    "accent": "#96102F"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FCE3EF",
+    "accent": "#0A5540"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F3E3FA",
+    "accent": "#5B1FA6"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FDF8FB",
+    "accent": "#5B1FA6"
+   }
+  }
+ },
+ "rhythm": "1 orchid · 2 paper · 3 blush · 4 pale orchid · 5 paper · 6 blush · 7 pale orchid · 8 paper",
+ "rejected": "Peach, sky blue, olive green, yellow and turquoise fields all rest after the recent covers. Coral, gold and orange rest as hero object paints. Cream, tan and near-black brown are barred by the house rules.",
+ "approved": [
+  "#17143A",
+  "#4C4868",
+  "#F7A8CF",
+  "#FDF8FB",
+  "#FCE3EF",
+  "#F3E3FA",
+  "#6A35C9",
+  "#5B1FA6",
+  "#8A5BE0",
+  "#0A5540",
+  "#96102F"
+ ],
+ "madeBy": "creative-director"
+}

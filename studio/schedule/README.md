@@ -102,6 +102,8 @@ RM Inbox → Studio → Analytics → Learning & Improvement shows today, yester
   reviews, repeats); every key is explained at the top of that file. Usage records began on 4 December 2026, so lifetime starts there. `learning_board.py day [date]` prints one day.
 - `learnings/index.json` on the `learnings` branch (format: that branch's README): the page reads it directly and never writes it. Its texts are the other
   account's: shown as plain text only, pull requests linked by number only, areas starting with `handoff-test` left out.
+- `studio/benchmarks/milestone.json` (written by the milestone scorecard's own code): the five-post milestone. The page prints its verdict and never counts a second one.
+- Before and after = the same day rows: 15-21 December (agents still steered builds), the three days before the last three, and the last three.
 - `studio/benchmarks/history.json` (recovered failures) and `studio/dev-usage.json` (our own sessions; a day has a figure only where two readings enclose it).
 
 ## Seedream artwork and usage
@@ -158,7 +160,7 @@ bookmarks that have pictures.
 | (nothing — automatic) a chat job silent for 60 min | `continue` (`branch`, `from_updated`; by `jobs.py autoqueue` on every RM kick + hourly schedule.yml) | merge the chat's branch, `jobs.py adopt`, carry the job on (studio/jobs/README.md § 2) |
 | Newsroom → Schedule (carousel/poster), daily pre/post | hourly `.github/workflows/schedule.yml` → `schedule.py github-queue` **and** the RM kick scheduled tasks → `engine/kick.sh` (E-057) | build-now |
 
-- **build-now** runs requests one at a time, the scheduler's and the app's before those a chat queued, oldest first (E-510), and dispatches itself again while any wait.
+- **build-now** runs requests one at a time, the scheduler's and the app's before those a chat queued, oldest first (E-510); a chat's build does not start in the 20 minutes before a scheduled post (E-511). It dispatches itself again while any wait.
 - **Claude accounts** (`engine/claude_run.sh`, `engine/accounts.py`, state `studio/schedule/accounts.json`): secrets
   `CLAUDE_TOKEN_A`, `CLAUDE_TOKEN_B` (or `ANTHROPIC_API_KEY_2`) (+ the original `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_API_KEY` as `main`). A usage-limit
   notice marks that account limited (reset time read from the notice, else retried in 60 min — a 5-hour window counts from the

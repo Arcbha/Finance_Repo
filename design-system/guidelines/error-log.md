@@ -2786,6 +2786,11 @@ look A was all that was left.
 - Rule: build_now.prepare reads the page of a fresh controller test that was never read (free, no model) and sets it aside as "thin" when it gives fewer words than article.MIN_WORDS or no money or percentage figure; the next waiting request runs. A thin record is neither failed nor dead, so it is no attempt and no replay case; the same story sent again is not held behind it. Live posts, resumes and pages that can't be fetched run as before.
 - Check: engine/test_thin_story.py.
 
+## E-422 · 2026-12-26 · A new story of the same day took a finished carousel out of RM Inbox
+- Symptom: Lupin (midday-2026-12-20-v2) and Scripbox (midday-2026-12-24-v3) left the Studio list when another story of their date rendered (Account 2 finding A2-20261226-a-new-story-of-the-same-day…).
+- Cause: previews.prune_index kept one carousel per slug without its -vN, but -v2, -v3 of one day are different stories.
+- Rule: each carousel slug keeps its own card; only a re-render of the same slug, or a redo naming it under "replaces", takes it out. Test: engine/test_prune_stories.py.
+
 ## E-420 · 2026-12-26 · Picture orders with people named no country, and the review refused a queue that didn't look Indian
 - Symptom (Account 2 finding A2-20261225-orders-for-pictures-of-people-do-not-say-that-the-scene-is-i, reproduced): midday-2026-12-20-v3 slide 6 was refused because its queue didn't look Indian. In December's saved posts, 21 of 39 picture orders with people named no place and no other country.
 - Cause: the words call writes the order from the slide's fact; nothing set the place when the fact itself was Indian.
@@ -2931,6 +2936,12 @@ a loss in crore against a loss per ₹100.
 - Symptom: free case evening-2026-12-19-v2: "declined around 6% over the past week and 22% over the past month" did not back "declined 22% over the past month".
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
 - Check: engine/test_assurance.py.
+
+## E-511 · 2026-12-26 · A development build started just before a scheduled post still delays it
+**Symptom.** Live posts go first in the queue (E-510), but a build that is already running keeps the only runner: up to 21 minutes on 24-26 December.
+**Cause.** Nothing looked at the clock before starting a development build.
+**Rule.** A chat's build is not started in the 20 minutes before a scheduled post, nor until it is queued, at most 10 minutes after its time.
+**Check.** `test_no_development_build_starts_just_before_a_scheduled_post` (engine/test_failure_paths.py).
 
 ## E-510 · 2026-12-26 · The live 11:00 reel waited behind six test posts
 **Symptom.** At 11:15 the day's flow reel was still pending: one test carousel was running and six were ahead of it, about two hours of builds.
@@ -3502,3 +3513,15 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the desk's own line for slide 6 of midday-2026-12-24-v2 was refused, though it names the close it compares with; the rule knew only "its", "the", "their" and "previous". The round ended on that one line.
 - Rule: a named day's close is a base (`carousel.MOVED`).
 - Check: engine/test_soft_motion.py.
+
+## E-503 · 2026-12-26 · A post its reader followed stopped on one small question
+- Symptom: banks' cash, Patanjali and PhonePe (evening-2026-12-21-v5, evening-2026-12-19-v2, evening-2026-12-24-v2) each ended needs-repair at reader 4 of 5, desk PASS, with one question left. Archit, 2026-12-26: "Allow one minor reader question only when comprehension is confirmed and the reader score is at least 4/5. Financial inaccuracies, misleading claims, missing material context and genuine ambiguity remain blocking."
+- Rule: the desk, which holds the facts, says in the same review whether the reader had the line right, whether the facts hold something the line needs, and whether the question is minor (`reviewer_words.QUESTION`). Only then one question may stay (`cold_read.minor_question`), and it is shown on the job as `reader_question`. Code can only refuse: a figure, a company, a cause, two readings, the cover, a second question or a repeat blocks as before. A review from before this rule stays blocked.
+- None of the three passes by it. Two really missed something the facts hold (the buyback's 66 working days; which deposits were due), so their lines now say it.
+- Check: engine/test_minor_question.py.
+
+## E-504 · 2026-12-26 · One word too many on the cover's line bought a second plan
+- Symptom: midday-2026-12-24-v2 and premarket-2026-12-24-v2 each paid a second Sol call (7,400 to 9,700 tokens) with one fault open: slide 1's line had 18 words where 16 are allowed. The printed cover line is written by the cover call, not taken from the plan. midday-2026-12-26-v2 went back for a legal name told four times.
+- Rule: code splits that line at its own turn or points the cover call with slide 2's first sentence (`editorial_coordinator.cover_dek`), and leaves "Limited" on the first mention only (`legal_once`). Each is kept only when it closes a fault and opens none.
+- Measured on every saved plan answer: of the nine recent stories that stopped at the plan on their first attempt, all but the thin gold one (midday-2026-12-26-v3) pass today's checks.
+- Check: engine/test_cover_pointer.py.

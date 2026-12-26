@@ -1,18 +1,12 @@
 {
-  "export": "412cb5655a6142eaaf2a205f5683f5a28241842134cac47b17875bba15bd818a",
+  "export": "c1133002c8b178687ef91bfcfb54efa897d7f624f7e48e8b6e1734ee5f9096d4",
   "reader": "sonnet",
-  "at": "2026-12-26T04:48:30+00:00",
-  "what": "PhonePe made a ₹201 crore net profit in April–September 2026 after a ₹1,684 crore loss a year earlier, and has updated its IPO papers for a possible listing in early 2027.",
-  "why": "The slides show revenue up 24.9% to ₹4,889 crore and sales minus direct costs up from ₹2,828 crore to ₹3,781 crore, but don't directly say what caused the swing to profit.",
-  "soWhat": "If I apply to the IPO, my money would go to the existing shareholders selling their shares, not to PhonePe, so I should weigh the improved results with that in mind.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 3,
-      "line": "Shareholders can see lending services brought in 18.45% of that revenue",
-      "why": "I had to guess why this is framed around what shareholders can see, and whether it means existing shareholders, prospective investors or some special disclosure. The point seems to be simply that lending brought in 18.45% of revenue."
-    }
-  ],
+  "at": "2026-12-26T07:14:13+00:00",
+  "what": "PhonePe made a ₹201 crore net profit in April–September 2026 after a ₹1,684 crore loss a year earlier, with revenue up 24.9% to ₹4,889 crore, and it could list in early 2027.",
+  "why": "The slides show that revenue grew and that more was left after direct costs (₹3,781 crore against ₹2,828 crore), but they don't directly say what caused the swing to profit.",
+  "soWhat": "I may be able to trade PhonePe shares after a listing in early 2027, but the IPO money goes to the existing shareholders who are selling, not to the company.",
+  "score": 5,
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "Slide 3 breaks the cover-object rule: its tail fluke replaces the cover's hands and liquid-filled phone.",
@@ -79,20 +73,11 @@
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 3,
-        "set": {
-          "body": [
-            "For shareholders: lending services brought in 18.45% of that revenue in April–September 2026."
-          ]
-        }
-      }
-    ],
-    "slide3": "A red-filled phone stands between phone users, with headline and lines below, all reading in full.",
+    "clearer": [],
+    "slide3": "A giant phone holding red liquid stands between phone users and a shopkeeper, above clear text where every line reads in full.",
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Figures and period match the pack, and the last review's points are settled."
+    "why": "Slide 3's figures and period match the pack, and the unclear onlooker wording is gone."
   },
   "freshness": {
     "elements": [
@@ -133,12 +118,12 @@
     "slides": [
       3
     ],
-    "first": "f271bac53b7024e3"
+    "first": "412cb5655a6142ea"
   },
   "files": {
     "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
     "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
-    "03.png": "28f3f1f6cf08a4d58cc2cc21c2015579acc3c5ed6572f205b0fd11ff6ec38d0c",
+    "03.png": "4bff7fd8fe67306cb145b4459196c83065ec381d04cbf7cf64363c73aa2d5201",
     "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
     "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
     "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",

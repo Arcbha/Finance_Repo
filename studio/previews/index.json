@@ -810,6 +810,227 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-24-v2",
+   "kind": "carousel",
+   "title": "PhonePe swings to a ₹201 crore net profit",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-24-v2/01.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/02.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/03.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/04.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/05.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/06.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/07.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/08.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/08.png"
+    }
+   ],
+   "caption": "A fintech can turn a profit without getting fresh money from its IPO.",
+   "rendered": "2026-12-26T07:13:55Z",
+   "created": "2026-12-25T22:16:21Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "evening-2026-12-24-v2-cover",
+    "chosen": "a",
+    "why": "The whale explains the news without finance knowledge: it was under water and now it is above it. It is large enough to read on a phone, leaves a clean sky for the type, moves in one simple way, and gives slide 3 a natural second pose. Option c says payments more literally, but the liquid level takes longer to understand.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Back above water",
+      "idea": "A huge coral whale lifts its head out of a deep cobalt sea. Being under water is the loss; breaking the surface is the profit.",
+      "beats": "Read the claim in open sky, drop to the whale breaking the surface, then notice how much of it was below the waterline.",
+      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The level turns",
+      "idea": "Two hands tilt a smartphone whose screen holds coral liquid, so the level climbs from the low corner to the high one. The payments business is the phone; the changed level is the result.",
+      "beats": "See the phone and its steep coral level first, then read the claim directly beneath it, then the earlier loss.",
+      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "ready",
+   "issues": [],
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.2
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 1388,
+     "cache_read": 0,
+     "cache_write": 7889,
+     "total": 9281
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-26T07:14:10+00:00",
+    "kind": "evening",
+    "total_pct": 6.0,
+    "runs": 6
+   }
+  },
+  {
+   "slug": "postmarket-2026-12-17-v2",
+   "kind": "carousel",
+   "title": "Nifty ends above its opening level",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17-v2/01.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17-v2/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17-v2/02.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17-v2/03.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17-v2/04.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17-v2/05.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17-v2/06.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17-v2/07.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/postmarket-2026-12-17-v2/08.jpg",
+     "full": "studio/carousels/postmarket-2026-12-17-v2/out/08.png"
+    }
+   ],
+   "caption": "Indian shares finished above their opening levels, but oil was already making life harder for the rupee.",
+   "rendered": "2026-12-26T06:53:41Z",
+   "created": "2026-12-26T02:48:04Z",
+   "coverOptions": {
+    "poster": "postmarket-2026-12-17-v2-cover",
+    "chosen": "c",
+    "why": "The jar shows the exact news in one object: a marked starting level and a finish slightly above it. The small rise is honest to +0.25%, the movement is one large simple swell, and the pink field stays clear for the type. Option a has more energy, but its ribbon needs a second look to read as open and close.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The ribbon finishes higher",
+      "idea": "A dancer sweeps one broad violet ribbon across the frame. It starts low on the left and finishes higher on the right, like the index's day from open to close.",
+      "beats": "Read the claim, follow the ribbon from its low start to its higher end, then read the dek for the size of the gain.",
+      "src": "studio/posters/postmarket-2026-12-17-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Risen past the band",
+      "idea": "Bakers put a band around a jar to mark where the dough starts. Here the dough has risen just past the violet band: the band is the open, the dough's top is the close.",
+      "beats": "Read the claim, see the dough sitting a little above the band, then read the dek for how small the gain was.",
+      "src": "studio/posters/postmarket-2026-12-17-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover animation",
+    "Pending review: visual freshness",
+    "Refused: Body block",
+    "art or engine: Body block · slide 6: numbered with 2 items (3–5)"
+   ],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.4
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 9531,
+     "cache_read": 0,
+     "cache_write": 12303,
+     "total": 21836
+    },
+    "minutes": 1.4,
+    "failovers": 0,
+    "finished": "2026-12-26T06:47:25+00:00",
+    "kind": "postmarket"
+   }
+  },
+  {
    "slug": "midday-2026-12-24-v2",
    "kind": "carousel",
    "title": "Bosch Limited regains ₹3,000 but still down over 6%",
@@ -1044,120 +1265,6 @@
    }
   },
   {
-   "slug": "evening-2026-12-24-v4",
-   "kind": "carousel",
-   "title": "Why did the rupee close 0.1% lower?",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v4/01.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v4/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v4/02.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v4/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v4/03.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v4/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v4/04.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v4/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v4/05.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v4/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v4/06.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v4/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v4/07.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v4/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v4/08.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v4/out/08.png"
-    }
-   ],
-   "caption": "Oil got cheaper, but companies still needed dollars.",
-   "rendered": "2026-12-26T05:29:50Z",
-   "created": "2026-12-26T01:04:50Z",
-   "postDate": "2026-12-24",
-   "coverOptions": {
-    "poster": "evening-2026-12-24-v4-cover",
-    "chosen": "a",
-    "why": "The scale shows both sides of the exchange rate at once, dollars outweighing rupees, so the picture helps answer the question. The spring shows the fall but not its cause.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The dollar side weighs more",
-      "idea": "A hand holds up an Indian market balance. A bundle of blank green notes pulls one pan down, while a stack of silver coins rides high on the other: dollars are in demand, so it takes more rupees to match them.",
-      "beats": "Read the question, see the green notes outweigh the coins, then learn from the dek who is buying dollars.",
-      "src": "studio/posters/evening-2026-12-24-v4-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The coin on a stretched spring",
-      "idea": "A heavy silver coin hangs low on a stretched note-green spring. The rupee has sagged under a steady pull, but the spring has not snapped: a small drop, shown as weight.",
-      "beats": "Read the question on the left, follow the spring down on the right, land on the big low coin.",
-      "src": "studio/posters/evening-2026-12-24-v4-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "slide 7: ‘Indian companies booking dollars faced a lower yearly extra ’ — 'Booking dollars' and 'extra cost to fix a future rate' are not explained. I had to guess",
-    "reader score 3 < 4",
-    "desk: slide 7: Explain booking as locking a future exchange rate, and the rate as its extra cost."
-   ],
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.1
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 9634,
-     "cache_read": 0,
-     "cache_write": 34109,
-     "total": 43751
-    },
-    "minutes": 1.1,
-    "failovers": 0,
-    "finished": "2026-12-26T05:30:19+00:00",
-    "kind": "evening",
-    "total_pct": 2.0,
-    "runs": 2
-   }
-  },
-  {
    "slug": "midday-2026-12-19-v3",
    "kind": "carousel",
    "title": "Morgan Stanley sees central pay bill up 10–20%",
@@ -1263,6 +1370,116 @@
     "kind": "midday",
     "total_pct": 7.0,
     "runs": 4
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
+   "slug": "midday-2026-12-24-v3",
+   "kind": "carousel",
+   "title": "Scripbox Wealth Managers files IPO papers privately",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-24-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/08.png"
+    }
+   ],
+   "caption": "Scripbox Wealth Managers has filed for a possible listing, but you can’t read the draft yet.",
+   "rendered": "2026-12-26T03:29:34Z",
+   "created": "2026-12-26T02:24:13Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "midday-2026-12-24-v3-cover",
+    "chosen": "a",
+    "why": "Option a tells the news fastest on a phone: one curious face and one folder that is clearly tied shut. It has a large quiet field for the claim, a simple two-handed movement and a natural second scene for slide 3. Option c is striking, but its blurred folder takes longer to read.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The folder she can't open",
+      "idea": "An investor holds a huge folder tied shut with a ribbon and peers over its top edge. The filing exists, but she cannot read it yet.",
+      "beats": "Read the claim, meet her curious eyes, then see the ribbon holding the folder shut.",
+      "src": "studio/posters/midday-2026-12-24-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Behind the fluted glass",
+      "idea": "A person holds a cobalt folder behind fluted glass. You can tell the document is there, but the glass keeps you from reading it.",
+      "beats": "Read the claim, spot the blue folder through the glass, then learn from the dek why it is blurred.",
+      "src": "studio/posters/midday-2026-12-24-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.2
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 1199,
+     "cache_read": 0,
+     "cache_write": 7314,
+     "total": 8517
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-26T03:29:51+00:00",
+    "kind": "midday",
+    "total_pct": 2.0,
+    "runs": 2
    },
    "state": "ready",
    "issues": []
@@ -2051,6 +2268,116 @@
     "kind": "midday",
     "total_pct": 9.0,
     "runs": 9
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
+   "slug": "midday-2026-12-20-v2",
+   "kind": "carousel",
+   "title": "Lupin Ltd agrees $40 million Brazil unit sale",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-20-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-20-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-20-v2/out/08.png"
+    }
+   ],
+   "caption": "Lupin Ltd has agreed to sell a Brazilian business, but the price and the cash tell different stories.",
+   "rendered": "2026-12-25T11:55:45Z",
+   "created": "2026-12-25T06:07:56Z",
+   "postDate": "2026-12-20",
+   "coverOptions": {
+    "poster": "midday-2026-12-20-v2-cover",
+    "chosen": "a",
+    "why": "Option a tells both halves of the news in one gesture: the bunch is sold and one stem stays. The flower belongs to the company's name, and the wide sway should read on a phone. Option c is clear and tactile, but it shows only the separation.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The lupin handover",
+      "idea": "Lupin is also the name of a flower. One hand passes a big bunch of lupins to another and keeps a single stem: the Brazilian subsidiary is sold, a local affiliate stays.",
+      "beats": "Read the sale and the price, see the bunch change hands, then notice the one stem held back.",
+      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The capsule comes apart",
+      "idea": "A real studio photograph: two hands draw apart one oversized capsule, half green and half yellow. A medicine business is being separated from its parent.",
+      "beats": "See the giant capsule opening between two people, then read who is selling and for how much.",
+      "src": "studio/posters/midday-2026-12-20-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.3
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 2252,
+     "cache_read": 0,
+     "cache_write": 7820,
+     "total": 10076
+    },
+    "minutes": 0.3,
+    "failovers": 0,
+    "finished": "2026-12-25T11:56:05+00:00",
+    "kind": "midday",
+    "total_pct": 5.0,
+    "runs": 4
    },
    "state": "ready",
    "issues": []
@@ -3096,114 +3423,6 @@
     "finished": "2026-12-17T17:25:24+00:00",
     "kind": "revise",
     "total_pct": 150.0,
-    "runs": 2
-   }
-  },
-  {
-   "slug": "postmarket-2026-12-17",
-   "kind": "carousel",
-   "title": "Nifty ended flat, but inflation kept the mood tense.",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/postmarket-2026-12-17/01.mp4",
-     "poster": "studio/previews/carousels/postmarket-2026-12-17/01.jpg",
-     "full": "studio/carousels/postmarket-2026-12-17/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-17/02.jpg",
-     "full": "studio/carousels/postmarket-2026-12-17/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-17/03.jpg",
-     "full": "studio/carousels/postmarket-2026-12-17/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-17/04.jpg",
-     "full": "studio/carousels/postmarket-2026-12-17/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-17/05.jpg",
-     "full": "studio/carousels/postmarket-2026-12-17/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-17/06.jpg",
-     "full": "studio/carousels/postmarket-2026-12-17/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-17/07.jpg",
-     "full": "studio/carousels/postmarket-2026-12-17/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/postmarket-2026-12-17/08.jpg",
-     "full": "studio/carousels/postmarket-2026-12-17/out/08.png"
-    }
-   ],
-   "caption": "Nifty ended flat after two down days, and inflation was still the thing investors could not shake off.\n\nPatanjali Foods fell about 9% in intraday trade, even with a ₹965 crore buyback on the table. Food prices rose 9.04% on a year earlier.\n\nWatch the rupee and the next inflation print.\n\nFollow The Rupee Magazine for the next session. For education, not advice.",
-   "rendered": "2026-12-17T12:42:10Z",
-   "created": "2026-12-17T09:57:18Z",
-   "coverOptions": {
-    "poster": "postmarket-2026-12-17-cover",
-    "chosen": "a",
-    "why": "The cover is on the editor's art (60/40 share); the print's head-in-hands pose is the day's mood, and the level + thermometer act both numbers on one face. Editor's tap decides; studio pick after 60 min.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Kept on edge",
-      "idea": "The editor's two-ink print figure pressing its temples, reimagined: a spirit level across the brow with its bubble dead centre (flat close) and a thermometer on the cap just past one tick (inflation over the 6% limit).",
-      "beats": "frontal stare; fingers press the temples; level bubble centred; thermometer past the tick; claim on the flat turmeric band",
-      "src": "studio/posters/postmarket-2026-12-17-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The level on the cooker",
-      "idea": "Real kitchen photograph: a turmeric-yellow spirit level balanced dead level on a steaming pressure cooker, tomatoes and a chilli beside it — the market held flat on top of the food-price heat.",
-      "beats": "wild because the market reading is a carpenter's tool on a household cooker: no figure, no chart, a photograph",
-      "src": "studio/posters/postmarket-2026-12-17-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 108.0,
-    "weekly_pct": 5.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 108.0,
-      "weekly_pct": 5.0,
-      "minutes": 125.0
-     }
-    },
-    "tokens": {
-     "input": 129522,
-     "output": 269799,
-     "cache_read": 24335039,
-     "cache_write": 1349512,
-     "total": 26083872
-    },
-    "minutes": 125.0,
-    "failovers": 0,
-    "window_reset": true,
-    "finished": "2026-12-17T12:42:41+00:00",
-    "kind": "revise",
-    "total_pct": 138.0,
     "runs": 2
    }
   },

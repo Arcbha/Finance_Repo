@@ -1407,3 +1407,8 @@
 {"at": "2026-12-26T06:16:07Z", "kind": "loop", "slug": "midday-2026-12-24-v2-cover", "run": 1, "verdict": "FAIL", "spec": "3d1a4aaec53c", "fails": [{"gate": "Loop moves throughout", "got": "alive 0.708", "want": ""}]}
 {"at": "2026-12-26T06:16:59Z", "kind": "carousel", "slug": "midday-2026-12-24-v2", "run": 2, "verdict": "FAIL", "spec": "b9c2ad213e40", "fails": []}
 {"at": "2026-12-26T06:19:33Z", "kind": "carousel", "slug": "midday-2026-12-24-v2", "run": 3, "verdict": "FAIL", "spec": "cb15ac547113", "fails": []}
+{"at": "2026-12-26T06:49:12Z", "kind": "poster", "slug": "postmarket-2026-12-17-v2-cover", "run": 1, "verdict": "PASS", "spec": "31f28e87faf3", "fails": []}
+{"at": "2026-12-26T06:52:45Z", "kind": "carousel", "slug": "postmarket-2026-12-17-v2", "run": 1, "verdict": "FAIL", "spec": "831946f56fe5", "fails": [{"gate": "Body block", "got": "slide 6: numbered with 2 items (3–5)", "want": "each body slide declares one block (rows · numbered · bullets · para) with its items; data slides with ≥ 2 figures use rows (§3)"}]}
+{"at": "2026-12-26T06:53:40Z", "kind": "carousel", "slug": "postmarket-2026-12-17-v2", "run": 2, "verdict": "FAIL", "spec": "67e565db2041", "fails": [{"gate": "Body block", "got": "slide 6: numbered with 2 items (3–5)", "want": "each body slide declares one block (rows · numbered · bullets · para) with its items; data slides with ≥ 2 figures use rows (§3)"}]}
+{"at": "2026-12-26T07:13:52Z", "kind": "carousel", "slug": "evening-2026-12-24-v2", "run": 14, "verdict": "FAIL", "spec": "337c4c4351cf", "fails": []}
+{"at": "2026-12-26T07:15:05Z", "kind": "carousel", "slug": "evening-2026-12-24-v2", "run": 15, "verdict": "PASS", "spec": "337c4c4351cf", "fails": []}
