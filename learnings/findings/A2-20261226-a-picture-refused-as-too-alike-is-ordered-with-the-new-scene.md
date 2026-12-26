@@ -7,8 +7,8 @@ category: reliability
 main_commit: 20089acdc87077d00545c6fe7ad76fe8fa3d5ce9
 status: open
 created: 2026-12-26T22:22:50+00:00
-updated: 2026-12-26T22:22:50+00:00
-revision: 1
+updated: 2026-12-26T22:23:03+00:00
+revision: 2
 related: A1-20261226-a-picture-bought-again-after-too-alike-still-gets-the-refuse
 ---
 ## Problem
@@ -18,7 +18,7 @@ midday-2026-12-25-v2 (Sebi) had the pictures of slides 5 and 7 refused as too li
 Inputs: actual saved orders, pictures and review records. Looked at by eye.
 - Measured: the cause you named is right for both slides. All three later pictures of slide 5 still show the bell, with the nameplate beside it. Slide 7 keeps the office building and puts the slip box before it.
 - Measured: a second cause in the last build. The review's new last line broke the audit row "Follow slide". No slide was blamed for it, so the whole repair went back, two new pictures with it.
-- Other saved double orders: eight, on five posts. None asks for another scene because of likeness; each asks for the same subject put right. Next review of that slide's picture:
+- Other saved double orders: eight, on six posts. None asks for another scene because of likeness; each asks for the same subject put right. Next review of that slide's picture:
 
 | Post, slide | What was asked | Next review |
 |---|---|---|
