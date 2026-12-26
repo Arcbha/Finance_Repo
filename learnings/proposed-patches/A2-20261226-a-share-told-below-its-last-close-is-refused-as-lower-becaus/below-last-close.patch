@@ -1,0 +1,23 @@
+--- a/engine/meaning_words.py	2026-12-26 04:04:29.396415218 +0000
++++ b/engine/meaning_words.py	2026-12-26 04:04:29.403816518 +0000
+@@ -40,6 +40,12 @@
+ 
+ GENERAL = set("shares share stock stocks shareholders investors indian india retail prices price market markets from with after this that year crore lakh".split())
+ 
++# a price told against its last close has moved, whatever verb the article spares: "a low of ₹2,955, over 9% below the previous day's close"
++# held no word for down, its reason held "rally", and "lower" was refused twice (midday-2026-12-24-v2)
++LAST_CLOSE = r"[^.;₹$]{0,25}?\b(?:previous|prior|last|yesterday's|earlier)\b[^.;₹$]{0,20}?\bclos(?:e|ing)\b"
++DOWN = re.compile(rf"(?i)\bbelow\b{LAST_CLOSE}|\bdownside gap\b|\bgap(?:ped)?[- ]down\b")
++UP = re.compile(rf"(?i)\babove\b{LAST_CLOSE}|\bupside gap\b|\bgap(?:ped)?[- ]up\b")
++
+ MONTHS = "january february march april may june july august september october november december".split()
+ MON = r"(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)"
+ MONTH = re.compile(rf"\b{MON}\b")
+@@ -138,6 +144,7 @@
+     held = text if head or not slide else " ".join(x for x in re.split(r"(?<=[.!?])\s+|\n", text) if any((u or c) and n in theirs for n, u, c, _ in money(x)))
+     held = OTHERS.sub(" ", held)
+     moved = re.sub(r"(?i)\blower\b", "lower fell", re.sub(r"(?i)\bhigher\b", "higher rose", PLUS.sub(" plus rose ", MINUS.sub(" minus ", told))))
++    moved += (" fell" if DOWN.search(told) else "") + (" rose" if UP.search(told) else "")
+     for x, y in PAIRS:
+         for one, other in ((x, y), (y, x)):
+             m = one.search(held)

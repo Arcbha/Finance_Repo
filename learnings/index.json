@@ -3,7 +3,7 @@
  "totals": {
   "CLOSED": 37,
   "DEFERRED": 7,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2546,6 +2546,41 @@
      "status": "CLOSED",
      "at": "2026-12-26T04:06:32+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-share-told-below-its-last-close-is-refused-as-lower-becaus",
+   "title": "A share told below its last close is refused as lower because the reason mentions a rally",
+   "area": "engine/meaning_words.py (swapped)",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T04:10:42+00:00",
+   "updated_at": "2026-12-26T04:10:42+00:00",
+   "revision": 1,
+   "key": "0d75478cd8dd9bac",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-share-told-below-its-last-close-is-refused-as-lower-becaus/test_a2_moved_against_close.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-share-told-below-its-last-close-is-refused-as-lower-becaus/below-last-close.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-share-told-below-its-last-close-is-refused-as-lower-becaus/direction_sweep.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T04:10:42+00:00",
+     "by": "account-2"
     }
    ]
   },
