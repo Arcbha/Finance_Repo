@@ -15,6 +15,15 @@
    "reason": "All pairs are named, as asked",
    "finding_commit": "62a517d6b8da30a755e37986b98ce93963ccfc84",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T17:14:57+00:00",
+   "status": "IMPLEMENTED",
+   "key": "bf5b0383952b14cc",
+   "reason": "Merged in PR 781",
+   "finding_commit": "f3cb57a2491aee0cdf08b474d8fc315a7420edde",
+   "pr": "781",
+   "outcome": "Offline tests only; no paid build has used it yet"
   }
  ]
 }
