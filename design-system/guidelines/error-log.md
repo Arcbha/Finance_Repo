@@ -3811,3 +3811,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: every answered DeepSeek request writes one row with all the provider counted (`step_result.deepseek_call`). A saved answer used again writes none, and a row that can't be written never stops a build. Receipts stay the source for totals.
 - To confirm on the next paid build: its report says "deepseek n = n".
 - Check: engine/test_step_gaps.py; free report: `python3 engine/step_gaps.py <build id or post>`.
+
+## E-564 · 2026-12-26 · The review's finished words were refused, because a date told twice on one slide had to vanish
+- Symptom: midday-2026-12-25-v2, reader 2 of 5. The review wrote finished words for slides 2 to 6; code refused those for 2 and 6. The writer model's slide 2 then lost its start date and kept the jargon.
+- Cause: a repeat inside one slide was handled like a repeat across two, so the date had to go altogether. A picture order that never says "picture" went to the writer. "Sebi proposed …" counted as a cause, and "the next 1,000 companies" as slide 2's 1,000.
+- Rule: a figure told twice on one slide keeps one telling. An order to swap what only the picture shows goes to the picture. An announcement without a purpose is background. "The next 1,000" is another group. Five market terms get plain words in the glossary.
+- Measured: all five rewrites print with no writer call. Whether the reader would pass the post is unknown.
+- Check: engine/test_desk_words_kept.py.
