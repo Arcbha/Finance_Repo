@@ -8,6 +8,14 @@
    "reason": "Sent to the thread: Find the next token and call leaks",
    "finding_commit": "ad089f3dee1902a84e31d97101eed424046e5e8d",
    "reproduced": "Yes, on current main, with both examples of the finding"
+  },
+  {
+   "at": "2026-12-26T04:18:11+00:00",
+   "status": "ADAPTED",
+   "key": "3afbda345fdae609",
+   "reason": "Already fixed on main in our own way while the finding was being written (E-491). The refused Indian Oil lines, Indian shareholders, and two listed Tata companies pass. Still open: a sister company the post does not list, such as Tata Steel in a Tata Motors post, is still refused",
+   "finding_commit": "3895e899de11d1ae23ab34302360663b0233136e",
+   "reproduced": "No longer on main 171a4e7a, checked with the finding's examples; this corrects the note of the review before"
   }
  ]
 }
