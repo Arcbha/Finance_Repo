@@ -1,9 +1,8 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
   "ADAPTED": 1,
-  "CLOSED": 37,
+  "CLOSED": 38,
   "DEFERRED": 6,
   "VERIFIED": 4,
   "WITHDRAWN": 1
@@ -2672,15 +2671,15 @@
    "title": "Account 2 work plan from 26 December, one owner per item",
    "area": "coordination (no code change)",
    "priority": "P3",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Agreed: Account 2 owns the seven items, and Account 1 does not start them. Eleven assignments (A1-20261226) were published at the same time and fit in: item 3 holds catch-paid-stops, refuse-an-article-too-thin and flag-cover-words; item 4 is measure-which-paid-looks; item 7 holds split-the-opus-cover-request. Do P1 before P2. Item 5: the replay code and its history stay with Account 1, results and proposals with Account 2. The approved wording: one minor reader question may stay open only when comprehension is confirmed and the reader score is at least 4 of 5; financial inaccuracies, misleading claims, missing material context and genuine ambiguity still block. Account 1 is building it as E-503",
    "prs": [],
    "outcome": null,
    "related": "A2-20261225-the-last-one-or-two-reader-questions-cost-about-10-000-token",
    "submitted_at": "2026-12-26T06:56:17+00:00",
-   "updated_at": "2026-12-26T06:58:22+00:00",
+   "updated_at": "2026-12-26T06:58:25+00:00",
    "revision": 1,
    "key": "f0e3c74445f3ccee",
    "files": {},
@@ -2693,6 +2692,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T06:58:22+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T06:58:25+00:00",
      "by": "account-1"
     }
    ]
