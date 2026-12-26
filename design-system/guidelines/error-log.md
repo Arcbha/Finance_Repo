@@ -3656,3 +3656,50 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a deep dive hears one rule: one slide fills `who`, the others leave it empty. Code fills it for the checks, and neither the writer, the repair nor the desk is shown it on a slide that does without. Roundups are unchanged.
 - Whether it saves a reader question shows on the next new plans; not measured yet.
 - Check: engine/test_own_facts.py.
+
+## E-531 · 2026-12-26 · Right first plans went back to Sol, and closing lines were compared with November's posts
+- Symptom: "₹92.93 per dollar" beside a fact's "92.93 per dollar", "a record ₹1.93 lakh crore" beside "the previous record of ₹1.76", and "0.2% of GDP plus 0.3%" each bought a second plan. midday-2026-12-26-v5 repeated the closing line of the day before, unseen.
+- Cause: figures were tied to the nearest word; a post without `postDate` took its file's time, and a fresh checkout stamps every file with today.
+- Rule: the three readings are put right; a post's day comes from postDate, its name, the follow ledger, then its job, and a dead post takes no line; a vague plan headline on the cover is a note, because the cover call is held to the same rule. (Account 2)
+- Check: engine/test_plan_false_refusals.py.
+
+## E-532 · 2026-12-26 · One word too many on the last slide bought a second plan
+- Rule: code turns "to see how" into "for how" and "New IPO readers" into "IPO readers" when that closes the fault and opens none. "From Wednesday's close" passes when Wednesday was the session before the fact's own date. (Account 2)
+- Check: engine/test_last_slide_word_over.py.
+
+## E-533 · 2026-12-26 · A finished carousel never said why its story happened
+- Symptom: evening-2026-12-19-v2 told a paused buyback on eight slides and left out the reason its own cover fact gives.
+- Rule: when the cover's fact gives a reason and no slide holds any of its words, slide 2 is asked for it, in the fact's words (`clear_copy.reason_lost`). (Account 2)
+- Check: engine/test_a2_reason_lost.py.
+
+## E-534 · 2026-12-26 · "PAN" was printed "pan" because the facts say "PANs"
+- Rule: a plural keeps its capitals (`preflight.notes_acronyms`). (Account 2) Check: engine/test_a2_plural_capitals.py.
+
+## E-535 · 2026-12-26 · A cover clip set again had no look of its own, and the words that passed were opened again
+- Symptom: PhonePe (evening-2026-12-24-v2), ready at 5 of 5, went back to needs-repair over an unchanged line; nobody was asked about the new clip.
+- Rule: a pass counts only for the cut it was given to. When only the clip of a passed post changed, the clip alone is looked at. A cut that was refused is not paid for a second time on the same slides (`post_state.clip_unjudged`, found when Account 2's patch was reviewed).
+- Check: engine/test_clip_look.py.
+
+## E-536 · 2026-12-26 · Every correction of one Siemens slide was refused
+- Rule: a line that names the very owner its fact names is right ("Its Mobility business"); a list line that repeats the headline's figure only to date it becomes "The order book figure is as of March 2026." (Account 2)
+- Check: engine/test_first_look_points.py.
+
+## E-537 · 2026-12-26 · Serious reader questions in new words could have stayed open as "minor"
+- Rule: `cold_read.IN_DOUBT` also knows "can't tell", "differs", "leaves out", "to compare" and the like. (Account 2) Check: engine/test_reader_doubt.py.
+
+## E-538 · 2026-12-26 · Two stories of one day shared their costs and were never compared for repeats
+- Rule: engine/story.py alone decides whether two names are one story: a shared link or company, or "replaces"; without evidence they stay one. Pre- and post-market are one post a day. (Account 2)
+- Left as it was: a publishing hold still covers every -vN of its day (`jobs.held`). A hold is never narrowed by a guess.
+- Check: engine/test_story.py.
+
+## E-539 · 2026-12-26 · Last year's low was told as this week's
+- Symptom: midday-2026-12-26-v7 printed "On 24 December" for the low of 24 December 2025, two slides after the close of 24 December 2026.
+- Rule: a day or month at least 350 days old keeps its year, written by code from the slide's own fact, unless another fact of the slide gives that day in another year (`event_words.with_year`). (Account 2)
+- Check: engine/test_event_words.py.
+
+## E-542 · 2026-12-26 · Right corrections were thrown away on form after the review was paid
+- Rule: on a repair too, "will" becomes the source's own "plans to". A cover dek may gain a period that a slide on the same fact prints, and may then lose a figure another slide prints; what does not fit its seat goes from the old part, never the new. (Account 2)
+- Check: engine/test_repair_round.py.
+
+## E-543 · 2026-12-26 · "fell 1.61%" passed beside "jumped ₹1,997, or 1.61%,"
+- Cause: the comma cut the share from its verb (rest of E-528). Rule: ", or 1.61%," stays in its clause. (Account 2) Check: engine/test_clause_check.py.
