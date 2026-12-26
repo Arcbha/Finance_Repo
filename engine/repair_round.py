@@ -515,6 +515,46 @@ def other_subject(s, refused):
             "No readable text, no numbers, no names, no logos.")
 
 
+INSTEAD = re.compile(r"do not show (?P<old>.+?); show (?P<new>.+?)\.?(?=; (?:desk|reader|seen in recent posts)\b|$)", re.S)
+LOOK = re.compile(r"(?i)\b(?:photo(?:graph\w*|-illustration)?|illustration|editorial|documentary|natural light|daylight|film grain|palette)\b")
+
+
+def other_scene(slug, s, refused):
+    """what recent posts showed goes out of the order, and the scene the review names takes its place → (the new order or "", why nothing may be
+    bought or ""). The old scene stood whole at the front of the order and the new one behind it, so the model drew both: two bells with a
+    nameplate beside them, the same office with a slip box before it, and all four pictures were refused again (midday-2026-12-25-v2, E-589).
+    How it is photographed, where it is set and what no picture may show are kept"""
+    import sameness
+    import slide_build
+    named = list(INSTEAD.finditer(refused))
+    if not named:
+        return "", ""
+    old, new = named[-1]["old"].strip(), " ".join(named[-1]["new"].split()).strip(" .")
+    if not new or new.lower() == "none" or isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("s3"):
+        return "", "" if new and new.lower() != "none" else f"no other scene was named, and “{old}” is not bought again"
+    gone = [*(s.get("refusedScenes") or []), *(m["old"].strip() for m in named)]
+    ledger = sameness.ledger()
+    seen = {sameness.match(ledger, x)[0] for x in gone} - {None} | set(sameness.resting(slug))
+    if (is_ := sameness.match(ledger, new)[0]) in seen:
+        return "", f"the scene named for it, “{new}”, is one recent posts show too ({sameness.name(ledger, is_)})"
+    mine = sameness.concepts(new)
+    if same := next((x for x in gone if (c := sameness.concepts(x)) and len(c & mine) >= sameness.MERGE_AT * min(len(c), len(mine))), ""):
+        return "", f"the scene named for it, “{new}”, was refused on this post (“{same}”)"
+    first = str(s.get("art") or "").split(REFUSED)[0]
+    lines = [x.strip() for x in re.split(r"(?<=[.;])\s+", first) if x.strip()]
+    never = [x.rstrip(".;") + "." for x in lines if re.match(r"No\b", x)]
+    how = [y.strip(" .;") for x in lines if not re.match(r"No\b", x) for y in x.split(",") if LOOK.search(y) and len(y.split()) <= 5]
+    india = [slide_build.SET_IN_INDIA] if re.search(r"\bIndian?\b|Mumbai|Delhi|Bengaluru|Chennai|Kolkata", first) else []
+    if not any("text" in x for x in never):
+        never.append("No readable text, no numbers, no names, no logos.")
+    s["refusedScenes"] = list(dict.fromkeys(gone))
+    s["picture"] = {**(s.get("picture") or {}), "subject": new, "why": f"The review named it in place of “{old}”, which recent posts show."}
+    if s.get("artFact"):
+        s["artFact"] = new
+    return " ".join([f"{new[0].upper() + new[1:]}. It is the one clear subject, whole in the frame.",
+                     (", ".join(dict.fromkeys(how)) or "editorial photograph, natural light").capitalize() + ".", *india, *never]), ""
+
+
 CUT = r"\b(?:cuts?|cutting|cropp?s?|cropped|slic(?:es?|ed|ing)|chops?|chopped|trimm?ed)\b"
 WHOLE = re.compile(rf"(?i)\b(?:whole|entire|full|complete|uncropped)\b.*{CUT}|{CUT}.*\b(?:whole|entire|full|complete|uncropped)\b|\b(?:reframe|recrop)\b")
 UPWARD = re.compile(r"(?i)\btop edge\b|\babove\b|\bforehead\b|\bhair\b|\b(?:his|her|their|the|clerk['’]s|whole) (?:whole )?heads?\b")
@@ -542,7 +582,10 @@ def new_picture(slug, n, refused):
     if n == 3 and isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("element") and s["coverEcho"].get("s3"):
         import slide_fields
         s["art"] = slide_fields.echo_art(s["art"], s["coverEcho"])
-    s["art"] = other_subject(s, refused) or f"{s['art'].strip()[:5000]}{REFUSED}{' '.join(refused.split())[:600]}"
+    scene, no = other_scene(slug, s, refused)
+    if no:
+        return no
+    s["art"] = scene or other_subject(s, refused) or f"{s['art'].strip()[:5000]}{REFUSED}{' '.join(refused.split())[:600]}"
     s.pop("seedreamAssets", None)
     slide_build.save(slug, spec)
     why = "no new picture came"
@@ -2097,6 +2140,7 @@ def after_failure(slug, stage, d=None):
     else:
         paid_calls.write_json(start_dir(d) / "start.json", {**note, **paid_calls.stamp()})      # this run's round now
     mark = {"second": True, "open": len(found)} if second else {"carried": True} if note.get("carried") else {}
+    mark["blocked"] = sorted({f["slide"] for f in found if f["slide"]} | set((row or {}).get("blocked") or []))        # by this build's looks so far
     save(d, stage, {"status": "running", **mark, **paid_calls.stamp()})
     if any(f["owner"] == "layout" for f in found):
         fixed += mechanical(slug)
@@ -2261,16 +2305,31 @@ def after_failure(slug, stage, d=None):
     return out
 
 
+def passing(rec):
+    import cold_read
+    return int(rec.get("score") or 0) >= cold_read.PASS_SCORE
+
+
+def points(found):
+    """how many things are open: the reader's question and the desk's line for it are one"""
+    asked = [f["slide"] for f in found if not f["what"].startswith("desk: ")]
+    return len(asked) + len([f for f in found if f["what"].startswith("desk: ") and f["slide"] not in asked])
+
+
 def second_due(d):
     """the review after the round failed too, and its own finished words settle all that still stops the post (the reader's lines stop
     nothing). Again only while each look leaves fewer findings than the one before: test 28 of midday-2026-12-21-v2 ended at score 5,
-    desk PASS, with one repeated point open and its new sentence written (E-194)"""
+    desk PASS, with one repeated point open and its new sentence written (E-194). And a slide that two looks of this build have blocked gets a
+    third only when a passing score left one point: of 14 saved builds with a third look, three of the five like that were finished by it, and one
+    of the nine others; no fourth look finished any. The rupee story paid for four on slide 7, each with a new question (E-588)"""
     row = current(d).get("stages", {}).get("review") or {}
     if not reviewer_words.on(Path(d).name) or not (row.get("status") == "done" and row.get("retry")):
         return False
     spec = read(Path(d) / "carousel.json")                          # a copy: nothing is written here
     found, per_slide = review_findings(d, spec), {}
     if not found or any(f["owner"] != "copy" for f in found) or row.get("second") and len(found) >= row.get("open", len(found) + 1):
+        return False
+    if {f["slide"] for f in found} & set(row.get("blocked") or []) and (row.get("second") or points(found) > 1 or not passing(read(Path(d) / "cold-read.json"))):
         return False
     for f in found:
         per_slide.setdefault(f["slide"], []).append(f)
@@ -2303,7 +2362,7 @@ def take_up(d):
     if current(d).get("stages") or not (reviewer_words.on(d.name) and (row.get("second") or row.get("retry"))) or not (last.get("recheck") or same_exports(d, last)):
         return []
     paid_calls.write_json(state_file(d), {**paid_calls.stamp(), "asked": False, "bought": [],
-                                          "stages": {"review": {k: v for k, v in row.items() if k != "open"}}})        # its own first go
+                                          "stages": {"review": {k: v for k, v in row.items() if k not in ("open", "blocked")}}})        # its own first go
     if second_due(d):
         return [f["what"] for f in review_findings(d, read(d / "carousel.json"))]
     paid_calls.write_json(state_file(d), got)
@@ -2328,6 +2387,9 @@ def named_slides(d, rows):
     """the slides the audit names under these open rows; empty when a row names none (then nobody knows whose fault it is)"""
     out = set()
     for r in rows:
+        if r.lstrip("✗ ").startswith("Follow slide"):      # it names its line, not its number. The review's new last line broke it, nobody was blamed,
+            out.add(len(read(Path(d) / "carousel.json").get("slides") or [0]))      # and two pictures just bought went back with it (E-589)
+            continue
         line = next((x for x in (Path(d) / "audit.txt").read_text(errors="ignore").splitlines() if x.startswith(r)), "") \
             if (Path(d) / "audit.txt").is_file() else ""
         got = {int(x or y) for x, y in re.findall(r"\bslide (\d+)\b|(?:· |; )(\d+) “", line.split(" · want ")[0])}
