@@ -5,22 +5,19 @@
   "calls": [
     {
       "model": "seedance",
-      "seconds": 55.0,
-      "rc": 1
+      "seconds": 113.5,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/carousel.json": "c4cf5d8b460c389a2f94f7dd6515a94e20edf82c0994c01e8ef832389c9f8015"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/carousel.json": "f3d6dced6082e3d88bcd250facf423335fd8ae5dda44421604a675d1c932129a"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-24-v3-cover/loop.mp4": "f95fb30c8ff01f8a21303376f37f2082753343747a7959e0b3a9dfaed94ca9c4",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/audit.txt": "55817c3468b9fb97e43600aed21c05bbfa586981f0965ea449dee15d7d236db7",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/carousel.json": "c4cf5d8b460c389a2f94f7dd6515a94e20edf82c0994c01e8ef832389c9f8015"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-24-v3-cover/loop.mp4": "cfb698976a64b37a99deb0439bff3dcbf801b24fbeafbbc78e609ff393cc0ed0",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/audit.txt": "adf72333d374bcfaf2a722266357f0cc98937b303521139a982c38524781ee2b",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/carousel.json": "f3d6dced6082e3d88bcd250facf423335fd8ae5dda44421604a675d1c932129a"
   },
-  "at": "2026-12-26T02:35:17+00:00",
-  "req": "build-20261226-065022-midday-2026-12-24-v3",
-  "attempt": "51882933696.1",
-  "needs_repair": [
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves; the words sit over the moving part"
-  ]
+  "at": "2026-12-26T03:29:34+00:00",
+  "req": "build-20261226-082610-midday-2026-12-24-v3",
+  "attempt": "51889883849.1"
 }

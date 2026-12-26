@@ -7050,17 +7050,6 @@
  ],
  "Loop type clear": [
   {
-   "post": "premarket-2026-12-23-cover",
-   "kind": "loop",
-   "at": "2026-12-23T12:19:46Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-20-v2-cover",
    "kind": "loop",
    "at": "2026-12-25T11:20:41Z",
@@ -7219,6 +7208,19 @@
      "path": "facts[1].text",
      "from": null,
      "to": "₹720"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-24-v3-cover",
+   "kind": "loop",
+   "at": "2026-12-26T03:28:37Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.still",
+     "from": "The lemon field, all the text, and her head and shoulders stay still; the folder",
+     "to": "The plain background, all the text, and her head and shoulders stay still; the f"
     }
    ]
   }

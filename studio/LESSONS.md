@@ -7,5 +7,5 @@ the editor's rules stay in PLAYBOOK / AGENTS.md.
 
 ## Loop type clear — failed in 6 of the last 10 posts
 - **Last seen:** midday-2026-12-24-v3 — type over motion 0.161
-- **Cleared before** on evening-2026-12-24-v2-cover by changing: `chosenOption` → c; `coverTest.artwork.taste.from` → 20261127-122411-shots; `coverTest.artwork.taste.took` → The poster with one white chicken on flat blue: one subject, one plain field, in; `coverTest.artwork.why` → The wild option needs a photographed object that says payments at a glance, and 
 - **Cleared before** on midday-2026-12-25-v4-cover by changing: `facts[1].cite` → notes.md F01; `facts[1].text` → ₹720
+- **Cleared before** on midday-2026-12-24-v3-cover by changing: `motion.still` → The plain background, all the text, and her head and shoulders stay still; the f
