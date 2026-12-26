@@ -1,0 +1,26 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "  slide 8 · repeat: Who gets the IPO money told on slides [5, 8]: Slide 5 already says the selling shareholders get the money, yet slide 8 asks me to follow to learn who gets paid.",
+    "slide 3: ‘Lending services’ share nearly doubled, to 18.45% from 9.49%’ — It does not say what this is a share of. I had to guess it means share of PhonePe's revenu",
+    "slides [5, 8]: Who gets the IPO money told twice"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 37.4,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/audit.txt": "c276eac393909b5bdfbaa06dd63e67a44308f28cba2853c6f8d6a69e481367d9"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/desk.md": "2c9d22fc1585ddb6987c7f6523ad907d783c079d383c4cf360fab0d9ce3de674",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/cold-read.json": "cd6a42079e8b25c47a058a11970d44507dfa7e5b3d41e7ec0a61b72594e77889"
+  },
+  "at": "2026-12-26T00:54:06+00:00",
+  "req": "build-20261226-052118-evening-2026-12-24-v2",
+  "attempt": "51872029425.1"
+}

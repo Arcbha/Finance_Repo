@@ -1,0 +1,162 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Back above water",
+   "idea": "A huge coral whale lifts its head out of a deep cobalt sea. Being under water is the loss; breaking the surface is the profit.",
+   "beats": "Read the claim in open sky, drop to the whale breaking the surface, then notice how much of it was below the waterline.",
+   "alt": "Storybook illustration of a large coral whale raising its head out of a cobalt sea under a pale pistachio sky.",
+   "art": {
+    "prompt": "Hand-drawn storybook illustration, vertical 4:5. One enormous coral-red whale raises its head and upper body out of a deep cobalt sea, seen from the side, calm and proud, its eye just above the waterline, the rest of its body visible as a darker coral shape beneath the surface. The whale and the sea fill only the lower 40 percent of the frame, the whale spanning about two thirds of the width. The upper 58 percent is a completely plain, flat, pale pistachio green sky, hex DDEFA8, with no clouds, birds, sun or spray. Confident dark navy contour lines, flat gouache colour, soft print grain, clear daylight, white foam ring where the body meets the water. No text, no letters, no logos.",
+    "ref": [
+     "studio/editor-assets/evening-2026-12-24-v2/taste-20261128-191440-shots-10-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%"
+   },
+   "label": {
+    "text": "24 December · Evening",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 352
+   },
+   "claim": {
+    "lines": [
+     "PhonePe *swings*",
+     "to a ₹201 crore",
+     "net profit"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 800,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "It lost ₹1,684 crore in the same",
+     "half-year period a year earlier.",
+     "An IPO could follow in early 2027."
+    ],
+    "x": 60,
+    "y": 546,
+    "w": 800,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Hand-drawn storybook illustration in flat gouache",
+     "kept": "The drawn contour, warm daylight and soft print grain of the editor's bookmark",
+     "fresh": "A single giant animal, a waterline that carries the news, and a pistachio, coral and cobalt palette"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-42",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-13"
+     ],
+     "chose": null,
+     "why": "The dancer (shots-42) suits good news, but its ribbons run across the frame where the claim must sit, and a recent cover already used a ribbon with a small figure. The cloud (shots-03) and the flowers (shots-13) do not show a loss turning into a profit.",
+     "taste": {
+      "from": "20261128-191440-shots-10",
+      "took": "The hand-drawn line, storybook warmth and soft print grain; none of its subject or composition."
+     }
+    }
+   },
+   "motion": {
+    "action": "The whale's great head and back rise slightly and settle again where they stand, while the water around its body swells with it, in one steady repeating breath.",
+    "still": "The pistachio sky and all the text fields stay completely still."
+   },
+   "echo": {
+    "element": "The coral whale",
+    "s3": "Seen from behind, it lifts its broad tail high as water streams off: sales rise, direct costs drain away."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The level turns",
+   "idea": "Two hands tilt a smartphone whose screen holds coral liquid, so the level climbs from the low corner to the high one. The payments business is the phone; the changed level is the result.",
+   "beats": "See the phone and its steep coral level first, then read the claim directly beneath it, then the earlier loss.",
+   "alt": "Photograph of two hands tilting a smartphone filled with coral liquid against a plain apricot backdrop.",
+   "art": {
+    "prompt": "Real studio photograph, vertical 4:5. Two adult South Asian hands with plain navy shirt cuffs enter from the left and right edges and hold one large unbranded smartphone horizontally, tilted upward to the right. The phone's screen is a clear glass tank half filled with glossy coral-red liquid, its surface forming a strong diagonal inside the frame. The hands and phone sit entirely in the upper half of the picture, large and sharp, with a little clear space above them. The lower 48 percent is a completely plain, evenly lit soft apricot backdrop, hex FFC9B5, with no objects or shadows. Crisp daylight from the left, natural skin texture. No face, no text, no letters, no logos, no icons.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 0%"
+   },
+   "label": {
+    "text": "24 December · Evening",
+    "x": 60,
+    "y": 750,
+    "size": 28,
+    "w": 352,
+    "plate": "base"
+   },
+   "claim": {
+    "lines": [
+     "PhonePe *swings*",
+     "to a ₹201 crore",
+     "net profit"
+    ],
+    "x": 60,
+    "y": 820,
+    "w": 800,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "It lost ₹1,684 crore a year earlier.",
+     "An IPO could follow in early 2027."
+    ],
+    "x": 60,
+    "y": 1144,
+    "w": 820,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio photograph with one surreal object",
+     "kept": "The taste sheet's liking for a single bold object on a plain colour field",
+     "fresh": "A phone used as a liquid level, with the type below the picture instead of above it"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-42",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-13"
+     ],
+     "chose": null,
+     "why": "The wild option needs a photographed object that says payments at a glance, and none of the artworks considered shows one.",
+     "taste": {
+      "from": "20261127-122411-shots",
+      "took": "The poster with one white chicken on flat blue: one subject, one plain field, instant reading."
+     }
+    }
+   },
+   "motion": {
+    "action": "The two hands slowly tilt the phone a few degrees and back, and the coral liquid inside leans with it, in one steady repeating cycle.",
+    "still": "The apricot backdrop and all the text fields stay completely still."
+   },
+   "echo": {
+    "element": "The phone filled with coral liquid",
+    "s3": "Held upright in one hand, fuller than before, with a thin stream leaving one corner: sales in, direct costs out."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The whale explains the news without finance knowledge: it was under water and now it is above it. It is large enough to read on a phone, leaves a clean sky for the type, moves in one simple way, and gives slide 3 a natural second pose. Option c says payments more literally, but the liquid level takes longer to understand."
+}

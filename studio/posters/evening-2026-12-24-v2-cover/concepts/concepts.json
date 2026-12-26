@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "Back above water",
+   "idea": "A huge coral whale lifts its head out of a deep cobalt sea. Being under water is the loss; breaking the surface is the profit.",
+   "beats": "Read the claim in open sky, drop to the whale breaking the surface, then notice how much of it was below the waterline.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The level turns",
+   "idea": "Two hands tilt a smartphone whose screen holds coral liquid, so the level climbs from the low corner to the high one. The payments business is the phone; the changed level is the result.",
+   "beats": "See the phone and its steep coral level first, then read the claim directly beneath it, then the earlier loss.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The whale explains the news without finance knowledge: it was under water and now it is above it. It is large enough to read on a phone, leaves a clean sky for the type, moves in one simple way, and gives slide 3 a natural second pose. Option c says payments more literally, but the liquid level takes longer to understand."
+}

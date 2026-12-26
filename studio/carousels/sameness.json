@@ -646,7 +646,8 @@
     "dusk office tower photo band at the foot, slide 5",
     "text block on top with a photo band along the foot",
     "lamp-lit trading room with curved desk of screens",
-    "office chair with towel before a steel desk in the picture band"
+    "office chair with towel before a steel desk in the picture band",
+    "small round house seal centred at the foot"
    ],
    "concepts": [
     "block",
@@ -1537,7 +1538,8 @@
     "headline over big figures rows (slide 6)",
     "headline over two figure rows with percent growth (slide 6)",
     "figure rows with growth",
-    "top photo of a stapled agreement above headline and two label-value rows"
+    "top photo of a stapled agreement above headline and two label-value rows",
+    "headline over ruled figure rows, on slides 2 and 4"
    ],
    "concepts": [
     "foot",
@@ -2196,7 +2198,9 @@
   },
   "E252": {
    "name": "painted tightrope juggler cropped behind a headline plate",
-   "aliases": [],
+   "aliases": [
+    "headline plate in the upper left over a painting"
+   ],
    "concepts": [
     "cropp",
     "headline",
@@ -7652,7 +7656,9 @@
   },
   "E884": {
    "name": "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
-   "aliases": [],
+   "aliases": [
+    "open laptop on a desk with plant and mug"
+   ],
    "concepts": [
     "cup",
     "date",
@@ -10918,6 +10924,84 @@
     "photo",
     "zone"
    ]
+  },
+  "E1137": {
+   "name": "painted red whale surfacing through a waterline, filling the cover under the headline",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "fill",
+    "headline",
+    "horizon",
+    "paint",
+    "red",
+    "surfac",
+    "through",
+    "whale"
+   ]
+  },
+  "E1138": {
+   "name": "painted whale tail rising among a crowd in a middle picture band",
+   "aliases": [],
+   "concepts": [
+    "among",
+    "crowd",
+    "middle",
+    "paint",
+    "photo",
+    "ris",
+    "tail",
+    "whale",
+    "zone"
+   ]
+  },
+  "E1139": {
+   "name": "flat-lay phone and card machine on a counter",
+   "aliases": [],
+   "concepts": [
+    "card",
+    "counter",
+    "flat-lay",
+    "machine",
+    "phone"
+   ]
+  },
+  "E1140": {
+   "name": "woman writing at a desk beside a man holding a phone",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "figure",
+    "hold",
+    "phone",
+    "writ"
+   ]
+  },
+  "E1141": {
+   "name": "hanging exchange bell in a trading hall",
+   "aliases": [],
+   "concepts": [
+    "bell",
+    "exchange",
+    "hall",
+    "hang",
+    "trad"
+   ]
+  },
+  "E1142": {
+   "name": "painted whale tail rising among a crowd in a middle picture band",
+   "aliases": [],
+   "concepts": [
+    "among",
+    "crowd",
+    "middle",
+    "paint",
+    "photo",
+    "ris",
+    "tail",
+    "whale",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -13358,6 +13442,33 @@
     "rural family seated among grain sacks in a courtyard",
     "family browsing fridges and washing machines in a showroom",
     "empty boardroom table with folders and chairs"
+   ]
+  },
+  "evening-2026-12-24-v2": {
+   "elements": [
+    "E1137",
+    "E252",
+    "E171",
+    "E041",
+    "E1142",
+    "E039",
+    "E1139",
+    "E1140",
+    "E884",
+    "E1141"
+   ],
+   "phrases": [
+    "painted red whale surfacing through a waterline, filling the cover under the headline",
+    "headline plate in the upper left over a painting",
+    "headline over ruled figure rows, on slides 2 and 4",
+    "picture band along the foot of the slide under text",
+    "painted whale tail rising among a crowd in a middle picture band",
+    "picture band across the top under the wordmark",
+    "flat-lay phone and card machine on a counter",
+    "woman writing at a desk beside a man holding a phone",
+    "open laptop on a desk with plant and mug",
+    "hanging exchange bell in a trading hall",
+    "small round house seal centred at the foot"
    ]
   }
  }

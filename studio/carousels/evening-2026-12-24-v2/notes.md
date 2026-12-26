@@ -17,12 +17,12 @@
 
 ## Structure
 
-HOOK: Did PhonePe’s fintech business turn a profit?
+HOOK: PhonePe swings to a ₹201 crore net profit
 LOCK-IN (contrast): Its shareholders went from a net loss to a net profit.
 BODY 1 — slides 2 — insight: The company reported a net profit where it had reported a loss a year earlier.
-REHOOK 1: Sales alone don’t tell you what remained after direct costs.
+REHOOK 1: PhonePe keeps more after direct costs
 BODY 2 — slides 4, 5 — insight: Money left after direct costs and money paid for existing shares go to different places.
-REHOOK 2: The filing shows which results buyers can read.
+REHOOK 2: This kind of IPO is called an offer for sale.
 BODY 3 — slides 6 — insight: The revised IPO paperwork includes the half-year results, but the filing isn’t a listing date.
 CLOSING: You’ll know when trading can start once a listing date is confirmed.
 CTA: Follow The Rupee Magazine to see where IPO money goes.

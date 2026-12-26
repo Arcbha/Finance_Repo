@@ -1,0 +1,160 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-26T00:50:41+00:00",
+   "req": "build-20261226-052118-evening-2026-12-24-v2",
+   "attempt": "51872029425.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the words sit over the moving part [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "a5d5b2fcf653374ff6b29539ab76ede0df54b926e66dce44d487a713113bff67",
+    "02.png": "37050189a19a2688d839449d862551eaa2e96f50f07b48a14ecc87be8f21ac56",
+    "03.png": "75983bbc41d625cd4fa814b7a5b15911a35e5339502e4a2f005afe6ba5c315fc",
+    "04.png": "25c13afe2b6f9e73845d52a4e6f9493a46be1ccd41b44f734dee25be8be3ffa6",
+    "05.png": "e98d1b6cb2e994a56920f45573d935a9da26b09b6be4ddd17be7e538166b228e",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "cc6b54ef068d01108d9d4ad18d4c03ede42268844c09155edb783adac1256232",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+   }
+  },
+  {
+   "at": "2026-12-26T00:53:29+00:00",
+   "req": "build-20261226-052118-evening-2026-12-24-v2",
+   "attempt": "51872029425.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: dek, copy rewritten in the review's own words",
+    "slide 4: dek, rows rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "a5d5b2fcf653374ff6b29539ab76ede0df54b926e66dce44d487a713113bff67",
+    "02.png": "ad20e25f24a96cf49dc64a3ec8f1f30293c5afd9c562b7e4b1228888aced7880",
+    "03.png": "aacb6456cf597d1a5079d79cf374c3f8d8feb690fcee7beed5a91f0ae1d37e3e",
+    "04.png": "51bd8df61c71b562c36272e58943266f9ef917a7d93b93bb2a4b536b4e29fee8",
+    "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T00:51:26+00:00",
+   "req": "build-20261226-052118-evening-2026-12-24-v2",
+   "attempt": "51872029425.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T00:53:29+00:00",
+   "req": "build-20261226-052118-evening-2026-12-24-v2",
+   "attempt": "51872029425.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 7 changed since the last look; 2, 4 in its own words",
+   "slides": [
+    3,
+    5,
+    7
+   ],
+   "own": [
+    2,
+    4
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T00:52:36+00:00",
+   "req": "build-20261226-052118-evening-2026-12-24-v2",
+   "attempt": "51872029425.1",
+   "action": "full",
+   "slides": [],
+   "engine": "64782795b919",
+   "files": {
+    "01.png": "a5d5b2fcf653374ff6b29539ab76ede0df54b926e66dce44d487a713113bff67",
+    "02.png": "37050189a19a2688d839449d862551eaa2e96f50f07b48a14ecc87be8f21ac56",
+    "03.png": "75983bbc41d625cd4fa814b7a5b15911a35e5339502e4a2f005afe6ba5c315fc",
+    "04.png": "25c13afe2b6f9e73845d52a4e6f9493a46be1ccd41b44f734dee25be8be3ffa6",
+    "05.png": "e98d1b6cb2e994a56920f45573d935a9da26b09b6be4ddd17be7e538166b228e",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "cc6b54ef068d01108d9d4ad18d4c03ede42268844c09155edb783adac1256232",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-repeat",
+     "slide": 3,
+     "what": "Revenue growth is told twice (slides [3]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "Existing shares being sold is told twice (slides [5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Replace the unsupported claim that lending drove most growth with the confirmed lending share. Explain direct costs on slide 4."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Remove the unclear filing sentence and explain the offer for sale once."
+    },
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Say the window is for listing, and separate the next draft from December's filing."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T00:54:06+00:00",
+   "req": "build-20261226-052118-evening-2026-12-24-v2",
+   "attempt": "51872029425.1",
+   "action": "changed",
+   "slides": [
+    3,
+    5,
+    7
+   ],
+   "engine": "64782795b919",
+   "files": {
+    "01.png": "a5d5b2fcf653374ff6b29539ab76ede0df54b926e66dce44d487a713113bff67",
+    "02.png": "ad20e25f24a96cf49dc64a3ec8f1f30293c5afd9c562b7e4b1228888aced7880",
+    "03.png": "aacb6456cf597d1a5079d79cf374c3f8d8feb690fcee7beed5a91f0ae1d37e3e",
+    "04.png": "51bd8df61c71b562c36272e58943266f9ef917a7d93b93bb2a4b536b4e29fee8",
+    "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+   },
+   "blocking": [
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "Who gets the IPO money is told twice (slides [5, 8]): remove it here and say something new from the slide's facts"
+    }
+   ]
+  }
+ ]
+}

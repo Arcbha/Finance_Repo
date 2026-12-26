@@ -1,0 +1,61 @@
+{
+ "at": "2026-12-26T00:53:29+00:00",
+ "req": "build-20261226-052118-evening-2026-12-24-v2",
+ "attempt": "51872029425.1",
+ "asked": false,
+ "stages": {
+  "loop": {
+   "status": "done",
+   "fixed": [],
+   "left": [
+    {
+     "owner": "animation",
+     "slide": 1,
+     "what": "the words sit over the moving part [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": false,
+   "seen": {
+    "01.png": "a5d5b2fcf653374ff6b29539ab76ede0df54b926e66dce44d487a713113bff67",
+    "02.png": "37050189a19a2688d839449d862551eaa2e96f50f07b48a14ecc87be8f21ac56",
+    "03.png": "75983bbc41d625cd4fa814b7a5b15911a35e5339502e4a2f005afe6ba5c315fc",
+    "04.png": "25c13afe2b6f9e73845d52a4e6f9493a46be1ccd41b44f734dee25be8be3ffa6",
+    "05.png": "e98d1b6cb2e994a56920f45573d935a9da26b09b6be4ddd17be7e538166b228e",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "cc6b54ef068d01108d9d4ad18d4c03ede42268844c09155edb783adac1256232",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+   },
+   "pictures": [],
+   "clips_refused": "the words sit over the moving part"
+  },
+  "review": {
+   "status": "done",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: dek, copy rewritten in the review's own words",
+    "slide 4: dek, rows rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "left": [],
+   "asked": false,
+   "retry": true,
+   "seen": {
+    "01.png": "a5d5b2fcf653374ff6b29539ab76ede0df54b926e66dce44d487a713113bff67",
+    "02.png": "37050189a19a2688d839449d862551eaa2e96f50f07b48a14ecc87be8f21ac56",
+    "03.png": "75983bbc41d625cd4fa814b7a5b15911a35e5339502e4a2f005afe6ba5c315fc",
+    "04.png": "25c13afe2b6f9e73845d52a4e6f9493a46be1ccd41b44f734dee25be8be3ffa6",
+    "05.png": "e98d1b6cb2e994a56920f45573d935a9da26b09b6be4ddd17be7e538166b228e",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "cc6b54ef068d01108d9d4ad18d4c03ede42268844c09155edb783adac1256232",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+   },
+   "pictures": []
+  }
+ },
+ "bought": [
+  "clip"
+ ]
+}

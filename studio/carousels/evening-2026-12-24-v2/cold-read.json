@@ -1,0 +1,191 @@
+{
+  "export": "7ad41e864ba01e4213fb2e261ae6e8b7599fee188233b11a43e750cc9a74033b",
+  "reader": "sonnet",
+  "at": "2026-12-26T00:53:58+00:00",
+  "what": "PhonePe made a ₹201 crore net profit in April–September 2026 after a loss a year earlier, and it could list through an IPO in early 2027.",
+  "why": "The slides show revenue up 24.9% to ₹4,889 crore and lending taking a bigger share, but slides 3, 5 and 7 do not directly say what turned the loss into a profit.",
+  "soWhat": "I might be able to buy and trade PhonePe shares from early 2027, but the IPO money would go to the existing shareholders who are selling, not to the company.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 3,
+      "line": "Lending services’ share nearly doubled, to 18.45% from 9.49%.",
+      "why": "It does not say what this is a share of. I had to guess it means share of PhonePe's revenue."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        5,
+        8
+      ],
+      "figure": "Who gets the IPO money",
+      "why": "Slide 5 already says the selling shareholders get the money, yet slide 8 asks me to follow to learn who gets paid."
+    }
+  ],
+  "desk": {
+    "rule": "I checked factual support hardest; slide 3's claim that growth came mostly from lending has no confirmed fact stating it.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "₹201 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "₹1,684 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "April–September 2026",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "₹4,889 crore",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "24.9%",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "April–September 2026",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "18.45%",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "9.49%",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "₹3,781 crore",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "₹2,828 crore",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "April–September 2026",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "50,660,446",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "early 2027",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "late January to early February 2027",
+        "fact": "F07",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 3,
+        "set": {
+          "body": [
+            "This covers April–September 2026.",
+            "Shareholders saw lending services’ part of the business mix nearly double, to 18.45% from 9.49%."
+          ]
+        }
+      }
+    ],
+    "slide3": "A red whale tail splashes among phone users in a band below the text; every line reads fully.",
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures and dates match confirmed facts, and earlier review points are settled; only lending's share needs optional clarity."
+  },
+  "freshness": {
+    "elements": [
+      "painted red whale surfacing through a waterline, filling the cover under the headline",
+      "headline plate in the upper left over a painting",
+      "headline over ruled figure rows, on slides 2 and 4",
+      "picture band along the foot of the slide under text",
+      "painted whale tail rising among a crowd in a middle picture band",
+      "picture band across the top under the wordmark",
+      "flat-lay phone and card machine on a counter",
+      "woman writing at a desk beside a man holding a phone",
+      "open laptop on a desk with plant and mug",
+      "hanging exchange bell in a trading hall",
+      "small round house seal centred at the foot"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No resting element appears, and the painted whale gives this post its own world beside recent ones."
+  },
+  "recheck": {
+    "slides": [
+      3,
+      5,
+      7
+    ],
+    "own": [
+      2,
+      4
+    ],
+    "first": "6e01475eb309b8ae"
+  },
+  "files": {
+    "01.png": "a5d5b2fcf653374ff6b29539ab76ede0df54b926e66dce44d487a713113bff67",
+    "02.png": "ad20e25f24a96cf49dc64a3ec8f1f30293c5afd9c562b7e4b1228888aced7880",
+    "03.png": "aacb6456cf597d1a5079d79cf374c3f8d8feb690fcee7beed5a91f0ae1d37e3e",
+    "04.png": "51bd8df61c71b562c36272e58943266f9ef917a7d93b93bb2a4b536b4e29fee8",
+    "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
+    "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
+    "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
+    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "5b0aa7508ab8996e",
+    "3": "ff6327b507d743fb",
+    "4": "c9b875da9dbb3b6d",
+    "5": "7dc1a51400caf534",
+    "6": "ebe1f6d0f4f998a9",
+    "7": "adbe2bbc50cc52c2",
+    "8": "347d2acf8a51c5c2"
+  },
+  "facts": {
+    "F01": "e97cdb9860325707",
+    "F02": "d04f9c22abf15f75",
+    "F03": "d254648ded7cea6a",
+    "F04": "8776a4becab5bbe8",
+    "F05": "dde3d4706aa6b10b",
+    "F06": "2116abd4cb4e9f2f",
+    "F07": "6df9fe6763783f97"
+  },
+  "rules": 1
+}

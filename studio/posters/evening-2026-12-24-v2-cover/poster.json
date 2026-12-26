@@ -1,0 +1,64 @@
+{
+ "slug": "evening-2026-12-24-v2-cover",
+ "title": "",
+ "story": "evening-2026-12-24-v2",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2026-12-24-v2",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "created": "2026-12-24",
+ "references": [],
+ "concepts": [],
+ "moves": [],
+ "newMove": "",
+ "fonts": {
+  "display": "Inter",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "₹201 cr",
+   "cite": "notes.md F01"
+  },
+  {
+   "text": "₹1,684 cr",
+   "cite": "notes.md F01"
+  }
+ ],
+ "coverTest": {
+  "mode": "own",
+  "language": {
+   "medium": "Hand-drawn storybook illustration in flat gouache",
+   "kept": "The drawn contour, warm daylight and soft print grain of the editor's bookmark",
+   "fresh": "A single giant animal, a waterline that carries the news, and a pistachio, coral and cobalt palette"
+  },
+  "artwork": {
+   "offered": [
+    "20261128-191440-shots-10",
+    "20261128-191440-shots-42",
+    "20261130-173110-shots-03",
+    "20261130-173110-shots-13"
+   ],
+   "chose": null,
+   "why": "The dancer (shots-42) suits good news, but its ribbons run across the frame where the claim must sit, and a recent cover already used a ribbon with a small figure. The cloud (shots-03) and the flowers (shots-13) do not show a loss turning into a profit.",
+   "taste": {
+    "from": "20261128-191440-shots-10",
+    "took": "The hand-drawn line, storybook warmth and soft print grain; none of its subject or composition."
+   }
+  },
+  "base": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-a-x2160.png"
+ },
+ "motion": {
+  "engine": "seedance",
+  "action": "The whale's great head and back rise slightly and settle again where they stand, while the water around its body swells with it, in one steady repeating breath.",
+  "still": "The pistachio sky and all the text fields stay completely still."
+ },
+ "seedreamAsset": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-a.png",
+ "chosenOption": "a"
+}
