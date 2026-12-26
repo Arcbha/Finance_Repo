@@ -7,6 +7,13 @@
    "main_commit": "ad6eb8c49cc41298870f62f57aa59d4c780345df",
    "reason": "Half of it holds: 'drops to 3,706.70 dollars' and 'rises to 92.41' are now refused. The finding's second example still passes: 'February gold fell 1.61% to 1,26,400' against a fact that says it jumped 1,997 rupees, or 1.61%. The comma before 'or 1.61%' cuts the share from its verb. One line in clause_check.ways closes it; it is part 11 of the combined set.",
    "after": 3
+  },
+  {
+   "at": "2026-12-26T12:09:26+00:00",
+   "status": "VERIFIED",
+   "main_commit": "39064728826f7e48fae7db5dff5478a8976106a8",
+   "reason": "Both examples are refused now, also 'February gold fell 1.61% to 1,26,400'; the true line passes; 0 of 2,345 true saved lines are refused. Offline on this main; no paid build has run with it yet.",
+   "after": 5
   }
  ]
 }
