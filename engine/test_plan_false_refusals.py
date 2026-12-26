@@ -78,3 +78,21 @@ def test_a_post_that_died_takes_no_line(posts):
     posts("premarket-2026-12-22", "Never seen", status="dead")
     posts("midday-2026-12-24", "Seen")
     assert [k for k, _, _ in follow.history("midday-2026-12-26")][:1] == ["midday-2026-12-24"] and len(follow.history("midday-2026-12-26")) == 2
+
+
+def test_the_later_writer_yields_and_the_first_keeps_its_line(posts, tmp_path):
+    """evening-2026-12-24-v2 passed its review and was stopped at its tenth build: midday-2026-12-26-v5, planned nine hours later, had
+    written the same last line (E-554)"""
+    first, later = "Follow The Rupee Magazine to see where IPO money goes.", "Follow The Rupee Magazine for where IPO money goes."
+    for slug, line, at in (("evening-2026-12-24-v2", first, "2026-12-25T23:43:40Z"), ("midday-2026-12-26-v5", later, "2026-12-26T08:46:23Z")):
+        posts(slug, line)
+        (tmp_path / "studio/carousels" / slug / "steps.jsonl").write_text(json.dumps({"at": at, "step": "controller:plan", "status": "done"}) + "\n")
+
+    def echoed(slug, spec=None):
+        return [p for p in follow.novelty(slug, spec) if p.startswith("head") and "echoes" in p]
+    assert not echoed("evening-2026-12-24-v2") and echoed("midday-2026-12-26-v5")
+    new = follow.spec_of("evening-2026-12-24-v2")
+    new["slides"][-1]["line"] = "Follow The Rupee Magazine and see where IPO money goes next."
+    assert echoed("evening-2026-12-24-v2", new)                   # a line written now is held against everybody
+    (tmp_path / "studio/carousels/evening-2026-12-24-v2/steps.jsonl").unlink()
+    assert echoed("evening-2026-12-24-v2")                        # nothing says who was first: as strict as before

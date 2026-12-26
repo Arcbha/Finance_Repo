@@ -3798,3 +3798,15 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the clip model gets the picture without its words, and its order said only that "the text fields" stay still.
 - Rule: a new cover's order says which area stays empty. A clip already bought keeps its order, so none is bought twice. How many refusals this prevents is unknown until new clips are bought.
 - Check: engine/test_cover_build.py.
+
+## E-553 · 2026-12-26 · An awning could not move for free
+- Symptom: midday-2026-12-26-v5 passed everything but its bought clip, which lifted the whole awning through the headline.
+- Cause: the free movement knew cloth, curtain, flag and tent, not awning, and would have bent the seller's face under it.
+- Rule: awning, marquee, parasol and umbrella move for free. Code finds the cloth by its own colours and moves only that; the hem drops and comes back, so nothing behind it has to be invented.
+- Check: engine/test_soft_motion.py, on the post's own picture at half size.
+
+## E-554 · 2026-12-26 · A finished post was stopped for a line that a later post had copied
+- Symptom: evening-2026-12-24-v2 had passed its review. Its tenth build stopped at "Follow slide": its last line echoes midday-2026-12-26-v5, which was planned nine hours after it.
+- Cause: the check held every post against every other one, whoever wrote first.
+- Rule: the later writer yields. A post keeps the lines it already holds against posts planned after its own plan. A line written now is held against everybody, and so is a post without a plan row.
+- Check: engine/test_plan_false_refusals.py. Of 34 saved posts with a plan row, only this one changes from refused to free. midday-2026-12-26-v5 still needs a fresh last line.
