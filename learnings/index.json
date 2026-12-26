@@ -7,7 +7,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 3,
   "REVIEWED": 8,
-  "SUBMITTED": 4,
+  "SUBMITTED": 5,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2610,6 +2610,31 @@
      "status": "ADAPTED",
      "at": "2026-12-26T10:05:55+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-clip-touch-up-turned-the-finished-phonepe-post-back-to-nee",
+   "title": "A clip touch-up turned the finished PhonePe post back to needs-repair over words that had passed",
+   "area": "engine/recheck.py, engine/repair_round.py, engine/previews.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T10:07:26+00:00",
+   "updated_at": "2026-12-26T10:07:26+00:00",
+   "revision": 1,
+   "key": "6790e92a73426dcc",
+   "files": {},
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:07:26+00:00",
+     "by": "account-2"
     }
    ]
   },
