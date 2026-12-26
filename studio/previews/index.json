@@ -812,7 +812,7 @@
   {
    "slug": "evening-2026-12-26-v2",
    "kind": "carousel",
-   "title": "Gold loan growth falls from 101% to about 67%",
+   "title": "Retail gold loan growth slows to about 67%",
    "theme": "",
    "audit": "FAIL",
    "slides": [
@@ -859,7 +859,7 @@
     }
    ],
    "caption": "The gold you pledged can lose value before you miss a single loan payment.",
-   "rendered": "2026-12-26T21:31:57Z",
+   "rendered": "2026-12-26T22:27:09Z",
    "created": "2026-12-26T17:21:12Z",
    "postDate": "2026-12-26",
    "coverOptions": {
@@ -889,7 +889,7 @@
     ]
    },
    "cost": {
-    "session_pct": 0.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -897,34 +897,31 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 0.0,
+      "session_pct": 1.0,
       "weekly_pct": 0.0,
       "minutes": 0.3
      }
     },
     "tokens": {
      "input": 4,
-     "output": 2207,
+     "output": 2240,
      "cache_read": 0,
-     "cache_write": 7677,
-     "total": 9888
+     "cache_write": 7664,
+     "total": 9908
     },
     "minutes": 0.3,
     "failovers": 0,
-    "finished": "2026-12-26T21:32:22+00:00",
+    "finished": "2026-12-26T22:24:50+00:00",
     "kind": "evening",
-    "total_pct": 3.0,
-    "runs": 3
+    "total_pct": 4.0,
+    "runs": 4
    },
    "state": "needs-repair",
    "issues": [
     "Pending review: cover motion",
     "Pending review: visual freshness",
-    "copy: slide 1: reader: “as cheaper gold can cover less of what borrowers owe” — I had to guess whether gold prices have actually fallen or this is only a possible risk, because no slide says that gold",
-    "copy: slide 1: reader: “RBI is weighing relief” — The cover doesn't say what the relief is or who gets it, so I had to guess it meant help for borrowers until slide 3. [repair refused: adds: slide #: ",
-    "copy: slide 1: reader: “Gold loan growth falls from 101% to about 67%” — It doesn't say what the growth is measured against or that it covers only retail loans, and slide 2's 61% gold loan growth made",
-    "copy: slide 1: desk: Headline: say \"Retail gold loan growth\", so it isn't confused with slide 2's 61% gold loan book growth. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child rea",
-    "copy: slide 1: desk: Dek: state plainly that gold prices have fallen, and that the relief under discussion covers gold loan lenders and borrowers. [repair refused: adds: slide #: a dek sentence of # w"
+    "copy: slide 1: reader: “Gold prices have fallen, and RBI may ease rules for gold loan borrowers and lenders.” — It follows the growth figures without saying how it connects, so I had to guess whether ",
+    "copy: slide 1: desk: Replace the dek's second sentence with: \"Falling gold prices have lenders seeking RBI relief for themselves and borrowers.\" Rewrap so no word sits alone. [repair refused: the dek "
    ]
   },
   {

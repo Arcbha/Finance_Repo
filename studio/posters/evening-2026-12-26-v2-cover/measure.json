@@ -74,11 +74,29 @@
   },
   {
    "role": "copy",
-   "text": "That was October, against 101% in March. Gold",
+   "text": "That was October, against 101% in March.",
    "px": 44,
    "l": 60,
    "r": 1020,
    "t": 517,
+   "b": 570,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Falling gold prices have lenders seeking RBI",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 570,
    "b": 623,
    "cite": "",
    "bleed": false,
@@ -92,30 +110,12 @@
   },
   {
    "role": "copy",
-   "text": "prices have fallen, and RBI may ease rules for",
+   "text": "relief for themselves and borrowers.",
    "px": 44,
    "l": 60,
    "r": 1020,
    "t": 623,
    "b": 676,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": true,
-   "fams": [
-    "Inter"
-   ],
-   "lh": 1.205,
-   "squeeze": 0
-  },
-  {
-   "role": "copy",
-   "text": "gold loan borrowers and lenders.",
-   "px": 44,
-   "l": 60,
-   "r": 1020,
-   "t": 676,
-   "b": 729,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -159,7 +159,7 @@
  "title": [
   {
    "l": 60,
-   "r": 738.3125,
+   "r": 735.921875,
    "t": 187,
    "b": 303,
    "family": "Inter",
@@ -167,15 +167,15 @@
   },
   {
    "l": 60,
-   "r": 398.984375,
+   "r": 397.84375,
    "t": 283,
    "b": 399,
    "family": "Inter",
    "bridge": 4.5
   },
   {
-   "l": 398.984375,
-   "r": 662.984375,
+   "l": 397.84375,
+   "r": 661.453125,
    "t": 283,
    "b": 399,
    "family": "Inter",
@@ -183,7 +183,7 @@
   },
   {
    "l": 60,
-   "r": 656.15625,
+   "r": 655.453125,
    "t": 379,
    "b": 495,
    "family": "Inter",

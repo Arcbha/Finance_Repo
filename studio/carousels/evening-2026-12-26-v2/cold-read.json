@@ -1,26 +1,16 @@
 {
-  "export": "2f35469410e40c8adb09e953dd723822f9756801fd85654ecb4d85f5a3ad8835",
+  "export": "4a5871b7c1490486a3f50917c65eab918ab71a9c70ca4017dc12ab0bf78d41b3",
   "reader": "sonnet",
-  "at": "2026-12-26T21:32:24+00:00",
-  "what": "Growth in retail gold loans slowed from 101% in March to about 67% in October 2026, and the RBI is considering changes such as giving borrowers more time to repay.",
-  "why": "The slides don't say why growth slowed, and they suggest the RBI is weighing relief because pledged gold, if it loses value, may no longer cover what borrowers owe.",
-  "soWhat": "If I hold shares in gold lenders or banks, I should watch the RBI's decision and the slowdown, since Jefferies says gold loan growth could drop to 25% to 30% and drag down retail credit growth.",
-  "score": 3,
+  "at": "2026-12-26T22:24:53+00:00",
+  "what": "Growth in retail gold loans slowed to about 67% in October 2026, from 101% in March, though lending was still growing.",
+  "why": "The slides don't clearly give a cause: slide 1 mentions that gold prices have fallen but never says this is why growth slowed.",
+  "soWhat": "As an investor, I'd watch gold lenders and banks, since slower gold lending could drag on retail credit growth, while possible RBI relief on repayment and rules could help borrowers and lenders.",
+  "score": 4,
   "confusions": [
     {
       "slide": 1,
-      "line": "as cheaper gold can cover less of what borrowers owe",
-      "why": "I had to guess whether gold prices have actually fallen or this is only a possible risk, because no slide says that gold became cheaper, by how much or when."
-    },
-    {
-      "slide": 1,
-      "line": "RBI is weighing relief",
-      "why": "The cover doesn't say what the relief is or who gets it, so I had to guess it meant help for borrowers until slide 3."
-    },
-    {
-      "slide": 1,
-      "line": "Gold loan growth falls from 101% to about 67%",
-      "why": "It doesn't say what the growth is measured against or that it covers only retail loans, and slide 2's 61% gold loan growth made me unsure which figure describes the market."
+      "line": "Gold prices have fallen, and RBI may ease rules for gold loan borrowers and lenders.",
+      "why": "It follows the growth figures without saying how it connects, so I had to guess whether falling gold prices caused the slowdown, or are the reason RBI may ease rules, or both."
     }
   ],
   "repeats": [],
@@ -30,13 +20,13 @@
     "figures": [
       {
         "slide": 1,
-        "figure": "101% (March)",
+        "figure": "about 67%",
         "fact": "F05",
         "ok": true
       },
       {
         "slide": 1,
-        "figure": "about 67% (October)",
+        "figure": "101%",
         "fact": "F05",
         "ok": true
       }
@@ -44,17 +34,19 @@
     "fixes": [
       {
         "slide": 1,
-        "change": "Headline: say \"Retail gold loan growth\", so it isn't confused with slide 2's 61% gold loan book growth."
-      },
-      {
-        "slide": 1,
-        "change": "Dek: state plainly that gold prices have fallen, and that the relief under discussion covers gold loan lenders and borrowers."
+        "change": "Replace the dek's second sentence with: \"Falling gold prices have lenders seeking RBI relief for themselves and borrowers.\" Rewrap so no word sits alone."
       }
     ],
     "clearer": [],
+    "question": {
+      "slide": 1,
+      "understood": false,
+      "missing": "How fallen gold prices connect to possible RBI relief; the line can read as the slowdown's cause.",
+      "kind": "blocking"
+    },
     "voice": "PASS",
     "verdict": "FIX",
-    "why": "The cover's figures are right, but it drops \"retail\" and leaves the price fall and relief unclear."
+    "why": "The cover leaves the gold price link unclear, and its dek strands \"Gold\" alone on a line."
   },
   "freshness": {
     "elements": [
@@ -74,16 +66,16 @@
     "why": "No resting element appears, and the floating bangle world is new against the recent posts."
   },
   "motion": {
-    "review": "pass: The gold bangle, with the woman in it, gently rocks and dips on the water while the text stays still."
+    "review": "pass: The gold bangle, with the woman in it, rocks and dips gently on the water while the text stays still."
   },
   "recheck": {
     "slides": [
       1
     ],
-    "first": "e1bafdb8b620c14e"
+    "first": "2f35469410e40c8a"
   },
   "files": {
-    "01.mp4": "cf53190a1e4c3ac2ad520b8672edb63641b2849d996ea7e19e71370be7166413",
+    "01.mp4": "2ada8a7d1f818ec5be638efce457e46797c3e8af65a8243eb3a30fe4ae364da2",
     "02.png": "08fd1cfde2caf069a672b63e096cb0b1e126616fbf09d72fa522cdb4888b0b3e",
     "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
     "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
@@ -110,6 +102,6 @@
     "F05": "82e09634c25666d5",
     "F06": "2417e0060f006ac7"
   },
-  "cover": "c30709b85d6c20f5",
+  "cover": "cf94f48e0f5a8194",
   "rules": 1
 }

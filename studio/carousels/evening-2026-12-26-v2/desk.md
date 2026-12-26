@@ -47,3 +47,15 @@ Why: The cover's figures are right, but it drops "retail" and leaves the price f
 Cold read: FAIL — 4 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-26T22:24:55+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 4a5871b7c1490486
+
+- Fix slide 1: Replace the dek's second sentence with: "Falling gold prices have lenders seeking RBI relief for themselves and borrowers." Rewrap so no word sits alone.
+
+Why: The cover leaves the gold price link unclear, and its dek strands "Gold" alone on a line.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
