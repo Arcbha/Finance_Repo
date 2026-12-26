@@ -1,0 +1,198 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The long payslip",
+      "idea": "A central government clerk holds up a payslip far too big for him: the pay bill is growing.",
+      "beats": "Read the forecast, meet the clerk, notice the oversized payslip.",
+      "alt": "Illustration of an Indian office clerk in a cobalt blue shirt holding a huge blank white payslip in both hands against a pale green field.",
+      "art": {
+        "prompt": "Contemporary editorial illustration with clean dark ink contour lines and flat colour fills, light paper grain. A middle-aged Indian government office clerk, an invented person, with neat hair, spectacles and a cobalt blue half-sleeve shirt, seen from the waist up, holds one enormous blank white sheet of paper open in both hands, the sheet wider than his shoulders, its lower edge curling forward. He looks at it with raised eyebrows, curious and hopeful. The figure and sheet fill the lower 42 percent of the frame, centred, cropped by the bottom edge. The entire upper 58 percent is a plain, empty, even pale pistachio green field. Bright midday light, cobalt blue, white and leaf green palette. The paper is completely blank. No text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/midday-2026-12-19-v3/taste-20261128-191440-shots-43-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "19 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Morgan Stanley",
+          "sees central pay",
+          "bill *up* 10–20%"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 900,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The forecast covers central government",
+          "staff and pensioners. It expects no",
+          "boost to India’s growth."
+        ],
+        "x": 60,
+        "y": 546,
+        "w": 940,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Line-and-flat-colour editorial illustration",
+          "kept": "Even ink contours, flat fills and an everyday person absorbed in reading",
+          "fresh": "One clerk instead of a crowd, a giant blank payslip, and an open pistachio field for the type"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "No offered picture shows pay, pensions or government work. The nearest in spirit, the commuters of shots-43, fills the whole frame and leaves no calm area for the claim, so it serves as taste only.",
+          "taste": {
+            "from": "20261128-191440-shots-43",
+            "took": "The line-drawn everyday person absorbed in reading, with flat colour fills"
+          }
+        }
+      },
+      "motion": {
+        "action": "The clerk's two hands slowly tilt the huge payslip a little towards him and back, its curled lower edge bending softly with it, in one steady repeating cycle.",
+        "still": "The label, claim and dek, the pistachio field and the clerk's body stay still."
+      },
+      "echo": {
+        "element": "The clerk with the oversized payslip",
+        "s3": "He sits side-on on an office bench, the payslip rolled up across his knees, waiting for the panel."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The raised chair",
+      "idea": "The towel-backed chair of an Indian government office is cranked up absurdly high: the pay of the person who sits there may rise.",
+      "beats": "Read the forecast, recognise the office chair, see how high its seat has gone.",
+      "alt": "Photograph of a cobalt blue office chair with a white towel over its back, its seat raised very high on a long steel stem, against a pale green backdrop.",
+      "art": {
+        "prompt": "Real studio photograph, vertical frame. One classic Indian government officer's swivel chair, cobalt blue upholstery with padded armrests, a large plain white cotton towel draped over its high backrest and hanging down its side. The seat is raised absurdly high on a very long, slim polished steel stem above a five-star wheeled base. The chair is empty, seen at a three-quarter angle. It stands entirely in the right half of the frame, from 43 percent of the height down to the floor near the bottom edge, all wheels visible. The left half and the whole top 40 percent are plain, empty, seamless pale pistachio green backdrop. Soft midday daylight, short soft shadow, crisp cotton weave and steel detail. No people, no text, no letters, no logos.",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "19 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Morgan Stanley",
+          "sees pay bill",
+          "*rising* up to 20%"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 940,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The bill covers",
+          "central government",
+          "salaries and",
+          "pensions. The extra",
+          "cost could reach",
+          "1% of GDP."
+        ],
+        "x": 60,
+        "y": 560,
+        "w": 450,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio still-life photograph",
+          "kept": "One oversized everyday office object, alone on a plain field",
+          "fresh": "The towel-backed government chair, a stretched steel stem and a pistachio backdrop"
+        },
+        "artwork": {
+          "offered": [
+            "20261128-191440-shots-43",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-12"
+          ],
+          "chose": null,
+          "why": "The wild option needs an object that says Indian government office at a glance, and none of the offered pictures has one.",
+          "taste": {
+            "from": "20261130-173110-shots-02",
+            "took": "A single office object made monumental on an empty ground"
+          }
+        }
+      },
+      "motion": {
+        "action": "The large white towel over the chair back softly swells and settles along its folds where it hangs, as if under a ceiling fan, in one steady repeating breath.",
+        "still": "The label, claim and dek, the pistachio backdrop, and the chair, stem and base stay still."
+      },
+      "echo": {
+        "element": "The cobalt chair with the white towel",
+        "s3": "Lowered to normal height, it stands empty at a long meeting table, seen from behind, waiting for the panel."
+      }
+    }
+  ],
+  "chosen": "c",
+  "why": "The towel-backed chair says Indian government job at a glance, and its raised seat acts out the forecast rise. It leaves clean space for the type, and the towel gives one large, simple movement. Option a is warmer but needs the reader to work out that the sheet is a payslip."
+}

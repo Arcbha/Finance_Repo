@@ -1,0 +1,207 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-26T00:17:02+00:00",
+   "req": "build-20261226-043316-midday-2026-12-19-v3",
+   "attempt": "51867817293.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the words sit over the moving part [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
+    "02.png": "2be080baae1e2c464d716f5ac7d4cf64d7a1dd45dfea593eae4ea04c95d4ad72",
+    "03.png": "398e2f587322e8ebf48176278116f5bbc33214d9641f4bb73802013ee44315cb",
+    "04.png": "7600a7fe46dc2d26c5dd3470c7795e42dbdd736308d510cd6e34c648742aac4a",
+    "05.png": "b96c798ed878ad0983c57ce32b8e7848b8dbe4d405ca83564cb215e076ee2dee",
+    "06.png": "7dee69fee1218805a48280e6bace15d9bb1d9fb7c62ccbfac717e3aa88ff6c98",
+    "07.png": "6de2a083f4a1fc734d4d2be35db3f4bf6d030f8a39583f7462387beeb4f7a065",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   }
+  },
+  {
+   "at": "2026-12-26T00:19:39+00:00",
+   "req": "build-20261226-043316-midday-2026-12-19-v3",
+   "attempt": "51867817293.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words",
+    "slide 3: heading rewritten in the review's own words",
+    "slide 4: dek rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 6: dek, copy rewritten in the review's own words",
+    "slide 7: dek, copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
+    "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
+    "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
+    "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
+    "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
+    "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
+    "07.png": "218e9805b230ae304fafd11705a01e3bf0eafe9087c051f0cff7a1573ddf243b",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   }
+  },
+  {
+   "at": "2026-12-26T00:20:56+00:00",
+   "req": "build-20261226-043316-midday-2026-12-19-v3",
+   "attempt": "51867817293.1",
+   "stage": "review",
+   "fixed": [
+    "slide 7: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
+    "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
+    "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
+    "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
+    "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
+    "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
+    "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 2
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T00:17:42+00:00",
+   "req": "build-20261226-043316-midday-2026-12-19-v3",
+   "attempt": "51867817293.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T00:19:39+00:00",
+   "req": "build-20261226-043316-midday-2026-12-19-v3",
+   "attempt": "51867817293.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 6, 7 changed since the last look; 2, 3, 4, 5, 6 in its own words",
+   "slides": [
+    7
+   ],
+   "own": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "at": "2026-12-26T00:20:56+00:00",
+   "req": "build-20261226-043316-midday-2026-12-19-v3",
+   "attempt": "51867817293.1",
+   "action": "changed",
+   "why": "slides 7 changed since the last look",
+   "slides": [
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T00:18:47+00:00",
+   "req": "build-20261226-043316-midday-2026-12-19-v3",
+   "attempt": "51867817293.1",
+   "action": "full",
+   "slides": [],
+   "engine": "25fcfb8e428e",
+   "files": {
+    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
+    "02.png": "2be080baae1e2c464d716f5ac7d4cf64d7a1dd45dfea593eae4ea04c95d4ad72",
+    "03.png": "398e2f587322e8ebf48176278116f5bbc33214d9641f4bb73802013ee44315cb",
+    "04.png": "7600a7fe46dc2d26c5dd3470c7795e42dbdd736308d510cd6e34c648742aac4a",
+    "05.png": "b96c798ed878ad0983c57ce32b8e7848b8dbe4d405ca83564cb215e076ee2dee",
+    "06.png": "7dee69fee1218805a48280e6bace15d9bb1d9fb7c62ccbfac717e3aa88ff6c98",
+    "07.png": "6de2a083f4a1fc734d4d2be35db3f4bf6d030f8a39583f7462387beeb4f7a065",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "November 2025 is told twice (slides [3, 7]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Say the commission recommends pay; staff do not yet receive it."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Put the headline in past tense, since the panel was formed over a year ago."
+    },
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Drop the unverified claim about the start date from the dek."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T00:20:09+00:00",
+   "req": "build-20261226-043316-midday-2026-12-19-v3",
+   "attempt": "51867817293.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "25fcfb8e428e",
+   "files": {
+    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
+    "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
+    "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
+    "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
+    "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
+    "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
+    "07.png": "218e9805b230ae304fafd11705a01e3bf0eafe9087c051f0cff7a1573ddf243b",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "The panel will recommend pay for central government staff is told twice (slides [2, 3, 7]): remove it here and say something new from the slide's facts"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T00:21:16+00:00",
+   "req": "build-20261226-043316-midday-2026-12-19-v3",
+   "attempt": "51867817293.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "25fcfb8e428e",
+   "files": {
+    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
+    "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
+    "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
+    "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
+    "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
+    "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
+    "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+   },
+   "blocking": []
+  }
+ ]
+}

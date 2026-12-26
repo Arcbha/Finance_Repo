@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The long payslip",
+   "idea": "A central government clerk holds up a payslip far too big for him: the pay bill is growing.",
+   "beats": "Read the forecast, meet the clerk, notice the oversized payslip.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-19-v3-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The raised chair",
+   "idea": "The towel-backed chair of an Indian government office is cranked up absurdly high: the pay of the person who sits there may rise.",
+   "beats": "Read the forecast, recognise the office chair, see how high its seat has gone.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-19-v3-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "c",
+ "why": "The towel-backed chair says Indian government job at a glance, and its raised seat acts out the forecast rise. It leaves clean space for the type, and the towel gives one large, simple movement. Option a is warmer but needs the reader to work out that the sheet is a payslip."
+}

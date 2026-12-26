@@ -1331,3 +1331,10 @@
 {"at": "2026-12-25T23:52:12Z", "kind": "carousel", "slug": "midday-2026-12-20-v3", "run": 11, "verdict": "FAIL", "spec": "342895ee6158", "fails": []}
 {"at": "2026-12-25T23:53:55Z", "kind": "carousel", "slug": "midday-2026-12-20-v3", "run": 12, "verdict": "FAIL", "spec": "f28baa6a62f0", "fails": []}
 {"at": "2026-12-25T23:55:23Z", "kind": "carousel", "slug": "midday-2026-12-20-v3", "run": 13, "verdict": "PASS", "spec": "f28baa6a62f0", "fails": []}
+{"at": "2026-12-26T00:13:10Z", "kind": "poster", "slug": "midday-2026-12-19-v3-cover", "run": 1, "verdict": "PASS", "spec": "2990ec6b750f", "fails": []}
+{"at": "2026-12-26T00:16:10Z", "kind": "carousel", "slug": "midday-2026-12-19-v3", "run": 1, "verdict": "FAIL", "spec": "62e3201b98f3", "fails": []}
+{"at": "2026-12-26T00:16:59Z", "kind": "loop", "slug": "midday-2026-12-19-v3-cover", "run": 1, "verdict": "FAIL", "spec": "2990ec6b750f", "fails": [{"gate": "Loop type clear", "got": "type over motion 0.222", "want": ""}]}
+{"at": "2026-12-26T00:17:42Z", "kind": "carousel", "slug": "midday-2026-12-19-v3", "run": 2, "verdict": "FAIL", "spec": "c0013ba9274f", "fails": []}
+{"at": "2026-12-26T00:19:39Z", "kind": "carousel", "slug": "midday-2026-12-19-v3", "run": 3, "verdict": "FAIL", "spec": "73f25676d450", "fails": []}
+{"at": "2026-12-26T00:20:55Z", "kind": "carousel", "slug": "midday-2026-12-19-v3", "run": 4, "verdict": "FAIL", "spec": "13620d1bb711", "fails": []}
+{"at": "2026-12-26T00:21:51Z", "kind": "carousel", "slug": "midday-2026-12-19-v3", "run": 5, "verdict": "PASS", "spec": "13620d1bb711", "fails": []}

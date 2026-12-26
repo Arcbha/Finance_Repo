@@ -1,0 +1,147 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No market move: a forecast of a bigger government pay bill, so the colour is calm and bright, neither gain nor loss.",
+  "news": "Morgan Stanley projects a 10% to 20% rise in the Centre's wage and pension bill; the extra cost could reach up to 1% of GDP.",
+  "brand": "Editor bookmark 20261128-191440-shots-43 (line-drawn commuters, flat colour) lends option a its language; option c takes the single oversized object on a plain field.",
+  "sector": "Government offices: cobalt is the chair and the clerk's shirt, white is the office towel and the payslip.",
+  "moment": "Midday: even, bright daylight, soft short shadows, no dusk.",
+  "hook_word": "The tension word sits in deep blue on pistachio (about 5.7:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0015",
+   "p0007"
+  ],
+  "how": "p0015: leaf A7C957 lifted and greyed to the pistachio field D3E6A8, forest 386641 deepened to 1F6B45. p0007: steel blue 457B9D pushed to cobalt 2F62C9 for objects and 1F4FA8 for text. The cream and bright red of both seeds are left out."
+ },
+ "theme": "pistachio-office-cobalt",
+ "accent": "#2F62C9",
+ "accent_text": "#1F4FA8",
+ "accent_hi": "#4C7FE0",
+ "counter": "#1F6B45",
+ "counter_text": "#1F6B45",
+ "counter_hi": "#2C8A5B",
+ "gain": "#1F6B45",
+ "loss": "#A92B24",
+ "ground": [
+  "#F9FBF7",
+  "#EAF3DA",
+  "#E3ECFA"
+ ],
+ "base": "#F9FBF7",
+ "type": "#14221B",
+ "type_soft": "#435347",
+ "scrim": "rgba(249,251,247,0.92)",
+ "hairline": "rgba(20,34,27,0.16)",
+ "roles": {
+  "pistachio": {
+   "hex": "#D3E6A8",
+   "role": "cover FIELD for both options and the backdrop of the slide 3 echo; carries ink type"
+  },
+  "cobalt": {
+   "hex": "#2F62C9",
+   "role": "OBJECT paint: the office chair, the clerk's shirt"
+  },
+  "deep_blue": {
+   "hex": "#1F4FA8",
+   "role": "accent text: the tension word and key figures"
+  },
+  "forest": {
+   "hex": "#1F6B45",
+   "role": "counter: rises and supporting figures"
+  },
+  "brick": {
+   "hex": "#A92B24",
+   "role": "text for a fall or a fiscal strain only, never decoration"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#14221B",
+  "wordmark": "#14221B",
+  "date": "#14221B",
+  "note": "Ink chrome on every slide, no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F9FBF7",
+   "#EAF3DA"
+  ],
+  "type": "#14221B",
+  "type_soft": "#435347",
+  "accent_role": "1F4FA8 for key figures",
+  "counter_role": "1F6B45 for rises",
+  "hairline": "rgba(20,34,27,0.16)"
+ },
+ "seedream": "contemporary editorial illustration, clean dark ink contour lines of even weight, flat colour fills with light paper grain, cobalt blue, white and leaf green on a plain pale pistachio field, bright even daylight, no text, no letters, no logos",
+ "seedream_c": "real studio photograph, one large object on a seamless pale pistachio backdrop, cobalt blue upholstery, white cotton, soft midday daylight, short soft shadow, crisp material detail, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#D3E6A8",
+    "accent": "#2F62C9"
+   },
+   "note": "Both covers: pistachio field, cobalt object, white cloth or paper, ink type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F9FBF7",
+    "accent": "#1F4FA8"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#EAF3DA",
+    "accent": "#1F4FA8"
+   },
+   "note": "Echo slide: the cover's object returns in a waiting pose."
+  },
+  "4": {
+   "palette": {
+    "ground": "#E3ECFA",
+    "accent": "#1F4FA8"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F9FBF7",
+    "accent": "#1F6B45"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#EAF3DA",
+    "accent": "#1F6B45"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E3ECFA",
+    "accent": "#1F4FA8"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#EAF3DA",
+    "accent": "#1F4FA8"
+   }
+  }
+ },
+ "rhythm": "1 pistachio · 2 paper · 3 pale leaf · 4 pale blue · 5 paper · 6 pale leaf · 7 pale blue · 8 pale leaf",
+ "rejected": "Aqua, lilac and blush grounds, magenta and crimson accents, and orange cloth all rest after the recent posts. Cream and brown from the seeds are barred as grounds.",
+ "approved": [
+  "#14221B",
+  "#435347",
+  "#D3E6A8",
+  "#2F62C9",
+  "#1F4FA8",
+  "#1F6B45",
+  "#A92B24",
+  "#F9FBF7",
+  "#EAF3DA",
+  "#E3ECFA"
+ ],
+ "madeBy": "creative-director"
+}

@@ -768,6 +768,115 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-19-v3",
+   "kind": "carousel",
+   "title": "Morgan Stanley sees pay bill rising up to 20%",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-19-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-19-v3/out/08.png"
+    }
+   ],
+   "caption": "A government pay rise can bring car purchases forward without speeding up India’s economy.",
+   "rendered": "2026-12-26T00:20:56Z",
+   "created": "2026-12-26T00:06:20Z",
+   "postDate": "2026-12-19",
+   "coverOptions": {
+    "poster": "midday-2026-12-19-v3-cover",
+    "chosen": "c",
+    "why": "The towel-backed chair says Indian government job at a glance, and its raised seat acts out the forecast rise. It leaves clean space for the type, and the towel gives one large, simple movement. Option a is warmer but needs the reader to work out that the sheet is a payslip.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The long payslip",
+      "idea": "A central government clerk holds up a payslip far too big for him: the pay bill is growing.",
+      "beats": "Read the forecast, meet the clerk, notice the oversized payslip.",
+      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The raised chair",
+      "idea": "The towel-backed chair of an Indian government office is cranked up absurdly high: the pay of the person who sits there may rise.",
+      "beats": "Read the forecast, recognise the office chair, see how high its seat has gone.",
+      "src": "studio/posters/midday-2026-12-19-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+   ],
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.4
+     }
+    },
+    "tokens": {
+     "input": 14,
+     "output": 18472,
+     "cache_read": 0,
+     "cache_write": 51265,
+     "total": 69751
+    },
+    "minutes": 2.4,
+    "failovers": 0,
+    "finished": "2026-12-26T00:21:07+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "midday-2026-12-20-v3",
    "kind": "carousel",
    "title": "NSE crosses 14 crore investors",
@@ -1337,120 +1446,6 @@
    "state": "needs-repair",
    "issues": [
     "fresh reader: slide 3: ‘Worries included many deposits coming due.’ — I had to guess whether these 'deposits' are the certificates of deposit on slide 2 or ordi"
-   ]
-  },
-  {
-   "slug": "midday-2026-12-19-v2",
-   "kind": "carousel",
-   "title": "Can index buying steady Vedanta Aluminium Metal?",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-19-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-19-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-19-v2/out/08.png"
-    }
-   ],
-   "caption": "Funds could buy Vedanta Aluminium Metal without taking a view on the business.",
-   "rendered": "2026-12-25T16:48:52Z",
-   "created": "2026-12-24T14:43:05Z",
-   "postDate": "2026-12-19",
-   "coverOptions": {
-    "poster": "midday-2026-12-19-v2-cover",
-    "chosen": "a",
-    "why": "Option a asks the planner's question in one picture: a person trying to stay steady on aluminium. It has a human figure, a large and simple ribbon movement, and a clear field for the full company name. Option c has the sharper pun, but it is colder and depends on the reader noticing the ruler.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The balancing act",
-      "idea": "A performer balances on one foot on top of a huge aluminium coil, holding its loose end as a long silver ribbon. The metal is the stock, the wobble is the question: can index buying steady it?",
-      "beats": "Read the question, see the lone figure on the round coil, then follow the silver ribbon and feel that the balance could go either way.",
-      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Propped by the rule",
-      "idea": "A sagging sheet of aluminium is held up by one oversized ruler. Index funds buy because a rule tells them to, so the prop is literally a rule.",
-      "beats": "See the metal sag, notice that a ruler is holding it, then read the $320 million line underneath.",
-      "src": "studio/posters/midday-2026-12-19-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 1.0,
-      "minutes": 0.4
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 3870,
-     "cache_read": 0,
-     "cache_write": 13983,
-     "total": 17861
-    },
-    "minutes": 0.4,
-    "failovers": 0,
-    "finished": "2026-12-25T16:49:09+00:00",
-    "kind": "midday",
-    "total_pct": 5.0,
-    "runs": 7
-   },
-   "state": "needs-repair",
-   "issues": [
-    "fresh reader: slide 5: ‘Small here means owning up to ₹2 lakh of the company's share’ — I could not tell whether ₹2 lakh means the market value of the shares, the amount paid for",
-    "fresh reader: slide 5: ‘Nearly 20 lakh small retail shareholders held this together ’ — 'Held this together' is awkward. I had to reread it to work out that 'this' means the 11.3",
-    "fresh reader: reader score 3 < 4"
    ]
   },
   {

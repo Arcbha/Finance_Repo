@@ -1,0 +1,87 @@
+{
+  "export": "02145b4515d5011db9e4d4445a740c6ec9c77c7d5b3e09a2a90ac0b1acfa8318",
+  "reader": "sonnet",
+  "at": "2026-12-26T00:21:09+00:00",
+  "what": "Morgan Stanley estimates that the Eighth Pay Commission could raise the Centre's salary and pension bill by up to 20%, at an extra cost of up to 1% of GDP, and the panel's report is due around early May 2027.",
+  "why": "The panel will recommend new pay and pensions for central government staff, and back pay for earlier months largely drives the extra cost.",
+  "soWhat": "As an investor, I shouldn't expect a boost to India's overall growth, though government households may again buy vehicles or appliances earlier than planned.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked dates and staleness hardest; slide 3's present-tense “forms” misdates a November 2025 event.",
+    "slide3": "The cover's blue chair and towel appear before an office desk, above fully readable headline, text and follow footer.",
+    "figures": [
+      {
+        "slide": 7,
+        "figure": "early May 2027",
+        "fact": "F11",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "18 months",
+        "fact": "F11",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 7 matches F11, and the repeated line about the panel's role is gone."
+  },
+  "freshness": {
+    "elements": [
+      "headline on a pale plate card over a studio photo cover",
+      "blue office chair draped with a white towel, centre right of cover",
+      "plain seamless studio backdrop behind a single prop",
+      "photo band across the top under the wordmark, headline and body below",
+      "domed government building facade in the picture band",
+      "office chair with towel before a steel desk in the picture band",
+      "elderly man and clerk at an office counter",
+      "rural family seated among grain sacks in a courtyard",
+      "family browsing fridges and washing machines in a showroom",
+      "empty boardroom table with folders and chairs"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The photographed chair cover and new scenes read as a fresh post, though the body layout is familiar."
+  },
+  "recheck": {
+    "slides": [
+      7
+    ],
+    "first": "181d37324b5eedc7"
+  },
+  "files": {
+    "01.png": "1568764b22621cf21c34177c196f9aa692c94b1f8442dc09df0ccb8f471106e8",
+    "02.png": "a724d607662d372d8ca5695f7ca0bf76266c8bd52f34698a14c8c5d583b60edd",
+    "03.png": "c4b2d37142ebd7914392c18ae2991a33414b7f9baf7b79cc4a48f9a749b1da26",
+    "04.png": "c12088e09b72ad8a84e8465a5aa36c947b1df207f2f1a2e8010438fa9ccb2144",
+    "05.png": "069eccdb0c80d70e8f81353b8d986831444fd81200e7ea5d54d3976cb861253c",
+    "06.png": "8b4ba80719f8668b8dcb6d37a5cd441ab2de3307bd8136f4a13814cd9bd5c11d",
+    "07.png": "158e9407bb3cca17dd7baf519f3146bd6333a03f41284c795cd709b279a6ae34",
+    "08.png": "7afcf21a1dec3fd0571c22068b90e0441797fd63a751c14da79616501c631904"
+  },
+  "looks": {
+    "1": "879923da020d1533",
+    "2": "a456da049364fde5",
+    "3": "42c7e2ee21c4a1fa",
+    "4": "b56dffe8fb99ca29",
+    "5": "068cad0811fedba4",
+    "6": "925bc3ff86da2e9f",
+    "7": "1c9b80d853372edc",
+    "8": "49a0b1fa33ef137f"
+  },
+  "facts": {
+    "F01": "c48679caf518abe9",
+    "F02": "95b6ba8f00820d6d",
+    "F03": "ac6bc21358476f2d",
+    "F08": "a3c292b274beaa83",
+    "F09": "8bc32ad9daf549dd",
+    "F10": "86e183bdbaa50507",
+    "F11": "5d40e032b7b948da"
+  },
+  "rules": 1
+}
