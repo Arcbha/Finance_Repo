@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-financial-year-written-in-full-loses-its-capitals-on-the-s",
+ "history": [
+  {
+   "at": "2026-12-26T01:19:32+00:00",
+   "status": "REVIEWED",
+   "key": "aa72d929e4851733",
+   "reason": "Sent to the thread: Cut midday and evening post costs",
+   "finding_commit": "59170b42e550753b1e4fa8540079938ae058bb4b",
+   "reproduced": "Yes: on current main, FY2028-29 becomes fy2028-29 while FY28 stays"
+  }
+ ]
+}

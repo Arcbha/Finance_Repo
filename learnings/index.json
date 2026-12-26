@@ -3,7 +3,7 @@
  "totals": {
   "CLOSED": 36,
   "DEFERRED": 7,
-  "SUBMITTED": 1,
+  "REVIEWED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2495,7 +2495,7 @@
    "title": "A financial year written in full loses its capitals on the slide",
    "area": "engine/carousel.py (CAPS_OK), engine/preflight.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2503,7 +2503,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T01:02:20+00:00",
-   "updated_at": "2026-12-26T01:02:20+00:00",
+   "updated_at": "2026-12-26T01:19:32+00:00",
    "revision": 1,
    "key": "aa72d929e4851733",
    "files": {
@@ -2519,6 +2519,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T01:02:20+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T01:19:32+00:00",
+     "by": "account-1"
     }
    ]
   }
