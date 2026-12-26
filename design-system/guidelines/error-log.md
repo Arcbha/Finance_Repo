@@ -3775,6 +3775,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a figure the check names as told on another slide leaves "the previous record of …", where the sentence is whole without it. It stays everywhere else, and every check runs again.
 - Check: engine/test_told_and_kept.py (`slide_build.drop_told`).
 
+## E-570 · 2026-12-26 · Three looks were bought at a line the review had already written anew
+- Symptom: midday-2026-12-26-v6 (Jakson): each of three looks quoted "Cummins Power source". Each review wrote the table without that cell, and the engine printed the old one (29,057 Sonnet tokens).
+- Cause: the repair kept a table cell the new words left out (its own fix, in `repair.check_patch`). Nothing checked, before the next look, that the words a look had written were on the slide.
+- Rule: when two looks running could not follow a line, and it is still printed though the last one wrote that field without it, no further look is bought: the review stops free and names the line. Asked once is not enough, other words on the slide often answer it.
+- Measured on 42 saved looks whose slides are kept: it holds one, Jakson's last, and none that passed. Holding after the first question would have held four, two of which passed.
+- Check: engine/test_never_printed.py (`post_state.never_printed`).
 ## E-555 · 2026-12-26 · The review's corrected table was thrown away, and three more looks were paid for the same two cells
 - Symptom: midday-2026-12-26-v6 slide 2 kept "Cummins · Power source" and "5 kVA to the top rating" through four looks (29,057 tokens for the last three), although the first one gave the right cells.
 - Cause: `repair.check_patch` took a table value over only when neither side held a figure, and could not take a label away. It dropped both without a word and reported "rows rewritten"; the dek beside them was then refused for a lost figure.
@@ -3870,3 +3876,14 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a row of our own fact pack is not lowered by its own words; a note outside those rows still lowers it. Import duty, customs duty, duty-free and free trade agreement get plain words. The comparison's own figure on the slide counts.
 - Measured on saved posts: no other of 36 fact packs changes, and three slides are no longer sent back for a comparison they print. No paid build has shown it.
 - Check: engine/test_trade_deal_words.py.
+## E-557 · 2026-12-26 · A story was queued for an edition that closed before it was published
+- Symptom: midday-2026-12-26-v8 stopped at the facts, "the editor's link could not be read". The link was fine: published 17:55, and a midday post may use nothing after 15:29. One counted attempt, no tokens.
+- Cause: the cutoff was first read when the facts were fetched, inside the build. Nothing compared the two times when the story was declared or started.
+- Rule: a test build whose story came out after its post's cutoff stops at the switch check, with both times named. `validation_gate.py --add <slug> --link <url>` refuses it before it is queued. The story goes to a later edition; its first attempt still counts (`moved` in studio/benchmarks/milestone-v2.json).
+- Check: engine/test_validation_gate.py.
+
+## E-558 · 2026-12-26 · The cover's own date asked for a fact again
+- Symptom: midday-2026-12-26-v6: the desk listed "26 December" on slide 1, called it right, and the post was refused for a figure without a fact.
+- Cause: E-551 knew the whole label ("24 December · Evening"), not the day alone.
+- Rule: the post's own day on slide 1, which the desk calls right, needs no fact. Another day, another slide or a wrong day still does.
+- Check: engine/test_own_facts.py.

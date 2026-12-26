@@ -12315,6 +12315,57 @@
     "wall",
     "zone"
    ]
+  },
+  "E1243": {
+   "name": "row of boxed generator sets in a top picture band",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "generator",
+    "photo",
+    "row",
+    "sets",
+    "zone"
+   ]
+  },
+  "E1244": {
+   "name": "engineer lifting the tarp off the generator in a factory hall, top band",
+   "aliases": [],
+   "concepts": [
+    "engineer",
+    "factory",
+    "generator",
+    "hall",
+    "lift",
+    "off",
+    "tarp",
+    "zone"
+   ]
+  },
+  "E1245": {
+   "name": "pale modern institutional building facade in a top band",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "facade",
+    "institutional",
+    "modern",
+    "pale",
+    "zone"
+   ]
+  },
+  "E1246": {
+   "name": "text-led slide with a dark blank display wall as a foot band",
+   "aliases": [],
+   "concepts": [
+    "blank",
+    "dark",
+    "display",
+    "foot",
+    "text-l",
+    "wall",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -15063,12 +15114,12 @@
    "elements": [
     "E1225",
     "E1226",
-    "E1239",
+    "E1243",
     "E171",
-    "E1240",
-    "E1241",
+    "E1244",
+    "E1245",
     "E039",
-    "E1242",
+    "E1246",
     "E1141"
    ],
    "phrases": [

@@ -37,3 +37,16 @@ def test_add_declares_a_story_with_a_siblings_switches_and_keeps_the_layout():
     new = vg.add("premarket-2099-12-28-v2", text)
     assert vg.check("premarket-2099-12-28-v2", TEST, json.loads(new))[0]
     assert len(new.splitlines()) == len(text.splitlines()) and vg.add("premarket-2099-12-28-v2", new) == new
+
+
+def test_a_story_newer_than_its_posts_cutoff_is_refused_before_it_is_queued(tmp_path, monkeypatch):
+    """midday-2026-12-26-v8 (E-557): a story of 17:55 can't be told by a midday post"""
+    link, two = "https://example.com/gold.html", "https://example.com/two.html"
+    (tmp_path / "news/morning/2026-12-26").mkdir(parents=True)
+    (tmp_path / "news/morning/2026-12-26/candidates.json").write_text(json.dumps({"candidates": [
+        {"newest": "2026-12-26T17:55:32+05:30", "links": [link]}, {"newest": "2026-12-26T17:55:32+05:30", "links": [two, "https://example.com/early.html"]}]}))
+    monkeypatch.setattr(vg, "ROOT", tmp_path)
+    ok, why = vg.check("midday-2026-12-26-v8", {**TEST, "note": f"Editor's story link: {link}"}, ROUTING)
+    assert not ok and "17:55" in why and "Nothing was bought" in why
+    assert vg.late("evening-2026-12-26-v2", link) == "" and vg.late("midday-2026-12-26-v8", two) == ""
+    assert vg.late("midday-2026-12-26-v8", None) == "" and vg.late("midday-2026-12-26-v8", "https://example.com/other") == ""

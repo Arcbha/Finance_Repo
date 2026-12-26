@@ -535,11 +535,11 @@
  "recheck-836052f2e93473bae5d7": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T14:26:12+00:00",
   "req": "build-20261226-191903-midday-2026-12-26-v6",
   "attempt": "51958731486.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Jakson Powergen, a Noida-based Jakson Group company that makes diesel generators, has privately filed draft IPO papers with Sebi and the stock exchanges.\", \"why\": \"The slides say the confidential route lets Sebi review the draft and give feedback before it is made public, though they do not say why the company wants to raise money.\", \"soWhat\": \"I cannot assess or apply to the offer yet because its size and structure are still private, though it may come in a market where IPO fundraising has hit records.\", \"confusions\": [{\"slide\": 2, \"line\": \"Power source\", \"why\": \"This loose label sits beside 'Cummins' with no column heading, and 'Engine source' already labels the row, so I had to guess whether it means Cummins supplies the engines or is something else.\"}, {\"slide\": 2, \"line\": \"5 kVA to the top rating\", \"why\": \"The row does not give the upper figure, so I had to assume 'the top rating' means the 3,750 kVA in the text above.\"}, {\"slide\": 2, \"line\": \"builds diesel generators across power ratings\", \"why\": \"'Across power ratings' names no range or number of ratings, so the headline reads as unfinished.\"}], \"repeats\": [], \"score\": 3}",
@@ -560,6 +560,43 @@
        "requests": 2,
        "session_pct": 1.0,
        "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-a741fd9efc01d22e7737": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T15:56:57+00:00",
+  "req": "build-20261226-210801-midday-2026-12-26-v6",
+  "attempt": "51970466614.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Jakson Powergen, a generator maker, has privately sent Sebi a draft of its IPO papers.\", \"why\": \"It used the confidential filing route, where Sebi reviews the draft privately and gives feedback before an updated version is made public.\", \"soWhat\": \"I can't yet read the draft or judge the offer, since its size and structure are still private, so I should wait for the public filing.\", \"confusions\": [{\"slide\": 1, \"line\": \"Buyers cannot read it yet.\", \"why\": \"Coming right after \\\"The generator maker\\\", \\\"Buyers\\\" could mean generator customers, so I had to infer that it means people who might buy the IPO shares.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"26 December\",\"fact\":\"none\",\"ok\":true},{\"slide\":2,\"figure\":\"5 kVA\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"3,750 kVA\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"IV+\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":1,\"set\":{\"dek\":\"The generator maker sent Sebi a draft. It stays private from IPO investors for now.\"}}],\"question\":{\"slide\":1,\"understood\":true,\"missing\":\"none\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 1 matches the pack, and slide 2's rewritten words and figures settle the last review.\"},\"motion\":{\"review\":\"pass: The green tarpaulin gently swells and settles, while the generator, engineer, background and text stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2484,
+        "cache_read": 0,
+        "cache_write": 7804,
+        "total": 10292
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
        "account": "main",
        "outcome": "ok"
       }

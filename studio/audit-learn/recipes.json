@@ -4910,24 +4910,6 @@
  ],
  "Loop moves throughout": [
   {
-   "post": "evening-2026-12-11-cover",
-   "kind": "loop",
-   "at": "2026-12-13T07:54:07Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "motion.action",
-     "from": "the glint slides along the blade from guard to tip and back while the blade stay",
-     "to": "the glint slides along the blade from guard to tip and back, the blade tilts a f"
-    },
-    {
-     "path": "motion.review",
-     "from": null,
-     "to": "pass: glint travels guard to tip and back, his eyes narrow and widen, grip tight"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-19-cover",
    "kind": "loop",
    "at": "2026-12-19T09:04:29Z",
@@ -4968,6 +4950,19 @@
    "post": "midday-2026-12-24-v2-cover",
    "kind": "loop",
    "at": "2026-12-26T08:26:14Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.free",
+     "from": null,
+     "to": "True"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-26-v6-cover",
+   "kind": "loop",
+   "at": "2026-12-26T15:55:08Z",
    "changed": 1,
    "changes": [
     {

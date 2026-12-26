@@ -1,0 +1,26 @@
+{
+  "step": "facts",
+  "status": "failed",
+  "problems": [
+    "0 source(s) in studio/carousels/midday-2026-12-26-v8/sources (1 refused)",
+    "the editor's link could not be read"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 0.4,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v8/subject.json": "b57fe2f7ad50805a265112171457cdadedb97fb249c7dc473e05417f0faafc63"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v8/facts.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v8/notes.md": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v8/subject.json": "b57fe2f7ad50805a265112171457cdadedb97fb249c7dc473e05417f0faafc63"
+  },
+  "at": "2026-12-26T16:10:19+00:00",
+  "req": "build-20261226-210802-midday-2026-12-26-v8",
+  "attempt": "51972041218.1"
+}

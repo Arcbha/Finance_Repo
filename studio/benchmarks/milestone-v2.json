@@ -3,7 +3,7 @@
  "brief": "Archit, 26 Dec 2026 12:22 IST: average 110,000 tokens or less, at most 7 attempts across the five, average direct spend $0.20 or less, reader 4/5 or better, no repeat purchases, every quality requirement. Failed attempts always count; no cherry-picking; no reset after fixes.",
  "opened": "2026-12-26T12:22:04+05:30",
  "start": "evening-2026-12-24-v5",
- "rule": "The first five fresh stories in queue order, fixed before any builds: evening-2026-12-24-v5 and midday-2026-12-26-v4 (PR 742), then the next three from the 26 Dec news gather (PR 744). Later fresh stories are appended in queue order. A listed story stays listed: one that stops for good counts as a failure, never replaced. Older reworks never count.",
+ "rule": "The first five fresh stories in queue order, fixed before any builds: evening-2026-12-24-v5 and midday-2026-12-26-v4 (PR 742), then the next three from the 26 Dec news gather (PR 744). Later fresh stories are appended in queue order. A listed story stays listed: one that stops for good counts as a failure, never replaced. Older reworks never count. A story whose edition had to change keeps its place, and the attempts of its first name still count (moved).",
  "targets": {
   "avg_tokens": 110000,
   "attempts": 7,
@@ -16,8 +16,8 @@
   "midday-2026-12-26-v5",
   "midday-2026-12-26-v6",
   "midday-2026-12-26-v7",
-  "midday-2026-12-26-v8",
-  "midday-2026-12-26-v9"
+  "evening-2026-12-26-v2",
+  "evening-2026-12-26-v3"
  ],
  "titles": {
   "evening-2026-12-24-v5": "Index fund outflows",
@@ -25,14 +25,17 @@
   "midday-2026-12-26-v5": "Three mainboard IPOs open Monday",
   "midday-2026-12-26-v6": "Jakson Powergen files IPO papers",
   "midday-2026-12-26-v7": "Karur Vysya Bank mobile banking news",
-  "midday-2026-12-26-v8": "RBI weighs relief for gold loan lenders",
-  "midday-2026-12-26-v9": "India-EU trade deal and duty-free exports"
+  "evening-2026-12-26-v2": "RBI weighs relief for gold loan lenders",
+  "evening-2026-12-26-v3": "India-EU trade deal and duty-free exports"
  },
  "links": {
   "midday-2026-12-26-v5": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-calendar-3-public-issues-worth-rs-1015-crore-to-open-for-subscription-next-week/articleshow/137053746.cms",
   "midday-2026-12-26-v6": "https://economictimes.indiatimes.com/markets/ipos/fpos/diesel-generator-manufacturer-jakson-powergen-confidentially-files-ipo-papers-with-sebi/articleshow/137053628.cms",
   "midday-2026-12-26-v7": "https://www.livemint.com/market/stock-market-news/717-rally-in-5-yrs-karur-vysya-bank-stock-in-focus-due-mobile-banking-app-services-news-heres-what-happened-11798262889483.html",
-  "midday-2026-12-26-v8": "https://www.livemint.com/industry/banking/gold-prices-slide-lenders-feel-the-heat-why-rbi-is-weighing-relief-for-gold-loan-nbfcs-borrowers-11798285244218.html",
-  "midday-2026-12-26-v9": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-eu-free-trade-agreement-fta-tariff-cuts-services-digital-trade-intellectual-property-customs-msmes-carbon-border-tax/articleshow/137059730.cms"
+  "evening-2026-12-26-v2": "https://www.livemint.com/industry/banking/gold-prices-slide-lenders-feel-the-heat-why-rbi-is-weighing-relief-for-gold-loan-nbfcs-borrowers-11798285244218.html",
+  "evening-2026-12-26-v3": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-eu-free-trade-agreement-fta-tariff-cuts-services-digital-trade-intellectual-property-customs-msmes-carbon-border-tax/articleshow/137059730.cms"
+ },
+ "moved": {
+  "evening-2026-12-26-v2": "midday-2026-12-26-v8"
  }
 }

@@ -92,11 +92,33 @@
     "07.png": "81deb682c5a4af5955c0c2a6cef076cea9cc39425bf272a663b34b6c97f31cd4",
     "08.png": "3a8be6cab939395666b11fea9b20fea5a72e6cec3063177b65d2a42856d8d0c9"
    }
+  },
+  {
+   "at": "2026-12-26T15:56:55+00:00",
+   "req": "build-20261226-210801-midday-2026-12-26-v6",
+   "attempt": "51970466614.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: heading, dek, rows rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "ebb7094983b5769e4e6018204ca5d5806a82b1ed26e5fd7abee497d0ab05930e",
+    "02.png": "004126f78f9a768868b8aaf34dc94043ace9f6110f670ace3670d51045302e4f",
+    "03.png": "ef5f1bd46060f01b28170f5a3463e8d3a1c337995fd1936865e0fa7d9c0b028c",
+    "04.png": "d73a3b21cade9997104835ba42b76636bfb423002aa81f0e271668cda43484e3",
+    "05.png": "0c5764f08dae0d774ec5563952dccedd8a310b17c86183fb92cc9eaf0d879a22",
+    "06.png": "42c1f8fe3a7c062c6390af09fd2b0de8d0bdee1e5c7b60124b319c03de959fb7",
+    "07.png": "81deb682c5a4af5955c0c2a6cef076cea9cc39425bf272a663b34b6c97f31cd4",
+    "08.png": "3a8be6cab939395666b11fea9b20fea5a72e6cec3063177b65d2a42856d8d0c9"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 3
+  "changed": 4,
+  "repair": 1
  },
  "decisions": [
   {
@@ -140,6 +162,29 @@
    "action": "changed",
    "why": "slides 2 changed since the last look",
    "slides": [
+    2
+   ]
+  },
+  {
+   "at": "2026-12-26T15:56:04+00:00",
+   "req": "build-20261226-210801-midday-2026-12-26-v6",
+   "attempt": "51970466614.1",
+   "action": "repair",
+   "why": "slides 1 changed, but 1 finding(s) of the last look are still open",
+   "slides": [
+    1
+   ]
+  },
+  {
+   "at": "2026-12-26T15:56:56+00:00",
+   "req": "build-20261226-210801-midday-2026-12-26-v6",
+   "attempt": "51970466614.1",
+   "action": "changed",
+   "why": "slides 1, 2 changed since the last look; 2 in its own words",
+   "slides": [
+    1
+   ],
+   "own": [
     2
    ]
   }
@@ -273,6 +318,33 @@
      "id": "s2-copy-desk",
      "slide": 2,
      "what": "desk: Remove stray 'Power source', capitalise IV+, print 3,750 kVA in the ratings row, and complete the headline."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T15:57:24+00:00",
+   "req": "build-20261226-210801-midday-2026-12-26-v6",
+   "attempt": "51970466614.1",
+   "action": "changed",
+   "slides": [
+    1
+   ],
+   "engine": "2ce4dcec99fa",
+   "files": {
+    "01.mp4": "ebb7094983b5769e4e6018204ca5d5806a82b1ed26e5fd7abee497d0ab05930e",
+    "02.png": "004126f78f9a768868b8aaf34dc94043ace9f6110f670ace3670d51045302e4f",
+    "03.png": "ef5f1bd46060f01b28170f5a3463e8d3a1c337995fd1936865e0fa7d9c0b028c",
+    "04.png": "d73a3b21cade9997104835ba42b76636bfb423002aa81f0e271668cda43484e3",
+    "05.png": "0c5764f08dae0d774ec5563952dccedd8a310b17c86183fb92cc9eaf0d879a22",
+    "06.png": "42c1f8fe3a7c062c6390af09fd2b0de8d0bdee1e5c7b60124b319c03de959fb7",
+    "07.png": "81deb682c5a4af5955c0c2a6cef076cea9cc39425bf272a663b34b6c97f31cd4",
+    "08.png": "3a8be6cab939395666b11fea9b20fea5a72e6cec3063177b65d2a42856d8d0c9"
+   },
+   "blocking": [
+    {
+     "id": "s1-facts-desk",
+     "slide": 1,
+     "what": "desk: 26 December has no confirmed fact: remove it"
     }
    ]
   }

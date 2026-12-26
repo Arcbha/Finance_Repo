@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T15:20:02+00:00",
+ "at": "2026-12-26T16:10:49+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,10 +24,10 @@
  "all": {
   "stories": 7,
   "certified": 2,
-  "attempts": 14,
-  "tokens_per_post": 191918,
+  "attempts": 16,
+  "tokens_per_post": 197064,
   "usd_per_post": 0.3078,
-  "reader_lowest": 3,
+  "reader_lowest": 4,
   "repeats": 0
  },
  "stories": [
@@ -68,12 +68,12 @@
    "slug": "midday-2026-12-26-v6",
    "title": "Jakson Powergen files IPO papers",
    "state": "failed",
-   "attempts": 4,
-   "tokens": 137017,
+   "attempts": 5,
+   "tokens": 147309,
    "usd": 0.2061,
-   "reader": 3,
+   "reader": 4,
    "repeats": 0,
-   "why": "n't give the upper figure, so I had to guess that \"the top rating\" means the 3; reader score 3 < 4; desk: slide 2: Remove the stray 'Power source', cap repair done review failed slide 2: ‘builds diese"
+   "why": "(s) of the last look are still open; slide 2: desk: Remove stray 'Power source', capitalise IV+, print 3,750 kVA in the ratings row, and complete the he repair done review failed slide 1 · reader: “Bu"
   },
   {
    "slug": "midday-2026-12-26-v7",
@@ -89,13 +89,13 @@
   {
    "slug": "midday-2026-12-26-v8",
    "title": "RBI weighs relief for gold loan lenders",
-   "state": "queued",
-   "attempts": 0,
+   "state": "failed",
+   "attempts": 1,
    "tokens": 0,
    "usd": 0,
    "reader": null,
    "repeats": 0,
-   "why": ""
+   "why": "readiness done market done selection done facts failed 0 source(s) in studio/carousels/midday-2026-12-26-v8/sources (1 refused); the editor's link could not be read"
   },
   {
    "slug": "midday-2026-12-26-v9",

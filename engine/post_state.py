@@ -230,6 +230,35 @@ def stuck(state):
     return ""
 
 
+def cells(value):
+    """a printed field as one flat text, a table row read across: the reader quoted "Cummins Power source" off two cells"""
+    import repair
+    return repair.flat(" ".join(" ".join(str(x.get(k) or "") for k in ("name", "value", "change", "text")) if isinstance(x, dict) else str(x)
+                                for x in (value if isinstance(value, list) else [value])))
+
+
+def never_printed(d, state, changed):
+    """a line two looks running could not follow, still printed though the last one wrote new words without it: the engine did not print
+    them, and a third look asks the same. Jakson's table kept a cell the review had dropped, and three looks went on it (E-570). Asked once
+    is not enough: other words on the slide often answer it, and such looks passed (evening-2026-12-21-v4, midday-2026-12-20-v2)"""
+    import repair
+    import repair_round
+    last = (state.get("looks") or [])[-2:]
+    if len(last) < 2 or any("asked" not in x for x in last):
+        return ""
+    spec = read(d / "carousel.json")
+    written = repair_round.finished_words(d, spec)
+    before = [(n, repair.flat(line)) for n, line in last[0]["asked"]]
+    for n, line in last[1]["asked"]:
+        quote = repair.flat(line)
+        if n not in changed or n not in written or not quote or not any(n == m and was and (quote in was or was in quote) for m, was in before):
+            continue
+        for k, v in repair_round.printed(spec["slides"][n - 1]).items():
+            if k in written[n] and quote in cells(v) and quote not in cells(written[n][k]):
+                return f"slide {n} still prints “{line[:90]}”: two looks could not follow it, and the words the last one wrote instead are not on the slide"
+    return ""
+
+
 OWN = re.compile(r"slide (\d+): (?:(?:the follow line in its plain form|the follow slide prints the review's own line|"
                  r"[a-z, ]+ rewritten in the review's own words)(?:; )?)+$")
 
@@ -285,7 +314,7 @@ def decide(slug):
     open_ = blockers(d) or []
     if open_:
         return go("repair", f"slides {names} changed, but {len(open_)} finding(s) of the last look are still open", changed, pictures, open_)
-    held = refused_before(d, state, changed) or stuck(state)
+    held = refused_before(d, state, changed) or stuck(state) or never_printed(d, state, changed)
     if held:
         return go("hold", held, changed, pictures)
     ids = moved_facts(d, old)
@@ -328,8 +357,11 @@ def looked(slug, decision):
     d = ROOT / "studio/carousels" / slug
     state = read(state_file(d))
     found = [{"id": finding_id(f), "slide": f.get("slide"), "what": f["what"][:200]} for f in blockers(d) or []]
+    # the reader's own questions of this look: those of a slide it was not shown are the look's before it
+    asked = [[c["slide"], str(c["line"])] for c in read(d / "cold-read.json").get("confusions") or []
+             if isinstance(c, dict) and c.get("line") and isinstance(c.get("slide"), int) and (decision["action"] == "full" or c["slide"] in decision["changed"])]
     row = {**paid_calls.stamp(), "action": decision["action"], "slides": decision["changed"], "engine": engine(),
-           "files": repair_round.exported(d), "blocking": found}
+           "files": repair_round.exported(d), "blocking": found, "asked": asked}
     paid_calls.write_json(state_file(d), {**state, "looks": [*state.get("looks", []), row][-KEEP:]})
 
 

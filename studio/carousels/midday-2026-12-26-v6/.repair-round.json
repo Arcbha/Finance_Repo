@@ -1,48 +1,20 @@
 {
- "at": "2026-12-26T14:26:11+00:00",
- "req": "build-20261226-191903-midday-2026-12-26-v6",
- "attempt": "51958731486.1",
- "asked": true,
+ "at": "2026-12-26T15:56:55+00:00",
+ "req": "build-20261226-210801-midday-2026-12-26-v6",
+ "attempt": "51970466614.1",
+ "asked": false,
  "stages": {
-  "loop": {
-   "status": "done",
-   "fixed": [],
-   "left": [
-    {
-     "owner": "animation",
-     "slide": 1,
-     "what": "the action stopped for part of the clip; a band of the picture slid as one piece [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
-     "drop": []
-    }
-   ],
-   "asked": false,
-   "retry": false,
-   "seen": {
-    "01.png": "269cd02c6b0967cae698d6caf8a161731007c10ecf960e0012dd1096883548d9",
-    "02.png": "6a325cc315aa96b5bc2bfa6472ed7570057ee1f29fdbd044b79cd4e698debaf5",
-    "03.png": "8a1a1f5e8881761e4ea8e58bf2e432597f747df024c1d5aaa46f5e43ac5d159a",
-    "04.png": "d73a3b21cade9997104835ba42b76636bfb423002aa81f0e271668cda43484e3",
-    "05.png": "af4a1e5591cd4225eca757295ec62f6b69130604cd38139e272fab3a412bdd22",
-    "06.png": "656fe05cfe63c5a6bd79fc21811ca6f6fb73259f4964188432a78c824d4e7f22",
-    "07.png": "780f0d2edc922b9f1187d46075ff4428a4514208e48eaeb88ade1a4e7ac3254e",
-    "08.png": "3a8be6cab939395666b11fea9b20fea5a72e6cec3063177b65d2a42856d8d0c9"
-   },
-   "pictures": [],
-   "clips_refused": "the action stopped for part of the clip; a band of the picture slid as one piece"
-  },
   "review": {
    "status": "done",
-   "second": true,
-   "open": 3,
    "fixed": [
-    "slide 2: dek, rows rewritten in the review's own words"
+    "slide 2: heading, dek, rows rewritten in the review's own words"
    ],
    "left": [],
    "asked": false,
    "retry": true,
    "seen": {
-    "01.png": "269cd02c6b0967cae698d6caf8a161731007c10ecf960e0012dd1096883548d9",
-    "02.png": "296e997682bc91131eab69b105bc4e0e8da3daed814aafd5bf149089185240c9",
+    "01.mp4": "ebb7094983b5769e4e6018204ca5d5806a82b1ed26e5fd7abee497d0ab05930e",
+    "02.png": "aa82e9d9cf31ec7ce5697496df86f0602f7169e266daa3bb4760c4dc8f8057d4",
     "03.png": "ef5f1bd46060f01b28170f5a3463e8d3a1c337995fd1936865e0fa7d9c0b028c",
     "04.png": "d73a3b21cade9997104835ba42b76636bfb423002aa81f0e271668cda43484e3",
     "05.png": "0c5764f08dae0d774ec5563952dccedd8a310b17c86183fb92cc9eaf0d879a22",
@@ -53,7 +25,5 @@
    "pictures": []
   }
  },
- "bought": [
-  "clip"
- ]
+ "bought": []
 }

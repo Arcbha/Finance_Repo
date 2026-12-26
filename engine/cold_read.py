@@ -263,22 +263,27 @@ def money_gate(slug):
         return [f"preflight could not read the post: {type(exc).__name__} {exc}"]
 
 
+MONTHS = "January February March April May June July August September October November December".split()
 LABEL = re.compile(r"\W*\d{1,2} [A-Z][a-z]+(?: 20\d\d)?\s*[·•|–-]\s*(?:Open|Close|Midday|Evening)\W*")
 
 
-def without_label(desk):
+def without_label(desk, slug=""):
     """the desk listed the cover's own date label ("24 December · Evening") among the figures and found no fact for it. Code writes that label,
-    no fact holds it, and the post stopped with a reader at 5 of 5 (evening-2026-12-24-v2, E-551) → the desk's answer without that row"""
+    no fact holds it, and the post stopped with a reader at 5 of 5 (evening-2026-12-24-v2, E-551) → the desk's answer without that row.
+    The day alone ("26 December") on slide 1, which the desk itself calls right, is the same label (midday-2026-12-26-v6, E-558)"""
     if not isinstance(desk, dict) or not isinstance(desk.get("figures"), list):
         return desk
-    return {**desk, "figures": [f for f in desk["figures"] if not (isinstance(f, dict) and LABEL.fullmatch(str(f.get("figure") or "")))]}
+    day = re.search(r"20\d\d-(\d\d)-(\d\d)", str(slug))
+    own = f"{int(day[2])} {MONTHS[int(day[1]) - 1]}" if day else None
+    label = lambda f: LABEL.fullmatch(str(f.get("figure") or "")) or own and f.get("ok") and str(f.get("slide")) == "1" and str(f.get("figure")).strip() == own  # noqa: E731
+    return {**desk, "figures": [f for f in desk["figures"] if not (isinstance(f, dict) and label(f))]}
 
 
 def save_desk(slug, desk, reader_bad, reader="claude", gates=()):
     """the desk half of a combined reply → desk.md '## Final' in the form jobs.py done reads. PASS only when the desk passes AND
     the fresh read passes (the desk never passes a post whose fresh read fails, E-105) AND every printed figure has a fact."""
     d = ROOT / "studio/carousels" / slug
-    desk = without_label(desk) if isinstance(desk, dict) else {}
+    desk = without_label(desk, slug) if isinstance(desk, dict) else {}
     fixes = [f for f in (desk.get("fixes") or []) if isinstance(f, dict)][:3]
     unbacked = [f for f in (desk.get("figures") or []) if isinstance(f, dict)
                 and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none"))]
