@@ -122,6 +122,7 @@ for _ in 1 2 3 4 5; do
   sleep 2
 done
 [ -n "$ok" ] || unavailable "DeepSeek Flash did not answer (HTTP ${code:-none})"
+[ "$workers" = claude ] || [ -z "${SLUG:-}" ] || python3 engine/step_result.py start-up "$SLUG" "$tmp/preflight.json" || true
 
 fi
 

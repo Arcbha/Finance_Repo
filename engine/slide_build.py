@@ -36,6 +36,7 @@ import early_checks  # noqa: E402
 import paid_calls  # noqa: E402
 import period_months  # noqa: E402
 import post_budget  # noqa: E402
+import step_result  # noqa: E402
 
 BLOCKS = ("rows", "numbered", "bullets", "para")
 FIELDS = ("layout", "kicker", "heading", "dek", "block", "rows", "items", "bullets", "copy", "picture", "art", "motif")
@@ -1613,6 +1614,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         else:
             (answer, u), key, reused = paid_calls.ask(folder(slug), "slides", "deepseek", [SYSTEM, msg], lambda: list(ask(msg)))
             keys.append(key)
+            if not reused:
+                step_result.deepseek_call(slug, "slides-again" if rnd else "slides", u)
         calls, u = (calls, {}) if reused else (calls + 1, u)
         used["input"] += int(u.get("input_tokens") or 0)
         used["output"] += int(u.get("output_tokens") or 0)

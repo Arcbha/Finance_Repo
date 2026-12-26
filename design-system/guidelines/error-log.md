@@ -3781,3 +3781,52 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: when two looks running could not follow a line, and it is still printed though the last one wrote that field without it, no further look is bought: the review stops free and names the line. Asked once is not enough, other words on the slide often answer it.
 - Measured on 42 saved looks whose slides are kept: it holds one, Jakson's last, and none that passed. Holding after the first question would have held four, two of which passed.
 - Check: engine/test_never_printed.py (`post_state.never_printed`).
+## E-555 · 2026-12-26 · The review's corrected table was thrown away, and three more looks were paid for the same two cells
+- Symptom: midday-2026-12-26-v6 slide 2 kept "Cummins · Power source" and "5 kVA to the top rating" through four looks (29,057 tokens for the last three), although the first one gave the right cells.
+- Cause: `repair.check_patch` took a table value over only when neither side held a figure, and could not take a label away. It dropped both without a word and reported "rows rewritten"; the dek beside them was then refused for a lost figure.
+- Rule: a table value may be said in full when it keeps every figure it had and each new one stands on the slide or in its fact. A label without a figure on one row alone goes when the new row has none.
+- Also: a Roman numeral is no shouted word (`carousel.CAPS_OK`); `preflight._decap` printed "CPCB iv+" and the review asked for it three times.
+- Check: engine/test_table_repair.py. On the saved answer, the first correction now passes whole.
+
+## E-556 · 2026-12-26 · A tarpaulin pulled tight had no free motion
+- Symptom: the same post bought a clip that slid as one piece, and would have ended with a still cover.
+- Cause: a tight sheet shows too little ripple, and code tried nothing else.
+- Rule: cloth that hangs over a thing and shows no ripple swells from the ground instead; flags and curtains do not.
+- Check: engine/test_table_repair.py.
+## E-547 · 2026-12-26 · The review's own sentence was refused for "capped", and a second look was bought on half a correction
+- Symptom: evening-2026-12-18-v2, slide 3. The review wrote a new second line and a new body. The second line was printed; "That capped nine straight trading sessions of gains" was refused with "capped what: the quantity or the price?". The old body the reader had asked about stayed, and the next look (11,182 tokens) asked about it again.
+- Cause: the plain-words check reads every "capped" as a limit.
+- Rule: "capped" followed by sessions, a run, a rally, a streak or gains ends them and needs no "of what". A limit still does.
+- Measured: on the saved reply both lines are printed now. Whether the next look would have passed is unknown; the cover had an open question too (E-508).
+- Check: engine/test_capped_run.py.
+
+## E-548 · 2026-12-26 · Five right sentences of the paid review were refused by checks that misread them
+- Symptom: of 153 slides the review's desk reworded since 25 December, 13 were still refused in whole or in part. Eight refusals were right or a matter of length. Five were wrong: "gaining over 18%" read as "% of what", "₹26,300 crore of that" under one sum, "cash-free" said as "without its cash", six IPOs' joint sum taken for the heading's company, and a table's row of words moved into the line above.
+- Rule: each check knows that one case and still refuses its neighbours: two sums above "that", any other "without" beside a figure, a sum the line does not count itself, a table row with a figure.
+- Measured: 845 saved slides give the same 1,112 findings before and after. No saved look is counted: only one of the five was followed by a look on the same line.
+- Check: engine/test_paid_words_kept.py.
+
+## E-560 · 2026-12-26 · The order for a cover clip never named the words' space
+- Symptom: 10 of the 29 first cover clips from 20 to 26 December moved behind the words and were refused.
+- Cause: the clip model gets the picture without its words, and its order said only that "the text fields" stay still.
+- Rule: a new cover's order says which area stays empty. A clip already bought keeps its order, so none is bought twice. How many refusals this prevents is unknown until new clips are bought.
+- Check: engine/test_cover_build.py.
+
+## E-561 · 2026-12-26 · A finished post was stopped for a line that a later post had copied
+- Symptom: evening-2026-12-24-v2 had passed its review. Its tenth build stopped at "Follow slide": its last line echoes midday-2026-12-26-v5, which was planned nine hours after it.
+- Cause: the check held every post against every other one, whoever wrote first.
+- Rule: the later writer yields. A post keeps the lines it already holds against posts planned after its own plan. A line written now is held against everybody, and so is a post without a plan row.
+- Check: engine/test_plan_false_refusals.py. Of 34 saved posts with a plan row, only this one changes from refused to free. Both posts have fresh lines by hand since PR 772, so nothing changes today.
+
+## E-562 · 2026-12-26 · A cover that was already set kept its picture under the wordmark
+- Symptom: midday-2026-12-25-v2 still stopped at the render on "Header contrast (pixels)" for slide 1 after E-519.
+- Cause: E-519 moves the picture only where a cover is first set. For a cover already set, autofix.py only chose another ink, and none reads on a dark head.
+- Rule: for that failure on slide 1, code sets the chosen cover again with E-519's own rule when it would move the picture, then chooses the ink. A cover filmed as it is, or already lower, stays.
+- Check: engine/test_lower_set_cover.py.
+
+## E-563 · 2026-12-26 · DeepSeek's facts and slide words had no step row
+- Symptom: Account 2 counted 255,163 of 2,170,589 tokens of 26 December that receipts hold and step rows miss, all DeepSeek. Totals were right; the cost per stage was not.
+- Cause: the fact, reserve fact and slide words calls wrote no row, and a repair's row left out the cached input.
+- Rule: every answered DeepSeek request writes one row with all the provider counted (`step_result.deepseek_call`). A saved answer used again writes none, and a row that can't be written never stops a build. Receipts stay the source for totals.
+- To confirm on the next paid build: its report says "deepseek n = n".
+- Check: engine/test_step_gaps.py; free report: `python3 engine/step_gaps.py <build id or post>`.

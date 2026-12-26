@@ -1121,13 +1121,8 @@ def send(message):
 
 def book(d, name, usage):
     """the call in the post's step ledger: test 18's was billed and in no stage record"""
-    import step_result as sr
-    n_in, n_out = (int(usage.get(k) or 0) for k in ("input_tokens", "output_tokens"))
-    try:
-        sr.record(Path(d).name, sr.StepResult(name, "done", purpose="repair", calls=[
-            sr.call("deepseek", name, purpose="repair", tokens=n_in + n_out or None, detail={"input": n_in, "output": n_out})]))
-    except (OSError, ValueError) as exc:
-        print(f"(step row not written: {exc})", file=sys.stderr)
+    import step_result
+    step_result.deepseek_call(Path(d).name, name, usage, purpose="repair")
 
 
 TOO_LONG = re.compile(r"\d+ words (?:on the slide|exceed)|the headline names nothing a reader can check")
@@ -1684,6 +1679,19 @@ def with_meaning(old, new, worse):
     return out
 
 
+def rows_kept(s, patch):
+    """the review moved a table's row of words into the line above and left the rows with figures: "EBITDA · Profit before interest …" went to
+    the dek, and its two relabelled rows were refused for their count (evening-2026-12-25-v2 slide 5) → the slide's rows that stay, or []"""
+    rows, new = s.get("rows") or [], patch.get("rows") or []
+    if not (isinstance(new, list) and 2 <= len(new) < len(rows) and all(isinstance(r, dict) for r in [*rows, *new])):
+        return []
+    left = [r for r in rows if repair.numbers(r)]
+    gone = [r for r in rows if not repair.numbers(r)]
+    dek = str(patch.get("dek") or s.get("dek") or "").lower()
+    same = len(left) == len(new) and all(repair.numbers(a.get("value")) == repair.numbers(b.get("value")) for a, b in zip(left, new))
+    return left if same and all(str(r.get("name") or "?").lower() in dek for r in gone) else []
+
+
 def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     """one slide's answer, checked and put on the slide → (what changed, why it was refused). theirs: the review's own words, written with
     every confirmed fact beside it. Its "closed at ₹349.80 on 18 December" was refused because slide 6 cites another fact, and the
@@ -1738,6 +1746,12 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if set(patch) - {"heading", "dek", body}:
             return "", "changed a field that is not printed"
+        if theirs and body == "rows" and (left := rows_kept(s, patch)):
+            spec["slides"][n - 1] = {**s, "rows": left}
+            note, why = one_answer(spec, n, found, patch, pack, cover, True)
+            if why:
+                spec["slides"][n - 1] = s
+            return note, why
         if body in patch:
             old, new = len(s.get(body) or []), len(patch[body]) if isinstance(patch[body], list) else 0
             if new != old and not (body == "copy" and 0 < new <= max(old, 2)):

@@ -42,6 +42,7 @@ UP = re.compile(r"\b(rose|rise|rises|rising|up|gain|gains|gained|higher|jump|jum
 DOWN = re.compile(r"\b(fell|fall|falls|falling|down|drop|dropped|drops|lower|decline|declined|slump|slumped|slid|slide|lose|lost|"
                   r"loss|losses|cut|shrank|shrink|miss|missed|weak|weaker|plunge|plunged|sank|sink|tumble|tumbled|cooled|warning)\b", re.I)
 NEG = re.compile(r"\b(not|no|never|none|without)\b|n't", re.I)
+FREE = re.compile(r"(?i)\b([a-z]+)-free\b")
 SYSTEM = """You fix the words of ONE slide of an Instagram carousel for Indian retail investors (The Rupee Magazine).
 Return ONLY a JSON object, no prose: {"set": {"<field>": <new value>}, "why": "<one line>"}.
 Change only the fields needed to clear the listed failures; leave everything else out of "set".
@@ -132,6 +133,8 @@ def meaning_problem(s, clean, sources):
         old = old if isinstance(old, str) else json.dumps(old, ensure_ascii=False)
         with_fig = " ".join(x for x in fig_meaning.clauses(new) if NUM.search(x))
         old_fig = " ".join(x for x in fig_meaning.clauses(old) if NUM.search(x))
+        for x in FREE.findall(" ".join([old_fig, *refs])):      # "a cash-free, debt-free basis" → "without its cash or debt": the same thing said plainly
+            with_fig = re.sub(rf"(?i)\bwithout\b(?=(?:\W+\w+){{0,3}}?\W+{re.escape(x)}\b)", "free of", with_fig)
         if with_fig and len(NEG.findall(with_fig)) > len(NEG.findall(old_fig)):
             return f"field {field} adds a negation next to a figure"
     return ""
@@ -223,12 +226,19 @@ def check_patch(s, patch, sources, unlock=(), drop=(), shorter=False):
                 # a value with a figure is the fact's; one in words only may be said more clearly. "Shares in index" stood through six looks
                 # because the clearer "Stock joining FTSE indices" was dropped here without a word (midday-2026-12-19-v2, E-346)
                 was, said = old.get("value"), new.get("value")
-                if all(isinstance(x, str) and x.strip() and not re.search(r"\d", x) for x in (was, said)):
+                # with a figure it may be said more fully, never with one figure less: "5 kVA to the top rating" stood through four looks because
+                # the review's "5 kVA to 3,750 kVA" was dropped here (midday-2026-12-26-v6, E-555). Its figures must stand on the slide or in its fact
+                if all(isinstance(x, str) and x.strip() for x in (was, said)) and (not re.search(r"\d", was + said) or re.search(r"\d", said) and
+                                                                                  re.search(r"[A-Za-z]{3}", was) and not lost_figures(was, said)
+                                                                                  and not numbers(said) - numbers(public(s)) - numbers(sources)):
                     rows[-1]["value"] = said.strip()
                 # the words under a figure too: "above reported FY26" stood beside a dek the review wrote for "EBITDA margin, FY26" (E-433)
                 was, said = old.get("change"), new.get("change")
                 if all(isinstance(x, str) and x.strip() for x in (was, said)) and not lost_figures(was, said):
                     rows[-1]["change"] = said.strip()
+                # a label without a figure beside one row alone ("Cummins · Power source") goes when the new row has none (E-555)
+                elif isinstance(was, str) and not said and not re.search(r"\d", was) and sum(bool(r.get("change")) for r in s["rows"] if isinstance(r, dict)) == 1:
+                    rows[-1].pop("change")
             clean[k] = rows
         else:
             return None, f"field {k!r} may not change"

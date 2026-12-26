@@ -185,6 +185,12 @@ def headline_issues(headlines, all_lines, companies=()):
             f"(‘{h[:60]}’)" for n, h in headlines if str(h).strip() and not has_anchor(h, names, companies)]
 
 
+# "Pending orders totalled ₹45,000 crore. Its Mobility business accounted for ₹26,300 crore of that.": the one sum told above it is what "that"
+# names (midday-2026-12-17-v3 slide 3). With two sums above, it could be either
+SUM = r"([₹$€]\d[\d,.]*\d(?: (?:crore|lakh|million|billion|trillion))*)"
+PART_OF_THAT = re.compile(SUM + r" of that[.!?…]?$")
+
+
 def referent_issues(slide_lines):
     """slide_lines: [(slide no., [lines in reading order])]. 'This', 'that', 'it' must point back to a thing already named
     on the same slide; a slide's first sentence starting with one, or a verb ending in 'this/that', points at nothing."""
@@ -193,8 +199,13 @@ def referent_issues(slide_lines):
         lines = [" ".join(str(t).replace("*", "").split()) for t in lines if str(t).strip()]
         if lines and re.match(r"(?i)(this|that|these|those|it)\b", lines[0]):
             out.append(f"slide {n}: the slide opens on ‘{lines[0].split()[0]}’ — name the thing first (‘{lines[0][:50]}’)")
+        above = set()
         for t in lines:
             for sent in _sentences(t):
+                whole = {x for x in above if x[0] == part[1][0]} if (part := PART_OF_THAT.search(sent)) else set()
+                above |= set(re.findall(SUM, sent))
+                if len(whole) == 1:
+                    continue
                 if (re.search(r"\b[a-z]+(?:ed|s)?\s+(?:this|that)\s*[.!?…]?$", sent)
                         or re.search(r"\b[a-z]+(?:ed|s)?\s+this\s+(?:in|as|for|on|with|to|into)\b", sent)) \
                         and not re.search(r"\b(?:like|as)\s+(?:this|that)\s*[.!?…]?$", sent):
