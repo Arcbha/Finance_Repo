@@ -1830,6 +1830,26 @@
    "cause": "reader score 3 < 4; desk: slide 7: State the one-year period, and replace the unclear \"It\" and \"that level\" with named words.; desk: slide 7: next year (one year ahead) has no confirmed fact — cite on repair failed left: facts: slide 7: desk: next year (one year ahead) has no confirmed fact: remove it",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-232450-midday-2026-12-25-v2",
+   "slug": "midday-2026-12-25-v2",
+   "at": "2026-12-27T00:25:31+05:30",
+   "stage": "review",
+   "commit": "51247f5a2309d6452655dffb3d864b76999303c4",
+   "cause": "Review: repair · slides 2, 3, 4, 5, 7 changed, but 1 finding(s) of the last look are still open; slide 1: cover loop: fail: The barrier bar swings slightly, but a short striped piece appears left behi",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-233645-evening-2026-12-26-v3",
+   "slug": "evening-2026-12-26-v3",
+   "at": "2026-12-27T00:35:58+05:30",
+   "stage": "review",
+   "commit": "62c9c1c46ce7b2b85e9a3ee33ca9f3462ca077f7",
+   "cause": "slide 1: ‘EU pledges steadier access’ — The headline does not say access to what or for whom, or steadier than what; I had to gues; slide 2: ‘Indian IT and professional services firms get a promise of",
+   "outage": false,
+   "testable": true
   }
  ]
 }
