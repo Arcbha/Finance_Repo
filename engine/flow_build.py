@@ -238,6 +238,9 @@ def bands(pack, filing, look):
     if ago and cur["base"] == cur["in"]["sales"]:  # this quarter's ₹100 is sales alone, so last year's is too
         then["base"] = then["in"]["sales"]
     was = per(then)
+    if ("goods" in cur["out"]) != ("goods" in then["out"]):      # goods read in one year only: the other running costs hold them in the other
+        for k in ("goods", "running"):
+            was["out"].pop(k, None)
     inn, out, places = printed(now["in"], now["out"])
     crore = {k: round(v * cur["base"] / 100) for side in ("in", "out") for k, v in now[side].items()}
     return {"look": look, "in": inn, "out": out, "crore": crore, "places": places, "base": cur["base"], "folded": folded, "ago": ago,
@@ -419,7 +422,9 @@ def run(t, s, **k):
 
 def source_line(f):
     q = f["pack"]["latest"]
-    return f"Source: {short(f['name'])} {f['pack']['basis']} results, {q} quarter · Screener.in · per ₹100, rounded"
+    # the subtitle already says which basis, so the line has room for the duty
+    basis, net = ("", ", after excise duty") if f["filing"]["quarters"][q].get("excise") else (f" {f['pack']['basis']}", "")
+    return f"Source: {short(f['name'])}{basis} results, {q} quarter · Screener.in · per ₹100, rounded{net}"
 
 
 def spec_a(slug, f, b, point, w, scale):
@@ -576,6 +581,8 @@ def notes(slug, f, b, point):
             f"the point of the story: {band_name(point, b).lower()}.\nEvery figure = ₹ crore ÷ {b['base']:,.2f} × 100. Other running costs = total "
             "expenses less the lines shown. Tax = profit before tax less profit for the period (all owners). Other income = profit before tax "
             "less (revenue − total expenses), so it holds a share in associates and one-offs too."
+            + (" Sales and total expenses are after excise duty, which the filing prints inside both."
+               if f["filing"]["quarters"][f["pack"]["latest"]].get("excise") else "")
             + (f" Too thin to draw alone, added to its neighbour: {', '.join(b['folded'])}." if b["folded"] else "") +
             f"\n\n| Line | ₹ crore | per ₹100 | {b['ago'] or 'year ago'} |\n|---|---|---|---|\n{rows}\n\n## Sources\n{src}\n"
             + ("\n## Companies that did not hold\n" + "\n".join(f"- {x}" for x in f["tried"]) + "\n" if f.get("tried") else ""))

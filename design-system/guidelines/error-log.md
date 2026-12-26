@@ -3555,3 +3555,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the free look before a test build counts the different checkable statements of the article (`article.checkable`): a new figure, something that happened, what somebody named said. Fewer than four, and the story is set aside with no model call. Written by Account 2 (A2-20261226-refuse-an-article-with-fewer-than-four-checkable-statements).
 - Left out of its patch: the same stop in the facts stage. It would reach the live midday and evening posts, and the margin is one statement (three refused, four and five finished).
 - Check: engine/test_thin_story.py.
+
+## E-540 · 2026-12-26 · Four well-known companies' results tables could not be read for the daily flow reel
+- Symptom: Reliance, Bharti Airtel, Varun Beverages and Pidilite never held, so the reel's company list ended in the first half of January.
+- Cause: excise duty printed inside both sales and costs (Screener takes it out of both); a sum of costs with no label; a total misread by one digit in the text layer. Found by Account 2 (A2-20261226-five-more-reel-companies-hold-once-the-filing-reader-follows), written again here.
+- Rule: every figure still has to equal Screener's. A total put together from the cost lines counts only when each line was read once and total income less that sum, with the share of associates, is the printed profit before tax. A reel on sales after excise duty says so in its source line. Goods read in one year only are never compared.
+- Left out: Titan. Its quarter holds a ₹671 crore fair-value gain and a ₹490 crore customs benefit, which a viewer would read as normal profit.
+- Check: engine/test_flow_tables.py.

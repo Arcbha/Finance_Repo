@@ -48,8 +48,11 @@ ROWS = {
     "finance": r"finance\s+costs?|interest\s+(?:and|expense|cost)",
     "depreciation": r"depreciation",
     "exchange": r"derivative|exchange\s+(?:difference|\(?gain|\(?loss)",
+    "excise": r"excise\s+duty",
+    "other_expenses": r"other\s+expenses?",
     "total_expenses": r"tot\s?al\s+(?:ex[po]enses?|expenditure)",
-    "pbt": r"before\s+(?:tax|exceptional)",
+    "pbt": r"before\s+(?:t[ae]x|exceptional)",
+    "associates": r"^[\W\d]*share\s+of\s+(?:net\s+)?(?:profit|loss)",
     "tax": r"total\s+tax\s+expenses?|tax\s+expenses?",
     "net_profit": r"(?:pro\w+|loss)[\W\w]{0,3}(?:loss\W+)?\s*(?:for\s+the\s+\w|after\s+tax)",
 }
@@ -89,6 +92,7 @@ def numbers(text):
     """the figures of a table row, in column order; (4.90) and -4.90 are negative, "-" columns are skipped. Filings with a scanned text
     layer print 325 .98, 8.617.82, 2,017,60 and 410 86: a last group of two digits is the decimals"""
     out = []
+    text = text.replace("{", "(").replace("}", ")")          # Reliance's text layer: {8,421) for (8,421)
     text = re.sub(r"\(\s*[\dIVX]{1,4}\s*[-+±]\s*[\dIVX]{1,4}[^)]{0,12}\)", " ", text)            # "(3+4)" is the row's formula
     text = re.sub(r"(?<=\d) ?([.,]) ?(?=\d)", r"\1", text)
     if re.search(r"\d\)?\s{3,}\(?\d", text):          # columns set apart by wide gaps: one space is inside a figure
@@ -124,11 +128,29 @@ def table(page, side="after"):
                     got = numbers(nxt)
             if len(got) >= 2:
                 rows.setdefault(key, []).append(got)
+        # Bharti Airtel prints the sum of its operating costs with no label, on the line above this profit
+        if i and re.match(r"\W*profit\s+before\s+depreciation", line, re.I) and not re.search(r"[a-z]{2}", lines[i - 1], re.I):
+            if len(got := numbers(lines[i - 1])) >= 2:
+                rows.setdefault("operating_costs", []).append(got)
     return rows
 
 
 def near(a, b, tol):
     return a is not None and b is not None and abs(a - b) <= tol
+
+
+def costs_added(printed, out, q):
+    """the total costs from the filing's own lines, when its total is not printed (Bharti Airtel) or was misread (Pidilite: 3,632.87 for
+    3,532.87). Every line must be there with one reading only, so no combination is searched for, and total income less their sum, with the
+    share of associates, must be the printed profit before tax; None otherwise"""
+    operating = [v for v in printed("operating_costs") if near(v, q["expenses"], 2.0)]
+    if operating:
+        return operating[0] + out["depreciation"] + out["finance"]
+    read = [set(printed(k)) for k in ("materials", "purchases", "inventory", "staff", "finance", "depreciation", "other_expenses")]
+    if any(len(v) != 1 for v in read):
+        return None
+    whole = sum(v.pop() for v in read)
+    return whole if any(near(t - whole + a, out["pbt"], 0.05) for t in printed("total_income") for a in (0.0, *printed("associates"))) else None
 
 
 def column(rows, scale, idx, q):
@@ -150,7 +172,12 @@ def column(rows, scale, idx, q):
                 sums = [a + v for a in sums for v in {0.0, *r}]
         hit = [v for v in sums if near(v, want, max(1.5, 0.0005 * want))]
         return round(hit[0], 2) if hit else None
-    out = {"revenue": pick("revenue", q["revenue"])}
+    out, excise = {"revenue": pick("revenue", q["revenue"])}, 0.0
+    if out["revenue"] is None:                     # excise duty is in the filing's sales and its costs; Screener takes it out of both
+        for sales in printed("revenue"):
+            for duty in printed("excise"):
+                if out["revenue"] is None and duty > 0 and near(sales - duty, q["revenue"], 1.0):
+                    out["revenue"], out["excise"], excise = round(sales - duty, 2), round(duty, 2), duty
     if out["revenue"] is None:                     # only its parts are printed: total income − other income
         whole = [t - o for t in printed("total_income") for o in printed("other_income") if near(t - o, q["revenue"], 1.0)]
         if not whole:
@@ -167,7 +194,12 @@ def column(rows, scale, idx, q):
     if out["finance"] is None:
         return None, "finance"
     spent = q["expenses"] + interest + dep
-    out["total_expenses"] = pick("total_expenses", spent, 2.0)
+    out["total_expenses"] = pick("total_expenses", spent + excise, 2.0)
+    if out["total_expenses"] is None and not excise:
+        whole = costs_added(printed, out, q)
+        out["total_expenses"] = round(whole, 2) if near(whole, spent, 2.0) else None
+    elif excise and out["total_expenses"] is not None:
+        out["total_expenses"] = round(out["total_expenses"] - excise, 2)
     if out["total_expenses"] is None:              # e.g. Screener counts a one-off among the costs: the operating profits differ
         return None, "total_expenses"
     out["other_income"] = pick("other_income", q["other_income"]) if q.get("other_income") is not None else None
