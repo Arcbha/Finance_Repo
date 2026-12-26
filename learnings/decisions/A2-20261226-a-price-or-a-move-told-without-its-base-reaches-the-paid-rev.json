@@ -16,6 +16,16 @@
    "finding_commit": "bf67e9d9883aed01078674e56b6f25144cfc5059",
    "reproduced": "both named cases found, plus one line in 134 earlier post versions",
    "overlap": "none"
+  },
+  {
+   "at": "2026-12-26T10:18:51+00:00",
+   "status": "IMPLEMENTED",
+   "key": "511f5afe615a8f25",
+   "reason": "Merged in our own version",
+   "finding_commit": "23000fa5496c3f98eb0928be819d33cbf8a6f1d6",
+   "pr": "762",
+   "commit": "2fd5182c281e9b26dd935502ef50f5ca208693e0",
+   "outcome": "Offline only; no paid build measured yet"
   }
  ]
 }
