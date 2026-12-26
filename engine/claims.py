@@ -246,6 +246,32 @@ def as_told(text, fact):
     return re.sub(rf"(?i)(?<!half )(?<!quarter of )\b(a|one|{'|'.join(SMALL)}) ({SIZE})\b", size, had), digits
 
 
+ONLOOKER = re.compile(r"^(?P<who>[A-Z][\w’'& -]{0,50}?(?:shareholders|investors|holders|buyers|traders|readers)) (?:can|could|may|will) (?:now )?see (?:that )?"
+                      r"(?P<rest>(?=(?:[\w’'&%₹.,-]+ ){1,9}?(?:is|are|was|were|has|have|had|rose|fell|grew|made|brought|earned|lost|gained|came|stood|opened|closed|reached)\b).+)$", re.I)
+
+
+def onlookers(spec, slides=None):
+    """"Shareholders can see lending services brought in 18.45% of that revenue": the group was put in front of the sentence because the desk
+    asked for its name, and the reader then asked why shareholders are looking on. The sentence stands without them when another slide names
+    them (evening-2026-12-24-v2, E-496) → {slide: note}"""
+    from repair_round import group_told
+    out = {}
+    for n, s in enumerate(spec["slides"], 1):
+        if n == 1 or s.get("type") == "end" or slides and n not in slides:
+            continue
+        for box, k in [(s, "dek")] * isinstance(s.get("dek"), str) + [(s[k], i) for k in ("copy", "bullets") if isinstance(s.get(k), list)
+                                                                      for i, x in enumerate(s[k]) if isinstance(x, str)]:
+            m = ONLOOKER.match(box[k])
+            if not m or not group_told(spec, n, str(s.get("who") or m["who"])):
+                continue
+            was, box[k] = box[k], m["rest"][0].upper() + m["rest"][1:]
+            if box is s and (s.get("lockedCopy") or {}).get("dek") == was:
+                s["lockedCopy"]["dek"] = box[k]
+            s["whoTold"] = True
+            out[n] = f"“{m['who']} can see …” told without its onlookers"
+    return out
+
+
 def planned(s, fact):
     """a plan told as something that will happen, on any line of the slide → [what changed] (E-406)"""
     import meaning_words
