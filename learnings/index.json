@@ -6,6 +6,7 @@
   "CLOSED": 57,
   "DEFERRED": 9,
   "REVIEWED": 13,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3684,6 +3685,41 @@
      "status": "REVIEWED",
      "at": "2026-12-26T10:35:51+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-pan-is-printed-pan-because-the-facts-say-pans",
+   "title": "\"PAN\" is printed \"pan\" because the facts say \"PANs\"",
+   "area": "engine/preflight.py (notes_acronyms)",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T10:36:47+00:00",
+   "updated_at": "2026-12-26T10:36:47+00:00",
+   "revision": 1,
+   "key": "006e74477eb7056d",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-pan-is-printed-pan-because-the-facts-say-pans/test_a2_plural_capitals.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-pan-is-printed-pan-because-the-facts-say-pans/plural-capitals.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-pan-is-printed-pan-because-the-facts-say-pans/plural_caps.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:36:47+00:00",
+     "by": "account-2"
     }
    ]
   },
