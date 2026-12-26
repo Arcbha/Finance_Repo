@@ -5,7 +5,7 @@
   "CLOSED": 44,
   "DEFERRED": 6,
   "REVIEWED": 1,
-  "SUBMITTED": 13,
+  "SUBMITTED": 14,
   "VERIFIED": 4,
   "WITHDRAWN": 1
  },
@@ -3531,6 +3531,35 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-26T08:22:08+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-two-checks-refused-every-repair-of-one-slide-and-siemens-end",
+   "title": "Two checks refused every repair of one slide and Siemens ended needing repair",
+   "area": "engine/repair_round.py, engine/claims.py, engine/settle_words.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T08:29:54+00:00",
+   "updated_at": "2026-12-26T08:29:54+00:00",
+   "revision": 1,
+   "key": "1d32447f16d91ee4",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-two-checks-refused-every-repair-of-one-slide-and-siemens-end/siemens-repairs.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:29:54+00:00",
      "by": "account-2"
     }
    ]

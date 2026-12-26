@@ -1,0 +1,91 @@
+diff --git a/engine/claims.py b/engine/claims.py
+index cf5a4166d..d775d293c 100644
+--- a/engine/claims.py
++++ b/engine/claims.py
+@@ -98,6 +98,10 @@ def owner(text, refs, pack_texts, subject=""):
+                 if r["unit"] != f["unit"] or not fig_meaning.same_number(r["num"], f["num"]):
+                     continue
+                 theirs = own(r["names"]) & known
++                if mine is about and any(re.search(rf"(?i)\b{re.escape(x)}", f["clause"]) for x in theirs):
++                    # "Its Mobility business accounted for ₹26,300 crore": the line names the very owner the fact names
++                    fine = True
++                    continue
+                 if described and theirs & about and not mine & theirs:
+                     fine = True
+                     continue
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index f8f7105da..92c890776 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -49,6 +49,7 @@ import paid_calls  # noqa: E402
+ import repair  # noqa: E402
+ import reviewer_words  # noqa: E402
+ import sameness  # noqa: E402
++import settle_words  # noqa: E402
+ import still_cover  # noqa: E402
+ 
+ STAGES = ("render", "loop", "review")
+@@ -1684,6 +1685,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
+         # two of the three misleading sentences of premarket-2026-12-23 (a record date as a deadline to hold, "today's close") came from here
+         patch = {k: event_words.fix_value(v, spec.get("slug"), event_words.facts_of(s, pack)) for k, v in patch.items()} \
+             if event_words.on(spec.get("slug")) else patch
++        if body in ("bullets", "items") and isinstance(patch.get(body), list):
++            patch = {**patch, body: [settle_words.dated(x, patch.get("heading") or s.get("heading")) for x in patch[body]]}
+         patch = {k: v for k, v in patch.items() if v != s.get(k)}
+         if set(patch) - {"heading", "dek", body}:
+             return "", "changed a field that is not printed"
+diff --git a/engine/settle_words.py b/engine/settle_words.py
+index 7fa420b4f..ccd082d6c 100644
+--- a/engine/settle_words.py
++++ b/engine/settle_words.py
+@@ -88,6 +88,21 @@ def once(s):
+             yield s, "dek", probe["copy"][0]
+ 
+ 
++MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
++DATED = re.compile(rf"(?:(?P<how>As of|At the end of|By|On|In) )(?P<day>(?:\d{{1,2}} )?(?:{MONTHS})(?: \d{{1,2}})?(?:,? \d{{4}})?|FY\d{{2,4}}), (?:the |its |their )?(?P<what>[a-z][a-z -]{{2,40}}?) "
++                   r"(?:was|were|is|are|stood at|totalled|totaled|came to|reached)(?: at)? (?P<much>[₹$€£]?[\d,.]*\d(?: (?:lakh crore|crore|lakh|million|billion))?)\.?")
++
++
++def dated(line, heading):
++    """the headline prints the figure, so its line in the list only dates it: "As of March 2026, the total order book was ₹45,000 crore."
++    → "The total order book figure is as of March 2026." The desk and two paid repairs each gave the first form, each was refused for the
++    figure told twice, and the slide's three other answers went with it (midday-2026-12-17-v3)"""
++    m = DATED.fullmatch(line.strip()) if isinstance(line, str) else None
++    if not m or not re.search(rf"(?<![\d.,]){re.escape(m['much'])}(?![\d]|[.,]\d)", str(heading or "")):
++        return line
++    return f"The {m['what']} figure is {'as of' if m['how'] in ('As of', 'On') else m['how'].lower()} {m['day']}."
++
++
+ TOLD = re.compile(r"^“(.+?)” (?:repeats this slide's own heading|prints \S+ a second time on this slide)")
+ 
+ 
+diff --git a/engine/test_first_look_points.py b/engine/test_first_look_points.py
+index 57214d974..c3a013138 100644
+--- a/engine/test_first_look_points.py
++++ b/engine/test_first_look_points.py
+@@ -67,3 +67,24 @@ def test_a_body_that_only_says_its_new_headline_again_is_settled():
+     assert repair_round.only_told_above(both, s)
+     for other in ("adds: 1 crore appears in both ‘NSE adds’ and ‘North India’", both + "; 52 words on the slide (≤ 50)", "lost figure(s) ['38']", ""):
+         assert not repair_round.only_told_above(other, s)
++
++
++SIEMENS = "As of March 2026, Siemens had a total order book of ₹45,000 crore, of which ₹26,300 crore came from its Mobility business."
++
++
++def test_its_named_business_owns_the_figure_its_fact_gives_it():
++    """the desk's right line was refused on 26 December and Siemens ended needs-repair (midday-2026-12-17-v3)"""
++    import claims
++    head = "Siemens Limited has ₹45,000 crore in orders"
++    assert not claims.owner("Its Mobility business accounted for ₹26,300 crore of that.", [SIEMENS], [SIEMENS], head)
++    assert not claims.owner("Mobility business held ₹26,300 crore of that total.", [SIEMENS], [SIEMENS], head)
++    assert claims.owner("Its Energy business accounted for ₹26,300 crore of that.", [SIEMENS], [SIEMENS, "Its Energy business grew 5%."], head)
++
++
++def test_a_figure_of_the_headline_is_dated_in_the_list_and_not_told_twice():
++    import settle_words
++    head = "Siemens Limited has ₹45,000 crore in orders"
++    assert settle_words.dated("As of March 2026, the total order book was ₹45,000 crore.", head) == "The total order book figure is as of March 2026."
++    assert settle_words.dated("As of March 2026, pending orders totalled ₹45,000 crore.", head) == "The pending orders figure is as of March 2026."
++    for line in ("As of March 2026, the order book was ₹26,300 crore.", "The order book was ₹45,000 crore.", "As of March 2026, the order book rose 8% to ₹45,000 crore."):
++        assert settle_words.dated(line, head) == line
