@@ -1672,6 +1672,10 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
         was, fails = fails or {}, free_repairs(ask_nums)
+        if clear and not fails:                     # what a word means goes to the slide that uses it first; every slide passes by now (E-583)
+            for x in clear_copy.meaning_first(spec["slides"], lambda n: [*check_all(spec, [n], pack, allowed).get(n, []), *clear_copy.read(spec["slides"], pack, [n], slug).get(n, [])],
+                                              todo if drawn else None, writer_next=rnd == 0):
+                print(f"put right by code: {x}")
         if clear:
             kept, bad = clear_copy.answers(answer, ask_nums, spec)
             found = clear_copy.read(spec["slides"], pack, todo, slug)

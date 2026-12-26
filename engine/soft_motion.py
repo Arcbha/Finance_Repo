@@ -135,7 +135,43 @@ def bar(img):
         x0 = 0 if x0 < .06 * w else x0
     mask = np.zeros((H, W), "uint8")
     cv2.fillPoly(mask, [np.round(np.array([(x, q[2] * x + q[3]) for q, x in ((a, x0), (a, x1), (b, x1), (b, x0))]) / 2).astype(int)], 1)
+    if at := second_piece(lab, cv2.resize(mask, (w, h), interpolation=cv2.INTER_NEAREST), a, b):
+        return None, f"a second striped piece stands {at} the bar and would be left behind when the bar lifts: paint it out of the picture first"
     return mask, ((x0 if at_left else x1) / 2, 1 if at_left else -1, (a[2], a[3] / 2), (b[2], b[3] / 2))
+
+
+def second_piece(lab, mask, a, b):
+    """"above" or "under" when a piece in the bar's own two stripe colours stands close to it. midday-2026-12-25-v2's cover had a short one
+    painted under its barrier: the bar rose, the piece stayed, and the review read it as a broken part (E-584). Rows that run along the
+    bar are read at each tenth of its height; both colours side by side, over one place in three rows, make a piece. A post in one of the
+    colours is none"""
+    import cv2
+    import numpy as np
+    h, w = lab.shape[:2]
+    inside = cv2.erode(mask, np.ones((9, 9), "uint8")) > 0
+    if not inside.any():
+        return ""
+    cv2.setRNGSeed(1)
+    colours = cv2.kmeans(lab[inside], 2, None, (3, 30, .5), 3, cv2.KMEANS_PP_CENTERS)[2]
+    of = np.zeros((h, w), int)
+    for i, c in enumerate(colours, 1):
+        of[np.linalg.norm((lab - c) * [.6, 1.4, 1.4], axis=2) < 16] = i
+    xs = np.arange(w)
+    for side, away in (("under", np.arange(1.1, 2, .1)), ("above", np.arange(-.1, -1, -.1))):
+        seen = np.zeros(w, int)
+        for off in away:
+            ys = ((a[2] + (b[2] - a[2]) * off) * xs + a[3] + (b[3] - a[3]) * off).astype(int)
+            row = np.where((ys >= 0) & (ys < h), of[ys.clip(0, h - 1), xs], 0)
+            cuts = [0, *(np.flatnonzero(np.diff(row)) + 1), w]
+            runs = [(row[s], s, e) for s, e in zip(cuts, cuts[1:]) if row[s] and e - s >= .02 * w]
+            here = np.zeros(w, int)
+            for (c0, s, e), (c1, s1, e1) in zip(runs, runs[1:]):
+                if c0 != c1 and s1 - e <= .012 * w:
+                    here[s:e1] = 1
+            seen = (seen + 1) * here               # rows in a run that have it at this place
+            if seen.max() >= 3:
+                return side
+    return ""
 
 
 def stripes(line):
