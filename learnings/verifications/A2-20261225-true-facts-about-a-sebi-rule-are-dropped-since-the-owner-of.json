@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-true-facts-about-a-sebi-rule-are-dropped-since-the-owner-of",
+ "history": [
+  {
+   "at": "2026-12-26T01:02:23+00:00",
+   "status": "VERIFIED",
+   "main_commit": "022ffb361ad9d0d7a4825b69d554ba8741696df6",
+   "reason": "379 different actual saved facts with their saved articles, on main 022ffb36 against 43d4b52c: all four SEBI facts pass, and they are the only facts that change (288 accepted before, 292 after). Nothing is newly refused. The six facts that PR 693 newly accepted were also read against their articles, and all are true. Swapped full names accepted: still 5 of 91. Measured token saving: none.",
+   "after": 3
+  }
+ ]
+}
