@@ -1,0 +1,74 @@
+diff --git a/engine/dry_run.py b/engine/dry_run.py
+index 7be1da7f6..1a15fcb67 100644
+--- a/engine/dry_run.py
++++ b/engine/dry_run.py
+@@ -64,6 +64,17 @@ def unbought(sb, slug):
+ WORDS = re.compile(r"appears in both|replace the metaphor|remove the detached Fed")
+ 
+ 
++# the words' contrast is measured against the stand-in's own colours: two dry runs of 26 December ended there and never read a slide,
++# so a list of two points was found at the render, with every picture bought
++CONTRAST, TRIES = re.compile(r"local contrast below"), 4
++
++
++def only_contrast(said):
++    """the cover was refused for the stand-in picture behind its words and for nothing else"""
++    marks = [x for x in said if x.lstrip().startswith("✗")]
++    return bool(marks) and all(CONTRAST.search(x) for x in marks)
++
++
+ def open_lines(audit):
+     """the ✗ rows no picture can change, without their "want" half"""
+     rows = [ln[2:] for ln in audit.splitlines() if ln.startswith("✗ ")]
+@@ -98,7 +109,11 @@ def run(slug, keep=None, edit=None):
+         for st in (s for s in produce.stages_for(slug) if s.name in ("options", "art", "render")):
+             cmd = [produce.fill(x, slug) for x in st.cmd]
+             cmd[0] = sys.executable if cmd[0] == "python3" else cmd[0]
+-            r = subprocess.run(cmd, cwd=sb, env=env, capture_output=True, text=True)
++            for _ in range(TRIES if st.name == "options" else 1):
++                r = subprocess.run(cmd, cwd=sb, env=env, capture_output=True, text=True)
++                if not r.returncode or not only_contrast(rehearse.lines_of(sb, slug, st.name, r.stdout + r.stderr)):
++                    break
++                shutil.rmtree(sb / "studio/posters" / f"{slug}-cover/assets/seedream", ignore_errors=True)        # another stand-in answers
+             if r.returncode and st.name != "render":
+                 said = rehearse.lines_of(sb, slug, st.name, r.stdout + r.stderr)[-4:]
+                 STOPS.extend(x for x in said if WORDS.search(x))
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index 3bc84d2d3..cde93906f 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -128,6 +128,9 @@ def cites(s):
+     return [c] if isinstance(c, str) else list(c)
+ 
+ 
++LIST_KEYS, LIST_LEAST = {"numbered": "items", "bullets": "bullets"}, 3              # SLIDE-GRAMMAR §1, as grammar.py counts them
++
++
+ def missing_body(s):
+     key = {"numbered": "items", "para": "copy"}.get(s.get("block"), s.get("block"))
+     body = s.get(key)
+@@ -422,6 +425,11 @@ def own_checks(spec, nums, pack, allowed):
+             continue                # the plan's own check; this call may not change a locked heading
+         if n in nums and x.split(": ", 1)[1] not in bad.get(n, []):
+             bad.setdefault(n, []).append(x.split(": ", 1)[1])
++    for n in nums:                                      # the audit's "Body block": two points are no list, and only the render said so
++        s = sl[n - 1]
++        had = s.get(LIST_KEYS.get(s.get("block"), "")) or []
++        if 1 < n <= len(sl) - 2 and s.get("type") != "end" and 0 < len(had) < LIST_LEAST:
++            bad.setdefault(n, []).append(f"block {s['block']} has {len(had)} entries: write {LIST_LEAST} to 5, each a different figure or fact")
+     for n in nums if spec.get("shape") else ():         # the render's "Body ≤ 25 words" of a deep dive (E-180)
+         n_ = body_words(sl[n - 1])
+         if n_ > carousel.BODY_WORDS:
+diff --git a/engine/test_slide_build.py b/engine/test_slide_build.py
+index 6fd393b35..f6daeca8f 100644
+--- a/engine/test_slide_build.py
++++ b/engine/test_slide_build.py
+@@ -22,7 +22,7 @@ FACTS = [{"id": "F01", "text": "Nasdaq +3.86% to 24,353.43 on 17 Dec", "status":
+ 
+ def good(n, layout, fact):
+     return {"layout": layout, "kicker": "The set-up", "heading": fact, "dek": "For you, the tone of the open is set abroad.",
+-            "block": "bullets", "bullets": ["The open follows the US."], "picture": {"subject": "a lamp", "kind": "literal",
++            "block": "bullets", "bullets": ["The open follows the US.", "Nasdaq sets the mood.", "Micron leads chips."], "picture": {"subject": "a lamp", "kind": "literal",
+             "why": "the open"}, "art": "a glass lamp on grey seamless", "motif": "lamp"}
+ 
+ 

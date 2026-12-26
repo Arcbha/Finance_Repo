@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 2,
-  "SUBMITTED": 3,
+  "SUBMITTED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2566,6 +2566,41 @@
      "status": "CLOSED",
      "at": "2026-12-26T04:06:32+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-list-of-two-points-passes-every-free-check-and-stops-the-p",
+   "title": "A list of two points passes every free check and stops the post at the render, after the pictures are bought",
+   "area": "engine/slide_build.py, engine/dry_run.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T07:21:45+00:00",
+   "updated_at": "2026-12-26T07:21:45+00:00",
+   "revision": 1,
+   "key": "6dd892cd109ef6e5",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-list-of-two-points-passes-every-free-check-and-stops-the-p/test_list_least.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-list-of-two-points-passes-every-free-check-and-stops-the-p/list-least.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-list-of-two-points-passes-every-free-check-and-stops-the-p/list_sweep.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T07:21:45+00:00",
+     "by": "account-2"
     }
    ]
   },
