@@ -1,0 +1,15 @@
+--- a/engine/poster.py	2026-12-26 04:06:58.976217323 +0000
++++ b/engine/poster.py	2026-12-26 04:06:58.988424110 +0000
+@@ -255,6 +255,12 @@
+         if spec.get("for") == "carousel-cover":
+             from editorial import inspect_cover
+             m["readerIssues"] = await inspect_cover(pg, m, out_png, int(spec["scale"]))
++            if m["readerIssues"]:
++                # one screen tile not drawn yet in the first picture reads as words without contrast: evening-2026-12-24-v4 stopped on "not",
++                # which reads 7:1, after its paid creative call and both pictures. A real fault is there the second time too.
++                await pg.wait_for_timeout(400)
++                await pg.screenshot(path=str(out_png), type="png")
++                m["readerIssues"] = await inspect_cover(pg, m, out_png, int(spec["scale"]))
+         await b.close()
+     return m
+ 

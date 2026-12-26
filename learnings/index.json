@@ -3,7 +3,7 @@
  "totals": {
   "CLOSED": 37,
   "DEFERRED": 7,
-  "SUBMITTED": 2,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2580,6 +2580,41 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-26T04:10:42+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-one-undrawn-screen-tile-can-stop-a-good-cover-after-its-pict",
+   "title": "One undrawn screen tile can stop a good cover after its pictures are paid for",
+   "area": "engine/poster.py (shoot), engine/editorial.py (inspect_cover)",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T04:10:45+00:00",
+   "updated_at": "2026-12-26T04:10:45+00:00",
+   "revision": 1,
+   "key": "0bbf53884d6762ba",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-one-undrawn-screen-tile-can-stop-a-good-cover-after-its-pict/test_a2_cover_second_picture.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-one-undrawn-screen-tile-can-stop-a-good-cover-after-its-pict/cover-second-picture.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-one-undrawn-screen-tile-can-stop-a-good-cover-after-its-pict/undrawn_tile.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T04:10:45+00:00",
      "by": "account-2"
     }
    ]
