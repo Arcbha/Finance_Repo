@@ -1322,6 +1322,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     if any([without_follow(s) for s in spec["slides"]]):
         save(slug, spec)
     pack, allowed = facts(slug), layouts()
+    if not any((folder(slug) / "out").glob("*.png")):         # a plan made before E-437 names its group on every slide
+        import edition
+        edition.group_told_once(slug, spec["slides"])
     todo, fails = open_slides(spec, nums, overwrite), None
     import claims
     import fact_pack

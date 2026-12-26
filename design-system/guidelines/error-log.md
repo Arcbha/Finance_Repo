@@ -3216,3 +3216,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: PhonePe's draft slide 3 said "Its shareholders got ₹4,889 crore in reported revenue". Nobody was paid it; the line had to name its readers. Found in a free rehearsal, before any review.
 - Rule: "<owners> got ₹X in revenue / sales / profit" becomes "The company reported ₹X in …" by code (`claims.companys_own`). Dividends, buyback and sale money stay with the people who get them.
 - Check: engine/test_companys_own.py.
+
+## E-437 · 2026-12-26 · A one-story post named its affected group on every slide
+- Symptom: 79 of 416 questions in the saved fresh-reader reviews stood on lines carrying "its shareholders" or the like. The playbook asks for one affected group per story; the code asked for it on every slide, and a deep dive is one story.
+- Rule: in a midday or evening post one slide names the group, with what changes for it (`edition.group_told_once`); the others tell what happened. None naming it still fails. Pre- and post-market posts, one story a slide, are unchanged.
+- Check: engine/test_group_told_once.py.

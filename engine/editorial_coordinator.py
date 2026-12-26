@@ -203,6 +203,15 @@ def slide_count(slug, spec):
     return 8
 
 
+EVERY_WHO = """- Every slide from 2 names its affected group (who) inside the heading, dek or copy, as the subject or object of a sentence
+  ("Bond investors lost …"); never as a label and never as an opening "For <group>, …".
+"""
+ONE_WHO = """- Every slide from 2 fills "who". One slide, the one where the news reaches those people, names them in its heading or dek with what changes
+  for them ("Bond investors lost …"); never as a label, never as an opening "For <group>, …". The other slides tell what happened and
+  never add shareholders or investors to a sentence that isn't about them.
+"""
+
+
 def prompt_for(slug, problems=None, previous=None):
     import edition
     d = ROOT / "studio/carousels" / slug
@@ -220,6 +229,9 @@ def prompt_for(slug, problems=None, previous=None):
         fmt += (f" Slide(s) {', '.join(map(str, charts))} carry a bar chart: block rows, 2-4 rows, each value ONE plain number in one "
                 "shared unit (4.19% or ₹495.90 or 9575.10 — no thousands commas, no words in the value), signed only for % moves.")
     text = (RULES + (COPY_RULES if copy_rules_on(slug) else "")).replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
+    import edition_flow
+    if edition_flow.deep(slug):                           # one story, one affected group: named once, where the news reaches it (E-437)
+        text = text.replace(EVERY_WHO, ONE_WHO)
     text += edition_plan.rules(slug)
     if clear_copy.on(slug):
         text += clear_copy.plan_text(slug)
@@ -790,6 +802,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
         return [f"slides: must be exactly n = 1..{n}, in order"]
     keys = keys_of(notes)
     status = fact_status(notes)
+    edition.group_told_once(slug, slides)
     for s in slides:
         k = s["n"]
         if s.get("component") not in COMPONENTS:
@@ -1006,7 +1019,7 @@ def structure_md(st):
     return "\n".join(lines) + "\n"
 
 
-EDITORIAL = ("component", "cite", "who", "dek", "block", "rows", "items", "bullets", "copy", "picture")
+EDITORIAL = ("component", "cite", "who", "whoTold", "dek", "block", "rows", "items", "bullets", "copy", "picture")
 
 
 def printed_rows(rows):
@@ -1043,7 +1056,7 @@ def merge(slug, plan, d):
         if s.get("heading") and p["n"] > 1 and s["heading"] != p.get("heading") and not (fact and str(s.get("fact") or "").startswith(fact)):
             for k in ("art", "artRefs", "seedreamAssets", "kicker"):       # the label too: "Acko IPO" stood over a tariff story
                 s.pop(k, None)
-        for k in ("rows", "items", "bullets", "copy", "reword"):
+        for k in ("rows", "items", "bullets", "copy", "reword", "whoTold"):
             s.pop(k, None)
         if p.get("reword"):
             s["reword"] = p["reword"]
