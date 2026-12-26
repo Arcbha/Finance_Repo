@@ -21,13 +21,18 @@
       "stage": "done",
       "at": "2026-12-26T10:11:47Z",
       "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T11:54:52Z",
+      "note": "controller"
     }
   ],
   "command": "/evening 2026-12-19",
   "pipeline": "carousel",
   "status": "done",
   "stage": "done",
-  "updated": "2026-12-26T10:11:47Z",
+  "updated": "2026-12-26T11:54:52Z",
   "branch": "main",
   "where": "github",
   "cost": {
@@ -41,22 +46,22 @@
       "main": {
         "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 0.3
+        "minutes": 0.2
       }
     },
     "tokens": {
       "input": 4,
-      "output": 1842,
+      "output": 1892,
       "cache_read": 0,
-      "cache_write": 9417,
-      "total": 11263
+      "cache_write": 9372,
+      "total": 11268
     },
-    "minutes": 0.3,
+    "minutes": 0.2,
     "failovers": 0,
-    "finished": "2026-12-26T10:10:48+00:00",
+    "finished": "2026-12-26T11:53:28+00:00",
     "kind": "evening",
     "total_pct": 5.0,
-    "runs": 4
+    "runs": 5
   },
   "dead_why": "stale: dated 2026-12-19, more than 3 days old, left open at start",
   "publish": "ready",

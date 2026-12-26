@@ -68,3 +68,14 @@ Why: Figures match confirmed facts, and slide 7 now states the first half of 66 
 Cold read: PASS
 Voice: PASS
 Verdict: PASS
+
+## Final · combined review (2026-12-26T11:53:47+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: dd20b4b5584487c8
+
+
+Why: Figures, date and company name on slides 1 and 2 match the confirmed facts.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

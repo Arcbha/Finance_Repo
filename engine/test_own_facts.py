@@ -97,3 +97,35 @@ def test_a_group_left_empty_is_filled_for_the_checks_and_kept_from_the_writer():
     assert [s["who"] for s in monkey[1:]] == ["Acme Steel shareholders"] * 4 and [bool(s.get("whoTold")) for s in monkey[1:]] == [True, False, True, True]
     said = [any("who:" in x for x in reviewer_words.pack_words(s, SLUG)) for s in monkey[1:]]
     assert not said[0] and not said[2]
+
+
+def test_the_slide_keeps_its_kind_and_the_effect_moves_to_whom_the_story_hits():
+    """Jakson Powergen's first plan: the retold slide lost its kind and the effect stood on it, so a second plan was bought and refused (E-550)"""
+    deep = {"lens": "sector", "companies": ["Acme Steel"], "effect": {"slide": 4, "text": "Holders wait, line 4."}}
+    p = {**plan(), "deep": deep}
+    for s in p["slides"]:
+        s["kind"] = f"k{s['n']}"
+    p["slides"][2]["who"] = "Acme Steel shareholders"
+    got = ec.own_facts(p, [TWICE], 5, lambda _: ["slide 3: numbered with 0 items — 3-5 items on a story slide"] if "bullets" not in _["slides"][2] else [], SLUG, NOTES)[0]
+    assert got["slides"][3]["kind"] == "k4" and got["deep"]["effect"] == {"slide": 3, "text": "Holders wait, line 3."}
+
+
+def test_an_effect_that_still_stands_is_left_alone():
+    p = {**plan(), "deep": {"effect": {"slide": 3, "text": "Holders wait, line 3."}}}
+    edition_plan.effect_stands(p)
+    assert p["deep"]["effect"]["slide"] == 3
+
+
+@pytest.mark.parametrize("line, fact, year", [
+    ("The final 2026 tally", "₹1.93 lakh crore this calendar year", ["2026"]), ("The final 2025 tally", "₹1.93 lakh crore this calendar year", []),
+    ("The final 2026 tally", "₹1.93 lakh crore this financial year", []), ("It raised ₹2026 crore", "₹1.93 lakh crore this year", [])])
+def test_this_year_is_the_posts_own_year(line, fact, year, monkeypatch):
+    monkeypatch.setattr(ec.edition_clock, "saved", lambda slug: {"publication_date": "2026-12-26"})
+    assert ec.own_year(SLUG, line, fact) == year
+
+
+def test_the_covers_date_label_needs_no_fact():
+    import cold_read
+    rows = [{"slide": 1, "figure": "24 December · Evening", "fact": "none", "ok": False}, {"slide": 1, "figure": "24 December", "fact": "none", "ok": False}]
+    assert cold_read.without_label({"figures": rows})["figures"] == rows[1:]
+    assert cold_read.without_label(None) is None

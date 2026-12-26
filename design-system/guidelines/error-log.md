@@ -3745,3 +3745,15 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: every picture the full review gets is made small first; this one is 660 px wide, and its slide text still reads.
 - Estimated by code only, not confirmed on a paid review.
 - Check: engine/test_small_review.py.
+## E-550 · 2026-12-26 · A plan code could settle was bought twice, and refused, because the settling lost a pointer
+- Symptom: midday-2026-12-26-v6 (Jakson Powergen) stopped at the plan after 18,840 Sol tokens. The first plan told one fact twice (E-515's case), yet a second call was bought; that one was refused for "2026", which its fact calls "this calendar year", and for a lost effect line.
+- Cause: E-515 took the slide's `kind` away with the old fact, and the plan's `effect` still pointed at the line to be rewritten; a body left to the slide words call was counted as "0 items". And a refused plan was judged again without E-515.
+- Rule: a slide that takes another fact keeps its kind; the effect then points to the slide that names whom the story hits; "this calendar year" is the post's own year. A saved refused plan is judged with every settling step of today.
+- Measured on the saved answer: the first plan passes now, with no call.
+- Check: engine/test_own_facts.py.
+
+## E-551 · 2026-12-26 · The review wanted a source for the cover's date label
+- Symptom: evening-2026-12-24-v2 (PhonePe) had a reader at 5 of 5 and a desk PASS, and stopped: "24 December · Evening has no confirmed fact: remove it".
+- Cause: the desk listed the label code writes among the figures.
+- Rule: the label (day · edition) is never a figure to source. A bare date still is.
+- Check: engine/test_own_facts.py (`cold_read.without_label`).

@@ -1,11 +1,11 @@
 {
-  "export": "233c52eacbee455862cd6586521af43dd7c3132fef6bef8956ef07ad26a8fe69",
+  "export": "dd20b4b5584487c82745d779ae705fdce0304e3609488e9124224aad771ecbbb",
   "reader": "sonnet",
-  "at": "2026-12-26T10:10:50+00:00",
-  "what": "Patanjali Foods put on hold its plan to buy back up to ₹965 crore of its own shares from public shareholders through the stock exchanges.",
-  "why": "The slides say only that the company will revisit the buyback's terms, and give no reason for doing so.",
-  "soWhat": "As a shareholder, I can't count on the buyback for now and have to wait for revised terms before knowing whether or how it will go ahead.",
-  "score": 4,
+  "at": "2026-12-26T11:53:30+00:00",
+  "what": "Patanjali Foods has put its planned share buyback of up to ₹965 crore on hold.",
+  "why": "The company cited market volatility and a decline in its share price, and said it will revisit the terms.",
+  "soWhat": "If I hold the shares, I can't count on this buyback for now and have to wait for revised terms, which may differ from the original plan.",
+  "score": 5,
   "confusions": [],
   "repeats": [],
   "desk": {
@@ -37,12 +37,6 @@
         "ok": true
       },
       {
-        "slide": 2,
-        "figure": "₹965-crore",
-        "fact": "F01",
-        "ok": true
-      },
-      {
         "slide": 6,
         "figure": "₹311.40",
         "fact": "F06",
@@ -64,12 +58,6 @@
         "slide": 6,
         "figure": "₹313",
         "fact": "F06",
-        "ok": true
-      },
-      {
-        "slide": 1,
-        "figure": "₹965-crore",
-        "fact": "F01",
         "ok": true
       },
       {
@@ -101,13 +89,25 @@
         "figure": "66 working days",
         "fact": "F05",
         "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "₹965-crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "₹965-crore",
+        "fact": "F01",
+        "ok": true
       }
     ],
     "fixes": [],
     "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Figures match confirmed facts, and slide 7 now states the first half of 66 working days."
+    "why": "Figures, date and company name on slides 1 and 2 match the confirmed facts."
   },
   "freshness": {
     "elements": [
@@ -130,18 +130,18 @@
     "why": "The hanging bag, waiting bench and photo bands read as a distinct post beside recent ones."
   },
   "motion": {
-    "review": "pass: The orange bag swells wider and settles back on its hook, while text, bench, people and wall stay still."
+    "review": "pass: The orange bag swells wider, lifts slightly and settles on its hook, while text and people stay still."
   },
   "recheck": {
     "slides": [
       1,
-      7
+      2
     ],
-    "first": "61319d88fe454c1d"
+    "first": "233c52eacbee4558"
   },
   "files": {
-    "01.mp4": "ccee070b848714dc01b7b9d817fd869662dc01c6ad813fc1b8b9a63adc3cee74",
-    "02.png": "a55dca92b19e917c33c632ad11cd05d2c149cd4d4daf0285e6654154dd0dc68c",
+    "01.mp4": "278c0d0f0c7cf9b1910d856218ee08c3932479bb691c503219b5abf30492d5f0",
+    "02.png": "2072cd619e7fca6c94f3c1986b23a724d074be9bd61d1cbc9eb4016eabde7139",
     "03.png": "5e5d236b2b6e9d34d73b85bfc1e848e7c1f90e40f5093387a38c692e3aad6869",
     "04.png": "968f17a427a189b0e70a81f216ca39bf2844108f0cef550ee22275726403136a",
     "05.png": "df4aaf813c3d99a38fdfab30fb0fa8e73834f359a837f2048e6c72e1f4c9e3bd",

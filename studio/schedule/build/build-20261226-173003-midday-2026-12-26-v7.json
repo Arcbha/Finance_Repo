@@ -1,0 +1,11 @@
+{
+ "slug": "midday-2026-12-26-v7",
+ "kind": "midday",
+ "note": "Editor's story link: https://www.livemint.com/market/stock-market-news/717-rally-in-5-yrs-karur-vysya-bank-stock-in-focus-due-mobile-banking-app-services-news-heres-what-happened-11798262889483.html · Tell the bank app's brief suspension and return; leave out the 5-year rally framing and any price target.",
+ "by": "chat",
+ "controller_test": true,
+ "added": "2026-12-26T17:30:03+05:30",
+ "status": "pending",
+ "why": "Milestone V2. Attempt 3: slide 2 without the undirected 0.61% (E-517); one short look at that slide. Unpublished test; every attempt counts.",
+ "controller_redo": "layout,render"
+}

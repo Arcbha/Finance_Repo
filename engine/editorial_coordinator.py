@@ -510,12 +510,14 @@ def own_facts(plan, problems, n, again, slug, notes):
         said = allocation.topic(f"{s.get('heading')} {s.get('dek')}")
         s["cite"] = max(spare, key=lambda f: len(said & allocation.topic(facts[f])))
         moved[k] = {f: [f"{slide_build.RETOLD}“{s[f]}”"] for f in ("heading", "dek") if s.get(f)}
-        for f in (*BODY, "picture", "who", "kind", "openLine", "pays"):     # they belong to the old fact
+        for f in (*BODY, "picture", "who", "openLine"):     # they belong to the old fact; `kind` is the slide's own, and without it the plan was refused (E-550)
             s.pop(f, None)
         s.update({"block": "para"}, **({"who": who[s["cite"]]} if who[s["cite"]] else {}))
     cited = {x.get("cite") for x in trial["slides"]}
     trial["picks"] = [p for p in trial.get("picks") or [] if not isinstance(p, dict) or p.get("key") in cited]
+    edition_plan.effect_stands(trial, moved)
     now = [p for p in again(trial) if TOLD_AGAIN.match(p) or not ((m := re.match(r"slide (\d+): ", p)) and int(m[1]) in moved)]      # its lines are written new
+    now = [p for p in now if not ((m := re.match(r"slide (\d+): \w+ with 0 items", p)) and not any(slides[int(m[1])].get(f) for f in BODY))]     # left to that call
     hard = [p for p in now if not p.startswith(NOTES)]
     if set(hard) - set(problems) or hard and left_to_words(trial, hard, slug, n) is None:
         return same
@@ -961,6 +963,14 @@ def own_week(slug, text):
     return out
 
 
+def own_year(slug, text, fact):
+    """"this calendar year" in the fact and "2026" on the slide of a post of 2026: the same year (midday-2026-12-26-v6, E-550)"""
+    if not slug or not re.search(r"(?i)\bthis (?:calendar )?year\b", str(fact or "")):
+        return []
+    year = str((edition_clock.saved(slug) or edition_clock.build(slug) or {}).get("publication_date") or "")[:4]
+    return [year] if year and re.search(rf"(?<![\d,.₹-]){year}(?![\d%]|[,.-]\d)", str(text or "")) else []
+
+
 def validate(plan, n, notes, slug="", skeleton=None):
     """the plan's problems, each tagged with where it is ("slide 4: …", "structure: …", "follow: …", "picks: …") so a repair asks
     for those fields only. Content checks the engine can make without a render: exact fact IDs, every printed number in its
@@ -1004,7 +1014,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
         for f in ("heading", "dek"):
             if not str(s.get(f) or "").strip():
                 out.append(f"slide {k}: {f} is missing")
-        if dates := own_week(slug, printed(s)):                    # code vouches for the post's own week, on the slide and in every later check
+        if dates := own_week(slug, printed(s)) + own_year(slug, printed(s), fact_text(notes, cite)):                    # code vouches for the post's own week, on the slide and in every later check
             s["worked"] = sorted({*(s.get("worked") or []), *dates})
         if SPELLED.search(printed(s)):
             out.append(f"slide {k}: write figures as digits (\"{SPELLED.search(printed(s))[0]}\"), so they can be checked")
@@ -1398,6 +1408,7 @@ def refused_yet_fine(slug, d, n, notes, skeleton):
         problems = validate(plan, n, notes, slug, skeleton)
         plan, problems = local_repairs(plan, problems, n, notes, slug, skeleton)
         plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, skeleton), slug, say=lambda x: None)
+        plan, problems, _ = own_facts(plan, problems, n, lambda p: validate(p, n, notes, slug, skeleton), slug, notes)
         chain.append((k, r["refused_reply"]))
         if not problems or left_to_words(plan, problems, slug, n) is not None:
             return chain
@@ -1415,6 +1426,8 @@ def put_right(plan, slug, notes, quiet=False):
     for x in (plan.get("slides") or [])[:-1]:
         for why in claims.set_right(x, table) if isinstance(x, dict) else []:
             say(f"· put right by code: slide {x.get('n')}: {why}")
+    if len(plan.get("slides") or []) > 2 and all(isinstance(x, dict) for x in plan["slides"]):
+        edition_plan.effect_stands(plan)
 
 
 def plan_post(slug, *, write=True, context="production", replies=None):

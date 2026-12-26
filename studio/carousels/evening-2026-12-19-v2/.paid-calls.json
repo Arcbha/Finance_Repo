@@ -408,11 +408,11 @@
  "recheck-ed27ac95c5a07e3ec7e9": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T10:10:28+00:00",
   "req": "build-20261226-123000-evening-2026-12-19-v2",
   "attempt": "51932308818.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Patanjali Foods put on hold its plan to buy back up to ₹965 crore of its own shares from public shareholders through the stock exchanges.\", \"why\": \"The slides say only that the company will revisit the buyback's terms, and give no reason for doing so.\", \"soWhat\": \"As a shareholder, I can't count on the buyback for now and have to wait for revised terms before knowing whether or how it will go ahead.\", \"confusions\": [], \"repeats\": [], \"score\": 4}",
@@ -433,6 +433,43 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-8e13b40beae763fdbf4f": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T11:53:10+00:00",
+  "req": "build-20261226-162803-evening-2026-12-19-v2",
+  "attempt": "51942396530.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Patanjali Foods has put its planned share buyback of up to ₹965 crore on hold.\", \"why\": \"The company cited market volatility and a decline in its share price, and said it will revisit the terms.\", \"soWhat\": \"If I hold the shares, I can't count on this buyback for now and have to wait for revised terms, which may differ from the original plan.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"₹965-crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"₹965-crore\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures, date and company name on slides 1 and 2 match the confirmed facts.\"},\"motion\":{\"review\":\"pass: The orange bag swells wider, lifts slightly and settles on its hook, while text and people stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1892,
+        "cache_read": 0,
+        "cache_write": 9372,
+        "total": 11268
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }
