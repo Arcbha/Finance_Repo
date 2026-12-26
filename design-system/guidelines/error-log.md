@@ -3300,5 +3300,5 @@ A figure told twice inside one slide but printed once stays there once (evening-
 
 ## E-458 · 2026-12-26 · Cover words in a white box over the picture, and their clips refused
 - Symptom: 14 cover options of 17-25 December had their words in a box over the subject; 3 of 4 clips filmed under such a box were refused, 1 of 14 without. The picture could move down 108 px at most, and most needed 120 to 300.
-- Rule: a picture moves down up to 300 px, past 108 only where its own top, mirrored above it, goes on unbroken (`cover_build.goes_on`). Eight of the 14 lose their box; a cloth's peak and a spring, which would show twice, stay as they were.
+- Rule: a picture moves down up to 300 px, past 108 only where its own top, mirrored above it, goes on unbroken (`cover_build.goes_on`). Eight of the 14 lose their box; a cloth's peak and a spring, which would show twice, stay as they were. A picture whose clip passed stays where it was filmed (`filmed_as_is`).
 - Check: engine/test_figure_stays.py.

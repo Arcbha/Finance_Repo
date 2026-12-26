@@ -317,6 +317,15 @@ def standing(d, shown):
         return 0
 
 
+def filmed_as_is(d, shown):
+    """this very picture is on the page where it was placed, and its clip passed: moved now, the clip would no longer match (E-458)"""
+    try:
+        return json.loads((d / "loop.json").read_text()).get("ok") is True and not standing(d, shown) \
+            and f'src="/{shown}"' in (d / "poster.html").read_text()
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def make_room(o, page):
     """words that run onto the subject move off it before a plate is laid over the picture. premarket-2026-12-23: the painter set the
     balloon a little higher than briefed, so the dek and its white box hid its top, and the cover animation was bought and refused
@@ -326,6 +335,8 @@ def make_room(o, page):
     clip no longer matched and the clearer words were taken back (midday-2026-12-17-v2, E-343). With 108 px at most, 10 of 14 boxed covers
     of 17-25 December kept their boxes, and 3 of 4 clips filmed under a box were refused (E-458). → (the page as it will show, note or None)"""
     held = int((o.get("art") or {}).get("shift") or 0)
+    if (o.get("art") or {}).get("stays"):
+        return page, None
     if held:
         o["art"] = {k: v for k, v in o["art"].items() if k != "shift"}       # settled again below
     blocks = [k for k in ("label", "claim", "dek") if (o.get(k) or {}).get("lines") or (o.get(k) or {}).get("text")]
@@ -1036,6 +1047,8 @@ def finish(slug, pick=None):
     shown = sharpen(src, slug=post_slug(d.name))      # the page shows the upscaled copy; provenance keeps the bought file
     if down := standing(d, shown):
         o["art"] = {**(o.get("art") or {}), "shift": down}
+    elif filmed_as_is(d, shown):
+        o["art"] = {**(o.get("art") or {}), "stays": True}
     notes = settle(o, placed(ROOT / shown, (o.get("art") or {}).get("position", "50% 50%")), color)
     (d / "poster.html").write_text(page(o, color, shown, " ".join(o["claim"]["lines"]).replace("*", "")))
     pj = d / "poster.json"

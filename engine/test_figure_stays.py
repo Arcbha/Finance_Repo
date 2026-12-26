@@ -66,3 +66,14 @@ def test_a_subject_is_never_shown_a_second_time_at_the_top():
 def test_a_chain_from_the_edge_goes_on():
     page = cover(lambda d: d.rectangle((700, 0, 720, 600), fill=(200, 150, 40)))
     assert cb.goes_on(page, 276)
+
+
+def test_a_picture_whose_clip_passed_stays_where_it_is(tmp_path):
+    page = cover(lambda d: [d.ellipse((200, 420, 900, 1100), fill=(200, 60, 40)), d.rectangle((300, 700, 800, 760), fill=(20, 20, 20))])
+    (tmp_path / "poster.html").write_text('<img id="art" src="/x.png">')
+    assert not cb.filmed_as_is(tmp_path, "x.png")                    # no clip yet
+    (tmp_path / "loop.json").write_text('{"ok": false}')
+    assert not cb.filmed_as_is(tmp_path, "x.png")                    # refused: it may move
+    (tmp_path / "loop.json").write_text('{"ok": true}')
+    assert cb.filmed_as_is(tmp_path, "x.png") and not cb.filmed_as_is(tmp_path, "another.png")
+    assert cb.make_room({**option(), "art": {"stays": True}}, page) == (page, None)
