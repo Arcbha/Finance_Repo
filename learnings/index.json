@@ -4,8 +4,8 @@
   "ADAPTED": 2,
   "CLOSED": 48,
   "DEFERRED": 6,
-  "REVIEWED": 4,
-  "SUBMITTED": 12,
+  "REVIEWED": 5,
+  "SUBMITTED": 11,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2524,7 +2524,7 @@
    "title": "A bond-price line is judged as if it were about the yield",
    "area": "engine/meaning_words.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2532,7 +2532,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T08:21:50+00:00",
-   "updated_at": "2026-12-26T08:21:50+00:00",
+   "updated_at": "2026-12-26T09:36:43+00:00",
    "revision": 1,
    "key": "81f2ffa8c37c1214",
    "files": {
@@ -2545,6 +2545,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T08:21:50+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T09:36:43+00:00",
+     "by": "account-1"
     }
    ]
   },
