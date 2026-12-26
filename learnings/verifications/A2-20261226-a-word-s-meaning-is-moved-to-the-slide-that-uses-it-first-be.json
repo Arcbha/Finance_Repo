@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-word-s-meaning-is-moved-to-the-slide-that-uses-it-first-be",
+ "history": [
+  {
+   "at": "2026-12-26T22:21:04+00:00",
+   "status": "VERIFIED",
+   "main_commit": "d2f0a21226e2767421b4e1e119610d8b88d5fe97",
+   "reason": "Offline, actual saved words. On main, the India-EU post as saved at 7a618e03 (subsector used on slide 2, explained on slide 6): its meaning moves to slide 2 and slide 6 is given to the writer for a new line. 110 saved posts read: one other hit (round-trip, evening-2026-12-16), left as it is. test_meaning_first.py passes. No paid build has used it yet; tokens saved are not measured.",
+   "after": 2
+  }
+ ]
+}
