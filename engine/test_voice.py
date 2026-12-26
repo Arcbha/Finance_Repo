@@ -7,6 +7,8 @@ import voice
 class VoiceTest(unittest.TestCase):
     def setUp(self):
         self.t = Path(tempfile.mkdtemp())
+        for name in ("INBOX", "TEXT", "CARDS", "HEADLINES"):          # put back afterwards: the next test file read this one's pages
+            self.addCleanup(setattr, voice, name, getattr(voice, name))
         voice.INBOX, voice.TEXT, voice.CARDS = self.t / "inbox", self.t / "text", self.t / "cards"
         voice.TEXT.mkdir(parents=True)
         (voice.TEXT / "p1.txt").write_text("Sensex sheds 900 points as foreign funds flee banking stocks\nRupee hits record low")

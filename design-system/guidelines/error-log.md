@@ -3171,6 +3171,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the facts stage counts the story's words itself, once the page is saved, and asks nothing under 120.
 - Check: engine/test_replay_of_its_day.py (`test_a_thin_saved_page_asks_nothing`).
 
+## E-448 · 2026-12-26 · Three thin stories stood on the recovery card as open faults
+- Symptom: midday-2026-12-25-v5, midday-2026-12-25-v6 and evening-2026-12-24-v3 counted as "open", though each now stops free on its page's word count (E-447).
+- Rule: a stop before any model on a story that is too thin counts as "stopped earlier and free", never as cleared.
+- Check: engine/test_replay_of_its_day.py (`test_a_thin_story_stopped_free_is_no_open_fault`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
