@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-financial-year-written-in-full-loses-its-capitals-on-the-s",
+ "history": [
+  {
+   "at": "2026-12-26T03:55:46+00:00",
+   "status": "VERIFIED",
+   "main_commit": "23828e24f708af6a548d3b9f8096d0ab71748e8d",
+   "reason": "Actual saved input: Pay Commission (midday-2026-12-19-v3) slide 4 now carries 'over FY2028-29' in capitals on main, and preflight._decap keeps FY2028-29, FY27 and H1FY27. The finding's two regression tests pass on this main. No tokens saved or spent: wording fix only.",
+   "after": 3
+  }
+ ]
+}
