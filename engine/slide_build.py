@@ -216,6 +216,30 @@ def room_for_list(s):
         s.setdefault("reword", {})["dek"] = [f"say it in at most {most} words: the list below needs the room"]
 
 
+BODY_ROOM = 18                          # the bodies that passed under a locked dek had 11 to 18 words; under this, a second refusal opens the dek
+SHORTER_DEK = re.compile(r"^say it in at most (\d+) words")
+
+
+def open_dek(s, faults):
+    """a body refused for its length alone, again, under a planned dek that leaves it little room: the dek is asked for too, shorter. The
+    gold loan post's closing slide had 24 of its 38 words in a locked heading and dek. Three bodies came back too long, the last by two
+    words, and the post stopped with every other slide finished (evening-2026-12-26-v2, E-578) → opened or not"""
+    lock = s.get("lockedCopy") or {}
+    most = copy_limit(s) - BODY_ROOM - words([s.get("heading") or s.get("line")])
+    if not only_long(faults) or "dek" not in lock or most < 5 or words([s.get("dek") or ""]) <= most:
+        return False
+    s["lockedCopy"] = {k: v for k, v in lock.items() if k != "dek"}
+    s.setdefault("reword", {})["dek"] = [f"say it in at most {most} words: the body below needs the room"]
+    return True
+
+
+def top_words(s):
+    """the words above the body: a dek that is being written shorter counts at the length it was given"""
+    top = visible_words(dict(s, block=None))
+    most = next((int(m[1]) for x in (s.get("reword") or {}).get("dek") or [] if (m := SHORTER_DEK.match(str(x)))), None)
+    return top if most is None else top - max(0, words([s.get("dek") or ""]) - most)
+
+
 def prepared(spec):
     """Coordinator supplies editorial copy before composition. Keep it immutable."""
     if spec.get("plannedBy") != "editorial-coordinator":
@@ -721,7 +745,7 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
             row["printed_below_the_body_by_code"] = f"{s['follow']} (never write a follow line: the body tells this slide's story)"
         if s.get("lockedCopy"):
             row["keep_verbatim"] = s["lockedCopy"]
-            remaining = max(0, row["word_limit"] - visible_words(dict(s, block=None)) - gift_words(slug, n, s))
+            remaining = max(0, row["word_limit"] - top_words(s) - gift_words(slug, n, s))
             if spec.get("shape") and s.get("block") in (None, "", "para"):
                 from carousel import BODY_WORDS
                 remaining = min(remaining, BODY_WORDS)
@@ -1088,7 +1112,7 @@ def shorten(spec, n, check):
 
 def length_note(slug, n, s):
     """the exact room of a slide that is still too long after three calls (premarket-2026-12-23 slide 7: 42 words of 38, E-153)"""
-    room = copy_limit(s) - visible_words(dict(s, block=None)) - gift_words(slug, n, s)
+    room = copy_limit(s) - top_words(s) - gift_words(slug, n, s)
     if visible_words(s) <= copy_limit(s) or room < 6:
         return []
     bare = "" if must_stay(s) else "; leave out explanations in brackets"            # not beside "variable-rate repo (VRR) stays" (E-400)
@@ -1421,10 +1445,11 @@ def put_right(slug, spec, nums, pack, allowed):
     return list(dict.fromkeys(out))
 
 
-def earlier_answers(slug, spec, todo, free_repairs, unclear):
+def earlier_answers(slug, spec, todo, free_repairs, unclear, long=None):
     """answers an earlier attempt bought and refused are judged again by today's code, before anything is asked → [slides they fill].
     Straive's dek was two words over; the fix for it was merged, and the next attempt paid three new answers that failed otherwise
-    (evening-2026-12-25-v2 slide 5, E-407). An attempt's corrections build on its first answer, so they are put on in their order"""
+    (evening-2026-12-25-v2 slide 5, E-407). An attempt's corrections build on its first answer, so they are put on in their order.
+    long: takes {slide: faults} of a slide whose last answer was refused for its length alone (E-578)"""
     try:
         rows = [r for r in json.loads((folder(slug) / ".paid-calls.json").read_text()).values() if r.get("step") == "slides"]
     except (OSError, ValueError, AttributeError):
@@ -1446,7 +1471,10 @@ def earlier_answers(slug, spec, todo, free_repairs, unclear):
                 if not isinstance(mine, dict) or about and base.get("cite") and base["cite"] not in about:       # written for another fact
                     continue
                 merge(spec, [n], {str(n): json.loads(json.dumps(mine))})
-                if n not in free_repairs([n]):
+                left = free_repairs([n])
+                if n in left and long is not None:
+                    long[n] = left[n]
+                if n not in left:
                     if not unclear(n):
                         got.append(n)
                         break
@@ -1605,7 +1633,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         return fails
 
     if not ask_fn and fails is None:
-        for n in earlier_answers(slug, spec, todo, free_repairs, lambda n: clear and clear_copy.read(spec["slides"], pack, [n], slug).get(n)):
+        long = {}
+        for n in earlier_answers(slug, spec, todo, free_repairs, lambda n: clear and clear_copy.read(spec["slides"], pack, [n], slug).get(n), long):
             print(f"slide {n}: an answer an earlier attempt paid for passes today's checks, so nothing is asked")
             todo = [k for k in todo if k != n]
         if not todo:
@@ -1615,12 +1644,18 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             log_row(slug, "slide-build", 0, used, "ok", f"{len(start)} slide(s) from earlier answers")
             print("0 DeepSeek call(s) → carousel.json")
             return 0
+        for n in todo:
+            if n in long and open_dek(spec["slides"][n - 1], long[n]):
+                print(f"slide {n}: an earlier attempt's bodies were too long under this dek, so the dek is asked for again, shorter")
     # unclear: clear_copy's lines; they steer one fix round, never fail the stage
     for rnd in range(1 + MAX_ROUNDS):
         ask_nums = todo if fails is None else sorted((set(fails) | (set(unclear) if rnd == 1 else set())) - unchanged)
         if not ask_nums:
             break
         before = {n: dict(spec["slides"][n - 1]) for n in ask_nums}
+        for n in ask_nums if rnd > 1 else ():
+            if open_dek(spec["slides"][n - 1], (fails or {}).get(n) or []):
+                print(f"slide {n}: still too long under this dek, so the dek is asked for again, shorter")
         why = fails if not unclear else {n: [*(fails or {}).get(n, []), *unclear.get(n, [])] for n in ask_nums}
         if rnd:                                     # told its exact room at the first correction already (E-153)
             why = {n: [*(why or {}).get(n, []), *length_note(slug, n, spec["slides"][n - 1])] for n in ask_nums}

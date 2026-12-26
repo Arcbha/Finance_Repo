@@ -3909,3 +3909,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: `slide_build.shorten` could take a date off the front of the second line, not a side clause ("After December's gold price fall, …").
 - Rule: when nothing else fits, the second line's opening side clause goes, if it holds no figure and no limiting word and at least seven words are left. Every other check must still pass.
 - Check: engine/test_side_clause.py.
+## E-578 · 2026-12-26 · Three bodies were too long under a planned second line that left no room
+
+- Symptom: evening-2026-12-26-v2 stopped at its slide words with every slide but the last story slide finished. That slide had 40 words of 38.
+- Cause: its planned heading and dek took 24 of the 38 words. The writer was told to keep both and to fit the body in 14 words. Three answers had 22, 28 and 16. Code opened such a dek only above a list (E-442), and every later attempt met the same locked dek.
+- Rule: a slide refused twice for its length alone, under a locked dek that leaves the body under 18 words, has its dek asked for again in the last correction, at the length that leaves 18. The next attempt starts that way when the last answers saved for the slide were refused for length. The body is offered the room the shorter dek gives. The heading stays, and any other fault leaves the dek locked. No request is added.
+- Measured: on the saved post, one request for one slide, and a dek written by hand for the test passes. No paid answer has shown it.
+- Check: engine/test_closing_dek_room.py.
