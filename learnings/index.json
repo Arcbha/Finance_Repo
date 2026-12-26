@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 5,
+  "ACCEPTED": 4,
   "ADAPTED": 3,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 6,
+  "IMPLEMENTED": 7,
   "REJECTED": 1,
   "REVIEWED": 10,
   "WITHDRAWN": 1
@@ -4253,15 +4253,17 @@
    "title": "Right corrections were thrown away after a review, and the attempt ended",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "In PR 768 (E-542)",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    768
+   ],
+   "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": "A2-20261226-two-checks-refused-every-repair-of-one-slide-and-siemens-end",
    "submitted_at": "2026-12-26T11:18:02+00:00",
-   "updated_at": "2026-12-26T11:33:52+00:00",
+   "updated_at": "2026-12-26T12:01:57+00:00",
    "revision": 1,
    "key": "f7e8622aa788e7b1",
    "files": {
@@ -4284,6 +4286,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T11:33:52+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T12:01:57+00:00",
      "by": "account-1"
     }
    ]
