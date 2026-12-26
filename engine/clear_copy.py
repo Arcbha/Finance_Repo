@@ -434,7 +434,8 @@ def one(n, s, pack):
         if why and len(why & here) < max(1, round(0.25 * len(why))):
             out.append(f"the slide does not say why: fact {r['id']} gives the cause (“{r['why'][:90]}”)")
         cmp_ = r.get("compare") or ""
-        if cmp_ and figs(r.get("text")) & figs(plain) and not (figs(cmp_) & figs(plain) - figs(r.get("text")) or PERIOD.search(plain)
+        own = figs(re.sub(r"\s*\(compare: .*\)\.?$", "", str(r.get("text") or "")))      # carry() writes the comparison into the fact as well: a row with
+        if cmp_ and own & figs(plain) and not (figs(cmp_) & figs(plain) - own or PERIOD.search(plain)                   # its 102 beside the 144 was sent back (E-577)
                                                                 or len(content(cmp_) & here) >= 0.5 * len(content(cmp_))):
             out.append(f"the figure has nothing to size it: fact {r['id']} gives the comparison (“{cmp_[:80]}”)")
     k = str(s.get("kicker") or "")

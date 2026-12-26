@@ -710,6 +710,17 @@ SUPERSEDED = re.compile(r"(?i)(?<!FII/DII )(?<!DII )\bprovisional\b(?! data| fig
                         r"supersed\w*|were intraday|do not ship as clos\w*")      # NSE's "FII/DII provisional" data is a figure
 
 
+PACK_ROW = re.compile(r"^\|\s*F\d+\s*\|.*\|\s*OK\s*\|\s*$")
+
+
+def verdict_lines(notes):
+    """the note lines whose own words may lower a fact's status. The rows of our one-call fact pack are not among them: code checked each and
+    wrote OK beside it, so "provisional" there is the news. The European Commission's "provisional application around summer 2027" was read
+    as an unsure figure, and the one date of midday-2026-12-26-v9 could not be printed (E-577)"""
+    lines = numbered(notes).splitlines()
+    return [x for x in lines if not PACK_ROW.match(x)] if "one-call fact pack" in notes else lines
+
+
 def codes_in(sentence):
     """the codes a sentence names, ranges spelled out ("F01–F04" → F01 F02 F03 F04)"""
     out = set(re.findall(r"\b(" + CODE + r")\b", sentence))
@@ -724,7 +735,7 @@ def provisional(notes):
     """facts the notes call provisional or superseded ("the 25,662.55 … values above were intraday pulls and no longer match"):
     still citable for what happened, never for a printed figure (B3, 2026-12-19: a superseded close passed the number check)"""
     out = set()
-    for line in numbered(notes).splitlines():          # a whole note line: "F01–F04 …: now read …; the values above … no longer match"
+    for line in verdict_lines(notes):                  # a whole note line: "F01–F04 …: now read …; the values above … no longer match"
         if SUPERSEDED.search(line):
             out |= codes_in(line)
     return out
@@ -738,7 +749,7 @@ def fact_status(notes):
     """GPT review 2026-12-19 (B3): every fact carries a status — confirmed, provisional, superseded or disputed. Only a confirmed
     fact lends a figure to the page; the others may say what happened, never print its numbers."""
     status = {k: "confirmed" for k in fact_index(notes)}
-    for line in numbered(notes).splitlines():
+    for line in verdict_lines(notes):
         codes = codes_in(line) | set(re.findall(r"`([A-Za-z][\w-]{1,30})`", line))
         if SUPERSEDED.search(line):
             tag = "superseded" if re.search(r"(?i)no longer match|supersed|were intraday", line) else "provisional"
