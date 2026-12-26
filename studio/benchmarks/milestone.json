@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T06:56:05+00:00",
+ "at": "2026-12-26T07:06:12+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -22,7 +22,7 @@
   "passed": false
  },
  "all": {
-  "stories": 2,
+  "stories": 5,
   "certified": 0,
   "attempts": 0,
   "tokens_per_post": null,
@@ -45,6 +45,39 @@
   {
    "slug": "midday-2026-12-26-v4",
    "title": "Daily goods makers",
+   "state": "queued",
+   "attempts": 0,
+   "tokens": 0,
+   "usd": 0,
+   "reader": null,
+   "repeats": 0,
+   "why": ""
+  },
+  {
+   "slug": "midday-2026-12-26-v5",
+   "title": "Three mainboard IPOs open Monday",
+   "state": "queued",
+   "attempts": 0,
+   "tokens": 0,
+   "usd": 0,
+   "reader": null,
+   "repeats": 0,
+   "why": ""
+  },
+  {
+   "slug": "midday-2026-12-26-v6",
+   "title": "Jakson Powergen files IPO papers",
+   "state": "queued",
+   "attempts": 0,
+   "tokens": 0,
+   "usd": 0,
+   "reader": null,
+   "repeats": 0,
+   "why": ""
+  },
+  {
+   "slug": "midday-2026-12-26-v7",
+   "title": "Karur Vysya Bank mobile banking news",
    "state": "queued",
    "attempts": 0,
    "tokens": 0,
