@@ -421,6 +421,7 @@ def problems(reply, slug):
     kind = (re.match(r"(premarket|postmarket|midday|evening)", slug) or [None, ""])[1]
     import cover_quality                                 # PR 5: ladder, spacing, contrast, printing text — before any purchase
     out += cover_quality.problems(spec, color)
+    cover_build.lift(spec, color, kind)
     out += cover_build.problems(spec, color, kind)
     for o in spec.get("options") or []:                  # zero financial errors: a cover figure is a confirmed notes fact
         _, missing = cover_build.cite_figures(o, slug)
