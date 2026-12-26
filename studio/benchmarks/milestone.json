@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T08:35:43+00:00",
+ "at": "2026-12-26T08:40:18+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,7 +24,7 @@
  "all": {
   "stories": 5,
   "certified": 0,
-  "attempts": 1,
+  "attempts": 2,
   "tokens_per_post": null,
   "usd_per_post": null,
   "reader_lowest": null,
@@ -45,13 +45,13 @@
   {
    "slug": "midday-2026-12-26-v4",
    "title": "Daily goods makers",
-   "state": "queued",
-   "attempts": 0,
+   "state": "failed",
+   "attempts": 1,
    "tokens": 0,
    "usd": 0,
    "reader": null,
    "repeats": 0,
-   "why": ""
+   "why": "readiness done market done selection done facts failed 1 source(s) in studio/carousels/midday-2026-12-26-v4/sources (0 refused); fresh sources: 1 of 1 link(s) read; Fact pack could not draft (the fetc"
   },
   {
    "slug": "midday-2026-12-26-v5",
