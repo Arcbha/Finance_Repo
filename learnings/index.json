@@ -5,8 +5,8 @@
   "CLOSED": 51,
   "DEFERRED": 8,
   "IMPLEMENTED": 6,
-  "REVIEWED": 11,
-  "SUBMITTED": 1,
+  "REVIEWED": 10,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2695,7 +2695,7 @@
    "title": "A fact about another company, without its name, was added to the Jakson Powergen story",
    "area": "engine/fact_pack.py (top_up)",
    "priority": "P0",
-   "status": "REVIEWED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2703,18 +2703,21 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:07:21+00:00",
-   "updated_at": "2026-12-26T10:12:55+00:00",
-   "revision": 2,
-   "key": "f9556e4820fd6b93",
+   "updated_at": "2026-12-26T10:20:31+00:00",
+   "revision": 3,
+   "key": "2fd32a01031f8753",
    "files": {
     "tests": [
      "tests/A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t/test_trial_facts.py"
     ],
     "patches": [
-     "proposed-patches/A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t/other-company.patch"
+     "proposed-patches/A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t/other-company.patch",
+     "proposed-patches/A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t/saved-fact.patch"
     ],
     "benchmarks": [
-     "benchmarks/A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t/ownsent.py"
+     "benchmarks/A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t/other_articles.py",
+     "benchmarks/A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t/ownsent.py",
+     "benchmarks/A2-20261226-a-fact-about-another-company-without-its-name-was-added-to-t/saved_fact.py"
     ]
    },
    "events": [
@@ -2727,6 +2730,11 @@
      "status": "REVIEWED",
      "at": "2026-12-26T10:12:55+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:20:31+00:00",
+     "by": "account-2"
     }
    ]
   },
