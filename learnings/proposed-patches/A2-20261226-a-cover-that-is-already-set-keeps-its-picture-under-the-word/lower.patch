@@ -1,0 +1,142 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 2ff64f05..d5de6b05 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3794,3 +3794,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Cause: the check held every post against every other one, whoever wrote first.
+ - Rule: the later writer yields. A post keeps the lines it already holds against posts planned after its own plan. A line written now is held against everybody, and so is a post without a plan row.
+ - Check: engine/test_plan_false_refusals.py. Of 34 saved posts with a plan row, only this one changes from refused to free. midday-2026-12-26-v5 still needs a fresh last line.
++
++## E-555 · 2026-12-26 · A cover that was already set kept its picture under the wordmark
++- Symptom: midday-2026-12-25-v2 still stopped at the render on "Header contrast (pixels)" for slide 1 after E-519.
++- Cause: E-519 moves the picture only where a cover is first set. For a cover already set, autofix.py only chose another ink, and none reads on a dark head.
++- Rule: for that failure on slide 1, code sets the chosen cover again with E-519's own rule when it would move the picture, then chooses the ink. A cover filmed as it is, or already lower, stays.
++- Check: engine/test_lower_set_cover.py.
+diff --git a/engine/autofix.py b/engine/autofix.py
+index 4214a626..49a219b9 100644
+--- a/engine/autofix.py
++++ b/engine/autofix.py
+@@ -111,6 +111,22 @@ def best_ink(pixels, pool):
+     return best, near, score
+ 
+ 
++def lower_cover(slug):
++    """the cover's page built again with its picture below the wordmark, when that is what fails and there is room. E-519 does
++    it where a cover is first set; a post whose cover stood already went straight to the render and stopped there (midday-2026-12-25-v2)
++    → was it moved?"""
++    import cover_build
++    d = ROOT / "studio/posters" / f"{slug}-cover"
++    if not ((d / "cover-spec.json").is_file() and (d / "poster.json").is_file() and (d / "poster.html").is_file()):
++        return False
++    pick = json.loads((d / "poster.json").read_text()).get("chosenOption")
++    was = (d / "poster.html").read_text()
++    if not pick or not cover_build.can_lower(slug, pick):
++        return False
++    r = subprocess.run([sys.executable, str(ROOT / "engine/cover_build.py"), "finish", slug, pick, "--force"], cwd=ROOT, capture_output=True, text=True)
++    return r.returncode == 0 and (d / "poster.html").read_text() != was
++
++
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     ap.add_argument("slug")
+@@ -141,6 +157,12 @@ def main():
+             if top is None:
+                 continue
+             wm, wm_bg, score = best_ink(top, pool)
++            if n == 1 and lower_cover(a.slug):                       # no ink reads on a head: the picture goes down, the ink is chosen on it
++                done.append("slide 1: the picture stood under the wordmark, moved down")
++                S[:] = json.loads(cj.read_text())["slides"]
++                s = S[0]
++                top, foot = around(d, n, REGIONS["wm"]), around(d, n, REGIONS["swipe"])
++                wm, wm_bg, score = best_ink(top, pool)
+             sw, sw_bg, seen = best_ink(foot, pool) if foot is not None else (wm, wm_bg, 0)
+             if n == 1 and foot is not None and seen < 3.2:           # no ink reads on a busy foot, and a box there is refused (E-092): the
+                 s["swipe"] = False                                # picture goes without the cue (E-399)
+diff --git a/engine/cover_build.py b/engine/cover_build.py
+index cb392946..b56b84d2 100644
+--- a/engine/cover_build.py
++++ b/engine/cover_build.py
+@@ -1301,6 +1301,16 @@ def finish(slug, pick=None):
+     return r.returncode
+ 
+ 
++def can_lower(slug, pick):
++    """would the picture on the finished cover go down for the wordmark (free_wordmark, E-519)? Nothing is written or bought"""
++    d, spec, color = load(slug)
++    o = next((json.loads(json.dumps(x)) for x in spec["options"] if x["id"] == pick), None)
++    m = re.search(r'<img[^>]*id="art"[^>]*src="/([^"]+)"', (d / "poster.html").read_text())
++    if not o or not m or not (ROOT / m[1]).is_file() or filmed_as_is(d, m[1]) or standing(d, m[1]):
++        return False
++    return any("under the wordmark" in x for x in settle(o, placed(ROOT / m[1], (o.get("art") or {}).get("position", "50% 50%")), color))
++
++
+ def main():
+     import post_budget
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+diff --git a/engine/test_lower_set_cover.py b/engine/test_lower_set_cover.py
+new file mode 100644
+index 00000000..90bd324b
+--- /dev/null
++++ b/engine/test_lower_set_cover.py
+@@ -0,0 +1,61 @@
++"""A cover that is already set has its picture moved below the wordmark too, free (midday-2026-12-25-v2)."""
++import json
++import subprocess
++
++import autofix
++import cover_build as cb
++import pytest
++from PIL import Image, ImageDraw
++
++SLUG = "x"
++
++
++@pytest.fixture
++def cover(tmp_path, monkeypatch):
++    monkeypatch.setattr(cb, "ROOT", tmp_path)
++    monkeypatch.setattr(autofix, "ROOT", tmp_path)
++    d = tmp_path / "studio/posters/x-cover"
++    d.mkdir(parents=True)
++    spec = {"options": [{"id": "a", "label": {"x": 60, "y": 700, "size": 28, "text": "25 December"},
++                         "claim": {"x": 60, "y": 768, "size": 96, "lines": ["Acme files", "for a sale"]},
++                         "dek": {"x": 60, "y": 1090, "size": 44, "lines": ["Buyers wait for the price."]}}]}
++    color = {"base": "#FBFCFD", "type": "#17182B", "type_soft": "#4A4C63"}
++    monkeypatch.setattr(cb, "load", lambda slug: (d, spec, color))
++
++    def draw(head):
++        page = Image.new("RGB", (cb.W, cb.H), (250, 200, 90))
++        ImageDraw.Draw(page).rectangle(head, fill=(20, 15, 15))
++        page.save(d / "art.png")
++        (d / "poster.html").write_text('<img class="art" id="art" src="/studio/posters/x-cover/art.png" alt="">')
++        (d / "poster.json").write_text(json.dumps({"chosenOption": "a"}))
++        (d / "cover-spec.json").write_text("{}")
++    return d, draw
++
++
++def test_only_a_picture_that_stands_under_the_wordmark_is_set_again(cover, monkeypatch):
++    d, draw = cover
++    draw((200, 60, 330, 420))
++    assert cb.can_lower(SLUG, "a")
++    draw((600, 60, 800, 420))
++    assert not cb.can_lower(SLUG, "a")                            # beside it
++    draw((200, 60, 330, 420))
++    (d / "loop.json").write_text('{"ok": true}')
++    assert not cb.can_lower(SLUG, "a")                            # its clip was filmed from this very frame
++
++
++def test_the_page_is_built_again_once_and_buys_nothing(cover, monkeypatch):
++    d, draw = cover
++    draw((200, 60, 330, 420))
++    ran = []
++
++    def run(cmd, **k):
++        ran.append(cmd[2:])
++        (d / "poster.html").write_text('<img class="art" id="art" src="/studio/posters/x-cover/art.png" alt="" style="top:48px;bottom:auto">')
++        return subprocess.CompletedProcess(cmd, 0, "", "")
++    monkeypatch.setattr(autofix.subprocess, "run", run)
++    assert autofix.lower_cover(SLUG) and ran == [["finish", "x", "a", "--force"]]
++    assert not autofix.lower_cover(SLUG) and len(ran) == 1        # it stands lower now: never twice
++
++
++def test_a_post_without_its_cover_files_is_left_alone(cover):
++    assert not autofix.lower_cover(SLUG)
