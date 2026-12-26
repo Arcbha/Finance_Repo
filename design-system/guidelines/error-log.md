@@ -3243,6 +3243,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: on a cover the repair measures where the words stand, without the words (`around`, the same boxes as `slide_fields.REGIONS`), and leaves the cue off below 3.2:1. A wordmark no ink makes readable still stops the post.
 - Check: engine/test_structure_after_repair.py (`test_the_cue_is_judged_where_it_stands`).
 
+## E-468 · 2026-12-26 · Trade words only the paid reader missed
+- Symptom: first looks scored 3 or less because of "price band", "offer for sale", "cash conversion cycle", "repo loans", "real rates", "profit-booking" and ten more words nobody explained. The slide words had passed the free check.
+- Cause: the check and the writer's word list both read `studio/glossary.json` `first_draft`, and the words were not in it.
+- Rule: a trade word a reader did not know goes into `first_draft` with its plain meaning the same day. The writer then hears it with the facts, and code adds the bracket when it is left out. An explanation in the post's own words counts (`clear_copy.explained`).
+- Check: engine/test_clear_copy.py (`test_trade_words_readers_stumbled_on_are_asked_for_before_pictures`).
+
+## E-469 · 2026-12-26 · The reader reported the house's own design
+- Symptom: 12 of 23 first looks listed the follow line on slide 3 as a repeat or a break in the story, and gave their score with that in mind.
+- Cause: only pre-market and post-market posts told the reader about it, and no second look did (`early_checks.reader`). In several posts the follow line also promised something no slide had mentioned yet.
+- Rule: every first and second look of an enrolled post hears the house design. A follow line whose own words make no sense still counts, and the plan is asked to name only what slides 1 to 3 have told.
+- Check: engine/test_early_checks.py (`test_every_look_at_every_edition_is_told_the_house_design`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.

@@ -51,6 +51,17 @@ def test_the_reader_is_told_the_house_design_on_test_posts_only():
     assert len(re.findall(r"early_checks\.reader\(BRIEF, slug\)", text)) == 2
 
 
+def test_every_look_at_every_edition_is_told_the_house_design():
+    """E-469: midday and evening posts and the second look were never told, and 12 of 23 first looks reported the follow line"""
+    import cold_read
+    import recheck
+    for brief in (cold_read.BRIEF, recheck.READ):
+        midday = ck.reader(brief, "midday-2026-12-24-v3")
+        assert ck.HOUSE in midday and ck.ROUNDUP not in midday and ck.ROUNDUP in ck.reader(brief, SLUG)
+    assert "early_checks.reader(READ, slug)" in (ROOT / "engine/recheck.py").read_text()
+    assert "Slide 3's names" in (ROOT / "engine/editorial_coordinator.py").read_text()
+
+
 @pytest.mark.parametrize("slug", ["premarket-2026-12-22", "premarket-2026-12-23"])
 def test_what_the_audit_reads_in_the_words_is_read_here(slug):
     """a saved post the audit passed: the early check adds only what the paid reader found: the retold figure and the chip line on the oil slide (R01, R02)"""
