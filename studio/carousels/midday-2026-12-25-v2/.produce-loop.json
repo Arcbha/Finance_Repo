@@ -1,9 +1,7 @@
 {
   "step": "loop",
-  "status": "failed",
-  "problems": [
-    "✗ type sits clear of the motion · 12% of the motion is under words or their boxes · want ≤ 15% · the subject passes behind 34% of the words (want ≤ 18%) and 72% of one line (want ≤ 35%) — move the text boxes off the moving object, or move the action away from them (E-091)"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "seedance",
@@ -12,14 +10,17 @@
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/carousel.json": "3260184626f0a44b6ca5305e9e2bcf053e514a070e2e2926e56f922b897173b4"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/carousel.json": "1cfa12ce6baeee3eb7dc0b180ea0cc3dbf10d63a329e7faae3d033ab348b489d"
   },
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-25-v2-cover/loop.mp4": "54e1f4e92e06e9382a966705e55314fa6da1aafc4e7746a0292405a469b5da6e",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/audit.txt": "dfe6d3a5f85223973d08d9e5554d7612635de9972710e0bb5b632ac8a8426dd2",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/carousel.json": "3260184626f0a44b6ca5305e9e2bcf053e514a070e2e2926e56f922b897173b4"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/audit.txt": "e19790cf753b7bfa9ce510ccff517c69461a2e7fefa7677a5c8547ec6de20add",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/carousel.json": "1cfa12ce6baeee3eb7dc0b180ea0cc3dbf10d63a329e7faae3d033ab348b489d"
   },
   "at": "2026-12-26T13:08:40+00:00",
   "req": "build-20261226-173006-midday-2026-12-25-v2",
-  "attempt": "51951209724.1"
+  "attempt": "51951209724.1",
+  "needs_repair": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
+  ]
 }

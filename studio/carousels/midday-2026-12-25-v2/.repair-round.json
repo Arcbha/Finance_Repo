@@ -1,42 +1,37 @@
 {
- "at": "2026-12-26T10:05:40+00:00",
- "req": "build-20261226-015109-midday-2026-12-25-v2",
- "attempt": "51930602007.1",
+ "at": "2026-12-26T13:08:43+00:00",
+ "req": "build-20261226-173006-midday-2026-12-25-v2",
+ "attempt": "51951209724.1",
  "asked": false,
  "stages": {
-  "render": {
+  "loop": {
    "status": "done",
-   "fixed": [
-    "slide 1: chrome ink #000000 on the header band (4.0:1), footer #000000"
-   ],
+   "fixed": [],
    "left": [
     {
-     "owner": "art or engine",
-     "slide": null,
-     "what": "Writing: named, one home, no gloss · slide 4: the headline names nothing a reader can check — say who did what, with the name or the number (‘Sebi’s proposal blocks trades in the affected security’)",
-     "drop": []
-    },
-    {
-     "owner": "layout",
-     "slide": null,
-     "what": "still open: ✗ Header contrast (pixels)",
+     "owner": "animation",
+     "slide": 1,
+     "what": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
      "drop": []
     }
    ],
    "asked": false,
    "retry": false,
    "seen": {
-    "01.png": "26b885c1485b8b5ac678b8861f3a98026d6b6f41d15dde69d3c068b4dad95239",
+    "01.png": "66d6b60e4dfd08acc8a34c1e903c2f13dd28ccbd127fa27439cea8472f4f482b",
     "02.png": "472e83c5f0f3d6535a38e4a256dea2ce235ea5d9a01628375f1e6d4b9e2a8006",
     "03.png": "44162e64125e0a19234af7ea99de1533679ce8a2c6cdc449a479ef761819f2a4",
-    "04.png": "c82edbb6c3a6f94c7edc3b20d678ffdb993dc3ef5b1b8a88367d7528eb5654d6",
+    "04.png": "9f664ffcd90d1c12b455dd5d997f0ca57d34a7d8fbccdc359d72e1588857321b",
     "05.png": "069b601e21145ce6ef169ecc7d2f6f0beaa8693efb5c94b9c923ca0a24e4002a",
     "06.png": "713810c676326285eed7c20ef2c2138d0af8bc0f30aa1e63f9edd18ef6fe936a",
     "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
     "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
    },
-   "pictures": []
+   "pictures": [],
+   "clips_refused": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
   }
  },
- "bought": []
+ "bought": [
+  "clip"
+ ]
 }

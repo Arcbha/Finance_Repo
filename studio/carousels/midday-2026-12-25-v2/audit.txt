@@ -1,5 +1,5 @@
-FAIL — 2 gate(s) · 0 refused, 2 pending review
-carousel midday-2026-12-25-v2 · 8 slides · colour signal-yellow-violet-barrier · 2026-12-26 13:07 UTC
+FAIL — 1 gate(s) · 0 refused, 1 pending review
+carousel midday-2026-12-25-v2 · 8 slides · colour signal-yellow-violet-barrier · 2026-12-26 13:09 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the midday format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -22,7 +22,6 @@ carousel midday-2026-12-25-v2 · 8 slides · colour signal-yellow-violet-barrier
 ◦ Palette rotation · slide 4 ≈ midday-2026-12-24-v2 slide 3 (ground ΔE 12, accent ΔE 18); slide 4 ≈ midday-2026-12-24-v2 slide 4 (ground ΔE 4, accent ΔE 18); slide 4 ≈ midday-2026-12-24-v2 slide 5 (ground ΔE 12, accent ΔE 18); slide 4 ≈ midday-2026-12-24-v2 slide 8 (ground ΔE 12, accent ΔE 18); slide 7 ≈ midday-2026-12-24-v2 slide 3 (ground ΔE 12, accent ΔE 18); slide 7 ≈ midday-2026-12-24-v2 slide 4 (ground ΔE 4, accent ΔE 18); slide 7 ≈ midday-2026-12-24-v2 slide 5 (ground ΔE 12, accent ΔE 18); slide 7 ≈ midday-2026-12-24-v2 slide 8 (ground ΔE 12, accent ΔE 18); neighbours share a ground: 4→5 · taste signal — fix it or say in notes.md why the post is better without it · no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ◦ Font rotation · no fonts.head · taste signal — fix it or say in notes.md why the post is better without it · one headline face per post, not used by the last 6 posts or 5 reels
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-◌ Cover moves · slide 1 is a still · pending end stage — do it once every ✗ gate passes, not before · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak, ≥ 2.5% on average
 ◦ Depth (not flat) · slide 1 flat 58% · cinema 2.36; slide 2 flat 67% · cinema 2.20; slide 4 flat 64% · cinema 2.69; slide 8 flat 79% · cinema 1.14 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Reader clarity · copy and market comparisons checked · want state the event, keep each figure in one place and label the comparison base
 ✓ Writing: named, one home, no gloss · every headline names a fact, each figure once, no dangling 'this', no glued definition · want every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
