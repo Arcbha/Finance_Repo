@@ -1,0 +1,145 @@
+{
+ "slug": "evening-2026-12-24-v4",
+ "at": "2026-12-26T06:34:59",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The rupee closed at 92.93 per dollar on Thursday, 24 December 2026, down 0.1% from its previous close and 0.7% week-on-week, its sharpest weekly decline since mid-September.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "why": "A jump in oil prices, a stronger dollar and upbeat corporate dollar demand weighed on the rupee",
+   "compare": "Previous close and the week-earlier level",
+   "figures": [
+    "0.1%",
+    "0.7%",
+    "92.93"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "Traders pointed to heightened corporate dollar demand over recent trading sessions, partly linked to royalty and dividend payments of overseas firms' Indian units.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "own_words",
+   "asked": "Traders attributed heightened corporate dollar demand in recent sessions partly to royalty and dividend payments by Indian units of overseas firms, weighing on the rupee in the week to 24 December 2026."
+  },
+  {
+   "id": "F03",
+   "text": "Dollar-rupee forward premiums fell on Thursday, 24 December 2026, with the 1-year implied yield dipping below 4% for the first time in over one month.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "why": "Forward premiums took a leg lower on Thursday",
+   "figures": [
+    "4%"
+   ],
+   "verified_in": [
+    "S01",
+    "S02"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F04",
+   "text": "The rupee gained 8 paise to 92.71 against the US dollar in early trade on Thursday, 24 December 2026, from its previous close of 92.79.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S02"
+   ],
+   "why": "Brent crude dropped roughly 3.5 per cent after the US President signaled no immediate plans for further military action against Iran",
+   "background": "The rupee's value against the US dollar in the interbank foreign exchange market",
+   "figures": [
+    "92.71",
+    "92.79"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Brent crude fell around 3.5% to settle at USD 90.65 per barrel on Wednesday, 23 December 2026, and was trading lower by 0.67% at USD 90.04 per barrel in futures trade on Thursday.",
+   "who": "Indian retail investors tracking oil and the rupee",
+   "sources": [
+    "S02"
+   ],
+   "why": "The US President indicated there were no immediate plans for further military action against Iran",
+   "background": "Brent crude is the global oil benchmark that India imports against",
+   "compare": "After five consecutive sessions of gains",
+   "figures": [
+    "0.67%",
+    "3.5%",
+    "90.04",
+    "90.65"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Foreign institutional investors bought equities worth ₹14.33 crore on Wednesday, 23 December 2026, according to exchange data.",
+   "who": "Indian retail investors tracking flows",
+   "sources": [
+    "S02"
+   ],
+   "figures": [
+    "14.33cr"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1299,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 720,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

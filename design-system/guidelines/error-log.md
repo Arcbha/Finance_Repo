@@ -3160,6 +3160,17 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a target range, or a rate "to", "at" or "from" a percentage, is its own base, as an interest rate already was.
 - Check: engine/test_rate_range.py (`test_a_target_range_needs_no_base`).
 
+## E-446 · 2026-12-26 · The recovery card said nine builds had got worse, and none had
+- Symptom: the card of 05:32 IST counted 5 posts finishing offline after 7. Nine replays stopped on "seen in the last posts" or "measured close to postmarket-2026-12-16-v2".
+- Cause: a replay compared an old build with today's list of posts, and three test posts had finished in between.
+- Rule: a replay sees the posts there were when the build ran (`replay_history.of_its_day`). A rise in finished posts right after this change is the benchmark put right, not a recovery.
+- Check: engine/test_replay_of_its_day.py.
+
+## E-447 · 2026-12-26 · A page of 27 words still paid for a facts call
+- Symptom: evening-2026-12-24-v3 spent 804 tokens to learn that its page holds one fact. The free look before a run (E-421) passes a page its machine can't open.
+- Rule: the facts stage counts the story's words itself, once the page is saved, and asks nothing under 120.
+- Check: engine/test_replay_of_its_day.py (`test_a_thin_saved_page_asks_nothing`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.

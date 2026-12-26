@@ -819,6 +819,12 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     texts = independent_sources(source_texts(slug))
     if len(texts) < least:
         sys.exit(f"fewer than {'two sources' if least == 2 else 'one source'} fetched — run `fact_pack.py sources` first")
+    # the look before the run (build_now.thin_story) lets a page through that its machine can't open: 27 words of story then paid for a
+    # facts call that could only stop (evening-2026-12-24-v3, E-447)
+    import article
+    told = sum(len(re.sub(r"(?m)^(?:# .*|\d{4}-\d\d-\d\dT\S*)$", "", t).split()) for t in texts.values())
+    if least == 1 and told < article.MIN_WORDS:
+        sys.exit(f"the fetched page gives {told} words of story (fewer than {article.MIN_WORDS}): nothing is asked, choose another story")
     # the newest sources first: sources.json only grows, so a re-run took the first run's articles and dropped the stories
     # gathered since (test 11 run 3 of premarket-2026-12-22: 2 usable facts of 8)
     ids = sorted(sorted(texts, key=lambda k: int(re.sub(r"\D", "", k) or 0))[-MAX_SOURCES:])

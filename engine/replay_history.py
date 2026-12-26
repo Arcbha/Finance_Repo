@@ -165,6 +165,32 @@ def lay(row, sb):
     return d
 
 
+def of_its_day(row, sb):
+    """the posts a build is compared with are the ones there were when it ran. Three posts finished on 26 December, and nine replays of
+    older builds stopped on "seen in the last posts" for them: the card said 7 posts finishing, then 5, with no fault in the engine (E-446)"""
+    car, known = "studio/carousels/", {row["slug"]}
+    for name in ("palettes", "sameness"):
+        r = git("show", f"{row['commit']}:{car}{name}.json")
+        d = json.loads(r.stdout) if r.returncode == 0 else {}
+        known |= set(d.get("posts") or {} if name == "sameness" else d)
+    if len(known) == 1:                     # nothing to go by: today's list stays
+        return []
+    gone = set()
+    for name in ("palettes", "sameness", "motifs"):
+        p = sb / f"{car}{name}.json"
+        d = read(p)
+        posts = d.get("posts") if name == "sameness" else d
+        if isinstance(posts, list):
+            kept = [x for x in posts if x.get("slug") in known]
+            gone |= {x.get("slug") for x in posts} - known
+        else:
+            kept = {k: v for k, v in (posts or {}).items() if k in known}
+            gone |= set(posts or {}) - known
+        if posts:
+            p.write_text(json.dumps({**d, "posts": kept} if name == "sameness" else kept, ensure_ascii=False, indent=1) + "\n")
+    return sorted(gone)
+
+
 def said(row):
     """a paid answer as its receipt keeps it: `reply` when the engine took it, `refused_reply` when it did not (kept since E-223)"""
     return row.get("reply") or row.get("refused_reply")
@@ -280,6 +306,7 @@ def one(row, fast=False, keep=None):
     work, studio, relay, first = Path(tempfile.mkdtemp(prefix="history-")), None, None, None
     try:
         d = lay(row, sb)
+        of_its_day(row, sb)
         rh.on_controller(sb, slug)
         rows = [r for r in read(INDEX)["builds"] if r["slug"].split("-")[0] == slug.split("-")[0]]
         ec.switches(sb, slug, max(rows, key=lambda r: r["id"])["slug"])      # the switches a new post of this kind runs with
