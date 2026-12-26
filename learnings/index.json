@@ -4,8 +4,8 @@
   "ADAPTED": 2,
   "CLOSED": 48,
   "DEFERRED": 6,
-  "REVIEWED": 9,
-  "SUBMITTED": 7,
+  "REVIEWED": 10,
+  "SUBMITTED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3343,7 +3343,7 @@
    "title": "Serious reader questions in new words get past the code's half of the minor-question rule",
    "area": "engine/cold_read.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3351,7 +3351,7 @@
    "outcome": null,
    "related": "A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m",
    "submitted_at": "2026-12-26T08:22:34+00:00",
-   "updated_at": "2026-12-26T08:22:34+00:00",
+   "updated_at": "2026-12-26T09:37:01+00:00",
    "revision": 1,
    "key": "49c17d9a89fe184a",
    "files": {
@@ -3371,6 +3371,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T08:22:34+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T09:37:01+00:00",
+     "by": "account-1"
     }
    ]
   },
