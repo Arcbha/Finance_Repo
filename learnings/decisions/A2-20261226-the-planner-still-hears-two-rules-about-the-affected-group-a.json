@@ -15,6 +15,15 @@
    "reason": "Own version in PR 765, E-516",
    "finding_commit": "a052b2489273e6d448067fb479c6faba252ac6a5",
    "reproduced": "yes, both rules stand in a deep dive's request"
+  },
+  {
+   "at": "2026-12-26T11:43:57+00:00",
+   "status": "IMPLEMENTED",
+   "key": "3a581aa1a4e48ea9",
+   "reason": "One rule left: one slide fills who, the others leave it empty; code fills it for the checks (E-516).",
+   "finding_commit": "30641c7a9bb7a25ec8f068a096c894ac8c8dfb81",
+   "pr": "765",
+   "commit": "01be52a2dc2bd698b1085ca2710578374a129925"
   }
  ]
 }
