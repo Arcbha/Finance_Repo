@@ -3338,3 +3338,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-24-v3 had reader 5, desk PASS and a freshness PASS, and the engine's own ledger refused it: "skyline of bars along the foot" had taken in office towers, a tree-lined street and "empty boardroom with city window".
 - Rule: a phrase is a skyline only when that is what it is about, and a drawn skyline of bars is never a photo of buildings (`sameness.is_of`); old phrases are moved out once (`unzone`). Tower photos have their own element, so a true repeat still rests.
 - Check: engine/test_figure_stays.py.
+
+## E-486 · 2026-12-26 · The cut went through the clerk's forehead
+- Symptom: midday-2026-12-19-v3 (reader 5) got the desk's "the top edge currently cuts off his forehead". The bought picture shows his whole head; the slide's strip began at his eyebrows. The repair would have bought another picture and cut it the same way.
+- Rule: when a review only says that the picture's edge takes something off its subject, code moves the cut 30 % of the box towards it, once, and buys nothing (`repair_round.cut_moves`, `compose.nudged`).
+- Check: engine/test_figure_stays.py.
+
+## E-487 · 2026-12-26 · "₹180 crore is told twice" on a slide that never prints it
+- Symptom: midday-2026-12-25-v4 slide 3 lists its two sellers, ₹120 crore and ₹60 crore; the reader added them up and called slide 4's ₹180 crore a repeat. Nothing on slide 3 could be removed, so the post stopped after its new clip had passed.
+- Rule: a slide does not repeat an amount that another slide prints and it does not (`cold_read.told_twice`, `prints`). A repeated idea told in words still counts.
+- Check: engine/test_figure_stays.py.
