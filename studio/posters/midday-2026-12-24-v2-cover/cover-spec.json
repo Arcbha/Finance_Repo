@@ -1,0 +1,189 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The half-risen spring",
+      "idea": "A mechanic rides a giant car suspension spring that has bounced back only part of the way. The high ledge beside her is the previous close, and she is still below it.",
+      "beats": "The spring says auto parts and rebound at once; the ledge above her head shows the loss that remains; the claim gives the figures.",
+      "alt": "Illustration of an Indian woman mechanic in marigold overalls sitting on a giant cobalt car spring, looking up at a higher vermilion ledge, on a pink background.",
+      "art": {
+        "prompt": "Flat contemporary editorial illustration, vertical 4:5 poster. The whole upper half of the picture is empty, plain, even bubblegum pink, with nothing in it. In the lower half, centred slightly left, one giant thick cobalt blue car suspension coil spring stands upright on the pink floor, partly squashed, with five fat, clearly separated coils. An Indian woman mechanic in marigold yellow overalls, with a dark braid, sits on top of the spring, holding its top coil with both hands and looking up to the right. At the right edge stands a solid vermilion block, a ledge whose flat top is a little higher than her head, clearly out of her reach. All of her head and the ledge stay below the middle of the picture. Smooth rounded shapes, long elastic curves, crisp edges, light paper grain, bright even midday light, few details. No text, no letters, no logos, no numbers, no arrows, no charts.",
+        "ref": [
+          "studio/editor-assets/midday-2026-12-24-v2/taste-20261128-191440-shots-42-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "24 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Bosch Limited",
+          "regains ₹3,000 but",
+          "*still* down over 6%"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 966,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The auto parts maker's shares fell over 9%",
+          "before buyers stepped in at lower prices."
+        ],
+        "x": 60,
+        "y": 548,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "flat editorial illustration",
+          "kept": "the taste picture's springy curves, simplified limbs and bright paint on a clean field",
+          "fresh": "a new subject, a giant car spring with a rider, on a pink field with a high ledge as the previous close"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "No offered picture shows an auto parts maker or a partial rebound. The closest, the ribbon dancer in shots-42, fills its frame with ribbons and leaves no clear field for the claim, so it serves as taste only.",
+          "taste": {
+            "from": "20261128-191440-shots-42",
+            "took": "looping elastic curves, simplified limbs and bright paint on a clean ground"
+          }
+        }
+      },
+      "motion": {
+        "action": "The giant cobalt spring slowly presses down a little and rises back with the mechanic seated on it, in one smooth, steady repeating cycle.",
+        "still": "The text fields, the pink ground and the vermilion ledge stay still."
+      },
+      "echo": {
+        "element": "the giant cobalt car spring",
+        "s3": "The spring lies on its side inside an open vermilion locker, safely stored before the door closes."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Halfway out of the dip",
+      "idea": "A small vermilion car has climbed partway out of a deep, smooth hollow in the floor. It has recovered ground, but it is still below the rim where it began.",
+      "beats": "The hollow is the morning fall; the raised nose is the rebound; the rim still above the car is the remaining loss.",
+      "alt": "Studio photograph of a small vintage vermilion car, nose up, partway out of a smooth hollow in a periwinkle blue floor.",
+      "art": {
+        "prompt": "Real studio photograph, vertical 4:5. The whole upper half of the picture is an empty, plain, evenly lit periwinkle blue seamless backdrop. In the lower half, the same periwinkle floor dips into one wide, smooth, rounded hollow, seen from the side in cutaway. One small generic vintage hatchback car, glossy vermilion red, stands on the right slope of the hollow, nose pointing up, partway to the rim, its roof still just below the rim. The car is large, about two thirds of the picture width. No people. Large soft daylight, crisp real metal, glass and rubber, gentle contact shadow, simple and uncluttered. No text, no letters, no logos, no badges, no number plate.",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "24 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Bosch Limited",
+          "regains ₹3,000 but",
+          "*still* down over 6%"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 966,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The auto parts maker's shares fell over 9%",
+          "before buyers stepped in at lower prices."
+        ],
+        "x": 60,
+        "y": 548,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "studio photograph of a built set",
+          "kept": "one bold object on one clean colour field, as in the taste sheet's single-subject posters",
+          "fresh": "a car caught partway out of a sculpted hollow in the floor"
+        },
+        "artwork": {
+          "offered": [],
+          "chose": null,
+          "why": "The wild option is a new photograph, so no editor picture is its base.",
+          "taste": {
+            "from": "20261128-191440-shots-12",
+            "took": "a red car as the single strong colour mass"
+          }
+        }
+      },
+      "motion": {
+        "action": "The vermilion car's body slowly dips and rises on its suspension where it stands, in one gentle, steady repeating cycle.",
+        "still": "The text fields, the backdrop, the hollow and the wheels stay still."
+      },
+      "echo": {
+        "element": "the small vermilion car",
+        "s3": "The car is parked level inside an open garage, seen from the front, already in before the shutter closes."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "The spring says auto parts and rebound in one object, and the ledge above the rider shows the loss that remains. Its slow press and rise is also a large, simple movement that stays clear of the words."
+}

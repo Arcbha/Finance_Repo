@@ -1,0 +1,193 @@
+{
+  "export": "17926d9e499ae0aa7eed28eacf1f02d7bd3ce33971a40f7e9733540d5509173d",
+  "reader": "sonnet",
+  "at": "2026-12-26T06:18:16+00:00",
+  "what": "On 24 December, Bosch Limited shares fell over 9% to ₹2,955, then climbed back above ₹3,000 but were still down a little over 6%, just after the 23 December record date for a share split and bonus.",
+  "why": "The slides say holders booked profits once the record date had passed, pushing the price down, and buyers then stepped in at lower prices.",
+  "soWhat": "Anyone buying now won't get the bonus shares, so I should check the record date before buying, while those who qualified end up with 20 shares for each old one.",
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "stepped in after eligibility had been set",
+      "why": "At this point no bonus or split has been mentioned, so I did not know what people were eligible for."
+    },
+    {
+      "slide": 3,
+      "line": "Bosch Limited set who qualified on Wednesday",
+      "why": "It does not say what shareholders qualified for. The split only appears on slide 4 and the bonus on slide 5."
+    },
+    {
+      "slide": 5,
+      "line": "Split and bonus together turn one share held before into 20.",
+      "why": "The split gives 5 shares, but the 3:1 bonus ratio is not given until slide 7, so I could not work out how 5 becomes 20."
+    },
+    {
+      "slide": 6,
+      "line": "Bosch Limited shares open lower at ₹3,075",
+      "why": "No previous close is shown, so I had to guess what it was lower than. With one share becoming 20, I also could not tell whether this price was before or after the adjustment."
+    },
+    {
+      "slide": 6,
+      "line": "Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share.",
+      "why": "'Sellers faced a low' is an unclear way to say the price fell to ₹2,955 during the day."
+    },
+    {
+      "slide": 6,
+      "line": "Profit-booking after the bonus and split record date",
+      "why": "'Profit-booking' is never explained as holders selling to lock in gains."
+    },
+    {
+      "slide": 7,
+      "line": "The 3:1 bonus went to shareholders on the record date.",
+      "why": "'3:1' is not explained as three free shares for every one held, or whether it counts shares before or after the split."
+    },
+    {
+      "slide": 8,
+      "line": "separate price moves from split maths",
+      "why": "'Split maths' was never tied to the price, so I had to guess whether any of the 6% or 9% fall came from the split or bonus adjustment."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        1,
+        2
+      ],
+      "figure": "₹3,000 regained, still down over 6%",
+      "why": "Slide 2 largely retells the cover, adding mainly the weekday and that the comparison is with the previous close."
+    },
+    {
+      "slides": [
+        1,
+        6
+      ],
+      "figure": "over 9%",
+      "why": "The fall is told again. Slide 6 adds the prices and the reason, but the percentage itself is not new."
+    },
+    {
+      "slides": [
+        3,
+        6
+      ],
+      "figure": "record date",
+      "why": "Slide 6 explains again that it is the day that decides who qualifies."
+    },
+    {
+      "slides": [
+        3,
+        8
+      ],
+      "figure": "Follow The Rupee Magazine",
+      "why": "The follow request appears twice, and the one on slide 3 interrupts the story."
+    }
+  ],
+  "score": 3,
+  "freshness": {
+    "elements": [
+      "blue coil spring with a climbing woman beside a red ledge, lower half of cover",
+      "headline top-left over art at the foot",
+      "picture band along the foot of the slide under text",
+      "logistics plant with parked trucks in a foot band, slide 2",
+      "blue coil spring lying inside an open red cabinet, slide 3",
+      "picture band across the top under the wordmark",
+      "printing press feeding a stack of share certificates, slide 4",
+      "robot arm assembly line in a picture band, slide 5",
+      "trading floor with a wall of chart screens, slide 6",
+      "bank of monitors on a desk before a night skyline, slide 7"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The spring story is new, and the shared picture-band layouts are not on the resting list."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 3,
+        "change": "Say what shareholders qualified for, and put the record date in the past tense.",
+        "set": {
+          "headline": "Bosch Limited fixed who got new shares Wednesday",
+          "dek": "The stock split and bonus record date was Wednesday, 23 December. Shares had to be in the accounts of its shareholders to qualify."
+        }
+      },
+      {
+        "slide": 6,
+        "change": "State the fall plainly, show the previous close, and explain profit-booking.",
+        "set": {
+          "dek": "Sellers of Bosch Limited shares pushed the price down to ₹2,955 during the day.",
+          "body": [
+            "That low was over 9% below Wednesday's ₹3,270 close. Holders sold to lock in gains after a rally."
+          ]
+        }
+      },
+      {
+        "slide": 7,
+        "change": "Remove the buying instruction, which reads like advice; the bonus ratio moves to slide 5.",
+        "set": {
+          "dek": "New buyers of Bosch Limited shares pay the market price without getting these extra shares.",
+          "body": [
+            "The bonus went to people who already qualified on the record date."
+          ]
+        }
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 2,
+        "set": {
+          "body": [
+            "Buyers of Bosch Limited shares stepped in at lower prices, seeing value there."
+          ]
+        }
+      },
+      {
+        "slide": 5,
+        "set": {
+          "body": [
+            "Each share from the split then got three bonus shares, making 20 in all."
+          ]
+        }
+      },
+      {
+        "slide": 8,
+        "set": {
+          "dek": "Readers tracking Bosch Limited shares can see Thursday's fall as selling after a rally."
+        }
+      }
+    ],
+    "slide3": "The blue spring lies in an open red cabinet above the words, and every line reads in full.",
+    "rule": "I checked the no-advice rule hardest; slide 7's \"Check the record date before buying\" steers readers' buying.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Figures and dates hold, but slides 3, 6 and 7 need clearer, advice-free wording."
+  },
+  "files": {
+    "01.png": "26c48b83db558d994818a503af6a9b251dade554b9da05f17307aef2be7d2fcd",
+    "02.png": "288dc6753ebf505e2ed826dba1f852fda7e86883a4fd3bdedf9abd863d1989fb",
+    "03.png": "976b93f70c38ddb32a12810f6e2ac2bcd0c572a8cfee2c3f0083850c89c62314",
+    "04.png": "d7117457b7be4ffbbf02a126d4915ca90eb54e9fe85df4c15c12e697027ba5f3",
+    "05.png": "8c189a4fea4b33a5c0120a16c1eb02481c0ae152b3597be2070d9b271d3339f9",
+    "06.png": "93543f15ec0e1a625d81b41e8ff5cdd8c1a9a9d29e094fae6200f4d8d2508b4e",
+    "07.png": "fed1e636e0ac5dadfadd122ef3817b3c944816b20d871c4236c303239fbafb7a",
+    "08.png": "ddc5bb42f60af4bb58fd38757588d27f04013d8bb26fc30aaeb4dd5af3662fc2"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "6e88d6079c2fac00",
+    "3": "2760da2573e55dfe",
+    "4": "03698940670d12d1",
+    "5": "461ec839ca47c177",
+    "6": "5440e2afe7269fa1",
+    "7": "0894408edb8ff1f4",
+    "8": "bd29f524e01f71f2"
+  },
+  "facts": {
+    "F01": "85ecd325bad4af0f",
+    "F02": "56581cd648e7d048",
+    "F03": "f484310fa0ad2696",
+    "F04": "166466d6d8830f8e",
+    "F05": "aa72d84ef9d5dedd",
+    "F06": "1af5acde66bfcff7"
+  },
+  "rules": 1
+}

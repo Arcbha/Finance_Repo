@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The half-risen spring",
+   "idea": "A mechanic rides a giant car suspension spring that has bounced back only part of the way. The high ledge beside her is the previous close, and she is still below it.",
+   "beats": "The spring says auto parts and rebound at once; the ledge above her head shows the loss that remains; the claim gives the figures.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-24-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Halfway out of the dip",
+   "idea": "A small vermilion car has climbed partway out of a deep, smooth hollow in the floor. It has recovered ground, but it is still below the rim where it began.",
+   "beats": "The hollow is the morning fall; the raised nose is the rebound; the rim still above the car is the remaining loss.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-24-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-24-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The spring says auto parts and rebound in one object, and the ledge above the rider shows the loss that remains. Its slow press and rise is also a large, simple movement that stays clear of the words."
+}

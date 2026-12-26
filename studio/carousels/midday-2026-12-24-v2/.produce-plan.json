@@ -1,26 +1,22 @@
 {
   "step": "plan",
-  "status": "failed",
-  "problems": [
-    "· slide 6: its body is left to the slide words call, no second plan call: slide 6: numbers not in fact `F01`: ['23'] — print only numbers that fact holds",
-    "FAIL coordinator midday-2026-12-24-v2: 2 call(s), 1 problem(s) left — fix these lines only:",
-    "✗ Edition copy: slide 6: says more than its fact: heading: “lower” where its source says “rally”"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "sol",
-      "seconds": 72.8,
-      "rc": 1
+      "seconds": 3.6,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/facts.json": "3e503711c90784c8b078fcc65263f55da30de2e03feea668dc30adb0996dc662"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/carousel.json": "a154eaf545a06582f142d6bd108922493b68f796889a492a063c34ff7c1a2197",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/carousel.json": "2db333cd796c331d0afbc50f537e00282ade262695814a63fa2379653cd2e1b4",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v2/notes.md": "7f1e6eb35894636ca72bfe33cfb20f1fbde055bbb48fa8bd2f6f5e6a85500a95"
   },
-  "at": "2026-12-26T04:02:24+00:00",
-  "req": "build-20261226-082613-midday-2026-12-24-v2",
-  "attempt": "51893351370.1"
+  "at": "2026-12-26T06:05:20+00:00",
+  "req": "build-20261226-094003-midday-2026-12-24-v2",
+  "attempt": "51905849967.1"
 }

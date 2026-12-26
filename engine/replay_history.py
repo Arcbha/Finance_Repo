@@ -315,6 +315,15 @@ def begin(stage):
     return ("copy", "dry", "render", "loop", "review", "certify", "done") if stage in ("loop", "review", "certify", "done") else NAMES[NAMES.index(stage):]
 
 
+def mend(sb, d, slug, env):
+    """what a build's repair round settles by code after a failed render, before any model is asked → what it did. Without it two finished
+    covers stopped on a "Swipe →" no ink could make readable, which a real build leaves off (E-466)"""
+    if not (d / "audit.txt").is_file():
+        return []
+    r = subprocess.run([sys.executable, "engine/autofix.py", slug, "--no-audit"], cwd=sb, env=env, capture_output=True, text=True)
+    return [x for x in r.stdout.splitlines() if x.startswith(("slide ", "recomposed "))] if r.returncode == 0 else []
+
+
 def one(row, fast=False, keep=None):
     if not row["testable"]:
         return {"id": row["id"], "original": "untested", "completed": False, "stopped_at": "", "lines": []}
@@ -353,7 +362,7 @@ def one(row, fast=False, keep=None):
         (sb / f"studio/jobs/{slug}.json").unlink(missing_ok=True)
         subprocess.run([sys.executable, "engine/jobs.py", "start", slug, "rehearsal", "--pipeline", "carousel"], cwd=sb, env=env, capture_output=True)
         todo = begin(row["stage"])
-        done, original = [], ""
+        done, original, mended = [], "", []
         stages = [s for s in produce.stages_for(slug) if s.name in todo]
         while stages:
             st = stages.pop(0)
@@ -372,6 +381,9 @@ def one(row, fast=False, keep=None):
                 done.append(st.name)
                 if fast and st.name == row["stage"]:
                     break
+                continue
+            if st.name == "render" and not mended and (mended := mend(sb, d, slug, step_env)):
+                stages.insert(0, st)
                 continue
             lines = rh.lines_of(sb, slug, st.name, r.stdout + r.stderr)[-8:]
             reviewed = st.name == "review" and studio.review is not good

@@ -374,6 +374,15 @@ def queue(tmp_path, monkeypatch, *rows):
     return lambda: [p.stem for p in build_now.waiting()], t
 
 
+def test_the_days_post_goes_before_development_builds(tmp_path, monkeypatch):
+    """26 Dec 2026: the 11:00 reel stood behind six unpublished test carousels (E-510)"""
+    past = "2020-01-01T00:00:00+05:30"
+    names, _ = queue(tmp_path, monkeypatch, {"slug": "midday-2099-01-01-v2", "by": "chat"}, {"slug": "evening-2099-01-01-v2", "by": "chat"},
+                     {"slug": "midday-2099-01-02", "by": "app", "status": "limited", "retry_at": past},
+                     {"slug": "flow-2099-01-01", "kind": "flowviz", "by": "scheduler"})
+    assert names() == ["build-3", "build-2", "build-0", "build-1"]
+
+
 def test_same_build_sent_twice_runs_once(tmp_path, monkeypatch):
     names, t = queue(tmp_path, monkeypatch, {"status": "pending"}, {"status": "pending"})
     assert names() == ["build-0"]

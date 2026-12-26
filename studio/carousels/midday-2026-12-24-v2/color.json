@@ -1,0 +1,157 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A sharp morning fall, half repaired by midday: an elastic, bouncy palette with a crimson sting, never a full celebration.",
+  "news": "Bosch Limited, 24 Dec: opened at ₹3,075, touched ₹2,955 (over 9% below the ₹3,270 close), then regained ₹3,000, still down slightly above 6%.",
+  "brand": "Taste picture 20261128-191440-shots-42 (a dancer with looping ribbons): flat limbs, springy curves, bright paint on a clean field.",
+  "sector": "Cobalt and vermilion as painted workshop metal, for an auto parts maker; object paint only.",
+  "moment": "Midday: flat, bright, shadow-light colour with no dusk and no noir.",
+  "hook_word": "'still' in crimson on pink (about 4.8:1); the rest of the claim in navy ink (about 8:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0469",
+   "p0002"
+  ],
+  "how": "p0469: the hot pink is lightened into a cover field and the navy is warmed into ink. p0002: the crimson is deepened towards berry for losses. Cobalt, marigold and periwinkle are added, so neither seed is copied."
+ },
+ "theme": "pink-field-cobalt-spring",
+ "accent": "#E8472F",
+ "accent_text": "#8E0F2E",
+ "accent_hi": "#E8472F",
+ "counter": "#2F55D4",
+ "counter_text": "#2443B8",
+ "counter_hi": "#2F55D4",
+ "gain": "#0B6650",
+ "loss": "#8E0F2E",
+ "ground": [
+  "#F8F8FC",
+  "#FFE3EE",
+  "#DFE4FF"
+ ],
+ "base": "#F8F8FC",
+ "type": "#1B1F47",
+ "type_soft": "#454B73",
+ "scrim": "rgba(248,248,252,0.92)",
+ "hairline": "rgba(27,31,71,0.16)",
+ "roles": {
+  "pink": {
+   "hex": "#FF9EC4",
+   "role": "Cover a FIELD only; navy ink and crimson emphasis sit on it. Never type_soft on this field."
+  },
+  "periwinkle": {
+   "hex": "#C9D3FF",
+   "role": "Cover c FIELD: the seamless studio sweep."
+  },
+  "cobalt": {
+   "hex": "#2F55D4",
+   "role": "OBJECT paint: the coil spring, the series' main object."
+  },
+  "marigold": {
+   "hex": "#FFC23D",
+   "role": "OBJECT paint: the mechanic's overalls; small highlights in pictures, never text."
+  },
+  "vermilion": {
+   "hex": "#E8472F",
+   "role": "OBJECT paint: the high ledge on cover a and the car on cover c; never small text."
+  },
+  "crimson": {
+   "hex": "#8E0F2E",
+   "role": "Every fall as text: over 9%, slightly above 6%, the ₹2,955 low."
+  },
+  "green": {
+   "hex": "#0B6650",
+   "role": "The rebound to ₹3,000 as text, on light grounds only."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1B1F47",
+  "wordmark": "#1B1F47",
+  "date": "#1B1F47",
+  "note": "Navy ink chrome on every slide, no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F8F8FC",
+   "#DFE4FF"
+  ],
+  "type": "#1B1F47",
+  "type_soft": "#454B73",
+  "accent_role": "8E0F2E for falls",
+  "counter_role": "2443B8 for split and bonus share counts",
+  "hairline": "rgba(27,31,71,0.16)"
+ },
+ "seedream": "Flat contemporary editorial illustration, smooth rounded shapes, elastic curves, crisp edges, very light paper grain, clean single-colour pink background, cobalt blue, marigold and vermilion paint, bright even midday light, no text, no letters, no logos",
+ "seedream_c": "Real studio photograph, seamless periwinkle blue sweep, large soft daylight, crisp true materials, vermilion painted metal, gentle contact shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FF9EC4",
+    "accent": "#8E0F2E"
+   },
+   "note": "Cover a: pink field, cobalt spring, navy type. Cover c: periwinkle #C9D3FF sweep, vermilion car, same inks."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8F8FC",
+    "accent": "#8E0F2E"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#DFE4FF",
+    "accent": "#2443B8"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#F8F8FC",
+    "accent": "#2443B8"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FFE3EE",
+    "accent": "#2443B8"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#F8F8FC",
+    "accent": "#8E0F2E"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#DFE4FF",
+    "accent": "#8E0F2E"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FFE3EE",
+    "accent": "#2443B8"
+   }
+  }
+ },
+ "rhythm": "1 pink · 2 paper · 3 periwinkle · 4 paper · 5 blush · 6 paper · 7 periwinkle · 8 blush",
+ "rejected": "Peach, sky blue, yellow, olive, teal and lilac cover fields (all on the recent sheet); cream, tan and near-black grounds (house rule); a green cover (the stock is still down).",
+ "approved": [
+  "#1B1F47",
+  "#454B73",
+  "#8E0F2E",
+  "#2443B8",
+  "#0B6650",
+  "#F8F8FC",
+  "#FFE3EE",
+  "#DFE4FF",
+  "#FF9EC4",
+  "#C9D3FF",
+  "#2F55D4",
+  "#FFC23D",
+  "#E8472F"
+ ],
+ "madeBy": "creative-director"
+}

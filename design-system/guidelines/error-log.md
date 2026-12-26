@@ -2932,6 +2932,12 @@ a loss in crore against a loss per ₹100.
 - Rule: a second figure joined to the first without a verb of its own takes the first one's direction.
 - Check: engine/test_assurance.py.
 
+## E-510 · 2026-12-26 · The live 11:00 reel waited behind six test posts
+**Symptom.** At 11:15 the day's flow reel was still pending: one test carousel was running and six were ahead of it, about two hours of builds.
+**Cause.** The queue ran strictly oldest first and did not tell a live post from a development build.
+**Rule.** Requests from the scheduler and the app run before those a chat queued; oldest first within each.
+**Check.** `test_the_days_post_goes_before_development_builds` (engine/test_failure_paths.py).
+
 ## E-430 · 2026-12-26 · Two of the largest costs shared one band called "etc."
 **Symptom.** Vodafone Idea's reel drew one ₹92 band, "Depreciation, interest, etc.", and hid that interest alone takes ₹45 of every ₹100. Found by Account 2.
 **Cause.** The two lines were added before the size of each was looked at. Also, last year's loss was per ₹100 of sales and other income while this year's was per ₹100 of sales.
@@ -3213,6 +3219,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: most likely git's one lock on its list of copies. Four replays run side by side, the free check could not make its scratch copy, and a check that breaks lets the post go on.
 - Rule: making a scratch copy is tried four times over 13 seconds before it counts as broken.
 - Check: engine/test_plan_small_faults.py (`test_a_busy_git_is_asked_again`).
+
+## E-466 · 2026-12-26 · The replay stopped at a fault a real build mends free
+- Symptom: midday-2026-12-20-v3 and evening-2026-12-21-v5 stopped at the render on "Swipe →", hard to read on the picture. The second flipped between machines, because it sits at the limit of 3:1.
+- Cause: after a failed render a build's repair round first runs `engine/autofix.py`, which leaves the cue off when no ink reads there (E-399). The replay ran only the stage itself.
+- Rule: a replay does the free, code-only half of the repair round once, then renders again. The half that asks a model stays out, so nothing is cleared on words nobody wrote.
+- Check: engine/test_borrowed_cover.py (`test_a_failed_render_first_gets_what_code_settles_free`).
 
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
