@@ -3,10 +3,11 @@
  "totals": {
   "CLOSED": 79,
   "DEFERRED": 10,
-  "IMPLEMENTED": 5,
+  "IMPLEMENTED": 4,
   "REJECTED": 3,
   "REVIEWED": 5,
   "SUBMITTED": 3,
+  "VERIFIED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2866,8 +2867,8 @@
    "title": "A cover that is already set keeps its picture under the wordmark",
    "area": "engine/autofix.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "In PR 773 (E-562), corrected: mended slides were lost when the slides were read again",
    "prs": [
@@ -2876,7 +2877,7 @@
    "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T13:23:08+00:00",
-   "updated_at": "2026-12-26T15:16:58+00:00",
+   "updated_at": "2026-12-26T15:46:04+00:00",
    "revision": 1,
    "key": "77e254b0eadfcbe9",
    "files": {
@@ -2902,6 +2903,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T15:16:58+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T15:46:04+00:00",
+     "by": "account-2"
     }
    ]
   },
