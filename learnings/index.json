@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "CLOSED": 84,
-  "DEFERRED": 10,
+  "DEFERRED": 9,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 9,
+  "SUBMITTED": 10,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5597,9 +5597,9 @@
   {
    "id": "A2-20261226-the-review-is-told-three-close-posts-while-the-likeness-rule",
    "title": "The review is told three close posts while the likeness rule asks about up to five",
-   "area": "engine/cold_read.py",
+   "area": "engine/cold_read.py, engine/sameness.py, engine/rehearse.py",
    "priority": "P2",
-   "status": "DEFERRED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": "DEFERRED",
    "reason": "A gap without a refusal so far, and it costs about 1,500 tokens a review. A version that names every close post in words and shows only the three closest would cost far less; send that if you can",
@@ -5607,9 +5607,9 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T13:23:16+00:00",
-   "updated_at": "2026-12-26T15:04:13+00:00",
-   "revision": 1,
-   "key": "5c56c27fe4c59c24",
+   "updated_at": "2026-12-26T16:43:19+00:00",
+   "revision": 2,
+   "key": "bf5b0383952b14cc",
    "files": {
     "tests": [
      "tests/A2-20261226-the-review-is-told-three-close-posts-while-the-likeness-rule/test_measured_pairs.py"
@@ -5628,6 +5628,11 @@
      "status": "DEFERRED",
      "at": "2026-12-26T15:04:13+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T16:43:19+00:00",
+     "by": "account-2"
     }
    ]
   },

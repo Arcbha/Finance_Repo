@@ -37,22 +37,15 @@ def test_the_review_names_the_pairs_and_shows_them(tmp_path, monkeypatch):
     assert cold_read.echo_part("p") == ("", None)
 
 
-def test_a_fourth_pair_is_named_too(tmp_path, monkeypatch):
+def test_every_close_post_is_named_and_the_closest_three_are_shown(tmp_path, monkeypatch):
     """evening-2026-12-21-v5 measures close to four posts; the fourth, its closest (0.809), was left out of the question and then asked for by the rule"""
-    four = [("midday-2026-12-25-v4", 0.72, "06", "03", 0.79), ("midday-2026-12-26-v2", 0.776, "06", "04", 0.8),
-            ("midday-2026-12-24-v2", 0.771, "06", "03", 0.8), ("evening-2026-12-19-v2", 0.809, "05", "04", 0.83)]
+    four = [("midday-2026-12-25-v4", 0.785, (0.79, "06", "03")), ("midday-2026-12-26-v2", 0.796, (0.8, "06", "04")),
+            ("midday-2026-12-24-v2", 0.791, (0.8, "06", "03")), ("evening-2026-12-19-v2", 0.809, (0.83, "05", "04"))]
+    shown = []
     monkeypatch.setattr(cold_read, "folder", lambda s: tmp_path / s)
-    monkeypatch.setattr(sameness, "asked", lambda s: four)
-    monkeypatch.setattr(sameness, "pair_sheet", lambda s, p, out: out if p == four else None)
+    monkeypatch.setattr(sameness, "ECHO_ASK", 0.78)
+    monkeypatch.setattr(sameness, "echo", lambda s: four)
+    monkeypatch.setattr(sameness, "pair_sheet", lambda s, p, out: shown.extend(x[0] for x in p) or out)
     said, _ = cold_read.echo_part("p", inline=True)
     assert all(o in said for o, *_ in four) and "slide 5 against evening-2026-12-19-v2 slide 4" in said
-
-
-def test_five_pairs_stand_two_across(tmp_path, monkeypatch):
-    monkeypatch.setattr(sameness, "CAR", tmp_path)
-    for slug in ("mine", "a", "b", "c", "d", "e"):
-        (tmp_path / slug / "out").mkdir(parents=True)
-        Image.new("RGB", (1080, 1350), "red" if slug == "mine" else "blue").save(tmp_path / slug / "out" / "03.png")
-    size = lambda names: Image.open(sameness.pair_sheet("mine", [(o, 0.8, "03", "03", 0.81) for o in names], tmp_path / "p.jpg")).size
-    assert size("abc") == (990, 3 * 640)
-    assert size("abcde") == (2 * 990 + 40, 3 * 640)
+    assert shown == ["evening-2026-12-19-v2", "midday-2026-12-26-v2", "midday-2026-12-24-v2"] and "the closest three pairs" in said

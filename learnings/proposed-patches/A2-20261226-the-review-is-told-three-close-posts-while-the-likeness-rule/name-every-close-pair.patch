@@ -1,18 +1,46 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 92aa0b4d..9ebbd0c5 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3870,3 +3870,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Cause: the render stage sets the pages again only when the page builder changed or code itself fixed a line. A correction by a person or another thread was invisible to it.
+ - Rule: a slide's picture carries a record of the page it was taken of (build/.set.json). When carousel.json would make another page now, the render stage runs, whatever the request names, and the slide is set again, free; slides nobody touched keep the picture their review passed. The review's findings on it then belong to words that are gone. Posts set before this record behave as before.
+ - Check: engine/test_reworded_slides.py.
++
++## E-576 · 2026-12-26 · The review was told three close posts while the rule asked about up to five
++
++- Symptom: evening-2026-12-21-v5 measured close to four posts. The fourth, its closest, was never named to the reviewer, and the rule then refused the answer for it. The Sebi rehearsal (midday-2026-12-25-v2, five close posts) stops the same way.
++- Cause: the question was cut to the first three posts, in no order.
++- Rule: every close post is named, the closest first. The sheet shows the closest three pairs; the others stand in the sheet of the last posts.
++- Cost: about 25 words for each extra post, no larger picture.
++- Check: engine/test_measured_pairs.py.
 diff --git a/engine/cold_read.py b/engine/cold_read.py
-index 58203b040..a2eb04de2 100644
+index b16b7a42..2b09981e 100644
 --- a/engine/cold_read.py
 +++ b/engine/cold_read.py
-@@ -493,7 +493,7 @@ def echo_part(slug, inline=False):
+@@ -514,13 +514,16 @@ def echo_part(slug, inline=False):
      """the measured pairs the freshness half must answer, and their side-by-side sheet (free, engine/sameness.py) → (text, sheet) or ("", None)"""
      sys.path.insert(0, str(ROOT / "engine"))
      import sameness
 -    pairs = sameness.asked(slug)[:3]
-+    pairs = sameness.asked(slug)              # every pair the rule will ask about: a fourth one, never named to the reader, failed the paid review (E-332)
++    pairs = sameness.asked(slug)      # all are named: a fourth close post the reviewer never heard of failed the review (E-576). The sheet shows the closest three
      if not pairs:
          return "", None
-     sheet = sameness.pair_sheet(slug, pairs, folder(slug) / "cold-read" / "measured-pairs.jpg")
+-    sheet = sameness.pair_sheet(slug, pairs, folder(slug) / "cold-read" / "measured-pairs.jpg")
++    sheet = sameness.pair_sheet(slug, pairs[:3], folder(slug) / "cold-read" / "measured-pairs.jpg")
+     said = "; ".join(f"this post's slide {int(a)} against {o} slide {int(b)} (measured {s})" for o, _, a, b, s in pairs)
+-    where = ('The sheet "Measured pairs" above shows each pair, this post on the left.' if inline else
+-             f"You may also Read {sheet.relative_to(ROOT)}: each pair side by side, this post on the left.") if sheet else ""
++    each = "each pair" if len(pairs) <= 3 else "the closest three pairs"
++    where = (f'The sheet "Measured pairs" above shows {each}, this post on the left.' if inline else
++             f"You may also Read {sheet.relative_to(ROOT)}: {each} side by side, this post on the left.") if sheet else ""
++    if sheet and len(pairs) > 3:
++        where += " The other posts stand in the sheet of the last posts."
+     return ECHO.format(pairs=said, where=where), sheet
+ 
+ 
 diff --git a/engine/rehearse.py b/engine/rehearse.py
-index 0b87fe176..e1f56aba3 100644
+index 5b8b7b02..b546581a 100644
 --- a/engine/rehearse.py
 +++ b/engine/rehearse.py
 @@ -265,7 +265,7 @@ import json, sameness
@@ -25,50 +53,37 @@ index 0b87fe176..e1f56aba3 100644
  
  def shared_names(sb, slug):
 diff --git a/engine/sameness.py b/engine/sameness.py
-index 74292a044..86d5e90e2 100644
+index 70384034..41e400f9 100644
 --- a/engine/sameness.py
 +++ b/engine/sameness.py
-@@ -468,25 +468,29 @@ def asked(slug):
+@@ -473,7 +473,7 @@ def asked(slug):
+     """[(other post, top-3 mean, my slide, its slide, pair similarity)] the review must answer: every post this one measures close to.
+     The reviewer is told these pairs and shown them (E-332): asked blind, it named nothing they share and the review failed after
+     it was paid for, in 21 audits of 7 real posts (Account 2, 25 Dec)"""
+-    return [(o, m, b[1], b[2], round(b[0], 2)) for o, m, b in echo(slug) if m >= ECHO_ASK]
++    return [(o, m, b[1], b[2], round(b[0], 2)) for o, m, b in sorted(echo(slug), key=lambda x: -x[1]) if m >= ECHO_ASK]      # the closest first
  
  
  def pair_sheet(slug, pairs, out):
--    """this post's slide beside the other post's measured slide, one row a pair, this post on the left → out, or None"""
-+    """this post's slide beside the other post's measured slide, this post on the left → out, or None. One pair a row, two from the fourth
-+    pair on: five rows would be shrunk until nobody can read them"""
-     from PIL import Image, ImageDraw
--    rows = []
--    for o, _, mine, theirs, _ in pairs:
+diff --git a/engine/test_measured_pairs.py b/engine/test_measured_pairs.py
+index ef2b5ecf..5a703487 100644
+--- a/engine/test_measured_pairs.py
++++ b/engine/test_measured_pairs.py
+@@ -35,3 +35,17 @@ def test_the_review_names_the_pairs_and_shows_them(tmp_path, monkeypatch):
+     assert "You may also Read studio/carousels/p/cold-read/measured-pairs.jpg" in files and got == sheet
+     monkeypatch.setattr(sameness, "asked", lambda s: [])
+     assert cold_read.echo_part("p") == ("", None)
++
++
++def test_every_close_post_is_named_and_the_closest_three_are_shown(tmp_path, monkeypatch):
++    """evening-2026-12-21-v5 measures close to four posts; the fourth, its closest (0.809), was left out of the question and then asked for by the rule"""
++    four = [("midday-2026-12-25-v4", 0.785, (0.79, "06", "03")), ("midday-2026-12-26-v2", 0.796, (0.8, "06", "04")),
++            ("midday-2026-12-24-v2", 0.791, (0.8, "06", "03")), ("evening-2026-12-19-v2", 0.809, (0.83, "05", "04"))]
 +    shown = []
-+    for o, _, mine, theirs, sim in pairs:
-         a, b = CAR / slug / "out" / f"{mine}.png", CAR / o / "out" / f"{theirs}.png"
-         if a.is_file() and b.is_file():
--            rows.append([Image.open(f).convert("RGB") for f in (a, b)])
--    if not rows:
-+            shown.append((f"THIS POST slide {int(mine)}", f"{o} slide {int(theirs)} (measured {sim})", [Image.open(f).convert("RGB") for f in (a, b)]))
-+    if not shown:
-         return None
--    w = 480
--    rows = [[im.resize((w, round(im.height * w / im.width))) for im in r] for r in rows]
--    h = [max(im.height for im in r) + 40 for r in rows]
--    sheet = Image.new("RGB", (2 * w + 30, sum(h)), "white")
-+    w, across = 480, 2 if len(shown) > 3 else 1
-+    shown = [(l, r, [im.resize((w, round(im.height * w / im.width))) for im in ims]) for l, r, ims in shown]
-+    rows = [shown[k:k + across] for k in range(0, len(shown), across)]
-+    h, wide = [max(im.height for *_, ims in row for im in ims) + 40 for row in rows], 2 * w + 30
-+    sheet = Image.new("RGB", (across * wide + (across - 1) * 40, sum(h)), "white")
-     draw, y = ImageDraw.Draw(sheet), 0
--    for (o, _, mine, theirs, sim), r, hh in zip(pairs, rows, h):
--        draw.text((10, y + 12), f"THIS POST slide {int(mine)}", fill="black")
--        draw.text((w + 30, y + 12), f"{o} slide {int(theirs)} (measured {sim})", fill="black")
--        for k, im in enumerate(r):
--            sheet.paste(im, (k * (w + 20) + 10, y + 36))
-+    for row, hh in zip(rows, h):
-+        for c, (left, right, ims) in enumerate(row):
-+            x = c * (wide + 40)
-+            draw.text((x + 10, y + 12), left, fill="black")
-+            draw.text((x + w + 30, y + 12), right, fill="black")
-+            for k, im in enumerate(ims):
-+                sheet.paste(im, (x + k * (w + 20) + 10, y + 36))
-         y += hh
-     out.parent.mkdir(parents=True, exist_ok=True)
-     sheet.save(out, quality=85)
++    monkeypatch.setattr(cold_read, "folder", lambda s: tmp_path / s)
++    monkeypatch.setattr(sameness, "ECHO_ASK", 0.78)
++    monkeypatch.setattr(sameness, "echo", lambda s: four)
++    monkeypatch.setattr(sameness, "pair_sheet", lambda s, p, out: shown.extend(x[0] for x in p) or out)
++    said, _ = cold_read.echo_part("p", inline=True)
++    assert all(o in said for o, *_ in four) and "slide 5 against evening-2026-12-19-v2 slide 4" in said
++    assert shown == ["evening-2026-12-19-v2", "midday-2026-12-26-v2", "midday-2026-12-24-v2"] and "the closest three pairs" in said
