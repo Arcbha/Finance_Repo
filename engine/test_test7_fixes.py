@@ -53,3 +53,16 @@ def test_a_follow_line_the_whole_page_read_skips_is_still_found(tmp_path):
     (d / "out").mkdir(parents=True)
     shutil.copy(Path(__file__).parent / "fixtures/follow-line-missed.png", d / "out/03.png")
     assert carousel.follow_accent(d) == []
+
+
+def test_the_wordmark_and_the_second_row_of_the_follow_line_are_no_body_text(tmp_path):
+    """slide 3 of midday-2026-12-19-v3 (E-456): beside a rough picture few words are read, and the two coloured ones moved the body to ΔE 23"""
+    import shutil
+    import pytest
+    pytest.importorskip("pytesseract")
+    if not shutil.which("tesseract"):
+        pytest.skip("no tesseract here")
+    d = tmp_path / "midday-2026-12-19-v3"
+    (d / "out").mkdir(parents=True)
+    shutil.copy(Path(__file__).parent / "fixtures/follow-few-words-read.png", d / "out/03.png")
+    assert carousel.follow_accent(d) == []

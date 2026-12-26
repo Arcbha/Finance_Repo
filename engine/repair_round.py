@@ -1968,7 +1968,7 @@ def after_failure(slug, stage, d=None):
         if any(f["owner"] == "animation" for f in found):
             name.append("Cover motion reviewed")            # the review's own finding, not something the repair opened
         new = [r for r in now if r.lstrip("✗ ").strip() not in name]
-        blamed = named_slides(d, new) & changed if not (recover or clip or renewed) else set()
+        blamed = named_slides(d, new) & changed if not (recover or clip) else set()
         if new and blamed and blamed != changed:       # one slide's fault costs that slide's repair, not the other five (E-173)
             old, spec = json.loads(before), json.loads(cj.read_text())
             for n in blamed:
@@ -1979,6 +1979,7 @@ def after_failure(slug, stage, d=None):
                 now = render(slug)
                 new = [r for r in now if r.lstrip("✗ ").strip() not in name]
                 if not new:
+                    renewed = [n for n in renewed if n not in blamed]
                     fixed = [x for x in fixed if not any(x.startswith(f"slide {n}: ") for n in blamed)]
                     left += [{**f, "what": f"{f['what']} [repair taken back, it opened: {why}]"} for f in found if f["slide"] in blamed]
         if new:                                 # worse than before: the saved words and layout come back
