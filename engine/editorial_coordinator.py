@@ -390,6 +390,32 @@ def cover_dek(plan, problems, again):
     return plan, problems
 
 
+LONG_END = re.compile(r"follow\.last .*: \d+ words \(≤ 24")
+TO_SEE = re.compile(r"\bto (?:see|learn|know|understand|find out) (?=(?:how|what|where|which|who|why|when)\b)")
+NEW_READERS = re.compile(r"^New (?=(?:[\w-]+ ){0,2}(?:readers|investors|buyers|applicants|traders)\b)")
+
+
+def shorter_end(plan, problems, again):
+    """the last slide a word over: "to see how earnings change" becomes "for how earnings change", then "New IPO readers" "IPO readers". One word
+    sent two plans back to Sol (midday-2026-12-17-v3, midday-2026-12-26-v6)"""
+    trial = json.loads(json.dumps(plan))
+    end, follow = trial["slides"][-1], trial["follow"]
+    for key, rx, by in (("last", TO_SEE, "for "), ("dek", NEW_READERS, "")):
+        box = follow if key == "last" else end
+        was = str(box.get(key) or "")
+        if (line := rx.sub(by, was, count=1)) == was:
+            continue
+        line = line[:1].upper() + line[1:]
+        if key == "last" and end.get("heading") == was:
+            end["heading"] = line
+        box[key] = line
+        now = again(trial)
+        if len(now) < len(problems) and set(now) <= set(problems):
+            print(f"· the last slide was a word or two over: {follow['last']} {end.get('dek') or ''}")
+            return trial, now
+    return plan, problems
+
+
 LEGAL_TWICE = re.compile(r"^'(.+?)' \d+× — the legal name once at most")
 
 
@@ -586,6 +612,8 @@ def local_repairs(plan, problems, n, notes, slug, skeleton):
         if len(now) < len(problems) and set(now) <= set(problems):
             print(f"· the last slide's line no longer repeats slide 3's: {trial['follow']['last']}")
             plan, problems = trial, now
+    if any(LONG_END.search(p) for p in problems):
+        plan, problems = shorter_end(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
     unused = [m[1] for p in problems for m in [re.match(r"picks: (.+) picked but on no slide", p)] if m]
     if unused and len(problems) == 1:
         drop = {k.strip() for k in unused[0].split(",")}
