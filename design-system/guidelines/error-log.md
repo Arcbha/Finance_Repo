@@ -3501,3 +3501,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: code splits that line at its own turn or points the cover call with slide 2's first sentence (`editorial_coordinator.cover_dek`), and leaves "Limited" on the first mention only (`legal_once`). Each is kept only when it closes a fault and opens none.
 - Measured on every saved plan answer: of the nine recent stories that stopped at the plan on their first attempt, all but the thin gold one (midday-2026-12-26-v3) pass today's checks.
 - Check: engine/test_cover_pointer.py.
+
+## E-520 · 2026-12-26 · Five stories of one day were shown as one failed post
+- Symptom: RM Inbox → Usage by post showed Baanganga Gold with 8 attempts, 127.9K tokens and "failed". It was certified in 4 attempts and 102,614 tokens; the rest belonged to midday-2026-12-25-v3, -v5, -v6 and -v7.
+- Cause: a usage receipt keeps the slug without its -v number and took its title from any post of that day. "5/3 attempts measured" came from counting readings, not attempts.
+- Rule: a story is its whole slug, read from the build id. The page groups by that, and `carousel_usage.story_title` never borrows a neighbour's title. The result, the latest attempt and the cost against target are shown apart.
+- Check: engine/test_studio_routing.py; rm-inbox tests/studio.py.

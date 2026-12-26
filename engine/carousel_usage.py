@@ -301,6 +301,15 @@ def usage_action(request):
     return request.get("action") or (f"{source}-{phase}" if source != "rm-inbox" else phase)
 
 
+def story_title(slug, entries):
+    """the post's own name: its preview's, else its subject's, else its story link's words. -v2 to -v7 of one day are different stories,
+    so a failed one never takes a neighbour's name (E-520)"""
+    own = next((e.get("title") for e in entries if e.get("kind") != "poster" and e.get("slug") == slug), "")
+    subject = read_json(ROOT / "studio/carousels" / slug / "subject.json", {}) or {}
+    words = re.sub(r"-?\d{6,}(\.\w+)?$|\.\w+$", "", str((subject.get("urls") or [""])[0]).rstrip("/").rsplit("/", 1)[-1]).replace("-", " ")
+    return own or subject.get("title") or subject.get("subject") or (words[:1].upper() + words[1:] if " " in words else "") or slug
+
+
 def record(request_id, request, directory, cost):
     slug = request["slug"]
     kind = request["kind"]
@@ -339,7 +348,7 @@ def record(request_id, request, directory, cost):
     source = request.get("by") or "studio"
     action = usage_action(request)
     receipt = {
-        "at": request["finished"], "slug": family_slug, "title": entry.get("title") or family_slug,
+        "at": request["finished"], "slug": family_slug, "title": story_title(slug, index.get("carousels", [])),
         "kind": format_name, "process": kind, "action": action, "source": source, "phase": phase,
         "status": request["status"], "measurements": measurements,
     }
