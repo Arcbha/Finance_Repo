@@ -481,6 +481,9 @@ def entities(source_text, articles=()):
     return Entities(source_text, articles)
 
 
+ASIDE = re.compile(r", (?:powered|backed|made|built|supplied|run|designed) by [^,.;\d]{3,60}, ")
+
+
 def backs(fact_text, source_text, skip=None, articles=()):
     """a source backs a fact when it prints every figure of the fact saying the same thing (sign, unit, currency, direction),
     and names whoever the fact's figure belongs to"""
@@ -492,6 +495,11 @@ def backs(fact_text, source_text, skip=None, articles=()):
             fact_text, source_text = fact_text.replace(name, short), source_text.replace(name, short)
     for who in tellers(source_text):
         fact_text = re.sub(rf"\b{re.escape(who)}(?: [A-Z&][\w&-]*)* (?:says|said|estimates|estimated|expects|notes|noted) (?:that )?", "", fact_text)
+    # an aside the article prints word for word, ", powered by Cummins engines,", tells nothing apart: with it in, the range behind it
+    # read as Cummins's, not the generator maker's whose sentence it is (E-511)
+    for aside in ASIDE.findall(fact_text):
+        if aside in source_text:
+            fact_text, source_text = fact_text.replace(aside, " "), source_text.replace(aside, " ")
     known = entities(lower_openers(source_text, source_text), tuple(map(str, articles)))
     source_text, fact_text = known.text, known.plain(lower_openers(fact_text, source_text))
     figs, who = read(fact_text, skip), known.subject(fact_text)
