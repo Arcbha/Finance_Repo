@@ -7,8 +7,8 @@ category: coordination
 main_commit: f5b3f0ea3190800ebf8973cb7b40cd87f8249426
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T16:20:26+00:00
-revision: 8
+updated: 2026-12-26T16:20:40+00:00
+revision: 9
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -18,7 +18,7 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 ## Recommendation
 **First: merge https://github.com/Arcbha/Finance_Repo/pull/779, before any more paid builds.** It has four commits, and all three open milestone posts need it.
 
-**Then, in this order** (state at 22:10 IST, main f5b3f0ea):
+**Then, in this order** (state at 21:50 IST, main f5b3f0ea):
 1. midday-2026-12-26-v6 (Jakson Powergen): start it once more. The build of 21:22 IST came back with reader 4 of 5 and a desk PASS, and stopped only because the review listed the cover's own date label as a figure without a fact (E-572). Rehearsed free on the saved build: the review's new line is printed and the post finishes with one short review.
 2. midday-2026-12-26-v8 (gold loan relief): start it again. It stopped at 21:40 IST because its article came out after 15:29 (E-571), at no cost but one attempt. Its saved state was run again with the fix and the article is read. The same request also needs E-573, which lets right facts and headlines of this story through.
 3. midday-2026-12-26-v9 (India-EU trade deal): wait for our free test, which is running now.
