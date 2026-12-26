@@ -3243,6 +3243,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: on a cover the repair measures where the words stand, without the words (`around`, the same boxes as `slide_fields.REGIONS`), and leaves the cue off below 3.2:1. A wordmark no ink makes readable still stops the post.
 - Check: engine/test_structure_after_repair.py (`test_the_cue_is_judged_where_it_stands`).
 
+## E-468 · 2026-12-26 · Trade words only the paid reader missed
+- Symptom: first looks scored 3 or less because of "price band", "offer for sale", "cash conversion cycle", "repo loans", "real rates", "profit-booking" and ten more words nobody explained. The slide words had passed the free check.
+- Cause: the check and the writer's word list both read `studio/glossary.json` `first_draft`, and the words were not in it.
+- Rule: a trade word a reader did not know goes into `first_draft` with its plain meaning the same day. The writer then hears it with the facts, and code adds the bracket when it is left out. An explanation in the post's own words counts (`clear_copy.explained`).
+- Check: engine/test_clear_copy.py (`test_trade_words_readers_stumbled_on_are_asked_for_before_pictures`).
+
+## E-469 · 2026-12-26 · The reader reported the house's own design
+- Symptom: 12 of 23 first looks listed the follow line on slide 3 as a repeat or a break in the story, and gave their score with that in mind.
+- Cause: only pre-market and post-market posts told the reader about it, and no second look did (`early_checks.reader`). In several posts the follow line also promised something no slide had mentioned yet.
+- Rule: every first and second look of an enrolled post hears the house design. A follow line whose own words make no sense still counts, and the plan is asked to name only what slides 1 to 3 have told.
+- Check: engine/test_early_checks.py (`test_every_look_at_every_edition_is_told_the_house_design`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
@@ -3507,3 +3519,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: a usage receipt keeps the slug without its -v number and took its title from any post of that day. "5/3 attempts measured" came from counting readings, not attempts.
 - Rule: a story is its whole slug, read from the build id. The page groups by that, and `carousel_usage.story_title` never borrows a neighbour's title. The result, the latest attempt and the cost against target are shown apart.
 - Check: engine/test_studio_routing.py; rm-inbox tests/studio.py.
+## E-505 · 2026-12-26 · A list of two was refused only after the pictures were paid for
+- Symptom: postmarket-2026-12-17-v2 stopped at the render: slide 6 "numbered with 2 items (3–5)". The plan had three lines, the words call wrote two, and nothing counted them until both covers and six pictures were bought.
+- Rule: the words stage counts a list as the audit does, on every slide before the closing pair (`slide_build.list_count`). A list one or two short takes the plan's own line whose figures the slide does not tell yet (`fill_list`, free); only when none fits is the writer asked again.
+- Check: engine/test_list_count.py.
+
+- E-503, second half (Account 2, A2-20261226-what-the-minor-reader-question-rule-saves): on 159 labelled reader questions the code's own veto let 19 of 80 serious ones through, had the desk called them minor. It now refuses all 80; 16 of 73 minor ones may still pass. The desk is asked for anything the line needs, whether or not the facts hold it.

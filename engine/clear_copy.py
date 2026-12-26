@@ -302,7 +302,9 @@ def explained(term, plain, text):
     rest = content(re.sub(re.escape(term), " ", text, flags=re.I))
     if key and len(key & rest) >= max(1, round(0.4 * len(key))):
         return True
-    return bool(re.search(rf"(?i)(?<!\w){re.escape(term)}s?(?:\s*\(|,\s+(?:the|a|an|or|which)\b|\s+(?:means|covers)\b)", text))
+    # "the price range, called the price band", "its cash conversion cycle, from buying stock to collecting cash", "lead managers handle …" (E-468)
+    return bool(re.search(rf"(?i)(?<!\w){re.escape(term)}s?(?:\s*\(|,\s+(?:the|a|an|or|which|from|its|meaning)\b|\s+(?:means?|covers?|handles?|decides?)\b)"
+                          rf"|(?:[\w-]+ ){{2}}[\w-]+, called (?:the |an? )?{re.escape(term)}", text))
 
 
 def spelled(ab, text):

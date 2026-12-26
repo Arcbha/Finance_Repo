@@ -202,3 +202,14 @@ def test_the_planner_hears_the_rules_its_locked_lines_are_judged_by():
     assert "18 December" not in event_words.rules("midday-2026-12-19-v2", ["Shares closed lower"])
     assert "Each slide that names that day" not in event_words.rules("postmarket-2026-12-21-v2", ["Shares closed lower"])
     assert {"asset quality", "step-down subsidiary", "Overweight"} <= set(cc.terms())
+
+
+def test_trade_words_readers_stumbled_on_are_asked_for_before_pictures():
+    """E-468: words the paid reader did not know, none of them in the list the free check reads"""
+    ask = lambda t: cc.unexplained([{"type": "cover"}, {"block": "para", "heading": "A share sale", "copy": [t]}]).get(2, [])  # noqa: E731
+    for t in ("The offer closed at a price band of ₹404-425 per share.", "Its cash conversion cycle is 33 days.", "Repo loans ran 14 and 28 days.",
+              "PhonePe plans an offer for sale.", "Profit-booking pushed the price over 9% lower.", "Higher real rates may raise savings."):
+        assert "never explained" in " ".join(ask(t)), t
+    for t in ("IPO buyers will learn the price range, called the price band, later.", "Lead managers handle which people applying get shares.",
+              "Its cash conversion cycle, from buying stock to collecting cash, is 33 days.", "Sebi's final observations, its go-ahead, let the sale proceed."):
+        assert ask(t) == [], t

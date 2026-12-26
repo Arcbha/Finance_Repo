@@ -22,7 +22,7 @@ FACTS = [{"id": "F01", "text": "Nasdaq +3.86% to 24,353.43 on 17 Dec", "status":
 
 def good(n, layout, fact):
     return {"layout": layout, "kicker": "The set-up", "heading": fact, "dek": "For you, the tone of the open is set abroad.",
-            "block": "bullets", "bullets": ["The open follows the US."], "picture": {"subject": "a lamp", "kind": "literal",
+            "block": "bullets", "bullets": ["The open follows the US.", "Chip makers led the move.", "Traders read it before the bell."], "picture": {"subject": "a lamp", "kind": "literal",
             "why": "the open"}, "art": "a glass lamp on grey seamless", "motif": "lamp"}
 
 
