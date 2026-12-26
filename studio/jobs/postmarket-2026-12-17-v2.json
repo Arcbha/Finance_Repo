@@ -1,18 +1,24 @@
 {
- "id": "postmarket-2026-12-17-v2",
- "started": "2026-12-26T02:48:04Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T02:48:04Z",
-   "note": "/postmarket 2026-12-17"
-  }
- ],
- "command": "/postmarket 2026-12-17",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-26T02:48:04Z",
- "branch": "main",
- "where": "github"
+  "id": "postmarket-2026-12-17-v2",
+  "started": "2026-12-26T02:48:04Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T02:48:04Z",
+      "note": "/postmarket 2026-12-17"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-26T03:24:42Z",
+      "note": "stale: dated 2026-12-17, more than 3 days old, left open at start"
+    }
+  ],
+  "command": "/postmarket 2026-12-17",
+  "pipeline": "carousel",
+  "status": "dead",
+  "stage": "start",
+  "updated": "2026-12-26T03:24:42Z",
+  "branch": "main",
+  "where": "github",
+  "dead_why": "stale: dated 2026-12-17, more than 3 days old, left open at start"
 }
