@@ -3775,6 +3775,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a figure the check names as told on another slide leaves "the previous record of …", where the sentence is whole without it. It stays everywhere else, and every check runs again.
 - Check: engine/test_told_and_kept.py (`slide_build.drop_told`).
 
+## E-570 · 2026-12-26 · Three looks were bought at a line the review had already written anew
+- Symptom: midday-2026-12-26-v6 (Jakson): each of three looks quoted "Cummins Power source". Each review wrote the table without that cell, and the engine printed the old one (29,057 Sonnet tokens).
+- Cause: the repair kept a table cell the new words left out (its own fix, in `repair.check_patch`). Nothing checked, before the next look, that the words a look had written were on the slide.
+- Rule: when two looks running could not follow a line, and it is still printed though the last one wrote that field without it, no further look is bought: the review stops free and names the line. Asked once is not enough, other words on the slide often answer it.
+- Measured on 42 saved looks whose slides are kept: it holds one, Jakson's last, and none that passed. Holding after the first question would have held four, two of which passed.
+- Check: engine/test_never_printed.py (`post_state.never_printed`).
 ## E-555 · 2026-12-26 · The review's corrected table was thrown away, and three more looks were paid for the same two cells
 - Symptom: midday-2026-12-26-v6 slide 2 kept "Cummins · Power source" and "5 kVA to the top rating" through four looks (29,057 tokens for the last three), although the first one gave the right cells.
 - Cause: `repair.check_patch` took a table value over only when neither side held a figure, and could not take a label away. It dropped both without a word and reported "rows rewritten"; the dek beside them was then refused for a lost figure.
