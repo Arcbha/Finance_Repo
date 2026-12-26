@@ -5,6 +5,9 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T09:15:02+05:30",
-  "status": "pending",
-  "why": "Reserve R7, attempt 1: Siemens rises for a fourth day, with its original date."
+  "status": "running",
+  "why": "Reserve R7, attempt 1: Siemens rises for a fourth day, with its original date.",
+  "started": "2026-12-26T10:32:38+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
