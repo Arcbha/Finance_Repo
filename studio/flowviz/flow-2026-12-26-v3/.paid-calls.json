@@ -1,0 +1,24 @@
+{
+ "words-86676d6e621d65d4a926": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T11:17:19+00:00",
+  "req": "build-20261226-162312-flow-2026-12-26-v3",
+  "attempt": "51939403598.1",
+  "reply": [
+   "{\"title\":[\"IRCTC keeps ₹30.6 of\",\"every ₹100 as\",\"operating profit\"],\"about\":\"Of every ₹100 of sales, IRCTC spends ₹4.9 on materials and goods. Other running costs take ₹57.8 and staff takes ₹6.7. Operating profit is ₹30.6 per ₹100.\"}",
+   {
+    "input_tokens": 334,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 72,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}

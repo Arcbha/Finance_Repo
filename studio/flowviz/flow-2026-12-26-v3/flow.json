@@ -1,0 +1,357 @@
+{
+ "id": "flow-2026-12-26-v3",
+ "about": "Of every ₹100 of sales, IRCTC spends ₹4.9 on materials and goods. Other running costs take ₹57.8 and staff takes ₹6.7. Operating profit is ₹30.6 per ₹100.",
+ "theme": "lora",
+ "grammar": "split",
+ "orientation": "v",
+ "fps": 30,
+ "seconds": 6.25,
+ "scale": 2.59,
+ "palette": {
+  "bg": "#fbf7f1",
+  "ink": "#1a1716",
+  "marker": "#f7d353",
+  "green": {
+   "bar": "#23926d",
+   "band": "#bbddd2",
+   "dash": "#5f9c88",
+   "text": "#23926d"
+  },
+  "red": {
+   "bar": "#d04537",
+   "band": "#efc2bf",
+   "dash": "#c27b78",
+   "text": "#d04537"
+  },
+  "blue": {
+   "bar": "#3e75d4",
+   "band": "#c3d3f0",
+   "dash": "#6f8dc7"
+  },
+  "blue2": {
+   "bar": "#b0c5eb",
+   "band": "#d1def4",
+   "dash": "#8fa6d2"
+  },
+  "yellow": {
+   "bar": "#f1c83f",
+   "band": "#fae9bc",
+   "dash": "#d2b255"
+  },
+  "dark": {
+   "bar": "#454545",
+   "band": "#c9c9c9",
+   "dash": "#8a8a8a"
+  },
+  "lgrey": {
+   "bar": "#c3bfb7",
+   "band": "#e2ddda",
+   "dash": "#aaa59f"
+  }
+ },
+ "styles": {
+  "subtitle": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 13.5,
+   "i": 0
+  },
+  "takeaway": {
+   "f": "FV Inter",
+   "w": 800,
+   "s": 20
+  },
+  "source": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 10.1,
+   "i": 0
+  },
+  "top": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 30,
+   "lh": 1.1
+  },
+  "topNote": {
+   "f": "FV Inter",
+   "w": 500,
+   "s": 13.1,
+   "lh": 1.3
+  },
+  "bot": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 25.3,
+   "lh": 1.1
+  },
+  "botName": {
+   "f": "FV Inter",
+   "w": 600,
+   "s": 13.5,
+   "lh": 1.25
+  },
+  "botNote": {
+   "f": "FV Inter",
+   "w": 400,
+   "s": 11.2,
+   "lh": 1.25
+  },
+  "brandA": {
+   "f": "FV Inter",
+   "w": 700,
+   "s": 9
+  },
+  "brandL": {
+   "f": "FV Lora",
+   "w": 700
+  }
+ },
+ "title": {
+  "text": "IRCTC keeps **__₹30.6__** of\nevery ₹100 as\noperating profit",
+  "x": 44,
+  "y": 150,
+  "o": {
+   "s": 45.1,
+   "lh": 0.98
+  },
+  "hlFrom": 58,
+  "hlTo": 92
+ },
+ "subtitle": {
+  "text": "IRCTC, consolidated, Sep 2026 quarter\nOperating profit = before depreciation, interest and tax",
+  "x": 44,
+  "y": 306
+ },
+ "columns": [
+  {
+   "id": "T",
+   "pos": 432,
+   "thick": 8,
+   "align": "start",
+   "start": 170,
+   "gap": 20,
+   "labelSide": "above",
+   "labelGapX": 8
+  },
+  {
+   "id": "M",
+   "pos": 532,
+   "thick": 8,
+   "align": "start",
+   "start": 170
+  },
+  {
+   "id": "B",
+   "pos": 850,
+   "thick": 8,
+   "align": "justify",
+   "start": 86,
+   "end": 594,
+   "labelSide": "below",
+   "labelGapX": 4
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sales",
+   "col": "T",
+   "value": 100,
+   "color": "dark",
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "top"
+     }
+    ],
+    [
+     {
+      "t": "of sales, Sep 2026 quarter",
+      "s": "topNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100,
+   "hub": true,
+   "segmented": "in"
+  },
+  {
+   "id": "goods",
+   "col": "B",
+   "value": 4.9,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹4.9",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Materials &amp; goods",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹66 cr",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "running",
+   "col": "B",
+   "value": 57.8,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹57.8",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹770 cr",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "staff",
+   "col": "B",
+   "value": 6.7,
+   "color": "blue2",
+   "label": [
+    [
+     {
+      "t": "₹6.7",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Staff",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹89 cr",
+      "s": "botNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "operating",
+   "col": "B",
+   "value": 30.6,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "₹30.6",
+      "s": "bot"
+     }
+    ],
+    [
+     {
+      "t": "Operating profit",
+      "s": "botName"
+     }
+    ],
+    [
+     {
+      "t": "₹408 cr",
+      "s": "botNote"
+     }
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "sales",
+   "to": "hub",
+   "value": 100
+  },
+  {
+   "from": "hub",
+   "to": "goods",
+   "value": 4.9
+  },
+  {
+   "from": "hub",
+   "to": "running",
+   "value": 57.8
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 6.7
+  },
+  {
+   "from": "hub",
+   "to": "operating",
+   "value": 30.6
+  }
+ ],
+ "particles": {
+  "speed": 45,
+  "len": 11,
+  "thick": 2.4,
+  "density": 1.4
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Operating profit: ₹30.6 of every ₹100,\ndown from ₹35.3 a year ago",
+  "source": "Source: IRCTC consolidated results, Sep 2026 quarter · Screener.in · per ₹100, rounded",
+  "x": 44,
+  "y": 1010,
+  "sourceDy": 54
+ },
+ "brand": {
+  "x": 580,
+  "y": 1034,
+  "r": 16,
+  "letter": "R",
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ]
+ },
+ "look": "B",
+ "topic": {
+  "subject": "IRCTC",
+  "side": "company"
+ },
+ "by": "flow-build",
+ "sources": [
+  {
+   "name": "IRCTC · consolidated financial results, Sep 2026 quarter (company filing, page 10)",
+   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/85fd0472-5794-49ac-9025-a7b18f17e91d.pdf",
+   "figures": "₹ crore. Sep 2026: revenue 1,333.07, staff 89.01, depreciation 12.00, pbt 355.95, net profit 263.56, finance 4.29, total expenses 941.40, exceptional -116.30, materials 65.61 | Sep 2025: revenue 1,145.99, staff 81.08, depreciation 11.42, pbt 457.21, net profit 342.02, finance 4.39, total expenses 757.57, exceptional 5.81, materials 56.52"
+  },
+  {
+   "name": "Screener.in · IRCTC · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/IRCTC/consolidated/#quarters",
+   "figures": "₹ crore. Sep 2026: revenue 1,333, expenses 925, operating profit 408, other income -36, interest 4, depreciation 12, pbt 356, net profit 264, Material Cost 65, Employee Cost 89, Other Expenses 771 | Sep 2025: revenue 1,146, expenses 742, operating profit 404, other income 69, interest 4, depreciation 11, pbt 457, net profit 342, Material Cost 57, Employee Cost 81, Other Expenses 604"
+  }
+ ]
+}
