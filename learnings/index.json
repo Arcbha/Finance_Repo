@@ -2,11 +2,11 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 7,
-  "ADAPTED": 3,
+  "ADAPTED": 2,
   "CLOSED": 61,
   "DEFERRED": 9,
   "REVIEWED": 9,
-  "SUBMITTED": 5,
+  "SUBMITTED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4750,10 +4750,10 @@
   },
   {
    "id": "A2-20261226-twelve-waiting-fixes-as-one-tested-set-for-one-merge",
-   "title": "Twelve waiting fixes as one tested set for one merge",
+   "title": "Sixteen waiting fixes as one tested set for one merge",
    "area": "engine (combined patch)",
    "priority": "P0",
-   "status": "ADAPTED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "PR 768 takes eleven parts. Part 5 would have paid again for a refused cut on unchanged slides and was corrected; in part 8 publishing holds keep their wide rule; part 12 is left out (E-517)",
@@ -4761,9 +4761,9 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:18:15+00:00",
-   "updated_at": "2026-12-26T11:34:04+00:00",
-   "revision": 1,
-   "key": "97cf94118ab1ab38",
+   "updated_at": "2026-12-26T11:36:41+00:00",
+   "revision": 2,
+   "key": "437c2f48f7495547",
    "files": {
     "patches": [
      "proposed-patches/A2-20261226-twelve-waiting-fixes-as-one-tested-set-for-one-merge/combined-set.patch"
@@ -4779,6 +4779,11 @@
      "status": "ADAPTED",
      "at": "2026-12-26T11:34:04+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T11:36:41+00:00",
+     "by": "account-2"
     }
    ]
   },
