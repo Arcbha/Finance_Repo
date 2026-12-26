@@ -129,3 +129,16 @@ def test_a_term_told_beside_itself_is_explained_and_that_level_is_no_lost_figure
     lost = slide_build.LOST_FIGURE.search
     assert not lost("The rate crossed below that level on 24 December 2026.")
     assert lost("The rate crossed below on 24 December.") and lost("Oil crossed above the week") and lost("Shares fell to of their value")
+
+
+def test_words_that_run_out_at_the_bottom_move_up_together():
+    """36 px too low would have bought a second creative call (evening-2026-12-24-v4, E-483)"""
+    o = {"id": "c", "label": {"x": 60, "y": 780, "size": 28, "text": "24 December"}, "claim": {"x": 60, "y": 830, "size": 96, "lines": ["Rupee", "slips", "again"]},
+         "dek": {"x": 60, "y": 1136, "size": 44, "w": 900, "lines": ["one", "two", "three"]}}
+    up = cb.lifted(o)
+    assert cb.box(up["dek"], "dek")[1] + cb.box(up["dek"], "dek")[3] == cb.H - cb.FOOT
+    assert {o[k]["y"] - up[k]["y"] for k in ("label", "claim", "dek")} == {36}                # the gaps stay
+    far = {**o, "label": {**o["label"], "y": 140}, "claim": {**o["claim"], "y": 200}}
+    assert cb.lifted(far)["claim"]["y"] == 200 and cb.lifted(far)["dek"]["y"] == 1100         # a block far above stays
+    fine = {**o, "dek": {**o["dek"], "y": 1000}}
+    assert cb.lifted(fine) == fine

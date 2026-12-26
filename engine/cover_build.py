@@ -826,6 +826,29 @@ def broken(lines, n):
     return [x.replace("* *", " ") for x in best]
 
 
+def lifted(o):
+    """the option with its words moved up together when the lowest line runs out of the safe frame: the gaps stay, nothing else moves. 36 px
+    too low bought a second creative call (rehearsal of evening-2026-12-24-v4, E-483)"""
+    kinds = [k for k in ("label", "claim", "dek") if isinstance(o.get(k), dict) and (o[k].get("lines") or o[k].get("text"))]
+    at = sorted((box(o[k], k), k) for k in kinds)
+    at = sorted(((box(o[k], k), k) for k in kinds), key=lambda x: x[0][1])
+    over = max((b[1] + b[3] for b, _ in at), default=0) - (H - FOOT)
+    if over <= 0:
+        return o
+    move = [at[-1][1]]
+    for (b, k), (lower, _) in zip(reversed(at[:-1]), reversed(at)):
+        if lower[1] - (b[1] + b[3]) - over >= 60:         # room enough above the ones that move
+            break
+        move.append(k)
+    if min(box(o[k], k)[1] for k in move) - over < BAND + 8:
+        return o
+    out = json.loads(json.dumps(o))
+    for k in move:
+        out[k]["y"] = int(out[k]["y"]) - over
+    print(f"· {o.get('id')} words moved up {over} px, back inside the safe frame")
+    return out
+
+
 def fit_type(spec, color, slug, check):
     """the creative answer's type set by code before it is judged: first smaller sizes, then the claim's own words on fewer lines at a
     size the ladder allows, in its block or, failing that, across the free width. premarket-2026-12-23 (live, 07:13) died on "claim
@@ -834,6 +857,13 @@ def fit_type(spec, color, slug, check):
     bad = preflight(spec, color, slug)
     if not bad:
         return []
+    if any("leaves the safe frame" in b for b in bad):
+        up = json.loads(json.dumps({**spec, "options": [lifted(o) for o in spec["options"]]}))
+        now = preflight(up, color, slug)
+        if len(now) < len(bad) and len(check(up)) <= len(check(spec)):
+            spec["options"], bad = up["options"], now
+            if not bad:
+                return []
     trial = json.loads(json.dumps(spec))
     if not preflight(trial, color, slug, fit=True) and not check(trial):
         spec["options"] = trial["options"]

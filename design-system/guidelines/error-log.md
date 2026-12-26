@@ -3317,3 +3317,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-24-v4 slide 7. "The one-year implied yield, the extra cost of fixing a future dollar rate, fell" was refused as an unexplained yield, and "crossed below that level" as a sentence with a lost figure; the rounds ended two words over the limit and the post stopped.
 - Rule: a term told in its own words right beside it is explained (`edition.TOLD_BESIDE`, never "the highest since June"), and "that level" is a figure's stand-in (`slide_build.LOST_FIGURE`).
 - Check: engine/test_figure_stays.py.
+
+## E-483 · 2026-12-26 · A cover line 36 px too low bought a second creative call
+- Symptom: rehearsal of evening-2026-12-24-v4: a three-line dek ended below the safe frame, and the whole creative answer (about 20,000 Opus tokens) was asked for again.
+- Rule: code moves the words up together by what sticks out, gaps kept, when the top has the room (`cover_build.lifted`).
+- Check: engine/test_figure_stays.py.
