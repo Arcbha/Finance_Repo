@@ -1498,3 +1498,4 @@
 {"at": "2026-12-26T13:08:40Z", "kind": "loop", "slug": "midday-2026-12-25-v2-cover", "run": 1, "verdict": "FAIL", "spec": "472a9eb26406", "fails": [{"gate": "Loop gates", "got": "loop.json ok=false", "want": "every ✓ line of poster.py loop"}]}
 {"at": "2026-12-26T13:09:22Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 5, "verdict": "FAIL", "spec": "fc936a709405", "fails": []}
 {"at": "2026-12-26T13:11:10Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 6, "verdict": "FAIL", "spec": "068bf436eebd", "fails": []}
+{"at": "2026-12-26T13:55:47Z", "kind": "carousel", "slug": "midday-2026-12-26-v7", "run": 11, "verdict": "PASS", "spec": "1ad1ed1bbda4", "fails": []}

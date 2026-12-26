@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T13:11:26+00:00",
+ "at": "2026-12-26T13:56:17+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -12,21 +12,21 @@
   "repeats": 0
  },
  "now": {
-  "in_a_row": 0,
-  "certified": 0,
-  "attempts": 0,
-  "tokens_per_post": null,
-  "usd_per_post": null,
-  "reader_lowest": null,
+  "in_a_row": 1,
+  "certified": 1,
+  "attempts": 4,
+  "tokens_per_post": 133453,
+  "usd_per_post": 0.2045,
+  "reader_lowest": 5,
   "repeats": 0,
   "passed": false
  },
  "all": {
   "stories": 5,
-  "certified": 0,
-  "attempts": 11,
-  "tokens_per_post": null,
-  "usd_per_post": null,
+  "certified": 1,
+  "attempts": 12,
+  "tokens_per_post": 293605,
+  "usd_per_post": 0.4127,
   "reader_lowest": 5,
   "repeats": 0
  },
@@ -67,19 +67,19 @@
   {
    "slug": "midday-2026-12-26-v6",
    "title": "Jakson Powergen files IPO papers",
-   "state": "failed",
+   "state": "queued",
    "attempts": 3,
    "tokens": 56902,
    "usd": 0.0033,
    "reader": null,
    "repeats": 0,
-   "why": "adopted from disk: selection, facts, plan readiness done market done selection skipped facts skipped plan done slides failed slide 7 as written: {\"kicker\": \"What the record divides\", \"heading\": \"IPO f"
+   "why": ""
   },
   {
    "slug": "midday-2026-12-26-v7",
    "title": "Karur Vysya Bank mobile banking news",
-   "state": "needs-repair",
-   "attempts": 3,
+   "state": "certified",
+   "attempts": 4,
    "tokens": 133453,
    "usd": 0.2045,
    "reader": 5,
