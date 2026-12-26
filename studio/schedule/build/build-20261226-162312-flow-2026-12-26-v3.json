@@ -1,9 +1,12 @@
 {
- "slug": "flow-2026-12-26-v3",
- "kind": "flowviz",
- "note": "TEST BUILD, not for publishing: IRCTC again, on operating profit because of its one-off",
- "company": "IRCTC",
- "by": "chat",
- "added": "2026-12-26T16:23:12+05:30",
- "status": "pending"
+  "slug": "flow-2026-12-26-v3",
+  "kind": "flowviz",
+  "note": "TEST BUILD, not for publishing: IRCTC again, on operating profit because of its one-off",
+  "company": "IRCTC",
+  "by": "chat",
+  "added": "2026-12-26T16:23:12+05:30",
+  "status": "running",
+  "started": "2026-12-26T16:45:56+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
