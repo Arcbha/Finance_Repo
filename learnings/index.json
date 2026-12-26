@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 5,
+  "SUBMITTED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5240,6 +5240,48 @@
      "status": "CLOSED",
      "at": "2026-12-26T12:34:54+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ",
+   "title": "The gold loan story (midday-2026-12-26-v8), tried for free: right facts, words and cover headlines our checks refuse",
+   "area": "engine/creative_director.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T16:20:22+00:00",
+   "updated_at": "2026-12-26T16:20:22+00:00",
+   "revision": 1,
+   "key": "d86ad0faa0094875",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/retry_from_failed_state.py",
+     "tests/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/stand-in-facts.json",
+     "tests/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/stand-in-plan.json",
+     "tests/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/stand-in-words-1.json",
+     "tests/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/stand-in-words-2.json",
+     "tests/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/try_cover_headlines.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/gold-loan-story.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/recheck_saved_facts.py",
+     "benchmarks/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/saved_cover_headlines.py",
+     "benchmarks/A2-20261226-the-gold-loan-story-midday-2026-12-26-v8-tried-for-free-righ/saved_page_phrases.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T16:20:22+00:00",
+     "by": "account-2"
     }
    ]
   },

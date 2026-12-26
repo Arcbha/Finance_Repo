@@ -1,0 +1,276 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index fb89ad90..058d11d4 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3847,3 +3847,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Rule: the post's own day on slide 1 needs no fact when the cover's own words do not say it. A date in the cover's headline or dek, another date, and a date on another slide still need one.
+ - Measured: rehearsed on the saved build, the next request prints the new line and finishes with one short review. A stand-in gave that review's answer, so the real one is unknown.
+ - Check: engine/test_own_facts.py.
++
++## E-573 · 2026-12-26 · The gold loan story's right facts, words and cover headlines were refused in a free trial
++
++- Symptom: with the actual article of midday-2026-12-26-v8 and stand-in answers, two right facts were dropped ("The RBI has not committed to introducing any of these changes so far"), "No change is promised yet" counted as a promise, 11 of 17 natural headlines told "no event" ("RBI weighs relief for gold loan lenders"), and "a sharp fall in gold prices" failed "Voice not copied" after every picture was bought. The planner was told that "margin" means profit.
++- Cause: the checks knew steps that were taken, not steps that are weighed, asked for or refused. "Slower" was read as a company, and the letters in "IIFL Finance" as an abbreviation. A fixed market phrase counted as a newspaper's own words.
++- Rule: a sentence that denies a thing is matched whole against a sentence that denies it too. Weighing, asking, proposing and suspending are events. Letters inside a company's name need no words. Eight lender's terms get plain words in the glossary.
++- Measured on saved posts: 381 facts, 114 cover headlines and 109 posts keep their results, apart from three findings on company names that go. Whether live answers use these wordings is unknown.
++- Check: engine/test_gold_loan_facts.py, engine/test_gold_loan_words.py.
+diff --git a/engine/claims.py b/engine/claims.py
+index e4bbdde9..0a70e059 100644
+--- a/engine/claims.py
++++ b/engine/claims.py
+@@ -637,6 +637,9 @@ def awaited(sentence, deed):
+     return bool(STILL_OPEN.search(sentence[start:deed.end()]) or re.match(r"(?i)[^,;:]{0,30}\b(?:is |are )?(?:pending|awaited|required|needed)\b", sentence[deed.end():min(ends, default=len(sentence))]))
+ 
+ 
++NOTHING = re.compile(r"(?i)\b(?:no|not|nothing|never)\b[^.;,]{0,30}?\b(?:promis|guarante|commit)\w*")          # "No change is promised yet" promises nothing
++
++
+ def stronger(s, articles):
+     """a body line that promises, or gives a cause, the article does not. "Brazilian customers keep their supply" against "plan to
+     collaborate to ensure continued access to select Lupin medicines"; "The buyer is a subsidiary of Biolab, so Lupin agreed to divest"
+@@ -654,7 +657,7 @@ def stronger(s, articles):
+             out.append(f"“{line[:80]}” lets {who.lower()} decide or react, and the article says nothing of it: name them as the people it affects")
+         if OPEN.search(line) or clear_copy.is_gift(line):
+             continue
+-        plain = HEED.sub(" ", PLEDGE.sub(" ", line))
++        plain = HEED.sub(" ", PLEDGE.sub(" ", NOTHING.sub(" ", line)))
+         want = clear_copy.content(PROMISE.sub(" ", plain))
+         if PROMISE.search(plain) and want:
+             best = near(clear_copy.content(line), source)
+diff --git a/engine/clear_copy.py b/engine/clear_copy.py
+index 4be9b199..80fafa80 100644
+--- a/engine/clear_copy.py
++++ b/engine/clear_copy.py
+@@ -341,7 +341,7 @@ def unexplained(slides, names=()):
+             if ab in skip or ab in done or n == 1:
+                 continue
+             done.add(ab)
+-            if not spelled(ab, text):
++            if not spelled(ab, text) and not any(ab in m[0].split() for m in COMPANY.finditer(text)):      # "IIFL Finance" is a name: its letters need no words
+                 out.setdefault(n, []).append(f"“{ab}” is an abbreviation nobody explains: say what it is in a few words, or leave it out")
+     return out
+ 
+diff --git a/engine/creative_director.py b/engine/creative_director.py
+index 6635266c..cf98e815 100644
+--- a/engine/creative_director.py
++++ b/engine/creative_director.py
+@@ -452,7 +452,10 @@ CHANGE = re.compile(
+     r"expect|forecast|predict|guide|target|rate|inflation|clear|build|built|bid|fast|slow|cheap|dear|rescue|save|bail|enter|leave|join|open|close|shut|return)"
+     r"(?:s|es|d|ed|ing|ped|ping|ted|ting|red|ring|ged|ging|n|er|est)?\b", re.I)
+ EVENT_VERB = re.compile(r"\b(?:files|filed|filing|goes public|go(?:es|ing)? public|agree[sd]?|agreeing|appoint(?:s|ed|ing)?|"
+-                        r"revers(?:e|es|ed|ing)|names? (?:a |its )?new)\b", re.I)   # E-423: verb forms only, so "keeps a file" tells no event
++                        r"revers(?:e|es|ed|ing)|names? (?:a |its )?new|"
++                        # E-573: "RBI weighs relief for gold loan lenders" and "IIFL Finance suspends gold auctions" were no event
++                        r"weigh(?:s|ed|ing)?|consider(?:s|ed|ing)?|explor(?:es|ed|ing)|asks?|asked|seeks?|sought|urge[sd]?|propos(?:es|ed)|"
++                        r"plans to|relax(?:es|ed)?|stops?|stopped|suspend(?:s|ed)?|allow(?:s|ed)|reject(?:s|ed)?|refuse[sd]?)\b", re.I)   # E-423: verb forms only, so "keeps a file" tells no event
+ NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|half|twice|"
+                     r"triple|quarter|hundred|thousand|lakh|crore|million|billion)\b", re.I)
+ 
+diff --git a/engine/fact_pack.py b/engine/fact_pack.py
+index 670cfcb0..ecb9837a 100644
+--- a/engine/fact_pack.py
++++ b/engine/fact_pack.py
+@@ -91,7 +91,8 @@ def plain_points(text):
+     def one(m):
+         a, b = (f"{Decimal(x) / 100:f}" if x else "" for x in (m["a"], m["b"]))
+         a, b = (x.rstrip("0").rstrip(".") if "." in x else x for x in (a, b))
+-        if m["unit"].lower().startswith("b") and not b and re.search(r"(?i)\bto (?:about |around |nearly )?$", m.string[:m.start()]):
++        if m["unit"].lower().startswith("b") and not b and re.search(r"(?i)\bto (?:about |around |nearly )?$", m.string[:m.start()]) \
++                and not re.search(r"(?i)\bby (?:about |around |nearly )?[\d.]+\s?(?:bps?|basis points?) to $", m.string[:m.start()]):      # "by 250 bps to 300 bps": both ends of one change
+             return a + "%"                                # "credit costs rise to 150 bps" is a level, 1.5%; a rise of 25 bps is 0.25 points
+         noun = "" if re.match(r"\s+(?:hike|cut|rise|increase|move|reduction|drop|fall|jump|gap)\b", m.string[m.end():]) else "s"
+         return f"{a}{m['to'] + b if b else ''} percentage point{'' if (b or a) == '1' else noun}"
+@@ -635,7 +636,10 @@ def stated(text, source):
+                         and same_order(who, p, title) and (MAYBE.search(text) or not unsure(near, want)) and same_days(text, p, at)
+                         and not opposite(text, near) and not swapped(text, source)):
+                     return True
+-    return False
++    # what has NOT happened is short: "The RBI has not committed to introducing any of these changes so far" has four words to look for, and a
++    # post about relief that is only being weighed lost the line that says so. All of them, in one sentence that denies it too
++    return bool(fig_meaning.NEG.search(text)) and 3 <= len(full) < 6 and any(
++        full <= content(p) and way(text) == way(p) and same_order(who, p, title) and same_days(text, p, at) and not opposite(text, p) for p in parts)
+ 
+ 
+ # a sentence of the article that can't stand alone on a slide or in a fact table
+@@ -712,6 +716,8 @@ def check(facts, texts, single_source=False, dates=False):
+             f["text"] = without_own_day(f["text"], home)
+         if home := next((texts[s] for s in f.get("sources") or [] if s in texts), ""):
+             f["text"] = without_wrong_year(f["text"], home)
++            if re.search(r"(?i)\bbasis points?\b", home) and not re.search(r"(?i)bps\b", home):     # the article's own words for the unit: "250-300 bps" was dropped (E-573)
++                f["text"] = re.sub(r"(?i)(?<=\d)\s?bps\b", " basis points", f["text"] or "")
+         figs = norm_figs(f.get("text", ""))
+         # a source backs the row only if it says the same thing: sign, unit, currency, direction and whose figure it is
+         # (2026-12-18 review: "+5%" was accepted when both sources printed "−5%")
+diff --git a/engine/fig_meaning.py b/engine/fig_meaning.py
+index bd967bb4..46086923 100644
+--- a/engine/fig_meaning.py
++++ b/engine/fig_meaning.py
+@@ -28,7 +28,8 @@ NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "Tha
+             "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4", "IPO", "IPOs", "PSU", "PSUs",
+             "DRHP", "RHP", "OFS", "According", "While", "Based", "Together", "Between", "Having", "Unlike", "Among", "Around", "Not", "Another", "Several", "Other", "Most",
+             "All", "Both", "But", "And", "However", "Meanwhile", "Also", "Here", "There", "They", "He", "She", "As", "Since", "Despite", "Although",
+-            "Though", "About", "Nearly", "Almost", "Some", "Many", "More", "Is", "Are", "Can", "Will", "Retail", "Consumer", "Wholesale", "Headline", "Core", "Inflation"}
++            "Though", "About", "Nearly", "Almost", "Some", "Many", "More", "Is", "Are", "Can", "Will", "Retail", "Consumer", "Wholesale", "Headline", "Core", "Inflation",
++            "Slower", "Faster", "Weaker", "Stronger", "Lower", "Higher", "Rising", "Falling"}
+ NAME = re.compile(r"\b[A-Z][\w&'’.-]*[A-Za-z0-9]|\b[A-Z]{2,}\b")
+ UNIT = {"crore": "cr", "points": "pts", "billion": "bn", "million": "mn", "trillion": "tn"}
+ 
+diff --git a/engine/rehearse.py b/engine/rehearse.py
+index 0b87fe17..5b8b7b02 100644
+--- a/engine/rehearse.py
++++ b/engine/rehearse.py
+@@ -59,7 +59,7 @@ SECRET = re.compile(r"KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|_AUTH", re.I)
+ FROM = "copy"
+ # what the plan (editorial_coordinator.merge) and the slide words (slide_build) write: all a brand-new post has at `copy`
+ SLIDE_KEYS = ("type", "component", "cite", "who", "heading", "title", "dek", "sub", "text", "block", "copy", "bullets", "rows", "items",
+-              "picture", "fact", "follow", "line", "kicker", "art", "motif", "builtBy", "lockedCopy", "blockFixed", "marketMoves", "layout")
++              "picture", "fact", "follow", "line", "kicker", "art", "motif", "builtBy", "lockedCopy", "blockFixed", "marketMoves", "layout", "whoTold")
+ SPEC_KEYS = ("slides", "structure", "caption", "picks", "plannedBy")
+ POST_FILES = ("notes.md", "facts.json", "facts.md", "sources.json", "gift-nifty.json", "market-gate.json", "market-evidence.json")
+ 
+diff --git a/engine/test_gold_loan_facts.py b/engine/test_gold_loan_facts.py
+new file mode 100644
+index 00000000..de4b90c3
+--- /dev/null
++++ b/engine/test_gold_loan_facts.py
+@@ -0,0 +1,33 @@
++"""The gold loan story, tried for free before its build (midday-2026-12-26-v8): right facts of the article that were held back or dropped"""
++import fact_pack
++
++RBI = ("# Gold prices slide, lenders feel the heat: Why RBI is weighing relief for gold loan NBFCs, borrowers\n2026-12-26T17:55:32+05:30\n\n"
++       "The Reserve Bank of India (RBI) is exploring possible regulatory relief for gold loan companies.\n\n"
++       "The RBI has not committed to introducing any of these changes so far. The discussions come as lenders face pressure.\n\n"
++       "Jefferies estimates that gold loan growth could moderate to 25-30% following the price correction.\n\n"
++       "This could reduce overall retail credit growth by 250-300 basis points or more.")
++
++
++def told(text):
++    row = fact_pack.plain_rows(fact_pack.check([{"id": "F01", "text": text, "sources": ["S01"]}], {"S01": RBI}, True, dates=True))[0]
++    return row["status"], row["text"]
++
++
++def test_what_has_not_happened_is_a_fact():
++    assert told("The RBI has not committed to introducing any of these changes so far.")[0] == "OK"
++    assert told("The RBI has not committed to introducing any changes.")[0] == "OK"
++    for wrong in ("The RBI has committed to introducing these changes.", "The RBI has not rejected any of these changes so far.",
++                  "Jefferies has not committed to introducing any changes.", "The RBI has not committed to lower capital rules."):
++        assert told(wrong)[0] != "OK", wrong
++
++
++def test_slower_is_no_company():
++    assert told("Slower gold loan growth could reduce overall retail credit growth by 250-300 basis points or more.") == (
++        "OK", "Slower gold loan growth could reduce overall retail credit growth by 2.5-3 percentage points or more.")
++    assert told("Slower gold loan growth could reduce overall retail credit growth by 250-300 bps or more.")[0] == "OK"       # the article writes "basis points"
++    assert told("Slower gold loan growth could reduce overall retail credit growth by 350 basis points.")[0] != "OK"
++
++
++def test_both_ends_of_one_change_are_points():
++    assert fact_pack.plain_points("a fall by 250 bps to 300 bps") == "a fall by 2.5 percentage points to 3 percentage points"
++    assert fact_pack.plain_points("credit costs rise to 150 bps") == "credit costs rise to 1.5%"
+diff --git a/engine/test_gold_loan_words.py b/engine/test_gold_loan_words.py
+new file mode 100644
+index 00000000..4064edc3
+--- /dev/null
++++ b/engine/test_gold_loan_words.py
+@@ -0,0 +1,59 @@
++"""the gold loan story of midday-2026-12-26-v8, rehearsed for free before it was paid for: right words the checks refused (E-573)"""
++import claims
++import clear_copy
++import creative_director
++import editorial
++import rehearse
++import voice
++
++SOURCE = ["The RBI has not committed to introducing any of these changes so far. Lenders have sought permission to extend gold loan tenures."]
++
++
++def slide(line, **more):
++    return {"block": "para", "heading": "Lenders ask the RBI for relief", "dek": "Nothing is decided.", "copy": [line], **more}
++
++
++def test_saying_nothing_is_promised_is_no_promise():
++    refused = lambda t: [x for x in claims.stronger(slide(t), SOURCE) if "promises more" in x]  # noqa: E731
++    assert not refused("No change is promised yet.")
++    assert not refused("The RBI has not guaranteed any relief.")
++    assert refused("Extra time will always keep the jewellery safe.")
++    assert refused("No change is promised, but the jewellery stays safe.")
++
++
++def test_letters_inside_a_company_name_need_no_words():
++    ask = lambda head: clear_copy.unexplained([{"type": "cover"}, slide("It gave no date.", heading=head)]).get(2, [])  # noqa: E731
++    assert not any("IIFL" in x for x in ask("IIFL Finance stops all auctions of pledged gold"))
++    assert any("IIFL" in x for x in ask("IIFL stops all auctions of pledged gold"))
++
++
++def test_a_gold_loan_is_explained_by_its_pledged_jewellery():
++    ask = lambda t: editorial.jargon_issues([(1, "RBI weighs relief"), (2, "Gold loan boom"), (2, t), (3, "Follow")])  # noqa: E731
++    assert not ask("Lenders gave these loans against pledged jewellery.")
++    assert not ask("Borrowers pledge jewellery to get the money.")
++    assert ask("The business grew fast.")
++
++
++def test_an_everyday_market_phrase_is_nobodys():
++    page = {"p": voice.words("the sharp fall in gold prices is starting to test one lender for the first time in a decade of growth")}
++    assert not voice.copied("A sharp fall in gold prices puts borrowers under pressure for the first time", page)
++    assert voice.copied("Prices that started to test one lender in a decade of growth", page)
++
++
++def test_a_fresh_rehearsal_keeps_that_the_group_is_named_elsewhere():
++    assert "whoTold" in rehearse.SLIDE_KEYS
++
++
++def test_a_step_a_regulator_or_a_lender_takes_is_an_event():
++    told = creative_director.says_what_changed
++    assert all(map(told, ("RBI *weighs* relief for gold loan lenders", "Gold loan lenders *ask* the RBI for relief",
++                          "IIFL Finance *suspends* gold auctions", "RBI *considers* help for gold lenders")))
++    assert not told("Manappuram Finance lends against a *moving* gold price")
++    assert not told("Belrise Industries looks *beyond* car parts")
++
++
++def test_words_of_a_lender_are_offered_in_the_lenders_sense():
++    import json
++    first = json.loads((rehearse.ROOT / "studio/glossary.json").read_text())["first_draft"]
++    assert "pledged" in first["margin call"] and "not a bank" in first["NBFC"] and "losses first" in first["Tier I capital"]
++    assert "profit" in first["margin"]
+diff --git a/engine/voice.py b/engine/voice.py
+index 9c7a560f..1c867b06 100644
+--- a/engine/voice.py
++++ b/engine/voice.py
+@@ -90,6 +90,9 @@ NAMES += [f"{n} {p}".split() for n in ("first", "second", "third", "fourth", "la
+ 
+ # nor is a fixed everyday term: "day-to-day operations" stopped a post's slide words (midday-2026-12-25-v4, E-450)
+ NAMES += [n.split() for n in ("day to day", "year on year", "month on month", "quarter on quarter", "over the counter", "initial public offering", "offer for sale")]
++# "a sharp fall in gold prices" stands in the gold loan article of midday-2026-12-26-v8 itself, and the audit would have refused the cover line
++# with every picture bought; the other two stand in finished posts of December (E-573)
++NAMES += [n.split() for n in ("for the first time", "sharp fall in", "sharp rise in", "state bank of india")]
+ 
+ 
+ def as_names(ws):
+diff --git a/studio/glossary.json b/studio/glossary.json
+index b6229655..6d584684 100644
+--- a/studio/glossary.json
++++ b/studio/glossary.json
+@@ -3,7 +3,7 @@
+  "terms": {
+   "making charge": {"plain": []},
+   "gold metal loan": {"plain": []},
+-  "gold loan": {"plain": ["loans are in gold", "borrowed in grams", "against gold", "gold as security", "gold is their security", "pledge gold", "pledged gold", "gold jewellery as"]},
++  "gold loan": {"plain": ["loans are in gold", "borrowed in grams", "against gold", "gold as security", "gold is their security", "pledge gold", "pledged jewellery", "pledge jewellery", "against jewellery", "pledged gold", "gold jewellery as"]},
+   "exceptional": {"plain": []},
+   "one-time gain": {"plain": ["came from selling"]},
+   "inventory": {"plain": ["gold in stock", "unsold gold"]},
+@@ -48,6 +48,14 @@
+   "booking dollars": "fixing today the price of dollars bought later",
+   "dollar booking cost": "the extra cost, per year, of fixing today the price of dollars bought later",
+   "margin": "profit as a share of sales",
++  "margin call": "the lender or broker asks for more cash or security because what was pledged is worth less",
++  "margin requirement": "how much more the pledged item must be worth than the money borrowed",
++  "required margin": "how much more the pledged item must be worth than the money borrowed",
++  "NBFC": "a lender that is not a bank",
++  "NPA": "a loan whose repayments have stopped",
++  "non-performing asset": "a loan whose repayments have stopped",
++  "Tier I capital": "the lender's own money that takes losses first",
++  "capital adequacy": "the lender's own money as a share of its loans",
+   "working capital": "cash tied up in daily business",
+   "net debt": "loans minus cash",
+   "cash-free": "the buyer takes no cash and no debt",
