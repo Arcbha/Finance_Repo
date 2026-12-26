@@ -161,12 +161,13 @@ def slot_near(t):
 
 def waiting(hold=True):
     """requests to run, oldest first; the scheduler's and the app's go before those a chat queued, so a day's post never waits
-    behind development builds (E-510); just before a scheduled post a chat's are held back (hold=False lists them too). Within each: pending, then limited ones whose retry time has passed, then "running" ones whose
+    behind development builds (E-510); just before a scheduled post a chat's are held back (hold=False lists them too). Within each: pending and limited ones whose retry time has passed, oldest first, then "running" ones whose
     runner died (started > 3 h ago — the job's own limit is 150 min, so nothing can still be working on them).
     A request that must not run again (dead_reason) is marked dead instead."""
     out = []
     t = datetime.now(IST)
     every = []
+    rank = lambda r: (r.get("by") == "chat", r.get("by") != "scheduler")    # the day's scheduled posts, then the app's, then a chat's
     for p in sorted(Q.glob("*.json")):
         try:
             every.append((p, json.loads(p.read_text())))
@@ -186,19 +187,34 @@ def waiting(hold=True):
                 bury(p, r, why)
                 continue
         if st in ("pending", "queued"):   # "queued" was written by hand once (2026-12-07) and the run said "nothing pending"
-            out.append((r.get("by") == "chat", 0, p))
+            out.append((rank(r), 0, p))
         elif st == "running" and r.get("started") and (t - datetime.fromisoformat(r["started"])).total_seconds() > 3 * 3600 \
                 and r.get("attempts", 1) < 3:
-            out.append((r.get("by") == "chat", 2, p))
+            out.append((rank(r), 1, p))
         elif st in ("limited", "retry") and datetime.fromisoformat(r.get("retry_at") or now()) <= t:
-            out.append((r.get("by") == "chat", 1, p))
+            out.append((rank(r), 0, p))     # E-425: a parked build that is due queues by age beside the pending ones
     near = slot_near(t) if hold and out else None
     if near:
-        held = [x for x in out if x[0]]
-        out = [x for x in out if not x[0]]
+        held = [x for x in out if x[0][0]]
+        out = [x for x in out if not x[0][0]]
         if held:
             print(f"{len(held)} development build(s) held: {near} is due", file=sys.stderr)
     return [p for *_, p in sorted(out, key=lambda x: (x[0], x[1], x[2].name))]
+
+
+def retrywait():
+    """seconds until the next parked build's retry time, else None: cover-timer.yml sleeps on it, because GitHub fires few of its
+    crons (29 of 247 on 26 December) and a parked build could wait hours past its time (E-425)"""
+    t, left = datetime.now(IST), []
+    for p in Q.glob("*.json"):
+        try:
+            r = json.loads(p.read_text())
+            at = datetime.fromisoformat(r["retry_at"]) if r.get("status") in ("limited", "retry") else None
+        except (ValueError, KeyError, TypeError):
+            continue
+        if at and at > t:
+            left.append(int((at - t).total_seconds()) + 1)
+    return min(left, default=None)
 
 
 FIGURE = re.compile(r"(?i)(?:₹|rs\.?|\$|usd|inr)\s?\d|\d[\d,.]*\s?(?:%|per ?cent|crore|cr\b|lakh|billion|million|bn\b|trillion|bps|basis points)")
@@ -684,6 +700,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "more":
         print("yes" if waiting() else "no"); sys.exit(0)
+    if a and a[0] == "retrywait":
+        print(retrywait() or "NONE"); sys.exit(0)
     if a and a[0] == "check" and len(a) > 1:
         check(a[1])
     if a and a[0] == "checkpoint" and len(a) > 1:       # exit 0 when the post stopped at its cover-options checkpoint (a finished stage)
