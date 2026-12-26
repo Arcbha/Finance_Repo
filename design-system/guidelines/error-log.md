@@ -3272,6 +3272,32 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: an unexplained trade word on a story slide goes to the slide words call, like a long dek.
 - Check: engine/test_plan_wording.py (`test_an_unexplained_word_buys_no_second_plan`).
 
+## E-522 · 2026-12-26 · "Rose" passed where the fact said "fell", because its reason said "rally"
+- Symptom: "Bosch Limited shares open higher at ₹3,075" passed the free checks on a fact that opens lower. With one direction word changed, 33 of 84 saved slide lines that print a figure passed. Problem and a first answer from Account 2 (A2-20261226, "a changed direction").
+- Cause: `meaning_words.swapped` asks whether the fact holds a word anywhere, not what the clause with that figure says.
+- Rule: a line is held to the clause of its fact that prints the same figure (`clause_check.opposite`), and "will" beside a figure the fact hedges is refused. A "will" without such a figure is advice: it is asked once and stops nothing. Now 12 of 84 pass; none of 4,275 saved true lines and 856 draft lines is refused. The replay found one false refusal while this was written, the 50 of "Nifty 50" taken for a figure; it is a test now.
+- Check: engine/test_clause_check.py.
+
+## E-523 · 2026-12-26 · "Open lower at ₹3,075", and never from where
+- Symptom: paid readers of midday-2026-12-24-v2 (slide 6) and evening-2026-12-24-v4 (cover and slide 2) had to guess what a move was measured against. The fact gave it.
+- Rule: a move whose fact gives a base that the slide leaves out is asked for once, in the fact's own words; the cover's move is answered on a later slide. Advice only, nothing is computed.
+- Check: engine/test_clause_check.py.
+
+## E-524 · 2026-12-26 · "H1FY27" stopped newcomers
+- Symptom: three saved reviews ask which months "Q3 FY27", "FY20" or "FY15" are.
+- Rule: when facts are checked, code writes the months behind the code, and a slide that prints the code takes them. Only where an article the fact cites dates that period or the figure is the Indian state's own: Siemens closes its year in September.
+- Check: engine/test_period_months.py.
+
+## E-525 · 2026-12-26 · "Bond prices fall" was refused because the yield rose
+- Symptom: the plan of postmarket-2026-12-16-v2 was refused for a true headline, and "bond prices rise" beside a higher yield passed. Found by Account 2.
+- Rule: a line on bond prices or bondholders that names no yield is judged the other way round.
+- Check: engine/test_clause_check.py.
+
+## E-526 · 2026-12-26 · The free check gave up on a picture that was only lent
+- Symptom: postmarket-2026-12-17-v2: the cover's words did not read on the stand-in picture, the dry run ended "not finished", and eight pictures ($0.158) were bought before the render named a fault the same audit reads for free. Found by Account 2.
+- Rule: a cover refused only for contrast on a lent picture is drawn again on others, at most three times.
+- Check: engine/test_dry_run_picture.py.
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.

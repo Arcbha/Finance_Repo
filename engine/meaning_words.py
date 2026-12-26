@@ -125,6 +125,28 @@ def as_planned(text, refs):
     return text
 
 
+YIELD = re.compile(r"(?i)\b(?<!dividend )(?<!earnings )(?<!rental )yields?\b")
+BOND_PRICE = re.compile(r"(?i)\bbond ?holders?\b|\b(?:bond|debt|gilt) (?:prices?|values?)\b|\bprices? of (?:\w+ )?(?:bonds?|debt|gilts?)\b")
+
+
+def one_way(text):
+    hit = [rx.search(PLUS.sub(" rose ", MINUS.sub(" fell ", text))) for rx in PAIRS[0]]
+    return None if bool(hit[0]) == bool(hit[1]) else ("up", hit[0]) if hit[0] else ("down", hit[1])
+
+
+def bond_price(held, told):
+    """a bond's price moves against its yield: "bondholders lose value as bond prices fall" is what "the yield rose" means, and was refused
+    for "lose", while "bond prices rise" passed (E-525). → None when the line or the fact is about something else, else [what is wrong]"""
+    if not BOND_PRICE.search(held) or YIELD.search(held) or BOND_PRICE.search(told):
+        return None
+    yields = [w for s in re.split(r"(?<=[.!?])\s+|\n", told) if YIELD.search(s) and (w := one_way(s))]
+    if not yields:
+        return None
+    mine = one_way(held)
+    return [f"“{mine[1][0]}” of a bond's price where its source says the yield “{yields[0][1][0].strip()}”: the price goes the other way"] \
+        if mine and all(w[0] == mine[0] for w in yields) else []
+
+
 def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), days=True):
     """slide: a line of a slide against the facts it cites, where a sentence that explains something may use any word: only a heading or a
     sentence with a figure is held to the facts' words. table: every fact of the post, whose months the slide may name. whole: the articles in full, for
@@ -143,7 +165,9 @@ def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), 
     for side, word in (("down", "fell"), ("up", "rose")):
         level = {"down": "below", "up": "above"}[side]
         moved = re.sub(rf"(?i)\b(?:{side}side gap|gap[- ]{side}|{level} (?:the |its )?(?:previous|prior|last)(?: (?:day|session)(?:'s)?)? clos(?:e|ing)\b)", rf"\g<0> {word}", moved)
-    for x, y in PAIRS:
+    bond = bond_price(held, told)
+    out += bond or []
+    for x, y in PAIRS if bond is None else PAIRS[1:]:
         for one, other in ((x, y), (y, x)):
             m = one.search(held)
             if m and not other.search(held) and not one.search(moved) and (n := other.search(moved)):
