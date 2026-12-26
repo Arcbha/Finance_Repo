@@ -1,0 +1,67 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 44c990fe..e2703eab 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3770,3 +3770,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Rule: each check knows that one case and still refuses its neighbours: two sums above "that", any other "without" beside a figure, a sum the line does not count itself, a table row with a figure.
+ - Measured: 845 saved slides give the same 1,112 findings before and after. No saved look is counted: only one of the five was followed by a look on the same line.
+ - Check: engine/test_paid_words_kept.py.
++
++## E-549 · 2026-12-26 · A bank's finished post was held for a fuel station it never showed
++- Symptom: midday-2026-12-26-v7 had reader 5 of 5, desk PASS and freshness PASS, and stopped at "resting elements used: empty fuel station forecourt at dusk". Its slide 2 shows an office tower at dusk.
++- Cause: a time of day counted as the thing a name is about, so every picture "at dusk" or "at night" was the same element.
++- Rule: a time of day defines a name only when it opens it ("night starfield ground"). On its own it never merges two names. The rest on dawn and dusk worlds (E-077) stays.
++- Check: engine/test_sameness_names.py. Of 73 recorded posts, 3 had a resting hit, all this one; none has now.
+diff --git a/engine/sameness.py b/engine/sameness.py
+index 74292a04..d474da86 100644
+--- a/engine/sameness.py
++++ b/engine/sameness.py
+@@ -100,14 +100,17 @@ SYN = {   # word → concept (the first word of each group)
+ }
+ GENERIC = {"chart", "document", "figure", "bars", "frame", "grid", "corner", "foot", "dashed", "photo"}
+ SOFT = {"disc", "horizon", "dashed"}                                          # shape words that describe, not define
+-WEIGHT = lambda c: 0.3 if c in GENERIC else 0.8 if c in SOFT else 1.5 if c in SYN else 0.4   # a shared specific shape decides
++WEIGHT = lambda c: 0.3 if c in GENERIC else 0.8 if c in SOFT or c == "time" else 1.5 if c in SYN else 0.4   # a shared specific shape decides
+ 
+ 
+ def anchor(phrase):
+-    """an element's defining concept: the first specific shape word in its name (sun, coin, dial, glow, skyline, portrait…)"""
+-    for w in re.findall(r"[a-z][a-z\-]*", phrase.lower()):
++    """an element's defining concept: the first specific shape word in its name (sun, coin, dial, glow, skyline, portrait…). A time of
++    day defines a name only when it opens it ("night starfield ground"); "empty fuel station forecourt at dusk" is a fuel station. It had
++    taken in "office tower at dusk", and a bank's finished post was stopped for a fuel station it never showed (midday-2026-12-26-v7, E-549)"""
++    words = [w for w in re.findall(r"[a-z][a-z\-]*", phrase.lower()) if w not in STOP]
++    for i, w in enumerate(words):
+         c = W2C.get(w) or W2C.get(stem(w))
+-        if c and c not in GENERIC and c not in SOFT:
++        if c and c not in GENERIC and c not in SOFT and (c != "time" or i == 0):
+             return c
+     return None
+ W2C = {w: c for c, ws in SYN.items() for w in ws}
+diff --git a/engine/test_sameness_names.py b/engine/test_sameness_names.py
+index 717c526b..36ceefeb 100644
+--- a/engine/test_sameness_names.py
++++ b/engine/test_sameness_names.py
+@@ -29,3 +29,22 @@ def test_an_upper_band_is_the_top_and_a_lower_strip_the_foot():
+     card = book(["photo in an upper band, words below"], ["framed painted illustration card at the top of slides 2, 3, 6"])
+     assert sameness.names_shared(card, "a", "b")
+     assert sameness.placed("photo strip in the lower third") == {"foot"} and sameness.placed("photo of the upper deck of a bus") == set()
++
++
++def test_a_time_of_day_after_the_thing_does_not_define_it():
++    """a bank's finished post was held for "empty fuel station forecourt at dusk": it had "office tower at dusk" (midday-2026-12-26-v7, E-549)"""
++    station = "empty fuel station forecourt at dusk"
++    assert sameness.anchor(station) is None and sameness.anchor("lit factory hall at night") is None
++    assert sameness.anchor("office tower at dusk, slide 2") == "skyline"
++    L = {"elements": {"E001": {"name": station}}, "posts": {"p": {"elements": ["E001"], "phrases": ["office tower at dusk, slide 2"]}}}
++    assert sameness.match(L, "small shop at dusk") == (None, "new") and sameness.window_ids(L, ["p"]) == {"p": []}
++    assert sameness.match(L, "a fuel station forecourt at dusk, slide 4")[0] == "E001"          # the same thing again still counts
++
++
++def test_a_world_made_of_its_hour_still_rests():
++    """the editor on 30 November: no dawn or dusk worlds on every post (E-077)"""
++    world = "time-of-day light world (dawn, dusk, night sky)"
++    assert sameness.anchor(world) == "time" and sameness.anchor("night starfield ground of white dots on navy") == "time"
++    L = {"elements": {"E002": {"name": world}, "E003": {"name": "harbour cranes at dawn"}},
++         "posts": {"p": {"elements": ["E002"], "phrases": [world]}, "q": {"elements": ["E003", "E002"], "phrases": ["harbour cranes at dawn"]}}}
++    assert "E002" in sameness.window_ids(L, ["p", "q"])["q"]

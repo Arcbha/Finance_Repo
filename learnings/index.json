@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 1,
   "REVIEWED": 4,
-  "SUBMITTED": 2,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3232,6 +3232,41 @@
      "status": "CLOSED",
      "at": "2026-12-26T06:59:26+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-picture-at-dusk-counts-as-every-other-picture-at-dusk-and",
+   "title": "A picture \"at dusk\" counts as every other picture at dusk, and a finished post is held",
+   "area": "engine/sameness.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T13:22:53+00:00",
+   "updated_at": "2026-12-26T13:22:53+00:00",
+   "revision": 1,
+   "key": "a64b8d15702e6d70",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-picture-at-dusk-counts-as-every-other-picture-at-dusk-and/test_sameness_names.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-picture-at-dusk-counts-as-every-other-picture-at-dusk-and/dusk.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-picture-at-dusk-counts-as-every-other-picture-at-dusk-and/time.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T13:22:53+00:00",
+     "by": "account-2"
     }
    ]
   },
