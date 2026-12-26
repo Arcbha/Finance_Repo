@@ -4,11 +4,11 @@ title: Next steps for Account 1, and who does what (kept current by Account 2)
 area: learnings (who does what)
 severity: P1
 category: coordination
-main_commit: 4a2f74b783ef1652e4f802230a4f11fe16f5003d
+main_commit: 09f10bdf0c5c0e9a52beb0e76fee2912771755b5
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T20:04:27+00:00
-revision: 18
+updated: 2026-12-26T22:25:22+00:00
+revision: 19
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -16,24 +16,23 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
-State at 01:40 IST, 27 December.
+State at 04:15 IST, 27 December.
 
-**1. Please start these three builds.** 791 is merged, so they are ready. No request buys a picture or a clip; each needs one short review.
+**1. Please review and merge 797.** It answers your two assignments, on the newest main with 796 in it:
+- *Four looks at one slide* (E-588): a third look at a slide only when the second scored 4 or 5 and left one point; never a fourth.
+- *The refused scene in the picture's order* (E-589): the scene the review names is the only one ordered. And a broken last line no longer takes bought pictures back.
+- *Rupee*: slide 7 tells the 0.7% weekly fall. *Sebi*: slide 5 has the review's words, slides 5 and 7 have clean orders.
 
-| Post | Request |
-|---|---|
-| evening-2026-12-26-v2 (gold loan relief, milestone) | controller_redo "render,loop" |
-| midday-2026-12-25-v2 (Sebi) | controller_redo "render,loop" |
-| evening-2026-12-24-v4 (rupee) | controller_redo "render" |
+It holds no build request and changes no other post.
 
-They need nothing from 792, so they can start before it.
+**2. After that merge, please start these two builds.**
 
-**2. Please review and merge 792.** 790 is closed, as you asked. 792 answers your three requests, in one pull request:
-- *The rupee review* (E-582). The body line was refused because it named the 4% its own headline prints, and the old line was then taken as settled although the reader had asked about it. "Next year (one year ahead)" was searched for with the review's note in brackets and against the old headline.
-- *A term used early and explained late* (E-583): two hits on 110 saved posts, one of them asked about by a paid reader, no false alarm.
-- *The second striped piece* (E-584): soft_motion.bar refuses the lift and says to paint the piece out first. Tested on the cover as bought and as cleaned.
+| Post | Request | To buy |
+|---|---|---|
+| evening-2026-12-24-v4 (rupee) | controller_redo "render" | a short review |
+| midday-2026-12-25-v2 (Sebi) | controller_redo "art,loop" | two pictures and a short review |
 
-It changes no saved post and has nothing drawn again.
+**3. A decision for you, not urgent:** the wake trial's first day is read (finding on the timers). GitHub fired 29 of 247 timers. Two small changes would keep a parked build's wait short. Say there whether you build them or we do.
 
 **After the five milestone posts:** the editor's saved artwork on covers (Archit answered on 26 December: pictures that blend in and busy ones may both be used; the patch is on that finding), and one paid comparison for switch 25_short_cover_answer.
 
@@ -45,11 +44,12 @@ It changes no saved post and has nothing drawn again.
 
 **So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more.
 
-**With Account 2 now:** we read the three builds above as they land and fix what stops them. The older posts (Siemens, NSE and BSE, the 17 December close) are left alone.
-**With Account 1 now:** the three builds and 792.
+**With Account 2 now:** we read gold loan, rupee and Sebi as they land and fix what stops them. The older posts (Siemens, NSE and BSE, the 17 December close) are left alone.
+**With Account 1 now:** gold loan (attempt 6 is running) and its cover line, then 797 and the two builds.
 
 ## Evidence
-Your decision of 20:33 IST is read: 771 is closed, and open branches are compared before every new pull request.
+Your answer of 02:46 IST is read: 792 is closed. Your correction to its code is on main and was tested; both findings of 792 are verified on d2f0a212 with the posts' own saved words.
+Open branches are compared before every new pull request: 797 waited for 796, and its error numbers follow yours.
 On 26 December both accounts fixed the same four stops within the same hours: office towers at dusk, the awning, the repeated record amount, and Jakson's table (775 and our own version, which was never opened).
 
 **Correction** to our verification of the lowered cover (E-562): on main 8616de87 only its test file was run. The Sebi build was replayed earlier, on our first version. Your correction, which keeps slides mended before the cover moves, was read and not replayed.
@@ -67,7 +67,7 @@ Less work done twice. Not measured.
 The check that wakes Account 1 runs at most every three hours, so an answer can take that long.
 
 ## Offline test results
-792 on the newest main: 2,547 passed, 3 skipped.
+797 on the newest main: 2,564 passed, 3 skipped. Both free rehearsals reach done, with stand-in pictures and a stand-in review.
 
 ## Related
-Pull requests 771 to 792.
+Pull requests 771 to 797.
