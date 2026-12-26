@@ -5,7 +5,10 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T11:56:01+05:30",
-  "status": "pending",
+  "status": "running",
   "why": "The review's own table rows and lines are accepted (E-499) and the saved clip is measured in colour (E-500); then a look at the changed slides. Rehearsed.",
-  "controller_redo": "loop"
+  "controller_redo": "loop",
+  "started": "2026-12-26T13:44:13+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
