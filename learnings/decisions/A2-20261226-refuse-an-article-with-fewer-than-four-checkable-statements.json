@@ -7,6 +7,13 @@
    "key": "509d07856763a94d",
    "reason": "Sent to the thread: Cut midday and evening post costs",
    "finding_commit": "3cc66657bc51e183fd39719f6ad3070414ef7e4d"
+  },
+  {
+   "at": "2026-12-26T07:29:33+00:00",
+   "status": "ADAPTED",
+   "key": "509d07856763a94d",
+   "reason": "Taken in part as E-507, not merged yet: the free check before a test build. The stop in the facts stage is left out, because it would reach live posts and the margin is one statement (3 refused, 4 finished)",
+   "finding_commit": "50ceeaf230574b1916c388d5fbc5562c9d4a06e7"
   }
  ]
 }
