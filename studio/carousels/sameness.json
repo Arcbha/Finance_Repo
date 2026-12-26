@@ -581,7 +581,9 @@
     "open steel locker tray of bagged jewellery, top photo band over headline",
     "white shopfront with open shutter, photo band at the foot under text",
     "night counter with a queue of men, top photo band over headline",
-    "lit jewellery shopfront at dusk, top photo band over headline"
+    "lit jewellery shopfront at dusk, top photo band over headline",
+    "small follow line under the body on slide 3",
+    "photo band across the top over headline and body"
    ],
    "concepts": [
     "block",
@@ -698,7 +700,8 @@
     "trading hall with a wall of chart screens",
     "exchange building street photo in a foot band, slide 2",
     "two suited hands signing a paper on a container top, top band",
-    "two hands signing one sheet on a container top"
+    "two hands signing one sheet on a container top",
+    "crowded rows of trading desks with monitors in a foot band, slide 2"
    ],
    "concepts": [
     "block",
@@ -12013,7 +12016,9 @@
   "E1218": {
    "name": "painted family on a scooter halted at a striped boom barrier, cover",
    "aliases": [
-    "painted family sharing a snack tin under a striped boom barrier before trading screens, slide 3"
+    "painted family sharing a snack tin under a striped boom barrier before trading screens, slide 3",
+    "striped boom barrier across a painted family on a scooter, upper cover",
+    "painted family sharing a snack box under a boom barrier, before trading screens, slide 3"
    ],
    "concepts": [
     "barrier",
@@ -12028,7 +12033,9 @@
   },
   "E1219": {
    "name": "man facing monitors with a red cross box, slide 4",
-   "aliases": [],
+   "aliases": [
+    "man at trading monitors with a red cross box, foot band, slide 4"
+   ],
    "concepts": [
     "box",
     "cros",
@@ -12557,6 +12564,48 @@
     "paint",
     "saree",
     "seat"
+   ]
+  },
+  "E1260": {
+   "name": "hanging brass bell rung by two hands amid applauding staff, top band, slide 5",
+   "aliases": [],
+   "concepts": [
+    "amid",
+    "applaud",
+    "bell",
+    "bras",
+    "hand",
+    "hang",
+    "rung",
+    "staff",
+    "zone"
+   ]
+  },
+  "E1261": {
+   "name": "queue of office workers entering a glass doorway, top band, slide 6",
+   "aliases": [],
+   "concepts": [
+    "doorway",
+    "enter",
+    "glas",
+    "office",
+    "queue",
+    "worker",
+    "zone"
+   ]
+  },
+  "E1262": {
+   "name": "pale modern institutional building facade with a flag, foot band, slide 7",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "facade",
+    "flag",
+    "foot",
+    "institutional",
+    "modern",
+    "pale",
+    "zone"
    ]
   }
  },

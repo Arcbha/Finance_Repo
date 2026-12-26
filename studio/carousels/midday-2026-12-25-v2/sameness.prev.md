@@ -3,19 +3,22 @@
 Reviewer: sonnet, blind (pictures only), in the same call as the fresh read (cold_read.py, Phase 8 P1).
 
 Elements:
-- painted family on a scooter halted at a striped boom barrier, cover
-- painted family sharing a snack tin under a striped boom barrier before trading screens, slide 3
-- headline and text over a foot photo band of packed trading-desk rows, slide 2
-- headline over a three-row list with a foot photo band, slide 4
-- man facing monitors with a red cross box, slide 4
-- suited men around a brass listing bell before hanging flags, slide 5
-- glass office towers at dusk
-- photo band across the top over headline and two text blocks, slides 5 and 6
-- government building with a flag in a foot band, slide 7
+- striped boom barrier across a painted family on a scooter, upper cover
+- dateline plate over a headline stacked at the cover's foot
+- crowded rows of trading desks with monitors in a foot band, slide 2
+- painted family sharing a snack box under a boom barrier, before trading screens, slide 3
+- small follow line under the body on slide 3
+- headline over a three-row list block on a light ground
+- man at trading monitors with a red cross box, foot band, slide 4
+- hanging brass bell rung by two hands amid applauding staff, top band, slide 5
+- photo band across the top over headline and body
+- queue of office workers entering a glass doorway, top band, slide 6
+- pale modern institutional building facade with a flag, foot band, slide 7
 
 Resting hits:
-- slide 6: glass office towers at dusk → A painted queue of company nameplate doors, with the second group waiting behind a low rope.
+- slide 5: hanging exchange bell in a trading hall → A new office nameplate under wrapping, with a calendar showing blank pages beside it.
+- slide 7: pale modern institutional building facade in a top band → A hand slipping a folded comment sheet into a slotted feedback box.
 
-Why: Slide 6 repeats the resting dusk glass towers, and the boom barrier also echoes a recent post.
+Why: The listing bell and the institutional facade are resting pictures, only restaged or moved.
 
 Verdict: FAIL

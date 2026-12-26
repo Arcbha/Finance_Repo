@@ -1,94 +1,41 @@
 {
- "at": "2026-12-26T13:11:10+00:00",
- "req": "build-20261226-173006-midday-2026-12-25-v2",
- "attempt": "51951209724.1",
- "asked": true,
+ "at": "2026-12-26T18:55:19+00:00",
+ "req": "build-20261226-232450-midday-2026-12-25-v2",
+ "attempt": "51991273197.1",
+ "asked": false,
  "stages": {
-  "loop": {
-   "status": "done",
-   "fixed": [],
-   "left": [
-    {
-     "owner": "animation",
-     "slide": 1,
-     "what": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
-     "drop": []
-    }
-   ],
-   "asked": false,
-   "retry": false,
-   "seen": {
-    "01.png": "66d6b60e4dfd08acc8a34c1e903c2f13dd28ccbd127fa27439cea8472f4f482b",
-    "02.png": "472e83c5f0f3d6535a38e4a256dea2ce235ea5d9a01628375f1e6d4b9e2a8006",
-    "03.png": "44162e64125e0a19234af7ea99de1533679ce8a2c6cdc449a479ef761819f2a4",
-    "04.png": "9f664ffcd90d1c12b455dd5d997f0ca57d34a7d8fbccdc359d72e1588857321b",
-    "05.png": "069b601e21145ce6ef169ecc7d2f6f0beaa8693efb5c94b9c923ca0a24e4002a",
-    "06.png": "713810c676326285eed7c20ef2c2138d0af8bc0f30aa1e63f9edd18ef6fe936a",
-    "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
-    "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
-   },
-   "pictures": [],
-   "clips_refused": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
-  },
   "review": {
    "status": "done",
    "fixed": [
+    "slide 2: dek, copy rewritten in the review's own words",
     "slide 3: copy rewritten in the review's own words",
-    "slide 4: dek, bullets rewritten in the review's own words",
-    "slide 5: dek, copy rewritten in the review's own words",
-    "slide 2: heading, dek, copy rewritten"
+    "slide 4: bullets rewritten in the review's own words",
+    "slide 5: a new picture",
+    "slide 7: a new picture",
+    "slide 1: a new take of the loop"
    ],
-   "left": [
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “Sebi proposes October 1, 2027 for the next batch” — The slides never say which companies are in the 'next batch', and the previous slide was about new listings. [repair refused: the figure is still there: 1, 2027]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “spreading the regulator's wider net in steps” — 'Wider net' is a metaphor I had to decode. [repair refused: the figure is still there: 1, 2027]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "October 1, 2027 is told twice (slides [6, 6]): remove it here and say something new from the slide's facts [repair refused: the figure is still there: 1, 2027]",
-     "drop": [
-      "1",
-      "2027"
-     ]
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope. [repair refused: the figure is still there: 1, 2027]",
-     "drop": []
-    },
-    {
-     "owner": "picture",
-     "slide": 6,
-     "what": "seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope. [no new picture: other findings are open]",
-     "drop": []
-    }
-   ],
-   "asked": true,
-   "retry": false,
+   "left": [],
+   "asked": false,
+   "retry": true,
    "seen": {
-    "01.png": "66d6b60e4dfd08acc8a34c1e903c2f13dd28ccbd127fa27439cea8472f4f482b",
-    "02.png": "472e83c5f0f3d6535a38e4a256dea2ce235ea5d9a01628375f1e6d4b9e2a8006",
-    "03.png": "44162e64125e0a19234af7ea99de1533679ce8a2c6cdc449a479ef761819f2a4",
-    "04.png": "9f664ffcd90d1c12b455dd5d997f0ca57d34a7d8fbccdc359d72e1588857321b",
-    "05.png": "069b601e21145ce6ef169ecc7d2f6f0beaa8693efb5c94b9c923ca0a24e4002a",
-    "06.png": "713810c676326285eed7c20ef2c2138d0af8bc0f30aa1e63f9edd18ef6fe936a",
+    "01.mp4": "77c1fb94df613238779a17b47cfaada5eb7e6b011dc4de3f0eb239916e9a5499",
+    "02.png": "7e350227cabd54180f62539d44a38bdc9dc2881c6c70d45a8b5ba0643e22818e",
+    "03.png": "9cf28edc127afe43e72978b7501514ce0f0bd7a1599610dd18c967b0d466c19a",
+    "04.png": "50456d8cafe26f1ce0f317e3ca912ded426cb432ecf3a17009cd62f6c035a87c",
+    "05.png": "4127a560f41489593364e2d54abbbb6209b3fbb71f503424f96af31a20b41ee3",
+    "06.png": "8c50f474bc9980fc65e5652c369ea557f6667074c6121f9d08aa76f080463265",
     "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
     "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
    },
-   "pictures": []
+   "pictures": [
+    5,
+    7
+   ]
   }
  },
  "bought": [
-  "clip"
+  "clip",
+  "picture-5",
+  "picture-7"
  ]
 }

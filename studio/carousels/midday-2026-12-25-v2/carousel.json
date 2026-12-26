@@ -29,14 +29,17 @@
         "wmBg": "#FFD84A",
         "swipeBg": "#FFD84A"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/midday-2026-12-25-v2-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F04",
       "who": "listed companies outside benchmark indices",
-      "dek": "They are the top listed companies outside the benchmark indices, the Nifty 50 and Sensex.",
+      "dek": "They are the top listed companies outside benchmark indices, the Nifty 50 and Sensex.",
       "block": "para",
       "picture": {
         "subject": "A stock exchange trading hall with index screens above the floor",
@@ -55,11 +58,11 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Sebi proposes July 1, 2027 for 1,000 companies",
-        "dek": "They are the top listed companies outside the benchmark indices, the Nifty 50 and Sensex."
+        "dek": "They are the top listed companies outside benchmark indices, the Nifty 50 and Sensex."
       },
       "blockFixed": true,
       "copy": [
-        "From that day, their staff and close relatives would face the wider trading freeze."
+        "Sebi's phased plan places them after the index companies. From that day, their staff and close relatives would face the wider trading freeze."
       ],
       "art": "A modern Indian stock exchange trading hall seen from above, rows of brokers' desks in dim blue light, large illuminated index display boards on the wall, cool ambient light, wide angle, realistic photograph. No readable text, no numbers, no names, no logos.",
       "motif": "trading window glass",
@@ -91,7 +94,7 @@
       "dek": "Any company news that could move the share price would also bring a trading pause.",
       "block": "para",
       "copy": [
-        "Today staff and relatives are paused only around financial results. Sebi wants to stop insider trading, which is trading on secret company news."
+        "Today the automatic freeze applies only around financial results. Sebi wants to stop insider trading, which is trading on secret company news."
       ],
       "picture": {
         "subject": "A broker's desk screen showing an order-entry window",
@@ -161,8 +164,8 @@
         "medium": "photographic"
       },
       "bullets": [
-        "It stops staff trading on news the public does not have.",
-        "They and close relatives cannot trade the company’s shares meanwhile.",
+        "It targets trading on secret company news.",
+        "Staff and relatives face this block while news stays secret.",
         "Shares of other companies stay open to them."
       ],
       "heading": "Sebi’s proposal blocks trades in one company only",
@@ -228,7 +231,7 @@
         "heading": "Sebi gives newly listed companies a later start"
       },
       "blockFixed": true,
-      "art": "An Indian company's listing day at a stock exchange: an Indian woman founder in a plain sari and an Indian man in an open-collar shirt press down together on one large brass bell on a wooden table, small team clapping behind them, a plain wall in the background, editorial photograph, natural light. No flags, no banners. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "art": "An Indian company's listing day at a stock exchange: an Indian woman founder in a plain sari and an Indian man in an open-collar shirt press down together on one large brass bell on a wooden table, small team clapping behind them, a plain wall in the background, editorial photograph, natural light. No flags, no banners. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings. This replaces a picture that was refused: seen in recent posts: do not show hanging exchange bell in a trading hall; show A new office nameplate under wrapping, with a calendar showing blank pages beside it.",
       "motif": "trading window glass",
       "builtBy": "slide_build",
       "palette": {
@@ -244,7 +247,10 @@
         "wmBg": "#FBFCFD",
         "swipeBg": "#FBFCFD"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s5-a59d69.png"
+      ]
     },
     {
       "type": "clip",
@@ -291,7 +297,10 @@
         "wmBg": "#FFF7B8",
         "swipeBg": "#FFF7B8"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s6-776213.png"
+      ]
     },
     {
       "type": "clip",
@@ -322,16 +331,13 @@
         "dek": "The draft is still open for feedback from investors and listed companies."
       },
       "blockFixed": true,
-      "art": "Exterior of a modern government-style office building in Mumbai at midday, glass facade, a security gate and flagpole in the foreground, clear sky, realistic photograph. No readable text, no numbers, no names, no logos.",
+      "art": "Exterior of a modern government-style office building in Mumbai at midday, glass facade, a security gate and flagpole in the foreground, clear sky, realistic photograph. No readable text, no numbers, no names, no logos. This replaces a picture that was refused: seen in recent posts: do not show pale modern institutional building facade in a top band; show A hand slipping a folded comment sheet into a slotted feedback box.",
       "motif": "trading window glass",
       "builtBy": "slide_build",
       "palette": {
         "ground": "#E9EDF2",
         "accent": "#55259A"
       },
-      "seedreamAssets": [
-        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s7.png"
-      ],
       "src": "studio/carousels/midday-2026-12-25-v2/build/slide-7.png",
       "frame": 0,
       "chromeColors": {
@@ -341,7 +347,10 @@
         "wmBg": "#E9EDF2",
         "swipeBg": "#E9EDF2"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s7-41d165.png"
+      ]
     },
     {
       "type": "end",
@@ -445,8 +454,5 @@
   "artShelf": {
     "bookmark": "none",
     "why": "No offered picture clearly shows people being stopped or made to wait, so using one as the base would hide the news. The commuter picture lends its drawing style instead."
-  },
-  "editorOverrides": {
-    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
   }
 }

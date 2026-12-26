@@ -7643,19 +7643,6 @@
   {
    "post": "midday-2026-12-19-cover",
    "kind": "loop",
-   "at": "2026-12-19T09:05:56Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "motion.action",
-     "from": "The chairman slowly rocks his shoulders and head side to side without pause whil",
-     "to": "The chairman breathes slowly and keeps turning his eyes and brows left and right"
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-19-cover",
-   "kind": "loop",
    "at": "2026-12-19T09:08:58Z",
    "changed": 2,
    "changes": [
@@ -7699,6 +7686,19 @@
    "post": "midday-2026-12-26-v5-cover",
    "kind": "loop",
    "at": "2026-12-26T14:04:12Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.free",
+     "from": null,
+     "to": "True"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-25-v2-cover",
+   "kind": "loop",
+   "at": "2026-12-26T18:50:15Z",
    "changed": 1,
    "changes": [
     {

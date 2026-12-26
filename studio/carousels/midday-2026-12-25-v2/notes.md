@@ -17,7 +17,7 @@
 HOOK: Sebi seeks wider trading freeze for company staff
 LOCK-IN (proof): What matters is which events would trigger the block.
 BODY 1 — slides 4 — insight: The block applies to the affected security, not every share a person trades.
-REHOOK 1: Only that company's shares are frozen; others stay open.
+REHOOK 1: Shares of other companies stay open to them.
 BODY 2 — slides 5, 6 — insight: New listings would follow a clock tied to their listing quarter, while existing batches get calendar dates.
 CLOSING: The final circular is the next thing to watch for confirmed start dates.
 CTA: Follow The Rupee Magazine for what changes in the final trading rules.

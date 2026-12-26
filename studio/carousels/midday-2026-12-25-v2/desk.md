@@ -12,3 +12,16 @@ Why: Figures and dates hold, but two pictures need replacing and slide 2 needs p
 Cold read: FAIL — 15 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2026-12-26T18:52:18+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 9c57cb3dc184c0e3
+
+- Fix slide 3: Say the present limit applies to the automatic freeze, not to every trading pause on staff.
+- Fix slide 3: Remove the stray second striped bar piece hanging below the barrier beside the post.
+
+Why: Figures and dates hold, but slide 3 overstates the current rule and its art has a stray piece.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes
