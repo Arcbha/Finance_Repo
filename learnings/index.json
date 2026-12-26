@@ -4,10 +4,10 @@
   "ACCEPTED": 3,
   "ADAPTED": 1,
   "CLOSED": 79,
-  "DEFERRED": 10,
+  "DEFERRED": 11,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 3,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5325,15 +5325,15 @@
    "title": "The review is told three close posts while the likeness rule asks about up to five",
    "area": "engine/cold_read.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "A gap without a refusal so far, and it costs about 1,500 tokens a review. A version that names every close post in words and shows only the three closest would cost far less; send that if you can",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T13:23:16+00:00",
-   "updated_at": "2026-12-26T13:23:16+00:00",
+   "updated_at": "2026-12-26T15:04:13+00:00",
    "revision": 1,
    "key": "5c56c27fe4c59c24",
    "files": {
@@ -5349,6 +5349,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T13:23:16+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2026-12-26T15:04:13+00:00",
+     "by": "account-1"
     }
    ]
   },
