@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-picture-at-dusk-counts-as-every-other-picture-at-dusk-and",
+ "history": [
+  {
+   "at": "2026-12-26T15:03:55+00:00",
+   "status": "REJECTED",
+   "key": "a64b8d15702e6d70",
+   "reason": "Real, but main has its own fix (E-553, sameness.HOUR); Karur Vysya is certified",
+   "finding_commit": "5656dd8e841e0257e18256fc8248e196bfd12223",
+   "overlap": "PR 772 (E-553)"
+  }
+ ]
+}
