@@ -1,16 +1,31 @@
 {
  "slug": "evening-2026-12-24-v2",
- "export": "7ad41e864ba01e42",
+ "export": "38d150122aa9735b",
  "defects": [
   {
    "slide": 3,
    "area": "reader",
-   "what": "“Lending services’ share nearly doubled, to 18.45% from 9.49%.”: It does not say what this is a share of. I had to guess it means share of PhonePe's revenue."
+   "what": "“lending services’ share of PhonePe’s business nearly double, to 18.45% from 9.49%”: 'Share of PhonePe's business' does not say what is measured, such as revenue, loans or customers, and the period for 9.49% is not stated, so I had to guess it means share of revenue a year earlier."
   },
   {
-   "slide": 8,
+   "slide": 3,
+   "area": "reader",
+   "what": "“Shareholders saw lending services’ share”: I could not tell which shareholders are meant or what 'saw' means here, such as whether this was disclosed to them or they benefited from it."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“Picture of a hand holding a phone”: The phone looks like a see-through red pane with fingers showing through it instead of a screen, so I could not tell what the picture is meant to show."
+  },
+  {
+   "slide": 3,
    "area": "repeat",
-   "what": "Who gets the IPO money told on slides [5, 8]: Slide 5 already says the selling shareholders get the money, yet slide 8 asks me to follow to learn who gets paid."
+   "what": "April–September 2026 told on slides [2, 3]: Slide 2 already gave the period twice, and slide 3 spends a full sentence restating it with nothing new."
+  },
+  {
+   "slide": 3,
+   "area": "desk",
+   "what": "Show the whole phone and both ends uncropped, with a clear liquid level so it reads as a filled phone."
   }
  ]
 }

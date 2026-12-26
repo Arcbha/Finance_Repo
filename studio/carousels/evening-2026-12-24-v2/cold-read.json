@@ -1,49 +1,41 @@
 {
-  "export": "7ad41e864ba01e4213fb2e261ae6e8b7599fee188233b11a43e750cc9a74033b",
+  "export": "38d150122aa9735b51e6448b9f98b514a60b2b2c0536b7f854ca4293239fe4a8",
   "reader": "sonnet",
-  "at": "2026-12-26T00:53:58+00:00",
-  "what": "PhonePe made a ₹201 crore net profit in April–September 2026 after a loss a year earlier, and it could list through an IPO in early 2027.",
-  "why": "The slides show revenue up 24.9% to ₹4,889 crore and lending taking a bigger share, but slides 3, 5 and 7 do not directly say what turned the loss into a profit.",
-  "soWhat": "I might be able to buy and trade PhonePe shares from early 2027, but the IPO money would go to the existing shareholders who are selling, not to the company.",
-  "score": 4,
+  "at": "2026-12-26T02:03:31+00:00",
+  "what": "PhonePe, which may list in early 2027, reported a ₹201 crore net profit for April–September 2026 against a ₹1,684 crore loss a year earlier, with revenue up 24.9% to ₹4,889 crore.",
+  "why": "The slides give no clear cause for the swing to profit, though they show higher revenue, more money left after direct costs and a larger share for lending services.",
+  "soWhat": "I may be able to buy PhonePe shares when it lists, but the IPO money would go to the existing shareholders who are selling, not to the company.",
+  "score": 3,
   "confusions": [
     {
       "slide": 3,
-      "line": "Lending services’ share nearly doubled, to 18.45% from 9.49%.",
-      "why": "It does not say what this is a share of. I had to guess it means share of PhonePe's revenue."
+      "line": "lending services’ share of PhonePe’s business nearly double, to 18.45% from 9.49%",
+      "why": "'Share of PhonePe's business' does not say what is measured, such as revenue, loans or customers, and the period for 9.49% is not stated, so I had to guess it means share of revenue a year earlier."
+    },
+    {
+      "slide": 3,
+      "line": "Shareholders saw lending services’ share",
+      "why": "I could not tell which shareholders are meant or what 'saw' means here, such as whether this was disclosed to them or they benefited from it."
+    },
+    {
+      "slide": 3,
+      "line": "Picture of a hand holding a phone",
+      "why": "The phone looks like a see-through red pane with fingers showing through it instead of a screen, so I could not tell what the picture is meant to show."
     }
   ],
   "repeats": [
     {
       "slides": [
-        5,
-        8
+        2,
+        3
       ],
-      "figure": "Who gets the IPO money",
-      "why": "Slide 5 already says the selling shareholders get the money, yet slide 8 asks me to follow to learn who gets paid."
+      "figure": "April–September 2026",
+      "why": "Slide 2 already gave the period twice, and slide 3 spends a full sentence restating it with nothing new."
     }
   ],
   "desk": {
-    "rule": "I checked factual support hardest; slide 3's claim that growth came mostly from lending has no confirmed fact stating it.",
+    "rule": "Slide 3 breaks the cover-object rule: its tail fluke replaces the cover's hands and liquid-filled phone.",
     "figures": [
-      {
-        "slide": 2,
-        "figure": "₹201 crore",
-        "fact": "F01",
-        "ok": true
-      },
-      {
-        "slide": 2,
-        "figure": "₹1,684 crore",
-        "fact": "F01",
-        "ok": true
-      },
-      {
-        "slide": 2,
-        "figure": "April–September 2026",
-        "fact": "F01",
-        "ok": true
-      },
       {
         "slide": 3,
         "figure": "₹4,889 crore",
@@ -75,6 +67,24 @@
         "ok": true
       },
       {
+        "slide": 2,
+        "figure": "₹201 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "₹1,684 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "April–September 2026",
+        "fact": "F01",
+        "ok": true
+      },
+      {
         "slide": 4,
         "figure": "₹3,781 crore",
         "fact": "F03",
@@ -91,87 +101,79 @@
         "figure": "April–September 2026",
         "fact": "F03",
         "ok": true
-      },
-      {
-        "slide": 5,
-        "figure": "50,660,446",
-        "fact": "F06",
-        "ok": true
-      },
-      {
-        "slide": 7,
-        "figure": "early 2027",
-        "fact": "F07",
-        "ok": true
-      },
-      {
-        "slide": 7,
-        "figure": "late January to early February 2027",
-        "fact": "F07",
-        "ok": true
       }
     ],
-    "fixes": [],
+    "fixes": [
+      {
+        "slide": 3,
+        "change": "Show the whole phone and both ends uncropped, with a clear liquid level so it reads as a filled phone."
+      }
+    ],
     "clearer": [
       {
         "slide": 3,
         "set": {
           "body": [
-            "This covers April–September 2026.",
-            "Shareholders saw lending services’ part of the business mix nearly double, to 18.45% from 9.49%."
+            "In April–September 2026, lending services became a much bigger part of PhonePe’s business.",
+            "For shareholders, that part nearly doubled, to 18.45% from 9.49%."
           ]
         }
       }
     ],
-    "slide3": "A red whale tail splashes among phone users in a band below the text; every line reads fully.",
+    "slide3": "A hand holds a see-through red phone among people, cropped into a band; every text line reads fully.",
     "voice": "PASS",
-    "verdict": "PASS",
-    "why": "Figures and dates match confirmed facts, and earlier review points are settled; only lending's share needs optional clarity."
+    "verdict": "FIX",
+    "why": "Figures match, but the requested uncropped phone picture is still cut off at top and bottom."
   },
   "freshness": {
     "elements": [
-      "painted red whale surfacing through a waterline, filling the cover under the headline",
-      "headline plate in the upper left over a painting",
-      "headline over ruled figure rows, on slides 2 and 4",
-      "picture band along the foot of the slide under text",
-      "painted whale tail rising among a crowd in a middle picture band",
-      "picture band across the top under the wordmark",
-      "flat-lay phone and card machine on a counter",
-      "woman writing at a desk beside a man holding a phone",
-      "open laptop on a desk with plant and mug",
-      "hanging exchange bell in a trading hall",
-      "small round house seal centred at the foot"
+      "two hands tilting a liquid-filled glass phone, filling the cover above the headline",
+      "looping video cover on a plain studio backdrop",
+      "boxed date kicker above a three-line headline, lower left",
+      "ruled label-and-figure rows under the headline and dek",
+      "photo band along the foot under figure rows",
+      "shopkeeper scanning a phone at a counter",
+      "headline and text block above a narrow painted band",
+      "giant tail fluke pouring water amid a phone-holding crowd",
+      "phone and card terminal flat on a counter, top band",
+      "photo band across the top over the headline",
+      "seated signer and standing phone user at a desk",
+      "open laptop on a desk beside a plant",
+      "hanging exchange bell before a screen wall",
+      "centred headline and text under a top photo band",
+      "round seal centred below body text",
+      "hand holding up a see-through liquid-filled phone",
+      "crowd of people with phones behind",
+      "full-width photo band between text and follow line"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "No resting element appears, and the painted whale gives this post its own world beside recent ones."
+    "why": "The new picture shows no resting element."
   },
   "recheck": {
     "slides": [
-      3,
-      5,
-      7
+      3
     ],
     "own": [
       2,
       4
     ],
-    "first": "6e01475eb309b8ae"
+    "first": "980a623277534392"
   },
   "files": {
-    "01.png": "a5d5b2fcf653374ff6b29539ab76ede0df54b926e66dce44d487a713113bff67",
-    "02.png": "ad20e25f24a96cf49dc64a3ec8f1f30293c5afd9c562b7e4b1228888aced7880",
-    "03.png": "aacb6456cf597d1a5079d79cf374c3f8d8feb690fcee7beed5a91f0ae1d37e3e",
-    "04.png": "51bd8df61c71b562c36272e58943266f9ef917a7d93b93bb2a4b536b4e29fee8",
+    "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
+    "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
+    "03.png": "212c1eb3f53fe0dc1a17d00faa3a23e0a45b91202ed59b2b9ba3e9ef4b96883e",
+    "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
     "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
     "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
     "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
     "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
   },
   "looks": {
-    "1": "ac8d8342bbb2362d",
+    "1": "879923da020d1533",
     "2": "5b0aa7508ab8996e",
-    "3": "ff6327b507d743fb",
+    "3": "c1d12dbc1fc2984f",
     "4": "c9b875da9dbb3b6d",
     "5": "7dc1a51400caf534",
     "6": "ebe1f6d0f4f998a9",
