@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-right-corrections-were-thrown-away-after-a-review-and-the-at",
+ "history": [
+  {
+   "at": "2026-12-26T12:09:46+00:00",
+   "status": "VERIFIED",
+   "main_commit": "39064728826f7e48fae7db5dff5478a8976106a8",
+   "reason": "Actual saved answers replayed: 26 of 89 accepted, 23 before; the RBI slide takes the desk's own words. Whether the recheck then passes is unknown. Offline on this main; no paid build has run with it yet.",
+   "after": 2
+  }
+ ]
+}
