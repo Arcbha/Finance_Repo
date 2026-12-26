@@ -13,6 +13,28 @@ def test_a_post_that_was_never_rendered_has_no_look_to_carry_over(tmp_path, monk
     assert rehearse.same_machine(tmp_path, "p", {}) is None
 
 
+def test_hand_edits_after_the_last_look_are_found(tmp_path):
+    """E-579: the saved look is matched to the slides it saw, not to the ones edited since"""
+    import subprocess
+    import rehearse
+    g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *a], cwd=tmp_path, check=True, capture_output=True, text=True).stdout  # noqa: E731
+    d, c = tmp_path / "studio/carousels/p", tmp_path / "studio/posters/p-cover"
+    d.mkdir(parents=True)
+    c.mkdir(parents=True)
+    g("init", "-q")
+    assert rehearse.edited_since(tmp_path, "p") == (None, [])
+    for f in (d / "carousel.json", d / "cold-read.json", d / ".post-state.json", c / "poster.html"):
+        f.write_text("1")
+    g("add", "-A")
+    g("commit", "-qm", "look")
+    look = g("rev-parse", "HEAD").strip()
+    assert rehearse.edited_since(tmp_path, "p") == (look, [])
+    for f in (d / "carousel.json", d / ".post-state.json", c / "poster.html"):
+        f.write_text("2")
+    g("commit", "-qam", "edit")
+    assert rehearse.edited_since(tmp_path, "p") == (look, ["studio/carousels/p/carousel.json", "studio/posters/p-cover/poster.html"])
+
+
 def test_the_stand_ins_are_the_posts_own_last_answers(tmp_path):
     """the newest build that asked speaks, taken or refused, in its order; an older build's words never do"""
     import json
