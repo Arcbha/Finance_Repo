@@ -1040,6 +1040,19 @@ def bakeoff(d, slug, m, full, plate, w, h, seconds, fps):
     cfg_path.write_text(json.dumps(cfg, indent=1) + "\n")
 
 
+def old_words(d, page):
+    """a line the finished poster was drawn with that its page no longer has: the words were edited after poster.png was made"""
+    import html
+    bare = lambda x: re.sub(r"\W+", "", html.unescape(x)).lower()  # noqa: E731
+    try:
+        drawn = json.loads((d / "measure.json").read_text())["texts"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+    lines = [bare(re.sub(r"<[^>]+>", "", x)) for x in re.findall(r"<div data-t=[^>]*>(.*?)</div>", page, re.S)]       # the engine's own pages: line by line
+    now = lines if len(lines) >= len(drawn) else bare(re.sub(r"<[^>]+>", "", page))
+    return next((x["text"] for x in drawn if bare(x.get("text") or "") not in now), "")
+
+
 def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
     """studio/posters/<slug>/loop.mp4: a seamless 1080×1350 loop of the poster (cover loop). Frame 0 must match poster.png.
     Motion comes from Seedance by default (poster.json motion.action; editor 2026-12-08, E-090), coverLoop(t) only as the fallback."""
@@ -1051,6 +1064,9 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
     if not (d / "poster.png").exists():
         raise SpecError(f"render the still first: python3 engine/poster.py render {slug}")
     html = (d / spec["html"]).read_text()
+    if gone := old_words(d, html):        # else the loop, drawn with today's words, "does not open on the finished poster" (E-586)
+        print(f"· the poster still says “{gone}”: drawn again before its loop")
+        cmd_render(slug, no_preview=True)
     m, legacy = motion_spec({**spec, "_slug": slug}, html)
     new = not legacy
     if new and not (isinstance(m.get("action"), str) and len(m["action"].split()) >= 6):

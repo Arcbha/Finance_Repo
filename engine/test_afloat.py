@@ -89,3 +89,14 @@ def test_asked_again_the_refused_clip_does_not_come_back(tmp_path, monkeypatch, 
     still_cover.forget(tmp_path)
     m = still_cover.motion(tmp_path)
     assert bool(m.get("free")) is free and "refusals" not in m
+
+
+def test_a_free_loop_that_passed_stays_free(tmp_path, monkeypatch):
+    """E-585: the cover's words changed after the review passed the free loop, and the refused bought clip came back"""
+    monkeypatch.setattr(soft_motion, "on", lambda slug: True)
+    page(tmp_path, cv2.imread(str(PLATE)))
+    (tmp_path / "loop.json").write_text(json.dumps({"engine": "seedance", "model": soft_motion.MODEL, "ok": True}))
+    for motion, free in (({"free": True, "review": "pass: it rocks"}, True), ({"free": True, "refusals": ["it covers the words"]}, False)):
+        (tmp_path / "poster.json").write_text(json.dumps({"motion": {"action": ACTION, **motion}}))
+        still_cover.forget(tmp_path)
+        assert bool(still_cover.motion(tmp_path).get("free")) is free

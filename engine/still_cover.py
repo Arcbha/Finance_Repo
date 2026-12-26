@@ -118,7 +118,8 @@ def note(motion, why):
 
 def forget(pdir):
     """a new clip was asked for by name. The bought one that was refused is still the one its plate and action would give, so it came back
-    unchanged; where code can move the subject, its free loop takes that turn (E-580)"""
+    unchanged; where code can move the subject, its free loop takes that turn (E-580). A free loop that had passed was forgotten the same way and the
+    refused bought clip came back in its place (evening-2026-12-26-v2, E-585)"""
     import paid_calls
     import soft_motion
     f = Path(pdir) / "poster.json"
@@ -127,7 +128,7 @@ def forget(pdir):
     except (OSError, ValueError):
         return
     m = p.get("motion") or {}
-    ours = bool(m.get("refusals")) and bool(filmed(pdir)) and soft_motion.on(Path(pdir).name) and soft_motion.possible(pdir, m.get("action"))
+    ours = bool(filmed(pdir) if m.get("refusals") else m.get("free")) and soft_motion.on(Path(pdir).name) and soft_motion.possible(pdir, m.get("action"))
     if any([m.pop("refusals", None), m.pop("cut", None), m.pop("free", None)]):
         if ours:
             m["free"] = True
