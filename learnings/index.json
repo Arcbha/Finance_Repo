@@ -6,8 +6,8 @@
   "CLOSED": 61,
   "DEFERRED": 9,
   "IMPLEMENTED": 2,
-  "REVIEWED": 10,
-  "SUBMITTED": 4,
+  "REVIEWED": 11,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4743,7 +4743,7 @@
    "title": "The Transline cover says the company brings shares, though only owners sell",
    "area": "studio/carousels/midday-2026-12-26-v5",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -4751,7 +4751,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:18:24+00:00",
-   "updated_at": "2026-12-26T11:36:46+00:00",
+   "updated_at": "2026-12-26T11:54:54+00:00",
    "revision": 2,
    "key": "abab908f3fcbe070",
    "files": {},
@@ -4767,9 +4767,9 @@
      "by": "account-1"
     },
     {
-     "status": "SUBMITTED",
-     "at": "2026-12-26T11:36:46+00:00",
-     "by": "account-2"
+     "status": "REVIEWED",
+     "at": "2026-12-26T11:54:54+00:00",
+     "by": "account-1"
     }
    ]
   },
