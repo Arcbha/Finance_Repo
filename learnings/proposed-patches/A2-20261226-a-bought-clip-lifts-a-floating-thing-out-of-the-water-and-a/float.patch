@@ -1,0 +1,332 @@
+diff --git a/engine/seedream.py b/engine/seedream.py
+index 81eb02c7..d2226b2b 100644
+--- a/engine/seedream.py
++++ b/engine/seedream.py
+@@ -339,13 +339,24 @@ def finish(root, path, pending, provenance, sent, content, model, digest, slide_
+ def verified_metadata(path):
+     try:
+         meta = json.loads(path.with_suffix(".seedream.json").read_text())
+-        if meta["model"] in (MODEL, FLASH) and meta["sha256"] == sha256(path.read_bytes()).hexdigest():
++        now = sha256(path.read_bytes()).hexdigest()
++        if meta["model"] in (MODEL, FLASH) and (meta["sha256"] == now or retouched(path, meta) == now):
+             return meta
+     except (OSError, ValueError, KeyError, TypeError):
+         pass
+     return None
+ 
+ 
++def retouched(path, meta):
++    """the hash of a bought picture cleaned by hand (a mark or a stray object painted out, the house rule), when its record says what was
++    done and the picture as it was bought still stands beside it as <name>-bought.png; else None (E-581)"""
++    r = meta.get("retouched") or {}
++    first = path.with_name(f"{path.stem}-bought.png")
++    if r.get("what") and first.is_file() and sha256(first.read_bytes()).hexdigest() == meta["sha256"]:
++        return r.get("sha256")
++    return None
++
++
+ def verified(path):
+     return verified_metadata(path) is not None
+ 
+diff --git a/engine/soft_motion.py b/engine/soft_motion.py
+index fe86140f..25dadeed 100644
+--- a/engine/soft_motion.py
++++ b/engine/soft_motion.py
+@@ -10,7 +10,8 @@ all where it stands, nor behind the words; the plain ground around it stretches
+ 
+ It is used only when the cover's own action names a soft thing first, code finds that thing alone on a plain ground, and it is large
+ enough to see. A spring, a coil or a cushion is pressed down on its foot, with whatever sits on it, away from the words (E-501). A road
+-barrier's striped bar is the one rigid thing: it turns a few degrees on its post, straight, and covers what is above it (E-574). poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
++barrier's striped bar turns a few degrees on its post, straight, and covers what is above it (E-574). A thing that floats rocks and dips
++whole, with whatever it carries, and the water around it gives way (E-580). poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
+ any refusal, goes to Seedance as before.
+ """
+ import re
+@@ -26,11 +27,15 @@ PRESS = r"springs?|coils?|cushions?|mattress|trampoline"      # only when it is
+ PRESSED = r"\b(?:press|compress|squash|squeez|bounc|sink|bob|flex)"
+ BOOM = r"boom|barrier|toll (?:gate|bar)"      # rigid, but it only turns on its post (E-574)
+ LIFTED = r"\b(?:sway|swing|lift|rais|ris(?:e|es|ing)\b|tilt|bob|nod)"
++AFLOAT = r"\b(?:floats?|floating|afloat)\b|\b(?:on|in) the (?:\w+ )?water\b"      # rigid, but the water round it is soft (E-580)
++ROCKED = r"\b(?:rock|bob|tilt|dip|sway)"
+ RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
+ SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
+ FPS, FRAMES = 25, 75           # one breath of 3 s, seamless by construction; slide 1 plays it back to back
+-STEPS = {"cloth": (3, 4, 5), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30), "boom": (2.5, 3, 3.5, 4, 4.5)}     # bend in pixels of the 270-px picture (a boom turns in degrees), smallest visible one first
++STEPS = {"cloth": (3, 4, 5), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30), "boom": (2.5, 3, 3.5, 4, 4.5), "float": (1.5, 2, 2.5, 3)}     # bend in pixels of the 270-px picture (a boom and a floating thing turn in degrees), smallest visible one first
+ CLOSES = 3.0                   # the strip a lifted bar leaves is closed over this many times its height
++REACH = 40                     # how far around a floating thing the water gives way, in pixels of the 270-px picture
++FOLD = 0.6                     # and how much of a pixel it may give per pixel: more would crease it
+ PEAK, MEAN = 0.0625, 0.03       # a little over poster.LOOP_PEAK / LOOP_MEAN, so the judged clip never sits on the line
+ W, H = 270, 338
+ 
+@@ -41,7 +46,7 @@ def on(slug):
+ 
+ 
+ def kind(action):
+-    """("cloth" | "sway" | "press" | "boom", its word) when the first thing the action moves is soft, or a road barrier, and stays where it stands, else (None, why)"""
++    """("cloth" | "sway" | "press" | "boom" | "float", its word) when the first thing the action moves is soft, floats or is a road barrier, and stays where it stands, else (None, why)"""
+     first = re.split(r";|\.|, while | while | as the ", str(action or ""))[0].lower()
+     if re.search(RIGID, first):
+         return None, "the action is a contact, a fall or a flight"
+@@ -50,6 +55,9 @@ def kind(action):
+         found.append((m.start(), "press", m[0]))
+     if re.search(LIFTED, first) and re.search(rf"\b(?:{BOOM})\b", first):
+         found.append((re.search(rf"\b(?:{BOOM})\b", first).start(), "boom", "barrier"))
++    if re.search(AFLOAT, first) and re.search(ROCKED, first) and not re.search(r"\b(?:air|sky)\b", first):
++        named = re.match(r"(?:the |an? )?([a-z' -]+?)(?=,| with\b| slowly\b| gently\b| softly\b| rock| bob| tilt| dip| sway| float| on\b| in\b)", first)
++        return "float", named[1] if named else "thing"          # a boat with a sail is the boat
+     if not found:
+         return None, "the action names nothing soft"
+     return min(found)[1:]                          # "the balloon cloth swells" is the balloon
+@@ -142,6 +150,32 @@ def stripes(line):
+     return int((np.diff(side) != 0).sum())
+ 
+ 
++def afloat(img, poster):
++    """(mask of the one thing that floats with all it carries and holds, 0…1 weight: 1 on it, falling to 0 in the water around it, at the words and at
++    the picture's sides), or (None, why)"""
++    import cv2
++    import numpy as np
++    lab = cv2.cvtColor(cv2.resize(img, (W, H), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2LAB).astype(np.float32)
++    far = cv2.GaussianBlur(np.linalg.norm((lab - np.median(lab.reshape(-1, 3), axis=0)) * [.6, 1.4, 1.4], axis=2), (5, 5), 0)
++    cut, _ = cv2.threshold(np.clip(far, 0, 255).astype("uint8"), 0, 255, cv2.THRESH_OTSU)
++    stands_out = cv2.morphologyEx((far > max(14, cut)).astype("uint8"), cv2.MORPH_CLOSE, np.ones((5, 5)))
++    _, label, stat, _ = cv2.connectedComponentsWithStats(stands_out)
++    if len(stat) < 2:
++        return None, "nothing stands out from the water"
++    main = 1 + int(stat[1:, 4].argmax())
++    mask = np.zeros((H, W), "uint8")
++    cv2.fillConvexPoly(mask, cv2.convexHull(cv2.findNonZero((label == main).astype("uint8"))), 1)      # the water inside a ring goes with it
++    if mask[0].any() or mask[-1].any() or mask[:, 0].any() or mask[:, -1].any():
++        return None, "what floats runs out of the picture"
++    out = cv2.distanceTransform(1 - mask, cv2.DIST_L2, 5)
++    if ((stands_out > 0) & (mask == 0) & (out < REACH)).sum() > .02 * mask.sum():
++        return None, "something else stands in the water beside it"
++    still = (under_words(img, poster) == 0).astype("uint8")
++    still[[0, -1]] = still[:, [0, -1]] = 1
++    room = np.minimum(cv2.distanceTransform(1 - still, cv2.DIST_L2, 5), np.maximum(0, REACH - out))
++    return mask, ease(room / np.maximum(room + out, 1e-3)) * (1 - still)
++
++
+ def held(img, mask, ramp=22):
+     """0…1 weight that is 0 on the hard-edged things beside the subject, so a pedestal never bends with the cloth it holds"""
+     import cv2
+@@ -218,6 +252,10 @@ def bend(how, mask, hold, t, amp):
+         soft = cv2.GaussianBlur(cv2.dilate(mask, np.ones((21, 21))).astype(np.float32), (0, 0), 4) * hold
+         down = .7 * (1 - abs(2 * t - 1)) + .3 * breath                      # it hardly rests at either end
+         return np.zeros((H, W), np.float32), amp * up * down * soft
++    if how == "float":                              # it rocks about its middle and dips once a round: never at rest, back where it began
++        turn = np.radians(amp) * (1.4 / np.pi * np.arcsin(np.clip(np.sin(a), -1, 1)) + .3 * np.sin(a))
++        dx, dy = xx - cx, yy - cy
++        return ((np.cos(turn) - 1) * dx - np.sin(turn) * dy) * hold, (np.sin(turn) * dx + (np.cos(turn) - 1) * dy + amp * breath) * hold
+     ripple = lambda b: np.sin(5.65 * (yy - cy) / size - b)  # noqa: E731
+     dx = up * (amp * 1.1 * np.sin(a) + (xx - cx) * .015 * amp * breath + amp * .35 * (ripple(a) - ripple(0)))
+     return dx * soft, (yy - foot) * .006 * amp * breath * soft
+@@ -265,18 +303,19 @@ def make(plate, action, out, again=None):
+     how = again or how
+     img = cv2.imread(str(plate))
+     beside = Path(plate).parent / "poster.png"
+-    words = under_words(img, cv2.imread(str(beside)) if beside.is_file() else None)
+-    mask, edges = bar(img) if how == "boom" else (subject(img, many=how == "cloth", press=how == "press"), None)
++    page = cv2.imread(str(beside)) if beside.is_file() else None
++    words = under_words(img, page)
++    mask, edges = bar(img) if how == "boom" else afloat(img, page) if how == "float" else (subject(img, many=how == "cloth", press=how == "press"), None)
+     if mask is None:
+         return {"why": edges}
+     share = float(mask.mean())
+     if how != "boom" and not SMALL <= share <= LARGE:
+         return {"why": f"the {word} takes {share:.0%} of the picture, wanted {SMALL:.0%} to {LARGE:.0%}"}
+-    hold = edges if how == "boom" else below(held(img, mask, 3)) if how == "press" else words * (held(img, mask) if how == "cloth" else from_edge(mask))
++    hold = edges if how in ("boom", "float") else below(held(img, mask, 3)) if how == "press" else words * (held(img, mask) if how == "cloth" else from_edge(mask))
+     for amp in STEPS[how]:
+         grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames(img, how, mask, hold, amp, size=(216, 270))]
+         peak, mean = poster.loop_motion(grey)
+-        if peak >= PEAK and mean >= MEAN and (how not in ("press", "boom") or poster.loop_alive(grey) >= 0.9):
++        if peak >= PEAK and mean >= MEAN and (how not in ("press", "boom", "float") or poster.loop_alive(grey) >= 0.9):
+             break
+     else:
+         if how == "cloth" and re.fullmatch(DRAPED, word):       # a sheet pulled tight over a thing shows no ripple; it swells from the ground (E-556)
+@@ -287,6 +326,12 @@ def make(plate, action, out, again=None):
+         above = yy < edges[2][0] * xx + edges[2][1]
+         if (above & (lift(edges, xx, yy, np.tan(np.radians(amp))) > 0) & (words == 0)).any():
+             return {"why": f"the {word} would rise behind the words"}
++    if how == "float":
++        if (hold[mask > 0] < .99).any():
++            return {"why": f"the {word} would rock behind the words"}
++        crease = max(abs(np.gradient(v, axis=k)).max() for t in (.25, .5, .75) for v in bend(how, mask, hold, t, amp) for k in (0, 1))
++        if crease > FOLD:
++            return {"why": f"the {word} has too little water around it to rock in"}
+     band = poster.loop_band_slide(grey)
+     if poster.loop_alive(grey) < 0.9 or poster.loop_is_push_in(grey) or band[0] >= 0.35:
+         return {"why": f"the {word}'s movement does not read as its own"}
+@@ -306,6 +351,9 @@ def make(plate, action, out, again=None):
+     if how == "boom":
+         return {"action": "The barrier's bar lifts a few degrees on its post and settles back, in one steady repeating swing; everything else stays still.",
+                 "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": True}
++    if how == "float":
++        return {"action": f"The {word} rocks a few degrees where it floats and dips a little, with everything it carries, in one steady repeating movement; "
++                          "the water close around it gives way and everything else stays still.", "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": False}
+     does = ("press down on their foot and rise back" if many else "presses down on its foot and rises back") if how == "press" else (
+         ("ripple softly along their folds" if how == "cloth" else "sway and swell gently from their foot") if many
+         else "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot")
+diff --git a/engine/still_cover.py b/engine/still_cover.py
+index e6a809aa..46c3a043 100644
+--- a/engine/still_cover.py
++++ b/engine/still_cover.py
+@@ -117,15 +117,20 @@ def note(motion, why):
+ 
+ 
+ def forget(pdir):
+-    """a new clip was asked for by name"""
++    """a new clip was asked for by name. The bought one that was refused is still the one its plate and action would give, so it came back
++    unchanged; where code can move the subject, its free loop takes that turn (E-580)"""
+     import paid_calls
++    import soft_motion
+     f = Path(pdir) / "poster.json"
+     try:
+         p = json.loads(f.read_text())
+     except (OSError, ValueError):
+         return
+     m = p.get("motion") or {}
++    ours = bool(m.get("refusals")) and bool(filmed(pdir)) and soft_motion.on(Path(pdir).name) and soft_motion.possible(pdir, m.get("action"))
+     if any([m.pop("refusals", None), m.pop("cut", None), m.pop("free", None)]):
++        if ours:
++            m["free"] = True
+         paid_calls.write_json(f, p)
+ 
+ 
+diff --git a/engine/test_afloat.py b/engine/test_afloat.py
+new file mode 100644
+index 00000000..c90d51c1
+--- /dev/null
++++ b/engine/test_afloat.py
+@@ -0,0 +1,88 @@
++"""what floats on a cover rocks from the cover's own pixels, whole, and the water around it gives way (E-580)"""
++import json
++from pathlib import Path
++
++import cv2
++import numpy as np
++import pytest
++
++import poster
++import soft_motion
++import still_cover
++
++HERE = Path(__file__).parent
++PLATE = HERE / "fixtures/covers/bangle-plate.jpg"      # evening-2026-12-26-v2: its bought clip lifted the bangle out of the water and bent it
++ACTION = ("The giant gold bangle, with the woman seated in it, rocks gently a few degrees to the left and back to the right where it floats, in one "
++          "slow, steady repeating movement.")
++
++
++@pytest.mark.parametrize("action, how, word", [
++    (ACTION, "float", "giant gold bangle"),
++    ("A paper boat with a red sail bobs on the water.", "float", "paper boat"),
++    ("The kraft parcel box rocks side to side in the bottom of the glossy seat.", None, None),
++    ("The gilded slices float upward in the air, tilting a few degrees.", None, None),
++    ("The small boat on the water sinks as it tilts and falls.", None, None),
++    ("Gentle small ripples drift across the calm dark water.", None, None)])
++def test_only_what_rocks_where_it_floats(action, how, word):
++    assert soft_motion.kind(action) == (how, word) if how else soft_motion.kind(action)[0] != "float"
++
++
++def test_it_rocks_whole_and_the_rest_of_the_picture_stays(tmp_path):
++    out = tmp_path / "loop.mp4"
++    made = soft_motion.make(PLATE, ACTION, out)
++    assert made.get("action", "").startswith("The giant gold bangle rocks"), made
++    clip, got = cv2.VideoCapture(str(out)), []
++    while (frame := clip.read())[0]:
++        got.append(frame[1])
++    small = [cv2.cvtColor(cv2.resize(f, (216, 270), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in got]
++    peak, mean = poster.loop_motion(small)
++    assert peak >= poster.LOOP_PEAK and mean >= poster.LOOP_MEAN and poster.loop_alive(small) >= .9
++    assert not poster.loop_is_push_in(small) and poster.loop_band_slide(small)[0] < 0.35
++    assert poster.loop_unit([f.astype(np.float32) for f in got], "whole")[1] <= poster.SEAM_MAX
++    moved = np.max([np.abs(f.astype(int) - got[0]).mean(2) for f in got[::6]], axis=0) > 24
++    assert moved[380:640].any() and not moved[:300].any()                   # the headline's ground
++    img = cv2.imread(str(PLATE))
++    mask, hold = soft_motion.afloat(img, None)
++    dx, dy = soft_motion.bend("float", mask, hold, .25, 2)
++    ys, xs = np.nonzero(mask)
++    a = np.stack([xs, ys, np.ones(len(xs))], 1)
++    for v in (dx, dy):                                                      # one turn and one shift for the whole of it: its shape never changes
++        fit = np.linalg.lstsq(a, v[mask > 0], rcond=None)
++        assert np.abs(a @ fit[0] - v[mask > 0]).max() < .05
++
++
++def page(tmp_path, img, y=None):
++    cv2.imwrite(str(tmp_path / "loop-plate.png"), img)
++    shown = img.copy()
++    if y:
++        cv2.putText(shown, "RBI weighs relief", (120, y), cv2.FONT_HERSHEY_DUPLEX, 1.2, (20, 20, 20), 4)
++    cv2.imwrite(str(tmp_path / "poster.png"), shown)
++    return soft_motion.make(tmp_path / "loop-plate.png", ACTION, None)
++
++
++def test_a_cover_it_would_spoil_is_left_to_a_bought_clip(tmp_path):
++    img = cv2.imread(str(PLATE))
++    assert page(tmp_path, img, 200)["action"] == "giant gold bangle"
++    assert "too little water" in page(tmp_path, img, 380)["why"]
++    assert "behind the words" in page(tmp_path, img, 520)["why"]
++    beside = img.copy()
++    cv2.rectangle(beside, (60, 300), (150, 400), (20, 20, 160), -1)
++    assert "beside it" in page(tmp_path, beside)["why"]
++    assert "runs out" in page(tmp_path, img[:, 70:])["why"]
++
++
++@pytest.mark.parametrize("name", ["balloon", "drapes"])
++def test_a_picture_with_no_water(name):
++    assert soft_motion.make(HERE / f"fixtures/covers/{name}-plate.jpg", ACTION, None).get("why")
++
++
++@pytest.mark.parametrize("model, action, free", [("seedance-1-0-pro-fast-251015", ACTION, True), (soft_motion.MODEL, ACTION, False),
++                                                 ("seedance-1-0-pro-fast-251015", "The clock's hands turn once.", False)])
++def test_asked_again_the_refused_clip_does_not_come_back(tmp_path, monkeypatch, model, action, free):
++    monkeypatch.setattr(soft_motion, "on", lambda slug: True)
++    page(tmp_path, cv2.imread(str(PLATE)))
++    (tmp_path / "loop.json").write_text(json.dumps({"engine": "seedance", "model": model, "ok": True}))
++    (tmp_path / "poster.json").write_text(json.dumps({"motion": {"action": action, "refusals": ["it changes shape"]}}))
++    still_cover.forget(tmp_path)
++    m = still_cover.motion(tmp_path)
++    assert bool(m.get("free")) is free and "refusals" not in m
+diff --git a/engine/test_retouched_picture.py b/engine/test_retouched_picture.py
+new file mode 100644
+index 00000000..5ebddca0
+--- /dev/null
++++ b/engine/test_retouched_picture.py
+@@ -0,0 +1,35 @@
++"""a bought picture cleaned by hand stays a verified source while the bought one stands beside it (E-581)"""
++import json
++from hashlib import sha256
++
++import pytest
++
++import seedream
++
++
++@pytest.fixture
++def cleaned(tmp_path):
++    path = tmp_path / "post-s3.png"
++    path.write_bytes(b"cleaned")
++    (tmp_path / "post-s3-bought.png").write_bytes(b"bought")
++    meta = {"model": seedream.FLASH, "sha256": sha256(b"bought").hexdigest(), "retouched": {"sha256": sha256(b"cleaned").hexdigest(), "what": "a stray bar painted out"}}
++
++    def write(**change):
++        path.with_suffix(".seedream.json").write_text(json.dumps({**meta, **change}))
++        return path
++    return write
++
++
++def test_a_recorded_retouch_is_verified(cleaned):
++    assert seedream.verified(cleaned())
++
++
++def test_anything_less_is_refused(cleaned, tmp_path):
++    assert not seedream.verified(cleaned(retouched=None))
++    assert not seedream.verified(cleaned(retouched={"sha256": sha256(b"cleaned").hexdigest()}))              # it does not say what was done
++    assert not seedream.verified(cleaned(retouched={"sha256": "0" * 64, "what": "a stray bar painted out"}))
++    path = cleaned()
++    (tmp_path / "post-s3-bought.png").write_bytes(b"another picture")
++    assert not seedream.verified(path)
++    (tmp_path / "post-s3-bought.png").unlink()
++    assert not seedream.verified(path)
