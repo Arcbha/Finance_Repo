@@ -5,8 +5,7 @@
   "ADAPTED": 6,
   "CLOSED": 51,
   "DEFERRED": 6,
-  "REVIEWED": 12,
-  "SUBMITTED": 1,
+  "REVIEWED": 13,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3778,7 +3777,7 @@
    "title": "The desk's figure, period and wording requests that code can see before pictures are bought",
    "area": "engine/slide_build.py, engine/desk_asks.py (new)",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3786,7 +3785,7 @@
    "outcome": null,
    "related": "A1-20261226-find-before-the-first-look-what-the-desk-will-ask-to-change",
    "submitted_at": "2026-12-26T10:01:52+00:00",
-   "updated_at": "2026-12-26T10:01:52+00:00",
+   "updated_at": "2026-12-26T10:13:03+00:00",
    "revision": 1,
    "key": "6e1cb3bf09d0b74e",
    "files": {
@@ -3809,6 +3808,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T10:01:52+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T10:13:03+00:00",
+     "by": "account-1"
     }
    ]
   },
