@@ -3353,3 +3353,28 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the review of evening-2026-12-24-v2 asked three times for "the whole phone, both ends"; each picture bought had the whole phone, and the slide cut it. Measured on 170 built slides: 148 pictures stand in a band at least 1.6 times as wide as high (middle value 1.85), all bought at 1280×1600, so more than half of each was cut away.
 - Rule: a slide's picture is ordered in the shape it is shown, 2048×1152 (`slide_build.order`). A 4:5 picture already bought for the same words is still used, so nothing is bought twice. Covers stay 4:5.
 - Check: engine/test_figure_stays.py.
+
+## E-489 · 2026-12-26 · The end of one line over dark art was lost in the measure of the whole block
+- Symptom: evening-2026-12-24-v4 stopped at its cover options: on the option nobody had picked, "Cheaper crude did not" ended on a grey coin. The layout had measured the five lines as one block on blue sky and found them readable; the pixel gate measures small tiles.
+- Rule: small type on a cover is measured line by line, each at its own width (`cover_build.settle`). On 46 saved options this changes one block, the one that failed. A cover whose clip was filmed stays as it is.
+- Check: engine/test_figure_stays.py.
+
+## E-490 · 2026-12-26 · A cover line about what did not happen was refused only at the render
+- Symptom: the rehearsal of evening-2026-12-24-v4 bought both covers and six slide pictures (stand-ins), then failed gate "Say what happened" on the dek's "Cheaper crude did not stop the slip." The repair had no words for it.
+- Rule: a dek's last sentence that tells what did not happen is left out by code when the rest stands alone (`cover_build.only_what_happened`); any other such headline or dek goes back in the creative call's own correction, before a picture is bought (`told_negatives`).
+- Check: engine/test_figure_stays.py.
+
+## E-491 · 2026-12-26 · A ₹3 dividend was no figure, and Indian Oil was read as Indian Railway
+- Symptom: midday-2026-12-26-v2 (PSU dividends) stopped at its plan. Its main fact, a ₹3 dividend, was held as "no checkable figure", because one-digit numbers without a unit were skipped, money included; ₹5 in its place would not have been noticed either. The plan was then refused twice for "'Indian' alone, write 'Indian Railway'" on "Indian Oil Corporation".
+- Rule: a one-digit amount with a currency sign is a figure (`fact_pack.norm_figs`, `fig_meaning.read`), and "PSU" names no company. A first word that is plain English, or that another company of the post shares, is not a short name (`carousel.alone`, `short_names`). On 301 saved facts only the ₹3 one changes.
+- Check: engine/test_figure_stays.py.
+
+## E-492 · 2026-12-26 · "Friday, January 1" refused as a Thursday
+- Symptom: the rehearsal of midday-2026-12-26-v2 refused its plan: "January 1 was a Thursday, not a Friday". A date without a year was read in the year that was ending; the article meant next week, 1 January 2027.
+- Rule: a weekday and date that the post's own facts print together is right (`meaning_words.swapped`). Every late-December story about early January would have stopped here.
+- Check: engine/test_figure_stays.py.
+
+## E-493 · 2026-12-26 · "Opens lower" refused although the fact says "a downside gap, 9% below the previous close"
+- Symptom: midday-2026-12-24-v2 (Bosch) stopped at its plan after two calls: "“lower” where its source says “rally”". The fact's own words for the fall were not among the words read as a fall; the only move word found was the rally of the day before.
+- Rule: a downside or upside gap, and below or above the previous close, are read as a fall or a rise (`meaning_words.swapped`).
+- Check: engine/test_figure_stays.py.

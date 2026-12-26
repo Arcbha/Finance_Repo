@@ -69,7 +69,9 @@ def norm_figs(text):
     out = set()
     for sign, cur, num, unit in FIG.findall(NOT_FIGURES.sub(" ", fig_meaning.ranges(text))):
         n = num.replace(",", "")
-        if len(n.replace(".", "")) < 2 and not unit:      # lone digits ("3 banks") are not figures to check
+        # lone digits ("3 banks") are not figures to check; an amount of money is: "a ₹3 dividend" was held as a fact without a figure, and
+        # nothing would have noticed ₹5 in its place (midday-2026-12-26-v2, E-491)
+        if len(n.replace(".", "")) < 2 and not unit and not cur:
             continue
         out.add((n, (unit or "").lower().replace("crore", "cr").replace("points", "pts")))
     return out

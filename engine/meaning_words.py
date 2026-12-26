@@ -138,6 +138,11 @@ def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), 
     held = text if head or not slide else " ".join(x for x in re.split(r"(?<=[.!?])\s+|\n", text) if any((u or c) and n in theirs for n, u, c, _ in money(x)))
     held = OTHERS.sub(" ", held)
     moved = re.sub(r"(?i)\blower\b", "lower fell", re.sub(r"(?i)\bhigher\b", "higher rose", PLUS.sub(" plus rose ", MINUS.sub(" minus ", told))))
+    # "opened with a downside gap, 9% below the previous close" is a fall: "opens lower" was refused for a "rally" further on in the article, and
+    # the post stopped at its plan (midday-2026-12-24-v2, E-493)
+    for side, word in (("down", "fell"), ("up", "rose")):
+        level = {"down": "below", "up": "above"}[side]
+        moved = re.sub(rf"(?i)\b(?:{side}side gap|gap[- ]{side}|{level} (?:the |its )?(?:previous|prior|last)(?: (?:day|session)(?:'s)?)? clos(?:e|ing)\b)", rf"\g<0> {word}", moved)
     for x, y in PAIRS:
         for one, other in ((x, y), (y, x)):
             m = one.search(held)
@@ -166,7 +171,10 @@ def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), 
         named |= {DAYS[(DAYS.index(d) + (3 if d == "Friday" else 1)) % 7] for d in named}
     for m, d in weekdays(text, year):
         said = re.search(r"\b(" + "|".join(DAYS) + r"),? (?:the |on )?$", text[:m.start()])
-        if d and said and said[1] != d:
+        # "Friday, January 1" in a December article is next year's: its own fact prints that very day (midday-2026-12-26-v2, E-492)
+        day = (int(m[1] or m[4]), month(m[2] or m[3]))
+        printed = said and any((int(x[1] or x[4]), month(x[2] or x[3])) == day and re.search(rf"\b{said[1]},? (?:the |on )?$", every[:x.start()]) for x in DATE.finditer(every))
+        if d and said and said[1] != d and not printed:
             out.append(f"{m[0]} was a {d}, not a {said[1]}")
     years = {int(x) for x in re.findall(r"\b20\d\d\b", "\n".join([told, *table, *whole]))}
     years |= {2000 + int(x) for y in re.findall(r"\b(?:FY|Q[1-4] ?|H[12] ?)(?:20)?(\d\d)(?:[-/](?:20)?(\d\d))?\b", "\n".join([told, *table, *whole])) for x in y if x}

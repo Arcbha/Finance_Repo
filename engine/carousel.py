@@ -66,6 +66,10 @@ MOVES = re.compile(r"[₹$€£%]|\bper ?cent\b", re.I)
 SENTENCE_END = re.compile(r"(?<=[.!?;])\s+|\n")
 
 
+# a first word that is nobody's short name: "Indian investors" and "Indian Oil Corporation" are not Indian Railway cut short
+PLAIN_FIRST = frozenset("Indian India National State Bank General United New First Central Union Life Power Oil Coal Steel Container Small Export".split())
+
+
 class alone:
     """the first word of a company name of ≥ 2 words standing without the second ("Belrise manufacturing margin"), used like a compiled
     pattern. A parent is a company of its own: "the demerger split Vedanta into four companies" is not Vedanta Aluminium cut short, and
@@ -77,7 +81,7 @@ class alone:
         # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
         # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
         other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
-        self.name = re.compile(rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}{tail}")
+        self.name = re.compile(r"(?!)" if first in PLAIN_FIRST else rf"\b(?:{re.escape(first)}|{re.escape(first.upper())})\b(?!['’]?s?\s+(?i:{re.escape(rest)})\b){other}{tail}")
 
     def finditer(self, text):
         for m in self.name.finditer(text):
@@ -105,7 +109,9 @@ def short_names(companies, copy_by, caption):
         if len(brand.split()) < 2:
             continue
         first, rest = brand.split()[:2]
-        pat, legal = alone(brand), 0
+        # two companies of one post may share their first word: "Bajaj Finserv" is not Bajaj Finance cut short
+        kin = {LEGAL.sub("", x).strip().split()[1] for x in companies if x != c and len(LEGAL.sub("", x).strip().split()) > 1 and x.split()[0] == first} - {rest}
+        pat, legal = alone(brand, "".join(rf"(?!\s+{re.escape(k)}\b)" for k in sorted(kin))), 0
         for i, t in [*copy_by, ("caption", caption)]:
             whole = any(j == i and re.match(rf"\s*{re.escape(rest)}\b", str(x), re.I) for j, x in copy_by)
             if any(not (whole and not t[m.end():].strip()) for m in pat.finditer(t)):

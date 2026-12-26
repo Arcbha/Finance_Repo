@@ -217,3 +217,76 @@ def test_a_slide_picture_is_ordered_in_the_shape_it_is_shown(tmp_path, monkeypat
     assert sb.order("x-1", 3, s, []) == ("x-1-s3", s["art"], "1280x1600")
     name, words, size = sb.order("x-1", 3, {"art": s["art"] + " This replaces a picture that was refused: cut off"}, [])
     assert name != "x-1-s3" and size == "2048x1152"                             # another request: wide, under its own name
+
+
+def test_the_end_of_one_line_over_dark_art_gets_a_plate():
+    """one line of five ended on a grey coin, and the pixel gate stopped the post (evening-2026-12-24-v4, E-489)"""
+    import cover_build as cb
+    from PIL import Image
+    color = {"plate": "#FFFFFF", "base": "#FFFFFF", "type": "#14213D", "type_soft": "#14213D"}
+    said = ["Traders point to companies", "buying dollars for", "royalties and dividends.", "Cheaper crude did not", "stop the slip."]
+
+    def dek(shade):
+        page = Image.new("RGB", (cb.W, cb.H), (170, 205, 235))
+        b = {"lines": said, "x": 60, "y": 616, "w": 590, "size": 44, "ink": "type"}
+        x, y, w, h = cb.box({k: v for k, v in b.items() if k != "w"} | {"lines": [said[3]]}, "dek")
+        top = 616 + 3 * cb.box(b, "dek")[3] // 5
+        page.paste((shade,) * 3, (x + w - 60, top - 10, cb.W, top + h - 6))
+        o = {"id": "c", "dek": b}
+        cb.settle(o, page, color)
+        return o["dek"]
+    assert dek(112).get("plate") and not dek(200).get("plate")
+
+
+def test_a_dek_sentence_about_what_did_not_happen_is_left_out():
+    """refused by the render after eight pictures (evening-2026-12-24-v4, E-490)"""
+    import cover_build as cb
+    o = {"id": "c", "claim": {"lines": ["Why did the", "rupee close", "0.1% *lower*?"]},
+         "dek": {"lines": ["Traders point to companies", "buying dollars for", "royalties and dividends.", "Cheaper crude did not", "stop the slip."]}}
+    assert cb.only_what_happened({"options": [o]}) == ["c"] and cb.told_negatives(o) == []
+    assert o["dek"]["lines"] == ["Traders point to companies", "buying dollars for", "royalties and dividends."]
+    o["dek"]["lines"] = ["Traders point to dollar", "buying. Cheaper crude did not stop it."]
+    assert cb.only_what_happened({"options": [o]}) == ["c"] and o["dek"]["lines"] == ["Traders point to dollar", "buying."]
+    for dek in (["Crude did not help.", "It fell for a second day this week."], ["The board did not meet."]):       # nothing left that stands alone
+        o["dek"]["lines"] = list(dek)
+        assert cb.only_what_happened({"options": [o]}) == [] and len(cb.told_negatives(o)) == 1
+
+
+def test_a_small_amount_of_money_is_a_figure():
+    """a ₹3 dividend was held as a fact without a figure (midday-2026-12-26-v2, E-491)"""
+    import fact_pack
+    src = ("# Record dates next week : Indian Oil and RVNL\n2026-12-25T21:15:13+05:30\n\nIndian Oil dividend record dateThe oil and gas PSU has announced ₹3 per equity share "
+           "interim dividend for financial year 2026-27. It has fixed Wednesday, December 30, as the record date. RVNL has 3 plants.")
+    say = lambda t: fact_pack.check([{"id": "F01", "text": t, "sources": ["S01"]}], {"S01": src}, single_source=True, dates=True)[0]["status"]  # noqa: E731
+    assert say("Indian Oil Corporation has announced a ₹3 per equity share interim dividend for financial year 2026-27.") == "OK"
+    assert say("Indian Oil Corporation has announced a ₹5 per equity share interim dividend for financial year 2026-27.") == "DROPPED"
+    assert fact_pack.norm_figs("3 banks") == set() and fact_pack.norm_figs("₹3 a share") == {("3", "")}
+
+
+def test_a_shared_or_plain_first_word_is_no_short_name():
+    """'Indian Oil Corporation' was read as 'Indian Railway' cut short (midday-2026-12-26-v2, E-491)"""
+    import carousel
+    said = lambda names, line: carousel.short_names(names, [(4, line)], "")  # noqa: E731
+    both = ["Indian Oil Corporation", "Indian Railway Catering and Tourism Corporation"]
+    assert not said(both, "Indian Oil Corporation closes at ₹146.70") and not said(both, "Indian investors get ₹3 a share")
+    assert not said(["Bajaj Finance", "Bajaj Finserv"], "Bajaj Finserv rose 2%") and said(["Bajaj Finance", "Bajaj Finserv"], "Bajaj rose 2%")
+    assert said(["Belrise Industries"], "Belrise rose 2%")
+
+
+def test_a_day_early_next_year_keeps_its_weekday():
+    """"Friday, January 1" was refused as a Thursday, the weekday of the year that was ending (midday-2026-12-26-v2, E-492)"""
+    import meaning_words as mw
+    fact = "The railway PSU has fixed Friday, January 1, as the record date, for the financial year 2026-27, after its board meets on Monday, December 28, 2026."
+    said = lambda t: [x for x in mw.swapped(t, [fact], slide=True) if " was a " in x]  # noqa: E731
+    assert not said("Friday, January 1 is the record date.") and not said("The board meets on Monday, December 28.")
+    assert said("Thursday, December 28 is the record date.") and said("Monday, January 1 is the record date.")
+
+
+def test_a_gap_below_the_last_close_is_a_fall():
+    """"Bosch shares open lower" was refused for the word "rally" elsewhere in its article (midday-2026-12-24-v2, E-493)"""
+    import meaning_words as mw
+    after = " It is under selling pressure after the sharp rally on the record date."
+    down = "Bosch shares opened with a downside gap at ₹3,075 and touched ₹2,955, over 9% below the previous day's close of ₹3,270." + after
+    assert not mw.swapped("Bosch shares open lower at ₹3,075", [down], slide=True, head=True)
+    assert mw.swapped("Bosch shares open lower at ₹3,075", ["Bosch shares opened at ₹3,075 in a rally."], slide=True, head=True)
+    assert mw.swapped("Bosch shares rose at the open to ₹3,075", ["Bosch shares opened at ₹3,075, over 9% below the previous day's close."], slide=True, head=True)

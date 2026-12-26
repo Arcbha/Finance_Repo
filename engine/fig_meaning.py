@@ -25,7 +25,7 @@ NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "Tha
             "Down", "After", "Before", "Over", "Under", "From", "To", "Of", "By", "With", "Today", "Yesterday", "Tomorrow",
             "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Fiscal", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Jan", "Feb", "Mar", "Apr", "May",
             "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "January", "February", "March", "April", "June", "July",
-            "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4", "IPO", "IPOs",
+            "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4", "IPO", "IPOs", "PSU", "PSUs",
             "DRHP", "RHP", "OFS", "According", "While", "Based", "Together", "Between", "Having", "Unlike", "Among", "Around", "Not", "Another", "Several", "Other", "Most",
             "All", "Both", "But", "And", "However", "Meanwhile", "Also", "Here", "There", "They", "He", "She", "As", "Since", "Despite", "Although",
             "Though", "About", "Nearly", "Almost", "Some", "Many", "More", "Is", "Are", "Can", "Will", "Retail", "Consumer", "Wholesale", "Headline", "Core", "Inflation"}
@@ -243,7 +243,7 @@ def read(text, skip=None, carry=False):
         for sign, cur, num, unit in FIG.findall(cc):
             n = num.replace(",", "").rstrip(".")
             u = (unit or "").lower()
-            if len(n.replace(".", "")) < 2 and not u:      # lone digits ("3 banks", "2 days") are not figures to check
+            if len(n.replace(".", "")) < 2 and not u and not cur:      # lone digits ("3 banks", "2 days") are not figures to check, ₹3 is
                 continue
             out.append({"num": n, "unit": UNIT.get(u, u), "cur": cur, "dir": direction(sign, cc, UNIT.get(u, u)), "names": who, "clause": c.strip()})
     return out
