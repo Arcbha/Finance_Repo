@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "FAIL coordinator postmarket-2026-12-17-v2: 2 call(s), 2 problem(s) left — fix these lines only:",
+    "✗ slide 4: \"rupee 92.41\" — fact `F03` gives rupee 28 and 92.41 to paise; a figure keeps its owner",
+    "✗ slide 5: ‘Bond yield is the return on government bonds.’ is a standalone definition — explain bond yield by what it did in this story, or write the plain words instead"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 63.1,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/facts.json": "d8341452883447f7caf5d5418879613bdaa5ff94d28074ccf203ec8ad59d7ace"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/notes.md": "91d5ecc2cf09635e01c128d630665fc903d5b4f6ff884e8865de53b4c11a894d"
+  },
+  "at": "2026-12-26T02:49:43+00:00",
+  "req": "build-20261226-065023-postmarket-2026-12-17-v2",
+  "attempt": "51885396485.1"
+}

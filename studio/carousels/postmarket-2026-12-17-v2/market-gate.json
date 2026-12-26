@@ -1,0 +1,20 @@
+{
+ "kind": "postmarket",
+ "session": "2026-12-17",
+ "checked": "2026-12-17T19:30+05:30",
+ "mode": "enforce",
+ "model_calls": 0,
+ "closes": {
+  "Nifty 50": {
+   "close": "25660.25",
+   "change": "-0.03%",
+   "date": "2026-12-17"
+  },
+  "Sensex": {
+   "close": "83586.55",
+   "change": "+0.06%",
+   "date": "2026-12-17"
+  }
+ },
+ "ok": true
+}
