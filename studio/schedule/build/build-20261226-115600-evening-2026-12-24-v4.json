@@ -5,7 +5,10 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T11:56:00+05:30",
-  "status": "pending",
+  "status": "running",
   "why": "The letters the video model wrote behind the headline are taken out of the saved clip (E-497), and the writers get plain words for the forward premium (E-498); one word call and a look at the changed slides. Rehearsed: the loop passes with the saved clip.",
-  "controller_redo": "loop"
+  "controller_redo": "loop",
+  "started": "2026-12-26T13:33:55+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
