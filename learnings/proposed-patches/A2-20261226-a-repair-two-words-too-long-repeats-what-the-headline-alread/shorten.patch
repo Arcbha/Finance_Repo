@@ -1,0 +1,75 @@
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index 71b44ca9..6c2a922c 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -956,6 +956,17 @@ def leans_back(lines, i):
+     return i + 1 < len(lines) and bool(re.search(r"(?<=[a-z] )(?:it|them)\b", lines[i + 1]))
+ 
+ 
++def untold(line, above):
++    """a line without the phrase between two commas that the headline or dek above it says already: "short loans it auctions to banks, of
++    different durations, over its other tools" under "RBI to favour repo loans of different durations". A phrase with a figure, a name, a
++    "not", or that opens the next clause stays"""
++    stem = lambda x: {w[:5] for w in re.findall(r"[a-z]{4,}", x.lower())}  # noqa: E731
++    for m in re.finditer(r", (of|with|in|on|from|for|at) ([a-z][a-z '’-]{3,60}),(?= )", line):
++        if stem(m[2]) and stem(m[2]) <= stem(above) and not re.search(r"\b(?:not|no|never|without|only|and|or)\b", m[2]):
++            return line[:m.start()] + line[m.end():]
++    return line
++
++
+ def shorten(spec, n, check):
+     """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
+     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
+@@ -1003,6 +1014,7 @@ def shorten(spec, n, check):
+     bare = [re.sub(r"\s*\([^()]*\)", "", x) for x in whole]
+     asides = sorted({m for x in whole for m in re.findall(r"\s*\([^()]*\)", x)}, key=len)
+     tries = [t for t in [[tight(x) for x in whole]] if t != whole]
++    tries += [t for t in [[untold(x, f"{s.get('heading')} . {dek}") for x in whole]] if t != whole]
+     tries += [[x.replace(a, "") for x in whole] for a in asides] if len(asides) > 1 else []        # one aside may be enough
+     tries += [bare] if bare != whole else []
+     for keep in ([whole, bare] if asides else [whole]):
+diff --git a/engine/test_words_that_fit.py b/engine/test_words_that_fit.py
+new file mode 100644
+index 00000000..16903295
+--- /dev/null
++++ b/engine/test_words_that_fit.py
+@@ -0,0 +1,39 @@
++"""A repair is not lost to a word code can settle (evening-2026-12-21-v5: the desk's finished words were refused for "will prioritise", then
++three paid rewrites for being two or three words too long)."""
++import pytest
++
++import repair_round as rr
++import slide_build
++
++FACT = "F06 | The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said."
++LONG = "The RBI plans to favour short loans it auctions to banks, of different durations, over its other cash tools, a person familiar said."
++
++
++def deck():
++    s = {"type": "clip", "block": "para", "cite": "F06", "fact": FACT, "who": "bank funding teams", "kicker": "Next step", "heading": "RBI to favour repo loans of different durations",
++         "dek": "Bank funding teams have certificates of deposit coming due.", "copy": ["The RBI plans to favour these VRR loans over its other cash tools."]}
++    return {"slug": "evening-2026-12-21-v5", "slides": [{"type": "cover"}, *({} for _ in range(5)), s, {"type": "end"}]}
++
++
++def answer(monkeypatch, line, theirs):
++    monkeypatch.setattr(rr, "complaints", lambda spec, n, pack: {"will": "copy: “will prioritise” where its source says “plans to prioritise”"} if "will prior" in str(spec["slides"][n - 1]["copy"]) else {})
++    monkeypatch.setattr(rr, "writing", lambda spec, n: {})
++    spec = deck()
++    got = rr.one_answer(spec, 7, [rr.finding("copy", "desk: replace the body", 7)], {"copy": [line]}, {"F06": {"text": FACT}}, None, theirs)
++    return got, spec["slides"][6]["copy"]
++
++
++def test_the_desks_own_words_are_told_as_the_plan_they_are(monkeypatch):
++    got, copy = answer(monkeypatch, "A person familiar with RBI thinking says it will prioritise these over other cash tools.", True)
++    assert not got[1] and copy == ["A person familiar with RBI thinking says it plans to prioritise these over other cash tools."]
++
++
++@pytest.mark.parametrize("line, above, after", [
++    (LONG, "RBI to favour repo loans of different durations", "The RBI plans to favour short loans it auctions to banks over its other cash tools, a person familiar said."),
++    (LONG, "RBI to favour repo loans", LONG),                                                        # nothing above says it
++    ("Loans, in 14 days, fall due", "Loans due in 14 days", "Loans, in 14 days, fall due"),           # a figure stays
++    ("Prices rose, not in Delhi, on Friday", "Prices in Delhi", "Prices rose, not in Delhi, on Friday"),
++    ("Loans, with no security, cost more", "Loans with security", "Loans, with no security, cost more"),
++])
++def test_a_phrase_the_headline_says_already_goes(line, above, after):
++    assert slide_build.untold(line, above) == after

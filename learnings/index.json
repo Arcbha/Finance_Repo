@@ -6,7 +6,7 @@
   "CLOSED": 61,
   "DEFERRED": 9,
   "REVIEWED": 10,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3304,6 +3304,39 @@
      "status": "ACCEPTED",
      "at": "2026-12-26T11:34:00+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-repair-two-words-too-long-repeats-what-the-headline-alread",
+   "title": "A repair two words too long repeats what the headline already says",
+   "area": "engine/slide_build.py (shorten)",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T11:36:23+00:00",
+   "updated_at": "2026-12-26T11:36:23+00:00",
+   "revision": 1,
+   "key": "72139789b1618494",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-a-repair-two-words-too-long-repeats-what-the-headline-alread/shorten.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-repair-two-words-too-long-repeats-what-the-headline-alread/count_refusals.py",
+     "benchmarks/A2-20261226-a-repair-two-words-too-long-repeats-what-the-headline-alread/saved_answers.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T11:36:23+00:00",
+     "by": "account-2"
     }
    ]
   },
