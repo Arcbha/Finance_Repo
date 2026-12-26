@@ -1,0 +1,231 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The payout pour",
+      "idea": "A giant fuel nozzle pours a broad golden payout into one shareholder's brass pot. The oil company pays, and only the person already in place collects.",
+      "beats": "Read the claim, follow the nozzle in from the right edge, fall with the gold into the pot, then land on the dek beside it: be in place by 30 December.",
+      "alt": "Illustration of a giant orange fuel nozzle pouring a wide golden stream into a large brass pot hugged by a seated Indian woman, on a flat orchid ground.",
+      "art": {
+        "prompt": "Contemporary editorial illustration, clean even indigo contour line, flat gouache colour with light paper grain. Vertical 4:5 poster on one completely flat orchid ground. All the artwork sits in the lower right: right 44 percent of the width, from 42 percent of the height down to the bottom edge. A giant tangerine orange fuel pump nozzle enters from the right edge, pointing down. From its spout falls one very broad, smooth sheet of golden yellow liquid, almost as wide as the pot, straight into the open mouth of a huge round polished brass pot at the bottom right. A middle-aged Indian woman in an indigo and pink cotton sari sits beside the pot on its right, both arms wrapped around it, looking up at the pour with a calm, pleased smile. The nozzle and the pour are far larger than life. The entire top 41 percent and the entire left 54 percent of the picture are empty flat orchid with no objects, no shadows and no texture change. Bright even midday light, no text, no letters, no logos",
+        "ref": [
+          "studio/editor-assets/midday-2026-12-26-v2/taste-20261128-191440-shots-43-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "26 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Indian Oil",
+          "Corporation sets",
+          "₹3 dividend *cutoff*"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "Shares must be in your",
+          "account by 30 December.",
+          "Buying that day",
+          "is too late."
+        ],
+        "x": 60,
+        "y": 980,
+        "w": 600,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat gouache editorial illustration with an even contour line",
+          "kept": "The bookmark's clean line, soft flat colour and ordinary person as the hero",
+          "fresh": "An oversized fuel nozzle and golden pour on an open orchid field, with type above and beside the art"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "No offered picture shows an oil company paying its owners. The train reader is the closest, but it speaks only to the railway names, and its full-frame scene leaves no calm field for the type.",
+          "taste": {
+            "from": "20261128-191440-shots-43",
+            "took": "The clean contour line, the soft flat colour and an everyday person absorbed in one simple act"
+          }
+        }
+      },
+      "motion": {
+        "action": "The broad golden sheet pours steadily from the giant nozzle down into the brass pot in one smooth, continuous, repeating flow.",
+        "still": "The nozzle, the woman, the pot, the orchid ground and all text fields stay still."
+      },
+      "echo": {
+        "element": "The woman and her big brass pot",
+        "s3": "She stands on a railway platform, tipping the pot forward to show one plain gold coin inside."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The barrier comes down",
+      "idea": "A railway boom barrier closes in front of an oil tank wagon. The cutoff becomes a physical gate, and one picture joins the oil company to the railway companies in the post.",
+      "beats": "See the striped boom across the frame, spot the oil wagon behind it, then read the claim and the date below.",
+      "alt": "Cut-out photograph of a steel oil tank wagon on rails behind an orange and white striped railway barrier, on a flat blush pink ground.",
+      "art": {
+        "prompt": "Photographic collage, vertical 4:5. Real daylight photograph of one clean silver steel railway oil tank wagon on a short piece of track, seen from the side, cut out crisply and set on one completely flat blush pink ground. In front of it, one very large, thick tangerine orange and white striped railway level crossing boom barrier stretches across almost the full width at a slight upward angle, hinged on a sturdy post at the left. The wagon and barrier sit between 11 percent and 50 percent of the height. The entire lower 48 percent of the picture is empty flat blush pink with no objects, no shadows and no texture. The wagon is plain and unmarked. True metal and paint texture, bright midday light, no people, no text, no letters, no logos",
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "26 December · Midday",
+        "x": 60,
+        "y": 730,
+        "size": 28,
+        "w": 336
+      },
+      "claim": {
+        "lines": [
+          "Indian Oil",
+          "Corporation sets",
+          "₹3 dividend *cutoff*"
+        ],
+        "x": 60,
+        "y": 800,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "Shares must be in your account by 30",
+          "December. Buying that day is too late."
+        ],
+        "x": 60,
+        "y": 1122,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Cut-out daylight photograph on a flat colour field",
+          "kept": "One bold orange object against a single clean colour",
+          "fresh": "A real tank wagon and a level crossing barrier used as the picture of a deadline"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "The wild option needs a real wagon and barrier, and none of the offered pictures shows either.",
+          "taste": {
+            "from": "20261130-173110-shots-25",
+            "took": "One orange object standing out on a single flat colour field"
+          }
+        }
+      },
+      "motion": {
+        "action": "The large striped boom slowly rises a few degrees on its hinge and lowers back to where it began, in one steady repeating swing.",
+        "still": "The tank wagon, the track, the barrier post, the plain background and all text fields stay still."
+      },
+      "echo": {
+        "element": "The orange and white striped railway barrier",
+        "s3": "Seen close from the side, the boom stands fully raised beside an open railway track, letting shareholders through."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "Option a answers the reader's question at a glance: the oil company pays, and the person already in place collects. It has a human face, one large simple movement and a pot that can return on slide 3. Option c shows the deadline well but says less about the money."
+}

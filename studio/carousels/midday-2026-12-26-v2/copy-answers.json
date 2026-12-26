@@ -1,0 +1,56 @@
+{
+ "slug": "midday-2026-12-26-v2",
+ "answers": {
+  "2": {
+   "what": "Indian Oil Corporation announced an interim dividend of ₹3 per equity share for FY27 and fixed Wednesday, 30 December 2026 as the record date.",
+   "why": null,
+   "care": "Its shareholders qualify for the payout only if the shares are already in their account on the record date.",
+   "compared_with": null,
+   "fact": "F01"
+  },
+  "3": {
+   "what": "RVNL announced a dividend of Re 1 per share for FY27 and fixed Thursday, 31 December 2026 as the record date.",
+   "why": null,
+   "care": "Rail Vikas share buyers qualify for the payout only if shares are already in their account on the record date.",
+   "compared_with": null,
+   "fact": "F04"
+  },
+  "4": {
+   "what": "IRCON International's board approved an interim dividend of ₹2 per equity share, 100% of the stock's ₹2 face value, with a record date of Thursday, 31 December 2026.",
+   "why": null,
+   "care": "IRCON International share buyers qualify only if the shares are already in their account on the record date; a share bought that day arrives a day late.",
+   "compared_with": "The payout equals the ₹2 face value printed on the share.",
+   "fact": "F03"
+  },
+  "5": {
+   "what": "Indian Oil shares closed 0.48% higher at ₹146.70 per share on BSE on Thursday, 24 December 2026.",
+   "why": null,
+   "care": "Indian Oil Corporation share buyers saw the market price close at ₹146.70 on Thursday.",
+   "compared_with": "The previous close on BSE.",
+   "fact": "F02"
+  },
+  "6": {
+   "what": "RVNL's share price declined 2.34% over two weeks and 46.89% over one year.",
+   "why": null,
+   "care": "Owners of Rail Vikas shares have lost 46.89% over one year, separate from the Re 1 dividend.",
+   "compared_with": "The price two weeks earlier and one year earlier.",
+   "fact": "F07"
+  },
+  "7": {
+   "what": "IRCTC shares closed 0.98% lower at ₹425.45 per share on BSE on Thursday, 24 December 2026; its board meets on 28 December for a FY27 dividend.",
+   "why": null,
+   "care": "Owners of IRCTC shares will learn on 28 December whether the board approves a FY27 dividend.",
+   "compared_with": "The previous close on BSE.",
+   "fact": "F06"
+  }
+ },
+ "left": {
+  "4": [
+   "“face value” is never explained: add “the price printed on the share, not its market price” in the sentence that uses it",
+   "“IRCON” is an abbreviation nobody explains: say what it is in a few words, or leave it out"
+  ],
+  "7": [
+   "“IRCTC” is an abbreviation nobody explains: say what it is in a few words, or leave it out"
+  ]
+ }
+}

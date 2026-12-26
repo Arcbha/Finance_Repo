@@ -1500,6 +1500,36 @@
    "cause": "FAIL coordinator midday-2026-12-26-v3: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ clarity: slide 5: “Gold funds track the metal without physical delivery” says slide 4 again (“Gold funds",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-084903-postmarket-2026-12-17-v2",
+   "slug": "postmarket-2026-12-17-v2",
+   "at": "2026-12-26T10:04:16+05:30",
+   "stage": "slides",
+   "commit": "c79f38102601a6ab123d06368741ed172e69df4f",
+   "cause": "slide 5 as written: {\"kicker\": \"Bond yield up\", \"heading\": \"India’s benchmark bond yield rises to 7.2355% in morning trade\", \"dek\": \"The yield (the return at the current price) on government bonds ros",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-091501-evening-2026-12-18-v2",
+   "slug": "evening-2026-12-18-v2",
+   "at": "2026-12-26T10:28:24+05:30",
+   "stage": "plan",
+   "commit": "4230e65ad3dce4998827e3e8fa349d6d01f26043",
+   "cause": "slide 7: its body is left to the slide words call, no second plan call: slide 7: 43 words on the slide (≤ 38) — shorten the dek or the items; FAIL coordinator evening-2026-12-18-v2: 2 call(s), 1 pro",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-091502-midday-2026-12-17-v3",
+   "slug": "midday-2026-12-17-v3",
+   "at": "2026-12-26T10:35:35+05:30",
+   "stage": "plan",
+   "commit": "14d48aa0af0d7a836424b4292eff9868ad8ba672",
+   "cause": "FAIL coordinator midday-2026-12-17-v3: 2 call(s), 1 problem(s) left — fix these lines only:; ✗ slide 8 and follow.last (the last slide prints follow.last and slide 8's dek): slide 3's follow line repe",
+   "outage": false,
+   "testable": true
   }
  ]
 }

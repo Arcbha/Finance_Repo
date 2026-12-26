@@ -1,0 +1,160 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No market swing leads this post: it is a calendar story with a hard cutoff, so the field is calm and one hot colour marks the deadline.",
+  "news": "Midday 26 Dec: Indian Oil Corporation interim dividend of ₹3 per share, record date Wednesday 30 December 2026; Rail Vikas Nigam Limited Re 1 and IRCON International ₹2, both with record date 31 December.",
+  "brand": "Editor bookmark 20261128-191440-shots-43 (reader in a train carriage): soft flat colour, clean contour line, an ordinary person as the hero.",
+  "sector": "Tangerine = fuel equipment, gold = the payout. Both are object paint only, never text.",
+  "moment": "Midday: even, bright, shadow-light colour with no dusk and no dark ground.",
+  "hook_word": "'cutoff' in burnt vermilion on orchid, about 4.7:1; the rest of the claim in indigo ink, about 10:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0467",
+   "p0461",
+   "p0562"
+  ],
+  "how": "p0467: orchid DDAED3 lightened and cooled to E3C4E6 for the cover field. p0461: midnight 15173D warmed to 1B1A40 for ink, and its pink E491C9 thinned to blush F9CFE0. p0562: orange FB5607 softened to F47B2A for objects and deepened to 9E2C0C for text; yellow FFBE0B softened to FFC64A for the payout."
+ },
+ "theme": "orchid-tangerine-cutoff",
+ "accent": "#F47B2A",
+ "accent_text": "#9E2C0C",
+ "accent_hi": "#D9531E",
+ "counter": "#0A5F58",
+ "counter_text": "#0A5F58",
+ "counter_hi": "#0A5F58",
+ "gain": "#0A5F58",
+ "loss": "#9E2C0C",
+ "ground": [
+  "#FBF9FD",
+  "#EBD9F0",
+  "#FBE1EC"
+ ],
+ "base": "#FBF9FD",
+ "type": "#1B1A40",
+ "type_soft": "#4E4A6B",
+ "scrim": "rgba(251,249,253,0.92)",
+ "hairline": "rgba(27,26,64,0.16)",
+ "roles": {
+  "orchid": {
+   "hex": "#E3C4E6",
+   "role": "cover a FIELD: one flat orchid ground behind all type; ink about 10:1"
+  },
+  "blush": {
+   "hex": "#F9CFE0",
+   "role": "cover c FIELD: flat blush ground behind the cut-out photograph"
+  },
+  "tangerine": {
+   "hex": "#F47B2A",
+   "role": "OBJECT paint only: the fuel nozzle, the barrier stripes; never text"
+  },
+  "gold": {
+   "hex": "#FFC64A",
+   "role": "OBJECT paint only: the payout, as the pour and later the single coin; never text"
+  },
+  "vermilion": {
+   "hex": "#9E2C0C",
+   "role": "TEXT: the tension word, record dates and every price fall"
+  },
+  "teal": {
+   "hex": "#0A5F58",
+   "role": "TEXT: price rises only, such as the 0.48% gain on slide 5"
+  },
+  "lilac_mist": {
+   "hex": "#EBD9F0",
+   "role": "inner slide ground"
+  },
+  "blush_mist": {
+   "hex": "#FBE1EC",
+   "role": "inner slide ground"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1B1A40",
+  "wordmark": "#1B1A40",
+  "date": "#1B1A40",
+  "note": "Ink chrome on every slide, no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FBF9FD",
+   "#EBD9F0"
+  ],
+  "type": "#1B1A40",
+  "type_soft": "#4E4A6B",
+  "accent_role": "9E2C0C for record dates and falls",
+  "counter_role": "0A5F58 for rises",
+  "hairline": "rgba(27,26,64,0.16)"
+ },
+ "seedream": "Contemporary editorial illustration, clean even indigo contour line, flat gouache colour with a light paper grain, soft simple shading, one flat orchid ground #E3C4E6, tangerine #F47B2A and golden yellow #FFC64A objects, indigo #1B1A40 details, bright midday light, no text, no letters, no logos",
+ "seedream_c": "Real daylight photograph cut out cleanly and set on one flat blush pink ground #F9CFE0, crisp edges, true metal and paint texture, tangerine and white painted steel, soft short shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#E3C4E6",
+    "accent": "#F47B2A"
+   },
+   "note": "cover a: orchid field, tangerine nozzle, gold pour, indigo type. cover c: blush field F9CFE0, tangerine and white barrier."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBF9FD",
+    "accent": "#9E2C0C"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#EBD9F0",
+    "accent": "#9E2C0C"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#FBE1EC",
+    "accent": "#9E2C0C"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FBF9FD",
+    "accent": "#0A5F58"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#EBD9F0",
+    "accent": "#9E2C0C"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FBE1EC",
+    "accent": "#9E2C0C"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FBF9FD",
+    "accent": "#9E2C0C"
+   }
+  }
+ },
+ "rhythm": "1 orchid · 2 paper · 3 lilac · 4 blush · 5 paper · 6 lilac · 7 blush · 8 paper",
+ "rejected": "Peach, sky blue, leaf green, bright yellow and turquoise fields rest after the last five covers, as do green, blue and magenta tension words. Cream, tan and brown seeds are out by house rule.",
+ "approved": [
+  "#1B1A40",
+  "#4E4A6B",
+  "#E3C4E6",
+  "#F9CFE0",
+  "#FBF9FD",
+  "#EBD9F0",
+  "#FBE1EC",
+  "#F47B2A",
+  "#FFC64A",
+  "#9E2C0C",
+  "#0A5F58"
+ ],
+ "madeBy": "creative-director"
+}
