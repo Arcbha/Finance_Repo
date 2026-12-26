@@ -6,8 +6,8 @@
   "CLOSED": 51,
   "DEFERRED": 9,
   "IMPLEMENTED": 6,
-  "REVIEWED": 9,
-  "SUBMITTED": 4,
+  "REVIEWED": 8,
+  "SUBMITTED": 5,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2629,10 +2629,10 @@
   },
   {
    "id": "A2-20261226-a-clip-touch-up-turned-the-finished-phonepe-post-back-to-nee",
-   "title": "A clip touch-up turned the finished PhonePe post back to needs-repair over words that had passed",
-   "area": "engine/recheck.py, engine/repair_round.py, engine/previews.py",
+   "title": "A cover clip set again gets no look of its own, and the words that passed are opened again instead",
+   "area": "engine/post_state.py, engine/recheck.py, engine/cold_read.py, engine/carousel.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2640,10 +2640,21 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:07:26+00:00",
-   "updated_at": "2026-12-26T10:12:47+00:00",
-   "revision": 1,
-   "key": "6790e92a73426dcc",
-   "files": {},
+   "updated_at": "2026-12-26T10:31:34+00:00",
+   "revision": 2,
+   "key": "cc6c4db35d1aa976",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-clip-touch-up-turned-the-finished-phonepe-post-back-to-nee/test_clip_look.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-clip-touch-up-turned-the-finished-phonepe-post-back-to-nee/clip-only-look.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-clip-touch-up-turned-the-finished-phonepe-post-back-to-nee/replay_phonepe.py",
+     "benchmarks/A2-20261226-a-clip-touch-up-turned-the-finished-phonepe-post-back-to-nee/replay_run.py"
+    ]
+   },
    "events": [
     {
      "status": "SUBMITTED",
@@ -2654,6 +2665,11 @@
      "status": "REVIEWED",
      "at": "2026-12-26T10:12:47+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:31:34+00:00",
+     "by": "account-2"
     }
    ]
   },
