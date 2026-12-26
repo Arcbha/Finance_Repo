@@ -1,0 +1,194 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "26 December · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 412,
+   "t": 132,
+   "b": 166,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Gold loan",
+   "px": 120,
+   "l": 60,
+   "r": 1020,
+   "t": 197,
+   "b": 317,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "growth falls",
+   "px": 120,
+   "l": 60,
+   "r": 1020,
+   "t": 317,
+   "b": 437,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "to about 67%",
+   "px": 120,
+   "l": 60,
+   "r": 1020,
+   "t": 437,
+   "b": 557,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "RBI is weighing relief, as",
+   "px": 44,
+   "l": 60,
+   "r": 780,
+   "t": 589,
+   "b": 642,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "cheaper gold can cover less",
+   "px": 44,
+   "l": 60,
+   "r": 780,
+   "t": 642,
+   "b": 695,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "of what borrowers owe.",
+   "px": 44,
+   "l": 60,
+   "r": 780,
+   "t": 695,
+   "b": 748,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 584.609375,
+   "t": 184,
+   "b": 329,
+   "family": "Inter",
+   "bridge": 5.73
+  },
+  {
+   "l": 60,
+   "r": 483.8125,
+   "t": 304,
+   "b": 449,
+   "family": "Inter",
+   "bridge": 5.73
+  },
+  {
+   "l": 483.8125,
+   "r": 720.828125,
+   "t": 304,
+   "b": 449,
+   "family": "Inter",
+   "bridge": 5.73
+  },
+  {
+   "l": 60,
+   "r": 805.8125,
+   "t": 424,
+   "b": 569,
+   "family": "Inter",
+   "bridge": 5.73
+  }
+ ],
+ "readerIssues": []
+}

@@ -810,6 +810,90 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-26-v2",
+   "kind": "carousel",
+   "title": "Gold loan growth falls to about 67%",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v2/01.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v2/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v2/02.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v2/03.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v2/04.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v2/05.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v2/06.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v2/07.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-26-v2/08.jpg",
+     "full": "studio/carousels/evening-2026-12-26-v2/out/08.png"
+    }
+   ],
+   "caption": "The gold you pledged can lose value before you miss a single loan payment.",
+   "rendered": "2026-12-26T18:24:39Z",
+   "created": "2026-12-26T17:21:12Z",
+   "postDate": "2026-12-26",
+   "coverOptions": {
+    "poster": "evening-2026-12-26-v2-cover",
+    "chosen": "a",
+    "why": "The bangle as a lifebuoy says gold, borrower and relief in one picture, and its low waterline shows why help is being discussed. It also films as one large, simple rocking movement. The scale explains the shortfall clearly but has no person in it.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The bangle that keeps her afloat",
+      "idea": "A borrower sits in a giant gold bangle that works as her lifebuoy, and it rides low in the water. The jewellery she pledged is what holds her up, and it is holding up less than before.",
+      "beats": "Read that gold loan growth has fallen, see the gold ring sitting low in the water, then read what comes next: RBI is weighing relief as cheaper gold covers less of the loan.",
+      "src": "studio/posters/evening-2026-12-26-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The scale tips against the gold",
+      "idea": "A brass balance scale holds gold bangles on the high pan and one heavy iron weight on the low pan. The jewellery no longer balances the debt, and the scale also acts out RBI's weighing.",
+      "beats": "Read that gold loan growth has fallen, see the scale, notice that the gold is the lighter side, then read that RBI is weighing relief.",
+      "src": "studio/posters/evening-2026-12-26-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "fresh reader: slide 3: ‘Lenders could also hold less capital under the proposals.’ — At this point I did not know what capital a lender holds or why holding less would be reli",
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the bangle lifts clear of the water and changes shape mid-loop, instead "
+   ]
+  },
+  {
    "slug": "evening-2026-12-26-v3",
    "kind": "carousel",
    "title": "EU pledges steadier access across 144 service subsectors",

@@ -576,7 +576,12 @@
     "headline and body on a light ground over a foot photo",
     "headline and text over a busy open-plan office photo at foot",
     "headline and two text paragraphs over a foot photo",
-    "glass-walled office floor with seated workers, slide 6"
+    "glass-walled office floor with seated workers, slide 6",
+    "hand holding a tray of gold jewellery, top photo band over headline",
+    "open steel locker tray of bagged jewellery, top photo band over headline",
+    "white shopfront with open shutter, photo band at the foot under text",
+    "night counter with a queue of men, top photo band over headline",
+    "lit jewellery shopfront at dusk, top photo band over headline"
    ],
    "concepts": [
     "block",
@@ -9036,7 +9041,8 @@
    "name": "small follow line under the body on slide 3",
    "aliases": [
     "full-width picture band between body copy and follow line on slide 3",
-    "full-width picture band between body copy and follow line"
+    "full-width picture band between body copy and follow line",
+    "painted bangle and woman art band between body text and follow line, with pawn counter behind"
    ],
    "concepts": [
     "body",
@@ -12535,6 +12541,23 @@
     "plaza",
     "zone"
    ]
+  },
+  "E1259": {
+   "name": "painted woman in a saree seated inside a giant floating gold bangle, foot of cover",
+   "aliases": [],
+   "concepts": [
+    "bangle",
+    "cover",
+    "figure",
+    "float",
+    "foot",
+    "giant",
+    "gold",
+    "inside",
+    "paint",
+    "saree",
+    "seat"
+   ]
   }
  },
  "posts": {
@@ -15334,6 +15357,34 @@
     "headline and two text paragraphs over a foot photo",
     "glass-walled office floor with seated workers, slide 6",
     "modern glass office block with empty plaza, top band",
+    "follow slide with brand lockup and plain headline"
+   ]
+  },
+  "evening-2026-12-26-v2": {
+   "elements": [
+    "E1259",
+    "E836",
+    "E433",
+    "E039",
+    "E987",
+    "E005",
+    "E1247",
+    "E1248",
+    "E1249",
+    "E1250",
+    "E1258",
+    "E603"
+   ],
+   "phrases": [
+    "painted woman in a saree seated inside a giant floating gold bangle, foot of cover",
+    "bold cover headline over art",
+    "looping video cover over painted art",
+    "hand holding a tray of gold jewellery, top photo band over headline",
+    "painted bangle and woman art band between body text and follow line, with pawn counter behind",
+    "open steel locker tray of bagged jewellery, top photo band over headline",
+    "white shopfront with open shutter, photo band at the foot under text",
+    "night counter with a queue of men, top photo band over headline",
+    "lit jewellery shopfront at dusk, top photo band over headline",
     "follow slide with brand lockup and plain headline"
    ]
   }

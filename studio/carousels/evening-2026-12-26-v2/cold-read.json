@@ -1,0 +1,110 @@
+{
+  "export": "2564a2c5044bf5119c1fde7833278be5e2b865e5c26bb206c477de13d7c9c5cd",
+  "reader": "sonnet",
+  "at": "2026-12-26T18:25:07+00:00",
+  "what": "Gold loan growth slowed to about 67% in October 2026, and the RBI is considering relief such as more time for borrowers to repay and easier capital and bad-loan rules for lenders, none of it final.",
+  "why": "Gold has become cheaper, so pledged jewellery can cover less of what borrowers owe, which puts pressure on both borrowers and lenders.",
+  "soWhat": "If I invest in banks or gold loan NBFCs, I should expect slower gold loan growth (Jefferies says possibly 25% to 30%) and watch which RBI proposals actually become rules.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 3,
+      "line": "Lenders could also hold less capital under the proposals.",
+      "why": "At this point I did not know what capital a lender holds or why holding less would be relief; it is only explained on slide 5."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked claims against facts hardest; slide 7 states an estimate as settled, and slide 6 overstates the period.",
+    "figures": [
+      {
+        "slide": 1,
+        "figure": "67%",
+        "fact": "F05",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 3,
+        "set": {
+          "body": [
+            "Capital is a lender’s own money that absorbs losses. Lenders could need less of it. They could also get temporary relief from rules on bad loans."
+          ]
+        }
+      }
+    ],
+    "question": {
+      "slide": 3,
+      "understood": true,
+      "missing": "none",
+      "kind": "minor"
+    },
+    "slide3": "A woman in a red sari kneels inside a floating gold bangle near a lender's counter, with all text readable.",
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures and dates on slides 1 and 3 match the pack, and only the capital term needs help."
+  },
+  "freshness": {
+    "elements": [
+      "painted woman in a saree seated inside a giant floating gold bangle, foot of cover",
+      "bold cover headline over art",
+      "looping video cover over painted art",
+      "hand holding a tray of gold jewellery, top photo band over headline",
+      "painted bangle and woman art band between body text and follow line, with pawn counter behind",
+      "open steel locker tray of bagged jewellery, top photo band over headline",
+      "white shopfront with open shutter, photo band at the foot under text",
+      "night counter with a queue of men, top photo band over headline",
+      "lit jewellery shopfront at dusk, top photo band over headline",
+      "follow slide with brand lockup and plain headline"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No resting element appears, and the floating bangle world is new against the recent posts."
+  },
+  "recheck": {
+    "slides": [
+      1,
+      3
+    ],
+    "own": [
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "first": "d1ea123be4391cda"
+  },
+  "files": {
+    "01.png": "65b410dcaeb33047afc0207222176bd213268f298ed82ebb0a65f19ae8b75d1c",
+    "02.png": "08fd1cfde2caf069a672b63e096cb0b1e126616fbf09d72fa522cdb4888b0b3e",
+    "03.png": "494969d20504eb34411f48acf9f9156d1693eb4a6839860fcfa490cc2f9bac5f",
+    "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
+    "05.png": "393208f214dcd82e5e0ec8b4c41896a3a211cd4e30ff825285dc4170734705f7",
+    "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
+    "07.png": "3eb88a4a65c449017f7a3ff7ebbb73f5da6d2c4eb9983d4f20b1b952b29bdff1",
+    "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "11fc9546be7ce3d8",
+    "3": "bb2e60adc5c5f6b7",
+    "4": "2d3962ad7b8c2b2d",
+    "5": "c9e27665f94359a8",
+    "6": "72a3281c42a56745",
+    "7": "d0977d45d06324ad",
+    "8": "279a74dab87d2fc4"
+  },
+  "facts": {
+    "F01": "add6ab11ce85ab53",
+    "F02": "4958df005b102966",
+    "F03": "c185917d8c077b24",
+    "F04": "47f99a8ee605e3b1",
+    "F05": "82e09634c25666d5",
+    "F06": "2417e0060f006ac7"
+  },
+  "cover": "c06584edc40f4497",
+  "rules": 1
+}

@@ -1,0 +1,25 @@
+
+## Final · combined review (2026-12-26T18:23:30+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: d1ea123be4391cda
+
+- Fix slide 5: Name the non-bank gold lenders, say what the 10% is for, and explain NBFC.
+- Fix slide 6: Replace the repeated body line, which overstates a slowdown through 2026, with what March-to-October shows.
+- Fix slide 7: Mark the Jefferies view as an estimate, introduce the firm and add its expected growth range.
+
+Why: Figures match, but slides 5, 6 and 7 need clearer and more exact wording.
+Cold read: FAIL — 10 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes
+
+## Final · combined review (2026-12-26T18:25:10+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 2564a2c5044bf511
+
+
+Why: Figures and dates on slides 1 and 3 match the pack, and only the capital term needs help.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

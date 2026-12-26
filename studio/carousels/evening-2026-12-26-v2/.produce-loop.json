@@ -1,0 +1,23 @@
+{
+  "step": "loop",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "seedance",
+      "seconds": 126.5,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/carousel.json": "783fb2d056aad15056c4df8f63d15f2195252676595f2245129141dc568b19a2"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-26-v2-cover/loop.mp4": "e0146b37260ae7f575066f98aa45c66839ed583bd0fbd40c813383f5ff8b4806",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/audit.txt": "38a71ce861f2240db77f7734e82657ade2a2af52171f8d609592b174f256de9b",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/carousel.json": "783fb2d056aad15056c4df8f63d15f2195252676595f2245129141dc568b19a2"
+  },
+  "at": "2026-12-26T18:22:27+00:00",
+  "req": "build-20261226-232448-evening-2026-12-26-v2",
+  "attempt": "51987104385.1"
+}

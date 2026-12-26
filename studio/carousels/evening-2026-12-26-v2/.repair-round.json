@@ -1,0 +1,35 @@
+{
+ "at": "2026-12-26T18:24:39+00:00",
+ "req": "build-20261226-232448-evening-2026-12-26-v2",
+ "attempt": "51987104385.1",
+ "asked": true,
+ "stages": {
+  "review": {
+   "status": "done",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 5: heading, dek rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words",
+    "slide 1: a still cover, no loop of it passed",
+    "slide 3: copy rewritten"
+   ],
+   "left": [],
+   "asked": true,
+   "retry": true,
+   "seen": {
+    "01.mp4": "008ec765a6e8b28fd7c5a35d53004a4d0afe235e5ca5fcfa62b27e9fb0e7fdcb",
+    "02.png": "e09ce25e794b860ae31489fe0f03ef74de01580690395e6ba102b38e91de0c5a",
+    "03.png": "38bf6110f388ff3bd0b4fc034285a6a2ac1f64db0c7aa11b52b19142301faba3",
+    "04.png": "18375ba2a65b127c6dbb323aae0a5d86563fc3ff4bb2c8c0388a881b342f4d5b",
+    "05.png": "34add8730b7e8ec9b5f351457caf5845dfb9629e2203353964ce7780115128db",
+    "06.png": "adbbfe9bdeadc152494039a0a4d42dc86b0fd7a7312a8cb9488c50b2b65897ee",
+    "07.png": "37abd6c962eade8c975850e8529e17125f7dca88a9172121168d6cbd0a26cfde",
+    "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}

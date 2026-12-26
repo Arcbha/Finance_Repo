@@ -1,0 +1,235 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The bangle that keeps her afloat",
+   "idea": "A borrower sits in a giant gold bangle that works as her lifebuoy, and it rides low in the water. The jewellery she pledged is what holds her up, and it is holding up less than before.",
+   "beats": "Read that gold loan growth has fallen, see the gold ring sitting low in the water, then read what comes next: RBI is weighing relief as cheaper gold covers less of the loan.",
+   "alt": "Painted illustration of a woman in a garnet sari sitting inside a giant gold bangle that floats low on calm aqua water.",
+   "art": {
+    "prompt": "Hand-painted gouache illustration with visible dry-brush grain, soft painted edges and no black outlines. One Indian woman in a plain garnet red sari sits inside one giant, thick, polished gold bangle that floats flat on calm water like a lifebuoy. The bangle has a simple engraved pattern of dots and petals. It rides low, with the waterline high on its side. Her arms rest over the rim, her knees are folded, and she looks down at the water with a calm but watchful face. The bangle is very large and spans about 80 percent of the picture width. The woman and bangle sit entirely between 48 percent and 76 percent of the picture height, centred. Water and air are one continuous flat clear aqua colour, hex 8ED6CC, with no horizon line and only a few broad paler ripples hugging the bangle. The top 46 percent is completely empty flat aqua. The bottom 22 percent is completely empty flat aqua. Even daylight, rich yellow gold, no other objects, no other people, no text, no letters, no logos.",
+    "ref": [
+     "studio/editor-assets/evening-2026-12-26-v2/taste-20261128-191440-shots-10-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 50%",
+    "shift": 288
+   },
+   "label": {
+    "text": "26 December · Evening",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 352,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Gold loan",
+     "growth *falls*",
+     "to about 67%"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 960,
+    "size": 120,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "RBI is weighing relief, as",
+     "cheaper gold can cover less",
+     "of what borrowers owe."
+    ],
+    "x": 60,
+    "y": 589,
+    "w": 720,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Grainy hand-painted gouache illustration",
+     "kept": "The bookmark's dry-brush texture, soft edges and quiet, folded seated figure",
+     "fresh": "A clear aqua field, one oversized gold bangle as a lifebuoy, and a borrower as the lead character"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "No offered picture shows jewellery, borrowing or a pledge, so using one as the base would hide the news. The painted language of shots-10 suits a human borrower story.",
+     "taste": {
+      "from": "20261128-191440-shots-10",
+      "took": "The grainy painted surface, soft edges and calm seated pose of a single figure"
+     }
+    }
+   },
+   "motion": {
+    "action": "The giant gold bangle, with the woman seated in it, rocks gently a few degrees to the left and back to the right where it floats, in one slow, steady repeating movement.",
+    "still": "The label, claim and dek, the empty aqua field above and below, and the camera all stay still."
+   },
+   "echo": {
+    "element": "The woman in the giant gold bangle",
+    "s3": "She leans forward and paddles the bangle by hand along a long, calm stretch of water: more time to pay."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The scale tips against the gold",
+   "idea": "A brass balance scale holds gold bangles on the high pan and one heavy iron weight on the low pan. The jewellery no longer balances the debt, and the scale also acts out RBI's weighing.",
+   "beats": "Read that gold loan growth has fallen, see the scale, notice that the gold is the lighter side, then read that RBI is weighing relief.",
+   "alt": "Studio photograph of a brass balance scale on an aqua backdrop, with gold bangles on the raised pan and a heavy iron weight on the lowered pan.",
+   "art": {
+    "prompt": "Real studio still-life photograph of one large antique Indian brass balance scale standing on a seamless flat aqua backdrop, hex 8ED6CC. The beam is clearly tilted. The left pan hangs high and holds a small stack of yellow gold bangles. The right pan hangs low and holds one big, plain, blank dark iron weight. The scale is centred, spans about 80 percent of the picture width and sits entirely between 34 percent and 77 percent of the picture height. The top 32 percent is completely empty flat aqua. The bottom 21 percent is completely empty flat aqua. Crisp soft-box light, polished brass reflections, one soft contact shadow, sharp focus, no hands, no people, no other objects, no text, no letters, no numbers, no logos.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%",
+    "shift": 240
+   },
+   "label": {
+    "text": "26 December · Evening",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 352,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Gold loan growth",
+     "*falls* to about 67%"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 966,
+    "size": 96,
+    "ink": "type",
+    "emph": "black"
+   },
+   "dek": {
+    "lines": [
+     "RBI is weighing relief, as",
+     "cheaper gold can cover less",
+     "of what borrowers owe."
+    ],
+    "x": 60,
+    "y": 421,
+    "w": 720,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph",
+     "kept": "One everyday object, shown big on a single flat, saturated colour",
+     "fresh": "A tilted brass scale where the gold is the lighter side"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "The wild option needs a literal object from the story. No offered picture shows gold, a pledge or a scale.",
+     "taste": {
+      "from": "20261130-173110-shots-04",
+      "took": "The single-object photograph on one flat, bright colour field"
+     }
+    }
+   },
+   "motion": {
+    "action": "The scale's brass beam tilts a few degrees towards level and eases back, carrying its two pans with it, in one slow, steady repeating swing.",
+    "still": "The label, claim and dek, the scale's stand, the aqua backdrop and the camera all stay still."
+   },
+   "echo": {
+    "element": "The brass balance scale",
+    "s3": "The beam now sits level: the one heavy weight is replaced by several small ones, like smaller payments over time."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The bangle as a lifebuoy says gold, borrower and relief in one picture, and its low waterline shows why help is being discussed. It also films as one large, simple rocking movement. The scale explains the shortfall clearly but has no person in it."
+}

@@ -6,13 +6,24 @@
    "stage": "start",
    "at": "2026-12-26T17:21:12Z",
    "note": "/evening 2026-12-26"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T18:26:02Z",
+   "note": "controller"
   }
  ],
  "command": "/evening 2026-12-26",
  "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-26T17:21:12Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-26T18:26:02Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 3: ‘Lenders could also hold less capital under the proposals.’ — At this point I did not know what capital a lender holds or why holding less would be reli",
+  "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the bangle lifts clear of the water and changes shape mid-loop, instead of gently rocking where it floats."
+ ],
+ "reader_question": ""
 }

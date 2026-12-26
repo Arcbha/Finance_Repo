@@ -1,0 +1,147 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No market move to paint: retail gold loan growth eased to around 67% in October 2026 from 101% in March, so the mood is calm water with a low-riding float, not a crash.",
+  "news": "RBI is weighing relief for gold loans: longer repayment, temporary relief from NPA classification rules and lower capital requirements. All are still proposals.",
+  "brand": "Editor bookmark 20261128-191440-shots-10 lends grainy hand-painted gouache and a folded, seated figure. Its muted earth colours are left behind.",
+  "sector": "Gold is object paint only: the bangle, the scale's jewellery and small highlights. It is never a ground and never small text.",
+  "moment": "Saturday evening edition: clear, even light on aqua, with no dusk gradient and no dark ground.",
+  "hook_word": "'falls' in garnet on aqua, about 4.6:1, set at hero size. The rest of the claim is ink, about 9.6:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0538",
+   "p0525",
+   "p0011"
+  ],
+  "how": "p0538: the soft teal 83C5BE is lifted and freshened to 8ED6CC for the cover field. p0525: the amber FCBF49 is pushed to a denser jewellery gold, F2B21B. p0011: the pale yellow FFF3B0 turns to a clear lemon, F9F1A8, and its red is cooled to garnet A3162E. No seed is used whole."
+ },
+ "theme": "aqua-water-gold-bangle",
+ "accent": "#F2B21B",
+ "accent_text": "#A3162E",
+ "accent_hi": "#C92A45",
+ "counter": "#0B5F63",
+ "counter_text": "#0B5F63",
+ "counter_hi": "#0B5F63",
+ "gain": "#0B5F63",
+ "loss": "#A3162E",
+ "ground": [
+  "#F8FAFB",
+  "#DDF1EF",
+  "#F9F1A8"
+ ],
+ "base": "#F8FAFB",
+ "type": "#10242B",
+ "type_soft": "#3F565E",
+ "scrim": "rgba(248,250,251,0.92)",
+ "hairline": "rgba(16,36,43,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#8ED6CC",
+   "role": "Cover FIELD for both options: water and air in a, seamless backdrop in c. Ink reads at about 9.6:1."
+  },
+  "gold": {
+   "hex": "#F2B21B",
+   "role": "OBJECT paint only: the bangle, the jewellery on the scale, chart bars. Never small text on a light ground."
+  },
+  "garnet": {
+   "hex": "#A3162E",
+   "role": "The tension word on the cover, the woman's sari in option a, and falls or slower growth as text."
+  },
+  "petrol": {
+   "hex": "#0B5F63",
+   "role": "Growth figures and calm emphasis on the inner slides."
+  },
+  "lemon": {
+   "hex": "#F9F1A8",
+   "role": "Inner-slide ground that carries the gold idea without going cream."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#10242B",
+  "wordmark": "#10242B",
+  "date": "#10242B",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F8FAFB",
+   "#DDF1EF"
+  ],
+  "type": "#10242B",
+  "type_soft": "#3F565E",
+  "accent_role": "A3162E for falls, shortfalls and slower growth",
+  "counter_role": "0B5F63 for growth and proposed easing",
+  "hairline": "rgba(16,36,43,0.16)"
+ },
+ "seedream": "Hand-painted gouache illustration with visible dry-brush grain, simple rounded shapes, soft painted edges and no black outlines. Flat clear aqua #8ED6CC field, rich jewellery gold #F2B21B, garnet #A3162E and deep petrol #0B5F63 accents, even daylight, large empty areas. No text, no letters, no logos.",
+ "seedream_c": "Real studio still-life photograph on a seamless flat aqua #8ED6CC backdrop, polished brass and yellow gold, crisp soft-box light, one soft contact shadow, large empty areas. No text, no letters, no logos.",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#8ED6CC",
+    "accent": "#F2B21B"
+   },
+   "note": "Cover a: aqua water, gold bangle, garnet sari, ink type. Cover c: the same aqua as a studio backdrop."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8FAFB",
+    "accent": "#0B5F63"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#DDF1EF",
+    "accent": "#0B5F63"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#F9F1A8",
+    "accent": "#A3162E"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F8FAFB",
+    "accent": "#0B5F63"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#DDF1EF",
+    "accent": "#A3162E"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F9F1A8",
+    "accent": "#A3162E"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F8FAFB",
+    "accent": "#A3162E"
+   }
+  }
+ },
+ "rhythm": "1 aqua · 2 paper · 3 pale aqua · 4 lemon · 5 paper · 6 pale aqua · 7 lemon · 8 paper",
+ "rejected": "Pink, marigold yellow, peach, lavender and indigo cover fields, all on the recent sheet. Cream, tan and brown grounds, which are the usual gold-loan cliché and against the house rules. Blue and green tension words, both recently used.",
+ "approved": [
+  "#10242B",
+  "#3F565E",
+  "#8ED6CC",
+  "#F2B21B",
+  "#A3162E",
+  "#C92A45",
+  "#0B5F63",
+  "#F8FAFB",
+  "#DDF1EF",
+  "#F9F1A8"
+ ],
+ "madeBy": "creative-director"
+}
