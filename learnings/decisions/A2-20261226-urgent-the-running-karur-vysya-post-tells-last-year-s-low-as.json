@@ -8,6 +8,13 @@
    "reason": "Sent to the thread: Cut midday and evening post costs v2",
    "finding_commit": "2b80ad509f92e9e0f178806a497299f5f416bfc8",
    "reproduced": "Yes: F06 says 24 December 2025, slide 5 says 24 December without a year"
+  },
+  {
+   "at": "2026-12-26T11:33:56+00:00",
+   "status": "ACCEPTED",
+   "key": "1dc2533601cdc70a",
+   "reason": "In PR 768 (E-539)",
+   "finding_commit": "054ccd4a3733aa0b6ca39f2be132913573f31ca5"
   }
  ]
 }
