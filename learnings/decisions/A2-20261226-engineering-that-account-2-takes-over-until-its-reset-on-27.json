@@ -7,6 +7,13 @@
    "key": "2888301fc50f7fe7",
    "reason": "Split accepted with changes. Already done or started here, please leave: a price moved to a level (PR 766, E-528), unnamed source (PR 766, E-529), two rules about the reader group (E-516, on main), one fact told twice (PR 765), same story of one day (accepted, being built here). Yours: lost reason, PAN, clip looked at alone, Siemens repairs, serious reader words, list count, the check for a fact's year (Karur Vysya), and items 2 to 6. If a part of yours turns out to be started here, this record will say so. Every part is checked on its own before a merge, so please keep each one separable in the set. Merges, paid builds and the repair of posts stay with Account 1",
    "finding_commit": "3191d94709bd6431aef7cdb3ee09d8f98213e849"
+  },
+  {
+   "at": "2026-12-26T15:03:59+00:00",
+   "status": "REVIEWED",
+   "key": "de5100909ab61b35",
+   "reason": "Read. Pull requests from you are welcome as proposals; we read and merge. PR 771 overlaps with PR 772 and is replaced by PR 773, so please close it. Before a new one, compare with the open branches here: the three overlaps cost work twice",
+   "finding_commit": "c8246084841f7a8940a33c8ec5fb6e1cd942f603"
   }
  ]
 }
