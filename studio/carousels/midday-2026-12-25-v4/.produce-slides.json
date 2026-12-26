@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 6 as written: {\"kicker\": \"Profit before costs\", \"heading\": \"Baanganga Gold & Diamond earns more before key costs\", \"dek\": \"Its shareholders get a measure of profit before interest, tax and depreciation, called EBITDA.\", \"copy\": [\"So Baanganga Gold's profit before interest, tax and depreciation rose sharply in the year.\"]}",
+    "3 DeepSeek call(s), 4433 in / 2007 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 4: “day to day operations” stands in a newspaper page we keep: say it in other words; slide 6: 'ebitda' unexplained ('Its shareholders get a measure of profit') — say on this slide what it does, in plain words"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 40.0,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/facts.json": "87c2df6c1543397b2b8bad8684844e77616e0bf809ee1c0d3622ae2e12176147",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/carousel.json": "1e8f4c18968abd888063820015b53e6e8cff3fca288ccc33d4a2c584448ce91f"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v4/carousel.json": "1e8f4c18968abd888063820015b53e6e8cff3fca288ccc33d4a2c584448ce91f"
+  },
+  "at": "2026-12-26T00:28:40+00:00",
+  "req": "build-20261226-043317-midday-2026-12-25-v4",
+  "attempt": "51870233574.1"
+}

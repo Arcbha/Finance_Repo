@@ -1,0 +1,294 @@
+{
+ "facts-4399c192f73fb4c21013": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T00:26:53+00:00",
+  "req": "build-20261226-043317-midday-2026-12-25-v4",
+  "attempt": "51870233574.1",
+  "reply": {
+   "id": "bf415017-6022-43a6-8ca5-18d35424b23a",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Baanganga Gold & Diamond Ltd has received final observations from Sebi for its proposed Rs 720 crore IPO, as reported on 24 December 2026.\", \"who\": \"Retail investors tracking upcoming mainboard IPOs\", \"sources\": [\"S01\"], \"why\": \"Sebi issued final observations, clearing the IPO to proceed\", \"background\": \"Baanganga Gold & Diamond is a Mumbai-based jewellery manufacturer; final observations are Sebi's go-ahead for an IPO\", \"compare\": \"\"}, {\"id\": \"F02\", \"text\": \"Baanganga Gold & Diamond's proposed IPO comprises a fresh issue of equity shares up to Rs 540 crore and an offer for sale of shares worth up to Rs 180 crore.\", \"who\": \"Retail investors assessing the IPO structure\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Fresh issue proceeds go to the company; offer-for-sale proceeds go to selling shareholders\", \"compare\": \"Total issue size of Rs 720 crore\"}, {\"id\": \"F03\", \"text\": \"Under the offer for sale, promoter Navratanmal Jeetmal Ganna will sell shares worth up to Rs 120 crore and Jinesh Navratanmal Ganna will offload shares worth up to Rs 60 crore.\", \"who\": \"Retail investors checking promoter stake sale\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Promoter selling shareholders exit part of their holding through the OFS\", \"compare\": \"OFS total of up to Rs 180 crore\"}, {\"id\": \"F04\", \"text\": \"Baanganga Gold & Diamond's net proceeds from the fresh issue will be used for working capital requirements and general corporate purposes, with DAM Capital Advisors as sole book-running lead manager.\", \"who\": \"Retail investors weighing the use of IPO funds\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Working capital funding is common for jewellery manufacturers with inventory needs\", \"compare\": \"\"}, {\"id\": \"F05\", \"text\": \"Baanganga Gold & Diamond reported revenue from operations of Rs 3,626.29 crore in FY26, compared with Rs 2,026.95 crore in FY25.\", \"who\": \"Retail investors studying the company's financials\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"The company is an organised, fully integrated gold and diamond jewellery manufacturer\", \"compare\": \"Rs 2,026.95 crore in FY25\"}, {\"id\": \"F06\", \"text\": \"Baanganga Gold & Diamond's EBITDA increased to Rs 165.76 crore in FY26 from Rs 62.72 crore in the previous financial year.\", \"who\": \"Retail investors studying the company's financials\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"EBITDA measures operating profit before interest, tax, depreciation and amortisation\", \"compare\": \"Rs 62.72 crore in FY25\"}, {\"id\": \"F07\", \"text\": \"Baanganga Gold & Diamond's profit after tax stood at Rs 111.78 crore in FY26, compared with Rs 35.55 crore in FY25.\", \"who\": \"Retail investors studying the company's financials\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"PAT is the profit left after all expenses and taxes\", \"compare\": \"Rs 35.55 crore in FY25\"}, {\"id\": \"F08\", \"text\": \"The CareEdge Report estimates Baanganga Gold & Diamond's market share at around 1.9% in India's gold jewellery manufacturing wholesale market in FY26.\", \"who\": \"Retail investors assessing the company's position in the sector\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"The CareEdge Report is cited in the company's draft red herring prospectus\", \"compare\": \"\"}, {\"id\": \"F09\", \"text\": \"Baanganga Gold & Diamond had a cash conversion cycle of 33 days, compared with a peer average of 60 days, per the CareEdge Report.\", \"who\": \"Retail investors comparing working capital efficiency\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Cash conversion cycle measures how long cash is tied up in operations\", \"compare\": \"Peer average of 60 days\"}, {\"id\": \"F10\", \"text\": \"As of March 31, 2026, Baanganga Gold & Diamond operated three manufacturing facilities in Mumbai with a combined installed capacity of 7,500 kg per annum and actual production of 3,629.42 kg, a capacity utilisation of 48.39%.\", \"who\": \"Retail investors assessing manufacturing capacity\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Installed capacity is the maximum output the plants can produce in a year\", \"compare\": \"Installed capacity of 7,500 kg per annum\"}, {\"id\": \"F11\", \"text\": \"As of July 31, 2026, Baanganga Gold & Diamond had 91 designers and 402 karigars, and its jewellery collection comprised more than 5 lakh designs.\", \"who\": \"Retail investors assessing design capability\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Karigars are skilled jewellery craftsmen; design depth supports the B2B model\", \"compare\": \"\"}, {\"id\": \"F12\", \"text\": \"As of July 31, 2026, Baanganga Gold & Diamond had 604 clients, including 579 domestic clients across 18 states and four union territories and 25 international clients, with products exported to seven countries.\", \"who\": \"Retail investors assessing the customer base\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"The company primarily follows a B2B model supplying jewellery retail chains, wholesalers and distributors\", \"compare\": \"\"}, {\"id\": \"F13\", \"text\": \"Baanganga Gold & Diamond began as a sole proprietorship in Mumbai, became a partnership firm in 1997, was incorporated as a private limited company in 2022 and converted into a public limited company in 2026.\", \"who\": \"Retail investors checking the company's history\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"The company manufactures 18-carat and 22-carat gold jewellery under a B2B model\", \"compare\": \"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1432,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1392,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-a46225fddfb76f2eadbb": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-26T00:27:02+00:00",
+  "req": "build-20261226-043317-midday-2026-12-25-v4",
+  "attempt": "51870233574.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\":\"F01\",\"why\":\"The regulator’s go-ahead clears the proposed IPO to proceed.\"},\n    {\"key\":\"F02\",\"why\":\"The split shows how much money the company could actually receive.\"},\n    {\"key\":\"F03\",\"why\":\"The seller breakdown shows who could receive money from existing shares.\"},\n    {\"key\":\"F09\",\"why\":\"Cash recovery is faster than the peer average.\"},\n    {\"key\":\"F06\",\"why\":\"The annual comparison shows how much operating profit grew before key costs.\"},\n    {\"key\":\"F10\",\"why\":\"Actual output gives investors a baseline for judging how much factory capacity remains unused.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"How much could Baanganga Gold & Diamond’s IPO raise?\",\n    \"LOCK-IN\":{\"type\":\"contrast\",\"text\":\"Sebi’s go-ahead lets the offer proceed without telling IPO buyers what they’ll pay per share.\"},\n    \"BODY 1\":{\"slides\":[4],\"insight\":\"Buying newly issued shares funds the manufacturer; buying existing shares pays the sellers instead.\"},\n    \"REHOOK 1\":\"The sellers get paid only for the shares they sell.\",\n    \"BODY 2\":{\"slides\":[5,6],\"insight\":\"Cash recovery and operating profit answer different questions about the jewellery business.\"},\n    \"CLOSING\":\"Watch whether output rises at the Mumbai factories before judging how much more they need to invest.\",\n    \"CTA\":\"Follow The Rupee Magazine to see where IPO money goes.\"\n  },\n  \"slides\": [\n    {\n      \"n\":1,\n      \"component\":\"HOOK\",\n      \"cite\":\"F01\",\n      \"who\":\"IPO buyers\",\n      \"heading\":\"How much could Baanganga Gold & Diamond’s IPO raise?\",\n      \"dek\":\"IPO buyers could get a chance to own shares in the Mumbai jewellery maker.\",\n      \"block\":\"para\",\n      \"copy\":[\"An IPO is a company’s first offer of shares to the public.\"],\n      \"picture\":{\"subject\":\"Gold ornaments on a Mumbai jewellery workshop bench\",\"kind\":\"product\",\"why\":\"Shows what the company makes before introducing the offer.\"}\n    },\n    {\n      \"n\":2,\n      \"component\":\"LOCK-IN\",\n      \"cite\":\"F01\",\n      \"who\":\"IPO buyers\",\n      \"heading\":\"Baanganga Gold & Diamond proposes a ₹720 crore IPO\",\n      \"dek\":\"Sebi’s go-ahead lets the offer proceed without telling IPO buyers what they’ll pay per share.\",\n      \"block\":\"para\",\n      \"copy\":[\"Some of the offer money is meant for people who already own shares.\"],\n      \"picture\":{\"subject\":\"Gold jewellery laid out at the workshop’s dispatch counter\",\"kind\":\"product\",\"why\":\"Keeps the offer tied to the manufacturer’s actual business.\"},\n      \"kind\":\"number\",\n      \"openLine\":\"Some of the offer money is meant for people who already own shares.\",\n      \"pays\":\"Gives the proposed offer size and distinguishes clearance from pricing\"\n    },\n    {\n      \"n\":3,\n      \"component\":\"REHOOK 1\",\n      \"cite\":\"F03\",\n      \"who\":\"selling shareholders\",\n      \"heading\":\"Baanganga Gold & Diamond names its IPO sellers\",\n      \"dek\":\"The selling shareholders can receive up to the amounts below. The sellers get paid only for the shares they sell.\",\n      \"block\":\"rows\",\n      \"rows\":[\n        {\"name\":\"Navratanmal Jeetmal Ganna\",\"value\":\"₹120 crore\",\"note\":\"Up to\"},\n        {\"name\":\"Jinesh Navratanmal Ganna\",\"value\":\"₹60 crore\",\"note\":\"Up to\"}\n      ],\n      \"picture\":{\"subject\":\"Gold jewellery trays branching towards a workshop and a seller’s counter\",\"kind\":\"metaphor\",\"why\":\"Sets up the two destinations for investors’ money.\"},\n      \"kind\":\"document\",\n      \"openLine\":\"The sellers get paid only for the shares they sell.\",\n      \"pays\":\"Identifies which existing owners could receive part of the offer money\"\n    },\n    {\n      \"n\":4,\n      \"component\":\"BODY 1\",\n      \"cite\":\"F02\",\n      \"who\":\"shareholders selling existing shares\",\n      \"heading\":\"Baanganga Gold & Diamond raises funds only on new shares\",\n      \"dek\":\"Shareholders selling existing shares keep their proceeds. The jewellery maker also has to fund its day-to-day operations.\",\n      \"block\":\"rows\",\n      \"rows\":[\n        {\"name\":\"Worked example at the proposed limits\",\"value\":\"Up to ₹540 crore would go to the company.\"},\n        {\"name\":\"Existing shares\",\"value\":\"Up to ₹180 crore would go to sellers.\"}\n      ],\n      \"picture\":{\"subject\":\"Gold jewellery polishing machines at a manufacturing bench\",\"kind\":\"literal\",\"why\":\"Shows the operating business that receives the money raised from new shares.\"},\n      \"kind\":\"steps\",\n      \"openLine\":\"The jewellery maker also has to fund its day-to-day operations.\",\n      \"pays\":\"Explains why buying an existing share pays a seller rather than the company\"\n    },\n    {\n      \"n\":5,\n      \"component\":\"BODY 2\",\n      \"cite\":\"F09\",\n      \"who\":\"its shareholders\",\n      \"heading\":\"Baanganga Gold & Diamond recovers cash faster than peers\",\n      \"dek\":\"For its shareholders, faster recovery means less time with money tied up in stock and unpaid bills.\",\n      \"block\":\"para\",\n      \"copy\":[\"Cash recovery took 33 days against peers’ average of 60 days, but speed alone doesn’t show profit.\"],\n      \"picture\":{\"subject\":\"Finished gold jewellery awaiting wholesale dispatch\",\"kind\":\"product\",\"why\":\"Shows stock that ties up money until the business collects payment.\"},\n      \"kind\":\"chart\",\n      \"openLine\":\"Cash recovery took 33 days against peers’ average of 60 days, but speed alone doesn’t show profit.\",\n      \"pays\":\"Shows how quickly money used in daily operations comes back\"\n    },\n    {\n      \"n\":6,\n      \"component\":\"BODY 2\",\n      \"cite\":\"F06\",\n      \"who\":\"its shareholders\",\n      \"heading\":\"Baanganga Gold & Diamond earns more before key costs\",\n      \"dek\":\"Its shareholders get a measure of profit before interest, tax and depreciation, called EBITDA.\",\n      \"block\":\"para\",\n      \"copy\":[\"EBITDA rose to ₹165.76 crore in FY26 from ₹62.72 crore the previous financial year.\"],\n      \"picture\":{\"subject\":\"Gold jewellery pieces being finished at a workbench\",\"kind\":\"literal\",\"why\":\"Grounds the earnings comparison in the company’s manufacturing work.\"},\n      \"kind\":\"sentence\",\n      \"pays\":\"Uses the annual earnings comparison to show what the cash recovery measure cannot\"\n    },\n    {\n      \"n\":7,\n      \"component\":\"CLOSING\",\n      \"cite\":\"F10\",\n      \"who\":\"its shareholders\",\n      \"heading\":\"Baanganga Gold & Diamond uses 48.39% of installed capacity\",\n      \"dek\":\"That was the position on 31 March 2026, giving its shareholders a baseline.\",\n      \"block\":\"para\",\n      \"copy\":[\"Watch whether output rises at the Mumbai factories before judging how much more they need to invest.\"],\n      \"picture\":{\"subject\":\"Mumbai gold jewellery factory floor with manufacturing equipment\",\"kind\":\"place\",\"why\":\"Shows the factory capacity behind the question about future output.\"},\n      \"kind\":\"photo\",\n      \"pays\":\"Pairs the earnings history with a baseline for tracking future factory output\"\n    },\n    {\n      \"n\":8,\n      \"component\":\"CTA\",\n      \"cite\":\"F02\",\n      \"who\":\"IPO buyers\",\n      \"heading\":\"Baanganga Gold & Diamond’s IPO has two kinds of shares\",\n      \"dek\":\"IPO buyers can learn who gets paid when they buy shares.\",\n      \"picture\":{\"subject\":\"Finished gold jewellery at a wholesale counter\",\"kind\":\"product\",\"why\":\"Ends with the product behind the IPO.\"}\n    }\n  ],\n  \"follow\":{\n    \"slide3\":\"Follow The Rupee Magazine to unpack who gets paid in IPOs.\",\n    \"last\":\"Follow The Rupee Magazine to see where IPO money goes.\"\n  },\n  \"caption\":\"When you buy into an IPO, not all your money goes to the company.\",\n  \"deep\":{\n    \"lens\":\"sector\",\n    \"shape\":\"panorama\",\n    \"shapeWhy\":\"One continuous workshop-to-wholesale scene follows the offer money, the jewellery and the cash back into the business.\",\n    \"companies\":[\"Baanganga Gold & Diamond Ltd\"],\n    \"effect\":{\"slide\":6,\"text\":\"EBITDA rose to ₹165.76 crore in FY26 from ₹62.72 crore the previous financial year.\"},\n    \"insight\":{\"line\":\"Sebi’s go-ahead lets the offer proceed without telling IPO buyers what they’ll pay per share.\",\"slide\":2},\n    \"dinnerNumber\":{\"text\":\"₹720 crore\",\"slide\":2},\n    \"rupeeMaths\":{\"text\":\"Up to ₹540 crore would go to the company.\",\"slide\":4},\n    \"screenshot\":{\"slide\":4,\"why\":\"It names the company and shows both destinations for the offer money in rupees.\"}\n  }\n}"
+ },
+ "slides-803791fd0bfcea301a43": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-26T00:28:01+00:00",
+  "req": "build-20261226-043317-midday-2026-12-25-v4",
+  "attempt": "51870233574.1",
+  "refused_reply": [
+   {
+    "2": {
+     "layout": "statement",
+     "kicker": "IPO go-ahead",
+     "answers": {
+      "what": "Sebi cleared Baanganga Gold & Diamond's ₹720 crore IPO to proceed, as reported on 24 December 2026.",
+      "why": "Final observations from Sebi are its go-ahead for an IPO.",
+      "care": "IPO buyers can expect the offer to open, but the price per share is set later in the price band.",
+      "compared_with": null,
+      "fact": "F01"
+     },
+     "block": "para",
+     "copy": [
+      "Final observations mean Sebi lets the offer proceed.",
+      "The price per share comes later, in the price band."
+     ],
+     "picture": {
+      "subject": "The regulator's Mumbai office gate where IPO clearances are processed",
+      "kind": "place",
+      "why": "The clearance came from the regulator's office, so the gate is the real place behind the go-ahead.",
+      "medium": "cool daylight, muted tones, street-level documentary"
+     },
+     "art": "Street-level photo of a large government office building entrance in Mumbai with a security gate, a queue of visitors and a flagpole, morning light, neutral grey stone facade, no readable text on any wall or sign",
+     "motif": "gold-framed clearances"
+    },
+    "3": {
+     "layout": "cards-grid",
+     "kicker": "Who sells",
+     "answers": {
+      "what": "Two promoters will sell shares: Navratanmal Jeetmal Ganna worth up to ₹120 crore and Jinesh Navratanmal Ganna worth up to ₹60 crore.",
+      "why": null,
+      "care": "Proceeds from an offer for sale go to these selling shareholders, not to the jewellery maker.",
+      "compared_with": null,
+      "fact": "F03"
+     },
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Navratanmal Jeetmal Ganna",
+       "value": "up to ₹120 crore"
+      },
+      {
+       "name": "Jinesh Navratanmal Ganna",
+       "value": "up to ₹60 crore"
+      }
+     ],
+     "picture": {
+      "subject": "A jewellery showroom counter with gold bangles and diamond rings on display",
+      "kind": "product",
+      "why": "The shares being sold belong to the jewellery maker's promoters, so its products are the real thing.",
+      "medium": "warm spotlight, dark velvet trays, close crop"
+     },
+     "art": "Close-up of a jewellery showroom counter with rows of gold bangles and diamond rings on dark velvet trays, warm spotlights, shallow depth of field, no logos, no readable price tags",
+     "motif": "gold-framed clearances"
+    },
+    "4": {
+     "layout": "split-horizontal",
+     "kicker": "New vs old shares",
+     "answers": {
+      "what": "A fresh issue of up to ₹540 crore raises money for the company; an offer for sale worth up to ₹180 crore is existing shares sold by shareholders.",
+      "why": "Fresh-issue proceeds go to the company; offer-for-sale proceeds go to selling shareholders.",
+      "care": "New shares bring cash to the business; existing shares hand cash to sellers.",
+      "compared_with": null,
+      "fact": "F02"
+     },
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Fresh issue",
+       "value": "up to ₹540 crore",
+       "change": "Goes to the company"
+      },
+      {
+       "name": "Offer for sale",
+       "value": "up to ₹180 crore",
+       "change": "Goes to selling holders"
+      }
+     ],
+     "picture": {
+      "subject": "A jewellery workshop bench where gold is cast and polished",
+      "kind": "literal",
+      "why": "Fresh-issue money funds the jewellery maker's operations, which happen at this bench.",
+      "medium": "warm workshop light, hands and tools, film grain"
+     },
+     "art": "Photo of a jewellery workshop bench with goldsmith tools, a ring being polished and small gold ingots, warm lamplight, hands in focus, blurred background, no text or logos",
+     "motif": "gold-framed clearances"
+    },
+    "5": {
+     "layout": "split-vertical",
+     "kicker": "Cash cycle",
+     "heading": "Baanganga Gold & Diamond recovers cash faster than peers",
+     "dek": "Shareholders see speed: Baanganga's cash cycle is shorter than peers'.",
+     "answers": {
+      "what": "Baanganga Gold & Diamond's cash conversion cycle was 33 days, compared with a peer average of 60 days, per the CareEdge Report.",
+      "why": null,
+      "care": "A shorter cash cycle leaves less money tied up in stock and unpaid bills for shareholders.",
+      "compared_with": "a peer average of 60 days, per the CareEdge Report",
+      "fact": "F09"
+     },
+     "block": "para",
+     "copy": [
+      "A cash conversion cycle counts days from paying for stock to getting paid.",
+      "A short cycle ties up less of the jewellery maker's cash."
+     ],
+     "picture": {
+      "subject": "A jewellery store's stock room with gold trays and invoice binders",
+      "kind": "place",
+      "why": "The cash cycle measures how long stock sits before it sells and bills are paid.",
+      "medium": "cool store room light, shelves, slight motion blur"
+     },
+     "art": "Photo of a jewellery store stock room with shelves of gold trays and sealed boxes, a clipboard and pen on a counter, cool fluorescent light, no readable words or logos",
+     "motif": "gold-framed clearances"
+    },
+    "6": {
+     "layout": "annotated-object",
+     "kicker": "Profit before costs",
+     "answers": {
+      "what": "Baanganga Gold & Diamond's EBITDA rose to ₹165.76 crore in FY26 from ₹62.72 crore in the previous financial year.",
+      "why": null,
+      "care": "Shareholders see higher operating profit before interest, tax and depreciation.",
+      "compared_with": "the previous financial year",
+      "fact": "F06"
+     },
+     "block": "para",
+     "copy": [
+      "EBITDA means earnings before interest, tax and depreciation.",
+      "It shows profit before financing and accounting costs."
+     ],
+     "picture": {
+      "subject": "A gold chain being cast in a Mumbai jewellery factory",
+      "kind": "literal",
+      "why": "The rise in profit comes from the jewellery maker's manufacturing and sales.",
+      "medium": "warm industrial light, molten gold glow, shallow focus"
+     },
+     "art": "Photo of a gold chain being cast in a jewellery factory crucible, molten gold glow, dark workshop, sparks in the air, no text or logos",
+     "motif": "gold-framed clearances"
+    },
+    "7": {
+     "layout": "full-bleed-caption",
+     "kicker": "Factory capacity",
+     "answers": {
+      "what": "As of March 31, 2026, Baanganga Gold & Diamond ran three Mumbai factories with installed capacity of 7,500 kg a year and actual production of 3,629.42 kg, a capacity utilisation of 48.39%.",
+      "why": null,
+      "care": "Shareholders see unused factory capacity that could support future growth.",
+      "compared_with": "installed capacity of 7,500 kg per annum",
+      "fact": "F10"
+     },
+     "block": "para",
+     "copy": [
+      "The three Mumbai plants made 3,629.42 kg in the year.",
+      "Installed capacity across them is 7,500 kg a year."
+     ],
+     "picture": {
+      "subject": "A jewellery manufacturing floor in Mumbai with rows of polishing machines",
+      "kind": "place",
+      "why": "The utilisation figure comes from three Mumbai factories, so the floor is the real subject.",
+      "medium": "wide angle, bright factory light, workers at machines"
+     },
+     "art": "Wide photo of a jewellery manufacturing floor in Mumbai with rows of polishing machines and workers in aprons, bright industrial lights, gold dust on benches, no readable signs or logos",
+     "motif": "gold-framed clearances"
+    }
+   },
+   {
+    "input_tokens": 2280,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1858,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-fa0f8386a4c9a1ced830": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-26T00:28:19+00:00",
+  "req": "build-20261226-043317-midday-2026-12-25-v4",
+  "attempt": "51870233574.1",
+  "refused_reply": [
+   {
+    "4": {
+     "heading": "Baanganga Gold & Diamond's IPO raises ₹720 crore, with ₹540 crore from new shares",
+     "dek": "Sale proceeds of up to ₹180 crore go to selling shareholders, not the company."
+    },
+    "5": {
+     "copy": [
+      "A cash conversion cycle counts days from paying for stock to getting paid.",
+      "Its shareholders benefit: a short cycle ties up less of the company's cash."
+     ]
+    },
+    "6": {
+     "copy": [
+      "EBITDA is profit before interest, tax and depreciation.",
+      "It shows how the jewellery maker's core business performed, before financing costs."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1474,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 121,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-db32cbe9f0dc6620f4d3": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-26T00:28:31+00:00",
+  "req": "build-20261226-043317-midday-2026-12-25-v4",
+  "attempt": "51870233574.1",
+  "refused_reply": [
+   {
+    "6": {
+     "copy": [
+      "So Baanganga's profit before interest, tax and depreciation rose sharply in the year."
+     ]
+    }
+   },
+   {
+    "input_tokens": 679,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 28,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}
