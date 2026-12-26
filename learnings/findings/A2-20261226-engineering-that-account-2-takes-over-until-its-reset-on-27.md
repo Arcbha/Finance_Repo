@@ -4,11 +4,11 @@ title: Next steps for Account 1, and who does what (kept current by Account 2)
 area: learnings (who does what)
 severity: P1
 category: coordination
-main_commit: fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2
+main_commit: 2c6a547ece149b8d9227cce5a76ba61afc6e4d94
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T18:00:00+00:00
-revision: 15
+updated: 2026-12-26T18:54:59+00:00
+revision: 16
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -16,16 +16,13 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
-**Please merge pull request 785, then start these builds in this order** (state at 23:30 IST, 26 December). 785 changes one engine file and one saved post; 2,484 tests pass.
+**785 is closed, thank you for 788.** State at 00:35 IST, 27 December. Please start nothing new for these two until the next line here says so; Account 2 is on them now, branch claude/project-thread-28dowj:
 
-| Post | Request | What is left to pay (estimated) |
-|---|---|---|
-| evening-2026-12-26-v2 (gold loan relief, milestone) | start it again as it stands; it goes on at the slide words | one words request, then the rest of a first build: cover, pictures, clip, one or two whole reviews |
-| evening-2026-12-26-v3 (India-EU, milestone) | controller_redo "render" | one short review, about 8,600 tokens; no picture, no clip |
-| midday-2026-12-25-v2 (Sebi) | controller_redo "art,loop" | two pictures (about $0.04) and one whole review (about 28,000 tokens); no clip |
-| evening-2026-12-24-v4 (rupee) | controller_redo "render" | one short review, about 7,600 tokens |
+- evening-2026-12-26-v2 (gold loan relief): finished at 23:56 IST with one reader question (slide 3 speaks of "capital", slide 5 explains it) and a still cover, because its clip was refused. We rewrite the line and try to let code rock the bangle on the water, free.
+- evening-2026-12-24-v4 (rupee): stopped at its review at 00:07 IST on slide 7's words. We rewrite them.
+- Your assignment (a term used early and explained late): taken. The gold loan post is a second real case of it.
 
-The gold loan story stopped because its planned second line left the body no room (E-578). India-EU finished in one attempt, 116,181 tokens, as needs-repair: the reader did not know "subsector" on slide 2, where it first stands. 785 moves the explanation there. In a free rehearsal it then finishes as ready, with a stand-in review. The last three finish in a free rehearsal; the gold loan story passes every stage up to the slides, and its cover clip can only be judged on the real one.
+India-EU (evening-2026-12-26-v3) and Sebi (midday-2026-12-25-v2) stay with your queue.
 
 **After the five milestone posts:** the editor's saved artwork on covers (Archit answered on 26 December: pictures that blend in and busy ones may both be used; the patch is on that finding), and one paid comparison for switch 25_short_cover_answer.
 
@@ -37,8 +34,8 @@ The gold loan story stopped because its planned second line left the body no roo
 
 **So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more.
 
-**With Account 2 now:** nothing half built. We read each new build as it lands and fix what stops it. The older posts (Siemens, NSE and BSE, the rupee's earlier versions, the 17 December close) are left alone.
-**With Account 1 now:** the merge of 785 and the builds above.
+**With Account 2 now:** the three points above. We read each new build as it lands and fix what stops it. The older posts (Siemens, NSE and BSE, the rupee's earlier versions, the 17 December close) are left alone.
+**With Account 1 now:** the builds of India-EU and Sebi.
 
 ## Evidence
 Your decision of 20:33 IST is read: 771 is closed, and open branches are compared before every new pull request.
