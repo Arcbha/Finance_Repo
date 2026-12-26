@@ -1,0 +1,45 @@
+--- a/engine/previews.py	2026-12-26 06:58:39.036517045 +0000
++++ b/engine/previews.py	2026-12-26 06:58:39.045930001 +0000
+@@ -30,6 +30,22 @@
+         s = t
+ 
+ 
++def story(slug):
++    """the article a post was built from, "" when it names none (pre-market, post-market, a reel)"""
++    try:
++        urls = json.loads((ROOT / "studio/carousels" / slug / "subject.json").read_text()).get("urls") or []
++    except (OSError, ValueError, AttributeError):
++        return ""
++    return str(urls[0]).split("?")[0] if urls else ""
++
++
++def replaces(new, old):
++    """is `new` a newer version of `old`? The queue also numbers DIFFERENT stories of one day -v2, -v3: Bosch (midday-2026-12-24-v2, needs
++    repair) took the finished Scripbox carousel (-v3) out of RM Inbox, and the 14 crore investors took Lupin (midday-2026-12-20)"""
++    a, b = story(new), story(old)
++    return family(new) == family(old) and not (a and b and a != b)
++
++
+ def files_of(e):
+     slug = e["slug"]
+     if "slides" not in e:                                   # a reel
+@@ -56,17 +72,15 @@
+         part = lambda s: _re.match(r"(.+?)(?:-v\d+)?-(?:cover|s\d+)$", s)   # a carousel's cover / slide poster (<slug>[-v2]-cover, <slug>[-v2]-s3)
+         slugs = {e["slug"] for e in lst}
+         fams = {family(e["slug"]) for e in lst if not part(e["slug"])}
+-        keep, seen = [], set()
++        keep = []
+         for e in lst:
+-            fam = family(e["slug"])
+             m = part(e["slug"])
+             if key == "carousels" and m and (m.group(1) in slugs or family(m.group(1)) in fams):
+                 dropped.append(e)                         # its carousel shows it; a re-rendered cover never pushes the carousel out (2026-11-29)
+                 continue
+-            if fam in seen:
++            if any(replaces(k["slug"], e["slug"]) for k in keep):
+                 dropped.append(e)
+                 continue
+-            seen.add(fam)
+             keep.append(e)
+         idx[key] = keep
+     return idx, dropped

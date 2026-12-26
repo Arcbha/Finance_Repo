@@ -4,6 +4,7 @@
   "ADAPTED": 1,
   "CLOSED": 38,
   "DEFERRED": 6,
+  "SUBMITTED": 1,
   "VERIFIED": 4,
   "WITHDRAWN": 1
  },
@@ -2552,6 +2553,38 @@
      "status": "CLOSED",
      "at": "2026-12-26T04:06:32+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-new-story-of-the-same-day-takes-a-finished-carousel-out-of",
+   "title": "A new story of the same day takes a finished carousel out of RM Inbox",
+   "area": "engine/previews.py (prune_index)",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T06:59:13+00:00",
+   "updated_at": "2026-12-26T06:59:13+00:00",
+   "revision": 1,
+   "key": "c57581a4fc75efed",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-new-story-of-the-same-day-takes-a-finished-carousel-out-of/test_a2_keep_other_stories.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-new-story-of-the-same-day-takes-a-finished-carousel-out-of/keep-other-stories.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T06:59:13+00:00",
+     "by": "account-2"
     }
    ]
   },
