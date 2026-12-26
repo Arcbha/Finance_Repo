@@ -80,37 +80,20 @@ def moment(slug, now=None):
     return min(now, datetime.fromisoformat(c["data_cutoff"])) if c else now
 
 
-def too_new(slug, published, url=""):
+def too_new(slug, published):
     """why an article may not be used, or "": it came out after the post's cutoff. A page without a date is let through, as before"""
     c = saved(slug) or build(slug)
     try:
         when = datetime.fromisoformat(str(published or "").strip().replace("Z", "+00:00"))
     except ValueError:
         return ""
-    if not c or url and url == c.get("editors_link"):
+    if not c:
         return ""
     end = datetime.fromisoformat(c["data_cutoff"])
     when = when if when.tzinfo else when.replace(tzinfo=IST)
     if len(str(published).strip()) <= 10:                     # a date with no hour: only a later day is certainly too new
         return f"published {when:%d %b}, after this post's day" if when.date() > end.date() else ""
     return f"published {when.astimezone(IST):%d %b %H:%M}, after this post's cutoff of {end:%d %b %H:%M} IST" if when > end else ""
-
-
-def editors_link(slug, url, published):
-    """→ why the editor's own link may not be used, or "". The link is the story, so a post on a shut market or after the close may stand on
-    an article that came out later the same day: the gold loan and India-EU stories (midday-2026-12-26-v8, -v9) came out on a Saturday at
-    17:55 and 16:05, and a midday edition's 15:29 refused both. Only this one link: feeds, prices and closes keep the edition's own hour,
-    and on a trading day a midday post still knows nothing of that day's close"""
-    c = context(slug)
-    late = too_new(slug, published, url)
-    if not late or c["market_state"] in ("pre_open", "open") or len(str(published).strip()) <= 10:
-        return late
-    when = datetime.fromisoformat(str(published).strip().replace("Z", "+00:00"))
-    when = (when if when.tzinfo else when.replace(tzinfo=IST)).astimezone(IST)
-    if when.date().isoformat() != c["publication_date"]:
-        return late
-    (folder(slug) / FILE).write_text(json.dumps({**c, "editors_link": url, "link_published": when.isoformat()}, indent=1) + "\n")
-    return ""
 
 
 def day_text(iso):
@@ -124,9 +107,8 @@ def line(slug):
     if not c:
         return ""
     today = "" if c["last_session"] == c["publication_date"] else " Today has no close yet: call that close yesterday's or by its date, never today's."
-    own = f", except the editor's own article of {c['link_published'][11:16]} IST" if c.get("link_published") else ""
     return (f"DATES: this post is for {day_text(c['publication_date'])}, {SAID[c['market_state']]}. "
-            f"The last finished session is {day_text(c['last_session'])}.{today} Nothing after {c['data_cutoff'][11:16]} IST that day is known{own}.")
+            f"The last finished session is {day_text(c['last_session'])}.{today} Nothing after {c['data_cutoff'][11:16]} IST that day is known.")
 
 
 TODAYS_CLOSE = re.compile(r"(?i)\btoday[’']s\s+(?:\w+\s+)?close\b|\bclosed\b[^.!?;]{0,60}\btoday\b|\btoday\b[^.!?;]{0,40}\bclosed\b")

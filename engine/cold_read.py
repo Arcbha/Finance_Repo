@@ -266,40 +266,19 @@ def money_gate(slug):
 LABEL = re.compile(r"\W*\d{1,2} [A-Z][a-z]+(?: 20\d\d)?\s*[·•|–-]\s*(?:Open|Close|Midday|Evening)\W*")
 
 
-def label_day(d):
-    """the post's own day as its cover label prints it ("26 December"), or "": no edition's post, or the cover's own words say that date too"""
-    import edition_clock
-    day = edition_clock.parse(Path(d).name)[1]
-    try:
-        cover = json.loads((Path(d) / "carousel.json").read_text())["slides"][0]
-    except (OSError, ValueError, KeyError, IndexError):
-        return ""
-    if not day:
-        return ""
-    words = json.dumps([v for k, v in cover.items() if k not in ("fact", "picture")], ensure_ascii=False)
-    told = re.search(rf"\b(?:{day.day} {day:%B}|{day:%B} {day.day})\b", words)
-    return "" if told else f"{day.day} {day:%B}"
-
-
-def without_label(desk, d=None):
+def without_label(desk):
     """the desk listed the cover's own date label ("24 December · Evening") among the figures and found no fact for it. Code writes that label,
-    no fact holds it, and the post stopped with a reader at 5 of 5 (evening-2026-12-24-v2, E-551) → the desk's answer without that row. It also
-    writes the label's date alone: "26 December" stopped midday-2026-12-26-v6 after a desk PASS (E-572)"""
+    no fact holds it, and the post stopped with a reader at 5 of 5 (evening-2026-12-24-v2, E-551) → the desk's answer without that row"""
     if not isinstance(desk, dict) or not isinstance(desk.get("figures"), list):
         return desk
-    day = label_day(d) if d else ""
-
-    def label(f):
-        said = str(f.get("figure") or "").strip(" .") if isinstance(f, dict) else ""
-        return bool(LABEL.fullmatch(said)) or bool(day) and f.get("slide") == 1 and re.sub(r",? 20\d\d$", "", said) == day
-    return {**desk, "figures": [f for f in desk["figures"] if not (isinstance(f, dict) and label(f))]}
+    return {**desk, "figures": [f for f in desk["figures"] if not (isinstance(f, dict) and LABEL.fullmatch(str(f.get("figure") or "")))]}
 
 
 def save_desk(slug, desk, reader_bad, reader="claude", gates=()):
     """the desk half of a combined reply → desk.md '## Final' in the form jobs.py done reads. PASS only when the desk passes AND
     the fresh read passes (the desk never passes a post whose fresh read fails, E-105) AND every printed figure has a fact."""
     d = ROOT / "studio/carousels" / slug
-    desk = without_label(desk, d) if isinstance(desk, dict) else {}
+    desk = without_label(desk) if isinstance(desk, dict) else {}
     fixes = [f for f in (desk.get("fixes") or []) if isinstance(f, dict)][:3]
     unbacked = [f for f in (desk.get("figures") or []) if isinstance(f, dict)
                 and (not f.get("ok") or str(f.get("fact", "none")).strip().lower() in ("", "none"))]

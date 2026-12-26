@@ -207,7 +207,7 @@ def sources(slug, urls, fresh=False):
         except Exception as exc:                          # noqa: BLE001 — a refusing site is logged, the next source goes on
             reg.append({"id": sid, "url": url, "ok": False, "why": str(exc)[:200]})
             continue
-        late = edition_clock.too_new(slug, data.get("published"), url)
+        late = edition_clock.too_new(slug, data.get("published"))
         if late:
             reg.append({"id": sid, "url": url, "ok": False, "why": late})
             continue
@@ -235,7 +235,7 @@ def refreshed(d, urls, have):
             continue
         try:
             data, method = read_once(d, url)
-            late = edition_clock.too_new(d.name, data.get("published"), url)
+            late = edition_clock.too_new(d.name, data.get("published"))
             if late:                                      # an earlier copy of it is no better (E-170)
                 saved.pop(url, None)
                 raise OSError(late)

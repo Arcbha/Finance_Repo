@@ -391,16 +391,11 @@ def thin(slug, sub):
     day = parse(slug)[1]
     d = folder(slug)
     if not sub["subject"]:                             # the editor's link: the article names the subject
-        import edition_clock
-        try:
-            late = edition_clock.editors_link(slug, sub["urls"][0], fact_pack.read_once(d, sub["urls"][0])[0].get("published"))
-        except Exception as exc:                       # noqa: BLE001 — a page that cannot be read: sources() says so below
-            late = str(exc)[:200]
-        fact_pack.sources(slug, sub["urls"], fresh=True)
+        fact_pack.sources(slug, sub["urls"])
         first = next((r for r in read(d / "sources.json") or [] if r.get("ok")), {})
         sub["subject"] = first.get("headline") or ""
         if not sub["subject"]:
-            return "the editor's link could not be used" + (f": {late}" if late else "")
+            return "the editor's link could not be read"
     urls = sub["urls"] + related(sub, day, sub["urls"])
     note = trial_facts.run(slug, fresh=True, urls=urls, brief=brief(sub), need=MIN_FACTS)
     if not note.startswith("FACTS DONE"):

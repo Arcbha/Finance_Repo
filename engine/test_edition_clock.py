@@ -111,23 +111,3 @@ def test_the_blind_reader_reads_on_the_posts_own_day(monkeypatch):
     monkeypatch.setattr(reviewer_words, "on", lambda slug: True)
     for prompt in (cold_read.BRIEF, recheck.READ):
         assert "came out on 2026-12-19 and you read it that day" in reviewer_words.reader(prompt, "midday-2026-12-19-v2")
-
-
-@pytest.mark.parametrize("slug,came,built,ok", [
-    ("midday-2026-12-26-v8", "2026-12-26T17:55:32", "2026-12-26T21:20:00", True),        # a Saturday: no session to run ahead of
-    ("midday-2026-12-26-v8", "2026-12-26T17:55:32", "2026-12-27T10:00:00", True),        # the retry of the next day
-    ("evening-2026-12-22", "2026-12-22T20:40:00", "2026-12-23T01:00:00", True),
-    ("midday-2026-12-26-v8", "2026-12-27T09:00:00", "2026-12-27T10:00:00", False),       # another day's news
-    ("midday-2026-12-22", "2026-12-22T17:55:00", "2026-12-22T21:00:00", False),          # the market was open at midday: it knows no close
-    ("premarket-2026-12-22", "2026-12-22T11:00:00", "2026-12-22T12:00:00", False),
-])
-def test_a_post_waits_for_the_editors_own_link(post, slug, came, built, ok):
-    d = post(slug)
-    first = ck.context(slug, at(built))
-    said = ck.editors_link(slug, "https://a.in/own", came + "+05:30")
-    now = json.loads((d / ck.FILE).read_text())
-    assert (said == "") is ok and (ok or "after this post's" in said)
-    assert bool(ck.too_new(slug, came + "+05:30", "https://a.in/own")) is not ok
-    assert ck.too_new(slug, came + "+05:30", "https://a.in/feed")                      # a story from the feed keeps the edition's hour
-    assert {k: now[k] for k in first} == first and ck.moment(slug, at(built)) == min(at(built), datetime.fromisoformat(first["data_cutoff"]))
-    assert ("except the editor's own article" in ck.line(slug)) is ok
