@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-the-review-s-own-finished-words-are-refused-because-a-date-t",
+ "history": [
+  {
+   "at": "2026-12-26T17:59:21+00:00",
+   "status": "VERIFIED",
+   "main_commit": "fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2",
+   "reason": "Suite on main bd9d956a: 2,476 passed, 0 failed; this fix's tests pass again on fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2. Checked offline on the saved words only; no paid build has met the case since.",
+   "after": 2
+  }
+ ]
+}
