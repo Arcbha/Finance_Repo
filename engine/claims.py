@@ -99,6 +99,10 @@ def owner(text, refs, pack_texts, subject=""):
                 if r["unit"] != f["unit"] or not fig_meaning.same_number(r["num"], f["num"]):
                     continue
                 theirs = own(r["names"]) & known
+                if mine is about and any(re.search(rf"(?i)\b{re.escape(x)}", f["clause"]) for x in theirs):
+                    # "Its Mobility business accounted for ₹26,300 crore": the line names the very owner the fact names
+                    fine = True
+                    continue
                 if described and theirs & about and not mine & theirs:
                     fine = True
                     continue

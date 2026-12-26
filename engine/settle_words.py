@@ -88,6 +88,21 @@ def once(s):
             yield s, "dek", probe["copy"][0]
 
 
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+DATED = re.compile(rf"(?:(?P<how>As of|At the end of|By|On|In) )(?P<day>(?:\d{{1,2}} )?(?:{MONTHS})(?: \d{{1,2}})?(?:,? \d{{4}})?|FY\d{{2,4}}), (?:the |its |their )?(?P<what>[a-z][a-z -]{{2,40}}?) "
+                   r"(?:was|were|is|are|stood at|totalled|totaled|came to|reached)(?: at)? (?P<much>[₹$€£]?[\d,.]*\d(?: (?:lakh crore|crore|lakh|million|billion))?)\.?")
+
+
+def dated(line, heading):
+    """the headline prints the figure, so its line in the list only dates it: "As of March 2026, the total order book was ₹45,000 crore."
+    → "The total order book figure is as of March 2026." The desk and two paid repairs each gave the first form, each was refused for the
+    figure told twice, and the slide's three other answers went with it (midday-2026-12-17-v3)"""
+    m = DATED.fullmatch(line.strip()) if isinstance(line, str) else None
+    if not m or not re.search(rf"(?<![\d.,]){re.escape(m['much'])}(?![\d]|[.,]\d)", str(heading or "")):
+        return line
+    return f"The {m['what']} figure is {'as of' if m['how'] in ('As of', 'On') else m['how'].lower()} {m['day']}."
+
+
 TOLD = re.compile(r"^“(.+?)” (?:repeats this slide's own heading|prints \S+ a second time on this slide)")
 
 

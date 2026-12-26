@@ -67,3 +67,24 @@ def test_a_body_that_only_says_its_new_headline_again_is_settled():
     assert repair_round.only_told_above(both, s)
     for other in ("adds: 1 crore appears in both ‘NSE adds’ and ‘North India’", both + "; 52 words on the slide (≤ 50)", "lost figure(s) ['38']", ""):
         assert not repair_round.only_told_above(other, s)
+
+
+SIEMENS = "As of March 2026, Siemens had a total order book of ₹45,000 crore, of which ₹26,300 crore came from its Mobility business."
+
+
+def test_its_named_business_owns_the_figure_its_fact_gives_it():
+    """the desk's right line was refused on 26 December and Siemens ended needs-repair (midday-2026-12-17-v3)"""
+    import claims
+    head = "Siemens Limited has ₹45,000 crore in orders"
+    assert not claims.owner("Its Mobility business accounted for ₹26,300 crore of that.", [SIEMENS], [SIEMENS], head)
+    assert not claims.owner("Mobility business held ₹26,300 crore of that total.", [SIEMENS], [SIEMENS], head)
+    assert claims.owner("Its Energy business accounted for ₹26,300 crore of that.", [SIEMENS], [SIEMENS, "Its Energy business grew 5%."], head)
+
+
+def test_a_figure_of_the_headline_is_dated_in_the_list_and_not_told_twice():
+    import settle_words
+    head = "Siemens Limited has ₹45,000 crore in orders"
+    assert settle_words.dated("As of March 2026, the total order book was ₹45,000 crore.", head) == "The total order book figure is as of March 2026."
+    assert settle_words.dated("As of March 2026, pending orders totalled ₹45,000 crore.", head) == "The pending orders figure is as of March 2026."
+    for line in ("As of March 2026, the order book was ₹26,300 crore.", "The order book was ₹45,000 crore.", "As of March 2026, the order book rose 8% to ₹45,000 crore."):
+        assert settle_words.dated(line, head) == line

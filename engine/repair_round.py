@@ -49,6 +49,7 @@ import paid_calls  # noqa: E402
 import repair  # noqa: E402
 import reviewer_words  # noqa: E402
 import sameness  # noqa: E402
+import settle_words  # noqa: E402
 import still_cover  # noqa: E402
 
 STAGES = ("render", "loop", "review")
@@ -1684,6 +1685,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
         # two of the three misleading sentences of premarket-2026-12-23 (a record date as a deadline to hold, "today's close") came from here
         patch = {k: event_words.fix_value(v, spec.get("slug"), event_words.facts_of(s, pack)) for k, v in patch.items()} \
             if event_words.on(spec.get("slug")) else patch
+        if body in ("bullets", "items") and isinstance(patch.get(body), list):
+            patch = {**patch, body: [settle_words.dated(x, patch.get("heading") or s.get("heading")) for x in patch[body]]}
         patch = {k: v for k, v in patch.items() if v != s.get(k)}
         if set(patch) - {"heading", "dek", body}:
             return "", "changed a field that is not printed"
