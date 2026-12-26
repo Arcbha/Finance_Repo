@@ -1,0 +1,14 @@
+{
+ "finding": "A2-20261226-a-cover-line-that-was-replaced-counted-as-not-replaced-and-g",
+ "history": [
+  {
+   "at": "2026-12-26T23:16:36+00:00",
+   "status": "REVIEWED",
+   "key": "1a61e50251dfaadb",
+   "reason": "Already fixed on main by PR 798 the same way; your second test (a line nobody replaced stays open) comes in with PR 799",
+   "finding_commit": "4d294c3d4422b46aa09e0e946247cfb67934b273",
+   "reproduced": "yes",
+   "overlap": "PR 798 (E-588 on main) fixed the same fault before 797 was read"
+  }
+ ]
+}
