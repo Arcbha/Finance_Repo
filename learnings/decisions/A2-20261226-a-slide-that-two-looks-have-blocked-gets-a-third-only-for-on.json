@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-slide-that-two-looks-have-blocked-gets-a-third-only-for-on",
+ "history": [
+  {
+   "at": "2026-12-26T23:16:45+00:00",
+   "status": "ACCEPTED",
+   "key": "ee40e2b640050695",
+   "reason": "Comes in through PR 799, renumbered E-591 because E-588 was taken on main by PR 798",
+   "finding_commit": "187c49012b832f1f69f019485b5cfa7c336e786d",
+   "reproduced": "yes"
+  }
+ ]
+}
