@@ -3267,29 +3267,29 @@
   },
   {
    "id": "A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa",
-   "title": "The dry run gives up on a cover contrast refusal and then says nothing about the slides",
+   "title": "The free check before pictures are bought gives up on its own stand-in picture",
    "area": "engine/dry_run.py",
-   "priority": "P2",
+   "priority": "P1",
    "status": "SUBMITTED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
    "prs": [],
    "outcome": null,
-   "related": "A2-20261226-a-list-of-two-points-passes-every-free-check-and-stops-the-p",
+   "related": "A1-20261226-catch-paid-stops-with-a-free-check-before-anything-is-bought",
    "submitted_at": "2026-12-26T07:43:54+00:00",
-   "updated_at": "2026-12-26T07:43:54+00:00",
-   "revision": 1,
-   "key": "bbd67f8a1e0e6550",
+   "updated_at": "2026-12-26T08:21:46+00:00",
+   "revision": 2,
+   "key": "72f6dd4b2a24355f",
    "files": {
     "tests": [
-     "tests/A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa/test_dry_contrast.py"
+     "tests/A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa/dry_run_on_picture.py"
     ],
     "patches": [
-     "proposed-patches/A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa/dry-contrast.patch"
+     "proposed-patches/A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa/dry-run-other-picture.patch"
     ],
     "benchmarks": [
-     "benchmarks/A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa/contrast_standins.py"
+     "benchmarks/A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa/paid-stops.csv"
     ]
    },
    "events": [
@@ -3526,9 +3526,9 @@
    "title": "Catch paid stops with a free check before anything is bought",
    "area": "engine/rehearse.py, engine/dry_run.py, engine/produce.py",
    "priority": "P1",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa",
    "assigned_at": "2026-12-26T06:55:46+00:00"
   },
   {

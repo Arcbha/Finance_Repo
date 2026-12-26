@@ -1,38 +1,49 @@
 ---
 id: A2-20261226-the-dry-run-gives-up-on-a-cover-contrast-refusal-and-then-sa
-title: The dry run gives up on a cover contrast refusal and then says nothing about the slides
+title: The free check before pictures are bought gives up on its own stand-in picture
 area: engine/dry_run.py
-severity: P2
-main_commit: 8f798368a5698665638f7ca382e745e9c17e3c33
+severity: P1
+category: paid-stop-preventable
+main_commit: 61358e948
 status: open
 created: 2026-12-26T07:43:54+00:00
-updated: 2026-12-26T07:43:54+00:00
-revision: 1
-related: A2-20261226-a-list-of-two-points-passes-every-free-check-and-stops-the-p
+updated: 2026-12-26T08:21:46+00:00
+revision: 2
+related: A1-20261226-catch-paid-stops-with-a-free-check-before-anything-is-bought
 ---
 ## Problem
-This is the part you asked for alone after E-505. When the cover words are refused for contrast, the dry run ends as "not finished" and never reads a slide. The pictures are then bought without that check. On postmarket-2026-12-17-v2 it hid the two-line list.
+The free dry run draws the cover on a picture lent from another post. If the cover's words do not read on that lent picture, it ends "not finished" and never reads the rest of the audit. "Not finished" does not stop a post, so the pictures are bought with the remaining faults unread.
 
 ## Evidence
-Two of the 25 saved .dry-run.json files ended this way, evening-2026-12-24-v4 (09:12 IST) and postmarket-2026-12-17-v2 (12:26 IST), both on 26 December, both with "local contrast below 4.5:1" on the dek. The second ran after E-489 was merged.
+Actual saved inputs. postmarket-2026-12-17-v2: its dry run ended "not finished" (local contrast on the lent picture), eight pictures were bought for $0.158, and the render then stopped on "Body block · slide 6: numbered with 2 items (3–5)", which the same free audit reads. All four posts whose dry run ended that way since 22 December later stopped after paying.
 
-## Reproduction
-The refusal itself does not come back on my machine: both posts run to the end, and 6 different stand-in covers for the 17 December close all pass on main (contrast_standins.py). It fails on the GitHub runner now and then. The effect does reproduce: the saved .dry-run.json holds that line and no slide finding, while the same dry run here names the Body block fault.
+`paid-stops.csv` lists every carousel attempt since 25 December that stopped after buying a picture, a clip or a review: 48 attempts, 1,727,034 tokens, $3.77.
+
+| Stopped at | Attempts | Tokens | Could a free check have seen it |
+|---|---|---|---|
+| Paid review | 33 | 943,811 | Only where the finding is a word, figure or repeat that code knows (E-468, E-469, E-503) |
+| Cover clip | 9 | 678,652 | Mostly words over the moving part; covered by A1-20261226-flag-cover-words-that-need-a-box-before-the-clip-is-bought |
+| Render | 3 | 79,411 | 2 of 3 (trade word; list of two). The third is contrast on the bought picture |
+| Cover options | 2 | 25,160 | 1 of 2, already fixed (E-293) |
+| Clip bought alone | 1 | 0 | No |
 
 ## Root cause
-Known: any failure of the options stage returns code 2, "says nothing about the post". Not known: why the contrast check fails on the runner. It may be the undrawn screen tile already described in the finding behind E-489, or the stand-in's colours.
+`dry_run.run` treats a contrast refusal on the lent picture like any other failure of the options stage.
+
+## Reproduction
+Dry run of postmarket-2026-12-17-v2 with the lent picture that refused it (stand-in 20), at 0 and 4 further tries.
 
 ## Recommendation
-Apply dry-contrast.patch. When contrast is the only refusal, the options stage is run again, up to four times, each time with the next stand-in picture. A word fault or a crash ends it as before.
+Apply `dry-run-other-picture.patch`. When every refused cover option is refused only for contrast on the lent picture, the options are drawn again on the next saved pictures, up to four times. A refusal for words still stops at once.
 
 ## Expected improvement
-Not measured as a saving. It would let the dry run reach the slides in the 2 of 25 cases above. What that is worth depends on what the slides hold: nothing on evening-2026-12-24-v4, which has no open fault, and 21,836 tokens on the close.
+Measured on that saved stop: before, "not finished" in 22 s and nothing read; after, stopped before any picture is bought in 134 s, naming the list of two. $0.158 of pictures would not have been bought. E-505 now catches this same list earlier, so on today's main the patch is a safety net for the next fault of this kind, and no further saving is claimed. On evening-2026-12-24-v4, stopped at its cover options, the dry run with the first lent pictures passes and finds nothing: its fault came from the bought picture, so this patch would not have helped.
 
 ## Risks
-Up to about 50 seconds more on a post whose real words have too little contrast on every picture. The real cover is still checked after it is painted.
+Up to four more free cover drawings (about 20 s each) when a lent picture is unsuitable. A finished post whose options pass is untouched: the loop never starts. The patch refuses nothing new by itself.
 
 ## Offline test results
-Three unit tests on the actual saved lines pass. With the patch both posts finish the dry run with the same result as main. Because the fault does not occur here, the second attempt itself was never exercised on a real case.
+9 tests of the new file and its neighbour pass. Full suite on main 61358e94 with both patches of this batch: 2,151 passed, 2 failed, 3 skipped; the two failures also occur without the patches and pass once two missing data files are in place. The five finished stories were not each rerun with the patch.
 
 ## Related
-E-505, E-489, E-293.
+A1-20261226-catch-paid-stops-with-a-free-check-before-anything-is-bought; E-505; E-293

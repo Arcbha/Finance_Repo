@@ -1,0 +1,71 @@
+--- a/engine/dry_run.py
++++ b/engine/dry_run.py
+@@ -64,6 +64,26 @@
+ WORDS = re.compile(r"appears in both|replace the metaphor|remove the detached Fed")
+ 
+ 
++# the cover's words do not read on the picture LENT to it: that says nothing about the post, and the rest of the audit was never run.
++# postmarket-2026-12-17-v2 then bought eight pictures and stopped on a list of two items that this very run reads for free
++LENT = re.compile(r"cover option \w+ · local contrast below")
++TRIES = 4
++
++
++def lent_picture(lines):
++    """every refused cover option is refused for the stand-in picture under its words"""
++    refused = [x for x in lines if re.search(r"✗ cover option", x)]
++    return bool(refused) and all(LENT.search(x) for x in refused)
++
++
++def other_pictures(sb, slug):
++    """the options are drawn again on the next saved pictures (rehearse.Studio hands them out in turn)"""
++    home = sb / "studio/posters" / f"{slug}-cover"
++    shutil.rmtree(home / "concepts", ignore_errors=True)
++    for f in (home / "assets/seedream").glob("option-*"):
++        f.unlink()
++
++
+ def open_lines(audit):
+     """the ✗ rows no picture can change, without their "want" half"""
+     rows = [ln[2:] for ln in audit.splitlines() if ln.startswith("✗ ")]
+@@ -99,6 +119,12 @@
+             cmd = [produce.fill(x, slug) for x in st.cmd]
+             cmd[0] = sys.executable if cmd[0] == "python3" else cmd[0]
+             r = subprocess.run(cmd, cwd=sb, env=env, capture_output=True, text=True)
++            for _ in range(TRIES if st.name == "options" else 0):
++                said = rehearse.lines_of(sb, slug, st.name, r.stdout + r.stderr)
++                if not r.returncode or not lent_picture(said):
++                    break
++                other_pictures(sb, slug)
++                r = subprocess.run(cmd, cwd=sb, env=env, capture_output=True, text=True)
+             if r.returncode and st.name != "render":
+                 said = rehearse.lines_of(sb, slug, st.name, r.stdout + r.stderr)[-4:]
+                 STOPS.extend(x for x in said if WORDS.search(x))
+--- /dev/null
++++ b/engine/test_dry_run_lent_picture.py
+@@ -0,0 +1,26 @@
++"""a cover refused only for the picture lent to it is drawn on another one, so the rest of the audit is read before anything is bought"""
++import sys
++from pathlib import Path
++
++import pytest
++
++sys.path.insert(0, str(Path(__file__).parent))
++import dry_run  # noqa: E402
++
++SAVED = ["COVER OPTIONS FAILED: poster.py concepts exit 1",                               # postmarket-2026-12-17-v2, 26 December 12:18 IST
++         "✗ cover option a · local contrast below 4.5:1 on ‘Sensex and Bank Nifty also beat theirs.’ — move the text off the artwork"]
++WORDS = "✗ cover option a · 2 % appears in both ‘far above 2%’ and ‘The US central bank wants 2%. Indian’"
++
++
++@pytest.mark.parametrize("lines,lent", [(SAVED, True), ([WORDS], False), ([*SAVED, WORDS], False), (SAVED[:1], False), ([], False)])
++def test_only_a_lent_picture_is_changed(lines, lent):
++    assert dry_run.lent_picture(lines) is lent
++
++
++def test_the_options_are_drawn_again_and_nothing_else_goes(tmp_path):
++    home = tmp_path / "studio/posters/x-cover"
++    for f in ("concepts/concepts.json", "assets/seedream/option-a.png", "assets/seedream/option-c.seedream.json", "assets/person.png", "cover-spec.json"):
++        (home / f).parent.mkdir(parents=True, exist_ok=True)
++        (home / f).write_text("x")
++    dry_run.other_pictures(tmp_path, "x")
++    assert sorted(p.name for p in home.rglob("*") if p.is_file()) == ["cover-spec.json", "person.png"]
