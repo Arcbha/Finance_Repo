@@ -8,7 +8,7 @@
   "IMPLEMENTED": 14,
   "REJECTED": 1,
   "REVIEWED": 6,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4828,6 +4828,44 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T11:43:57+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-recheck-sends-every-fact-and-slide-though-one-slide-chan",
+   "title": "The recheck sends every fact and slide though one slide changed",
+   "area": "engine/recheck.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T12:03:24+00:00",
+   "updated_at": "2026-12-26T12:03:24+00:00",
+   "revision": 1,
+   "key": "6e17a38e7445058a",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-the-recheck-sends-every-fact-and-slide-though-one-slide-chan/after-combined-set.patch",
+     "proposed-patches/A2-20261226-the-recheck-sends-every-fact-and-slide-though-one-slide-chan/short-recheck.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-the-recheck-sends-every-fact-and-slide-though-one-slide-chan/capture_server.py",
+     "benchmarks/A2-20261226-the-recheck-sends-every-fact-and-slide-though-one-slide-chan/compare.py",
+     "benchmarks/A2-20261226-the-recheck-sends-every-fact-and-slide-though-one-slide-chan/compare.txt",
+     "benchmarks/A2-20261226-the-recheck-sends-every-fact-and-slide-though-one-slide-chan/every_slide.py",
+     "benchmarks/A2-20261226-the-recheck-sends-every-fact-and-slide-though-one-slide-chan/named.py",
+     "benchmarks/A2-20261226-the-recheck-sends-every-fact-and-slide-though-one-slide-chan/trial.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T12:03:24+00:00",
+     "by": "account-2"
     }
    ]
   },

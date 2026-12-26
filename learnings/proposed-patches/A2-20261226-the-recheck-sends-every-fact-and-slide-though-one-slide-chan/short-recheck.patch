@@ -1,0 +1,232 @@
+diff --git a/engine/recheck.py b/engine/recheck.py
+index 69b09a2b..34eb7a67 100644
+--- a/engine/recheck.py
++++ b/engine/recheck.py
+@@ -281,6 +281,9 @@ def ask(slug, job):
+         import small_review
+         if small_review.on(slug):
+             body["messages"] = small_review.shrink(body["messages"], ROOT / "studio/carousels" / slug / "cold-read")
++            import short_recheck
++            if short_recheck.on(slug):
++                body["messages"] = short_recheck.messages(slug, body["messages"], job)
+         files = [ROOT / im["path"] for m in body["messages"] for im in m["images"]]
+         brief = json.dumps(body, ensure_ascii=False)
+     else:
+diff --git a/engine/short_recheck.py b/engine/short_recheck.py
+new file mode 100644
+index 00000000..35eca696
+--- /dev/null
++++ b/engine/short_recheck.py
+@@ -0,0 +1,126 @@
++#!/usr/bin/env python3
++"""engine/short_recheck.py — the second look asks about the changed slide with what that slide needs (2026-12-26).
++
++A recheck of one slide costs about 8,600 tokens, and its desk message is the largest part that code decides: the whole fact pack and every
++slide's planned words, rules about slides that did not change, and a second picture of a slide the reader has just seen. With the switch on
++  · the pack keeps the facts the changed slides and the ones beside them cite, every fact that shares a figure with a changed slide, and
++    the market data; the planned words of those slides; and one line with the figures the other slides print;
++  · a rule about slide 1, slide 3 or the GIFT Nifty sentence goes only with a look at that slide or sentence;
++  · the slide's small picture goes to the desk only when its picture is new. Slide 3 keeps its large one: it is described for the record.
++The blind reading does not change: it needs every slide's words, because 4 repeats it named in 50 saved rechecks stood on a slide that is
++not beside the changed one. The cover sums up the whole story, so a look at it keeps every fact; a changed slide that
++cites no fact gets the whole pack.
++
++On for posts named in studio/model-routing.json economics.budget.phase_slugs "26_short_recheck"; works on top of "21_small_review" only.
++RM_SHORT_RECHECK=0|1 overrides the switch.
++"""
++import json
++import os
++import re
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++PHASE = "26_short_recheck"
++FIGURE = re.compile(r"((?:₹|Rs\.?) ?)?(\d[\d,]*(?:\.\d+)?)( ?%)?")
++MARK = "\n\n=== DESK PACK ===\n"
++GIFT = re.compile(r' The sentence that starts\s"GIFT Nifty" is written by code.*?do not ask to reword or delete\s+it\.', re.S)
++THIRD = re.compile(r"\s*Slide 3 shows the cover's character or object again.*?whether every line reads in full\.", re.S)
++ONE = re.compile(r' On slide 1 name the change only, never "set"\.')
++SHEET = re.compile(r'The sheet "Slides" above shows .*?(?=The slides are printed large)', re.S)
++
++
++def on(slug):
++    if os.environ.get("RM_SHORT_RECHECK") in ("0", "1"):
++        return os.environ["RM_SHORT_RECHECK"] == "1"
++    import post_budget
++    return post_budget.phase_on(PHASE, slug)
++
++
++def figures(text):
++    """the figures of a line as bare numbers; a lone digit without % or ₹ says nothing about which fact it is"""
++    return {n.replace(",", "") for rs, n, share in FIGURE.findall(str(text)) if len(n) > 1 or rs or share}
++
++
++def cited(slide):
++    return set(re.findall(r"[A-Z]\d+", str(slide.get("cite") or slide.get("fact") or "").split(" · ")[0]))
++
++
++def said(slide):
++    return json.dumps({k: v for k, v in slide.items() if k in ("heading", "title", "dek", "sub", "body", "copy", "rows", "items", "bullets", "block", "line")},
++                      ensure_ascii=False)
++
++
++def printed(slug, spec):
++    """{slide: the words on it}; the cover's stand in its own spec, so a figure told there is found too"""
++    import repair_round
++    out = {n: said(s) for n, s in enumerate(spec.get("slides") or [], 1)}
++    cover = repair_round.cover_of(ROOT / "studio/carousels" / slug, spec)
++    if cover:
++        out[1] = " ".join(repair_round.said(v) for v in repair_round.cover_lines(cover["option"]).values())
++    return out
++
++
++def pack(slug, text, changed):
++    """the desk pack (cold_read.desk_pack) cut to the changed slides, or as it was when it can't be told what they need"""
++    spec = json.loads((ROOT / "studio/carousels" / slug / "carousel.json").read_text())
++    slides, words = spec.get("slides") or [], printed(slug, spec)
++    if not slides or any(not 0 < n <= len(slides) or 1 < n < len(slides) and not cited(slides[n - 1]) for n in changed):
++        return text
++    near = {m for n in changed for m in (n - 1, n, n + 1) if 0 < m <= len(slides)}
++    keys = set().union(*(cited(slides[n - 1]) for n in near))
++    shown = set().union(*(figures(words[n]) for n in changed))
++    out, keep, part = [], True, ""
++    for line in text.splitlines():
++        if line.startswith("## "):
++            part, keep = line, True
++        elif m := re.match(r"- ([A-Za-z]+\d*\w*)(?: \([^)]*\))?: (.*)", line):
++            keep = 1 in changed or m[1] in keys or m[1].startswith("F9") or bool(figures(m[2]) & shown)
++            line = f"- {m[1]}{line[len(m[1]) + 2:line.index(': ')]}: {row(m[2])}"
++        elif not line:
++            keep = True
++        elif part.startswith("## Planned words") and (m := re.match(r"(\d+)\. ", line)):
++            keep = int(m[1]) in near
++        if keep:
++            out.append(line)
++    if not any(x.startswith("- ") for x in out):
++        return text
++    rest = sorted(set().union(*(figures(w) for n, w in words.items() if n not in near)), key=float)
++    out.append("Not shown: the other slides" + (f", which print these figures: {', '.join(rest)}." if rest else "; they print no figure.")
++               + ("" if 1 in changed else " The facts of those slides are left out too."))
++    return "\n".join(out) + "\n"
++
++
++def row(text):
++    """a table row of the notes without its key, its source numbers and its status, which the heading above it gives"""
++    cells = [c.strip() for c in text.strip().strip("|").split("|")]
++    if len(cells) < 3 or not re.fullmatch(r"[A-Za-z]+\d*\w*", cells[0]):
++        return text
++    return cells[1] + (f" (for: {cells[2]})" if cells[2] else "")
++
++
++def rules(text, changed, words):
++    """the desk's rules that can apply to these slides"""
++    if "GIFT Nifty" not in words:
++        text = GIFT.sub("", text)
++    if 1 not in changed:
++        text = ONE.sub("", text)
++    if 3 not in changed:
++        text = THIRD.sub("", text).replace(' "slide3": "…",', "")
++    return text
++
++
++def messages(slug, sent, job):
++    """engine/small_review.py's two messages → the same blind reading, a shorter desk question"""
++    if len(sent) != 2 or MARK not in sent[1]["text"]:
++        return sent
++    first, second = sent
++    head, _, facts = second["text"].partition(MARK)
++    spec = json.loads((ROOT / "studio/carousels" / slug / "carousel.json").read_text())
++    words = printed(slug, spec)
++    head = rules(head, job["changed"], " ".join(words.get(n, "") for n in job["changed"]))
++    images = second["images"]
++    if not job.get("pictures"):
++        images = [im for im in images if im["label"] != "Slides"]
++        large = "Slide 3 is above. " if any(im["label"] == "Slide 3" for im in images) else ""
++        head = SHEET.sub(f"{large}The pictures are the ones the last review passed; the words are in the desk pack. ", head)
++    return [first, {**second, "text": head + MARK + pack(slug, facts, job["changed"]), "images": images}]
+diff --git a/engine/test_short_recheck.py b/engine/test_short_recheck.py
+new file mode 100644
+index 00000000..bf0f1ced
+--- /dev/null
++++ b/engine/test_short_recheck.py
+@@ -0,0 +1,80 @@
++"""the shorter desk question of a second look (switch 26_short_recheck): what the changed slide needs stays, the rest goes. Made-up post."""
++import json
++
++import pytest
++
++import post_budget
++import recheck
++import short_recheck as sr
++import small_review
++
++SLUG = "midday-2099-01-05"
++FACTS = {"F01": "The bank paused its app", "F02": "Shares closed at ₹308.40", "F03": "Shares hit a high of ₹397.85", "F04": "Lending was 18.45% of revenue",
++         "F05": "It has 1.2 crore users", "F06": "The fee rose 9%"}
++PACK = "\n".join(["# Desk pack", "Edition day: 2099-01-05.", "", "## Confirmed facts (only these may print a figure)",
++                  *(f"- {k}: | {k} | {v}. | customers | S01 | — | OK |" + ("\n  why: maintenance work" if k == "F05" else "") for k, v in FACTS.items()),
++                  "- F90: | F90 | Nifty closed at 25,478.00 |", "", "## Planned words, slide by slide", *(f"{n}. words of slide {n}" for n in range(1, 8))]) + "\n"
++
++
++@pytest.fixture
++def post(tmp_path, monkeypatch):
++    d = tmp_path / "studio/carousels" / SLUG
++    d.mkdir(parents=True)
++    monkeypatch.setattr(sr, "ROOT", tmp_path)
++    cites = [None, "F01", "F02", "F03", "F05", "F06", None]
++    says = ["Cover", "App paused", "Closed at ₹308.40; lending was 18.45%", "High of ₹397.85", "1.2 crore users", "Fee up 9%", "Follow"]
++    slides = [{"type": "clip", "heading": h, **({"cite": c} if c else {})} for h, c in zip(says, cites)]
++    (d / "carousel.json").write_text(json.dumps({"slides": slides}))
++    return d
++
++
++def test_the_pack_keeps_the_slide_its_neighbours_and_every_fact_that_holds_its_figures(post):
++    got = sr.pack(SLUG, PACK, [3])
++    assert [k for k in FACTS if f"- {k}: " in got] == ["F01", "F02", "F03", "F04"] and "- F90: " in got          # F04: only its figure stands there
++    assert "words of slide 2" in got and "words of slide 4" in got and "words of slide 5" not in got
++    assert "maintenance work" not in got and "Edition day: 2099-01-05." in got
++    assert "- F02: Shares closed at ₹308.40. (for: customers)" in got
++    assert "which print these figures: 1.2, 9." in got
++
++
++def test_the_cover_and_a_slide_without_a_fact_keep_every_fact(post):
++    assert all(f"- {k}: " in sr.pack(SLUG, PACK, [1]) for k in FACTS)
++    spec = json.loads((post / "carousel.json").read_text())
++    del spec["slides"][3]["cite"]
++    (post / "carousel.json").write_text(json.dumps(spec))
++    assert sr.pack(SLUG, PACK, [4]) == PACK
++
++
++def sent(slides):
++    text = recheck.DESK.format(these="these", changes="", asked="nothing", pack=": the pack is at the end of this message")
++    intro = 'The sheet "Slides" above shows slide(s) 3 again, small: judge the pictures on it. The slides are printed large: never report small type.'
++    return [{"text": "blind", "images": []}, {"text": intro + text + sr.MARK + PACK, "fresh": True, "reading": True,
++                                            "images": [{"label": "Slides", "path": "s.jpg"}] + [{"label": f"Slide {n}", "path": "3.png"} for n in slides if n == 3]}]
++
++
++def test_rules_and_pictures_go_only_with_what_they_are_about(post):
++    before = sent([5])
++    first, desk = sr.messages(SLUG, before, {"changed": [5], "pictures": []})
++    assert first is before[0] and desk["images"] == [] and desk["fresh"] and desk["reading"]                 # the blind reading is the same
++    for gone in ("GIFT Nifty", "Slide 3 shows the cover", '"slide3"', 'The sheet "Slides"'):
++        assert gone not in desk["text"], gone
++    for kept in ("every figure printed there matches a CONFIRMED fact", "At most 3 fixes", '"verdict": "PASS or FIX"', "never report small type"):
++        assert kept in desk["text"], kept
++    _, third = sr.messages(SLUG, sent([3]), {"changed": [3], "pictures": []})
++    assert "Slide 3 shows the cover" in third["text"] and [i["label"] for i in third["images"]] == ["Slide 3"]
++    _, new = sr.messages(SLUG, sent([5]), {"changed": [5], "pictures": [5]})
++    assert [i["label"] for i in new["images"]] == ["Slides"] and 'The sheet "Slides"' in new["text"]
++
++
++def test_the_rules_are_still_worded_as_the_cuts_expect():
++    """a reworded prompt would leave a rule standing, never cut into another one"""
++    assert sr.GIFT.search(recheck.DESK) and sr.THIRD.search(recheck.DESK) and ' "slide3": "…",' in recheck.DESK
++    import reviewer_words
++    assert sr.ONE.search(reviewer_words.RULE)
++    assert 'The sheet \\"Slides\\" above shows' in open(small_review.__file__).read()
++
++
++def test_off_unless_named(monkeypatch):
++    monkeypatch.delenv("RM_SHORT_RECHECK", raising=False)
++    monkeypatch.setattr(post_budget, "phase_on", lambda name, slug=None: name == sr.PHASE and slug == SLUG)
++    assert sr.on(SLUG) and not sr.on("midday-2099-01-06")
