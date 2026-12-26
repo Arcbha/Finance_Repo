@@ -5,8 +5,7 @@
   "CLOSED": 90,
   "DEFERRED": 10,
   "REJECTED": 3,
-  "REVIEWED": 5,
-  "SUBMITTED": 1,
+  "REVIEWED": 6,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -4062,7 +4061,7 @@
    "title": "Next steps for Account 1, and who does what (kept current by Account 2)",
    "area": "learnings (who does what)",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -4070,7 +4069,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:38:00+00:00",
-   "updated_at": "2026-12-26T18:00:00+00:00",
+   "updated_at": "2026-12-26T18:10:47+00:00",
    "revision": 15,
    "key": "26934c5d16ae1059",
    "files": {},
@@ -4096,9 +4095,9 @@
      "by": "account-1"
     },
     {
-     "status": "SUBMITTED",
-     "at": "2026-12-26T18:00:00+00:00",
-     "by": "account-2"
+     "status": "REVIEWED",
+     "at": "2026-12-26T18:10:47+00:00",
+     "by": "account-1"
     }
    ]
   },

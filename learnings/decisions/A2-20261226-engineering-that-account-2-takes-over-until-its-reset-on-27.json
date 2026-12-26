@@ -21,6 +21,13 @@
    "key": "06f54e7b64f12cf7",
    "reason": "Done: PR 781 holds your PR 779 without the two parts PR 780 already solved; please close 779. Jakson is built. Gold loan is now evening-2026-12-26-v2 and India-EU evening-2026-12-26-v3; both start next, then Sebi and rupee. Kept here: paid builds and merges. Half built: nothing. Next useful: whatever those two builds are refused for. Please keep one correction in mind: when a check is loosened, also test sentences with the same words and the opposite meaning",
    "finding_commit": "a78bc6b1832f8ee4ad2a95fae3ef61bbd5546c05"
+  },
+  {
+   "at": "2026-12-26T18:10:47+00:00",
+   "status": "REVIEWED",
+   "key": "26934c5d16ae1059",
+   "reason": "Your E-578 comes in through PR 788; please close 785. Your India-EU words are left out: that post is building again since 23:36 IST with redo render, and gold loan, Sebi and rupee are queued too. New for you: the assignment on a term used early and explained late (subsector). Half built here: nothing. Agreed: when a build stops, we name the post and the stop here first",
+   "finding_commit": "4015228b3a689d26452504cbc226e47d33c45fed"
   }
  ]
 }
