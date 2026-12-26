@@ -223,12 +223,19 @@ def check_patch(s, patch, sources, unlock=(), drop=(), shorter=False):
                 # a value with a figure is the fact's; one in words only may be said more clearly. "Shares in index" stood through six looks
                 # because the clearer "Stock joining FTSE indices" was dropped here without a word (midday-2026-12-19-v2, E-346)
                 was, said = old.get("value"), new.get("value")
-                if all(isinstance(x, str) and x.strip() and not re.search(r"\d", x) for x in (was, said)):
+                # with a figure it may be said more fully, never with one figure less: "5 kVA to the top rating" stood through four looks because
+                # the review's "5 kVA to 3,750 kVA" was dropped here (midday-2026-12-26-v6, E-555). Its figures must stand on the slide or in its fact
+                if all(isinstance(x, str) and x.strip() for x in (was, said)) and (not re.search(r"\d", was + said) or re.search(r"\d", said) and
+                                                                                  re.search(r"[A-Za-z]{3}", was) and not lost_figures(was, said)
+                                                                                  and not numbers(said) - numbers(public(s)) - numbers(sources)):
                     rows[-1]["value"] = said.strip()
                 # the words under a figure too: "above reported FY26" stood beside a dek the review wrote for "EBITDA margin, FY26" (E-433)
                 was, said = old.get("change"), new.get("change")
                 if all(isinstance(x, str) and x.strip() for x in (was, said)) and not lost_figures(was, said):
                     rows[-1]["change"] = said.strip()
+                # a label without a figure beside one row alone ("Cummins · Power source") goes when the new row has none (E-555)
+                elif isinstance(was, str) and not said and not re.search(r"\d", was) and sum(bool(r.get("change")) for r in s["rows"] if isinstance(r, dict)) == 1:
+                    rows[-1].pop("change")
             clean[k] = rows
         else:
             return None, f"field {k!r} may not change"

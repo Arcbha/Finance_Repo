@@ -19,6 +19,7 @@ from pathlib import Path
 PHASE = "18_free_motion"
 MODEL = "soft-motion"
 CLOTH = r"cloth|fabric|silk|drapes?|curtains?|flags?|banners?|ribbons?|sails?|tarpaulin"
+DRAPED = r"tarpaulin|cloth|fabric"      # hangs over a thing and stands on its ground; a flag or a curtain hangs from above
 SWAY = r"balloon|trees?|plants?|flowers?|blossoms?|bouquet|spires?|stems?|leaves|branch(?:es)?|reeds?|grass(?:es)?|sapling|bush|crops?|wheat|stalks?|tent|canopy|awnings?|wings?"
 PRESS = r"springs?|coils?|cushions?|mattress|trampoline"      # only when it is pressed: a spring that is a season has no coils
 PRESSED = r"\b(?:press|compress|squash|squeez|bounc|sink|bob|flex)"
@@ -162,7 +163,7 @@ def frames(img, how, mask, hold, amp, size=None, count=FRAMES):
         yield cv2.remap(img, xx - dx * w / W, yy - dy * h / H, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
-def make(plate, action, out):
+def make(plate, action, out, again=None):
     """write the loop of the plate → {"action": what it shows, "seconds": …} or {"why": why this cover needs a bought clip}.
     out None: only say whether it can be made"""
     import cv2
@@ -171,6 +172,7 @@ def make(plate, action, out):
     how, word = kind(action)
     if not how:
         return {"why": word}
+    how = again or how
     img = cv2.imread(str(plate))
     beside = Path(plate).parent / "poster.png"
     words = under_words(img, cv2.imread(str(beside)) if beside.is_file() else None)
@@ -185,6 +187,8 @@ def make(plate, action, out):
         if peak >= PEAK and mean >= MEAN and (how != "press" or poster.loop_alive(grey) >= 0.9):
             break
     else:
+        if how == "cloth" and re.fullmatch(DRAPED, word):       # a sheet pulled tight over a thing shows no ripple; it swells from the ground (E-556)
+            return make(plate, action, out, "sway")
         return {"why": f"the {word} would have to bend too far to be seen (peak {peak:.1%})"}
     band = poster.loop_band_slide(grey)
     if poster.loop_alive(grey) < 0.9 or poster.loop_is_push_in(grey) or band[0] >= 0.35:
