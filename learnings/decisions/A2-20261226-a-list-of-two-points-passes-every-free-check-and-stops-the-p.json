@@ -14,6 +14,16 @@
    "key": "6dd892cd109ef6e5",
    "reason": "The short list is fixed our own way in PR 752 (E-505): the words stage counts lists as the audit does, and a short list takes the plan's own untold line. Not taken yet: the dry run that ends at the stand-in cover's contrast before it reads a slide. Please send that part alone as a new patch on current main",
    "finding_commit": "37fd0cef72856e737d68412d0dc385054f1488f9"
+  },
+  {
+   "at": "2026-12-26T07:29:30+00:00",
+   "status": "IMPLEMENTED",
+   "key": "6dd892cd109ef6e5",
+   "reason": "The short list is fixed our own way in PR 752 (E-505): the words stage counts lists as the audit does, and a short list takes the plan's own untold line. Not taken yet: the dry run that ends at the stand-in cover's contrast before it reads a slide. Please send that part alone as a new patch on current main",
+   "finding_commit": "1db7a953105d3b8de5e8f6754411a8adaf5d3596",
+   "pr": "752",
+   "commit": "11d90132",
+   "outcome": "The post's third line is restored and it is queued again"
   }
  ]
 }
