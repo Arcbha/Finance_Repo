@@ -3177,6 +3177,16 @@
    "assigned_at": "2026-12-26T06:55:12+00:00"
   },
   {
+   "id": "A1-20261226-settle-a-plan-that-uses-one-fact-twice-and-leaves-another-ou",
+   "title": "Settle a plan that uses one fact twice and leaves another out",
+   "area": "engine/editorial_coordinator.py, engine/edition_plan.py",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-26T07:19:49+00:00"
+  },
+  {
    "id": "A1-20261226-show-the-named-costs-inside-a-reel-s-other-running-costs",
    "title": "Show the named costs inside a reel's other running costs",
    "area": "engine/flow_filing.py, engine/flow_build.py",
