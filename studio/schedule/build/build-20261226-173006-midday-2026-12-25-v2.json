@@ -1,11 +1,14 @@
 {
- "slug": "midday-2026-12-25-v2",
- "kind": "midday",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T17:30:06+05:30",
- "status": "pending",
- "why": "SEBI: the picture stands clear of the wordmark (E-519), PAN in capitals, the headline check reads Sebi’s (E-518). Rehearsed to done. Unpublished test; every attempt counts.",
- "controller_redo": "pick,render"
+  "slug": "midday-2026-12-25-v2",
+  "kind": "midday",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T17:30:06+05:30",
+  "status": "running",
+  "why": "SEBI: the picture stands clear of the wordmark (E-519), PAN in capitals, the headline check reads Sebi’s (E-518). Rehearsed to done. Unpublished test; every attempt counts.",
+  "controller_redo": "pick,render",
+  "started": "2026-12-26T18:35:16+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
