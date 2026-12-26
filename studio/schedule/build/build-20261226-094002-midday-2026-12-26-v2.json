@@ -5,8 +5,11 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T09:40:02+05:30",
-  "status": "pending",
-  "why": "Attempt 2: the held \u20b93 dividend is a fact again, Indian Oil is not Indian Railway, 1 January 2027 is a Friday (E-491, E-492); the facts are checked again and the plan written from them.",
+  "status": "running",
+  "why": "Attempt 2: the held ₹3 dividend is a fact again, Indian Oil is not Indian Railway, 1 January 2027 is a Friday (E-491, E-492); the facts are checked again and the plan written from them.",
   "controller_redo": "facts",
-  "kicked_at": "2026-12-26T11:03:08+05:30"
+  "kicked_at": "2026-12-26T10:54:29+05:30",
+  "started": "2026-12-26T11:07:30+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
