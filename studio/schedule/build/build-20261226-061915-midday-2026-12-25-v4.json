@@ -1,11 +1,14 @@
 {
- "slug": "midday-2026-12-25-v4",
- "kind": "midday",
- "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/baanganga-gold-gets-sebi-nod-for-rs-720-crore-ipo-check-issue-details-business-model-financials/articleshow/137017856.cms",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T06:19:15+05:30",
- "status": "pending",
- "why": "RESERVE weekend test, attempt 2: two false alarms on the slide words fixed (E-450), and slides without a size get their fact's figures (E-451). Facts and plan are kept.",
- "controller_redo": "slides"
+  "slug": "midday-2026-12-25-v4",
+  "kind": "midday",
+  "note": "Editor's story link: https://economictimes.indiatimes.com/markets/ipos/fpos/baanganga-gold-gets-sebi-nod-for-rs-720-crore-ipo-check-issue-details-business-model-financials/articleshow/137017856.cms",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T06:19:15+05:30",
+  "status": "running",
+  "why": "RESERVE weekend test, attempt 2: two false alarms on the slide words fixed (E-450), and slides without a size get their fact's figures (E-451). Facts and plan are kept.",
+  "controller_redo": "slides",
+  "started": "2026-12-26T07:05:49+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
