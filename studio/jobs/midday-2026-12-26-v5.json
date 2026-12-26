@@ -1,54 +1,56 @@
 {
- "id": "midday-2026-12-26-v5",
- "started": "2026-12-26T08:45:06Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T08:45:06Z",
-   "note": "/midday 2026-12-26"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-26T12:16:27Z",
-   "note": "controller"
-  }
- ],
- "command": "/midday 2026-12-26",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-26T12:16:27Z",
- "branch": "main",
- "where": "github",
- "cost": {
-  "session_pct": 1.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "midday-2026-12-26-v5",
+  "started": "2026-12-26T08:45:06Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T08:45:06Z",
+      "note": "/midday 2026-12-26"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T12:16:27Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "minutes": 1.6
-   }
+  "command": "/midday 2026-12-26",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-26T12:16:27Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 1.0,
+        "minutes": 0.9
+      }
+    },
+    "tokens": {
+      "input": 12,
+      "output": 8185,
+      "cache_read": 0,
+      "cache_write": 39295,
+      "total": 47492
+    },
+    "minutes": 0.9,
+    "failovers": 0,
+    "finished": "2026-12-26T12:15:06+00:00",
+    "kind": "midday",
+    "total_pct": 3.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 4,
-   "output": 10907,
-   "cache_read": 649,
-   "cache_write": 20510,
-   "total": 32070
-  },
-  "minutes": 1.6,
-  "failovers": 0,
-  "finished": "2026-12-26T11:11:14+00:00",
-  "kind": "midday"
- },
- "publish": "needs-repair",
- "issues": [
-  "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
- ],
- "reader_question": ""
+  "publish": "needs-repair",
+  "issues": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
+  ],
+  "reader_question": ""
 }
