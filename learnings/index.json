@@ -2849,6 +2849,16 @@
    "assigned_at": "2026-12-26T06:55:14+00:00"
   },
   {
+   "id": "A1-20261226-catch-paid-stops-with-a-free-check-before-anything-is-bought",
+   "title": "Catch paid stops with a free check before anything is bought",
+   "area": "engine/rehearse.py, engine/dry_run.py, engine/produce.py",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-26T06:55:46+00:00"
+  },
+  {
    "id": "A1-20261226-find-a-price-or-a-move-told-without-its-base",
    "title": "Find a price or a move told without its base",
    "area": "engine/claims.py, engine/early_checks.py",
