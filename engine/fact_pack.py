@@ -903,7 +903,8 @@ def top_up(slug, rows, before, need):
     plain = [{"text": x, "sources": [sid], "own_sentence": True} for sid, t in texts.items() for x in sentences(t)[2 if t.startswith("# ") else 1:]
              if whose(sid, x) and 9 <= len(x.split()) <= 32 and names(x[1:]) and x.endswith(".") and x.count("“") == x.count("”") and x.count('"') % 2 == 0
              and not ALONE.search(x) and not GLUED.search(x) and not TARGET.search(x) and not ADVICE.search(x)]
-    for f in [*({k: v for k, v in r.items() if k not in ("status", "reason", "id")} for r in before if r.get("status") == "OK"), *plain]:
+    for f in [*({k: v for k, v in r.items() if k not in ("status", "reason", "id")} for r in before
+                if r.get("status") == "OK" and not (r.get("own_sentence") and not any(whose(x, r.get("text") or "") for x in r.get("cited") or []))), *plain]:
         if len(ok()) >= need:
             break
         mine = content(f.get("text") or "")

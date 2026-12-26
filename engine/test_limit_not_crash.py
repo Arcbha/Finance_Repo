@@ -68,8 +68,10 @@ def test_another_companys_promoters_never_fill_a_post(tmp_path, monkeypatch):
     (tmp_path / "facts.json").write_text(json.dumps({"facts": []}))
     (tmp_path / "sources.json").write_text(json.dumps([{"id": "S01", "url": "https://a.example/1"}, {"id": "S02", "url": "https://a.example/2"}]))
     row = {"id": "F01", "text": "Jakson Powergen has filed draft papers with Sebi.", "status": "OK"}
-    for stood in (["S01"], ["S01", "S02"]):
-        got = fact_pack.top_up("midday-2099-01-05", [{**row, "cited": stood, "verified_in": ["S01"]}], [], 9)
+    saved = {"id": "F07", "text": "Under the OFS, promoter Navratanmal Jeetmal Ganna will sell shares worth up to ₹120 crore, while Jinesh Navratanmal Ganna will "
+             "offload shares worth up to ₹60 crore.", "own_sentence": True, "status": "OK", "cited": ["S02"], "verified_in": ["S02"]}      # an earlier attempt's
+    for stood, before in ((["S01"], []), (["S01", "S02"], []), (["S01"], [saved]), (["S01", "S02"], [saved])):
+        got = fact_pack.top_up("midday-2099-01-05", [{**row, "cited": stood, "verified_in": ["S01"]}], before, 9)
         assert not any("Ganna" in r["text"] for r in got)
 
 
