@@ -1301,6 +1301,16 @@ def finish(slug, pick=None):
     return r.returncode
 
 
+def can_lower(slug, pick):
+    """would the picture on the finished cover go down for the wordmark (free_wordmark, E-519)? Nothing is written or bought"""
+    d, spec, color = load(slug)
+    o = next((json.loads(json.dumps(x)) for x in spec["options"] if x["id"] == pick), None)
+    m = re.search(r'<img[^>]*id="art"[^>]*src="/([^"]+)"', (d / "poster.html").read_text())
+    if not o or not m or not (ROOT / m[1]).is_file() or filmed_as_is(d, m[1]) or standing(d, m[1]):
+        return False
+    return any("under the wordmark" in x for x in settle(o, placed(ROOT / m[1], (o.get("art") or {}).get("position", "50% 50%")), color))
+
+
 def main():
     import post_budget
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
