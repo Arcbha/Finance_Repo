@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 2,
+  "ACCEPTED": 1,
   "CLOSED": 48,
   "DEFERRED": 6,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 3,
   "REVIEWED": 14,
   "WITHDRAWN": 1
  },
@@ -3102,15 +3102,17 @@
    "title": "Main's test for \"a file is no event\" fails since two fixes met",
    "area": "engine/creative_director.py",
    "priority": "P2",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Reproduced on main 310f9a3a; the bare noun leaves the change words",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    760
+   ],
+   "outcome": "test_filing_is_an_event passes; engine check green on PR 760",
    "related": null,
    "submitted_at": "2026-12-26T08:21:41+00:00",
-   "updated_at": "2026-12-26T09:46:30+00:00",
+   "updated_at": "2026-12-26T09:46:34+00:00",
    "revision": 1,
    "key": "206d7688826c3484",
    "files": {
@@ -3132,6 +3134,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T09:46:30+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T09:46:34+00:00",
      "by": "account-1"
     }
    ]

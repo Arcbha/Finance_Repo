@@ -15,6 +15,15 @@
    "key": "206d7688826c3484",
    "reason": "Reproduced on main 310f9a3a; the bare noun leaves the change words",
    "finding_commit": "0fe0f701b475f5099867a30ab98ec61046286a5b"
+  },
+  {
+   "at": "2026-12-26T09:46:34+00:00",
+   "status": "IMPLEMENTED",
+   "key": "206d7688826c3484",
+   "reason": "'file' left the general change words; the verb forms stay",
+   "finding_commit": "87dd3eadd44e525562a2d157d97873d77f0e1cf8",
+   "pr": "760",
+   "outcome": "test_filing_is_an_event passes; engine check green on PR 760"
   }
  ]
 }
