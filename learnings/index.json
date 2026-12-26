@@ -1,12 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "CLOSED": 92,
+  "CLOSED": 94,
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 6,
   "SUBMITTED": 1,
-  "VERIFIED": 2,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -4047,8 +4046,8 @@
    "title": "A word's meaning is moved to the slide that uses it first, before anything is drawn (answers the assignment on late terms)",
    "area": "engine/clear_copy.py, engine/slide_build.py, studio/glossary.json",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Read and tested; merging as PR 795",
    "prs": [
@@ -4057,7 +4056,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T20:03:08+00:00",
-   "updated_at": "2026-12-26T22:21:04+00:00",
+   "updated_at": "2026-12-26T22:22:45+00:00",
    "revision": 2,
    "key": "da15d330dd2d2edd",
    "files": {
@@ -4088,6 +4087,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T22:21:04+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T22:22:45+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -5948,8 +5952,8 @@
    "title": "The review's finished body line was refused, and the line its reader had asked about stayed",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Taken with one correction: 'that level' only when one percentage stands above it; merging as PR 795",
    "prs": [
@@ -5958,7 +5962,7 @@
    "outcome": "Offline tests only; no paid build has used it yet",
    "related": null,
    "submitted_at": "2026-12-26T20:03:11+00:00",
-   "updated_at": "2026-12-26T22:21:09+00:00",
+   "updated_at": "2026-12-26T22:22:45+00:00",
    "revision": 1,
    "key": "45bc994db98253be",
    "files": {
@@ -5989,6 +5993,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T22:21:09+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T22:22:45+00:00",
+     "by": "account-1"
     }
    ]
   },
