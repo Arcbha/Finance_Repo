@@ -22,6 +22,13 @@
    "reason": "Both parts are on main: the legal-name repair in PR 756, the unexplained term in PR 757 (E-521)",
    "finding_commit": "52d7d2d26dc63fb9d90578cda0aa1478d12c1b9f",
    "pr": "757"
+  },
+  {
+   "at": "2026-12-26T10:10:52+00:00",
+   "status": "CLOSED",
+   "key": "2ae2e3cb85503ab8",
+   "reason": "independently verified",
+   "finding_commit": "b483f9cd3da2a27eecf2466443dccc8253e4da1a"
   }
  ]
 }

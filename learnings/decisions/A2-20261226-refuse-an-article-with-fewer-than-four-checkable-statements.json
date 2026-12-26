@@ -22,6 +22,13 @@
    "reason": "Merged in PR 758 (E-507) for test builds only; the same stop in the facts stage is left out because it would reach live posts on a margin of one statement",
    "finding_commit": "d059b732107289ee9000aa22def42a964e5a2cbd",
    "pr": "758"
+  },
+  {
+   "at": "2026-12-26T10:10:52+00:00",
+   "status": "CLOSED",
+   "key": "509d07856763a94d",
+   "reason": "independently verified",
+   "finding_commit": "b483f9cd3da2a27eecf2466443dccc8253e4da1a"
   }
  ]
 }
