@@ -20,7 +20,7 @@
   },
   {
    "role": "headline",
-   "text": "Gold loan growth",
+   "text": "Retail gold loan",
    "px": 96,
    "l": 60,
    "r": 1020,
@@ -38,7 +38,7 @@
   },
   {
    "role": "headline",
-   "text": "falls from 101%",
+   "text": "growth slows",
    "px": 96,
    "l": 60,
    "r": 1020,
@@ -74,29 +74,11 @@
   },
   {
    "role": "copy",
-   "text": "It slowed from March to October. RBI is",
+   "text": "That was October, against 101% in March. Gold",
    "px": 44,
    "l": 60,
    "r": 1020,
    "t": 517,
-   "b": 570,
-   "cite": "",
-   "bleed": false,
-   "hero": false,
-   "sub": true,
-   "fams": [
-    "Inter"
-   ],
-   "lh": 1.205,
-   "squeeze": 0
-  },
-  {
-   "role": "copy",
-   "text": "weighing relief, as cheaper gold can cover",
-   "px": 44,
-   "l": 60,
-   "r": 1020,
-   "t": 570,
    "b": 623,
    "cite": "",
    "bleed": false,
@@ -110,12 +92,30 @@
   },
   {
    "role": "copy",
-   "text": "less of what borrowers owe.",
+   "text": "prices have fallen, and RBI may ease rules for",
    "px": 44,
    "l": 60,
    "r": 1020,
    "t": 623,
    "b": 676,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "gold loan borrowers and lenders.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 676,
+   "b": 729,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -159,7 +159,7 @@
  "title": [
   {
    "l": 60,
-   "r": 819.1875,
+   "r": 738.3125,
    "t": 187,
    "b": 303,
    "family": "Inter",
@@ -167,15 +167,15 @@
   },
   {
    "l": 60,
-   "r": 248.828125,
+   "r": 398.984375,
    "t": 283,
    "b": 399,
    "family": "Inter",
    "bridge": 4.5
   },
   {
-   "l": 248.828125,
-   "r": 737.453125,
+   "l": 398.984375,
+   "r": 662.984375,
    "t": 283,
    "b": 399,
    "family": "Inter",
