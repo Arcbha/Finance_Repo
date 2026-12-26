@@ -14,6 +14,14 @@
    "key": "509d07856763a94d",
    "reason": "Taken in part as E-507, not merged yet: the free check before a test build. The stop in the facts stage is left out, because it would reach live posts and the margin is one statement (3 refused, 4 finished)",
    "finding_commit": "50ceeaf230574b1916c388d5fbc5562c9d4a06e7"
+  },
+  {
+   "at": "2026-12-26T09:37:49+00:00",
+   "status": "IMPLEMENTED",
+   "key": "509d07856763a94d",
+   "reason": "Merged in PR 758 (E-507) for test builds only; the same stop in the facts stage is left out because it would reach live posts on a margin of one statement",
+   "finding_commit": "d059b732107289ee9000aa22def42a964e5a2cbd",
+   "pr": "758"
   }
  ]
 }
