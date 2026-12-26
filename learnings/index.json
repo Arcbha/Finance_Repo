@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 3,
+  "SUBMITTED": 4,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -3237,6 +3237,38 @@
    ]
   },
   {
+   "id": "A2-20261226-the-largest-named-costs-get-their-own-band-in-a-reel",
+   "title": "The largest named costs get their own band in a reel",
+   "area": "engine/flow_build.py, engine/flow_filing.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261226-show-the-named-costs-inside-a-reel-s-other-running-costs",
+   "submitted_at": "2026-12-26T08:21:32+00:00",
+   "updated_at": "2026-12-26T08:21:32+00:00",
+   "revision": 1,
+   "key": "f787504b8e91eecb",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-the-largest-named-costs-get-their-own-band-in-a-reel/test_flow_costs.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-the-largest-named-costs-get-their-own-band-in-a-reel/flow-costs.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:21:32+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
    "id": "A2-20261226-two-false-refusals-bought-a-second-cover-call-a-comma-after",
    "title": "Two false refusals bought a second cover call, a comma after a figure and a filing read as no event",
    "area": "engine/creative_director.py, engine/cover_build.py, engine/poster.py",
@@ -3520,9 +3552,9 @@
    "title": "Show the named costs inside a reel's other running costs",
    "area": "engine/flow_filing.py, engine/flow_build.py",
    "priority": "P2",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261226-the-largest-named-costs-get-their-own-band-in-a-reel",
    "assigned_at": "2026-12-26T06:55:25+00:00"
   },
   {

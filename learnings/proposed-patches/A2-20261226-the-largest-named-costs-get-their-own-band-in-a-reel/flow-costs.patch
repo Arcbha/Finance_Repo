@@ -1,0 +1,215 @@
+diff --git a/engine/flow_build.py b/engine/flow_build.py
+index 47f867ddf..7d3bee2ea 100644
+--- a/engine/flow_build.py
++++ b/engine/flow_build.py
+@@ -163,7 +163,11 @@ def items(q):
+             "operating": q["revenue"] - (q["total_expenses"] - q["finance"] - q["depreciation"])}
+ 
+ 
+-NAMES = {"goods": "Materials & goods", "running": "Other running costs", "staff": "Staff", "wear": "Depreciation & interest", "interest": "Interest",
++# the filing's own names for costs inside "Other running costs" (flow_filing.NAMED), in a viewer's words
++COSTS = {"fuel": "Fuel", "power": "Power & fuel", "delivery": "Delivery", "aircraft": "Aircraft rent & upkeep", "upkeep": "Repairs & maintenance", "airport": "Airport fees",
++         "network": "Running the network", "licence": "Licence fees", "freight": "Freight", "ads": "Advertising", "exchange": "Currency loss"}
++HEAVY, WIDE = 30, 10       # other running costs above ₹30 of ₹100 hide the story; a named cost needs ₹10 to be drawn alone
++NAMES = {**COSTS, "goods": "Materials & goods", "running": "Other running costs", "staff": "Staff", "wear": "Depreciation & interest", "interest": "Interest",
+          "tax": "Tax", "profit": "Profit", "operating": "Operating profit", "oneoff": "One-offs & other items",
+          "loss": "Loss", "taxcredit": "Tax credit", "other": "Other income", "sales": "Sales"}
+ 
+@@ -182,13 +186,21 @@ def band_name(k, b):
+     return NAMES[k]
+ 
+ 
+-def split(q, look):
++def told(q):
++    """the named costs look A draws alone, largest first, two at most; [] keeps the band whole"""
++    each = {k: 100 * v / q["revenue"] for k, v in (q.get("named") or {}).items() if k in COSTS}
++    return sorted((k for k, v in each.items() if v >= WIDE), key=each.get, reverse=True)[:2] if 100 * items(q)["running"] / q["revenue"] >= HEAVY else []
++
++
++def split(q, look, names=()):
+     """{in, out, base}: ₹ crore. A: everything that came in → costs, tax, profit. B: sales → running costs, operating profit"""
+     it = items(q)
+     if look == "B":
+         out = {k: it[k] for k in ("goods", "running", "staff", "operating") if it[k]}
+         return {"in": {"sales": q["revenue"]}, "out": out, "base": q["revenue"]}
+-    ins, out = {"sales": q["revenue"]}, {k: it[k] for k in ("goods", "running", "staff", "wear", "interest") if it[k]}
++    named = {k: q["named"][k] for k in names}
++    it["running"] -= sum(named.values())
++    ins, out = {"sales": q["revenue"]}, {k: v for k in ("goods", *names, "running", "staff", "wear", "interest") if (v := {**it, **named}[k])}
+     (ins if it["other"] >= 0 else out)["other" if it["other"] >= 0 else "oneoff"] = abs(it["other"])
+     base = sum(ins.values())                       # what came in; a loss is drawn as an inflow beside it
+     if it["tax"] >= 0:
+@@ -219,7 +231,8 @@ def printed(ins, outs):
+ def bands(pack, filing, look):
+     """what the chart draws, per ₹100, with last year's figure for each band when the filing's year-ago column held"""
+     latest = pack["latest"]
+-    cur = split(filing["quarters"][latest], look)
++    names = told(filing["quarters"][latest]) if look == "A" else []
++    cur = split(filing["quarters"][latest], look, names)
+     per = lambda s: {side: {k: 100 * v / s["base"] for k, v in s[side].items()} for side in ("in", "out")}  # noqa: E731
+     now = per(cur)
+     folded = []
+@@ -234,7 +247,10 @@ def bands(pack, filing, look):
+             now["out"][last] = now["out"].get(last, 0) + now["out"].pop(k)
+             folded.append(NAMES[k].lower())
+     ago = next((k for k in filing["quarters"] if k != latest), None)
+-    then = split(filing["quarters"][ago], look) if ago else {"in": {}, "out": {}, "base": 1}
++    alike = ago and all(k in (filing["quarters"][ago].get("named") or {}) for k in names)
++    then = split(filing["quarters"][ago], look, names if alike else ()) if ago else {"in": {}, "out": {}, "base": 1}
++    if ago and not alike:                          # last year's whole band is not this year's rest
++        then["out"].pop("running", None)
+     if ago and cur["base"] == cur["in"]["sales"]:  # this quarter's ₹100 is sales alone, so last year's is too
+         then["base"] = then["in"]["sales"]
+     was = per(then)
+@@ -257,7 +273,7 @@ def finding(b):
+         return "loss"
+     if kept in val and kept in b["was"] and abs(val[kept] - b["was"][kept]) >= 1:
+         return kept
+-    moved = {k: abs(v - b["was"][k]) for k, v in b["out"].items() if k in b["was"] and k in ("goods", "running", "staff")}
++    moved = {k: abs(v - b["was"][k]) for k, v in b["out"].items() if k in b["was"] and k in ("goods", "running", "staff", *COSTS)}
+     big = max(moved, key=moved.get, default=None)
+     if big and moved[big] >= 2:
+         return big
+@@ -275,6 +291,7 @@ def choose_look(slug, b_ok):
+ SAY = {"goods": ("spends", "on materials and goods"), "running": ("spends", "on other running costs"), "staff": ("spends", "on staff"),
+        "wear": ("spends", "on depreciation and interest"), "interest": ("spends", "on interest"),
+        "tax": ("pays", "in tax"), "oneoff": ("spends", "on one-offs"),
++       **{k: ("spends", "on " + v.lower().replace("&", "and")) for k, v in COSTS.items()}, "network": ("spends", "on running the network"), "exchange": ("loses", "on currency"),
+        "profit": ("keeps", "as profit"), "operating": ("keeps", "as operating profit")}
+ 
+ 
+@@ -558,7 +575,7 @@ def chart(slug, f, b, point, w):
+ def sources(f):
+     """house rule: two independent sources, each with the figures it prints"""
+     fil, latest = f["filing"], f["pack"]["latest"]
+-    line = lambda q: ", ".join(f"{k.replace('_', ' ')} {v:,.2f}" for k, v in fil["quarters"][q].items() if v is not None)  # noqa: E731
++    line = lambda q: ", ".join(f"{k.replace('_', ' ')} {v:,.2f}" for k, v in {**fil["quarters"][q], **(fil["quarters"][q].get("named") or {}), "named": None}.items() if v is not None)  # noqa: E731
+     return [{"name": f"{f['name']} · {f['pack']['basis']} financial results, {latest} quarter (company filing, page {fil['page']})",
+              "url": fil["url"], "figures": "₹ crore. " + " | ".join(f"{q}: {line(q)}" for q in fil["quarters"])},
+             {"name": f["pack"]["source"]["name"], "url": f["pack"]["source"]["url"],
+diff --git a/engine/flow_filing.py b/engine/flow_filing.py
+index e70240fa4..c8b7440a6 100644
+--- a/engine/flow_filing.py
++++ b/engine/flow_filing.py
+@@ -216,6 +216,39 @@ def with_parts(rows, text):
+     return rows
+ 
+ 
++# the cost lines a filing may name inside Screener's "Other Expenses", in words a viewer knows; a line that fits none stays unnamed
++NAMED = {
++    "power": r"power\s*(?:,|and|&)\s*fuel|electricity", "fuel": r"fuel", "delivery": r"deliver", "aircraft": r"supplementary\s+rental|aircraft\s+(?:repair|maintenance)", "upkeep": r"repair|maintenance",
++    "airport": r"airport", "network": r"network\s+operating", "licence": r"licen[cs]e\s+fee|spectrum", "freight": r"freight",
++    "ads": r"adver\w*|ad\W{0,3}ert\w*|sales\s+promotion", "exchange": r"foreign\s+exchange\s+loss",
++}
++OWN_BAND = ("materials", "purchases", "inventory", "staff", "finance", "depreciation", "excise")
++
++
++def named_costs(text, scale, idx, want):
++    """{name: ₹ crore} of the filing's own cost lines inside "Other Expenses" (`want`), or {} when the lines that have no band of their own
++    do not add up to it: then the band stays whole. IndiGo's other costs were ₹78 of every ₹100 and hid the fuel"""
++    lines = [x for x in text.splitlines() if x.strip()]
++    for i, head in enumerate(lines):
++        if not re.match(r"\W*(?:\w{1,4}\W+)?expenses?\s*:?\s*$", head, re.I):
++            continue
++        end = next((j for j in range(i + 1, min(i + 26, len(lines))) if re.search(ROWS["total_expenses"], lines[j], re.I)), None)
++        rows, named = [], {}
++        for line in lines[i + 1:end] if end else []:
++            m = re.search(r"[A-Za-z][^\d]*", line)
++            got = numbers(re.sub(r"^\W*\(.*?\)", "", re.sub(r"\((?:refer|net)[^)]*\)", " ", line[m.start():], flags=re.I))) if m else []
++            if len(got) <= idx or any(re.search(ROWS[k], line, re.I) for k in OWN_BAND):
++                continue
++            v = got[idx] * scale
++            rows.append(v)
++            key = next((k for k, pat in NAMED.items() if re.search(pat, line, re.I)), None)
++            if key:
++                named[key] = named.get(key, 0) + v
++        if named and near(sum(rows), want, 2.0):
++            return {k: round(v, 2) for k, v in named.items() if v > 0}
++    return {}
++
++
+ def confirm(pack, pages_):
+     """→ ({unit, page, quarters: {quarter: figures in ₹ crore}}, "") or (None, why). The latest quarter must hold; the year-ago
+     column is added when it holds too."""
+@@ -232,11 +265,15 @@ def confirm(pack, pages_):
+                         if miss != "revenue":
+                             best = f"page {n + 1}: revenue matches but not {miss}"
+                         continue
++                    other = lambda k: (pack["quarters"][k].get("expense_lines") or {}).get("Other Expenses")  # noqa: E731
++                    tell = lambda k, at, fig: fig.update(named=x) if other(k) and (x := named_costs(text, scale, at, other(k))) else None  # noqa: E731
++                    tell(latest, idx, got)
+                     out = {"unit": unit, "page": n + 1, "column": idx + 1, "quarters": {latest: got}}
+                     for ya in others:
+                         for j in range(idx + 6):
+                             prev, _ = column(rows, scale, j, pack["quarters"][ya])
+                             if prev:
++                                tell(ya, j, prev)
+                                 out["quarters"][ya] = prev
+                                 break
+                     return out, ""
+diff --git a/engine/test_flow_costs.py b/engine/test_flow_costs.py
+new file mode 100644
+index 000000000..3f90d29e6
+--- /dev/null
++++ b/engine/test_flow_costs.py
+@@ -0,0 +1,60 @@
++"""the named costs inside a reel's "Other running costs" (26 December): drawn only when the filing's lines add up to Screener's Other Expenses"""
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import flow_build as fb  # noqa: E402
++import flow_filing as ff  # noqa: E402
++
++PAGE = """Revenue from operations  1,000.0  900.0
++Other income  30.0  20.0
++Expenses
++Aircraft fuel expenses  300.0  250.0
++Supplementary rentals and aircraft repair and maintenance (net)  150.0  140.0
++Airport fees and charges  50.0  45.0
++Employee benefits expense  100.0  90.0
++Finance costs  20.0  19.0
++Depreciation and amortisation expense  50.0  49.0
++Other expenses  100.0  90.0
++Total expenses  770.0  683.0
++Profit before tax  260.0  237.0
++Profit for the period  200.0  177.0
++"""
++NOW = {"revenue": 1000, "expenses": 700, "interest": 20, "depreciation": 50, "pbt": 260, "net_profit": 200, "other_income": 30,
++       "expense_lines": {"Employee Cost": 100, "Other Expenses": 600}}
++AGO = {"revenue": 900, "expenses": 615, "interest": 19, "depreciation": 49, "pbt": 237, "net_profit": 177, "other_income": 20,
++       "expense_lines": {"Employee Cost": 90, "Other Expenses": 525}}
++
++
++def bands(page=PAGE, look="A", **now):
++    pack = {"latest": "Sep 2026", "quarters": {"Sep 2026": {**NOW, **now}, "Sep 2025": AGO}}
++    got, why = ff.confirm(pack, [page])
++    assert got, why
++    return fb.bands(pack, got, look)
++
++
++def test_the_two_largest_named_costs_get_a_band_and_the_rest_adds_up():
++    b = bands()
++    assert {k: b["crore"][k] for k in ("fuel", "aircraft", "running")} == {"fuel": 300, "aircraft": 150, "running": 150}
++    assert "airport" not in b["out"] and round(sum(b["out"].values()), 1) == round(sum(b["in"].values()), 1) == 100
++    assert b["was"]["fuel"] == round(100 * 250 / 920, 1)
++    assert fb.band_name("fuel", b) == "Fuel" and "on fuel" in " ".join(fb.own_title("IndiGo", "fuel", b, 99))
++
++
++def test_lines_that_do_not_add_up_keep_the_band_whole():
++    for page in (PAGE.replace("Airport fees and charges  50.0", "Airport fees and charges  53.0"), PAGE.replace("Airport fees and charges  50.0  45.0\n", "")):
++        b = bands(page)
++        assert "fuel" not in b["out"] and b["crore"]["running"] == 600
++    assert "fuel" not in bands(expense_lines={"Employee Cost": 100})["out"]                 # Screener shows no such line to hold it against
++
++
++def test_a_year_ago_without_the_names_compares_no_rest():
++    b = bands(PAGE.replace("50.0  45.0", "50.0  55.0"))
++    assert "fuel" in b["out"] and not {"fuel", "running"} & set(b["was"]) and "staff" in b["was"]
++
++
++def test_small_bands_and_look_b_stay_as_they_were():
++    page = PAGE.replace("Aircraft fuel expenses  300.0  250.0", "Purchases of stock-in-trade  310.0  250.0").replace("Supplementary rentals and aircraft repair and maintenance (net)  150.0", "Fuel  140.0")
++    b = bands(page, expense_lines={"Employee Cost": 100, "Material Cost": 310, "Other Expenses": 290})
++    assert b["crore"]["running"] == 290 and "fuel" not in b["out"]
++    assert set(bands(look="B")["out"]) == {"running", "staff", "operating"}
