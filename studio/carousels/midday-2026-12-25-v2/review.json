@@ -1,0 +1,97 @@
+{
+ "slug": "midday-2026-12-25-v2",
+ "export": "290d2997963927f0",
+ "defects": [
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Sebi proposes a start date for 1,000 companies”: The slide does not say what starts, and the body never clearly says which companies make up the 1,000."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“The biggest listed companies outside benchmark indices would start on July 1, 2027.”: 'Benchmark indices' is not explained, and I had to guess which companies these are and what they would start."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“What matters is which events would trigger the block.”: 'The block' has not been introduced on this slide, and the events are not named here."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Sebi proposed a phased rollout of the extended framework after index constituents, from July 1, 2027.”: 'Extended framework' and 'index constituents' are unexplained jargon, and no earlier line says when index companies start."
+  },
+  {
+   "slide": 2,
+   "area": "repeat",
+   "what": "July 1, 2027 told on slides [2, 2]: Both body paragraphs give the same start date and rollout, and the second adds only jargon."
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "Say which companies are meant and what starts, in plain words."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“today the freeze covers only closures for declaring financial results”: 'Closures' is never explained. I had to guess it means periods when trading is shut before results."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“A PAN is flagged when a trading window pauses.”: It does not say whose PAN is flagged or who flags it, and 'trading window' is never explained."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“Sebi wants to block insider trading linked to UPSI events.”: 'UPSI' is never expanded or explained."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“Firms listing after the circular would start on the second quarter's first day after they list.”: The wording is tangled. I had to guess that it means the first day of the second quarter after listing, and 'the circular' has not been introduced yet."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“the clock runs from its listing quarter”: 'The clock' is a metaphor I had to decode, and it does not say what it is counting down to."
+  },
+  {
+   "slide": 5,
+   "area": "repeat",
+   "what": "listing quarter told on slides [5, 5]: The headline and both paragraphs tell the same listing-quarter rule, with nothing clearer the second time."
+  },
+  {
+   "slide": 5,
+   "area": "desk",
+   "what": "Replace the foreign-looking bell ceremony and flags with an Indian company's listing-day bell scene, without foreign flags."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Sebi proposes October 1, 2027 for the next batch”: The slides never say which companies are in the 'next batch', and the previous slide was about new listings."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“spreading the regulator's wider net in steps”: 'Wider net' is a metaphor I had to decode."
+  },
+  {
+   "slide": 6,
+   "area": "repeat",
+   "what": "October 1, 2027 told on slides [6, 6]: The headline, subheading and body all say the next batch starts later, without saying who is in it."
+  },
+  {
+   "slide": 6,
+   "area": "freshness",
+   "what": "glass office towers at dusk",
+   "fix": "A painted queue of company nameplate doors, with the second group waiting behind a low rope."
+  },
+  {
+   "slide": 6,
+   "area": "desk",
+   "what": "Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope."
+  }
+ ]
+}

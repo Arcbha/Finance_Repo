@@ -564,7 +564,10 @@
     "picture band across the top under the wordmark, over headline and text",
     "centred headline over a numbered list",
     "photo band along the foot under text",
-    "photo band across the top over the headline, slides 3 to 7"
+    "photo band across the top over the headline, slides 3 to 7",
+    "headline and text over a foot photo band of packed trading-desk rows, slide 2",
+    "headline over a three-row list with a foot photo band, slide 4",
+    "photo band across the top over headline and two text blocks, slides 5 and 6"
    ],
    "concepts": [
     "block",
@@ -11986,6 +11989,60 @@
     "stone",
     "zone"
    ]
+  },
+  "E1218": {
+   "name": "painted family on a scooter halted at a striped boom barrier, cover",
+   "aliases": [
+    "painted family sharing a snack tin under a striped boom barrier before trading screens, slide 3"
+   ],
+   "concepts": [
+    "barrier",
+    "boom",
+    "cover",
+    "family",
+    "halt",
+    "paint",
+    "scooter",
+    "strip"
+   ]
+  },
+  "E1219": {
+   "name": "man facing monitors with a red cross box, slide 4",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "cros",
+    "fac",
+    "figure",
+    "monitor",
+    "red"
+   ]
+  },
+  "E1220": {
+   "name": "suited men around a brass listing bell before hanging flags, slide 5",
+   "aliases": [],
+   "concepts": [
+    "around",
+    "before",
+    "bell",
+    "bras",
+    "flag",
+    "hang",
+    "list",
+    "men",
+    "suit"
+   ]
+  },
+  "E1221": {
+   "name": "government building with a flag in a foot band, slide 7",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "flag",
+    "foot",
+    "government",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -14730,6 +14787,27 @@
     "crowded bank counter queue photo",
     "empty boardroom with city window photo across the upper half",
     "large follow headline over a seal and signature row"
+   ]
+  },
+  "midday-2026-12-25-v2": {
+   "elements": [
+    "E1218",
+    "E039",
+    "E1219",
+    "E1220",
+    "E1166",
+    "E1221"
+   ],
+   "phrases": [
+    "painted family on a scooter halted at a striped boom barrier, cover",
+    "painted family sharing a snack tin under a striped boom barrier before trading screens, slide 3",
+    "headline and text over a foot photo band of packed trading-desk rows, slide 2",
+    "headline over a three-row list with a foot photo band, slide 4",
+    "man facing monitors with a red cross box, slide 4",
+    "suited men around a brass listing bell before hanging flags, slide 5",
+    "glass office towers at dusk",
+    "photo band across the top over headline and two text blocks, slides 5 and 6",
+    "government building with a flag in a foot band, slide 7"
    ]
   }
  }

@@ -1,9 +1,26 @@
 {
-  "status": "running",
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "  slide 6 · repeat: October 1, 2027 told on slides [6, 6]: The headline, subheading and body all say the next batch starts later, without saying who is in it.",
+    "  slide 6 · freshness: glass office towers at dusk → A painted queue of company nameplate doors, with the second group waiting behind a low rope.",
+    "  slide 6 · desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope."
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 49.9,
+      "rc": 1
+    }
+  ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/audit.txt": "e19790cf753b7bfa9ce510ccff517c69461a2e7fefa7677a5c8547ec6de20add"
   },
-  "at": "2026-12-26T13:09:23+00:00",
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/desk.md": "f6bdcb69c188a28b157ee821b9e3e138c5ebbebc20704d370c1dedbb57cf4554",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/cold-read.json": "bbd03aa23b71a4029e6225074428523fd3487aa20273152492b3567756c4b0ab"
+  },
+  "at": "2026-12-26T13:10:13+00:00",
   "req": "build-20261226-173006-midday-2026-12-25-v2",
   "attempt": "51951209724.1"
 }

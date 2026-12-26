@@ -59,5 +59,62 @@
    "why": "first review of this post",
    "slides": []
   }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T13:10:12+00:00",
+   "req": "build-20261226-173006-midday-2026-12-25-v2",
+   "attempt": "51951209724.1",
+   "action": "full",
+   "slides": [],
+   "engine": "6c19681940e7",
+   "files": {
+    "01.png": "66d6b60e4dfd08acc8a34c1e903c2f13dd28ccbd127fa27439cea8472f4f482b",
+    "02.png": "472e83c5f0f3d6535a38e4a256dea2ce235ea5d9a01628375f1e6d4b9e2a8006",
+    "03.png": "44162e64125e0a19234af7ea99de1533679ce8a2c6cdc449a479ef761819f2a4",
+    "04.png": "9f664ffcd90d1c12b455dd5d997f0ca57d34a7d8fbccdc359d72e1588857321b",
+    "05.png": "069b601e21145ce6ef169ecc7d2f6f0beaa8693efb5c94b9c923ca0a24e4002a",
+    "06.png": "713810c676326285eed7c20ef2c2138d0af8bc0f30aa1e63f9edd18ef6fe936a",
+    "07.png": "95352fdb6c65e8082803d782917d876235842e5793b0d276eecdedfbfe0e6077",
+    "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
+   },
+   "blocking": [
+    {
+     "id": "s2-copy-repeat",
+     "slide": 2,
+     "what": "July 1, 2027 is told twice (slides [2, 2]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "listing quarter is told twice (slides [5, 5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "October 1, 2027 is told twice (slides [6, 6]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Replace the dusk glass towers with a painted queue of company doors, the second group waiting behind a rope."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Replace the foreign-looking bell ceremony and flags with an Indian company's listing-day bell scene, without foreign flags."
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Say which companies are meant and what starts, in plain words."
+    },
+    {
+     "id": "s6-picture-seen-in-recent-posts",
+     "slide": 6,
+     "what": "seen in recent posts: do not show glass office towers at dusk; show A painted queue of company nameplate doors, with the second group waiting behind a low rope."
+    }
+   ]
+  }
  ]
 }
