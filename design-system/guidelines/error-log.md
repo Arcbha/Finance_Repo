@@ -3942,3 +3942,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: `still_cover.forget` clears the old state when a new loop is asked for. It kept the free loop only when refusals were noted, and a passed loop has none.
 - Rule: a cover on its free loop stays on it, as long as code can still move the subject.
 - Check: engine/test_afloat.py.
+
+## E-586 · 2026-12-27 · A cover with new words was compared with its old picture
+- Symptom: evening-2026-12-26-v2: the cover's words were edited, and both loops failed "the loop must open on the finished poster" (difference 15). Two smaller edits (Jakson, India-EU) passed under the limit and left an old poster.png behind.
+- Cause: the loop draws the page as it is now and compares it with poster.png, which only `poster.py render` draws.
+- Rule: `poster.py loop` draws the poster again first when a line it was drawn with is no longer on its page.
+- Check: engine/test_old_words.py.
