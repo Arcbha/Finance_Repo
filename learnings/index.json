@@ -1,9 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 2,
+  "ACCEPTED": 1,
   "ADAPTED": 1,
-  "CLOSED": 43,
+  "CLOSED": 44,
   "DEFERRED": 6,
   "IMPLEMENTED": 1,
   "REVIEWED": 4,
@@ -2829,15 +2829,15 @@
    "title": "Cover words that need a box are already caught on current main; the last four clip stops had other causes",
    "area": "engine/cover_build.py, engine/produce_end.py, engine/poster.py",
    "priority": "P2",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Agreed: E-439 and E-458 on main already flag these covers and give them a layout without the box; the other clip stops had other causes. Nothing to build",
    "prs": [],
    "outcome": null,
    "related": "A1-20261226-flag-cover-words-that-need-a-box-before-the-clip-is-bought",
    "submitted_at": "2026-12-26T07:20:04+00:00",
-   "updated_at": "2026-12-26T07:25:25+00:00",
+   "updated_at": "2026-12-26T07:25:28+00:00",
    "revision": 1,
    "key": "c34a6a0b97404e47",
    "files": {
@@ -2855,6 +2855,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T07:25:25+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T07:25:28+00:00",
      "by": "account-1"
     }
    ]
@@ -3318,8 +3323,8 @@
    "title": "Flag cover words that need a box before the clip is bought",
    "area": "engine/poster.py, engine/compose.py",
    "priority": "P1",
-   "status": "DELIVERED",
-   "owner": "account-1",
+   "status": "DONE",
+   "owner": null,
    "finding": "A2-20261226-cover-words-that-need-a-box-are-already-caught-on-current-ma",
    "assigned_at": "2026-12-26T06:55:09+00:00"
   },
