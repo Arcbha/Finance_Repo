@@ -1,0 +1,152 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No price move: a filing. The mood is curious and bright, neither gain nor loss, so green and red stay off the cover.",
+  "news": "Scripbox Wealth Managers Limited confidentially filed its draft red herring prospectus with Sebi, a key step towards a proposed IPO (F01).",
+  "brand": "Taste sheet 20261128-191440-shots-43: a seated reader in clean ink line and flat, sunny colour.",
+  "sector": "Online wealth management: cobalt marks the closed folder, the one thing investors want to open.",
+  "moment": "Midday: flat, high, shadow-light daylight on a clear lemon field.",
+  "hook_word": "'privately' in cobalt on lemon, about 6:1; the rest of the claim in ink, about 13:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0028",
+   "p0464",
+   "p0007"
+  ],
+  "how": "p0028: its yellow and navy pairing is kept, with the yellow softened to a lemon field and the navy lifted to cobalt. p0464: its pale yellow steers the lemon away from gold. p0007: its red is warmed to a tomato used only on the ribbon. No seed is copied."
+ },
+ "theme": "lemon-midday-cobalt-folder",
+ "accent": "#2F5BEA",
+ "accent_text": "#1F45B8",
+ "accent_hi": "#4B74F5",
+ "counter": "#F0523D",
+ "counter_text": "#B3243B",
+ "counter_hi": "#FF6B55",
+ "gain": "#0B6B4F",
+ "loss": "#B3243B",
+ "ground": [
+  "#FAFBFD",
+  "#FFF6BF",
+  "#E6ECFA"
+ ],
+ "base": "#FAFBFD",
+ "type": "#121A2E",
+ "type_soft": "#414B63",
+ "scrim": "rgba(250,251,253,0.92)",
+ "hairline": "rgba(18,26,46,0.16)",
+ "roles": {
+  "lemon": {
+   "hex": "#FBE56B",
+   "role": "Cover FIELD only: the flat midday ground behind the type; ink about 13:1."
+  },
+  "cobalt": {
+   "hex": "#2F5BEA",
+   "role": "OBJECT paint: the closed folder, on the cover and slide 3."
+  },
+  "cobalt_text": {
+   "hex": "#1F45B8",
+   "role": "The tension word and key figures as text; about 6:1 on lemon."
+  },
+  "tomato": {
+   "hex": "#F0523D",
+   "role": "OBJECT paint only: the ribbon that keeps the folder shut. Never text."
+  },
+  "pale_lemon": {
+   "hex": "#FFF6BF",
+   "role": "Inner-slide ground that carries the cover field forward."
+  },
+  "periwinkle": {
+   "hex": "#E6ECFA",
+   "role": "Inner-slide ground that carries the folder's blue forward."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#121A2E",
+  "wordmark": "#121A2E",
+  "date": "#121A2E",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFBFD",
+   "#E6ECFA"
+  ],
+  "type": "#121A2E",
+  "type_soft": "#414B63",
+  "accent_role": "1F45B8 for key figures and the folder",
+  "counter_role": "B3243B for falls only; 0B6B4F for rises",
+  "hairline": "rgba(18,26,46,0.16)"
+ },
+ "seedream": "Contemporary editorial illustration, clean confident dark navy ink outlines of even weight, flat colour fills with light paper grain, clear lemon yellow background, cobalt blue and tomato red accents, bright midday light, simple large shapes, no text, no letters, no logos",
+ "seedream_c": "Real studio photograph, vertical fluted glass, soft lemon yellow backlight, one cobalt blue object blurred behind the glass, crisp glass ridges, clean commercial lighting, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FBE56B",
+    "accent": "#2F5BEA"
+   },
+   "note": "Cover a: lemon field, cobalt folder, tomato ribbon, ink type. Cover c: lemon-lit fluted glass with a cobalt folder behind it."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFBFD",
+    "accent": "#1F45B8"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFF6BF",
+    "accent": "#1F45B8"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E6ECFA",
+    "accent": "#1F45B8"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFBFD",
+    "accent": "#1F45B8"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FFF6BF",
+    "accent": "#1F45B8"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E6ECFA",
+    "accent": "#1F45B8"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FAFBFD",
+    "accent": "#1F45B8"
+   }
+  }
+ },
+ "rhythm": "1 lemon · 2 paper · 3 pale lemon · 4 periwinkle · 5 paper · 6 pale lemon · 7 periwinkle · 8 paper",
+ "rejected": "Teal, mint, lilac and pink grounds, and orange cloth: all rest after the recent posts. Cream and tan are barred by the house rules. Red for the tension word would read as a loss.",
+ "approved": [
+  "#121A2E",
+  "#414B63",
+  "#FBE56B",
+  "#2F5BEA",
+  "#1F45B8",
+  "#F0523D",
+  "#FAFBFD",
+  "#FFF6BF",
+  "#E6ECFA",
+  "#0B6B4F",
+  "#B3243B"
+ ],
+ "madeBy": "creative-director"
+}

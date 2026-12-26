@@ -768,6 +768,118 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-24-v3",
+   "kind": "carousel",
+   "title": "Scripbox Wealth Managers files IPO papers privately",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-24-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-24-v3/out/08.png"
+    }
+   ],
+   "caption": "Scripbox Wealth Managers has filed for a possible listing, but you can’t read the draft yet.",
+   "rendered": "2026-12-26T02:39:57Z",
+   "created": "2026-12-26T02:24:13Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "midday-2026-12-24-v3-cover",
+    "chosen": "a",
+    "why": "Option a tells the news fastest on a phone: one curious face and one folder that is clearly tied shut. It has a large quiet field for the claim, a simple two-handed movement and a natural second scene for slide 3. Option c is striking, but its blurred folder takes longer to read.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The folder she can't open",
+      "idea": "An investor holds a huge folder tied shut with a ribbon and peers over its top edge. The filing exists, but she cannot read it yet.",
+      "beats": "Read the claim, meet her curious eyes, then see the ribbon holding the folder shut.",
+      "src": "studio/posters/midday-2026-12-24-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Behind the fluted glass",
+      "idea": "A person holds a cobalt folder behind fluted glass. You can tell the document is there, but the glass keeps you from reading it.",
+      "beats": "Read the claim, spot the blue folder through the glass, then learn from the dek why it is blurred.",
+      "src": "studio/posters/midday-2026-12-24-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "✓ 9 elements recorded for midday-2026-12-24-v3 (a wrong merge: re-record that phrase with a trailing ! to keep it separate)",
+    "0 finding(s), by slide → studio/carousels/midday-2026-12-24-v3/review.json",
+    "resting elements used: skyline of bars along the foot (evening-2026-12-21-v5, midday-2026-12-20-v3)"
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 1.0,
+      "minutes": 2.5
+     }
+    },
+    "tokens": {
+     "input": 16,
+     "output": 18881,
+     "cache_read": 649,
+     "cache_write": 59696,
+     "total": 79242
+    },
+    "minutes": 2.5,
+    "failovers": 0,
+    "finished": "2026-12-26T02:40:09+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "evening-2026-12-24-v2",
    "kind": "carousel",
    "title": "PhonePe swings to a ₹201 crore net profit",

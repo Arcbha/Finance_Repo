@@ -1,0 +1,420 @@
+{
+ "facts-5b1419c11476918edb35": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T02:24:16+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "reply": {
+   "id": "3144c3b2-a67d-4de1-af63-7c45af5935b9",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Bengaluru-based Scripbox Wealth Managers Limited confidentially filed its draft red herring prospectus with Sebi under the regulator's pre-filing route, a key step towards a proposed IPO.\", \"who\": \"Indian retail investors tracking IPO pipeline\", \"sources\": [\"S01\"], \"why\": \"Scripbox filed its DRHP with Sebi under the pre-filing route.\", \"background\": \"A confidential pre-filing lets a company file IPO papers with Sebi without public disclosure.\", \"compare\": \"\"}, {\"id\": \"F02\", \"text\": \"As of September 30, 2026, Scripbox is trusted by nearly 60,000 active client families to manage over Rs 22,000 crore in assets.\", \"who\": \"Clients and investors assessing Scripbox's scale\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Scripbox is a digital wealth manager founded in 2012 offering mutual fund distribution, RIA and PMS.\", \"compare\": \"\"}, {\"id\": \"F03\", \"text\": \"At an extraordinary general meeting held on October 19, shareholders approved changing the name from Scripbox Wealth Managers Private Limited to Scripbox Wealth Managers Limited, along with amendments to its constitutional documents.\", \"who\": \"Existing and prospective Scripbox shareholders\", \"sources\": [\"S01\"], \"why\": \"Shareholders approved the conversion ahead of a planned IPO.\", \"background\": \"A private company must convert to a public limited company before an IPO.\", \"compare\": \"\"}, {\"id\": \"F04\", \"text\": \"In June, Scripbox acquired the mutual fund distribution business of Delhi-based Bluechip Capital, bringing in clients and employees of the three-decade-old firm; Bluechip managed more than Rs 1,000 crore in assets, Scripbox chief executive Shinghal told ET at the time.\", \"who\": \"Investors assessing Scripbox's growth strategy\", \"sources\": [\"S01\"], \"why\": \"Scripbox acquired Bluechip Capital's mutual fund distribution business.\", \"background\": \"Bluechip Capital is a three-decade-old Delhi-based firm in mutual fund distribution.\", \"compare\": \"\"}, {\"id\": \"F05\", \"text\": \"Scripbox raised about $59 million in equity funding from Accel, Omidyar Network, and Nippon Life Insurance, among others.\", \"who\": \"Investors weighing Scripbox's backing\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Scripbox is an Accel-backed digital wealth manager founded in 2012.\", \"compare\": \"\"}, {\"id\": \"F06\", \"text\": \"ET reported in April 2025 that Scripbox was seeking around $20 million at a valuation of $200 million, with cofounder Singhal confirming IPO preparations.\", \"who\": \"Investors tracking Scripbox's funding and IPO plans\", \"sources\": [\"S01\"], \"why\": \"Cofounder Singhal confirmed IPO preparations.\", \"background\": \"Scripbox was founded in 2012 by Atul Shinghal and Sanjiv Singhal.\", \"compare\": \"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 991,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 680,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-999da8402ab01e90a525": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-26T02:24:23+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F02\", \"why\": \"Shows how much client money the wealth manager looks after before a possible listing.\"},\n    {\"key\": \"F01\", \"why\": \"Separates a confidential filing from an offer you can apply for.\"},\n    {\"key\": \"F03\", \"why\": \"Explains why owners approved a legal change before the proposed listing.\"},\n    {\"key\": \"F05\", \"why\": \"Distinguishes money raised from backers from assets managed for clients.\"},\n    {\"key\": \"F04\", \"why\": \"Shows how an acquisition brought in clients and staff.\"},\n    {\"key\": \"F06\", \"why\": \"Separates an earlier fundraising target from money actually raised.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Can you buy Scripbox Wealth Managers shares yet?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"In rupees, the firm managed over ₹22,000 crore for clients as of September 30, 2026.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"Becoming a public limited company is required before an IPO, but it does not put shares on the exchange.\"\n    },\n    \"REHOOK 1\": \"The filing is not the only step before a listing.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"Equity funding brings money into the company; buying a distribution business brings in clients and staff.\"\n    },\n    \"CLOSING\": \"Watch for public offer terms to see whether any money would go to the company.\",\n    \"CTA\": \"Follow The Rupee Magazine to decode the offer terms.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"people tracking new share offers\",\n      \"heading\": \"Can you buy Scripbox Wealth Managers shares yet?\",\n      \"dek\": \"The Bengaluru firm helps clients invest online and has privately filed papers for a possible listing.\",\n      \"block\": \"para\",\n      \"copy\": [\"No offer has opened for people tracking new share offers.\"],\n      \"picture\": {\"subject\": \"A Bengaluru office setting for Scripbox Wealth Managers\", \"kind\": \"place\", \"why\": \"Introduces the business behind the proposed listing without showing a filing page.\"}\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F02\",\n      \"who\": \"active client families\",\n      \"heading\": \"Scripbox Wealth Managers serves nearly 60,000 active client families\",\n      \"dek\": \"In rupees, the firm managed over ₹22,000 crore for clients as of September 30, 2026.\",\n      \"block\": \"para\",\n      \"copy\": [\"That tells you the size of the business, not where the proposed listing stands.\"],\n      \"picture\": {\"subject\": \"A family reviewing its mutual fund holdings on a phone with no readable text\", \"kind\": \"product\", \"why\": \"Shows what the asset figure measures: money managed for clients.\"},\n      \"kind\": \"number\",\n      \"openLine\": \"That tells you the size of the business, not where the proposed listing stands.\",\n      \"pays\": \"It gives you the scale of the business behind the filing.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F01\",\n      \"who\": \"investors waiting for the offer\",\n      \"heading\": \"Scripbox Wealth Managers submits a private draft to Sebi\",\n      \"dek\": \"Under the confidential route, investors waiting for the offer cannot read the draft yet.\",\n      \"block\": \"para\",\n      \"copy\": [\"The filing is not the only step before a listing.\"],\n      \"picture\": {\"subject\": \"An office door with frosted glass and no lettering\", \"kind\": \"metaphor\", \"why\": \"Shows the difference between submitting a draft and making it public.\"},\n      \"kind\": \"sentence\",\n      \"openLine\": \"The filing is not the only step before a listing.\",\n      \"pays\": \"It explains what has reached the regulator and what readers still cannot see.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F03\",\n      \"who\": \"its shareholders\",\n      \"heading\": \"Scripbox Wealth Managers gets approval to go public\",\n      \"dek\": \"On October 19, its shareholders approved changes to the company’s name and rules.\",\n      \"block\": \"para\",\n      \"copy\": [\"A private firm must become a public limited company before listing, but changing status raises no cash.\"],\n      \"picture\": {\"subject\": \"A company meeting room at Scripbox Wealth Managers with no visible signage\", \"kind\": \"literal\", \"why\": \"Shows the setting for the owners’ decision rather than an unreadable document.\"},\n      \"kind\": \"steps\",\n      \"openLine\": \"A private firm must become a public limited company before listing, but changing status raises no cash.\",\n      \"pays\": \"It identifies the legal change the owners had to approve.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"Scripbox Wealth Managers backers\",\n      \"heading\": \"Scripbox Wealth Managers raised about $59 million\",\n      \"dek\": \"Scripbox Wealth Managers backers got ownership stakes in exchange for funding.\",\n      \"block\": \"para\",\n      \"copy\": [\"Selling stakes adds to company funds, not profit, and leaves client assets separate.\"],\n      \"picture\": {\"subject\": \"The workplace of the Scripbox Wealth Managers team\", \"kind\": \"place\", \"why\": \"Keeps the focus on the business that received the funding.\"},\n      \"kind\": \"answer\",\n      \"openLine\": \"Selling stakes adds to company funds, not profit, and leaves client assets separate.\",\n      \"pays\": \"It shows how the business actually raised money before any public offer.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F04\",\n      \"who\": \"Bluechip Capital clients\",\n      \"heading\": \"Scripbox Wealth Managers bought Bluechip Capital’s fund distribution business\",\n      \"dek\": \"In June, Bluechip Capital clients and staff moved over with the unit that helps people buy mutual funds.\",\n      \"block\": \"para\",\n      \"copy\": [\"The unit managed more than ₹1,000 crore in client assets.\"],\n      \"picture\": {\"subject\": \"A mutual fund distributor’s desk with a client and a screen turned away\", \"kind\": \"literal\", \"why\": \"Shows the service that moved with the acquired business.\"},\n      \"kind\": \"photo\",\n      \"pays\": \"It shows how the firm added to the separate pool of assets it manages for clients.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F06\",\n      \"who\": \"investors following Scripbox Wealth Managers\",\n      \"heading\": \"Scripbox Wealth Managers was seeking funding in April 2025\",\n      \"dek\": \"That was a target, not cash received, which matters to investors following Scripbox Wealth Managers.\",\n      \"block\": \"para\",\n      \"copy\": [\"Watch for public offer terms to see whether any money would go to the company.\"],\n      \"picture\": {\"subject\": \"The entrance to the Scripbox Wealth Managers office without visible text\", \"kind\": \"place\", \"why\": \"Keeps the watch point tied to the company that could receive new funding.\"},\n      \"kind\": \"sentence\",\n      \"pays\": \"It distinguishes past fundraising plans from what public offer terms would establish.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"readers tracking the listing\",\n      \"heading\": \"Scripbox Wealth Managers still has a proposed listing\",\n      \"dek\": \"Readers tracking the listing can see what the offer means once terms are public.\",\n      \"picture\": {\"subject\": \"An Indian stock exchange trading floor with no legible displays\", \"kind\": \"market\", \"why\": \"Shows where the shares could eventually trade, without implying that they already do.\"}\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to see when offer papers go public.\",\n    \"last\": \"Follow The Rupee Magazine to decode the offer terms.\"\n  },\n  \"caption\": \"Scripbox Wealth Managers has filed for a possible listing, but you can’t read the draft yet.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"Start with whether the shares are available, then zoom into scale, filing, legal status and funding.\",\n    \"companies\": [\"Scripbox Wealth Managers Limited\", \"Bluechip Capital\"],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"Selling stakes adds to company funds, not profit, and leaves client assets separate.\"\n    },\n    \"insight\": {\n      \"line\": \"A filing can reach the regulator before you get to read the terms of the proposed offer.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"over ₹22,000 crore\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"In rupees, the firm managed over ₹22,000 crore for clients as of September 30, 2026.\",\n      \"slide\": 2\n    },\n    \"screenshot\": {\n      \"slide\": 2,\n      \"why\": \"It names the wealth manager and dates both measures of its scale without confusing client assets with company money.\"\n    }\n  }\n}"
+ },
+ "slides-8d33645db74b82dfb9a3": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T02:25:26+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "Client base",
+     "heading": "Scripbox Wealth Managers serves nearly 60,000 active client families",
+     "dek": "In rupees, the firm managed over ₹22,000 crore for clients as of September 30, 2026.",
+     "block": "para",
+     "copy": [
+      "Scripbox is a digital wealth manager founded in 2012, helping families invest in mutual funds."
+     ],
+     "picture": {
+      "subject": "A Bengaluru household reviewing their investments together on a laptop at a dining table",
+      "kind": "place",
+      "why": "The slide is about the families who are Scripbox's clients; a real home and screen show who is served.",
+      "medium": "photo"
+     },
+     "art": "A middle-class Indian family of three at a dining table in a Bengaluru apartment, a glowing laptop screen showing a simple rising chart without text, warm evening light from a window, calm and everyday, wide shot",
+     "motif": "Home investing",
+     "answers": {
+      "what": "Scripbox Wealth Managers is trusted by nearly 60,000 active client families and manages over ₹22,000 crore in assets.",
+      "why": "Scripbox is a digital wealth manager founded in 2012.",
+      "care": "Shows the size of the client base an investor would be buying into.",
+      "compared_with": "as of September 30, 2026",
+      "fact": "F02"
+     }
+    },
+    "3": {
+     "layout": "annotated-object",
+     "kicker": "Private filing",
+     "heading": "Scripbox Wealth Managers submits a private draft to Sebi",
+     "dek": "Under the confidential route, investors waiting for the offer cannot read the draft yet.",
+     "block": "para",
+     "copy": [
+      "A draft red herring prospectus is the offer document a company files before an IPO; the confidential route keeps it private for now."
+     ],
+     "picture": {
+      "subject": "The Scripbox office in Bengaluru, seen from outside or at its reception",
+      "kind": "place",
+      "why": "The filing is made by this firm; showing its real office grounds the news in a place rather than a page.",
+      "medium": "photo"
+     },
+     "art": "Modern office building entrance in Bengaluru with glass doors and plants, no lettering on signs, morning light, street view from pavement, realistic",
+     "motif": "Scripbox office",
+     "answers": {
+      "what": "Scripbox Wealth Managers confidentially filed its draft red herring prospectus with Sebi under the pre-filing route.",
+      "why": null,
+      "care": "Investors waiting for the offer cannot read the draft yet because the route is confidential.",
+      "compared_with": null,
+      "fact": "F01"
+     }
+    },
+    "4": {
+     "layout": "timeline-rail",
+     "kicker": "Name change",
+     "heading": "Scripbox Wealth Managers gets approval to go public",
+     "dek": "On October 19, its shareholders approved changes to the company’s name and rules.",
+     "block": "numbered",
+     "items": [
+      "Shareholders approved changing the name to a public limited company.",
+      "They also approved amendments to the company's constitutional documents.",
+      "The change was made ahead of a planned IPO."
+     ],
+     "picture": {
+      "subject": "Scripbox's shareholder meeting room with chairs and a table, empty",
+      "kind": "place",
+      "why": "The approval happened at an extraordinary general meeting; the room is where shareholders voted.",
+      "medium": "photo"
+     },
+     "art": "A quiet boardroom with a long wooden table and chairs in an Indian office, soft daylight, no people, no text on walls, realistic",
+     "motif": "Meeting room",
+     "answers": {
+      "what": "At an extraordinary general meeting on October 19, shareholders approved changing the name to Scripbox Wealth Managers Limited and amending constitutional documents.",
+      "why": "Shareholders approved the conversion ahead of a planned IPO, as a private company must convert to a public limited company before an IPO.",
+      "care": "Shows the company is taking the legal steps needed before an IPO.",
+      "compared_with": null,
+      "fact": "F03"
+     }
+    },
+    "5": {
+     "layout": "stack-top-left",
+     "kicker": "Funding raised",
+     "heading": "Scripbox Wealth Managers raised about $59 million",
+     "dek": "Scripbox Wealth Managers backers got ownership stakes in exchange for funding.",
+     "block": "para",
+     "copy": [
+      "Investors including Accel, Omidyar Network and Nippon Life Insurance put money in, according to the firm's funding record."
+     ],
+     "picture": {
+      "subject": "A digital wealth dashboard on a tablet showing a growing portfolio chart",
+      "kind": "product",
+      "why": "The product is the app where clients invest; it shows what the funding went into.",
+      "medium": "photo"
+     },
+     "art": "A tablet on a wooden desk showing a clean financial dashboard with a rising line and simple icons, no readable words, soft light, close-up, realistic",
+     "motif": "Wealth app",
+     "answers": {
+      "what": "Scripbox raised about $59 million in equity funding from Accel, Omidyar Network and Nippon Life Insurance, among others.",
+      "why": null,
+      "care": "Backers own stakes in the company, which matters to investors.",
+      "compared_with": null,
+      "fact": "F05"
+     }
+    },
+    "6": {
+     "layout": "full-bleed-caption",
+     "kicker": "Bluechip deal",
+     "heading": "Scripbox Wealth Managers bought Bluechip Capital’s fund distribution business",
+     "dek": "Bluechip Capital clients and staff moved over with the unit that helps people buy mutual funds.",
+     "block": "para",
+     "copy": [
+      "Bluechip Capital managed more than ₹1,000 crore in assets and had operated for three decades before the deal in June."
+     ],
+     "picture": {
+      "subject": "Bluechip Capital's Delhi office building or its mutual fund distribution desk",
+      "kind": "place",
+      "why": "The acquired business is in Delhi; showing its workplace tells where the business came from.",
+      "medium": "photo"
+     },
+     "art": "A Delhi office building exterior with a small financial services office at ground level, people walking past, afternoon light, realistic, no signage text",
+     "motif": "Delhi office",
+     "answers": {
+      "what": "In June, Scripbox acquired the mutual fund distribution business of Delhi-based Bluechip Capital, bringing in clients and employees.",
+      "why": null,
+      "care": "Bluechip clients now deal with Scripbox for mutual fund distribution.",
+      "compared_with": "Bluechip managed more than ₹1,000 crore in assets",
+      "fact": "F04"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "April 2025 target",
+     "heading": "Scripbox Wealth Managers was seeking funding in April 2025",
+     "dek": "That was a target, not cash received, which matters to investors following Scripbox Wealth Managers.",
+     "block": "para",
+     "copy": [
+      "A report said Scripbox sought around $20 million at a $200 million valuation; a target differs from cash raised."
+     ],
+     "picture": {
+      "subject": "A Bengaluru street view with Scripbox's office building in the background",
+      "kind": "place",
+      "why": "The company is Bengaluru-based; the city and its office frame the story of a funding target.",
+      "medium": "photo"
+     },
+     "art": "Wide street in Bengaluru with modern office buildings and trees, a sign-less glass building prominent, late afternoon light, realistic",
+     "motif": "Bengaluru street",
+     "answers": {
+      "what": "In April 2025, reports said Scripbox was seeking around $20 million at a $200 million valuation.",
+      "why": null,
+      "care": "Investors should note this was a target, not cash received.",
+      "compared_with": null,
+      "fact": "F06"
+     }
+    }
+   },
+   {
+    "input_tokens": 2157,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1878,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-bffe76f4142e919b3940": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T02:25:41+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "reply": [
+   {
+    "3": {
+     "copy": [
+      "Scripbox Wealth Managers filed its offer papers with Sebi privately, so the public can't read them yet for now."
+     ]
+    },
+    "4": {
+     "copy": [
+      "Shareholders approved the name change ahead of a planned IPO; that raises no cash."
+     ]
+    },
+    "6": {
+     "copy": [
+      "Bluechip managed more than ₹1,000 crore in assets and had operated for three decades before the deal in June."
+     ]
+    },
+    "7": {
+     "copy": [
+      "Scripbox Wealth sought around $20 million at a $200 million valuation."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1919,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 113,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-a125eb2a2637ed5bce6d": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T02:25:50+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "reply": [
+   {
+    "3": {
+     "block": "para",
+     "copy": [
+      "Scripbox Wealth Managers used Sebi's pre-filing route, a step towards a proposed IPO. The public can read the papers once the offer documents go public."
+     ]
+    }
+   },
+   {
+    "input_tokens": 672,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 48,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-2315bfc20c712fd18242": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-26T02:26:10+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No price move: a filing. The mood is curious and bright, neither gain nor loss, so green and red stay off the cover.\",\"news\":\"Scripbox Wealth Managers Limited confidentially filed its draft red herring prospectus with Sebi, a key step towards a proposed IPO (F01).\",\"brand\":\"Taste sheet 20261128-191440-shots-43: a seated reader in clean ink line and flat, sunny colour.\",\"sector\":\"Online wealth management: cobalt marks the closed folder, the one thing investors want to open.\",\"moment\":\"Midday: flat, high, shadow-light daylight on a clear lemon field.\",\"hook_word\":\"'privately' in cobalt on lemon, about 6:1; the rest of the claim in ink, about 13:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0028\",\"p0464\",\"p0007\"],\"how\":\"p0028: its yellow and navy pairing is kept, with the yellow softened to a lemon field and the navy lifted to cobalt. p0464: its pale yellow steers the lemon away from gold. p0007: its red is warmed to a tomato used only on the ribbon. No seed is copied.\"},\"theme\":\"lemon-midday-cobalt-folder\",\"accent\":\"#2F5BEA\",\"accent_text\":\"#1F45B8\",\"accent_hi\":\"#4B74F5\",\"counter\":\"#F0523D\",\"counter_text\":\"#B3243B\",\"counter_hi\":\"#FF6B55\",\"gain\":\"#0B6B4F\",\"loss\":\"#B3243B\",\"ground\":[\"#FAFBFD\",\"#FFF6BF\",\"#E6ECFA\"],\"base\":\"#FAFBFD\",\"type\":\"#121A2E\",\"type_soft\":\"#414B63\",\"scrim\":\"rgba(250,251,253,0.92)\",\"hairline\":\"rgba(18,26,46,0.16)\",\"roles\":{\"lemon\":{\"hex\":\"#FBE56B\",\"role\":\"Cover FIELD only: the flat midday ground behind the type; ink about 13:1.\"},\"cobalt\":{\"hex\":\"#2F5BEA\",\"role\":\"OBJECT paint: the closed folder, on the cover and slide 3.\"},\"cobalt_text\":{\"hex\":\"#1F45B8\",\"role\":\"The tension word and key figures as text; about 6:1 on lemon.\"},\"tomato\":{\"hex\":\"#F0523D\",\"role\":\"OBJECT paint only: the ribbon that keeps the folder shut. Never text.\"},\"pale_lemon\":{\"hex\":\"#FFF6BF\",\"role\":\"Inner-slide ground that carries the cover field forward.\"},\"periwinkle\":{\"hex\":\"#E6ECFA\",\"role\":\"Inner-slide ground that carries the folder's blue forward.\"}},\"chromeColors\":{\"swipe\":\"#121A2E\",\"wordmark\":\"#121A2E\",\"date\":\"#121A2E\",\"note\":\"Ink chrome on every slide, with no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#FAFBFD\",\"#E6ECFA\"],\"type\":\"#121A2E\",\"type_soft\":\"#414B63\",\"accent_role\":\"1F45B8 for key figures and the folder\",\"counter_role\":\"B3243B for falls only; 0B6B4F for rises\",\"hairline\":\"rgba(18,26,46,0.16)\"},\"seedream\":\"Contemporary editorial illustration, clean confident dark navy ink outlines of even weight, flat colour fills with light paper grain, clear lemon yellow background, cobalt blue and tomato red accents, bright midday light, simple large shapes, no text, no letters, no logos\",\"seedream_c\":\"Real studio photograph, vertical fluted glass, soft lemon yellow backlight, one cobalt blue object blurred behind the glass, crisp glass ridges, clean commercial lighting, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#FBE56B\",\"accent\":\"#2F5BEA\"},\"note\":\"Cover a: lemon field, cobalt folder, tomato ribbon, ink type. Cover c: lemon-lit fluted glass with a cobalt folder behind it.\"},\"2\":{\"palette\":{\"ground\":\"#FAFBFD\",\"accent\":\"#1F45B8\"}},\"3\":{\"palette\":{\"ground\":\"#FFF6BF\",\"accent\":\"#1F45B8\"}},\"4\":{\"palette\":{\"ground\":\"#E6ECFA\",\"accent\":\"#1F45B8\"}},\"5\":{\"palette\":{\"ground\":\"#FAFBFD\",\"accent\":\"#1F45B8\"}},\"6\":{\"palette\":{\"ground\":\"#FFF6BF\",\"accent\":\"#1F45B8\"}},\"7\":{\"palette\":{\"ground\":\"#E6ECFA\",\"accent\":\"#1F45B8\"}},\"8\":{\"palette\":{\"ground\":\"#FAFBFD\",\"accent\":\"#1F45B8\"}}},\"rhythm\":\"1 lemon · 2 paper · 3 pale lemon · 4 periwinkle · 5 paper · 6 pale lemon · 7 periwinkle · 8 paper\",\"rejected\":\"Teal, mint, lilac and pink grounds, and orange cloth: all rest after the recent posts. Cream and tan are barred by the house rules. Red for the tension word would read as a loss.\",\"approved\":[\"#121A2E\",\"#414B63\",\"#FBE56B\",\"#2F5BEA\",\"#1F45B8\",\"#F0523D\",\"#FAFBFD\",\"#FFF6BF\",\"#E6ECFA\",\"#0B6B4F\",\"#B3243B\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The folder she can't open\",\"idea\":\"An investor holds a huge folder tied shut with a ribbon and peers over its top edge. The filing exists, but she cannot read it yet.\",\"beats\":\"Read the claim, meet her curious eyes, then see the ribbon holding the folder shut.\",\"alt\":\"Illustration of a woman peering over a very large closed cobalt blue folder tied with a red ribbon, on a lemon yellow background.\",\"art\":{\"prompt\":\"Contemporary editorial illustration, clean confident dark navy ink outlines, flat colour fills, light paper grain. A young Indian woman with a short black bob and round glasses, seen from the front from the chest up, holds one enormous closed cobalt blue document folder upright in both hands. The folder covers her mouth and chest, and her curious wide eyes peer over its top edge. A broad tomato red ribbon is tied around the folder in one large flat bow, keeping it firmly shut. The folder cover is completely blank. The woman and folder fill the lower 43 percent of the frame, centred, cropped by the bottom edge; the top of her hair stays below the upper 56 percent. The whole upper 56 percent is empty, flat, clear lemon yellow with nothing in it. Bright midday light, simple large shapes, no other objects, no text, no letters, no logos\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-43/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"24 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Scripbox Wealth\",\"Managers *privately*\",\"files to go public\"],\"x\":60,\"y\":222,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Investors cannot read its draft yet.\",\"The Bengaluru firm helps clients\",\"invest online.\"],\"x\":60,\"y\":548,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat editorial illustration with clean ink line\",\"kept\":\"The absorbed reader, even outlines and sunny flat colour of the bookmark\",\"fresh\":\"The reading matter is oversized and tied shut, on an empty lemon field that leaves room for the type\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"No offered picture shows a document that is present but closed to the reader. The nearest, the seated reader in shots-43, shows open reading in a busy scene with no quiet field for the claim, so it lends its language only.\",\"taste\":{\"from\":\"20261128-191440-shots-43\",\"took\":\"The absorbed reader as the subject, the clean ink outline and the flat, sunny colour\"}}},\"motion\":{\"action\":\"Her two hands slowly tilt the big closed folder a few degrees to one side and back, and the ribbon bow leans with it, in one steady repeating cycle.\",\"still\":\"The lemon field, all the text, and her head and shoulders stay still; the folder stays shut.\"},\"echo\":{\"element\":\"The woman and her ribbon-tied cobalt folder\",\"s3\":\"The folder lies flat on a desk, still tied; she leans over it with a magnifying glass.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Behind the fluted glass\",\"idea\":\"A person holds a cobalt folder behind fluted glass. You can tell the document is there, but the glass keeps you from reading it.\",\"beats\":\"Read the claim, spot the blue folder through the glass, then learn from the dek why it is blurred.\",\"alt\":\"Photograph of a blurred figure holding a cobalt blue folder behind lemon-lit fluted glass.\",\"art\":{\"prompt\":\"Real studio photograph, front view of a full-frame wall of vertical fluted glass, softly backlit in clear pale lemon yellow. Behind the glass, in the middle band of the frame, an anonymous person in a dark navy jacket is seen from head to waist, blurred and sliced into vertical strips by the ridges, face unrecognisable, holding one large closed cobalt blue folder flat against the chest. The figure sits between 43 and 79 percent of the frame height and fades softly into the yellow glow below the waist. The upper 40 percent and the lowest 20 percent are smooth, even, pale lemon light with very faint ridges and no objects. Crisp glass, clean commercial lighting, bright midday feel, no text, no letters, no logos\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"24 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Scripbox Wealth\",\"Managers files a\",\"*private* IPO draft\"],\"x\":60,\"y\":222,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Investors cannot read its draft yet.\",\"The Bengaluru firm helps clients\",\"invest online.\"],\"x\":60,\"y\":1090,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio photograph through fluted glass\",\"kept\":\"The figure broken into vertical slices, from the taste sheet\",\"fresh\":\"Bright lemon backlight instead of a dark mood, with one cobalt folder as the only strong colour\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The wild option needs a photographic way to show a document that is visible but unreadable, and none of the offered pictures does that.\",\"taste\":{\"from\":\"20261128-191440-shots-37\",\"took\":\"The silhouette sliced into vertical bands\"}}},\"motion\":{\"action\":\"A broad band of soft light travels slowly across the glass ridges over the figure and back again, in one steady repeating cycle.\",\"still\":\"The figure, the folder, the pale areas behind the words and all the text stay still.\"},\"echo\":{\"element\":\"The blurred figure with the cobalt folder behind fluted glass\",\"s3\":\"Side view: the figure passes the closed folder across a desk, still blurred behind the glass.\"}}],\"chosen\":\"a\",\"why\":\"Option a tells the news fastest on a phone: one curious face and one folder that is clearly tied shut. It has a large quiet field for the claim, a simple two-handed movement and a natural second scene for slide 3. Option c is striking, but its blurred folder takes longer to read.\"},\"strategy\":\"## Idea\\nThe filing exists, but investors cannot read it. The cover makes that physical: a woman holds a huge folder that is tied shut.\\n\\n## Why this picture tells the news\\n- The folder stands for the draft sent to Sebi, and the ribbon for the confidential route.\\n- Her eyes over the top edge ask the planner's question: can I buy yet?\\n- The claim states the event instead of the question, because the house rules want the cover to say what happened. The dek says what investors cannot do yet.\\n- The full company name stays in the claim.\\n\\n## Palette story\\n- Lemon is the midday field. It gives the grid a break from recent teal, green, lilac and pink.\\n- Cobalt belongs to the folder and to the tension word.\\n- Tomato is the ribbon only. It is never text, so it does not signal a loss.\\n- Green and red are reserved for real rises and falls; this story has none.\\n\\n## What each later slide carries\\n- **2:** Paper ground. Set 60,000 families and ₹22,000 crore in cobalt text; keep 'nearly' and 'over'.\\n- **3:** Pale lemon. The echo: the folder flat on a desk, still tied, as she leans in with a magnifying glass.\\n- **4:** Periwinkle. A shareholder meeting; say the approval covered the name and constitutional documents.\\n- **5:** Paper. The $59 million figure leads; name Accel, Omidyar Network and Nippon Life Insurance.\\n- **6:** Pale lemon. Two teams joining, with one cobalt object in the scene.\\n- **7:** Periwinkle. Label the April 2025 figure clearly as sought, not received.\\n- **8:** Paper. A quiet close with a small cobalt accent; the listing is still only proposed.\\n\\n## Check before publishing\\n- Slide 4's headline, 'gets approval to go public', goes further than F03. The fact supports approval of a name change and amended documents, not approval of the IPO.\\n- Suggested headline: 'Scripbox Wealth Managers shareholders approve a name change'.\\n\\n## Series rule\\nThe folder never opens in this post. If the draft becomes public, a follow-up cover can untie the ribbon.\"}"
+ },
+ "creative-e3fda0e843aea15e882c": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-26T02:27:35+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "reply": "{\"cover_spec\":{\"options\":[{\"id\":\"a\",\"claim\":{\"lines\":[\"Scripbox Wealth\",\"Managers files IPO\",\"papers *privately*\"]}}]}}"
+ },
+ "review-cc5df045c4c172633974": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T02:36:35+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Scripbox Wealth Managers, a Bengaluru online wealth manager, has privately filed draft IPO papers with Sebi.\", \"why\": \"The slides give no reason for the IPO; they explain only that Sebi's confidential pre-filing route keeps the draft hidden from the public for now.\", \"soWhat\": \"I can't read the draft or judge the offer yet, so I should wait for the public offer documents and terms.\", \"confusions\": [{\"slide\": 2, \"line\": \"In rupees, the firm managed over ₹22,000 crore for clients as of September 30, 2026.\", \"why\": \"'In rupees' is an odd opening, since the ₹ sign already says it, and I wondered what contrast it was meant to signal.\"}, {\"slide\": 4, \"line\": \"Scripbox Wealth Managers gets approval to go public\", \"why\": \"The headline sounds like a regulator cleared the IPO, but the text below only says shareholders approved changes to the company's name and rules.\"}, {\"slide\": 4, \"line\": \"On October 19, its shareholders approved changes to the company's name and rules.\", \"why\": \"It never says what the name or rules changed from or to, or how this amounts to approval to go public.\"}, {\"slide\": 4, \"line\": \"Shareholders approved the name change ahead of a planned IPO; that raises no cash.\", \"why\": \"I had to guess what 'that' refers to (the name change, the approval or the IPO) and why raising cash comes up at all.\"}, {\"slide\": 5, \"line\": \"Scripbox Wealth Managers backers got ownership stakes in exchange for funding.\", \"why\": \"'Scripbox Wealth Managers backers' is hard to parse on first read, and no time period is given for the $59 million.\"}, {\"slide\": 5, \"line\": \"according to the firm's funding record.\", \"why\": \"I don't know what a 'funding record' is or where it comes from.\"}, {\"slide\": 7, \"line\": \"That was a target, not cash received, which matters to investors following Scripbox Wealth Managers.\", \"why\": \"'That' points to an amount not yet stated at this point, it does not say why this matters, and I don't learn whether the money was ever raised.\"}], \"repeats\": [{\"slides\": [1, 3], \"figure\": \"Investors cannot read its draft yet\", \"why\": \"The private filing and the unreadable draft are told on slide 1 and again on slide 3, which adds mainly the Sebi pre-filing route.\"}], \"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"painted woman in glasses hugging a ribbon-tied blue folder, rising from the cover's foot\",\"kicker line above a three-line headline in the upper left\",\"picture band along the foot of the slide under text\",\"photo of a woman with a magnifying glass in a top picture band\",\"picture band across the top under the wordmark\",\"photo band across the top over the headline\",\"headline plus body text block on top with a photo band at the foot\",\"family meal at a round dining table\",\"empty boardroom with a long table and chairs\",\"close-up line chart on a tilted screen\",\"weathered office block behind a red pedestrian signal\",\"tree-lined road beside glass office towers\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The folder-hugging cover character and story pictures are new; the shared band layouts are ordinary house structure.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":2,\"change\":\"Use the full company name and drop the odd 'In rupees' opening.\",\"set\":{\"dek\":\"As of September 30, 2026, the firm managed over ₹22,000 crore for client families.\",\"body\":[\"Scripbox Wealth Managers, a digital firm founded in 2012, helps families invest in mutual funds.\"]}},{\"slide\":4,\"change\":\"Stop the headline sounding like IPO clearance; explain what the name change does.\",\"set\":{\"headline\":\"Scripbox Wealth Managers shareholders approve a public company name\",\"dek\":\"On October 19, its shareholders approved removing “Private” from the name and changing company rules.\",\"body\":[\"A private company must become a public limited company before it can hold an IPO.\"]}},{\"slide\":7,\"change\":\"Remove the unclear, unsupported 'not cash received' line and use the full company name.\",\"set\":{\"dek\":\"For investors following Scripbox Wealth Managers: it was already preparing an IPO then.\",\"body\":[\"Scripbox Wealth Managers sought around $20 million at a $200 million valuation.\"]}}],\"clearer\":[{\"slide\":3,\"set\":{\"dek\":\"Sebi's pre-filing route lets a company send its draft to the regulator confidentially.\",\"body\":[\"For investors waiting for the offer, this is a step towards a proposed IPO. Offer documents published later will show the details.\"]}},{\"slide\":5,\"set\":{\"dek\":\"Scripbox Wealth Managers backers paid money and received part ownership of the company.\",\"body\":[\"Accel, Omidyar Network and Nippon Life Insurance were among the investors who put money in.\"]}}],\"slide3\":\"A woman peers through a magnifying glass above the headline, and every line below reads in full, including the follow footer.\",\"rule\":\"Full company names were checked hardest; slides 2 and 7 shorten Scripbox Wealth Managers to Scripbox Wealth.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 4's headline can mislead, slide 7's dek is unclear, and two slides shorten the company name.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 4937,
+        "cache_read": 0,
+        "cache_write": 23025,
+        "total": 27966
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-1498aa586dfc7890d9f5": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T02:38:24+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Scripbox Wealth Managers, a Bengaluru digital firm that helps families invest in mutual funds, has privately filed draft IPO papers with Sebi.\", \"why\": \"The slides say Sebi's pre-filing route lets a company submit its draft confidentially, and that Scripbox had to become a public limited company before an IPO, but they give no clear reason why it wants to list.\", \"soWhat\": \"I may get a chance to invest in Scripbox through an IPO, but I have to wait for the public offer documents before I can judge the terms.\", \"confusions\": [{\"slide\": 4, \"line\": \"changing company rules\", \"why\": \"It does not say which rules changed, so I had to guess that it means the company's own internal governing documents and not government regulations.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"nearly 60,000\",\"fact\":\"F02\",\"ok\":true},{\"slide\":2,\"figure\":\"September 30, 2026\",\"fact\":\"F02\",\"ok\":true},{\"slide\":2,\"figure\":\"over ₹22,000 crore\",\"fact\":\"F02\",\"ok\":true},{\"slide\":2,\"figure\":\"2012\",\"fact\":\"none\",\"ok\":false},{\"slide\":4,\"figure\":\"October 19\",\"fact\":\"F03\",\"ok\":true},{\"slide\":7,\"figure\":\"April 2025\",\"fact\":\"F06\",\"ok\":true},{\"slide\":7,\"figure\":\"around $20 million\",\"fact\":\"F06\",\"ok\":true},{\"slide\":7,\"figure\":\"$200 million\",\"fact\":\"F06\",\"ok\":true}],\"fixes\":[{\"slide\":2,\"change\":\"Remove the founding year, which appears only in background lines and is not a confirmed figure.\",\"set\":{\"body\":[\"Scripbox Wealth Managers, a digital wealth firm, helps families invest in mutual funds.\"]}}],\"clearer\":[{\"slide\":4,\"set\":{\"dek\":\"On October 19, its shareholders approved dropping “Private” from its name and updating its rulebook.\"}}],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 2 prints a founding year that only background lines support; slides 4 and 7 pass.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2630,
+        "cache_read": 0,
+        "cache_write": 9453,
+        "total": 12087
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-d8a85613d7d448adaf79": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T02:39:58+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Scripbox Wealth Managers, a Bengaluru firm that helps families invest, has privately filed its draft IPO papers with Sebi.\", \"why\": \"The slides give no direct reason for the IPO, but explain that Sebi's pre-filing route lets a company submit its draft confidentially and that the firm was already preparing to list in April 2025.\", \"soWhat\": \"I may get a chance to invest in the proposed IPO, but I need to wait for the published offer documents to see the details and terms.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"nearly 60,000\",\"fact\":\"F02\",\"ok\":true},{\"slide\":2,\"figure\":\"September 30, 2026\",\"fact\":\"F02\",\"ok\":true},{\"slide\":2,\"figure\":\"over ₹22,000 crore\",\"fact\":\"F02\",\"ok\":true},{\"slide\":4,\"figure\":\"October 19\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 2 matches F02, drops the founding year, and slide 4's date matches F03.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1198,
+        "cache_read": 0,
+        "cache_write": 6536,
+        "total": 7738
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ }
+}

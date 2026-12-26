@@ -1,0 +1,211 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-26T02:35:21+00:00",
+   "req": "build-20261226-065022-midday-2026-12-24-v3",
+   "attempt": "51882933696.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves; the words sit over the moving part [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "f6901178e756e3feb6b33f289fa66e5ff3b6b9e0785523ea83ce4cd360b22b3a",
+    "02.png": "6348db355afc9a79c95f205785937e7a43dde2b53486cb6de0faaf83f8f72041",
+    "03.png": "f195c7e208f09f9cf66e9ba7828deeeb86d8bdff520adfdbc1848e5a2d9e08a9",
+    "04.png": "4da05fc49bef6b90076a902e19b7e4fd96b494bb75f33fd8d201f5088cb538b8",
+    "05.png": "270c9e287e4bd28cf832a57e727811e89aa2422e658acd52212fa23a67da010d",
+    "06.png": "49174dd0d4d7b771ec239bd65474293dd36306ee86cf42619558d47a1ad01825",
+    "07.png": "6c9f4de4682a829f5c95d45dec63cde8499ac3ef125a0d745cef988ab1a38a89",
+    "08.png": "6f4644861f87fccf1ce8535fd1956b9d1819830666a80d2a0be0012f51eec18a"
+   }
+  },
+  {
+   "at": "2026-12-26T02:38:23+00:00",
+   "req": "build-20261226-065022-midday-2026-12-24-v3",
+   "attempt": "51882933696.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek, copy rewritten in the review's own words",
+    "slide 3: dek, copy rewritten in the review's own words",
+    "slide 4: heading, dek, copy rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "f6901178e756e3feb6b33f289fa66e5ff3b6b9e0785523ea83ce4cd360b22b3a",
+    "02.png": "a88f7e6ba5b56eaa8af16490570414c5a3fc48dd7741ee7d90ce99beb454a8b1",
+    "03.png": "be8e98d5019ded50ababbd80f291bb243a6340427b7df6b0e62c070cc823bbf2",
+    "04.png": "529ad7450894b408970ce2eb2ecdef2c741188246fbd0d77c2dc1ca04c46af8d",
+    "05.png": "5e66e9bf93a088c779204afd8135581922dfbd89865047554d13494e6ad8e7ee",
+    "06.png": "49174dd0d4d7b771ec239bd65474293dd36306ee86cf42619558d47a1ad01825",
+    "07.png": "2fafdfbb61d9051b3eef4b81424ac2aca61d5abe4a2f20776653f8e5b1d0613f",
+    "08.png": "6f4644861f87fccf1ce8535fd1956b9d1819830666a80d2a0be0012f51eec18a"
+   }
+  },
+  {
+   "at": "2026-12-26T02:39:57+00:00",
+   "req": "build-20261226-065022-midday-2026-12-24-v3",
+   "attempt": "51882933696.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words",
+    "slide 4: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "f6901178e756e3feb6b33f289fa66e5ff3b6b9e0785523ea83ce4cd360b22b3a",
+    "02.png": "a9469899e35f5f008a62e1c48cb5c0d22bde3d7e1aeec3fbf336af27a57b5322",
+    "03.png": "be8e98d5019ded50ababbd80f291bb243a6340427b7df6b0e62c070cc823bbf2",
+    "04.png": "fb1772673277b5f4e53094a53812bea1c598466333e7ca035a0b0b57d6fd493e",
+    "05.png": "5e66e9bf93a088c779204afd8135581922dfbd89865047554d13494e6ad8e7ee",
+    "06.png": "49174dd0d4d7b771ec239bd65474293dd36306ee86cf42619558d47a1ad01825",
+    "07.png": "2fafdfbb61d9051b3eef4b81424ac2aca61d5abe4a2f20776653f8e5b1d0613f",
+    "08.png": "6f4644861f87fccf1ce8535fd1956b9d1819830666a80d2a0be0012f51eec18a"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 2
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T02:36:13+00:00",
+   "req": "build-20261226-065022-midday-2026-12-24-v3",
+   "attempt": "51882933696.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T02:38:23+00:00",
+   "req": "build-20261226-065022-midday-2026-12-24-v3",
+   "attempt": "51882933696.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 7 changed since the last look; 3, 5 in its own words",
+   "slides": [
+    2,
+    4,
+    7
+   ],
+   "own": [
+    3,
+    5
+   ]
+  },
+  {
+   "at": "2026-12-26T02:39:57+00:00",
+   "req": "build-20261226-065022-midday-2026-12-24-v3",
+   "attempt": "51882933696.1",
+   "action": "changed",
+   "why": "slides 2, 4 changed since the last look; 4 in its own words",
+   "slides": [
+    2
+   ],
+   "own": [
+    4
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T02:37:25+00:00",
+   "req": "build-20261226-065022-midday-2026-12-24-v3",
+   "attempt": "51882933696.1",
+   "action": "full",
+   "slides": [],
+   "engine": "5e7d73ef6091",
+   "files": {
+    "01.png": "f6901178e756e3feb6b33f289fa66e5ff3b6b9e0785523ea83ce4cd360b22b3a",
+    "02.png": "6348db355afc9a79c95f205785937e7a43dde2b53486cb6de0faaf83f8f72041",
+    "03.png": "f195c7e208f09f9cf66e9ba7828deeeb86d8bdff520adfdbc1848e5a2d9e08a9",
+    "04.png": "4da05fc49bef6b90076a902e19b7e4fd96b494bb75f33fd8d201f5088cb538b8",
+    "05.png": "270c9e287e4bd28cf832a57e727811e89aa2422e658acd52212fa23a67da010d",
+    "06.png": "49174dd0d4d7b771ec239bd65474293dd36306ee86cf42619558d47a1ad01825",
+    "07.png": "6c9f4de4682a829f5c95d45dec63cde8499ac3ef125a0d745cef988ab1a38a89",
+    "08.png": "6f4644861f87fccf1ce8535fd1956b9d1819830666a80d2a0be0012f51eec18a"
+   },
+   "blocking": [
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Use the full company name and drop the odd 'In rupees' opening."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Stop the headline sounding like IPO clearance; explain what the name change does."
+    },
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Remove the unclear, unsupported 'not cash received' line and use the full company name."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T02:38:59+00:00",
+   "req": "build-20261226-065022-midday-2026-12-24-v3",
+   "attempt": "51882933696.1",
+   "action": "changed",
+   "slides": [
+    2,
+    4,
+    7
+   ],
+   "engine": "5e7d73ef6091",
+   "files": {
+    "01.png": "f6901178e756e3feb6b33f289fa66e5ff3b6b9e0785523ea83ce4cd360b22b3a",
+    "02.png": "a88f7e6ba5b56eaa8af16490570414c5a3fc48dd7741ee7d90ce99beb454a8b1",
+    "03.png": "be8e98d5019ded50ababbd80f291bb243a6340427b7df6b0e62c070cc823bbf2",
+    "04.png": "529ad7450894b408970ce2eb2ecdef2c741188246fbd0d77c2dc1ca04c46af8d",
+    "05.png": "5e66e9bf93a088c779204afd8135581922dfbd89865047554d13494e6ad8e7ee",
+    "06.png": "49174dd0d4d7b771ec239bd65474293dd36306ee86cf42619558d47a1ad01825",
+    "07.png": "2fafdfbb61d9051b3eef4b81424ac2aca61d5abe4a2f20776653f8e5b1d0613f",
+    "08.png": "6f4644861f87fccf1ce8535fd1956b9d1819830666a80d2a0be0012f51eec18a"
+   },
+   "blocking": [
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Remove the founding year, which appears only in background lines and is not a confirmed figure."
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: 2012 has no confirmed fact: remove it"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T02:40:22+00:00",
+   "req": "build-20261226-065022-midday-2026-12-24-v3",
+   "attempt": "51882933696.1",
+   "action": "changed",
+   "slides": [
+    2
+   ],
+   "engine": "5e7d73ef6091",
+   "files": {
+    "01.png": "f6901178e756e3feb6b33f289fa66e5ff3b6b9e0785523ea83ce4cd360b22b3a",
+    "02.png": "a9469899e35f5f008a62e1c48cb5c0d22bde3d7e1aeec3fbf336af27a57b5322",
+    "03.png": "be8e98d5019ded50ababbd80f291bb243a6340427b7df6b0e62c070cc823bbf2",
+    "04.png": "fb1772673277b5f4e53094a53812bea1c598466333e7ca035a0b0b57d6fd493e",
+    "05.png": "5e66e9bf93a088c779204afd8135581922dfbd89865047554d13494e6ad8e7ee",
+    "06.png": "49174dd0d4d7b771ec239bd65474293dd36306ee86cf42619558d47a1ad01825",
+    "07.png": "2fafdfbb61d9051b3eef4b81424ac2aca61d5abe4a2f20776653f8e5b1d0613f",
+    "08.png": "6f4644861f87fccf1ce8535fd1956b9d1819830666a80d2a0be0012f51eec18a"
+   },
+   "blocking": []
+  }
+ ]
+}

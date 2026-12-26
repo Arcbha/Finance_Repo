@@ -1360,6 +1360,26 @@
    "cause": "slide 7: its body is left to the slide words call, no second plan call: slide 7: 40 words on the slide (≤ 38) — shorten the dek or the items; FAIL coordinator evening-2026-12-24-v4: 2 call(s), 1 pro",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-053051-midday-2026-12-24-v4",
+   "slug": "midday-2026-12-24-v4",
+   "at": "2026-12-26T06:47:41+05:30",
+   "stage": "facts",
+   "commit": "a674d23f28400033b462ca9b5a98abab15b9741b",
+   "cause": "0 source(s) in studio/carousels/midday-2026-12-24-v4/sources (1 refused); the editor's link could not be read",
+   "outage": false,
+   "testable": false
+  },
+  {
+   "id": "build-20261226-060920-midday-2026-12-19-v3",
+   "slug": "midday-2026-12-19-v3",
+   "at": "2026-12-26T07:02:08+05:30",
+   "stage": "review",
+   "commit": "78a3d5182d6ad804f6bd58246c2f361c9598fd3f",
+   "cause": "Higher real interest rates, meaning rates after inflation, may encourage saving over spending.” — This is a jump: no slide says that interest rates are rising or why they would be higher. copy: slide 4: desk: Lead with the 10% case, place back pay inside it, and capitalise FY. picture: slide 3: desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose.",
+   "outage": false,
+   "testable": true
   }
  ]
 }

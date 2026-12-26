@@ -1,0 +1,121 @@
+{
+  "export": "f077ea3cacd1756144faa05aeeb9a0665c5f7a33763955e22133b242414a5a43",
+  "reader": "sonnet",
+  "at": "2026-12-26T02:40:12+00:00",
+  "what": "Scripbox Wealth Managers, a Bengaluru firm that helps families invest, has privately filed its draft IPO papers with Sebi.",
+  "why": "The slides give no direct reason for the IPO, but explain that Sebi's pre-filing route lets a company submit its draft confidentially and that the firm was already preparing to list in April 2025.",
+  "soWhat": "I may get a chance to invest in the proposed IPO, but I need to wait for the published offer documents to see the details and terms.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
+  "desk": {
+    "rule": "Full company names were checked hardest; slides 2 and 7 shorten Scripbox Wealth Managers to Scripbox Wealth.",
+    "slide3": "A woman peers through a magnifying glass above the headline, and every line below reads in full, including the follow footer.",
+    "figures": [
+      {
+        "slide": 7,
+        "figure": "April 2025",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "around $20 million",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "$200 million",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "nearly 60,000",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "September 30, 2026",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "over ₹22,000 crore",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "October 19",
+        "fact": "F03",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 2 matches F02, drops the founding year, and slide 4's date matches F03."
+  },
+  "freshness": {
+    "elements": [
+      "painted woman in glasses hugging a ribbon-tied blue folder, rising from the cover's foot",
+      "kicker line above a three-line headline in the upper left",
+      "picture band along the foot of the slide under text",
+      "photo of a woman with a magnifying glass in a top picture band",
+      "picture band across the top under the wordmark",
+      "photo band across the top over the headline",
+      "headline plus body text block on top with a photo band at the foot",
+      "family meal at a round dining table",
+      "empty boardroom with a long table and chairs",
+      "close-up line chart on a tilted screen",
+      "weathered office block behind a red pedestrian signal",
+      "tree-lined road beside glass office towers"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The folder-hugging cover character and story pictures are new; the shared band layouts are ordinary house structure."
+  },
+  "recheck": {
+    "slides": [
+      2
+    ],
+    "own": [
+      4
+    ],
+    "first": "23b0a66c7ef29a44"
+  },
+  "files": {
+    "01.png": "f6901178e756e3feb6b33f289fa66e5ff3b6b9e0785523ea83ce4cd360b22b3a",
+    "02.png": "a9469899e35f5f008a62e1c48cb5c0d22bde3d7e1aeec3fbf336af27a57b5322",
+    "03.png": "be8e98d5019ded50ababbd80f291bb243a6340427b7df6b0e62c070cc823bbf2",
+    "04.png": "fb1772673277b5f4e53094a53812bea1c598466333e7ca035a0b0b57d6fd493e",
+    "05.png": "5e66e9bf93a088c779204afd8135581922dfbd89865047554d13494e6ad8e7ee",
+    "06.png": "49174dd0d4d7b771ec239bd65474293dd36306ee86cf42619558d47a1ad01825",
+    "07.png": "2fafdfbb61d9051b3eef4b81424ac2aca61d5abe4a2f20776653f8e5b1d0613f",
+    "08.png": "6f4644861f87fccf1ce8535fd1956b9d1819830666a80d2a0be0012f51eec18a"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "8cfdd833bbe6fb6a",
+    "3": "c72c4ef8e4e4e97e",
+    "4": "55b367b59040b152",
+    "5": "3b7ecb3a660fda92",
+    "6": "00fb8d8b82799363",
+    "7": "f14203df4b658a55",
+    "8": "cfb1ec7b7317ea27"
+  },
+  "facts": {
+    "F01": "b9d16fa021039a3b",
+    "F02": "a1eea2d5362bc74f",
+    "F03": "2634a8459b6e6a4b",
+    "F04": "594ad64b2ef3e22e",
+    "F05": "180780a86c14dc94",
+    "F06": "acdb179d3cefcf97"
+  },
+  "rules": 1
+}

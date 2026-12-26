@@ -1,0 +1,21 @@
+{
+  "step": "copy",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 1.1,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/carousel.json": "19ee0e220b547b4cee86b3e25b14254b6b65b0df75fbb70ae077ebfe922eac34"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/carousel.json": "19ee0e220b547b4cee86b3e25b14254b6b65b0df75fbb70ae077ebfe922eac34"
+  },
+  "at": "2026-12-26T02:26:02+00:00",
+  "req": "build-20261226-065022-midday-2026-12-24-v3",
+  "attempt": "51882933696.1"
+}

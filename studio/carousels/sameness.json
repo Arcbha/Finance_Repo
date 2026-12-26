@@ -187,7 +187,8 @@
     "rooftop skyline with water tanks and two lit windows along the foot of the cover",
     "glass office towers at dusk",
     "empty boardroom with city window photo across the upper half",
-    "office tower and tree photo in an upper band"
+    "office tower and tree photo in an upper band",
+    "tree-lined road beside glass office towers"
    ],
    "concepts": [
     "bars",
@@ -548,7 +549,9 @@
     "headline, grey dek and body text stacked beneath a picture band",
     "two hands tilting a liquid-filled glass phone, filling the cover above the headline",
     "centred headline and text under a top photo band",
-    "full-width photo band between text and follow line"
+    "full-width photo band between text and follow line",
+    "headline plus body text block on top with a photo band at the foot",
+    "picture band along the foot of the slide under text"
    ],
    "concepts": [
     "block",
@@ -8157,7 +8160,8 @@
    "name": "board room table with an empty chair and a desk calendar stand",
    "aliases": [
     "empty boardroom table with folders and chairs",
-    "long empty boardroom table with leather chairs"
+    "long empty boardroom table with leather chairs",
+    "empty boardroom with a long table and chairs"
    ],
    "concepts": [
     "board",
@@ -11208,6 +11212,90 @@
     "figure",
     "phon"
    ]
+  },
+  "E1158": {
+   "name": "painted woman in glasses hugging a ribbon-tied blue folder, rising from the cover's foot",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "cover",
+    "figure",
+    "folder",
+    "foot",
+    "glass",
+    "hugg",
+    "paint",
+    "ribbon-ti",
+    "ris",
+    "s"
+   ]
+  },
+  "E1159": {
+   "name": "photo of a woman with a magnifying glass in a top picture band",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "glas",
+    "magnify",
+    "photo",
+    "zone"
+   ]
+  },
+  "E1160": {
+   "name": "family meal at a round dining table",
+   "aliases": [],
+   "concepts": [
+    "din",
+    "disc",
+    "family",
+    "meal",
+    "table"
+   ]
+  },
+  "E1161": {
+   "name": "close-up line chart on a tilted screen",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "close-up",
+    "line",
+    "screen",
+    "tilt"
+   ]
+  },
+  "E1162": {
+   "name": "weathered office block behind a red pedestrian signal",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "office",
+    "pedestrian",
+    "red",
+    "signal",
+    "weather"
+   ]
+  },
+  "E1163": {
+   "name": "photo of a woman with a magnifying glass in a top picture band",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "glas",
+    "magnify",
+    "photo",
+    "zone"
+   ]
+  },
+  "E1164": {
+   "name": "photo of a woman with a magnifying glass in a top picture band",
+   "aliases": [],
+   "concepts": [
+    "figure",
+    "glas",
+    "magnify",
+    "photo",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -13712,6 +13800,33 @@
     "hand holding up a see-through liquid-filled phone",
     "crowd of people with phones behind",
     "full-width photo band between text and follow line"
+   ]
+  },
+  "midday-2026-12-24-v3": {
+   "elements": [
+    "E1158",
+    "E573",
+    "E039",
+    "E1164",
+    "E1160",
+    "E921",
+    "E1161",
+    "E1162",
+    "E008"
+   ],
+   "phrases": [
+    "painted woman in glasses hugging a ribbon-tied blue folder, rising from the cover's foot",
+    "kicker line above a three-line headline in the upper left",
+    "picture band along the foot of the slide under text",
+    "photo of a woman with a magnifying glass in a top picture band",
+    "picture band across the top under the wordmark",
+    "photo band across the top over the headline",
+    "headline plus body text block on top with a photo band at the foot",
+    "family meal at a round dining table",
+    "empty boardroom with a long table and chairs",
+    "close-up line chart on a tilted screen",
+    "weathered office block behind a red pedestrian signal",
+    "tree-lined road beside glass office towers"
    ]
   }
  }
