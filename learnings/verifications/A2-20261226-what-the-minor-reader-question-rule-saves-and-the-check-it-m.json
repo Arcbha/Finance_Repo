@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m",
+ "history": [
+  {
+   "at": "2026-12-26T08:22:38+00:00",
+   "status": "VERIFIED",
+   "main_commit": "11d901324f49a04b5d17476a17e0dddf2c94e5d8",
+   "reason": "Actual saved inputs: 88 paid reviews and 159 hand-labelled questions replayed on main 11d90132. As saved, no post newly passes. With the desk wrongly calling every question minor, code still stops all 80 serious ones and all 6 about pictures; 15 of 73 minor ones pass. The word list was written with these questions at hand. Correction: the saving is at most 26,394 tokens on saved reviews, not 41,375. Open gap, filed on its own: other wording gets past the code. Live use not seen yet.",
+   "after": 3
+  }
+ ]
+}
