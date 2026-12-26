@@ -6,7 +6,7 @@
   "IMPLEMENTED": 6,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -3630,6 +3630,38 @@
      "status": "CLOSED",
      "at": "2026-12-26T12:34:54+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-planned-second-line-that-leaves-the-body-no-room-stops-the",
+   "title": "A planned second line that leaves the body no room stops the post at its slide words (gold loan relief, slide 7)",
+   "area": "engine/slide_build.py (plan, request, earlier_answers)",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T17:51:36+00:00",
+   "updated_at": "2026-12-26T17:51:36+00:00",
+   "revision": 1,
+   "key": "2260497b9c0df527",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-planned-second-line-that-leaves-the-body-no-room-stops-the/test_closing_dek_room.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-planned-second-line-that-leaves-the-body-no-room-stops-the/closing-dek-room.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T17:51:36+00:00",
+     "by": "account-2"
     }
    ]
   },
