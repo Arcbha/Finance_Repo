@@ -1,0 +1,95 @@
+--- a/engine/carousel.py	2026-12-26 04:04:29.260415210 +0000
++++ b/engine/carousel.py	2026-12-26 04:04:29.267572484 +0000
+@@ -66,14 +66,28 @@
+ SENTENCE_END = re.compile(r"(?<=[.!?;])\s+|\n")
+ 
+ 
++# first words of company names that are ordinary words before a small letter ("Indian shareholders wait"), and those many companies share
++# ("Tata Steel" is not Tata Motors cut short). midday-2026-12-26-v2: "Indian Oil Corporation closes at ₹146.70" was refused twice as
++# "write 'Indian Railway'", because IRCTC's full name also begins with Indian; the planner could only have answered with the wrong company
++EVERYDAY = set("state bank indian india national life general power oil coal union central new one great eastern western northern southern "
++               "steel gold".split())
++SHARED = EVERYDAY | set("united premier star sun max apollo tata adani reliance bajaj mahindra aditya birla godrej jindal hinduja".split())
++
++
+ class alone:
+     """the first word of a company name of ≥ 2 words standing without the second ("Belrise manufacturing margin"), used like a compiled
+     pattern. A parent is a company of its own: "the demerger split Vedanta into four companies" is not Vedanta Aluminium cut short, and
+     code that filled it up told something false (E-267, E-297). It is meant beside a word for the split when the sentence prints no price
+     or percentage; "after the split Vedanta fell 4%" is still asked whose 4% it is"""
+ 
+-    def __init__(self, brand, tail=""):
++    def __init__(self, brand, tail="", others=()):
+         first, rest = brand.split()[:2]
++        twins = [o.split()[1] for o in others if len(o.split()) > 1 and o.split()[0].lower() == first.lower() and o.split()[1].lower() != rest.lower()]
++        tail = "".join(rf"(?!['’]?s?\s+(?i:{re.escape(t)})\b)" for t in twins) + tail       # another company of this post, said in full
++        if first.lower() in SHARED:
++            tail = r"(?!\s+[A-Z][a-z&])" + tail
++        if first.lower() in EVERYDAY:
++            tail = r"(?!\s+[a-z])" + tail
+         # as the name is written, or in capitals: "drivers rent the battery" is a battery, not Battery Smart (E-168)
+         # "Belrise UK Holdings" is another company with its own full name, not Belrise Industries cut short (test 34, E-225)
+         other = r"(?!(?:\s+[A-Z][\w&]*){0,3}\s+(?:Holdings?|Group|Ltd|Limited|Inc|LLC|LLP|Plc|PLC|GmbH|Pvt|Private)\b)"
+@@ -99,13 +113,14 @@
+     One rule for the plan (edition_plan.py, before anything is bought) and the audit's "Full company names".
+     The cover's ticker tag ("NSE: BELRISE") is a symbol, not a short name, and a name broken over two set lines ("Belrise" /
+     "Industries fell") is whole."""
++    brands = [LEGAL.sub("", c).strip() for c in companies]
+     bad, copy_by = [], [(i, re.sub(r"\b(?:NSE|BSE):\s?[A-Z0-9&-]+", "", str(t))) for i, t in copy_by]
+     for c in companies:
+         brand = LEGAL.sub("", c).strip()
+         if len(brand.split()) < 2:
+             continue
+         first, rest = brand.split()[:2]
+-        pat, legal = alone(brand), 0
++        pat, legal = alone(brand, others=brands), 0
+         for i, t in [*copy_by, ("caption", caption)]:
+             whole = any(j == i and re.match(rf"\s*{re.escape(rest)}\b", str(x), re.I) for j, x in copy_by)
+             if any(not (whole and not t[m.end():].strip()) for m in pat.finditer(t)):
+@@ -2443,10 +2458,9 @@
+         cos = [c for c in ((spec.get("practical") or {}).get("companies") or []) if len(c.split()) > 1]
+         fn_bad = []
+         new_rules = writing_rules(slug, spec)
+-        for c in cos:
+-            if new_rules:
+-                fn_bad += short_names([c], copy_by, cap_txt)
+-                continue
++        if new_rules:
++            fn_bad += short_names(cos, copy_by, cap_txt)
++        for c in cos if not new_rules else []:
+             first, rest = c.split()[0], " ".join(c.split()[1:])
+             pat = re.compile(rf"\b{re.escape(first)}\b(?!['’]?s?\s+{re.escape(rest)})(?!\s+{re.escape(rest)})", re.I)
+             for i_, t in copy_by + [("caption", cap_txt)]:
+--- a/engine/slide_build.py	2026-12-26 04:04:29.328415214 +0000
++++ b/engine/slide_build.py	2026-12-26 04:04:29.335625885 +0000
+@@ -412,7 +412,7 @@
+     lines = [(n, str(w).replace("*", "")) for n, s in enumerate(sl, 1) if s.get("type") != "end"
+              for w in grammar.words_of([s.get(k) for k in ("kicker", "heading", "dek", "rows", "items", "bullets", "copy", "line")])]
+     names = [c for c in (spec.get("practical") or {}).get("companies") or [] if len(c.split()) > 1]
+-    found = editorial.writing_issues(spec) + editorial.jargon_issues(lines) + editorial.cause_issues(lines) + [x for c in names for x in carousel.short_names([c], lines, "")]
++    found = editorial.writing_issues(spec) + editorial.jargon_issues(lines) + editorial.cause_issues(lines) + carousel.short_names(names, lines, "")
+     found += [f"slide {n}: {why}" for n, x in lines for why in edition_clock.wording(spec.get("slug"), x)]
+     for x in found:
+         x = blame(x, sl)
+@@ -484,12 +484,6 @@
+                     r"(?! (?:call|trading|fund|requirement|money|account|loan|of safety))(?! (?:money|call)s)")
+ 
+ 
+-# a first word that is an everyday word or a whole business house: "State governments", "the Adani group" are no short names. The check
+-# still asks the writer about these
+-SHARED = set("state bank indian india national life general united power oil coal union central new one great eastern western northern "
+-             "southern steel gold premier star sun max apollo tata adani reliance bajaj mahindra aditya birla godrej jindal hinduja".split())
+-
+-
+ def whole_names(spec):
+     """"Belrise manufacturing profit margin" → "Belrise Industries manufacturing profit margin": three calls left the short name in a row's
+     label and test 35 stopped on it. And "its shareholders" under a heading that names only another company belong to the post's own:
+@@ -501,7 +495,7 @@
+     def whole(v):
+         if isinstance(v, str):
+             for b in brands:
+-                if b.split()[0].lower() not in SHARED:       # "Vedanta Oil" and "the Belrise group" name something else
++                if b.split()[0].lower() not in carousel.SHARED:       # "Vedanta Oil" and "the Belrise group" name something else
+                     full = " ".join(b.split()[:2])        # "Belrise's margin" → "Belrise Industries' margin"
+                     v = carousel.alone(b, r"(?!\s+(?:[A-Z]|(?:group|family|companies|promoters?)\b))(['’]s\b)?").sub(
+                         lambda m, x=full: x + ((m[1][0] if x.endswith("s") else m[1]) if m[1] else ""), v)
