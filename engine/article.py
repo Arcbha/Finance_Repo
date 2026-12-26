@@ -228,6 +228,49 @@ def read(url):
     raise ReadError("; ".join(errors))
 
 
+# ---------------------------------------------------------------- substance
+MIN_CHECKABLE = 4                     # different checkable statements; a deep dive fills six slides. Every finished post's article has 4 or more
+SENTENCE = re.compile(r"(?<=[.!?])[\"”’']?\s*(?=[A-Z“\"‘₹])")
+ADVICE = re.compile(r"(?i)\b(?:should|must|recommend|advis|consider(?:ing)? (?:buying|accumulating|investing)|warrants? caution|suitable|preferable|"
+                    r"disclaimer|educational|views (?:and|expressed)|experts said|financial goals|risk appetite|diversified portfolio|certified)")
+AMOUNT = re.compile(r"(?:₹|Rs\.?|\$|€|£)\s?\d[\d,.]*|\d[\d,]*(?:\.\d+)?\s?(?:%|per ?cent|crore|lakh|billion|million|trillion|bps|basis points|points)"
+                    r"|\b\d{2,}[\d,]*(?:\.\d+)?\b")
+HAPPENED = re.compile(r"\b(?:has|have|had|was|were) (?:also |been |since |already ){0,2}[a-z]+(?:ed|en|wn|ld|nt)\b|\b(?:filed|announced|approved|acquired|"
+                      r"agreed|signed|launched|raised|cut|closed|ended|fell|rose|gained|declined|dropped|reported|posted|appointed|resigned|won|sold|"
+                      r"bought|ordered|notified|ruled|settled|listed|reached|declared|fixed|began|started|completed|received|backed|founded|proposed|"
+                      r"plans to|will)\b")
+SAID = re.compile(r"\b(?:said|says|told|directed|clarified|cautioned|noted|highlighted|warned|added|flagged|confirmed|denied|asked|"
+                  r"(?:is|are) (?:considering|examining|reviewing|planning|seeking))\b")
+HEDGED = re.compile(r"(?i)\b(?:likely|could|may|might|would|if)\b")
+
+
+def checkable(text):
+    """the different statements a slide could stand on: a new figure, something that happened, or what somebody named said. Advice, forecasts,
+    disclaimers and a point told again count for nothing. midday-2026-12-26-v3 had 480 words, three of these, and paid for a plan"""
+    text = re.sub(r"(?m)^(?:<!--.*|#.*|(?:Link|Published|Headline|Standfirst): .*|\d{4}-\d\d-\d\dT\S*)$", "", text or "")
+    out, seen, told = [], set(), []
+    for s in (s.strip() for p in text.split("\n") for s in SENTENCE.split(p)):
+        if len(s.split()) < 5 or ADVICE.search(s):
+            continue
+        figures = {re.sub(r"[, ]", "", m[0]).rstrip(".") for m in AMOUNT.finditer(s)}
+        fresh = {f for f in figures if not re.fullmatch(r"(?:19|20)\d\d", f)} - seen
+        words = set(re.findall(r"[a-z]{4,}", s.lower()))
+        again = any(len(words & w) > .6 * max(1, min(len(words), len(w))) for w in told)
+        event = re.search(r"[A-Z][a-z]+", s[1:]) and (HAPPENED.search(s) or SAID.search(s) and not HEDGED.search(s))
+        if fresh or event and not again:
+            out.append(s)
+            seen |= fresh
+            told.append(words)
+    return out
+
+
+def too_thin(text):
+    """→ one line saying why this article can't fill a deep dive, or "". Free, no model"""
+    n = len(checkable(text))
+    return f"its page tells {n} different checkable thing{'' if n == 1 else 's'} (fewer than {MIN_CHECKABLE}); the rest is advice, forecast or repetition" \
+        if n < MIN_CHECKABLE else ""
+
+
 # ---------------------------------------------------------------- write
 def slugify(headline):
     stop = {"a", "an", "the", "to", "of", "in", "on", "for", "and", "or", "is", "are", "as", "at", "by", "with", "after",

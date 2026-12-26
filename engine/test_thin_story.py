@@ -8,6 +8,8 @@ import pytest
 
 import build_now
 
+GOOD = ("Sales rose 12% to ₹4,200 crore. The company opened 40 stores in October. Its profit fell to ₹310 crore on higher rents. "
+        "Chief executive Asha Rao said the board had approved a new plant.")
 LINK = "Editor's story link: https://www.livemint.com/industry/rising-costs-fmcg-2027-1.html"
 
 
@@ -37,7 +39,7 @@ def put(q, name, **r):
 
 def test_a_thin_test_story_is_set_aside_and_the_next_runs(q, monkeypatch, capsys):
     fake_article(monkeypatch, {"rising-costs-fmcg-2027-1.html": page(65, "Mumbai: consumer goods companies face a tougher 2027."),
-                               "ok.html": page(600, "Sales rose 12% to ₹4,200 crore.")})
+                               "ok.html": page(600, GOOD)})
     thin = put(q, "build-1-a", slug="midday-2026-12-25-v6", note=LINK, controller_test=True)
     good = put(q, "build-2-b", slug="midday-2026-12-25-v5", note="Editor's story link: https://x.in/ok.html", controller_test=True)
     build_now.prepare()
@@ -79,3 +81,32 @@ def test_the_same_story_sent_again_after_it_was_set_aside_is_not_held_behind_it(
     b = {**a, "status": "pending", "added": "2026-12-26T04:00:00+05:30"}
     pa, pb = q / "studio/schedule/build/build-1-s.json", q / "studio/schedule/build/build-2-s.json"
     assert build_now.same_ask(pb, b, [(pa, a), (pb, b)]) is None
+
+
+GOLD = ("Gold is widely considered a safe-haven asset. Experts said that investors should understand their financial goals. MCX gold price down nearly "
+        "30%Notably, Gold has witnessed significant volatility in 2026. The precious metal has lost nearly 30% from its January peak of ₹1.76 lakh. If "
+        "gold finishes 2026 in the red, it will be the first negative year since 2021. The Fed has also signalled two more hikes in 2027. Gold should "
+        "form part of a diversified portfolio, with an allocation of 5-10%. A holding horizon of three to five years would be preferable. Views and "
+        "recommendations above are those of analysts. We advise investors to check with certified financial experts.")
+ORDER = ("Sebi on Monday directed intermediaries to stop publishing grey market premiums. The regulator cautioned investors against relying on them. "
+         "The regulator clarified that these trades happen outside Indian exchanges. Chairman Tuhin Kanta Pandey said Sebi was examining a platform for "
+         "companies before their listing. A paper will be released soon by Sebi.")
+
+
+def test_many_words_of_advice_are_a_thin_story(q, monkeypatch):
+    """midday-2026-12-26-v3: 480 words, three things to check; its plan cost 19,836 tokens and stopped"""
+    import article
+    assert len(article.checkable(GOLD)) == 3 and "3 different checkable things" in article.too_thin(GOLD)
+    fake_article(monkeypatch, {"rising-costs-fmcg-2027-1.html": page(480, GOLD)})
+    assert "checkable" in build_now.thin_story({"slug": "s", "note": LINK, "controller_test": True})
+
+
+def test_a_story_without_a_figure_can_still_hold_enough():
+    """a regulator's order (evening-2026-11-29-2) or a filing carries a post on what was said and done"""
+    import article
+    assert article.too_thin(GOOD) == "" and article.too_thin(ORDER) == ""
+
+
+def test_a_point_told_again_counts_once():
+    import article
+    assert len(article.checkable("Sales rose 12% in the quarter to September. In the quarter to September, sales rose 12%.")) == 1
