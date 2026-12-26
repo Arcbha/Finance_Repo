@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-price-or-a-move-told-without-its-base-reaches-the-paid-rev",
+ "history": [
+  {
+   "at": "2026-12-26T10:32:00+00:00",
+   "status": "VERIFIED",
+   "main_commit": "040b018b2d363b4dc52dd50080c5e3a8edbb9bc7",
+   "reason": "Actual facts of both named posts: 'open lower at 3,075' without its base and a cover move with no base on a later slide are both asked for. The saved posts now carry the base and stay silent. On 35 saved posts it asks nothing more. Advice only, as the finding suggested.",
+   "after": 3
+  }
+ ]
+}
