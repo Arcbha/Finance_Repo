@@ -2837,6 +2837,16 @@
    "owner": "account-1",
    "finding": "A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row",
    "assigned_at": "2026-12-25T18:16:39+00:00"
+  },
+  {
+   "id": "A1-20261226-flag-cover-words-that-need-a-box-before-the-clip-is-bought",
+   "title": "Flag cover words that need a box before the clip is bought",
+   "area": "engine/poster.py, engine/compose.py",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-26T06:55:09+00:00"
   }
  ]
 }
