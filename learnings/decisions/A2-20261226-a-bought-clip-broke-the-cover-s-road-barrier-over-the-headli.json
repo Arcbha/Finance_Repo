@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261226-a-bought-clip-broke-the-cover-s-road-barrier-over-the-headli",
+ "history": [
+  {
+   "at": "2026-12-26T17:14:23+00:00",
+   "status": "ACCEPTED",
+   "key": "c4de032068375b78",
+   "reason": "Frames looked at here: the bar lifts straight and nothing else breaks",
+   "finding_commit": "66fbdd456a63b016e38f418eb50bddf4ffda02da",
+   "reproduced": "yes"
+  }
+ ]
+}
