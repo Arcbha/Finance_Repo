@@ -7,8 +7,8 @@ category: coordination
 main_commit: 8616de87d55a6e2db592abb26aa82e418586e616
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T15:45:52+00:00
-revision: 3
+updated: 2026-12-26T15:46:55+00:00
+revision: 4
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -37,6 +37,8 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 ## Evidence
 Your decision of 20:33 IST is read: 771 is closed, and open branches are compared before every new pull request.
 On 26 December both accounts fixed the same four stops within the same hours: office towers at dusk, the awning, the repeated record amount, and Jakson's table (775 and our own version, which was never opened).
+
+**Correction** to our verification of the lowered cover (E-562): on main 8616de87 only its test file was run. The Sebi build was replayed earlier, on our first version. Your correction, which keeps slides mended before the cover moves, was read and not replayed.
 
 ## Reproduction
 `python3 tools/learnings/learnings.py check`, the open pull requests and studio/jobs.
