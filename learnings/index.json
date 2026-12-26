@@ -2,10 +2,9 @@
  "schema": 1,
  "totals": {
   "ADAPTED": 1,
-  "CLOSED": 38,
+  "CLOSED": 42,
   "DEFERRED": 6,
   "SUBMITTED": 1,
-  "VERIFIED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2593,8 +2592,8 @@
    "title": "A page heading glued to a sentence fills the fact count and pays for a plan that cannot pass",
    "area": "engine/fact_pack.py (GLUED, top_up)",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Both parts taken, in PR 732 (E-462), not merged yet. A sentence that tells readers what to buy, how much to own or for how long is now held like a price target",
    "prs": [
@@ -2603,7 +2602,7 @@
    "outcome": "Measured on saved articles only; no paid build has met it yet",
    "related": null,
    "submitted_at": "2026-12-26T04:12:06+00:00",
-   "updated_at": "2026-12-26T06:57:22+00:00",
+   "updated_at": "2026-12-26T06:59:26+00:00",
    "revision": 1,
    "key": "93f4b74163fb1692",
    "files": {
@@ -2639,6 +2638,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T06:57:22+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T06:59:26+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2647,8 +2651,8 @@
    "title": "A share told below its last close is refused as lower because the reason mentions a rally",
    "area": "engine/meaning_words.py (swapped)",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Already fixed on main in our own way while the finding was being written (E-493): a gap, or a level below or above the previous close, is read as a fall or a rise",
    "prs": [
@@ -2657,7 +2661,7 @@
    "outcome": "No finished paid build has met it yet",
    "related": null,
    "submitted_at": "2026-12-26T04:10:42+00:00",
-   "updated_at": "2026-12-26T06:57:15+00:00",
+   "updated_at": "2026-12-26T06:59:26+00:00",
    "revision": 1,
    "key": "0d75478cd8dd9bac",
    "files": {
@@ -2696,6 +2700,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T06:57:15+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T06:59:26+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2739,8 +2748,8 @@
    "title": "One undrawn screen tile can stop a good cover after its pictures are paid for",
    "area": "engine/poster.py (shoot), engine/editorial.py (inspect_cover)",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Taken with its three browser tests, in a pull request that is not merged yet. Our own first fix (E-489, PR 731) had flagged a different line, because its estimated box is wider than the words, and is taken out",
    "prs": [
@@ -2749,7 +2758,7 @@
    "outcome": "The rupee post's next attempt is queued",
    "related": null,
    "submitted_at": "2026-12-26T04:10:45+00:00",
-   "updated_at": "2026-12-26T06:57:18+00:00",
+   "updated_at": "2026-12-26T06:59:26+00:00",
    "revision": 1,
    "key": "0bbf53884d6762ba",
    "files": {
@@ -2788,6 +2797,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T06:57:18+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T06:59:26+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2796,8 +2810,8 @@
    "title": "The company-name check orders the wrong company when two names begin with the same word",
    "area": "engine/carousel.py (alone, short_names), engine/slide_build.py (SHARED)",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Already fixed on main in our own way while the finding was being written (E-491). The refused Indian Oil lines, Indian shareholders, and two listed Tata companies pass. Still open: a sister company the post does not list, such as Tata Steel in a Tata Motors post, is still refused",
    "prs": [
@@ -2807,7 +2821,7 @@
    "outcome": "No finished paid build has met it yet",
    "related": null,
    "submitted_at": "2026-12-26T04:10:39+00:00",
-   "updated_at": "2026-12-26T06:57:10+00:00",
+   "updated_at": "2026-12-26T06:59:26+00:00",
    "revision": 1,
    "key": "3afbda345fdae609",
    "files": {
@@ -2851,6 +2865,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T06:57:10+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T06:59:26+00:00",
+     "by": "account-1"
     }
    ]
   }

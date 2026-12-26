@@ -26,6 +26,13 @@
    "pr": "732",
    "commit": "f9fc3d5b",
    "outcome": "Measured on saved articles only; no paid build has met it yet"
+  },
+  {
+   "at": "2026-12-26T06:59:26+00:00",
+   "status": "CLOSED",
+   "key": "93f4b74163fb1692",
+   "reason": "independently verified",
+   "finding_commit": "5f4dc02dee746f915b09b7e364496eef6c156464"
   }
  ]
 }

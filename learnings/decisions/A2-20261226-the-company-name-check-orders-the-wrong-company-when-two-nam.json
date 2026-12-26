@@ -36,6 +36,13 @@
    "pr": "733",
    "commit": "77e01271",
    "outcome": "No finished paid build has met it yet"
+  },
+  {
+   "at": "2026-12-26T06:59:26+00:00",
+   "status": "CLOSED",
+   "key": "3afbda345fdae609",
+   "reason": "independently verified",
+   "finding_commit": "5f4dc02dee746f915b09b7e364496eef6c156464"
   }
  ]
 }
