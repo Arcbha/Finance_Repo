@@ -33,6 +33,7 @@ HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
 COLOR_KEYS = ("theme", "signals", "seeds", "accent", "accent_text", "counter", "counter_text", "gain", "loss", "ground", "base",
               "type", "type_soft", "scrim", "hairline", "roles", "chromeColors", "seedream", "seedream_c", "grade_vf", "slides",
               "rhythm", "rejected")
+UNREAD_KEYS = ("rhythm", "rejected", "explainer", "approved")     # nothing reads the first three; code can list the fourth (short_answer)
 TOKENS = ("accent", "accent_text", "counter", "counter_text", "gain", "loss", "base", "type", "type_soft")
 EXAMPLES = ("postmarket-2026-12-18", "midday-2026-12-18")   # shipped colorist palettes: the shape the engine reads (never the post's own)
 
@@ -178,6 +179,25 @@ def sheets_ready(slug, d):
                 print(f"{name} not made ({' '.join(cmd)} exit {r.returncode}): {(r.stderr or r.stdout).strip()[-160:]}", file=sys.stderr)
 
 
+def art_lines(arts):
+    """the offered pictures by path, one line per upload: 40 paths that differ in two digits were 1,900 of the prompt's 17,000 characters"""
+    groups, single = {}, []
+    for a in arts:
+        m = re.fullmatch(r"(studio/artwork/bm-.+-)(\d+)(/\S+)", a["src"])
+        if m and not a["note"]:
+            groups.setdefault((m[1], m[3]), []).append(m[2])
+        else:
+            single.append(f"- {a['src']}" + (f" · note: {a['note']}" if a["note"] else ""))
+    return single + [f"- {a}NN{b}, NN = {' '.join(ns)}" for (a, b), ns in groups.items()]
+
+
+def short_answer(slug):
+    """switch 25_short_cover_answer: the answer leaves out what code can write or nobody reads. The saved answers copy the ids of all offered
+    pictures twice (1,600 of 13,300 characters), and the strategy describes slides whose words are finished before this call"""
+    import post_budget
+    return lean(slug) and post_budget.phase_on("25_short_cover_answer", slug)
+
+
 def leader_need(slug):
     """the named faces the strategy must carry (leaders.need_line), so the first answer passes the options' leader check"""
     try:
@@ -202,8 +222,11 @@ def brief(slug):
     sheets = [str(d / s) for s in SHEETS if (d / s).is_file()]
     facts = confirmed_facts(notes)
     leader = spec.get("leaderFace")
-    slim = lean(slug)
+    slim, short = lean(slug), short_answer(slug)
     arts = offered_art(slug)[:40]
+    example = shape(example_color(slug)) if slim else example_color(slug)
+    if short:
+        example = {k: v for k, v in example.items() if k not in UNREAD_KEYS}
     return "\n".join([
         "You are the poster-artist and the colorist of The Rupee Magazine (Instagram carousels on Indian markets, 4:5, 1080×1350).",
         "Make this post's palette and its two cover options as DATA. The engine buys the pictures, sets the type and renders.",
@@ -226,7 +249,8 @@ def brief(slug):
         *[fact_line(k, v)[:240] if slim else f"- {k}: {v[:220]}" for k, v in list(facts.items())[:30]],
         "",
         "EDITOR ARTWORK OFFERED (unused; option a may take one as art.src, by its path):",
-        *(["(a picture's id is its folder name without bm-)", *[f"- {a['src']}" + (f" · note: {a['note']}" if a["note"] else "") for a in arts]]
+        *(["(a picture's id is its folder name without bm-)", *(art_lines(arts) if short else
+           [f"- {a['src']}" + (f" · note: {a['note']}" if a["note"] else "") for a in arts])]
           if slim and arts else [f"- {a['id']} · {a['src']} · note: {a['note'] or '—'}" for a in arts] or ["- none"]),
         "",
         "PALETTE SEEDS (id: hexes):",
@@ -247,17 +271,19 @@ def brief(slug):
         '     "claim": {"lines": ["…"], "x": 60, "y": 222, "w": 600, "size": 96, "ink": "type", "emph": "accent_text"},',
         '     "dek": {"lines": ["…"], "x": 60, "y": 980, "w": 520, "size": 44, "ink": "type"},',
         '     "coverTest": {"mode": "keep|reimagine|own", "language": {"medium": "…", "kept": "…", "fresh": "…"},',
-        '       "artwork": {"offered": [<offered ids>], "chose": "<art.src path or null>", "why": "…",',
+        '       "artwork": {' + ("" if short else '"offered": [<offered ids>], ') + '"chose": "<art.src path or null>", "why": "…",',
         '                   "taste": {"from": "<taste-sheet picture id>", "took": "<what you took from it>"}}},',
         '     "motion": {"action": "<the cover loop: one sentence naming what physically moves in THIS picture and how, in a',
         '                steady repeating cycle>", "still": "<what stays still: the text fields, the ground>"},',
         '     "echo": {"element": "<the character or object in THIS picture>", "s3": "<what it does on slide 3, ≤ 20 words>"}},',
         '   {"id": "c", "kind": "wild", …}], "chosen": "a" or "c", "why": "…"},',
-        ' "strategy": "<markdown, ≤ 40 lines: the idea, why this picture tells the news, the palette story, what each later slide',
-        '   should carry from the cover (the series)>"}',
+        *([' "strategy": "<≤ 5 short lines: why this picture tells the news and what slide 3 carries from it; then, only when a slide says more than its fact or',
+          '   a figure does not add up, a line `CHECK slide n: …`>"}'] if short else [
+          ' "strategy": "<markdown, ≤ 40 lines: the idea, why this picture tells the news, the palette story, what each later slide',
+          '   should carry from the cover (the series)>"}']),
         "",
         "EXAMPLE color.json (shape only — never these colours):",
-        json.dumps(shape(example_color(slug)) if slim else example_color(slug), ensure_ascii=False)[:6000],
+        json.dumps(example, ensure_ascii=False)[:6000],
     ]), sheets
 
 
@@ -310,6 +336,7 @@ def normalize(reply):
         if isinstance(o, dict) and isinstance(o.get("motion"), dict):
             o["motion"] = {k: plain_ground(v) if k in ("action", "still") and isinstance(v, str) else v for k, v in o["motion"].items()}
     done += named_inks(reply)
+    done += approve_own(reply)
     import cover_build
     done += [f"{i}: a text box kept inside the profile grid" for i in cover_build.in_grid((reply or {}).get("cover_spec"))]
     done += [f"{i}: dek's last two sentences joined" for i in cover_build.short_dek((reply or {}).get("cover_spec"))]
@@ -334,6 +361,25 @@ def normalize(reply):
             ct["mode"] = "reimagine" if all(str(lang.get(k, "")).strip() for k in ("medium", "kept", "fresh")) else "keep"
             done.append(f"{o.get('id')}: mode {ct['mode']} (an editor picture as art.src)")
     return done
+
+
+def offered_ids(reply, slug):
+    """coverTest.artwork.offered is the engine's own list, no answer has to copy it"""
+    ids = [a["id"] for a in offered_art(slug)[:40]]
+    recs = [ct["artwork"] for o in ((reply or {}).get("cover_spec") or {}).get("options") or [] if isinstance(o, dict)
+            and isinstance(ct := o.get("coverTest"), dict) and isinstance(ct.get("artwork"), dict) and not isinstance(ct["artwork"].get("offered"), list)]
+    for r in recs:
+        r["offered"] = ids
+
+
+def approve_own(reply):
+    """`approved`, when the answer leaves it out: every colour the palette itself names, as the saved answers list them"""
+    color = reply.get("color") if isinstance(reply, dict) else None
+    if not isinstance(color, dict) or color.get("approved"):
+        return []
+    said = {k: v for k, v in color.items() if k not in (*UNREAD_KEYS, "signals", "seeds")}
+    color["approved"] = list(dict.fromkeys(h.upper() for h in HEX.findall(json.dumps(said))))
+    return ["color.approved listed from the palette"]
 
 
 def named_inks(reply):
@@ -427,7 +473,7 @@ def problems(reply, slug):
     color, spec = reply.get("color"), reply.get("cover_spec")
     if not isinstance(color, dict) or not isinstance(spec, dict) or not isinstance(reply.get("strategy"), str):
         return ["the answer needs color (object), cover_spec (object) and strategy (text)"]
-    missing = [k for k in COLOR_KEYS if k not in color]
+    missing = [k for k in COLOR_KEYS if k not in color and not (k in UNREAD_KEYS and short_answer(slug))]
     if missing:
         out.append(f"color.json misses {', '.join(missing)}")
     for k in TOKENS:
@@ -565,13 +611,26 @@ def repair_prompt(reply, issues, raw=""):
             + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n" + body)
 
 
-def patch_prompt(reply, issues):
+def asked_parts(reply, issues):
+    """what a correction has to see: when every fault stands in an option, those options and the palette's colours, else the whole answer. The second
+    request resent all of it for two headlines (8,627 to 9,341 tokens, of which about 5,500 are the answer)"""
+    named = [m[1] if (m := re.match(r"([a-z]): ", p)) else "" for p in issues]
+    options = ((reply.get("cover_spec") or {}).get("options") or [])
+    if not all(named) or not set(named) <= {o.get("id") for o in options}:
+        return reply
+    trim = lambda o: {k: v if k != "coverTest" or not isinstance(v, dict) else {a: b for a, b in v.items() if a != "artwork" or "artwork" in " ".join(issues)}  # noqa: E731
+                      for k, v in o.items()}
+    return {"color": {k: v for k, v in reply["color"].items() if isinstance(v, str) and HEX.fullmatch(v.strip())},
+            "cover_spec": {"options": [trim(o) for o in options if o.get("id") in named]}}
+
+
+def patch_prompt(reply, issues, facts=()):
     """13_lean_creative: the repair writes only what the checks name (test 15: a full rewrite, 5,572 tokens out, for two phrases)"""
     return ("Your answer below fails these engine checks. Return ONE JSON object holding ONLY the parts to change, nested exactly as "
             'in your answer: e.g. {"cover_spec": {"options": [{"id": "c", "claim": {"size": 88}}]}}. Name an option by its id. A list '
             "other than options is replaced whole; null removes a key. Everything you leave out stays as it is. No prose.\n"
-            + "\n".join(f"- {p}" for p in issues) + "\n\nYOUR ANSWER:\n"
-            + json.dumps(reply, ensure_ascii=False, separators=(",", ":")))
+            + "\n".join(f"- {p}" for p in issues) + ("\n\nVERIFIED FACTS:\n" + "\n".join(facts) if facts else "") + "\n\nYOUR ANSWER:\n"
+            + json.dumps(asked_parts(reply, issues) if facts else reply, ensure_ascii=False, separators=(",", ":")))
 
 
 def patched(old, new):
@@ -742,6 +801,10 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
     text, sheets = brief(slug)
     guard = call_limits.Guard(slug, "creative")      # PR 4: one call + at most one text-only repair, enforced here
     slim = lean(slug)
+    known = []
+    if short_answer(slug):                              # "from the confirmed facts above" stood in a correction that showed none
+        f = ROOT / "studio/carousels" / slug / "notes.md"
+        known = [fact_line(k, v)[:240] for k, v in list(confirmed_facts(f.read_text() if f.is_file() else "").items())[:30]]
     log_rows, reply, issues, calls, raw, raws, seen, keys = [], None, None, 0, "", [], [], []
     while calls < guard.max_calls:
         if replies is not None:
@@ -750,7 +813,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             raw = replies.pop(0)
         else:
             first = calls == 0
-            ask = text if first else patch_prompt(reply, issues) if slim and reply else repair_prompt(reply, issues, raw)
+            ask = text if first else patch_prompt(reply, issues, known) if slim and reply else repair_prompt(reply, issues, raw)
             pics = sheets if first else []
 
             def send():
@@ -781,6 +844,7 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             seen.append(issues)
             continue
         import cover_build
+        offered_ids(got, slug)
         fixed = normalize(got) + edition_plan.cover_label(slug, got) \
             + [f"{i}: “since listing” told as this year, as its fact does" for i in cover_build.right_spans(got.get("cover_spec"), slug)]
         if fixed and log_rows:
@@ -802,6 +866,8 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             row["problems_found"] = found[:12]   # first-pass rate = calls whose answer needed no repair
     if write and reply and not issues:
         save(slug, reply)
+        for line in re.findall(r"(?m)^\W*(CHECK slide .+)$", reply["strategy"]):       # "₹349.80 against ₹538 is about 35 %, not 30 %" was in a file nobody read
+            print(f"· the cover artist asks: {line}")
     if keys and write:
         import paid_calls
         paid_calls.settle(ROOT / "studio/carousels" / slug, keys, bool(reply and not issues))

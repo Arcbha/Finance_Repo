@@ -42,6 +42,7 @@ UP = re.compile(r"\b(rose|rise|rises|rising|up|gain|gains|gained|higher|jump|jum
 DOWN = re.compile(r"\b(fell|fall|falls|falling|down|drop|dropped|drops|lower|decline|declined|slump|slumped|slid|slide|lose|lost|"
                   r"loss|losses|cut|shrank|shrink|miss|missed|weak|weaker|plunge|plunged|sank|sink|tumble|tumbled|cooled|warning)\b", re.I)
 NEG = re.compile(r"\b(not|no|never|none|without)\b|n't", re.I)
+FREE = re.compile(r"(?i)\b([a-z]+)-free\b")
 SYSTEM = """You fix the words of ONE slide of an Instagram carousel for Indian retail investors (The Rupee Magazine).
 Return ONLY a JSON object, no prose: {"set": {"<field>": <new value>}, "why": "<one line>"}.
 Change only the fields needed to clear the listed failures; leave everything else out of "set".
@@ -132,6 +133,8 @@ def meaning_problem(s, clean, sources):
         old = old if isinstance(old, str) else json.dumps(old, ensure_ascii=False)
         with_fig = " ".join(x for x in fig_meaning.clauses(new) if NUM.search(x))
         old_fig = " ".join(x for x in fig_meaning.clauses(old) if NUM.search(x))
+        for x in FREE.findall(" ".join([old_fig, *refs])):      # "a cash-free, debt-free basis" → "without its cash or debt": the same thing said plainly
+            with_fig = re.sub(rf"(?i)\bwithout\b(?=(?:\W+\w+){{0,3}}?\W+{re.escape(x)}\b)", "free of", with_fig)
         if with_fig and len(NEG.findall(with_fig)) > len(NEG.findall(old_fig)):
             return f"field {field} adds a negation next to a figure"
     return ""
