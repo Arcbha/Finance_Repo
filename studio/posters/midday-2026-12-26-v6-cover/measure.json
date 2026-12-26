@@ -1,0 +1,155 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "26 December · Midday",
+   "px": 28,
+   "l": 60,
+   "r": 396,
+   "t": 760,
+   "b": 794,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Jakson Powergen",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 828,
+   "b": 924,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "files IPO papers",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 924,
+   "b": 1020,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "privately",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 1020,
+   "b": 1116,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The generator maker sent Sebi a draft.",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 1150,
+   "b": 1203,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Buyers cannot read it yet.",
+   "px": 44,
+   "l": 60,
+   "r": 960,
+   "t": 1203,
+   "b": 1256,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 859.8125,
+   "t": 818,
+   "b": 934,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 758.921875,
+   "t": 914,
+   "b": 1030,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 457.09375,
+   "t": 1010,
+   "b": 1126,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

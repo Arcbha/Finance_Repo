@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T13:56:17+00:00",
+ "at": "2026-12-26T14:26:54+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -23,11 +23,11 @@
  },
  "all": {
   "stories": 5,
-  "certified": 1,
-  "attempts": 12,
-  "tokens_per_post": 293605,
-  "usd_per_post": 0.4127,
-  "reader_lowest": 5,
+  "certified": 2,
+  "attempts": 14,
+  "tokens_per_post": 191918,
+  "usd_per_post": 0.3078,
+  "reader_lowest": 3,
   "repeats": 0
  },
  "stories": [
@@ -56,9 +56,9 @@
   {
    "slug": "midday-2026-12-26-v5",
    "title": "Three mainboard IPOs open Monday",
-   "state": "needs-repair",
-   "attempts": 3,
-   "tokens": 103250,
+   "state": "certified",
+   "attempts": 4,
+   "tokens": 113365,
    "usd": 0.2049,
    "reader": 5,
    "repeats": 0,
@@ -67,13 +67,13 @@
   {
    "slug": "midday-2026-12-26-v6",
    "title": "Jakson Powergen files IPO papers",
-   "state": "queued",
-   "attempts": 3,
-   "tokens": 56902,
-   "usd": 0.0033,
-   "reader": null,
+   "state": "failed",
+   "attempts": 4,
+   "tokens": 137017,
+   "usd": 0.2061,
+   "reader": 3,
    "repeats": 0,
-   "why": ""
+   "why": "n't give the upper figure, so I had to guess that \"the top rating\" means the 3; reader score 3 < 4; desk: slide 2: Remove the stray 'Power source', cap repair done review failed slide 2: ‘builds diese"
   },
   {
    "slug": "midday-2026-12-26-v7",

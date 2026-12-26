@@ -5,17 +5,30 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F01",
-      "dek": "The diesel generator maker is seeking a stock exchange listing through a private route.",
+      "dek": "The generator maker sent Sebi a draft. Buyers cannot read it yet.",
       "picture": {
         "subject": "A Jakson Powergen diesel generator set",
         "kind": "product",
         "why": "It shows what the company makes, with all labels out of view."
       },
-      "title": "What has Jakson Powergen filed without going public?",
-      "sub": "The diesel generator maker is seeking a stock exchange listing through a private route.",
+      "title": "Jakson Powergen files IPO papers privately",
+      "sub": "The generator maker sent Sebi a draft. Buyers cannot read it yet.",
       "fact": "F01 | Jakson Powergen filed a pre-filed draft red herring prospectus with Sebi and the stock exchanges for its proposed main-board IPO through the confidential route. | Indian retail investors tracking new main-board IPOs | S01 | — | OK · values 01 1",
       "layout": "full-bleed-caption",
-      "medium": "photo"
+      "medium": "photo",
+      "palette": {
+        "ground": "#FFD94A",
+        "accent": "#1B6420"
+      },
+      "poster": "midday-2026-12-26-v6-cover",
+      "chromeColors": {
+        "wm": "#0E1B33",
+        "brand": "#0E1B33",
+        "swipe": "#0E1B33",
+        "wmBg": "#FFD94A",
+        "swipeBg": "#FFD94A"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -23,7 +36,7 @@
       "cite": "F04",
       "who": "Indian retail investors assessing the Jakson Powergen offer",
       "whoTold": true,
-      "dek": "Jakson Powergen makes diesel generator sets rated up to 3,750 kVA. The manufacturer’s draft is already with the regulator.",
+      "dek": "The top rating for Jakson Powergen's diesel generator sets is 3,750 kVA. kVA measures generator capacity.",
       "block": "rows",
       "rows": [
         {
@@ -37,11 +50,7 @@
         },
         {
           "name": "Emissions",
-          "value": "India's air pollution standard"
-        },
-        {
-          "name": "Head office",
-          "value": "Noida"
+          "value": "Meets India's CPCB iv+ air pollution standard"
         }
       ],
       "picture": {
@@ -61,13 +70,30 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Jakson Powergen builds diesel generators across power ratings",
-        "dek": "Jakson Powergen makes diesel generator sets rated up to 3,750 kVA. The manufacturer’s draft is already with the regulator."
+        "dek": "The top rating for Jakson Powergen's diesel generator sets is 3,750 kVA. kVA measures generator capacity."
       },
       "blockFixed": true,
       "kicker": "Generator maker draft",
       "art": "Wide shot of a row of white outdoor diesel generator canopies in a factory yard, sizes increasing from small to very large, clean industrial ground, soft overcast daylight, plain sky, no people. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
       "motif": "Quiet blue-grey industrial yard",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F9FBFC",
+        "accent": "#1B6420"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v6/assets/seedream/midday-2026-12-26-v6-s2.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v6/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E1B33",
+        "brand": "#1B6420",
+        "swipe": "#3F4D66",
+        "wmBg": "#F9FBFC",
+        "swipeBg": "#F9FBFC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -75,7 +101,7 @@
       "cite": "F01",
       "who": "Indian retail investors assessing the Jakson Powergen offer",
       "whoTold": true,
-      "dek": "The market regulator and stock exchanges received papers for a proposed main board listing.",
+      "dek": "The main board is the stock exchanges' segment for larger companies. Sebi and the exchanges received papers.",
       "block": "para",
       "copy": [
         "A Noida-based Jakson Group subsidiary filed its early IPO paperwork, kept private for now, through the confidential route."
@@ -100,13 +126,40 @@
       "medium": "3d",
       "lockedCopy": {
         "heading": "Jakson Powergen submits its draft privately",
-        "dek": "The market regulator and stock exchanges received papers for a proposed main board listing."
+        "dek": "The main board is the stock exchanges' segment for larger companies. Sebi and the exchanges received papers."
       },
       "blockFixed": true,
       "kicker": "Confidential filing begins",
-      "art": "Interior of a clean diesel generator assembly hall, rows of green-and-white generator frames, overhead crane, workers in helmets at a distance, deep focus, cool daylight. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "art": "Close view of The generator under the green tarpaulin: Seen from behind on a regulator's desk, as an official lifts the sheet's edge and looks underneath. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Interior of a clean diesel generator assembly hall, rows of green-and-white generator frames, overhead crane, workers in helmets at a distance, deep focus, cool daylight. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings. No text, no letters, no logos.",
       "motif": "Quiet blue-grey industrial yard",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DFF0FC",
+        "accent": "#1F5F99"
+      },
+      "coverEcho": {
+        "element": "The generator under the green tarpaulin",
+        "cover": "Illustration of a large diesel generator mostly hidden under a green tarpaulin on a yellow ground, with an engineer beside it holding a finger to her lips",
+        "s3": "Seen from behind on a regulator's desk, as an official lifts the sheet's edge and looks underneath",
+        "context": "Jakson Powergen submits its draft privately"
+      },
+      "followCarrier": "The generator under the green tarpaulin: Seen from behind on a regulator's desk, as an official lifts the sheet's edge and looks underneath",
+      "artRefs": [
+        "studio/posters/midday-2026-12-26-v6-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v6/assets/seedream/midday-2026-12-26-v6-s3.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v6/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E1B33",
+        "brand": "#1F5F99",
+        "swipe": "#3F4D66",
+        "wmBg": "#DFF0FC",
+        "swipeBg": "#DFF0FC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -131,7 +184,8 @@
       "layout": "cards-grid",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Jakson Powergen can get feedback before disclosure"
+        "heading": "Jakson Powergen can get feedback before disclosure",
+        "dek": "The regulator reviews privately first; a public filing follows."
       },
       "blockFixed": true,
       "kicker": "Review before public",
@@ -142,17 +196,34 @@
       ],
       "art": "Exterior of a modern Indian financial regulator building entrance, glass and stone, morning light, clean pavement, no readable signage or words, calm composition. No readable text, no numbers, no names, no logos.",
       "motif": "Quiet blue-grey industrial yard",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E9F6DC",
+        "accent": "#1B6420"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v6/assets/seedream/midday-2026-12-26-v6-s4.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v6/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E1B33",
+        "brand": "#1B6420",
+        "swipe": "#0E1B33",
+        "wmBg": "#E9F6DC",
+        "swipeBg": "#E9F6DC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
       "component": "BODY 2",
       "cite": "F02",
       "who": "Indian retail investors assessing the Jakson Powergen offer",
-      "dek": "The filing shows no issue size or structure, so buyers cannot yet judge the offer.",
+      "dek": "Issue size means the money an IPO seeks. Structure means how its shares are offered.",
       "block": "para",
       "copy": [
-        "Jakson Powergen disclosed neither its issue size nor its structure in the draft. Retail investors weighing the offer have no terms to compare against."
+        "Jakson Powergen has kept both private. Indian retail investors assessing the Jakson Powergen offer await them."
       ],
       "picture": {
         "subject": "An empty price-board frame above a stock exchange trading ring",
@@ -169,13 +240,31 @@
       "layout": "statement",
       "medium": "photo",
       "lockedCopy": {
-        "heading": "Jakson Powergen keeps offer terms private"
+        "heading": "Jakson Powergen keeps offer terms private",
+        "dek": "Issue size means the money an IPO seeks. Structure means how its shares are offered."
       },
       "blockFixed": true,
       "kicker": "Issue terms hidden",
       "art": "A stock exchange trading ring with a large blank electronic board above, empty desks, muted tones, dramatic side light on the board. No readable text, no numbers, no names, no logos.",
       "motif": "Quiet blue-grey industrial yard",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F9FBFC",
+        "accent": "#1F5F99"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v6/assets/seedream/midday-2026-12-26-v6-s5.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v6/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E1B33",
+        "brand": "#1F5F99",
+        "swipe": "#3F4D66",
+        "wmBg": "#F9FBFC",
+        "swipeBg": "#F9FBFC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -183,7 +272,7 @@
       "cite": "F08",
       "who": "Indian retail investors assessing the Jakson Powergen offer",
       "whoTold": true,
-      "dek": "Money raised through IPOs reached ₹1.76 lakh crore. That is a market total, not a target for Jakson Powergen.",
+      "dek": "That was a second record year in a row for money raised through IPOs.",
       "block": "para",
       "copy": [
         "For comparison, Indian IPOs raised ₹1.6 lakh crore in 2024."
@@ -194,7 +283,7 @@
         "why": "Reflects total money raised across India's primary market.",
         "medium": "photographic"
       },
-      "heading": "India sets a second fundraising record in 2025",
+      "heading": "India's IPOs raised a record ₹1.76 lakh crore in 2025",
       "fact": "F08 | This would mark the third consecutive year of record IPO fundraising for India, following ₹1.6 lakh crore in 2024 and ₹1.76 lakh crore in 2025. | Indian retail investors tracking primary market activity | S01 | — | OK · values 01 08 1 2024 2025 8 ₹1.6 ₹1.76 2026",
       "kind": "chart",
       "pays": "It gives a historical rupee comparison without treating a market total as company funding.",
@@ -202,40 +291,79 @@
       "layout": "inset-zoom",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "India sets a second fundraising record in 2025",
-        "dek": "Money raised through IPOs reached ₹1.76 lakh crore. That is a market total, not a target for Jakson Powergen."
+        "heading": "India's IPOs raised a record ₹1.76 lakh crore in 2025",
+        "dek": "That was a second record year in a row for money raised through IPOs."
       },
       "blockFixed": true,
       "kicker": "Third record year",
       "art": "Wide angle of a busy Indian stock exchange floor, traders at terminals, banks of screens with abstract bars, warm indoor light, motion blur. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "Quiet blue-grey industrial yard",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DFF0FC",
+        "accent": "#1F5F99"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v6/assets/seedream/midday-2026-12-26-v6-s6.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v6/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E1B33",
+        "brand": "#1F5F99",
+        "swipe": "#3F4D66",
+        "wmBg": "#DFF0FC",
+        "swipeBg": "#DFF0FC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
-      "reword": {
-        "heading": [
-          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “Jakson Powergen has yet to disclose funding terms”"
-        ],
-        "dek": [
-          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “Without the offer structure, you cannot tell how much money would go to the company.”"
-        ]
-      },
       "component": "CLOSING",
       "cite": "F07",
       "who": "Indian retail investors tracking primary market activity",
       "whoTold": true,
-      "dek": "Without the offer structure, you cannot tell how much money would go to the company.",
+      "dek": "That is nearly 10% above 2025's record, on course for a third straight record year.",
       "block": "para",
-      "heading": "Jakson Powergen has yet to disclose funding terms",
-      "fact": "F07 | IPO fundraising of ₹1.93 lakh crore this calendar year is nearly 10% higher than the previous record of ₹1.76 lakh crore in 2025. | Indian retail investors tracking primary market activity | S01 | — | OK · values +10% 01 07 1 10% 2025 7 ₹1.76 ₹1.93",
+      "heading": "IPOs raised ₹1.93 lakh crore in 2026, a record",
+      "fact": "F07 | IPO fundraising of ₹1.93 lakh crore this calendar year is nearly 10% higher than the previous record of ₹1.76 lakh crore in 2025. | Indian retail investors tracking primary market activity | S01 | — | OK · values +10% 01 07 1 10% 2025 7 ₹1.76 ₹1.93 2026",
       "kind": "answer",
       "pays": "It separates the wider fundraising record from what the company itself might receive.",
       "artFact": "",
-      "layout": "stack-bottom",
+      "layout": "stack-top-left",
       "medium": "engraving",
       "lockedCopy": {},
-      "blockFixed": true
+      "blockFixed": true,
+      "kicker": "What the record divides",
+      "copy": [
+        "The total covers IPOs across India's market."
+      ],
+      "picture": {
+        "subject": "A share listing bell and ticker board at an exchange",
+        "kind": "market",
+        "why": "Shows the primary market where the record total was raised.",
+        "medium": "photographic"
+      },
+      "art": "Close view of a stock exchange listing bell and tall ticker boards with abstract moving bars, deep blue tones, low light highlights. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "Quiet blue-grey industrial yard",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E9F6DC",
+        "accent": "#1B6420"
+      },
+      "seedreamAssets": [
+        "studio/carousels/midday-2026-12-26-v6/assets/seedream/midday-2026-12-26-v6-s7.png"
+      ],
+      "src": "studio/carousels/midday-2026-12-26-v6/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E1B33",
+        "brand": "#1B6420",
+        "swipe": "#3F4D66",
+        "wmBg": "#E9F6DC",
+        "swipeBg": "#E9F6DC"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "end",
@@ -255,7 +383,21 @@
       "follow": true,
       "cta": "See what becomes public if the listing moves ahead.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#F9FBFC",
+        "accent": "#1B6420"
+      },
+      "src": "studio/carousels/midday-2026-12-26-v6/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#0E1B33",
+        "brand": "#1B6420",
+        "swipe": "#0E1B33",
+        "wmBg": "#F9FBFC",
+        "swipeBg": "#F9FBFC"
+      },
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {
@@ -332,5 +474,12 @@
   "engineFields": true,
   "acronyms": [
     "CPCB"
-  ]
+  ],
+  "artShelf": {
+    "bookmark": "none",
+    "why": "None of the offered pictures shows a generator, a filing or something kept under cover, so using one as the base would leave the news unexplained."
+  },
+  "editorOverrides": {
+    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the action stopped for part of the clip; a band of the picture slid as one piece"
+  }
 }

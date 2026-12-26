@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "Under the green sheet",
+   "idea": "A huge diesel generator stands under a green tarpaulin while its engineer holds a finger to her lips. We know what the company makes and that something is coming, but the details stay covered.",
+   "beats": "See the big covered shape; spot the generator grille at the lifted corner; meet the engineer's hush; read 'privately'.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-26-v6-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-26-v6-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The door left ajar",
+   "idea": "A real-looking yellow generator has its wide service door slightly open. Inside, where the engine should be, sits a thick stack of blank papers: the filing exists, but outsiders get only a glimpse.",
+   "beats": "See a yellow generator; notice the open door; find papers where the engine should be; read 'privately'.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-26-v6-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-26-v6-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The covered generator shows the business and the secrecy in one glance, the engineer adds a human hook, and a swelling tarpaulin is a large, simple movement. Its yellow field and words-below layout also break from the recent covers."
+}

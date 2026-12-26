@@ -7676,19 +7676,6 @@
  ],
  "Loop gates": [
   {
-   "post": "evening-2026-12-11-cover",
-   "kind": "loop",
-   "at": "2026-12-13T07:51:55Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "motion.action",
-     "from": "the glint slides along the blade from guard to tip and back, the blade tilts a f",
-     "to": "the glint slides along the blade from guard to tip and back while the blade stay"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-19-cover",
    "kind": "loop",
    "at": "2026-12-19T09:05:56Z",
@@ -7740,6 +7727,19 @@
    "changes": [
     {
      "path": "(no spec change: assets, page or engine)"
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-26-v5-cover",
+   "kind": "loop",
+   "at": "2026-12-26T14:04:12Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "motion.free",
+     "from": null,
+     "to": "True"
     }
    ]
   }

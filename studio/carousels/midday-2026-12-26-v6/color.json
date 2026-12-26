@@ -1,0 +1,150 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No price move: a filing kept out of public view. Bright, curious and playful, not alarmed.",
+  "news": "Jakson Powergen filed a pre-filed draft with Sebi and the exchanges for a main-board IPO through the confidential route; issue size and structure are undisclosed.",
+  "brand": "Taste sheet 20261128-191440-shots-43: flat colour, confident ink outline, one absorbed everyday figure.",
+  "sector": "Diesel generators: the green of a site tarpaulin and the sky blue of a machine housing, as object paint.",
+  "moment": "Midday: flat, high daylight yellow with almost no shadow.",
+  "hook_word": "'privately' in leaf green on sun yellow, about 5:1, the same family as the sheet that hides the machine."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0028",
+   "p0019"
+  ],
+  "how": "p0028: the yellow is lightened to FFD94A for a cover field and its navy greyed into the ink 0E1B33. p0019: the bottle green is pushed to a leafier 1B6420 for text and 2E9E4F for cloth; its red, pale yellow and brown are dropped. Sky blue is added as the machine's colour."
+ },
+ "theme": "midday-yellow-green-tarpaulin",
+ "accent": "#FFD94A",
+ "accent_text": "#1B6420",
+ "accent_hi": "#FFE680",
+ "counter": "#1F5F99",
+ "counter_text": "#1F5F99",
+ "counter_hi": "#1F5F99",
+ "gain": "#1B6420",
+ "loss": "#B3261E",
+ "ground": [
+  "#F9FBFC",
+  "#E9F6DC",
+  "#DFF0FC"
+ ],
+ "base": "#F9FBFC",
+ "type": "#0E1B33",
+ "type_soft": "#3F4D66",
+ "scrim": "rgba(249,251,252,0.92)",
+ "hairline": "rgba(14,27,51,0.16)",
+ "roles": {
+  "sun": {
+   "hex": "#FFD94A",
+   "role": "Cover a field, and the generator housing in cover c. Never text."
+  },
+  "tarpaulin": {
+   "hex": "#2E9E4F",
+   "role": "Object paint only: the sheet over the generator on the cover and slide 3."
+  },
+  "leaf": {
+   "hex": "#1B6420",
+   "role": "Tension word, key words and the record fundraising figures as text."
+  },
+  "sky": {
+   "hex": "#BFE3FA",
+   "role": "Cover c field; the generator's body paint in cover a."
+  },
+  "blue": {
+   "hex": "#1F5F99",
+   "role": "Counter: the regulator and the process steps."
+  },
+  "brick": {
+   "hex": "#B3261E",
+   "role": "Reserved for losses; this story has none, so it stays unused."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#0E1B33",
+  "wordmark": "#0E1B33",
+  "date": "#0E1B33",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F9FBFC",
+   "#DFF0FC"
+  ],
+  "type": "#0E1B33",
+  "type_soft": "#3F4D66",
+  "accent_role": "1B6420 for key words and record figures",
+  "counter_role": "1F5F99 for the regulator and process steps",
+  "hairline": "rgba(14,27,51,0.16)"
+ },
+ "seedream": "Flat editorial illustration with confident dark navy ink outlines, large clean colour shapes and light print grain, sun yellow FFD94A ground, leaf green 2E9E4F cloth, sky blue BFE3FA machine, white accents, bright midday light, no text, no letters, no logos",
+ "seedream_c": "Real studio product photograph, seamless sky blue BFE3FA backdrop and floor, sun yellow painted steel, crisp white paper, soft bright midday light, fine natural detail, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FFD94A",
+    "accent": "#1B6420"
+   },
+   "note": "Cover a: sun yellow field, green tarpaulin, ink type. Cover c: use sky BFE3FA as the ground with a yellow generator."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F9FBFC",
+    "accent": "#1B6420"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#DFF0FC",
+    "accent": "#1F5F99"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E9F6DC",
+    "accent": "#1B6420"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F9FBFC",
+    "accent": "#1F5F99"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#DFF0FC",
+    "accent": "#1F5F99"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E9F6DC",
+    "accent": "#1B6420"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F9FBFC",
+    "accent": "#1B6420"
+   }
+  }
+ },
+ "rhythm": "1 sun yellow · 2 paper · 3 pale sky · 4 pale leaf · 5 paper · 6 pale sky · 7 pale leaf · 8 paper",
+ "rejected": "Purple, indigo, teal and pink covers, and lilac and mint inner grounds: all on the recent sheet. Maroon and brick accents rest too. Cream, tan and brown seeds are barred by the house rules.",
+ "approved": [
+  "#0E1B33",
+  "#3F4D66",
+  "#FFD94A",
+  "#1B6420",
+  "#2E9E4F",
+  "#BFE3FA",
+  "#1F5F99",
+  "#F9FBFC",
+  "#E9F6DC",
+  "#DFF0FC"
+ ],
+ "madeBy": "creative-director"
+}

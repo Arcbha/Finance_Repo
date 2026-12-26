@@ -1,0 +1,152 @@
+{
+  "export": "442a1aee183f3dd80ed1cc41cabb4a64c0a98cb751da1c329ff980f54481e9cb",
+  "reader": "sonnet",
+  "at": "2026-12-26T14:26:31+00:00",
+  "what": "Jakson Powergen, a Noida-based Jakson Group company that makes diesel generators, has privately filed draft IPO papers with Sebi and the stock exchanges.",
+  "why": "The slides say the confidential route lets Sebi review the draft and give feedback before it is made public, though they do not say why the company wants to raise money.",
+  "soWhat": "I cannot assess or apply to the offer yet because its size and structure are still private, though it may come in a market where IPO fundraising has hit records.",
+  "score": 3,
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "Power source",
+      "why": "This loose label sits beside 'Cummins' with no column heading, and 'Engine source' already labels the row, so I had to guess whether it means Cummins supplies the engines or is something else."
+    },
+    {
+      "slide": 2,
+      "line": "5 kVA to the top rating",
+      "why": "The row does not give the upper figure, so I had to assume 'the top rating' means the 3,750 kVA in the text above."
+    },
+    {
+      "slide": 2,
+      "line": "builds diesel generators across power ratings",
+      "why": "'Across power ratings' names no range or number of ratings, so the headline reads as unfinished."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked dated figures hardest; slide 7 matches F07 but leaves 2026 unnamed, which the fix corrects.",
+    "slide3": "The engineer lifts the green tarp to show the generator, echoing the private filing, and every line reads in full.",
+    "figures": [
+      {
+        "slide": 6,
+        "figure": "₹1.76 lakh crore in 2025",
+        "fact": "F08",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹1.6 lakh crore in 2024",
+        "fact": "F08",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "₹1.93 lakh crore in 2026",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "nearly 10%",
+        "fact": "F07",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "3,750 kVA",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "5 kVA",
+        "fact": "F04",
+        "ok": true
+      }
+    ],
+    "fixes": [
+      {
+        "slide": 2,
+        "change": "Remove stray 'Power source', capitalise IV+, print 3,750 kVA in the ratings row, and complete the headline.",
+        "set": {
+          "headline": "Jakson Powergen makes diesel generators in many sizes",
+          "dek": "Its diesel generator sets run on Cummins engines. kVA measures generator capacity.",
+          "body": [
+            {
+              "name": "Engine source",
+              "value": "Cummins",
+              "change": ""
+            },
+            {
+              "name": "Power ratings",
+              "value": "5 kVA to 3,750 kVA"
+            },
+            {
+              "name": "Emissions",
+              "value": "Meets India's CPCB IV+ air pollution standard"
+            }
+          ]
+        }
+      }
+    ],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Slide 2 still shows a stray label, lowercase 'iv+' and an unstated top rating."
+  },
+  "freshness": {
+    "elements": [
+      "giant green tarp draped over a generator, hard-hatted woman engineer beside it, filling the cover",
+      "dateline plate over a headline stacked at the cover's foot",
+      "row of boxed generator sets in a top picture band",
+      "headline over ruled label-and-value rows",
+      "engineer lifting the tarp off the generator in a factory hall, top band",
+      "pale modern institutional building facade in a top band",
+      "headline over a numbered three-step ruled list",
+      "text-led slide with a dark blank display wall as a foot band",
+      "busy trading floor photo band across the top over the headline",
+      "headline and two text blocks over a foot photo band",
+      "brass exchange bell before blue chart screens in a foot band"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No resting element appears, and the draped generator gives the post its own identity."
+  },
+  "recheck": {
+    "slides": [
+      2
+    ],
+    "first": "9490af95bb0ac985"
+  },
+  "files": {
+    "01.png": "269cd02c6b0967cae698d6caf8a161731007c10ecf960e0012dd1096883548d9",
+    "02.png": "aa82e9d9cf31ec7ce5697496df86f0602f7169e266daa3bb4760c4dc8f8057d4",
+    "03.png": "ef5f1bd46060f01b28170f5a3463e8d3a1c337995fd1936865e0fa7d9c0b028c",
+    "04.png": "d73a3b21cade9997104835ba42b76636bfb423002aa81f0e271668cda43484e3",
+    "05.png": "0c5764f08dae0d774ec5563952dccedd8a310b17c86183fb92cc9eaf0d879a22",
+    "06.png": "42c1f8fe3a7c062c6390af09fd2b0de8d0bdee1e5c7b60124b319c03de959fb7",
+    "07.png": "81deb682c5a4af5955c0c2a6cef076cea9cc39425bf272a663b34b6c97f31cd4",
+    "08.png": "3a8be6cab939395666b11fea9b20fea5a72e6cec3063177b65d2a42856d8d0c9"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "1180dcbf4ac71be4",
+    "3": "72c92dfa60778038",
+    "4": "bc740d39599a8dbe",
+    "5": "7b27224f8b05d81b",
+    "6": "b932c00bf095cf36",
+    "7": "605f85982fba1f0b",
+    "8": "d1e5ef98d84d0ef9"
+  },
+  "facts": {
+    "F01": "d7946e56723c68c6",
+    "F02": "9b8b71f80a192c34",
+    "F03": "eec6c91de1cf1600",
+    "F04": "387c5c46c5a92410",
+    "F07": "97465f323794ec55",
+    "F08": "0b9ad3ec5c8acf4e"
+  },
+  "cover": "fba8e2770e10072b",
+  "rules": 1
+}
