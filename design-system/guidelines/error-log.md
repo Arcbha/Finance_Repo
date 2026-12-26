@@ -3292,3 +3292,28 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: after midday-2026-12-19-v3 got a new slide 3 picture, "Follow accent" measured the follow line at ΔE 23 from the body text. The blue wordmark and the follow line's own second row had been counted as body text, and all repaired slides went back.
 - Rule: neither counts as body text (`carousel.follow_accent`); and with a new picture in the round, too, one slide's fault costs that slide's repair only (`repair_round`).
 - Check: engine/test_test7_fixes.py, engine/test_repair_round.py.
+
+## E-457 · 2026-12-26 · A repair kept the peers' 60 days and dropped the company's own 33
+- Symptom: midday-2026-12-25-v4 slide 5 compares 33 days with its peers' 60. The reader asked twice which year the 33 days belong to, so the line was told to give way for good; the desk's finished sentence with both figures was refused because 33 stood in it. Cut to length, that sentence also became "puts it at 33 days" with nothing for "it" to mean.
+- Rule: a figure the slide's own fact compares with another printed one never gives way (`repair_round.half_of_comparison`, `without_worn`), and code never cuts the sentence that the next one's "it" or "them" leans on (`slide_build.leans_back`).
+- Check: engine/test_figure_stays.py.
+
+## E-458 · 2026-12-26 · Cover words in a white box over the picture, and their clips refused
+- Symptom: 14 cover options of 17-25 December had their words in a box over the subject; 3 of 4 clips filmed under such a box were refused, 1 of 14 without. The picture could move down 108 px at most, and most needed 120 to 300.
+- Rule: a picture moves down up to 300 px, past 108 only where its own top, mirrored above it, goes on unbroken (`cover_build.goes_on`). Eight of the 14 lose their box; a cloth's peak and a spring, which would show twice, stay as they were. A picture whose clip passed stays where it was filmed (`filmed_as_is`).
+- Check: engine/test_figure_stays.py.
+
+## E-459 · 2026-12-26 · "Share of PhonePe's business": the article never said a share of what
+- Symptom: "The share of lending services nearly doubled, from 9.49% to 18.45%" became "PhonePe's share of lending services" in the fact and "of PhonePe's business" on slide 3. The reader asked what it is a share of in three looks and the score fell to 3. An earlier copy of the article had the answer: "Lending services' share of it", of revenue.
+- Rule: a moved share with no whole named is held at the free fact check (`meaning_words.share_of_nothing`, reason `share_of_what`; 1 of 11,610 saved source sentences besides one whose whole stands in the sentence before), and a repair replaces such a line at the first question instead of explaining it.
+- Check: engine/test_figure_stays.py.
+
+## E-480 · 2026-12-26 · Slide 3's object cut to a strip
+- Symptom: evening-2026-12-24-v2 bought a clear picture of the cover's filled phone for slide 3; its layout ("statement") shows a picture 300 px high, so readers saw a red pane with fingers behind it (reader 3, desk FIX), and an earlier picture had been refused there too.
+- Rule: slide 3, where the cover's object comes back whole, never gets "statement" (`slide_fields.fill_layouts`).
+- Check: engine/test_figure_stays.py.
+
+## E-482 · 2026-12-26 · Two false alarms stopped a slide six times
+- Symptom: evening-2026-12-24-v4 slide 7. "The one-year implied yield, the extra cost of fixing a future dollar rate, fell" was refused as an unexplained yield, and "crossed below that level" as a sentence with a lost figure; the rounds ended two words over the limit and the post stopped.
+- Rule: a term told in its own words right beside it is explained (`edition.TOLD_BESIDE`, never "the highest since June"), and "that level" is a figure's stand-in (`slide_build.LOST_FIGURE`).
+- Check: engine/test_figure_stays.py.

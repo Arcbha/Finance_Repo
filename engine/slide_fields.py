@@ -140,6 +140,10 @@ def fill_layouts(slug, slides):
                 continue
             if lay == "map-callouts" and kind_of(s) != "place":
                 continue
+            # the cover's object comes back whole on slide 3, never in this layout's 300 px strip: PhonePe's filled phone, right in the
+            # picture, showed as a red pane with fingers behind it, and the reader and the desk both stopped there (E-480)
+            if lay == "statement" and i == 2:
+                continue
             s["layout"] = lay
             count[lay] += 1
             changed.append((i + 1, "layout", lay))

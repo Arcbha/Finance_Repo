@@ -79,6 +79,10 @@ def meant(term, before):
 AFTER = r"(?=[.,;:]|$| (?:and|or|at|in|on|by|to|is|are|was|were|will|may|could|has|have|as|from|after|before|for|this|next|last)\b)"
 
 
+# "The one-year implied yield, the extra cost of fixing a future dollar rate, fell" tells what it is, in its own words (E-482)
+TOLD_BESIDE = r"[\w-]*, (?:the|an?|meaning|which is) (?!(?:first|second|third|last|latest|same|next|biggest|largest|smallest|most|least|\w+est)\b)(?:[a-z’'-]+ ){3,}[a-z’'-]+[,.]"
+
+
 def unexplained(slides):
     """(slide, term) for every TERMS word whose first slide leaves it unexplained"""
     out, seen = [], set()
@@ -90,7 +94,7 @@ def unexplained(slides):
             hit = re.search(term, public, re.IGNORECASE)
             if hit and term not in seen:
                 seen.add(term)
-                if not re.search(meaning, public, re.IGNORECASE):
+                if not re.search(meaning, public, re.IGNORECASE) and not re.search(f"(?:{term}){TOLD_BESIDE}", public, re.IGNORECASE):
                     out.append((n, hit[0]))
     return out
 

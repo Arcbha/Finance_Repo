@@ -758,6 +758,8 @@ def check(facts, texts, single_source=False, dates=False):
         told = [x for t in src for x in meaning_words.near(r["text"], t)] if r["status"] == "OK" else []
         if told and (wrong := meaning_words.swapped(r["text"], told, whole=src, days="asked" not in r)):
             r.update(status="HOLD", reason="word_not_in_source", note=wrong[0])
+        elif r["status"] == "OK" and (part := meaning_words.share_of_nothing(r["text"])):
+            r.update(status="HOLD", reason="share_of_what", note=f"the share of {part} in what? No whole is named")
     return own_prices(claims.right_quarter(out, texts))
 
 

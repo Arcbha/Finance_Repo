@@ -1,0 +1,131 @@
+"""a repair keeps both halves of a comparison and the sentence an "it" leans on (E-457); a cover picture stands clear of its words (E-458)"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import cover_build as cb  # noqa: E402
+import repair_round as rr  # noqa: E402
+import slide_build  # noqa: E402
+from PIL import Image, ImageDraw  # noqa: E402
+
+CYCLE = "Its cash conversion cycle, from paying for stock to collecting cash, was 33 days."
+PEERS = "Peers averaged 60 days, according to the CareEdge industry report."
+
+
+def test_one_half_of_a_comparison_never_gives_way():
+    s = {"block": "para", "heading": "Acme recovers cash faster than peers", "copy": [f"{CYCLE} {PEERS}"],
+         "fact": "F09 | Acme had a cash conversion cycle of 33 days, compared with a peer average of 60 days."}
+    assert rr.half_of_comparison(s, CYCLE) and rr.half_of_comparison(s, PEERS)
+    assert not rr.half_of_comparison(s, "A shorter cycle means cash returns sooner.")            # no figure: it may go
+    assert not rr.half_of_comparison({**s, "copy": [CYCLE]}, CYCLE)                              # nothing beside it to compare with
+    assert not rr.half_of_comparison({**s, "fact": "F09 | Acme had a peer average of 60 days."}, CYCLE)   # not this slide's own figure
+    assert rr.without_worn(s, [{"what": f"reader: “{CYCLE}” — which year?", "worn": True}]) == []
+
+
+def test_a_worn_line_without_its_own_figure_still_goes():
+    line = "Oil prices and US yields made bonds less attractive."
+    s = {"block": "para", "copy": ["On 16 December, India's bond yield rose about 0.02 points to 7.2115%. " + line]}
+    assert rr.without_worn(s, [{"what": f"reader: “{line}” — which way?", "worn": True}])
+
+
+def test_a_sentence_another_one_leans_on_is_not_cut():
+    names = "Its shareholders can track the cash conversion cycle, from paying for stock to collecting cash."
+    puts = "The CareEdge industry report puts it at 33 days, against a 60-day peer average."
+    assert slide_build.leans_back([names, puts], 0)
+    assert not slide_build.leans_back([names, puts], 1)
+    assert not slide_build.leans_back([CYCLE, PEERS], 0)
+    assert not slide_build.leans_back(["The board met.", "It will meet again in May."], 0)       # opens with "It": the company, as a rule
+
+
+def cover(draw):
+    page = Image.new("RGB", (cb.W, cb.H), (200, 220, 240))
+    draw(ImageDraw.Draw(page))
+    return page
+
+
+def option():
+    return {"id": "a", "label": {"x": 56, "y": 132, "size": 28, "text": "25 December"},
+            "claim": {"x": 56, "y": 222, "size": 88, "lines": ["Acme files", "for a sale", "of shares"]},
+            "dek": {"x": 56, "y": 560, "size": 44, "lines": ["Buyers wait for the price."]}}
+
+
+def test_a_subject_under_the_words_moves_down_as_far_as_plain_ground_allows():
+    page = cover(lambda d: [d.ellipse((200, 420, 900, 1100), fill=(200, 60, 40)), d.rectangle((300, 700, 800, 760), fill=(20, 20, 20))])
+    o = option()
+    after, note = cb.make_room(o, page)
+    assert note and 108 < o["art"]["shift"] <= cb.SHIFT
+
+
+def test_a_subject_is_never_shown_a_second_time_at_the_top():
+    page = cover(lambda d: d.polygon([(540, 100), (240, 1300), (840, 1300)], fill=(200, 60, 40)))
+    assert cb.goes_on(page, 96) and not cb.goes_on(page, 276)
+    o = option()
+    assert cb.make_room(o, page)[1] is None and "shift" not in (o.get("art") or {})
+
+
+def test_a_chain_from_the_edge_goes_on():
+    page = cover(lambda d: d.rectangle((700, 0, 720, 600), fill=(200, 150, 40)))
+    assert cb.goes_on(page, 276)
+
+
+def test_a_picture_whose_clip_passed_stays_where_it_is(tmp_path):
+    page = cover(lambda d: [d.ellipse((200, 420, 900, 1100), fill=(200, 60, 40)), d.rectangle((300, 700, 800, 760), fill=(20, 20, 20))])
+    (tmp_path / "poster.html").write_text('<img id="art" src="/x.png">')
+    assert not cb.filmed_as_is(tmp_path, "x.png")                    # no clip yet
+    (tmp_path / "loop.json").write_text('{"ok": false}')
+    assert not cb.filmed_as_is(tmp_path, "x.png")                    # refused: it may move
+    (tmp_path / "loop.json").write_text('{"ok": true}')
+    assert cb.filmed_as_is(tmp_path, "x.png") and not cb.filmed_as_is(tmp_path, "another.png")
+    assert cb.make_room({**option(), "art": {"stays": True}}, page) == (page, None)
+
+
+LENDING = "The share of lending services nearly doubled, from 9.49% to 18.45%."
+
+
+def test_a_share_of_nothing_is_held_and_every_named_whole_passes():
+    """the reader asked "share of what?" in three looks; the article never says (evening-2026-12-24-v2, E-459)"""
+    import fact_pack
+    import meaning_words
+    for text in (LENDING, "PhonePe's share of lending services nearly doubled to 18.45% in H1FY27 from 9.49%."):
+        assert meaning_words.share_of_nothing(text) == "lending services"
+        row = fact_pack.check([{"id": "F04", "text": text, "sources": ["S01"]}], {"S01": "PhonePe reported its H1FY27 results. " + LENDING}, single_source=True, dates=True)[0]
+        assert row["status"] == "HOLD" and row["reason"] in ("share_of_what", "word_not_in_source")
+    for text in ("Lending services' share of PhonePe's revenue nearly doubled to 18.45% from 9.49%.", "Lending services' share of it nearly doubled, from 9.49% to 18.45%.",
+                 "The share of the top 50 districts in new NSE registrations declined from 38.7% to 36.6%.", "Its share of UPI payments rose to 48%.",
+                 "The share of women investors rose to 24.8%.", "The company's market share rose to 1.9%.", "The share of lending services was unchanged."):
+        assert meaning_words.share_of_nothing(text) == ""
+
+
+def test_a_question_no_wording_can_answer_replaces_the_line_at_once(tmp_path, monkeypatch):
+    s = {"block": "para", "heading": "PhonePe grows", "copy": ["Lending's share of the business nearly doubled, to 18.45% from 9.49%."], "fact": "F04"}
+    monkeypatch.setattr(rr, "worn", lambda d: {1: []})
+    monkeypatch.setattr(rr, "finished_words", lambda d, spec: {})
+    monkeypatch.setattr(slide_build, "facts", lambda slug: {})
+    asked = lambda fact: rr.replaced_not_explained(tmp_path, {"slides": [{**s, "fact": fact}]},  # noqa: E731
+                                                   [rr.finding("copy", f"reader: “{s['copy'][0]}” — share of what?", 1)])
+    monkeypatch.setattr(rr, "fact_rows", lambda s, pack: [s["fact"]])
+    assert "Do not explain it again" in asked(LENDING)[0]["what"]
+    assert "Do not explain" not in asked("Lending services' share of revenue nearly doubled to 18.45% from 9.49%.")[0]["what"]
+
+
+def test_slide_three_never_gets_the_strip_layout():
+    """the cover's object comes back whole there (evening-2026-12-24-v2, E-480)"""
+    import slide_fields
+    slides = [{"type": "cover", "layout": "full-bleed-caption"}] + [{"block": "para", "picture": {"kind": "literal"}} for _ in range(6)] + [{"type": "end"}]
+    for first in ("stack-top-left", "split-vertical", "inset-zoom", "stack-bottom"):
+        made = json.loads(json.dumps(slides))
+        made[1]["layout"] = first
+        slide_fields.fill_layouts("midday-2099-01-05", made)
+        assert made[2]["layout"] not in ("statement", first)
+
+
+def test_a_term_told_beside_itself_is_explained_and_that_level_is_no_lost_figure():
+    """evening-2026-12-24-v4 slide 7 was refused six times on these two (E-482)"""
+    import edition
+    said = lambda t: edition.unexplained([{}, {"block": "para", "heading": "A", "dek": "B", "copy": [t]}])  # noqa: E731
+    assert said("The one-year implied yield, the extra cost of fixing a future dollar rate, fell on 24 December.") == []
+    assert said("The bond yield, the highest since the start of June, rose again.") and said("The bond yield fell on 24 December.")
+    lost = slide_build.LOST_FIGURE.search
+    assert not lost("The rate crossed below that level on 24 December 2026.")
+    assert lost("The rate crossed below on 24 December.") and lost("Oil crossed above the week") and lost("Shares fell to of their value")

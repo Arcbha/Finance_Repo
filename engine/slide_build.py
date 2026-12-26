@@ -249,7 +249,7 @@ def public(s):
 
 # a sentence whose figure is gone. One line of the 3,005 saved ones matched on 2026-12-24, the broken one (E-255)
 LOST_FIGURE = re.compile(r"(?i)\b(?:fell|rose|lost|gained|dropped|climbed|slid|shed|jumped|surged|reached|hit|hits|touched|crossed|topped|exceeded|totalled|"
-                         r"accelerated|eased|cooled|closed|ended)(?:\s+(?:to|at|by))?\s+(?:of|per)\b|\b(?:reached|touched|crossed|topped|exceeded)\s+(?:above|below)\b|"
+                         r"accelerated|eased|cooled|closed|ended)(?:\s+(?:to|at|by))?\s+(?:of|per)\b|\b(?:reached|touched|crossed|topped|exceeded)\s+(?:above|below)\b(?!\s+(?:that|this|the)\s+(?:level|mark|line|rate|figure|price)\b)|"
                          r"\b(?:to|at|by|from) of\b")
 
 
@@ -888,6 +888,12 @@ def shorter_rows(n, s, check):
 WHEN_FIRST = re.compile(r"(?:For|In|On|By|At the end of) ((?:the )?(?:H[12] |Q[1-4] )?(?:FY ?\d\d|20\d\d|\d{1,2} [A-Z][a-z]+|[A-Z][a-z]+ \d{1,2}|(?:Mon|Tues|Wednes|Thurs|Fri)day)), (?=\w)")
 
 
+def leans_back(lines, i):
+    """the sentence after this one says "it" or "them" of something named here: alone, it means nothing. "The CareEdge industry report puts it
+    at 33 days" stood without the sentence that named the cash cycle (midday-2026-12-25-v4, E-457)"""
+    return i + 1 < len(lines) and bool(re.search(r"(?<=[a-z] )(?:it|them)\b", lines[i + 1]))
+
+
 def shorten(spec, n, check):
     """a body still too long after a fix call loses its least needed words by code: a bracketed aside, then whole sentences from the end.
     Only words the call added go; every check must pass on what is left. Paid midday test of 2026-12-24: four calls in a row came back
@@ -939,11 +945,11 @@ def shorten(spec, n, check):
     tries += [bare] if bare != whole else []
     for keep in ([whole, bare] if asides else [whole]):
         for i in range(len(keep) - 1, -1, -1):
-            if len(keep) > 1 and not stays(keep[i]):
+            if len(keep) > 1 and not stays(keep[i]) and not leans_back(keep, i):
                 tries.append(keep[:i] + keep[i + 1:])
     tries += [t for t in [[without_tail(x) for x in body] for body in [whole, bare]] if t not in (whole, bare)]
     left = list(bare)
-    while (last := next((i for i in range(len(left) - 1, -1, -1) if not stays(left[i])), None)) is not None and len(left) > 1:
+    while (last := next((i for i in range(len(left) - 1, -1, -1) if not stays(left[i]) and not leans_back(left, i)), None)) is not None and len(left) > 1:
         left = left[:last] + left[last + 1:]              # one sentence was not enough: the next one goes too
         tries.append(left)
     had = s["copy"]
