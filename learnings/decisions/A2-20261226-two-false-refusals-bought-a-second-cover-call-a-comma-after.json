@@ -14,6 +14,14 @@
    "key": "554105bf13d2ee9a",
    "reason": "Own fix in PR 754 (E-423), not merged yet: a figure ends in a digit in both files, kept equal by a test, and a new list holds verb forms only",
    "finding_commit": "75b02408633e57ae060e205b9c01480f540a2b05"
+  },
+  {
+   "at": "2026-12-26T07:36:16+00:00",
+   "status": "IMPLEMENTED",
+   "key": "554105bf13d2ee9a",
+   "reason": "Own fix E-423, merged; engine check passed. Figures end in a digit in both files; verb-only event list.",
+   "finding_commit": "1efc907f40206e972f986b1f84b824def1502eea",
+   "pr": "754"
   }
  ]
 }
