@@ -8,6 +8,15 @@
    "reason": "Comes in through PR 799, renumbered E-591 because E-588 was taken on main by PR 798",
    "finding_commit": "187c49012b832f1f69f019485b5cfa7c336e786d",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T23:29:32+00:00",
+   "status": "IMPLEMENTED",
+   "key": "ee40e2b640050695",
+   "reason": "Merged in PR 799 as E-591",
+   "finding_commit": "deda3a5d1b6538885e382930d7babb1831190398",
+   "pr": "799",
+   "commit": "58953f87"
   }
  ]
 }
