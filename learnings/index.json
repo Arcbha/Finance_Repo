@@ -2849,6 +2849,16 @@
    "assigned_at": "2026-12-26T06:55:14+00:00"
   },
   {
+   "id": "A1-20261226-find-a-price-or-a-move-told-without-its-base",
+   "title": "Find a price or a move told without its base",
+   "area": "engine/claims.py, engine/early_checks.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-26T06:55:17+00:00"
+  },
+  {
    "id": "A1-20261226-flag-cover-words-that-need-a-box-before-the-clip-is-bought",
    "title": "Flag cover words that need a box before the clip is bought",
    "area": "engine/poster.py, engine/compose.py",
