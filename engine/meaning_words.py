@@ -166,7 +166,10 @@ def swapped(text, refs, year=None, slide=False, head=False, table=(), whole=(), 
         named |= {DAYS[(DAYS.index(d) + (3 if d == "Friday" else 1)) % 7] for d in named}
     for m, d in weekdays(text, year):
         said = re.search(r"\b(" + "|".join(DAYS) + r"),? (?:the |on )?$", text[:m.start()])
-        if d and said and said[1] != d:
+        # "Friday, January 1" in a December article is next year's: its own fact prints that very day (midday-2026-12-26-v2, E-492)
+        day = (int(m[1] or m[4]), month(m[2] or m[3]))
+        printed = said and any((int(x[1] or x[4]), month(x[2] or x[3])) == day and re.search(rf"\b{said[1]},? (?:the |on )?$", every[:x.start()]) for x in DATE.finditer(every))
+        if d and said and said[1] != d and not printed:
             out.append(f"{m[0]} was a {d}, not a {said[1]}")
     years = {int(x) for x in re.findall(r"\b20\d\d\b", "\n".join([told, *table, *whole]))}
     years |= {2000 + int(x) for y in re.findall(r"\b(?:FY|Q[1-4] ?|H[12] ?)(?:20)?(\d\d)(?:[-/](?:20)?(\d\d))?\b", "\n".join([told, *table, *whole])) for x in y if x}

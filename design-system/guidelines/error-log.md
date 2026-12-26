@@ -3368,3 +3368,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-26-v2 (PSU dividends) stopped at its plan. Its main fact, a ₹3 dividend, was held as "no checkable figure", because one-digit numbers without a unit were skipped, money included; ₹5 in its place would not have been noticed either. The plan was then refused twice for "'Indian' alone, write 'Indian Railway'" on "Indian Oil Corporation".
 - Rule: a one-digit amount with a currency sign is a figure (`fact_pack.norm_figs`, `fig_meaning.read`), and "PSU" names no company. A first word that is plain English, or that another company of the post shares, is not a short name (`carousel.alone`, `short_names`). On 301 saved facts only the ₹3 one changes.
 - Check: engine/test_figure_stays.py.
+
+## E-492 · 2026-12-26 · "Friday, January 1" refused as a Thursday
+- Symptom: the rehearsal of midday-2026-12-26-v2 refused its plan: "January 1 was a Thursday, not a Friday". A date without a year was read in the year that was ending; the article meant next week, 1 January 2027.
+- Rule: a weekday and date that the post's own facts print together is right (`meaning_words.swapped`). Every late-December story about early January would have stopped here.
+- Check: engine/test_figure_stays.py.

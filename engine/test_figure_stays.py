@@ -271,3 +271,12 @@ def test_a_shared_or_plain_first_word_is_no_short_name():
     assert not said(both, "Indian Oil Corporation closes at ₹146.70") and not said(both, "Indian investors get ₹3 a share")
     assert not said(["Bajaj Finance", "Bajaj Finserv"], "Bajaj Finserv rose 2%") and said(["Bajaj Finance", "Bajaj Finserv"], "Bajaj rose 2%")
     assert said(["Belrise Industries"], "Belrise rose 2%")
+
+
+def test_a_day_early_next_year_keeps_its_weekday():
+    """"Friday, January 1" was refused as a Thursday, the weekday of the year that was ending (midday-2026-12-26-v2, E-492)"""
+    import meaning_words as mw
+    fact = "The railway PSU has fixed Friday, January 1, as the record date, for the financial year 2026-27, after its board meets on Monday, December 28, 2026."
+    said = lambda t: [x for x in mw.swapped(t, [fact], slide=True) if " was a " in x]  # noqa: E731
+    assert not said("Friday, January 1 is the record date.") and not said("The board meets on Monday, December 28.")
+    assert said("Thursday, December 28 is the record date.") and said("Monday, January 1 is the record date.")
