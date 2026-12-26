@@ -3,12 +3,12 @@ id: A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s
 title: A plan that uses one fact twice is settled by code and the slide words call
 area: engine/editorial_coordinator.py, engine/slide_build.py
 severity: P1
-main_commit: 91f572a2d11c96c8a41ac0be113d6aa5ee8999e2
-category: token-saving
+category: token-efficiency
+main_commit: cd4b916f
 status: open
 created: 2026-12-26T08:53:56+00:00
-updated: 2026-12-26T08:53:56+00:00
-revision: 1
+updated: 2026-12-26T10:31:29+00:00
+revision: 2
 related: A1-20261226-settle-a-plan-that-uses-one-fact-twice-and-leaves-another-ou
 ---
 ## Problem
@@ -53,6 +53,11 @@ Measured offline: saved first plans that need no second call go from 17 to 26 of
 Estimated: at the overnight median of 9,198 tokens, about 2,500 fewer a post on average.
 The two calls of today: evening-2026-12-18-v2 (NSE and BSE fees) already needs no second call on main b67dd8f6. midday-2026-12-17-v3 (Siemens) still does, also with this patch: a table says "Wednesday's close", a day its source does not name, and the last slide has 25 words where 24 fit. I left both alone.
 
+## Update, 26 December, 16:10 IST
+- **Merge pull request #763 first; it replaces other-company.patch.** The fact list of midday-2026-12-26-v6 holds a share sale of another company, and this patch would put that unused fact on a slide.
+- Rerun on main d9010738 with 37 saved first plans, now with today's builds: 15 need no second call on main, 25 with other-company, own-facts, invented-reader-groups and cut-with-repeat together. No plan is newly refused. midday-2026-12-26-v7 is among the ten. midday-2026-12-26-v6 is not: it has two other faults as well.
+- All four patches apply in that order to main 040b018b, and the full engine tests pass there (2,144 passed, 27 skipped).
+
 ## Risks
 - Only a new build can show that DeepSeek writes a good headline, dek and picture for the moved slide. If it fails its rounds, the words stage stops, after about the same tokens as the Sol call it replaces.
 - The closest unused fact is not always the most interesting one. On midday-2026-12-19-v2 code takes the closing price, where Sol took the trading window.
@@ -64,4 +69,4 @@ The two calls of today: evening-2026-12-18-v2 (NSE and BSE fees) already needs n
 Inputs: 33 actual saved first plans with their actual facts. No writer's answer was made for the moved slides; moved_words.py only shows the request and that the old lines are refused. The unit tests are synthetic. Full suite in a partial copy: 2,044 passed and 11 failed. Ten of those are the known failures of this copy. The other, test_filing_is_an_event, fails on clean main as well (see file-noun).
 
 ## Related
-A1-20261226-settle-a-plan-that-uses-one-fact-twice-and-leaves-another-ou. E-236, E-310, E-367, E-504, E-521.
+A1-20261226-settle-a-plan-that-uses-one-fact-twice-and-leaves-another-ou. second-plan-call-after-748, E-236, E-310, E-367, E-504, E-521.
