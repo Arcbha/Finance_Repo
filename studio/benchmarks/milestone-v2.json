@@ -2,8 +2,20 @@
  "name": "Milestone V2: five consecutive fresh certified carousels",
  "brief": "Archit, 26 Dec 2026 12:22 IST: average 110,000 tokens or less, at most 7 attempts across the five, average direct spend $0.20 or less, reader 4/5 or better, no repeat purchases, every quality requirement. Failed attempts always count; no cherry-picking; no reset after fixes.",
  "opened": "2026-12-26T12:22:04+05:30",
- "start": "",
- "rule": "Only fresh stories (published 25 Dec 2026 or later), appended here in the order they are queued, before they build. A listed post stays listed whatever happens to it.",
- "targets": {"avg_tokens": 110000, "attempts": 7, "avg_usd": 0.2, "min_reader": 4},
- "posts": []
+ "start": "evening-2026-12-24-v5",
+ "rule": "The first five fresh stories in queue order, fixed before any builds: evening-2026-12-24-v5 and midday-2026-12-26-v4 (PR 742), then the next three from the 26 Dec news gather (PR 744). Later fresh stories are appended in queue order. A listed story stays listed: one that stops for good counts as a failure, never replaced. Older reworks never count.",
+ "targets": {
+  "avg_tokens": 110000,
+  "attempts": 7,
+  "avg_usd": 0.2,
+  "min_reader": 4
+ },
+ "posts": [
+  "evening-2026-12-24-v5",
+  "midday-2026-12-26-v4"
+ ],
+ "titles": {
+  "evening-2026-12-24-v5": "Index fund outflows",
+  "midday-2026-12-26-v4": "Daily goods makers"
+ }
 }
