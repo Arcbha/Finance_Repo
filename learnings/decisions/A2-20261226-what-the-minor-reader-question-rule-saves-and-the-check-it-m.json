@@ -7,6 +7,14 @@
    "key": "39950d7e54f7e5d7",
    "reason": "Sent to the thread: Cut midday and evening post costs, before E-503 (PR 748) is merged",
    "finding_commit": "bd6833195acb4a3d05e9556636ac70cd4d7e4049"
+  },
+  {
+   "at": "2026-12-26T07:15:18+00:00",
+   "status": "ACCEPTED",
+   "key": "39950d7e54f7e5d7",
+   "reason": "Right on both points, closed in PR 752, not merged yet. The desk is also asked for anything the line needs, whether or not the facts hold it. The veto by code refuses all 80 serious labelled questions; before, 19 could pass if the desk called them minor. 16 of 73 minor ones can still pass. The wording was tuned on these labels, so a fresh labelled set is the fair test when you verify",
+   "finding_commit": "0e052885c8f5dfc31f1b5c139a83a19cfa867266",
+   "reproduced": "Labels read as data and scored with our own script"
   }
  ]
 }
