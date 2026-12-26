@@ -1,0 +1,150 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No price move to colour: three offers open on December 28, so the mood is a stall opening for trade, bright and expectant.",
+  "news": "Three mainboard IPOs worth ₹1,014 crore; ₹593.71 crore is existing owners selling and ₹420.79 crore is fresh equity.",
+  "brand": "Editor bookmark 20261128-191440-shots-05 (illustrated fairground): warm hand-painted fair colour, used as taste only.",
+  "sector": "Tangerine is the offer itself: the awning and the cloth, as object paint only.",
+  "moment": "Midday edition: flat, clear daylight with no dusk and no dark ground.",
+  "hook_word": "The tension word sits in plum on lilac, about 5.9:1; the rest of the claim is ink."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0583",
+   "p0469"
+  ],
+  "how": "p0583: the pink F2B5D4 is pushed to violet as D3BDF5 for the cover field, and its aqua B2F7EF is paled to DDF5F2 for series grounds. p0469: the navy 021A54 is warmed into the ink 1E1633, and its pink FF85BB is deepened to the plum 7A1266 for accent text. Tangerine FF9F1C is added as the complement for objects."
+ },
+ "theme": "lilac-fair-tangerine-awning",
+ "accent": "#FF9F1C",
+ "accent_text": "#7A1266",
+ "accent_hi": "#FFB84D",
+ "counter": "#0E6B5A",
+ "counter_text": "#0E6B5A",
+ "counter_hi": "#14806C",
+ "gain": "#0E6B5A",
+ "loss": "#A3283B",
+ "ground": [
+  "#FAFAFD",
+  "#F0E9FC",
+  "#DDF5F2"
+ ],
+ "base": "#FAFAFD",
+ "type": "#1E1633",
+ "type_soft": "#51486B",
+ "scrim": "rgba(250,250,253,0.92)",
+ "hairline": "rgba(30,22,51,0.16)",
+ "roles": {
+  "lilac": {
+   "hex": "#D3BDF5",
+   "role": "Cover FIELD for both options; carries ink and plum type"
+  },
+  "tangerine": {
+   "hex": "#FF9F1C",
+   "role": "OBJECT paint only: the awning, the cloth, small bars; never text"
+  },
+  "plum": {
+   "hex": "#7A1266",
+   "role": "Tension word, emphasis and money due to existing owners"
+  },
+  "teal": {
+   "hex": "#0E6B5A",
+   "role": "Fresh money going to the companies, as text or bar; also the stall's counter"
+  },
+  "lilac_tint": {
+   "hex": "#F0E9FC",
+   "role": "Series ground"
+  },
+  "aqua_tint": {
+   "hex": "#DDF5F2",
+   "role": "Series ground"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1E1633",
+  "wordmark": "#1E1633",
+  "date": "#1E1633",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFAFD",
+   "#DDF5F2"
+  ],
+  "type": "#1E1633",
+  "type_soft": "#51486B",
+  "accent_role": "7A1266 for money to existing owners",
+  "counter_role": "0E6B5A for fresh money to companies",
+  "hairline": "rgba(30,22,51,0.16)"
+ },
+ "seedream": "Hand-painted gouache fairground illustration, soft visible brush grain, clean rounded shapes, flat lilac #D3BDF5 background, tangerine #FF9F1C and white cloth, deep teal #0E6B5A woodwork, plum shadows, clear midday light, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless lilac #D3BDF5 backdrop, heavy tangerine #FF9F1C cotton cloth, brushed steel trunks, soft daylight from the upper left, natural shadows, fine fabric texture, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#D3BDF5",
+    "accent": "#FF9F1C"
+   },
+   "note": "Both covers: lilac field, one big tangerine cloth object low in the frame, ink type above."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFAFD",
+    "accent": "#7A1266"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#F0E9FC",
+    "accent": "#FF9F1C"
+   },
+   "note": "Echo slide: the awning returns; tangerine stays in the picture."
+  },
+  "4": {
+   "palette": {
+    "ground": "#DDF5F2",
+    "accent": "#7A1266"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFAFD",
+    "accent": "#0E6B5A"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#F0E9FC",
+    "accent": "#7A1266"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#DDF5F2",
+    "accent": "#0E6B5A"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F0E9FC",
+    "accent": "#7A1266"
+   }
+  }
+ },
+ "rhythm": "1 lilac field · 2 paper · 3 lilac tint · 4 aqua tint · 5 paper · 6 lilac tint · 7 aqua tint · 8 lilac tint",
+ "rejected": "Teal, pink, peach, sky blue and leaf green cover fields all rest after the last five posts; yellow rests after the Baanganga Gold & Diamond post; cream and brown seeds are barred as grounds.",
+ "approved": [
+  "#1E1633",
+  "#51486B",
+  "#D3BDF5",
+  "#FF9F1C",
+  "#7A1266",
+  "#0E6B5A",
+  "#FAFAFD",
+  "#F0E9FC",
+  "#DDF5F2"
+ ],
+ "madeBy": "creative-director"
+}

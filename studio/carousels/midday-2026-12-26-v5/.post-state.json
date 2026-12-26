@@ -1,0 +1,203 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-26T12:09:22+00:00",
+   "req": "build-20261226-173001-midday-2026-12-26-v5",
+   "attempt": "51944108202.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "bfe4ae49c71ce4fd752c499eef8e72ca3426a6ea45d425aacee2bf50a284a99e",
+    "02.png": "cf430e6da1106f09eddb27a988d890c3a7f32d3c2a6595601177f6b06ab47907",
+    "03.png": "80c82f65b197ee31f758f4e524512ab577fe7da106953d966722eb4f76c24b52",
+    "04.png": "85348f6a7c51bda1e189a29e122e775f4d31ff7f2a2c1d3a894871f38fb5d7c7",
+    "05.png": "3584cdf1946df4cf42ac057c137bd0c306d3f3352ff010587e2f2308223c09b9",
+    "06.png": "c664a34a647222e0eff3c40cdecc435cd5f22d9d6c1f3b843885b656ac9f19b1",
+    "07.png": "051439279a0b594834466d6cde5b62044eabaef25eecda0e15051234402d913f",
+    "08.png": "79f9b524f6eb62033429477a7343577117c5d2ebe4ced0e537ff5e607f40d568"
+   }
+  },
+  {
+   "at": "2026-12-26T12:13:03+00:00",
+   "req": "build-20261226-173001-midday-2026-12-26-v5",
+   "attempt": "51944108202.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words",
+    "slide 5: dek rewritten in the review's own words",
+    "slide 3: heading, copy rewritten",
+    "slide 7: heading, copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.png": "bfe4ae49c71ce4fd752c499eef8e72ca3426a6ea45d425aacee2bf50a284a99e",
+    "02.png": "f49e100a07c4a01f95d0919f027b3d01a6a196cec71369924946f2c9105843bf",
+    "03.png": "06283c581cc311897a2856c6a460c5d8f0ab0141bac7b9e6da07750c89f45198",
+    "04.png": "85348f6a7c51bda1e189a29e122e775f4d31ff7f2a2c1d3a894871f38fb5d7c7",
+    "05.png": "6eef493fdcfca92882885413f49a2cb54230777aa3562b1c01622b805b97a066",
+    "06.png": "c664a34a647222e0eff3c40cdecc435cd5f22d9d6c1f3b843885b656ac9f19b1",
+    "07.png": "ef0c9e75df349fa17801accb214aeb4b5a1da1113acdacdea576d1ced81f901e",
+    "08.png": "79f9b524f6eb62033429477a7343577117c5d2ebe4ced0e537ff5e607f40d568"
+   }
+  },
+  {
+   "at": "2026-12-26T12:14:55+00:00",
+   "req": "build-20261226-173001-midday-2026-12-26-v5",
+   "attempt": "51944108202.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: heading rewritten in the review's own words",
+    "slide 7: heading, dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "bfe4ae49c71ce4fd752c499eef8e72ca3426a6ea45d425aacee2bf50a284a99e",
+    "02.png": "f49e100a07c4a01f95d0919f027b3d01a6a196cec71369924946f2c9105843bf",
+    "03.png": "efbfa63594dfd2d6af54d370cbee2f6c74f32bb55fea3a0cfe25a5028aeeb7fa",
+    "04.png": "85348f6a7c51bda1e189a29e122e775f4d31ff7f2a2c1d3a894871f38fb5d7c7",
+    "05.png": "6eef493fdcfca92882885413f49a2cb54230777aa3562b1c01622b805b97a066",
+    "06.png": "c664a34a647222e0eff3c40cdecc435cd5f22d9d6c1f3b843885b656ac9f19b1",
+    "07.png": "514780c7f23474158dc7a39a184672a5a0f822c46495d370b5df153a28c9c5da",
+    "08.png": "79f9b524f6eb62033429477a7343577117c5d2ebe4ced0e537ff5e607f40d568"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 2
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T12:10:22+00:00",
+   "req": "build-20261226-173001-midday-2026-12-26-v5",
+   "attempt": "51944108202.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T12:13:03+00:00",
+   "req": "build-20261226-173001-midday-2026-12-26-v5",
+   "attempt": "51944108202.1",
+   "action": "changed",
+   "why": "slides 2, 3, 5, 7 changed since the last look; 2, 5 in its own words",
+   "slides": [
+    3,
+    7
+   ],
+   "own": [
+    2,
+    5
+   ]
+  },
+  {
+   "at": "2026-12-26T12:14:55+00:00",
+   "req": "build-20261226-173001-midday-2026-12-26-v5",
+   "attempt": "51944108202.1",
+   "action": "changed",
+   "why": "slides 3, 7 changed since the last look; 3 in its own words",
+   "slides": [
+    7
+   ],
+   "own": [
+    3
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T12:11:51+00:00",
+   "req": "build-20261226-173001-midday-2026-12-26-v5",
+   "attempt": "51944108202.1",
+   "action": "full",
+   "slides": [],
+   "engine": "0e05269c9ec8",
+   "files": {
+    "01.png": "bfe4ae49c71ce4fd752c499eef8e72ca3426a6ea45d425aacee2bf50a284a99e",
+    "02.png": "cf430e6da1106f09eddb27a988d890c3a7f32d3c2a6595601177f6b06ab47907",
+    "03.png": "80c82f65b197ee31f758f4e524512ab577fe7da106953d966722eb4f76c24b52",
+    "04.png": "85348f6a7c51bda1e189a29e122e775f4d31ff7f2a2c1d3a894871f38fb5d7c7",
+    "05.png": "3584cdf1946df4cf42ac057c137bd0c306d3f3352ff010587e2f2308223c09b9",
+    "06.png": "c664a34a647222e0eff3c40cdecc435cd5f22d9d6c1f3b843885b656ac9f19b1",
+    "07.png": "051439279a0b594834466d6cde5b62044eabaef25eecda0e15051234402d913f",
+    "08.png": "79f9b524f6eb62033429477a7343577117c5d2ebe4ced0e537ff5e607f40d568"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-repeat",
+     "slide": 3,
+     "what": "December 28 opening is told twice (slides [2, 3]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "December 30 close is told twice (slides [2, 7]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Replace [your own words, without 30], which nudges readers to apply, with the listing plan. [say it without 30: another slide already prints it]"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T12:13:48+00:00",
+   "req": "build-20261226-173001-midday-2026-12-26-v5",
+   "attempt": "51944108202.1",
+   "action": "changed",
+   "slides": [
+    3,
+    7
+   ],
+   "engine": "0e05269c9ec8",
+   "files": {
+    "01.png": "bfe4ae49c71ce4fd752c499eef8e72ca3426a6ea45d425aacee2bf50a284a99e",
+    "02.png": "f49e100a07c4a01f95d0919f027b3d01a6a196cec71369924946f2c9105843bf",
+    "03.png": "06283c581cc311897a2856c6a460c5d8f0ab0141bac7b9e6da07750c89f45198",
+    "04.png": "85348f6a7c51bda1e189a29e122e775f4d31ff7f2a2c1d3a894871f38fb5d7c7",
+    "05.png": "6eef493fdcfca92882885413f49a2cb54230777aa3562b1c01622b805b97a066",
+    "06.png": "c664a34a647222e0eff3c40cdecc435cd5f22d9d6c1f3b843885b656ac9f19b1",
+    "07.png": "ef0c9e75df349fa17801accb214aeb4b5a1da1113acdacdea576d1ced81f901e",
+    "08.png": "79f9b524f6eb62033429477a7343577117c5d2ebe4ced0e537ff5e607f40d568"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: State the December 30 close for all three IPOs, so nobody thinks bidding has already closed."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T12:15:26+00:00",
+   "req": "build-20261226-173001-midday-2026-12-26-v5",
+   "attempt": "51944108202.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "0e05269c9ec8",
+   "files": {
+    "01.png": "bfe4ae49c71ce4fd752c499eef8e72ca3426a6ea45d425aacee2bf50a284a99e",
+    "02.png": "f49e100a07c4a01f95d0919f027b3d01a6a196cec71369924946f2c9105843bf",
+    "03.png": "efbfa63594dfd2d6af54d370cbee2f6c74f32bb55fea3a0cfe25a5028aeeb7fa",
+    "04.png": "85348f6a7c51bda1e189a29e122e775f4d31ff7f2a2c1d3a894871f38fb5d7c7",
+    "05.png": "6eef493fdcfca92882885413f49a2cb54230777aa3562b1c01622b805b97a066",
+    "06.png": "c664a34a647222e0eff3c40cdecc435cd5f22d9d6c1f3b843885b656ac9f19b1",
+    "07.png": "514780c7f23474158dc7a39a184672a5a0f822c46495d370b5df153a28c9c5da",
+    "08.png": "79f9b524f6eb62033429477a7343577117c5d2ebe4ced0e537ff5e607f40d568"
+   },
+   "blocking": []
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The stall opens",
+   "idea": "IPO week as a fairground stall: one huge awning is out, and the owner stands behind three wrapped parcels, ready to sell to the public.",
+   "beats": "Read the company and the ₹1,014 crore, drop to the giant awning, then find the seller and the three parcels: three offers, with owners selling.",
+   "alt": "Painted illustration of a market stall under a huge tangerine and white striped awning, with a seller behind three large wrapped parcels on a teal counter, against a lilac background.",
+   "art": {
+    "prompt": "Hand-painted gouache fairground illustration, vertical 4:5. The top 58 percent of the frame is completely empty, flat, even lilac with no objects or texture. In the bottom 42 percent stands one wide Indian mela market stall seen straight on, almost filling the width. Its giant awning of broad tangerine and white stripes with a deep scalloped cloth edge is the largest thing in the picture. Beneath the awning, a middle-aged Indian shopkeeper in a white shirt stands behind a deep teal wooden counter with both palms resting on it, calm and welcoming. Exactly three large plain wrapped parcels tied with plum ribbon sit on the counter, well apart. Soft brush grain, clean rounded shapes, clear midday light, plum shadows. No crowd, no birds, no balloons, no bunting, no text, no letters, no logos.",
+    "ref": [
+     "studio/editor-assets/midday-2026-12-26-v5/taste-20261128-191440-shots-05-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 180
+   },
+   "label": {
+    "text": "26 December · Midday",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 336,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Transline",
+     "Technologies",
+     "*joins* ₹1,014",
+     "crore IPO week"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 760,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Three companies open IPOs",
+     "on December 28. Over half the",
+     "money goes to current owners."
+    ],
+    "x": 60,
+    "y": 613,
+    "w": 966,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Hand-painted gouache illustration",
+     "kept": "The bookmark's fairground warmth, painted grain and friendly rounded shapes",
+     "fresh": "One giant stall instead of a busy fair, a clear lilac field for type, and a seller with three parcels that stand for the three IPOs"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "No offered picture shows an offer opening or owners selling. The fairground is nearest in spirit but too busy to hold the headline, so it serves as taste only.",
+     "taste": {
+      "from": "20261128-191440-shots-05",
+      "took": "The fairground setting, the painted warmth and the pleasure of a public place opening for business"
+     }
+    }
+   },
+   "motion": {
+    "action": "The giant striped awning swells gently upward with the breeze and settles back where it hangs, in one slow, steady repeating breath.",
+    "still": "The text fields, the plain background, the seller, the counter and the three parcels all stay still."
+   },
+   "echo": {
+    "element": "The tangerine and white striped awning",
+    "s3": "Seen from the side, it is cranked open by the seller, with two neighbouring stalls opening alongside."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Under the cloth",
+   "idea": "A real photograph of an unveiling: a hand lifts a heavy tangerine cloth to show three steel trunks, the week's three offers about to open.",
+   "beats": "Read the company and its ₹429.07 crore, meet the wall of orange cloth, then see the hand and the three trunks waiting underneath.",
+   "alt": "Studio photograph of a hand lifting a large tangerine cloth to reveal three closed steel trunks against a lilac backdrop.",
+   "art": {
+    "prompt": "Real studio still-life photograph, vertical 4:5. The top 58 percent of the frame is a completely empty, smooth, evenly lit lilac seamless backdrop. In the bottom 42 percent, a very large heavy tangerine cotton cloth spreads across most of the width, covering the left side in deep folds. One adult Indian hand in a plain white cuff enters from the right edge and holds up the cloth's near corner, revealing exactly three closed brushed steel household trunks standing side by side on the lilac floor. Soft daylight from the upper left, natural shadows, crisp fabric weave, realistic metal. No face, no money, no text, no letters, no logos.",
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 60
+   },
+   "label": {
+    "text": "26 December · Midday",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 336,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Transline",
+     "Technologies",
+     "to *open* ₹429.07",
+     "crore IPO"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 820,
+    "size": 96,
+    "ink": "type",
+    "emph": "black"
+   },
+   "dek": {
+    "lines": [
+     "Bids open December 28, with two other IPOs.",
+     "The price band is ₹252 to ₹265 a share."
+    ],
+    "x": 60,
+    "y": 613,
+    "w": 966,
+    "size": 44,
+    "ink": "black"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph",
+     "kept": "One large, quiet subject low in the frame with open space above it",
+     "fresh": "An unveiling with real cloth and steel trunks, in tangerine against lilac"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "The wild option needs its own photograph of three offers being uncovered, and no offered picture shows that.",
+     "taste": {
+      "from": "20261130-173110-shots-03",
+      "took": "A single big photographic subject sitting low, with calm open space above"
+     }
+    }
+   },
+   "motion": {
+    "action": "The heavy tangerine cloth swells softly from its folds and settles back where it hangs from the hand, in one slow, steady repeating breath.",
+    "still": "The text fields, the plain background, the hand and the three steel trunks all stay still."
+   },
+   "echo": {
+    "element": "The tangerine cloth and the three steel trunks",
+    "s3": "The cloth lies folded on the floor while all three trunks stand with lids open, seen from above."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The stall explains an IPO at a glance: owners put something on sale and the public can come and buy. It also shows who is selling, which is the story's turn, and its awning gives the loop one large, simple movement."
+}

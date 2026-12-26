@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T11:55:19+00:00",
+ "at": "2026-12-26T12:39:06+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,10 +24,10 @@
  "all": {
   "stories": 5,
   "certified": 0,
-  "attempts": 8,
+  "attempts": 11,
   "tokens_per_post": null,
   "usd_per_post": null,
-  "reader_lowest": 3,
+  "reader_lowest": 5,
   "repeats": 0
  },
  "stories": [
@@ -56,33 +56,33 @@
   {
    "slug": "midday-2026-12-26-v5",
    "title": "Three mainboard IPOs open Monday",
-   "state": "failed",
-   "attempts": 2,
-   "tokens": 54525,
-   "usd": 0.002,
-   "reader": null,
+   "state": "needs-repair",
+   "attempts": 3,
+   "tokens": 103250,
+   "usd": 0.2049,
+   "reader": 5,
    "repeats": 0,
-   "why": "selection, facts, plan readiness done market done selection skipped facts skipped plan skipped slides done copy done creative failed ✗ a: dek — 1 line(s) wrap in the browser: shorten the line, give it"
+   "why": ""
   },
   {
    "slug": "midday-2026-12-26-v6",
    "title": "Jakson Powergen files IPO papers",
    "state": "failed",
-   "attempts": 2,
-   "tokens": 46451,
-   "usd": 0.0013,
+   "attempts": 3,
+   "tokens": 56902,
+   "usd": 0.0033,
    "reader": null,
    "repeats": 0,
-   "why": "adopted from disk: selection, facts, plan readiness done market done selection skipped facts done plan failed ✗ slide 7: numbers not in fact `F07`: ['2026'] — print only numbers that fact holds; ✗ hou"
+   "why": "adopted from disk: selection, facts, plan readiness done market done selection skipped facts skipped plan done slides failed slide 7 as written: {\"kicker\": \"What the record divides\", \"heading\": \"IPO f"
   },
   {
    "slug": "midday-2026-12-26-v7",
    "title": "Karur Vysya Bank mobile banking news",
    "state": "needs-repair",
-   "attempts": 2,
-   "tokens": 116020,
+   "attempts": 3,
+   "tokens": 133453,
    "usd": 0.2045,
-   "reader": 3,
+   "reader": 5,
    "repeats": 0,
    "why": ""
   }

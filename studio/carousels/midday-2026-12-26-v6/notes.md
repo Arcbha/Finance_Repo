@@ -12,3 +12,16 @@
 | F08 | This would mark the third consecutive year of record IPO fundraising for India, following ₹1.6 lakh crore in 2024 and ₹1.76 lakh crore in 2025. | Indian retail investors tracking primary market activity | S01 | — | OK |
 
 - S01 — https://economictimes.indiatimes.com/markets/ipos/fpos/diesel-generator-manufacturer-jakson-powergen-confidentially-files-ipo-papers-with-sebi/articleshow/137053628.cms
+
+## Structure
+
+HOOK: What has Jakson Powergen filed without going public?
+LOCK-IN (proof): Jakson Powergen makes diesel generator sets rated up to 3,750 kVA.
+BODY 1 — slides 3 — insight: The company has submitted a draft for a proposed listing, not opened an offer.
+REHOOK 1: The route decides who sees the draft first.
+BODY 2 — slides 4, 5 — insight: Regulatory review and public disclosure are separate steps, so a filing does not give investors offer terms.
+REHOOK 2: India’s past fundraising records give you a comparison, not a deal size.
+BODY 3 — slides 6 — insight: Market-wide fundraising totals put the filing in context without telling you what the company will raise.
+CLOSING: The updated draft is the next document to watch for funding terms.
+CTA: Follow The Rupee Magazine for the next Jakson Powergen filing.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

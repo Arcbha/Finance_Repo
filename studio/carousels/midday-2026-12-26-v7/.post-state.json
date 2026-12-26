@@ -1,7 +1,7 @@
 {
  "counts": {
   "full": 1,
-  "changed": 4
+  "changed": 6
  },
  "decisions": [
   {
@@ -52,6 +52,26 @@
    "at": "2026-12-26T10:57:21+00:00",
    "req": "build-20261226-162001-midday-2026-12-26-v7",
    "attempt": "51934885135.1",
+   "action": "changed",
+   "why": "slides 2 changed since the last look",
+   "slides": [
+    2
+   ]
+  },
+  {
+   "at": "2026-12-26T12:36:59+00:00",
+   "req": "build-20261226-173003-midday-2026-12-26-v7",
+   "attempt": "51947666337.1",
+   "action": "changed",
+   "why": "slides 2 changed since the last look; facts F04 are new",
+   "slides": [
+    2
+   ]
+  },
+  {
+   "at": "2026-12-26T12:38:22+00:00",
+   "req": "build-20261226-173003-midday-2026-12-26-v7",
+   "attempt": "51947666337.1",
    "action": "changed",
    "why": "slides 2 changed since the last look",
    "slides": [
@@ -189,6 +209,48 @@
     "08.png": "6ebc2b63116c9c5ec64ec2a5175357f057b128348c3255045c5c9332180d3e53"
    },
    "blocking": []
+  },
+  {
+   "at": "2026-12-26T12:37:27+00:00",
+   "req": "build-20261226-173003-midday-2026-12-26-v7",
+   "attempt": "51947666337.1",
+   "action": "changed",
+   "slides": [
+    2
+   ],
+   "engine": "6c19681940e7",
+   "files": {
+    "01.mp4": "87e92f6620837538de7aa6c505e6888f22b9ebe771d483d2117cdbc136e2a0a3",
+    "02.png": "f12f6f196e06eb85ec404b03c2faedcd043fe119d4715c89de224977c232c5a9",
+    "03.png": "5391f52a9ed5c2c0b674af0c5ff2c46274c61d750b80050af9612297a0108bd3",
+    "04.png": "8d30bb5e47fa7b8cc6171a8a3661f8dfc6fbc38c1cf8132cb85ab6d0340f2019",
+    "05.png": "df97baf875f8be2afe3ec6fae995bd544908d633a324ff0db85ce20531a57d43",
+    "06.png": "d7d9f16e198adcbae5e2f295671f2a86fbfd7ae3aecfcf22fc68971d8fd6118f",
+    "07.png": "d3c246f9240966891200d1e0b657211f552c4ad87073825ddd7e5b79dc4fc8d3",
+    "08.png": "6ebc2b63116c9c5ec64ec2a5175357f057b128348c3255045c5c9332180d3e53"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-26T12:38:40+00:00",
+   "req": "build-20261226-173003-midday-2026-12-26-v7",
+   "attempt": "51947666337.1",
+   "action": "changed",
+   "slides": [
+    2
+   ],
+   "engine": "6c19681940e7",
+   "files": {
+    "01.mp4": "87e92f6620837538de7aa6c505e6888f22b9ebe771d483d2117cdbc136e2a0a3",
+    "02.png": "77cfe8da87b696b750e1447fce95149dbad60a798e3e2583c5aaef095ef114a9",
+    "03.png": "5391f52a9ed5c2c0b674af0c5ff2c46274c61d750b80050af9612297a0108bd3",
+    "04.png": "8d30bb5e47fa7b8cc6171a8a3661f8dfc6fbc38c1cf8132cb85ab6d0340f2019",
+    "05.png": "df97baf875f8be2afe3ec6fae995bd544908d633a324ff0db85ce20531a57d43",
+    "06.png": "d7d9f16e198adcbae5e2f295671f2a86fbfd7ae3aecfcf22fc68971d8fd6118f",
+    "07.png": "d3c246f9240966891200d1e0b657211f552c4ad87073825ddd7e5b79dc4fc8d3",
+    "08.png": "6ebc2b63116c9c5ec64ec2a5175357f057b128348c3255045c5c9332180d3e53"
+   },
+   "blocking": []
   }
  ],
  "rounds": [
@@ -272,6 +334,27 @@
    "files": {
     "01.mp4": "87e92f6620837538de7aa6c505e6888f22b9ebe771d483d2117cdbc136e2a0a3",
     "02.png": "138b226a1424298ed40e3cc5181a20d4595ed4976983550171c6c134d9333324",
+    "03.png": "5391f52a9ed5c2c0b674af0c5ff2c46274c61d750b80050af9612297a0108bd3",
+    "04.png": "8d30bb5e47fa7b8cc6171a8a3661f8dfc6fbc38c1cf8132cb85ab6d0340f2019",
+    "05.png": "df97baf875f8be2afe3ec6fae995bd544908d633a324ff0db85ce20531a57d43",
+    "06.png": "d7d9f16e198adcbae5e2f295671f2a86fbfd7ae3aecfcf22fc68971d8fd6118f",
+    "07.png": "d3c246f9240966891200d1e0b657211f552c4ad87073825ddd7e5b79dc4fc8d3",
+    "08.png": "6ebc2b63116c9c5ec64ec2a5175357f057b128348c3255045c5c9332180d3e53"
+   }
+  },
+  {
+   "at": "2026-12-26T12:38:21+00:00",
+   "req": "build-20261226-173003-midday-2026-12-26-v7",
+   "attempt": "51947666337.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "87e92f6620837538de7aa6c505e6888f22b9ebe771d483d2117cdbc136e2a0a3",
+    "02.png": "77cfe8da87b696b750e1447fce95149dbad60a798e3e2583c5aaef095ef114a9",
     "03.png": "5391f52a9ed5c2c0b674af0c5ff2c46274c61d750b80050af9612297a0108bd3",
     "04.png": "8d30bb5e47fa7b8cc6171a8a3661f8dfc6fbc38c1cf8132cb85ab6d0340f2019",
     "05.png": "df97baf875f8be2afe3ec6fae995bd544908d633a324ff0db85ce20531a57d43",

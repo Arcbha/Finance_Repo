@@ -1,0 +1,26 @@
+{
+  "step": "loop",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "seedance",
+      "seconds": 65.5,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/carousel.json": "6ae2f52ea84e7f189a2f060d1d842effb05bf4fcac16a3899a0da5f35e116177"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-26-v5-cover/loop.mp4": "58c6a4f0d6ec03b79dedeb000dd0e6a5c6ed970ee51dd539ba1dc9e61815942f",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/audit.txt": "55b4ce38a70222a023390b254281e639f391d1c08375282c63f0372308d6ccf9",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/carousel.json": "6ae2f52ea84e7f189a2f060d1d842effb05bf4fcac16a3899a0da5f35e116177"
+  },
+  "at": "2026-12-26T12:09:19+00:00",
+  "req": "build-20261226-173001-midday-2026-12-26-v5",
+  "attempt": "51944108202.1",
+  "needs_repair": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
+  ]
+}

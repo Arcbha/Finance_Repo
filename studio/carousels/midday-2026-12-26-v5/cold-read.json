@@ -1,0 +1,114 @@
+{
+  "export": "8344baa65528b884d671a1c5a0e7a3148bc8d5abb9cf1d4dbd5a28c1a3e4b76f",
+  "reader": "sonnet",
+  "at": "2026-12-26T12:15:09+00:00",
+  "what": "Three companies, including Transline Technologies, Shriram Food Industry and Oswal Cables, are opening mainboard IPOs worth ₹1,014 crore on December 28, with bidding closing on December 30.",
+  "why": "The slides do not say why the companies are launching now, only that the offers raise ₹420.79 crore for the companies through new shares and ₹593.71 crore for existing owners selling their shares.",
+  "soWhat": "I have until December 30 to bid, trading on BSE and NSE would come only later if the listings go ahead, and I should check whether my money goes to the company or to existing owners.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked the no-advice rule hardest; slide 7's 'Plan your bid' line nudges readers to apply.",
+    "slide3": "An orange-and-white striped stall awning, with people below and market screens behind, sits above clearly separated text that reads fully.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "₹1,014 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "over 80%",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "over half",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "₹150.43 crore",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "₹52 to ₹57",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "December 30",
+        "fact": "F06",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 7 matches F06, settles the last review's points, and its picture misleads nobody."
+  },
+  "freshness": {
+    "elements": [
+      "orange-and-white scalloped market stall awning, on cover and slide 3",
+      "painted vendor behind ribbon-tied gift boxes, at cover foot",
+      "headline top-left over art at the foot",
+      "trading screens behind a row of stall awnings, slide 3",
+      "exchange building street photo in a foot band, slide 2",
+      "photo band across the top over the headline, slides 3 to 7",
+      "server aisle with a lone technician, slide 4",
+      "steel processing tanks with two white-coated workers, slide 5",
+      "copper wire drum on a cable machine, slide 6",
+      "ruled name-and-figure rows at the slide foot, slides 4 and 6",
+      "trading desk with monitors, wall clock and tea cup, slide 7"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The striped stall world is new, and the shared photo-band layout is not on the resting list."
+  },
+  "recheck": {
+    "slides": [
+      7
+    ],
+    "own": [
+      3
+    ],
+    "first": "43942a554a265c3b"
+  },
+  "files": {
+    "01.png": "bfe4ae49c71ce4fd752c499eef8e72ca3426a6ea45d425aacee2bf50a284a99e",
+    "02.png": "f49e100a07c4a01f95d0919f027b3d01a6a196cec71369924946f2c9105843bf",
+    "03.png": "efbfa63594dfd2d6af54d370cbee2f6c74f32bb55fea3a0cfe25a5028aeeb7fa",
+    "04.png": "85348f6a7c51bda1e189a29e122e775f4d31ff7f2a2c1d3a894871f38fb5d7c7",
+    "05.png": "6eef493fdcfca92882885413f49a2cb54230777aa3562b1c01622b805b97a066",
+    "06.png": "c664a34a647222e0eff3c40cdecc435cd5f22d9d6c1f3b843885b656ac9f19b1",
+    "07.png": "514780c7f23474158dc7a39a184672a5a0f822c46495d370b5df153a28c9c5da",
+    "08.png": "79f9b524f6eb62033429477a7343577117c5d2ebe4ced0e537ff5e607f40d568"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "f321ce6198971794",
+    "3": "016e34b4551a5e6f",
+    "4": "007303632cc7f512",
+    "5": "7423de49bb4daaf1",
+    "6": "b02567583f86fa93",
+    "7": "2c1fcd373fc59a54",
+    "8": "c72038f4e9c3d5d5"
+  },
+  "facts": {
+    "F01": "9fbe2e327b58a307",
+    "F02": "b5db9bcfe9780df5",
+    "F03": "adee5b174d8f88c9",
+    "F04": "bea7a019824500af",
+    "F06": "1a3d78d7b65d3bca",
+    "F07": "3ede440097b98a94"
+  },
+  "rules": 1
+}

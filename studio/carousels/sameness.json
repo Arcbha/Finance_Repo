@@ -49,7 +49,8 @@
     "ornate clock tower header art",
     "ornate clock tower illustration",
     "pipeline valves and gauges at sunset",
-    "building photo band at the foot with torn-paper clock tower inset"
+    "building photo band at the foot with torn-paper clock tower inset",
+    "trading desk with monitors, wall clock and tea cup, slide 7"
    ],
    "concepts": [
     "dial"
@@ -562,7 +563,8 @@
     "headline over a three-row index table",
     "picture band across the top under the wordmark, over headline and text",
     "centred headline over a numbered list",
-    "photo band along the foot under text"
+    "photo band along the foot under text",
+    "photo band across the top over the headline, slides 3 to 7"
    ],
    "concepts": [
     "block",
@@ -676,7 +678,8 @@
     "centred headline and text under a photo, round seal at the foot",
     "trading desk with many monitors in a picture band along the foot",
     "equipment hall with transformer cabinets in a picture band along the foot",
-    "trading hall with a wall of chart screens"
+    "trading hall with a wall of chart screens",
+    "exchange building street photo in a foot band, slide 2"
    ],
    "concepts": [
     "block",
@@ -1364,7 +1367,8 @@
     "ruled two-column table of index rows with thin magnitude bars at the foot",
     "small stat table of index rows",
     "headline over ruled table of index rows",
-    "label and value table rows under a headline"
+    "label and value table rows under a headline",
+    "ruled name-and-figure rows at the slide foot, slides 4 and 6"
    ],
    "concepts": [
     "bars",
@@ -11857,7 +11861,9 @@
   },
   "E1207": {
    "name": "server aisle with a lone silhouette, slide 4",
-   "aliases": [],
+   "aliases": [
+    "server aisle with a lone technician, slide 4"
+   ],
    "concepts": [
     "aisle",
     "lone",
@@ -11899,6 +11905,64 @@
     "s",
     "tight",
     "zone"
+   ]
+  },
+  "E1211": {
+   "name": "orange-and-white scalloped market stall awning, on cover and slide 3",
+   "aliases": [],
+   "concepts": [
+    "awn",
+    "cover",
+    "market",
+    "orange-and-white",
+    "scallop",
+    "stall"
+   ]
+  },
+  "E1212": {
+   "name": "painted vendor behind ribbon-tied gift boxes, at cover foot",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "cover",
+    "foot",
+    "gift",
+    "paint",
+    "ribbon-ti",
+    "vendor"
+   ]
+  },
+  "E1213": {
+   "name": "trading screens behind a row of stall awnings, slide 3",
+   "aliases": [],
+   "concepts": [
+    "awning",
+    "row",
+    "screen",
+    "stall",
+    "trad"
+   ]
+  },
+  "E1214": {
+   "name": "steel processing tanks with two white-coated workers, slide 5",
+   "aliases": [],
+   "concepts": [
+    "process",
+    "steel",
+    "tank",
+    "white-coat",
+    "worker"
+   ]
+  },
+  "E1215": {
+   "name": "copper wire drum on a cable machine, slide 6",
+   "aliases": [],
+   "concepts": [
+    "cable",
+    "copper",
+    "drum",
+    "machine",
+    "wire"
    ]
   }
  },
@@ -14553,6 +14617,34 @@
     "headline over a bulleted list with divider rules"
    ]
   },
+  "midday-2026-12-26-v5": {
+   "elements": [
+    "E1211",
+    "E1212",
+    "E122",
+    "E1213",
+    "E041",
+    "E039",
+    "E1207",
+    "E1214",
+    "E1215",
+    "E151",
+    "E003"
+   ],
+   "phrases": [
+    "orange-and-white scalloped market stall awning, on cover and slide 3",
+    "painted vendor behind ribbon-tied gift boxes, at cover foot",
+    "headline top-left over art at the foot",
+    "trading screens behind a row of stall awnings, slide 3",
+    "exchange building street photo in a foot band, slide 2",
+    "photo band across the top over the headline, slides 3 to 7",
+    "server aisle with a lone technician, slide 4",
+    "steel processing tanks with two white-coated workers, slide 5",
+    "copper wire drum on a cable machine, slide 6",
+    "ruled name-and-figure rows at the slide foot, slides 4 and 6",
+    "trading desk with monitors, wall clock and tea cup, slide 7"
+   ]
+  },
   "midday-2026-12-26-v7": {
    "elements": [
     "E1204",
@@ -14562,6 +14654,7 @@
     "E122",
     "E039",
     "E1166",
+    "E1179",
     "E1207",
     "E1208",
     "E001",

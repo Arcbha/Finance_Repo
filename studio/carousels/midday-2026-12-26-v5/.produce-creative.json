@@ -1,27 +1,23 @@
 {
   "step": "creative",
-  "status": "failed",
-  "problems": [
-    "✗ a: dek — 1 line(s) wrap in the browser: shorten the line, give it width or a smaller size",
-    "creative repair rejected: 2 new problem(s) — a: Type ladder — 40px 'Three companies open IPO'; a: Type ladder — dek 40 px: the ladder says 44",
-    "FLAG regression: creative 2 calls vs median 1 of 10 comparable editions"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-opus",
-      "seconds": 127.0,
-      "rc": 1
+      "seconds": 14.5,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/carousel.json": "e31a8c2efaaea1d712dd8b133a431774bd0b898544cb1439744500456d823c3d",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/carousel.json": "af63b6da18b4d6cd6dbf896b61d9d8da06b649ea7d6772a46dfc69a0cffcf02f",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/notes.md": "45f9c4171adfebc24ef6848b6f7fc1ad6f467e08f0777e953173f983aec933cb"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-26-v5-cover/cover-spec.json": null,
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/color.json": null
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-26-v5-cover/cover-spec.json": "31525359da81a271b1b48ca410b3abddb1e22a04ec749e306dac9438417bad75",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/color.json": "001bceea139f1d7cab1fa0479dcbafbdc9916b8ad9a9fed4b4064665a044cfd6"
   },
-  "at": "2026-12-26T11:11:15+00:00",
-  "req": "build-20261226-162002-midday-2026-12-26-v5",
-  "attempt": "51938319905.1"
+  "at": "2026-12-26T12:01:03+00:00",
+  "req": "build-20261226-173001-midday-2026-12-26-v5",
+  "attempt": "51944108202.1"
 }

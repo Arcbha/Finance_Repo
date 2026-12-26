@@ -15,10 +15,10 @@
 
 ## Structure
 
-HOOK: Transline Technologies joins IPO week. How big?
+HOOK: Transline Technologies joins ₹1,014 crore IPO week
 LOCK-IN (contrast): The total is what IPO applicants can bid for, not what the companies keep.
 BODY 1 — slides 4 — insight: The price per share tells you what a bid costs, not who gets the money.
-REHOOK 1: A bid price alone does not tell you who gets paid.
+REHOOK 1: Transline Technologies bidders use a price band, the lowest and highest price asked per share. The company gets none of the money.
 BODY 2 — slides 5, 6 — insight: One company can keep most of its offer proceeds even when selling owners get most of the week's total.
 CLOSING: IPO applicants have until December 30 to bid; exchange trading comes later if the listings proceed.
 CTA: Follow The Rupee Magazine for where IPO money goes.

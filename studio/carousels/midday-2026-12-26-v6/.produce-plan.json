@@ -1,26 +1,22 @@
 {
   "step": "plan",
-  "status": "failed",
-  "problems": [
-    "✗ slide 7: numbers not in fact `F07`: ['2026'] — print only numbers that fact holds",
-    "✗ house style: deep: a sector or macro post names the listed companies its facts name (up to 4, none from general knowledge; with none, `deep.group`: whom it hits) and prints the effect a fact states",
-    "FLAG regression: plan 2 calls vs median 1 of 10 comparable editions"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "sol",
-      "seconds": 70.4,
-      "rc": 1
+      "seconds": 5.3,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/facts.json": "86d01eff3dfbf27fd693c7365c04a640f20dd8b50bedcd121638c9b71c926345"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/carousel.json": null,
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/notes.md": "5b1660ea95bc8158f179718fd3793e5cc8897fa3cb681aca1484d2c8b0dd2240"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/carousel.json": "62353ec86f774ad89398605b84adc7aee102c13818a18700dda8de6ff927ca0f",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v6/notes.md": "174c25b6c7a761efd3b1ea32d6735d7837fb4b4b91b45f83bdc5d4342f69bd6e"
   },
-  "at": "2026-12-26T11:29:19+00:00",
-  "req": "build-20261226-162801-midday-2026-12-26-v6",
-  "attempt": "51940391941.1"
+  "at": "2026-12-26T12:26:33+00:00",
+  "req": "build-20261226-173002-midday-2026-12-26-v6",
+  "attempt": "51946829296.1"
 }
