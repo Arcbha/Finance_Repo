@@ -1,12 +1,13 @@
 {
  "schema": 1,
  "totals": {
+  "ADAPTED": 1,
   "CLOSED": 84,
   "DEFERRED": 9,
   "IMPLEMENTED": 4,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 4,
+  "SUBMITTED": 3,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -5695,15 +5696,15 @@
    "title": "The review's own finished words are refused, because a date told twice on one slide had to vanish",
    "area": "engine/repair_round.py, engine/clear_copy.py, engine/editorial.py, studio/glossary.json",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "Taken with one correction: an approval stays the cause when the fact is a price move (steel duty)",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T15:45:56+00:00",
-   "updated_at": "2026-12-26T15:45:56+00:00",
+   "updated_at": "2026-12-26T17:15:02+00:00",
    "revision": 1,
    "key": "ce10e81432045386",
    "files": {
@@ -5723,6 +5724,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T15:45:56+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T17:15:02+00:00",
+     "by": "account-1"
     }
    ]
   },
