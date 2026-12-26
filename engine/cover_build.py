@@ -386,6 +386,12 @@ def settle(o, page, color):
         size = int(b.get("size") or 28)
         need = 3.0 if size >= 48 else 4.5          # poster.py reads small type at 4.5:1
         dark, light, spread, edges = ground_under(page, b, kind)
+        if size < 48 and len(b.get("lines") or []) > 1 and not (o.get("art") or {}).get("stays"):
+            # one line's end over a grey coin was lost in the measure of five lines on blue sky, and the pixel gate stopped the post for a
+            # cover nobody had picked (evening-2026-12-24-v4, E-489)
+            step = box(b, kind)[3] / len(b["lines"])
+            each = [ground_under(page, {**{k: v for k, v in b.items() if k != "w"}, "lines": [t], "y": round(b.get("y", 0) + i * step)}, kind) for i, t in enumerate(b["lines"])]
+            dark, light = min([dark, *(g[0] for g in each)]), max([light, *(g[1] for g in each)])
         def reads(name):
             li = lum(tuple(int(ink(color, name)[i:i + 2], 16) for i in (1, 3, 5)))
             return min(contrast_l(li, dark), contrast_l(li, light))

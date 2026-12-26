@@ -3353,3 +3353,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the review of evening-2026-12-24-v2 asked three times for "the whole phone, both ends"; each picture bought had the whole phone, and the slide cut it. Measured on 170 built slides: 148 pictures stand in a band at least 1.6 times as wide as high (middle value 1.85), all bought at 1280×1600, so more than half of each was cut away.
 - Rule: a slide's picture is ordered in the shape it is shown, 2048×1152 (`slide_build.order`). A 4:5 picture already bought for the same words is still used, so nothing is bought twice. Covers stay 4:5.
 - Check: engine/test_figure_stays.py.
+
+## E-489 · 2026-12-26 · The end of one line over dark art was lost in the measure of the whole block
+- Symptom: evening-2026-12-24-v4 stopped at its cover options: on the option nobody had picked, "Cheaper crude did not" ended on a grey coin. The layout had measured the five lines as one block on blue sky and found them readable; the pixel gate measures small tiles.
+- Rule: small type on a cover is measured line by line, each at its own width (`cover_build.settle`). On 46 saved options this changes one block, the one that failed. A cover whose clip was filmed stays as it is.
+- Check: engine/test_figure_stays.py.
