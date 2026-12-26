@@ -1,27 +1,53 @@
 {
- "id": "midday-2026-12-19-v3",
- "started": "2026-12-26T00:06:20Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T00:06:20Z",
-   "note": "/midday 2026-12-19"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-26T00:21:53Z",
-   "note": "controller"
+  "id": "midday-2026-12-19-v3",
+  "started": "2026-12-26T00:06:20Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T00:06:20Z",
+      "note": "/midday 2026-12-19"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T00:21:53Z",
+      "note": "controller"
+    }
+  ],
+  "command": "/midday 2026-12-19",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-26T00:21:53Z",
+  "branch": "main",
+  "where": "github",
+  "publish": "needs-repair",
+  "issues": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+  ],
+  "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 3.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.4
+      }
+    },
+    "tokens": {
+      "input": 14,
+      "output": 18472,
+      "cache_read": 0,
+      "cache_write": 51265,
+      "total": 69751
+    },
+    "minutes": 2.4,
+    "failovers": 0,
+    "finished": "2026-12-26T00:21:07+00:00",
+    "kind": "midday"
   }
- ],
- "command": "/midday 2026-12-19",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-26T00:21:53Z",
- "branch": "main",
- "where": "github",
- "publish": "needs-repair",
- "issues": [
-  "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
- ]
 }
