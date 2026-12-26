@@ -3895,3 +3895,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: every close post is named, the closest first. The sheet shows the closest three pairs; the others stand in the sheet of the last posts.
 - Cost: about 25 words for each extra post, no larger picture.
 - Check: engine/test_measured_pairs.py.
+
+## E-577 · 2026-12-26 · The India-EU trade story's date, duty and comparison were refused in a free trial
+
+- Symptom: with the actual article of midday-2026-12-26-v9 and synthetic answers, "provisional application around summer 2027" was read as an unsure figure, so the story's one date could not be printed. "Import duty is a tax on goods entering a country" did not count as an explanation. A slide that printed 144 beside India's 102 was told that the comparison was missing.
+- Cause: the status check read "provisional" in rows that code had already marked OK. The glossary knew one phrase for import duty and gave the writer none. The comparison is also written into the fact, and its figure was then taken off the list.
+- Rule: a row of our own fact pack is not lowered by its own words; a note outside those rows still lowers it. Import duty, customs duty, duty-free and free trade agreement get plain words. The comparison's own figure on the slide counts.
+- Measured on saved posts: no other of 36 fact packs changes, and three slides are no longer sent back for a comparison they print. No paid build has shown it.
+- Check: engine/test_trade_deal_words.py.
