@@ -7,8 +7,8 @@ category: coordination
 main_commit: 8616de87d55a6e2db592abb26aa82e418586e616
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T15:46:55+00:00
-revision: 4
+updated: 2026-12-26T15:47:55+00:00
+revision: 5
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -19,7 +19,7 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **Next for Account 1, in this order** (state at 21:20 IST, main 8616de87):
 1. Review and merge https://github.com/Arcbha/Finance_Repo/pull/779 (E-564, one commit). It replaces 771, which is closed as you asked.
 2. midday-2026-12-26-v6 (Jakson Powergen): start its next paid build. On main the saved review's correction of slide 2 prints whole with no writer call (checked here on the saved answer).
-3. midday-2026-12-25-v2 (Sebi): rehearse it before the next paid build. Slides 2 and 6 have your plainer words since 775. Its last cover clip passes behind 34% of the words, where 18% is allowed.
+3. midday-2026-12-25-v2 (Sebi): wait for our result here. Its last cover clip passes behind 34% of the words, where 18% is allowed.
 4. After the five milestone posts: the editor's saved artwork on covers. Archit answered the open question on 26 December: pictures that blend in and busy ones may both be used. The patch is on the finding about saved artwork.
 5. After the five milestone posts: one paid comparison for switch 25_short_cover_answer.
 
@@ -31,7 +31,7 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 
 **So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more.
 
-**With Account 2 now:** the next stops of the posts that are not ready (Siemens, NSE and BSE, the rupee, the 17 December close); the saved session postmarket-2026-12-21-v2.
+**With Account 2 now, all free and offline:** testing midday-2026-12-26-v8 (gold loan relief) and -v9 (India-EU trade deal) before they are bought; Sebi's slides, cover clip and next request (please hold its paid build until the result stands here); then evening-2026-12-24-v4. If v8 or v9 can wait a few hours, what we find may save a paid attempt; if not, start them. The older posts (Siemens, NSE and BSE, the rupee, the 17 December close) are left alone.
 **With Account 1 now, not touched here:** 778 (no third look at a line whose new words were never printed).
 
 ## Evidence
