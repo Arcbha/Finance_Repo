@@ -108,6 +108,7 @@ def save():
     rows = [row(s) for s in w["posts"]]
     got, met = judge(rows, w["targets"])
     T = w["targets"]
+    A = totals(rows)
     stories = []
     for r in rows:
         st, why = state(r["slug"], r)
@@ -116,9 +117,14 @@ def save():
     out = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "name": "Five fresh carousels", "opened": w["opened"],
            "opening_story": w["start"],
            "targets": {"posts": 5, "tokens": T["avg_tokens"], "attempts": T["attempts"], "usd": T["avg_usd"], "reader": T["min_reader"], "repeats": 0},
-           "now": {"in_a_row": got["posts"], "certified": sum(r["certified"] for r in rows), "attempts": sum(r["attempts"] for r in rows),
+           "now": {"in_a_row": got["posts"], "certified": got["posts"], "attempts": got["attempts"],
                    "tokens_per_post": got["avg_tokens"], "usd_per_post": got["avg_usd"], "reader_lowest": got["min_reader"],
-                   "repeats": sum(r["bought_again"] for r in rows), "passed": met},
+                   "repeats": got["bought_again"], "passed": met},
+           "all": {"stories": len(rows), "certified": A["certified"], "attempts": A["attempts"],
+                   "tokens_per_post": A["avg_tokens_per_certified"],
+                   "usd_per_post": round(A["usd"] / A["certified"], 4) if A["certified"] else None,
+                   "reader_lowest": min((r["reader"] for r in rows if r["reader"] is not None), default=None),
+                   "repeats": A["bought_again"]},
            "stories": stories}
     (ROOT / "studio/benchmarks/milestone.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     return out

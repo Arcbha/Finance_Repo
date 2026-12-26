@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T06:54:44+00:00",
+ "at": "2026-12-26T06:55:53+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "",
@@ -20,6 +20,15 @@
   "reader_lowest": null,
   "repeats": 0,
   "passed": false
+ },
+ "all": {
+  "stories": 0,
+  "certified": 0,
+  "attempts": 0,
+  "tokens_per_post": null,
+  "usd_per_post": null,
+  "reader_lowest": null,
+  "repeats": 0
  },
  "stories": []
 }
