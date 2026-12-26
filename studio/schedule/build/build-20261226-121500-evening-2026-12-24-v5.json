@@ -5,9 +5,342 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T12:15:00+05:30",
-  "status": "running",
+  "status": "failed",
   "why": "Fresh story, attempt 1: money leaving India's index funds in 2026.",
   "started": "2026-12-26T14:03:55+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "readiness done market done selection done facts failed 1 source(s) in studio/carousels/evening-2026-12-24-v5/sources (0 refused); fresh sources: 1 of 1 link(s) read; Fact pack could not draft (the fetched page gives 27 words of story (fewer than 120): not",
+  "finished": "2026-12-26T14:05:31+05:30",
+  "cost_note": [
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — evening-2026-12-24-v5: DeepSeek $0.000 of $0.20 · tier normal"
+  ],
+  "card": {
+    "build": {
+      "run": "build-20261226-121500-evening-2026-12-24-v5",
+      "slug": "evening-2026-12-24-v5",
+      "status": "failed",
+      "stopped": "facts",
+      "stages": {
+        "readiness": "fresh",
+        "market": "fresh",
+        "selection": "fresh",
+        "facts": "failed",
+        "plan": "not reached",
+        "slides": "not reached",
+        "copy": "not reached",
+        "creative": "not reached",
+        "layout": "not reached",
+        "options": "not reached",
+        "pick": "not reached",
+        "art": "not reached",
+        "render": "not reached",
+        "loop": "not reached",
+        "review": "not reached",
+        "certify": "not reached",
+        "done": "not reached"
+      },
+      "began": "selection",
+      "reach": 3,
+      "first_pass": [
+        1,
+        2
+      ],
+      "use": {
+        "deepseek_calls": 0,
+        "deepseek_tokens": 0,
+        "sol_calls": 0,
+        "opus_calls": 0,
+        "review_calls": 0,
+        "claude_pct": 0,
+        "codex_pct": 0,
+        "commands": 0,
+        "pictures": 0,
+        "pictures_usd": 0,
+        "clips": 0,
+        "video_usd": 0,
+        "usd": 0,
+        "minutes": 1.6
+      },
+      "floor": [],
+      "per": {
+        "selection": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "facts": {
+          "tokens": 0,
+          "usd": 0
+        }
+      }
+    },
+    "previous": {
+      "run": "build-20261226-091501-evening-2026-12-18-v2",
+      "slug": "evening-2026-12-18-v2",
+      "status": "failed",
+      "stopped": "plan",
+      "stages": {
+        "readiness": "fresh",
+        "market": "fresh",
+        "selection": "fresh",
+        "facts": "fresh",
+        "plan": "failed",
+        "slides": "not reached",
+        "copy": "not reached",
+        "creative": "not reached",
+        "layout": "not reached",
+        "options": "not reached",
+        "pick": "not reached",
+        "art": "not reached",
+        "render": "not reached",
+        "loop": "not reached",
+        "review": "not reached",
+        "certify": "not reached",
+        "done": "not reached"
+      },
+      "began": "selection",
+      "reach": 4,
+      "first_pass": [
+        2,
+        3
+      ],
+      "use": {
+        "deepseek_calls": 1,
+        "deepseek_tokens": 3674,
+        "sol_calls": 2,
+        "opus_calls": 0,
+        "review_calls": 0,
+        "claude_pct": 0,
+        "codex_pct": 1.0,
+        "commands": 0,
+        "pictures": 0,
+        "pictures_usd": 0,
+        "clips": 0,
+        "video_usd": 0,
+        "usd": 0.0008,
+        "minutes": 2.9
+      },
+      "floor": [],
+      "per": {
+        "selection": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "facts": {
+          "tokens": 3674,
+          "usd": 0.0008
+        },
+        "plan": {
+          "tokens": 20994,
+          "usd": 0
+        }
+      }
+    },
+    "post": {
+      "attempts": 14,
+      "tests": 14,
+      "finished": false,
+      "outcome": "",
+      "slugs": [
+        "evening-2026-12-24-v2",
+        "evening-2026-12-24-v3",
+        "evening-2026-12-24-v4",
+        "evening-2026-12-24-v5"
+      ],
+      "use": {
+        "deepseek_calls": 13,
+        "deepseek_tokens": 31813,
+        "sol_calls": 4,
+        "opus_calls": 2,
+        "review_calls": 13,
+        "claude_pct": 9.0,
+        "codex_pct": 2.0,
+        "commands": 0,
+        "pictures": 19,
+        "pictures_usd": 0.37,
+        "clips": 3,
+        "video_usd": 0.1338,
+        "usd": 0.5038,
+        "minutes": 92.5
+      },
+      "unknown": [],
+      "floor": []
+    },
+    "verdict": "Regressed",
+    "why": "stopped 1 step(s) earlier, no paid step ran in both, so cost can't be compared",
+    "per_finished": {
+      "days": 7,
+      "finished": 0,
+      "needs_repair": 7,
+      "started": 16,
+      "usd": {
+        "finished": 0,
+        "unfinished": 3.168,
+        "tests": 4.64
+      },
+      "usd_per_finished": null,
+      "claude_pct_per_finished": null
+    },
+    "targets": {
+      "deepseek_calls": 5,
+      "deepseek_tokens": 50000,
+      "sol_calls": 2,
+      "opus_calls": 2,
+      "review_calls": 1,
+      "claude_pct": 5,
+      "codex_pct": 3,
+      "commands": 0,
+      "pictures": 7,
+      "pictures_usd": 0.14,
+      "clips": 1,
+      "video_usd": 0.045,
+      "usd": 0.2,
+      "minutes": 15
+    }
+  },
+  "scorecard": {
+    "slug": "evening-2026-12-24-v5",
+    "run": "build-20261226-121500-evening-2026-12-24-v5",
+    "steps": 4,
+    "first_pass": 3,
+    "first_steps": 4,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {},
+    "call_seconds": 0,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0,
+    "consumption": {
+      "measured": {},
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": ""
+  },
+  "post_total": {
+    "runs": 14,
+    "test_runs": 14,
+    "finished": false,
+    "phases": {
+      "first-build": 14
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sol": {
+        "calls": 4,
+        "turns": 4,
+        "tokens": 40371
+      },
+      "codex": {
+        "calls": 4,
+        "turns": 4,
+        "tokens": 40371,
+        "session_pct": 2.0,
+        "not_read": 12
+      },
+      "deepseek": {
+        "requests": 13,
+        "tokens": 31813
+      },
+      "opus": {
+        "calls": 2,
+        "requests": 2,
+        "turns": 2,
+        "tokens": 43467,
+        "session_pct": 3.0
+      },
+      "claude": {
+        "calls": 15,
+        "requests": 28,
+        "turns": 28,
+        "tokens": 257305,
+        "session_pct": 9.0
+      },
+      "sonnet": {
+        "calls": 13,
+        "requests": 26,
+        "turns": 26,
+        "tokens": 213838,
+        "session_pct": 6.0
+      },
+      "seedream": {
+        "calls": 19,
+        "tokens": 160512,
+        "usd": 0.37
+      },
+      "seedance": {
+        "calls": 3,
+        "tokens": 133770,
+        "usd": 0.1338
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "Sol calls",
+      "Sonnet review calls",
+      "Claude session %"
+    ]
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        1,
+        2
+      ],
+      "first_pass_rate": 0.5,
+      "tokens": 0,
+      "models": {},
+      "stages": {},
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        1,
+        2
+      ],
+      "first_pass_rate": 0.5,
+      "tokens": 0,
+      "models": {},
+      "stages": {},
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }
