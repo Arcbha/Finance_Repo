@@ -10,7 +10,8 @@ all where it stands, nor behind the words; the plain ground around it stretches 
 
 It is used only when the cover's own action names a soft thing first, code finds that thing alone on a plain ground, and it is large
 enough to see. A spring, a coil or a cushion is pressed down on its foot, with whatever sits on it, away from the words (E-501). A road
-barrier's striped bar is the one rigid thing: it turns a few degrees on its post, straight, and covers what is above it (E-574). poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
+barrier's striped bar turns a few degrees on its post, straight, and covers what is above it (E-574). A thing that floats rocks and dips
+whole, with whatever it carries, and the water around it gives way (E-580). poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
 any refusal, goes to Seedance as before.
 """
 import re
@@ -26,11 +27,15 @@ PRESS = r"springs?|coils?|cushions?|mattress|trampoline"      # only when it is 
 PRESSED = r"\b(?:press|compress|squash|squeez|bounc|sink|bob|flex)"
 BOOM = r"boom|barrier|toll (?:gate|bar)"      # rigid, but it only turns on its post (E-574)
 LIFTED = r"\b(?:sway|swing|lift|rais|ris(?:e|es|ing)\b|tilt|bob|nod)"
+AFLOAT = r"\b(?:floats?|floating|afloat)\b|\b(?:on|in) the (?:\w+ )?water\b"      # rigid, but the water round it is soft (E-580)
+ROCKED = r"\b(?:rock|bob|tilt|dip|sway)"
 RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
 SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
 FPS, FRAMES = 25, 75           # one breath of 3 s, seamless by construction; slide 1 plays it back to back
-STEPS = {"cloth": (3, 4, 5), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30), "boom": (2.5, 3, 3.5, 4, 4.5)}     # bend in pixels of the 270-px picture (a boom turns in degrees), smallest visible one first
+STEPS = {"cloth": (3, 4, 5), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30), "boom": (2.5, 3, 3.5, 4, 4.5), "float": (1.5, 2, 2.5, 3)}     # bend in pixels of the 270-px picture (a boom and a floating thing turn in degrees), smallest visible one first
 CLOSES = 3.0                   # the strip a lifted bar leaves is closed over this many times its height
+REACH = 40                     # how far around a floating thing the water gives way, in pixels of the 270-px picture
+FOLD = 0.6                     # and how much of a pixel it may give per pixel: more would crease it
 PEAK, MEAN = 0.0625, 0.03       # a little over poster.LOOP_PEAK / LOOP_MEAN, so the judged clip never sits on the line
 W, H = 270, 338
 
@@ -41,7 +46,7 @@ def on(slug):
 
 
 def kind(action):
-    """("cloth" | "sway" | "press" | "boom", its word) when the first thing the action moves is soft, or a road barrier, and stays where it stands, else (None, why)"""
+    """("cloth" | "sway" | "press" | "boom" | "float", its word) when the first thing the action moves is soft, floats or is a road barrier, and stays where it stands, else (None, why)"""
     first = re.split(r";|\.|, while | while | as the ", str(action or ""))[0].lower()
     if re.search(RIGID, first):
         return None, "the action is a contact, a fall or a flight"
@@ -50,6 +55,9 @@ def kind(action):
         found.append((m.start(), "press", m[0]))
     if re.search(LIFTED, first) and re.search(rf"\b(?:{BOOM})\b", first):
         found.append((re.search(rf"\b(?:{BOOM})\b", first).start(), "boom", "barrier"))
+    if re.search(AFLOAT, first) and re.search(ROCKED, first) and not re.search(r"\b(?:air|sky)\b", first):
+        named = re.match(r"(?:the |an? )?([a-z' -]+?)(?=,| with\b| slowly\b| gently\b| softly\b| rock| bob| tilt| dip| sway| float| on\b| in\b)", first)
+        return "float", named[1] if named else "thing"          # a boat with a sail is the boat
     if not found:
         return None, "the action names nothing soft"
     return min(found)[1:]                          # "the balloon cloth swells" is the balloon
@@ -142,6 +150,32 @@ def stripes(line):
     return int((np.diff(side) != 0).sum())
 
 
+def afloat(img, poster):
+    """(mask of the one thing that floats with all it carries and holds, 0…1 weight: 1 on it, falling to 0 in the water around it, at the words and at
+    the picture's sides), or (None, why)"""
+    import cv2
+    import numpy as np
+    lab = cv2.cvtColor(cv2.resize(img, (W, H), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2LAB).astype(np.float32)
+    far = cv2.GaussianBlur(np.linalg.norm((lab - np.median(lab.reshape(-1, 3), axis=0)) * [.6, 1.4, 1.4], axis=2), (5, 5), 0)
+    cut, _ = cv2.threshold(np.clip(far, 0, 255).astype("uint8"), 0, 255, cv2.THRESH_OTSU)
+    stands_out = cv2.morphologyEx((far > max(14, cut)).astype("uint8"), cv2.MORPH_CLOSE, np.ones((5, 5)))
+    _, label, stat, _ = cv2.connectedComponentsWithStats(stands_out)
+    if len(stat) < 2:
+        return None, "nothing stands out from the water"
+    main = 1 + int(stat[1:, 4].argmax())
+    mask = np.zeros((H, W), "uint8")
+    cv2.fillConvexPoly(mask, cv2.convexHull(cv2.findNonZero((label == main).astype("uint8"))), 1)      # the water inside a ring goes with it
+    if mask[0].any() or mask[-1].any() or mask[:, 0].any() or mask[:, -1].any():
+        return None, "what floats runs out of the picture"
+    out = cv2.distanceTransform(1 - mask, cv2.DIST_L2, 5)
+    if ((stands_out > 0) & (mask == 0) & (out < REACH)).sum() > .02 * mask.sum():
+        return None, "something else stands in the water beside it"
+    still = (under_words(img, poster) == 0).astype("uint8")
+    still[[0, -1]] = still[:, [0, -1]] = 1
+    room = np.minimum(cv2.distanceTransform(1 - still, cv2.DIST_L2, 5), np.maximum(0, REACH - out))
+    return mask, ease(room / np.maximum(room + out, 1e-3)) * (1 - still)
+
+
 def held(img, mask, ramp=22):
     """0…1 weight that is 0 on the hard-edged things beside the subject, so a pedestal never bends with the cloth it holds"""
     import cv2
@@ -218,6 +252,10 @@ def bend(how, mask, hold, t, amp):
         soft = cv2.GaussianBlur(cv2.dilate(mask, np.ones((21, 21))).astype(np.float32), (0, 0), 4) * hold
         down = .7 * (1 - abs(2 * t - 1)) + .3 * breath                      # it hardly rests at either end
         return np.zeros((H, W), np.float32), amp * up * down * soft
+    if how == "float":                              # it rocks about its middle and dips once a round: never at rest, back where it began
+        turn = np.radians(amp) * (1.4 / np.pi * np.arcsin(np.clip(np.sin(a), -1, 1)) + .3 * np.sin(a))
+        dx, dy = xx - cx, yy - cy
+        return ((np.cos(turn) - 1) * dx - np.sin(turn) * dy) * hold, (np.sin(turn) * dx + (np.cos(turn) - 1) * dy + amp * breath) * hold
     ripple = lambda b: np.sin(5.65 * (yy - cy) / size - b)  # noqa: E731
     dx = up * (amp * 1.1 * np.sin(a) + (xx - cx) * .015 * amp * breath + amp * .35 * (ripple(a) - ripple(0)))
     return dx * soft, (yy - foot) * .006 * amp * breath * soft
@@ -265,18 +303,19 @@ def make(plate, action, out, again=None):
     how = again or how
     img = cv2.imread(str(plate))
     beside = Path(plate).parent / "poster.png"
-    words = under_words(img, cv2.imread(str(beside)) if beside.is_file() else None)
-    mask, edges = bar(img) if how == "boom" else (subject(img, many=how == "cloth", press=how == "press"), None)
+    page = cv2.imread(str(beside)) if beside.is_file() else None
+    words = under_words(img, page)
+    mask, edges = bar(img) if how == "boom" else afloat(img, page) if how == "float" else (subject(img, many=how == "cloth", press=how == "press"), None)
     if mask is None:
         return {"why": edges}
     share = float(mask.mean())
     if how != "boom" and not SMALL <= share <= LARGE:
         return {"why": f"the {word} takes {share:.0%} of the picture, wanted {SMALL:.0%} to {LARGE:.0%}"}
-    hold = edges if how == "boom" else below(held(img, mask, 3)) if how == "press" else words * (held(img, mask) if how == "cloth" else from_edge(mask))
+    hold = edges if how in ("boom", "float") else below(held(img, mask, 3)) if how == "press" else words * (held(img, mask) if how == "cloth" else from_edge(mask))
     for amp in STEPS[how]:
         grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames(img, how, mask, hold, amp, size=(216, 270))]
         peak, mean = poster.loop_motion(grey)
-        if peak >= PEAK and mean >= MEAN and (how not in ("press", "boom") or poster.loop_alive(grey) >= 0.9):
+        if peak >= PEAK and mean >= MEAN and (how not in ("press", "boom", "float") or poster.loop_alive(grey) >= 0.9):
             break
     else:
         if how == "cloth" and re.fullmatch(DRAPED, word):       # a sheet pulled tight over a thing shows no ripple; it swells from the ground (E-556)
@@ -287,6 +326,12 @@ def make(plate, action, out, again=None):
         above = yy < edges[2][0] * xx + edges[2][1]
         if (above & (lift(edges, xx, yy, np.tan(np.radians(amp))) > 0) & (words == 0)).any():
             return {"why": f"the {word} would rise behind the words"}
+    if how == "float":
+        if (hold[mask > 0] < .99).any():
+            return {"why": f"the {word} would rock behind the words"}
+        crease = max(abs(np.gradient(v, axis=k)).max() for t in (.25, .5, .75) for v in bend(how, mask, hold, t, amp) for k in (0, 1))
+        if crease > FOLD:
+            return {"why": f"the {word} has too little water around it to rock in"}
     band = poster.loop_band_slide(grey)
     if poster.loop_alive(grey) < 0.9 or poster.loop_is_push_in(grey) or band[0] >= 0.35:
         return {"why": f"the {word}'s movement does not read as its own"}
@@ -306,6 +351,9 @@ def make(plate, action, out, again=None):
     if how == "boom":
         return {"action": "The barrier's bar lifts a few degrees on its post and settles back, in one steady repeating swing; everything else stays still.",
                 "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": True}
+    if how == "float":
+        return {"action": f"The {word} rocks a few degrees where it floats and dips a little, with everything it carries, in one steady repeating movement; "
+                          "the water close around it gives way and everything else stays still.", "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": False}
     does = ("press down on their foot and rise back" if many else "presses down on its foot and rises back") if how == "press" else (
         ("ripple softly along their folds" if how == "cloth" else "sway and swell gently from their foot") if many
         else "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot")
