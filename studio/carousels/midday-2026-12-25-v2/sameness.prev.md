@@ -14,11 +14,14 @@ Elements:
 - photo band across the top over headline and body
 - queue of office workers entering a glass doorway, top band, slide 6
 - pale modern institutional building facade with a flag, foot band, slide 7
+- brass listing bell on a table, rung by two people before applauding staff
+- hand posting a paper slip into a dark drop box, foot band
+- modern glass institutional building with flag behind an iron gate, foot band
 
 Resting hits:
-- slide 5: hanging exchange bell in a trading hall → A new office nameplate under wrapping, with a calendar showing blank pages beside it.
-- slide 7: pale modern institutional building facade in a top band → A hand slipping a folded comment sheet into a slotted feedback box.
+- slide 5: hanging exchange bell in a trading hall → A new company nameplate being unwrapped beside an office entrance.
+- slide 7: pale modern institutional building facade in a top band → Close view of hands sealing a marked-up draft into a large envelope.
 
-Why: The listing bell and the institutional facade are resting pictures, only restaged or moved.
+Why: Slide 5 reuses the resting listing bell, and slide 7 reuses the resting institutional facade.
 
 Verdict: FAIL

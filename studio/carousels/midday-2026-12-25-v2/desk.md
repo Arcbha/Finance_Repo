@@ -25,3 +25,15 @@ Why: Figures and dates hold, but slide 3 overstates the current rule and its art
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-26T20:36:04+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 2df822a587b3d003
+
+- Fix slide 5: Headline states a proposal as decided, and the start quarter needs a reread. Print the set words.
+
+Why: Slide 5's headline presents a proposal as settled, and its start quarter is hard to follow.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

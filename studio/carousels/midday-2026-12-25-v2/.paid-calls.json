@@ -411,5 +411,42 @@
     }
    ]
   }
+ },
+ "recheck-0368fdc415600bb2a8a2": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T20:35:17+00:00",
+  "req": "build-20261227-013643-midday-2026-12-25-v2",
+  "attempt": "52004118601.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"On 25 December, Sebi proposed that some company staff and their close relatives pause trading in their own company's shares whenever there is unpublished price-sensitive news, not only around financial results, with phased start dates and comments open until January 14, 2027.\", \"why\": \"Sebi wants to stop insider trading, which means trading on company news that is still secret.\", \"soWhat\": \"As an ordinary investor I am not blocked unless I am covered staff or a close relative, though the rule aims to stop insiders using secret news ahead of me, and I can send comments on the draft before the deadline.\", \"confusions\": [{\"slide\": 5, \"line\": \"One full quarter would pass after the quarter they list in. The freeze would apply from the first day of the next quarter.\", \"why\": \"I had to reread and guess that \\\"next quarter\\\" means the one after the full gap quarter, not the one right after the listing quarter.\"}], \"repeats\": [{\"slides\": [7, 8], \"figure\": \"proposals apply after Sebi finalises them\", \"why\": \"Slide 8's line about waiting for confirmed rules says the same thing again and adds nothing new.\"}], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"25 December\",\"fact\":\"none\",\"ok\":true},{\"slide\":5,\"figure\":\"one full quarter\",\"fact\":\"F07\",\"ok\":true},{\"slide\":7,\"figure\":\"January 14, 2027\",\"fact\":\"F08\",\"ok\":true}],\"fixes\":[{\"slide\":5,\"change\":\"Headline states a proposal as decided, and the start quarter needs a reread. Print the set words.\",\"set\":{\"headline\":\"Sebi proposes a later start for new listings\",\"body\":[\"The quarter right after listing would be skipped. The freeze would start with the second quarter after the listing quarter.\"]}}],\"clearer\":[{\"slide\":8,\"set\":{\"dek\":\"Sebi is India’s markets regulator, and this draft could still change before it applies.\"}}],\"question\":{\"slide\":5,\"understood\":false,\"missing\":\"A plain statement that the freeze starts in the second quarter after the listing quarter.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 5's headline presents a proposal as settled, and its start quarter is hard to follow.\"},\"freshness\":{\"elements\":[\"brass listing bell on a table, rung by two people before applauding staff\",\"hand posting a paper slip into a dark drop box, foot band\",\"modern glass institutional building with flag behind an iron gate, foot band\"],\"resting_hits\":[{\"slide\":5,\"element\":\"hanging exchange bell in a trading hall\",\"instead\":\"A new company nameplate being unwrapped beside an office entrance.\"},{\"slide\":7,\"element\":\"pale modern institutional building facade in a top band\",\"instead\":\"Close view of hands sealing a marked-up draft into a large envelope.\"}],\"verdict\":\"FAIL\",\"why\":\"Slide 5 reuses the resting listing bell, and slide 7 reuses the resting institutional facade.\"},\"motion\":{\"review\":\"pass: The striped barrier bar lifts slightly and settles back, while the family, scooter, background and text stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 5380,
+        "cache_read": 0,
+        "cache_write": 13683,
+        "total": 19067
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

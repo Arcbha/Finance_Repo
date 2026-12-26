@@ -1570,74 +1570,6 @@
   {
    "post": "evening-2026-12-19",
    "kind": "carousel",
-   "at": "2026-12-19T18:18:26Z",
-   "changed": 14,
-   "changes": [
-    {
-     "path": "slides[0].palette.accent",
-     "from": null,
-     "to": "#9E2F22"
-    },
-    {
-     "path": "slides[0].palette.ground",
-     "from": null,
-     "to": "#DDE7E9"
-    },
-    {
-     "path": "slides[1].textOn",
-     "from": "ground",
-     "to": null
-    },
-    {
-     "path": "slides[2].textOn",
-     "from": "plate",
-     "to": null
-    },
-    {
-     "path": "slides[3].textOn",
-     "from": "ground",
-     "to": null
-    },
-    {
-     "path": "slides[4].textOn",
-     "from": "ground",
-     "to": null
-    },
-    {
-     "path": "slides[5].textOn",
-     "from": "ground",
-     "to": null
-    },
-    {
-     "path": "slides[6].textOn",
-     "from": "ground",
-     "to": null
-    },
-    {
-     "path": "slides[7].chromeColors.swipeBg",
-     "from": "#F3EEE2",
-     "to": "#DDE7E9"
-    },
-    {
-     "path": "slides[7].chromeColors.wmBg",
-     "from": "#F3EEE2",
-     "to": "#DDE7E9"
-    },
-    {
-     "path": "slides[7].copy[0]",
-     "from": "The hub will serve Delhi-ncr, western Uttar Pradesh, Haryana, Punjab and Rajasth",
-     "to": "Follow The Rupee Magazine for the next rail deal."
-    },
-    {
-     "path": "slides[7].copy[1]",
-     "from": null,
-     "to": "Essar Ports put a freight hub at Dadri; the next inland deal lands here."
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-19",
-   "kind": "carousel",
    "at": "2026-12-19T18:26:46Z",
    "changed": 15,
    "changes": [
@@ -1809,6 +1741,54 @@
      "path": "slides[7].line",
      "from": "Follow The Rupee Magazine to see where IPO money goes.",
      "to": "Follow The Rupee Magazine for PhonePe's next filing."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-25-v2",
+   "kind": "carousel",
+   "at": "2026-12-26T20:38:43Z",
+   "changed": 8,
+   "changes": [
+    {
+     "path": "slides[4].art",
+     "from": "An Indian company's listing day at a stock exchange: an Indian woman founder in ",
+     "to": "An Indian company's listing day at a stock exchange: an Indian woman founder in "
+    },
+    {
+     "path": "slides[4].heading",
+     "from": "Sebi proposes a later start for new listings",
+     "to": "Sebi gives newly listed companies a later start"
+    },
+    {
+     "path": "slides[4].lockedCopy.heading",
+     "from": "Sebi proposes a later start for new listings",
+     "to": "Sebi gives newly listed companies a later start"
+    },
+    {
+     "path": "slides[4].seedreamAssets[0]",
+     "from": "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s5-94",
+     "to": "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s5-a5"
+    },
+    {
+     "path": "slides[6].art",
+     "from": "Exterior of a modern government-style office building in Mumbai at midday, glass",
+     "to": "Exterior of a modern government-style office building in Mumbai at midday, glass"
+    },
+    {
+     "path": "slides[6].seedreamAssets[0]",
+     "from": "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s7-d3",
+     "to": "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s7-41"
+    },
+    {
+     "path": "slides[7].cta",
+     "from": "Sebi is India’s markets regulator, and this draft could still change before it a",
+     "to": "Readers tracking the draft still have to wait for confirmed rules."
+    },
+    {
+     "path": "slides[7].dek",
+     "from": "Sebi is India’s markets regulator, and this draft could still change before it a",
+     "to": "Readers tracking the draft still have to wait for confirmed rules."
     }
    ]
   }
