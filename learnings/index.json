@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
+  "ACCEPTED": 1,
   "CLOSED": 61,
   "DEFERRED": 9,
   "IMPLEMENTED": 4,
   "REJECTED": 1,
-  "REOPENED": 1,
   "REVIEWED": 7,
   "VERIFIED": 13,
   "WITHDRAWN": 1
@@ -4954,17 +4954,17 @@
    "title": "The Transline cover says the company brings shares, though only owners sell",
    "area": "studio/carousels/midday-2026-12-26-v5",
    "priority": "P1",
-   "status": "REOPENED",
+   "status": "ACCEPTED",
    "owner": "account-1",
    "decision": "ACCEPTED",
-   "reason": "Read in the article: entirely an offer for sale; closes on December 30.",
+   "reason": "Checked again on main: slide 7 reads 'Plan your bid by December 30.'",
    "prs": [
     769
    ],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:18:24+00:00",
-   "updated_at": "2026-12-26T12:03:34+00:00",
+   "updated_at": "2026-12-26T12:15:21+00:00",
    "revision": 2,
    "key": "abab908f3fcbe070",
    "files": {},
@@ -4998,6 +4998,11 @@
      "status": "REOPENED",
      "at": "2026-12-26T12:03:34+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T12:15:21+00:00",
+     "by": "account-1"
     }
    ]
   },
