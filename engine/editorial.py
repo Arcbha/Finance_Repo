@@ -232,6 +232,11 @@ def asked_for(body, slides):
     return [(n, [" ".join(x for x in _sentences(str(t).replace("*", "")) if x not in (slides[n - 1].get("explains") or [])) for t in lines]) for n, lines in body]
 
 
+# "The top 1,000 companies" and "the next 1,000 companies" are two groups, not one figure told twice. Refused for it, the writer called the second
+# group "the next batch", and the paid reader asked who is in it (midday-2026-12-25-v2 slide 6)
+NEXT_GROUP = re.compile(r"(?i)\b(?:next|another|other|remaining|further) (\d[\d,]*)(?![\d.]|,\d|\s*(?:%|per cent|points?|bps|lakh|crore|million|billion|trillion|days?|weeks?|months?|years?)\b|%)")
+
+
 def post_repeat_issues(slide_lines, skip=()):
     """a figure has ONE home in the post. The same figure (with its unit) on two body slides is a repeat the reader pays for twice;
     the cover may preview one figure, the last two slides may not restate a body figure."""
@@ -241,7 +246,8 @@ def post_repeat_issues(slide_lines, skip=()):
             continue
         here = set()
         for t in lines:
-            for value, unit in figures(str(t)):
+            here |= {(int(x.replace(",", "")), "in the next group") for x in NEXT_GROUP.findall(str(t)) if int(x.replace(",", "")) >= 1000}
+            for value, unit in figures(NEXT_GROUP.sub(" ", str(t))):
                 if not unit and value < 1000 and value == value.to_integral():
                     continue                       # bare small integers (counts, ages) are not figures worth a rule
                 here.add((value, unit))

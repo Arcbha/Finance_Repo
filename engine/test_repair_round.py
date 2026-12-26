@@ -1645,7 +1645,7 @@ def test_a_figure_only_the_headline_prints_stays_there(post, own):
     spec["slides"][1]["copy"] = ["Their 11.3% is a small part."]                 # printed twice: one goes
     (post.d / "carousel.json").write_text(json.dumps(spec, ensure_ascii=False))
     look()
-    assert any(x["drop"] == ["11.3"] for x in rr.review_findings(post.d, spec) if x["slide"] == 2)
+    assert any(x.get("once") == ["11.3"] and not x["drop"] for x in rr.review_findings(post.d, spec) if x["slide"] == 2)
 
 
 def test_a_worn_sentence_goes_when_the_rest_still_stands():
