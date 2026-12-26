@@ -14,6 +14,16 @@
    "key": "0d75478cd8dd9bac",
    "reason": "Already fixed on main in our own way while the finding was being written (E-493): a gap, or a level below or above the previous close, is read as a fall or a rise",
    "finding_commit": "855986f516d96d851f0dbf6a1557abe25a6ddf21"
+  },
+  {
+   "at": "2026-12-26T04:18:19+00:00",
+   "status": "IMPLEMENTED",
+   "key": "0d75478cd8dd9bac",
+   "reason": "Already fixed on main in our own way while the finding was being written (E-493): a gap, or a level below or above the previous close, is read as a fall or a rise",
+   "finding_commit": "a401a3b919ec77f6b22ee65155633f75cf38899f",
+   "pr": "731",
+   "commit": "171a4e7a",
+   "outcome": "No finished paid build has met it yet"
   }
  ]
 }

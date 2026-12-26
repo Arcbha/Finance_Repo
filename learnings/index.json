@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 1,
   "CLOSED": 37,
   "DEFERRED": 7,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "REVIEWED": 2,
   "WITHDRAWN": 1
  },
@@ -2593,15 +2592,17 @@
    "title": "A share told below its last close is refused as lower because the reason mentions a rally",
    "area": "engine/meaning_words.py (swapped)",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Already fixed on main in our own way while the finding was being written (E-493): a gap, or a level below or above the previous close, is read as a fall or a rise",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    731
+   ],
+   "outcome": "No finished paid build has met it yet",
    "related": null,
    "submitted_at": "2026-12-26T04:10:42+00:00",
-   "updated_at": "2026-12-26T04:18:16+00:00",
+   "updated_at": "2026-12-26T04:18:19+00:00",
    "revision": 1,
    "key": "0d75478cd8dd9bac",
    "files": {
@@ -2629,6 +2630,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-26T04:18:16+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T04:18:19+00:00",
      "by": "account-1"
     }
    ]
