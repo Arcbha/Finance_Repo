@@ -192,7 +192,35 @@ def fact_words(o, slug):
     pack = fact_rows(slug)
     said = {k: " ".join(str(x) for x in (o.get(j) or {}).get("lines") or []).replace("*", "") for k, j in (("title", "claim"), ("dek", "dek"))}
     rows = [pack[x] for x in dict.fromkeys(cite_figures(o, slug)[0].values()) if x in pack]
-    return claims.slide(said, rows, pack)
+    return claims.slide(said, rows, pack) + split_story(said["title"], said["dek"], cover_companies(slug))
+
+
+def cover_companies(slug):
+    try:
+        spec = json.loads((ROOT / "studio/carousels" / post_slug(Path(slug).name) / "carousel.json").read_text())
+    except (OSError, ValueError):
+        return []
+    return (spec.get("practical") or {}).get("companies") or []
+
+
+def split_story(claim, dek, companies):
+    """the headline is about one company and the line under it starts on another: "National Stock Exchange of India hits record ₹2,749"
+    over "BSE Limited will cut share trading fees" was bought, filmed and reviewed twice, and the reader never joined them
+    (evening-2026-12-18-v2, E-508) → [line]"""
+    def named(text):
+        found = set()
+        for c in companies:
+            brand = re.sub(r"(?i)\s+(?:ltd\.?|limited)$", "", c)
+            letters = "".join(w[0] for w in brand.split() if w[0].isupper() and w not in ("India",))
+            tries = [brand, brand.split()[0] if len(brand.split()[0]) > 3 else brand, *([letters] if len(letters) >= 3 else [])]
+            if any(re.search(rf"\b{re.escape(t)}\b", text) for t in tries):
+                found.add(brand)
+        return found
+    head, under = named(claim), named(re.split(r"(?<=[.!?])\s", dek.strip())[0])
+    if head and under and not head & under:
+        return [f"the headline is about {sorted(head)[0]} and the dek starts on {sorted(under)[0]}: tell one story, the dek explains the headline "
+                "and names the same company"]
+    return []
 
 
 def cover_words(o):

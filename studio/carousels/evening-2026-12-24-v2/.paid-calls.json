@@ -566,33 +566,10 @@
  "repair-round-d2e0c978e64c0a89fee5": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T03:20:38+00:00",
   "req": "build-20261226-080243-evening-2026-12-24-v2",
-  "attempt": "51888572832.1",
-  "reply": [
-   {
-    "3": {
-     "set": {
-      "copy": [
-       "Lending services brought in 18.45% of that revenue in April–September 2026."
-      ]
-     },
-     "why": "Drops the vague earlier share and the banned 9.49% figure, keeps one point in plain words."
-    }
-   },
-   {
-    "input_tokens": 612,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 59,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "51888572832.1"
  },
  "recheck-bcc00f71f6cda9616aed": {
   "step": "recheck",
@@ -671,11 +648,11 @@
  "recheck-ff46524d8426fdf2f6f0": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T07:13:56+00:00",
   "req": "build-20261226-104100-evening-2026-12-24-v2",
   "attempt": "51912222774.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"PhonePe made a ₹201 crore net profit in April–September 2026 after a ₹1,684 crore loss a year earlier, with revenue up 24.9% to ₹4,889 crore, and it could list in early 2027.\", \"why\": \"The slides show that revenue grew and that more was left after direct costs (₹3,781 crore against ₹2,828 crore), but they don't directly say what caused the swing to profit.\", \"soWhat\": \"I may be able to trade PhonePe shares after a listing in early 2027, but the IPO money goes to the existing shareholders who are selling, not to the company.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
@@ -704,5 +681,106 @@
     }
    ]
   }
+ },
+ "recheck-89d8e2aca1155f75e347": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T09:47:04+00:00",
+  "req": "build-20261226-130500-evening-2026-12-24-v2",
+  "attempt": "51929395819.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"PhonePe made a net profit of ₹201 crore in April–September 2026, after losing ₹1,684 crore in the same months a year earlier, and it could list in early 2027.\", \"why\": \"The slides show revenue up 24.9% to ₹4,889 crore and sales minus direct costs up from ₹2,828 crore to ₹3,781 crore, but they don't fully explain how the loss turned into a profit.\", \"soWhat\": \"I may be able to trade PhonePe shares after a listing in early 2027, but the IPO is an offer for sale, so the money goes to the selling shareholders and not to the company.\", \"confusions\": [{\"slide\": 1, \"line\": \"PhonePe swings to a ₹201 crore net profit\", \"why\": \"The cover does not say which period the profit covers, so I could not tell if it was a quarter, half-year or full year until slide 2.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"₹201 crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"₹1,684 crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"early 2027\",\"fact\":\"F07\",\"ok\":true}],\"fixes\":[{\"slide\":1,\"change\":\"In the dek, say the ₹201 crore profit covers April–September 2026. Keep the loss comparison and IPO timing.\"}],\"clearer\":[],\"question\":{\"slide\":1,\"understood\":true,\"missing\":\"The profit's period, April–September 2026, is absent from the cover.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"The cover's figures are correct, but readers cannot tell which period the profit covers.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2007,
+        "cache_read": 0,
+        "cache_write": 7095,
+        "total": 9106
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-72d9c0d8b1e2dd1b7c60": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T09:47:38+00:00",
+  "req": "build-20261226-130500-evening-2026-12-24-v2",
+  "attempt": "51929395819.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "dek": [
+       "The ₹201 crore profit covers April–September 2026.",
+       "It lost ₹1,684 crore a year earlier, and an IPO could follow in early 2027."
+      ]
+     },
+     "why": "Dek now names the April–September 2026 period while keeping the loss comparison and IPO timing, within the word and line limits."
+    }
+   },
+   {
+    "input_tokens": 463,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 79,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-76f45206e1264c499ef0": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T09:47:42+00:00",
+  "req": "build-20261226-130500-evening-2026-12-24-v2",
+  "attempt": "51929395819.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "dek": [
+       "The ₹201 crore profit is for April–September 2026.",
+       "It lost ₹1,684 crore a year earlier, and an IPO may follow in early 2027."
+      ]
+     },
+     "why": "Says which period the profit covers while keeping the loss and IPO timing, within two lines of 36 characters."
+    }
+   },
+   {
+    "input_tokens": 191,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 768,
+    "output_tokens": 75,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

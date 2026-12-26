@@ -810,6 +810,120 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-24-v2",
+   "kind": "carousel",
+   "title": "PhonePe swings to a ₹201 crore net profit",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-24-v2/01.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/02.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/03.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/04.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/05.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/06.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/07.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/08.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/08.png"
+    }
+   ],
+   "caption": "A fintech can turn a profit without getting fresh money from its IPO.",
+   "rendered": "2026-12-26T09:46:58Z",
+   "created": "2026-12-25T22:16:21Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "evening-2026-12-24-v2-cover",
+    "chosen": "a",
+    "why": "The whale explains the news without finance knowledge: it was under water and now it is above it. It is large enough to read on a phone, leaves a clean sky for the type, moves in one simple way, and gives slide 3 a natural second pose. Option c says payments more literally, but the liquid level takes longer to understand.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Back above water",
+      "idea": "A huge coral whale lifts its head out of a deep cobalt sea. Being under water is the loss; breaking the surface is the profit.",
+      "beats": "Read the claim in open sky, drop to the whale breaking the surface, then notice how much of it was below the waterline.",
+      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The level turns",
+      "idea": "Two hands tilt a smartphone whose screen holds coral liquid, so the level climbs from the low corner to the high one. The payments business is the phone; the changed level is the result.",
+      "beats": "See the phone and its steep coral level first, then read the claim directly beneath it, then the earlier loss.",
+      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.2
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 2007,
+     "cache_read": 0,
+     "cache_write": 7095,
+     "total": 9106
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-26T09:47:21+00:00",
+    "kind": "evening",
+    "total_pct": 6.0,
+    "runs": 7
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "copy: slide 1: reader: “PhonePe swings to a ₹201 crore net profit” — The cover does not say which period the profit covers, so I could not tell if it was a quarter, half-year or full year until slide ",
+    "copy: slide 1: desk: In the dek, say the ₹201 crore profit covers April–September 2026. Keep the loss comparison and IPO timing. [repair refused: the new dek does not fit where the old one stood: at m"
+   ]
+  },
+  {
    "slug": "postmarket-2026-12-17-v2",
    "kind": "carousel",
    "title": "Nifty ends above its opening level",
@@ -1693,116 +1807,6 @@
     "failovers": 0,
     "finished": "2026-12-26T07:35:08+00:00",
     "kind": "evening"
-   }
-  },
-  {
-   "slug": "evening-2026-12-24-v2",
-   "kind": "carousel",
-   "title": "PhonePe swings to a ₹201 crore net profit",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/01.mp4",
-     "poster": "studio/previews/carousels/evening-2026-12-24-v2/01.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/02.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/03.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/04.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/05.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/06.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/07.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/08.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/08.png"
-    }
-   ],
-   "caption": "A fintech can turn a profit without getting fresh money from its IPO.",
-   "rendered": "2026-12-26T07:13:55Z",
-   "created": "2026-12-25T22:16:21Z",
-   "postDate": "2026-12-24",
-   "coverOptions": {
-    "poster": "evening-2026-12-24-v2-cover",
-    "chosen": "a",
-    "why": "The whale explains the news without finance knowledge: it was under water and now it is above it. It is large enough to read on a phone, leaves a clean sky for the type, moves in one simple way, and gives slide 3 a natural second pose. Option c says payments more literally, but the liquid level takes longer to understand.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Back above water",
-      "idea": "A huge coral whale lifts its head out of a deep cobalt sea. Being under water is the loss; breaking the surface is the profit.",
-      "beats": "Read the claim in open sky, drop to the whale breaking the surface, then notice how much of it was below the waterline.",
-      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The level turns",
-      "idea": "Two hands tilt a smartphone whose screen holds coral liquid, so the level climbs from the low corner to the high one. The payments business is the phone; the changed level is the result.",
-      "beats": "See the phone and its steep coral level first, then read the claim directly beneath it, then the earlier loss.",
-      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "ready",
-   "issues": [],
-   "cost": {
-    "session_pct": 0.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 0.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.2
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 1388,
-     "cache_read": 0,
-     "cache_write": 7889,
-     "total": 9281
-    },
-    "minutes": 0.2,
-    "failovers": 0,
-    "finished": "2026-12-26T07:14:10+00:00",
-    "kind": "evening",
-    "total_pct": 6.0,
-    "runs": 6
    }
   },
   {
