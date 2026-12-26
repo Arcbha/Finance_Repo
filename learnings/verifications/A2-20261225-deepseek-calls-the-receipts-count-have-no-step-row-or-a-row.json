@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261225-deepseek-calls-the-receipts-count-have-no-step-row-or-a-row",
+ "history": [
+  {
+   "at": "2026-12-26T15:46:19+00:00",
+   "status": "VERIFIED",
+   "main_commit": "8616de87d55a6e2db592abb26aa82e418586e616",
+   "reason": "Offline on main 8616de87: test_step_gaps and test_slide_build pass; step_gaps.py names every missing token of 19 actual builds of three posts (9,481, 11,112 and 13,280), 0 unexplained. These builds predate the fix; the first new paid build must show deepseek n = n.",
+   "after": 5
+  }
+ ]
+}
