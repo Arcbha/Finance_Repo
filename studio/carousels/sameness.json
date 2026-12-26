@@ -4107,9 +4107,7 @@
   },
   "E512": {
    "name": "dark night harbour with distant lit windows and a lone boom (slide 5)",
-   "aliases": [
-    "long smelter shed with lit windows at night"
-   ],
+   "aliases": [],
    "concepts": [
     "boom",
     "dark",
@@ -12043,6 +12041,41 @@
     "government",
     "zone"
    ]
+  },
+  "E1222": {
+   "name": "long smelter shed with lit windows at night",
+   "aliases": [],
+   "concepts": [
+    "frame",
+    "lit",
+    "long",
+    "shed",
+    "smelter",
+    "time"
+   ]
+  },
+  "E1223": {
+   "name": "logistics plant with parked trucks in a foot band, slide 2",
+   "aliases": [],
+   "concepts": [
+    "foot",
+    "logistic",
+    "park",
+    "plant",
+    "truck",
+    "zone"
+   ]
+  },
+  "E1224": {
+   "name": "stone colonnade facade photo band across the top",
+   "aliases": [],
+   "concepts": [
+    "colonnade",
+    "facade",
+    "photo",
+    "stone",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -14644,11 +14677,10 @@
     "E1183",
     "E122",
     "E039",
-    "E1199",
+    "E1223",
     "E1185",
     "E1186",
-    "E041",
-    "E1179"
+    "E041"
    ],
    "phrases": [
     "blue coil spring with a climbing woman beside a red ledge, lower half of cover",
@@ -14732,7 +14764,6 @@
     "E122",
     "E039",
     "E1166",
-    "E1179",
     "E1207",
     "E1208",
     "E001",
@@ -14762,13 +14793,12 @@
     "E1064",
     "E1065",
     "E039",
-    "E1217",
+    "E1224",
     "E756",
     "E041",
     "E1066",
     "E1067",
     "E1112",
-    "E1166",
     "E603"
    ],
    "phrases": [

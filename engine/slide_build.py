@@ -888,6 +888,39 @@ def only_long(lines):
     return any(TOO_LONG.search(x) for x in lines) and all(TOO_LONG.search(x) or TOLD_TWICE.search(x) for x in lines)
 
 
+# "the previous record of ₹1.76 lakh crore in 2025" on the slide after the one that gives that figure: "the previous record" says it whole.
+# Only a figure the check names as told elsewhere goes, and only after a word that points back (midday-2026-12-26-v6 slide 7, E-554)
+TOLD_ELSEWHERE = re.compile(r"already said on slide \d+|^\S+ is already on slide \d+")
+POINTS_BACK = re.compile(r"(?i)(\bthe (?:previous|earlier|last|prior|old) (?:record|peak|high|low|level|total))( (?:of|at) (₹|\$|Rs\.? ?)?([\d.,]*\d)(?: ?(?:%|(?:lakh crore|crore|lakh|billion|million|bn|mn)\b))?"
+                         r"(?:,? in (?:FY ?)?\d{2,4}\b)?)")
+
+
+def drop_told(s, look):
+    """a figure another slide has told leaves the dek or body where its sentence points back to it → what changed; undone when it does not
+    clear that fault or opens another"""
+    was = look() or []
+    told = [x for x in was if TOLD_ELSEWHERE.search(x)]
+    out = []
+    for key in ("dek", "copy") if told else ():
+        lines = s.get(key) if isinstance(s.get(key), list) else [s.get(key)]
+        for i, line in enumerate(lines):
+            m = POINTS_BACK.search(line) if isinstance(line, str) else None
+            if not m or not any(re.search(rf"(?<![\d.]){re.escape(m[4])}(?![\d.]*\d)", x) for x in told):
+                continue
+            new = line[:m.end(1)] + line[m.end():]
+            had = s[key]
+            s[key] = [*lines[:i], new, *lines[i + 1:]] if isinstance(had, list) else new
+            now = look() or []
+            if len(now) < len(was) and not [x for x in now if x not in was and not TOO_LONG.search(x)]:
+                if key == "dek" and (s.get("lockedCopy") or {}).get("dek") == line:
+                    s["lockedCopy"]["dek"] = new
+                out.append(f"“{m[2].strip()}” goes from the {key}: another slide has told it")
+                was, lines = now, s[key] if isinstance(had, list) else [new]
+            else:
+                s[key] = had
+    return out
+
+
 def long_paragraph(s):
     """the lines of a paragraph that needs more than the render's gate "Paragraphs" allows, else 0 (compose.py joins its entries)"""
     import compose
@@ -1540,6 +1573,10 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             s = spec["slides"][n - 1]
             if s.get("block") == "rows" and any("name the affected group" in x for x in fails[n]) and repair_round.group_told(spec, n, s.get("who") or ""):
                 s["whoTold"] = True
+        fails = check_all(spec, todo, pack, allowed)
+        for n in list(fails):
+            for x in drop_told(spec["slides"][n - 1], lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
+                print(f"slide {n}: put right by code: {x}")
         fails = check_all(spec, todo, pack, allowed)
         for n in [n for n, p in fails.items() if only_long(p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):

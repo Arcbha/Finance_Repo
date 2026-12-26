@@ -171,7 +171,13 @@ def kept_creative(slug):
     except (OSError, ValueError):
         return False
     row = next((r for r in reversed(rows) if r.get("step") == "creative"), {})
-    return kept and row.get("status") == "done" and any("opus" in str(c.get("model")) for c in row.get("calls") or [])
+    if kept and row.get("status") == "done" and any("opus" in str(c.get("model")) for c in row.get("calls") or []):
+        return True
+    # an answer refused once and accepted later by today's checks (E-530) leaves the failed step as the newest row: the paid reply that
+    # stands says who made the cover. midday-2026-12-26-v5 had passed everything, and its build still read failed (E-552)
+    import paid_calls
+    paid = sorted((r for r in paid_calls.load(d).values() if r.get("step") == "creative" and r.get("status") == "answered"), key=lambda r: r.get("at") or "")
+    return bool(kept and paid and "opus" in str(paid[-1].get("provider")))
 
 
 def verify_roles(directory, request_id, kind):
