@@ -1,0 +1,488 @@
+{
+  "slug": "evening-2026-12-18-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F08",
+      "who": "people trading on Indian exchanges",
+      "dek": "BSE Limited will cut share trading fees from 1 January 2027. Busier trading has helped both stocks.",
+      "picture": {
+        "subject": "Trading terminals for the two Indian exchanges",
+        "kind": "market",
+        "why": "Shows the markets the two companies run, with screen text out of focus."
+      },
+      "title": "National Stock Exchange of India hits record ₹2,749",
+      "sub": "BSE Limited will cut share trading fees from 1 January 2027. Busier trading has helped both stocks.",
+      "fact": "F08 | Both stocks have benefited from strong trading activity, rising retail participation and optimism over India's capital markets. | | S01 | — | OK · values 01 08 1 8 · F01 | NSE shares hit a record high of ₹2,749 on 18 December 2026, extending a winning streak to nine sessions and gains of over 18% during the period. | Retail investors tracking exchange stocks | S01 | — | OK · values 01 1 18 18% 2026 ₹2,749 · F05 | BSE revised its transaction charges effective 1 January 2027: a 9.2% increase in index options charges and a 20% reduction in equity cash segment fees. | Retail investors trading on BSE | S01 | — | OK · values 01 05 1 20% 2027 5 9.2%",
+      "layout": "full-bleed-caption",
+      "medium": "chart",
+      "palette": {
+        "ground": "#F8BFD6",
+        "accent": "#8E4FE0"
+      },
+      "poster": "evening-2026-12-18-v2-cover",
+      "chromeColors": {
+        "wm": "#15193B",
+        "brand": "#15193B",
+        "swipe": "#15193B",
+        "wmBg": "#F8BFD6",
+        "swipeBg": "#F8BFD6"
+      },
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/evening-2026-12-18-v2-cover/loop.mp4"
+      }
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F05",
+      "who": "BSE share traders",
+      "dek": "From 1 January 2027, BSE share traders will pay less. Index options, contracts tracking a market index, will cost more as BSE nears NSE's pricing.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "BSE cash segment",
+          "value": "Cut 20%"
+        },
+        {
+          "name": "BSE index options",
+          "value": "Up 9.2%"
+        }
+      ],
+      "picture": {
+        "subject": "BSE's Phiroze Jeejeebhoy Towers at Dalal Street, its trading floor in view",
+        "kind": "place",
+        "why": "The charge changes belong to BSE; its exchange building is the real setting",
+        "medium": "photo collage with a torn-paper inset and a thin marker underline"
+      },
+      "heading": "BSE Limited cuts share fees, raises options fees",
+      "fact": "F05 | BSE revised its transaction charges effective 1 January 2027: a 9.2% increase in index options charges and a 20% reduction in equity cash segment fees. | Retail investors trading on BSE | S01 | — | OK · values 01 05 1 20% 2027 5 9.2%",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The fee reset comes after a rally at the rival exchange.",
+      "pays": "It adds the fee change to the trading activity on the cover.",
+      "artFact": "A broker terminal displaying share and options order panels: Shows the two products affected, with labels and figures blurred.",
+      "layout": "stack-top-left",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "BSE Limited cuts share fees, raises options fees",
+        "dek": "From 1 January 2027, BSE share traders will pay less. Index options, contracts tracking a market index, will cost more as BSE nears NSE's pricing."
+      },
+      "blockFixed": true,
+      "kicker": "BSE Charge Reset",
+      "art": "The red-brick BSE exchange building at Dalal Street, trading-floor screen glow in its windows, evening light, lower-angle view, a torn-paper inset enlarging the tower clock. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "torn-paper inset with a red marker underline",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFD",
+        "accent": "#FF6B35"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-18-v2/assets/seedream/evening-2026-12-18-v2-s2.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-18-v2/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#15193B",
+        "brand": "#6A1FB8",
+        "swipe": "#4A4E70",
+        "wmBg": "#FBFAFD",
+        "swipeBg": "#FBFAFD"
+      },
+      "chromeBy": "engine-pixels",
+      "whoTold": true
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F01",
+      "who": "its shareholders",
+      "whoTold": true,
+      "dek": "NSE's shareholders saw its share price reach a record ₹2,749 on 18 December.",
+      "block": "para",
+      "copy": [
+        "The run lasted nine sessions and the share price rose over 18%."
+      ],
+      "picture": {
+        "subject": "The NSE trading ring on the Dalal Street exchange floor, with busy screens",
+        "kind": "market",
+        "why": "The record belongs to the NSE stock; its trading floor is where the trading happens",
+        "medium": "photo collage with a torn-paper inset and a thin marker underline"
+      },
+      "heading": "NSE shares hit a record",
+      "fact": "F01 | NSE shares hit a record high of ₹2,749 on 18 December 2026, extending a winning streak to nine sessions and gains of over 18% during the period. | Retail investors tracking exchange stocks | S01 | — | OK · values 01 1 18 18% 2026 ₹2,749 24",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to compare what exchanges charge.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "chart",
+      "openLine": "The fee comparison starts with ordinary share trades.",
+      "pays": "It shows where the rival's rally took its share price.",
+      "artFact": "A rising share price trace: Gives the record a visual anchor without drawing an invented price history.",
+      "textOn": "plate",
+      "layout": "diagonal",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "NSE shares hit a record",
+        "dek": "NSE's shareholders saw its share price reach a record ₹2,749 on 18 December."
+      },
+      "blockFixed": true,
+      "kicker": "NSE Record High",
+      "art": "Close view of The violet-jacketed dancer with the cream ribbon: She stands on tiptoe, seen from below, stretching the ribbon straight overhead to its highest point. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: The circular NSE trading ring, brokers at desks, blue screen glow, diagonal camera angle, shallow depth of field, evening light. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
+      "motif": "torn-paper inset with a red marker underline",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#ECE6FA",
+        "accent": "#8E4FE0"
+      },
+      "coverEcho": {
+        "element": "The violet-jacketed dancer with the cream ribbon",
+        "cover": "Illustration of two dancing brokers in violet and tangerine trading jackets sharing one wide cream ribbon on a pink field",
+        "s3": "She stands on tiptoe, seen from below, stretching the ribbon straight overhead to its highest point",
+        "context": "NSE shares hit a record"
+      },
+      "followCarrier": "The violet-jacketed dancer with the cream ribbon: She stands on tiptoe, seen from below, stretching the ribbon straight overhead to its highest point",
+      "artRefs": [
+        "studio/posters/evening-2026-12-18-v2-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-18-v2/assets/seedream/evening-2026-12-18-v2-s3.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-18-v2/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#15193B",
+        "brand": "#8E4FE0",
+        "swipe": "#4A4E70",
+        "wmBg": "#ECE6FA",
+        "swipeBg": "#ECE6FA"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F06",
+      "who": "BSE cash market traders",
+      "whoTold": true,
+      "dek": "From 1 January 2027, BSE cash market traders' charge falls from ₹375 per crore traded.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "BSE",
+          "value": "₹300 per crore"
+        },
+        {
+          "name": "NSE",
+          "value": "₹307 per crore"
+        }
+      ],
+      "picture": {
+        "subject": "Two trading terminals side by side on the BSE and NSE floors, one showing a red ticker band",
+        "kind": "place",
+        "why": "Cash market traders sit at both exchanges; the terminals show their side-by-side fees",
+        "medium": "photo collage with a torn-paper inset and a thin marker underline"
+      },
+      "heading": "BSE Limited will undercut NSE on share trades",
+      "fact": "F06 | BSE's normal cash market charge will fall to ₹300 per crore of turnover from ₹375, compared with NSE's ₹307. | Retail investors trading on BSE and NSE | S01 | — | OK · values 01 06 1 6 ₹300 ₹307 ₹375 · `F05` | BSE revised its transaction charges effective 1 January 2027: a 9.2% increase in index options charges and a 20% reduction in equity cash segment fees. · values 1 20% 2027 9.2%",
+      "kind": "versus",
+      "openLine": "Options charges use a different amount.",
+      "pays": "It compares what each exchange charges on the same value of shares traded.",
+      "artFact": "Side-by-side cash equity order windows: Shows the same type of share trade on each exchange without readable interface text.",
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "BSE Limited will undercut NSE on share trades",
+        "dek": "From 1 January 2027, BSE cash market traders' charge falls from ₹375 per crore traded."
+      },
+      "blockFixed": true,
+      "kicker": "BSE Limited",
+      "art": "Two trading terminals on an exchange floor in low candlelight, one screen with a red ticker band, close-up, cool blue tones. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "torn-paper inset with a red marker underline",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FCE6EF",
+        "accent": "#FF6B35"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-18-v2/assets/seedream/evening-2026-12-18-v2-s4.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-18-v2/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#15193B",
+        "brand": "#6A1FB8",
+        "swipe": "#4A4E70",
+        "wmBg": "#FCE6EF",
+        "swipeBg": "#FCE6EF"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F07",
+      "who": "Sensex and Bankex options traders",
+      "whoTold": true,
+      "dek": "From 1 January 2027, BSE's fee for Sensex and Bankex options traders rises from ₹3,250. Premium is the price paid for an options contract.",
+      "block": "rows",
+      "picture": {
+        "subject": "The BSE Sensex options board above the trading ring, with red and green price tiles",
+        "kind": "market",
+        "why": "The Sensex and Bankex options are BSE's products, and their board is the real board traders watch",
+        "medium": "photo collage with a torn-paper inset and a thin marker underline"
+      },
+      "heading": "BSE Limited will nearly match NSE on options",
+      "fact": "F07 | BSE's index options charge on Sensex and Bankex contracts will rise to ₹3,550 per crore of premium from ₹3,250, broadly matching NSE's ₹3,553. | Retail investors trading index options | S01 | — | OK · values 01 07 1 7 ₹3,250 ₹3,550 ₹3,553 · `F05` | BSE revised its transaction charges effective 1 January 2027: a 9.2% increase in index options charges and a 20% reduction in equity cash segment fees. · values 1 20% 2027 9.2%",
+      "kind": "steps",
+      "openLine": "Similar fees don't mean similar stock prices.",
+      "pays": "It explains the options fee base and shows where the share-fee gap does not carry over.",
+      "artFact": "An index options order panel: Shows the contract type being priced, with the interface text obscured.",
+      "layout": "stack-bottom",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "BSE Limited will nearly match NSE on options",
+        "dek": "From 1 January 2027, BSE's fee for Sensex and Bankex options traders rises from ₹3,250. Premium is the price paid for an options contract."
+      },
+      "blockFixed": true,
+      "kicker": "Options Fee Match",
+      "rows": [
+        {
+          "name": "BSE",
+          "value": "₹3,550 per crore of premium"
+        },
+        {
+          "name": "NSE",
+          "value": "₹3,553 per crore of premium"
+        }
+      ],
+      "art": "A large curved options board above a trading ring, red and green price tiles, warm ceiling light, upward view. No readable text, no numbers, no names, no logos.",
+      "motif": "torn-paper inset with a red marker underline",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFD",
+        "accent": "#FF6B35"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-18-v2/assets/seedream/evening-2026-12-18-v2-s5.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-18-v2/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#15193B",
+        "brand": "#6A1FB8",
+        "swipe": "#4A4E70",
+        "wmBg": "#FBFAFD",
+        "swipeBg": "#FBFAFD"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F03",
+      "who": "people pricing NSE shares",
+      "whoTold": true,
+      "dek": "All its shares together are worth ₹6.68 lakh crore.",
+      "block": "para",
+      "copy": [
+        "That total, called market value, places NSE among India's ten most valuable companies."
+      ],
+      "picture": {
+        "subject": "The NSE logo wall and entrance at the exchange, with phones held up in front",
+        "kind": "place",
+        "why": "Market value is about the exchange itself; its entrance is where people price it",
+        "medium": "photo collage with a torn-paper inset and a thin marker underline"
+      },
+      "heading": "NSE joins India’s most valuable companies",
+      "fact": "F03 | NSE's market capitalisation climbed to ₹6.68 lakh crore, placing it among India's 10 most valuable companies. | Retail investors assessing NSE valuation | S01 | — | OK · values 01 03 1 10 3 ₹6.68",
+      "kind": "data-art",
+      "pays": "It gives the scale of the stock market's valuation, separate from what traders pay in fees.",
+      "artFact": "The National Stock Exchange building: Shows the business being valued, framed without visible signage.",
+      "layout": "centered-poster",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "NSE joins India’s most valuable companies"
+      },
+      "blockFixed": true,
+      "kicker": "NSE Market Value",
+      "art": "The NSE exchange entrance at dusk, a wall of glass reflecting a golden sky, people holding phones toward it, warm side light, shallow focus. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "torn-paper inset with a red marker underline",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#ECE6FA",
+        "accent": "#8E4FE0"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-18-v2/assets/seedream/evening-2026-12-18-v2-s6.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-18-v2/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#15193B",
+        "brand": "#8E4FE0",
+        "swipe": "#4A4E70",
+        "wmBg": "#ECE6FA",
+        "swipeBg": "#ECE6FA"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F08",
+      "who": "people tracking exchange earnings",
+      "whoTold": true,
+      "dek": "More trading can lift fee revenue for BSE Limited and NSE.",
+      "block": "para",
+      "picture": {
+        "subject": "A busy trading floor seen from above, rows of terminals and brokers at work",
+        "kind": "market",
+        "why": "Exchange earnings come from how much trading happens on these floors",
+        "medium": "photo collage with a torn-paper inset and a thin marker underline"
+      },
+      "heading": "Trading activity matters to BSE Limited and NSE",
+      "fact": "F08 | Both stocks have benefited from strong trading activity, rising retail participation and optimism over India's capital markets. | | S01 | — | OK · values 01 08 1 8",
+      "kind": "sentence",
+      "pays": "It separates what the stocks are worth from what can change the exchanges' earnings.",
+      "artFact": "A broker's share and options trade feeds: Shows the two streams of trading activity to watch, with text blurred.",
+      "layout": "diagonal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Trading activity matters to BSE Limited and NSE"
+      },
+      "blockFixed": true,
+      "kicker": "Trading Feeds Fees",
+      "copy": [
+        "For people tracking exchange earnings, the mix of what gets traded also matters."
+      ],
+      "art": "Wide overhead view of a busy Indian exchange trading floor, rows of terminals, brokers at desks, cool blue light, motion blur in the aisles. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "torn-paper inset with a red marker underline",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FCE6EF",
+        "accent": "#8E4FE0"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-18-v2/assets/seedream/evening-2026-12-18-v2-s7.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-18-v2/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#15193B",
+        "brand": "#8E4FE0",
+        "swipe": "#4A4E70",
+        "wmBg": "#FCE6EF",
+        "swipeBg": "#FCE6EF"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to see where trading picks up.",
+      "component": "CTA",
+      "cite": "F08",
+      "who": "people following exchange stocks",
+      "whoTold": true,
+      "dek": "You join people following exchange stocks as trading changes.",
+      "picture": {
+        "subject": "A broker's trading desk",
+        "kind": "market",
+        "why": "Keeps the follow slide tied to the activity behind exchange revenue."
+      },
+      "heading": "NSE and BSE Limited depend on trading",
+      "fact": "F08 | Both stocks have benefited from strong trading activity, rising retail participation and optimism over India's capital markets. | | S01 | — | OK · values 01 08 1 8",
+      "follow": true,
+      "cta": "You join people following exchange stocks as trading changes.",
+      "layout": "centered-poster",
+      "medium": "chart",
+      "palette": {
+        "ground": "#FBFAFD",
+        "accent": "#8E4FE0"
+      },
+      "src": "studio/carousels/evening-2026-12-18-v2/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#15193B",
+        "brand": "#8E4FE0",
+        "swipe": "#15193B",
+        "wmBg": "#FBFAFD",
+        "swipeBg": "#FBFAFD"
+      },
+      "chromeBy": "engine-pixels"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": 4,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-18",
+  "edition": "explained",
+  "lens": "sector",
+  "shape": "case-file",
+  "shapeWhy": "The cover opens a puzzle about two exchange stocks, then the fee comparisons separate what traders pay from what the market values.",
+  "insight": {
+    "line": "BSE Limited is cutting one trading fee and raising another.",
+    "slide": 2
+  },
+  "screenshot": {
+    "slide": 4,
+    "why": "It gives both exchanges' charges for the same value of share trades and shows the old BSE Limited rate."
+  },
+  "dinnerNumber": {
+    "text": "20% lower",
+    "slide": 2,
+    "cite": "F05"
+  },
+  "practical": {
+    "companies": [
+      "National Stock Exchange of India Limited",
+      "BSE Limited"
+    ],
+    "effectSlide": 7
+  },
+  "caption": "BSE Limited is cutting the fee on share trades and raising the fee on options.",
+  "picks": [
+    {
+      "key": "F05",
+      "why": "The fee reset changes what share and options traders pay in January."
+    },
+    {
+      "key": "F01",
+      "why": "The record shows how far National Stock Exchange shares ran before the fee reset."
+    },
+    {
+      "key": "F06",
+      "why": "The cash fee comparison shows which exchange will charge less on the same turnover."
+    },
+    {
+      "key": "F07",
+      "why": "The options comparison shows where the two exchanges will charge nearly the same."
+    },
+    {
+      "key": "F03",
+      "why": "Market value puts the rally in perspective without treating it as earnings growth."
+    },
+    {
+      "key": "F08",
+      "why": "Trading activity is a factor both exchange stocks have in common."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "artShelf": {
+    "bookmark": "none",
+    "why": "The ribbon dancer (20261128-191440-shots-42) fits the news best, but its ribbons spread across the frame and leave no calm field for a three-line claim. It also shows one dancer, and this story needs two exchanges. It therefore serves as taste, not as the base."
+  }
+}

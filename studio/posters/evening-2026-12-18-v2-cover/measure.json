@@ -1,0 +1,189 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "18 December · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 412,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "National Stock",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 222,
+   "b": 318,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Exchange of India",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 318,
+   "b": 414,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "hits record ₹2,749",
+   "px": 96,
+   "l": 60,
+   "r": 1020,
+   "t": 414,
+   "b": 510,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "BSE Limited will cut share trading fees",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 546,
+   "b": 599,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "from 1 January 2027. Busier trading has",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 599,
+   "b": 652,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "helped both stocks.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 652,
+   "b": 705,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 709.6875,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 851.046875,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 245.609375,
+   "t": 404,
+   "b": 520,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 245.609375,
+   "r": 537.34375,
+   "t": 404,
+   "b": 520,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 537.34375,
+   "r": 871.1875,
+   "t": 404,
+   "b": 520,
+   "family": "Inter",
+   "bridge": null
+  }
+ ],
+ "readerIssues": []
+}

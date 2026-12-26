@@ -1,0 +1,26 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "reader score 3 < 4",
+    "resting elements used: photo of a woman with a magnifying glass in a top picture band (midday-2026-12-24-v3, evening-2026-12-24-v2); painted crown held between two hands in a top band (midday-2026-12-25-v4, evening-2026-12-24-v2)",
+    "desk: slide 3: Introduce the run of daily gains in the dek, so the body's \"The run\" has a clear referent."
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 39.8,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-18-v2/audit.txt": "85c28a16734ec60ce139f132b9c5ac86d8455f2391978ce18b3bdd714c3f4554"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-18-v2/desk.md": "ad7051b7df50eb267e7076fffbdc1421f2e9d1b0cb4a4a39987059bfe5c497d8",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-18-v2/cold-read.json": "cb6b7b48b3feb53f560d3e7c59479e222a48110232e5c124dd43abc22c3d21a9"
+  },
+  "at": "2026-12-26T07:35:20+00:00",
+  "req": "build-20261226-105000-evening-2026-12-18-v2",
+  "attempt": "51914228414.1"
+}

@@ -1,0 +1,44 @@
+{
+ "at": "2026-12-26T07:34:40+00:00",
+ "req": "build-20261226-105000-evening-2026-12-18-v2",
+ "attempt": "51914228414.1",
+ "asked": true,
+ "stages": {
+  "review": {
+   "status": "done",
+   "second": true,
+   "open": 2,
+   "fixed": [
+    "slide 3: dek rewritten in the review's own words"
+   ],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "reader: “BSE Limited will cut share trading fees from 1 January 2027. Busier trading has helped both stocks.” — The headline is about NSE's share price, then this jumps to BSE's fees without saying how the two connect. 'Both stocks' also assumes I know that BSE and NSE each have listed shares.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 3,
+     "what": "reader: “The run lasted nine sessions and the share price rose over 18%.” — No run had been mentioned before \"The run\", so I had to guess it means nine trading days in a row of gains ending at the record.",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": true,
+   "seen": {
+    "01.mp4": "22399e709492ce2801395701048a0822f89f7271ee922d58be83fecb0ddaf5a3",
+    "02.png": "f91784efa4e011b279ce9d45973f86950b2fe84ff9321fe9c2b633094440b454",
+    "03.png": "792dbe9882bc57b095bbe17b55274862174c2581a1fd08767ceb73e184371f93",
+    "04.png": "7847cc7dd528f3db3aa7ad2310a1eb48f1f9ec0ce2c1d90376f8b85f5dadc78a",
+    "05.png": "21e99da43e482e0d0a2013a6407e79e7ce50a1acb0cc6ed84f0b3fe12b6dd1c0",
+    "06.png": "a42a9441984afb5d7425a6eda5b420ace49f91d42006bd9a43c9319f1f27451e",
+    "07.png": "c0eb9b87e6e9598e029ea8878a48c08228ff7c8aad9cd3a83fb6914a02798ba8",
+    "08.png": "59fe8f2c4be4b2b9a2a6fbf8e14894c87dbb68685b2e78ecdf4504491166a48e"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}

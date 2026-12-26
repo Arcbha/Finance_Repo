@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The ribbon duet",
+   "idea": "Two trading-floor brokers dance with one broad ribbon of blank ticker tape. The ribbon is the busy trading that has helped both exchange stocks; the violet dancer, NSE, leaps higher because its shares hit the record.",
+   "beats": "Read the record, then see the violet dancer at the top of the leap, then follow the ribbon to the tangerine partner.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-18-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-18-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The turnstile",
+   "idea": "An exchange earns a fee when a trade passes through, like a gate that counts each entry. Two enamel turnstiles stand side by side: tangerine for BSE in front, violet for NSE behind.",
+   "beats": "Read the fee cut, then see the big tangerine gate turning, then notice the violet rival beside it.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-18-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-18-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The duet shows both exchanges and the busy trading that has helped them in one picture, and the higher leap carries the record. Its single large ribbon is also the safer movement to film. The turnstile explains the fee cut well but leaves the record to the dek."
+}

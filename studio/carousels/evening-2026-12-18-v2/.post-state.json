@@ -1,0 +1,188 @@
+{
+ "counts": {
+  "full": 1,
+  "changed": 2
+ },
+ "decisions": [
+  {
+   "at": "2026-12-26T07:30:46+00:00",
+   "req": "build-20261226-105000-evening-2026-12-18-v2",
+   "attempt": "51914228414.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T07:33:11+00:00",
+   "req": "build-20261226-105000-evening-2026-12-18-v2",
+   "attempt": "51914228414.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 6, 7 changed since the last look; 2, 4, 5, 6, 7 in its own words",
+   "slides": [
+    3
+   ],
+   "own": [
+    2,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "at": "2026-12-26T07:34:41+00:00",
+   "req": "build-20261226-105000-evening-2026-12-18-v2",
+   "attempt": "51914228414.1",
+   "action": "changed",
+   "why": "slides 3 changed since the last look",
+   "slides": [
+    3
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-26T07:32:03+00:00",
+   "req": "build-20261226-105000-evening-2026-12-18-v2",
+   "attempt": "51914228414.1",
+   "action": "full",
+   "slides": [],
+   "engine": "e135f04db315",
+   "files": {
+    "01.mp4": "22399e709492ce2801395701048a0822f89f7271ee922d58be83fecb0ddaf5a3",
+    "02.png": "3cfd904682a2e62a518ecbc92e7ad009d9c6667293f573fb3f4c1eaa284943c0",
+    "03.png": "afdcef9dedb55709e62c41f90b4d4011283ac4d0842452ade009aedc918428e3",
+    "04.png": "003cd9f5e159327eea50670cd98c4d094fad50f71962340f44dc94fe66287b30",
+    "05.png": "a847e57fd0f9bcba191ad3f10540c7dee632694a92180087b328dfc6709b20ea",
+    "06.png": "005035f6616f6956ceff26cce8ff47748fcf34a6953d1496f0f432f42a8eebe5",
+    "07.png": "80ff0e83b1f0cfd9b701e00fbe5ff0a059fd8a4c5c27c167e64fa32c4ad15331",
+    "08.png": "59fe8f2c4be4b2b9a2a6fbf8e14894c87dbb68685b2e78ecdf4504491166a48e"
+   },
+   "blocking": [
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "India's top ten most valuable companies is told twice (slides [6, 6]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "Trading activity lifts exchange earnings is told twice (slides [7, 7]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Replace the tangled dek and body with a plain account of the record and the nine-session run."
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Drop 'reported schedule' and the unnamed rally; explain index options and give the reason for the change."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Make the change clearly future, since BSE's current ₹375 charge is above NSE's ₹307."
+    }
+   ]
+  },
+  {
+   "at": "2026-12-26T07:33:45+00:00",
+   "req": "build-20261226-105000-evening-2026-12-18-v2",
+   "attempt": "51914228414.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "e135f04db315",
+   "files": {
+    "01.mp4": "22399e709492ce2801395701048a0822f89f7271ee922d58be83fecb0ddaf5a3",
+    "02.png": "f91784efa4e011b279ce9d45973f86950b2fe84ff9321fe9c2b633094440b454",
+    "03.png": "792dbe9882bc57b095bbe17b55274862174c2581a1fd08767ceb73e184371f93",
+    "04.png": "7847cc7dd528f3db3aa7ad2310a1eb48f1f9ec0ce2c1d90376f8b85f5dadc78a",
+    "05.png": "21e99da43e482e0d0a2013a6407e79e7ce50a1acb0cc6ed84f0b3fe12b6dd1c0",
+    "06.png": "a42a9441984afb5d7425a6eda5b420ace49f91d42006bd9a43c9319f1f27451e",
+    "07.png": "c0eb9b87e6e9598e029ea8878a48c08228ff7c8aad9cd3a83fb6914a02798ba8",
+    "08.png": "59fe8f2c4be4b2b9a2a6fbf8e14894c87dbb68685b2e78ecdf4504491166a48e"
+   },
+   "blocking": []
+  },
+  {
+   "at": "2026-12-26T07:35:20+00:00",
+   "req": "build-20261226-105000-evening-2026-12-18-v2",
+   "attempt": "51914228414.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "e135f04db315",
+   "files": {
+    "01.mp4": "22399e709492ce2801395701048a0822f89f7271ee922d58be83fecb0ddaf5a3",
+    "02.png": "f91784efa4e011b279ce9d45973f86950b2fe84ff9321fe9c2b633094440b454",
+    "03.png": "2d9b3a042074235904b321a697e3f230044aa91afa79b323691725454591c7dd",
+    "04.png": "7847cc7dd528f3db3aa7ad2310a1eb48f1f9ec0ce2c1d90376f8b85f5dadc78a",
+    "05.png": "21e99da43e482e0d0a2013a6407e79e7ce50a1acb0cc6ed84f0b3fe12b6dd1c0",
+    "06.png": "a42a9441984afb5d7425a6eda5b420ace49f91d42006bd9a43c9319f1f27451e",
+    "07.png": "c0eb9b87e6e9598e029ea8878a48c08228ff7c8aad9cd3a83fb6914a02798ba8",
+    "08.png": "59fe8f2c4be4b2b9a2a6fbf8e14894c87dbb68685b2e78ecdf4504491166a48e"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Introduce the run of daily gains in the dek, so the body's \"The run\" has a clear referent."
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-26T07:33:10+00:00",
+   "req": "build-20261226-105000-evening-2026-12-18-v2",
+   "attempt": "51914228414.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 4: heading, dek rewritten in the review's own words",
+    "slide 5: heading, dek rewritten in the review's own words",
+    "slide 6: dek, copy rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words",
+    "slide 3: dek, copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "22399e709492ce2801395701048a0822f89f7271ee922d58be83fecb0ddaf5a3",
+    "02.png": "f91784efa4e011b279ce9d45973f86950b2fe84ff9321fe9c2b633094440b454",
+    "03.png": "792dbe9882bc57b095bbe17b55274862174c2581a1fd08767ceb73e184371f93",
+    "04.png": "7847cc7dd528f3db3aa7ad2310a1eb48f1f9ec0ce2c1d90376f8b85f5dadc78a",
+    "05.png": "21e99da43e482e0d0a2013a6407e79e7ce50a1acb0cc6ed84f0b3fe12b6dd1c0",
+    "06.png": "a42a9441984afb5d7425a6eda5b420ace49f91d42006bd9a43c9319f1f27451e",
+    "07.png": "c0eb9b87e6e9598e029ea8878a48c08228ff7c8aad9cd3a83fb6914a02798ba8",
+    "08.png": "59fe8f2c4be4b2b9a2a6fbf8e14894c87dbb68685b2e78ecdf4504491166a48e"
+   }
+  },
+  {
+   "at": "2026-12-26T07:34:40+00:00",
+   "req": "build-20261226-105000-evening-2026-12-18-v2",
+   "attempt": "51914228414.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "22399e709492ce2801395701048a0822f89f7271ee922d58be83fecb0ddaf5a3",
+    "02.png": "f91784efa4e011b279ce9d45973f86950b2fe84ff9321fe9c2b633094440b454",
+    "03.png": "2d9b3a042074235904b321a697e3f230044aa91afa79b323691725454591c7dd",
+    "04.png": "7847cc7dd528f3db3aa7ad2310a1eb48f1f9ec0ce2c1d90376f8b85f5dadc78a",
+    "05.png": "21e99da43e482e0d0a2013a6407e79e7ce50a1acb0cc6ed84f0b3fe12b6dd1c0",
+    "06.png": "a42a9441984afb5d7425a6eda5b420ace49f91d42006bd9a43c9319f1f27451e",
+    "07.png": "c0eb9b87e6e9598e029ea8878a48c08228ff7c8aad9cd3a83fb6914a02798ba8",
+    "08.png": "59fe8f2c4be4b2b9a2a6fbf8e14894c87dbb68685b2e78ecdf4504491166a48e"
+   }
+  }
+ ]
+}
