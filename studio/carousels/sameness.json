@@ -667,7 +667,9 @@
     "trading floor with a wall of chart screens, slide 6",
     "bank of monitors on a desk before a night skyline, slide 7",
     "twin trading monitors photo band at the foot",
-    "centred headline and text under a photo, round seal at the foot"
+    "centred headline and text under a photo, round seal at the foot",
+    "trading desk with many monitors in a picture band along the foot",
+    "equipment hall with transformer cabinets in a picture band along the foot"
    ],
    "concepts": [
     "block",
@@ -6328,7 +6330,8 @@
     "three bullet rows divided by hairline rules",
     "headline, dek and ruled three-bullet list",
     "bulleted three-row list under hairline rules",
-    "centred headline over three ruled bullet rows"
+    "centred headline over three ruled bullet rows",
+    "three-bullet list between thin rules beside a picture"
    ],
    "concepts": [
     "bullet",
@@ -9456,7 +9459,9 @@
     "two-row data list with thin rules below the headline (slide 6)",
     "headline over two-row label and value list",
     "two-row label and value list with thin rules",
-    "single-row data list with label, rupee value and thin rules"
+    "single-row data list with label, rupee value and thin rules",
+    "two-row data list with labels, large values and thin rules",
+    "three-row data list with labels, values and notes"
    ],
    "concepts": [
     "data",
@@ -11678,6 +11683,68 @@
     "photo",
     "ticker",
     "zone"
+   ]
+  },
+  "E1194": {
+   "name": "electric locomotive climbing a sloped hillside track, lower half of cover",
+   "aliases": [],
+   "concepts": [
+    "climb",
+    "cover",
+    "electric",
+    "hillside",
+    "locomotive",
+    "slop",
+    "track"
+   ]
+  },
+  "E1195": {
+   "name": "locomotive under a steel shed roof in a tall right-hand column",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "locomotive",
+    "right-hand",
+    "roof",
+    "shed",
+    "steel",
+    "tall"
+   ]
+  },
+  "E1196": {
+   "name": "steel shed and equipment cabinet in a top photo band",
+   "aliases": [],
+   "concepts": [
+    "cabinet",
+    "equipment",
+    "photo",
+    "shed",
+    "steel",
+    "zone"
+   ]
+  },
+  "E1197": {
+   "name": "workers loading cabinets onto a truck in a top photo band",
+   "aliases": [],
+   "concepts": [
+    "cabinet",
+    "load",
+    "onto",
+    "photo",
+    "truck",
+    "worker",
+    "zone"
+   ]
+  },
+  "E1198": {
+   "name": "hand pointing at a candlestick chart screen",
+   "aliases": [],
+   "concepts": [
+    "candlestick",
+    "chart",
+    "hand",
+    "point",
+    "screen"
    ]
   }
  },

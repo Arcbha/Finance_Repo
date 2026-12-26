@@ -1,26 +1,22 @@
 {
   "step": "plan",
-  "status": "failed",
-  "problems": [
-    "FAIL coordinator midday-2026-12-17-v3: 2 call(s), 1 problem(s) left — fix these lines only:",
-    "✗ slide 8 and follow.last (the last slide prints follow.last and slide 8's dek): slide 3's follow line repeats the last slide's head — two different calls",
-    "FLAG regression: plan 1 % vs median 0.5 % of 6 comparable editions"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "sol",
-      "seconds": 71.1,
-      "rc": 1
+      "seconds": 3.2,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v3/facts.json": "648c536f51bc51abddff879a47d42bbe9c9406b4399a1f28535c3cad34a6485a"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v3/carousel.json": null,
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v3/notes.md": "644c6a4cce0fa3e4055351fa71b1886b0f180f9d4286c1bb02b0122a1bc7f847"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v3/carousel.json": "416b220cfb2c4b0430281dfc1605525c15aa83d6f69d71d9407052c4113200e8",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v3/notes.md": "82e3ebddddc1bf5aa0a48fce0158e36593aa8664889e70695378e26cc30ea31d"
   },
-  "at": "2026-12-26T05:05:26+00:00",
-  "req": "build-20261226-091502-midday-2026-12-17-v3",
-  "attempt": "51899884349.1"
+  "at": "2026-12-26T07:47:56+00:00",
+  "req": "build-20261226-105001-midday-2026-12-17-v3",
+  "attempt": "51916620663.1"
 }

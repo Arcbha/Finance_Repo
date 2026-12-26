@@ -1,0 +1,233 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The engine on the hill",
+   "idea": "A big marigold electric locomotive climbs a steep hill, eases back a little and holds. That is the morning in one picture: a strong climb, part of it given back, still up. Trains also belong to the company's own Mobility order book.",
+   "beats": "Read the company and the fourth day, see the engine straining uphill, then learn from the dek that most of the jump was given back.",
+   "alt": "Illustration of a large marigold electric locomotive climbing a steep violet hill against a flat pink sky.",
+   "art": {
+    "prompt": "Clean-line editorial illustration, even dark violet-black ink contours and flat unshaded colour with light paper grain. One huge marigold-yellow electric locomotive with a rounded friendly nose, big windscreen and raised pantograph climbs a steep violet hillside track from lower left towards the right. The locomotive is seen from the side at a slight three-quarter angle, fills most of the width and sits entirely in the lower 42 percent of the picture. An Indian driver in a white shirt leans out of the cab window, looking uphill with determination. The upper 58 percent is one completely empty flat pale pink field, hex F8C6DA, with no clouds, wires, poles or smoke. Limited colours: marigold, violet, white, pale pink, dark ink. Bright even midday light. No text, no letters, no numbers, no logos.",
+    "ref": [
+     "studio/editor-assets/midday-2026-12-17-v3/taste-20261128-191440-shots-43-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 84
+   },
+   "label": {
+    "text": "17 December · Midday",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 336
+   },
+   "claim": {
+    "lines": [
+     "Siemens Limited",
+     "rises for a",
+     "*fourth* day"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 960,
+    "size": 118,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "The equipment maker jumped nearly 8%,",
+     "then gave back most of the gain."
+    ],
+    "x": 60,
+    "y": 583,
+    "w": 900,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "clean-line ink illustration with flat colour",
+     "kept": "the even contour line, flat colour blocks and calm railway setting of the bookmark",
+     "fresh": "a single giant locomotive on a steep hill, a flat pink field and a new marigold and violet scheme"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "No offered picture shows an equipment maker or a climb that slips back. The ribbon dancer (shots-42) was closest in mood, but the figure fills the frame and leaves no quiet field for the words.",
+     "taste": {
+      "from": "20261128-191440-shots-43",
+      "took": "clean ink contours, flat colour and the railway world"
+     }
+    }
+   },
+   "motion": {
+    "action": "The big marigold locomotive slowly eases a little way up the slope and settles back to where it stood, in one smooth, steady repeating cycle.",
+    "still": "plain background, all the words, the hillside and the track stay still."
+   },
+   "echo": {
+    "element": "the marigold electric locomotive",
+    "s3": "Seen head-on on level track, it pulls a long line of wagons loaded with crates: orders still to deliver."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The motor behind the move",
+   "idea": "A real, heavy electric motor stands alone like a museum piece, its copper heart turning. It says what the company makes and gives the question 'what drove it?' a literal answer: a drive.",
+   "beats": "Read that the jump was pared, see the copper rotor still turning, then get the price high and the smaller gain below.",
+   "alt": "Studio photograph of a large marigold electric motor with an exposed copper-wound rotor on a pale lilac backdrop.",
+   "art": {
+    "prompt": "Real studio product photograph of one very large industrial electric motor, cut open at the front to reveal a thick copper-wound rotor on a polished steel shaft, with a glossy marigold-yellow enamel housing and cooling fins. Three-quarter front view, centred, filling most of the width and sitting only between 42 and 80 percent of the picture height. Seamless empty pale lilac backdrop and floor, hex D9C8EE, one continuous flat colour. The top 40 percent and the bottom 18 percent are completely plain. Soft even daylight, a small soft contact shadow, crisp metal detail. No people, no cables, no text, no letters, no numbers, no logos, no nameplate.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%",
+    "shift": 276
+   },
+   "label": {
+    "text": "17 December · Midday",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 336,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Siemens Limited",
+     "*pares* most of",
+     "an early jump"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 820,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Shares hit ₹4,063, then slipped back.",
+     "They still traded about 2% higher."
+    ],
+    "x": 60,
+    "y": 517,
+    "w": 900,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "studio product photograph",
+     "kept": "one oversized object on a single flat colour field",
+     "fresh": "a cutaway copper motor, treated as a portrait, on lilac"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "The wild option needs a real piece of electrical equipment, and none of the offered pictures shows one.",
+     "taste": {
+      "from": "20261130-173110-shots-04",
+      "took": "a single everyday object shown large on one flat, cheerful colour"
+     }
+    }
+   },
+   "motion": {
+    "action": "The large copper-wound rotor turns slowly and evenly on its shaft inside the marigold housing, in one steady repeating rotation.",
+    "still": "The housing, the plain background and all the words stay still."
+   },
+   "echo": {
+    "element": "the marigold electric motor with the copper rotor",
+    "s3": "Seen from above, it sits packed in an open wooden crate, ready to go out to a customer."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The locomotive tells the whole morning without a chart: it climbs, eases back and is still on the hill. It also leads into the order book on slide 3, where Mobility is the largest named part. The motor is handsome but says what the company makes better than what the shares did."
+}

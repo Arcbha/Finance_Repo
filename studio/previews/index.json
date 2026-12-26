@@ -810,6 +810,120 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-17-v3",
+   "kind": "carousel",
+   "title": "Siemens Limited rises for a fourth day",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-17-v3/01.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/02.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/03.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/04.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/05.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/06.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/07.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-17-v3/08.jpg",
+     "full": "studio/carousels/midday-2026-12-17-v3/out/08.png"
+    }
+   ],
+   "caption": "Siemens Limited shares moved higher, but the order book and the share price tell you different things.",
+   "rendered": "2026-12-26T08:00:52Z",
+   "created": "2026-12-26T05:03:46Z",
+   "postDate": "2026-12-17",
+   "coverOptions": {
+    "poster": "midday-2026-12-17-v3-cover",
+    "chosen": "a",
+    "why": "The locomotive tells the whole morning without a chart: it climbs, eases back and is still on the hill. It also leads into the order book on slide 3, where Mobility is the largest named part. The motor is handsome but says what the company makes better than what the shares did.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The engine on the hill",
+      "idea": "A big marigold electric locomotive climbs a steep hill, eases back a little and holds. That is the morning in one picture: a strong climb, part of it given back, still up. Trains also belong to the company's own Mobility order book.",
+      "beats": "Read the company and the fourth day, see the engine straining uphill, then learn from the dek that most of the jump was given back.",
+      "src": "studio/posters/midday-2026-12-17-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The motor behind the move",
+      "idea": "A real, heavy electric motor stands alone like a museum piece, its copper heart turning. It says what the company makes and gives the question 'what drove it?' a literal answer: a drive.",
+      "beats": "Read that the jump was pared, see the copper rotor still turning, then get the price high and the smaller gain below.",
+      "src": "studio/posters/midday-2026-12-17-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "copy: slide 3: reader: “Siemens Limited order watchers can separate work lined up from profit already earned.” — 'Order watchers' and 'separate' are unclear. I had to guess it means that pending order",
+    "copy: slide 3: reader: “Pending work totals the March 2026 figure.” — It reads backwards. I had to guess it means ₹45,000 crore was the pending order total as of March 2026. [repair refused: adds: 450",
+    "copy: slide 3: reader: “Orders count only once delivered and billed.” — It does not say what they count as. I had to guess it means they count as revenue. [repair refused: adds: 45000 crore appears in",
+    "copy: slide 3: desk: Date the order total plainly, give the Mobility amount and say what delivered orders become. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore "
+   ],
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.1
+     }
+    },
+    "tokens": {
+     "input": 6,
+     "output": 15420,
+     "cache_read": 0,
+     "cache_write": 37380,
+     "total": 52806
+    },
+    "minutes": 2.1,
+    "failovers": 0,
+    "finished": "2026-12-26T07:59:37+00:00",
+    "kind": "midday"
+   }
+  },
+  {
    "slug": "evening-2026-12-18-v2",
    "kind": "carousel",
    "title": "National Stock Exchange of India hits record ₹2,749",

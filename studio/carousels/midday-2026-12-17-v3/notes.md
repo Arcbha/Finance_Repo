@@ -16,3 +16,14 @@
 | F12 | Siemens had been consolidating in the ₹3,472 to ₹3,792 range for the past five weeks before breaking above it on 17 December 2026, supported by a sharp increase in trading volumes. | Traders watching Siemens' technical levels | S01 | — | OK |
 
 - S01 — https://www.livemint.com/market/stock-market-news/siemens-share-price-extends-rally-for-fourth-session-gains-12-whats-driving-the-stock-key-levels-to-watch-targets-11797487261690.html
+
+## Structure
+
+HOOK: Siemens Limited rises for a fourth day
+LOCK-IN (contrast): Trade deal hopes and positive views on equipment makers lifted sentiment.
+BODY 1 — slides 3 — insight: The order book puts a rupee value on work lined up, not profit already earned.
+REHOOK 1: Orders count only once delivered and billed.
+BODY 2 — slides 4, 5, 6 — insight: Capacity shapes what Siemens Limited can deliver, domestic sales show where its exposure lies, and trading volumes tell a separate story.
+CLOSING: After the move on 17 December 2026, the next results can show whether earnings are catching up.
+CTA: Follow The Rupee Magazine to see how Siemens Limited earnings change.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

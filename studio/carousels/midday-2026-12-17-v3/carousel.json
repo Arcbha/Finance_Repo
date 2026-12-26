@@ -1,0 +1,498 @@
+{
+ "slug": "midday-2026-12-17-v3",
+ "slides": [
+  {
+   "type": "cover",
+   "component": "HOOK",
+   "cite": "F01",
+   "who": "its shareholders",
+   "dek": "The equipment maker jumped nearly 8%, then gave back most of the gain.",
+   "picture": {
+    "subject": "Siemens Limited industrial automation equipment beside an unlabelled intraday share-price chart",
+    "kind": "market",
+    "why": "Shows the business and the full price move before the later slides zoom in."
+   },
+   "title": "Siemens Limited rises for a fourth day",
+   "sub": "The equipment maker jumped nearly 8%, then gave back most of the gain.",
+   "fact": "F01 | Siemens shares rose for a fourth consecutive session on 17 December 2026, trading around 2% higher in early trade after climbing nearly 8% and paring most of those gains; the stock had gained nearly 12% over the previous three sessions. | Indian retail investors tracking Siemens | S01 | — | OK · values +12% +2% +8% 01 1 12% 17 2% 2026 8%",
+   "layout": "full-bleed-caption",
+   "medium": "chart",
+   "palette": {
+    "ground": "#F8C6DA",
+    "accent": "#F4A91F"
+   },
+   "poster": "midday-2026-12-17-v3-cover",
+   "chromeColors": {
+    "wm": "#1E1638",
+    "brand": "#1E1638",
+    "swipe": "#FCF9FB",
+    "wmBg": "#F8C6DA",
+    "swipeBg": "#51486B"
+   },
+   "chromeBy": "engine-pixels",
+   "clip": {
+    "src": "studio/posters/midday-2026-12-17-v3-cover/loop.mp4"
+   }
+  },
+  {
+   "type": "clip",
+   "component": "LOCK-IN",
+   "cite": "F01",
+   "who": "Siemens Limited traders",
+   "dek": "Hopes of a potential trade deal and brokers' positive views on capital goods firms helped. Siemens Limited traders saw most of the early jump fade.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Versus previous close, after jump faded",
+     "value": "Up around 2%"
+    },
+    {
+     "name": "Gain in the previous three sessions",
+     "value": "Up nearly 12%"
+    }
+   ],
+   "picture": {
+    "subject": "Siemens Limited flat-screen trading board at an Indian brokerage showing the stock's live price",
+    "kind": "market",
+    "why": "The slide is about the share price giving back its morning gain, so the real board is the story.",
+    "medium": "Photo"
+   },
+   "heading": "Siemens Limited gives back most early gains",
+   "fact": "F01 | Siemens shares rose for a fourth consecutive session on 17 December 2026, trading around 2% higher in early trade after climbing nearly 8% and paring most of those gains; the stock had gained nearly 12% over the previous three sessions. | Indian retail investors tracking Siemens | S01 | — | OK · values +12% +2% +8% 01 1 12% 17 2% 2026 8%",
+   "slot": "data",
+   "kind": "number",
+   "openLine": "Siemens Limited traders have orders to look at beyond the price.",
+   "pays": "Shows the size of the move and what supported sentiment",
+   "artFact": "Unlabelled Siemens Limited share-price trace showing the early rise and pullback: Makes the intraday reversal visible without suggesting a closing price.",
+   "layout": "stack-top-left",
+   "medium": "chart",
+   "lockedCopy": {
+    "heading": "Siemens Limited gives back most early gains",
+    "dek": "Hopes of a potential trade deal and brokers' positive views on capital goods firms helped. Siemens Limited traders saw most of the early jump fade."
+   },
+   "blockFixed": true,
+   "kicker": "Siemens morning move",
+   "art": "Close view of an Indian brokerage desk: a trader's hand below a wall of flat screens with price charts, red and green ticking; low morning light from windows behind; real office, cables, keyboards;. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+   "motif": "Trading board glow",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#FCF9FB",
+    "accent": "#A32020"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-17-v3/assets/seedream/midday-2026-12-17-v3-s2.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-17-v3/build/slide-2.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#1E1638",
+    "brand": "#A32020",
+    "swipe": "#51486B",
+    "wmBg": "#FCF9FB",
+    "swipeBg": "#FCF9FB"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "REHOOK 1",
+   "cite": "F08",
+   "who": "Siemens Limited order watchers",
+   "whoTold": true,
+   "dek": "Siemens Limited order watchers can see work awaiting delivery.",
+   "block": "bullets",
+   "picture": {
+    "subject": "Siemens Limited's Mobility signalling and train-control equipment workshop floor",
+    "kind": "place",
+    "why": "The Mobility business carries most of the order book, so the workshop is where that work sits.",
+    "medium": "Photo"
+   },
+   "bullets": [
+    "Pending work totals the March 2026 figure.",
+    "Mobility business holds the largest share of it.",
+    "Orders count only once delivered and billed."
+   ],
+   "heading": "Siemens Limited has ₹45,000 crore in orders",
+   "fact": "F08 | As of March 2026, Siemens had a total order book of ₹45,000 crore, of which ₹26,300 crore came from its Mobility business. | Investors tracking Siemens' order pipeline | S01 | — | OK · values 01 08 1 2026 8 ₹26,300 ₹45,000",
+   "slot": "signature-follow",
+   "follow": "Follow The Rupee Magazine for Siemens Limited order updates",
+   "line": "Follow The Rupee Magazine",
+   "kind": "data-art",
+   "openLine": "The next step is making room to deliver those orders.",
+   "pays": "Puts a rupee figure on the work lined up",
+   "artFact": "A queue of miniature rail vehicles outside a miniature factory: Makes the idea of work waiting to be delivered concrete.",
+   "textOn": "plate",
+   "layout": "split-vertical",
+   "medium": "3d",
+   "lockedCopy": {
+    "heading": "Siemens Limited has ₹45,000 crore in orders",
+    "dek": "Siemens Limited order watchers can see work awaiting delivery."
+   },
+   "blockFixed": true,
+   "kicker": "Siemens order book",
+   "art": "Close view of the marigold electric locomotive: Seen head-on on level track, it pulls a long line of wagons loaded with crates: orders still to deliver. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Wide interior of an Indian electrical equipment workshop: rows of grey control cabinets and signalling units under steel beams, workers in blue overalls at benches, cool overhead light through tall windows;. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
+   "motif": "Workshop rows",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#FCE6EF",
+    "accent": "#5B21A6"
+   },
+   "coverEcho": {
+    "element": "the marigold electric locomotive",
+    "cover": "Illustration of a large marigold electric locomotive climbing a steep violet hill against a flat pink sky",
+    "s3": "Seen head-on on level track, it pulls a long line of wagons loaded with crates: orders still to deliver",
+    "context": "Siemens Limited has ₹45,000 crore in orders"
+   },
+   "followCarrier": "the marigold electric locomotive: Seen head-on on level track, it pulls a long line of wagons loaded with crates: orders still to deliver",
+   "artRefs": [
+    "studio/posters/midday-2026-12-17-v3-cover/assets/seedream/option-a.png"
+   ],
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-17-v3/assets/seedream/midday-2026-12-17-v3-s3.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-17-v3/build/slide-3.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#1E1638",
+    "brand": "#5B21A6",
+    "swipe": "#51486B",
+    "wmBg": "#FCE6EF",
+    "swipeBg": "#FCE6EF"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F09",
+   "who": "Siemens Limited production teams",
+   "whoTold": true,
+   "dek": "Siemens Limited production teams are getting space to make electrical switching equipment as pending orders grow.",
+   "block": "para",
+   "copy": [
+    "The new Goa facility will make medium-voltage switchgear and vacuum interrupters.",
+    "Both lines of work answer a growing backlog of orders."
+   ],
+   "picture": {
+    "subject": "Construction of a new medium-voltage switchgear factory building with vacuum interrupter equipment inside",
+    "kind": "place",
+    "why": "The Goa plant is the news, and the switchgear it will build is the real product.",
+    "medium": "Photo"
+   },
+   "heading": "Siemens Limited is setting up a Goa plant",
+   "fact": "F09 | Siemens is setting up a medium-voltage and vacuum interrupter plant in Goa and is evaluating capacity expansion at its Nashik and Chhatrapati Sambhajinagar mobility facilities. | Investors tracking Siemens' capacity plans | S01 | — | OK · values 01 09 1 9",
+   "kind": "photo",
+   "openLine": "Production capacity is separate from where sales come from.",
+   "pays": "Explains how added factory capacity could help deliver pending work",
+   "artFact": "Medium-voltage vacuum interrupter equipment of the type planned for the Goa plant: Shows what the new capacity is for without implying the plant is already operating.",
+   "layout": "annotated-object",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "Siemens Limited is setting up a Goa plant",
+    "dek": "Siemens Limited production teams are getting space to make electrical switching equipment as pending orders grow."
+   },
+   "blockFixed": true,
+   "kicker": "New Goa plant",
+   "art": "Exterior of a half-built industrial shed in Goa: steel frame, red laterite ground, palm trees, a half-installed grey switchgear cabinet on a pallet in the foreground; warm late-morning light;. No readable text, no numbers, no names, no logos.",
+   "motif": "Half-built shed",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#EAE0F6",
+    "accent": "#5B21A6"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-17-v3/assets/seedream/midday-2026-12-17-v3-s4.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-17-v3/build/slide-4.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#1E1638",
+    "brand": "#5B21A6",
+    "swipe": "#51486B",
+    "wmBg": "#EAE0F6",
+    "swipeBg": "#EAE0F6"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F07",
+   "who": "Siemens Limited sales teams",
+   "whoTold": true,
+   "dek": "Siemens Limited sales teams rely far more on Indian customers than on exports.",
+   "block": "para",
+   "copy": [
+    "In FY26, exports brought in 13% of Siemens Limited revenue.",
+    "Siemens Limited sales teams focus on Indian customers while keeping export links alive."
+   ],
+   "picture": {
+    "subject": "Siemens Limited electrical equipment loading dock dispatching switchgear panels to Indian customers",
+    "kind": "place",
+    "why": "Most revenue comes from Indian buyers, and the dispatch dock is where that sale leaves the factory.",
+    "medium": "Photo"
+   },
+   "heading": "India accounts for 87% of Siemens Limited revenue",
+   "fact": "F07 | The domestic market accounted for 87% of Siemens' revenue in FY26, while exports contributed 13%. | Investors assessing Siemens' geographic exposure | S01 | — | OK · values 01 07 1 13% 26 7 87%",
+   "kind": "sentence",
+   "openLine": "The sales split tells you where the business depends on demand, not where shares traded.",
+   "pays": "Shows where customer demand matters most to the company",
+   "artFact": "Electrical equipment installed at an industrial site in India: Shows the domestic market that accounts for most of the company's sales.",
+   "layout": "timeline-rail",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "India accounts for 87% of Siemens Limited revenue",
+    "dek": "Siemens Limited sales teams rely far more on Indian customers than on exports."
+   },
+   "blockFixed": true,
+   "kicker": "Where Siemens sells",
+   "art": "An Indian factory loading bay with a green truck being loaded with grey switchgear cabinets, workers guiding a pallet, factory wall behind, afternoon sunlight and dust;. No readable text, no numbers, no names, no logos.",
+   "motif": "Loading bay",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#FCF9FB",
+    "accent": "#5B21A6"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-17-v3/assets/seedream/midday-2026-12-17-v3-s5.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-17-v3/build/slide-5.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#1E1638",
+    "brand": "#5B21A6",
+    "swipe": "#1E1638",
+    "wmBg": "#FCF9FB",
+    "swipeBg": "#FCF9FB"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F12",
+   "who": "Siemens Limited chart watchers",
+   "whoTold": true,
+   "dek": "Siemens Limited chart watchers have a five-week reference after trading picked up on Thursday.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "Lower edge of range",
+     "value": "₹3,472",
+     "change": "held five weeks"
+    },
+    {
+     "name": "Upper edge of range",
+     "value": "₹3,792",
+     "change": "broken on 17 December"
+    },
+    {
+     "name": "Trading volumes",
+     "value": "sharp rise",
+     "change": "same day"
+    }
+   ],
+   "picture": {
+    "subject": "A trader's price chart screen marked by hand showing a sideways trading band and an upward break",
+    "kind": "market",
+    "why": "The slide is about a price range and its break, so the real chart screen is the subject.",
+    "medium": "Photo"
+   },
+   "heading": "Siemens Limited shares move above their trading range",
+   "fact": "F12 | Siemens had been consolidating in the ₹3,472 to ₹3,792 range for the past five weeks before breaking above it on 17 December 2026, supported by a sharp increase in trading volumes. | Traders watching Siemens' technical levels | S01 | — | OK · values 01 1 12 17 2026 ₹3,472 ₹3,792 3,792",
+   "kind": "chart",
+   "pays": "Shows where the share price moved relative to its recent history",
+   "artFact": "Unlabelled Siemens Limited price chart with a shaded five-week range and the move above it: Shows the old range and the move beyond it without readable labels.",
+   "layout": "split-horizontal",
+   "medium": "chart",
+   "lockedCopy": {
+    "heading": "Siemens Limited shares move above their trading range",
+    "dek": "Siemens Limited chart watchers have a five-week reference after trading picked up on Thursday."
+   },
+   "blockFixed": true,
+   "kicker": "Range broken",
+   "art": "Over-the-shoulder view of a trading terminal: a screen with a long sideways band of price lines and a fresh jump upward, a finger pointing at the break, dark room, blue screen light;. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+   "motif": "Chart light",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#FCE6EF",
+    "accent": "#0A5C44"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-17-v3/assets/seedream/midday-2026-12-17-v3-s6.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-17-v3/build/slide-6.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#1E1638",
+    "brand": "#0A5C44",
+    "swipe": "#1E1638",
+    "wmBg": "#FCE6EF",
+    "swipeBg": "#FCE6EF"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "CLOSING",
+   "cite": "F11",
+   "who": "Siemens Limited valuation watchers",
+   "whoTold": true,
+   "dek": "Siemens Limited valuation watchers, this compares the share price with profit per share.",
+   "block": "para",
+   "picture": {
+    "subject": "Siemens Limited heavy electrical equipment product line, a large transformer and switchgear units in a showroom",
+    "kind": "product",
+    "why": "The valuation is for an equipment maker, so the real product shows what is being priced.",
+    "medium": "Photo"
+   },
+   "heading": "Siemens Limited trades at around 94 times earnings",
+   "fact": "F11 | Siemens was trading at a price-to-earnings multiple of around 94 times on 17 December 2026, while several heavy engineering and capital goods companies trade at P/E multiples approaching 100 times. | Investors comparing Siemens' valuation with peers | S01 | — | OK · values 01 1 100 11 17 2026 94",
+   "kind": "answer",
+   "pays": "Separates a move above the old range from the price investors pay for earnings",
+   "artFact": "Siemens Limited industrial control cabinets on a factory floor: Brings the earnings comparison back to the equipment business being valued.",
+   "layout": "diagonal",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "Siemens Limited trades at around 94 times earnings",
+    "dek": "Siemens Limited valuation watchers, this compares the share price with profit per share."
+   },
+   "blockFixed": true,
+   "kicker": "Share price vs profit",
+   "copy": [
+    "Several heavy engineering and capital goods peers traded near 100 times on 17 December 2026."
+   ],
+   "art": "Rows of large grey transformers and switchgear cabinets in an industrial showroom, one worker in a hard hat beside a unit for scale, even overhead light, polished floor reflections;. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+   "motif": "Product row",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#EAE0F6",
+    "accent": "#5B21A6"
+   },
+   "seedreamAssets": [
+    "studio/carousels/midday-2026-12-17-v3/assets/seedream/midday-2026-12-17-v3-s7.png"
+   ],
+   "src": "studio/carousels/midday-2026-12-17-v3/build/slide-7.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#1E1638",
+    "brand": "#5B21A6",
+    "swipe": "#51486B",
+    "wmBg": "#EAE0F6",
+    "swipeBg": "#EAE0F6"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "end",
+   "line": "Follow The Rupee Magazine for Siemens Limited earnings.",
+   "component": "CTA",
+   "cite": "F11",
+   "who": "Siemens Limited readers",
+   "whoTold": true,
+   "dek": "Siemens Limited readers can check how the next results affect the price-to-earnings multiple.",
+   "picture": {
+    "subject": "A Siemens Limited industrial motor and control unit without visible branding",
+    "kind": "product",
+    "why": "Keeps the follow slide tied to the business whose earnings the series will explain."
+   },
+   "heading": "Follow The Rupee Magazine for Siemens Limited earnings.",
+   "fact": "F11 | Siemens was trading at a price-to-earnings multiple of around 94 times on 17 December 2026, while several heavy engineering and capital goods companies trade at P/E multiples approaching 100 times. | Investors comparing Siemens' valuation with peers | S01 | — | OK · values 01 1 100 11 17 2026 94",
+   "follow": true,
+   "cta": "Siemens Limited readers can check how the next results affect the price-to-earnings multiple.",
+   "layout": "centered-poster",
+   "medium": "photo",
+   "palette": {
+    "ground": "#FCF9FB",
+    "accent": "#5B21A6"
+   },
+   "src": "studio/carousels/midday-2026-12-17-v3/build/slide-8.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#1E1638",
+    "brand": "#5B21A6",
+    "swipe": "#51486B",
+    "wmBg": "#FCF9FB",
+    "swipeBg": "#FCF9FB"
+   },
+   "chromeBy": "engine-pixels"
+  }
+ ],
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3
+  ],
+  "REHOOK 1": 3,
+  "BODY 2": [
+   4,
+   5,
+   6
+  ],
+  "CLOSING": 7,
+  "CTA": 8
+ },
+ "postDate": "2026-12-17",
+ "edition": "explained",
+ "lens": "sector",
+ "shape": "zoom",
+ "shapeWhy": "Start with the full share-price move, then zoom into its size, the work lined up, delivery capacity, sales exposure and valuation.",
+ "insight": {
+  "line": "Siemens Limited order watchers can separate work lined up from profit already earned.",
+  "slide": 3
+ },
+ "screenshot": {
+  "slide": 6,
+  "why": "The old upper and lower share-price levels sit beside the time period and the reason the move stood out."
+ },
+ "dinnerNumber": {
+  "text": "Up nearly 12%",
+  "slide": 2,
+  "cite": "F01"
+ },
+ "rupeeMaths": {
+  "text": "Siemens Limited has ₹45,000 crore in orders",
+  "slide": 3,
+  "cite": "F08"
+ },
+ "practical": {
+  "companies": [
+   "Siemens Limited"
+  ],
+  "effectSlide": 3
+ },
+ "caption": "Siemens Limited shares moved higher, but the order book and the share price tell you different things.",
+ "picks": [
+  {
+   "key": "F01",
+   "why": "The early rise was much smaller than the gains from the previous three sessions."
+  },
+  {
+   "key": "F08",
+   "why": "The order book shows how much work is lined up and how much comes from Mobility."
+  },
+  {
+   "key": "F09",
+   "why": "The expansion plans show how the company could handle more of its pending work."
+  },
+  {
+   "key": "F07",
+   "why": "The revenue split shows why Indian demand matters more than exports to the business."
+  },
+  {
+   "key": "F12",
+   "why": "The old trading range gives you a reference for judging the move while markets are open."
+  },
+  {
+   "key": "F11",
+   "why": "The price already looks high relative to earnings, so the next results matter."
+  }
+ ],
+ "plannedBy": "editorial-coordinator",
+ "engineFields": true,
+ "artShelf": {
+  "bookmark": "none",
+  "why": "No offered picture shows an equipment maker or a climb that slips back. The ribbon dancer (shots-42) was closest in mood, but the figure fills the frame and leaves no quiet field for the words."
+ }
+}

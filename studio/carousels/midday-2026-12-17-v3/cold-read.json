@@ -1,0 +1,166 @@
+{
+  "export": "d3dbddacf93ccdb054bf18081303d15792e2b9e2452c4bb229de7385fd72e296",
+  "reader": "sonnet",
+  "at": "2026-12-26T07:59:40+00:00",
+  "what": "Siemens Limited shares rose for a fourth day on 17 December, jumping nearly 8% during the day before giving back most of that gain, while still moving above a five-week trading range.",
+  "why": "The slides say hopes of a trade deal and positive views on equipment makers lifted sentiment, against a backdrop of ₹45,000 crore in pending orders.",
+  "soWhat": "The company has plenty of work lined up and earns mostly in India, but at around 94 times earnings the share is expensive, though slightly below peers near 100 times, so I would watch the next results.",
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "Early trade vs previous close Up around 2%",
+      "why": "The cover says it jumped nearly 8% and gave back most of it, but this shows only 'around 2%' and calls it early trade. I had to guess whether 2% was the opening move, the peak or what was left."
+    },
+    {
+      "slide": 2,
+      "line": "Trade deal hopes and positive views on equipment makers lifted sentiment.",
+      "why": "The trade deal is never named, and it is not said whose views were positive."
+    },
+    {
+      "slide": 2,
+      "line": "Siemens Limited traders have orders to look at beyond the price.",
+      "why": "'Orders' could mean traders' buy and sell orders or the company's order book, which is only explained on the next slide."
+    },
+    {
+      "slide": 3,
+      "line": "Siemens Limited order watchers can separate work lined up from profit already earned.",
+      "why": "'Order watchers' and 'separate' are unclear. I had to guess it means that pending orders are not yet profit."
+    },
+    {
+      "slide": 3,
+      "line": "Pending work totals the March 2026 figure.",
+      "why": "It reads backwards. I had to guess it means ₹45,000 crore was the pending order total as of March 2026."
+    },
+    {
+      "slide": 3,
+      "line": "Orders count only once delivered and billed.",
+      "why": "It does not say what they count as. I had to guess it means they count as revenue."
+    },
+    {
+      "slide": 7,
+      "line": "Siemens Limited valuation watchers pay about that many rupees per rupee of profit per share.",
+      "why": "People who watch a valuation are not the ones paying, and 'that many' makes me look back to the headline."
+    },
+    {
+      "slide": 8,
+      "line": "Siemens Limited readers can see what the next results change about the price-to-profit comparison.",
+      "why": "The sentence is hard to parse. I had to guess it means the next results may change the 94 times earnings figure relative to peers."
+    }
+  ],
+  "repeats": [],
+  "score": 3,
+  "freshness": {
+    "elements": [
+      "cover headline and dek stacked above a single large object on a plain ground",
+      "electric locomotive climbing a sloped hillside track, lower half of cover",
+      "trading desk with many monitors in a picture band along the foot",
+      "two-row data list with labels, large values and thin rules",
+      "locomotive under a steel shed roof in a tall right-hand column",
+      "three-bullet list between thin rules beside a picture",
+      "steel shed and equipment cabinet in a top photo band",
+      "workers loading cabinets onto a truck in a top photo band",
+      "picture band across the top under the wordmark",
+      "hand pointing at a candlestick chart screen",
+      "three-row data list with labels, values and notes",
+      "equipment hall with transformer cabinets in a picture band along the foot"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No resting element appears, and the locomotive and industrial scenes set this post apart from recent ones."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 2,
+        "change": "Say what the 2% compares with, whose views were positive, and drop the ambiguous 'orders' line.",
+        "set": {
+          "dek": "Hopes of a potential trade deal and brokers' positive views on capital goods firms helped. Siemens Limited traders saw most of the early jump fade.",
+          "body": [
+            {
+              "name": "Versus previous close, after jump faded",
+              "value": "Up around 2%"
+            },
+            {
+              "name": "Gain in the previous three sessions",
+              "value": "Up nearly 12%"
+            }
+          ]
+        }
+      },
+      {
+        "slide": 3,
+        "change": "Date the order total plainly, give the Mobility amount and say what delivered orders become.",
+        "set": {
+          "dek": "Siemens Limited order watchers can see work awaiting delivery.",
+          "body": [
+            "As of March 2026, pending orders totalled ₹45,000 crore.",
+            "Its Mobility business accounted for ₹26,300 crore of that.",
+            "Orders become revenue as work is delivered and billed."
+          ]
+        }
+      },
+      {
+        "slide": 4,
+        "change": "The plant is still being set up, so the headline must not say it is added.",
+        "set": {
+          "headline": "Siemens Limited is setting up a Goa plant"
+        }
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 7,
+        "set": {
+          "dek": "Siemens Limited valuation watchers, this compares the share price with profit per share.",
+          "body": [
+            "Several heavy engineering and capital goods peers traded near 100 times on 17 December 2026."
+          ]
+        }
+      },
+      {
+        "slide": 8,
+        "set": {
+          "dek": "Siemens Limited readers can check how the next results affect the price-to-earnings multiple."
+        }
+      }
+    ],
+    "slide3": "Slide 3 shows the cover's locomotive head-on under a shed roof, beside fully readable headline, bullets and follow footer.",
+    "rule": "I checked dates and status hardest; slide 4's 'adds a Goa plant' overstates a plant still being set up.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Figures match, but slides 2 and 3 read unclearly and slide 4 overstates the plant's status."
+  },
+  "motion": {
+    "review": "pass: The yellow locomotive eases up the slope and settles back, while the words, hillside and track stay still."
+  },
+  "files": {
+    "01.mp4": "beceb7fb7cb6471bc8cc8f950701b5d9253d38e4bed63eeaf236d64a0353bacc",
+    "02.png": "e24e881f4b9c02b1d00b58a3474c35e1b9c8fe155fc14ee1ede6c858553b1287",
+    "03.png": "f9f94f8e612c7cb14ac1dd80353f637062bfbb9aceb63368ccd023de88c57a0b",
+    "04.png": "88cec7323779646f073cf9034d3cbdfe9afb70c9e709f641540f398c103b0b11",
+    "05.png": "e9e52e208e6af03f5f7bcd649a012923a09ed51c66ce98bef77579b330afe668",
+    "06.png": "5d8d9d7bf3a4cccd1836904e2d811ce67b68c56d24ea770e6a0a4b1876fc631f",
+    "07.png": "c48ffdd1d1e4964c61c2c19bda1f1c2fde9b30cd5f472028a3ddcf748784e351",
+    "08.png": "dc7d7ba299df80ec0dc0ebe0f70c6ea9c949fc47f107724690ba0739799b942c"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "b5c27995e3e339b2",
+    "3": "092cd8d04fc6fc69",
+    "4": "9798ad171b0af053",
+    "5": "ac88f913bc034bbf",
+    "6": "3451df9d6799a7d4",
+    "7": "234403ecbeeccdaa",
+    "8": "7565e4d87c2812fa"
+  },
+  "facts": {
+    "F01": "a2ddfc6024317a0d",
+    "F07": "ffe54fd57dc28865",
+    "F08": "175a3a0f20b802ca",
+    "F09": "7310f475cc8df70a",
+    "F11": "769589255b1213eb",
+    "F12": "cfd8172bd5befc34"
+  },
+  "rules": 1
+}

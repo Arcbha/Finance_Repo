@@ -1418,3 +1418,8 @@
 {"at": "2026-12-26T07:30:40Z", "kind": "carousel", "slug": "evening-2026-12-18-v2", "run": 2, "verdict": "FAIL", "spec": "fec55ba3eabc", "fails": []}
 {"at": "2026-12-26T07:33:08Z", "kind": "carousel", "slug": "evening-2026-12-18-v2", "run": 3, "verdict": "FAIL", "spec": "6f5736bc7efc", "fails": []}
 {"at": "2026-12-26T07:34:37Z", "kind": "carousel", "slug": "evening-2026-12-18-v2", "run": 4, "verdict": "FAIL", "spec": "c02e268fa5bf", "fails": []}
+{"at": "2026-12-26T07:53:28Z", "kind": "poster", "slug": "midday-2026-12-17-v3-cover", "run": 1, "verdict": "PASS", "spec": "9c1598b97a57", "fails": []}
+{"at": "2026-12-26T07:56:45Z", "kind": "carousel", "slug": "midday-2026-12-17-v3", "run": 1, "verdict": "FAIL", "spec": "452b366b1334", "fails": []}
+{"at": "2026-12-26T07:57:39Z", "kind": "loop", "slug": "midday-2026-12-17-v3-cover", "run": 1, "verdict": "PASS", "spec": "9c1598b97a57", "fails": []}
+{"at": "2026-12-26T07:58:29Z", "kind": "carousel", "slug": "midday-2026-12-17-v3", "run": 2, "verdict": "FAIL", "spec": "6db521cf89e4", "fails": []}
+{"at": "2026-12-26T08:00:49Z", "kind": "carousel", "slug": "midday-2026-12-17-v3", "run": 3, "verdict": "FAIL", "spec": "0cff6a84a6fe", "fails": []}

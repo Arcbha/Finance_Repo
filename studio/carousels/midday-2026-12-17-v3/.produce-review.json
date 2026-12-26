@@ -1,0 +1,27 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "copy: slide 3: reader: “Siemens Limited order watchers can separate work lined up from profit already earned.” — 'Order watchers' and 'separate' are unclear. I had to guess it means that pending orders are not yet profit. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]",
+    "copy: slide 3: reader: “Pending work totals the March 2026 figure.” — It reads backwards. I had to guess it means ₹45,000 crore was the pending order total as of March 2026. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]",
+    "copy: slide 3: reader: “Orders count only once delivered and billed.” — It does not say what they count as. I had to guess it means they count as revenue. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]",
+    "copy: slide 3: desk: Date the order total plainly, give the Mobility amount and say what delivered orders become. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 74.3,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v3/audit.txt": "b5fe2df98078ff09f38d90a0e30685faedc14d5f71329a1f06ca88947b90dfc4"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v3/desk.md": "604c5d72cbf70beb12d8e428882ae30128293f9e1838bf5145dc094e7101944f",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-17-v3/cold-read.json": "e760cdb618345ab443a251bd8f7e5cbbc4c3eb62fbd7e8aaccbb6a2ac111c9c5"
+  },
+  "at": "2026-12-26T07:59:50+00:00",
+  "req": "build-20261226-105001-midday-2026-12-17-v3",
+  "attempt": "51916620663.1"
+}

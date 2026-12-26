@@ -1,0 +1,26 @@
+✓ Size: 2160×2700
+✓ Type style: Inter · no squeezed type
+✓ Leading: every wrapped line clears the one above
+✓ Cover typography: grid-safe headline with stable strokes at 360 px
+✓ Picture resolution: 2 picture(s), none blown up past ×1.25
+✓ Fonts: all loaded
+✓ Cover readability: copy and local glyph contrast checked
+✓ Text roles: 6 measured
+✓ Text in frame: all inside
+✓ Figures cited: every figure has a source
+✓ Credit: no photo
+✓ Size 4:5: 1080×1350
+✓ One focal point: 0 data-hero
+✓ Depth (not flat): flat 0% · cinema 3.03
+✓ Grid crop: all text ≥ 54 px from the sides
+✓ Carousel chrome zones: top bar + footer left to the carousel
+◦ Cover budget: 23 words · 6 groups  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §6: ≤ 12 words in ≤ 3 groups (cards and object print as data-t=object)
+◦ Cover test: missing/low: claim, tension, focal, oneThing, gap, typePx ? (≥ 120), contrast ? (≥ 7), score 0/5  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md — the carousel copies this block into its coverTest
+◦ Cover story: missing: story.news, story.shows, story.why, story.mode (literal|metaphor|mix)  → taste signal: fix it or say in notes.md why the poster is better without it · studio/COVER-PLAYBOOK.md §8: the cover's picture comes from the news that follows; references lend the treatment only
+✓ Cover route: None · last: midday-2026-12-21-cover abstract, evening-2026-12-21-cover direct
+✓ No SVG illustration: 0 SVG shapes (≤ 24 furniture) · 0 2D-canvas drawing calls
+✓ No box behind Swipe: the footer sits on the picture
+◦ Data becomes a world: missing: place, number, headline, no concept invented from the story alone (concepts[].from = "story")  → taste signal: fix it or say in notes.md why the poster is better without it · COVER-PLAYBOOK §10: the artist invents the picture from the story's own numbers — coverTest.world {place: what the market/company is in this picture, number: the headline number drawn as a physical thing, props: the other news as objects, headline: how the picture alone tells the claim} and ≥ 1 concept made from the story with no reference
+◦ Taste references: none  → taste signal: fix it or say in notes.md why the poster is better without it · learn mode starts from ≥ 1 studied reference card (references/index.json, tag poster) or an image path
+◦ New move: none declared  → taste signal: fix it or say in notes.md why the poster is better without it · every poster adds one move no earlier poster used (python3 engine/poster.py check <slug>), listed in moves[]
+✓ Rotation: vs evening-2026-12-18-v2-cover: different
