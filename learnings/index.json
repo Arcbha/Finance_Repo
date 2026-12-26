@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 3,
+  "ACCEPTED": 4,
   "ADAPTED": 2,
   "CLOSED": 61,
   "DEFERRED": 9,
   "REOPENED": 1,
   "REVIEWED": 10,
-  "SUBMITTED": 4,
+  "SUBMITTED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3941,15 +3941,15 @@
    "title": "\"PAN\" is printed \"pan\" because the facts say \"PANs\"",
    "area": "engine/preflight.py (notes_acronyms)",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "In PR 768 (E-534)",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:36:47+00:00",
-   "updated_at": "2026-12-26T11:18:12+00:00",
+   "updated_at": "2026-12-26T11:33:47+00:00",
    "revision": 2,
    "key": "ca3c9b0807cc79a6",
    "files": {
@@ -3975,9 +3975,9 @@
      "by": "account-1"
     },
     {
-     "status": "SUBMITTED",
-     "at": "2026-12-26T11:18:12+00:00",
-     "by": "account-2"
+     "status": "ACCEPTED",
+     "at": "2026-12-26T11:33:47+00:00",
+     "by": "account-1"
     }
    ]
   },
