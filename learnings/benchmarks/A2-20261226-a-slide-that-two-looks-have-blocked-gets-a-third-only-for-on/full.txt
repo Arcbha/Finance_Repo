@@ -1,0 +1,2 @@
+PR 797 tree 7ede65a50ca0f52300f134bf3b7b16978f2fbe31: pytest engine tools -n 4 -> 2564 passed, 3 skipped, 22 subtests passed in 141.09s
+Rehearsals (rehearse.py --redo): evening-2026-12-24-v4 PASS (render); midday-2026-12-25-v2 PASS (art,render); 0 paid
