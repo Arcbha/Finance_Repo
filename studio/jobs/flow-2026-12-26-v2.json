@@ -22,17 +22,21 @@
   {
    "stage": "chart",
    "at": "2026-12-26T10:25:30Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-26T10:25:36Z"
   }
  ],
  "command": "/flowviz 2026-12-26",
  "pipeline": "reel",
  "status": "open",
- "stage": "chart",
- "updated": "2026-12-26T10:25:30Z",
+ "stage": "desk",
+ "updated": "2026-12-26T10:25:36Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "2/4",
+ "agent": "desk-editor",
+ "progress": "3/4",
  "cost": {
   "weekly_pct": 0.0,
   "account": "B",

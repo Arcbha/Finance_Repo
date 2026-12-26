@@ -24,9 +24,38 @@
  "desk-51dc69e6b556c25ecdcc": {
   "step": "desk",
   "provider": "claude-sonnet",
-  "status": "sent",
-  "at": "2026-12-26T09:26:02+00:00",
+  "status": "answered",
+  "at": "2026-12-26T10:25:30+00:00",
   "req": "build-20261226-123623-flow-2026-12-26-v2",
-  "attempt": "51927443206.1"
+  "attempt": "51933931093.1",
+  "resent_after": "2026-12-26T09:26:02+00:00",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"verdict\": \"PASS\", \"figures_wrong\": [], \"problems\": [], \"why\": \"The figures, period, basis and year-ago profit match the verified data, the bands add to ₹100, and the frame is clear and legible with no advice, prediction or unsupported cause.\"}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 2,
+        "output": 378,
+        "cache_read": 0,
+        "cache_write": 3910,
+        "total": 4290
+       },
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.1,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 1
+    }
+   ]
+  }
  }
 }
