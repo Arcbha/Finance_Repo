@@ -1,0 +1,155 @@
+{
+ "slides": {
+  "2": {
+   "layout": "split-vertical",
+   "kicker": "Duty-free list",
+   "block": "bullets",
+   "bullets": [
+    "Clothes, leather and footwear skip this tax on goods",
+    "Seafood skips it too",
+    "So do gems and jewellery"
+   ],
+   "picture": {
+    "subject": "garment workers sewing shirts in a Tiruppur factory",
+    "kind": "literal",
+    "why": "apparel is on the duty-free list",
+    "medium": "photo"
+   },
+   "art": "Editorial photograph of Indian garment workers at sewing machines in a bright factory, rows of coloured fabric, natural light, plain wall behind. No letters, numbers or logos.",
+   "motif": "thread",
+   "answers": {
+    "what": "$33 billion of exports become duty-free",
+    "why": null,
+    "care": "Exporters pay no import tax in Europe",
+    "compared_with": null,
+    "fact": "F02"
+   }
+  },
+  "3": {
+   "layout": "full-bleed-caption",
+   "kicker": "Signed in Brussels",
+   "block": "para",
+   "copy": [
+    "A Free Trade Agreement cuts the import taxes two partners charge each other. But does the deal stop at goods?"
+   ],
+   "picture": {
+    "subject": "the Atomium and Brussels skyline at dusk",
+    "kind": "place",
+    "why": "the agreement was signed in Brussels",
+    "medium": "photo"
+   },
+   "art": "Photograph of the Brussels skyline in soft evening light, an open plaza in front, calm sky. No letters, numbers or logos.",
+   "motif": "thread",
+   "answers": {
+    "what": "signed on 16 December",
+    "why": null,
+    "care": "it opens the way to lower duties",
+    "compared_with": "nearly two decades of talks",
+    "fact": "F01"
+   }
+  },
+  "4": {
+   "layout": "cards-grid",
+   "kicker": "Services deal",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "India opens",
+     "value": "102",
+     "change": "service areas"
+    },
+    {
+     "name": "IT services",
+     "value": "Included"
+    }
+   ],
+   "picture": {
+    "subject": "an Indian software office",
+    "kind": "place",
+    "why": "IT services are named in the deal",
+    "medium": "photo"
+   },
+   "art": "Photograph of young Indian software engineers at desks in a bright office, glass wall, daylight. Blank screens. No letters, numbers or logos.",
+   "motif": "thread",
+   "answers": {
+    "what": "144 service areas open",
+    "why": null,
+    "care": "Indian IT companies get more predictable access",
+    "compared_with": "102 opened by India",
+    "fact": "F03"
+   }
+  },
+  "5": {
+   "layout": "split-horizontal",
+   "kicker": "Work in Europe",
+   "block": "para",
+   "copy": [
+    "The access covers professionals hired for a specific contract, so an Indian engineer can serve a European client there."
+   ],
+   "picture": {
+    "subject": "an Indian engineer walking through an airport",
+    "kind": "literal",
+    "why": "professionals travel for contract work",
+    "medium": "photo"
+   },
+   "art": "Photograph of an Indian engineer with a small suitcase in a bright airport hall, seen from the side, large windows. No letters, numbers or logos.",
+   "motif": "thread",
+   "answers": {
+    "what": "access in 37 sectors",
+    "why": null,
+    "care": "more contract work in Europe",
+    "compared_with": null,
+    "fact": "F05"
+   }
+  },
+  "6": {
+   "layout": "stack-top-left",
+   "kicker": "At the border",
+   "block": "bullets",
+   "bullets": [
+    "Exporters can ask customs for a ruling in advance",
+    "Paperwork becomes easier to complete",
+    "Goods get cleared faster at the port"
+   ],
+   "picture": {
+    "subject": "containers at an Indian port",
+    "kind": "place",
+    "why": "customs clears goods here",
+    "medium": "photo"
+   },
+   "art": "Photograph of shipping containers and a crane at an Indian port in morning light, calm water. Plain unmarked containers. No letters, numbers or logos.",
+   "motif": "thread",
+   "answers": {
+    "what": "easier customs",
+    "why": "the agreement simplifies customs procedures",
+    "care": "lower costs for exporters",
+    "compared_with": null,
+    "fact": "F09"
+   }
+  },
+  "7": {
+   "layout": "statement",
+   "kicker": "What comes next",
+   "block": "bullets",
+   "bullets": [
+    "European Parliament votes",
+    "Commission sets the start date"
+   ],
+   "picture": {
+    "subject": "the European Parliament building in Strasbourg",
+    "kind": "place",
+    "why": "the vote happens there",
+    "medium": "photo"
+   },
+   "art": "Photograph of the round glass European Parliament building in Strasbourg by the river, clear sky. No letters, numbers, flags or logos.",
+   "motif": "thread",
+   "answers": {
+    "what": "consent still needed",
+    "why": null,
+    "care": "duties fall only after it applies",
+    "compared_with": null,
+    "fact": "F07"
+   }
+  }
+ }
+}

@@ -1,0 +1,151 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 9ebbd0c5..7fc9920c 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3878,3 +3878,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Rule: every close post is named, the closest first. The sheet shows the closest three pairs; the others stand in the sheet of the last posts.
+ - Cost: about 25 words for each extra post, no larger picture.
+ - Check: engine/test_measured_pairs.py.
++
++## E-577 · 2026-12-26 · The India-EU trade story's date, duty and comparison were refused in a free trial
++
++- Symptom: with the actual article of midday-2026-12-26-v9 and synthetic answers, "provisional application around summer 2027" was read as an unsure figure, so the story's one date could not be printed. "Import duty is a tax on goods entering a country" did not count as an explanation. A slide that printed 144 beside India's 102 was told that the comparison was missing.
++- Cause: the status check read "provisional" in rows that code had already marked OK. The glossary knew one phrase for import duty and gave the writer none. The comparison is also written into the fact, and its figure was then taken off the list.
++- Rule: a row of our own fact pack is not lowered by its own words; a note outside those rows still lowers it. Import duty, customs duty, duty-free and free trade agreement get plain words. The comparison's own figure on the slide counts.
++- Measured on saved posts: no other of 36 fact packs changes, and three slides are no longer sent back for a comparison they print. No paid build has shown it.
++- Check: engine/test_trade_deal_words.py.
+diff --git a/engine/clear_copy.py b/engine/clear_copy.py
+index 80fafa80..2f3d28a9 100644
+--- a/engine/clear_copy.py
++++ b/engine/clear_copy.py
+@@ -434,7 +434,8 @@ def one(n, s, pack):
+         if why and len(why & here) < max(1, round(0.25 * len(why))):
+             out.append(f"the slide does not say why: fact {r['id']} gives the cause (“{r['why'][:90]}”)")
+         cmp_ = r.get("compare") or ""
+-        if cmp_ and figs(r.get("text")) & figs(plain) and not (figs(cmp_) & figs(plain) - figs(r.get("text")) or PERIOD.search(plain)
++        own = figs(re.sub(r"\s*\(compare: .*\)\.?$", "", str(r.get("text") or "")))      # carry() writes the comparison into the fact as well: a row with
++        if cmp_ and own & figs(plain) and not (figs(cmp_) & figs(plain) - own or PERIOD.search(plain)                   # its 102 beside the 144 was sent back (E-577)
+                                                                 or len(content(cmp_) & here) >= 0.5 * len(content(cmp_))):
+             out.append(f"the figure has nothing to size it: fact {r['id']} gives the comparison (“{cmp_[:80]}”)")
+     k = str(s.get("kicker") or "")
+diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
+index f7504cf0..4d2a8682 100644
+--- a/engine/editorial_coordinator.py
++++ b/engine/editorial_coordinator.py
+@@ -710,6 +710,17 @@ SUPERSEDED = re.compile(r"(?i)(?<!FII/DII )(?<!DII )\bprovisional\b(?! data| fig
+                         r"supersed\w*|were intraday|do not ship as clos\w*")      # NSE's "FII/DII provisional" data is a figure
+ 
+ 
++PACK_ROW = re.compile(r"^\|\s*F\d+\s*\|.*\|\s*OK\s*\|\s*$")
++
++
++def verdict_lines(notes):
++    """the note lines whose own words may lower a fact's status. The rows of our one-call fact pack are not among them: code checked each and
++    wrote OK beside it, so "provisional" there is the news. The European Commission's "provisional application around summer 2027" was read
++    as an unsure figure, and the one date of midday-2026-12-26-v9 could not be printed (E-577)"""
++    lines = numbered(notes).splitlines()
++    return [x for x in lines if not PACK_ROW.match(x)] if "one-call fact pack" in notes else lines
++
++
+ def codes_in(sentence):
+     """the codes a sentence names, ranges spelled out ("F01–F04" → F01 F02 F03 F04)"""
+     out = set(re.findall(r"\b(" + CODE + r")\b", sentence))
+@@ -724,7 +735,7 @@ def provisional(notes):
+     """facts the notes call provisional or superseded ("the 25,662.55 … values above were intraday pulls and no longer match"):
+     still citable for what happened, never for a printed figure (B3, 2026-12-19: a superseded close passed the number check)"""
+     out = set()
+-    for line in numbered(notes).splitlines():          # a whole note line: "F01–F04 …: now read …; the values above … no longer match"
++    for line in verdict_lines(notes):                  # a whole note line: "F01–F04 …: now read …; the values above … no longer match"
+         if SUPERSEDED.search(line):
+             out |= codes_in(line)
+     return out
+@@ -738,7 +749,7 @@ def fact_status(notes):
+     """GPT review 2026-12-19 (B3): every fact carries a status — confirmed, provisional, superseded or disputed. Only a confirmed
+     fact lends a figure to the page; the others may say what happened, never print its numbers."""
+     status = {k: "confirmed" for k in fact_index(notes)}
+-    for line in numbered(notes).splitlines():
++    for line in verdict_lines(notes):
+         codes = codes_in(line) | set(re.findall(r"`([A-Za-z][\w-]{1,30})`", line))
+         if SUPERSEDED.search(line):
+             tag = "superseded" if re.search(r"(?i)no longer match|supersed|were intraday", line) else "provisional"
+diff --git a/engine/test_trade_deal_words.py b/engine/test_trade_deal_words.py
+new file mode 100644
+index 00000000..343b2e16
+--- /dev/null
++++ b/engine/test_trade_deal_words.py
+@@ -0,0 +1,49 @@
++"""right answers of a story about a trade deal that the checks refused (midday-2026-12-26-v9, rehearsed offline before its paid build)"""
++import json
++from pathlib import Path
++
++import clear_copy as cc
++import editorial
++import editorial_coordinator as ec
++
++ROOT = Path(__file__).resolve().parents[1]
++PACK = ("one-call fact pack\n\n| id | text | source | status |\n"
++        "| F06 | Self-employed Indian professionals get EU market access in 17 sectors. | S01 | OK |\n"
++        "| F07 | The European Parliament must still give its consent, and the Commission is aiming for provisional application "
++        "around summer 2027. | S01 | OK |\n")
++
++
++def test_provisional_application_is_the_news_not_an_unsure_figure():
++    assert ec.provisional(PACK) == set()
++    assert set(ec.fact_status(PACK).values()) == {"confirmed"}
++
++
++def test_a_note_about_a_provisional_figure_still_holds_it_back():
++    said = PACK + "\nF06 is provisional: the count is not final.\n"
++    assert "F06" in ec.provisional(said) and ec.fact_status(said)["F06"] == "provisional"
++    hand = "| F01 | Nifty 25,662.55, provisional | S01 | OK |\n"                      # not our own fact pack: read as before
++    assert "F01" in ec.provisional(hand)
++
++
++def test_the_writer_is_given_words_for_import_duty_that_the_check_accepts():
++    head = "Nearly $33 billion of exports will enter Europe without import duty"
++    assert editorial.jargon_issues([(2, head)])                                        # left alone, the term is still asked about
++    given = cc.explain(head)["import duty"]
++    for line in (f"Import duty is {given}.", "Clothes, leather and footwear skip this tax on goods", "It is a tax on imports"):
++        assert not [x for x in editorial.jargon_issues([(2, head), (2, line)]) if "import duty" in x], line
++    assert "duty-free" in cc.explain("Indian exports may go duty-free")
++
++
++def test_a_comparison_the_slide_prints_is_not_asked_for_again():
++    fact = {"id": "F03", "text": "The EU agreed to give Indian businesses access to 144 service subsectors (compare: India made similar commitments "
++            "in 102 subsectors).", "compare": "India made similar commitments in 102 subsectors"}
++    slide = {"heading": "The European Union opens 144 service areas to Indian businesses", "cite": "F03", "block": "rows",
++             "rows": [{"name": "India opens to Europe", "value": "102", "change": "service areas"}]}
++    asked = lambda s: [x for x in cc.one(4, s, {"F03": fact}) if "nothing to size" in x]  # noqa: E731
++    assert not asked(slide)
++    assert asked({**slide, "rows": [{"name": "IT services", "value": "Included"}]})
++
++
++def test_the_glossary_is_readable():
++    g = json.loads((ROOT / "studio/glossary.json").read_text())
++    assert all(any(p in words.lower() for p in g["terms"][t]["plain"]) for t in ("import duty", "customs duty") for words in [g["first_draft"][t]])
+diff --git a/studio/glossary.json b/studio/glossary.json
+index 6d584684..c968c909 100644
+--- a/studio/glossary.json
++++ b/studio/glossary.json
+@@ -9,8 +9,8 @@
+   "inventory": {"plain": ["gold in stock", "unsold gold"]},
+   "margin": {"plain": ["profit margin", "profit per", "what cheaper gold did to margins"]},
+   "ebitda": {"plain": []},
+-  "import duty": {"plain": ["tax on imported"]},
+-  "customs duty": {"plain": ["tax on imported"]},
++  "import duty": {"plain": ["tax on import", "import tax", "tax on goods", "taxes on goods", "tax at the border"]},
++  "customs duty": {"plain": ["tax on import", "import tax", "tax on goods", "taxes on goods", "tax at the border"]},
+   "repo rate": {"plain": []},
+   "bond yield": {"plain": ["price falls when yields rise", "prices fall when yields rise", "higher yields mean lower prices", "higher yields can mean lower prices"]},
+   "yields": {"plain": ["price falls when yields rise", "prices fall when yields rise", "higher yields mean lower prices", "higher yields can mean lower prices"]},
+@@ -58,6 +58,10 @@
+   "capital adequacy": "the lender's own money as a share of its loans",
+   "working capital": "cash tied up in daily business",
+   "net debt": "loans minus cash",
++  "import duty": "a tax on goods brought into a country",
++  "customs duty": "a tax on goods brought into a country",
++  "duty-free": "with no import tax to pay",
++  "Free Trade Agreement": "a deal that cuts import taxes between two sides",
+   "cash-free": "the buyer takes no cash and no debt",
+   "loan-to-value": "the loan as a share of what the pledged item is worth",
+   "authorised share capital": "the most shares a company may issue",

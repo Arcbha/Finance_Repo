@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 8,
+  "SUBMITTED": 9,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -5313,6 +5313,47 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-26T16:20:22+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati",
+   "title": "The India-EU trade deal story: a right date, a right explanation and a printed comparison were refused",
+   "area": "engine/editorial_coordinator.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T16:42:52+00:00",
+   "updated_at": "2026-12-26T16:42:52+00:00",
+   "revision": 1,
+   "key": "0746f52c7edf76c3",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati/test_trade_deal_words.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati/trade-deal-words.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati/creative-1.json",
+     "benchmarks/A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati/facts-1.json",
+     "benchmarks/A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati/pairs.py",
+     "benchmarks/A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati/plan-1.json",
+     "benchmarks/A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati/slides-1.json",
+     "benchmarks/A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati/slides-2.json",
+     "benchmarks/A2-20261226-the-india-eu-trade-deal-story-a-right-date-a-right-explanati/stage.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T16:42:52+00:00",
      "by": "account-2"
     }
    ]
