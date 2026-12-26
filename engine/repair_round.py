@@ -59,7 +59,7 @@ Each slide lists what is wrong with it and the fields you may change. Change onl
 field out of "set".
 Rules: every figure exactly as the slide or its facts print it (no new number, not even one you
 worked out, no rounding, no new date or clock time), and keep every figure
-unless a finding asks to remove it; keep a figure's direction; keep company names in full and the slide's `who` in the words;
+unless a finding asks to remove it; keep a figure's direction; keep company names in full and the slide's `who`, when it has one, in the words;
 never name or hint at a news outlet; plain full sentences a 12-year-old could repeat; a heading is at most 12 words, says what
 happened and holds a name (a company, an index, a commodity such as Brent) or a figure: when its figure has to go, its name stays; a dek is 1-2 sentences, at most 26 words and 16 words a sentence, and never repeats the heading; all the fields
 in may_change together stay within words_for_may_change (count the ones you leave as they are) and each within its number in word_limits: count the words before you answer, and drop an explanation rather than go over; sentence case, no emoji, no exclamation, no advice to buy or sell. Lists keep their number of
@@ -1038,7 +1038,7 @@ def request(spec, per_slide, pack, cover=None, again=None):
             shown["copy"] = [x for x in shown.get("copy") or [] if x != kept]
         may = [k for k in ("heading", "dek") if s.get(k) and (k not in (s.get("lockedCopy") or {}) or k in opened(s, found))]
         rows.append({"n": n, "findings": what, "may_change": may + ([body] if s.get(body) else []),
-                     "word_limit": slide_build.slide_word_limit(s), "words_now": slide_build.visible_words(s), "who": s.get("who"),
+                     "word_limit": slide_build.slide_word_limit(s), "words_now": slide_build.visible_words(s), "who": None if s.get("whoTold") else s.get("who"),
                      "slide": shown, "facts": fact_rows(s, pack) + list(named_facts(s, found, pack).values())})
         fixed = {k: v for k, v in s.items() if k not in rows[-1]["may_change"]}
         rows[-1]["words_for_may_change"] = rows[-1]["word_limit"] - slide_build.visible_words({**fixed, "block": s.get("block")}) \

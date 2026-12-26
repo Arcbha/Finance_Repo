@@ -710,7 +710,7 @@ def request(spec, nums, pack, allowed, brief, fails=None, slug=""):
     want = []
     for n in nums:
         s = sl[n - 1]
-        row = {"n": n, "word_limit": copy_limit(s), "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": s.get("who"),
+        row = {"n": n, "word_limit": copy_limit(s), "slot": s.get("slot"), "kind": s.get("kind"), "role": s.get("role") or s.get("kicker"), "cite": cites(s), "who": None if s.get("whoTold") else s.get("who"),
                "fixed_block": s.get("block") if s.get("blockFixed") else None,
                "neighbour_layouts": [x.get("layout") for x in (sl[n - 2] if n > 1 else {}, sl[n] if n < len(sl) else {}) if x.get("layout")]}
         import allocation

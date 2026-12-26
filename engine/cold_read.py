@@ -92,7 +92,7 @@ already saw against the pack:
   (no buy/sell/target, nothing SEBI would read as a tip); the source outlet is never named;
 - the cover's claim is paid off; slide 3 carries the follow footer; the post ends on the closing slide then the solo follow slide.
 At most 3 fixes, each naming the slide and the exact change. Wording you propose is checked by code: it uses only figures of
-CONFIRMED facts, keeps the slide's `who` in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's
+CONFIRMED facts, keeps the slide's `who`, when the pack gives one, in its words, at most 16 words a sentence and 2 sentences in a dek, stays within the slide's
 word limit given in the pack, and prints no figure another inner slide already prints; a headline holds a name or a figure. The
 sentence that starts "GIFT Nifty" is written by code from market data and stands in every pre-market post: check its figures, do not ask
 to reword or delete it. Slide 3 shows the cover's character or object again, in a new pose, and carries the follow footer: both are the editor's rule, so do not

@@ -207,9 +207,11 @@ def slide_count(slug, spec):
 EVERY_WHO = """- Every slide from 2 names its affected group (who) inside the heading, dek or copy, as the subject or object of a sentence
   ("Bond investors lost …"); never as a label and never as an opening "For <group>, …".
 """
-ONE_WHO = """- Every slide from 2 fills "who". One slide, the one where the news reaches those people, names them in its heading or dek with what changes
-  for them ("Bond investors lost …"); never as a label, never as an opening "For <group>, …". The other slides tell what happened and
-  never add shareholders or investors to a sentence that isn't about them.
+# a deep dive never hears this older line: beside ONE_WHO it brought "valuation watchers", "order watchers" and "chart watchers", one a slide (E-516)
+WORD_WHO = RULES[RULES.index("- The `who` text of a slide"):RULES.index("- A dek is 1-2 sentences")]
+ONE_WHO = """- One slide from 2 on fills "who": the one where the news reaches those people. It names them in its heading or dek with what changes for them
+  ("Bond investors lost …"); never as a label, never as an opening "For <group>, …". The other slides leave "who" empty and tell what
+  happened to the company, the regulator or the price; never invent a group, never add shareholders to a sentence that isn't about them.
 """
 
 
@@ -232,7 +234,7 @@ def prompt_for(slug, problems=None, previous=None):
     text = (RULES + (COPY_RULES if copy_rules_on(slug) else "")).replace("{{N}}", str(n)).replace("{{FORMAT}}", fmt).replace("{{LOCKIN}}", "|".join(LOCKIN))
     import edition_flow
     if edition_flow.deep(slug):                           # one story, one affected group: named once, where the news reaches it (E-437)
-        text = text.replace(EVERY_WHO, ONE_WHO)
+        text = text.replace(WORD_WHO, "").replace(EVERY_WHO, ONE_WHO)
     text += edition_plan.rules(slug)
     if clear_copy.on(slug):
         text += clear_copy.plan_text(slug)

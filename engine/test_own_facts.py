@@ -79,3 +79,21 @@ def test_the_writer_writes_the_lines_new_and_the_old_ones_are_refused():
     s["heading"], s["dek"] = "Acme Steel will name its new terms", "Holders hear them after the board meets."
     assert old() == []
     assert ec.still_open([{}, {}, {}, {"reword": moved[4]}], ["Edition copy: slide 4: name the subject"]) == []
+
+
+def test_a_deep_dive_hears_one_rule_about_its_group(monkeypatch):
+    monkeypatch.setattr(ec, "notes_text", lambda d: NOTES)
+    deep, roundup = ec.prompt_for(SLUG), ec.prompt_for("postmarket-2099-01-01")
+    assert "WORD FOR WORD inside its heading or dek" not in deep and ec.ONE_WHO in deep and "- A dek is 1-2 sentences" in deep
+    assert "WORD FOR WORD inside its heading or dek" in roundup and ec.ONE_WHO not in roundup
+
+
+def test_a_group_left_empty_is_filled_for_the_checks_and_kept_from_the_writer():
+    import edition
+    import reviewer_words
+    monkey = [{"n": 1}] + [{"n": n, "who": "", "heading": "Acme Steel pauses its buyback", "dek": "It gave no date."} for n in range(2, 6)]
+    monkey[2].update(who="Acme Steel shareholders", dek="Acme Steel shareholders wait for the new terms.")
+    edition.group_told_once(SLUG, monkey)
+    assert [s["who"] for s in monkey[1:]] == ["Acme Steel shareholders"] * 4 and [bool(s.get("whoTold")) for s in monkey[1:]] == [True, False, True, True]
+    said = [any("who:" in x for x in reviewer_words.pack_words(s, SLUG)) for s in monkey[1:]]
+    assert not said[0] and not said[2]

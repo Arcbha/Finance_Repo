@@ -3627,3 +3627,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Measured on every saved first plan: 15 need no second call, 11 before.
 - The request now tells the planner that the closing takes a fact of its own, as the check always asked.
 - Check: engine/test_own_facts.py.
+
+## E-516 · 2026-12-26 · The planner heard two rules about the affected group and invented "valuation watchers"
+- Symptom: Siemens (midday-2026-12-17-v3) named "order watchers", "chart watchers" and "valuation watchers", one a slide, and the reader stumbled on the lines built round them. In the first reviews since 25 December 16 of 136 questions came from a forced group (count by Account 2, A2-20261226-the-planner-still-hears-two-rules-about-the-affected-group-a).
+- Cause: E-437 replaced one of two sentences. "WORD FOR WORD inside its heading or dek", on every slide, stayed in the request.
+- Rule: a deep dive hears one rule: one slide fills `who`, the others leave it empty. Code fills it for the checks, and neither the writer, the repair nor the desk is shown it on a slide that does without. Roundups are unchanged.
+- Whether it saves a reader question shows on the next new plans; not measured yet.
+- Check: engine/test_own_facts.py.
