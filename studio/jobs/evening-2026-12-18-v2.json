@@ -1,18 +1,24 @@
 {
- "id": "evening-2026-12-18-v2",
- "started": "2026-12-26T04:56:41Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T04:56:41Z",
-   "note": "/evening 2026-12-18"
-  }
- ],
- "command": "/evening 2026-12-18",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-26T04:56:41Z",
- "branch": "main",
- "where": "github"
+  "id": "evening-2026-12-18-v2",
+  "started": "2026-12-26T04:56:41Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T04:56:41Z",
+      "note": "/evening 2026-12-18"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-26T05:24:27Z",
+      "note": "stale: dated 2026-12-18, more than 3 days old, left open at start"
+    }
+  ],
+  "command": "/evening 2026-12-18",
+  "pipeline": "carousel",
+  "status": "dead",
+  "stage": "start",
+  "updated": "2026-12-26T05:24:27Z",
+  "branch": "main",
+  "where": "github",
+  "dead_why": "stale: dated 2026-12-18, more than 3 days old, left open at start"
 }
