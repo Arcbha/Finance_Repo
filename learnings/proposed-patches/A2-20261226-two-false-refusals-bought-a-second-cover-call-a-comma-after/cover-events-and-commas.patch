@@ -97,24 +97,3 @@ index 95bfde7b..e7a75b30 100644
 +    wrong = {"id": "a", "claim": {"lines": ["Bosch rebounds to ₹3,00,", "down ₹30,000, or 60%"]}}
 +    assert B.cite_figures(wrong, slug)[1] == ["₹3,00", "₹30,000", "60%"]
 +    assert poster.NUM.findall("₹3,000, ₹5,06,606.5, 1,250.40, +0.79%.") == ["₹3,000", "₹5,06,606.5", "1,250.40", "+0.79%"]
-diff --git a/studio/carousels/midday-2026-12-24-v2/desk-pack.md b/studio/carousels/midday-2026-12-24-v2/desk-pack.md
-index 6248a3cb..3e6fc616 100644
---- a/studio/carousels/midday-2026-12-24-v2/desk-pack.md
-+++ b/studio/carousels/midday-2026-12-24-v2/desk-pack.md
-@@ -15,10 +15,10 @@ A background or compare line under a fact stands in the fact's own article: a sl
- 
- ## Planned words, slide by slide
- 1. Bosch Limited regains ₹3,000 but still down over 6% | The auto parts maker's shares fell over 9% before buyers stepped in at lower prices. | The auto parts maker's shares fell over 9% before buyers stepped in at lower prices. | who: people trading the stock  [cites F02]
--2. Bosch Limited shares regain ₹3,000 on Thursday, 24 December | The rebound still left a loss of slightly above 6% vs the previous close. | body: ["The rebound came as buyers of Bosch Limited shares stepped in after eligibility had been set."] | who: buyers of Bosch Limited shares  [cites F02]  [39 of at most 50 words]
--3. Bosch Limited set who qualified on Wednesday | The record date is Wednesday, 23 December. Shares had to be in the accounts of its shareholders to qualify. | body: ["Shares bought on the record date arrive a day late in the account."] | who: its shareholders  [cites F06]  [39 of at most 50 words]
-+2. Bosch Limited shares regain ₹3,000 on Thursday, 24 December | The rebound still left a loss of slightly above 6% vs the previous close. | body: ["Buyers of Bosch Limited shares stepped in at lower prices, seeing value there."] | who: buyers of Bosch Limited shares  [cites F02]  [36 of at most 50 words]
-+3. Bosch Limited fixed who got new shares Wednesday | The stock split and bonus record date was Wednesday, 23 December. Shares had to be in the accounts of its shareholders to qualify. | body: ["Shares bought on the record date arrive a day late in the account."] | who: its shareholders  [cites F06]  [44 of at most 50 words]
- 4. Bosch Limited splits each old share | Face value is the amount printed on a share, not its market price. | body: ["Each existing equity share of face value ₹10 became five equity shares of face value ₹2 each."] | who: holders eligible for the Bosch Limited split  [cites F03]  [36 of at most 50 words]
--5. One old Bosch Limited share becomes 20 shares | Bonus shares gave eligible owners of Bosch Limited shares extra units without another purchase. | body: ["Split and bonus together turn one share held before into 20."] | who: eligible owners of Bosch Limited shares  [cites F05]  [33 of at most 50 words]
--6. Bosch Limited shares open lower at ₹3,075 | Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share. | body: ["Profit-booking after the bonus and split record date, the day that decides who qualifies, pushed the price over 9% lower."] | who: sellers of Bosch Limited shares  [cites F01]  [40 of at most 50 words]
--7. Bosch Limited bonus excludes new buyers | New buyers of Bosch Limited shares pay the market price without getting the extra shares. | body: ["The 3:1 bonus went to shareholders on the record date. Check the record date before buying."] | who: new buyers of Bosch Limited shares  [cites F04]  [38 of at most 38 words]
--8. Follow The Rupee Magazine for the next share split explained. | Readers tracking Bosch Limited shares can separate price moves from split maths. | who: readers tracking Bosch Limited shares  [cites F03]
-+5. One old Bosch Limited share becomes 20 shares | Bonus shares gave eligible owners of Bosch Limited shares extra units without another purchase. | body: ["Each share from the split then got three bonus shares, making 20 in all."] | who: eligible owners of Bosch Limited shares  [cites F05]  [36 of at most 50 words]
-+6. Bosch Limited shares open lower at ₹3,075 | Sellers of Bosch Limited shares pushed the price down to ₹2,955 during the day. | body: ["Profit-booking after the bonus and split record date, the day that decides who qualifies, pushed the price over 9% lower."] | who: sellers of Bosch Limited shares  [cites F01]  [41 of at most 50 words]
-+7. Bosch Limited bonus excludes new buyers | New buyers of Bosch Limited shares pay the market price without getting these extra shares. | body: ["The bonus went to people who already qualified on the record date."] | who: new buyers of Bosch Limited shares  [cites F04]  [33 of at most 38 words]
-+8. Follow The Rupee Magazine for the next share split explained. | Readers tracking Bosch Limited shares can see Thursday's fall as selling after a rally. | who: readers tracking Bosch Limited shares  [cites F03]

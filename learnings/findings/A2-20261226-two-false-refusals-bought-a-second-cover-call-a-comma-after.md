@@ -6,8 +6,8 @@ severity: P1
 main_commit: 5d914cf6
 status: open
 created: 2026-12-26T07:11:13+00:00
-updated: 2026-12-26T07:11:13+00:00
-revision: 1
+updated: 2026-12-26T07:11:27+00:00
+revision: 2
 related: A1-20261226-split-the-opus-cover-request-and-measure-a-smaller-one
 ---
 ## Problem
