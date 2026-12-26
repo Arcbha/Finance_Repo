@@ -1,7 +1,7 @@
 {
  "counts": {
   "full": 1,
-  "changed": 4
+  "changed": 5
  },
  "decisions": [
   {
@@ -66,6 +66,17 @@
    ],
    "own": [
     6
+   ]
+  },
+  {
+   "at": "2026-12-26T09:12:27+00:00",
+   "req": "build-20261226-123000-evening-2026-12-19-v2",
+   "attempt": "51925658473.1",
+   "action": "changed",
+   "why": "slides 1, 7 changed since the last look",
+   "slides": [
+    1,
+    7
    ]
   }
  ],

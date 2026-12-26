@@ -1,0 +1,158 @@
+{
+ "slug": "midday-2026-12-26-v5",
+ "at": "2026-12-26T14:15:16",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Three mainboard IPOs worth a cumulative ₹1,014 crore will open for subscription on December 28, 2026, and close on December 30, 2026.",
+   "who": "Indian retail investors tracking the primary market",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1014cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "Of the upcoming week's total issue amount, ₹420.79 crore is fresh equity issuance and ₹593.71 crore is offers for sale by existing shareholders (compare: Fresh equity is about 41.5% of the week's total issue size).",
+   "who": "Indian retail investors weighing fresh capital versus existing shareholder exits",
+   "sources": [
+    "S01"
+   ],
+   "background": "An offer for sale means existing shareholders sell; fresh issue proceeds go to the company.",
+   "compare": "Fresh equity is about 41.5% of the week's total issue size.",
+   "figures": [
+    "420.79cr",
+    "593.71cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Transline Technologies' ₹429.07 crore IPO will open on December 28, 2026, with a price band of ₹252 to ₹265 per share.",
+   "who": "Indian retail investors considering the Transline Technologies issue",
+   "sources": [
+    "S01"
+   ],
+   "background": "The IPO is entirely an offer for sale, so the company will not receive any proceeds.",
+   "figures": [
+    "252",
+    "265",
+    "429.07cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "Shriram Food Industry's IPO of ₹150.43 crore, with a price band of ₹52 to ₹57 per share, opens on December 28, 2026 (compare: Fresh capital accounts for over 80% of the total issue size).",
+   "who": "Indian retail investors considering the Shriram Food Industry issue",
+   "sources": [
+    "S01"
+   ],
+   "compare": "Fresh capital accounts for over 80% of the total issue size.",
+   "figures": [
+    "150.43cr",
+    "52",
+    "57",
+    "80%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Oswal Cables' ₹435 crore IPO, at a price band of ₹100 to ₹106 per share, opens on December 28, 2026, and is the largest public issue of the week.",
+   "who": "Indian retail investors considering the Oswal Cables issue",
+   "sources": [
+    "S01"
+   ],
+   "compare": "Largest of the three issues opening next week.",
+   "figures": [
+    "100",
+    "106",
+    "435cr"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F06",
+   "text": "All three IPOs will close for subscription on December 30, and the companies plan to list their shares on both the BSE and NSE.",
+   "who": "Indian retail investors ahead of listing",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "own_words",
+   "asked": "The three IPOs opening next week plan to list their shares on both the BSE and NSE."
+  },
+  {
+   "text": "Transline Technologies, Shriram Food Industry and Oswal Cables will launch their public issues on December 28.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F07",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "dated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1185,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 598,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

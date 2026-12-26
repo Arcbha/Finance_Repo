@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T08:40:18+00:00",
+ "at": "2026-12-26T09:26:27+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,7 +24,7 @@
  "all": {
   "stories": 5,
   "certified": 0,
-  "attempts": 2,
+  "attempts": 5,
   "tokens_per_post": null,
   "usd_per_post": null,
   "reader_lowest": null,
@@ -56,35 +56,35 @@
   {
    "slug": "midday-2026-12-26-v5",
    "title": "Three mainboard IPOs open Monday",
-   "state": "queued",
-   "attempts": 0,
-   "tokens": 0,
-   "usd": 0,
+   "state": "failed",
+   "attempts": 1,
+   "tokens": 22455,
+   "usd": 0.002,
    "reader": null,
    "repeats": 0,
-   "why": ""
+   "why": "readiness done market done selection done facts done plan done slides failed slide 5 as written: {\"kicker\": \"Shriram Food Industry offer\", \"heading\": \"Shriram Food Industry keeps most of its IPO proce"
   },
   {
    "slug": "midday-2026-12-26-v6",
    "title": "Jakson Powergen files IPO papers",
-   "state": "queued",
-   "attempts": 0,
-   "tokens": 0,
-   "usd": 0,
+   "state": "failed",
+   "attempts": 1,
+   "tokens": 25641,
+   "usd": 0.001,
    "reader": null,
    "repeats": 0,
-   "why": ""
+   "why": "readiness done market done selection done facts done plan failed ✗ slide 7: F06 is already slide 4's fact, and F07 has no slide: tell one of those; ✗ house style: deep: rupeeMaths text must be printed"
   },
   {
    "slug": "midday-2026-12-26-v7",
    "title": "Karur Vysya Bank mobile banking news",
-   "state": "queued",
-   "attempts": 0,
-   "tokens": 0,
-   "usd": 0,
+   "state": "failed",
+   "attempts": 1,
+   "tokens": 28493,
+   "usd": 0.0018,
    "reader": null,
    "repeats": 0,
-   "why": ""
+   "why": "readiness done market done selection done facts done plan done slides done copy done creative failed File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py\", line 356, in raw_dec"
   }
  ]
 }

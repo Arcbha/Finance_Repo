@@ -1,0 +1,195 @@
+{
+ "slug": "midday-2026-12-26-v7",
+ "at": "2026-12-26T14:31:42",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Karur Vysya Bank’s DLite Mobile App services were briefly paused over suspicious IPs (internet protocols).",
+   "who": "Karur Vysya Bank customers and shareholders",
+   "sources": [
+    "S01",
+    "S02"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01",
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "own_words",
+   "asked": "Karur Vysya Bank's DLite mobile banking app services were briefly paused and later resumed after the bank observed a suspected event originating from a few suspicious IP addresses."
+  },
+  {
+   "id": "F02",
+   "text": "Karur Vysya Bank said on Saturday, December 26, that DLite app services were suspended for some time but the application is now working normally and no other suspicious activity has been observed in its environment.",
+   "who": "Karur Vysya Bank customers",
+   "sources": [
+    "S01",
+    "S02"
+   ],
+   "why": "The bank took preventive measures and was closely monitoring the situation",
+   "background": "The press release and exchange filing were issued by Karur Vysya Bank on Saturday, December 26",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01",
+    "S02"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F03",
+   "text": "Karur Vysya Bank said there was no material impact of the DLite app suspension on banking operations.",
+   "who": "Karur Vysya Bank customers and shareholders",
+   "sources": [
+    "S01",
+    "S02"
+   ],
+   "why": "The bank said the suspension was a temporary precautionary measure",
+   "background": "The statement was made by Karur Vysya Bank in its press release on Saturday, December 26",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01",
+    "S02"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F04",
+   "text": "Karur Vysya Bank shares closed 0.61% at ₹308.40 per share on NSE with a market capitalisation of ₹29,809.19 crore on Thursday, December 24.",
+   "who": "Karur Vysya Bank investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "0.61%",
+    "29809.19cr",
+    "308.40"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Karur Vysya Bank shares touched a 52-week high of ₹397.85 per share on November 17, 2026.",
+   "who": "Karur Vysya Bank investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "397.85",
+    "52"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Karur Vysya Bank shares dipped to a 52-week low of ₹247.62 per share on December 24, 2025.",
+   "who": "Karur Vysya Bank investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "247.62",
+    "52"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Bank of Maharashtra disclosed a breach that led to fraudulent transactions worth ₹92.5 crore, with 1,113 fraudulent transactions carried out between December 14 and 17.",
+   "who": "Bank of Maharashtra customers and investors",
+   "sources": [
+    "S02"
+   ],
+   "why": "Perpetrators used the bank's online banking infrastructure to route stolen funds",
+   "background": "Bank of Maharashtra is an Indian lender that disclosed the breach in 2026",
+   "figures": [
+    "1113",
+    "17",
+    "92.5cr"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S02"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F08",
+   "text": "Indian Bank's internet banking services were hit by a prolonged outage that disrupted both retail and corporate banking operations, affecting more than 1.2 crore customers.",
+   "who": "Indian Bank customers",
+   "sources": [
+    "S02"
+   ],
+   "why": "The bank said retail and corporate internet banking were unavailable due to maintenance work",
+   "background": "Indian Bank is an Indian lender whose services were affected by the outage",
+   "figures": [
+    "1.2cr"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "text": "The temporary suspension of Karur Vysya’s mobile banking services came amid rising concerns around artificial intelligence-led cyberattacks.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F09",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1687,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 962,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

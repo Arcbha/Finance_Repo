@@ -5,6 +5,9 @@
   "by": "chat",
   "controller_test": true,
   "added": "2026-12-26T12:45:00+05:30",
-  "status": "pending",
-  "why": "E-505: slide 6 has its third numbered line from the same fact; the words stage now counts lists before pictures are bought. Continues at the render, nothing is bought twice."
+  "status": "running",
+  "why": "E-505: slide 6 has its third numbered line from the same fact; the words stage now counts lists before pictures are bought. Continues at the render, nothing is bought twice.",
+  "started": "2026-12-26T15:00:15+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }

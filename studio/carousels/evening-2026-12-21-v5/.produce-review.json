@@ -1,25 +1,28 @@
 {
   "step": "review",
-  "status": "done",
-  "problems": [],
+  "status": "waiting",
+  "problems": [
+    "Review: changed · slides 1, 3, 7 changed since the last look",
+    "Second review: slide(s) 1, 3, 7 only; the first review stands for the rest",
+    "The fresh reader could not run: Both Claude accounts are unavailable for sonnet."
+  ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 26.0,
-      "rc": 1
+      "seconds": 6.0,
+      "rc": 3
     }
   ],
+  "retry_at": "2026-12-26T09:32:00+00:00",
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/audit.txt": "1a590fbcb22ed68d3faac4526a4be502a2edeab85bdbe6f88de81c23a9190031"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/audit.txt": "ef942b98b50af094b98a43e057a10e611f42f94acf01f1121d44427cf4c585f3"
   },
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/desk.md": "c563d8df3f566f518c97bdd64388492e8bfc95d479507f76123ee755e2965676",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-21-v5/cold-read.json": "fc134384517477127ccbf4d9f0817428cb4bb99119d67a8573b5f367ef8d524a"
   },
-  "at": "2026-12-25T21:02:20+00:00",
-  "req": "build-20261226-015106-evening-2026-12-21-v5",
-  "attempt": "51846799610.1",
-  "needs_repair": [
-    "slide 3: ‘Worries included many deposits coming due.’ — I had to guess whether these 'deposits' are the certificates of deposit on slide 2 or ordi"
-  ]
+  "at": "2026-12-26T09:20:23+00:00",
+  "req": "build-20261226-123001-evening-2026-12-21-v5",
+  "attempt": "51926614140.1",
+  "waits": 1
 }

@@ -1580,6 +1580,36 @@
    "cause": "✓ 8 slides → studio/carousels/postmarket-2026-12-17-v2/out/ · contact.jpg; ✓ preview → studio/previews/carousels/postmarket-2026-12-17-v2/ (8 slides) + studio/previews/index.json; ✗ Body block repair failed left: art or engine: Body block · slide 6: numbered with 2 items (3–5) ◌ Cover moves ✗ Body block ◌ Sameness review",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261226-105000-evening-2026-12-18-v2",
+   "slug": "evening-2026-12-18-v2",
+   "at": "2026-12-26T13:05:30+05:30",
+   "stage": "review",
+   "commit": "9380d554b19e0355bb22fae2c9cd96c1b412957c",
+   "cause": "reader score 3 < 4; resting elements used: photo of a woman with a magnifying glass in a top picture band (midday-2026-12-24-v3, evening-2026-12-24-v2); painted crown held between two hands in a top b",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-105001-midday-2026-12-17-v3",
+   "slug": "midday-2026-12-17-v3",
+   "at": "2026-12-26T13:30:56+05:30",
+   "stage": "review",
+   "commit": "d40cd0bcf583eb820c5f7411a41592b8f2d198ba",
+   "cause": "ore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was copy: slide 3: desk: Date the order total plainly, give the Mobility amount and say what delivered orders become. [repair refused: adds: 45000 crore appears in both ‘Siemens Limited has ₹45,000 crore in orders’ and ‘As of March 2026, the total order book was ₹’]",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261226-115600-evening-2026-12-24-v4",
+   "slug": "evening-2026-12-24-v4",
+   "at": "2026-12-26T13:41:11+05:30",
+   "stage": "review",
+   "commit": "cb80c4c941a9891f7a43f1552b0d786c67ccb198",
+   "cause": "slide 7: ‘Indian companies booking dollars lock a future exchange rate’ — \"Booking dollars\" is unexplained jargon. The line does not say what the cost is or how its; reader score 3 < 4; desk: slide 7:",
+   "outage": false,
+   "testable": true
   }
  ]
 }

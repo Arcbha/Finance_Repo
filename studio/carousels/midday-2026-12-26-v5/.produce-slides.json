@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 5 as written: {\"kicker\": \"Shriram Food Industry offer\", \"heading\": \"Shriram Food Industry keeps most of its IPO proceeds\", \"dek\": \"Shriram Food Industry gets over 80% of the money raised in its offer. The week's split differs.\", \"copy\": [\"Shriram Food Industry's IPO is ₹150.43 crore, with a price band of ₹52 to ₹57 per share. Fresh capital accounts for over 80% of that issue.\"]}",
+    "3 DeepSeek call(s), 4021 in / 2236 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 5: 52 words on the slide (≤ 50) · 26 words on the slide under the dek (≤ 25) · 80 % appears in both ‘Shriram Food Industry gets over 80% of the m’ and ‘Shriram Food Industry's IPO is ₹150.43 crore’"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 37.9,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/facts.json": "50207ad7df42be9a17cd9f17cf2b42a5373bb4c01727f47251e90a873a02de17",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/carousel.json": "2401acbf131ee84ac6b27121425f61a55ff8c5d86dfec839fe729d44bd482403"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-26-v5/carousel.json": "2401acbf131ee84ac6b27121425f61a55ff8c5d86dfec839fe729d44bd482403"
+  },
+  "at": "2026-12-26T08:47:01+00:00",
+  "req": "build-20261226-121600-midday-2026-12-26-v5",
+  "attempt": "51923115902.1"
+}

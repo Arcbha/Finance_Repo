@@ -27,29 +27,27 @@
   "where": "github",
   "dead_why": "stale: dated 2026-12-21, more than 3 days old, left open at start",
   "cost": {
-    "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "account": "main",
+    "account": "B",
     "accounts": [
-      "main"
+      "main",
+      "B"
     ],
     "by_account": {
       "main": {
-        "session_pct": 0.0,
+        "session_pct": null,
         "weekly_pct": 0.0,
-        "minutes": 0.5
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": null,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
       }
     },
-    "tokens": {
-      "input": 8,
-      "output": 4627,
-      "cache_read": 0,
-      "cache_write": 15734,
-      "total": 20369
-    },
-    "minutes": 0.5,
-    "failovers": 0,
-    "finished": "2026-12-25T21:02:11+00:00",
+    "minutes": 0.0,
+    "failovers": 1,
+    "finished": "2026-12-26T09:20:23+00:00",
     "kind": "evening",
     "total_pct": 2.0,
     "runs": 3
