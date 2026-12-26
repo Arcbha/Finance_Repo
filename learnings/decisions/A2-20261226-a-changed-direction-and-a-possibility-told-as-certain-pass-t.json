@@ -7,6 +7,15 @@
    "key": "f08fb92841191936",
    "reason": "Find the next token and call leaks v2",
    "finding_commit": "8ea2fb179672686bf47c3ea4567d29bfb9a5331b"
+  },
+  {
+   "at": "2026-12-26T10:05:55+00:00",
+   "status": "ADAPTED",
+   "key": "f08fb92841191936",
+   "reason": "Own version: a line is tied to its fact's clause by the same figure and refused; a will without a figure is advice asked once, since a false refusal there would stop a post",
+   "finding_commit": "7540360031b939b31e4b4f730cc459d3ac26ba8b",
+   "reproduced": "33 of 84 altered saved lines with a figure passed before, 12 after; 49 of 51 altered certainties named (17 refused, the rest advice); 0 of 5,131 saved true lines refused",
+   "overlap": "none"
   }
  ]
 }
