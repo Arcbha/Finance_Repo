@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 1,
+  "ADAPTED": 2,
   "CLOSED": 44,
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
-  "REVIEWED": 4,
+  "REVIEWED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2573,15 +2573,15 @@
    "title": "A list of two points passes every free check and stops the post at the render, after the pictures are bought",
    "area": "engine/slide_build.py, engine/dry_run.py",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "The short list is fixed our own way in PR 752 (E-505): the words stage counts lists as the audit does, and a short list takes the plan's own untold line. Not taken yet: the dry run that ends at the stand-in cover's contrast before it reads a slide. Please send that part alone as a new patch on current main",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T07:21:45+00:00",
-   "updated_at": "2026-12-26T07:25:16+00:00",
+   "updated_at": "2026-12-26T07:29:27+00:00",
    "revision": 1,
    "key": "6dd892cd109ef6e5",
    "files": {
@@ -2604,6 +2604,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T07:25:16+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T07:29:27+00:00",
      "by": "account-1"
     }
    ]
