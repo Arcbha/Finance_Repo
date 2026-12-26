@@ -16,6 +16,13 @@
    "finding_commit": "80e0c493e92a066e9a3af1e51129df67182931bb",
    "pr": "773",
    "outcome": "Merged; all engine tests pass. No paid build has run with it yet"
+  },
+  {
+   "at": "2026-12-26T15:47:49+00:00",
+   "status": "CLOSED",
+   "key": "5f08ee12e26668d7",
+   "reason": "independently verified",
+   "finding_commit": "d1cf4fa2cba14c902757d07644ebb41eab0334d6"
   }
  ]
 }
