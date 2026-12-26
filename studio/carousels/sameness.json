@@ -119,7 +119,8 @@
     "leaping dancer trailing a long ribbon over a flat oval shadow on the cover",
     "leaping dancer trailing a long wavy ribbon, centre of cover, flat illustration",
     "dancer holding a vertical ribbon, cropped in the picture band",
-    "photo or art band across the top under the wordmark, headline and text below"
+    "photo or art band across the top under the wordmark, headline and text below",
+    "headline and text block above a narrow painted band"
    ],
    "concepts": [
     "frame",
@@ -544,7 +545,10 @@
     "picture band across the top under the wordmark",
     "photo band across the top under the wordmark, headline and body below",
     "headline and body at top over a photo band near the foot",
-    "headline, grey dek and body text stacked beneath a picture band"
+    "headline, grey dek and body text stacked beneath a picture band",
+    "two hands tilting a liquid-filled glass phone, filling the cover above the headline",
+    "centred headline and text under a top photo band",
+    "full-width photo band between text and follow line"
    ],
    "concepts": [
     "block",
@@ -649,7 +653,9 @@
     "text block on top with a photo band along the foot",
     "lamp-lit trading room with curved desk of screens",
     "office chair with towel before a steel desk in the picture band",
-    "small round house seal centred at the foot"
+    "small round house seal centred at the foot",
+    "photo band along the foot under figure rows",
+    "round seal centred below body text"
    ],
    "concepts": [
     "block",
@@ -1541,7 +1547,8 @@
     "headline over two figure rows with percent growth (slide 6)",
     "figure rows with growth",
     "top photo of a stapled agreement above headline and two label-value rows",
-    "headline over ruled figure rows, on slides 2 and 4"
+    "headline over ruled figure rows, on slides 2 and 4",
+    "ruled label-and-figure rows under the headline and dek"
    ],
    "concepts": [
     "foot",
@@ -3467,7 +3474,8 @@
     "looping video cover of a painted figure on a flat ground",
     "looping video cover of a swelling bag",
     "looping video cover over a painted illustration",
-    "looping video cover of a drawn character"
+    "looping video cover of a drawn character",
+    "looping video cover on a plain studio backdrop"
    ],
    "concepts": [
     "cover",
@@ -4711,7 +4719,8 @@
     "date kicker above a three-line headline, upper left of cover",
     "kicker date line above a three-line headline, upper left",
     "date kicker above a three-line headline in the upper left",
-    "date kicker line above the cover headline"
+    "date kicker line above the cover headline",
+    "boxed date kicker above a three-line headline, lower left"
    ],
    "concepts": [
     "above",
@@ -7663,7 +7672,8 @@
   "E884": {
    "name": "paper desk diary open on monday date beside laptop and cup of tea (slide 7)",
    "aliases": [
-    "open laptop on a desk with plant and mug"
+    "open laptop on a desk with plant and mug",
+    "open laptop on a desk beside a plant"
    ],
    "concepts": [
     "cup",
@@ -10968,7 +10978,9 @@
   },
   "E1139": {
    "name": "flat-lay phone and card machine on a counter",
-   "aliases": [],
+   "aliases": [
+    "phone and card terminal flat on a counter, top band"
+   ],
    "concepts": [
     "card",
     "counter",
@@ -10990,7 +11002,9 @@
   },
   "E1141": {
    "name": "hanging exchange bell in a trading hall",
-   "aliases": [],
+   "aliases": [
+    "hanging exchange bell before a screen wall"
+   ],
    "concepts": [
     "bell",
     "exchange",
@@ -11136,6 +11150,63 @@
     "held",
     "paint",
     "zone"
+   ]
+  },
+  "E1153": {
+   "name": "shopkeeper scanning a phone at a counter",
+   "aliases": [],
+   "concepts": [
+    "counter",
+    "phone",
+    "scann",
+    "shopkeeper"
+   ]
+  },
+  "E1154": {
+   "name": "giant tail fluke pouring water amid a phone-holding crowd",
+   "aliases": [],
+   "concepts": [
+    "amid",
+    "crowd",
+    "fluke",
+    "giant",
+    "phone-hold",
+    "pour",
+    "tail",
+    "water"
+   ]
+  },
+  "E1155": {
+   "name": "seated signer and standing phone user at a desk",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "phone",
+    "seat",
+    "signer",
+    "stand",
+    "user"
+   ]
+  },
+  "E1156": {
+   "name": "hand holding up a see-through liquid-filled phone",
+   "aliases": [],
+   "concepts": [
+    "hand",
+    "hold",
+    "liquid-fill",
+    "phone",
+    "see-through",
+    "up"
+   ]
+  },
+  "E1157": {
+   "name": "crowd of people with phones behind",
+   "aliases": [],
+   "concepts": [
+    "crowd",
+    "figure",
+    "phon"
    ]
   }
  },
@@ -13553,33 +13624,6 @@
     "open canopy on poles over seated clerks"
    ]
   },
-  "evening-2026-12-24-v2": {
-   "elements": [
-    "E1137",
-    "E252",
-    "E171",
-    "E041",
-    "E1142",
-    "E039",
-    "E1139",
-    "E1140",
-    "E884",
-    "E1141"
-   ],
-   "phrases": [
-    "painted red whale surfacing through a waterline, filling the cover under the headline",
-    "headline plate in the upper left over a painting",
-    "headline over ruled figure rows, on slides 2 and 4",
-    "picture band along the foot of the slide under text",
-    "painted whale tail rising among a crowd in a middle picture band",
-    "picture band across the top under the wordmark",
-    "flat-lay phone and card machine on a counter",
-    "woman writing at a desk beside a man holding a phone",
-    "open laptop on a desk with plant and mug",
-    "hanging exchange bell in a trading hall",
-    "small round house seal centred at the foot"
-   ]
-  },
   "midday-2026-12-19-v3": {
    "elements": [
     "E1143",
@@ -13628,6 +13672,46 @@
     "photo band across the top over the headline",
     "headline, grey dek and body text stacked beneath a picture band",
     "photographic jewellery-making world of hands, storeroom, molten pour and workshop aisle"
+   ]
+  },
+  "evening-2026-12-24-v2": {
+   "elements": [
+    "E039",
+    "E433",
+    "E573",
+    "E171",
+    "E041",
+    "E1153",
+    "E005",
+    "E1116",
+    "E1121",
+    "E1154",
+    "E1139",
+    "E1155",
+    "E884",
+    "E1141",
+    "E1156",
+    "E1157"
+   ],
+   "phrases": [
+    "two hands tilting a liquid-filled glass phone, filling the cover above the headline",
+    "looping video cover on a plain studio backdrop",
+    "boxed date kicker above a three-line headline, lower left",
+    "ruled label-and-figure rows under the headline and dek",
+    "photo band along the foot under figure rows",
+    "shopkeeper scanning a phone at a counter",
+    "headline and text block above a narrow painted band",
+    "giant tail fluke pouring water amid a phone-holding crowd",
+    "phone and card terminal flat on a counter, top band",
+    "photo band across the top over the headline",
+    "seated signer and standing phone user at a desk",
+    "open laptop on a desk beside a plant",
+    "hanging exchange bell before a screen wall",
+    "centred headline and text under a top photo band",
+    "round seal centred below body text",
+    "hand holding up a see-through liquid-filled phone",
+    "crowd of people with phones behind",
+    "full-width photo band between text and follow line"
    ]
   }
  }

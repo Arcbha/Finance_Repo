@@ -23,3 +23,27 @@ Why: Figures and dates match confirmed facts, and earlier review points are sett
 Cold read: FAIL — 2 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T02:01:37+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 980a623277534392
+
+- Fix slide 3: Replace the tail-fluke picture with the cover's hands and liquid-filled phone in a new pose, shown uncropped.
+
+Why: Figures and dates hold, but slide 3's picture drops the cover's object.
+Cold read: FAIL — 6 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T02:03:39+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 38d150122aa9735b
+
+- Fix slide 3: Show the whole phone and both ends uncropped, with a clear liquid level so it reads as a filled phone.
+
+Why: Figures match, but the requested uncropped phone picture is still cut off at top and bottom.
+Cold read: FAIL — 5 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

@@ -2760,39 +2760,6 @@
   {
    "post": "evening-2026-12-19",
    "kind": "carousel",
-   "at": "2026-12-19T18:11:15Z",
-   "changed": 5,
-   "changes": [
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#000000"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#000000"
-    },
-    {
-     "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#F3EEE2"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#000000"
-    },
-    {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#DDE7E9"
-    }
-   ]
-  },
-  {
-   "post": "evening-2026-12-19",
-   "kind": "carousel",
    "at": "2026-12-19T18:26:46Z",
    "changed": 15,
    "changes": [
@@ -2969,6 +2936,39 @@
      "path": "slides[0].swipe",
      "from": null,
      "to": "False"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-24-v2",
+   "kind": "carousel",
+   "at": "2026-12-26T01:57:51Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#0B1F4B",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#FAFCF7",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": "#A8282F",
+     "to": "#FFC9B5"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#0B1F4B",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.wmBg",
+     "from": "#DDEFA8",
+     "to": "#FFC9B5"
     }
    ]
   }
@@ -7050,19 +7050,6 @@
  ],
  "Loop type clear": [
   {
-   "post": "premarket-2026-12-16-cover",
-   "kind": "loop",
-   "at": "2026-12-16T14:09:53Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "motion.review",
-     "from": "pass: right hand rises and opens under the chip, one wisp of heat-vapour curls u",
-     "to": "pass: right hand opens under the chip, chip tilts, a heat-vapour wisp curls up, "
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-17-cover",
    "kind": "loop",
    "at": "2026-12-17T17:10:11Z",
@@ -7162,6 +7149,69 @@
      "path": "coverTest.artwork.offered[19]",
      "from": null,
      "to": "20261128-191440-shots-47"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-24-v2-cover",
+   "kind": "loop",
+   "at": "2026-12-26T01:59:35Z",
+   "changed": 11,
+   "changes": [
+    {
+     "path": "chosenOption",
+     "from": "a",
+     "to": "c"
+    },
+    {
+     "path": "coverTest.artwork.taste.from",
+     "from": "20261128-191440-shots-10",
+     "to": "20261127-122411-shots"
+    },
+    {
+     "path": "coverTest.artwork.taste.took",
+     "from": "The hand-drawn line, storybook warmth and soft print grain; none of its subject ",
+     "to": "The poster with one white chicken on flat blue: one subject, one plain field, in"
+    },
+    {
+     "path": "coverTest.artwork.why",
+     "from": "The dancer (shots-42) suits good news, but its ribbons run across the frame wher",
+     "to": "The wild option needs a photographed object that says payments at a glance, and "
+    },
+    {
+     "path": "coverTest.base",
+     "from": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-a-x2160.png",
+     "to": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-c-x2160.png"
+    },
+    {
+     "path": "coverTest.language.fresh",
+     "from": "A single giant animal, a waterline that carries the news, and a pistachio, coral",
+     "to": "A phone used as a liquid level, with the type below the picture instead of above"
+    },
+    {
+     "path": "coverTest.language.kept",
+     "from": "The drawn contour, warm daylight and soft print grain of the editor's bookmark",
+     "to": "The taste sheet's liking for a single bold object on a plain colour field"
+    },
+    {
+     "path": "coverTest.language.medium",
+     "from": "Hand-drawn storybook illustration in flat gouache",
+     "to": "Studio photograph with one surreal object"
+    },
+    {
+     "path": "motion.action",
+     "from": "The whale's great head and back rise slightly and settle again where they stand,",
+     "to": "The two hands slowly tilt the phone a few degrees and back, and the coral liquid"
+    },
+    {
+     "path": "motion.still",
+     "from": "The pistachio sky and all the text fields stay completely still.",
+     "to": "The apricot backdrop and all the text fields stay completely still."
+    },
+    {
+     "path": "seedreamAsset",
+     "from": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-a.png",
+     "to": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-c.png"
     }
    ]
   }

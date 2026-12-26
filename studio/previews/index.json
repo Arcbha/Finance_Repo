@@ -768,6 +768,121 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-24-v2",
+   "kind": "carousel",
+   "title": "PhonePe swings to a ₹201 crore net profit",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-24-v2/01.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/02.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/03.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/04.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/05.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/06.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/07.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-24-v2/08.jpg",
+     "full": "studio/carousels/evening-2026-12-24-v2/out/08.png"
+    }
+   ],
+   "caption": "A fintech can turn a profit without getting fresh money from its IPO.",
+   "rendered": "2026-12-26T02:02:53Z",
+   "created": "2026-12-25T22:16:21Z",
+   "postDate": "2026-12-24",
+   "coverOptions": {
+    "poster": "evening-2026-12-24-v2-cover",
+    "chosen": "a",
+    "why": "The whale explains the news without finance knowledge: it was under water and now it is above it. It is large enough to read on a phone, leaves a clean sky for the type, moves in one simple way, and gives slide 3 a natural second pose. Option c says payments more literally, but the liquid level takes longer to understand.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Back above water",
+      "idea": "A huge coral whale lifts its head out of a deep cobalt sea. Being under water is the loss; breaking the surface is the profit.",
+      "beats": "Read the claim in open sky, drop to the whale breaking the surface, then notice how much of it was below the waterline.",
+      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The level turns",
+      "idea": "Two hands tilt a smartphone whose screen holds coral liquid, so the level climbs from the low corner to the high one. The payments business is the phone; the changed level is the result.",
+      "beats": "See the phone and its steep coral level first, then read the claim directly beneath it, then the earlier loss.",
+      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 1.0,
+      "minutes": 1.0
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 8202,
+     "cache_read": 0,
+     "cache_write": 35645,
+     "total": 43855
+    },
+    "minutes": 1.0,
+    "failovers": 0,
+    "finished": "2026-12-26T02:03:28+00:00",
+    "kind": "evening",
+    "total_pct": 4.0,
+    "runs": 3
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slides [2, 3]: April–September 2026 told twice",
+    "reader score 3 < 4",
+    "desk: slide 3: Show the whole phone and both ends uncropped, with a clear liquid level so it reads as a filled phone."
+   ]
+  },
+  {
    "slug": "midday-2026-12-25-v4",
    "kind": "carousel",
    "title": "Sebi clears Baanganga Gold & Diamond’s ₹720 crore IPO",
@@ -997,120 +1112,6 @@
     "copy: slide 4: desk: Lead with the 10% case, place back pay inside it, and capitalise FY.",
     "picture: slide 3: desk: Replace the empty chair picture with the cover clerk holding the payslip in a new pose."
    ]
-  },
-  {
-   "slug": "evening-2026-12-24-v2",
-   "kind": "carousel",
-   "title": "PhonePe swings to a ₹201 crore net profit",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/01.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/02.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/03.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/04.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/05.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/06.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/07.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-24-v2/08.jpg",
-     "full": "studio/carousels/evening-2026-12-24-v2/out/08.png"
-    }
-   ],
-   "caption": "A fintech can turn a profit without getting fresh money from its IPO.",
-   "rendered": "2026-12-26T00:53:28Z",
-   "created": "2026-12-25T22:16:21Z",
-   "postDate": "2026-12-24",
-   "coverOptions": {
-    "poster": "evening-2026-12-24-v2-cover",
-    "chosen": "a",
-    "why": "The whale explains the news without finance knowledge: it was under water and now it is above it. It is large enough to read on a phone, leaves a clean sky for the type, moves in one simple way, and gives slide 3 a natural second pose. Option c says payments more literally, but the liquid level takes longer to understand.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "Back above water",
-      "idea": "A huge coral whale lifts its head out of a deep cobalt sea. Being under water is the loss; breaking the surface is the profit.",
-      "beats": "Read the claim in open sky, drop to the whale breaking the surface, then notice how much of it was below the waterline.",
-      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The level turns",
-      "idea": "Two hands tilt a smartphone whose screen holds coral liquid, so the level climbs from the low corner to the high one. The payments business is the phone; the changed level is the result.",
-      "beats": "See the phone and its steep coral level first, then read the claim directly beneath it, then the earlier loss.",
-      "src": "studio/posters/evening-2026-12-24-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "slide 8 · repeat: Who gets the IPO money told on slides [5, 8]: Slide 5 already says the selling shareholders get the money, yet slide 8 asks me to follow to learn who gets paid.",
-    "slide 3: ‘Lending services’ share nearly doubled, to 18.45% from 9.49%’ — It does not say what this is a share of. I had to guess it means share of PhonePe's revenu",
-    "slides [5, 8]: Who gets the IPO money told twice"
-   ],
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.1
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 8971,
-     "cache_read": 0,
-     "cache_write": 34408,
-     "total": 43387
-    },
-    "minutes": 1.1,
-    "failovers": 0,
-    "finished": "2026-12-26T00:53:55+00:00",
-    "kind": "evening",
-    "total_pct": 3.0,
-    "runs": 2
-   }
   },
   {
    "slug": "evening-2026-12-25-v2",

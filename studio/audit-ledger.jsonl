@@ -1357,3 +1357,10 @@
 {"at": "2026-12-26T01:46:34Z", "kind": "loop", "slug": "midday-2026-12-25-v4-cover", "run": 1, "verdict": "FAIL", "spec": "23d26d8d2b63", "fails": [{"gate": "Loop type clear", "got": "type over motion 0.352", "want": ""}]}
 {"at": "2026-12-26T01:47:23Z", "kind": "carousel", "slug": "midday-2026-12-25-v4", "run": 2, "verdict": "FAIL", "spec": "0dac36680906", "fails": []}
 {"at": "2026-12-26T01:49:34Z", "kind": "carousel", "slug": "midday-2026-12-25-v4", "run": 3, "verdict": "FAIL", "spec": "3289ee06783d", "fails": []}
+{"at": "2026-12-26T01:56:03Z", "kind": "poster", "slug": "evening-2026-12-24-v2-cover", "run": 2, "verdict": "PASS", "spec": "cd3c2abf1fa6", "fails": []}
+{"at": "2026-12-26T01:56:59Z", "kind": "carousel", "slug": "evening-2026-12-24-v2", "run": 4, "verdict": "FAIL", "spec": "a1a5c3c5cb44", "fails": [{"gate": "Header contrast (pixels)", "got": "1 “Swipe →” rgb(250, 252, 247) 1.6:1", "want": "every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)"}]}
+{"at": "2026-12-26T01:57:51Z", "kind": "carousel", "slug": "evening-2026-12-24-v2", "run": 5, "verdict": "FAIL", "spec": "3aef2b33732d", "fails": []}
+{"at": "2026-12-26T01:58:41Z", "kind": "carousel", "slug": "evening-2026-12-24-v2", "run": 6, "verdict": "FAIL", "spec": "3aef2b33732d", "fails": []}
+{"at": "2026-12-26T01:59:35Z", "kind": "loop", "slug": "evening-2026-12-24-v2-cover", "run": 2, "verdict": "PASS", "spec": "cd3c2abf1fa6", "fails": []}
+{"at": "2026-12-26T02:00:28Z", "kind": "carousel", "slug": "evening-2026-12-24-v2", "run": 7, "verdict": "FAIL", "spec": "e3c6bfe9e4f9", "fails": []}
+{"at": "2026-12-26T02:02:50Z", "kind": "carousel", "slug": "evening-2026-12-24-v2", "run": 8, "verdict": "FAIL", "spec": "2530ec759aad", "fails": []}

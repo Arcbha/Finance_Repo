@@ -34,9 +34,9 @@
  "coverTest": {
   "mode": "own",
   "language": {
-   "medium": "Hand-drawn storybook illustration in flat gouache",
-   "kept": "The drawn contour, warm daylight and soft print grain of the editor's bookmark",
-   "fresh": "A single giant animal, a waterline that carries the news, and a pistachio, coral and cobalt palette"
+   "medium": "Studio photograph with one surreal object",
+   "kept": "The taste sheet's liking for a single bold object on a plain colour field",
+   "fresh": "A phone used as a liquid level, with the type below the picture instead of above it"
   },
   "artwork": {
    "offered": [
@@ -46,19 +46,21 @@
     "20261130-173110-shots-13"
    ],
    "chose": null,
-   "why": "The dancer (shots-42) suits good news, but its ribbons run across the frame where the claim must sit, and a recent cover already used a ribbon with a small figure. The cloud (shots-03) and the flowers (shots-13) do not show a loss turning into a profit.",
+   "why": "The wild option needs a photographed object that says payments at a glance, and none of the artworks considered shows one.",
    "taste": {
-    "from": "20261128-191440-shots-10",
-    "took": "The hand-drawn line, storybook warmth and soft print grain; none of its subject or composition."
+    "from": "20261127-122411-shots",
+    "took": "The poster with one white chicken on flat blue: one subject, one plain field, instant reading."
    }
   },
-  "base": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-a-x2160.png"
+  "base": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-c-x2160.png"
  },
  "motion": {
   "engine": "seedance",
-  "action": "The whale's great head and back rise slightly and settle again where they stand, while the water around its body swells with it, in one steady repeating breath.",
-  "still": "The pistachio sky and all the text fields stay completely still."
+  "action": "The two hands slowly tilt the phone a few degrees and back, and the coral liquid inside leans with it, in one steady repeating cycle.",
+  "still": "The apricot backdrop and all the text fields stay completely still.",
+  "review": "pass: Both hands gently tilt the phone while the coral liquid leans with it, against a still backdrop and text.",
+  "reviewed": "832d3114ac45624d"
  },
- "seedreamAsset": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-a.png",
- "chosenOption": "a"
+ "chosenOption": "c",
+ "seedreamAsset": "studio/posters/evening-2026-12-24-v2-cover/assets/seedream/option-c.png"
 }
