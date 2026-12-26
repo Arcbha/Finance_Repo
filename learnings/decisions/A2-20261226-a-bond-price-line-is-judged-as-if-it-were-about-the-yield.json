@@ -7,6 +7,15 @@
    "key": "81f2ffa8c37c1214",
    "reason": "Sent to the thread: Find the next token and call leaks v2",
    "finding_commit": "638c591004062780680ce96266637a5e9b38ed9a"
+  },
+  {
+   "at": "2026-12-26T10:06:08+00:00",
+   "status": "ADAPTED",
+   "key": "81f2ffa8c37c1214",
+   "reason": "Own version: bond price and yield directions are compared the other way round, with its own message",
+   "finding_commit": "2248860eba5207b476726f16ab23eb3655600de2",
+   "reproduced": "false refusal and the wrong pass both reproduced as tests",
+   "overlap": "none"
   }
  ]
 }

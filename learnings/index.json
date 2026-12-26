@@ -2,11 +2,11 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 3,
+  "ADAPTED": 4,
   "CLOSED": 48,
   "DEFERRED": 6,
   "IMPLEMENTED": 3,
-  "REVIEWED": 11,
+  "REVIEWED": 10,
   "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
@@ -2526,15 +2526,15 @@
    "title": "A bond-price line is judged as if it were about the yield",
    "area": "engine/meaning_words.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "Own version: bond price and yield directions are compared the other way round, with its own message",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T08:21:50+00:00",
-   "updated_at": "2026-12-26T09:36:43+00:00",
+   "updated_at": "2026-12-26T10:06:08+00:00",
    "revision": 1,
    "key": "81f2ffa8c37c1214",
    "files": {
@@ -2551,6 +2551,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T09:36:43+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T10:06:08+00:00",
      "by": "account-1"
     }
    ]
