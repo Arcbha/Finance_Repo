@@ -3774,3 +3774,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-26-v6 slide 7: "higher than the previous record of ₹1.76 lakh crore in 2025" was one word over and repeated slide 6; three paid answers, none accepted.
 - Rule: a figure the check names as told on another slide leaves "the previous record of …", where the sentence is whole without it. It stays everywhere else, and every check runs again.
 - Check: engine/test_told_and_kept.py (`slide_build.drop_told`).
+## E-547 · 2026-12-26 · The review's own sentence was refused for "capped", and a second look was bought on half a correction
+- Symptom: evening-2026-12-18-v2, slide 3. The review wrote a new second line and a new body. The second line was printed; "That capped nine straight trading sessions of gains" was refused with "capped what: the quantity or the price?". The old body the reader had asked about stayed, and the next look (11,182 tokens) asked about it again.
+- Cause: the plain-words check reads every "capped" as a limit.
+- Rule: "capped" followed by sessions, a run, a rally, a streak or gains ends them and needs no "of what". A limit still does.
+- Measured: on the saved reply both lines are printed now. Whether the next look would have passed is unknown; the cover had an open question too (E-508).
+- Check: engine/test_capped_run.py.
