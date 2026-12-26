@@ -8,6 +8,15 @@
    "reason": "Reproduced: 26 of 89 saved repair answers accepted without it and 28 with it, only that slide changes",
    "finding_commit": "d9aa569db4948fa7fbf1b9083b7819d7d5ca6138",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-26T12:14:32+00:00",
+   "status": "IMPLEMENTED",
+   "key": "72139789b1618494",
+   "reason": "E-545",
+   "finding_commit": "c50d930e32ad0711e87dcd1805c59719bbd6445c",
+   "pr": "770",
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet"
   }
  ]
 }
