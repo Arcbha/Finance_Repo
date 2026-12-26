@@ -3728,6 +3728,23 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Measured on the saved answer: it passes now, with no call.
 - Check: engine/test_refused_cover.py.
 
+## E-544 · 2026-12-26 · A headline that opens with "PhonePe’s" named nothing
+- Symptom: evening-2026-12-24-v2 was refused for "PhonePe’s fintech business reverses its net loss".
+- Cause: names are read from the second word of a sentence, since any first word has a capital; E-518 settled only the possessive.
+- Rule: a word with a capital inside it is a name wherever it stands.
+- Check: engine/test_possessive_name.py.
+
+## E-545 · 2026-12-26 · A repair was thrown away for a phrase its own headline says
+- Symptom: two paid rewrites of slide 7 of evening-2026-12-21-v5 were refused for length; both held "of different durations", which the headline says.
+- Rule: when a body is too long, a phrase between two commas goes if the headline or dek already says all of it and it holds no figure, name or "not". Every check runs again.
+- Measured: of 89 saved repair answers 28 are accepted instead of 26, both on this slide. Most refusals for length stay.
+- Check: engine/test_words_that_fit.py (`slide_build.untold`).
+
+## E-546 · 2026-12-26 · The sheet of measured pairs went to the full review at full size
+- Cause: it was added after the other review pictures were made small.
+- Rule: every picture the full review gets is made small first; this one is 660 px wide, and its slide text still reads.
+- Estimated by code only, not confirmed on a paid review.
+- Check: engine/test_small_review.py.
 ## E-550 · 2026-12-26 · A plan code could settle was bought twice, and refused, because the settling lost a pointer
 - Symptom: midday-2026-12-26-v6 (Jakson Powergen) stopped at the plan after 18,840 Sol tokens. The first plan told one fact twice (E-515's case), yet a second call was bought; that one was refused for "2026", which its fact calls "this calendar year", and for a lost effect line.
 - Cause: E-515 took the slide's `kind` away with the old fact, and the plan's `effect` still pointed at the line to be rewritten; a body left to the slide words call was counted as "0 items". And a refused plan was judged again without E-515.
