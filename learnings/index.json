@@ -1,12 +1,13 @@
 {
  "schema": 1,
  "totals": {
+  "ADAPTED": 1,
   "CLOSED": 84,
   "DEFERRED": 9,
   "IMPLEMENTED": 1,
   "REJECTED": 3,
   "REVIEWED": 5,
-  "SUBMITTED": 7,
+  "SUBMITTED": 6,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -5303,15 +5304,15 @@
    "title": "The gold loan story (midday-2026-12-26-v8), tried for free: right facts, words and cover headlines our checks refuse",
    "area": "engine/creative_director.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "Taken with three corrections: a denial must match what is denied and of whom; a promise behind 'not only' or 'no doubt' is still refused; 'What weighs on the Nifty' tells no event",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T16:20:22+00:00",
-   "updated_at": "2026-12-26T16:20:22+00:00",
+   "updated_at": "2026-12-26T17:14:33+00:00",
    "revision": 1,
    "key": "d86ad0faa0094875",
    "files": {
@@ -5337,6 +5338,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T16:20:22+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T17:14:33+00:00",
+     "by": "account-1"
     }
    ]
   },
