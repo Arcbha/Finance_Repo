@@ -1,0 +1,52 @@
+{
+ "slug": "midday-2026-12-26-v7",
+ "answers": {
+  "2": {
+   "what": "Karur Vysya Bank shares closed at ₹308.40 per share on NSE on Thursday, 24 December.",
+   "why": null,
+   "care": "It sets the latest price shareholders see when the market reopens.",
+   "compared_with": "the previous trading session",
+   "fact": "F04"
+  },
+  "3": {
+   "what": "Karur Vysya Bank’s DLite Mobile App services were briefly paused over suspicious IPs and then restored.",
+   "why": "The bank flagged suspicious IPs (internet addresses).",
+   "care": "App users were briefly unable to bank through the app.",
+   "compared_with": null,
+   "fact": "F01"
+  },
+  "4": {
+   "what": "Karur Vysya Bank paused its DLite Mobile App services over suspicious IPs.",
+   "why": "Concern is growing about AI-led cyberattacks on banks.",
+   "care": "Mobile banking customers had to wait and used other channels.",
+   "compared_with": null,
+   "fact": "F09"
+  },
+  "5": {
+   "what": "Karur Vysya Bank shares dipped to a 52-week low of ₹247.62 on 24 December 2025.",
+   "why": null,
+   "care": "It marks the cheapest price buyers paid in the past year.",
+   "compared_with": "the past 52 weeks",
+   "fact": "F06"
+  },
+  "6": {
+   "what": "Karur Vysya Bank shares touched a 52-week high of ₹397.85 on 17 November 2026.",
+   "why": null,
+   "care": "It shows the top price paid in the last year, above Thursday’s close.",
+   "compared_with": "the past 52 weeks",
+   "fact": "F05"
+  },
+  "7": {
+   "what": "Indian Bank’s internet banking services were hit by a prolonged outage.",
+   "why": "The bank said retail and corporate internet banking were unavailable due to maintenance work.",
+   "care": "Retail and corporate customers lost online banking for a stretch.",
+   "compared_with": null,
+   "fact": "F08"
+  }
+ },
+ "left": {
+  "6": [
+   "“52 weeks” is told on slide 5 too: leave it there and tell this slide's own fact"
+  ]
+ }
+}

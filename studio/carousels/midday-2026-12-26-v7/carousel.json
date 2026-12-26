@@ -1,0 +1,322 @@
+{
+  "slug": "midday-2026-12-26-v7",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "who": "its customers",
+      "dek": "The lender briefly stopped its customers from using mobile banking.",
+      "picture": {
+        "subject": "A phone displaying the bank’s mobile banking app in soft focus",
+        "kind": "product",
+        "why": "Shows the service customers temporarily lost without readable screen text."
+      },
+      "title": "Why did Karur Vysya Bank pause its app?",
+      "sub": "The lender briefly stopped its customers from using mobile banking.",
+      "fact": "F01 | Karur Vysya Bank’s DLite Mobile App services were briefly paused over suspicious IPs (internet protocols). | Karur Vysya Bank customers and shareholders | S01 | — | OK · values 01 1",
+      "layout": "centered-poster",
+      "medium": "photo"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F04",
+      "who": "its shareholders",
+      "dek": "At the close, one share was worth ₹308.40, the latest price for its shareholders.",
+      "block": "para",
+      "copy": [
+        "That close compares with the previous session.",
+        "The bank’s market value stood at ₹29,809.19 crore."
+      ],
+      "picture": {
+        "subject": "The NSE stock-exchange building and its trading floor",
+        "kind": "place",
+        "why": "The close is a market event, so the exchange floor is the real place it happens.",
+        "medium": "news photograph with a warm-toned editorial grade"
+      },
+      "heading": "Karur Vysya Bank shares finish Thursday’s session",
+      "fact": "F04 | Karur Vysya Bank shares closed 0.61% at ₹308.40 per share on NSE with a market capitalisation of ₹29,809.19 crore on Thursday, December 24. | Karur Vysya Bank investors | S01 | — | OK · values 0.61% 01 04 1 24 4 ₹29,809.19 ₹308.40",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The share price gives you a reference point, not a reason for the pause.",
+      "pays": "It gives Thursday’s price before the story explains why the service stopped.",
+      "artFact": "A stock trading terminal with its display out of focus: Separates the exchange price from the phone app.",
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Karur Vysya Bank shares finish Thursday’s session",
+        "dek": "At the close, one share was worth ₹308.40, the latest price for its shareholders."
+      },
+      "blockFixed": true,
+      "kicker": "Share price close",
+      "art": "Exterior of a large Indian stock-exchange tower at dusk, glass lobby glowing, busy pavement in foreground, low angle, warm street lighting, overcast sky, no signs or lettering anywhere. No readable text, no numbers, no names, no logos.",
+      "motif": "trading-floor glass and ticker light",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F01",
+      "who": "DLite Mobile App users",
+      "whoTold": true,
+      "dek": "DLite Mobile App users got access back after a brief suspension.",
+      "block": "para",
+      "copy": [
+        "Services paused over suspicious IPs (internet addresses).",
+        "Users returned to the app after the brief pause."
+      ],
+      "picture": {
+        "subject": "A hand holding a smartphone showing a banking app in a café",
+        "kind": "product",
+        "why": "Recovery is about the app working again on a phone, the product customers use.",
+        "medium": "close-up photograph, natural daylight"
+      },
+      "heading": "Karur Vysya Bank restores mobile banking",
+      "fact": "F01 | Karur Vysya Bank’s DLite Mobile App services were briefly paused over suspicious IPs (internet protocols). | Karur Vysya Bank customers and shareholders | S01 | — | OK · values 01 1",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for what bank app pauses mean.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "photo",
+      "openLine": "The trigger was a suspicious internet address, not a confirmed attack.",
+      "pays": "It identifies what prompted the bank to pause the app and confirms access returned.",
+      "artFact": "A temporary barrier lifting in front of a smartphone: Shows access being restored without suggesting money was lost.",
+      "textOn": "plate",
+      "layout": "full-bleed-caption",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Karur Vysya Bank restores mobile banking",
+        "dek": "DLite Mobile App users got access back after a brief suspension."
+      },
+      "blockFixed": true,
+      "kicker": "App pause resolved",
+      "art": "Close-up of one hand holding a smartphone at a wooden café table, thumb resting on a banking screen with a simple green icon, cup of tea beside it, soft window light, shallow depth of field, no lettering or logos visible. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "phone screen and bank glass",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F09",
+      "who": "mobile banking customers",
+      "whoTold": true,
+      "dek": "An internet address helps identify where a connection comes from. Pausing access makes mobile banking customers wait.",
+      "block": "para",
+      "copy": [
+        "Concern over AI-driven cyberattacks is rising.",
+        "Customers needed other ways to bank during the pause."
+      ],
+      "picture": {
+        "subject": "A bank’s server room with network equipment racks",
+        "kind": "place",
+        "why": "The pause was a network security step, and the racks are where connections are filtered.",
+        "medium": "documentary photograph, cool light"
+      },
+      "heading": "Karur Vysya Bank pauses app amid AI security concerns",
+      "fact": "F09 | The temporary suspension of Karur Vysya’s mobile banking services came amid rising concerns around artificial intelligence-led cyberattacks. | | S01 | — | OK · values 01 09 1 9",
+      "kind": "steps",
+      "openLine": "Wider fears do not establish an AI attack or explain the share price.",
+      "pays": "It explains why a suspicious address and a confirmed attack are different things.",
+      "artFact": "Network cables plugged into a router: Shows real equipment that routes internet connections.",
+      "layout": "stack-bottom",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Karur Vysya Bank pauses app amid AI security concerns",
+        "dek": "An internet address helps identify where a connection comes from. Pausing access makes mobile banking customers wait."
+      },
+      "blockFixed": true,
+      "kicker": "AI cyber concerns",
+      "art": "Row of data-centre server racks in a cool blue-lit room, a technician’s silhouette checking a laptop, cable trays overhead, deep perspective down the aisle or brand marks. No readable text, no numbers, no names, no logos.",
+      "motif": "server-rack light",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F06",
+      "who": "people buying Karur Vysya Bank shares",
+      "whoTold": true,
+      "dek": "On 24 December, people buying Karur Vysya Bank shares could pay as little as ₹247.62.",
+      "block": "para",
+      "copy": [
+        "That was the lowest price in 52 weeks.",
+        "Buyers at that low have seen the price fall back from the peak."
+      ],
+      "picture": {
+        "subject": "A hand filling in a share purchase slip at a broker counter",
+        "kind": "place",
+        "why": "The low matters to people buying shares, shown at the counter where they buy.",
+        "medium": "editorial photograph, muted tones"
+      },
+      "heading": "Karur Vysya Bank shares hit their December low",
+      "fact": "F06 | Karur Vysya Bank shares dipped to a 52-week low of ₹247.62 per share on December 24, 2025. | Karur Vysya Bank investors | S01 | — | OK · values 01 06 1 2025 24 52 6 ₹247.62",
+      "kind": "data-art",
+      "openLine": "The low shows only one end of the range.",
+      "pays": "It shows that Thursday’s closing price was not the stock’s low.",
+      "artFact": "An exchange trading screen with unreadable labels: Keeps the historical comparison tied to the share price.",
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Karur Vysya Bank shares hit their December low",
+        "dek": "On 24 December, people buying Karur Vysya Bank shares could pay as little as ₹247.62."
+      },
+      "blockFixed": true,
+      "kicker": "December low",
+      "art": "Indian brokerage counter with a wooden desk, a hand holding a pen over a blank order form, another customer waiting behind, soft fluorescent light, muted green and brown tones. No readable text, no numbers, no names, no logos.",
+      "motif": "desk pen and share slip",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F05",
+      "who": "buyers at the peak",
+      "whoTold": true,
+      "dek": "On 17 November, buyers at the peak paid ₹397.85 per share.",
+      "block": "para",
+      "copy": [
+        "That was the highest price in 52 weeks.",
+        "Buyers at the peak saw the price settle lower by Thursday."
+      ],
+      "picture": {
+        "subject": "A trading terminal screen with rising and falling price lines",
+        "kind": "market",
+        "why": "The peak is a market price, so the trading screen shows where it was set.",
+        "medium": "photograph with screen glow"
+      },
+      "heading": "Karur Vysya Bank shares reach a November high",
+      "fact": "F05 | Karur Vysya Bank shares touched a 52-week high of ₹397.85 per share on November 17, 2026. | Karur Vysya Bank investors | S01 | — | OK · values 01 05 1 17 2026 5 52 ₹397.85",
+      "kind": "chart",
+      "pays": "It supplies the other end of the range and separates price history from cause.",
+      "artFact": "An exchange terminal displaying an unlabelled share price chart: Shows the historical comparison without adding prices or dates to the image.",
+      "layout": "diagonal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Karur Vysya Bank shares reach a November high",
+        "dek": "On 17 November, buyers at the peak paid ₹397.85 per share."
+      },
+      "blockFixed": true,
+      "kicker": "November peak",
+      "art": "Close view of a trading desk monitor showing an abstract line chart rising to a sharp peak and easing back, blurred office background, blue screen glow on a keyboard. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "line-chart glow",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F08",
+      "who": "retail and corporate customers",
+      "whoTold": true,
+      "dek": "The Indian lender said maintenance left retail and corporate customers without online banking.",
+      "block": "para",
+      "copy": [
+        "The outage disrupted both retail and corporate banking operations, affecting more than 1.2 crore customers."
+      ],
+      "picture": {
+        "subject": "An Indian Bank branch and its closed service counter",
+        "kind": "place",
+        "why": "The outage pushed customers to branches, so the branch is the real place.",
+        "medium": "street-level photograph, overcast light"
+      },
+      "heading": "Indian Bank reports internet banking unavailable",
+      "fact": "F08 | Indian Bank's internet banking services were hit by a prolonged outage that disrupted both retail and corporate banking operations, affecting more than 1.2 crore customers. | Indian Bank customers | S02 | — | OK · values 02 08 1.2 2 8",
+      "kind": "sentence",
+      "pays": "It distinguishes a peer’s stated reason for an outage from what Karur Vysya Bank might disclose about costs.",
+      "artFact": "A Karur Vysya Bank branch with the signage out of frame: Shows the lender whose next update could clarify the financial impact.",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Indian Bank reports internet banking unavailable",
+        "dek": "The Indian lender said maintenance left retail and corporate customers without online banking."
+      },
+      "blockFixed": true,
+      "kicker": "Internet banking outage",
+      "art": "Street view of an Indian bank branch entrance with a shuttered service window and a few customers waiting on the pavement, overcast afternoon light, muted colours, no readable signs or logos. No readable text, no numbers, no names, no logos.",
+      "motif": "branch shutter and pavement",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for the next banking app story.",
+      "component": "CTA",
+      "cite": "F01",
+      "who": "banking app users",
+      "whoTold": true,
+      "dek": "Banking app users can learn what a service pause does and doesn’t tell them.",
+      "picture": {
+        "subject": "A customer holding a phone with a banking app screen out of focus",
+        "kind": "product",
+        "why": "Returns to the service readers use themselves."
+      },
+      "heading": "Karur Vysya Bank puts app access in focus",
+      "fact": "F01 | Karur Vysya Bank’s DLite Mobile App services were briefly paused over suspicious IPs (internet protocols). | Karur Vysya Bank customers and shareholders | S01 | — | OK · values 01 1",
+      "follow": true,
+      "cta": "Banking app users can learn what a service pause does and doesn’t tell them.",
+      "layout": "centered-poster",
+      "medium": "photo"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3,
+      4
+    ],
+    "REHOOK 1": null,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-26",
+  "edition": "explained",
+  "lens": "sector",
+  "shape": "case-file",
+  "shapeWhy": "The app pause is the puzzle; the service update and price history show what the evidence can and can’t explain.",
+  "insight": {
+    "line": "The trigger was a suspicious internet address, not a confirmed attack.",
+    "slide": 3
+  },
+  "screenshot": {
+    "slide": 3,
+    "why": "It names the bank and app, explains why access was paused, and says it returned."
+  },
+  "dinnerNumber": {
+    "text": "₹308.40",
+    "slide": 2,
+    "cite": "F04"
+  },
+  "practical": {
+    "companies": [
+      "Karur Vysya Bank"
+    ]
+  },
+  "caption": "Karur Vysya Bank brought its app back, but Thursday’s share price can’t tell you what the pause cost.",
+  "picks": [
+    {
+      "key": "F04",
+      "why": "Thursday’s close anchors the share price while the market is shut."
+    },
+    {
+      "key": "F01",
+      "why": "The brief pause tells you which service was affected and what prompted it."
+    },
+    {
+      "key": "F09",
+      "why": "The wider security concern is not proof of what caused the pause."
+    },
+    {
+      "key": "F06",
+      "why": "The earlier low puts Thursday’s share price in context."
+    },
+    {
+      "key": "F05",
+      "why": "The November high shows the stock had traded higher before Thursday’s close."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}
