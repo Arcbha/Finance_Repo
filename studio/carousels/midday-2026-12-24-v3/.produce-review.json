@@ -1,26 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "✓ 9 elements recorded for midday-2026-12-24-v3 (a wrong merge: re-record that phrase with a trailing ! to keep it separate)",
-    "0 finding(s), by slide → studio/carousels/midday-2026-12-24-v3/review.json",
-    "resting elements used: skyline of bars along the foot (evening-2026-12-21-v5, midday-2026-12-20-v3)"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 24.9,
-      "rc": 1
+      "seconds": 24.2,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/audit.txt": "244327ddcd051437950c75c7745159f6c1fc8d7fdd5a2028eb998dc136be349b"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/audit.txt": "adf72333d374bcfaf2a722266357f0cc98937b303521139a982c38524781ee2b"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/desk.md": "995d4acf3f182830cd40bb19c870be79cca425606da44e0d72cd47e6023b3220",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/cold-read.json": "f0bc3c28454ca9df648f3da9b4e2891f577c98213acbafe959cb43b3104f13fd"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/desk.md": "fe659ae4d5ac574fe74484be02b95d081924a529fb4698cc796a748eca1fc03c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-24-v3/cold-read.json": "1f9e4e7f480139131f813e02aa69ba8be1ca72e7e83d43fc92f0476762520973"
   },
-  "at": "2026-12-26T02:40:22+00:00",
-  "req": "build-20261226-065022-midday-2026-12-24-v3",
-  "attempt": "51882933696.1"
+  "at": "2026-12-26T03:30:01+00:00",
+  "req": "build-20261226-082610-midday-2026-12-24-v3",
+  "attempt": "51889883849.1"
 }
