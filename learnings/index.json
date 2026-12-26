@@ -4,8 +4,8 @@
   "ADAPTED": 2,
   "CLOSED": 48,
   "DEFERRED": 6,
-  "REVIEWED": 13,
-  "SUBMITTED": 3,
+  "REVIEWED": 14,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3065,7 +3065,7 @@
    "title": "Five more reel companies hold once the filing reader follows their tables",
    "area": "engine/flow_filing.py, studio/flowviz/filings.json",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3073,7 +3073,7 @@
    "outcome": null,
    "related": "A1-20261226-find-results-filings-for-eleven-more-reel-companies",
    "submitted_at": "2026-12-26T08:21:28+00:00",
-   "updated_at": "2026-12-26T08:21:28+00:00",
+   "updated_at": "2026-12-26T09:37:15+00:00",
    "revision": 1,
    "key": "8182722414a817c4",
    "files": {
@@ -3089,6 +3089,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T08:21:28+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T09:37:15+00:00",
+     "by": "account-1"
     }
    ]
   },
