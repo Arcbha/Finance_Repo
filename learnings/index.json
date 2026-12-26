@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 3,
+  "ACCEPTED": 2,
   "ADAPTED": 3,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 8,
+  "IMPLEMENTED": 9,
   "REJECTED": 1,
   "REVIEWED": 10,
   "WITHDRAWN": 1
@@ -3303,17 +3303,18 @@
    "title": "A price that moved \"to\" a level can be told the wrong way round",
    "area": "engine/clause_check.py (ways)",
    "priority": "P0",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Second half in PR 768 (E-543)",
    "prs": [
-    766
+    766,
+    768
    ],
-   "outcome": "Offline only",
+   "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:31:17+00:00",
-   "updated_at": "2026-12-26T11:34:00+00:00",
+   "updated_at": "2026-12-26T12:02:06+00:00",
    "revision": 1,
    "key": "2d54dfa0585f9f66",
    "files": {
@@ -3353,6 +3354,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T11:34:00+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T12:02:06+00:00",
      "by": "account-1"
     }
    ]

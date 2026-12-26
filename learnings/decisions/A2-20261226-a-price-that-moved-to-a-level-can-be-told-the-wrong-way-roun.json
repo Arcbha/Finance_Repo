@@ -33,6 +33,15 @@
    "key": "2d54dfa0585f9f66",
    "reason": "Second half in PR 768 (E-543)",
    "finding_commit": "ca6ff447d3668128fe9ed6b0582a7269c314a495"
+  },
+  {
+   "at": "2026-12-26T12:02:06+00:00",
+   "status": "IMPLEMENTED",
+   "key": "2d54dfa0585f9f66",
+   "reason": "E-543",
+   "finding_commit": "ed82242c7cfc558f2125ab548310696dbabadd66",
+   "pr": "768",
+   "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured"
   }
  ]
 }
