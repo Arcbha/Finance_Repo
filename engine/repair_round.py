@@ -674,7 +674,7 @@ def review_findings(d, spec, export=""):
 
     def slide(n):
         return S[n - 1] if isinstance(n, int) and 1 <= n <= len(S) else {}
-    for c in rec.get("confusions") or []:
+    for c in [] if cold_read.minor_question(d, rec) else rec.get("confusions") or []:      # the one small question may stand (E-503)
         n, line, why = c.get("slide"), str(c.get("line", "")), str(c.get("why", ""))
         owner = words_owner(d, spec, n)
         seen = PICTURE.search(line) or re.match(r"the (picture|image|photo)", why, re.I) or NO_PICTURE.search(why)

@@ -651,12 +651,47 @@ def told_twice(rec, d=None):
     return [r for r in kept if not preview(r) and not re.match(r"\W*follow\b[^\d]*$", str(r.get("figure") or ""), re.I)]
 
 
+IN_DOUBT = re.compile(r"(?i)\bwhether\b|\bwhose\b|\beither\b|\bwhich (?:one|of|company|day|date|year)\b|\b(?:could|can|might) (?:also )?(?:be read|mean)\b|"
+                      r"\btwo (?:ways|meanings|different)\b|\bwrong|mislead|misread|contradict|inaccura|mismatch|does(?: not|n[’']t) (?:match|add up|follow)|"
+                      r"\b(?:do|did)(?: not|n[’']t) (?:know|understand)\b|\bno idea\b|\b(?:could|can)(?: ?not|n[’']t)\b|\bcompan(?:y|ies)[’']? names?\b|₹|%|\$|(?<!slide )(?<!slides )\b\d")
+
+
+def latest(d):
+    """the post's saved reading, {} when there is none"""
+    try:
+        rec = json.loads((Path(d) / "cold-read.json").read_text())
+    except (OSError, ValueError):
+        return {}
+    return rec if isinstance(rec, dict) else {}
+
+
+def minor_question(d, rec):
+    """the one small question a post may be ready with, or None (Archit, 2026-12-26: "Allow one minor reader question only when
+    comprehension is confirmed and the reader score is at least 4/5. Financial inaccuracies, misleading claims, missing material
+    context and genuine ambiguity remain blocking."; E-503). The desk, which holds the facts, says in the same review whether the blind
+    reading had the line right and nothing the facts hold is missing (reviewer_words.QUESTION); a review that does not say so keeps the
+    question open. Code only ever refuses: a figure, a cause, two readings, the cover, or anything else still open is never minor"""
+    asked, desk = rec.get("confusions") or [], rec.get("desk")
+    if len(asked) != 1 or not isinstance(asked[0], dict) or told_twice(rec, d) or not isinstance(desk, dict):
+        return None
+    c, said = asked[0], desk.get("question") if isinstance(desk.get("question"), dict) else {}
+    try:
+        good = int(rec.get("score") or 0) >= PASS_SCORE and int(c.get("slide") or 0) > 1 and int(said.get("slide") or 0) == int(c["slide"])
+    except (TypeError, ValueError):
+        return None
+    good = good and said.get("kind") == "minor" and said.get("understood") is True and said.get("missing") in ("", "none", None)
+    good = good and all(len(re.findall(r"\w+", str(rec.get(k, "")))) >= 6 for k in ("what", "why", "soWhat"))
+    good = good and all(str(desk.get(k, "")).upper().startswith("PASS") for k in ("verdict", "voice")) and not desk.get("fixes") \
+        and all(f.get("ok") is True for f in desk.get("figures") or [] if isinstance(f, dict))
+    return c if good and not IN_DOUBT.search(str(c.get("why") or "")) else None
+
+
 def verdict(d, rec):
     out = []
     for k in ("what", "why", "soWhat"):
         if len(re.findall(r"\w+", str(rec.get(k, "")))) < 6:
             out.append(f"the reader could not say {k} in a sentence")
-    for c in rec.get("confusions") or []:
+    for c in [] if minor_question(d, rec) else rec.get("confusions") or []:
         out.append(f"slide {c.get('slide')}: ‘{str(c.get('line', ''))[:60]}’ — {str(c.get('why', ''))[:90]}")
     for r in told_twice(rec, d):
         out.append(f"slides {r.get('slides')}: {r.get('figure')} told twice")

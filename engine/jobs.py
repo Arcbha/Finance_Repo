@@ -652,6 +652,9 @@ def main():
             # Phase 7 P1 (2026-12-19): done = built; publication readiness is its own state, shown in RM Inbox → Studio
             j["publish"] = "needs-repair" if why else "ready"
             j["issues"] = why
+            import cold_read
+            asked = cold_read.minor_question(cd, cold_read.latest(cd))      # allowed, and shown (Archit 2026-12-26, E-503)
+            j["reader_question"] = f"slide {asked.get('slide')}: “{asked.get('line')}” {asked.get('why')}" if asked else ""
             publish_state(A[0], j["publish"], why)
         j["status"] = "done"; j["stage"] = "done"; j.pop("next", None)
         history(j, "done", a.note); save(j, f"job {A[0]}: done")
