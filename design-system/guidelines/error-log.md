@@ -3426,3 +3426,14 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-24-v2 ended needs-repair on one line. The desk had asked for shareholders to be named, the line became "Shareholders can see lending services brought in 18.45% …", and the reader asked why shareholders are looking on.
 - Rule: the sentence stands without its onlookers when another slide names the group (`claims.onlookers`), when slide words are written and before a look that is bought anyway.
 - Check: engine/test_figure_stays.py.
+
+## E-497 · 2026-12-26 · The video model wrote garbled letters behind a cover headline
+- Symptom: evening-2026-12-24-v4's bought cover clip drew red and grey nonsense lettering on the empty sky, right behind the headline. The free reading named it (E-337) but only as a report; the clip was refused by luck, because the letters counted as "the subject passes behind the words".
+- Rule: marks a take draws on empty ground under the words, joined to nothing the picture shows, are covered with the picture's own ground in the take's own shade (`poster.stray_marks`), so a paid clip is saved. Lettering that stays in a clip stops it. A moving subject, or a ground that only drifts in shade, is never touched.
+- Measured: of the 42 saved takes of 26 December the reading named two, both real.
+- Check: engine/test_clip_invention.py.
+
+## E-498 · 2026-12-26 · "Dollar booking rate": a made-up name for the forward premium
+- Symptom: evening-2026-12-24-v4 scored 3 of 5. The plan called the forward premium "the one-year dollar booking rate"; the repair moved the coinage about, and the second look asked again.
+- Rule: the writers' glossary holds the forward premium and its usual coinages with one plain meaning (`studio/glossary.json`, first_draft). The plan and the words call get it when a fact uses the term, a repair gets it when the reader quotes the coinage, and a slide that leaves it unexplained is refused before the render.
+- Check: `clear_copy.unexplained`, engine/test_figure_stays.py.

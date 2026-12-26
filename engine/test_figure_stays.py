@@ -318,3 +318,14 @@ def test_a_group_no_other_slide_names_keeps_its_place():
     import claims
     spec = {"slides": [{"type": "cover"}, {"type": "clip", "who": "shareholders", "dek": "Shareholders can see profit rose 5%.", "copy": []}, {"type": "end"}]}
     assert claims.onlookers(spec) == {} and spec["slides"][1]["dek"].startswith("Shareholders")
+
+
+def test_the_forward_premium_and_its_coinages_have_one_plain_meaning():
+    """"The one-year dollar booking rate dipped below 4%" was asked about twice (evening-2026-12-24-v4, E-498)"""
+    import clear_copy
+    import repair_round
+    asked = repair_round.in_plain_words("reader: “The one-year dollar booking rate dipped below 4%”: 'Dollar booking rate' is jargon")
+    assert "price of dollars bought later" in asked
+    told = lambda dek: clear_copy.unexplained([{"type": "cover"}, {"type": "clip", "heading": "Dollar cover got cheaper", "dek": dek}])
+    assert told("Indian companies booking dollars paid less.")
+    assert not told("The forward premium, the extra cost of fixing today the price of dollars bought later, dipped below 4%.")

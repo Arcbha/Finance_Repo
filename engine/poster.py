@@ -861,12 +861,33 @@ def cut_passes(unit, full, plate, words, bare):
                                or max(line_covered(f, plate, words, rows) for f in unit) > LINE_MAX)))
 
 
+def stray_marks(small, plate, typed):
+    """what a take draws on empty ground under the words, away from everything the picture shows → a mask, or None. The model wrote
+    red and grey letters across a plain sky behind the headline (evening-2026-12-24-v4, E-497). A subject that moves there carries its
+    own outline or is joined to it, and a ground that drifts in shade is no mark: neither is one of these."""
+    import numpy as np
+    import cv2
+    most = np.max([np.abs(f - plate).max(2) for f in small], axis=0)
+    moved = (most > 14).astype(np.uint8)
+    moved = cv2.dilate(cv2.morphologyEx(moved, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)), np.ones((5, 5), np.uint8))
+    grey = plate.mean(2).astype(np.float32)
+    drawn = cv2.dilate((np.hypot(cv2.Sobel(grey, cv2.CV_32F, 1, 0), cv2.Sobel(grey, cv2.CV_32F, 0, 1)) > 60).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    n, label = cv2.connectedComponents(moved)
+    out = np.zeros_like(moved)
+    for k in range(1, n):
+        part = label == k
+        if (part & (most > 60)).sum() >= 30 and (part & typed).any() and (part & drawn).sum() <= 0.01 * part.sum():
+            out[part] = 1
+    return cv2.dilate(out, np.ones((3, 3), np.uint8)) if out.any() else None
+
+
 def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle", stats=None, bare=False, action="", first=0):
     """every frame = the Seedance frame registered onto the plate, with the poster's type (words, their boxes, [data-static])
     laid back on top, still; cut into one seamless loop unit (loop_unit). Frame 0 is the finished poster.
     Returns (frame count, clip-vs-plate Δ at frame 0 after registration, seam ratio, type-over-motion share). stats takes the mode
     used, how far the cut was from the opening (ghost) and the most of the words the subject passed behind in one frame (cross)."""
     import subprocess
+    import cv2
     import numpy as np
     from PIL import Image, ImageFilter
     full = np.asarray(Image.open(full_png).convert("RGB").resize((w, h)), np.float32)
@@ -906,6 +927,13 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
     s_full, s_plate = (np.asarray(Image.fromarray(x.astype("uint8")).resize((216, 270)), np.float32) for x in (full, plate))
     words = np.abs(s_full - s_plate).max(2) > 24
     rows = word_lines(words)
+    stray = stray_marks(small, s_plate, np.abs(s_full - s_plate).max(2) > 10) if bare else None
+    if stray is not None:                                      # the picture's own ground goes back there, still (E-497)
+        hold = np.asarray(Image.fromarray(stray * 255).resize((w, h), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6)), np.float32)[..., None] / 255
+        rim = cv2.dilate(stray, np.ones((9, 9), np.uint8)) > stray      # the take's own shade of that ground, so no patch shows
+        shade = [np.median((f - s_plate)[rim], axis=0) for f in small]
+        reg = [f * (1 - hold) + (plate + x) * hold for f, x in zip(reg, shade)]
+        small = [np.asarray(Image.fromarray(f.clip(0, 255).astype("uint8")).resize((216, 270)), np.float32) for f in reg]
     behind = [changed_share(f, small[0], words) for f in small]
     on_line = [line_covered(f, small[0], words, rows) for f in small]
     name, later = mode, []
@@ -930,7 +958,7 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
         step = sorted(float(np.abs(y - x).mean()) for x, y in zip(shown, shown[1:]))
         seam = float(np.abs(unit[-1][::6, ::6].mean(2) - unit[0][::6, ::6].mean(2)).mean()) / max(.05, step[len(step) // 2])
     if stats is not None:
-        stats.update(loop=mode, ghost=round(ghost, 3), cross=round(cross, 3), line=round(line, 3), cut=name, cuts_left=later)
+        stats.update(stray=stray is not None, loop=mode, ghost=round(ghost, 3), cross=round(cross, 3), line=round(line, 3), cut=name, cuts_left=later)
     # type over motion (E-091: "boxes for texts should be stationary in a way that it does not overlap with animation areas"):
     # share of the take's motion that happens under the type
     motion = np.zeros((h, w), np.float32)
@@ -1086,6 +1114,10 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
             invents = (clip_invention.of_poster(d) or {}).get("invents")
         except Exception as e:  # noqa: BLE001 — a report never costs the loop
             invents = [f"not read: {type(e).__name__}"]
+    # letters the model wrote into the picture: a stop unless the picture's own ground went back over them. On the 42 saved takes of
+    # 26 Dec the reading named two, both real (E-497)
+    lettered = [x for x in invents or [] if x.startswith("lettering the picture never had")] if not stats.get("stray") else []
+    ok = ok and not lettered
     (d / "loop.json").write_text(json.dumps({
         "engine": m["engine"], "model": m.get("model_used"), "action": m.get("action"), "peak": round(peak, 3), "mean": round(mean, 3), "frames": n,
         "seconds": seconds, "retrace_ratio": round(retrace, 3), "rect_window": round(rect_fill, 3),
@@ -1093,13 +1125,16 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
         "clip_delta0": None if delta0 is None else round(delta0, 1), "loop": m.get("loop", "cycle"),
         "seam": None if seam is None else round(seam, 2), "alive": round(alive, 3), "type_over_motion": round(under, 3),
         "ghost": stats.get("ghost"), "cross": stats.get("cross"), "line": stats.get("line"), "crossed": crossed, "cut": stats.get("cut"), "cuts_left": stats.get("cuts_left") or [],
-        "unit_seconds": round(n / fps, 2), "invents": invents, "ok": ok}) + "\n")
+        "unit_seconds": round(n / fps, 2), "stray": bool(stats.get("stray")), "invents": invents, "ok": ok}) + "\n")
     import audit_learn
     audit_learn.after_audit("loop", slug)
     print(f"{'✓' if ok0 else '✗'} {out.relative_to(ROOT)} · {m.get('model_used') or m['engine']} · {n} frames · {seconds:.1f} s · frame 0 vs poster.png Δ {diff:.1f}"
           + ("" if ok0 else " — the loop must open on the finished poster"))
     if invents is not None:
-        print("· the bought take invents " + ("; ".join(invents) if invents else "nothing the picture lacks (lettering, scenery)") + " · report only")
+        print("· the bought take invents " + ("; ".join(invents) if invents else "nothing the picture lacks (lettering, scenery)")
+              + (" · put right: the picture's own ground stands there" if stats.get("stray") else " · scenery is a report only"))
+    if lettered:
+        print("✗ no lettering in the clip · " + lettered[0] + " — take it again: the ground stays empty, no text of any kind (E-497)")
     if delta0 is not None:
         print(f"{'✓' if aligned else '✗'} {'the free loop' if free else 'Seedance clip'} matches the plate · Δ {delta0:.1f}"
               + ("" if aligned else " — the take reframed or restyled the picture: re-brief (camera locked, style kept) or fall back"))
