@@ -326,6 +326,22 @@ def filmed_as_is(d, shown):
         return False
 
 
+def words_crossed(b, page):
+    """a headline word with something thin behind it: the jhumka's chain ran through "Gold", lost in the measure of the whole line
+    (midday-2026-12-25-v4, E-481)"""
+    size, y = int(b.get("size") or 96), int(b.get("y", 0))
+    for i, line in enumerate(b.get("lines") or []):
+        text, at = str(line).replace("*", ""), 0
+        for word in text.split():
+            at = text.index(word, at)
+            w = {"x": round(int(b.get("x", 0)) + at * size * 0.55), "y": y + i * size, "w": max(40, round(len(word) * size * 0.55)), "size": size, "lines": [word]}
+            _, _, spread, edges = ground_under(page, w, "claim")
+            if spread > BUSY or edges > EDGES:
+                return word
+            at += len(word)
+    return ""
+
+
 def make_room(o, page):
     """words that run onto the subject move off it before a plate is laid over the picture. premarket-2026-12-23: the painter set the
     balloon a little higher than briefed, so the dek and its white box hid its top, and the cover animation was bought and refused
@@ -366,6 +382,13 @@ def make_room(o, page):
             continue
         for b in blocks:
             o[b]["y"] = up[b]
+        size = int(o["claim"].get("size") or 96)
+        if crossed := words_crossed(o["claim"], pg):
+            for less in range(size - 4, max(80, size - 16) - 1, -4):        # a little smaller, the word ends before it
+                if not words_crossed({**o["claim"], "size": less}, pg):
+                    o["claim"]["size"] = less
+                    print(f"{o.get('id')} claim: something runs behind “{crossed}” → {less} px")
+                    break
         if k:
             o["art"] = {**(o.get("art") or {}), "shift": k}
         return pg, f"{o.get('id')}: the words ran onto the subject → moved up" + (f", the picture {k} px down" if k else "")
