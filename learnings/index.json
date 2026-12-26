@@ -4,10 +4,9 @@
   "ADAPTED": 2,
   "CLOSED": 44,
   "DEFERRED": 6,
-  "IMPLEMENTED": 1,
   "REVIEWED": 1,
   "SUBMITTED": 13,
-  "VERIFIED": 3,
+  "VERIFIED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2137,8 +2136,8 @@
    "title": "The last one or two reader questions cost about 10,000 tokens a look and rarely end",
    "area": "engine/cold_read.py, engine/recheck.py, engine/repair_round.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "E-503 is in PR 748, being tested, not merged yet. Note for the measuring assignment: reviews made before the rule stay blocked, because their desk part never judged the reader's question. A replay on saved reviews can therefore only estimate, by sorting the questions, and must say so; measured savings come from new reviews. The approved wording: one minor reader question may stay open only when comprehension is confirmed and the reader score is at least 4 of 5; financial inaccuracies, misleading claims, missing material context and genuine ambiguity still block",
    "prs": [
@@ -2147,7 +2146,7 @@
    "outcome": "Not measured yet: only new reviews carry the desk's answer about the question. PR 752 tightens it",
    "related": null,
    "submitted_at": "2026-12-25T22:46:33+00:00",
-   "updated_at": "2026-12-26T07:15:21+00:00",
+   "updated_at": "2026-12-26T08:22:42+00:00",
    "revision": 1,
    "key": "95c7588131287fda",
    "files": {
@@ -2185,6 +2184,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T07:15:21+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T08:22:42+00:00",
+     "by": "account-2"
     }
    ]
   },
