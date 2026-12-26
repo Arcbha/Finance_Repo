@@ -3757,3 +3757,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the desk listed the label code writes among the figures.
 - Rule: the label (day · edition) is never a figure to source. A bare date still is.
 - Check: engine/test_own_facts.py (`cold_read.without_label`).
+
+## E-547 · 2026-12-26 · The review's own sentence was refused for "capped", and a second look was bought on half a correction
+- Symptom: evening-2026-12-18-v2, slide 3. The review wrote a new second line and a new body. The second line was printed; "That capped nine straight trading sessions of gains" was refused with "capped what: the quantity or the price?". The old body the reader had asked about stayed, and the next look (11,182 tokens) asked about it again.
+- Cause: the plain-words check reads every "capped" as a limit.
+- Rule: "capped" followed by sessions, a run, a rally, a streak or gains ends them and needs no "of what". A limit still does.
+- Measured: on the saved reply both lines are printed now. Whether the next look would have passed is unknown; the cover had an open question too (E-508).
+- Check: engine/test_capped_run.py.

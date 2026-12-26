@@ -1405,7 +1405,8 @@ def depth_of(path):
 
 # plain English on explainer slides (editor 2026-11-18: "how were rivals capped? price or quantity … use full English sentences in
 # explainer slides else it will get skipped … 'Volume was the edge'? by whom? … 80% what? … hard to copy what?")
-VAGUE = {r"\bcapped\b(?![^.]*\b(quantit|volume|price|amount|number)\w*)": "capped what: the quantity or the price?",
+# "capped nine straight sessions of gains" ends a run and limits nothing (E-547)
+VAGUE = {r"\bcapped\b(?!(?: [^\s.,;]+){0,4} (?:sessions?|run|rally|streak|gains?)\b)(?![^.]*\b(quantit|volume|price|amount|number)\w*)": "capped what: the quantity or the price?",
          r"^\s*(volume|scale|it|this|they)\b[^.]*\b(edge|next)\b": "whose edge / next for whom? name the subject",
          r"\bhard to copy\b(?![^.]*\b(like|such as|e\.g\.|inhaler|injectable|peptide|biosimilar))": "hard to copy: give the example",
          r"\bway out\b\s*:": "'way out: X' is a fragment; write the sentence"}
