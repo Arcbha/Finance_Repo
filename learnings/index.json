@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 3,
   "REVIEWED": 6,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -3629,6 +3629,41 @@
    ]
   },
   {
+   "id": "A2-20261226-a-picture-refused-as-too-alike-is-ordered-with-the-new-scene",
+   "title": "A picture refused as too alike is ordered with the new scene alone, and a broken last line no longer takes bought pictures back",
+   "area": "engine/repair_round.py, studio/carousels/midday-2026-12-25-v2",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261226-a-picture-bought-again-after-too-alike-still-gets-the-refuse",
+   "submitted_at": "2026-12-26T22:22:50+00:00",
+   "updated_at": "2026-12-26T22:22:50+00:00",
+   "revision": 1,
+   "key": "2000b6b7185c1132",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-picture-refused-as-too-alike-is-ordered-with-the-new-scene/test_other_scene.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-picture-refused-as-too-alike-is-ordered-with-the-new-scene/looks-scene.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-picture-refused-as-too-alike-is-ordered-with-the-new-scene/full.txt"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T22:22:50+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
    "id": "A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s",
    "title": "A plan that uses one fact twice is settled by code and the slide words call",
    "area": "engine/editorial_coordinator.py, engine/slide_build.py",
@@ -6641,9 +6676,9 @@
    "title": "A picture bought again after \"too alike\" still gets the refused scene in its order",
    "area": "engine/repair_round.py (the new picture order), studio/carousels/midday-2026-12-25-v2",
    "priority": "P1",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261226-a-picture-refused-as-too-alike-is-ordered-with-the-new-scene",
    "assigned_at": "2026-12-26T21:16:27+00:00"
   },
   {
