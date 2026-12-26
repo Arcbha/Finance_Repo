@@ -1,0 +1,74 @@
+diff --git a/engine/cold_read.py b/engine/cold_read.py
+index 58203b040..a2eb04de2 100644
+--- a/engine/cold_read.py
++++ b/engine/cold_read.py
+@@ -493,7 +493,7 @@ def echo_part(slug, inline=False):
+     """the measured pairs the freshness half must answer, and their side-by-side sheet (free, engine/sameness.py) → (text, sheet) or ("", None)"""
+     sys.path.insert(0, str(ROOT / "engine"))
+     import sameness
+-    pairs = sameness.asked(slug)[:3]
++    pairs = sameness.asked(slug)              # every pair the rule will ask about: a fourth one, never named to the reader, failed the paid review (E-332)
+     if not pairs:
+         return "", None
+     sheet = sameness.pair_sheet(slug, pairs, folder(slug) / "cold-read" / "measured-pairs.jpg")
+diff --git a/engine/rehearse.py b/engine/rehearse.py
+index 0b87fe176..e1f56aba3 100644
+--- a/engine/rehearse.py
++++ b/engine/rehearse.py
+@@ -265,7 +265,7 @@ import json, sameness
+ L, slug = sameness.ledger(), sys.argv[1]
+ rest = sameness.resting(slug)
+ free = lambda o: [sameness.name(L, e) for e in L["posts"].get(o, {}).get("elements", []) if e not in rest]
+-print(json.dumps([x[0] for o, *_ in sameness.asked(slug)[:3] for x in [free(o)] if x]))"""
++print(json.dumps([x[0] for o, *_ in sameness.asked(slug) for x in [free(o)] if x]))"""
+ 
+ 
+ def shared_names(sb, slug):
+diff --git a/engine/sameness.py b/engine/sameness.py
+index 74292a044..86d5e90e2 100644
+--- a/engine/sameness.py
++++ b/engine/sameness.py
+@@ -468,25 +468,29 @@ def asked(slug):
+ 
+ 
+ def pair_sheet(slug, pairs, out):
+-    """this post's slide beside the other post's measured slide, one row a pair, this post on the left → out, or None"""
++    """this post's slide beside the other post's measured slide, this post on the left → out, or None. One pair a row, two from the fourth
++    pair on: five rows would be shrunk until nobody can read them"""
+     from PIL import Image, ImageDraw
+-    rows = []
+-    for o, _, mine, theirs, _ in pairs:
++    shown = []
++    for o, _, mine, theirs, sim in pairs:
+         a, b = CAR / slug / "out" / f"{mine}.png", CAR / o / "out" / f"{theirs}.png"
+         if a.is_file() and b.is_file():
+-            rows.append([Image.open(f).convert("RGB") for f in (a, b)])
+-    if not rows:
++            shown.append((f"THIS POST slide {int(mine)}", f"{o} slide {int(theirs)} (measured {sim})", [Image.open(f).convert("RGB") for f in (a, b)]))
++    if not shown:
+         return None
+-    w = 480
+-    rows = [[im.resize((w, round(im.height * w / im.width))) for im in r] for r in rows]
+-    h = [max(im.height for im in r) + 40 for r in rows]
+-    sheet = Image.new("RGB", (2 * w + 30, sum(h)), "white")
++    w, across = 480, 2 if len(shown) > 3 else 1
++    shown = [(l, r, [im.resize((w, round(im.height * w / im.width))) for im in ims]) for l, r, ims in shown]
++    rows = [shown[k:k + across] for k in range(0, len(shown), across)]
++    h, wide = [max(im.height for *_, ims in row for im in ims) + 40 for row in rows], 2 * w + 30
++    sheet = Image.new("RGB", (across * wide + (across - 1) * 40, sum(h)), "white")
+     draw, y = ImageDraw.Draw(sheet), 0
+-    for (o, _, mine, theirs, sim), r, hh in zip(pairs, rows, h):
+-        draw.text((10, y + 12), f"THIS POST slide {int(mine)}", fill="black")
+-        draw.text((w + 30, y + 12), f"{o} slide {int(theirs)} (measured {sim})", fill="black")
+-        for k, im in enumerate(r):
+-            sheet.paste(im, (k * (w + 20) + 10, y + 36))
++    for row, hh in zip(rows, h):
++        for c, (left, right, ims) in enumerate(row):
++            x = c * (wide + 40)
++            draw.text((x + 10, y + 12), left, fill="black")
++            draw.text((x + w + 30, y + 12), right, fill="black")
++            for k, im in enumerate(ims):
++                sheet.paste(im, (x + k * (w + 20) + 10, y + 36))
+         y += hh
+     out.parent.mkdir(parents=True, exist_ok=True)
+     sheet.save(out, quality=85)
