@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-plan-that-uses-one-fact-twice-is-settled-by-code-and-the-s",
+ "history": [
+  {
+   "at": "2026-12-26T12:03:28+00:00",
+   "status": "VERIFIED",
+   "main_commit": "18df50db201430841fa4fb27e3beb88b2398494e",
+   "reason": "Actual saved plans, offline: on 8 first plans main settles the repeated fact without a second call, the facts are true and headline, dek and picture are written new. One weak pick: midday-2026-12-26-v7 slide 7 took another bank's outage, the only untold fact left, and the reader asked why it appears.",
+   "after": 4
+  }
+ ]
+}
