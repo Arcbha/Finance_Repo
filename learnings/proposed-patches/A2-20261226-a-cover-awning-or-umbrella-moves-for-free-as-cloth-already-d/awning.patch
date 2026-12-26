@@ -1,0 +1,223 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 655e7cc5..8df1ca04 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -3782,3 +3782,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Cause: the clip model gets the picture without its words, and its order said only that "the text fields" stay still.
+ - Rule: a new cover's order says which area stays empty. A clip already bought keeps its order, so none is bought twice. How many refusals this prevents is unknown until new clips are bought.
+ - Check: engine/test_cover_build.py.
++
++## E-553 · 2026-12-26 · An awning could not move for free
++- Symptom: midday-2026-12-26-v5 passed everything but its bought clip, which lifted the whole awning through the headline.
++- Cause: the free movement knew cloth, curtain, flag and tent, not awning, and would have bent the seller's face under it.
++- Rule: awning, marquee, parasol and umbrella move for free. Code finds the cloth by its own colours and moves only that; the hem drops and comes back, so nothing behind it has to be invented.
++- Check: engine/test_soft_motion.py, on the post's own picture at half size.
+diff --git a/engine/fixtures/covers/awning-plate.jpg b/engine/fixtures/covers/awning-plate.jpg
+new file mode 100644
+index 00000000..640f8b89
+Binary files /dev/null and b/engine/fixtures/covers/awning-plate.jpg differ
+diff --git a/engine/soft_motion.py b/engine/soft_motion.py
+index 725e015c..5ef62e06 100644
+--- a/engine/soft_motion.py
++++ b/engine/soft_motion.py
+@@ -19,13 +19,14 @@ from pathlib import Path
+ PHASE = "18_free_motion"
+ MODEL = "soft-motion"
+ CLOTH = r"cloth|fabric|silk|drapes?|curtains?|flags?|banners?|ribbons?|sails?|tarpaulin"
++AWNING = r"awnings?|marquees?|parasols?|umbrellas?"            # cloth on a frame, with people and goods under it that stay still
+ SWAY = r"balloon|trees?|plants?|flowers?|blossoms?|bouquet|spires?|stems?|leaves|branch(?:es)?|reeds?|grass(?:es)?|sapling|bush|crops?|wheat|stalks?|tent|canopy|wings?"
+ PRESS = r"springs?|coils?|cushions?|mattress|trampoline"      # only when it is pressed: a spring that is a season has no coils
+ PRESSED = r"\b(?:press|compress|squash|squeez|bounc|sink|bob|flex)"
+ RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
+ SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
+ FPS, FRAMES = 25, 75           # one breath of 3 s, seamless by construction; slide 1 plays it back to back
+-STEPS = {"cloth": (3, 4, 5), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30)}     # bend in pixels of the 270-px picture, smallest visible one first
++STEPS = {"cloth": (3, 4, 5), "awning": (4, 5, 6, 7, 8, 9, 10), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30)}     # bend in pixels of the 270-px picture, smallest visible one first
+ PEAK, MEAN = 0.0625, 0.03       # a little over poster.LOOP_PEAK / LOOP_MEAN, so the judged clip never sits on the line
+ W, H = 270, 338
+ 
+@@ -40,7 +41,7 @@ def kind(action):
+     first = re.split(r";|\.|, while | while | as the ", str(action or ""))[0].lower()
+     if re.search(RIGID, first):
+         return None, "the action is a contact, a fall or a flight"
+-    found = [(m.start(), k, m[0]) for k, words in (("cloth", CLOTH), ("sway", SWAY)) if (m := re.search(rf"\b(?:{words})\b", first))]
++    found = [(m.start(), k, m[0]) for k, words in (("cloth", CLOTH), ("awning", AWNING), ("sway", SWAY)) if (m := re.search(rf"\b(?:{words})\b", first))]
+     if re.search(PRESSED, first) and (m := re.search(rf"\b(?:{PRESS})\b", first)):
+         found.append((m.start(), "press", m[0]))
+     if not found:
+@@ -137,6 +138,12 @@ def bend(how, mask, hold, t, amp):
+         wave = lambda b: (np.sin(2 * np.pi * s / (long * .55) - b) * .8 + np.sin(2 * np.pi * s / (long * .31) - 2 * b + 1.3) * .35)  # noqa: E731
+         w = amp * (wave(a) - wave(0)) * soft
+         return -ax[1] * w, ax[0] * w
++    if how == "awning":                             # fixed along its top, its lower edge only ever drops below where it hangs and comes back
++        top, foot, long = ys.min(), ys.max(), max(40.0, np.ptp(xs))
++        down, inside = ease((yy - top) / max(1, .5 * (foot - top))), ease((cv2.distanceTransform(mask, cv2.DIST_L2, 5) - 3) / 24)       # its hem and sides keep their shape
++        wave = lambda b: np.sin(2 * np.pi * xx / (long * 1.1) - b)  # noqa: E731
++        return (amp * (wave(a) - wave(0)) * down * inside * hold,           # never so far that a stripe folds over the next (test_soft_motion)
++                amp * .4 * (1 - np.cos(a)) / 2 * (1 + .6 * wave(a)) * down * hold)
+     foot, top, size = ys.max(), ys.min(), np.sqrt(len(xs))
+     up, breath = np.clip((foot - yy) / max(1, foot - top), 0, 1), (1 - np.cos(a)) / 2
+     if how == "press":                              # down on its foot and back, what sits on it goes with it: never up, where the words are
+@@ -148,23 +155,71 @@ def bend(how, mask, hold, t, amp):
+     return dx * soft, (yy - foot) * .006 * amp * breath * soft
+ 
+ 
+-def frames(img, how, mask, hold, amp, size=None, count=FRAMES):
+-    """the loop's frames, bent from the plate itself (never from the frame before, so nothing softens)"""
++def roof(img, mask):
++    """the cloth of a stall or a held umbrella, without the posts, people and goods under it: in every column the run of the cloth's own
++    colours down from its top, the colours taken from its upper half. Any size; the mask of midday-2026-12-26-v5 held the seller and his
++    parcels too (E-553)"""
++    import cv2
++    import numpy as np
++    h, w = img.shape[:2]
++    solid = np.array([max(map(len, "".join(map(str, row)).split("0"))) for row in mask])      # the longest unbroken run of each row
++    if not solid.any():
++        return np.zeros((h, w), "uint8")
++    top = int(np.argmax(solid > 0))
++    under = next((y for y in range(int(np.argmax(solid)), H) if solid[y] < .6 * solid.max()), H)
++    big = cv2.resize(mask, (w, h), interpolation=cv2.INTER_NEAREST)
++    big[int(under * h / H):] = 0
++    lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB).astype(np.float32)
++    body = cv2.erode(mask, np.ones((7, 7), "uint8"))
++    body[(top + under) // 2:] = 0
++    seen = cv2.resize(lab, (W, H), interpolation=cv2.INTER_AREA)[body > 0]
++    if len(seen) < 200:
++        return np.zeros((h, w), "uint8")
++    cv2.setRNGSeed(1)
++    _, label, tone = cv2.kmeans(seen, 4, None, (3, 20, 1.0), 2, cv2.KMEANS_PP_CENTERS)
++    ground = np.median(lab[: max(1, int(top * h / H) - 4)].reshape(-1, 3), axis=0) if top > 3 else np.full(3, -999.0)
++    tone = tone[(np.bincount(label.ravel(), minlength=4) >= .06 * len(seen)) & (np.linalg.norm((tone - ground) * [.6, 1, 1], axis=1) > 20)]
++    if not len(tone):
++        return np.zeros((h, w), "uint8")
++    off = lambda c: np.linalg.norm((lab - c) * [.6, 1, 1], axis=2)  # noqa: E731
++    near = np.min([off(c) for c in tone], axis=0)
++    cloth = ((near < 34) & (near < off(ground)) & (big > 0)).astype("uint8")
++    cloth = cv2.morphologyEx(cloth, cv2.MORPH_CLOSE, np.ones((9, 9), "uint8"))
++    first = np.argmax(cloth > 0, axis=0)
++    gone = (cloth == 0) & (np.arange(h)[:, None] > first)
++    last = np.where(gone.any(0), np.argmax(gone, axis=0), h)
++    rows = np.arange(h)[:, None]
++    cloth = ((rows >= first) & (rows < last) & (cloth.any(0))).astype("uint8")
++    _, label, stat, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(cloth, cv2.MORPH_OPEN, np.ones((7, 7), "uint8")))
++    return (label == 1 + int(np.argmax(stat[1:, 4]))).astype("uint8") if len(stat) > 1 else np.zeros((h, w), "uint8")
++
++
++def frames(img, how, mask, hold, amp, size=None, count=FRAMES, cloth=None):
++    """the loop's frames, bent from the plate itself (never from the frame before, so nothing softens). cloth: this part alone moves, laid
++    over the untouched picture, so a face right under an awning's edge is covered a little, never bent"""
+     import cv2
+     import numpy as np
+     h, w = img.shape[:2]
+     if size:
+         w, h = size
+         img = cv2.resize(img, size, interpolation=cv2.INTER_AREA)
++    if cloth is not None:
++        cloth = cv2.resize(cloth.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
++        cloth = cv2.GaussianBlur(cloth, (0, 0), 1.2 * w / 1080)
+     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+     for k in range(count):
+         dx, dy = (cv2.resize(v.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) for v in bend(how, mask, hold, k / count, amp))
+-        yield cv2.remap(img, xx - dx * w / W, yy - dy * h / H, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
++        at = xx - dx * w / W, yy - dy * h / H
++        moved = cv2.remap(img, *at, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
++        if cloth is not None:
++            over = cv2.remap(cloth, *at, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)[..., None]
++            moved = np.clip(img * (1 - over) + moved * over + .5, 0, 255).astype("uint8")
++        yield moved
+ 
+ 
+ def make(plate, action, out):
+     """write the loop of the plate → {"action": what it shows, "seconds": …} or {"why": why this cover needs a bought clip}.
+-    out None: only say whether it can be made"""
++    out None: only say whether it can be made."""
+     import cv2
+     import numpy as np
+     import poster
+@@ -175,12 +230,16 @@ def make(plate, action, out):
+     beside = Path(plate).parent / "poster.png"
+     words = under_words(img, cv2.imread(str(beside)) if beside.is_file() else None)
+     mask = subject(img, many=how == "cloth", press=how == "press")
++    cloth = None
++    if how == "awning":
++        cloth = roof(img, mask)
++        mask = (cv2.resize(cloth.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA) > .5).astype("uint8")
+     share = float(mask.mean())
+     if not SMALL <= share <= LARGE:
+         return {"why": f"the {word} takes {share:.0%} of the picture, wanted {SMALL:.0%} to {LARGE:.0%}"}
+-    hold = below(held(img, mask, 3)) if how == "press" else words * (held(img, mask) if how == "cloth" else from_edge(mask))
++    hold = below(held(img, mask, 3)) if how == "press" else words * (held(img, mask) if how == "cloth" else from_edge(mask) if how == "sway" else 1)
+     for amp in STEPS[how]:
+-        grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames(img, how, mask, hold, amp, size=(216, 270))]
++        grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames(img, how, mask, hold, amp, size=(216, 270), cloth=cloth)]
+         peak, mean = poster.loop_motion(grey)
+         if peak >= PEAK and mean >= MEAN and (how != "press" or poster.loop_alive(grey) >= 0.9):
+             break
+@@ -196,18 +255,19 @@ def make(plate, action, out):
+     with subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-",
+                            "-c:v", "libx264", "-crf", "10", "-preset", "veryfast", "-pix_fmt", "yuv444p", str(out)],
+                           stdin=subprocess.PIPE) as p:
+-        for f in frames(img, how, mask, hold, amp):
++        for f in frames(img, how, mask, hold, amp, cloth=cloth):
+             p.stdin.write(f.tobytes())
+         p.stdin.close()
+     if p.returncode:
+         return {"why": "ffmpeg could not write the free loop"}
+     many = word.endswith("s") and word != "canvas"
+-    does = ("press down on their foot and rise back" if many else "presses down on its foot and rises back") if how == "press" else (
+-        ("ripple softly along their folds" if how == "cloth" else "sway and swell gently from their foot") if many
+-        else "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot")
++    does = {"cloth": ("ripples softly along its folds", "ripple softly along their folds"),
++            "awning": ("billows softly in the air, its lower edge stirring", "billow softly in the air, their lower edges stirring"),
++            "sway": ("sways and swells gently from its foot", "sway and swell gently from their foot"),
++            "press": ("presses down on its foot and rises back", "press down on their foot and rise back")}[how][many]
+     rest = "what holds it follows a little, everything else" if hold[:, 0].max() == 0 else "everything else"
+     return {"action": f"The {word} {does} where {'they stand' if many else 'it stands'}, in one steady repeating breath; {rest} stays still.",
+-            "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": how == "press"}
++            "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": how in ("press", "awning")}
+ 
+ 
+ def possible(pdir, action):
+diff --git a/engine/test_soft_motion.py b/engine/test_soft_motion.py
+index 25b01bd0..08cfaf3b 100644
+--- a/engine/test_soft_motion.py
++++ b/engine/test_soft_motion.py
+@@ -21,6 +21,8 @@ BALLOON = "The slack coral balloon cloth slowly swells with the breeze and sinks
+     ("The balloon lifts off the grass and drifts back in a steady cycle.", None),
+     ("The curtain falls over the counter and rises again in a cycle.", None),
+     ("A thin smoke curls from the exhaust while the flag hangs still.", None),
++    ("The giant striped awning swells gently upward with the breeze and settles back where it hangs.", "awning"),
++    ("The umbrella flies up from the counter.", None),
+ ])
+ def test_only_a_soft_thing_that_stays_put_is_moved_for_free(action, how):
+     assert soft_motion.kind(action)[0] == how
+@@ -178,6 +180,29 @@ def test_a_spring_is_pressed_down_and_the_ledge_beside_it_stands(tmp_path):
+     assert far[600:1250, 200:600].mean() > .1 and not far[:, 830:].any() and not far[:560].any()
+ 
+ 
++def test_an_awning_billows_and_the_seller_under_it_keeps_his_face(tmp_path):
++    """midday-2026-12-26-v5 passed everything but its bought clip, whose awning rose through the headline: code did not know the word
++    (E-553). What hangs under the cloth is covered a little by its hem, never bent"""
++    plate = COVERS / "awning-plate.jpg"
++    img, out = cv2.imread(str(plate)), tmp_path / "loop.mp4"
++    cloth = soft_motion.roof(img, soft_motion.subject(img))
++    assert cloth[415:470, 60:480].mean() > .8 and cloth[562:].max() == 0 and cloth[:395].max() == 0      # the stripes; no face, parcel or sky
++    made = soft_motion.make(plate, "The giant striped awning swells gently upward with the breeze and settles back where it hangs.", out)
++    assert made.get("returns") and "awning" in made["action"]
++    clip, got = cv2.VideoCapture(str(out)), []
++    while (frame := clip.read())[0]:
++        got.append(frame[1].astype(int))
++    small = [cv2.cvtColor(cv2.resize(f.astype("uint8"), (216, 270), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for f in got]
++    peak, mean = poster.loop_motion(small)
++    assert peak >= poster.LOOP_PEAK and mean >= poster.LOOP_MEAN and poster.loop_alive(small) >= poster.LOOP_ALIVE
++    moved = np.stack([np.abs(f - got[0]).max(2) for f in got[::8]]).max(0)
++    assert np.percentile(moved[575:], 99) <= 12 and np.percentile(moved[:390], 99) <= 12                 # the seller, his goods and the words' space
++    mask = (cv2.resize(cloth.astype(np.float32), (soft_motion.W, soft_motion.H), interpolation=cv2.INTER_AREA) > .5).astype("uint8")
++    for t in range(12):
++        dx, dy = soft_motion.bend("awning", mask, np.ones(mask.shape, np.float32), t / 12, soft_motion.STEPS["awning"][-1])
++        assert np.gradient(dx, axis=1).max() < 1.05 and dy.min() >= 0       # no stripe folds over the next; the hem never uncovers what it hid
++
++
+ def test_a_fall_below_a_named_days_close_says_of_what():
+     import carousel
+     s = {"type": "clip", "component": "BODY 1"}

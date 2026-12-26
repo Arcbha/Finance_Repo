@@ -5,7 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 1,
   "REVIEWED": 4,
-  "SUBMITTED": 5,
+  "SUBMITTED": 6,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2710,6 +2710,41 @@
      "status": "CLOSED",
      "at": "2026-12-26T12:34:54+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-a-cover-awning-or-umbrella-moves-for-free-as-cloth-already-d",
+   "title": "A cover awning or umbrella moves for free, as cloth already does",
+   "area": "engine/soft_motion.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T13:23:04+00:00",
+   "updated_at": "2026-12-26T13:23:04+00:00",
+   "revision": 1,
+   "key": "a0d35642a0e2c912",
+   "files": {
+    "tests": [
+     "tests/A2-20261226-a-cover-awning-or-umbrella-moves-for-free-as-cloth-already-d/test_soft_motion.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261226-a-cover-awning-or-umbrella-moves-for-free-as-cloth-already-d/awning.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-a-cover-awning-or-umbrella-moves-for-free-as-cloth-already-d/free.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T13:23:04+00:00",
+     "by": "account-2"
     }
    ]
   },
