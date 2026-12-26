@@ -3965,3 +3965,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the loop draws the page as it is now and compares it with poster.png, which only `poster.py render` draws.
 - Rule: `poster.py loop` draws the poster again first when a line it was drawn with is no longer on its page.
 - Check: engine/test_old_words.py.
+
+## E-587 · 2026-12-27 · A cover's repair was told "# words (≤ #)"
+- Symptom: evening-2026-12-26-v2: the review asked for a clearer second line on the cover. Both answers had one sentence over 16 words, both were refused, and the finished post ended needs-repair.
+- Cause: `repair_round.cover_patch` compares faults with their figures blanked out, and handed that blanked text to the second try. The third, short try knew "too many words on the slide" but not "a long dek sentence".
+- Rule: a refusal is told with its real figures, and a sentence that is too long gets the short try as well.
+- Check: engine/test_repair_round.py.

@@ -1389,6 +1389,15 @@ def test_a_cover_dek_with_room_on_its_other_line_is_laid_out_again_by_code():
     assert new is None and "2 line(s) of 40 characters" in why
 
 
+
+def test_a_cover_dek_refused_for_a_long_sentence_is_told_its_length_and_gets_the_short_try():
+    # gold loans, 27 December: both answers were refused for one long sentence, told as "# words (≤ #)", and the post ended there (E-587)
+    long = "RBI is weighing relief for lenders and borrowers because the fall in gold prices hurts what the pledge covers"
+    o = {"claim": {"lines": ["Gold loan growth falls"]}, "dek": {"lines": ["RBI is weighing relief for the lenders. Cheaper gold can cover", "less of what the borrowers of gold loan lenders owe."]}}
+    new, why = rr.cover_patch({"fact": ""}, o, {"dek": [long[:56].rsplit(" ", 1)[0], long[len(long[:56].rsplit(" ", 1)[0]) + 1:]]}, [])
+    assert new is None and "a dek sentence of 19 words (≤ 16" in why
+    assert rr.TOO_LONG.search(why)
+
 def test_a_figure_never_ends_a_line_of_the_cover_dek():
     assert rr.refit(["Oil costs ₹5 lakh crore a year"], 2, 20) == ["Oil costs ₹5 lakh", "crore a year"]
     assert rr.refit(["It costs India ₹5 lakh"], 2, 18) == ["It costs", "India ₹5 lakh"]

@@ -391,10 +391,12 @@ def cover_patch(s1, o, patch, sources, companies=(), others=()):
     import edition
 
     def wrong(t):
-        return {re.sub(r"\d[\d,.]*", "#", x) for x in edition.copy_errors(1, {"title": t["heading"], "dek": t.get("dek", ""),
-                                                                              "fact": s1.get("fact") or ""})}
-    worse = wrong(new) - wrong(old)
-    return ({k: [x.strip() for x in v] for k, v in patch.items()}, "") if not worse else (None, "adds: " + sorted(worse)[0])
+        # keyed without the figures, told with them: "a dek sentence of # words (≤ #" gave the second try no limit to keep (E-587)
+        return {re.sub(r"\d[\d,.]*", "#", x): x for x in edition.copy_errors(1, {"title": t["heading"], "dek": t.get("dek", ""),
+                                                                                 "fact": s1.get("fact") or ""})}
+    was, now_wrong = wrong(old), wrong(new)
+    worse = [now_wrong[k] for k in sorted(now_wrong) if k not in was]
+    return ({k: [x.strip() for x in v] for k, v in patch.items()}, "") if not worse else (None, "adds: " + worse[0])
 
 
 def clip_is_paid(pdir):
@@ -1214,7 +1216,7 @@ def book(d, name, usage):
     step_result.deepseek_call(Path(d).name, name, usage, purpose="repair")
 
 
-TOO_LONG = re.compile(r"\d+ words (?:on the slide|exceed)|the headline names nothing a reader can check")
+TOO_LONG = re.compile(r"\d+ words (?:on the slide|exceed)|a dek sentence of \d+ words|the headline names nothing a reader can check")
 
 
 def copy_fixes(d, spec, per_slide, cover=None):
