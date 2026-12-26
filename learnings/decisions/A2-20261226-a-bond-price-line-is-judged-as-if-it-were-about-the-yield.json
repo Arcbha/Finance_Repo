@@ -16,6 +16,16 @@
    "finding_commit": "2248860eba5207b476726f16ab23eb3655600de2",
    "reproduced": "false refusal and the wrong pass both reproduced as tests",
    "overlap": "none"
+  },
+  {
+   "at": "2026-12-26T10:19:00+00:00",
+   "status": "IMPLEMENTED",
+   "key": "81f2ffa8c37c1214",
+   "reason": "Merged in our own version",
+   "finding_commit": "b3205cb2e3927892d96f8219ba2a306b610a1cc4",
+   "pr": "762",
+   "commit": "2fd5182c281e9b26dd935502ef50f5ca208693e0",
+   "outcome": "Offline only; no paid build measured yet"
   }
  ]
 }
