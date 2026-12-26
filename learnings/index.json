@@ -6,7 +6,7 @@
   "DEFERRED": 6,
   "IMPLEMENTED": 2,
   "REVIEWED": 1,
-  "SUBMITTED": 5,
+  "SUBMITTED": 6,
   "VERIFIED": 2,
   "WITHDRAWN": 1
  },
@@ -2910,6 +2910,35 @@
     {
      "status": "SUBMITTED",
      "at": "2026-12-26T08:21:28+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-main-s-test-for-a-file-is-no-event-fails-since-two-fixes-met",
+   "title": "Main's test for \"a file is no event\" fails since two fixes met",
+   "area": "engine/creative_director.py",
+   "priority": "P2",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T08:21:41+00:00",
+   "updated_at": "2026-12-26T08:21:41+00:00",
+   "revision": 1,
+   "key": "206d7688826c3484",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-main-s-test-for-a-file-is-no-event-fails-since-two-fixes-met/file-noun.patch"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T08:21:41+00:00",
      "by": "account-2"
     }
    ]
