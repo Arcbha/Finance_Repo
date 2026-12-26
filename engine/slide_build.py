@@ -865,7 +865,7 @@ LIMITS = re.compile(r"(?i)\b(?:not|never|no|may|might|could|but|however|although
 TOO_LONG = re.compile(r"words on the slide|three lines hold|a dek sentence of \d+ words|dek [12] sentence(?:s|\(s\))? / \d+ words")
 
 
-# a body over its room often says the heading's figure once more: the sentence that says it is the one to go, so both faults are one (E-510)
+# a body over its room often says the heading's figure once more: the sentence that says it is the one to go, so both faults are one (E-513)
 TOLD_TWICE = re.compile(r"appears in both")
 
 

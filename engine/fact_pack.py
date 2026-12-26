@@ -897,7 +897,7 @@ def top_up(slug, rows, before, need):
         return rows
     texts = independent_sources(source_texts(slug))
     # another article speaks only when a fact already stands on it, and only in a sentence that names whom its headline names: "promoter
-    # Navratanmal Jeetmal Ganna will sell shares worth up to ₹120 crore" is Baanganga Gold's and stood in a post about Jakson (E-511)
+    # Navratanmal Jeetmal Ganna will sell shares worth up to ₹120 crore" is Baanganga Gold's and stood in a post about Jakson (E-514)
     first, stood = next(iter(texts), ""), {s for r in ok() for s in [*(r.get("cited") or []), *(r.get("verified_in") or [])]}
     whose = lambda sid, x: sid == first or sid in stood and bool(set(names(x)) & set(names(texts[sid].partition("\n")[0].removeprefix("# "))) - COMMON)  # noqa: E731
     plain = [{"text": x, "sources": [sid], "own_sentence": True} for sid, t in texts.items() for x in sentences(t)[2 if t.startswith("# ") else 1:]

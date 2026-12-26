@@ -496,7 +496,7 @@ def backs(fact_text, source_text, skip=None, articles=()):
     for who in tellers(source_text):
         fact_text = re.sub(rf"\b{re.escape(who)}(?: [A-Z&][\w&-]*)* (?:says|said|estimates|estimated|expects|notes|noted) (?:that )?", "", fact_text)
     # an aside the article prints word for word, ", powered by Cummins engines,", tells nothing apart: with it in, the range behind it
-    # read as Cummins's, not the generator maker's whose sentence it is (E-511)
+    # read as Cummins's, not the generator maker's whose sentence it is (E-514)
     for aside in ASIDE.findall(fact_text):
         if aside in source_text:
             fact_text, source_text = fact_text.replace(aside, " "), source_text.replace(aside, " ")

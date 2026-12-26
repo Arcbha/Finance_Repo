@@ -3568,13 +3568,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: one copy (`sys.modules["studio_role"]` is the running script), and the server always answers, with the reset time when there is one.
 - Check: engine/test_limit_not_crash.py.
 
-## E-510 · 2026-12-26 · A slide two words over stopped a post, because it also told a figure twice
+## E-513 · 2026-12-26 · A slide two words over stopped a post, because it also told a figure twice
 - Symptom: midday-2026-12-26-v5 stopped at slide 5 after three writer calls: 52 words of 50, and "80 %" in both the dek and the body. Code shortens a slide that is only too long; the second line kept it from trying.
 - Rule: a figure told twice beside a length fault is the same fault (`slide_build.only_long`): the sentence that tells it again goes, and every check must pass on what is left.
 - Measured: the saved answer now passes with no new call.
 - Check: engine/test_limit_not_crash.py.
 
-## E-511 · 2026-12-26 · Another company's promoters stood among the facts of a post
+## E-514 · 2026-12-26 · Another company's promoters stood among the facts of a post
 - Symptom: midday-2026-12-26-v6 (Jakson Powergen's IPO papers) held "promoter Navratanmal Jeetmal Ganna will sell shares worth up to ₹120 crore" as a confirmed fact. That is Baanganga Gold. The planner left it out, and was refused for leaving a fact without a slide.
 - Cause: "files", "IPO" and "Sebi" made four articles about two other companies "related", and a pack one fact short was filled with a sentence from one of them. The article's own fact it lacked (5 to 3,750 kVA) had been dropped, its figure read as Cummins's because of ", powered by Cummins engines,".
 - Rule: filing words make no related story (`edition_flow.EVERY`); another article fills a gap only when a fact already stands on it, with a sentence naming whom its headline names (`fact_pack.top_up`); an aside the article prints word for word takes no figure (`fig_meaning.ASIDE`).
