@@ -2,11 +2,11 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "ADAPTED": 1,
+  "ADAPTED": 2,
   "CLOSED": 57,
   "DEFERRED": 9,
   "IMPLEMENTED": 2,
-  "REVIEWED": 11,
+  "REVIEWED": 10,
   "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
@@ -4288,15 +4288,15 @@
    "title": "The planner still hears two rules about the affected group, and invents \"valuation watchers\"",
    "area": "engine/editorial_coordinator.py, engine/edition.py, engine/slide_build.py, engine/repair_round.py, engine/reviewer_words.py, engine/recheck.py, engine/cold_read.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ADAPTED",
+   "reason": "Own version in PR 765, E-516",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:31:24+00:00",
-   "updated_at": "2026-12-26T10:35:43+00:00",
+   "updated_at": "2026-12-26T10:39:21+00:00",
    "revision": 1,
    "key": "3a581aa1a4e48ea9",
    "files": {
@@ -4316,6 +4316,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T10:35:43+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2026-12-26T10:39:21+00:00",
      "by": "account-1"
     }
    ]

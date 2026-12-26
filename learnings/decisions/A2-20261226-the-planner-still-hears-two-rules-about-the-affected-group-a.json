@@ -7,6 +7,14 @@
    "key": "3a581aa1a4e48ea9",
    "reason": "Sent to the thread: Cut midday and evening post costs v2",
    "finding_commit": "3b627cc414e6f95b2f92942265f20b2038ed4486"
+  },
+  {
+   "at": "2026-12-26T10:39:21+00:00",
+   "status": "ADAPTED",
+   "key": "3a581aa1a4e48ea9",
+   "reason": "Own version in PR 765, E-516",
+   "finding_commit": "a052b2489273e6d448067fb479c6faba252ac6a5",
+   "reproduced": "yes, both rules stand in a deep dive's request"
   }
  ]
 }
