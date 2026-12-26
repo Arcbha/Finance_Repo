@@ -891,7 +891,33 @@
    "state": "needs-repair",
    "issues": [
     "fresh reader: slide 2: ‘EU makes commitments across 144 service subsectors’ — \"Service subsectors\" is not explained here, so I had to guess that it means smaller branch"
-   ]
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 3.0
+     }
+    },
+    "tokens": {
+     "input": 18,
+     "output": 22495,
+     "cache_read": 0,
+     "cache_write": 70263,
+     "total": 92776
+    },
+    "minutes": 3.0,
+    "failovers": 0,
+    "finished": "2026-12-26T17:49:35+00:00",
+    "kind": "evening"
+   }
   },
   {
    "slug": "midday-2026-12-26-v6",
