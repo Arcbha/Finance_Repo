@@ -16,6 +16,16 @@
    "finding_commit": "8e60c6ce4ca6747cfe4da30b3431bfeccd94afd3",
    "reproduced": "on engine 3a1038781: 22 cleared, 21 builds and 5 of 14 posts finish, against 45 of 161 in the headline",
    "overlap": "none"
+  },
+  {
+   "at": "2026-12-26T10:19:10+00:00",
+   "status": "IMPLEMENTED",
+   "key": "61c926178dbccdf0",
+   "reason": "Merged in our own version",
+   "finding_commit": "4cd5abe312850e2d156ecf1c5c7918a8bd3c93cf",
+   "pr": "762",
+   "commit": "2fd5182c281e9b26dd935502ef50f5ca208693e0",
+   "outcome": "Offline only; no paid build measured yet"
   }
  ]
 }
