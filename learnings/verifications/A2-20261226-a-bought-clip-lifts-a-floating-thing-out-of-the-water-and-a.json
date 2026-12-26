@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-bought-clip-lifts-a-floating-thing-out-of-the-water-and-a",
+ "history": [
+  {
+   "at": "2026-12-26T20:04:23+00:00",
+   "status": "VERIFIED",
+   "main_commit": "4a2f74b783ef1652e4f802230a4f11fe16f5003d",
+   "reason": "On main 4a2f74b7: 33 tests of the floating loop, the cleaned picture and the still cover pass. The actual gold loan plate gives a free loop there (bend 2 degrees, peak 7.3%). Account 1's own correction (a balloon stays cloth, what floats down is left to a bought clip) is covered by its tests. Offline; no paid review has seen the loop yet.",
+   "after": 2
+  }
+ ]
+}
