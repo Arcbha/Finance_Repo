@@ -24,6 +24,13 @@
    "finding_commit": "1eb316ba84b2053ae951f59ad4f5e30336063ea9",
    "pr": "768",
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured"
+  },
+  {
+   "at": "2026-12-26T12:34:54+00:00",
+   "status": "CLOSED",
+   "key": "1dc2533601cdc70a",
+   "reason": "independently verified",
+   "finding_commit": "28f0371d69a9bd5538e63284becae72b166bfec2"
   }
  ]
 }

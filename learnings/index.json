@@ -1,12 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "CLOSED": 61,
+  "CLOSED": 79,
   "DEFERRED": 10,
   "REJECTED": 1,
   "REVIEWED": 4,
   "SUBMITTED": 2,
-  "VERIFIED": 18,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2651,8 +2650,8 @@
    "title": "A cover clip set again gets no look of its own, and the words that passed are opened again instead",
    "area": "engine/post_state.py, engine/recheck.py, engine/cold_read.py, engine/carousel.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "E-535, corrected so that a refused cut on unchanged slides is not paid for twice",
    "prs": [
@@ -2661,7 +2660,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:07:26+00:00",
-   "updated_at": "2026-12-26T12:09:17+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 2,
    "key": "cc6c4db35d1aa976",
    "files": {
@@ -2706,6 +2705,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:17+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2936,8 +2940,8 @@
    "title": "A finished carousel never says why its story happened, though its own fact does",
    "area": "engine/clear_copy.py (read)",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "E-533",
    "prs": [
@@ -2946,7 +2950,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:20:28+00:00",
-   "updated_at": "2026-12-26T12:09:22+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "10369404983a9df7",
    "files": {
@@ -2986,6 +2990,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:22+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -2994,8 +3003,8 @@
    "title": "A headline that opens with the company's name is refused as naming nothing",
    "area": "engine/editorial.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "The possessive half is already on main. The other half, a capital inside a word such as PhonePe, is taken",
    "prs": [
@@ -3004,7 +3013,7 @@
    "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T11:36:19+00:00",
-   "updated_at": "2026-12-26T12:23:29+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "a3f65c58aea676e1",
    "files": {
@@ -3038,6 +3047,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:23:29+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3226,8 +3240,8 @@
    "title": "A plan that uses one fact twice is settled by code and the slide words call",
    "area": "engine/editorial_coordinator.py, engine/slide_build.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own version in PR 765, E-515, without the date-in-one-line part",
    "prs": [
@@ -3236,7 +3250,7 @@
    "outcome": null,
    "related": "A1-20261226-settle-a-plan-that-uses-one-fact-twice-and-leaves-another-ou",
    "submitted_at": "2026-12-26T08:53:56+00:00",
-   "updated_at": "2026-12-26T12:03:28+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 2,
    "key": "1c4814079c5dfd2b",
    "files": {
@@ -3282,6 +3296,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:03:28+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3353,8 +3372,8 @@
    "title": "A price that moved \"to\" a level can be told the wrong way round",
    "area": "engine/clause_check.py (ways)",
    "priority": "P0",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Second half in PR 768 (E-543)",
    "prs": [
@@ -3364,7 +3383,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:31:17+00:00",
-   "updated_at": "2026-12-26T12:09:26+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "2d54dfa0585f9f66",
    "files": {
@@ -3415,6 +3434,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:26+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3423,8 +3447,8 @@
    "title": "A repair two words too long repeats what the headline already says",
    "area": "engine/slide_build.py (shorten)",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Reproduced: 26 of 89 saved repair answers accepted without it and 28 with it, only that slide changes",
    "prs": [
@@ -3433,7 +3457,7 @@
    "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T11:36:23+00:00",
-   "updated_at": "2026-12-26T12:23:34+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "72139789b1618494",
    "files": {
@@ -3465,6 +3489,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:23:34+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3687,8 +3716,8 @@
    "title": "Five first plans went back to Sol for faults that were none, and closing lines are compared with the wrong posts",
    "area": "engine/follow.py, engine/editorial_coordinator.py, engine/edition.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "In PR 768 (E-531)",
    "prs": [
@@ -3697,7 +3726,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:57:48+00:00",
-   "updated_at": "2026-12-26T12:09:30+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "d95773d0bb4ff8b0",
    "files": {
@@ -3728,6 +3757,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:30+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -3952,8 +3986,8 @@
    "title": "One test decides whether two names are the same story",
    "area": "engine/carousel.py, engine/sameness.py, engine/motif.py, engine/follow.py, engine/post_cost.py, engine/jobs.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Real fault (E-422 fixed one of the places). Own fix to be written after the milestone builds' stops are fixed; check overlap with E-520 then.",
    "prs": [
@@ -3962,7 +3996,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": "A1-20261226-tell-a-rebuild-from-another-story-of-the-same-day-everywhere",
    "submitted_at": "2026-12-26T08:21:37+00:00",
-   "updated_at": "2026-12-26T12:09:34+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "c919e95462bda281",
    "files": {
@@ -4001,6 +4035,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:34+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -4133,8 +4172,8 @@
    "title": "One word too many on the last slide sends a plan back to Sol",
    "area": "engine/editorial_coordinator.py, engine/meaning_words.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "In PR 768 (E-532)",
    "prs": [
@@ -4143,7 +4182,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:57:52+00:00",
-   "updated_at": "2026-12-26T12:09:38+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "4d48e3deaff4dcfb",
    "files": {
@@ -4174,6 +4213,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:38+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -4182,8 +4226,8 @@
    "title": "\"PAN\" is printed \"pan\" because the facts say \"PANs\"",
    "area": "engine/preflight.py (notes_acronyms)",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "In PR 768 (E-534)",
    "prs": [
@@ -4192,7 +4236,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:36:47+00:00",
-   "updated_at": "2026-12-26T12:09:42+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 2,
    "key": "ca3c9b0807cc79a6",
    "files": {
@@ -4231,6 +4275,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:42+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -4358,8 +4407,8 @@
    "title": "Right corrections were thrown away after a review, and the attempt ended",
    "area": "engine/repair_round.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "In PR 768 (E-542)",
    "prs": [
@@ -4368,7 +4417,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": "A2-20261226-two-checks-refused-every-repair-of-one-slide-and-siemens-end",
    "submitted_at": "2026-12-26T11:18:02+00:00",
-   "updated_at": "2026-12-26T12:09:46+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "f7e8622aa788e7b1",
    "files": {
@@ -4402,6 +4451,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:46+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -4410,8 +4464,8 @@
    "title": "Serious reader questions in new words get past the code's half of the minor-question rule",
    "area": "engine/cold_read.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "E-537",
    "prs": [
@@ -4420,7 +4474,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": "A2-20261226-what-the-minor-reader-question-rule-saves-and-the-check-it-m",
    "submitted_at": "2026-12-26T08:22:34+00:00",
-   "updated_at": "2026-12-26T12:09:50+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "49c17d9a89fe184a",
    "files": {
@@ -4460,6 +4514,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:50+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -4754,8 +4813,8 @@
    "title": "The full review sends the same picture names three times and an oversized comparison sheet",
    "area": "engine/small_review.py, engine/cold_read.py, engine/recheck.py",
    "priority": "P3",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "The smaller pairs sheet is taken; its slide text still reads. The repeated names were not reproduced: 0 repeats on all 17 posts with a pairs sheet at our checkout, so that half is left out",
    "prs": [
@@ -4764,7 +4823,7 @@
    "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T11:36:31+00:00",
-   "updated_at": "2026-12-26T12:23:38+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "d6f28a3d034c5384",
    "files": {
@@ -4796,6 +4855,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:23:38+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -4876,8 +4940,8 @@
    "title": "The planner still hears two rules about the affected group, and invents \"valuation watchers\"",
    "area": "engine/editorial_coordinator.py, engine/edition.py, engine/slide_build.py, engine/repair_round.py, engine/reviewer_words.py, engine/recheck.py, engine/cold_read.py",
    "priority": "P2",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Own version in PR 765, E-516",
    "prs": [
@@ -4886,7 +4950,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:31:24+00:00",
-   "updated_at": "2026-12-26T12:03:31+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "3a581aa1a4e48ea9",
    "files": {
@@ -4922,6 +4986,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:03:31+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -4978,8 +5047,8 @@
    "title": "The Transline cover says the company brings shares, though only owners sell",
    "area": "studio/carousels/midday-2026-12-26-v5",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Checked again on main: slide 7 reads 'Plan your bid by December 30.'",
    "prs": [
@@ -4988,7 +5057,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:18:24+00:00",
-   "updated_at": "2026-12-26T12:23:42+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 2,
    "key": "abab908f3fcbe070",
    "files": {},
@@ -5037,6 +5106,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:23:42+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -5045,8 +5119,8 @@
    "title": "Three fixes left of the combined set, for the pull request after 768",
    "area": "engine (combined patch)",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "The three left are in PR 770, the first and third in part",
    "prs": [
@@ -5055,7 +5129,7 @@
    "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T11:18:15+00:00",
-   "updated_at": "2026-12-26T12:23:46+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 4,
    "key": "d8d19bd05fe1542d",
    "files": {
@@ -5093,6 +5167,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:23:46+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -5101,8 +5180,8 @@
    "title": "Two checks refused every repair of one slide and Siemens ended needing repair",
    "area": "engine/repair_round.py, engine/claims.py, engine/settle_words.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "E-536",
    "prs": [
@@ -5111,7 +5190,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T08:29:54+00:00",
-   "updated_at": "2026-12-26T12:09:53+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 1,
    "key": "1d32447f16d91ee4",
    "files": {
@@ -5144,6 +5223,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:53+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -5211,8 +5295,8 @@
    "title": "A 52-week low of December 2025 is told as this December's",
    "area": "engine/event_words.py",
    "priority": "P0",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "In PR 768 (E-539)",
    "prs": [
@@ -5221,7 +5305,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:43:49+00:00",
-   "updated_at": "2026-12-26T12:09:57+00:00",
+   "updated_at": "2026-12-26T12:34:54+00:00",
    "revision": 2,
    "key": "1dc2533601cdc70a",
    "files": {
@@ -5257,6 +5341,11 @@
      "status": "VERIFIED",
      "at": "2026-12-26T12:09:57+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-26T12:34:54+00:00",
+     "by": "account-1"
     }
    ]
   },
