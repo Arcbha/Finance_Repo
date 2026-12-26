@@ -158,7 +158,7 @@ def similar(a, b):
         return f"{len(ca & cb) / len(ca | cb):.2f} word overlap"
     grams = lambda ws: {tuple(ws[k:k + NGRAM]) for k in range(len(ws) - NGRAM + 1)}
     for g in grams(wa) & grams(wb):
-        if len(_content(g) - READERS) >= 2:
+        if len(_content(g) - READERS - {"can", "see"}) >= 2:      # "can see what the" is how every such line is built, nobody's own words (E-464)
             return f"the phrase \"{' '.join(g)}\""
     return None
 

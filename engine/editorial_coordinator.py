@@ -449,6 +449,9 @@ def still_open(slides, problems):
 PREVIOUS_CLOSE = re.compile(r"(?i)(\d%) (below|above) (?:its|the|their) previous close\b")
 
 
+TAIL = re.compile(r"(?i)\s+(?:updates?|news|coverage|stories|explainers?)\.?$")
+
+
 def local_repairs(plan, problems, n, notes, slug, skeleton):
     """fixes that need no model call (GPT: repair only the invalid fields): a pick no slide cites is dropped when ≥ 3 picks
     stay, a price move takes the level its own fact prints, and a cover headline over its words is said shorter ("0.1% below its previous
@@ -468,6 +471,16 @@ def local_repairs(plan, problems, n, notes, slug, skeleton):
                 break
     if any(map(LONG_DEK.match, problems)):
         plan, problems = short_deks(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
+    if any("slide 3's follow line repeats the last slide's head" in p for p in problems):      # "… order updates" beside "… earnings updates" (E-464)
+        trial = json.loads(json.dumps(plan))
+        was = str(trial["follow"]["last"])
+        trial["follow"]["last"] = TAIL.sub(".", was)
+        if trial["slides"][-1].get("heading") == was:
+            trial["slides"][-1]["heading"] = trial["follow"]["last"]
+        now = validate(trial, n, notes, slug, skeleton) if trial["follow"]["last"] != was else problems
+        if len(now) < len(problems) and set(now) <= set(problems):
+            print(f"· the last slide's line no longer repeats slide 3's: {trial['follow']['last']}")
+            plan, problems = trial, now
     unused = [m[1] for p in problems for m in [re.match(r"picks: (.+) picked but on no slide", p)] if m]
     if unused and len(problems) == 1:
         drop = {k.strip() for k in unused[0].split(",")}
@@ -726,6 +739,7 @@ UNIT = {"paise", "paisa", "rupees", "points", "bps", "percent", "cent", "crore",
 TIGHT = r"\s+(?:(?:[a-z]+)\s+){0,2}?(?:by\s+|at\s+|to\s+)?" + APPROX.replace("(?:", "(?:", 1) + r"?\s*([+−-]?₹?\d[\d,]*(?:\.\d+)?%?)"
 
 
+DAY = re.compile(r"(?i)\b\d{1,2}(?:st|nd|rd|th)?(?=\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b)")
 DATES = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b(?:\s+\d{4})?")
 
 
@@ -756,6 +770,7 @@ def figure_problems(k, slide, fact, key):
     low = DATES.sub(" date ", fact.lower())          # "18 Dec" is a date, never a figure a label owns
     out = []
     for kind, text in segments(slide):
+        text = DAY.sub(lambda m: " " * len(m[0]), text)              # "On 18 December" beside "gains of over 18%" is no figure without its "over" (E-464)
         for m in edition.NUMBER.finditer(text):
             tok = m.group()
             bare = tok.lstrip("+−-")
@@ -770,7 +785,7 @@ def figure_problems(k, slide, fact, key):
                 if owned and bare not in owned and elsewhere and any(("%" in o) == ("%" in bare) for o in owned):
                     out.append(f"slide {k}: \"{lab} {tok}\" — fact `{key}` gives {lab} {owned[0]} and {bare} to "
                                f"{elsewhere}; a figure keeps its owner")
-            if kind == "prose" and re.search(r"(?i)" + APPROX + r"\s*(?:by\s+)?[+−-]?" + re.escape(bare) + r"(?!\d)", fact) \
+            if kind == "prose" and re.search(r"(?i)" + APPROX + r"\s*(?:by\s+)?[+−-]?" + re.escape(bare) + r"(?![\d%])", fact) \
                     and not re.search(r"(?i)" + APPROX + r"\s*(?:by\s+)?$", text[:m.start()].rstrip("+−- ")):
                 out.append(f"slide {k}: fact `{key}` gives about {bare} — keep the approximation (~ or about) in the words")
     return list(dict.fromkeys(out))
