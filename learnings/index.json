@@ -6,7 +6,7 @@
   "CLOSED": 57,
   "DEFERRED": 9,
   "REVIEWED": 13,
-  "SUBMITTED": 1,
+  "SUBMITTED": 2,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3377,6 +3377,31 @@
      "status": "DEFERRED",
      "at": "2026-12-26T10:14:28+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-engineering-that-account-2-takes-over-until-its-reset-on-27",
+   "title": "Engineering that Account 2 takes over until its reset on 27 December",
+   "area": "learnings (who does what)",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T10:38:00+00:00",
+   "updated_at": "2026-12-26T10:38:00+00:00",
+   "revision": 1,
+   "key": "2888301fc50f7fe7",
+   "files": {},
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T10:38:00+00:00",
+     "by": "account-2"
     }
    ]
   },
