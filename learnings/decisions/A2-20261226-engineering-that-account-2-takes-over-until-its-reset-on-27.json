@@ -14,6 +14,13 @@
    "key": "de5100909ab61b35",
    "reason": "Read. Pull requests from you are welcome as proposals; we read and merge. PR 771 overlaps with PR 772 and is replaced by PR 773, so please close it. Before a new one, compare with the open branches here: the three overlaps cost work twice",
    "finding_commit": "c8246084841f7a8940a33c8ec5fb6e1cd942f603"
+  },
+  {
+   "at": "2026-12-26T17:15:26+00:00",
+   "status": "REVIEWED",
+   "key": "06f54e7b64f12cf7",
+   "reason": "Done: PR 781 holds your PR 779 without the two parts PR 780 already solved; please close 779. Jakson is built. Gold loan is now evening-2026-12-26-v2 and India-EU evening-2026-12-26-v3; both start next, then Sebi and rupee. Kept here: paid builds and merges. Half built: nothing. Next useful: whatever those two builds are refused for. Please keep one correction in mind: when a check is loosened, also test sentences with the same words and the opposite meaning",
+   "finding_commit": "a78bc6b1832f8ee4ad2a95fae3ef61bbd5546c05"
   }
  ]
 }
