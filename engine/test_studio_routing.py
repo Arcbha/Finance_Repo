@@ -270,6 +270,16 @@ class CarouselUsageTests(unittest.TestCase):
             self.assertEqual(carousel_usage.build_phase({"kind": "revise", "note": "Cover option a"}), "cover-selection")
             self.assertEqual(carousel_usage.build_phase({"kind": "revise", "note": "Update slide 3"}), "revision")
 
+    def test_a_story_never_takes_the_title_of_another_story_of_its_day(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(carousel_usage, "ROOT", Path(temp)):
+            entries = [{"slug": "midday-2026-12-25-v4", "title": "Baanganga Gold"}, {"slug": "midday-2026-12-25-v7", "title": "A poster", "kind": "poster"}]
+            post = Path(temp) / "studio/carousels/midday-2026-12-25-v7"
+            post.mkdir(parents=True)
+            self.assertEqual(carousel_usage.story_title("midday-2026-12-25-v4", entries), "Baanganga Gold")
+            self.assertEqual(carousel_usage.story_title("midday-2026-12-25-v7", entries), "midday-2026-12-25-v7")
+            (post / "subject.json").write_text(json.dumps({"title": "", "urls": ["https://x.test/a/wind-turbine-duty-relief-11798090977053.html"]}))
+            self.assertEqual(carousel_usage.story_title("midday-2026-12-25-v7", entries), "Wind turbine duty relief")
+
     def test_deepseek_keeps_currency_and_does_not_infer_spend_from_a_top_up(self):
         before = {"balance": {"currency": "USD", "total": "3.20"}}
         after = {"balance": {"currency": "USD", "total": "3.15"}}

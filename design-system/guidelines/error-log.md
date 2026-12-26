@@ -3519,6 +3519,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Measured on every saved plan answer: of the nine recent stories that stopped at the plan on their first attempt, all but the thin gold one (midday-2026-12-26-v3) pass today's checks.
 - Check: engine/test_cover_pointer.py.
 
+## E-520 · 2026-12-26 · Five stories of one day were shown as one failed post
+- Symptom: RM Inbox → Usage by post showed Baanganga Gold with 8 attempts, 127.9K tokens and "failed". It was certified in 4 attempts and 102,614 tokens; the rest belonged to midday-2026-12-25-v3, -v5, -v6 and -v7.
+- Cause: a usage receipt keeps the slug without its -v number and took its title from any post of that day. "5/3 attempts measured" came from counting readings, not attempts.
+- Rule: a story is its whole slug, read from the build id. The page groups by that, and `carousel_usage.story_title` never borrows a neighbour's title. The result, the latest attempt and the cost against target are shown apart.
+- Check: engine/test_studio_routing.py; rm-inbox tests/studio.py.
 ## E-505 · 2026-12-26 · A list of two was refused only after the pictures were paid for
 - Symptom: postmarket-2026-12-17-v2 stopped at the render: slide 6 "numbered with 2 items (3–5)". The plan had three lines, the words call wrote two, and nothing counted them until both covers and six pictures were bought.
 - Rule: the words stage counts a list as the audit does, on every slide before the closing pair (`slide_build.list_count`). A list one or two short takes the plan's own line whose figures the slide does not tell yet (`fill_list`, free); only when none fits is the writer asked again.
