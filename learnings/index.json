@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 2,
+  "ACCEPTED": 1,
   "CLOSED": 79,
   "DEFERRED": 11,
-  "IMPLEMENTED": 3,
+  "IMPLEMENTED": 4,
   "REJECTED": 3,
   "REVIEWED": 6,
   "WITHDRAWN": 1
@@ -5203,15 +5203,17 @@
    "title": "The order for a cover clip never says that the words' space must stay empty",
    "area": "engine/cover_build.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "In PR 773 (E-560). Effect unknown until new clips are bought",
-   "prs": [],
-   "outcome": null,
+   "prs": [
+    773
+   ],
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet",
    "related": null,
    "submitted_at": "2026-12-26T13:23:00+00:00",
-   "updated_at": "2026-12-26T15:04:08+00:00",
+   "updated_at": "2026-12-26T15:17:11+00:00",
    "revision": 1,
    "key": "ae7c0428330a2b6b",
    "files": {
@@ -5234,6 +5236,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T15:04:08+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-26T15:17:11+00:00",
      "by": "account-1"
     }
    ]

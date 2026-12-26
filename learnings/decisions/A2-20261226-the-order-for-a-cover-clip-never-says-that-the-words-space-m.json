@@ -7,6 +7,15 @@
    "key": "ae7c0428330a2b6b",
    "reason": "In PR 773 (E-560). Effect unknown until new clips are bought",
    "finding_commit": "6210dc999374c454001ad5ffb7180cd2ab6ee506"
+  },
+  {
+   "at": "2026-12-26T15:17:11+00:00",
+   "status": "IMPLEMENTED",
+   "key": "ae7c0428330a2b6b",
+   "reason": "E-560",
+   "finding_commit": "c01c28e8a66b6fff54157888ad74823ae030e983",
+   "pr": "773",
+   "outcome": "Merged; all engine tests pass. No paid build has run with it yet"
   }
  ]
 }
