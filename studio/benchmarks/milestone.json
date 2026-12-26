@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T19:06:16+00:00",
+ "at": "2026-12-26T19:53:25+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -12,21 +12,21 @@
   "repeats": 0
  },
  "now": {
-  "in_a_row": 0,
-  "certified": 0,
-  "attempts": 0,
-  "tokens_per_post": null,
-  "usd_per_post": null,
-  "reader_lowest": null,
+  "in_a_row": 1,
+  "certified": 1,
+  "attempts": 3,
+  "tokens_per_post": 148159,
+  "usd_per_post": 0.205,
+  "reader_lowest": 5,
   "repeats": 0,
   "passed": false
  },
  "all": {
   "stories": 7,
-  "certified": 3,
-  "attempts": 21,
-  "tokens_per_post": 211684,
-  "usd_per_post": 0.3417,
+  "certified": 4,
+  "attempts": 22,
+  "tokens_per_post": 161919,
+  "usd_per_post": 0.2563,
   "reader_lowest": 4,
   "repeats": 0
  },
@@ -100,11 +100,11 @@
   {
    "slug": "evening-2026-12-26-v3",
    "title": "India-EU trade deal and duty-free exports",
-   "state": "needs-repair",
-   "attempts": 2,
-   "tokens": 135537,
+   "state": "certified",
+   "attempts": 3,
+   "tokens": 148159,
    "usd": 0.205,
-   "reader": 4,
+   "reader": 5,
    "repeats": 0,
    "why": ""
   }
