@@ -3214,6 +3214,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: making a scratch copy is tried four times over 13 seconds before it counts as broken.
 - Check: engine/test_plan_small_faults.py (`test_a_busy_git_is_asked_again`).
 
+## E-466 · 2026-12-26 · The replay stopped at a fault a real build mends free
+- Symptom: midday-2026-12-20-v3 and evening-2026-12-21-v5 stopped at the render on "Swipe →", hard to read on the picture. The second flipped between machines, because it sits at the limit of 3:1.
+- Cause: after a failed render a build's repair round first runs `engine/autofix.py`, which leaves the cue off when no ink reads there (E-399). The replay ran only the stage itself.
+- Rule: a replay does the free, code-only half of the repair round once, then renders again. The half that asks a model stays out, so nothing is cleared on words nobody wrote.
+- Check: engine/test_borrowed_cover.py (`test_a_failed_render_first_gets_what_code_settles_free`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
