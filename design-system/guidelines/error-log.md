@@ -3189,6 +3189,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Known limit: evening-2026-12-21-v5's "Swipe →" measures 3.0:1 against a limit of 3:1, so the same files pass on one machine and fail on another.
 - Check: engine/test_replay_of_its_day.py (`test_the_lent_cover_plan_never_moves`).
 
+## E-462 · 2026-12-26 · A page heading and a piece of advice filled the gold story's fact count
+- Symptom: midday-2026-12-26-v3 paid for two plans (19,836 tokens) and stopped. Two of its six facts could not carry a slide: "MCX gold price down nearly 30%Notably, Gold has …" and "Gold should be part of a diversified portfolio with an allocation of approximately 5% to 10% …".
+- Cause: a heading run into the next sentence was seen only after a letter or a full stop, not after a percentage (found by Account 2). Facts were checked for price targets, not for what a reader should own.
+- Rule: a percentage followed at once by a capitalised word is glued. A sentence that tells readers what to buy, how much to own or for how long is held (`fact_pack.ADVICE`), whoever says it.
+- Check: engine/test_glued_heading.py.
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.
