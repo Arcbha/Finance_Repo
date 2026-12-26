@@ -1568,74 +1568,6 @@
  ],
  "Follow slide": [
   {
-   "post": "postmarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-19T00:48:25Z",
-   "changed": 14,
-   "changes": [
-    {
-     "path": "slides[1].palette.accent",
-     "from": null,
-     "to": "#AE3426"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#F9FAFC"
-    },
-    {
-     "path": "slides[2].palette.accent",
-     "from": null,
-     "to": "#0F6E5C"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#EEE8F6"
-    },
-    {
-     "path": "slides[3].palette.accent",
-     "from": null,
-     "to": "#0F6E5C"
-    },
-    {
-     "path": "slides[3].palette.ground",
-     "from": null,
-     "to": "#E2F2EE"
-    },
-    {
-     "path": "slides[4].palette.accent",
-     "from": null,
-     "to": "#0F6E5C"
-    },
-    {
-     "path": "slides[4].palette.ground",
-     "from": null,
-     "to": "#EEE8F6"
-    },
-    {
-     "path": "slides[5].palette.accent",
-     "from": null,
-     "to": "#0F6E5C"
-    },
-    {
-     "path": "slides[5].palette.ground",
-     "from": null,
-     "to": "#F9FAFC"
-    },
-    {
-     "path": "slides[6].palette.accent",
-     "from": null,
-     "to": "#0F6E5C"
-    },
-    {
-     "path": "slides[6].palette.ground",
-     "from": null,
-     "to": "#EEE8F6"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-19",
    "kind": "carousel",
    "at": "2026-12-19T18:18:26Z",
@@ -1849,6 +1781,34 @@
      "path": "slides[6].dek",
      "from": "The railway caterer's board meets on 28 December to consider a FY27 dividend.",
      "to": "The railway caterer's board meets on 28 December for a FY27 payout."
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-24-v2",
+   "kind": "carousel",
+   "at": "2026-12-26T14:33:08Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[7].cta",
+     "from": "Prospective shareholders can learn who gets paid when shares change hands.",
+     "to": "Prospective shareholders will learn what the company adds to its papers."
+    },
+    {
+     "path": "slides[7].dek",
+     "from": "Prospective shareholders can learn who gets paid when shares change hands.",
+     "to": "Prospective shareholders will learn what the company adds to its papers."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "Follow The Rupee Magazine to see where IPO money goes.",
+     "to": "Follow The Rupee Magazine for PhonePe's next filing."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine to see where IPO money goes.",
+     "to": "Follow The Rupee Magazine for PhonePe's next filing."
     }
    ]
   }

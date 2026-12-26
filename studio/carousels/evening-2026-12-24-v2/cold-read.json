@@ -1,10 +1,10 @@
 {
-  "export": "f21e7308a3bddf3ebdd32161bc9101cdf32e9ad25bbb09c2b501ea1e8fdffacc",
+  "export": "964d40efd9df7105746ecedf016ca112b0217f3a30a465a6c624ffdbbfdf28e6",
   "reader": "sonnet",
-  "at": "2026-12-26T11:39:01+00:00",
-  "what": "PhonePe made a ₹201 crore net profit in April–September 2026, after losing ₹1,684 crore in the same months a year earlier.",
-  "why": "The slides don't state a direct cause, but they show revenue up 24.9% to ₹4,889 crore and more money left after direct costs (₹3,781 crore against ₹2,828 crore).",
-  "soWhat": "PhonePe may list in early 2027 and I could then trade its shares, but the IPO money would go to the existing shareholders who are selling, not to the company.",
+  "at": "2026-12-26T14:35:13+00:00",
+  "what": "PhonePe made a ₹201 crore net profit in April–September 2026, compared with a ₹1,684 crore loss a year earlier, and has updated its draft IPO papers with these results.",
+  "why": "The slides show revenue up 24.9% and a higher profit after direct costs, but they don't directly say what turned the loss into a profit.",
+  "soWhat": "I could be able to buy PhonePe shares if it lists, possibly in early 2027, but the IPO money would go to the selling shareholders rather than the company, and another updated filing is likely first.",
   "score": 5,
   "confusions": [],
   "repeats": [],
@@ -74,26 +74,14 @@
       },
       {
         "slide": 1,
-        "figure": "₹201 crore net profit",
+        "figure": "₹201 crore",
         "fact": "F01",
         "ok": true
       },
       {
         "slide": 1,
-        "figure": "₹1,684 crore loss",
+        "figure": "₹1,684 crore",
         "fact": "F01",
-        "ok": true
-      },
-      {
-        "slide": 1,
-        "figure": "April–September, a year earlier",
-        "fact": "F01",
-        "ok": true
-      },
-      {
-        "slide": 1,
-        "figure": "24 December · Evening",
-        "fact": "none",
         "ok": true
       }
     ],
@@ -101,7 +89,7 @@
     "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 1's figures and period match F01, and the loss comparison makes the swing clear."
+    "why": "Slide 1's figures and period match F01, its date matches the edition, and slide 8 has no faults."
   },
   "freshness": {
     "elements": [
@@ -138,24 +126,22 @@
     "verdict": "PASS",
     "why": "The new picture shows neither resting element."
   },
-  "motion": {
-    "review": "pass: Both hands tilt the phone back and forth, the coral liquid shifts with it, and backdrop and text stay still."
-  },
   "recheck": {
     "slides": [
-      1
+      1,
+      8
     ],
-    "first": "9f1c03ae652916f8"
+    "first": "f21e7308a3bddf3e"
   },
   "files": {
-    "01.mp4": "ad3bc1cc65cc7af4185765b3e9f7b5dcc412f3b0a45e6bce598f29f206c0add6",
+    "01.mp4": "51b5068d3be5e8553cb58e74fc9e3415e9017b54ca03fecfee0f98f9ef74eb27",
     "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
     "03.png": "4bff7fd8fe67306cb145b4459196c83065ec381d04cbf7cf64363c73aa2d5201",
     "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
     "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
     "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
     "07.png": "160b0beeb83f59c2791dd6688c4bbe28042ff3ee4bb7487622c167887555edea",
-    "08.png": "2510719f29a9d0c83aed8f20c02793b6f2aa33968b71b208155992ee2844a5be"
+    "08.png": "27a2d91065d702cfa0074bed431b3490bc474e126739d2ee3f736d634720354b"
   },
   "looks": {
     "1": "879923da020d1533",
@@ -176,5 +162,6 @@
     "F06": "2116abd4cb4e9f2f",
     "F07": "6df9fe6763783f97"
   },
+  "cover": "38b32c43d75658db",
   "rules": 1
 }
