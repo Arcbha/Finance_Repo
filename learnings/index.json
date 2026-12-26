@@ -6,7 +6,7 @@
   "CLOSED": 61,
   "DEFERRED": 9,
   "REVIEWED": 10,
-  "SUBMITTED": 3,
+  "SUBMITTED": 4,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -4560,6 +4560,39 @@
      "status": "CLOSED",
      "at": "2026-12-26T10:35:18+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261226-the-full-review-sends-the-same-picture-names-three-times-and",
+   "title": "The full review sends the same picture names three times and an oversized comparison sheet",
+   "area": "engine/small_review.py, engine/cold_read.py, engine/recheck.py",
+   "priority": "P3",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-26T11:36:31+00:00",
+   "updated_at": "2026-12-26T11:36:31+00:00",
+   "revision": 1,
+   "key": "d6f28a3d034c5384",
+   "files": {
+    "patches": [
+     "proposed-patches/A2-20261226-the-full-review-sends-the-same-picture-names-three-times-and/review-sends-twice.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261226-the-full-review-sends-the-same-picture-names-three-times-and/measure.py",
+     "benchmarks/A2-20261226-the-full-review-sends-the-same-picture-names-three-times-and/results.txt"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T11:36:31+00:00",
+     "by": "account-2"
     }
    ]
   },

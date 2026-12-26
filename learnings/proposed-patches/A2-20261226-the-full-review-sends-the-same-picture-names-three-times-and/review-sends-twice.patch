@@ -1,0 +1,76 @@
+diff --git a/engine/cold_read.py b/engine/cold_read.py
+index 99950ab3..9d2f03ee 100644
+--- a/engine/cold_read.py
++++ b/engine/cold_read.py
+@@ -494,7 +494,7 @@ def fresh_part(slug, rebuild=False, inline=False):
+         ids += [e for e in L["posts"].get(p, {}).get("elements", []) if e not in ids]
+     rest = sameness.resting(slug)
+     part = FRESH.format(recent=(d / "recent.jpg").relative_to(ROOT),
+-                        vocab="; ".join(sameness.name(L, e) for e in ids[:80]) or "(none yet)",
++                        vocab="; ".join(dict.fromkeys(sameness.name(L, e) for e in ids[:80])) or "(none yet)",
+                         rest="; ".join(sameness.name(L, e) for e in rest) or "(none)")
+     asked, _ = echo_part(slug, inline)
+     return part.replace("\nAdd one more key to the same JSON object:", asked + "\nAdd one more key to the same JSON object:", 1) if asked else part
+diff --git a/engine/recheck.py b/engine/recheck.py
+index 69b09a2b..aeda7407 100644
+--- a/engine/recheck.py
++++ b/engine/recheck.py
+@@ -208,7 +208,7 @@ def parts(slug, job, attached):
+         L = sameness.ledger()
+         ids = list(dict.fromkeys(e for p in sameness.recent(slug, 10) for e in L["posts"].get(p, {}).get("elements", [])))
+         rest += FRESH.format(pictures=", ".join(map(str, job["pictures"])), recent=", attached." if attached else f": Read {rel(recent)}.",
+-                             vocab="; ".join(sameness.name(L, e) for e in ids[:80]) or "(none yet)",
++                             vocab="; ".join(dict.fromkeys(sameness.name(L, e) for e in ids[:80])) or "(none yet)",
+                              rest="; ".join(sameness.name(L, e) for e in sameness.resting(slug)) or "(none)")
+         more.append(("Recent posts", recent))
+         keys.append("freshness")
+diff --git a/engine/small_review.py b/engine/small_review.py
+index 3b8817c2..d5d111c8 100644
+--- a/engine/small_review.py
++++ b/engine/small_review.py
+@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "engine"))
+ 
+ PHASE = "21_small_review"
+ SLIDE_W, RECENT_W, TILE_W, ACROSS = 768, 1120, 380, 4
++PAIRS_W = 660                                          # two slides a row: 330 px each, still larger than on the sheet of recent posts
+ AGAIN = "Your blind reading is saved and stays as it is. Now judge the same slides against what you could not see before."
+ SHORT = "\nBe brief: every sentence you write has at most 20 words, and nothing comes before or after the JSON object."
+ 
+@@ -80,8 +81,8 @@ def shrink(messages, folder):
+         return out
+     second = rest[0]
+     third = [{"label": "Slide 3", "path": rel(reading[3])}] if 3 in reading else []
+-    others = [{**im, "path": rel(small(full(im["path"]), folder, RECENT_W, "recent-small.jpg"))} if im["label"] == "Recent posts" else im
+-              for im in second["images"]]
++    size = {"Recent posts": (RECENT_W, "recent-small.jpg"), "Measured pairs": (PAIRS_W, "pairs-small.jpg")}
++    others = [{**im, "path": rel(small(full(im["path"]), folder, *size[im["label"]]))} if im["label"] in size else im for im in second["images"]]
+     nums = ", ".join(str(n) for n, _ in slides)
+     intro = (f"You read slide(s) {nums} of this carousel blind; that reading is saved, stays as it is, and stands at the end of this message. "
+              f"The sheet \"Slides\" above shows slide(s) {nums} again, small: judge the pictures on it{', and slide 3 on its larger copy' if third else ''}, "
+diff --git a/engine/test_small_review.py b/engine/test_small_review.py
+index ed36e709..7de1d718 100644
+--- a/engine/test_small_review.py
++++ b/engine/test_small_review.py
+@@ -53,6 +53,22 @@ def test_the_second_question_gets_every_slide_once_on_a_sheet(post):
+     assert second["text"].index("Be brief") < second["text"].index("=== DESK PACK")
+ 
+ 
++def test_the_measured_pairs_come_small_and_no_name_twice(post, monkeypatch):
++    names = {f"E{i}": f"capitol dome with ribbon {i % 3}" for i in range(9)}
++    monkeypatch.setattr(sameness, "recent", lambda slug, n: ["old"])
++    monkeypatch.setattr(sameness, "ledger", lambda: {"elements": {k: {"name": v} for k, v in names.items()}, "posts": {"old": {"elements": list(names)}}})
++    pairs = post / "studio/carousels/p/cold-read/measured-pairs.jpg"
++
++    def measured(*a):
++        pairs.parent.mkdir(parents=True, exist_ok=True)
++        Image.new("RGB", (990, 1920)).save(pairs)
++        return 'The sheet "Measured pairs" above shows each pair.', pairs
++    monkeypatch.setattr(cold_read, "echo_part", measured)
++    second = cold_read.inline_messages("p", True)[1]
++    assert Image.open(post / {i["label"]: i for i in second["images"]}["Measured pairs"]["path"]).size == (660, 1280)
++    assert all(second["text"].count(x) == 1 for x in set(names.values()))
++
++
+ def test_a_recheck_of_two_slides_is_under_its_target(post):
+     folder = post / "studio/carousels/p/cold-read"
+     cold_read.frames(folder.parent)
