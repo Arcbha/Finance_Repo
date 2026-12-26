@@ -344,3 +344,11 @@ def test_a_table_row_the_review_wrote_as_text_is_a_row(tmp_path):
     clean, why = repair.check_patch(slide, got[2], [])
     assert not why and clean["rows"][0]["change"] == "100% of face value"
     assert repair_round.as_row("{not a row") == "{not a row" and repair_round.as_row("A plain line.") == "A plain line."
+
+
+def test_the_follow_slide_names_the_month_not_the_day():
+    import repair_round
+    s = {"line": "Follow The Rupee Magazine for the next dividend decision."}
+    assert repair_round.on_follow_slide(s, "Owners can watch the 28 December meeting.") == "Owners can watch the December meeting."
+    assert repair_round.on_follow_slide(s, "The board meets on 28 December 2026.") == "The board meets in December."
+    assert repair_round.on_follow_slide(s, "Owners still await a decision.") == "Owners still await a decision."

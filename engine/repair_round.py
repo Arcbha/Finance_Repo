@@ -1596,10 +1596,16 @@ def group_inside(dek, who, spec=None, n=0):
 FOLLOW_WORDS = 24                                  # carousel.follow_problems: one line and the follow
 
 
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+
 def on_follow_slide(s, dek):
     """whole sentences only, as many as the follow slide holds beside its follow line: one word over cost the round its other repairs too
     (midday-2026-12-20-v2, E-341)"""
     from carousel import words
+    # the follow slide prints no figure: "the 28 December meeting" cost midday-2026-12-26-v2 the whole round (E-499)
+    dek = re.sub(rf"\b([Oo])n \d{{1,2}} ({MONTHS})\b(?: \d{{4}})?", lambda m: ("I" if m[1] == "O" else "i") + "n " + m[2], dek)
+    dek = re.sub(rf"\b\d{{1,2}} ({MONTHS})\b(?: \d{{4}})?", r"\1", dek)
     parts = re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", dek.strip())
     while len(parts) > 1 and words(f"{s.get('line', '')} {' '.join(parts)}") > FOLLOW_WORDS:
         parts.pop()

@@ -3441,6 +3441,7 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-499 · 2026-12-26 · The review's table rows were refused because they came as text
 - Symptom: midday-2026-12-26-v2 stopped after its first look with three small faults open, though the review had written the answer to every one. Two answers were table rows written as text, `{"name": …, "value": …}`, and refused with "a row lost its name"; the third named the 28 December meeting, which stands in the verified background of the slide's own fact, and was refused as a new figure.
 - Rule: a row written as text is read as a row (`repair_round.as_row`), and the figures of a fact's verified background are open to the review's own words, as they are to the first draft.
+- The follow slide prints no figure, so a day the review names there becomes its month (`repair_round.on_follow_slide`); the free rehearsal found this one.
 - Measured: the saved review of that post now settles all seven slides with no writer call.
 - Check: engine/test_figure_stays.py.
 
