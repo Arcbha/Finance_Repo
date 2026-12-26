@@ -3764,3 +3764,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: "capped" followed by sessions, a run, a rally, a streak or gains ends them and needs no "of what". A limit still does.
 - Measured: on the saved reply both lines are printed now. Whether the next look would have passed is unknown; the cover had an open question too (E-508).
 - Check: engine/test_capped_run.py.
+
+## E-548 · 2026-12-26 · Five right sentences of the paid review were refused by checks that misread them
+- Symptom: of 153 slides the review's desk reworded since 25 December, 13 were still refused in whole or in part. Eight refusals were right or a matter of length. Five were wrong: "gaining over 18%" read as "% of what", "₹26,300 crore of that" under one sum, "cash-free" said as "without its cash", six IPOs' joint sum taken for the heading's company, and a table's row of words moved into the line above.
+- Rule: each check knows that one case and still refuses its neighbours: two sums above "that", any other "without" beside a figure, a sum the line does not count itself, a table row with a figure.
+- Measured: 845 saved slides give the same 1,112 findings before and after. No saved look is counted: only one of the five was followed by a look on the same line.
+- Check: engine/test_paid_words_kept.py.
