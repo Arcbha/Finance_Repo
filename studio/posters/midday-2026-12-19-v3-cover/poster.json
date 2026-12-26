@@ -1,0 +1,63 @@
+{
+ "slug": "midday-2026-12-19-v3-cover",
+ "title": "",
+ "story": "midday-2026-12-19-v3",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "midday-2026-12-19-v3",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "created": "2026-12-19",
+ "references": [],
+ "concepts": [],
+ "moves": [],
+ "newMove": "",
+ "fonts": {
+  "display": "Inter",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "20%",
+   "cite": "notes.md F02"
+  },
+  {
+   "text": "1%",
+   "cite": "notes.md F01"
+  }
+ ],
+ "coverTest": {
+  "mode": "own",
+  "language": {
+   "medium": "Studio still-life photograph",
+   "kept": "One oversized everyday office object, alone on a plain field",
+   "fresh": "The towel-backed government chair, a stretched steel stem and a pistachio backdrop"
+  },
+  "artwork": {
+   "offered": [
+    "20261128-191440-shots-43",
+    "20261130-173110-shots-03",
+    "20261130-173110-shots-12"
+   ],
+   "chose": null,
+   "why": "The wild option needs an object that says Indian government office at a glance, and none of the offered pictures has one.",
+   "taste": {
+    "from": "20261130-173110-shots-02",
+    "took": "A single office object made monumental on an empty ground"
+   }
+  },
+  "base": "studio/posters/midday-2026-12-19-v3-cover/assets/seedream/option-c-x2160.png"
+ },
+ "motion": {
+  "engine": "seedance",
+  "action": "The large white towel over the chair back softly swells and settles along its folds where it hangs, as if under a ceiling fan, in one steady repeating breath.",
+  "still": "The label, claim and dek, the pistachio backdrop, and the chair, stem and base stay still."
+ },
+ "seedreamAsset": "studio/posters/midday-2026-12-19-v3-cover/assets/seedream/option-c.png",
+ "chosenOption": "c"
+}

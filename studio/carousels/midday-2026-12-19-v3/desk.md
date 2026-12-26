@@ -1,0 +1,36 @@
+
+## Final · combined review (2026-12-26T00:18:47+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 3fbf4c5511c845a5
+
+- Fix slide 2: Say the commission recommends pay; staff do not yet receive it.
+- Fix slide 3: Put the headline in past tense, since the panel was formed over a year ago.
+- Fix slide 7: Drop the unverified claim about the start date from the dek.
+
+Why: Figures match, but slides 2, 3 and 7 need accurate tense and claims.
+Cold read: FAIL — 8 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 4 fixes
+
+## Final · combined review (2026-12-26T00:20:09+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 181d37324b5eedc7
+
+
+Why: Slide 7's figures and name match F11; only its repetitive dek gets an optional clearer line.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-26T00:21:15+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 02145b4515d5011d
+
+
+Why: Slide 7 matches F11, and the repeated line about the panel's role is gone.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

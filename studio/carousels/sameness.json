@@ -541,7 +541,8 @@
     "headline and numbered three-row list over a photo strip at the foot",
     "follow line under a picture band",
     "headline and body over a full-width photo band at the foot",
-    "picture band across the top under the wordmark"
+    "picture band across the top under the wordmark",
+    "photo band across the top under the wordmark, headline and body below"
    ],
    "concepts": [
     "block",
@@ -644,7 +645,8 @@
     "centred headline and body with round badge under the picture, slide 3",
     "dusk office tower photo band at the foot, slide 5",
     "text block on top with a photo band along the foot",
-    "lamp-lit trading room with curved desk of screens"
+    "lamp-lit trading room with curved desk of screens",
+    "office chair with towel before a steel desk in the picture band"
    ],
    "concepts": [
     "block",
@@ -4988,7 +4990,8 @@
     "big headline on photo cover",
     "serif headline on cover",
     "headline in white box over picture on cover",
-    "white text box laid over the cover art"
+    "white text box laid over the cover art",
+    "headline on a pale plate card over a studio photo cover"
    ],
    "concepts": [
     "cover",
@@ -8130,7 +8133,9 @@
   },
   "E921": {
    "name": "board room table with an empty chair and a desk calendar stand",
-   "aliases": [],
+   "aliases": [
+    "empty boardroom table with folders and chairs"
+   ],
    "concepts": [
     "board",
     "calendar",
@@ -9379,7 +9384,9 @@
   },
   "E1016": {
    "name": "plain seamless studio backdrop behind a single prop on the cover",
-   "aliases": [],
+   "aliases": [
+    "plain seamless studio backdrop behind a single prop"
+   ],
    "concepts": [
     "backdrop",
     "cover",
@@ -10824,6 +10831,92 @@
     "point",
     "silhouett",
     "wall"
+   ]
+  },
+  "E1130": {
+   "name": "blue office chair draped with a white towel, centre right of cover",
+   "aliases": [],
+   "concepts": [
+    "blue",
+    "centre",
+    "chair",
+    "cover",
+    "drap",
+    "office",
+    "towel",
+    "white"
+   ]
+  },
+  "E1131": {
+   "name": "domed government building facade in the picture band",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "dom",
+    "facade",
+    "government",
+    "photo",
+    "zone"
+   ]
+  },
+  "E1132": {
+   "name": "elderly man and clerk at an office counter",
+   "aliases": [],
+   "concepts": [
+    "clerk",
+    "counter",
+    "elderly",
+    "figure",
+    "office"
+   ]
+  },
+  "E1133": {
+   "name": "rural family seated among grain sacks in a courtyard",
+   "aliases": [],
+   "concepts": [
+    "among",
+    "courtyard",
+    "family",
+    "grain",
+    "rural",
+    "sack",
+    "seat"
+   ]
+  },
+  "E1134": {
+   "name": "family browsing fridges and washing machines in a showroom",
+   "aliases": [],
+   "concepts": [
+    "brows",
+    "family",
+    "fridg",
+    "machin",
+    "showroom",
+    "wash"
+   ]
+  },
+  "E1135": {
+   "name": "domed government building facade in the picture band",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "dom",
+    "facade",
+    "government",
+    "photo",
+    "zone"
+   ]
+  },
+  "E1136": {
+   "name": "domed government building facade in the picture band",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "dom",
+    "facade",
+    "government",
+    "photo",
+    "zone"
    ]
   }
  },
@@ -13239,6 +13332,32 @@
     "dusk office tower photo band at the foot, slide 5",
     "queue of people at an outdoor registration table",
     "open canopy on poles over seated clerks"
+   ]
+  },
+  "midday-2026-12-19-v3": {
+   "elements": [
+    "E598",
+    "E1130",
+    "E1016",
+    "E039",
+    "E1136",
+    "E041",
+    "E1132",
+    "E1133",
+    "E1134",
+    "E921"
+   ],
+   "phrases": [
+    "headline on a pale plate card over a studio photo cover",
+    "blue office chair draped with a white towel, centre right of cover",
+    "plain seamless studio backdrop behind a single prop",
+    "photo band across the top under the wordmark, headline and body below",
+    "domed government building facade in the picture band",
+    "office chair with towel before a steel desk in the picture band",
+    "elderly man and clerk at an office counter",
+    "rural family seated among grain sacks in a courtyard",
+    "family browsing fridges and washing machines in a showroom",
+    "empty boardroom table with folders and chairs"
    ]
   }
  }

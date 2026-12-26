@@ -6,13 +6,22 @@
    "stage": "start",
    "at": "2026-12-26T00:06:20Z",
    "note": "/midday 2026-12-19"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T00:21:53Z",
+   "note": "controller"
   }
  ],
  "command": "/midday 2026-12-19",
  "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-26T00:06:20Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-26T00:21:53Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "publish": "needs-repair",
+ "issues": [
+  "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+ ]
 }

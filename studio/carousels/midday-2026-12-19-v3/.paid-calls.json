@@ -1,0 +1,423 @@
+{
+ "facts-44f0a07046fd9ef853fb": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T00:06:23+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "reply": {
+   "id": "203413d0-2739-47d5-9798-6888032f2c22",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Morgan Stanley estimates the Centre's salary and pension bill could rise by up to 1% of GDP under the Eighth Pay Commission, a report dated 19 December 2026 says.\", \"who\": \"Indian retail investors tracking fiscal and consumption themes\", \"sources\": [\"S01\"], \"why\": \"the Eighth Pay Commission will revise government pay and pensions, with arrears largely driving the cost\", \"background\": \"Morgan Stanley is a global investment bank; the Eighth Central Pay Commission will set pay for central government staff\", \"compare\": \"a 10% bill increase implies about 0.5% of GDP\"}, {\"id\": \"F02\", \"text\": \"Morgan Stanley projects a 10-20% increase in the central government's wage and pension bill, covering around 4.85 million employees and 6.87 million pensioners.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"the Eighth Pay Commission is set to revise government pay and pensions\", \"background\": \"The Eighth Central Pay Commission will recommend new pay and pension scales for central government staff\", \"compare\": \"the current bill before the revision\"}, {\"id\": \"F03\", \"text\": \"A 10% increase in the wage and pension bill could mean a gross fiscal cost of around 0.5% of GDP over FY2028-29, including arrears, per Morgan Stanley.\", \"who\": \"Indian retail investors watching the fiscal deficit\", \"sources\": [\"S01\"], \"why\": \"higher wages and pensions plus about 18 months of arrears add to the bill\", \"background\": \"Arrears are back pay owed from the date a pay revision takes effect\", \"compare\": \"about 0.2% of GDP annualised plus 0.3% from arrears\"}, {\"id\": \"F04\", \"text\": \"Assuming implementation begins in July 2027 and arrears are spread evenly over FY2028 and FY2029, Morgan Stanley sees the gross fiscal impact in FY2028 at around 0.3% of GDP.\", \"who\": \"Indian retail investors tracking fiscal consolidation\", \"sources\": [\"S01\"], \"why\": \"implementation from July 2027 and evenly spread arrears shape the FY2028 cost\", \"background\": \"The Eighth Pay Commission's recommendations are due around early May 2027\", \"compare\": \"a 10% increase implies about 0.5% of GDP over FY2028-29\"}, {\"id\": \"F05\", \"text\": \"Morgan Stanley expects the government to keep its fiscal deficit target steady at 4.3% of GDP in FY2028 rather than allow extra spending to widen the deficit.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"the government is expected to prefer a steady deficit target over an expansion\", \"background\": \"The fiscal deficit is the gap between government spending and revenue\", \"compare\": \"the existing FY2028 target of 4.3% of GDP\"}, {\"id\": \"F06\", \"text\": \"The pay revision could put 30-50 basis points of pressure on the fiscal deficit in FY2028, which the Centre could offset by 20-30 basis points through stronger tax collections and rationalisation of non-interest and subsidy spending.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"higher pay and pension outlays add to the fiscal deficit in FY2028\", \"background\": \"Basis points are one-hundredth of a percentage point of GDP\", \"compare\": \"the 4.3% of GDP FY2028 deficit target\"}, {\"id\": \"F07\", \"text\": \"Morgan Stanley expects medium-term fiscal consolidation to stay aligned with the government's target of bringing debt to 50%, plus or minus 1%, of GDP by FY2031.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"the government aims to keep medium-term consolidation on its debt target path\", \"background\": \"Government debt as a share of GDP is the measure of fiscal health here\", \"compare\": \"the target of 50%, plus or minus 1%, of GDP by FY2031\"}, {\"id\": \"F08\", \"text\": \"Higher salaries and pension payments are expected to support urban consumption, particularly spending on vehicles and consumer durables, with arrears possibly bringing forward purchases as after the Sixth and Seventh Pay Commissions.\", \"who\": \"Indian retail investors in consumer and auto stocks\", \"sources\": [\"S01\"], \"why\": \"higher incomes for government employees support urban consumption, and arrears can pull purchases forward\", \"background\": \"The Sixth and Seventh Pay Commissions were earlier central pay revisions\", \"compare\": \"spending patterns seen after the Sixth and Seventh Pay Commissions\"}, {\"id\": \"F09\", \"text\": \"Morgan Stanley does not expect the pay revision to boost overall GDP growth, as rural consumption, nearly 50% of the total, is largely unaffected and higher real rates may raise savings.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"rural consumption is largely unaffected and higher real rates may raise savings\", \"background\": \"The fiscal deficit is assumed to be held constant in this view\", \"compare\": \"rural consumption at nearly 50% of total consumption\"}, {\"id\": \"F10\", \"text\": \"The government announced the Eighth Central Pay Commission in January 2025, the Union Cabinet approved its terms of reference on October 28, 2025, and the commission was formally constituted on November 3, 2025.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"the government announced and constituted the commission to revise central pay and pensions\", \"background\": \"The Eighth Central Pay Commission will recommend pay and pension scales for central government staff\", \"compare\": \"the sequence of announcement, terms of reference and constitution\"}, {\"id\": \"F11\", \"text\": \"The Eighth Pay Commission, chaired by Justice Ranjana Prakash Desai, has 18 months from its constitution to submit recommendations, placing the deadline around early May 2027.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"the panel has been given 18 months to submit its recommendations\", \"background\": \"The commission was formally constituted on November 3, 2025\", \"compare\": \"the 18-month window from constitution\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1354,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1377,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-0c13826294fe2276f3a3": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-26T00:06:32+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\":\"F01\",\"why\":\"The upper estimate shows how much the pay revision could add to central spending.\"},\n    {\"key\":\"F10\",\"why\":\"The formal start distinguishes a panel working on recommendations from an approved pay rise.\"},\n    {\"key\":\"F03\",\"why\":\"Back pay separates the temporary cost from the recurring increase.\"},\n    {\"key\":\"F09\",\"why\":\"Higher spending by some households need not lift growth across India.\"},\n    {\"key\":\"F08\",\"why\":\"Past revisions show why vehicle and appliance purchases may happen sooner.\"},\n    {\"key\":\"F11\",\"why\":\"The recommendations deadline tells you when to look for more detail.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"What could Morgan Stanley’s pay forecast mean for you?\",\n    \"LOCK-IN\":{\"type\":\"proof\",\"text\":\"The Centre’s extra salary and pension costs could reach 1% of GDP.\"},\n    \"BODY 1\":{\"slides\":[4],\"insight\":\"Part of the extra bill is back pay, not a permanent increase.\"},\n    \"REHOOK 1\":\"The eventual bill can include money owed for earlier months.\",\n    \"BODY 2\":{\"slides\":[5,6],\"insight\":\"Earlier purchases can help vehicle and appliance makers without lifting growth across India.\"},\n    \"CLOSING\":\"The recommendations are due around early May 2027, not the payments.\",\n    \"CTA\":\"Follow The Rupee Magazine for the next pay commission update.\"\n  },\n  \"slides\": [\n    {\n      \"n\":1,\"component\":\"HOOK\",\"cite\":\"F01\",\"who\":\"central government staff\",\n      \"heading\":\"What could Morgan Stanley’s pay forecast mean for you?\",\n      \"dek\":\"The global investment bank is estimating what revised salaries and pensions for central government staff could cost.\",\n      \"picture\":{\"subject\":\"Central government office workers at their desks\",\"kind\":\"literal\",\"why\":\"Shows the people whose pay is being reviewed.\"}\n    },\n    {\n      \"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F01\",\"who\":\"central government staff\",\n      \"heading\":\"Morgan Stanley estimates the Centre’s extra pay bill\",\n      \"dek\":\"The Centre’s extra salary and pension costs could reach 1% of GDP. GDP measures what India produces.\",\n      \"block\":\"para\",\"copy\":[\"A pay review for central government staff comes before any revised rates.\"],\n      \"picture\":{\"subject\":\"Central government office with staff at work\",\"kind\":\"place\",\"why\":\"Connects the estimate to the employer that would pay the bill.\"},\n      \"kind\":\"number\",\n      \"openLine\":\"A pay review for central government staff comes before any revised rates.\",\n      \"pays\":\"Gives the upper estimate and explains what it is measured against.\"\n    },\n    {\n      \"n\":3,\"component\":\"REHOOK 1\",\"cite\":\"F10\",\"who\":\"central government employees\",\n      \"heading\":\"Centre forms pay panel on November 3, 2025\",\n      \"dek\":\"Central government employees are waiting for the panel to recommend salary and pension rates.\",\n      \"block\":\"para\",\"copy\":[\"The eventual bill can include money owed for earlier months.\"],\n      \"picture\":{\"subject\":\"An unmarked desk calendar beside a stack of blank pay envelopes\",\"kind\":\"metaphor\",\"why\":\"Separates the date the panel started from the months the bill may cover.\"},\n      \"kind\":\"photo\",\n      \"openLine\":\"The eventual bill can include money owed for earlier months.\",\n      \"pays\":\"Identifies the panel responsible for recommending the new rates.\"\n    },\n    {\n      \"n\":4,\"component\":\"BODY 1\",\"cite\":\"F03\",\"who\":\"central government workers and pensioners\",\n      \"heading\":\"Back pay could cost 0.3% of GDP\",\n      \"dek\":\"Morgan Stanley’s estimate includes money central government workers and pensioners could receive for earlier months.\",\n      \"block\":\"para\",\"copy\":[\"In ₹ terms, add past dues to higher regular payments; only the increase in regular payments recurs.\"],\n      \"picture\":{\"subject\":\"A payroll worker using a calculator at a government office\",\"kind\":\"literal\",\"why\":\"Shows where past dues and regular payments are calculated.\"},\n      \"kind\":\"steps\",\n      \"openLine\":\"In ₹ terms, add past dues to higher regular payments; only the increase in regular payments recurs.\",\n      \"pays\":\"Explains how past dues add a temporary cost to a recurring bill.\"\n    },\n    {\n      \"n\":5,\"component\":\"BODY 2\",\"cite\":\"F09\",\"who\":\"rural households\",\n      \"heading\":\"Morgan Stanley expects no boost to India’s growth\",\n      \"dek\":\"Rural households account for nearly 50% of consumption, and the revision largely leaves their spending unaffected.\",\n      \"block\":\"para\",\"copy\":[\"A pay rise can still change when some families buy big-ticket items.\"],\n      \"picture\":{\"subject\":\"Shoppers buying groceries at a rural Indian market\",\"kind\":\"market\",\"why\":\"Shows household spending largely outside the pay revision’s reach.\"},\n      \"kind\":\"data-art\",\n      \"openLine\":\"A pay rise can still change when some families buy big-ticket items.\",\n      \"pays\":\"Shows why a bigger government pay bill need not lift nationwide growth.\"\n    },\n    {\n      \"n\":6,\"component\":\"BODY 2\",\"cite\":\"F08\",\"who\":\"urban government households\",\n      \"heading\":\"Purchases came sooner after Sixth and Seventh Pay Commissions\",\n      \"dek\":\"Back pay could again help urban government households buy vehicles or appliances sooner.\",\n      \"block\":\"para\",\"copy\":[\"Earlier purchases could support earnings at vehicle and appliance makers.\"],\n      \"picture\":{\"subject\":\"Customers inspecting refrigerators in an appliance showroom\",\"kind\":\"product\",\"why\":\"Shows a purchase households might bring forward.\"},\n      \"kind\":\"sentence\",\n      \"pays\":\"Uses past pay revisions to show which purchases might happen sooner.\"\n    },\n    {\n      \"n\":7,\"component\":\"CLOSING\",\"cite\":\"F11\",\"who\":\"central government staff\",\n      \"heading\":\"Pay panel’s deadline falls around early May 2027\",\n      \"dek\":\"Central government staff can look to the recommendations for proposed rates, not a date for receiving revised pay.\",\n      \"block\":\"para\",\"copy\":[\"The recommendations are due around early May 2027, not the payments.\"],\n      \"picture\":{\"subject\":\"An empty meeting table inside a government office\",\"kind\":\"place\",\"why\":\"Keeps the focus on the panel’s next step rather than a payout.\"},\n      \"kind\":\"document\",\n      \"pays\":\"Distinguishes the next dated milestone from the start of payments.\"\n    },\n    {\n      \"n\":8,\"component\":\"CTA\",\"cite\":\"F11\",\"who\":\"readers tracking central government pay\",\n      \"heading\":\"Follow The Rupee Magazine for the next pay commission update.\",\n      \"dek\":\"We’ll explain the panel’s recommendations for readers tracking central government pay.\",\n      \"picture\":{\"subject\":\"Central government staff entering their office\",\"kind\":\"literal\",\"why\":\"Returns to the people whose pay the panel is reviewing.\"}\n    }\n  ],\n  \"follow\": {\n    \"slide3\":\"Follow The Rupee Magazine for pay commission dates and costs.\",\n    \"last\":\"Follow The Rupee Magazine for the next pay commission update.\"\n  },\n  \"caption\":\"A government pay rise can bring car purchases forward without speeding up India’s economy.\",\n  \"deep\": {\n    \"lens\":\"macro\",\n    \"shape\":\"case-file\",\n    \"shapeWhy\":\"The cover asks what the forecast means, and the evidence separates the cost to the Centre from the effect on spending.\",\n    \"companies\":[\"Morgan Stanley\"],\n    \"effect\":{\"slide\":6,\"text\":\"Earlier purchases could support earnings at vehicle and appliance makers.\"},\n    \"insight\":{\"line\":\"The eventual bill can include money owed for earlier months.\",\"slide\":3},\n    \"dinnerNumber\":{\"text\":\"The Centre’s extra salary and pension costs could reach 1% of GDP.\",\"slide\":2},\n    \"rupeeMaths\":{\"text\":\"In ₹ terms, add past dues to higher regular payments; only the increase in regular payments recurs.\",\"slide\":4},\n    \"screenshot\":{\"slide\":5,\"why\":\"It names the forecaster and explains why a central pay revision need not lift growth across India.\"}\n  }\n}"
+ },
+ "plan-005004c0a4e1c7ec578d": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-26T00:07:23+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"central government staff\",\n      \"heading\": \"What could Morgan Stanley’s pay forecast mean for you?\",\n      \"dek\": \"The global investment bank estimates what higher pay and pensions for central government staff could cost.\",\n      \"picture\": {\n        \"subject\": \"Central government office workers at their desks\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the people whose pay is being reviewed.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F03\",\n      \"who\": \"central government workers and pensioners\",\n      \"heading\": \"Back pay could add about 0.3% of GDP\",\n      \"dek\": \"Morgan Stanley’s estimate includes money central government workers and pensioners could receive for earlier months.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"In ₹ terms, add past dues to higher regular payments; only the increase in regular payments recurs.\"\n      ],\n      \"picture\": {\n        \"subject\": \"A payroll worker using a calculator at a government office\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows where past dues and regular payments are calculated.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"In ₹ terms, add past dues to higher regular payments; only the increase in regular payments recurs.\",\n      \"pays\": \"Explains how past dues add a temporary cost to a recurring bill.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F11\",\n      \"who\": \"central government staff\",\n      \"heading\": \"Pay panel’s deadline falls around early May 2027\",\n      \"dek\": \"The recommendations will tell central government staff what pay is proposed, not when it starts.\",\n      \"block\": \"para\",\n      \"copy\": [\n        \"The recommendations are due around early May 2027, not the payments.\"\n      ],\n      \"picture\": {\n        \"subject\": \"An empty meeting table inside a government office\",\n        \"kind\": \"place\",\n        \"why\": \"Keeps the focus on the panel’s next step rather than a payout.\"\n      },\n      \"kind\": \"document\",\n      \"pays\": \"Distinguishes the next dated milestone from the start of payments.\"\n    }\n  ]\n}"
+ },
+ "slides-f36c2b9c716a41df3d1c": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T00:07:46+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "Pay Bill Cost",
+     "heading": "Morgan Stanley estimates the Centre’s extra pay bill",
+     "dek": "The Centre’s extra salary and pension costs could reach 1% of GDP. GDP measures what India produces.",
+     "block": "para",
+     "copy": [
+      "A 10% bill rise would cost around 0.5% of GDP, mostly annualised."
+     ],
+     "picture": {
+      "subject": "A government office building where central government staff work",
+      "kind": "place",
+      "why": "Shows who the pay bill covers, so the cost estimate has a face",
+      "medium": "The Rupee Magazine editorial photo"
+     },
+     "art": "A large colonial-style government office building with a central dome and rows of windows, staff walking in through the gate, morning light, photographed from across the road, clean sky, no signs or text",
+     "motif": "Tax and spend ledger",
+     "answers": {
+      "what": "Morgan Stanley estimates the Centre’s salary and pension bill could rise by up to 1% of GDP.",
+      "why": "The Eighth Pay Commission will revise government pay and pensions, with arrears largely driving the cost.",
+      "care": "It shows how much room a pay revision could take from the Centre's budget.",
+      "compared_with": "A 10% bill increase implies about 0.5% of GDP.",
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "full-bleed-caption",
+     "kicker": "Panel Formed",
+     "heading": "Centre forms pay panel on November 3, 2025",
+     "dek": "Central government employees are waiting for the panel to recommend salary and pension rates.",
+     "block": "para",
+     "copy": [
+      "The government announced the Eighth Central Pay Commission in January 2025."
+     ],
+     "picture": {
+      "subject": "Central government employees at their desks in a government office",
+      "kind": "place",
+      "why": "Shows the people whose pay the panel will recommend",
+      "medium": "The Rupee Magazine editorial photo"
+     },
+     "art": "An open government office room with employees working at rows of desks, files and computers, soft window light, candid documentary style, no readable papers or signs",
+     "motif": "Tax and spend ledger",
+     "answers": {
+      "what": "The government announced the Eighth Central Pay Commission in January 2025, approved its terms of reference on October 28, 2025, and constituted it on November 3, 2025.",
+      "why": null,
+      "care": "Central government employees now have a formal panel setting their pay and pensions.",
+      "compared_with": "The sequence of announcement, terms of reference and constitution.",
+      "fact": "F10"
+     }
+    },
+    "4": {
+     "layout": "stack-bottom",
+     "kicker": "Back Pay Cost",
+     "heading": "Back pay could add about 0.3% of GDP",
+     "dek": "Morgan Stanley’s estimate includes money central government workers and pensioners could receive for earlier months.",
+     "block": "para",
+     "copy": [
+      "Higher wages and pensions plus about 18 months of arrears add to the bill."
+     ],
+     "picture": {
+      "subject": "A pensioner collecting a payment at a bank branch counter",
+      "kind": "literal",
+      "why": "Shows the arrears reaching pensioners and workers",
+      "medium": "The Rupee Magazine editorial photo"
+     },
+     "art": "An older man at a bank branch counter receiving cash from a clerk, warm indoor light, close composition, documentary style, no readable slips or signs",
+     "motif": "Tax and spend ledger",
+     "answers": {
+      "what": "A 10% increase in the wage and pension bill could mean a gross fiscal cost of around 0.5% of GDP over FY2028-29, including arrears, per Morgan Stanley.",
+      "why": "Higher wages and pensions plus about 18 months of arrears add to the bill.",
+      "care": "Back pay for earlier months adds to what the Centre spends.",
+      "compared_with": "About 0.2% of GDP annualised plus 0.3% from arrears.",
+      "fact": "F03"
+     }
+    },
+    "5": {
+     "layout": "annotated-object",
+     "kicker": "Rural Spending",
+     "heading": "Morgan Stanley expects no boost to India’s growth",
+     "dek": "Rural households account for nearly 50% of consumption, and the revision largely leaves their spending unaffected.",
+     "block": "para",
+     "copy": [
+      "Higher real rates may raise savings instead of spending."
+     ],
+     "picture": {
+      "subject": "A rural household outside a village home",
+      "kind": "place",
+      "why": "Shows the households whose spending the revision largely leaves unchanged",
+      "medium": "The Rupee Magazine editorial photo"
+     },
+     "art": "A village home with a farmer and family sitting outside, sacks of grain nearby, late afternoon light, wide documentary composition, no signs or text",
+     "motif": "Tax and spend ledger",
+     "answers": {
+      "what": "Morgan Stanley does not expect the pay revision to boost overall GDP growth.",
+      "why": "Rural consumption, nearly 50% of the total, is largely unaffected and higher real rates may raise savings.",
+      "care": "The revision adds income in urban areas without lifting overall growth.",
+      "compared_with": "Rural consumption is nearly 50% of total consumption.",
+      "fact": "F09"
+     }
+    },
+    "6": {
+     "layout": "split-horizontal",
+     "kicker": "Earlier Buying",
+     "heading": "Purchases came sooner after Sixth and Seventh Pay Commissions",
+     "dek": "Back pay could again help urban government households buy vehicles or appliances sooner.",
+     "block": "para",
+     "copy": [
+      "Higher incomes for government employees support urban consumption."
+     ],
+     "picture": {
+      "subject": "A government employee family at an appliance showroom",
+      "kind": "product",
+      "why": "Shows the vehicles and durables the arrears may bring forward",
+      "medium": "The Rupee Magazine editorial photo"
+     },
+     "art": "A family looking at a refrigerator and washing machine in an appliance showroom, bright retail light, candid composition, no price tags or readable text",
+     "motif": "Tax and spend ledger",
+     "answers": {
+      "what": "Higher salaries and pension payments are expected to support urban consumption, particularly spending on vehicles and consumer durables.",
+      "why": "Higher incomes for government employees support urban consumption, and arrears can pull purchases forward.",
+      "care": "Back pay could bring forward vehicle and appliance buying.",
+      "compared_with": "Spending patterns seen after the Sixth and Seventh Pay Commissions.",
+      "fact": "F08"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Panel Deadline",
+     "heading": "Pay panel’s deadline falls around early May 2027",
+     "dek": "The recommendations will tell central government staff what pay is proposed, not when it starts.",
+     "block": "para",
+     "copy": [
+      "Justice Ranjana Prakash Desai chairs the panel, with 18 months from November 2025."
+     ],
+     "picture": {
+      "subject": "A meeting table at the pay commission office with files and chairs",
+      "kind": "document",
+      "why": "Shows the panel's working place without readable papers",
+      "medium": "The Rupee Magazine editorial photo"
+     },
+     "art": "A long wooden meeting table in a government office with neatly stacked closed files and leather chairs, soft daylight from tall windows, no readable text",
+     "motif": "Tax and spend ledger",
+     "answers": {
+      "what": "The Eighth Pay Commission has 18 months from its constitution on November 3, 2025 to submit recommendations, placing the deadline around early May 2027.",
+      "why": null,
+      "care": "Central government staff get a date by which the panel must recommend pay rates.",
+      "compared_with": "The 18-month window from constitution.",
+      "fact": "F11"
+     }
+    }
+   },
+   {
+    "input_tokens": 2283,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1855,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-da2a9d57c341f8404c94": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T00:08:00+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "reply": [
+   {
+    "2": {
+     "copy": [
+      "Central government staff get new pay and pensions set by the Eighth Pay Commission. Back pay for earlier months is the main cost."
+     ]
+    },
+    "3": {
+     "kicker": "Pay Panel Dates",
+     "copy": [
+      "The government announced the Eighth Central Pay Commission in January 2025. Its terms came on October 28, 2025, before it was set up."
+     ]
+    },
+    "4": {
+     "copy": [
+      "A 10% bill increase would cost around 0.5% of GDP over FY2028-29. Back pay is part of that rise."
+     ]
+    },
+    "6": {
+     "kicker": "Urban Spending Boost",
+     "copy": [
+      "Higher salaries and pensions should support urban spending, especially vehicles and consumer durables. Back pay may bring purchases forward."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1898,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 156,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-e9b5d6f0f7d030835cfd": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-26T00:08:18+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No market move: a forecast of a bigger government pay bill, so the colour is calm and bright, neither gain nor loss.\",\"news\":\"Morgan Stanley projects a 10% to 20% rise in the Centre's wage and pension bill; the extra cost could reach up to 1% of GDP.\",\"brand\":\"Editor bookmark 20261128-191440-shots-43 (line-drawn commuters, flat colour) lends option a its language; option c takes the single oversized object on a plain field.\",\"sector\":\"Government offices: cobalt is the chair and the clerk's shirt, white is the office towel and the payslip.\",\"moment\":\"Midday: even, bright daylight, soft short shadows, no dusk.\",\"hook_word\":\"The tension word sits in deep blue on pistachio (about 5.7:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0015\",\"p0007\"],\"how\":\"p0015: leaf A7C957 lifted and greyed to the pistachio field D3E6A8, forest 386641 deepened to 1F6B45. p0007: steel blue 457B9D pushed to cobalt 2F62C9 for objects and 1F4FA8 for text. The cream and bright red of both seeds are left out.\"},\"theme\":\"pistachio-office-cobalt\",\"accent\":\"#2F62C9\",\"accent_text\":\"#1F4FA8\",\"accent_hi\":\"#4C7FE0\",\"counter\":\"#1F6B45\",\"counter_text\":\"#1F6B45\",\"counter_hi\":\"#2C8A5B\",\"gain\":\"#1F6B45\",\"loss\":\"#A92B24\",\"ground\":[\"#F9FBF7\",\"#EAF3DA\",\"#E3ECFA\"],\"base\":\"#F9FBF7\",\"type\":\"#14221B\",\"type_soft\":\"#435347\",\"scrim\":\"rgba(249,251,247,0.92)\",\"hairline\":\"rgba(20,34,27,0.16)\",\"roles\":{\"pistachio\":{\"hex\":\"#D3E6A8\",\"role\":\"cover FIELD for both options and the backdrop of the slide 3 echo; carries ink type\"},\"cobalt\":{\"hex\":\"#2F62C9\",\"role\":\"OBJECT paint: the office chair, the clerk's shirt\"},\"deep_blue\":{\"hex\":\"#1F4FA8\",\"role\":\"accent text: the tension word and key figures\"},\"forest\":{\"hex\":\"#1F6B45\",\"role\":\"counter: rises and supporting figures\"},\"brick\":{\"hex\":\"#A92B24\",\"role\":\"text for a fall or a fiscal strain only, never decoration\"}},\"chromeColors\":{\"swipe\":\"#14221B\",\"wordmark\":\"#14221B\",\"date\":\"#14221B\",\"note\":\"Ink chrome on every slide, no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#F9FBF7\",\"#EAF3DA\"],\"type\":\"#14221B\",\"type_soft\":\"#435347\",\"accent_role\":\"1F4FA8 for key figures\",\"counter_role\":\"1F6B45 for rises\",\"hairline\":\"rgba(20,34,27,0.16)\"},\"seedream\":\"contemporary editorial illustration, clean dark ink contour lines of even weight, flat colour fills with light paper grain, cobalt blue, white and leaf green on a plain pale pistachio field, bright even daylight, no text, no letters, no logos\",\"seedream_c\":\"real studio photograph, one large object on a seamless pale pistachio backdrop, cobalt blue upholstery, white cotton, soft midday daylight, short soft shadow, crisp material detail, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#D3E6A8\",\"accent\":\"#2F62C9\"},\"note\":\"Both covers: pistachio field, cobalt object, white cloth or paper, ink type.\"},\"2\":{\"palette\":{\"ground\":\"#F9FBF7\",\"accent\":\"#1F4FA8\"}},\"3\":{\"palette\":{\"ground\":\"#EAF3DA\",\"accent\":\"#1F4FA8\"},\"note\":\"Echo slide: the cover's object returns in a waiting pose.\"},\"4\":{\"palette\":{\"ground\":\"#E3ECFA\",\"accent\":\"#1F4FA8\"}},\"5\":{\"palette\":{\"ground\":\"#F9FBF7\",\"accent\":\"#1F6B45\"}},\"6\":{\"palette\":{\"ground\":\"#EAF3DA\",\"accent\":\"#1F6B45\"}},\"7\":{\"palette\":{\"ground\":\"#E3ECFA\",\"accent\":\"#1F4FA8\"}},\"8\":{\"palette\":{\"ground\":\"#EAF3DA\",\"accent\":\"#1F4FA8\"}}},\"rhythm\":\"1 pistachio · 2 paper · 3 pale leaf · 4 pale blue · 5 paper · 6 pale leaf · 7 pale blue · 8 pale leaf\",\"rejected\":\"Aqua, lilac and blush grounds, magenta and crimson accents, and orange cloth all rest after the recent posts. Cream and brown from the seeds are barred as grounds.\",\"approved\":[\"#14221B\",\"#435347\",\"#D3E6A8\",\"#2F62C9\",\"#1F4FA8\",\"#1F6B45\",\"#A92B24\",\"#F9FBF7\",\"#EAF3DA\",\"#E3ECFA\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The long payslip\",\"idea\":\"A central government clerk holds up a payslip far too big for him: the pay bill is growing.\",\"beats\":\"Read the forecast, meet the clerk, notice the oversized payslip.\",\"alt\":\"Illustration of an Indian office clerk in a cobalt blue shirt holding a huge blank white payslip in both hands against a pale green field.\",\"art\":{\"prompt\":\"Contemporary editorial illustration with clean dark ink contour lines and flat colour fills, light paper grain. A middle-aged Indian government office clerk, an invented person, with neat hair, spectacles and a cobalt blue half-sleeve shirt, seen from the waist up, holds one enormous blank white sheet of paper open in both hands, the sheet wider than his shoulders, its lower edge curling forward. He looks at it with raised eyebrows, curious and hopeful. The figure and sheet fill the lower 42 percent of the frame, centred, cropped by the bottom edge. The entire upper 58 percent is a plain, empty, even pale pistachio green field. Bright midday light, cobalt blue, white and leaf green palette. The paper is completely blank. No text, no letters, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-43/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"19 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Morgan Stanley\",\"sees central pay\",\"bill *up* 10–20%\"],\"x\":60,\"y\":222,\"w\":900,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The forecast covers central government\",\"staff and pensioners. It expects no\",\"boost to India’s growth.\"],\"x\":60,\"y\":546,\"w\":940,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Line-and-flat-colour editorial illustration\",\"kept\":\"Even ink contours, flat fills and an everyday person absorbed in reading\",\"fresh\":\"One clerk instead of a crowd, a giant blank payslip, and an open pistachio field for the type\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"No offered picture shows pay, pensions or government work. The nearest in spirit, the commuters of shots-43, fills the whole frame and leaves no calm area for the claim, so it serves as taste only.\",\"taste\":{\"from\":\"20261128-191440-shots-43\",\"took\":\"The line-drawn everyday person absorbed in reading, with flat colour fills\"}}},\"motion\":{\"action\":\"The clerk's two hands slowly tilt the huge payslip a little towards him and back, its curled lower edge bending softly with it, in one steady repeating cycle.\",\"still\":\"The label, claim and dek, the pistachio field and the clerk's body stay still.\"},\"echo\":{\"element\":\"The clerk with the oversized payslip\",\"s3\":\"He sits side-on on an office bench, the payslip rolled up across his knees, waiting for the panel.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The raised chair\",\"idea\":\"The towel-backed chair of an Indian government office is cranked up absurdly high: the pay of the person who sits there may rise.\",\"beats\":\"Read the forecast, recognise the office chair, see how high its seat has gone.\",\"alt\":\"Photograph of a cobalt blue office chair with a white towel over its back, its seat raised very high on a long steel stem, against a pale green backdrop.\",\"art\":{\"prompt\":\"Real studio photograph, vertical frame. One classic Indian government officer's swivel chair, cobalt blue upholstery with padded armrests, a large plain white cotton towel draped over its high backrest and hanging down its side. The seat is raised absurdly high on a very long, slim polished steel stem above a five-star wheeled base. The chair is empty, seen at a three-quarter angle. It stands entirely in the right half of the frame, from 43 percent of the height down to the floor near the bottom edge, all wheels visible. The left half and the whole top 40 percent are plain, empty, seamless pale pistachio green backdrop. Soft midday daylight, short soft shadow, crisp cotton weave and steel detail. No people, no text, no letters, no logos.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"19 December · Midday\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Morgan Stanley\",\"sees pay bill\",\"*rising* up to 20%\"],\"x\":60,\"y\":222,\"w\":940,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The bill covers\",\"central government\",\"salaries and\",\"pensions. The extra\",\"cost could reach\",\"1% of GDP.\"],\"x\":60,\"y\":560,\"w\":450,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph\",\"kept\":\"One oversized everyday office object, alone on a plain field\",\"fresh\":\"The towel-backed government chair, a stretched steel stem and a pistachio backdrop\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-43\",\"20261130-173110-shots-03\",\"20261130-173110-shots-12\"],\"chose\":null,\"why\":\"The wild option needs an object that says Indian government office at a glance, and none of the offered pictures has one.\",\"taste\":{\"from\":\"20261130-173110-shots-02\",\"took\":\"A single office object made monumental on an empty ground\"}}},\"motion\":{\"action\":\"The large white towel over the chair back softly swells and settles along its folds where it hangs, as if under a ceiling fan, in one steady repeating breath.\",\"still\":\"The label, claim and dek, the pistachio backdrop, and the chair, stem and base stay still.\"},\"echo\":{\"element\":\"The cobalt chair with the white towel\",\"s3\":\"Lowered to normal height, it stands empty at a long meeting table, seen from behind, waiting for the panel.\"}}],\"chosen\":\"c\",\"why\":\"The towel-backed chair says Indian government job at a glance, and its raised seat acts out the forecast rise. It leaves clean space for the type, and the towel gives one large, simple movement. Option a is warmer but needs the reader to work out that the sheet is a payslip.\"},\"strategy\":\"## Idea\\nThe chair with a white towel on its back is a familiar sign of an Indian government office. Raise its seat far too high and it shows the news: Morgan Stanley expects the Centre's pay and pension bill to rise.\\n\\n## Why this picture tells the news\\n- The chair stands for central government staff, without inventing a real person.\\n- The long stem is the rise. The empty seat keeps it a forecast, not a pay order.\\n- The claim uses the top of the 10% to 20% range, so slide 2 should show the full range next to the 1% of GDP figure.\\n- The planner's question became a statement, because the cover must say what happened.\\n\\n## Palette\\n- Pistachio field, cobalt object, white cloth, green-black ink.\\n- Aqua, lilac, blush, magenta and orange cloth rest after the recent posts.\\n- Deep blue marks key figures, forest marks rises, and brick is kept for falls or fiscal strain.\\n\\n## The series\\n- **2:** The 1% of GDP figure large in deep blue, with the 10% to 20% range below it.\\n- **3:** The echo. The chair is back at normal height, empty at a long meeting table, waiting.\\n- **4:** Back pay: a neat stack of blank pay envelopes in cobalt and white, with 0.3% as the key figure.\\n- **5:** A real photo of a rural market in daylight, with nearly 50% as the key figure.\\n- **6:** A real photo of an urban vehicle or appliance showroom, with cobalt in the frame if possible.\\n- **7:** A plain desk calendar with no readable print; the type carries early May 2027.\\n- **8:** Quiet pale leaf ground, type only, with the follow line.\\n\\n## Guardrails\\n- Say \\\"could\\\" or \\\"expects\\\" for every forecast figure.\\n- Do not suggest that each employee's pay rises by 20%: the figure is for the total bill.\\n- Do not give a start date for new pay; only the panel's deadline is known.\"}"
+ },
+ "review-04aaf7a3a88dd824a2d8": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T00:17:56+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\n  \"what\": \"Morgan Stanley estimates that the central government's salary and pension bill could rise by up to 20% under the Eighth Pay Commission, with the extra cost reaching as much as 1% of GDP.\",\n  \"why\": \"The government set up the Eighth Pay Commission to recommend new pay and pension rates, and the cost includes back pay for earlier months.\",\n  \"soWhat\": \"Government households in cities may buy vehicles or appliances sooner, but Morgan Stanley expects no boost to India's overall growth, so I should not count on a broad spending lift.\",\n  \"confusions\": [\n    {\n      \"slide\": 2,\n      \"line\": \"Back pay for earlier months is the main cost.\",\n      \"why\": \"The slides never say which months or what date the new pay counts from. 'Main cost' also seems to clash with slide 4, where back pay is about 0.3% of GDP against a total of up to 1%.\"\n    },\n    {\n      \"slide\": 4,\n      \"line\": \"A 10% bill increase would cost around 0.5% of GDP over fy2028-29.\",\n      \"why\": \"A 10% case appears with no setup after 'up to 20%'. I could not tell whether 'over fy2028-29' means during that one year or across a longer period.\"\n    },\n    {\n      \"slide\": 4,\n      \"line\": \"Back pay is part of that rise.\",\n      \"why\": \"I had to guess whether the 0.3% of GDP in the headline sits inside the 0.5% or the 1%, or is added on top, especially as the headline says 'add'.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"the revision largely leaves their spending unaffected.\",\n      \"why\": \"'The revision' has not been named before. I had to guess that it means the pay and pension revision.\"\n    },\n    {\n      \"slide\": 5,\n      \"line\": \"Higher real rates may raise savings instead of spending.\",\n      \"why\": \"'Real rates' is never explained, and interest rates have not come up before. It is unclear why they are higher or how this links to the pay rise.\"\n    },\n    {\n      \"slide\": 6,\n      \"line\": \"Purchases came sooner after Sixth and Seventh Pay Commissions\",\n      \"why\": \"'Sooner' has no comparison: sooner than usual, or sooner than planned? It also follows 'no boost to India's growth' without explaining how the two fit together.\"\n    }\n  ],\n  \"repeats\": [\n    {\n      \"slides\": [1, 2],\n      \"figure\": \"1% of GDP\",\n      \"why\": \"The same extra salary and pension cost is told twice. Slide 2 adds only a definition of GDP.\"\n    },\n    {\n      \"slides\": [3, 8],\n      \"figure\": \"Follow The Rupee Magazine\",\n      \"why\": \"The follow request for pay commission updates appears mid-story and again at the end.\"\n    },\n    {\n      \"slides\": [3, 7],\n      \"figure\": \"November 2025\",\n      \"why\": \"The panel's formation date is repeated, though slide 7 uses it to explain the deadline.\"\n    }\n  ],\n  \"score\": 3\n}",
+    "{\"freshness\":{\"elements\":[\"headline on a pale plate card over a studio photo cover\",\"blue office chair draped with a white towel, centre right of cover\",\"plain seamless studio backdrop behind a single prop\",\"photo band across the top under the wordmark, headline and body below\",\"domed government building facade in the picture band\",\"office chair with towel before a steel desk in the picture band\",\"elderly man and clerk at an office counter\",\"rural family seated among grain sacks in a courtyard\",\"family browsing fridges and washing machines in a showroom\",\"empty boardroom table with folders and chairs\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The photographed chair cover and new scenes read as a fresh post, though the body layout is familiar.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":2,\"change\":\"Say the commission recommends pay; staff do not yet receive it.\",\"set\":{\"body\":[\"The Eighth Pay Commission will recommend new pay and pensions for central government staff. Back pay for earlier months largely drives the cost.\"]}},{\"slide\":3,\"change\":\"Put the headline in past tense, since the panel was formed over a year ago.\",\"set\":{\"headline\":\"Centre formed pay panel on November 3, 2025\"}},{\"slide\":7,\"change\":\"Drop the unverified claim about the start date from the dek.\",\"set\":{\"dek\":\"The recommendations will set out the pay proposed for central government staff.\"}}],\"clearer\":[{\"slide\":4,\"set\":{\"dek\":\"Back pay is money central government workers and pensioners could receive for earlier months.\",\"body\":[\"Morgan Stanley says a 10% bill increase would cost around 0.5% of GDP over FY2028-29.\",\"The 0.3% back pay share sits inside that 0.5%.\"]}},{\"slide\":5,\"set\":{\"dek\":\"Rural households account for nearly 50% of consumption, and the pay revision largely misses them.\",\"body\":[\"Higher real interest rates, meaning rates after inflation, may encourage saving over spending.\"]}},{\"slide\":6,\"set\":{\"dek\":\"Back pay could again lead urban government households to buy vehicles or appliances earlier than planned.\",\"body\":[\"Higher incomes for government employees support urban consumption, one part of India’s total spending.\"]}}],\"slide3\":\"The cover's blue chair and towel appear before an office desk, above fully readable headline, text and follow footer.\",\"rule\":\"I checked dates and staleness hardest; slide 3's present-tense “forms” misdates a November 2025 event.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures match, but slides 2, 3 and 7 need accurate tense and claims.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 5929,
+        "cache_read": 0,
+        "cache_write": 23915,
+        "total": 29848
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.7,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-4dbfdc71a64e1a23723a": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T00:18:52+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "reply": [
+   {
+    "7": {
+     "set": {
+      "dek": "The recommendations will tell central government staff what pay is proposed.",
+      "copy": [
+       "Justice Ranjana Prakash Desai chairs the panel, with 18 months to submit its report."
+      ]
+     },
+     "why": "Removed the 2025 start date from the copy and the unverified start-date claim from the dek, staying within the word limits."
+    }
+   },
+   {
+    "input_tokens": 514,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 78,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-2aa52d8e577edbe31394": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-26T00:19:40+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Morgan Stanley estimates that the Eighth Pay Commission could raise the Centre's salary and pension bill by up to 20%, at an extra cost of up to 1% of GDP, and the panel's report is due around early May 2027.\",\n  \"why\": \"The panel is to recommend new pay and pensions for central government staff, and the slides say the extra cost is driven largely by back pay for earlier months.\",\n  \"soWhat\": \"Urban government households may bring forward purchases such as vehicles or appliances, but I should not expect a boost to India's overall growth, according to Morgan Stanley.\",\n  \"confusions\": [],\n  \"repeats\": [{\"slides\": [2, 3, 7], \"figure\": \"The panel will recommend pay for central government staff\", \"why\": \"Slide 7's line 'The recommendations will tell central government staff what pay is proposed.' says again what slides 2 and 3 already said, with nothing new.\"}],\n  \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":7,\"figure\":\"early May 2027\",\"fact\":\"F11\",\"ok\":true},{\"slide\":7,\"figure\":\"18 months\",\"fact\":\"F11\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":7,\"set\":{\"dek\":\"For central government staff, the clock started when the panel was formally constituted.\"}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 7's figures and name match F11; only its repetitive dek gets an optional clearer line.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2308,
+        "cache_read": 0,
+        "cache_write": 7578,
+        "total": 9890
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-f67a8f1b3d3cb1e064f1": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T00:20:57+00:00",
+  "req": "build-20261226-043316-midday-2026-12-19-v3",
+  "attempt": "51867817293.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Morgan Stanley estimates that the Eighth Pay Commission could raise the Centre's salary and pension bill by up to 20%, at an extra cost of up to 1% of GDP, and the panel's report is due around early May 2027.\",\"why\":\"The panel will recommend new pay and pensions for central government staff, and back pay for earlier months largely drives the extra cost.\",\"soWhat\":\"As an investor, I shouldn't expect a boost to India's overall growth, though government households may again buy vehicles or appliances earlier than planned.\",\"confusions\":[],\"repeats\":[],\"score\":5}",
+    "{\"desk\":{\"figures\":[{\"slide\":7,\"figure\":\"early May 2027\",\"fact\":\"F11\",\"ok\":true},{\"slide\":7,\"figure\":\"18 months\",\"fact\":\"F11\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 7 matches F11, and the repeated line about the panel's role is gone.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 891,
+        "cache_read": 0,
+        "cache_write": 7228,
+        "total": 8123
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.1,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ }
+}

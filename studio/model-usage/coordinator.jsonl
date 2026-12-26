@@ -45,3 +45,4 @@
 {"slug": "evening-2026-12-24-v2", "at": "2026-12-25T22:17:48Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 6, "attempts": [{"provider": "sol", "rc": 0, "seconds": 53}, {"provider": "sol", "rc": 0, "seconds": 19}]}
 {"slug": "midday-2026-12-25-v3", "at": "2026-12-25T23:04:26Z", "calls": 1, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 58}]}
 {"slug": "evening-2026-12-24-v2", "at": "2026-12-25T23:43:38Z", "calls": 0, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 0, "reused": true}, {"provider": "sol", "rc": 0, "seconds": 0, "reused": true}]}
+{"slug": "midday-2026-12-19-v3", "at": "2026-12-26T00:07:44Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 49}, {"provider": "sol", "rc": 0, "seconds": 18}]}
