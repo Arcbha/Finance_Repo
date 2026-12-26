@@ -46,11 +46,25 @@ def receipts(slug):
     return bought, again
 
 
+def moved(slug):
+    """the names a listed story was built under before its edition changed: their attempts, tokens and spend still count"""
+    old = json.loads(WINDOW.read_text()).get("moved", {}).get(slug)
+    return [old] if old else []
+
+
 def row(slug):
     g = tl.post(slug)
-    t = g["lifetime"]
+    t = {**g["lifetime"]}
     m = {k: v["tokens"] for k, v in t["models"].items()}
     bought, again = receipts(slug)
+    for old in moved(slug):
+        o = tl.post(old)["lifetime"]
+        for k in ("attempts", "tokens", "usd"):
+            t[k] += o[k]
+        for k, v in o["models"].items():
+            m[k] = m.get(k, 0) + v["tokens"]
+        more = receipts(old)
+        bought, again = bought + more[0], again + more[1]
     return {"slug": slug, "certified": g["outcome"] == "publishable", "outcome": g["outcome"] or "not finished",
             "attempts": t["attempts"], "tokens": t["tokens"], "usd": round(t["usd"], 4), "models": m,
             "reader": reader_score(slug), "bought": bought, "bought_again": again}

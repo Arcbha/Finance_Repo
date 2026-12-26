@@ -3830,3 +3830,15 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: every answered DeepSeek request writes one row with all the provider counted (`step_result.deepseek_call`). A saved answer used again writes none, and a row that can't be written never stops a build. Receipts stay the source for totals.
 - To confirm on the next paid build: its report says "deepseek n = n".
 - Check: engine/test_step_gaps.py; free report: `python3 engine/step_gaps.py <build id or post>`.
+
+## E-557 · 2026-12-26 · A story was queued for an edition that closed before it was published
+- Symptom: midday-2026-12-26-v8 stopped at the facts, "the editor's link could not be read". The link was fine: published 17:55, and a midday post may use nothing after 15:29. One counted attempt, no tokens.
+- Cause: the cutoff was first read when the facts were fetched, inside the build. Nothing compared the two times when the story was declared or started.
+- Rule: a test build whose story came out after its post's cutoff stops at the switch check, with both times named. `validation_gate.py --add <slug> --link <url>` refuses it before it is queued. The story goes to a later edition; its first attempt still counts (`moved` in studio/benchmarks/milestone-v2.json).
+- Check: engine/test_validation_gate.py.
+
+## E-558 · 2026-12-26 · The cover's own date asked for a fact again
+- Symptom: midday-2026-12-26-v6: the desk listed "26 December" on slide 1, called it right, and the post was refused for a figure without a fact.
+- Cause: E-551 knew the whole label ("24 December · Evening"), not the day alone.
+- Rule: the post's own day on slide 1, which the desk calls right, needs no fact. Another day, another slide or a wrong day still does.
+- Check: engine/test_own_facts.py.
