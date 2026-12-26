@@ -3202,6 +3202,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Note: posts "finishing offline" rise on the next card for this reason. That is a corrected replay, not engine recovery.
 - Check: engine/test_borrowed_cover.py.
 
+## E-464 · 2026-12-26 · Two plans stopped on a date read as a figure and on two follow lines alike
+- Symptom: evening-2026-12-18-v2 and midday-2026-12-17-v3 each stopped after two Sol calls. "On 18 December" was refused because the fact says "gains of over 18%". Slide 3 said "… for Siemens Limited order updates" and the last slide "… for Siemens Limited earnings updates".
+- Cause: the approximation check read the day of a date as a figure and let 18 match 18%. The first plan of the second post had been refused for "can see what the", four words every such line is built from; the correction then came too close to slide 3.
+- Rule: a day of a month is no figure, and a number matches only its own unit. "can" and "see" make no shared phrase. Two follow lines alike lose the last one's closing "updates" by code before a second call is bought, and only when nothing else breaks.
+- Check: engine/test_plan_small_faults.py.
+
+## E-465 · 2026-12-26 · An old build changed its result from card to card
+- Symptom: two builds (midday-2026-12-20-v2, premarket-2026-12-17-v2) stopped at the free check on most recovery cards and passed it on one, with the same words.
+- Cause: most likely git's one lock on its list of copies. Four replays run side by side, the free check could not make its scratch copy, and a check that breaks lets the post go on.
+- Rule: making a scratch copy is tried four times over 13 seconds before it counts as broken.
+- Check: engine/test_plan_small_faults.py (`test_a_busy_git_is_asked_again`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.

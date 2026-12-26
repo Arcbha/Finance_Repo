@@ -75,7 +75,11 @@ def scratch(slug, keep=None, photo=True):
         git("worktree", "remove", "--force", str(sb))
         shutil.rmtree(sb, ignore_errors=True)
     git("worktree", "prune")
-    r = git("worktree", "add", "-q", "--detach", "--no-checkout", str(sb), "HEAD")
+    for wait in (1, 3, 9, 0):                  # git keeps one lock for its list of copies: with four replays side by side the free check broke
+        r = git("worktree", "add", "-q", "--detach", "--no-checkout", str(sb), "HEAD")       # on it, let the post through, and an old
+        if not r.returncode or not wait:                                                    # build changed its result card by card (E-465)
+            break
+        time.sleep(wait)
     if r.returncode:
         raise SystemExit("no scratch copy: " + r.stderr.strip()[-300:])
     posts = [p.split("/")[2] for p in git("ls-files", "studio/carousels/*/carousel.json").stdout.split()]
