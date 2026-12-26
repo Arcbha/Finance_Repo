@@ -4,10 +4,191 @@
   "note": "TEST BUILD, not for publishing: fresh reel 5, less of every ₹100 kept than a year ago",
   "company": "IRCTC",
   "added": "2026-12-26T12:36:23+05:30",
-  "status": "running",
+  "status": "limited",
   "by": "chat",
   "prefer": "main",
   "started": "2026-12-26T14:54:45+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {},
+  "retry_at": "2026-12-26T15:02:00+05:30",
+  "error": "A provider was out: desk waiting: Both Claude accounts are unavailable for sonnet.. Work is saved, only this stage runs again. Retry after 15:02 IST.",
+  "finished": "2026-12-26T14:56:15+05:30",
+  "cost": {
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": null,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": null,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      }
+    },
+    "minutes": 0.0,
+    "failovers": 1,
+    "finished": "2026-12-26T09:26:06+00:00",
+    "kind": "flowviz"
+  },
+  "cost_note": [
+    "This run: 2 DeepSeek request(s) · 474 tokens · about $0.000",
+    "Whole post, every run so far — flow-2026-12-26-v2: DeepSeek $0.000 of $0.20 · tier normal"
+  ],
+  "scorecard": {
+    "slug": "flow-2026-12-26-v2",
+    "run": "build-20261226-123623-flow-2026-12-26-v2",
+    "steps": 3,
+    "first_pass": 3,
+    "first_steps": 3,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "deepseek": {
+        "calls": 2,
+        "tokens": 474,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 474
+      },
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 2 metered, 0 in stage records ✗"
+  },
+  "post_total": {
+    "runs": 2,
+    "test_runs": 0,
+    "finished": false,
+    "phases": {
+      "first-build": 2
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sonnet": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 4255
+      },
+      "claude": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 4255
+      },
+      "deepseek": {
+        "requests": 4,
+        "tokens": 954
+      },
+      "codex": {
+        "not_read": 2
+      }
+    },
+    "over_target": []
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 1
+      },
+      "first_pass": [
+        0,
+        0
+      ],
+      "first_pass_rate": null,
+      "tokens": 474,
+      "models": {
+        "deepseek": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 474,
+          "input": 400,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 74
+        }
+      },
+      "stages": {
+        "slides": {
+          "deepseek": 474
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0001,
+      "commands": 0,
+      "commands_unread": 1,
+      "unread": 1
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 1
+      },
+      "first_pass": [
+        0,
+        0
+      ],
+      "first_pass_rate": null,
+      "tokens": 474,
+      "models": {
+        "deepseek": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 474,
+          "input": 400,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 74
+        }
+      },
+      "stages": {
+        "slides": {
+          "deepseek": 474
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0001,
+      "commands": 0,
+      "commands_unread": 1,
+      "unread": 1
+    }
+  }
 }

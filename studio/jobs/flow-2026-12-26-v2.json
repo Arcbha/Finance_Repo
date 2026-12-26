@@ -1,28 +1,52 @@
 {
- "id": "flow-2026-12-26-v2",
- "started": "2026-12-26T09:25:58Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T09:25:58Z",
-   "note": "/flowviz 2026-12-26"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-26T09:25:59Z"
-  },
-  {
-   "stage": "chart",
-   "at": "2026-12-26T09:26:02Z"
+  "id": "flow-2026-12-26-v2",
+  "started": "2026-12-26T09:25:58Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T09:25:58Z",
+      "note": "/flowviz 2026-12-26"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-26T09:25:59Z"
+    },
+    {
+      "stage": "chart",
+      "at": "2026-12-26T09:26:02Z"
+    }
+  ],
+  "command": "/flowviz 2026-12-26",
+  "pipeline": "reel",
+  "status": "open",
+  "stage": "chart",
+  "updated": "2026-12-26T09:26:02Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "engine",
+  "progress": "2/4",
+  "cost": {
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": null,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": null,
+        "weekly_pct": 0.0,
+        "minutes": 0.0
+      }
+    },
+    "minutes": 0.0,
+    "failovers": 1,
+    "finished": "2026-12-26T09:26:06+00:00",
+    "kind": "flowviz"
   }
- ],
- "command": "/flowviz 2026-12-26",
- "pipeline": "reel",
- "status": "open",
- "stage": "chart",
- "updated": "2026-12-26T09:26:02Z",
- "branch": "main",
- "where": "github",
- "agent": "engine",
- "progress": "2/4"
 }
