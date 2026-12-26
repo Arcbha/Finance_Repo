@@ -10,15 +10,19 @@
   {
    "stage": "facts",
    "at": "2026-12-26T09:25:59Z"
+  },
+  {
+   "stage": "chart",
+   "at": "2026-12-26T09:26:02Z"
   }
  ],
  "command": "/flowviz 2026-12-26",
  "pipeline": "reel",
  "status": "open",
- "stage": "facts",
- "updated": "2026-12-26T09:25:59Z",
+ "stage": "chart",
+ "updated": "2026-12-26T09:26:02Z",
  "branch": "main",
  "where": "github",
  "agent": "engine",
- "progress": "1/4"
+ "progress": "2/4"
 }
