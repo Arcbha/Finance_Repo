@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The family at the barrier",
+   "idea": "An office worker, spouse and child sit on one scooter, stopped by a huge lowered barrier. The proposal covers designated persons and their immediate relatives, so the whole family waits together.",
+   "beats": "First the giant violet boom, then the family stuck behind it, then the word 'freeze'.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-25-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The trading window is shut",
+   "idea": "Companies call the no-trade period a 'trading window closure'. A real window with heavy violet shutters makes that phrase literal.",
+   "beats": "First the yellow wall, then the big violet shutters, then the word 'block'.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2026-12-25-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The barrier says 'blocked' at a glance, and the family adds the detail that relatives are covered too. The boom is one large object with one simple movement. Option c is cleaner, but it relies on readers knowing the phrase 'trading window'."
+}
