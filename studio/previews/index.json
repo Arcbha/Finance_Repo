@@ -814,7 +814,7 @@
    "kind": "carousel",
    "title": "Retail gold loan growth slows to about 67%",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -859,7 +859,7 @@
     }
    ],
    "caption": "The gold you pledged can lose value before you miss a single loan payment.",
-   "rendered": "2026-12-26T22:27:09Z",
+   "rendered": "2026-12-26T23:16:47Z",
    "created": "2026-12-26T17:21:12Z",
    "postDate": "2026-12-26",
    "coverOptions": {
@@ -918,10 +918,9 @@
    },
    "state": "needs-repair",
    "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "copy: slide 1: reader: “Gold prices have fallen, and RBI may ease rules for gold loan borrowers and lenders.” — It follows the growth figures without saying how it connects, so I had to guess whether ",
-    "copy: slide 1: desk: Replace the dek's second sentence with: \"Falling gold prices have lenders seeking RBI relief for themselves and borrowers.\" Rewrap so no word sits alone. [repair refused: the dek "
+    "fresh reader: slide 2: ‘Gold loan portfolio grew 61% from a year ago’ — Slide 1 says growth slowed to about 67% in October from 101% in March, but this says 61% f",
+    "fresh reader: slide 2: ‘Jefferies tracks the overall gold loan portfolio.’ — Jefferies is not introduced here, and I had to guess what \"overall\" covers, whose portfoli",
+    "fresh reader: reader score 3 < 4"
    ]
   },
   {

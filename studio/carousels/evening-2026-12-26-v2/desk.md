@@ -59,3 +59,25 @@ Why: The cover leaves the gold price link unclear, and its dek strands "Gold" al
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T23:15:47+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 63fec5bf31976731
+
+
+Why: Figures and dates match the confirmed facts; the three reading confusions get optional clearer wording.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-26T23:17:14+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 731b3f4a71d6576c
+
+
+Why: Slide 2's figures match F04; the clearer wording introduces Jefferies and separates this reading from October's.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

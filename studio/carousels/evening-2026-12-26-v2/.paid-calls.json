@@ -304,11 +304,11 @@
  "review-43aeb5cf58bf1d74c4f6": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T18:22:38+00:00",
   "req": "build-20261226-232448-evening-2026-12-26-v2",
   "attempt": "51987104385.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Gold loan growth in India has slowed, and the RBI is considering relief such as more time for borrowers to repay and easier rules for gold lenders, though these are still only proposals.\",\n \"why\": \"Gold has become cheaper, so pledged jewellery can cover less of what borrowers owe, which lets lenders sell it, and lending growth has eased through 2026.\",\n \"soWhat\": \"If I have a gold loan I might get more time or a way to make extra payments before my jewellery is sold, and as an investor I should watch whether slower gold lending drags down retail credit growth.\",\n \"confusions\": [\n  {\"slide\": 2, \"line\": \"India’s gold loan book grew 61% year-on-year\", \"why\": \"The cover says growth fell to about 67%, and this says 61%. The headline gives no date and I had to guess whether the September quarter applies to it, or whether it measures something different from the 67%.\"},\n  {\"slide\": 3, \"line\": \"Lenders could also hold less capital and get temporary relief from bad-loan rules.\", \"why\": \"It does not say what the bad-loan rules require or what relief from them would change, and capital is not explained until slide 5.\"},\n  {\"slide\": 4, \"line\": \"Lenders want room to take extra payments from the borrower instead.\", \"why\": \"I had to guess that 'extra payments' means paying down the shortfall when gold loses value, and that 'room' means permission from the RBI.\"},\n  {\"slide\": 5, \"line\": \"Gold lenders ask RBI for a 10% requirement\", \"why\": \"The headline does not say what the 10% requirement is for, so I had to read further to find out.\"},\n  {\"slide\": 5, \"line\": \"Non-bank lenders want to match their peers. Their own money takes losses first.\", \"why\": \"'Peers' is not named at this point, and the sentence about losses is a jump that the line before does not set up.\"},\n  {\"slide\": 5, \"line\": \"the level for other NBFCs\", \"why\": \"NBFC is never expanded or linked to 'non-bank lenders'.\"},\n  {\"slide\": 6, \"line\": \"Lending across banks and non-bank lenders slowed through 2026.\", \"why\": \"The figures show that growth slowed while loans still rose about 67%, so I could not tell whether lending itself fell.\"},\n  {\"slide\": 7, \"line\": \"Jefferies sees gold loan growth slowing, cutting retail credit growth by 2.5 percentage points or more.\", \"why\": \"Jefferies is not introduced, and no time period is given for the 2.5 point cut.\"}\n ],\n \"repeats\": [\n  {\"slides\": [6, 6], \"figure\": \"slowdown across banks and non-bank lenders\", \"why\": \"The second body line says again that lending by banks and non-bank lenders slowed, with nothing new.\"}\n ],\n \"score\": 3}",
@@ -492,11 +492,11 @@
  "recheck-6dae5a8c2fbf0e541457": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T22:24:30+00:00",
   "req": "build-20261227-033852-evening-2026-12-26-v2",
   "attempt": "52016898508.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Growth in retail gold loans slowed to about 67% in October 2026, from 101% in March, though lending was still growing.\",\n\"why\": \"The slides don't clearly give a cause: slide 1 mentions that gold prices have fallen but never says this is why growth slowed.\",\n\"soWhat\": \"As an investor, I'd watch gold lenders and banks, since slower gold lending could drag on retail credit growth, while possible RBI relief on repayment and rules could help borrowers and lenders.\",\n\"confusions\": [{\"slide\": 1, \"line\": \"Gold prices have fallen, and RBI may ease rules for gold loan borrowers and lenders.\", \"why\": \"It follows the growth figures without saying how it connects, so I had to guess whether falling gold prices caused the slowdown, or are the reason RBI may ease rules, or both.\"}],\n\"repeats\": [],\n\"score\": 4}",
@@ -529,35 +529,10 @@
  "repair-round-4495dbd9a4f42bdba482": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T22:24:57+00:00",
   "req": "build-20261227-033852-evening-2026-12-26-v2",
-  "attempt": "52016898508.1",
-  "reply": [
-   {
-    "1": {
-     "set": {
-      "dek": [
-       "That was October, against 101% in March.",
-       "Falling gold prices have lenders seeking RBI",
-       "relief for themselves and borrowers."
-      ]
-     },
-     "why": "Dek's second sentence now says how falling prices connect to the RBI relief, wrapped with no word alone."
-    }
-   },
-   {
-    "input_tokens": 476,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 71,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "52016898508.1"
  },
  "repair-round-again-ed3e8fc923274ecbd574": {
   "step": "repair-round-again",
@@ -623,5 +598,111 @@
     }
    }
   ]
+ },
+ "review-795a6a6916248a5af3e2": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T23:14:58+00:00",
+  "req": "build-20261227-042618-evening-2026-12-26-v2",
+  "attempt": "52022635804.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Growth in retail gold loans slowed to about 67% in October from 101% in March, and lenders are seeking relief from RBI, which is weighing changes such as more time for borrowers to repay.\", \"why\": \"The slides say falling gold prices have led lenders to seek relief, since a lender can sell pledged jewellery if the gold no longer covers the loan.\", \"soWhat\": \"If I borrow against gold I might get more time to repay or a chance to pay extra before my jewellery is sold, and as an investor I should expect slower gold loan and retail credit growth, though none of the relief is final.\", \"confusions\": [{\"slide\": 2, \"line\": \"India’s gold loan book grew 61% year-on-year\", \"why\": \"The cover gave about 67% for October and 101% for March, then this gives 61% for the September quarter. The slide does not say how this measure differs from 'retail gold loan growth', so I had to guess how the figures fit together.\"}, {\"slide\": 5, \"line\": \"NBFCs are non-bank finance companies. Their own money absorbs losses first.\", \"why\": \"The second sentence arrives before capital has been mentioned in the body, so I had to guess why losses were being discussed. The slide also does not connect this capital cut to falling gold prices or the relief being sought.\"}, {\"slide\": 7, \"line\": \"gold loan growth could slow to 25% to 30%.\", \"why\": \"No period or date is given, so I could not tell by when this would happen or which earlier figure (61% or 67%) to compare it with.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"giant gold bangle floating on water with a seated saree-clad woman, lower half of cover\",\"headline top-left over art at the foot\",\"photo band across the top over the headline\",\"hand holding a tray of gold bangles and chains\",\"open locker drawer with rows of tagged jewellery pouches\",\"woman kneeling inside a floating giant bangle, middle picture band\",\"jewellery handover at a counter behind the floating bangle\",\"headline and text over a photo band at the foot\",\"shuttered white-and-navy shopfront with lit posters\",\"queue of men at a lit street counter window at dusk\",\"navy jewellery showroom frontage with lit display windows at night\",\"follow slide with brand lockup and plain headline\",\"looping video cover over an illustration\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The floating bangle world and jewellery pictures are new; only the usual photo-and-text layouts recur.\"},\"desk\":{\"figures\":[],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"Jefferies measured this for the September quarter, before the cover's October reading. Gold loans were 13% of retail credit.\"}},{\"slide\":5,\"set\":{\"dek\":\"NBFCs are non-bank finance companies. Tier I capital is their own money, which absorbs losses.\",\"body\":[\"Falling gold prices have added stress. They want the required capital share of loans cut from 12% to 10%, like other NBFCs.\"]}},{\"slide\":7,\"set\":{\"dek\":\"Jefferies, an investment bank, sees gold loan growth easing after October to 25% to 30%.\"}}],\"slide3\":\"The cover's woman kneels inside the floating bangle beside a jewellery counter, between fully readable text and follow footer.\",\"rule\":\"I checked figures and periods hardest; slides 2, 6 and 7 match F04, F05 and F06.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates match the confirmed facts; the three reading confusions get optional clearer wording.\"},\"motion\":{\"review\":\"pass: The gold bangle and seated woman gently rock and dip on the water, while text and background stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 5849,
+        "cache_read": 0,
+        "cache_write": 22468,
+        "total": 28321
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.7,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-a378f9f56f3f26cfc429": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T23:15:51+00:00",
+  "req": "build-20261227-042618-evening-2026-12-26-v2",
+  "attempt": "52022635804.1",
+  "reply": [
+   {
+    "2": {
+     "set": {
+      "heading": "Gold loan portfolio grew 61% from a year ago",
+      "copy": [
+       "Jefferies tracks the overall gold loan portfolio. This is different from the retail gold loan growth. A gold loan lets a borrower pledge jewellery for cash."
+      ]
+     },
+     "why": "Names Jefferies and notes the portfolio measure differs from retail gold loan growth, clearing the reader's confusion while keeping 61% and the year-ago direction."
+    }
+   },
+   {
+    "input_tokens": 508,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 98,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-9fcd386e7544649233d9": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T23:16:48+00:00",
+  "req": "build-20261227-042618-evening-2026-12-26-v2",
+  "attempt": "52022635804.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Gold loan growth has slowed, and the RBI is weighing proposals to give borrowers and gold lenders some relief.\",\"why\":\"The slides say falling gold prices have added stress, since pledged jewellery may no longer cover a loan and lenders can then sell it.\",\"soWhat\":\"If I hold shares in gold lenders or banks, or have a gold loan, I should watch what the RBI decides, because Jefferies expects slower gold loan growth that could pull down retail credit growth.\",\"confusions\":[{\"slide\":2,\"line\":\"Gold loan portfolio grew 61% from a year ago\",\"why\":\"Slide 1 says growth slowed to about 67% in October from 101% in March, but this says 61% for the September quarter. I could not tell whether these are different measures or whether growth actually rose from September to October.\"},{\"slide\":2,\"line\":\"Jefferies tracks the overall gold loan portfolio.\",\"why\":\"Jefferies is not introduced here, and I had to guess what \\\"overall\\\" covers, whose portfolio it is and whether the 61% and 13% figures come from Jefferies.\"}],\"repeats\":[],\"score\":3}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"61%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":2,\"figure\":\"13%\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":2,\"set\":{\"dek\":\"Jefferies, an investment bank, estimates this for the September quarter. Gold loans were 13% of retail credit.\",\"body\":[\"India’s total reached about ₹23 trillion, counted separately from October’s growth figure. Gold loans are cash borrowed against jewellery.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 2's figures match F04; the clearer wording introduces Jefferies and separates this reading from October's.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2461,
+        "cache_read": 0,
+        "cache_write": 6871,
+        "total": 9336
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

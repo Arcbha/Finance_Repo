@@ -1,7 +1,7 @@
 {
  "counts": {
-  "full": 1,
-  "changed": 4
+  "full": 2,
+  "changed": 5
  },
  "decisions": [
   {
@@ -59,6 +59,28 @@
    "why": "slides 1 changed since the last look",
    "slides": [
     1
+   ]
+  },
+  {
+   "at": "2026-12-26T23:14:51+00:00",
+   "req": "build-20261227-042618-evening-2026-12-26-v2",
+   "attempt": "52022635804.1",
+   "action": "full",
+   "why": "the request asks for the review again",
+   "slides": []
+  },
+  {
+   "at": "2026-12-26T23:16:47+00:00",
+   "req": "build-20261227-042618-evening-2026-12-26-v2",
+   "attempt": "52022635804.1",
+   "action": "changed",
+   "why": "slides 2, 5, 7 changed since the last look; 5, 7 in its own words",
+   "slides": [
+    2
+   ],
+   "own": [
+    5,
+    7
    ]
   }
  ],
@@ -276,6 +298,70 @@
      "Gold prices have fallen, and RBI may ease rules for gold loan borrowers and lenders."
     ]
    ]
+  },
+  {
+   "at": "2026-12-26T23:15:47+00:00",
+   "req": "build-20261227-042618-evening-2026-12-26-v2",
+   "attempt": "52022635804.1",
+   "action": "full",
+   "slides": [],
+   "engine": "513f4a8201a2",
+   "files": {
+    "01.mp4": "e2263c648f23c0387562c18c236923370ccdd2d7e24ddea7fafb32cbde68257b",
+    "02.png": "08fd1cfde2caf069a672b63e096cb0b1e126616fbf09d72fa522cdb4888b0b3e",
+    "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
+    "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
+    "05.png": "393208f214dcd82e5e0ec8b4c41896a3a211cd4e30ff825285dc4170734705f7",
+    "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
+    "07.png": "3eb88a4a65c449017f7a3ff7ebbb73f5da6d2c4eb9983d4f20b1b952b29bdff1",
+    "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     2,
+     "India’s gold loan book grew 61% year-on-year"
+    ],
+    [
+     5,
+     "NBFCs are non-bank finance companies. Their own money absorbs losses first."
+    ],
+    [
+     7,
+     "gold loan growth could slow to 25% to 30%."
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-26T23:17:14+00:00",
+   "req": "build-20261227-042618-evening-2026-12-26-v2",
+   "attempt": "52022635804.1",
+   "action": "changed",
+   "slides": [
+    2
+   ],
+   "engine": "513f4a8201a2",
+   "files": {
+    "01.mp4": "e2263c648f23c0387562c18c236923370ccdd2d7e24ddea7fafb32cbde68257b",
+    "02.png": "14c12ad03884a744ad769aa2be2ebcb4af39c8558ac097d46e13f02f4e328e4a",
+    "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
+    "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
+    "05.png": "0975e04c341805f3509cfc019568a4d0abc879045c71c321841502af31e663ff",
+    "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
+    "07.png": "b4e8973d762dec5cf0b6b177269afa43f223b838a7e0437efb1b3d28bbcc1d3e",
+    "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     2,
+     "Gold loan portfolio grew 61% from a year ago"
+    ],
+    [
+     2,
+     "Jefferies tracks the overall gold loan portfolio."
+    ]
+   ]
   }
  ],
  "rounds": [
@@ -379,6 +465,29 @@
     "05.png": "393208f214dcd82e5e0ec8b4c41896a3a211cd4e30ff825285dc4170734705f7",
     "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
     "07.png": "3eb88a4a65c449017f7a3ff7ebbb73f5da6d2c4eb9983d4f20b1b952b29bdff1",
+    "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
+   }
+  },
+  {
+   "at": "2026-12-26T23:16:47+00:00",
+   "req": "build-20261227-042618-evening-2026-12-26-v2",
+   "attempt": "52022635804.1",
+   "stage": "review",
+   "fixed": [
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words",
+    "slide 2: heading, copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "e2263c648f23c0387562c18c236923370ccdd2d7e24ddea7fafb32cbde68257b",
+    "02.png": "14c12ad03884a744ad769aa2be2ebcb4af39c8558ac097d46e13f02f4e328e4a",
+    "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
+    "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
+    "05.png": "0975e04c341805f3509cfc019568a4d0abc879045c71c321841502af31e663ff",
+    "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
+    "07.png": "b4e8973d762dec5cf0b6b177269afa43f223b838a7e0437efb1b3d28bbcc1d3e",
     "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
    }
   }

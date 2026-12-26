@@ -1,16 +1,16 @@
 {
  "slug": "evening-2026-12-26-v2",
- "export": "4a5871b7c1490486",
+ "export": "731b3f4a71d6576c",
  "defects": [
   {
-   "slide": 1,
+   "slide": 2,
    "area": "reader",
-   "what": "“Gold prices have fallen, and RBI may ease rules for gold loan borrowers and lenders.”: It follows the growth figures without saying how it connects, so I had to guess whether falling gold prices caused the slowdown, or are the reason RBI may ease rules, or both."
+   "what": "“Gold loan portfolio grew 61% from a year ago”: Slide 1 says growth slowed to about 67% in October from 101% in March, but this says 61% for the September quarter. I could not tell whether these are different measures or whether growth actually rose from September to October."
   },
   {
-   "slide": 1,
-   "area": "desk",
-   "what": "Replace the dek's second sentence with: \"Falling gold prices have lenders seeking RBI relief for themselves and borrowers.\" Rewrap so no word sits alone."
+   "slide": 2,
+   "area": "reader",
+   "what": "“Jefferies tracks the overall gold loan portfolio.”: Jefferies is not introduced here, and I had to guess what \"overall\" covers, whose portfolio it is and whether the 61% and 13% figures come from Jefferies."
   }
  ]
 }

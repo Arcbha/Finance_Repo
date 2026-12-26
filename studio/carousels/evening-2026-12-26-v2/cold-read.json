@@ -1,87 +1,95 @@
 {
-  "export": "4a5871b7c1490486a3f50917c65eab918ab71a9c70ca4017dc12ab0bf78d41b3",
+  "export": "731b3f4a71d6576cbac9e6417ab5df57b79619a0ea5a8d477064acf92605ec03",
   "reader": "sonnet",
-  "at": "2026-12-26T22:24:53+00:00",
-  "what": "Growth in retail gold loans slowed to about 67% in October 2026, from 101% in March, though lending was still growing.",
-  "why": "The slides don't clearly give a cause: slide 1 mentions that gold prices have fallen but never says this is why growth slowed.",
-  "soWhat": "As an investor, I'd watch gold lenders and banks, since slower gold lending could drag on retail credit growth, while possible RBI relief on repayment and rules could help borrowers and lenders.",
-  "score": 4,
+  "at": "2026-12-26T23:17:12+00:00",
+  "what": "Gold loan growth has slowed, and the RBI is weighing proposals to give borrowers and gold lenders some relief.",
+  "why": "The slides say falling gold prices have added stress, since pledged jewellery may no longer cover a loan and lenders can then sell it.",
+  "soWhat": "If I hold shares in gold lenders or banks, or have a gold loan, I should watch what the RBI decides, because Jefferies expects slower gold loan growth that could pull down retail credit growth.",
+  "score": 3,
   "confusions": [
     {
-      "slide": 1,
-      "line": "Gold prices have fallen, and RBI may ease rules for gold loan borrowers and lenders.",
-      "why": "It follows the growth figures without saying how it connects, so I had to guess whether falling gold prices caused the slowdown, or are the reason RBI may ease rules, or both."
+      "slide": 2,
+      "line": "Gold loan portfolio grew 61% from a year ago",
+      "why": "Slide 1 says growth slowed to about 67% in October from 101% in March, but this says 61% for the September quarter. I could not tell whether these are different measures or whether growth actually rose from September to October."
+    },
+    {
+      "slide": 2,
+      "line": "Jefferies tracks the overall gold loan portfolio.",
+      "why": "Jefferies is not introduced here, and I had to guess what \"overall\" covers, whose portfolio it is and whether the 61% and 13% figures come from Jefferies."
     }
   ],
   "repeats": [],
   "desk": {
-    "rule": "I checked claims against facts hardest; slide 7 states an estimate as settled, and slide 6 overstates the period.",
-    "slide3": "The cover's woman climbs within the floating gold bangle before a lending counter, between the words above and follow line below, all fully readable.",
+    "rule": "I checked figures and periods hardest; slides 2, 6 and 7 match F04, F05 and F06.",
+    "slide3": "The cover's woman kneels inside the floating bangle beside a jewellery counter, between fully readable text and follow footer.",
     "figures": [
       {
-        "slide": 1,
-        "figure": "about 67%",
-        "fact": "F05",
+        "slide": 2,
+        "figure": "61%",
+        "fact": "F04",
         "ok": true
       },
       {
-        "slide": 1,
-        "figure": "101%",
-        "fact": "F05",
+        "slide": 2,
+        "figure": "13%",
+        "fact": "F04",
         "ok": true
       }
     ],
-    "fixes": [
+    "fixes": [],
+    "clearer": [
       {
-        "slide": 1,
-        "change": "Replace the dek's second sentence with: \"Falling gold prices have lenders seeking RBI relief for themselves and borrowers.\" Rewrap so no word sits alone."
+        "slide": 2,
+        "set": {
+          "dek": "Jefferies, an investment bank, estimates this for the September quarter. Gold loans were 13% of retail credit.",
+          "body": [
+            "India’s total reached about ₹23 trillion, counted separately from October’s growth figure. Gold loans are cash borrowed against jewellery."
+          ]
+        }
       }
     ],
-    "clearer": [],
-    "question": {
-      "slide": 1,
-      "understood": false,
-      "missing": "How fallen gold prices connect to possible RBI relief; the line can read as the slowdown's cause.",
-      "kind": "blocking"
-    },
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "The cover leaves the gold price link unclear, and its dek strands \"Gold\" alone on a line."
+    "verdict": "PASS",
+    "why": "Slide 2's figures match F04; the clearer wording introduces Jefferies and separates this reading from October's."
   },
   "freshness": {
     "elements": [
-      "painted woman in a saree seated inside a giant floating gold bangle, foot of cover",
-      "bold cover headline over art",
-      "looping video cover over painted art",
-      "hand holding a tray of gold jewellery, top photo band over headline",
-      "painted bangle and woman art band between body text and follow line, with pawn counter behind",
-      "open steel locker tray of bagged jewellery, top photo band over headline",
-      "white shopfront with open shutter, photo band at the foot under text",
-      "night counter with a queue of men, top photo band over headline",
-      "lit jewellery shopfront at dusk, top photo band over headline",
-      "follow slide with brand lockup and plain headline"
+      "giant gold bangle floating on water with a seated saree-clad woman, lower half of cover",
+      "headline top-left over art at the foot",
+      "photo band across the top over the headline",
+      "hand holding a tray of gold bangles and chains",
+      "open locker drawer with rows of tagged jewellery pouches",
+      "woman kneeling inside a floating giant bangle, middle picture band",
+      "jewellery handover at a counter behind the floating bangle",
+      "headline and text over a photo band at the foot",
+      "shuttered white-and-navy shopfront with lit posters",
+      "queue of men at a lit street counter window at dusk",
+      "navy jewellery showroom frontage with lit display windows at night",
+      "follow slide with brand lockup and plain headline",
+      "looping video cover over an illustration"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "No resting element appears, and the floating bangle world is new against the recent posts."
-  },
-  "motion": {
-    "review": "pass: The gold bangle, with the woman in it, rocks and dips gently on the water while the text stays still."
+    "why": "The floating bangle world and jewellery pictures are new; only the usual photo-and-text layouts recur."
   },
   "recheck": {
     "slides": [
-      1
+      2
     ],
-    "first": "2f35469410e40c8a"
+    "own": [
+      5,
+      7
+    ],
+    "first": "63fec5bf31976731"
   },
   "files": {
-    "01.mp4": "2ada8a7d1f818ec5be638efce457e46797c3e8af65a8243eb3a30fe4ae364da2",
-    "02.png": "08fd1cfde2caf069a672b63e096cb0b1e126616fbf09d72fa522cdb4888b0b3e",
+    "01.mp4": "e2263c648f23c0387562c18c236923370ccdd2d7e24ddea7fafb32cbde68257b",
+    "02.png": "14c12ad03884a744ad769aa2be2ebcb4af39c8558ac097d46e13f02f4e328e4a",
     "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
     "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
-    "05.png": "393208f214dcd82e5e0ec8b4c41896a3a211cd4e30ff825285dc4170734705f7",
+    "05.png": "0975e04c341805f3509cfc019568a4d0abc879045c71c321841502af31e663ff",
     "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
-    "07.png": "3eb88a4a65c449017f7a3ff7ebbb73f5da6d2c4eb9983d4f20b1b952b29bdff1",
+    "07.png": "b4e8973d762dec5cf0b6b177269afa43f223b838a7e0437efb1b3d28bbcc1d3e",
     "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
   },
   "looks": {
@@ -102,6 +110,6 @@
     "F05": "82e09634c25666d5",
     "F06": "2417e0060f006ac7"
   },
-  "cover": "cf94f48e0f5a8194",
+  "cover": "facb20121c51f29b",
   "rules": 1
 }
