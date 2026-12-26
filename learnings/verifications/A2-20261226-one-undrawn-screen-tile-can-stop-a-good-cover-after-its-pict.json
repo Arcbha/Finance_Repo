@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-one-undrawn-screen-tile-can-stop-a-good-cover-after-its-pict",
+ "history": [
+  {
+   "at": "2026-12-26T06:57:18+00:00",
+   "status": "VERIFIED",
+   "main_commit": "9a825cc6b956643a8a24ed41afca02265934c391",
+   "reason": "The three browser tests pass on this main (synthetic page): an undrawn tile passes on the second look, a real fault does not. Actual: the rupee post's saved cover got through its options at the next build without a change. The cause on the build machine stays inferred.",
+   "after": 3
+  }
+ ]
+}

@@ -4,9 +4,9 @@
   "ADAPTED": 1,
   "CLOSED": 37,
   "DEFERRED": 6,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 1,
   "SUBMITTED": 1,
-  "VERIFIED": 2,
+  "VERIFIED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2693,8 +2693,8 @@
    "title": "One undrawn screen tile can stop a good cover after its pictures are paid for",
    "area": "engine/poster.py (shoot), engine/editorial.py (inspect_cover)",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ACCEPTED",
    "reason": "Taken with its three browser tests, in a pull request that is not merged yet. Our own first fix (E-489, PR 731) had flagged a different line, because its estimated box is wider than the words, and is taken out",
    "prs": [
@@ -2703,7 +2703,7 @@
    "outcome": "The rupee post's next attempt is queued",
    "related": null,
    "submitted_at": "2026-12-26T04:10:45+00:00",
-   "updated_at": "2026-12-26T04:38:49+00:00",
+   "updated_at": "2026-12-26T06:57:18+00:00",
    "revision": 1,
    "key": "0bbf53884d6762ba",
    "files": {
@@ -2737,6 +2737,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T04:38:49+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T06:57:18+00:00",
+     "by": "account-2"
     }
    ]
   },
