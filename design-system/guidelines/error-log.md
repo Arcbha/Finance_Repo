@@ -3971,3 +3971,16 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: `repair_round.cover_patch` compares faults with their figures blanked out, and handed that blanked text to the second try. The third, short try knew "too many words on the slide" but not "a long dek sentence".
 - Rule: a refusal is told with its real figures, and a sentence that is too long gets the short try as well.
 - Check: engine/test_repair_round.py.
+## E-588 · 2026-12-27 · One build bought four looks at the same slide, each with a new question
+- Symptom: evening-2026-12-24-v4 stopped at slide 7 again after four paid looks in one build (38,086 tokens).
+- Cause: after the second look, `second_due` allowed another one whenever the count of open points fell. Look two left three findings, look three one, so the fourth was bought. The count is no progress when each look asks something new about the same slide.
+- Rule: a slide that two looks of one build have blocked gets a third only when the second scored 4 or 5 and left one point; no slide gets a fourth. The words the review wrote stay saved, and the next request prints them first. A look at another slide goes ahead as before.
+- Measured on 14 saved builds with three or more looks: `one point at a passing score` ended in a finished post in 3 of 5, the rest in 1 of 9, a fourth look in 0 of 5.
+- A fact a newcomer has not followed in several wordings is the fault, not the words: the slide takes another fact of the post's pack.
+- Check: engine/test_repair_round.py (`test_a_slide_two_looks_have_blocked…`, `test_a_fourth_look…`, `test_a_new_request_gives…`).
+
+## E-589 · 2026-12-27 · A picture refused as too alike was bought again with the refused scene in its order
+- Symptom: midday-2026-12-25-v2, slides 5 and 7: four new pictures in two builds, all refused again. The bell stood beside the nameplate that should replace it, the office building behind the slip box.
+- Cause: the refusal was added behind the whole old order. And the last two pictures never reached the slides: the review's new last line broke "Follow slide", no slide was blamed for it, and the whole round went back.
+- Rule: when the review names another scene, that scene is the order; only the way it is photographed, its place and what no picture may show are kept. No other scene named, or one that recent posts show or this post was refused for: nothing is bought. "Follow slide" blames the last slide alone.
+- Check: engine/test_other_scene.py.

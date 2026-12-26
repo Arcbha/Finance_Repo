@@ -314,33 +314,33 @@
     {
       "type": "clip",
       "component": "CLOSING",
-      "cite": "F03",
-      "who": "Indian companies booking dollars",
+      "cite": "F01",
+      "who": "Indian importers paying in dollars",
       "whoTold": true,
-      "dek": "Companies needing dollars later can fix the rate now by paying extra.",
+      "dek": "That is its sharpest weekly fall since mid-September.",
       "block": "para",
       "copy": [
-        "They pay extra over the current rate."
+        "Most of that came before Thursday, when the day’s slip was small."
       ],
       "picture": {
-        "subject": "A company treasury desk with a trader at a dollar-rupee forward screen",
+        "subject": "A trading desk watching the rupee fall over the week",
         "kind": "market",
-        "why": "The slide is about the forward premium Indian companies pay to lock a dollar rate, and that price shows on a trading desk screen.",
+        "why": "The slide is about a week of losses for the rupee, and a falling line on a trading desk shows it.",
         "medium": "editorial photo-illustration with one bold chart line"
       },
-      "heading": "Fixing a dollar rate for one year costs under 4%",
-      "fact": "F03 | Dollar-rupee forward premiums fell on Thursday, 24 December 2026, with the 1-year implied yield dipping below 4% for the first time in over one month. | Indian retail investors tracking the rupee | S01 | S02 | OK · values 01 02 03 1 2 2026 24 3 4%",
+      "heading": "The rupee lost 0.7% against the dollar in a week",
+      "fact": "F01 | The rupee closed at 92.93 per dollar on Thursday, 24 December 2026, down 0.1% from its previous close and 0.7% week-on-week, its sharpest weekly decline since mid-September. | Indian retail investors tracking the rupee | S01 | — | OK · values -0.1% 0.1% 0.7% 01 1 2026 24 92.93 −0.1%",
       "kind": "sentence",
-      "pays": "Separates the price of booking dollars ahead from the price of buying them now.",
-      "artFact": "A currency dealer on the phone at a bank trading desk: Shows where future exchange rates are agreed, without readable screens or papers.",
+      "pays": "Puts one bad day beside the whole week.",
+      "artFact": "A trading desk with a falling currency chart: Shows the week’s slide without readable screens or papers.",
       "layout": "split-horizontal",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "Fixing a dollar rate for one year costs under 4%",
-        "dek": "Companies needing dollars later can fix the rate now by paying extra."
+        "heading": "The rupee lost 0.7% against the dollar in a week",
+        "dek": "That is its sharpest weekly fall since mid-September."
       },
       "blockFixed": true,
-      "kicker": "Dollar booking cost",
+      "kicker": "Weekly fall",
       "art": "A dim evening trading desk at an Indian company treasury, a trader's hand on a mouse beside two monitors glowing with teal currency charts, a small desk lamp, blurred office windows, cool screen light against warm lamp, clean editorial photo-illustration, plain surfaces anywhere. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "a single falling currency chart line",
       "builtBy": "slide_build",
@@ -369,7 +369,7 @@
       "cite": "F01",
       "who": "Indian readers tracking the rupee",
       "whoTold": true,
-      "dek": "Indian readers tracking the rupee get the reasons behind the rate.",
+      "dek": "Indian readers tracking the rupee get the reasons behind its weekly moves.",
       "picture": {
         "subject": "Indian rupee coins viewed edge-on",
         "kind": "literal",
@@ -378,7 +378,7 @@
       "heading": "Follow The Rupee Magazine for the next rupee move.",
       "fact": "F01 | The rupee closed at 92.93 per dollar on Thursday, 24 December 2026, down 0.1% from its previous close and 0.7% week-on-week, its sharpest weekly decline since mid-September. | Indian retail investors tracking the rupee | S01 | — | OK · values -0.1% 0.1% 0.7% 01 1 2026 24 92.93 −0.1%",
       "follow": true,
-      "cta": "Indian readers tracking the rupee get the reasons behind the rate.",
+      "cta": "Indian readers tracking the rupee get the reasons behind its weekly moves.",
       "layout": "centered-poster",
       "medium": "collage",
       "palette": {
