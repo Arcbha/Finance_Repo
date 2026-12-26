@@ -2877,6 +2877,16 @@
    "owner": "account-2",
    "finding": null,
    "assigned_at": "2026-12-26T06:55:12+00:00"
+  },
+  {
+   "id": "A1-20261226-write-financial-periods-in-months-a-newcomer-can-read",
+   "title": "Write financial periods in months a newcomer can read",
+   "area": "engine/settle_words.py, engine/slide_build.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-26T06:55:20+00:00"
   }
  ]
 }
