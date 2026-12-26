@@ -5,7 +5,7 @@
   "calls": [
     {
       "model": "none",
-      "seconds": 0.4,
+      "seconds": 0.0,
       "rc": 0
     }
   ],
@@ -13,7 +13,7 @@
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/market-gate.json": "8d4303c9ff4ef8bc045f49208e6f79eb08bdc19e32e3693a2d52555d8d9e2d6a"
   },
-  "at": "2026-12-26T02:48:05+00:00",
-  "req": "build-20261226-065023-postmarket-2026-12-17-v2",
-  "attempt": "51885396485.1"
+  "at": "2026-12-26T04:33:16+00:00",
+  "req": "build-20261226-084903-postmarket-2026-12-17-v2",
+  "attempt": "51896750592.1"
 }

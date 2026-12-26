@@ -16,3 +16,14 @@
 - S04 — https://economictimes.indiatimes.com/markets/bonds/india-bonds-slip-as-brent-surges-5-5-in-two-sessions-fans-inflation-worries/articleshow/136810686.cms
 - S05 — https://www.livemint.com/market/stock-market-news/gold-price-forecast-us-dollar-at-21-month-high-fed-rate-hike-bets-rise-whats-next-for-yellow-metal-rates-key-levels-11797477136080.html
 - S07 — https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-28-paise-to-92-41-against-us-dollar-in-early-trade/articleshow/136810638.cms
+
+## Structure
+
+HOOK: Nifty ends above its opening level
+LOCK-IN (proof): Nifty closed +0.25% vs open.
+BODY 1 — slides 2 — insight: An open-to-close gain tells you what happened during the session, not how it compares with Wednesday’s finish.
+REHOOK 1: Brent rises as tanker attacks threaten supplies
+BODY 2 — slides 4, 5, 6 — insight: Oil pressure reached the rupee and bonds, while gold’s bounce followed a sell-off tied to a stronger dollar.
+CLOSING: Shukra MedTech board to consider bonus and dividend
+CTA: Follow The Rupee Magazine as oil worries reach bonds.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

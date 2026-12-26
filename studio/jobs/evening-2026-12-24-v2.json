@@ -6,13 +6,18 @@
       "stage": "start",
       "at": "2026-12-25T22:16:21Z",
       "note": "/evening 2026-12-24"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T04:49:25Z",
+      "note": "controller"
     }
   ],
   "command": "/evening 2026-12-24",
   "pipeline": "carousel",
-  "status": "open",
-  "stage": "start",
-  "updated": "2026-12-25T22:16:21Z",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-26T04:49:25Z",
   "branch": "main",
   "where": "github",
   "cost": {
@@ -26,21 +31,25 @@
       "main": {
         "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 0.7
+        "minutes": 0.3
       }
     },
     "tokens": {
-      "input": 8,
-      "output": 6196,
+      "input": 4,
+      "output": 2038,
       "cache_read": 0,
-      "cache_write": 23404,
-      "total": 29608
+      "cache_write": 11285,
+      "total": 13327
     },
-    "minutes": 0.7,
+    "minutes": 0.3,
     "failovers": 0,
-    "finished": "2026-12-26T03:22:24+00:00",
+    "finished": "2026-12-26T04:48:27+00:00",
     "kind": "evening",
-    "total_pct": 5.0,
-    "runs": 4
-  }
+    "total_pct": 6.0,
+    "runs": 5
+  },
+  "publish": "needs-repair",
+  "issues": [
+    "fresh reader: slide 3: ‘Shareholders can see lending services brought in 18.45% of t’ — I had to guess why this is framed around what shareholders can see, and whether it means e"
+  ]
 }

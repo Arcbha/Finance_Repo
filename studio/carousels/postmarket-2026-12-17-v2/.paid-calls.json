@@ -35,19 +35,292 @@
  "plan-907773a3e15f17aca49f": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2026-12-26T02:48:41+00:00",
   "req": "build-20261226-065023-postmarket-2026-12-17-v2",
   "attempt": "51885396485.1",
-  "refused_reply": "{\n  \"picks\": [\n    {\"key\": \"F91\", \"why\": \"The close shows how far the major indices moved from their opening levels.\"},\n    {\"key\": \"F01\", \"why\": \"Tanker attacks put oil supply and possible cost increases in focus.\"},\n    {\"key\": \"F03\", \"why\": \"A weaker rupee can make dollar bills costlier for importers.\"},\n    {\"key\": \"F02\", \"why\": \"Higher yields show how oil-driven inflation worries reached government bonds.\"},\n    {\"key\": \"F05\", \"why\": \"Shareholders have a board date, but neither proposal is approved.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Nifty ends above its opening level\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"Nifty closed +0.25% vs open.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [2],\n      \"insight\": \"An open-to-close gain tells you what happened during the session, not how it compares with Wednesday’s finish.\"\n    },\n    \"REHOOK 1\": \"Brent rises as tanker attacks threaten supplies\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"Oil pressure reached the rupee and bonds, while gold’s bounce followed a sell-off tied to a stronger dollar.\"\n    },\n    \"CLOSING\": \"Shukra MedTech board to consider bonus and dividend\",\n    \"CTA\": \"Follow The Rupee Magazine as oil worries reach bonds.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F91\",\n      \"who\": \"index investors\",\n      \"heading\": \"Nifty ends above its opening level\",\n      \"dek\": \"The finish beat the morning price for index investors tracking Sensex and Bank Nifty too.\",\n      \"block\": \"para\",\n      \"copy\": [\"The comparison starts at Thursday’s open.\"],\n      \"picture\": {\"subject\": \"Indian stock market trading screens\", \"kind\": \"market\", \"why\": \"Shows the market behind the close, with screens out of focus.\"}\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F91\",\n      \"who\": \"equity fund investors\",\n      \"heading\": \"Nifty closed +0.25% vs open.\",\n      \"dek\": \"That intraday gain helped equity fund investors tracking the benchmark.\",\n      \"block\": \"rows\",\n      \"picture\": {\"subject\": \"Indian equities trading terminal\", \"kind\": \"market\", \"why\": \"Grounds the index comparison in the trading session without readable screen text.\"}\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian oil buyers\",\n      \"heading\": \"Brent rises as tanker attacks threaten supplies\",\n      \"dek\": \"Brent, the world oil price, reached $88.1 per barrel, which could raise costs for Indian oil buyers.\",\n      \"block\": \"para\",\n      \"copy\": [\"Futures rose nearly 6% over two days.\"],\n      \"picture\": {\"subject\": \"Crude oil tanker in the Middle East\", \"kind\": \"literal\", \"why\": \"Shows how crude is shipped, with no readable markings.\"}\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"Indian importers\",\n      \"heading\": \"Rupee falls to 92.41 per US dollar early\",\n      \"dek\": \"Indian importers faced costlier dollar payments as higher crude and a weak equity open pressured the currency.\",\n      \"block\": \"para\",\n      \"copy\": [\"Wednesday’s close was 92.13.\"],\n      \"picture\": {\"subject\": \"Import containers at an Indian port\", \"kind\": \"place\", \"why\": \"Shows the goods behind import payments, with container markings out of focus.\"}\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"bond investors\",\n      \"heading\": \"India’s benchmark bond yield rises to 7.2355% in morning trade\",\n      \"dek\": \"As dearer oil fed inflation worries, bond investors faced lower prices and higher returns on government bonds.\",\n      \"block\": \"para\",\n      \"copy\": [\"The yield, or return, ended Wednesday at 7.2115%.\"],\n      \"picture\": {\"subject\": \"Government bond trading desk\", \"kind\": \"market\", \"why\": \"Shows where bond prices and yields are tracked, with no legible screens.\"}\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F04\",\n      \"who\": \"gold investors\",\n      \"heading\": \"February gold futures recover after previous session’s fall\",\n      \"dek\": \"The bounce gave gold investors some relief after a stronger US dollar weighed on bullion.\",\n      \"block\": \"numbered\",\n      \"items\": [\"Previous session: down 2.16% vs previous close\", \"February contract up ₹1,997\", \"₹1,26,400 per 10 grams\"],\n      \"picture\": {\"subject\": \"Gold bars with unmarked faces visible\", \"kind\": \"product\", \"why\": \"Shows the metal behind the futures contract without readable stamps.\"}\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F05\",\n      \"who\": \"Shukra MedTech shareholders\",\n      \"heading\": \"Shukra MedTech board to consider bonus and dividend\",\n      \"dek\": \"Shukra MedTech shareholders find out next whether the board backs either proposal.\",\n      \"block\": \"bullets\",\n      \"items\": [\"Board meets on 23 December\", \"Proposed dividend: ₹0.50 per equity share\", \"Shareholder approval also needed\"],\n      \"picture\": {\"subject\": \"Shukra MedTech board meeting room\", \"kind\": \"place\", \"why\": \"Shows where the next decision sits, without signs or documents in view.\"}\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F02\",\n      \"who\": \"readers tracking bonds\",\n      \"heading\": \"Follow The Rupee Magazine as oil worries reach bonds.\",\n      \"dek\": \"We’ll show readers tracking bonds what the next yield move means.\",\n      \"picture\": {\"subject\": \"Bond market screens at a trading desk\", \"kind\": \"market\", \"why\": \"Connects the follow line to the bond story without readable words.\"}\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to see where dearer oil shows up.\",\n    \"last\": \"Follow The Rupee Magazine as oil worries reach bonds.\"\n  },\n  \"caption\": \"Indian shares finished above their opening levels, but oil was already making life harder for the rupee.\"\n}"
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F91\", \"why\": \"The close shows how far the major indices moved from their opening levels.\"},\n    {\"key\": \"F01\", \"why\": \"Tanker attacks put oil supply and possible cost increases in focus.\"},\n    {\"key\": \"F03\", \"why\": \"A weaker rupee can make dollar bills costlier for importers.\"},\n    {\"key\": \"F02\", \"why\": \"Higher yields show how oil-driven inflation worries reached government bonds.\"},\n    {\"key\": \"F05\", \"why\": \"Shareholders have a board date, but neither proposal is approved.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Nifty ends above its opening level\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"Nifty closed +0.25% vs open.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [2],\n      \"insight\": \"An open-to-close gain tells you what happened during the session, not how it compares with Wednesday’s finish.\"\n    },\n    \"REHOOK 1\": \"Brent rises as tanker attacks threaten supplies\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"Oil pressure reached the rupee and bonds, while gold’s bounce followed a sell-off tied to a stronger dollar.\"\n    },\n    \"CLOSING\": \"Shukra MedTech board to consider bonus and dividend\",\n    \"CTA\": \"Follow The Rupee Magazine as oil worries reach bonds.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F91\",\n      \"who\": \"index investors\",\n      \"heading\": \"Nifty ends above its opening level\",\n      \"dek\": \"The finish beat the morning price for index investors tracking Sensex and Bank Nifty too.\",\n      \"block\": \"para\",\n      \"copy\": [\"The comparison starts at Thursday’s open.\"],\n      \"picture\": {\"subject\": \"Indian stock market trading screens\", \"kind\": \"market\", \"why\": \"Shows the market behind the close, with screens out of focus.\"}\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F91\",\n      \"who\": \"equity fund investors\",\n      \"heading\": \"Nifty closed +0.25% vs open.\",\n      \"dek\": \"That intraday gain helped equity fund investors tracking the benchmark.\",\n      \"block\": \"rows\",\n      \"picture\": {\"subject\": \"Indian equities trading terminal\", \"kind\": \"market\", \"why\": \"Grounds the index comparison in the trading session without readable screen text.\"}\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian oil buyers\",\n      \"heading\": \"Brent rises as tanker attacks threaten supplies\",\n      \"dek\": \"Brent, the world oil price, reached $88.1 per barrel, which could raise costs for Indian oil buyers.\",\n      \"block\": \"para\",\n      \"copy\": [\"Futures rose nearly 6% over two days.\"],\n      \"picture\": {\"subject\": \"Crude oil tanker in the Middle East\", \"kind\": \"literal\", \"why\": \"Shows how crude is shipped, with no readable markings.\"}\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"Indian importers\",\n      \"heading\": \"Rupee falls to 92.41 per US dollar early\",\n      \"dek\": \"Indian importers faced costlier dollar payments as higher crude and a weak equity open pressured the currency.\",\n      \"block\": \"para\",\n      \"copy\": [\"Wednesday’s close was 92.13.\"],\n      \"picture\": {\"subject\": \"Import containers at an Indian port\", \"kind\": \"place\", \"why\": \"Shows the goods behind import payments, with container markings out of focus.\"}\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"bond investors\",\n      \"heading\": \"India’s benchmark bond yield rises to 7.2355% in morning trade\",\n      \"dek\": \"As dearer oil fed inflation worries, bond investors faced lower prices and higher returns on government bonds.\",\n      \"block\": \"para\",\n      \"copy\": [\"The yield, or return, ended Wednesday at 7.2115%.\"],\n      \"picture\": {\"subject\": \"Government bond trading desk\", \"kind\": \"market\", \"why\": \"Shows where bond prices and yields are tracked, with no legible screens.\"}\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F04\",\n      \"who\": \"gold investors\",\n      \"heading\": \"February gold futures recover after previous session’s fall\",\n      \"dek\": \"The bounce gave gold investors some relief after a stronger US dollar weighed on bullion.\",\n      \"block\": \"numbered\",\n      \"items\": [\"Previous session: down 2.16% vs previous close\", \"February contract up ₹1,997\", \"₹1,26,400 per 10 grams\"],\n      \"picture\": {\"subject\": \"Gold bars with unmarked faces visible\", \"kind\": \"product\", \"why\": \"Shows the metal behind the futures contract without readable stamps.\"}\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F05\",\n      \"who\": \"Shukra MedTech shareholders\",\n      \"heading\": \"Shukra MedTech board to consider bonus and dividend\",\n      \"dek\": \"Shukra MedTech shareholders find out next whether the board backs either proposal.\",\n      \"block\": \"bullets\",\n      \"items\": [\"Board meets on 23 December\", \"Proposed dividend: ₹0.50 per equity share\", \"Shareholder approval also needed\"],\n      \"picture\": {\"subject\": \"Shukra MedTech board meeting room\", \"kind\": \"place\", \"why\": \"Shows where the next decision sits, without signs or documents in view.\"}\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F02\",\n      \"who\": \"readers tracking bonds\",\n      \"heading\": \"Follow The Rupee Magazine as oil worries reach bonds.\",\n      \"dek\": \"We’ll show readers tracking bonds what the next yield move means.\",\n      \"picture\": {\"subject\": \"Bond market screens at a trading desk\", \"kind\": \"market\", \"why\": \"Connects the follow line to the bond story without readable words.\"}\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to see where dearer oil shows up.\",\n    \"last\": \"Follow The Rupee Magazine as oil worries reach bonds.\"\n  },\n  \"caption\": \"Indian shares finished above their opening levels, but oil was already making life harder for the rupee.\"\n}"
  },
  "plan-bcb80bf01438feac6eed": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2026-12-26T02:49:26+00:00",
   "req": "build-20261226-065023-postmarket-2026-12-17-v2",
   "attempt": "51885396485.1",
-  "refused_reply": "{\n  \"slides\": [\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian oil buyers\",\n      \"heading\": \"Brent rises as tanker attacks threaten supplies\",\n      \"dek\": \"Brent, the world oil price, reached $88.1 per barrel. Dearer crude could raise costs for Indian oil buyers.\",\n      \"block\": \"para\",\n      \"copy\": [\"Futures rose nearly 6% over two days.\"],\n      \"picture\": {\n        \"subject\": \"Crude oil tanker in the Middle East\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows how crude is shipped, with no readable markings.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"Indian importers\",\n      \"heading\": \"Rupee falls to 92.41 per US dollar early\",\n      \"dek\": \"Indian importers faced costlier dollar payments as higher crude and a weak equity open pressured the currency.\",\n      \"block\": \"para\",\n      \"copy\": [\"The rupee fell 28 paise vs previous close.\"],\n      \"picture\": {\n        \"subject\": \"Import containers at an Indian port\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the goods behind import payments, with container markings out of focus.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"bond investors\",\n      \"heading\": \"India’s benchmark bond yield rises to 7.2355% in morning trade\",\n      \"dek\": \"Bond yield is the return on government bonds. Dearer oil fed inflation worries, and bond investors faced lower bond prices.\",\n      \"block\": \"para\",\n      \"copy\": [\"The yield, or return, ended Wednesday at 7.2115%.\"],\n      \"picture\": {\n        \"subject\": \"Government bond trading desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where bond prices and yields are tracked, with no legible screens.\"\n      }\n    }\n  ]\n}"
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian oil buyers\",\n      \"heading\": \"Brent rises as tanker attacks threaten supplies\",\n      \"dek\": \"Brent, the world oil price, reached $88.1 per barrel. Dearer crude could raise costs for Indian oil buyers.\",\n      \"block\": \"para\",\n      \"copy\": [\"Futures rose nearly 6% over two days.\"],\n      \"picture\": {\n        \"subject\": \"Crude oil tanker in the Middle East\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows how crude is shipped, with no readable markings.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"Indian importers\",\n      \"heading\": \"Rupee falls to 92.41 per US dollar early\",\n      \"dek\": \"Indian importers faced costlier dollar payments as higher crude and a weak equity open pressured the currency.\",\n      \"block\": \"para\",\n      \"copy\": [\"The rupee fell 28 paise vs previous close.\"],\n      \"picture\": {\n        \"subject\": \"Import containers at an Indian port\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the goods behind import payments, with container markings out of focus.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"bond investors\",\n      \"heading\": \"India’s benchmark bond yield rises to 7.2355% in morning trade\",\n      \"dek\": \"Bond yield is the return on government bonds. Dearer oil fed inflation worries, and bond investors faced lower bond prices.\",\n      \"block\": \"para\",\n      \"copy\": [\"The yield, or return, ended Wednesday at 7.2115%.\"],\n      \"picture\": {\n        \"subject\": \"Government bond trading desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where bond prices and yields are tracked, with no legible screens.\"\n      }\n    }\n  ]\n}"
+ },
+ "slides-b421332f7c06b3bb88de": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-26T04:33:23+00:00",
+  "req": "build-20261226-084903-postmarket-2026-12-17-v2",
+  "attempt": "51896750592.1",
+  "refused_reply": [
+   {
+    "2": {
+     "layout": "split-vertical",
+     "kicker": "Market close",
+     "heading": "Nifty closed +0.25% vs open.",
+     "dek": "That intraday gain helped equity fund investors tracking the benchmark.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Sensex",
+       "value": "83,586.55"
+      },
+      {
+       "name": "Bank Nifty",
+       "value": "63,579.75"
+      },
+      {
+       "name": "Nifty benchmark",
+       "value": "closed by that margin"
+      }
+     ],
+     "picture": {
+      "subject": "A large black stock-exchange ticker board above a trading floor, seen from below",
+      "kind": "place",
+      "why": "The benchmark close is read off the exchange board.",
+      "medium": "The post's medium"
+     },
+     "art": "A big trading-floor ticker board over a busy Indian stock exchange floor, viewed from below, warm overhead light, no readable letters or numbers, photographic.",
+     "motif": "trading floor board",
+     "answers": {
+      "what": "Nifty 50 closed at 25,660.25 on 17 December, up from its open.",
+      "why": null,
+      "care": "The gain in the session helped equity fund investors tracking the benchmark.",
+      "compared_with": "The open of 25,596.20.",
+      "fact": "F91"
+     }
+    },
+    "3": {
+     "layout": "full-bleed-caption",
+     "kicker": "Oil supply risk",
+     "heading": "Brent rises as tanker attacks threaten supplies",
+     "dek": "Brent, the world oil price, reached $88.1 per barrel. Dearer crude could raise costs for Indian oil buyers.",
+     "block": "para",
+     "copy": [
+      "Fresh tanker attacks in the Middle East pushed Brent up nearly 6% over two days, to $88.1 per barrel by 17 December 2026."
+     ],
+     "picture": {
+      "subject": "An oil tanker under way near a Middle East oil terminal",
+      "kind": "place",
+      "why": "Attacks on tankers are what pushed the oil price up.",
+      "medium": "The post's medium"
+     },
+     "art": "A large oil tanker at sea near a Middle East oil terminal at dusk, warm deck lights, haze on the horizon, no readable letters or numbers, photographic.",
+     "motif": "tanker at sea",
+     "answers": {
+      "what": "Brent crude futures rose nearly 6% over two days to $88.1 per barrel.",
+      "why": "Fresh attacks on tankers in the Middle East heightened fears of disruptions to global oil supplies.",
+      "care": "Dearer crude could raise costs for Indian oil buyers.",
+      "compared_with": "Two days earlier, nearly 6% lower.",
+      "fact": "F01"
+     }
+    },
+    "4": {
+     "layout": "split-horizontal",
+     "kicker": "Rupee early trade",
+     "heading": "Rupee falls to 92.41 per US dollar early",
+     "dek": "Indian importers faced costlier dollar payments.",
+     "block": "para",
+     "copy": [
+      "The rupee lost 28 paise from Wednesday's close, as overnight crude gains opened domestic equity markets weak."
+     ],
+     "picture": {
+      "subject": "A Mumbai import warehouse where imported goods are unloaded",
+      "kind": "place",
+      "why": "Indian importers pay in dollars, so a weaker rupee raises their bill.",
+      "medium": "The post's medium"
+     },
+     "art": "Workers unloading imported goods at a covered import warehouse in Mumbai, morning daylight through open doors, stacked containers, no readable letters or numbers, photographic.",
+     "motif": "import warehouse",
+     "answers": {
+      "what": "The rupee fell 28 paise to 92.41 against the US dollar in early trade.",
+      "why": "An overnight surge in crude oil prices and a weak opening in domestic equity markets weighed on the rupee.",
+      "care": "Indian importers faced costlier dollar payments.",
+      "compared_with": "Wednesday's close of 92.13.",
+      "fact": "F03"
+     }
+    },
+    "5": {
+     "layout": "annotated-object",
+     "kicker": "Bond yield morning",
+     "heading": "India’s benchmark bond yield rises to 7.2355% in morning trade",
+     "dek": "A bond yield, the return on a government bond, rose because dearer oil fed inflation worries; bond investors then saw lower bond prices.",
+     "block": "para",
+     "copy": [
+      "India's benchmark 6.94% 2036 bond yield was at 7.2355% as of 0950 IST, up from 7.2115% at Wednesday's close."
+     ],
+     "picture": {
+      "subject": "A government bond dealer's trading desk with screens showing yields",
+      "kind": "place",
+      "why": "The benchmark yield is quoted on dealer screens as oil worries build.",
+      "medium": "The post's medium"
+     },
+     "art": "A bond dealer's trading desk in Mumbai with glowing screens showing line charts, hands at a keyboard, cool blue screen light, no readable letters or numbers, photographic.",
+     "motif": "bond desk",
+     "answers": {
+      "what": "India's benchmark 6.94% 2036 bond yield was at 7.2355% as of 0950 IST.",
+      "why": "Fresh Middle East tensions pushed up oil prices and stoked inflation concerns.",
+      "care": "Bond investors face lower bond prices as yields rise.",
+      "compared_with": "Wednesday's close at 7.2115%.",
+      "fact": "F02"
+     }
+    },
+    "6": {
+     "layout": "centered-poster",
+     "kicker": "Gold recovery",
+     "heading": "February gold futures recover after previous session’s fall",
+     "dek": "The bounce gave gold investors some relief after a stronger US dollar weighed on bullion.",
+     "block": "numbered",
+     "items": [
+      "February gold rose 1.61% to ₹1,26,400 per 10 grams.",
+      "Gold jumped ₹1,997 on the day."
+     ],
+     "picture": {
+      "subject": "Stacked gold bars in a jeweller's vault",
+      "kind": "product",
+      "why": "February gold futures track the price of gold.",
+      "medium": "The post's medium"
+     },
+     "art": "Neat stacks of polished gold bars under warm spot lighting, dark vault background, close-up product photograph, no readable letters or numbers.",
+     "motif": "gold bars",
+     "answers": {
+      "what": "February gold futures jumped ₹1,997, or 1.61%, to ₹1,26,400 per 10 grams.",
+      "why": "Recovery followed a sharp fall as a strengthening US dollar weighed on bullion.",
+      "care": "Gold investors got some relief after the previous session's fall.",
+      "compared_with": "The previous session, when gold slumped 2.16%.",
+      "fact": "F04"
+     }
+    },
+    "7": {
+     "layout": "stack-bottom",
+     "kicker": "Shukra MedTech proposal",
+     "heading": "Shukra MedTech board to consider bonus and dividend",
+     "dek": "Shukra MedTech shareholders find out next whether the board backs either proposal.",
+     "block": "bullets",
+     "items": [
+      "Shukra MedTech shares rose 2.8% to ₹111.40.",
+      "A bonus issue and a ₹0.50 dividend come up on 23 December 2026."
+     ],
+     "picture": {
+      "subject": "The Shukra MedTech factory floor making medical devices",
+      "kind": "place",
+      "why": "The bonus and dividend come from the company's business.",
+      "medium": "The post's medium"
+     },
+     "art": "A clean medical device manufacturing line with workers in caps and coats assembling small devices, bright factory lighting, no readable letters or numbers, photographic.",
+     "motif": "medtech factory floor",
+     "answers": {
+      "what": "Shukra MedTech shares rose 2.8% to ₹111.40 after the company said its board will consider a bonus issue and a ₹0.50 dividend on 23 December 2026.",
+      "why": "Investors reacted to the company's plan to consider a bonus issue and a dividend.",
+      "care": "Shukra MedTech shareholders find out next whether the board backs either proposal.",
+      "compared_with": null,
+      "fact": "F05"
+     }
+    }
+   },
+   {
+    "input_tokens": 2425,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1839,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-996394f91ad374f50b82": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-26T04:33:46+00:00",
+  "req": "build-20261226-084903-postmarket-2026-12-17-v2",
+  "attempt": "51896750592.1",
+  "refused_reply": [
+   {
+    "3": {
+     "copy": [
+      "Fresh tanker attacks raised Brent nearly 6% over two days."
+     ]
+    },
+    "5": {
+     "kicker": "Bond yield up",
+     "dek": "A bond yield is the return on government bonds. Here it rose on dearer oil and inflation worries.",
+     "copy": [
+      "Oil worries pushed the yield up from Wednesday's close."
+     ]
+    },
+    "7": {
+     "kicker": "Shukra board meet",
+     "heading": "Shukra MedTech board to consider bonus and dividend",
+     "dek": "Shukra MedTech shareholders find out next whether the board backs either proposal.",
+     "block": "bullets",
+     "bullets": [
+      "Shukra MedTech shares rose 2.8% to ₹111.40.",
+      "A bonus issue and a ₹0.50 dividend go to the board on 23 December 2026.",
+      "Shareholders must also approve them."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2007,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 178,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-798dfd5dc50ec731d61d": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-26T04:33:56+00:00",
+  "req": "build-20261226-084903-postmarket-2026-12-17-v2",
+  "attempt": "51896750592.1",
+  "refused_reply": [
+   {
+    "3": {
+     "copy": [
+      "Brent is the price of the oil the world buys. It rose nearly 6% of its price over two days."
+     ]
+    },
+    "5": {
+     "dek": "The yield on government bonds rose in morning trade. It climbed on dearer oil and inflation worries.",
+     "copy": [
+      "For bond investors, the yield rose above Wednesday's close."
+     ]
+    },
+    "7": {
+     "bullets": [
+      "Shukra MedTech shares rose 2.8% to ₹111.40.",
+      "Board meets on 23 December 2026.",
+      "Both need approval."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1836,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 156,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

@@ -597,11 +597,11 @@
  "recheck-bcc00f71f6cda9616aed": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T03:22:01+00:00",
   "req": "build-20261226-080243-evening-2026-12-24-v2",
   "attempt": "51888572832.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"PhonePe made a ₹201 crore net profit in April–September 2026, against a ₹1,684 crore loss a year earlier, and it could list in early 2027.\",\"why\":\"The slides show revenue up 24.9% to ₹4,889 crore, with lending services bringing in 18.45% of it, and more left after direct costs, though they don't directly say this is what caused the profit.\",\"soWhat\":\"I may be able to trade PhonePe shares from early 2027, but the IPO money will go to the shareholders selling their shares, not to the company.\",\"confusions\":[{\"slide\":3,\"line\":\"[Picture: close-up of a hand holding a phone filled with a red, glossy, fabric-like shape]\",\"why\":\"The large phone in the picture shows no app, payment or text, only a red shape that looks like plastic film or liquid, so I could not tell what it was meant to show about PhonePe's sales.\"}],\"repeats\":[],\"score\":4}",
@@ -617,6 +617,43 @@
         "cache_read": 0,
         "cache_write": 11236,
         "total": 13953
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-aa33cd3e258efd5d587c": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T04:48:08+00:00",
+  "req": "build-20261226-091000-evening-2026-12-24-v2",
+  "attempt": "51897708045.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"PhonePe made a ₹201 crore net profit in April–September 2026 after a ₹1,684 crore loss a year earlier, and has updated its IPO papers for a possible listing in early 2027.\",\"why\":\"The slides show revenue up 24.9% to ₹4,889 crore and sales minus direct costs up from ₹2,828 crore to ₹3,781 crore, but don't directly say what caused the swing to profit.\",\"soWhat\":\"If I apply to the IPO, my money would go to the existing shareholders selling their shares, not to PhonePe, so I should weigh the improved results with that in mind.\",\"confusions\":[{\"slide\":3,\"line\":\"Shareholders can see lending services brought in 18.45% of that revenue\",\"why\":\"I had to guess why this is framed around what shareholders can see, and whether it means existing shareholders, prospective investors or some special disclosure. The point seems to be simply that lending brought in 18.45% of revenue.\"}],\"repeats\":[],\"score\":4}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"₹4,889 crore\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"24.9%\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"18.45%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":3,\"figure\":\"April–September 2026\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"body\":[\"For shareholders: lending services brought in 18.45% of that revenue in April–September 2026.\"]}}],\"slide3\":\"A red-filled phone stands between phone users, with headline and lines below, all reading in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and period match the pack, and the last review's points are settled.\"},\"freshness\":{\"elements\":[\"upright phone-shaped glass tank filled with level red liquid, centred in the picture\",\"row of men looking down at phones along a counter\",\"young woman holding a phone behind a shop counter\",\"picture band across the top under the wordmark\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The new picture shows neither resting element.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2038,
+        "cache_read": 0,
+        "cache_write": 11285,
+        "total": 13327
        },
        "turns": 2,
        "requests": 2,

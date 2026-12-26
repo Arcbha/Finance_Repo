@@ -631,7 +631,7 @@ ALONE = re.compile(r"(?i)^(?:it|its|they|their|he|she|his|her|this|that|these|th
                    r"\b(?:read|click|subscribe|disclaimer|recommendations?|investors? should|should (?:you|investors))\b|\?|"
                    r"(?<![a-z] )\badvert\w*|"     # the page's "Advertisement", never "according to a newspaper advertisement by the company" (E-334)
                    r"\b(?:Economic Times|ET|Mint|Livemint|Moneycontrol|Reuters|Bloomberg|CNBC|PTI|Business Standard)\b(?! Emerging)")
-GLUED = re.compile(r"[a-z]{3,}[.”\"]?(?:The|It|In|This|What|How|Also|On|For|Is|Are|Last)\b|[.!?][”\"]?[A-Z]")
+GLUED = re.compile(r"\d%[A-Z][a-z]|[a-z]{3,}[.”\"]?(?:The|It|In|This|What|How|Also|On|For|Is|Are|Last)\b|[.!?][”\"]?[A-Z]")
 
 
 def own_words(text, source, used):
@@ -662,6 +662,9 @@ def own_words(text, source, used):
 # a broker's price target or the upside it implies never goes on a slide (desk-editor rule "Safe", SEBI): test 49's plan built three slides
 # on them, and the desk would have refused the post after every picture was bought (E-268)
 TARGET = re.compile(r"\b(?:price target|target price|share target|target of (?:₹|Rs))|\bupside (?:potential|of)\b|\d%\s+upside", re.I)
+# what a reader should own, how much and for how long is advice, whoever says it (E-462)
+ADVICE = re.compile(r"\b(?:investors?|traders?|savers?|buyers?|you|one)(?: [\w-]+){0,6}? should (?:consider |look to |avoid |not )?(?:buy|sell|hold|invest|allocat|accumulat|own|keep|stay|add)\w*\b|"
+                    r"\bshould (?:be|form|make up) (?:a )?(?:part|core|\d+%?)\b.{0,40}\bportfolio|\bholding horizon\b", re.I)
 
 
 def own_prices(rows):
@@ -730,13 +733,15 @@ def check(facts, texts, single_source=False, dates=False):
             status, reason = "DROPPED", "no_match"
         if status == "OK" and TARGET.search(f.get("text", "")):
             status, reason = "HOLD", "price_target"
+        if status == "OK" and ADVICE.search(f.get("text", "")):
+            status, reason = "HOLD", "advice"
         out.append({**f, "figures": sorted("".join(x) for x in figs), "verified_in": backing,
                     "cited": cited, "status": status, "reason": reason})
     for r in out if dates else []:
         if r["reason"] != "no_checkable_figure":
             continue
         used = [x["text"] for x in out if x["status"] == "OK"]
-        got = next(((x, sid) for sid in r["cited"] if (x := own_words(r["text"], texts[sid], used)) and not TARGET.search(x)), None)
+        got = next(((x, sid) for sid in r["cited"] if (x := own_words(r["text"], texts[sid], used)) and not TARGET.search(x) and not ADVICE.search(x)), None)
         if got:
             r.update(asked=r["text"], text=got[0], figures=sorted("".join(x) for x in norm_figs(got[0])), verified_in=[got[1]], status="OK", reason="own_words")
             for k in ("why", "background", "compare"):         # they explained the wording that is gone
@@ -890,7 +895,7 @@ def top_up(slug, rows, before, need):
     texts = independent_sources(source_texts(slug))
     plain = [{"text": x, "sources": [sid], "own_sentence": True} for sid, t in texts.items() for x in sentences(t)[2 if t.startswith("# ") else 1:]
              if 9 <= len(x.split()) <= 32 and names(x[1:]) and x.endswith(".") and x.count("“") == x.count("”") and x.count('"') % 2 == 0
-             and not ALONE.search(x) and not GLUED.search(x) and not TARGET.search(x)]
+             and not ALONE.search(x) and not GLUED.search(x) and not TARGET.search(x) and not ADVICE.search(x)]
     for f in [*({k: v for k, v in r.items() if k not in ("status", "reason", "id")} for r in before if r.get("status") == "OK"), *plain]:
         if len(ok()) >= need:
             break

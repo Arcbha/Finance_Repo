@@ -1,16 +1,16 @@
 {
-  "export": "f271bac53b7024e393d99bc5fb8d4555d15c468e615d942c2eb78965de1cd60f",
+  "export": "412cb5655a6142eaaf2a205f5683f5a28241842134cac47b17875bba15bd818a",
   "reader": "sonnet",
-  "at": "2026-12-26T03:22:26+00:00",
-  "what": "PhonePe made a ₹201 crore net profit in April–September 2026, against a ₹1,684 crore loss a year earlier, and it could list in early 2027.",
-  "why": "The slides show revenue up 24.9% to ₹4,889 crore, with lending services bringing in 18.45% of it, and more left after direct costs, though they don't directly say this is what caused the profit.",
-  "soWhat": "I may be able to trade PhonePe shares from early 2027, but the IPO money will go to the shareholders selling their shares, not to the company.",
+  "at": "2026-12-26T04:48:30+00:00",
+  "what": "PhonePe made a ₹201 crore net profit in April–September 2026 after a ₹1,684 crore loss a year earlier, and has updated its IPO papers for a possible listing in early 2027.",
+  "why": "The slides show revenue up 24.9% to ₹4,889 crore and sales minus direct costs up from ₹2,828 crore to ₹3,781 crore, but don't directly say what caused the swing to profit.",
+  "soWhat": "If I apply to the IPO, my money would go to the existing shareholders selling their shares, not to PhonePe, so I should weigh the improved results with that in mind.",
   "score": 4,
   "confusions": [
     {
       "slide": 3,
-      "line": "[Picture: close-up of a hand holding a phone filled with a red, glossy, fabric-like shape]",
-      "why": "The large phone in the picture shows no app, payment or text, only a red shape that looks like plastic film or liquid, so I could not tell what it was meant to show about PhonePe's sales."
+      "line": "Shareholders can see lending services brought in 18.45% of that revenue",
+      "why": "I had to guess why this is framed around what shareholders can see, and whether it means existing shareholders, prospective investors or some special disclosure. The point seems to be simply that lending brought in 18.45% of revenue."
     }
   ],
   "repeats": [],
@@ -78,26 +78,21 @@
         "ok": true
       }
     ],
-    "fixes": [
+    "fixes": [],
+    "clearer": [
       {
         "slide": 3,
-        "change": "Name shareholders in the body line, as the last review asked.",
         "set": {
           "body": [
-            "Shareholders can see lending services brought in 18.45% of that revenue in April–September 2026."
+            "For shareholders: lending services brought in 18.45% of that revenue in April–September 2026."
           ]
         }
-      },
-      {
-        "slide": 3,
-        "change": "Show the whole phone, smaller, with both ends inside the photo band. Fill it with level red liquid, without folds or drips."
       }
     ],
-    "clearer": [],
-    "slide3": "A hand holds a cropped, red-filled phone near shoppers, above a fully readable headline, sales lines and follow footer.",
+    "slide3": "A red-filled phone stands between phone users, with headline and lines below, all reading in full.",
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Figures are correct, but shareholders are still unnamed and the phone is still cropped at both ends."
+    "verdict": "PASS",
+    "why": "Figures and period match the pack, and the last review's points are settled."
   },
   "freshness": {
     "elements": [
@@ -125,22 +120,25 @@
       "picture band across the top under the wordmark",
       "hand holding up an upright phone filled with glossy red film",
       "young woman looking at her phone at a shop counter",
-      "blurred crowd of men with phones"
+      "blurred crowd of men with phones",
+      "upright phone-shaped glass tank filled with level red liquid, centred in the picture",
+      "row of men looking down at phones along a counter",
+      "young woman holding a phone behind a shop counter"
     ],
     "resting_hits": [],
     "verdict": "PASS",
-    "why": "The new picture shows no resting element."
+    "why": "The new picture shows neither resting element."
   },
   "recheck": {
     "slides": [
       3
     ],
-    "first": "1b146cda5f111bc7"
+    "first": "f271bac53b7024e3"
   },
   "files": {
     "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
     "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
-    "03.png": "4f45c2abef91a9a621bd9bfa90f7a0c66b67878c9a0482f17a880d8c4e26e44e",
+    "03.png": "28f3f1f6cf08a4d58cc2cc21c2015579acc3c5ed6572f205b0fd11ff6ec38d0c",
     "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
     "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
     "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",
@@ -150,7 +148,7 @@
   "looks": {
     "1": "879923da020d1533",
     "2": "5b0aa7508ab8996e",
-    "3": "ae3532d29251ae6c",
+    "3": "88f94d3fdd8688b3",
     "4": "c9b875da9dbb3b6d",
     "5": "7dc1a51400caf534",
     "6": "ebe1f6d0f4f998a9",

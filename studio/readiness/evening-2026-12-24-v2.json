@@ -1,12 +1,12 @@
 {
  "slug": "evening-2026-12-24-v2",
  "kind": "evening",
- "at": "2026-12-26T08:47+05:30",
+ "at": "2026-12-26T10:16+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "cde35af0",
-  "subject": "build-now: running build-20261226-080243-evening-2026-12-24-v2",
-  "date": "2026-12-26T08:45:51+05:30"
+  "sha": "3ea78ab5c",
+  "subject": "build-now: running build-20261226-091000-evening-2026-12-24-v2",
+  "date": "2026-12-26T10:15:13+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,

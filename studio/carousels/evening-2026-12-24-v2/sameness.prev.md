@@ -25,6 +25,9 @@ Elements:
 - drip running down the phone's side
 - street-shop crowd looking at phones
 - picture band across the top under the wordmark
+- hand holding up an upright phone filled with glossy red film
+- young woman looking at her phone at a shop counter
+- blurred crowd of men with phones
 
 Resting hits:
 - none
