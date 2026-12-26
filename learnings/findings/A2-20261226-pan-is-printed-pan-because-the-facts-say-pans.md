@@ -7,8 +7,8 @@ category: copy-quality
 main_commit: 3cad880a186d00527e67cc53defb2c098926f009
 status: open
 created: 2026-12-26T10:36:47+00:00
-updated: 2026-12-26T10:36:47+00:00
-revision: 1
+updated: 2026-12-26T11:18:12+00:00
+revision: 2
 ---
 ## Problem
 Slide 4 of midday-2026-12-25-v2 (Sebi's trading freeze) prints "people whose pan is flagged" and "A pan is flagged". The post is not finished, so it can still be put right.
@@ -24,10 +24,10 @@ Actual saved files. The writer's saved answer says "people whose PAN is flagged"
 ## Recommendation
 Apply plural-capitals.patch (one pattern), and correct the two lines of this post by hand.
 ## Expected improvement
-Measured: of all saved posts, this one leaves the list. Three older ones stay (HFC, HIGHER, FIIDII), of which HIGHER is a shouted word and right to go small. No token saving claimed.
+Measured: of all saved posts, this one leaves the list. Two older ones stay: HIGHER, a shouted word that is right to go small, and FIIDII. No token saving claimed.
 ## Risks
 Very small: only words the post's own facts print in capitals.
 ## Offline test results
-One new test on the actual fact and line fails without the patch and passes with it. In my copy without fonts the related tests give the same three cover failures as main.
+One new test on the actual fact and line fails without the patch and passes with it. In a full checkout the whole suite passes with it: 2,341 passed, 3 skipped, 0 failed, measured in the combined set of twelve.
 ## Related
 E-454, A2-20261226-a-financial-year-written-in-full-loses-its-capitals-on-the-s

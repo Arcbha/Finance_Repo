@@ -6,8 +6,8 @@
   "CLOSED": 57,
   "DEFERRED": 9,
   "REOPENED": 1,
-  "REVIEWED": 9,
-  "SUBMITTED": 5,
+  "REVIEWED": 8,
+  "SUBMITTED": 6,
   "VERIFIED": 4,
   "WITHDRAWN": 1
  },
@@ -3907,7 +3907,7 @@
    "title": "\"PAN\" is printed \"pan\" because the facts say \"PANs\"",
    "area": "engine/preflight.py (notes_acronyms)",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "SUBMITTED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3915,9 +3915,9 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:36:47+00:00",
-   "updated_at": "2026-12-26T10:56:09+00:00",
-   "revision": 1,
-   "key": "006e74477eb7056d",
+   "updated_at": "2026-12-26T11:18:12+00:00",
+   "revision": 2,
+   "key": "ca3c9b0807cc79a6",
    "files": {
     "tests": [
      "tests/A2-20261226-pan-is-printed-pan-because-the-facts-say-pans/test_a2_plural_capitals.py"
@@ -3939,6 +3939,11 @@
      "status": "REVIEWED",
      "at": "2026-12-26T10:56:09+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-26T11:18:12+00:00",
+     "by": "account-2"
     }
    ]
   },
