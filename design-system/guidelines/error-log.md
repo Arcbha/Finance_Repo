@@ -3241,3 +3241,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-19-v3 passed everything on its first attempt, but both cover clips were refused: the painter set the chair higher than asked, the headline's box covered its back, and the towel moved under it. The other cover had room for its words.
 - Rule: the studio's own pick (test builds, or no editor pick in time) takes a cover whose claim and dek need no box, when the director's choice needs one (`produce_end.clear_choice`). In 18 saved posts 3 of 4 boxed covers had their clips refused, 1 of 14 clear ones. The editor's tap is never changed.
 - Check: engine/test_clear_choice.py.
+
+## E-450 · 2026-12-26 · Two false alarms stopped a post's slide words
+- Symptom: midday-2026-12-25-v4 stopped after three words calls. "A measure of profit before interest, tax and depreciation, called EBITDA" counted as unexplained, and "day-to-day operations" as lifted from a newspaper page.
+- Rule: an explanation followed by "called <term>" or "known as <term>" counts (`editorial.jargon_issues`); fixed everyday terms such as "day-to-day" and "year on year" count as one word when runs are compared (`voice.NAMES`).
+- Check: engine/test_plain_enough.py.
+
+## E-451 · 2026-12-26 · Slides that told a change without its size
+- Symptom: in midday-2026-12-25-v4 the writer said the cash cycle "is shorter than peers'" and profit "rose sharply"; the cited facts held 33 against 60 days and ₹62.72 to ₹165.76 crore. Found in a free rehearsal.
+- Rule: a paragraph or bullets slide with no figure (dates are none) gets its confirmed fact's own sentence, by code, when none of those figures stands elsewhere in the post and no check gets worse (`slide_build.size_from_fact`).
+- Check: engine/test_size_from_fact.py.

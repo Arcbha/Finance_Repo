@@ -323,7 +323,8 @@ def jargon_issues(copy_by):
                 # test 45's plan was refused because "gold loan" came first there (E-264)
                 if n == last > 1 and term.replace(" ", "-") in told:
                     continue
-                if n == 1 or any(ph in low for ph in about.get("plain", [])) or EXPLAINS.search(sent):
+                if n == 1 or any(ph in low for ph in about.get("plain", [])) or EXPLAINS.search(sent) \
+                        or re.search(rf"\w+ \w+ \w+,? (?:called|known as) (?:the |an? )?{re.escape(term)}s?\b", low):       # "profit before interest, tax and depreciation, called EBITDA"
                     continue
                 does = re.compile(rf"\W*(?:an? |the |these |such )?{re.escape(term)}s? {DOES}")
                 # "EBITDA margin is the sales share left after running costs" says what a margin is; "the margin is 13.5%" does not (E-233)

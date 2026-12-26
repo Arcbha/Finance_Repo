@@ -6,6 +6,7 @@
  "controller_test": true,
  "controller_redo": "facts",
  "added": "2026-12-26T05:33:21+05:30",
- "status": "pending",
- "why": "Weekend production, attempt 2: from its facts, whose wrong payer is corrected (PR 714)."
+ "status": "cancelled",
+ "why": "Weekend production, attempt 2: from its facts, whose wrong payer is corrected (PR 714).",
+ "error": "withdrawn: a family dispute with allegations about named people, a thin market story; no further spend"
 }

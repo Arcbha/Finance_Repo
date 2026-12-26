@@ -88,6 +88,9 @@ NAMES = [n.split() for n in ("national stock exchange", "bombay stock exchange",
 # a calendar period is nobody's phrase either: "in the third quarter" was refused as lifted from a front page (E-198)
 NAMES += [f"{n} {p}".split() for n in ("first", "second", "third", "fourth", "last", "current", "previous") for p in ("quarter", "half", "fiscal year", "financial year")]
 
+# nor is a fixed everyday term: "day-to-day operations" stopped a post's slide words (midday-2026-12-25-v4, E-450)
+NAMES += [n.split() for n in ("day to day", "year on year", "month on month", "quarter on quarter", "over the counter", "initial public offering", "offer for sale")]
+
 
 def as_names(ws):
     """each institution's name as one word"""
