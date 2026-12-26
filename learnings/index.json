@@ -5,12 +5,12 @@
   "ADAPTED": 2,
   "CLOSED": 61,
   "DEFERRED": 9,
-  "IMPLEMENTED": 11,
+  "IMPLEMENTED": 10,
   "REJECTED": 1,
   "REOPENED": 1,
   "REVIEWED": 6,
   "SUBMITTED": 2,
-  "VERIFIED": 2,
+  "VERIFIED": 3,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2655,8 +2655,8 @@
    "title": "A cover clip set again gets no look of its own, and the words that passed are opened again instead",
    "area": "engine/post_state.py, engine/recheck.py, engine/cold_read.py, engine/carousel.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "E-535, corrected so that a refused cut on unchanged slides is not paid for twice",
    "prs": [
@@ -2665,7 +2665,7 @@
    "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured",
    "related": null,
    "submitted_at": "2026-12-26T10:07:26+00:00",
-   "updated_at": "2026-12-26T12:02:27+00:00",
+   "updated_at": "2026-12-26T12:09:17+00:00",
    "revision": 2,
    "key": "cc6c4db35d1aa976",
    "files": {
@@ -2705,6 +2705,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-26T12:02:27+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-26T12:09:17+00:00",
+     "by": "account-2"
     }
    ]
   },
