@@ -1830,6 +1830,9 @@ def follow_accent(d, i=2):
     tail = [w for w in words if w not in fol and ftop - fh * 0.3 <= w[1][1] + w[1][3] / 2 <= fbot + fh * 1.6]
     others = [w for w in words if w not in fol and w not in tail and len(w[0]) > 3] or \
              [w for w in words if w not in fol and len(w[0]) > 3]
+    # nor are the coloured wordmark and the follow line's second row: with few words read they moved the body to ΔE 23, and a good repair
+    # was taken back (midday-2026-12-19-v3, E-456)
+    others = [w for w in others if w[1][1] >= 124 and not (w[1][1] > fbot and w[1][1] < fbot + 3 * fh)] or others
     fi = [ink(b) for _, b in fol]; oi = [ink(b)[0] for _, b in others]
     f_ink, f_bg = med([x[0] for x in fi if x[0]]), med([x[1] for x in fi])
     o_ink = med([x for x in oi if x])

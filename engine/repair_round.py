@@ -433,6 +433,7 @@ STEADY = ("Keep it moving in every frame, from the first to the last: one contin
 TOLD_BEFORE = re.compile(r"(?i)\brepeat|\btold (?:again|twice|on slides)|\bonce more\b|\balready (?:told|said)")
 REFUSED = " This replaces a picture that was refused: "
 PAPER = re.compile(r"\b(?:documents?|sheets?|pages?|papers?|filings?|reports?|certificates?|agreements?|letters?)\b", re.I)
+NOT_A_PAGE = re.compile(r"(?i)\b(?:blank|empty) (?:chair|seat|room|office|desk|hall|street|road|shop|store|space|field|floor|plate|box|wall)s?\b")
 EMPTY = re.compile(r"\b(?:blank|empty|shows? nothing)\b", re.I)
 
 
@@ -440,7 +441,10 @@ def other_subject(s, refused):
     """a page without readable words is an empty page however often it is drawn (test 37, slide 7: a blank ruled sheet was refused, and the
     same request bought a second one, E-233): the next picture shows what the paper is about → the picture request, or "" to keep it"""
     pic = s.get("picture") or {}
-    if not EMPTY.search(refused) or not (pic.get("kind") == "document" or PAPER.search(str(s.get("art")).split(REFUSED)[0])):
+    if isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("s3"):       # it shows the cover's character: "replace the empty chair picture"
+        return ""                                                               # bought a sack for the pay panel (midday-2026-12-19-v3, E-455)
+    brief = re.sub(r"(?i)\bno (?:readable |visible )?[^.;]*", "", str(s.get("art")).split(REFUSED)[0])         # "no readable papers" is no paper
+    if not EMPTY.search(NOT_A_PAGE.sub("", refused)) or not (pic.get("kind") == "document" or PAPER.search(brief)):
         return ""
     about = str(s.get("heading") or "").strip().rstrip(".")
     return (f"The physical thing this news is about, large and whole in the frame: the product, machine, plant or workplace behind "
@@ -1964,7 +1968,7 @@ def after_failure(slug, stage, d=None):
         if any(f["owner"] == "animation" for f in found):
             name.append("Cover motion reviewed")            # the review's own finding, not something the repair opened
         new = [r for r in now if r.lstrip("✗ ").strip() not in name]
-        blamed = named_slides(d, new) & changed if not (recover or clip or renewed) else set()
+        blamed = named_slides(d, new) & changed if not (recover or clip) else set()
         if new and blamed and blamed != changed:       # one slide's fault costs that slide's repair, not the other five (E-173)
             old, spec = json.loads(before), json.loads(cj.read_text())
             for n in blamed:
@@ -1975,6 +1979,7 @@ def after_failure(slug, stage, d=None):
                 now = render(slug)
                 new = [r for r in now if r.lstrip("✗ ").strip() not in name]
                 if not new:
+                    renewed = [n for n in renewed if n not in blamed]
                     fixed = [x for x in fixed if not any(x.startswith(f"slide {n}: ") for n in blamed)]
                     left += [{**f, "what": f"{f['what']} [repair taken back, it opened: {why}]"} for f in found if f["slide"] in blamed]
         if new:                                 # worse than before: the saved words and layout come back

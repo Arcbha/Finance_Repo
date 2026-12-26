@@ -403,6 +403,9 @@ def cover_echo(spec, option, picture=""):
     element = say(e.get("element")) or say(option.get("title")) or shown[:60]
     point = say(s3.get("heading") or s3.get("title"))
     new = say(e.get("s3")) or f"seen close up from a low side angle, still and alone, for the slide's point: {point}"
+    last = str((s3.get("coverEcho") or {}).get("element") or "")
+    if last and last != element:                     # another cover: the old one's object went on to the review and came back as a finding (E-455)
+        s3.pop("seedreamAssets", None)
     s3["coverEcho"] = {"element": element, "cover": shown, "s3": new, "context": point}
     s3["followCarrier"] = f"{element}: {new}"       # this post's own words: one fixed sentence "echoed" the last post's at the render
     for k in ("followStyle", "followPointer", "followArrow", "followArrowTip"):   # an older story's follow form

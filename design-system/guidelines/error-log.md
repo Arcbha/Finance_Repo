@@ -3282,3 +3282,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-19-v3 slide 4. The capitals check knew "FY28" only (found by Account 2).
 - Rule: FY and CY keep their capitals alone, with two digits or with a full year, and a saved small one is put right (`carousel.CAPS_OK`, `preflight._decap`).
 - Check: engine/test_year_caps.py.
+
+## E-455 · 2026-12-26 · Another cover bought a full second review, and slide 3 a picture of a sack
+- Symptom: midday-2026-12-19-v3 had reader 5 and desk PASS and got its other cover. Slide 3 still showed the first cover's chair, the whole story was read again (30,378 tokens, reader 3 on unchanged slides), and "replace the empty chair picture" was read as an empty page, so the new picture showed a sack.
+- Rule: slide 3's picture is drawn again when the cover's object changes (`slide_fields.cover_echo`); a story read and passed is looked at only where it changed (`post_state.decide`); an empty chair or room is no empty page, and slide 3 always keeps the cover's character (`repair_round.other_subject`).
+- Check: engine/test_new_cover_costs_less.py.
+
+## E-456 · 2026-12-26 · A good repair was taken back for the follow line's colour
+- Symptom: after midday-2026-12-19-v3 got a new slide 3 picture, "Follow accent" measured the follow line at ΔE 23 from the body text. The blue wordmark and the follow line's own second row had been counted as body text, and all repaired slides went back.
+- Rule: neither counts as body text (`carousel.follow_accent`); and with a new picture in the round, too, one slide's fault costs that slide's repair only (`repair_round`).
+- Check: engine/test_test7_fixes.py, engine/test_repair_round.py.

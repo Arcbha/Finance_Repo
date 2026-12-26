@@ -106,7 +106,11 @@ def test_another_layout_or_picture_is_judged_for_freshness_too(case):
     assert post_state.decide(SLUG)["pictures"] == [4]
     (case.d / ".cover-pick").write_text("c")
     draw(case, 1, b"new cover")
-    assert action() == "full"
+    got = post_state.decide(SLUG)                           # a story read and passed: the new cover is judged, the rest stands (E-455)
+    assert got["action"] == "changed" and got["changed"] == [1, 4] and got["pictures"] == [1, 4]
+    rec = json.loads((case.d / "cold-read.json").read_text())
+    (case.d / "cold-read.json").write_text(json.dumps({**rec, "score": 3}))
+    assert action() == "full"                               # one the reader could not follow is read whole again
 
 
 def test_a_slide_back_at_a_refused_version_is_not_looked_at_again(case):
