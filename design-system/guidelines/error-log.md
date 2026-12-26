@@ -3182,6 +3182,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a unit (paise, points, crore, per cent…) never owns a figure (`editorial_coordinator.UNIT`). A figure moved from one real label to another is still refused.
 - Check: engine/test_unit_no_owner.py.
 
+## E-461 · 2026-12-26 · Old builds got worse because another post was edited
+- Symptom: the recovery card of 08:39 IST named three builds worse than at 08:03. Two had finished offline and now stopped at the cover's clip, on this morning's engine as on the older one.
+- Cause: a build that never bought a cover plan was lent the newest post's. That was Baanganga Gold, still in work, whose cover was edited at 07:47 IST.
+- Rule: a replay borrows one finished post's plan, kept as a copy that never changes (`studio/benchmarks/lent-cover`). Nothing a replay leans on may be a post still in work.
+- Known limit: evening-2026-12-21-v5's "Swipe →" measures 3.0:1 against a limit of 3:1, so the same files pass on one machine and fail on another.
+- Check: engine/test_replay_of_its_day.py (`test_the_lent_cover_plan_never_moves`).
+
 ## E-402 · 2026-12-26 · The reader and the desk asked for opposite things
 - Symptom: on slide 4 of postmarket-2026-12-16-v2 the reader stopped at "Oil and US bond yields rebounded", code dropped the line, the desk asked for it back, and the next look began again: seven attempts. The review's "Its price falls when yields rise" was refused as no explanation of a yield, though the reader had asked for exactly that.
 - Rule: a point the desk once refused the slide for lacking is never dropped for failing the reader; the review's new wording of it is printed. A yield is explained by what it does to the price in the order "price falls when yields rise"; the bare "Yields rise when prices fall" is not enough.

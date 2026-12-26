@@ -192,6 +192,20 @@ def of_its_day(row, sb):
     return sorted(gone)
 
 
+# the cover plan lent to a build that never bought one: a finished post's, as it stood on 24 December (studio/benchmarks/lent-cover)
+LENT = "midday-2026-12-21-v2"
+
+
+def lend_cover(sb, slug):
+    """the lent plan never moves. The newest post's plan was lent before: Baanganga Gold's cover was edited on 26 December, and two old
+    builds that had finished on it stopped, with no change in the engine (E-461)"""
+    if slug != LENT:                        # its own build brings its own plan
+        for name, home in (("cover-spec.json", f"posters/{LENT}-cover"), ("color.json", f"carousels/{LENT}"), ("cover-strategy.md", f"carousels/{LENT}")):
+            (sb / "studio" / home).mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / "studio/benchmarks/lent-cover" / name, sb / "studio" / home / name)
+    return LENT
+
+
 def said(row):
     """a paid answer as its receipt keeps it: `reply` when the engine took it, `refused_reply` when it did not (kept since E-223)"""
     return row.get("reply") or row.get("refused_reply")
@@ -319,7 +333,7 @@ def one(row, fast=False, keep=None):
         ec.own_faces(sb)
         sys.path.insert(0, str(sb / "engine"))
         relay, plans, opus = ec.Relay(work / "answers"), list(got.get("plan") or ["{}"]), list(got.get("creative") or [])
-        studio = rh.Studio(sb, slug, rh.creative_answer(sb, slug), rh.review_answer(slug, True, phrases=rh.seen_before(sb, slug)))
+        studio = rh.Studio(sb, slug, rh.creative_answer(sb, slug, borrow=lend_cover(sb, slug)), rh.review_answer(slug, True, phrases=rh.seen_before(sb, slug)))
         good, others = studio.review, studio.reply
         if review and row["stage"] == "review":
             studio.review = (review["results"], review.get("result") or "") if isinstance(review, dict) and review.get("results") else good
