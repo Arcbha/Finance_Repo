@@ -6,8 +6,8 @@
   "CLOSED": 57,
   "DEFERRED": 9,
   "IMPLEMENTED": 5,
-  "REVIEWED": 8,
-  "SUBMITTED": 2,
+  "REVIEWED": 9,
+  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -3779,7 +3779,7 @@
    "title": "\"PAN\" is printed \"pan\" because the facts say \"PANs\"",
    "area": "engine/preflight.py (notes_acronyms)",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -3787,7 +3787,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:36:47+00:00",
-   "updated_at": "2026-12-26T10:36:47+00:00",
+   "updated_at": "2026-12-26T10:56:09+00:00",
    "revision": 1,
    "key": "006e74477eb7056d",
    "files": {
@@ -3806,6 +3806,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T10:36:47+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T10:56:09+00:00",
+     "by": "account-1"
     }
    ]
   },
