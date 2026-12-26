@@ -891,7 +891,33 @@
    "issues": [
     "fresh reader: slide 3: ‘Lenders could also hold less capital under the proposals.’ — At this point I did not know what capital a lender holds or why holding less would be reli",
     "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the bangle lifts clear of the water and changes shape mid-loop, instead "
-   ]
+   ],
+   "cost": {
+    "session_pct": 3.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 3.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.6
+     }
+    },
+    "tokens": {
+     "input": 12,
+     "output": 20274,
+     "cache_read": 649,
+     "cache_write": 53089,
+     "total": 74024
+    },
+    "minutes": 2.6,
+    "failovers": 0,
+    "finished": "2026-12-26T18:25:03+00:00",
+    "kind": "evening"
+   }
   },
   {
    "slug": "evening-2026-12-26-v3",
