@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-page-heading-glued-to-a-sentence-fills-the-fact-count-and",
+ "history": [
+  {
+   "at": "2026-12-26T06:57:22+00:00",
+   "status": "VERIFIED",
+   "main_commit": "9a825cc6b956643a8a24ed41afca02265934c391",
+   "reason": "Actual: the glued gold sentence is refused by fact_pack on this main and both regression tests pass. Advice facts are held as well (E-462). No later build of the gold post yet, so no saving is measured.",
+   "after": 3
+  }
+ ]
+}
