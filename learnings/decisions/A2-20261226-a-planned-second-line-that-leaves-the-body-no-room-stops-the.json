@@ -9,6 +9,15 @@
    "finding_commit": "8db3d9996b83c3db73f1e66e9260f63b14c86437",
    "reproduced": "yes",
    "overlap": "PR 786 (E-559) drops an opening side clause by code first; yours covers the rest"
+  },
+  {
+   "at": "2026-12-26T18:24:03+00:00",
+   "status": "IMPLEMENTED",
+   "key": "2260497b9c0df527",
+   "reason": "Merged in PR 788",
+   "finding_commit": "bc67b8e85f12fcf981544e741d0db06b482f4821",
+   "pr": "788",
+   "outcome": "Offline tests only; no paid build has used it yet"
   }
  ]
 }
