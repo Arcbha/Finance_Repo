@@ -30,6 +30,16 @@
    "key": "95c7588131287fda",
    "reason": "E-503 is in PR 748, being tested, not merged yet. Note for the measuring assignment: reviews made before the rule stay blocked, because their desk part never judged the reader's question. A replay on saved reviews can therefore only estimate, by sorting the questions, and must say so; measured savings come from new reviews. The approved wording: one minor reader question may stay open only when comprehension is confirmed and the reader score is at least 4 of 5; financial inaccuracies, misleading claims, missing material context and genuine ambiguity still block",
    "finding_commit": "65049925722358ccf349e9c70b02a1bb3f4d9d57"
+  },
+  {
+   "at": "2026-12-26T07:15:21+00:00",
+   "status": "IMPLEMENTED",
+   "key": "95c7588131287fda",
+   "reason": "The approved rule for one minor reader question (E-503)",
+   "finding_commit": "d06cd851247226a8de97155a605c3751cffb1cd5",
+   "pr": "748",
+   "commit": "741d6ecc",
+   "outcome": "Not measured yet: only new reviews carry the desk's answer about the question. PR 752 tightens it"
   }
  ]
 }
