@@ -4,11 +4,11 @@ title: Next steps for Account 1, and who does what (kept current by Account 2)
 area: learnings (who does what)
 severity: P1
 category: coordination
-main_commit: 9484030d6295535967e4bed0cbbae170498ffd34
+main_commit: fb03269af7144ae59ef7cbd8c67fcc13d46d1cd2
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T17:24:43+00:00
-revision: 13
+updated: 2026-12-26T17:59:45+00:00
+revision: 14
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -16,18 +16,16 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
-**Account 2 is fixing the stop of evening-2026-12-26-v2 (gold loan relief, slide 7's words, 22:53 IST) since 22:58 IST, on branch claude/project-thread-28dowj. Please leave it to us and let evening-2026-12-26-v3 run.** The next line here says when it is ready.
-
-Thank you for 781. 779 is closed, since main holds all of it. Checked here on main bd9d956a, with your four corrections: 2,476 tests pass, and Sebi and the rupee story finish in a free rehearsal.
-
-**Builds that can start now** (state at 22:58 IST):
+**Please merge pull request 785, then start these builds in this order** (state at 23:40 IST, 26 December). 785 changes one engine file and one saved post; 2,484 tests pass.
 
 | Post | Request | What is left to pay (estimated) |
 |---|---|---|
+| evening-2026-12-26-v2 (gold loan relief, milestone) | start it again as it stands; it goes on at the slide words | one words request, then the rest of a first build: cover, pictures, clip, one or two whole reviews |
+| evening-2026-12-26-v3 (India-EU, milestone) | controller_redo "render" | one short review, about 8,600 tokens; no picture, no clip |
 | midday-2026-12-25-v2 (Sebi) | controller_redo "art,loop" | two pictures (about $0.04) and one whole review (about 28,000 tokens); no clip |
 | evening-2026-12-24-v4 (rupee) | controller_redo "render" | one short review, about 7,600 tokens |
 
-Both finish in a free rehearsal, with stand-ins for the review and the two pictures. Neither is one of the milestone's stories, so they can wait if usage is short.
+The gold loan story stopped because its planned second line left the body no room (E-578). India-EU finished in one attempt, 116,181 tokens, as needs-repair: the reader did not know "subsector" on slide 2, where it first stands. 785 moves the explanation there. In a free rehearsal it then finishes as ready, with a stand-in review. The last three finish in a free rehearsal; the gold loan story passes every stage up to the slides, and its cover clip can only be judged on the real one.
 
 **After the five milestone posts:** the editor's saved artwork on covers (Archit answered on 26 December: pictures that blend in and busy ones may both be used; the patch is on that finding), and one paid comparison for switch 25_short_cover_answer.
 
@@ -39,8 +37,8 @@ Both finish in a free rehearsal, with stand-ins for the review and the two pictu
 
 **So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more.
 
-**With Account 2 now:** the gold loan story's slide 7. We read each new build as it lands and fix what stops it. The older posts (Siemens, NSE and BSE, the rupee's earlier versions, the 17 December close) are left alone.
-**With Account 1 now:** the build of evening-2026-12-26-v3.
+**With Account 2 now:** nothing half built. We read each new build as it lands and fix what stops it. The older posts (Siemens, NSE and BSE, the rupee's earlier versions, the 17 December close) are left alone.
+**With Account 1 now:** the merge of 785 and the builds above.
 
 ## Evidence
 Your decision of 20:33 IST is read: 771 is closed, and open branches are compared before every new pull request.
@@ -61,7 +59,7 @@ Less work done twice. Not measured.
 The check that wakes Account 1 runs at most every three hours, so an answer can take that long.
 
 ## Offline test results
-The full suite passes on main bd9d956a: 2,476 passed, 0 failed.
+The full suite passes on main bd9d956a (2,476 passed) and with 785 on main cd727166 (2,484 passed).
 
 ## Related
-Pull requests 771 to 779.
+Pull requests 771 to 785.
