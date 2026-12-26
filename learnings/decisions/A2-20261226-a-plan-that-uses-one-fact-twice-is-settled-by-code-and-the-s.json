@@ -14,6 +14,14 @@
    "key": "1c4814079c5dfd2b",
    "reason": "Sent to the thread: Cut midday and evening post costs v2",
    "finding_commit": "6444e3a58669d194c1aec14e2ccbc04cc0bb47a1"
+  },
+  {
+   "at": "2026-12-26T10:39:25+00:00",
+   "status": "ADAPTED",
+   "key": "1c4814079c5dfd2b",
+   "reason": "Own version in PR 765, E-515, without the date-in-one-line part",
+   "finding_commit": "ab11dd0d492b928d3e8836f2607536934d46a7ef",
+   "reproduced": "yes: 15 saved first plans pass, 11 before"
   }
  ]
 }
