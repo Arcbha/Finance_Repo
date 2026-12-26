@@ -612,11 +612,11 @@
  "recheck-83c48a6379702deaf937": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T08:10:32+00:00",
   "req": "build-20261226-115600-evening-2026-12-24-v4",
   "attempt": "51918949114.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"The rupee closed Thursday 0.1% lower at 92.93 per dollar despite an early gain, and slide 7 adds that the one-year cost of fixing a future dollar rate fell below 4%.\", \"why\": \"The slides blame a stronger dollar and companies buying dollars, partly for royalty and dividend payments, which outweighed the help from cheaper crude.\", \"soWhat\": \"As an Indian investor, I take it that company dollar demand can push the rupee down even when oil is cheaper and foreign funds are buying a little, though I can't tell what the cheaper dollar lock-in means for me.\", \"confusions\": [{\"slide\": 7, \"line\": \"1-year cost of locking dollars fell below 4%\", \"why\": \"I had to guess that the cost is an extra charge over today's exchange rate for fixing a rate one year ahead. It does not say what the 4% is a percentage of or whether it is a yearly rate.\"}, {\"slide\": 7, \"line\": \"Indian companies booking dollars lock a future exchange rate today.\", \"why\": \"\\\"Booking dollars\\\" is unexplained jargon. The line does not say what the cost is or how its fall affects companies or the rupee's slip.\"}], \"repeats\": [], \"score\": 3}",
@@ -632,6 +632,43 @@
         "cache_read": 0,
         "cache_write": 7109,
         "total": 9435
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-4d9ed3a8746fa175cc9c": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T18:36:40+00:00",
+  "req": "build-20261226-232449-evening-2026-12-24-v4",
+  "attempt": "51989734424.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The rupee closed 0.1% lower on Thursday, 24 December, at 92.93 per dollar, after gaining in early trade.\", \"why\": \"A stronger dollar and companies buying dollars, partly to pay royalties and dividends to overseas parents, outweighed early help from cheaper Brent crude.\", \"soWhat\": \"A weaker rupee makes paying in dollars costlier, and companies that need dollars next year can lock in a rate now for under 4% above today's.\", \"confusions\": [{\"slide\": 7, \"line\": \"It slipped below that level on Thursday, after over a month above.\", \"why\": \"\\\"It\\\" has no clear subject and \\\"that level\\\" is not named. I had to guess that the extra cost of fixing the rate fell below 4% after more than a month above it.\"}, {\"slide\": 7, \"line\": \"Fixing next year’s dollar price costs under 4% extra\", \"why\": \"I had to guess whether \\\"next year’s dollar price\\\" means a rate for a date one year from now or for any time in calendar 2027.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"24 December\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"0.1%\",\"fact\":\"F01\",\"ok\":true},{\"slide\":7,\"figure\":\"next year (one year ahead)\",\"fact\":\"F03\",\"ok\":false},{\"slide\":7,\"figure\":\"under 4%\",\"fact\":\"F03\",\"ok\":true},{\"slide\":7,\"figure\":\"over a month\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[{\"slide\":7,\"change\":\"State the one-year period, and replace the unclear \\\"It\\\" and \\\"that level\\\" with named words.\",\"set\":{\"headline\":\"Dollars a year ahead cost under 4% extra\",\"dek\":\"Indian companies needing dollars in one year can fix the rate today.\",\"body\":[\"That extra over today's rate fell below 4% Thursday, a first in over a month.\"]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 7's \\\"next year\\\" can mean calendar 2027, and its body line has no clear subject.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2640,
+        "cache_read": 0,
+        "cache_write": 8206,
+        "total": 10850
        },
        "turns": 2,
        "requests": 2,

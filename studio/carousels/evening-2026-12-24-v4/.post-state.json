@@ -114,11 +114,38 @@
     "07.png": "093e14c4a21b94ea1f7b1fb5a429fdcadaec5bc05d025cdaf4d6df60a34ed106",
     "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
    }
+  },
+  {
+   "at": "2026-12-26T18:39:00+00:00",
+   "req": "build-20261226-232449-evening-2026-12-24-v4",
+   "attempt": "51989734424.1",
+   "stage": "review",
+   "fixed": [
+    "slide 7: heading, dek rewritten in the review's own words"
+   ],
+   "open": [
+    {
+     "id": "s7-facts-desk",
+     "slide": 7,
+     "what": "desk: next year (one year ahead) has no confirmed fact: remove it"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.mp4": "ee0907642a5da73734e5617910d5f05ec235d619d0894592ea7d34f2c8f2322a",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "507d9e5fd9cb8da481d4cbb7c7ef123131dcb21dff36aed421bb0d073cf235c6",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 4,
+  "changed": 5,
   "repair": 1
  },
  "decisions": [
@@ -185,6 +212,17 @@
    "action": "changed",
    "why": "slides 7 changed since the last look",
    "slides": [
+    7
+   ]
+  },
+  {
+   "at": "2026-12-26T18:36:39+00:00",
+   "req": "build-20261226-232449-evening-2026-12-24-v4",
+   "attempt": "51989734424.1",
+   "action": "changed",
+   "why": "slides 1, 7 changed since the last look",
+   "slides": [
+    1,
     7
    ]
   }
@@ -328,6 +366,49 @@
      "slide": 7,
      "what": "desk: Replace the dek to explain booking dollars and what the 4% is measured against."
     }
+   ]
+  },
+  {
+   "at": "2026-12-26T18:37:10+00:00",
+   "req": "build-20261226-232449-evening-2026-12-24-v4",
+   "attempt": "51989734424.1",
+   "action": "changed",
+   "slides": [
+    1,
+    7
+   ],
+   "engine": "f4c577760bec",
+   "files": {
+    "01.mp4": "ee0907642a5da73734e5617910d5f05ec235d619d0894592ea7d34f2c8f2322a",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "4b7c1f5fd22c1bfafac542193d6f8b3ec3281a568b34867ef5492ea4bc609cc4",
+    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: State the one-year period, and replace the unclear \"It\" and \"that level\" with named words."
+    },
+    {
+     "id": "s7-facts-desk",
+     "slide": 7,
+     "what": "desk: next year (one year ahead) has no confirmed fact: remove it"
+    }
+   ],
+   "asked": [
+    [
+     7,
+     "It slipped below that level on Thursday, after over a month above."
+    ],
+    [
+     7,
+     "Fixing next year’s dollar price costs under 4% extra"
+    ]
    ]
   }
  ]

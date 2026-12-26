@@ -1,21 +1,21 @@
 {
-  "export": "275b475b928da708dba7a92e132bf2349c50e5f7787e732b0a9290ab9f3d33be",
+  "export": "a0808c8cb6668537da5da3fa97ee3b58344c74d2541e0aaeccc06280551eb098",
   "reader": "sonnet",
-  "at": "2026-12-26T08:10:54+00:00",
-  "what": "The rupee closed Thursday 0.1% lower at 92.93 per dollar despite an early gain, and slide 7 adds that the one-year cost of fixing a future dollar rate fell below 4%.",
-  "why": "The slides blame a stronger dollar and companies buying dollars, partly for royalty and dividend payments, which outweighed the help from cheaper crude.",
-  "soWhat": "As an Indian investor, I take it that company dollar demand can push the rupee down even when oil is cheaper and foreign funds are buying a little, though I can't tell what the cheaper dollar lock-in means for me.",
+  "at": "2026-12-26T18:37:07+00:00",
+  "what": "The rupee closed 0.1% lower on Thursday, 24 December, at 92.93 per dollar, after gaining in early trade.",
+  "why": "A stronger dollar and companies buying dollars, partly to pay royalties and dividends to overseas parents, outweighed early help from cheaper Brent crude.",
+  "soWhat": "A weaker rupee makes paying in dollars costlier, and companies that need dollars next year can lock in a rate now for under 4% above today's.",
   "score": 3,
   "confusions": [
     {
       "slide": 7,
-      "line": "1-year cost of locking dollars fell below 4%",
-      "why": "I had to guess that the cost is an extra charge over today's exchange rate for fixing a rate one year ahead. It does not say what the 4% is a percentage of or whether it is a yearly rate."
+      "line": "It slipped below that level on Thursday, after over a month above.",
+      "why": "\"It\" has no clear subject and \"that level\" is not named. I had to guess that the extra cost of fixing the rate fell below 4% after more than a month above it."
     },
     {
       "slide": 7,
-      "line": "Indian companies booking dollars lock a future exchange rate today.",
-      "why": "\"Booking dollars\" is unexplained jargon. The line does not say what the cost is or how its fall affects companies or the rupee's slip."
+      "line": "Fixing next year’s dollar price costs under 4% extra",
+      "why": "I had to guess whether \"next year’s dollar price\" means a rate for a date one year from now or for any time in calendar 2027."
     }
   ],
   "repeats": [
@@ -106,13 +106,19 @@
       },
       {
         "slide": 7,
-        "figure": "1-year",
+        "figure": "next year (one year ahead)",
+        "fact": "F03",
+        "ok": false
+      },
+      {
+        "slide": 7,
+        "figure": "under 4%",
         "fact": "F03",
         "ok": true
       },
       {
         "slide": 7,
-        "figure": "below 4%",
+        "figure": "over a month",
         "fact": "F03",
         "ok": true
       }
@@ -120,16 +126,20 @@
     "fixes": [
       {
         "slide": 7,
-        "change": "Replace the dek to explain booking dollars and what the 4% is measured against.",
+        "change": "State the one-year period, and replace the unclear \"It\" and \"that level\" with named words.",
         "set": {
-          "dek": "Indian companies booking dollars fix a later price, paying a yearly premium over today's rate."
+          "headline": "Dollars a year ahead cost under 4% extra",
+          "dek": "Indian companies needing dollars in one year can fix the rate today.",
+          "body": [
+            "That extra over today's rate fell below 4% Thursday, a first in over a month."
+          ]
         }
       }
     ],
     "clearer": [],
     "voice": "PASS",
     "verdict": "FIX",
-    "why": "Figures and date are right, but the blind reading still had to guess what the 4% cost means."
+    "why": "Slide 7's \"next year\" can mean calendar 2027, and its body line has no clear subject."
   },
   "freshness": {
     "elements": [
@@ -149,18 +159,19 @@
   },
   "recheck": {
     "slides": [
+      1,
       7
     ],
-    "first": "8061ceb300b52faa"
+    "first": "275b475b928da708"
   },
   "files": {
-    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "01.mp4": "ee0907642a5da73734e5617910d5f05ec235d619d0894592ea7d34f2c8f2322a",
     "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
     "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
     "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
     "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
     "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
-    "07.png": "093e14c4a21b94ea1f7b1fb5a429fdcadaec5bc05d025cdaf4d6df60a34ed106",
+    "07.png": "4b7c1f5fd22c1bfafac542193d6f8b3ec3281a568b34867ef5492ea4bc609cc4",
     "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
   },
   "looks": {
@@ -181,5 +192,6 @@
     "F05": "5f8d1457727d343b",
     "F06": "fc90b3d75efb6242"
   },
+  "cover": "171e18dd197f4b61",
   "rules": 1
 }

@@ -59,3 +59,16 @@ Why: Figures and date are right, but the blind reading still had to guess what t
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-26T18:37:09+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: a0808c8cb6668537
+
+- Fix slide 7: State the one-year period, and replace the unclear "It" and "that level" with named words.
+- Fix slide 7: next year (one year ahead) has no confirmed fact — cite one or remove it
+
+Why: Slide 7's "next year" can mean calendar 2027, and its body line has no clear subject.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes

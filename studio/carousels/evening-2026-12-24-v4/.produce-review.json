@@ -2,25 +2,23 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "slide 7: ‘Indian companies booking dollars lock a future exchange rate’ — \"Booking dollars\" is unexplained jargon. The line does not say what the cost is or how its",
-    "reader score 3 < 4",
-    "desk: slide 7: Replace the dek to explain booking dollars and what the 4% is measured against."
+    "facts: slide 7: desk: next year (one year ahead) has no confirmed fact: remove it"
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 31.5,
+      "seconds": 31.1,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/audit.txt": "1397f5161801dc4b3a481cd9bbcc13f1238fd13a9ae1a4de638f6c390511d897"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/audit.txt": "1f00a827e45e7c9a430481fd7d3ac1a4b01f1a12b26d91a8dcc87ba576f5d9d4"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/desk.md": "4b1b0d1d88358e21c80d6fe421b7c3e6e58a9a5f17270c37dc045c8132d50773",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/cold-read.json": "cd117c6c32afc9cdde9dd15373e0cfc95651bca1250dcc6a08110a62892c990c"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/desk.md": "69f68b5b7e576daaa314f6d920b0ae71905a9b63727b1ab1729e22d0c9199db7",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/cold-read.json": "fc5ac404a39f4bbc76069e46d575abd245834f507f4b2e9a8c866fa8609c2b8f"
   },
-  "at": "2026-12-26T08:11:03+00:00",
-  "req": "build-20261226-115600-evening-2026-12-24-v4",
-  "attempt": "51918949114.1"
+  "at": "2026-12-26T18:37:10+00:00",
+  "req": "build-20261226-232449-evening-2026-12-24-v4",
+  "attempt": "51989734424.1"
 }
