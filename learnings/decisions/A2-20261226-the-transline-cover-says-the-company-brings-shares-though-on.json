@@ -38,6 +38,15 @@
    "reason": "Checked again on main: slide 7 reads 'Plan your bid by December 30.'",
    "finding_commit": "56e9c4e6fb3451ebff3bc8a7db2cbf765c03092f",
    "reproduced": "no"
+  },
+  {
+   "at": "2026-12-26T12:15:25+00:00",
+   "status": "IMPLEMENTED",
+   "key": "abab908f3fcbe070",
+   "reason": "Slide 7's saved line now reads 'Plan your bid by December 30.' on main, from commit 2adba76f",
+   "finding_commit": "15bcf1fd61d384f9f8617ae47526d626807bc4e8",
+   "pr": "769",
+   "commit": "2adba76f570d86f4bc3b177df27b7566237dc759"
   }
  ]
 }
