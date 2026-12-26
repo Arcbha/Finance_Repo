@@ -15,7 +15,7 @@ A background or compare line under a fact stands in the fact's own article: a sl
   why: Gold prices corrected and the rupee strengthened
 
 ## Planned words, slide by slide
-1. Gold loan growth falls to about 67% | RBI is weighing relief, as cheaper gold can cover less of what borrowers owe. | RBI is weighing relief, as cheaper gold can cover less of what borrowers owe.  [cites F01]
+1. Gold loan growth falls from 101% to about 67% | It slowed from March to October. RBI is weighing relief, as cheaper gold can cover less of what borrowers owe. | It slowed from March to October. RBI is weighing relief, as cheaper gold can cover less of what borrowers owe.  [cites F01]
 2. India’s gold loan book grew 61% year-on-year | This is for the September quarter, against a year earlier. Gold loans were 13% of retail credit. | body: ["A gold loan lets a borrower pledge jewellery for cash."]  [cites F04]  [34 of at most 50 words]
 3. RBI weighs longer repayment for gold loans | Gold loan borrowers could get more time to pay. The changes are still proposals. | body: ["The rules on when a late loan counts as bad could also ease for a time."] | who: Gold loan borrowers  [cites F01]  [37 of at most 50 words]
 4. RBI weighs an option before jewellery sales | If pledged gold no longer covers the loan, the lender can sell the jewellery. | body: ["Lenders want RBI to let borrowers first pay extra to cover that shortfall."]  [cites F03]  [34 of at most 50 words]

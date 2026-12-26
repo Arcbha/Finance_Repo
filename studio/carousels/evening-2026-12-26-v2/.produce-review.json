@@ -1,25 +1,28 @@
 {
   "step": "review",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "copy: slide 1: reader: “as cheaper gold can cover less of what borrowers owe” — I had to guess whether gold prices have actually fallen or this is only a possible risk, because no slide says that gold became cheaper, by how much or when. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
+    "copy: slide 1: reader: “RBI is weighing relief” — The cover doesn't say what the relief is or who gets it, so I had to guess it meant help for borrowers until slide 3. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
+    "copy: slide 1: reader: “Gold loan growth falls from 101% to about 67%” — It doesn't say what the growth is measured against or that it covers only retail loans, and slide 2's 61% gold loan growth made me unsure which figure describes the market. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
+    "copy: slide 1: desk: Headline: say \"Retail gold loan growth\", so it isn't confused with slide 2's 61% gold loan book growth. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
+    "copy: slide 1: desk: Dek: state plainly that gold prices have fallen, and that the relief under discussion covers gold loan lenders and borrowers. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]"
+  ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 28.3,
+      "seconds": 26.0,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/audit.txt": "64e18bc42a57abec0960d4aac8adaf7303901947cdcd6bbbe2cbb827736a5b09"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/audit.txt": "473a6c7d77ca5b5ea6782f45f7aa8e227a1efc35fcdbd36f0f133f3bc4fcef8c"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/desk.md": "c357ad51ce7fe011dd2c444ffd832a9327f2bb16c5f2fe8814e2d9aeb41f8674",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/cold-read.json": "710188827d35634dbfe1ca3fc42baa5740d7210b7610a20d5fc1fd86d00b5237"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/desk.md": "b89cbf03f06647c327730b553a4b92aee3c1db1231811921c34df741b0007d52",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/cold-read.json": "bcb0dd66ea68e16dacb5d9a4f3d0a65c4b82c88d098fa31ba48e17c031918a28"
   },
-  "at": "2026-12-26T20:14:52+00:00",
-  "req": "build-20261227-013641-evening-2026-12-26-v2",
-  "attempt": "52001712189.1",
-  "needs_repair": [
-    "slide 1: ‘Gold loan growth falls to about 67%’ — The cover gives no period or starting point, and slide 2 then says the gold loan book grew"
-  ]
+  "at": "2026-12-26T21:32:26+00:00",
+  "req": "build-20261227-024323-evening-2026-12-26-v2",
+  "attempt": "52010754594.1"
 }

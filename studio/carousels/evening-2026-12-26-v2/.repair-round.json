@@ -1,7 +1,7 @@
 {
- "at": "2026-12-26T20:15:02+00:00",
- "req": "build-20261227-013641-evening-2026-12-26-v2",
- "attempt": "52001712189.1",
+ "at": "2026-12-26T21:32:37+00:00",
+ "req": "build-20261227-024323-evening-2026-12-26-v2",
+ "attempt": "52010754594.1",
  "asked": true,
  "stages": {
   "review": {
@@ -11,14 +11,38 @@
     {
      "owner": "copy",
      "slide": 1,
-     "what": "reader: “Gold loan growth falls to about 67%” — The cover gives no period or starting point, and slide 2 then says the gold loan book grew 61%, so 67% looks like a rise until slide 6 explains it is a drop from March's 101% to October. [repair refused: the new claim does not fit where the old one stood: at most 3 line(s) of 14 characters, and ‘from March's 101%’ has 17]",
+     "what": "reader: “as cheaper gold can cover less of what borrowers owe” — I had to guess whether gold prices have actually fallen or this is only a possible risk, because no slide says that gold became cheaper, by how much or when. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "reader: “RBI is weighing relief” — The cover doesn't say what the relief is or who gets it, so I had to guess it meant help for borrowers until slide 3. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "reader: “Gold loan growth falls from 101% to about 67%” — It doesn't say what the growth is measured against or that it covers only retail loans, and slide 2's 61% gold loan growth made me unsure which figure describes the market. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "desk: Headline: say \"Retail gold loan growth\", so it isn't confused with slide 2's 61% gold loan book growth. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 1,
+     "what": "desk: Dek: state plainly that gold prices have fallen, and that the relief under discussion covers gold loan lenders and borrowers. [repair refused: adds: slide #: a dek sentence of # words (≤ #: a child reads it in one breath)]",
      "drop": []
     }
    ],
    "asked": true,
    "retry": false,
    "seen": {
-    "01.mp4": "db7cdcc0f4c7e5928a4ccb5728b1c0f11fe2909e4183857ee5ccab3cfc68855a",
+    "01.mp4": "cf53190a1e4c3ac2ad520b8672edb63641b2849d996ea7e19e71370be7166413",
     "02.png": "08fd1cfde2caf069a672b63e096cb0b1e126616fbf09d72fa522cdb4888b0b3e",
     "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
     "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",

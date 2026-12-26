@@ -5,17 +5,17 @@
   "calls": [
     {
       "model": "none",
-      "seconds": 47.7,
+      "seconds": 51.4,
       "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/carousel.json": "1d03562a8eab71889cb0437bf25f7e57bd8ff65a2f0f514d3df4c9cbceb9c7a4"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/carousel.json": "b8f2a9e6598a432b8ed3178579ad5a4940377e93ac4c51645b5105442db164b3"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/audit.txt": "4341fb76835ca27c2dd5d410509d92186d9ff8a921da662a6f4c3076806231d5"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/audit.txt": "244385570d5338896e2db66dbd7282a63a46a5ab3eab3d50d645fb8c21dccc0a"
   },
-  "at": "2026-12-26T20:12:28+00:00",
-  "req": "build-20261227-013641-evening-2026-12-26-v2",
-  "attempt": "52001712189.1"
+  "at": "2026-12-26T21:30:06+00:00",
+  "req": "build-20261227-024323-evening-2026-12-26-v2",
+  "attempt": "52010754594.1"
 }

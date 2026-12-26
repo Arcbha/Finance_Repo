@@ -1,11 +1,31 @@
 {
  "slug": "evening-2026-12-26-v2",
- "export": "e1bafdb8b620c14e",
+ "export": "2f35469410e40c8a",
  "defects": [
   {
    "slide": 1,
    "area": "reader",
-   "what": "“Gold loan growth falls to about 67%”: The cover gives no period or starting point, and slide 2 then says the gold loan book grew 61%, so 67% looks like a rise until slide 6 explains it is a drop from March's 101% to October."
+   "what": "“as cheaper gold can cover less of what borrowers owe”: I had to guess whether gold prices have actually fallen or this is only a possible risk, because no slide says that gold became cheaper, by how much or when."
+  },
+  {
+   "slide": 1,
+   "area": "reader",
+   "what": "“RBI is weighing relief”: The cover doesn't say what the relief is or who gets it, so I had to guess it meant help for borrowers until slide 3."
+  },
+  {
+   "slide": 1,
+   "area": "reader",
+   "what": "“Gold loan growth falls from 101% to about 67%”: It doesn't say what the growth is measured against or that it covers only retail loans, and slide 2's 61% gold loan growth made me unsure which figure describes the market."
+  },
+  {
+   "slide": 1,
+   "area": "desk",
+   "what": "Headline: say \"Retail gold loan growth\", so it isn't confused with slide 2's 61% gold loan book growth."
+  },
+  {
+   "slide": 1,
+   "area": "desk",
+   "what": "Dek: state plainly that gold prices have fallen, and that the relief under discussion covers gold loan lenders and borrowers."
   }
  ]
 }

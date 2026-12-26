@@ -386,11 +386,11 @@
  "recheck-92b972df4a0bf255d11d": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T20:14:26+00:00",
   "req": "build-20261227-013641-evening-2026-12-26-v2",
   "attempt": "52001712189.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"The RBI is considering relief for gold loan borrowers, including more time to repay and temporarily easier rules on when a late loan counts as bad, while gold loan growth has slowed.\", \"why\": \"Gold has become cheaper, so pledged jewellery may no longer cover what borrowers owe, which can leave lenders free to sell it.\", \"soWhat\": \"If I hold shares in gold lenders or banks, I should expect slower gold loan growth and watch which proposals become rules, since they affect how repayments and bad loans are handled.\", \"confusions\": [{\"slide\": 1, \"line\": \"Gold loan growth falls to about 67%\", \"why\": \"The cover gives no period or starting point, and slide 2 then says the gold loan book grew 61%, so 67% looks like a rise until slide 6 explains it is a drop from March's 101% to October.\"}], \"repeats\": [], \"score\": 4}",
@@ -423,29 +423,86 @@
  "repair-round-2c6837b1b15623dea3af": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T20:14:54+00:00",
   "req": "build-20261227-013641-evening-2026-12-26-v2",
-  "attempt": "52001712189.1",
+  "attempt": "52001712189.1"
+ },
+ "repair-round-again-218cc006d4408da1f920": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "superseded",
+  "at": "2026-12-26T20:14:58+00:00",
+  "req": "build-20261227-013641-evening-2026-12-26-v2",
+  "attempt": "52001712189.1"
+ },
+ "recheck-8249a5e659d732c6808e": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T21:32:02+00:00",
+  "req": "build-20261227-024323-evening-2026-12-26-v2",
+  "attempt": "52010754594.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Growth in retail gold loans slowed from 101% in March to about 67% in October 2026, and the RBI is considering changes such as giving borrowers more time to repay.\", \"why\": \"The slides don't say why growth slowed, and they suggest the RBI is weighing relief because pledged gold, if it loses value, may no longer cover what borrowers owe.\", \"soWhat\": \"If I hold shares in gold lenders or banks, I should watch the RBI's decision and the slowdown, since Jefferies says gold loan growth could drop to 25% to 30% and drag down retail credit growth.\", \"confusions\": [{\"slide\": 1, \"line\": \"as cheaper gold can cover less of what borrowers owe\", \"why\": \"I had to guess whether gold prices have actually fallen or this is only a possible risk, because no slide says that gold became cheaper, by how much or when.\"}, {\"slide\": 1, \"line\": \"RBI is weighing relief\", \"why\": \"The cover doesn't say what the relief is or who gets it, so I had to guess it meant help for borrowers until slide 3.\"}, {\"slide\": 1, \"line\": \"Gold loan growth falls from 101% to about 67%\", \"why\": \"It doesn't say what the growth is measured against or that it covers only retail loans, and slide 2's 61% gold loan growth made me unsure which figure describes the market.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"101% (March)\",\"fact\":\"F05\",\"ok\":true},{\"slide\":1,\"figure\":\"about 67% (October)\",\"fact\":\"F05\",\"ok\":true}],\"fixes\":[{\"slide\":1,\"change\":\"Headline: say \\\"Retail gold loan growth\\\", so it isn't confused with slide 2's 61% gold loan book growth.\"},{\"slide\":1,\"change\":\"Dek: state plainly that gold prices have fallen, and that the relief under discussion covers gold loan lenders and borrowers.\"}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"The cover's figures are right, but it drops \\\"retail\\\" and leaves the price fall and relief unclear.\"},\"motion\":{\"review\":\"pass: The gold bangle, with the woman in it, gently rocks and dips on the water while the text stays still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2207,
+        "cache_read": 0,
+        "cache_write": 7677,
+        "total": 9888
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-3af65b51114d4397075c": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-26T21:32:28+00:00",
+  "req": "build-20261227-024323-evening-2026-12-26-v2",
+  "attempt": "52010754594.1",
   "reply": [
    {
     "1": {
      "set": {
       "claim": [
-       "Gold loan",
-       "growth *falls*",
-       "to about 67%",
-       "from March's 101%"
+       "Retail gold loan growth",
+       "*falls* from 101%",
+       "to about 67%"
+      ],
+      "dek": [
+       "Gold prices have fallen. RBI is weighing relief",
+       "for gold loan lenders and borrowers, since",
+       "cheaper gold can cover less of what is owed."
       ]
      },
-     "why": "Adds the starting point so 67% reads as a drop, not a rise, within 9 words and 14 characters a line; dek left as is."
+     "why": "Dek now says gold prices fell and names who the relief covers, while the claim names retail growth and fits 17 characters per line."
     }
    },
    {
-    "input_tokens": 431,
+    "input_tokens": 587,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 384,
-    "output_tokens": 77,
+    "output_tokens": 131,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -454,35 +511,36 @@
    }
   ]
  },
- "repair-round-again-218cc006d4408da1f920": {
+ "repair-round-again-3d77a4d8bb26d550e73c": {
   "step": "repair-round-again",
   "provider": "deepseek",
   "status": "answered",
-  "at": "2026-12-26T20:14:58+00:00",
-  "req": "build-20261227-013641-evening-2026-12-26-v2",
-  "attempt": "52001712189.1",
+  "at": "2026-12-26T21:32:33+00:00",
+  "req": "build-20261227-024323-evening-2026-12-26-v2",
+  "attempt": "52010754594.1",
   "reply": [
    {
     "1": {
      "set": {
       "claim": [
-       "Gold loan growth",
-       "slows to 67%",
-       "from March's *101%*"
+       "Retail gold loan growth",
+       "*falls* from 101%",
+       "to about 67%"
       ],
       "dek": [
-       "It was 101% in March and about 67% in October.",
-       "RBI is weighing relief for lenders."
+       "Gold prices have fallen. RBI is weighing relief",
+       "for gold loan lenders and borrowers, as cheaper",
+       "gold covers less of what is owed."
       ]
      },
-     "why": "The claim names the 101% starting point and stays in three lines of 14 characters, while the dek carries the period that clears the finding."
+     "why": "Dek now says prices fell and who the relief is for; kept claim wording and lines within limits."
     }
    },
    {
-    "input_tokens": 134,
+    "input_tokens": 188,
     "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 768,
-    "output_tokens": 124,
+    "cache_read_input_tokens": 896,
+    "output_tokens": 96,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,

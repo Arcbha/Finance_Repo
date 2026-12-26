@@ -1,46 +1,60 @@
 {
-  "export": "e1bafdb8b620c14e73b4014440b2c13a117d09c5cc905d7218cca795ba03cdab",
+  "export": "2f35469410e40c8adb09e953dd723822f9756801fd85654ecb4d85f5a3ad8835",
   "reader": "sonnet",
-  "at": "2026-12-26T20:14:50+00:00",
-  "what": "The RBI is considering relief for gold loan borrowers, including more time to repay and temporarily easier rules on when a late loan counts as bad, while gold loan growth has slowed.",
-  "why": "Gold has become cheaper, so pledged jewellery may no longer cover what borrowers owe, which can leave lenders free to sell it.",
-  "soWhat": "If I hold shares in gold lenders or banks, I should expect slower gold loan growth and watch which proposals become rules, since they affect how repayments and bad loans are handled.",
-  "score": 4,
+  "at": "2026-12-26T21:32:24+00:00",
+  "what": "Growth in retail gold loans slowed from 101% in March to about 67% in October 2026, and the RBI is considering changes such as giving borrowers more time to repay.",
+  "why": "The slides don't say why growth slowed, and they suggest the RBI is weighing relief because pledged gold, if it loses value, may no longer cover what borrowers owe.",
+  "soWhat": "If I hold shares in gold lenders or banks, I should watch the RBI's decision and the slowdown, since Jefferies says gold loan growth could drop to 25% to 30% and drag down retail credit growth.",
+  "score": 3,
   "confusions": [
     {
       "slide": 1,
-      "line": "Gold loan growth falls to about 67%",
-      "why": "The cover gives no period or starting point, and slide 2 then says the gold loan book grew 61%, so 67% looks like a rise until slide 6 explains it is a drop from March's 101% to October."
+      "line": "as cheaper gold can cover less of what borrowers owe",
+      "why": "I had to guess whether gold prices have actually fallen or this is only a possible risk, because no slide says that gold became cheaper, by how much or when."
+    },
+    {
+      "slide": 1,
+      "line": "RBI is weighing relief",
+      "why": "The cover doesn't say what the relief is or who gets it, so I had to guess it meant help for borrowers until slide 3."
+    },
+    {
+      "slide": 1,
+      "line": "Gold loan growth falls from 101% to about 67%",
+      "why": "It doesn't say what the growth is measured against or that it covers only retail loans, and slide 2's 61% gold loan growth made me unsure which figure describes the market."
     }
   ],
   "repeats": [],
   "desk": {
     "rule": "I checked claims against facts hardest; slide 7 states an estimate as settled, and slide 6 overstates the period.",
+    "slide3": "The cover's woman climbs within the floating gold bangle before a lending counter, between the words above and follow line below, all fully readable.",
     "figures": [
       {
         "slide": 1,
-        "figure": "about 67%",
+        "figure": "101% (March)",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "about 67% (October)",
         "fact": "F05",
         "ok": true
       }
     ],
-    "fixes": [],
-    "clearer": [
+    "fixes": [
       {
         "slide": 1,
-        "change": "Say this is October 2026 growth, down from 101% in March."
+        "change": "Headline: say \"Retail gold loan growth\", so it isn't confused with slide 2's 61% gold loan book growth."
+      },
+      {
+        "slide": 1,
+        "change": "Dek: state plainly that gold prices have fallen, and that the relief under discussion covers gold loan lenders and borrowers."
       }
     ],
-    "question": {
-      "slide": 1,
-      "understood": true,
-      "missing": "The period, October 2026, and the comparison, 101% growth in March.",
-      "kind": "blocking"
-    },
-    "slide3": "The cover's woman climbs within the floating gold bangle before a lending counter, between the words above and follow line below, all fully readable.",
+    "clearer": [],
     "voice": "PASS",
-    "verdict": "PASS",
-    "why": "The figure and date match the pack, and slide 3's unclear capital line is gone."
+    "verdict": "FIX",
+    "why": "The cover's figures are right, but it drops \"retail\" and leaves the price fall and relief unclear."
   },
   "freshness": {
     "elements": [
@@ -60,17 +74,16 @@
     "why": "No resting element appears, and the floating bangle world is new against the recent posts."
   },
   "motion": {
-    "review": "pass: The gold bangle and woman gently rock and dip on the water, while text and background stay still."
+    "review": "pass: The gold bangle, with the woman in it, gently rocks and dips on the water while the text stays still."
   },
   "recheck": {
     "slides": [
-      1,
-      3
+      1
     ],
-    "first": "2564a2c5044bf511"
+    "first": "e1bafdb8b620c14e"
   },
   "files": {
-    "01.mp4": "db7cdcc0f4c7e5928a4ccb5728b1c0f11fe2909e4183857ee5ccab3cfc68855a",
+    "01.mp4": "cf53190a1e4c3ac2ad520b8672edb63641b2849d996ea7e19e71370be7166413",
     "02.png": "08fd1cfde2caf069a672b63e096cb0b1e126616fbf09d72fa522cdb4888b0b3e",
     "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
     "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
@@ -97,6 +110,6 @@
     "F05": "82e09634c25666d5",
     "F06": "2417e0060f006ac7"
   },
-  "cover": "c06584edc40f4497",
+  "cover": "c30709b85d6c20f5",
   "rules": 1
 }

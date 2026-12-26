@@ -34,3 +34,16 @@ Why: The figure and date match the pack, and slide 3's unclear capital line is g
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T21:32:26+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 2f35469410e40c8a
+
+- Fix slide 1: Headline: say "Retail gold loan growth", so it isn't confused with slide 2's 61% gold loan book growth.
+- Fix slide 1: Dek: state plainly that gold prices have fallen, and that the relief under discussion covers gold loan lenders and borrowers.
+
+Why: The cover's figures are right, but it drops "retail" and leaves the price fall and relief unclear.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes

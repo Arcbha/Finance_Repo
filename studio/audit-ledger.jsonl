@@ -1572,3 +1572,6 @@
 {"at": "2026-12-26T20:35:07Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 11, "verdict": "FAIL", "spec": "c4471ff53ab8", "fails": []}
 {"at": "2026-12-26T20:37:45Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 12, "verdict": "FAIL", "spec": "849a1381195d", "fails": [{"gate": "Follow slide", "got": "26 words (≤ 24: one line + the follow)", "want": "the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), \"Follow The Rupee Magazine\", no figures, ≤ 24 words (studio/follow/README.md)"}]}
 {"at": "2026-12-26T20:38:43Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 13, "verdict": "FAIL", "spec": "c4471ff53ab8", "fails": []}
+{"at": "2026-12-26T21:30:03Z", "kind": "carousel", "slug": "evening-2026-12-26-v2", "run": 8, "verdict": "FAIL", "spec": "2a788e2dd0e9", "fails": []}
+{"at": "2026-12-26T21:31:04Z", "kind": "loop", "slug": "evening-2026-12-26-v2-cover", "run": 3, "verdict": "PASS", "spec": "42da1790fafd", "fails": []}
+{"at": "2026-12-26T21:31:54Z", "kind": "carousel", "slug": "evening-2026-12-26-v2", "run": 9, "verdict": "FAIL", "spec": "2a788e2dd0e9", "fails": []}
