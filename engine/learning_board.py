@@ -13,8 +13,9 @@ A day's row (every figure adds up over days; a missing key is zero):
   attempted · settled · first_try     posts first started from their facts that day; of them, those that ended or failed once; of those,
                                       the ones finished clean with no failed build before
   completed · needs_repair            posts that ended that day; only a clean end is a completed post (post_cost.outcome)
-  done_tokens · done_usd              everything the completed posts took, failed builds included
+  done_tokens · done_usd · done_builds   everything the completed posts took, failed builds included
   builds · tokens · usd · unread      every carousel build that ended that day; unread = builds with a meter nobody read
+  steps · steps_first                 build steps that asked a model, and those whose first answer passed our checks (kept since 22 December 2026)
   reviews · rechecks                  whole looks and looks at repaired slides (kept since 22 December 2026)
   paid_twice                          the same request paid again: a call resent after its run died, a picture answer lost on the way
   rebought · rebought_usd             a picture or clip bought again for a place an earlier build had filled (its brief may have changed)
@@ -86,13 +87,14 @@ def days(root=HERE):
         tries, slug = p["attempts"], p["slug"]
         for a in tries:
             add(a["at"], builds=1, tokens=a["tokens"], usd=a["usd"].get("total") or 0, unread=int(bool(a["unknown"])), reviews=a["reviews"][0], rechecks=a["reviews"][1],
+                steps_first=a["first_pass"][0], steps=a["first_pass"][1],
                 paid_twice=sum(int(m.get("lost_answers") or 0) for m in (runs.get(a["run"]) or {}).get("measurements") or []))
         for at, usd in bought(tries, runs):
             add(at, rebought=1, rebought_usd=usd)
         end = p["outcome"] and (ended(slug, root) or tries[-1]["at"])
         good = p["outcome"] == "publishable"
         if end:
-            add(end, **({"completed": 1, "done_tokens": p["lifetime"]["tokens"], "done_usd": p["lifetime"]["usd"]} if good else {"needs_repair": 1}))
+            add(end, **({"completed": 1, "done_tokens": p["lifetime"]["tokens"], "done_usd": p["lifetime"]["usd"], "done_builds": len(tries)} if good else {"needs_repair": 1}))
         first = next((a["at"] for a in tries if a["kind"] == "fresh"), None)
         if first:
             fell = [r.get("finished") or r.get("added") for r in asked if r.get("slug") == slug and r.get("status") in ("failed", "dead")]

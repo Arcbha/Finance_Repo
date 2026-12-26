@@ -39,6 +39,7 @@ def test_the_days_add_up_to_the_token_ledger(root):
     assert total(rows, "tokens") == sum(p["lifetime"]["tokens"] for p in posts) > 0
     assert total(rows, "builds") == sum(p["lifetime"]["attempts"] for p in posts)
     assert [total(rows, "reviews"), total(rows, "rechecks")] == [sum(p["lifetime"]["reviews"][i] for p in posts) for i in (0, 1)]
+    assert [total(rows, "steps_first"), total(rows, "steps")] == [sum(p["lifetime"]["first_pass"][i] for p in posts) for i in (0, 1)]
 
 
 def test_a_day_is_an_indian_day():
@@ -49,7 +50,8 @@ def test_a_day_is_an_indian_day():
 def test_only_a_clean_end_completes_a_post_and_it_carries_every_build(root):
     finish(root, MIDDAY)
     row = lb.days(root)["2026-12-25"]
-    assert row["completed"] == 1 and row["done_tokens"] == token_ledger.post(MIDDAY, root)["lifetime"]["tokens"]
+    whole = token_ledger.post(MIDDAY, root)["lifetime"]
+    assert row["completed"] == 1 and row["done_tokens"] == whole["tokens"] and row["done_builds"] == whole["attempts"]
     finish(root, MIDDAY, publish="needs-repair")
     row = lb.days(root)["2026-12-25"]
     assert row["needs_repair"] == 1 and "completed" not in row and "done_tokens" not in row
