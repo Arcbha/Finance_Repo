@@ -1176,6 +1176,21 @@ def without_follow(s):
     return bool(had)
 
 
+def free_place(spec, n, had_art=None):
+    """the two faults no words can put right: a neighbour's layout, and a saved picture order that asks for readable text while nothing
+    is bought on it. A correction asks for words, so its answer never holds them, and two old builds stopped on them (E-444) → [what changed]"""
+    sl, out = spec["slides"], []
+    s = sl[n - 1]
+    near = [x.get("layout") for x in sl[max(0, n - 2):n - 1] + sl[n:n + 1]]
+    if s.get("layout") and s["layout"] in near and "layout" not in (s.get("lockedFields") or ()):
+        was, s["layout"] = s["layout"], free_layout(s, sl)
+        out.append(f"layout {was} stands next door: {s['layout']}")
+    if s.get("art") and (had_art is not None and s["art"] != had_art or asks_for_text(s["art"]) and not s.get("seedreamAssets")):
+        s["art"] = in_india(clean_art(s["art"]), s)
+        out.append("the picture order asks for no readable text")
+    return out
+
+
 def merge(spec, nums, answer):
     sl = spec["slides"]
     got = 0
@@ -1199,8 +1214,7 @@ def merge(spec, nums, answer):
             if isinstance(s.get(k), list):          # "change": null is no change, never a printed word
                 s[k] = [{x: v for x, v in r.items() if v is not None} if isinstance(r, dict) else r for r in s[k]]
         real_picture(s, had)
-        if s.get("art") and s["art"] != had["art"]:
-            s["art"] = in_india(clean_art(s["art"]), s)
+        free_place(spec, n, had["art"] or "")
         if isinstance(s.get("copy"), list):
             s["copy"] = [of_what(x) for x in s["copy"]]
         without_follow(s)
@@ -1264,7 +1278,7 @@ def put_right(slug, spec, nums, pack, allowed):
     attempt(lambda: plain_terms(slug, spec, pack, allowed))
     for n in sorted(bad):
         told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
-        for step in (lambda n=n: claims.set_right(spec["slides"][n - 1], pack), lambda n=n, t=told: claims.settle(spec["slides"][n - 1], articles, t),
+        for step in (lambda n=n: free_place(spec, n), lambda n=n: claims.set_right(spec["slides"][n - 1], pack), lambda n=n, t=told: claims.settle(spec["slides"][n - 1], articles, t),
                      lambda n=n: heading_echo(spec["slides"][n - 1]),
                      lambda n=n: settle_words.polish(spec, [n], lambda k: look().get(k, []), lambda k: look().get(k, []))):
             if n in bad:
