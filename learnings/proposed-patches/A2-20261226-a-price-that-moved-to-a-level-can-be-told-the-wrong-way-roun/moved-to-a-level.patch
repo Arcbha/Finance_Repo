@@ -1,0 +1,43 @@
+diff --git a/engine/clause_check.py b/engine/clause_check.py
+index 40dd31e..1abf45e 100644
+--- a/engine/clause_check.py
++++ b/engine/clause_check.py
+@@ -15,7 +15,9 @@ from meaning_words import MINUS, PLUS, UNSURE, VALUES, money
+ NUM = r"\d[\d,]*(?:\.\d+)?"
+ UP = r"rose|risen|rises?|rising|gain(?:s|ed|ing)?|jump(?:s|ed|ing)?|climb(?:s|ed|ing)?|surg(?:es?|ed|ing)|advanc(?:es?|ed|ing)|rall(?:ies|ied)|increas(?:es?|ed|ing)|grew|grows?|grown|soar(?:s|ed)?|up|higher|above"
+ DOWN = r"fell|falls?|fallen|falling|los(?:t|es?|ing)|drop(?:s|ped|ping)?|declin(?:es?|ed|ing)|slid(?:es?)?|slip(?:s|ped)?|slump(?:s|ed)?|plung(?:es?|ed)|decreas(?:es?|ed|ing)|tumbl(?:es?|ed)|sank|sinks?|shed|dip(?:s|ped)?|down|lower|below|(?:downside gap|gap[- ]down)|loss(?:es)?(?= of)"
+-WAY = {"up": re.compile(rf"(?i)(?<![\w-])(?:{UP})(?![\w-])(?! to\b)"), "down": re.compile(rf"(?i)(?<![\w-])(?:{DOWN})(?![\w-])(?! to\b)")}
++# "up to 50" is no rise; "rose to 92.41" is one
++WAY = {w: re.compile(rf"(?i)(?<![\w-])(?!(?:up|down|higher|lower) to\b)(?:{x})(?![\w-])") for w, x in (("up", UP), ("down", DOWN))}
++OR_SHARE = re.compile(rf",? or ({NUM}\s?%),?")          # "jumped ₹1,997, or 1.61%, to ₹1,26,400" is one clause
+ SENTENCE = re.compile(r"(?<=[.!?;])\s+|\n")
+ CLAUSE = re.compile(r",\s(?!\d{3})|\s(?:and|but|while|whereas|after|before|as|when|because|though|although|despite|versus|vs\.?|amid|against|compared with)\s", re.I)
+ NOT_SAID = re.compile(r"(?i)\b(?:not|no|never|without|whether|if|unless|cannot|usually)\b|n't\b|\?")
+@@ -41,7 +43,7 @@ def figures(text):
+ def ways(text):
+     """[(figures, way, word, clause)] of each clause with a figure that goes one way only"""
+     out = []
+-    for sent in SENTENCE.split(MINUS.sub("down ", PLUS.sub("up ", plain(text)))):
++    for sent in SENTENCE.split(OR_SHARE.sub(r" or \1", MINUS.sub("down ", PLUS.sub("up ", plain(text))))):
+         for clause in CLAUSE.split(sent):
+             hit = {w: rx.search(clause) for w, rx in WAY.items()}
+             figs = figures(clause)
+diff --git a/engine/test_clause_check.py b/engine/test_clause_check.py
+index 6ac0125..481336a 100644
+--- a/engine/test_clause_check.py
++++ b/engine/test_clause_check.py
+@@ -86,3 +86,14 @@ UP, DOWN = "India's benchmark bond yield ended at 7.2115%, about 0.02 percentage
+ ])
+ def test_a_bond_price_goes_against_its_yield(line, fact, right):
+     assert (not meaning_words.swapped(line, [fact], slide=True, head=True)) is right
++
++
++@pytest.mark.parametrize("line, fact, wrong", [
++    ("Spot gold drops to $3,706.70 per ounce", "Spot gold was up 1.3% to $3,706.70 per ounce at 2:02 p.m. ET on Thursday, 17 December 2026.", True),
++    ("February gold fell 1.61% to ₹1,26,400 per 10 grams.", "February gold futures jumped ₹1,997, or 1.61%, to ₹1,26,400 per 10 grams.", True),
++    ("Rupee rises to 92.41 per US dollar early", "The rupee fell 28 paise to 92.41 against the US dollar in early trade.", True),
++    ("Rupee falls to 92.41 per US dollar early", "The rupee fell 28 paise to 92.41 against the US dollar in early trade.", False),
++    ("The buyback can reach up to ₹965 crore.", "The company cut its buyback to ₹965 crore.", False),
++])
++def test_a_move_to_a_level_has_a_direction(line, fact, wrong):
++    assert bool(cc.opposite(line, [fact])) == wrong
