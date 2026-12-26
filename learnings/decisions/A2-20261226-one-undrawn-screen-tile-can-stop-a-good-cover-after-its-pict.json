@@ -15,6 +15,16 @@
    "reason": "Taken with its three browser tests, in a pull request that is not merged yet. Our own first fix (E-489, PR 731) had flagged a different line, because its estimated box is wider than the words, and is taken out",
    "finding_commit": "d69214f7f9c66318a0faee8005b01b3a168306f0",
    "reproduced": "The refused line reads 8:1 on the saved picture and the check passed both times it was run again"
+  },
+  {
+   "at": "2026-12-26T04:38:49+00:00",
+   "status": "IMPLEMENTED",
+   "key": "0bbf53884d6762ba",
+   "reason": "The second look taken with its three browser tests; our first fix (E-489, PR 731) is taken out",
+   "finding_commit": "741fd1c472c300d7741fc2572f5bafe5cdcd8042",
+   "pr": "733",
+   "commit": "77e01271",
+   "outcome": "The rupee post's next attempt is queued"
   }
  ]
 }
