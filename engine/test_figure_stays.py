@@ -312,3 +312,9 @@ def test_a_sentence_stands_without_its_onlookers():
     for x in ("Shareholders saw the stock drop 4.19% on Friday.", "Shareholders can see a block deal, one large share sale agreed in advance.",
               "Shareholders can sell once the lock-in is over."):
         assert after(x)[0] == x
+
+
+def test_a_group_no_other_slide_names_keeps_its_place():
+    import claims
+    spec = {"slides": [{"type": "cover"}, {"type": "clip", "who": "shareholders", "dek": "Shareholders can see profit rose 5%.", "copy": []}, {"type": "end"}]}
+    assert claims.onlookers(spec) == {} and spec["slides"][1]["dek"].startswith("Shareholders")

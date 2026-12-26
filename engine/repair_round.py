@@ -1504,7 +1504,10 @@ def print_reviewer_words(d, spec, per_slide):
         if n > 1 and s.get("type") != "end" and (done := claims.planned(s, str(s.get("fact") or ""))):
             notes[n] = "; ".join(x for x in (notes.get(n), *done) if x)
             whole |= {n} if n not in per_slide else set()
-    for n, x in claims.onlookers(spec).items() if notes else ():
+    asked = [n for n, fs in per_slide.items() if any(re.search(r"(?i)\b(?:can|could|may|will) (?:now )?see\b", f["what"]) for f in fs)]
+    for n, x in claims.onlookers(spec, None if notes else asked).items() if notes or asked else ():
+        if n in asked and n not in notes and len(per_slide[n]) == 1:
+            whole |= {n}                       # the line is the finding: put right, nothing is left to ask
         notes[n] = "; ".join(y for y in (notes.get(n), x) if y)
         whole |= {n} if n not in per_slide else set()
     for n, s in enumerate(spec["slides"], 1) if notes else ():     # a look is bought anyway: code's old opening goes with it (E-404)
