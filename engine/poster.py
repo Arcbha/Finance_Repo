@@ -884,6 +884,14 @@ def stray_marks(small, plate, typed):
     return cv2.dilate(out, np.ones((3, 3), np.uint8)) if out.any() else None
 
 
+def laid_back(frame, full, plate, typed):
+    """what is laid over a frame of the take: the type itself, and round it the frame's own ground with only what the type adds there. The
+    still picture's ground went with it before: PhonePe's dark sleeve stood behind the date label, and a black rim stayed round the box
+    when the sleeve moved away (evening-2026-12-24-v2, E-506). On frame 0 the ground is the plate, so it is the poster to the pixel"""
+    import numpy as np
+    return np.where(typed, full, frame + full - plate)
+
+
 def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, tail=8, mode="cycle", stats=None, bare=False, action="", first=0):
     """every frame = the Seedance frame registered onto the plate, with the poster's type (words, their boxes, [data-static])
     laid back on top, still; cut into one seamless loop unit (loop_unit). Frame 0 is the finished poster.
@@ -896,7 +904,8 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
     full = np.asarray(Image.open(full_png).convert("RGB").resize((w, h)), np.float32)
     plate_im = Image.open(plate_png).convert("RGB").resize((w, h))
     plate = np.asarray(plate_im, np.float32)
-    mask = Image.fromarray(((np.abs(full - plate).max(2) > 10) * 255).astype("uint8"))
+    typed = np.abs(full - plate).max(2)[..., None] > 10
+    mask = Image.fromarray((typed[..., 0] * 255).astype("uint8"))
     mask = mask.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.5))
     a = (np.asarray(mask, np.float32) / 255)[..., None]
     probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
@@ -969,7 +978,7 @@ def composite_clip(clip, full_png, plate_png, frames_dir, w, h, seconds, fps, ta
         motion += np.abs(f - plate).max(2)
     under = float((motion * a[..., 0]).sum() / max(1.0, motion.sum()))
     for k, f in enumerate(unit):
-        out = f * (1 - a) + full * a
+        out = f * (1 - a) + laid_back(f, full, plate, typed) * a
         Image.fromarray(out.clip(0, 255).astype("uint8")).save(frames_dir / f"f{k:04d}.png")
     return len(unit), delta0, seam, under
 
