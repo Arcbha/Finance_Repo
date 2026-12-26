@@ -73,3 +73,27 @@ Why: Figures are correct, but shareholders are still unnamed and the phone is st
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-26T04:46:45+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: f271bac53b7024e3
+
+- Fix slide 3: Name shareholders in the body line, as the last review asked.
+- Fix slide 3: Show the whole phone, smaller, with both ends inside the photo band. Fill it with level red liquid, without folds or drips.
+
+Why: Figures are correct, but shareholders are still unnamed and the phone is still cropped at both ends.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes
+
+## Final · combined review (2026-12-26T04:48:38+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 412cb5655a6142ea
+
+
+Why: Figures and period match the pack, and the last review's points are settled.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

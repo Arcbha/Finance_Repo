@@ -1,46 +1,55 @@
 {
-  "id": "evening-2026-12-24-v2",
-  "started": "2026-12-25T22:16:21Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-25T22:16:21Z",
-      "note": "/evening 2026-12-24"
-    }
+ "id": "evening-2026-12-24-v2",
+ "started": "2026-12-25T22:16:21Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-25T22:16:21Z",
+   "note": "/evening 2026-12-24"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T04:49:25Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/evening 2026-12-24",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-26T04:49:25Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/evening 2026-12-24",
-  "pipeline": "carousel",
-  "status": "open",
-  "stage": "start",
-  "updated": "2026-12-25T22:16:21Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.7
-      }
-    },
-    "tokens": {
-      "input": 8,
-      "output": 6196,
-      "cache_read": 0,
-      "cache_write": 23404,
-      "total": 29608
-    },
-    "minutes": 0.7,
-    "failovers": 0,
-    "finished": "2026-12-26T03:22:24+00:00",
-    "kind": "evening",
-    "total_pct": 5.0,
-    "runs": 4
-  }
+    "minutes": 0.7
+   }
+  },
+  "tokens": {
+   "input": 8,
+   "output": 6196,
+   "cache_read": 0,
+   "cache_write": 23404,
+   "total": 29608
+  },
+  "minutes": 0.7,
+  "failovers": 0,
+  "finished": "2026-12-26T03:22:24+00:00",
+  "kind": "evening",
+  "total_pct": 5.0,
+  "runs": 4
+ },
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 3: ‘Shareholders can see lending services brought in 18.45% of t’ — I had to guess why this is framed around what shareholders can see, and whether it means e"
+ ]
 }

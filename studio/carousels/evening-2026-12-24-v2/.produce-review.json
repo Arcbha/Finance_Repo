@@ -1,26 +1,25 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "slide 3: ‘[Picture: close-up of a hand holding a phone filled with a r’ — The large phone in the picture shows no app, payment or text, only a red shape that looks ",
-    "desk: slide 3: Name shareholders in the body line, as the last review asked.",
-    "desk: slide 3: Show the whole phone, smaller, with both ends inside the photo band. Fill it with level red liquid, without folds or drips."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 41.4,
+      "seconds": 38.7,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/audit.txt": "0a5cb38d48740f09b5c2be9c6294a76eab37edfaf714615493f289d778eae688"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/audit.txt": "d308fd5c860c1183219c44d765003205a6ecacf3e1da060c926ff24cbb00fc78"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/desk.md": "f8d11087ab0c88640aa1dd5a5c01c5a7420f5126b4b6a454d73ec29762b57c0b",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/cold-read.json": "039e13fbfb2f2f84000a6fdf022843345dac900b72fb85dd5f51e8d18c1dc550"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/desk.md": "49d2e36b7ffc00a14cf0c5602ff5b22e208ed8991abe679d7c0c4f5aa6051435",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v2/cold-read.json": "15beb6a8031211c9b3da32d09aaf83a4c765ccdd31dfea7dbf40229fa3343356"
   },
-  "at": "2026-12-26T03:22:35+00:00",
-  "req": "build-20261226-080243-evening-2026-12-24-v2",
-  "attempt": "51888572832.1"
+  "at": "2026-12-26T04:48:39+00:00",
+  "req": "build-20261226-091000-evening-2026-12-24-v2",
+  "attempt": "51897708045.1",
+  "needs_repair": [
+    "slide 3: ‘Shareholders can see lending services brought in 18.45% of t’ — I had to guess why this is framed around what shareholders can see, and whether it means e"
+  ]
 }

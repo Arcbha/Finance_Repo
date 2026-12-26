@@ -1,29 +1,22 @@
 {
- "at": "2026-12-26T03:21:53+00:00",
- "req": "build-20261226-080243-evening-2026-12-24-v2",
- "attempt": "51888572832.1",
- "asked": true,
+ "at": "2026-12-26T04:48:00+00:00",
+ "req": "build-20261226-091000-evening-2026-12-24-v2",
+ "attempt": "51897708045.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
    "fixed": [
-    "slide 3: copy rewritten",
+    "slide 3: copy rewritten in the review's own words",
     "slide 3: a new picture"
    ],
-   "left": [
-    {
-     "owner": "art or engine",
-     "slide": 3,
-     "what": "reader: “Picture: a hand holding a phone filled with red liquid that drips down its side” — I could not tell what the red, leaking phone has to do with higher sales or lending. Red and dripping suggests losses or trouble, which clashes with the headline about growth.",
-     "drop": []
-    }
-   ],
-   "asked": true,
+   "left": [],
+   "asked": false,
    "retry": true,
    "seen": {
     "01.mp4": "d23bdcbf5b41e85224469469dc7103be45c953e0ef0b9a499705f2bca250664b",
     "02.png": "9eabd9ff0873551b3ccb9d2c3d549e4909a676443d2c007d971dfcf571525d6a",
-    "03.png": "2256daf7bcb154dcd9b176f7699760d8771762b974820d4133fb71d56e263070",
+    "03.png": "4f45c2abef91a9a621bd9bfa90f7a0c66b67878c9a0482f17a880d8c4e26e44e",
     "04.png": "ac6d3baee8db985ef8b16036177ed7af016a62bc7a9787d5a89d4c4e4ea48354",
     "05.png": "b2d814a04e793a56ec2d85a9552702f33e4cf5aada1f617e604a3d0e3ef3130b",
     "06.png": "c8cf6f71971d15e278fa94d430e586863d8907e6d9ac332b74de9c7eb8ad052f",

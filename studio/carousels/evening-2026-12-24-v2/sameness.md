@@ -28,10 +28,13 @@ Elements:
 - hand holding up an upright phone filled with glossy red film
 - young woman looking at her phone at a shop counter
 - blurred crowd of men with phones
+- upright phone-shaped glass tank filled with level red liquid, centred in the picture
+- row of men looking down at phones along a counter
+- young woman holding a phone behind a shop counter
 
 Resting hits:
 - none
 
-Why: The new picture shows no resting element.
+Why: The new picture shows neither resting element.
 
 Verdict: PASS
