@@ -1,51 +1,53 @@
 {
- "id": "midday-2026-12-25-v4",
- "started": "2026-12-26T00:26:49Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T00:26:49Z",
-   "note": "/midday 2026-12-25"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-26T04:27:44Z",
-   "note": "controller"
-  }
- ],
- "command": "/midday 2026-12-25",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-26T04:27:44Z",
- "branch": "main",
- "where": "github",
- "cost": {
-  "session_pct": 3.0,
-  "weekly_pct": 1.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "midday-2026-12-25-v4",
+  "started": "2026-12-26T00:26:49Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T00:26:49Z",
+      "note": "/midday 2026-12-25"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T04:27:44Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 3.0,
-    "weekly_pct": 1.0,
-    "minutes": 2.7
-   }
+  "command": "/midday 2026-12-25",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-26T04:27:44Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.3
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 2211,
+      "cache_read": 0,
+      "cache_write": 10380,
+      "total": 12595
+    },
+    "minutes": 0.3,
+    "failovers": 0,
+    "finished": "2026-12-26T04:26:25+00:00",
+    "kind": "midday",
+    "total_pct": 3.0,
+    "runs": 2
   },
-  "tokens": {
-   "input": 10,
-   "output": 21144,
-   "cache_read": 0,
-   "cache_write": 46025,
-   "total": 67179
-  },
-  "minutes": 2.7,
-  "failovers": 0,
-  "finished": "2026-12-26T01:50:02+00:00",
-  "kind": "midday"
- },
- "publish": "ready",
- "issues": []
+  "publish": "ready",
+  "issues": []
 }
