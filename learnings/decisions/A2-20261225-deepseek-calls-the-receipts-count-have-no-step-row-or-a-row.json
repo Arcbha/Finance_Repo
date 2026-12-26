@@ -23,6 +23,14 @@
    "key": "fe61f430c04bfd05",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "6a77850a58c9dbaf7d9cc0045f74c52825c0cdf9"
+  },
+  {
+   "at": "2026-12-26T15:09:14+00:00",
+   "status": "ACCEPTED",
+   "key": "fe61f430c04bfd05",
+   "reason": "Read and tested here; goes into the pull request after 773 (E-563). Karur Vysya's gap named without a rest: 9,481 of 133,453 tokens",
+   "finding_commit": "c15e33325ee1b522fe6ad2d2a720ffd51f220d51",
+   "reproduced": "yes"
   }
  ]
 }
