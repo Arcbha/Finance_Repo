@@ -1,13 +1,12 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
+  "ACCEPTED": 2,
   "ADAPTED": 1,
   "CLOSED": 43,
   "DEFERRED": 6,
   "IMPLEMENTED": 1,
   "REVIEWED": 4,
-  "SUBMITTED": 1,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2830,15 +2829,15 @@
    "title": "Cover words that need a box are already caught on current main; the last four clip stops had other causes",
    "area": "engine/cover_build.py, engine/produce_end.py, engine/poster.py",
    "priority": "P2",
-   "status": "SUBMITTED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Agreed: E-439 and E-458 on main already flag these covers and give them a layout without the box; the other clip stops had other causes. Nothing to build",
    "prs": [],
    "outcome": null,
    "related": "A1-20261226-flag-cover-words-that-need-a-box-before-the-clip-is-bought",
    "submitted_at": "2026-12-26T07:20:04+00:00",
-   "updated_at": "2026-12-26T07:20:04+00:00",
+   "updated_at": "2026-12-26T07:25:25+00:00",
    "revision": 1,
    "key": "c34a6a0b97404e47",
    "files": {
@@ -2852,6 +2851,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T07:20:04+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2026-12-26T07:25:25+00:00",
+     "by": "account-1"
     }
    ]
   },
