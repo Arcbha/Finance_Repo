@@ -591,11 +591,11 @@
  "recheck-15f8e4b51d6fffb16f55": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T19:05:23+00:00",
   "req": "build-20261226-233645-evening-2026-12-26-v3",
   "attempt": "51993233029.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"The EU has committed to giving Indian firms, including IT and professional services firms, more predictable access across 144 service subsectors under a trade agreement with India.\", \"why\": \"It is part of the India-EU Free Trade Agreement signed in Brussels, where the commitments run both ways after nearly two decades of negotiations.\", \"soWhat\": \"Indian IT and professional services companies may get steadier business access to the EU once the deal takes effect, though the European Parliament still has to agree.\", \"confusions\": [{\"slide\": 2, \"line\": \"Indian IT and professional services firms get a promise of more predictable access.\", \"why\": \"The sentence does not say access to what or where, or what makes it more predictable, so I had to infer that it means doing business in the EU market.\"}], \"repeats\": [{\"slides\": [2, 6], \"figure\": \"Definition of a subsector\", \"why\": \"Slide 2 already says subsectors are narrower service areas, and slide 6 explains the same term again with nothing new.\"}], \"score\": 4}",
@@ -611,6 +611,43 @@
         "cache_read": 0,
         "cache_write": 6610,
         "total": 9103
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-fb3825f98c7e717f02af": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-26T19:51:56+00:00",
+  "req": "build-20261227-010602-evening-2026-12-26-v3",
+  "attempt": "51999221770.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India and the EU signed a trade agreement in which the EU promises Indian service firms more predictable access in 144 areas of services and India makes promises to EU businesses in 102, though the European Parliament has yet to agree.\", \"why\": \"The slides present these promises as part of a two-way Free Trade Agreement, reached after nearly two decades of negotiations, that gives each side's businesses more predictable access to the other's market.\", \"soWhat\": \"Indian IT, professional services and goods exporters could benefit once the deal takes effect, possibly provisionally around summer 2027, while EU firms also get steadier access to India.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"144\",\"fact\":\"F03\",\"ok\":true},{\"slide\":6,\"figure\":\"102\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Both figures match confirmed facts, the earlier review points are settled, and my blind reading found no confusion.\"},\"motion\":{\"review\":\"pass: The doors swing outward and ease back, widely enough to hide some stars, while ground and text stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2650,
+        "cache_read": 0,
+        "cache_write": 9968,
+        "total": 12622
        },
        "turns": 2,
        "requests": 2,

@@ -68,3 +68,14 @@ Why: The figure matches F03, and the remaining wording points are small clarity 
 Cold read: FAIL — 4 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T19:52:24+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: e1b2856c6aec02c9
+
+
+Why: Both figures match confirmed facts, the earlier review points are settled, and my blind reading found no confusion.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

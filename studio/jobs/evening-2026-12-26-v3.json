@@ -1,56 +1,59 @@
 {
-  "id": "evening-2026-12-26-v3",
-  "started": "2026-12-26T17:31:20Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-26T17:31:20Z",
-      "note": "/evening 2026-12-26"
-    },
-    {
-      "stage": "done",
-      "at": "2026-12-26T17:50:33Z",
-      "note": "controller"
-    }
+ "id": "evening-2026-12-26-v3",
+ "started": "2026-12-26T17:31:20Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-26T17:31:20Z",
+   "note": "/evening 2026-12-26"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T17:50:33Z",
+   "note": "controller"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-26T19:53:05Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/evening 2026-12-26",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-26T19:53:05Z",
+ "branch": "main",
+ "where": "github",
+ "publish": "ready",
+ "issues": [],
+ "reader_question": "",
+ "cost": {
+  "session_pct": 0.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/evening 2026-12-26",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2026-12-26T17:50:33Z",
-  "branch": "main",
-  "where": "github",
-  "publish": "needs-repair",
-  "issues": [
-    "fresh reader: slide 2: ‘EU makes commitments across 144 service subsectors’ — \"Service subsectors\" is not explained here, so I had to guess that it means smaller branch"
-  ],
-  "reader_question": "",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.5
-      }
-    },
-    "tokens": {
-      "input": 8,
-      "output": 4199,
-      "cache_read": 0,
-      "cache_write": 13201,
-      "total": 17408
-    },
-    "minutes": 0.5,
-    "failovers": 0,
-    "finished": "2026-12-26T19:05:43+00:00",
-    "kind": "evening",
-    "total_pct": 2.0,
-    "runs": 2
-  }
+    "minutes": 0.5
+   }
+  },
+  "tokens": {
+   "input": 8,
+   "output": 4199,
+   "cache_read": 0,
+   "cache_write": 13201,
+   "total": 17408
+  },
+  "minutes": 0.5,
+  "failovers": 0,
+  "finished": "2026-12-26T19:05:43+00:00",
+  "kind": "evening",
+  "total_pct": 2.0,
+  "runs": 2
+ }
 }

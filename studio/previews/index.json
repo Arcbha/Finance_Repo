@@ -812,9 +812,9 @@
   {
    "slug": "evening-2026-12-26-v3",
    "kind": "carousel",
-   "title": "EU pledges steadier access across 144 service subsectors",
+   "title": "EU pledges steadier access for Indian service firms",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -859,7 +859,7 @@
     }
    ],
    "caption": "The trade deal is about more than what you pay to bring goods across a border.",
-   "rendered": "2026-12-26T19:05:21Z",
+   "rendered": "2026-12-26T19:51:52Z",
    "created": "2026-12-26T17:31:20Z",
    "postDate": "2026-12-26",
    "coverOptions": {
@@ -916,13 +916,8 @@
     "total_pct": 2.0,
     "runs": 2
    },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "slide 1: ‘EU pledges steadier access’ — The headline does not say access to what or for whom, or steadier than what; I had to gues",
-    "slide 2: ‘Indian IT and professional services firms get a promise of m’ — The sentence does not say access to what or where, or what makes it more predictable, so I",
-    "slides [2, 6]: Definition of a subsector told twice"
-   ]
+   "state": "ready",
+   "issues": []
   },
   {
    "slug": "midday-2026-12-25-v2",

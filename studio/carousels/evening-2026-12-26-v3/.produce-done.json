@@ -1,23 +1,10 @@
 {
-  "step": "done",
-  "status": "done",
-  "problems": [],
-  "calls": [
-    {
-      "model": "none",
-      "seconds": 1.5,
-      "rc": 0
-    }
-  ],
+  "status": "running",
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/audit.txt": "55cd08f40bc1e892cc259fc022af11cb30a73ec9cf4be694d989ada374e13a1c",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/desk.md": "6de2a4ed7a324ae09b73398c76456d637e62d6665ca2383ca5c6deb8b7543daf"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/audit.txt": "a6769f11ddb14c333464575caa00f3a83813893f82ad7a3868a25263e641b4a5",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v3/desk.md": "fe3b377049a0aef2b9f2b1f7e96b4a9a38af19cf12d6da8497a2ad6f16044a15"
   },
-  "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/jobs/evening-2026-12-26-v3.json": "a645b9964d8cd541ffb181ba1cee4dfadb710adbeb5a8d9f21494fb7a76a608f"
-  },
-  "at": "2026-12-26T17:50:34+00:00",
-  "req": "build-20261226-221103-evening-2026-12-26-v3",
-  "attempt": "51982048137.1",
-  "stale": "render"
+  "at": "2026-12-26T19:53:04+00:00",
+  "req": "build-20261227-010602-evening-2026-12-26-v3",
+  "attempt": "51999221770.1"
 }
