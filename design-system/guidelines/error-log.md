@@ -3831,3 +3831,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a figure told twice on one slide keeps one telling. An order to swap what only the picture shows goes to the picture. An announcement without a purpose is background. "The next 1,000" is another group. Five market terms get plain words in the glossary.
 - Measured: all five rewrites print with no writer call. Whether the reader would pass the post is unknown.
 - Check: engine/test_desk_words_kept.py.
+
+## E-571 · 2026-12-26 · The editor's own link was refused, because it came out after the midday edition's hour
+
+- Symptom: midday-2026-12-26-v8 (gold loan relief, 17:55 IST) and midday-2026-12-26-v9 (India-EU trade, 16:05 IST) stop at the facts stage. The build says "the editor's link could not be read".
+- Cause: `edition_clock.too_new` refuses every article later than the edition's hour (15:29 IST, or 12:30 in a build on a later day). That is right for feeds, prices and closes. On a Saturday there is no session that the editor's own story could run ahead of.
+- Rule: the editor's own link may be later than the edition's hour when the market is shut that day or the edition stands after the close, and the article came out on the post's own day. A pre-market post and a midday post on a trading day stay as strict as before. Feeds, prices and closes keep the edition's hour. A stop gives the real reason.
+- Measured: both links are read, built on 26 or 27 December, with no model call. Whether the two posts pass the rest of the build is unknown.
+- Check: engine/test_edition_clock.py, engine/test_edition_flow.py.

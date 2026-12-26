@@ -404,3 +404,24 @@ def test_a_joining_word_is_no_shared_subject(root):
     f.write_text(json.dumps({"candidates": rows}))
     sub = {"subject": "Rico Auto Industries: up 7%", "title": "Rico Auto up 7% while its profit was a loss"}
     assert ef.related(sub, datetime(2026, 12, 16).date(), []) == ["https://a.example/2"]
+
+
+def test_a_late_link_of_the_editor_is_read_and_a_refused_one_says_why(root, packs, monkeypatch):
+    """midday-2026-12-26-v8: its one article came out after the edition's hour, and the build said it could not be read"""
+    import edition_clock
+    import fact_pack
+    import market_gate
+    slug = "midday-2026-12-26-v8"
+    for m in (fact_pack, market_gate):
+        monkeypatch.setattr(m, "ROOT", root)
+    monkeypatch.setattr(market_gate, "holidays", lambda: set())
+    came = ["2026-12-27T09:00:00+05:30"]
+    monkeypatch.setattr(fact_pack, "read_once", lambda d, url: ({"headline": "RBI weighs relief for gold loan lenders", "published": came[0],
+                                                               "domain": "a.in", "paragraphs": ["Gold fell 9%."], "words": 3}, "plain"))
+    ef.folder(slug).mkdir(parents=True, exist_ok=True)
+    edition_clock.context(slug, datetime.fromisoformat("2026-12-26T21:20:00+05:30"))
+    sub = {"subject": "", "urls": ["https://a.in/1"], "session": {}, "angle": "", "figures": [], "note": "", "lens": "", "title": "", "ticker": ""}
+    assert "after this post's cutoff" in ef.thin(slug, sub) and not packs.calls
+    came[0] = "2026-12-26T17:55:32+05:30"
+    packs.answers.append("FACTS DONE")
+    assert ef.thin(slug, sub) == "" and sub["subject"].startswith("RBI weighs relief")          # the refusal of the first attempt does not stay
