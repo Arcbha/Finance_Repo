@@ -709,6 +709,10 @@ def cite_figures(o, slug):
     return cited, missing
 
 
+_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
+DAY = re.compile(rf"(?<![\d.,₹$€])(\d{{1,2}})(?:st|nd|rd|th)? ({_MONTH})\b|\b({_MONTH}) (\d{{1,2}})(?![\d.,]*\d|%)")
+
+
 def hold_facts(s1, slug):
     """slide 1's `fact` holds the facts of every figure it prints: the financial check reads one against the other, and the plan's
     fact alone stopped test 16 after eight pictures ("numbers outside fact ['8%']", a figure notes.md confirms). Only a confirmed
@@ -727,6 +731,13 @@ def hold_facts(s1, slug):
         if year not in held:
             cited.update({year: k for k, line in list(ec.fact_index(notes).items())[::-1]
                           if status.get(k, "confirmed") == "confirmed" and re.search(rf"(?<!\d){year}(?!\d)", line)})
+    # nor is the day in "bids close on December 30", dated by another confirmed fact than the cover's own (midday-2026-12-26-v5, E-512)
+    for m in DAY.finditer(f"{s1.get('title') or ''} {s1.get('dek') or ''}".replace("*", "")):
+        day, month = m[1] or m[4], (m[2] or m[3])[:3].title()
+        same = re.compile(rf"(?i)(?<![\d.,]){day}(?:st|nd|rd|th)? {month}[a-z]*\b|\b{month}[a-z]* {day}(?![\d.]*\d|%)")
+        if not same.search(held):
+            cited.update({m[0]: k for k, line in list(ec.fact_index(notes).items())[::-1]
+                          if status.get(k, "confirmed") == "confirmed" and same.search(line)})
     for fid in dict.fromkeys(cited.values()):
         line = ec.fact_line(d, fid)
         if line and line not in held:

@@ -34,3 +34,15 @@ Why: Slide 3 matches F04, prints no unsupported figure, and settles the last rev
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T10:17:27+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 021b50f9066fe2e9
+
+- Fix slide 7: Attribute the plan to a person familiar, and say plainly that these repo loans vary in duration.
+
+Why: Slide 7 states a single person's account as a settled RBI plan, and its loan wording confused the blind reader.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

@@ -1,11 +1,21 @@
 {
  "slug": "evening-2026-12-21-v5",
- "export": "5ebce8f73a01adf2",
+ "export": "021b50f9066fe2e9",
  "defects": [
   {
-   "slide": 3,
+   "slide": 7,
    "area": "reader",
-   "what": "“Worries included many deposits coming due.”: I had to guess whether these 'deposits' are the certificates of deposit on slide 2 or ordinary customer deposits, and whose worry it was, the RBI's or the banks'."
+   "what": "“RBI plans to favour loans of varying lengths”: Slide 4 says VRR means variable-rate repo, so it is the rate that varies. I had to guess whether 'varying lengths' means these same VRR loans or a new kind of longer or mixed-term loan."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“Bank funding teams will watch these loan terms as certificates of deposit come due.”: No particular loan terms have been stated before 'these' on this slide, so I had to guess whether it means the length of the loans, the rate or other conditions."
+  },
+  {
+   "slide": 7,
+   "area": "desk",
+   "what": "Attribute the plan to a person familiar, and say plainly that these repo loans vary in duration."
   }
  ]
 }

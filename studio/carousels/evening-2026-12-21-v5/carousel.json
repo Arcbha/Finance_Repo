@@ -319,7 +319,7 @@
       "component": "CLOSING",
       "cite": "F06",
       "who": "bank funding teams",
-      "dek": "Bank funding teams will watch these loan terms as certificates of deposit come due.",
+      "dek": "Bank funding teams have certificates of deposit coming due.",
       "block": "para",
       "picture": {
         "subject": "An RBI monetary policy meeting room where liquidity tools are chosen",
@@ -327,7 +327,7 @@
         "why": "The room where the central bank decides how it lends to banks.",
         "medium": "photo"
       },
-      "heading": "RBI plans to favour loans of varying lengths",
+      "heading": "RBI to favour repo loans of different durations",
       "fact": "F06 | The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said. | Indian bank treasuries and money-market participants | S01 | — | OK · values 01 06 1 6",
       "kind": "sentence",
       "pays": "Identifies the planned response and why loan length matters for funding costs",
@@ -335,8 +335,8 @@
       "layout": "full-bleed-caption",
       "medium": "engraving",
       "lockedCopy": {
-        "heading": "RBI plans to favour loans of varying lengths",
-        "dek": "Bank funding teams will watch these loan terms as certificates of deposit come due."
+        "heading": "RBI to favour repo loans of different durations",
+        "dek": "Bank funding teams have certificates of deposit coming due."
       },
       "blockFixed": true,
       "motif": "calendar",
@@ -362,7 +362,8 @@
         "wmBg": "#DDF1F1",
         "swipeBg": "#DDF1F1"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "whoTold": true
     },
     {
       "type": "end",

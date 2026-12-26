@@ -866,6 +866,15 @@ LIMITS = re.compile(r"(?i)\b(?:not|never|no|may|might|could|but|however|although
 TOO_LONG = re.compile(r"words on the slide|three lines hold|a dek sentence of \d+ words|dek [12] sentence(?:s|\(s\))? / \d+ words")
 
 
+# a body over its room often says the heading's figure once more: the sentence that says it is the one to go, so both faults are one (E-513)
+TOLD_TWICE = re.compile(r"appears in both")
+
+
+def only_long(lines):
+    """nothing is wrong but the length, a figure told twice beside it included"""
+    return any(TOO_LONG.search(x) for x in lines) and all(TOO_LONG.search(x) or TOLD_TWICE.search(x) for x in lines)
+
+
 def long_paragraph(s):
     """the lines of a paragraph that needs more than the render's gate "Paragraphs" allows, else 0 (compose.py joins its entries)"""
     import compose
@@ -1329,7 +1338,7 @@ def put_right(slug, spec, nums, pack, allowed):
                      lambda n=n: settle_words.polish(spec, [n], lambda k: look().get(k, []), lambda k: look().get(k, []))):
             if n in bad:
                 attempt(lambda n=n, step=step: named(n, step()))
-        if n in bad and all(TOO_LONG.search(x) for x in bad[n]):
+        if n in bad and only_long(bad[n]):
             was = visible_words(spec["slides"][n - 1])
             if shorten(spec, n, lambda n=n: look().get(n)):
                 out.append(f"slide {n}: {was} words cut to {visible_words(spec['slides'][n - 1])}")
@@ -1507,7 +1516,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             if s.get("block") == "rows" and any("name the affected group" in x for x in fails[n]) and repair_round.group_told(spec, n, s.get("who") or ""):
                 s["whoTold"] = True
         fails = check_all(spec, todo, pack, allowed)
-        for n in [n for n, p in fails.items() if all(TOO_LONG.search(x) for x in p)]:
+        for n in [n for n, p in fails.items() if only_long(p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 fails = check_all(spec, todo, pack, allowed)
         faults = lambda n: [*check_all(spec, [n], pack, allowed).get(n, []), *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]  # noqa: E731
@@ -1572,7 +1581,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             had = {k: s.get(k) for k in (key, "kicker")}
             s[key], s["kicker"] = own, start[n].get("kicker") or s.get("kicker") or ""
             again = check_all(spec, todo, pack, allowed)
-            if n in again and all(TOO_LONG.search(x) for x in again[n]) and shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
+            if n in again and only_long(again[n]) and shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 again = check_all(spec, todo, pack, allowed)
             if n in again or len(again) >= len(fails):
                 s.update(had)

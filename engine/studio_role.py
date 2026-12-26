@@ -676,7 +676,12 @@ class RoleHandler(socketserver.StreamRequestHandler):
         if role == "ping":
             self.wfile.write(b'{"ready": true}\n')
             return
-        response = self.server.run_role(role, brief)
+        try:
+            response = self.server.run_role(role, brief)
+        except Exception as exc:  # noqa: BLE001 — the build always gets an answer: an empty line read as "JSONDecodeError" (E-509)
+            print(f"{role}: {type(exc).__name__}: {str(exc)[:300]}", file=sys.stderr)
+            response = {"error": f"{role} could not finish ({type(exc).__name__}: {str(exc)[:200]})",
+                        **{k: v for k in ("retry_at", "provider") if (v := getattr(exc, k, None))}}
         if (role in self.server.matrix and self.server.matrix[role]["provider"] != "codex"
                 and not (self.server.carousel_job and ((self.server.carousel_edit and not self.server.cover_only) or role == "colorist"))):
             marker = self.server.directory / "studio-roles-result.json"
@@ -747,4 +752,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # the modules this server calls import studio_role too: one copy, or a RoleFailure raised in theirs is not the one caught here (E-509)
+    sys.modules["studio_role"] = sys.modules["__main__"]
     main()

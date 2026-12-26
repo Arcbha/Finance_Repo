@@ -321,7 +321,7 @@ def subject(slug):
 # words any market story shares: "IPO" and "March" brought a lab-grown-diamond maker into the lock-in post (paid test of 2026-12-23, E-175)
 EVERY = set("""ipo ipos sebi share shares stock stocks market markets investor investors crore lakh billion million open opens india indian
 company companies price prices today week month year january february march april june july august september october november
-december""".split())
+december file files filed filing papers draft drhp prospectus manufacturer maker issue offer approval receives launch launches""".split())
 
 # words that tie a sentence together say nothing of its subject: "while" and "loss" brought a US biotech's fall and two stock tips into the
 # facts call of a car-parts maker (free rehearsal of 2026-12-24, E-220)
