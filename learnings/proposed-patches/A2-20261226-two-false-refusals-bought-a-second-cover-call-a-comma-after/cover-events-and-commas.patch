@@ -1,0 +1,120 @@
+diff --git a/engine/cover_build.py b/engine/cover_build.py
+index c93f5aa0..7ac0d1e2 100644
+--- a/engine/cover_build.py
++++ b/engine/cover_build.py
+@@ -645,8 +645,9 @@ def preflight(spec, color, slug=None, fit=False):
+     return out
+ 
+ 
+-FIG = re.compile(r"[+−-]?[₹$€]\s?\d[\d,]*(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d[\d,]*(?:\.\d+)?\s?%|\d+[\d,]*\.\d+")
++FIG = re.compile(r"[+−-]?[₹$€]\s?\d(?:[\d,]*\d)?(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d(?:[\d,]*\d)?(?:\.\d+)?\s?%|\d[\d,]*\.\d+")
+ # the figures poster.py's "Figures cited" gate reads (poster.NUM); kept in step by test_dead_runs
++# a comma after a figure is the sentence's: "₹3,000," matched no fact and bought a second cover call (midday-2026-12-24-v2)
+ 
+ 
+ def cover_figures(o):
+@@ -669,7 +670,7 @@ def cite_figures(o, slug):
+     facts = {k: v for k, v in idx.items() if status.get(k, "confirmed") == "confirmed"}
+     cited, missing = {}, []
+     for fig in cover_figures(o):
+-        core = re.search(r"\d[\d,]*(?:\.\d+)?", fig).group(0)
++        core = re.search(r"\d(?:[\d,]*\d)?(?:\.\d+)?", fig).group(0)
+         # a percentage is only backed by a percentage: "8%" once took "8 crore shares" as its fact (rehearsal 2026-12-23)
+         unit = r"\s?(?:%|per ?cent)" if "%" in fig else r"(?![\d,]|\.\d|\s?%)"
+         pat = re.compile(r"(?<![\d.,])" + re.escape(core) + unit)
+diff --git a/engine/creative_director.py b/engine/creative_director.py
+index 44365bde..9184dc26 100644
+--- a/engine/creative_director.py
++++ b/engine/creative_director.py
+@@ -405,6 +405,10 @@ CHANGE = re.compile(
+     r"upgrade|selloff|outflow|inflow|tumult|freeze|halt|pause|scrap|revive|expand|shrinkage|plummet|skid|dive|leap|rebound|"
+     r"expect|forecast|predict|guide|target|rate|inflation|clear|build|built|bid|fast|slow|cheap|dear|rescue|save|bail|enter|leave|join|open|close|shut|return)"
+     r"(?:s|es|d|ed|ing|ped|ping|ted|ting|red|ring|ged|ging|n|er|est)?\b", re.I)
++# what a company, a regulator or a court did, as a verb only: "files", never "a file"; the noun of the same spelling tells no event
++DID = re.compile(r"\b(?:fil(?:es|ed)|submit(?:s|ted)|go(?:es|ing)? public|went public|agree[sd]|propose[sd]|reverse[sd]|top(?:s|ped)|reject(?:s|ed)|"
++                 r"refuse[sd]|settle[sd]|fine[sd]|sue[sd]|appoint(?:s|ed)|award(?:s|ed)|allot(?:s|ted)|withdraws|withdrew|withdrawn|flagged|ordered|"
++                 r"reached|raided)\b", re.I)
+ NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|half|twice|"
+                     r"triple|quarter|hundred|thousand|lakh|crore|million|billion)\b", re.I)
+ 
+@@ -412,9 +416,9 @@ NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|f
+ def says_what_changed(head):
+     """a cover claim tells an event: a figure, or a word for a move, a call or a deal. Test 57 (gold loans): all three Sonnet reviews
+     refused "Manappuram Finance lends against a moving gold price", though the facts held the event (JPMorgan cut the stock to
+-    Neutral), E-244"""
++    Neutral), E-244. A filing is an event too: "Scripbox Wealth Managers privately files to go public" bought a second cover call"""
+     t = head.replace("*", "")
+-    return bool(NUMBER.search(t) or CHANGE.search(t))
++    return bool(NUMBER.search(t) or CHANGE.search(t) or DID.search(t))
+ 
+ 
+ def problems(reply, slug):
+diff --git a/engine/poster.py b/engine/poster.py
+index c8a7ca35..076c66b9 100644
+--- a/engine/poster.py
++++ b/engine/poster.py
+@@ -1172,7 +1172,7 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
+ 
+ 
+ # ---------------------------------------------------------------- audit
+-NUM = re.compile(r"[+−-]?[₹$€]\s?\d[\d,]*(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d[\d,]*(?:\.\d+)?\s?%|\d+[\d,]*\.\d+")
++NUM = re.compile(r"[+−-]?[₹$€]\s?\d(?:[\d,]*\d)?(?:\.\d+)?\s?(?:Cr|cr|crore|lakh|bn|B|M|k|T)?|[+−-]?\d(?:[\d,]*\d)?(?:\.\d+)?\s?%|\d[\d,]*\.\d+")
+ 
+ 
+ def registry():
+diff --git a/engine/test_cover_headline.py b/engine/test_cover_headline.py
+index 95bfde7b..e7a75b30 100644
+--- a/engine/test_cover_headline.py
++++ b/engine/test_cover_headline.py
+@@ -51,3 +51,30 @@ def test_events_in_many_shapes_pass():
+         assert C.says_what_changed(head), head
+     for head in ["Belrise Industries looks *beyond* car parts", "Pre-market news: all you need to know.", "Trump pulls the strings"]:
+         assert not C.says_what_changed(head), head
++
++
++def test_a_filing_or_a_ruling_is_an_event():
++    """midday-2026-12-24-v3: "Scripbox Wealth Managers privately files to go public" was sent back as no event, a second paid cover call"""
++    for head in ["Scripbox Wealth Managers *privately* files to go public", "Lupin Ltd agrees sale of Brazilian subsidiary",
++                 "Accenture's consulting revenue tops estimate", "PhonePe *reverses* its net loss", "Sebi appoints a new examiner"]:
++        assert C.says_what_changed(head), head
++    for head in ["Manappuram keeps a file on every loan", "Lupin Ltd keeps an affiliate in Brazil", "The grid needs new lines.",
++                 "Where the public money goes"]:
++        assert not C.says_what_changed(head), head
++
++
++def test_the_sentence_s_comma_is_no_part_of_a_figure(tmp_path, monkeypatch):
++    """midday-2026-12-24-v2: "rebounds to ₹3,000, still down over 6%" stood in its fact and was sent back over the comma"""
++    import cover_build as B
++    import poster
++    slug = _post(tmp_path, monkeypatch)
++    monkeypatch.setattr(B, "ROOT", tmp_path)
++    (tmp_path / "studio/carousels" / slug / "notes.md").write_text(
++        "| ID | Fact | Who | Source | Status |\n|---|---|---|---|---|\n"
++        "| F01 | Bosch shares regained ₹3,000 on Wednesday, down 6% on the day. | Bosch | a | confirmed |\n")
++    told = {"id": "a", "claim": {"lines": ["Bosch rebounds to ₹3,000,", "*still* down 6%"]}}
++    assert B.cover_figures(told) == ["₹3,000", "6%"]
++    assert B.cite_figures(told, slug)[1] == []
++    wrong = {"id": "a", "claim": {"lines": ["Bosch rebounds to ₹3,00,", "down ₹30,000, or 60%"]}}
++    assert B.cite_figures(wrong, slug)[1] == ["₹3,00", "₹30,000", "60%"]
++    assert poster.NUM.findall("₹3,000, ₹5,06,606.5, 1,250.40, +0.79%.") == ["₹3,000", "₹5,06,606.5", "1,250.40", "+0.79%"]
+diff --git a/studio/carousels/midday-2026-12-24-v2/desk-pack.md b/studio/carousels/midday-2026-12-24-v2/desk-pack.md
+index 6248a3cb..3e6fc616 100644
+--- a/studio/carousels/midday-2026-12-24-v2/desk-pack.md
++++ b/studio/carousels/midday-2026-12-24-v2/desk-pack.md
+@@ -15,10 +15,10 @@ A background or compare line under a fact stands in the fact's own article: a sl
+ 
+ ## Planned words, slide by slide
+ 1. Bosch Limited regains ₹3,000 but still down over 6% | The auto parts maker's shares fell over 9% before buyers stepped in at lower prices. | The auto parts maker's shares fell over 9% before buyers stepped in at lower prices. | who: people trading the stock  [cites F02]
+-2. Bosch Limited shares regain ₹3,000 on Thursday, 24 December | The rebound still left a loss of slightly above 6% vs the previous close. | body: ["The rebound came as buyers of Bosch Limited shares stepped in after eligibility had been set."] | who: buyers of Bosch Limited shares  [cites F02]  [39 of at most 50 words]
+-3. Bosch Limited set who qualified on Wednesday | The record date is Wednesday, 23 December. Shares had to be in the accounts of its shareholders to qualify. | body: ["Shares bought on the record date arrive a day late in the account."] | who: its shareholders  [cites F06]  [39 of at most 50 words]
++2. Bosch Limited shares regain ₹3,000 on Thursday, 24 December | The rebound still left a loss of slightly above 6% vs the previous close. | body: ["Buyers of Bosch Limited shares stepped in at lower prices, seeing value there."] | who: buyers of Bosch Limited shares  [cites F02]  [36 of at most 50 words]
++3. Bosch Limited fixed who got new shares Wednesday | The stock split and bonus record date was Wednesday, 23 December. Shares had to be in the accounts of its shareholders to qualify. | body: ["Shares bought on the record date arrive a day late in the account."] | who: its shareholders  [cites F06]  [44 of at most 50 words]
+ 4. Bosch Limited splits each old share | Face value is the amount printed on a share, not its market price. | body: ["Each existing equity share of face value ₹10 became five equity shares of face value ₹2 each."] | who: holders eligible for the Bosch Limited split  [cites F03]  [36 of at most 50 words]
+-5. One old Bosch Limited share becomes 20 shares | Bonus shares gave eligible owners of Bosch Limited shares extra units without another purchase. | body: ["Split and bonus together turn one share held before into 20."] | who: eligible owners of Bosch Limited shares  [cites F05]  [33 of at most 50 words]
+-6. Bosch Limited shares open lower at ₹3,075 | Sellers of Bosch Limited shares faced an intraday low of ₹2,955 per share. | body: ["Profit-booking after the bonus and split record date, the day that decides who qualifies, pushed the price over 9% lower."] | who: sellers of Bosch Limited shares  [cites F01]  [40 of at most 50 words]
+-7. Bosch Limited bonus excludes new buyers | New buyers of Bosch Limited shares pay the market price without getting the extra shares. | body: ["The 3:1 bonus went to shareholders on the record date. Check the record date before buying."] | who: new buyers of Bosch Limited shares  [cites F04]  [38 of at most 38 words]
+-8. Follow The Rupee Magazine for the next share split explained. | Readers tracking Bosch Limited shares can separate price moves from split maths. | who: readers tracking Bosch Limited shares  [cites F03]
++5. One old Bosch Limited share becomes 20 shares | Bonus shares gave eligible owners of Bosch Limited shares extra units without another purchase. | body: ["Each share from the split then got three bonus shares, making 20 in all."] | who: eligible owners of Bosch Limited shares  [cites F05]  [36 of at most 50 words]
++6. Bosch Limited shares open lower at ₹3,075 | Sellers of Bosch Limited shares pushed the price down to ₹2,955 during the day. | body: ["Profit-booking after the bonus and split record date, the day that decides who qualifies, pushed the price over 9% lower."] | who: sellers of Bosch Limited shares  [cites F01]  [41 of at most 50 words]
++7. Bosch Limited bonus excludes new buyers | New buyers of Bosch Limited shares pay the market price without getting these extra shares. | body: ["The bonus went to people who already qualified on the record date."] | who: new buyers of Bosch Limited shares  [cites F04]  [33 of at most 38 words]
++8. Follow The Rupee Magazine for the next share split explained. | Readers tracking Bosch Limited shares can see Thursday's fall as selling after a rally. | who: readers tracking Bosch Limited shares  [cites F03]
