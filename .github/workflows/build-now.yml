@@ -271,7 +271,7 @@ jobs:
           git fetch -q --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" main && git reset -q --hard FETCH_HEAD
           if [ "$(python engine/build_now.py more)" = "yes" ]; then bash engine/dispatch.sh build-now.yml "next request"; fi
           # a post now waiting on the editor's cover pick: start its 60-min timer (GitHub's :11/:41 cron fires ~1 in 20, E-109)
-          if [ "$(python engine/jobs.py pickwait)" != "NONE" ]; then bash engine/dispatch.sh cover-timer.yml "cover pick timer"; fi
+          if [ "$(python engine/jobs.py pickwait)" != "NONE" ] || [ "$(python engine/build_now.py retrywait)" != "NONE" ]; then bash engine/dispatch.sh cover-timer.yml "cover pick or parked build timer"; fi
       - name: Refresh DeepSeek balance
         if: always() && steps.req.outputs.slug != ''
         continue-on-error: true

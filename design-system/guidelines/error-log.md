@@ -2780,6 +2780,11 @@ look A was all that was left.
 - Rule: `engine/clip_invention.py` compares the take as bought (assets/seedance/loop.mp4) with loop-plate.png, both without our words: colours the picture has nowhere, drawing where it was empty, and five-letter words read alike in the same place in two frames. The loop prints it and saves it in loop.json `invents`; it reports and stops nothing until measured on new takes. From Account 2's finding A2-20261225-a-bought-cover-clip-can-invent-lettering-and-scenery-that-no, written anew (frames picked by ffmpeg: OpenCV's seek and upscale lost the lettering).
 - Check: engine/test_clip_invention.py. On the 35 saved takes: Pernod named for both, 34 clean (nearest: 5.4 % new colour against 8 %).
 
+## E-425 · 2026-12-26 · A build parked at a usage limit waited hours past its retry time
+- Symptom: GitHub fired 29 of 247 timers on 26 December; a parked build could wait 2 h 44 min or more (Account 2 finding A2-20261226-github-fired-29-of-247-timers…).
+- Cause: cover-timer slept only for cover picks, and build_now.waiting() put every pending request before a parked one that was due.
+- Rule: cover-timer also sleeps to the next retry_at; due parked and pending builds queue by age, scheduled posts before a chat's. Test: engine/test_parked_timer.py.
+
 ## E-424 · 2026-12-26 · The thin-page check never read a Mint page, so two thin stories spent an attempt
 - Symptom: evening-2026-12-24-v5 (27 words) and midday-2026-12-26-v4 (65 words) stopped at facts although E-421 should have set them aside.
 - Cause: build_now.prepare runs before the workflow installs the browser; article.read failed and the check passed the story.
