@@ -1374,6 +1374,43 @@ def without_worn(s, found):
     return out
 
 
+def explained(patch, found):
+    """the review's own sentence for a term its reader did not know: "EBITDA is profit before interest, tax …" was asked for by the reader,
+    written by the desk and then refused as a textbook line, so slide 5 of Straive could never pass (evening-2026-12-25-v2, E-433)"""
+    import editorial
+    if not any(re.search(r"(?i)\bexplain|never explained|not explained|does not say which|what .{0,30} means?\b", f["what"]) for f in found):
+        return []
+    terms = editorial.glossary_terms()
+    lines = [x for v in patch.values() for x in ([v] if isinstance(v, str) else v if isinstance(v, list) else []) if isinstance(x, str)]
+    return [x for t in lines for x in editorial._sentences(t.replace("*", "")) if editorial.definition_issues([(1, [x])], terms)]
+
+
+def tidied(spec):
+    """what code can say better on any slide without a question, once a look is bought anyway → {slide: note}: a plan told as a plan
+    (E-406), who stands behind a company told once (E-408)"""
+    import claims
+    out = {}
+    for n, s in enumerate(spec["slides"], 1):
+        if n > 1 and s.get("type") != "end" and (done := claims.planned(s, str(s.get("fact") or ""))):
+            out[n] = "; ".join(done)
+    for x in claims.described_once(spec, range(2, len(spec["slides"]))):
+        n = int(re.match(r"slide (\d+)", x)[1])
+        out[n] = "; ".join(y for y in (out.get(n), "who backs the company is told once") if y)
+    return out
+
+
+def told_as_sure(f, spec):
+    """a "says more than its fact" finding that code settles by itself: "will favour" where the source plans to. It went to the facts, no
+    one could repair it there, and with it banks' cash's next look was never taken up (evening-2026-12-21-v5, E-432)"""
+    import claims
+    m = re.match(r"slide (\d+): " + claims.NOT_AS_FACT + r": .*?“(?P<said>[^”]+)”.*?“[^”]*\b(?:plans?|proposes?|may|could|expects?)\b", f["what"])
+    if f["owner"] != "facts" or not m or not 0 < int(m[1]) <= len(spec["slides"]):
+        return False
+    s = json.loads(json.dumps(spec["slides"][int(m[1]) - 1]))
+    claims.planned(s, str(s.get("fact") or ""))
+    return m["said"].lower() not in " ".join(json.dumps(s.get(k) or "", ensure_ascii=False) for k in ("heading", "dek", "copy", "bullets", "items")).lower()
+
+
 def print_reviewer_words(d, spec, per_slide):
     """the review's finished words go on the slide by code, through every check a model's answer passes → ({slide: note}, slides all
     settled). Test 26 (midday-2026-12-21-v2) had them quoted in the request to DeepSeek, and got back "On 21 Dec 2026, stockholders can
@@ -1405,6 +1442,8 @@ def print_reviewer_words(d, spec, per_slide):
         # a figure these words leave out was left out by the desk, which had the facts beside it
         gone = repair.numbers(printed(s)) - repair.numbers(after)
         mine = per_slide.get(n, []) + [finding("copy", "desk: replace the " + " and the ".join({"heading": "headline", "dek": "dek"}.get(k, "body") for k in patch), n, gone)]
+        if glosses := explained(patch, per_slide.get(n, [])):
+            s["explains"] = glosses
         note, why = one_answer(spec, n, mine, patch, pack, None, True)
         rest = {}
         if why and len(patch) > 1:
@@ -1864,6 +1903,11 @@ def after_failure(slug, stage, d=None):
         changed |= set(done)
         fixed += [f"slide {n}: {w}" for n, w in done.items()]
         left += [{**f, "what": f"{f['what']} [repair refused: {refused[n]}]"} for n, fs in per_slide.items() if n in refused for f in fs]
+    if stage == "review" and changed - {1} and reviewer_words.on(slug):           # a look is bought anyway
+        told = tidied(spec)
+        changed |= set(told)
+        fixed += [f"slide {n}: {w}" for n, w in told.items()]
+        left = [f for f in left if not told_as_sure(f, spec)]
     recover = 1 in changed
     changed.discard(1)
     if changed:
@@ -2006,6 +2050,7 @@ def take_up(d):
     # no line written for it, but only words are open: the request's one words call may settle them, about 500 tokens. Once for the same
     # findings and the same engine: gold loans' clearer cover was written, taken back by a fault fixed since, and nothing asked again (E-344)
     found = review_findings(d, read(d / "carousel.json")) or [] if same_exports(d, last) else []
+    found = [f for f in found if not told_as_sure(f, read(d / "carousel.json"))]
     if not found or any(f["owner"] != "copy" for f in found):
         return []
     import hashlib

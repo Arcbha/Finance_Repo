@@ -1314,7 +1314,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     if not todo:            # words written under older checks: the redo finds them finished and the copy stage refuses them, for ever (E-135)
         ours = [n for n in open_slides(spec, nums, overwrite=True)
                 if spec["slides"][n - 1].get("builtBy") == "slide_build"]          # merge keeps the planner's locked heading and dek
-        if done := put_right(slug, spec, ours, pack, allowed):          # what code can put right costs no call (E-318)
+        named = [] if any((folder(slug) / "out").glob("*.png")) else claims.described_once(spec)       # nothing drawn yet: free (E-435)
+        if done := named + (put_right(slug, spec, ours, pack, allowed) or []):          # what code can put right costs no call (E-318)
             print("\n".join(f"put right by code: {x}" for x in done))
             save(slug, spec)
         fails = check_all(spec, ours, pack, allowed)
@@ -1338,7 +1339,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             s["blockFixed"] = True                  # the planner's fixed block (post-market 6 and 7) survives the model
         if rows_or_line(s, pack):
             print(f"slide {n}: its fact has no figures left for a table, so the body is a line of text")
-    for x in claims.described_once(spec, todo):
+    drawn = any((folder(slug) / "out").glob("*.png"))          # before the first render every slide may still read better, not only the refused ones
+    for x in claims.described_once(spec, None if not drawn else todo):
         print(f"put right by code: {x}")
     for n in todo:
         for x in claims.set_right(spec["slides"][n - 1], pack):
@@ -1354,7 +1356,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
 
     def free_repairs(ask_nums):
         """what code settles in new answers, before anything is judged → {slide: what still fails}"""
-        for x in claims.described_once(spec, todo):
+        for x in claims.described_once(spec, None if not drawn else todo):
             print(f"put right by code: {x}")
         for n in ask_nums:
             for x in claims.set_right(spec["slides"][n - 1], pack):         # the writer's own lines too (E-320)

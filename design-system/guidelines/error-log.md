@@ -3169,3 +3169,24 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: a figure in words has no digits, so the copy repair could not find it and the finding went to the facts, where nothing can be done about it.
 - Rule: a refused figure that stands on the slide and is gone once the desk's own lines are printed is settled by them (`repair_round.gone_with_its_fix`). Without such a fix it blocks as before.
 - Check: engine/test_figure_gone_with_its_fix.py.
+
+## E-432 · 2026-12-26 · A line code can correct for free kept a post from its next look
+- Symptom: banks' cash (evening-2026-12-21-v5), attempt 7: the build ended "done" after two checks and changed nothing, although one reader question was open. The free rehearsal had passed.
+- Cause: slide 7's "The RBI will favour" (its article: plans to) was a finding for the facts, and a round with such a finding is not taken up. The rehearsal draws the slides again first, so it took another path.
+- Rule: a "says more than its fact" finding that `claims.planned` settles is code's (`repair_round.told_as_sure`). Whenever a look is bought, code also puts such lines right on the other slides (`repair_round.tidied`).
+- Check: engine/test_review_own_words.py.
+
+## E-433 · 2026-12-26 · The review's explanation of a term was refused as a textbook line, and its row labels were dropped
+- Symptom: Straive's third attempt (evening-2026-12-25-v2). The reader did not know EBITDA; the desk wrote "EBITDA is profit before interest, tax and asset wear costs." and the check refused it as a standalone definition. The new words under each figure were dropped without a word.
+- Rule: a definition the review itself writes, because its reader asked, is kept on the slide's `explains` and passes; a writer's own is refused as before. Words under a figure may change as long as no figure in them is lost; the figure stays the fact's. Before the first render "X-backed Name" is shortened on every slide, not only the refused ones.
+- Check: engine/test_review_own_words.py.
+
+## E-434 · 2026-12-26 · A company's ending lost its capitals
+- Symptom: Straive's slide 4 printed "Starnmeer bv", and the reader took it for a typo.
+- Rule: two capitals after a capitalised name in the post's own facts ("Starnmeer BV") stay as they are (`preflight.notes_acronyms`).
+- Check: engine/test_described_once.py.
+
+## E-435 · 2026-12-26 · A year on the cover had no fact, and a company was called its own business
+- Symptom: PhonePe's second attempt (evening-2026-12-24-v2) stopped before its pictures: "numbers outside fact ['2027']", although a confirmed fact dates the listing to early 2027. Six headlines said "PhonePe's fintech business" for PhonePe.
+- Rule: a year in the cover's words brings the confirmed fact that holds it (`cover_build.hold_facts`); a year no fact holds stays an error. "X's … business" in three or more lines, used by no fact, is X (`claims.not_roundabout`); a real part of a company stays.
+- Check: engine/test_described_once.py.
