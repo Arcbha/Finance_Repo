@@ -7,6 +7,15 @@
    "key": "b4af505950c53270",
    "reason": "Find the next token and call leaks v2",
    "finding_commit": "cf700d330fb55b4f68f5eaf84248c0b02904c1d7"
+  },
+  {
+   "at": "2026-12-26T10:06:03+00:00",
+   "status": "ADAPTED",
+   "key": "b4af505950c53270",
+   "reason": "Own version with stricter evidence: half-year accounts to September do not prove a March year end, because a September year has them too",
+   "finding_commit": "5d1f24da88b27b1f703566dade5eeaef9e104ed7",
+   "reproduced": "10 saved facts and 2 slide lines change, no new finding opens",
+   "overlap": "none"
   }
  ]
 }
