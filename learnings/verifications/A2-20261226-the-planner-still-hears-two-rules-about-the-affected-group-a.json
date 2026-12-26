@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-the-planner-still-hears-two-rules-about-the-affected-group-a",
+ "history": [
+  {
+   "at": "2026-12-26T12:03:31+00:00",
+   "status": "VERIFIED",
+   "main_commit": "18df50db201430841fa4fb27e3beb88b2398494e",
+   "reason": "Offline: a deep dive's request now holds one rule about the group and the tests in engine/test_own_facts.py pass. The effect on reader questions is not measured: no plan made after the merge has been reviewed yet.",
+   "after": 3
+  }
+ ]
+}
