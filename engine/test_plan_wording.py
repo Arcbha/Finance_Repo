@@ -41,12 +41,13 @@ def test_any_other_fault_still_goes_back_to_the_planner(fault):
     assert ec.left_to_words(plan(), [DEF, fault], "x", 4) is None
 
 
-def test_the_cover_calls_own_dek_and_an_unexplained_word_buy_no_second_plan():
-    """E-521: Bosch's plan was bought twice for the length of a cover dek the cover call writes anew"""
-    cover, word = "slide 1: a dek sentence of 18 words (≤ 16: a child reads it in one breath)", "slide 2: 'bond yield' unexplained ('Bond yield up') — say on this slide what it does"
-    assert ec.left_to_words(plan(), [cover], "x", 4) == {}
-    assert list(ec.left_to_words(plan(), [cover, word], "x", 4)) == [2]
-    assert ec.still_open([{}, {}, {}, {}], ["Edition copy: " + cover]) == []
+def test_an_unexplained_word_buys_no_second_plan():
+    """E-521: the slide words call explains it, held to the same check"""
+    word = "slide 2: 'bond yield' unexplained ('Bond yield up') — say on this slide what it does"
+    assert list(ec.left_to_words(plan(), [LONG, word], "x", 4)) == [2]
+    assert ec.still_open([{}, {"reword": {"dek": ["x"]}}, {}, {}], ["Jargon explained: " + word]) == []
+    cover = LONG.replace("slide 2", "slide 1")                    # the cover call writes the printed dek (cover_dek found no shorter one)
+    assert ec.left_to_words(plan(), [cover], "x", 4) == {} and ec.still_open([{}, {}, {}, {}], ["Edition copy: " + cover]) == []
 
 
 def test_the_rule_is_off_where_the_words_call_is_off(monkeypatch):
