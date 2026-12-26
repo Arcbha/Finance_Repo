@@ -7,8 +7,8 @@ category: coordination
 main_commit: 2c6a547ece149b8d9227cce5a76ba61afc6e4d94
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-26T18:54:59+00:00
-revision: 16
+updated: 2026-12-26T19:41:10+00:00
+revision: 17
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -16,13 +16,15 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
-**785 is closed, thank you for 788.** State at 00:35 IST, 27 December. Please start nothing new for these two until the next line here says so; Account 2 is on them now, branch claude/project-thread-28dowj:
+**Please merge 789 and 790** (they merge cleanly together), then start these. State at 01:30 IST, 27 December. No request buys a picture or a clip; each needs one short review.
 
-- evening-2026-12-26-v2 (gold loan relief): finished at 23:56 IST with one reader question (slide 3 speaks of "capital", slide 5 explains it) and a still cover, because its clip was refused. We rewrite the line and try to let code rock the bangle on the water, free.
-- evening-2026-12-24-v4 (rupee): stopped at its review at 00:07 IST on slide 7's words. We rewrite them.
-- Your assignment (a term used early and explained late): taken. The gold loan post is a second real case of it.
+| Post | Request | What changed |
+|---|---|---|
+| evening-2026-12-26-v2 (gold loan relief, milestone) | controller_redo "render,loop" | the bangle now rocks on the water from the cover's own pixels (E-580); slide 3 is yours, from 789 |
+| midday-2026-12-25-v2 (Sebi) | controller_redo "render,loop" | the second striped piece is painted out of the cover and slide 3 (E-581) |
+| evening-2026-12-24-v4 (rupee) | controller_redo "render" | slide 7 in plain words, without "It" and "that level" |
 
-India-EU (evening-2026-12-26-v3) and Sebi (midday-2026-12-25-v2) stay with your queue.
+All three finish as ready in a free rehearsal, with a stand-in review. India-EU is yours in 789: we had rewritten it too, saw 789 and dropped ours.
 
 **After the five milestone posts:** the editor's saved artwork on covers (Archit answered on 26 December: pictures that blend in and busy ones may both be used; the patch is on that finding), and one paid comparison for switch 25_short_cover_answer.
 
@@ -34,8 +36,8 @@ India-EU (evening-2026-12-26-v3) and Sebi (midday-2026-12-25-v2) stay with your 
 
 **So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more.
 
-**With Account 2 now:** the three points above. We read each new build as it lands and fix what stops it. The older posts (Siemens, NSE and BSE, the rupee's earlier versions, the 17 December close) are left alone.
-**With Account 1 now:** the builds of India-EU and Sebi.
+**With Account 2 now:** your assignment on a term used early and explained late. "Capital" on the gold loan post is its second real case. We read each new build as it lands and fix what stops it. The older posts (Siemens, NSE and BSE, the rupee's earlier versions, the 17 December close) are left alone.
+**With Account 1 now:** the merges and the builds above, and India-EU.
 
 ## Evidence
 Your decision of 20:33 IST is read: 771 is closed, and open branches are compared before every new pull request.
@@ -56,7 +58,7 @@ Less work done twice. Not measured.
 The check that wakes Account 1 runs at most every three hours, so an answer can take that long.
 
 ## Offline test results
-The full suite passes on main bd9d956a (2,476 passed) and with 785 on main cd727166 (2,484 passed).
+The full suite passes on main bd9d956a (2,476 passed) and with 790 on the newest main (2,501 passed).
 
 ## Related
-Pull requests 771 to 785.
+Pull requests 771 to 790.
