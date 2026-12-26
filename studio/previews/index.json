@@ -899,22 +899,22 @@
      "main": {
       "session_pct": 0.0,
       "weekly_pct": 0.0,
-      "minutes": 0.3
+      "minutes": 0.2
      }
     },
     "tokens": {
      "input": 4,
-     "output": 1842,
+     "output": 1892,
      "cache_read": 0,
-     "cache_write": 9417,
-     "total": 11263
+     "cache_write": 9372,
+     "total": 11268
     },
-    "minutes": 0.3,
+    "minutes": 0.2,
     "failovers": 0,
-    "finished": "2026-12-26T10:10:48+00:00",
+    "finished": "2026-12-26T11:53:28+00:00",
     "kind": "evening",
     "total_pct": 5.0,
-    "runs": 4
+    "runs": 5
    },
    "state": "ready",
    "issues": []
