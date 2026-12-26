@@ -1293,6 +1293,7 @@ def half_of_comparison(s, line):
 
 def replaced_not_explained(d, spec, found):
     """a finding on a line that keeps failing asks for another point instead of another explanation, and its figure may go with it"""
+    import meaning_words
     import slide_build
     old, written = worn(d), finished_words(d, spec)
     for f in found:
@@ -1307,10 +1308,13 @@ def replaced_not_explained(d, spec, found):
         # the line itself, or the explanation the review now proposes: after a broken sentence it wrote the eighth definition (E-349)
         again = [line, *(x for x in written.get(n, {}).get(BODY.get(s.get("block"), "copy")) or [] if isinstance(x, str))]
         failed = max((versions(x, old[n]) for x in again), key=len)
-        if len(failed) < WORN or desk_tells_it(d, s, n, line) or half_of_comparison(s, line):
+        rows = fact_rows(s, slide_build.facts(Path(d).name))
+        # its fact never says what the share is a share of: no wording can answer that, so the first question is the last (E-459)
+        guess = any(meaning_words.share_of_nothing(x) and repair.numbers(line) & repair.numbers(x) for x in rows)
+        if not guess and (len(failed) < WORN or desk_tells_it(d, s, n, line) or half_of_comparison(s, line)):
             continue
-        alone = len(fact_rows(s, slide_build.facts(Path(d).name))) < 2
-        f["what"] = (f"{f['what']} [{len(failed)} versions of this line failed. Do not explain it again: leave out its term and its definition, "
+        alone = len(rows) < 2
+        f["what"] = (f"{f['what']} [{'its fact never says what the share is a share of' if guess else f'{len(failed)} versions of this line failed'}. Do not explain it again: leave out its term and its definition, "
                      + ("and say in one whole everyday sentence, with no figure, what the headline means for the reader" if alone else
                         "and give the body one other point of this slide's facts in everyday words") + "]")
         f["drop"] = sorted({*f["drop"], *(repair.numbers(line) - repair.numbers([s.get("heading"), s.get("dek")]))})

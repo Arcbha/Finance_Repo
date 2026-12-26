@@ -77,3 +77,32 @@ def test_a_picture_whose_clip_passed_stays_where_it_is(tmp_path):
     (tmp_path / "loop.json").write_text('{"ok": true}')
     assert cb.filmed_as_is(tmp_path, "x.png") and not cb.filmed_as_is(tmp_path, "another.png")
     assert cb.make_room({**option(), "art": {"stays": True}}, page) == (page, None)
+
+
+LENDING = "The share of lending services nearly doubled, from 9.49% to 18.45%."
+
+
+def test_a_share_of_nothing_is_held_and_every_named_whole_passes():
+    """the reader asked "share of what?" in three looks; the article never says (evening-2026-12-24-v2, E-459)"""
+    import fact_pack
+    import meaning_words
+    for text in (LENDING, "PhonePe's share of lending services nearly doubled to 18.45% in H1FY27 from 9.49%."):
+        assert meaning_words.share_of_nothing(text) == "lending services"
+        row = fact_pack.check([{"id": "F04", "text": text, "sources": ["S01"]}], {"S01": "PhonePe reported its H1FY27 results. " + LENDING}, single_source=True, dates=True)[0]
+        assert row["status"] == "HOLD" and row["reason"] in ("share_of_what", "word_not_in_source")
+    for text in ("Lending services' share of PhonePe's revenue nearly doubled to 18.45% from 9.49%.", "Lending services' share of it nearly doubled, from 9.49% to 18.45%.",
+                 "The share of the top 50 districts in new NSE registrations declined from 38.7% to 36.6%.", "Its share of UPI payments rose to 48%.",
+                 "The share of women investors rose to 24.8%.", "The company's market share rose to 1.9%.", "The share of lending services was unchanged."):
+        assert meaning_words.share_of_nothing(text) == ""
+
+
+def test_a_question_no_wording_can_answer_replaces_the_line_at_once(tmp_path, monkeypatch):
+    s = {"block": "para", "heading": "PhonePe grows", "copy": ["Lending's share of the business nearly doubled, to 18.45% from 9.49%."], "fact": "F04"}
+    monkeypatch.setattr(rr, "worn", lambda d: {1: []})
+    monkeypatch.setattr(rr, "finished_words", lambda d, spec: {})
+    monkeypatch.setattr(slide_build, "facts", lambda slug: {})
+    asked = lambda fact: rr.replaced_not_explained(tmp_path, {"slides": [{**s, "fact": fact}]},  # noqa: E731
+                                                   [rr.finding("copy", f"reader: “{s['copy'][0]}” — share of what?", 1)])
+    monkeypatch.setattr(rr, "fact_rows", lambda s, pack: [s["fact"]])
+    assert "Do not explain it again" in asked(LENDING)[0]["what"]
+    assert "Do not explain" not in asked("Lending services' share of revenue nearly doubled to 18.45% from 9.49%.")[0]["what"]

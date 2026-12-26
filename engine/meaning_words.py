@@ -198,3 +198,21 @@ def near(text, article, around=0):
     mine = {n for n, unit, coin, _ in money(text) if unit or coin or n > 31 and not 2000 <= n < 2100}
     hit = [i for i, x in enumerate(s) if mine & {n for n, *_ in money(x)}]
     return [s[j] for i in hit for j in range(i - around, i + around + 1) if 0 <= j < len(s)]
+
+
+SHARE_MOVED = re.compile(r"(?i)\b(?:the|its|their|[\w’'&.-]+[’']s?) share of (?P<part>[^.;:()]{3,80}?)(?=,|\s+(?:nearly |almost |more than |also |has |have |had )*"
+                         r"(?:doubled|tripled|rose|grew|fell|dropped|declined|increased|decreased|improved|climbed|jumped|slipped|was|is|stood|went|widened|expanded)\b)")
+WHOLE_NAMED = re.compile(r"(?i)\b(?:in|within|to|across|among|as a|out of|total|overall|all|revenues?|sales|turnover|income|profits?|earnings|market|volumes?|value"
+                         r"|investors?|holders?|holdings?|shareholders?|customers?|users?|women|people|accounts?|loans?|deposits?|assets|payments?|transactions?"
+                         r"|exports?|imports?|output|production|capacity|spending|costs?|expenses|investments?|trades?|trading|orders?|registrations?)\b")
+
+
+def share_of_nothing(text):
+    """a part whose share moved and no word on what it is a share of: "The share of lending services nearly doubled, from 9.49% to 18.45%."
+    stood in the article, became "PhonePe's share of lending services" and then "of PhonePe's business", and the reader asked "share of
+    what?" in three looks (evening-2026-12-24-v2, E-459). → the part, or nothing"""
+    text = str(text or "")
+    for m in SHARE_MOVED.finditer(text):
+        if "%" in text[m.end():] and not re.match(r"(?i)(?:it|this|that|them)\b", m["part"]) and not WHOLE_NAMED.search(m["part"]) and not re.search(r"(?i)% of |\bof (?:its |the |total )*(?:revenue|sales|income|profit|business)\b", text):
+            return m["part"].strip()
+    return ""

@@ -3302,3 +3302,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: 14 cover options of 17-25 December had their words in a box over the subject; 3 of 4 clips filmed under such a box were refused, 1 of 14 without. The picture could move down 108 px at most, and most needed 120 to 300.
 - Rule: a picture moves down up to 300 px, past 108 only where its own top, mirrored above it, goes on unbroken (`cover_build.goes_on`). Eight of the 14 lose their box; a cloth's peak and a spring, which would show twice, stay as they were. A picture whose clip passed stays where it was filmed (`filmed_as_is`).
 - Check: engine/test_figure_stays.py.
+
+## E-459 · 2026-12-26 · "Share of PhonePe's business": the article never said a share of what
+- Symptom: "The share of lending services nearly doubled, from 9.49% to 18.45%" became "PhonePe's share of lending services" in the fact and "of PhonePe's business" on slide 3. The reader asked what it is a share of in three looks and the score fell to 3. An earlier copy of the article had the answer: "Lending services' share of it", of revenue.
+- Rule: a moved share with no whole named is held at the free fact check (`meaning_words.share_of_nothing`, reason `share_of_what`; 1 of 11,610 saved source sentences besides one whose whole stands in the sentence before), and a repair replaces such a line at the first question instead of explaining it.
+- Check: engine/test_figure_stays.py.
