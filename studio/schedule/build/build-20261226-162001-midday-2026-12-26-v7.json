@@ -1,10 +1,13 @@
 {
- "slug": "midday-2026-12-26-v7",
- "kind": "midday",
- "note": "Editor's story link: https://www.livemint.com/market/stock-market-news/717-rally-in-5-yrs-karur-vysya-bank-stock-in-focus-due-mobile-banking-app-services-news-heres-what-happened-11798262889483.html · Tell the bank app's brief suspension and return; leave out the 5-year rally framing and any price target.",
- "by": "chat",
- "controller_test": true,
- "added": "2026-12-26T16:20:01+05:30",
- "status": "pending",
- "why": "Milestone V2. Attempt 2: the first stopped because both Claude accounts were at their limit, which now waits (E-509). Continues at the cover call; facts, plan and slide words are kept. Unpublished test; every attempt counts."
+  "slug": "midday-2026-12-26-v7",
+  "kind": "midday",
+  "note": "Editor's story link: https://www.livemint.com/market/stock-market-news/717-rally-in-5-yrs-karur-vysya-bank-stock-in-focus-due-mobile-banking-app-services-news-heres-what-happened-11798262889483.html · Tell the bank app's brief suspension and return; leave out the 5-year rally framing and any price target.",
+  "by": "chat",
+  "controller_test": true,
+  "added": "2026-12-26T16:20:01+05:30",
+  "status": "running",
+  "why": "Milestone V2. Attempt 2: the first stopped because both Claude accounts were at their limit, which now waits (E-509). Continues at the cover call; facts, plan and slide words are kept. Unpublished test; every attempt counts.",
+  "started": "2026-12-26T16:06:30+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
