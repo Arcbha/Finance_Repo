@@ -717,7 +717,7 @@ def review_findings(d, spec, export=""):
             continue
         out.append(finding("copy" if at else "plan", f"{r.get('figure')} is told twice (slides {r.get('slides')}): remove it here and "
                            "say something new from the slide's facts", at[0] if at else None, fig if at else ()))
-    desk = rec.get("desk") if isinstance(rec.get("desk"), dict) else {}
+    desk = cold_read.without_label(rec.get("desk")) if isinstance(rec.get("desk"), dict) else {}
     for f in desk.get("fixes") or []:
         n, change = f.get("slide"), str(f.get("change", ""))
         # the desk's wording may print the very figure the reader wants told once: run 7 of premarket-2026-12-23 asked for "Brent
