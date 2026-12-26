@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T10:59:20+00:00",
+ "at": "2026-12-26T11:11:42+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,7 +24,7 @@
  "all": {
   "stories": 5,
   "certified": 0,
-  "attempts": 6,
+  "attempts": 7,
   "tokens_per_post": null,
   "usd_per_post": null,
   "reader_lowest": 3,
@@ -56,24 +56,24 @@
   {
    "slug": "midday-2026-12-26-v5",
    "title": "Three mainboard IPOs open Monday",
-   "state": "queued",
-   "attempts": 1,
-   "tokens": 22455,
+   "state": "failed",
+   "attempts": 2,
+   "tokens": 54525,
    "usd": 0.002,
    "reader": null,
    "repeats": 0,
-   "why": ""
+   "why": "selection, facts, plan readiness done market done selection skipped facts skipped plan skipped slides done copy done creative failed ✗ a: dek — 1 line(s) wrap in the browser: shorten the line, give it"
   },
   {
    "slug": "midday-2026-12-26-v6",
    "title": "Jakson Powergen files IPO papers",
-   "state": "failed",
+   "state": "queued",
    "attempts": 1,
    "tokens": 25641,
    "usd": 0.001,
    "reader": null,
    "repeats": 0,
-   "why": "readiness done market done selection done facts done plan failed ✗ slide 7: F06 is already slide 4's fact, and F07 has no slide: tell one of those; ✗ house style: deep: rupeeMaths text must be printed"
+   "why": ""
   },
   {
    "slug": "midday-2026-12-26-v7",

@@ -143,9 +143,10 @@
       "dek": "Shriram Food Industry gets over 80% of the money raised in its offer. The week's split differs.",
       "block": "para",
       "picture": {
-        "subject": "Rupee notes being counted",
+        "subject": "A food-processing plant floor with stainless-steel mixing tanks and workers in hairnets",
         "kind": "literal",
-        "why": "Shows the cash raised without inventing a specific use for it."
+        "why": "Shriram Food Industry's business is food processing; the plant is where the fresh capital goes.",
+        "medium": "photograph"
       },
       "heading": "Shriram Food Industry keeps most of its IPO proceeds",
       "fact": "F04 | Shriram Food Industry's IPO of ₹150.43 crore, with a price band of ₹52 to ₹57 per share, opens on December 28, 2026 (compare: Fresh capital accounts for over 80% of the total issue size). | Indian retail investors considering the Shriram Food Industry issue | S01 | — | OK · values 01 04 1 2026 28 4 80% ₹150.43 ₹52 ₹57",
@@ -153,13 +154,20 @@
       "openLine": "The week's split differs.",
       "pays": "Identifies the offer where most of the money goes to the business.",
       "artFact": "Rupee notes being counted: Shows the cash raised without inventing a specific use for it.",
-      "layout": "stack-bottom",
+      "layout": "annotated-object",
       "medium": "photo",
       "lockedCopy": {
         "heading": "Shriram Food Industry keeps most of its IPO proceeds",
         "dek": "Shriram Food Industry gets over 80% of the money raised in its offer. The week's split differs."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "kicker": "Shriram Food Industry offer",
+      "copy": [
+        "Shriram Food Industry's IPO is ₹150.43 crore, with a price band of ₹52 to ₹57 per share."
+      ],
+      "art": "Inside a food-processing plant, large stainless-steel mixing tanks in a row, two workers in hairnets and white coats checking a line, clean bright industrial light, wide interior shot, no readable labels or logos. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "steel tanks and clean floors",
+      "builtBy": "slide_build"
     },
     {
       "type": "clip",
