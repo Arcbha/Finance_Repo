@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-two-false-refusals-bought-a-second-cover-call-a-comma-after",
+ "history": [
+  {
+   "at": "2026-12-26T07:47:04+00:00",
+   "status": "VERIFIED",
+   "main_commit": "8f798368a5698665638f7ca382e745e9c17e3c33",
+   "reason": "Main 8f798368, 27 actual saved first cover answers replayed offline: 22 need no second request. The Bosch and Scripbox answers, both refused before, now pass. No paid build has shown the saving yet.",
+   "after": 3
+  }
+ ]
+}
