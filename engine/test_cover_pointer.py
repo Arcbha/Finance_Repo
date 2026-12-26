@@ -51,3 +51,10 @@ def test_the_legal_name_stands_once():
 def test_an_amount_limited_to_something_is_no_legal_name():
     p = {"slides": [{"n": 2, "dek": "Losses were limited to 2%."}]}
     assert ec.legal_once(p, ["slide 2: x"], lambda q: []) == (p, ["slide 2: x"])
+
+
+def test_a_dek_that_only_gets_shorter_is_no_new_fault():
+    fault, long = "'Rail Vikas Nigam Limited' 2× — the legal name once at most, then 'Rail Vikas'", "slide 2: a dek sentence of {} words (≤ 16: a child reads it in one breath)"
+    p = {"slides": [{"n": 2, "heading": "Rail Vikas Nigam Limited pays", "dek": "Rail Vikas Nigam Limited is owned by the state."}]}
+    _, left = ec.legal_once(p, [fault, long.format(18)], lambda q: [long.format(17)])
+    assert left == [long.format(17)]

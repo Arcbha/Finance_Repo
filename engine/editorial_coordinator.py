@@ -407,7 +407,8 @@ def legal_once(plan, problems, again):
         if isinstance(trial.get("caption"), str):
             trial["caption"] = walk(trial["caption"])
         now = again(trial)
-        if len(now) < len(problems) and set(now) <= set(problems):
+        shape = lambda ps: {re.sub(r"\d+", "#", p) for p in ps}  # noqa: E731  (a dek a word shorter is the same fault, not a new one)
+        if len(now) < len(problems) and shape(now) <= shape(problems):
             print(f"· {full}: the legal name stands once, '{brand}' after that")
             plan, problems = trial, now
     return plan, problems

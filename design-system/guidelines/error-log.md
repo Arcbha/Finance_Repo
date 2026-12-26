@@ -3525,3 +3525,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Check: engine/test_list_count.py.
 
 - E-503, second half (Account 2, A2-20261226-what-the-minor-reader-question-rule-saves): on 159 labelled reader questions the code's own veto let 19 of 80 serious ones through, had the desk called them minor. It now refuses all 80; 16 of 73 minor ones may still pass. The desk is asked for anything the line needs, whether or not the facts hold it.
+
+## E-506 · 2026-12-26 · A black rim stayed round the date label when the sleeve behind it moved away
+- Symptom: evening-2026-12-24-v2 was certified ready at reader 5 of 5, and its cover clip still showed a dark line on three sides of the date label in most frames. Seen only by eye.
+- Cause: the type was laid back with two or three pixels of the still picture round it. Where a dark sleeve stood behind the box at rest, those pixels stayed dark.
+- Rule: round the type the moving frame's own ground shows (`poster.laid_back`). Frame 0 is still the poster to the pixel.
+- Measured on 13 saved covers and looked at the four worst besides this one: only this one showed it.
+- Check: engine/test_clip_rim.py.
