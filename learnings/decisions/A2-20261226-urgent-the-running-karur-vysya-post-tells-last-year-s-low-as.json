@@ -15,6 +15,15 @@
    "key": "1dc2533601cdc70a",
    "reason": "In PR 768 (E-539)",
    "finding_commit": "054ccd4a3733aa0b6ca39f2be132913573f31ca5"
+  },
+  {
+   "at": "2026-12-26T12:02:02+00:00",
+   "status": "IMPLEMENTED",
+   "key": "1dc2533601cdc70a",
+   "reason": "E-539",
+   "finding_commit": "1eb316ba84b2053ae951f59ad4f5e30336063ea9",
+   "pr": "768",
+   "outcome": "Merged as 39064728. All engine tests pass; no paid build has run with it yet, so savings are unmeasured"
   }
  ]
 }
