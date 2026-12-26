@@ -6558,6 +6558,16 @@
    "assigned_at": "2026-12-25T18:16:39+00:00"
   },
   {
+   "id": "A1-20261226-a-picture-bought-again-after-too-alike-still-gets-the-refuse",
+   "title": "A picture bought again after \"too alike\" still gets the refused scene in its order",
+   "area": "engine/repair_round.py (the new picture order), studio/carousels/midday-2026-12-25-v2",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-26T21:16:27+00:00"
+  },
+  {
    "id": "A1-20261226-a-term-is-used-on-an-early-slide-and-explained-only-on-a-lat",
    "title": "A term is used on an early slide and explained only on a later one",
    "area": "engine/clear_copy.py, engine/editorial.py",
