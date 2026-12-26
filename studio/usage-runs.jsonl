@@ -323,3 +323,4 @@
 {"at": "2026-12-26T06:18:13+00:00", "kind": "midday", "slug": "midday-2026-12-24-v2", "account": "main", "accounts": ["main"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 61256, "minutes": 2.3, "status": "failed"}
 {"at": "2026-12-26T06:26:15+00:00", "kind": "flowviz", "slug": "flow-2026-12-26", "account": "main", "accounts": ["main"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 4255, "minutes": 0.1, "status": "done"}
 {"at": "2026-12-26T06:47:25+00:00", "kind": "postmarket", "slug": "postmarket-2026-12-17-v2", "account": "main", "accounts": ["main"], "session_pct": 1.0, "weekly_pct": 0.0, "tokens": 21836, "minutes": 1.4, "status": "failed"}
+{"at": "2026-12-26T07:14:10+00:00", "kind": "evening", "slug": "evening-2026-12-24-v2", "account": "main", "accounts": ["main"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 9281, "minutes": 0.2, "status": "done"}

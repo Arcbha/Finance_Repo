@@ -1,58 +1,58 @@
 {
- "id": "evening-2026-12-24-v2",
- "started": "2026-12-25T22:16:21Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-25T22:16:21Z",
-   "note": "/evening 2026-12-24"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-26T04:49:25Z",
-   "note": "controller"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-26T07:15:08Z",
-   "note": "controller"
-  }
- ],
- "command": "/evening 2026-12-24",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-26T07:15:08Z",
- "branch": "main",
- "where": "github",
- "cost": {
-  "session_pct": 1.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "evening-2026-12-24-v2",
+  "started": "2026-12-25T22:16:21Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-25T22:16:21Z",
+      "note": "/evening 2026-12-24"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T04:49:25Z",
+      "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-26T07:15:08Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 1.0,
+  "command": "/evening 2026-12-24",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-26T07:15:08Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "minutes": 0.3
-   }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.2
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 1388,
+      "cache_read": 0,
+      "cache_write": 7889,
+      "total": 9281
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-26T07:14:10+00:00",
+    "kind": "evening",
+    "total_pct": 6.0,
+    "runs": 6
   },
-  "tokens": {
-   "input": 4,
-   "output": 2038,
-   "cache_read": 0,
-   "cache_write": 11285,
-   "total": 13327
-  },
-  "minutes": 0.3,
-  "failovers": 0,
-  "finished": "2026-12-26T04:48:27+00:00",
-  "kind": "evening",
-  "total_pct": 6.0,
-  "runs": 5
- },
- "publish": "ready",
- "issues": []
+  "publish": "ready",
+  "issues": []
 }

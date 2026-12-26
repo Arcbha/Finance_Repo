@@ -889,7 +889,35 @@
     ]
    },
    "state": "ready",
-   "issues": []
+   "issues": [],
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.2
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 1388,
+     "cache_read": 0,
+     "cache_write": 7889,
+     "total": 9281
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2026-12-26T07:14:10+00:00",
+    "kind": "evening",
+    "total_pct": 6.0,
+    "runs": 6
+   }
   },
   {
    "slug": "postmarket-2026-12-17-v2",
