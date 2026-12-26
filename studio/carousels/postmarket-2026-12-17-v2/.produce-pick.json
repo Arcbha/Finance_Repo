@@ -1,0 +1,21 @@
+{
+  "step": "pick",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.0,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/postmarket-2026-12-17-v2-cover/concepts/concepts.json": "d297c166f2e34bc7782c449e40e3035bb9b8f1d4ce047118998c329a33cdc071"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/postmarket-2026-12-17-v2/.cover-pick": "a3a5e715f0cc574a73c3f9bebb6bc24f32ffd5b67b387244c2c909da779a1478"
+  },
+  "at": "2026-12-26T06:48:55+00:00",
+  "req": "build-20261226-103400-postmarket-2026-12-17-v2",
+  "attempt": "51910503572.1"
+}

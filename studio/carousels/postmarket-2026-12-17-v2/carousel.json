@@ -6,17 +6,30 @@
       "component": "HOOK",
       "cite": "F91",
       "who": "index investors",
-      "dek": "The finish beat the morning price for index investors tracking Sensex and Bank Nifty too.",
+      "dek": "Nifty closed 0.25% up from its open. Sensex and Bank Nifty also beat theirs.",
       "picture": {
         "subject": "Indian stock market trading screens",
         "kind": "market",
         "why": "Shows the market behind the close, with screens out of focus."
       },
       "title": "Nifty ends above its opening level",
-      "sub": "The finish beat the morning price for index investors tracking Sensex and Bank Nifty too.",
+      "sub": "Nifty closed 0.25% up from its open. Sensex and Bank Nifty also beat theirs.",
       "fact": "F91 | Nifty 50 closed at 25,660.25, +0.25% vs open of 25,596.20; Sensex closed at 83,586.55, +0.21% vs open of 83,407.57; Bank Nifty closed at 63,579.75, +0.61% vs open of 63,194.75 (on 17 Dec 2026) | Indian retail investors | exchange session data (Yahoo Finance) | — | OK · values +0.21% +0.25% +0.61% 0.21% 0.25% 0.61% 17 2026 25,596.20 25,660.25 50 63,194.75 63,579.75 83,407.57 83,586.55 91",
       "layout": "centered-poster",
-      "medium": "chart"
+      "medium": "chart",
+      "palette": {
+        "ground": "#F7A8CF",
+        "accent": "#6A35C9"
+      },
+      "poster": "postmarket-2026-12-17-v2-cover",
+      "chromeColors": {
+        "wm": "#000000",
+        "brand": "#000000",
+        "swipe": "#17143A",
+        "wmBg": "#F7A8CF",
+        "swipeBg": "#F7A8CF"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -100,7 +113,24 @@
       "kicker": "Market close",
       "art": "A big trading-floor ticker board over a busy Indian stock exchange floor, viewed from below, warm overhead light, photographic. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "trading floor board",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FDF8FB",
+        "accent": "#0A5540"
+      },
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-17-v2/assets/seedream/postmarket-2026-12-17-v2-s2.png"
+      ],
+      "src": "studio/carousels/postmarket-2026-12-17-v2/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17143A",
+        "brand": "#0A5540",
+        "swipe": "#17143A",
+        "wmBg": "#FDF8FB",
+        "swipeBg": "#FDF8FB"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -138,9 +168,36 @@
       },
       "blockFixed": true,
       "kicker": "Oil supply risk",
-      "art": "A large oil tanker at sea near a Middle East oil terminal at dusk, warm deck lights, haze on the horizon, photographic. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "art": "Close view of the glass jar of dough with the violet band: Seen from a low side angle, the dough pushes over the rim beside a small navy oil barrel. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: A large oil tanker at sea near a Middle East oil terminal at dusk, warm deck lights, haze on the horizon, photographic. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
       "motif": "tanker at sea",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FCE3EF",
+        "accent": "#96102F"
+      },
+      "coverEcho": {
+        "element": "the glass jar of dough with the violet band",
+        "cover": "Photograph of a wide glass jar of dough on a pink background, the dough risen slightly above a violet band that marks its starting level",
+        "s3": "Seen from a low side angle, the dough pushes over the rim beside a small navy oil barrel",
+        "context": "Brent rises as tanker attacks threaten supplies"
+      },
+      "followCarrier": "the glass jar of dough with the violet band: Seen from a low side angle, the dough pushes over the rim beside a small navy oil barrel",
+      "artRefs": [
+        "studio/posters/postmarket-2026-12-17-v2-cover/assets/seedream/option-c.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-17-v2/assets/seedream/postmarket-2026-12-17-v2-s3.png"
+      ],
+      "src": "studio/carousels/postmarket-2026-12-17-v2/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17143A",
+        "brand": "#96102F",
+        "swipe": "#17143A",
+        "wmBg": "#FCE3EF",
+        "swipeBg": "#FCE3EF"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -176,28 +233,40 @@
       "kicker": "Rupee early trade",
       "art": "Workers unloading imported goods at a covered import warehouse in Mumbai, morning daylight through open doors, stacked containers, photographic. No readable text, no numbers, no names, no logos.",
       "motif": "import warehouse",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F3E3FA",
+        "accent": "#96102F"
+      },
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-17-v2/assets/seedream/postmarket-2026-12-17-v2-s4.png"
+      ],
+      "src": "studio/carousels/postmarket-2026-12-17-v2/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17143A",
+        "brand": "#96102F",
+        "swipe": "#17143A",
+        "wmBg": "#F3E3FA",
+        "swipeBg": "#F3E3FA"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
-      "reword": {
-        "dek": [
-          "‘Bond yield is the return on government bonds.’ is a standalone definition — explain bond yield by what it did in this story, or write the plain words instead",
-          "explain bond at first use, in the sentence that uses it, or write it in plain words"
-        ]
-      },
       "component": "BODY 2",
       "cite": "F02",
       "who": "bond investors",
-      "dek": "Bond yield is the return on government bonds. Dearer oil fed inflation worries, and bond investors faced lower bond prices.",
+      "dek": "The yield (the return at the current price) on government bonds rose in morning trade. It climbed on dearer oil and inflation worries.",
       "block": "para",
       "copy": [
-        "The yield, or return, ended Wednesday at 7.2115%."
+        "For bond investors, the yield rose above Wednesday's close."
       ],
       "picture": {
-        "subject": "Government bond trading desk",
-        "kind": "market",
-        "why": "Shows where bond prices and yields are tracked, with no legible screens."
+        "subject": "A government bond dealer's trading desk with screens showing yields",
+        "kind": "place",
+        "why": "The benchmark yield is quoted on dealer screens as oil worries build.",
+        "medium": "The post's medium"
       },
       "heading": "India’s benchmark bond yield rises to 7.2355% in morning trade",
       "fact": "F02 | On 17 December 2026, India's benchmark 6.94% 2036 bond yield was at 7.2355% as of 0950 IST, after ending Wednesday at 7.2115%, as fresh Middle East tensions pushed up oil prices and stoked inflation concerns. | Indian bond investors and traders | S04 | — | OK · values 02 04 0950 17 2 2026 2036 4 6.94% 7.2115% 7.2355% 950",
@@ -207,12 +276,33 @@
         "support": [],
         "purpose": "a separate development, told once"
       },
-      "layout": "split-horizontal",
+      "layout": "annotated-object",
       "medium": "chart",
       "lockedCopy": {
         "heading": "India’s benchmark bond yield rises to 7.2355% in morning trade"
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "kicker": "Bond yield up",
+      "art": "A bond dealer's trading desk in Mumbai with glowing screens showing line charts, hands at a keyboard, cool blue screen light, photographic. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "bond desk",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FDF8FB",
+        "accent": "#96102F"
+      },
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-17-v2/assets/seedream/postmarket-2026-12-17-v2-s5.png"
+      ],
+      "src": "studio/carousels/postmarket-2026-12-17-v2/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17143A",
+        "brand": "#96102F",
+        "swipe": "#17143A",
+        "wmBg": "#FDF8FB",
+        "swipeBg": "#FDF8FB"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -249,7 +339,24 @@
       "kicker": "Gold recovery",
       "art": "Neat stacks of polished gold bars under warm spot lighting, dark vault background, close-up product photograph. No readable text, no numbers, no names, no logos.",
       "motif": "gold bars",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FCE3EF",
+        "accent": "#0A5540"
+      },
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-17-v2/assets/seedream/postmarket-2026-12-17-v2-s6.png"
+      ],
+      "src": "studio/carousels/postmarket-2026-12-17-v2/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17143A",
+        "brand": "#0A5540",
+        "swipe": "#17143A",
+        "wmBg": "#FCE3EF",
+        "swipeBg": "#FCE3EF"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -291,7 +398,24 @@
       ],
       "art": "A clean medical device manufacturing line with workers in caps and coats assembling small devices, bright factory lighting, photographic. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
       "motif": "medtech factory floor",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F3E3FA",
+        "accent": "#5B1FA6"
+      },
+      "seedreamAssets": [
+        "studio/carousels/postmarket-2026-12-17-v2/assets/seedream/postmarket-2026-12-17-v2-s7.png"
+      ],
+      "src": "studio/carousels/postmarket-2026-12-17-v2/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17143A",
+        "brand": "#5B1FA6",
+        "swipe": "#17143A",
+        "wmBg": "#F3E3FA",
+        "swipeBg": "#F3E3FA"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "end",
@@ -310,7 +434,21 @@
       "follow": true,
       "cta": "We’ll show readers tracking bonds what the next yield move means.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#FDF8FB",
+        "accent": "#5B1FA6"
+      },
+      "src": "studio/carousels/postmarket-2026-12-17-v2/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17143A",
+        "brand": "#5B1FA6",
+        "swipe": "#17143A",
+        "wmBg": "#FDF8FB",
+        "swipeBg": "#FDF8FB"
+      },
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {
