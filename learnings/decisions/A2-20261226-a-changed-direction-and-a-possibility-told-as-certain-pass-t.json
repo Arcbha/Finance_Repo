@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-changed-direction-and-a-possibility-told-as-certain-pass-t",
+ "history": [
+  {
+   "at": "2026-12-26T09:34:03+00:00",
+   "status": "REVIEWED",
+   "key": "f08fb92841191936",
+   "reason": "Find the next token and call leaks v2",
+   "finding_commit": "8ea2fb179672686bf47c3ea4567d29bfb9a5331b"
+  }
+ ]
+}

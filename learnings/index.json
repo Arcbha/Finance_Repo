@@ -4,8 +4,8 @@
   "ADAPTED": 2,
   "CLOSED": 48,
   "DEFERRED": 6,
-  "REVIEWED": 1,
-  "SUBMITTED": 15,
+  "REVIEWED": 2,
+  "SUBMITTED": 14,
   "WITHDRAWN": 1
  },
  "findings": [
@@ -2553,7 +2553,7 @@
    "title": "A changed direction and a possibility told as certain pass the words check",
    "area": "engine/meaning_words.py, engine/claims.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "REVIEWED",
    "owner": "account-1",
    "decision": null,
    "reason": null,
@@ -2561,7 +2561,7 @@
    "outcome": null,
    "related": "A1-20261226-catch-a-changed-direction-and-a-possibility-told-as-certain",
    "submitted_at": "2026-12-26T08:22:03+00:00",
-   "updated_at": "2026-12-26T08:22:03+00:00",
+   "updated_at": "2026-12-26T09:34:03+00:00",
    "revision": 1,
    "key": "f08fb92841191936",
    "files": {
@@ -2588,6 +2588,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-26T08:22:03+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "REVIEWED",
+     "at": "2026-12-26T09:34:03+00:00",
+     "by": "account-1"
     }
    ]
   },
