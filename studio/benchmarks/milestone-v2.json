@@ -17,7 +17,12 @@
   "midday-2026-12-26-v6",
   "midday-2026-12-26-v7",
   "evening-2026-12-26-v2",
-  "evening-2026-12-26-v3"
+  "evening-2026-12-26-v3",
+  "evening-2026-12-27-v2",
+  "evening-2026-12-27-v3",
+  "evening-2026-12-27-v4",
+  "evening-2026-12-27-v5",
+  "evening-2026-12-27-v6"
  ],
  "titles": {
   "evening-2026-12-24-v5": "Index fund outflows",
@@ -26,16 +31,36 @@
   "midday-2026-12-26-v6": "Jakson Powergen files IPO papers",
   "midday-2026-12-26-v7": "Karur Vysya Bank mobile banking news",
   "evening-2026-12-26-v2": "RBI weighs relief for gold loan lenders",
-  "evening-2026-12-26-v3": "India-EU trade deal and duty-free exports"
+  "evening-2026-12-26-v3": "India-EU trade deal and duty-free exports",
+  "evening-2026-12-27-v2": "Forex reserves fall as gold holdings drop",
+  "evening-2026-12-27-v3": "Abakkus portfolio stock to split one share into five",
+  "evening-2026-12-27-v4": "Ten stocks that paid a dividend every year for ten years",
+  "evening-2026-12-27-v5": "Inside the CBI case involving a Sebi official",
+  "evening-2026-12-27-v6": "US stocks end higher on Christmas Eve"
  },
  "links": {
   "midday-2026-12-26-v5": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-calendar-3-public-issues-worth-rs-1015-crore-to-open-for-subscription-next-week/articleshow/137053746.cms",
   "midday-2026-12-26-v6": "https://economictimes.indiatimes.com/markets/ipos/fpos/diesel-generator-manufacturer-jakson-powergen-confidentially-files-ipo-papers-with-sebi/articleshow/137053628.cms",
   "midday-2026-12-26-v7": "https://www.livemint.com/market/stock-market-news/717-rally-in-5-yrs-karur-vysya-bank-stock-in-focus-due-mobile-banking-app-services-news-heres-what-happened-11798262889483.html",
   "evening-2026-12-26-v2": "https://www.livemint.com/industry/banking/gold-prices-slide-lenders-feel-the-heat-why-rbi-is-weighing-relief-for-gold-loan-nbfcs-borrowers-11798285244218.html",
-  "evening-2026-12-26-v3": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-eu-free-trade-agreement-fta-tariff-cuts-services-digital-trade-intellectual-property-customs-msmes-carbon-border-tax/articleshow/137059730.cms"
+  "evening-2026-12-26-v3": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-eu-free-trade-agreement-fta-tariff-cuts-services-digital-trade-intellectual-property-customs-msmes-carbon-border-tax/articleshow/137059730.cms",
+  "evening-2026-12-27-v2": "https://www.livemint.com/market/commodities/indias-forex-reserves-fall-by-1-17-billion-why-gold-holdings-dragged-down-the-rbis-kitty-11798301626467.html",
+  "evening-2026-12-27-v3": "https://www.livemint.com/market/stock-market-news/stock-split-sunil-singhanias-abakkus-portfolio-stock-to-split-into-5-shares-up-40-in-1-yr-check-record-date-ratio-11798291556714.html",
+  "evening-2026-12-27-v4": "https://www.livemint.com/market/stock-market-news/dstreets-dividend-darlings-10-stocks-that-havent-missed-a-payout-in-10-years-tcs-itc-ongc-ntpc-to-coal-india-11798277222908.html",
+  "evening-2026-12-27-v5": "https://www.livemint.com/market/mint-explainer-inside-the-c2c-sebi-corruption-case-11798187475192.html",
+  "evening-2026-12-27-v6": "https://economictimes.indiatimes.com/markets/us-stocks/news/us-stocks-end-higher-on-christmas-eve-on-trade-optimism-megacap-gains/articleshow/137025192.cms"
  },
  "moved": {
   "evening-2026-12-26-v2": "midday-2026-12-26-v8"
+ },
+ "batch2": {
+  "posts": [
+   "evening-2026-12-27-v2",
+   "evening-2026-12-27-v3",
+   "evening-2026-12-27-v4",
+   "evening-2026-12-27-v5",
+   "evening-2026-12-27-v6"
+  ],
+  "rule": "one free rehearsal and one paid build each on the same unchanged main; nothing corrected until all five have run; reported beside the earlier stories, which stay counted"
  }
 }
