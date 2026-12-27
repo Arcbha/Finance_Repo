@@ -1,0 +1,110 @@
+diff --git a/engine/clear_copy.py b/engine/clear_copy.py
+index 38d54ab7..84455683 100644
+--- a/engine/clear_copy.py
++++ b/engine/clear_copy.py
+@@ -593,11 +593,51 @@ def spans_twice(slides, pack):
+             for n, x in spans_elsewhere(slides, pack).items()}
+ 
+ 
++A_RANGE = re.compile(r"(?i)\d[\d,.]*\s?(?:%|crore|lakh)?\s?(?:[-–—]|to|and)\s?[₹$]?\s?\d|\b(?:range|band)\b")
++WENT_DOWN = re.compile(r"(?i)\b(?:f[ae]ll\w*|drop\w*|declin\w*|slid\w*|slip\w*|lost|los[es]\w*|lower|down|shed|cut\w*|slump\w*|tumbl\w*|sank|sink\w*|plung\w*|weak\w*|"
++                       r"crash\w*|decreas\w*|reduc\w*|eas\w*|slow\w*|cool\w*|smaller|less)\b|[-−–]\s?\d[\d.,]*\s?%")
++WENT_UP = re.compile(r"(?i)\b(?:r[io]s\w*|gain\w*|up|higher|jump\w*|climb\w*|surg\w*|gr[eo]w\w*|increas\w*|rall\w*|more|add\w*|advanc\w*|record|highest|soar\w*|expand\w*|"
++                     r"doubl\w*|improv\w*|sw[iu]ng\w*|rais\w*|above|hik\w*|widen\w*)\b|\+\s?\d")
++POINTED = {**dict.fromkeys(("range", "band"), A_RANGE), **dict.fromkeys(("amount", "figure", "total", "sum", "number", "level"), re.compile(r"\d")),
++           **dict.fromkeys(("fall", "drop", "decline", "slide", "slump"), WENT_DOWN), **dict.fromkeys(("rise", "gain", "increase", "jump", "growth"), WENT_UP)}
++POINTER = re.compile(rf"\b(?:That|This)\s+(?:(?!is|was|means|does|will|can|has|may|would|could)[a-z-]+\s+)?({'|'.join(POINTED)})\b")
++OLD_NEWS = re.compile(r"(The (?:share |stock )?(?:price|stock|shares)) (fell|rose|dropped|slipped|declined|climbed|jumped|gained) (?:while|as|even though|although|but)\b")
++ABOUT_THE_POST = re.compile(r"(?i)\bshows? (?:this|it|that) next\b|\bnext slide\b")
++
++
++def points_at_nothing(x, before):
++    """what the sentence points at, when nothing before it on the slide is one: "That range is the amount each share received" where no range
++    is told (evening-2026-12-27-v4, E-602) → "That range" or None"""
++    if (m := OLD_NEWS.match(x)) and not re.search(r"\d", x):         # "The price fell while the payout held", and no fall was told
++        return None if (WENT_DOWN if WENT_DOWN.search(m[2]) else WENT_UP).search(before) else m[0]
++    m = POINTER.search(x)
++    return m[0] if m and not POINTED[m[1]].search(f"{before} {x[:m.start()]}") else None
++
++
++TRADE = r"(?:state-run |private |public sector )?(?:refiner|miner|lender|carmaker|airline|drugmaker|steelmaker|insurer|retailer|brokerage|jeweller|chipmaker|power producer|software firm)"
++A_TRADE = re.compile(rf"\b[Aa]n? ({TRADE})\b(?!s| is)")
++
++
++def named_next(slides, n):
++    """a line that leads on to "a refiner" while the next slide is about Indian Oil, the refiner: the reader has not met it (E-602) →
++    [(what stands there, the company)]"""
++    here, then = " ".join(lines(slides[n - 1])), slides[n] if n < len(slides) - 1 else {}
++    who = re.match(r"((?:[A-Z][\w&]+)(?: [A-Z][\w&]+)*)(?:['’]s)? [a-z]", str(then.get("heading") or ""))
++    about = " ".join(lines(then))
++    return [(m[0], who[1]) for m in A_TRADE.finditer(here) if who and who[1] not in here and re.search(rf"\b{m[1].split()[-1]}\b", about)]
++
++
+ def one(n, s, pack):
+     """one slide on its own: period of a % move, the cause and comparison its fact offers, its label"""
+     out, text = [], " ".join(lines(s))
+     ls = [x for x in lines(s) if not is_gift(x)]
+     plain = " ".join(ls)
++    for i, x in enumerate(ls):
++        for y in re.split(r"(?<=[.!?])\s+", x):
++            if at := points_at_nothing(y, " ".join([*ls[:i], x[:x.index(y)]])):
++                out.append(f"“{y[:70]}” points at “{at}”, which this slide never gives: give it, or leave the line out")
++    if m := ABOUT_THE_POST.search(plain):
++        out.append(f"“{m[0]}” is about the post, not the story: say what is told")
+     if m := NOTE.search(plain):
+         out.append(f"“{m[0]}” is a drafting note, not copy: start with the point itself")
+     moved = next((x for x in ls if "%" in x and MOVE.search(re.sub(r"(?i)\b(?:up|down) to\b", " ", x))), None)
+@@ -676,6 +716,8 @@ def read(slides, pack=None, nums=None, slug=""):
+     for n in range(2, last):
+         if labelled and not slides[n - 1].get("kicker"):
+             out.setdefault(n, []).append("no kicker: 2–4 words that name this slide's story")
++        for at, who in named_next(slides, n):
++            out.setdefault(n, []).append(f"“{at}” is {who}, whom the reader has not met: name it")
+         if p := one(n, slides[n - 1], pack):
+             out.setdefault(n, []).extend(p)
+     return {n: list(dict.fromkeys(p)) for n, p in sorted(out.items()) if nums is None or n in nums}
+diff --git a/engine/edition_clock.py b/engine/edition_clock.py
+index 41909ab2..120a84c0 100644
+--- a/engine/edition_clock.py
++++ b/engine/edition_clock.py
+@@ -108,7 +108,7 @@ def line(slug):
+         return ""
+     today = "" if c["last_session"] == c["publication_date"] else " Today has no close yet: call that close yesterday's or by its date, never today's."
+     return (f"DATES: this post is for {day_text(c['publication_date'])}, {SAID[c['market_state']]}. "
+-            f"The last finished session is {day_text(c['last_session'])}.{today} Nothing after {c['data_cutoff'][11:16]} IST that day is known.")
++            f"The last trading day was {day_text(c['last_session'])}.{today} Nothing after {c['data_cutoff'][11:16]} IST that day is known.")
+ 
+ 
+ TODAYS_CLOSE = re.compile(r"(?i)\btoday[’']s\s+(?:\w+\s+)?close\b|\bclosed\b[^.!?;]{0,60}\btoday\b|\btoday\b[^.!?;]{0,40}\bclosed\b")
+diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
+index 4d2a8682..92af03df 100644
+--- a/engine/editorial_coordinator.py
++++ b/engine/editorial_coordinator.py
+@@ -519,7 +519,7 @@ def own_facts(plan, problems, n, again, slug, notes):
+     now = [p for p in again(trial) if TOLD_AGAIN.match(p) or not ((m := re.match(r"slide (\d+): ", p)) and int(m[1]) in moved)]      # its lines are written new
+     now = [p for p in now if not ((m := re.match(r"slide (\d+): \w+ with 0 items", p)) and not any(slides[int(m[1])].get(f) for f in BODY))]     # left to that call
+     hard = [p for p in now if not p.startswith(NOTES)]
+-    if set(hard) - set(problems) or hard and left_to_words(trial, hard, slug, n) is None:
++    if hard and left_to_words(trial, hard, slug, n) is None:          # a new wording point is that call's as well as an old one (E-603)
+         return same
+     for k in moved:
+         print(f"· slide {k}: takes {slides[k]['cite']}, a fact no slide told; the slide words call writes it, no second plan call")
+@@ -919,6 +919,7 @@ def figure_problems(k, slide, fact, key):
+     import edition
+     vals = set(fact_with_values(fact).split(" · values ")[-1].split()) if " · values " in fact_with_values(fact) else set()
+     low = DATES.sub(" date ", fact.lower())          # "18 Dec" is a date, never a figure a label owns
++    low = re.sub(r"\b\d+-(week|day|month|year)\b", r"\1", low)          # nor is the 52 of "touched a 52-week high of ₹4,160.25" (E-603)
+     out = []
+     for kind, text in segments(slide):
+         text = DAY.sub(lambda m: " " * len(m[0]), text)              # "On 18 December" beside "gains of over 18%" is no figure without its "over" (E-464)
+@@ -1036,6 +1037,10 @@ def validate(plan, n, notes, slug="", skeleton=None):
+             out.append(f"slide {k}: fact `{cite}` is {st} in the notes — say what happened, print none of its figures "
+                        f"({', '.join(sorted(figs))})")
+         extra = nums(shown) - nums(edition.in_rupees(fig_meaning.ranges(fact_text(notes, cite)))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
++        if extra:                                                                    # "₹3,225.70" is the fact's "₹3225.70" (E-603)
++            bare = lambda x: re.sub(r"(?<=\d),(?=\d)", "", x)  # noqa: E731
++            held = {bare(x) for x in nums(edition.in_rupees(fig_meaning.ranges(fact_text(notes, cite))))}
++            extra = {x for x in extra if bare(x) not in held}
+         if extra:
+             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
+         else:                       # the engine's own copy checks, exactly as the audit runs them (who, dek length, headline, advice)
