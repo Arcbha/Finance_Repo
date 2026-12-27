@@ -1,9 +1,10 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 2,
+  "ADAPTED": 1,
   "CLOSED": 99,
   "DEFERRED": 10,
+  "IMPLEMENTED": 1,
   "REJECTED": 4,
   "REVIEWED": 6,
   "WITHDRAWN": 3
@@ -6823,15 +6824,17 @@
    "title": "A plan's repeated fact is swapped by code, and slide lines never point at nothing (answers two assignments)",
    "area": "engine/editorial_coordinator.py, engine/clear_copy.py, engine/slide_build.py",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Comes in through PR 817. Corrected: a warning (That rise may not last) was deleted as pointing at nothing; A lender can refuse a top-up was rewritten to the bank of the next slide, a false claim, now only the plan's lead-on line is rewritten. E-602 was taken, yours is E-604",
-   "prs": [],
+   "prs": [
+    817
+   ],
    "outcome": null,
    "related": "A1-20261227-a-plan-with-a-story-of-six-facts-stops-on-repeats-that-code",
    "submitted_at": "2026-12-27T05:34:53+00:00",
-   "updated_at": "2026-12-27T06:13:37+00:00",
+   "updated_at": "2026-12-27T06:26:41+00:00",
    "revision": 1,
    "key": "324bebbf41f70b44",
    "files": {
@@ -6852,6 +6855,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-27T06:13:37+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-27T06:26:41+00:00",
      "by": "account-1"
     }
    ]

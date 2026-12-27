@@ -8,6 +8,15 @@
    "reason": "Comes in through PR 817. Corrected: a warning (That rise may not last) was deleted as pointing at nothing; A lender can refuse a top-up was rewritten to the bank of the next slide, a false claim, now only the plan's lead-on line is rewritten. E-602 was taken, yours is E-604",
    "finding_commit": "a881ff87f756cfe3afa9e3b0fba920004c5ae1ef",
    "reproduced": "yes"
+  },
+  {
+   "at": "2026-12-27T06:26:41+00:00",
+   "status": "IMPLEMENTED",
+   "key": "324bebbf41f70b44",
+   "reason": "Merged in PR 817",
+   "finding_commit": "7ae0bf991a00b372b846552d0a0652d7d8791769",
+   "pr": "817",
+   "commit": "7fccf57a"
   }
  ]
 }
