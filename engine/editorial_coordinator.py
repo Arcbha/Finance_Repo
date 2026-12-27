@@ -519,7 +519,7 @@ def own_facts(plan, problems, n, again, slug, notes):
     now = [p for p in again(trial) if TOLD_AGAIN.match(p) or not ((m := re.match(r"slide (\d+): ", p)) and int(m[1]) in moved)]      # its lines are written new
     now = [p for p in now if not ((m := re.match(r"slide (\d+): \w+ with 0 items", p)) and not any(slides[int(m[1])].get(f) for f in BODY))]     # left to that call
     hard = [p for p in now if not p.startswith(NOTES)]
-    if set(hard) - set(problems) or hard and left_to_words(trial, hard, slug, n) is None:
+    if hard and left_to_words(trial, hard, slug, n) is None:          # a new wording point is that call's as well as an old one (E-603)
         return same
     for k in moved:
         print(f"· slide {k}: takes {slides[k]['cite']}, a fact no slide told; the slide words call writes it, no second plan call")
@@ -919,6 +919,7 @@ def figure_problems(k, slide, fact, key):
     import edition
     vals = set(fact_with_values(fact).split(" · values ")[-1].split()) if " · values " in fact_with_values(fact) else set()
     low = DATES.sub(" date ", fact.lower())          # "18 Dec" is a date, never a figure a label owns
+    low = re.sub(r"\b\d+-(week|day|month|year)\b", r"\1", low)          # nor is the 52 of "touched a 52-week high of ₹4,160.25" (E-603)
     out = []
     for kind, text in segments(slide):
         text = DAY.sub(lambda m: " " * len(m[0]), text)              # "On 18 December" beside "gains of over 18%" is no figure without its "over" (E-464)
@@ -1036,6 +1037,10 @@ def validate(plan, n, notes, slug="", skeleton=None):
             out.append(f"slide {k}: fact `{cite}` is {st} in the notes — say what happened, print none of its figures "
                        f"({', '.join(sorted(figs))})")
         extra = nums(shown) - nums(edition.in_rupees(fig_meaning.ranges(fact_text(notes, cite)))) - nums(" ".join(s.get("worked") or []))      # claims.set_right() worked it out
+        if extra:                                                                    # "₹3,225.70" is the fact's "₹3225.70" (E-603)
+            bare = lambda x: re.sub(r"(?<=\d),(?=\d)", "", x)  # noqa: E731
+            held = {bare(x) for x in nums(edition.in_rupees(fig_meaning.ranges(fact_text(notes, cite))))}
+            extra = {x for x in extra if bare(x) not in held}
         if extra:
             out.append(f"slide {k}: numbers not in fact `{cite}`: {sorted(extra)} — print only numbers that fact holds")
         else:                       # the engine's own copy checks, exactly as the audit runs them (who, dek length, headline, advice)

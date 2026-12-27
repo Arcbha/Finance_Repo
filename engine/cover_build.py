@@ -758,8 +758,10 @@ def preflight(spec, color, slug=None, fit=False):
                     if k.get("wrapped"):
                         out.append(f"{oid}: {k['kind']} — {k['wrapped']} line(s) wrap in the browser: shorten the line, give it "
                                    "width or a smaller size")
-                    if k["kind"] == "claim" and k["h"] > H * CLAIM_SHARE:
-                        out.append(f"{oid}: claim sets {k['h']:.0f} px tall, over {CLAIM_SHARE:.0%} of the cover")
+                    own = next((o for o in spec.get("options") or [] if o.get("id") == oid), {}).get("claim") or {}
+                    tall = max(k["h"], set_height(k["nlines"], int(own.get("size") or 44)))
+                    if k["kind"] == "claim" and tall > H * CLAIM_SHARE:
+                        out.append(f"{oid}: claim sets {tall:.0f} px tall, over {CLAIM_SHARE:.0%} of the cover")
                     if k["widest"] > k["inner"] + 2:
                         out.append(f"{oid}: {k['kind']} — a line sets {k['widest']:.0f} px wide in a {k['inner']:.0f} px block "
                                    f"(measured in the browser): shorten the line, give it width or a smaller size")
