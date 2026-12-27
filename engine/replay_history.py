@@ -477,8 +477,9 @@ def score(rows, results, fast, before):
     out = sorted([r for r in was.values() if r["id"] not in ids] + out, key=lambda r: r["id"])
     fair = [r for r in out if r["original"] not in ("unsaved", "untested")]
     newest = {r["slug"]: r for r in out}
-    worse = [r["id"] for r in out if was.get(r["id"], {}).get("original") in ("cleared", "earlier") and r["original"] in ("open", "other")
-             or not fast and was.get(r["id"], {}).get("completed") and not r["completed"]]
+    worse = [r["id"] for r in out if not r.get("broken") and (           # a replay that broke says nothing about the engine (E-602)
+             was.get(r["id"], {}).get("original") in ("cleared", "earlier") and r["original"] in ("open", "other")
+             or not fast and was.get(r["id"], {}).get("completed") and not r["completed"])]
     return {"about": "Every carousel build since 22 December 2026 whose record in studio/schedule/build says failed or dead (a provider was out), replayed free on the engine of this commit", "engine": git("rev-parse", "--short=9", "HEAD").stdout.strip(),
             "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "full": not fast, "tools": list(TOOLS),
             "original": {k: sum(r["original"] == k for r in out) for k in RESULTS}, "first_list": first_list(out), "builds_failed": len(out), "builds_fair": len(fair),

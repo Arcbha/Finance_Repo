@@ -84,6 +84,7 @@ def test_a_fast_run_keeps_the_last_full_runs_word_on_the_whole_post():
 def test_a_replay_that_broke_is_no_result():
     """the first full run printed PASS with 84 of 84 replays broken by their own set-up"""
     assert card("untested", False, broken=True)["broken"] == [ROW["id"]]
+    assert card("untested", False, card("cleared", True), broken=True)["worse"] == []          # the runner's disk was full, not the engine at fault (E-602)
 
 
 def test_the_list_is_no_saved_session():

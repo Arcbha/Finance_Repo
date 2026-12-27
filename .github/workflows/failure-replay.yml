@@ -43,6 +43,11 @@ jobs:
         with: { python-version: '3.12', cache: pip }
       - uses: actions/download-artifact@v4
         with: { name: list, path: studio/benchmarks }
+      - name: Room
+        run: |
+          # three copies of the studio run side by side: two cards of 27 December lost a build each time to "unable to write new index file" (E-602)
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup || true
+          df -h / | tail -1
       - name: Tools
         run: |
           # a slow apt mirror is dropped after 15 s and every download gets a limit and one more try, as in build-now.yml (E-144, E-161;
