@@ -665,7 +665,12 @@ PREFLIGHT_JS = """() => [...document.querySelectorAll('.lab,.hl,.dk')].map(el =>
     const natural = c.getBoundingClientRect().width; c.style.whiteSpace = ws; c.style.display = '';
     return {w: c.scrollWidth, h, lh, natural};
   });
-  return {kind: {lab: 'label', hl: 'claim', dk: 'dek'}[el.className], x: r.left, y: r.top, w: r.width, h: r.height,
+  // the letters' own boxes, as poster.py's gate reads them: a font is taller than its line (1.21 × the size), so three 140 px lines are
+  // 420 px as a block and 449 px to the gate (evening-2026-12-27-v7, E-598)
+  const set = document.createRange(); set.selectNodeContents(el);
+  const ink = [...set.getClientRects()].filter(q => q.width > 0 && q.height > 0);
+  const tall = ink.length ? Math.max(...ink.map(q => q.bottom)) - Math.min(...ink.map(q => q.top)) : 0;
+  return {kind: {lab: 'label', hl: 'claim', dk: 'dek'}[el.className], x: r.left, y: r.top, w: r.width, h: r.height, tall,
           inner: el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) - parseFloat(getComputedStyle(el).paddingRight),
           widest: Math.max(0, ...lines.map(l => Math.max(l.w, l.natural))),
           wrapped: lines.filter(l => l.h > l.lh * 1.4).length, nlines: lines.length};
@@ -732,7 +737,7 @@ def preflight(spec, color, slug=None, fit=False):
                             k["inner"] = need
                         scale = min(1.0, k["inner"] / k["widest"]) if k["widest"] > k["inner"] + 1 else 1.0
                         if k["kind"] == "claim":
-                            scale = min(scale, H * CLAIM_SHARE / max(1, k["nlines"] * size, k["h"]))      # as it sets: line height and plate too
+                            scale = min(scale, H * CLAIM_SHARE / max(1, k["nlines"] * size, k["h"], k["tall"]))      # as it sets: line height, plate and the letters' own boxes
                         if scale < 0.999 and opt is not None:
                             new = max(MIN_SIZE[k["kind"]], int(size * scale * 0.98))
                             if new < size:
@@ -748,8 +753,8 @@ def preflight(spec, color, slug=None, fit=False):
                     if k.get("wrapped"):
                         out.append(f"{oid}: {k['kind']} — {k['wrapped']} line(s) wrap in the browser: shorten the line, give it "
                                    "width or a smaller size")
-                    if k["kind"] == "claim" and k["h"] > H * CLAIM_SHARE:
-                        out.append(f"{oid}: claim sets {k['h']:.0f} px tall, over {CLAIM_SHARE:.0%} of the cover")
+                    if k["kind"] == "claim" and max(k["h"], k["tall"]) > H * CLAIM_SHARE:
+                        out.append(f"{oid}: claim sets {max(k['h'], k['tall']):.0f} px tall, over {CLAIM_SHARE:.0%} of the cover")
                     if k["widest"] > k["inner"] + 2:
                         out.append(f"{oid}: {k['kind']} — a line sets {k['widest']:.0f} px wide in a {k['inner']:.0f} px block "
                                    f"(measured in the browser): shorten the line, give it width or a smaller size")

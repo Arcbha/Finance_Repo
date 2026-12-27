@@ -4036,3 +4036,28 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: stock, share, scrip, company and firm are never a matter apart from the company. A moved day may stand in two neighbouring sentences when one tells the new day as moved to and the other the old one as the earlier one; swapped, changed or denied days are still refused.
 - Measured on the 406 saved facts of 45 posts: these three change and nothing else.
 - Check: engine/test_moved_day.py.
+
+## E-598 · 2026-12-27 · A bought cover was refused for a headline 17 px too tall
+- Symptom: evening-2026-12-27-v7 stopped at its cover options: "headline occupies over 32% of the cover height". Both pictures were bought.
+- Cause: the free check before the purchase measured the headline's block (three lines of 140 px, 420 px). The gate after it measures the letters' own boxes, about 449 px of the 432 allowed.
+- Rule: the free check measures as the gate does, and sets the type smaller (140 to 131 px here) before a picture is bought.
+- Check: engine/test_fresh_five.py.
+
+## E-599 · 2026-12-27 · Three paid answers were thrown away because none was right as a whole
+- Symptom: evening-2026-12-27-v6 stopped at its slide words. Slide 5 said its figure twice in every answer; slide 7 was too long and gave "0.25", which its fact does not print.
+- Cause: each answer was judged only whole. A good dek stood in one and a good body in another.
+- Rule: before a post stops, code puts the slide together from whole sentences the answers and the plan already hold. The heading stays, a locked dek too; a sentence that points at one that went, or loses a "not" or "may", is no choice; every check has to pass.
+- Check: engine/test_fresh_five.py.
+
+## E-600 · 2026-12-27 · Sub-headings glued to the next sentence cost a post its facts
+- Symptom: evening-2026-12-27-v4 lost three of ten true facts (TCS, HCL Technologies, ONGC), and its slides told about dividends without the figures. Reader score 2.
+- Cause: the page came as "TCSTCS shares closed …" and "share price trendShares of HCLTech …". The figure belonged to a name nobody has. 66 of 173 saved articles have such places.
+- Rule: a sub-heading is let go of the sentence behind it where both halves are words the article prints alone. "HCLTech" and "HCL Technologies" are one name when the article prints both. "Whereas" is no name.
+- Measured on the 430 saved facts of 48 posts: six change, all from lost to confirmed.
+- Check: engine/test_fresh_five.py.
+
+## E-601 · 2026-12-27 · The cover director was never told what the review refuses as seen before
+- Symptom: evening-2026-12-27-v4: the bought cover was refused for "dateline plate over a headline stacked at the cover's foot", which was on the list of resting elements before the cover was ordered.
+- Cause: the director's prompt read that list from fresh-brief.md, which no step writes any more, so it said "none". The printed brief gave numbers in place of names.
+- Rule: the prompt names the resting elements itself, from the same list the review uses.
+- Check: engine/test_fresh_five.py.

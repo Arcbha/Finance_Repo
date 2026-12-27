@@ -20,6 +20,7 @@ briefs. A slide that already has a heading is left alone unless --overwrite. Sli
 """
 import argparse
 import functools
+import itertools
 import json
 import re
 import subprocess
@@ -1488,6 +1489,49 @@ def earlier_answers(slug, spec, todo, free_repairs, unclear, long=None):
     return got
 
 
+LEANS = re.compile(r"(?i)^(?:it|its|that|this|these|those|they|their|he|she|but|so|also|and|then|yet|instead|both|such)\b|\b(?:then|too|also)\b")
+
+
+def whole_parts(text):
+    """the ways to print a text with whole sentences left out: none that points at a sentence that went. The longest first"""
+    lines = [x for x in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", " ".join(text.split())) if x]
+    ways = []
+    for k in range(len(lines), 0, -1):
+        for keep in itertools.combinations(range(len(lines)), k):
+            gone = [i for i in range(len(lines)) if i not in keep]
+            if not any(i - 1 in gone and LEANS.search(lines[i]) for i in keep) and not any(LIMITS.search(lines[i]) for i in gone):
+                ways.append(" ".join(lines[i] for i in keep))
+    return ways
+
+
+def from_answers(s, said, faults, unclear):
+    """the slide's words put together from what its answers and the plan already say, when every answer was refused as it stood: whole
+    sentences only, the heading as it is, a locked dek too. Three paid answers for the US markets post held a good dek and a good body, never
+    in one answer, and the build stopped (evening-2026-12-27-v6, E-599). → True when the slide passes"""
+    if s.get("block") != "para" or not isinstance(s.get("copy"), list):
+        return False
+    text = lambda x: " ".join(y for y in x if isinstance(y, str)) if isinstance(x, list) else str(x or "")  # noqa: E731
+    had = {k: s.get(k) for k in ("dek", "copy")}
+    deks = [str(s.get("dek") or "")] if "dek" in (s.get("lockedCopy") or {}) else [w for a in said for w in whole_parts(text(a.get("dek")))]
+    bodies = [w for a in said for w in whole_parts(text(a.get("copy")))]
+    top, most = words([s.get("heading") or s.get("line")]), copy_limit(s)
+    size = lambda x: words(list(x))  # noqa: E731
+    pairs = sorted({(d, b) for d in deks for b in bodies if d != b and top + size((d, b)) <= most}, key=lambda x: (-size(x), x))
+    spare = None
+    for dek, body in pairs[:200]:
+        s["dek"], s["copy"] = dek, [body]
+        if faults():
+            continue
+        if not unclear():
+            return True
+        spare = spare or (dek, body)
+    if spare:
+        s["dek"], s["copy"] = spare[0], [spare[1]]
+        return True
+    s.update(had)
+    return False
+
+
 NO_SIZE = re.compile(r"(?i)\b(?:19|20)\d\d(?:-\d\d)?\b|\bFY\s?\d\d(?:-\d\d)?\b|\b[QH]\d\b|\b\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b"
                      r"|\b(?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]* \d{1,2}\b")
 
@@ -1579,6 +1623,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             print(f"slide {n}: put right by code: {x}")
     calls, used, keys = 0, {"input": 0, "output": 0}, []
     unchanged, start = set(), {n: json.loads(json.dumps(spec["slides"][n - 1])) for n in todo}
+    said_so = {n: [start[n]] for n in todo}          # the plan's words and every answer's, for from_answers()
     clear, unclear, said = clear_copy.on(slug), {}, {}
     if clear:
         for n in todo:
@@ -1672,6 +1717,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         used["output"] += int(u.get("output_tokens") or 0)
         merge(spec, ask_nums, answer)
         was, fails = fails or {}, free_repairs(ask_nums)
+        for n in ask_nums:
+            said_so[n].insert(0, {k: spec["slides"][n - 1].get(k) for k in ("dek", "copy")})
         if clear and not fails:                     # what a word means goes to the slide that uses it first; every slide passes by now (E-583)
             for x in clear_copy.meaning_first(spec["slides"], lambda n: [*check_all(spec, [n], pack, allowed).get(n, []), *clear_copy.read(spec["slides"], pack, [n], slug).get(n, [])],
                                               todo if drawn else None, writer_next=rnd == 0):
@@ -1708,6 +1755,11 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             else:
                 print(f"slide {n}: the plan's own line is used, the rewrites kept failing")
                 fails = again
+    for n in sorted(fails or {}):
+        if from_answers(spec["slides"][n - 1], said_so[n], lambda n=n: check_all(spec, todo, pack, allowed).get(n),
+                        lambda n=n: clear and clear_copy.read(spec["slides"], pack, [n], slug).get(n)):
+            print(f"slide {n}: put together by code from sentences already written, no answer passed whole")
+            fails = check_all(spec, todo, pack, allowed)
     if not fails:
         if n := claims.add_condition(spec, pack, lambda n: not check_all(spec, todo, pack, allowed)):
             print(f"slide {n}: what the deal still needs is added in the source's words")

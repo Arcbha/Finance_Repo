@@ -22,6 +22,7 @@ import os
 import re
 import sys
 import time
+from collections import Counter
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -264,10 +265,25 @@ def refreshed(d, urls, have):
     return reg
 
 
+SAID_TWICE = re.compile(r"\b([A-Z][A-Za-z&]{2,})(?=\1\b)")
+HEAD_ON = re.compile(r"\b([A-Za-z]*[A-Za-z])([A-Z][a-z]+)\b")
+
+
+def unglued(text):
+    """the article with its sub-headings let go of the sentence behind them: some pages come as "TCSTCS shares closed 0.88% lower" and
+    "share price trendShares of HCLTech", and the company of the figure was a name nobody has (E-600). Cut only where both halves are words
+    the same article prints alone; SpiceJet, HCLTech and PhonePe stay one word"""
+    often = Counter(re.findall(r"(?<![\w-])[A-Za-z]+(?![\w-])", text))
+    alone = set(often)
+    text = SAID_TWICE.sub(r"\1. ", text)
+    known = lambda m: m[2] in alone or m[2].lower() in alone and not m[1][:2].istitle()  # noqa: E731  ("trendShares": "shares" is a word here)
+    return HEAD_ON.sub(lambda m: f"{m[1]}. {m[2]}" if often[m[0]] < 2 and len(m[1]) > 2 and m[1] in alone and known(m) else m[0], text)
+
+
 def source_texts(slug):
     d = folder(slug)
     reg = json.loads((d / "sources.json").read_text()) if (d / "sources.json").is_file() else []
-    return {r["id"]: (d / "sources" / f"{r['id']}.md").read_text() for r in reg
+    return {r["id"]: unglued((d / "sources" / f"{r['id']}.md").read_text()) for r in reg
             if r.get("ok") and (d / "sources" / f"{r['id']}.md").is_file()}
 
 
