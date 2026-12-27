@@ -4028,3 +4028,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: three copies of the studio run side by side on GitHub's machine. Each copy grew by 100 to 130 MB with the neighbours' pictures (E-594). A full disk is the likely cause; the log does not say how much was left.
 - Rule: the workflow first removes the tool sets it never uses and prints the room left. A broken replay is listed as broken, never as worse.
 - Check: engine/test_replay_history.py.
+
+## E-549 · 2026-12-27 · A headline said "keeps ₹30.6 of every ₹100" and left out "as operating profit"
+- Symptom: the live reel flow-2026-12-27 (IRCTC). After depreciation, interest, tax and a one-off IRCTC kept ₹19.8. The label and the line under the headline said operating profit, so the desk passed it.
+- Rule: a headline about profit names it, "operating profit" or "profit". One that doesn't is replaced by the code's own line, with no second call.
+- Check: `title_problems` in engine/flow_build.py, test_title_checks.

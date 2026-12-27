@@ -134,6 +134,12 @@ def test_title_checks():
     assert ok(["It spends ₹58 of every", "₹100 on materials"])                         # no company
     assert ok(["Buy Tata Consumer: it spends", "₹58 of every ₹100"])                   # advice
     assert ok(["A third: Tata Consumer", "spends ₹58 of every ₹100"])                  # 58 is not a third
+    kept = f"₹{b['out']['profit']}"
+    assert ok(["Tata Consumer keeps", f"{kept} of every ₹100"], "profit")              # keeps it as what? (E-549)
+    assert not ok(["Tata Consumer keeps", f"{kept} of every ₹100 as profit"], "profit")
+    o = fb.bands(PACK, reel()["filing"], "B")
+    title = ["Tata Consumer keeps", f"{fb.money(o['out']['operating'], o)} of every ₹100 as profit"]
+    assert fb.title_problems(title, "Tata Consumer", [], "operating", o, 40)           # not the profit, the operating profit
     for point in b["out"]:
         assert not fb.title_problems(fb.own_title("Tata Consumer", point, b, 32), "Tata Consumer", [], point, b, 32)
 
