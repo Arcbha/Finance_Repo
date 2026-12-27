@@ -1,0 +1,148 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No index move in this post: an airline short of money, its flights paused and its BSE trading halted. One warm, loud field with one still object.",
+  "news": "SpiceJet seeks up to ₹55 billion; its auditor resigned in early December; Sebi is investigating the resignation; BSE suspended trading on 10 December 2026.",
+  "brand": "Editor bookmark 20261130-173110-shots-04 (one photographed object on a flat, loud colour) and 20261128-191440-shots-33 (inked figure with heavy shadows).",
+  "sector": "Aviation without the usual sky blue: the aircraft is plain white and violet, with no airline livery.",
+  "moment": "Evening edition on a Sunday: even studio light, no dusk scene and no market-close label.",
+  "hook_word": "'seeks' in plum on coral, about 5:1; the rest of the claim in ink, about 8:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0464",
+   "p0516"
+  ],
+  "how": "p0464: its coral is softened towards apricot for the cover field (#FF9E80) and thinned to a peach tint for inner slides; its yellow is dropped because yellow rests. p0516: its violet is greyed for object paint, its magenta is darkened to a plum text accent, and a pale lilac tint is drawn from the same family."
+ },
+ "theme": "coral-empty-moneybox",
+ "accent": "#FF9E80",
+ "accent_text": "#7A0F4B",
+ "accent_hi": "#C2347F",
+ "counter": "#5B3FC4",
+ "counter_text": "#4B2FB0",
+ "counter_hi": "#7C63DB",
+ "gain": "#0B6B4F",
+ "loss": "#A3163A",
+ "ground": [
+  "#FBFAFD",
+  "#FFDDD0",
+  "#E9E2FA"
+ ],
+ "base": "#FBFAFD",
+ "type": "#1A1730",
+ "type_soft": "#4C4A63",
+ "scrim": "rgba(251,250,253,0.92)",
+ "hairline": "rgba(26,23,48,0.16)",
+ "roles": {
+  "coral": {
+   "hex": "#FF9E80",
+   "role": "Cover FIELD on both options and small object paint inside; carries type and accent_text only, never type_soft."
+  },
+  "plum": {
+   "hex": "#7A0F4B",
+   "role": "The tension word on the cover and key words on inner slides."
+  },
+  "violet": {
+   "hex": "#5B3FC4",
+   "role": "OBJECT paint: the aircraft's tail and engines, the captain's uniform; also rules and markers on inner slides."
+  },
+  "peach": {
+   "hex": "#FFDDD0",
+   "role": "Inner-slide ground for the slides about money and the echo."
+  },
+  "lilac": {
+   "hex": "#E9E2FA",
+   "role": "Inner-slide ground for the slides about the regulator and the exchange."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1A1730",
+  "wordmark": "#1A1730",
+  "date": "#1A1730",
+  "note": "Ink chrome on every slide, no box behind Swipe. The coral field stays clear behind the wordmark band."
+ },
+ "explainer": {
+  "ground": [
+   "#FBFAFD",
+   "#E9E2FA"
+  ],
+  "type": "#1A1730",
+  "type_soft": "#4C4A63",
+  "accent_role": "7A0F4B for the key word",
+  "counter_role": "4B2FB0 for markers and secondary labels",
+  "hairline": "rgba(26,23,48,0.16)"
+ },
+ "seedream": "Bold hand-inked editorial illustration, confident black contour lines of varied weight, large flat colour shapes, solid graphic shadows, light print grain; flat coral-apricot ground, violet, plum and white paint; no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless flat coral-apricot backdrop, large soft key light from upper left, one soft shadow, crisp glazed ceramic highlights, white and violet object; no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FF9E80",
+    "accent": "#7A0F4B"
+   },
+   "note": "Both covers: coral field, ink type, plum tension word, white and violet subject."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBFAFD",
+    "accent": "#7A0F4B"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFDDD0",
+    "accent": "#7A0F4B"
+   },
+   "note": "Echo slide: the cover object returns in a new pose."
+  },
+  "4": {
+   "palette": {
+    "ground": "#E9E2FA",
+    "accent": "#4B2FB0"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FBFAFD",
+    "accent": "#A3163A"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E9E2FA",
+    "accent": "#4B2FB0"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FFDDD0",
+    "accent": "#7A0F4B"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FBFAFD",
+    "accent": "#7A0F4B"
+   }
+  }
+ },
+ "rhythm": "1 coral · 2 paper · 3 peach · 4 lilac · 5 paper · 6 lilac · 7 peach · 8 paper",
+ "rejected": "Aqua, amber, sky blue and rose fields (all on recent covers); pale yellow and pale green inner grounds (recent); red and yellow together (too close to an airline livery); cream, tan and near-black grounds (house rule).",
+ "approved": [
+  "#1A1730",
+  "#4C4A63",
+  "#FF9E80",
+  "#7A0F4B",
+  "#5B3FC4",
+  "#4B2FB0",
+  "#FFDDD0",
+  "#E9E2FA",
+  "#FBFAFD",
+  "#A3163A",
+  "#0B6B4F"
+ ],
+ "madeBy": "creative-director"
+}

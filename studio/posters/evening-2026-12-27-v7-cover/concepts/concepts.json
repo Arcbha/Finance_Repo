@@ -1,0 +1,28 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "Cap in hand",
+   "idea": "An airline captain holds out his upturned, empty cap with both hands. The airline is asking for money, and nothing is in the cap yet.",
+   "beats": "Read the claim at left, meet the captain's face at right, then follow his arms down to the big empty cap.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-27-v7-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build"
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The empty money box",
+   "idea": "A glazed ceramic airliner is a money box with a coin slot in its back. Two hands tip it to check for savings, and nothing comes out.",
+   "beats": "The huge claim gives the sum, the aeroplane money box gives the reason, and the dek adds the auditor's exit.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-27-v7-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build"
+  }
+ ],
+ "chosen": "c",
+ "why": "The aeroplane money box says airline and money in one object that reads at phone size. The hero claim carries the checkable figure, and two hands tilting one large thing is a simple movement to film. It also gives slide 3 a clear second act: someone tries to look inside and cannot find enough."
+}

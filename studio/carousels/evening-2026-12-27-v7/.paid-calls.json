@@ -1,0 +1,280 @@
+{
+ "facts-ee1a237d590fc0396f44": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-27T04:37:12+00:00",
+  "req": "build-20261227-091632-evening-2026-12-27-v7",
+  "attempt": "52057190099.1",
+  "reply": {
+   "id": "ddc09173-d638-4530-9199-fa8a53acd7f8",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Sebi Chairman Tuhin Kanta Pandey said on 22 December 2026 that the regulator is investigating the resignation of SpiceJet's auditors.\", \"who\": \"SpiceJet shareholders and retail investors\", \"sources\": [\"S01\"], \"why\": \"The airline's auditor resigned in early December citing persistent inability to obtain sufficient audit evidence.\", \"background\": \"Sebi is India's markets regulator; SpiceJet is a Gurgaon-based, cash-strapped airline.\", \"compare\": \"\"}, {\"id\": \"F02\", \"text\": \"SpiceJet's auditor resigned in early December, citing a persistent inability to obtain sufficient audit evidence.\", \"who\": \"SpiceJet shareholders and retail investors\", \"sources\": [\"S01\"], \"why\": \"The auditor cited a persistent inability to obtain sufficient audit evidence.\", \"background\": \"SpiceJet is a Gurgaon-based airline facing a Sebi probe into its auditor's resignation.\", \"compare\": \"\"}, {\"id\": \"F03\", \"text\": \"SpiceJet is seeking to raise up to 55 billion rupees ($596.66 million) to shore up its finances.\", \"who\": \"SpiceJet shareholders and retail investors\", \"sources\": [\"S01\"], \"why\": \"The cash-strapped airline is seeking funds to shore up its finances.\", \"background\": \"SpiceJet is a Gurgaon-based airline whose auditors resigned in early December.\", \"compare\": \"\"}, {\"id\": \"F04\", \"text\": \"BSE suspended trading in SpiceJet's shares on 10 December 2026, and the halt remains in place after the Securities Appellate Tribunal rejected the airline's challenge.\", \"who\": \"SpiceJet shareholders and retail investors\", \"sources\": [\"S01\"], \"why\": \"The Securities Appellate Tribunal rejected the airline's challenge to the trading halt.\", \"background\": \"BSE is the exchange where SpiceJet's shares are listed; the Tribunal hears appeals against Sebi and exchange orders.\", \"compare\": \"\"}, {\"id\": \"F05\", \"text\": \"SpiceJet last week extended the suspension of its scheduled flights until 31 December 2026.\", \"who\": \"SpiceJet shareholders and retail investors\", \"sources\": [\"S01\"], \"why\": \"The airline extended its suspension of scheduled flights.\", \"background\": \"SpiceJet is a Gurgaon-based airline already under a trading halt on BSE.\", \"compare\": \"\"}, {\"id\": \"F06\", \"text\": \"Sebi is examining SpiceJet's accounts and financial results over the past couple of years and assessing the use of company funds.\", \"who\": \"SpiceJet shareholders and retail investors\", \"sources\": [\"S01\"], \"why\": \"Sebi was reported to be examining the carrier's accounts and use of company funds.\", \"background\": \"Sebi is India's markets regulator; SpiceJet is a Gurgaon-based airline.\", \"compare\": \"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 747,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 634,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-fb6986524d74812c6c6a": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-27T04:37:20+00:00",
+  "req": "build-20261227-091632-evening-2026-12-27-v7",
+  "attempt": "52057190099.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F03\", \"why\": \"The funding target shows how much cash the airline is seeking, not what it secured.\"},\n    {\"key\": \"F02\", \"why\": \"The auditor’s reason explains why the resignation matters beyond a change of firm.\"},\n    {\"key\": \"F01\", \"why\": \"The regulator’s confirmation establishes that the resignation is under investigation.\"},\n    {\"key\": \"F04\", \"why\": \"The trading halt limits what shareholders can do on BSE.\"},\n    {\"key\": \"F06\", \"why\": \"The scope shows which financial records and spending the regulator is checking.\"},\n    {\"key\": \"F05\", \"why\": \"The flight suspension gives a dated point to watch for a change in operations.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"How much cash is SpiceJet Limited seeking?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"A funding target is not cash in the bank.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"The regulator’s investigation follows the auditor’s departure; it is not a finding against the airline.\"\n    },\n    \"REHOOK 1\": \"The departure prompted a separate check.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"The trading halt limits what shareholders can do on BSE, while the probe examines accounts and spending.\"\n    },\n    \"CLOSING\": \"A restart would show scheduled services are operating again.\",\n    \"CTA\": \"Follow The Rupee Magazine as the audit probe develops.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F03\",\n      \"who\": \"\",\n      \"heading\": \"How much cash is SpiceJet Limited seeking?\",\n      \"dek\": \"The Gurgaon-based airline needs funds to shore up its finances. Its auditor resigned in early December.\",\n      \"block\": \"para\",\n      \"copy\": [\"The funding target and the audit resignation tell you different things.\"],\n      \"picture\": {\n        \"subject\": \"A SpiceJet Limited passenger aircraft on the apron, with no lettering visible\",\n        \"kind\": \"product\",\n        \"why\": \"Shows the airline at the centre of the story.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F03\",\n      \"who\": \"\",\n      \"heading\": \"SpiceJet Limited seeks up to ₹55 billion\",\n      \"dek\": \"The funding target does not tell you what borrowing would cost.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Status\", \"value\": \"Seeking funds\"},\n        {\"name\": \"Purpose\", \"value\": \"Shore up finances\"}\n      ],\n      \"kind\": \"number\",\n      \"openLine\": \"But the funding target tells you nothing about why the auditor left.\",\n      \"pays\": \"Gives the maximum amount the airline is seeking\",\n      \"picture\": {\n        \"subject\": \"A SpiceJet Limited passenger aircraft parked at a gate, markings out of view\",\n        \"kind\": \"product\",\n        \"why\": \"Keeps the funding figure tied to the airline.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"SpiceJet Limited’s auditor resigns\",\n      \"dek\": \"The firm said it repeatedly couldn’t get enough evidence to check the accounts.\",\n      \"block\": \"para\",\n      \"copy\": [\"The departure prompted a separate check.\"],\n      \"kind\": \"sentence\",\n      \"openLine\": \"The departure prompted a separate check.\",\n      \"pays\": \"Explains why the auditor left\",\n      \"picture\": {\n        \"subject\": \"An empty chair at a desk with a closed, unmarked folder\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Represents the auditor’s departure without inventing an audit document.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Sebi investigates SpiceJet Limited’s audit resignation\",\n      \"dek\": \"Tuhin Kanta Pandey confirmed the probe on 22 December 2026. Opening an investigation is not a finding.\",\n      \"block\": \"para\",\n      \"copy\": [\"A separate decision affects whether the shares can trade.\"],\n      \"kind\": \"photo\",\n      \"openLine\": \"A separate decision affects whether the shares can trade.\",\n      \"pays\": \"Identifies who is checking the resignation and distinguishes a probe from a finding\",\n      \"picture\": {\n        \"subject\": \"Sebi chair Tuhin Kanta Pandey, with no signage in frame\",\n        \"kind\": \"leader\",\n        \"why\": \"Shows the official who confirmed the investigation.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F04\",\n      \"who\": \"SpiceJet Limited shareholders\",\n      \"heading\": \"BSE halts trading in SpiceJet Limited shares\",\n      \"dek\": \"SpiceJet Limited’s shareholders still can’t trade on BSE after the tribunal rejected the airline’s challenge.\",\n      \"block\": \"para\",\n      \"copy\": [\"The halt began on 10 December 2026. The probe goes beyond the resignation.\"],\n      \"kind\": \"data-art\",\n      \"openLine\": \"The probe goes beyond the resignation.\",\n      \"pays\": \"Explains what the separate trading decision changes for shareholders\",\n      \"picture\": {\n        \"subject\": \"BSE’s exchange building with signs and ticker displays out of frame\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the exchange where trading was halted.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"\",\n      \"heading\": \"Sebi checks how SpiceJet Limited used funds\",\n      \"dek\": \"India’s markets regulator is also examining accounts and reported results from the past couple of years.\",\n      \"block\": \"bullets\",\n      \"items\": [\"What the accounts record\", \"What the airline reported\", \"Where company money went\"],\n      \"kind\": \"answer\",\n      \"pays\": \"Shows that the review covers past results and how company funds were used\",\n      \"picture\": {\n        \"subject\": \"A SpiceJet Limited aircraft at a service stand, with no readable markings\",\n        \"kind\": \"product\",\n        \"why\": \"Shows the business whose records are under review without depicting an invented filing.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F05\",\n      \"who\": \"\",\n      \"heading\": \"SpiceJet Limited extends its flight suspension\",\n      \"dek\": \"The pause runs through 31 December 2026. A restart would show scheduled services are operating again.\",\n      \"kind\": \"sentence\",\n      \"pays\": \"Gives the next dated point to watch for a change in operations\",\n      \"picture\": {\n        \"subject\": \"A parked SpiceJet Limited aircraft without visible lettering\",\n        \"kind\": \"product\",\n        \"why\": \"Shows the aircraft affected by the pause in scheduled services.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F06\",\n      \"who\": \"\",\n      \"heading\": \"Follow The Rupee Magazine as the audit probe develops.\",\n      \"dek\": \"See what the review of SpiceJet Limited’s accounts turns up.\",\n      \"picture\": {\n        \"subject\": \"A close-up of a SpiceJet Limited aircraft engine with no readable markings\",\n        \"kind\": \"product\",\n        \"why\": \"Keeps the final slide on the airline.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to see why audit evidence matters.\",\n    \"last\": \"Follow The Rupee Magazine as the audit probe develops.\"\n  },\n  \"caption\": \"SpiceJet Limited needs cash, but its auditor left because it couldn’t get enough evidence.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"case-file\",\n    \"shapeWhy\": \"The funding target opens the case, and each clue leads to what the regulator is actually checking.\",\n    \"companies\": [\"SpiceJet Limited\"],\n    \"effect\": {\n      \"slide\": 2,\n      \"text\": \"The funding target does not tell you what borrowing would cost.\"\n    },\n    \"insight\": {\n      \"line\": \"A funding target is not cash in the bank.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"up to ₹55 billion\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"SpiceJet Limited seeks up to ₹55 billion\",\n      \"slide\": 2\n    },\n    \"screenshot\": {\n      \"slide\": 5,\n      \"why\": \"It names the airline, the exchange, the start date and why the trading halt still matters.\"\n    }\n  }\n}"
+ },
+ "slides-f836b999b61575177a8d": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-27T04:38:19+00:00",
+  "req": "build-20261227-091632-evening-2026-12-27-v7",
+  "attempt": "52057190099.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "Funding gap",
+     "heading": "SpiceJet Limited seeks up to ₹55 billion",
+     "dek": "The funding target does not tell you what borrowing would cost.",
+     "block": "para",
+     "copy": [
+      "The airline wants about $596.66 million.",
+      "That is to shore up finances weakened by repeated cash shortfalls."
+     ],
+     "answers": {
+      "what": "SpiceJet Limited is seeking to raise up to 55 billion rupees, or $596.66 million.",
+      "why": "The cash-strapped airline wants to shore up its finances.",
+      "care": "A funding target is a plan, not money in hand; borrowing cost is still unknown.",
+      "compared_with": null,
+      "fact": "F03"
+     },
+     "picture": {
+      "subject": "A SpiceJet aircraft on the ground at an airport gate",
+      "kind": "product",
+      "why": "The plane is the asset the airline is trying to keep flying while it seeks funds.",
+      "medium": "clean editorial illustration with soft grain, warm light and grounded shadows"
+     },
+     "art": "A commercial passenger jet on an apron at an airport gate, viewed from the side in warm late-afternoon light, airport buildings and ground vehicles behind, shallow depth of field, clean editorial illustration with soft grain and natural shadows, no text, no logos",
+     "motif": "a grounded aircraft"
+    },
+    "3": {
+     "layout": "quote-portrait",
+     "kicker": "Audit evidence",
+     "heading": "SpiceJet Limited’s auditor resigns",
+     "dek": "The firm said it repeatedly couldn’t get enough evidence to check the accounts.",
+     "block": "para",
+     "copy": [
+      "Audit evidence is the paperwork and records an auditor checks.",
+      "The auditor said it could not get enough of it in early December."
+     ],
+     "answers": {
+      "what": "SpiceJet Limited's auditor resigned in early December.",
+      "why": "It cited a persistent inability to obtain sufficient audit evidence.",
+      "care": "When an auditor cannot check the books, the reliability of reported numbers is less clear.",
+      "compared_with": null,
+      "fact": "F02"
+     },
+     "picture": {
+      "subject": "A close view of an aircraft inspection checklist on a clipboard beside a maintenance worker’s gloved hand",
+      "kind": "literal",
+      "why": "Showing careful checking makes the auditor’s missing evidence concrete.",
+      "medium": "clean editorial illustration with soft grain, warm light and grounded shadows"
+     },
+     "art": "A maintenance worker’s gloved hand holding a clipboard with a blank inspection checklist beside an aircraft engine cowling, close-up, warm hangar light, clean editorial illustration with soft grain and grounded shadows, no text, no logos",
+     "motif": "a checked-off aircraft checklist"
+    },
+    "4": {
+     "layout": "full-bleed-caption",
+     "kicker": "Regulator probe",
+     "heading": "Sebi investigates SpiceJet Limited’s audit resignation",
+     "dek": "Tuhin Kanta Pandey confirmed the probe on 22 December 2026. Opening an investigation is not a finding.",
+     "block": "para",
+     "copy": [
+      "Sebi is India’s markets regulator.",
+      "It is investigating the auditor’s resignation at SpiceJet Limited."
+     ],
+     "answers": {
+      "what": "Sebi Chairman Tuhin Kanta Pandey said on 22 December 2026 that the regulator is investigating SpiceJet's auditor resignation.",
+      "why": "The auditor resigned in early December citing persistent inability to obtain sufficient audit evidence.",
+      "care": "A probe can raise questions about the reliability of financial disclosures; it is not a verdict.",
+      "compared_with": null,
+      "fact": "F01"
+     },
+     "picture": {
+      "subject": "SpiceJet aircraft parked on an airport apron with regulator investigators walking nearby",
+      "kind": "place",
+      "why": "The airport is where the airline’s operations and the audit questions meet.",
+      "medium": "clean editorial illustration with soft grain, warm light and grounded shadows"
+     },
+     "art": "A commercial passenger jet parked at an airport apron, two investigators in plain clothes walking toward it with folders, early morning light, wide composition, clean editorial illustration with soft grain and grounded shadows, no text, no logos",
+     "motif": "a regulator’s walk on the apron"
+    },
+    "5": {
+     "layout": "statement",
+     "kicker": "Trading halted",
+     "heading": "BSE halts trading in SpiceJet Limited shares",
+     "dek": "SpiceJet Limited’s shareholders still can’t trade on BSE after the tribunal rejected the airline’s challenge.",
+     "block": "para",
+     "copy": [
+      "The halt began on 10 December 2026.",
+      "The Securities Appellate Tribunal rejected SpiceJet Limited’s challenge, so the halt remains in place."
+     ],
+     "answers": {
+      "what": "BSE suspended trading in SpiceJet Limited’s shares on 10 December 2026, and the halt remains in place.",
+      "why": "The Securities Appellate Tribunal rejected the airline’s challenge.",
+      "care": "SpiceJet Limited shareholders cannot buy or sell the shares on BSE while the halt stays.",
+      "compared_with": null,
+      "fact": "F04"
+     },
+     "picture": {
+      "subject": "A stock exchange trading screen showing a suspended stock row",
+      "kind": "market",
+      "why": "A halted listing is best shown as the screen where the shares would otherwise trade.",
+      "medium": "clean editorial illustration with soft grain, warm light and grounded shadows"
+     },
+     "art": "A stock exchange trading terminal screen with one row highlighted as suspended, blurred market floor behind, cool screen light with warm room glow, clean editorial illustration with soft grain and grounded shadows, no text, no logos, no readable numbers",
+     "motif": "a suspended stock row"
+    },
+    "6": {
+     "layout": "centered-poster",
+     "kicker": "Books under review",
+     "heading": "Sebi checks how SpiceJet Limited used funds",
+     "dek": "India’s markets regulator is also examining accounts and reported results from the past couple of years.",
+     "block": "bullets",
+     "bullets": [
+      "Sebi is reviewing accounts from the past couple of years.",
+      "Sebi is checking how company funds were used.",
+      "Sebi is reading reported results for the same period."
+     ],
+     "answers": {
+      "what": "Sebi is examining SpiceJet Limited’s accounts and financial results over the past couple of years and assessing the use of company funds.",
+      "why": null,
+      "care": "The review looks at past numbers, so the reliability of those reports is in question until it is finished.",
+      "compared_with": "the past couple of years",
+      "fact": "F06"
+     },
+     "picture": {
+      "subject": "An airline finance office desk with ledgers and a model aircraft",
+      "kind": "place",
+      "why": "The funds and accounts were managed in the airline’s finance office.",
+      "medium": "clean editorial illustration with soft grain, warm light and grounded shadows"
+     },
+     "art": "An airline finance office desk with stacked ledgers, a small model passenger aircraft, a desk lamp casting warm light, files and calculator, over-the-shoulder view, clean editorial illustration with soft grain and grounded shadows, no readable text",
+     "motif": "ledgers beside a model plane"
+    },
+    "7": {
+     "layout": "stack-bottom",
+     "kicker": "Flights paused",
+     "heading": "SpiceJet Limited extends its flight suspension",
+     "dek": "The pause runs through 31 December 2026. A restart would show scheduled services are operating again.",
+     "block": "para",
+     "copy": [
+      "SpiceJet Limited’s scheduled flights are suspended until 31 December 2026.",
+      "Check the airline’s flight status before planning travel in that period."
+     ],
+     "answers": {
+      "what": "SpiceJet Limited extended the suspension of its scheduled flights until 31 December 2026.",
+      "why": null,
+      "care": "Passengers with SpiceJet bookings in that period should check flight status before travel.",
+      "compared_with": null,
+      "fact": "F05"
+     },
+     "picture": {
+      "subject": "A SpiceJet aircraft parked at a quiet airport gate with no passengers boarding",
+      "kind": "place",
+      "why": "An empty gate shows the scheduled service pause plainly.",
+      "medium": "clean editorial illustration with soft grain, warm light and grounded shadows"
+     },
+     "art": "A commercial passenger jet parked at an empty airport gate at dusk, jet bridge retracted, no passengers in the terminal, soft warm gate lights, wide composition, clean editorial illustration with soft grain and grounded shadows, no text, no logos",
+     "motif": "an empty gate"
+    }
+   },
+   {
+    "input_tokens": 1980,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2023,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-4ceb910f96ffe32f0078": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-27T04:38:37+00:00",
+  "req": "build-20261227-091632-evening-2026-12-27-v7",
+  "attempt": "52057190099.1",
+  "reply": [
+   {
+    "3": {
+     "copy": [
+      "Auditors check a company’s records for evidence.",
+      "In early December, SpiceJet’s auditor resigned, citing a persistent shortfall in that evidence."
+     ]
+    },
+    "4": {
+     "copy": [
+      "Sebi is India’s markets regulator.",
+      "Its probe follows the auditor’s early-December resignation, which cited a persistent shortfall in audit evidence."
+     ]
+    },
+    "6": {
+     "bullets": [
+      "Sebi is reviewing accounts from the past couple of years.",
+      "It is also reading reported results for the same period.",
+      "The check covers how the airline spent company money."
+     ]
+    },
+    "7": {
+     "copy": [
+      "SpiceJet last week extended the pause on scheduled services, which now runs to 31 December 2026."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1732,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 201,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-de207d077eabc1b15a45": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-27T04:38:55+00:00",
+  "req": "build-20261227-091632-evening-2026-12-27-v7",
+  "attempt": "52057190099.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No index move in this post: an airline short of money, its flights paused and its BSE trading halted. One warm, loud field with one still object.\",\"news\":\"SpiceJet seeks up to ₹55 billion; its auditor resigned in early December; Sebi is investigating the resignation; BSE suspended trading on 10 December 2026.\",\"brand\":\"Editor bookmark 20261130-173110-shots-04 (one photographed object on a flat, loud colour) and 20261128-191440-shots-33 (inked figure with heavy shadows).\",\"sector\":\"Aviation without the usual sky blue: the aircraft is plain white and violet, with no airline livery.\",\"moment\":\"Evening edition on a Sunday: even studio light, no dusk scene and no market-close label.\",\"hook_word\":\"'seeks' in plum on coral, about 5:1; the rest of the claim in ink, about 8:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0464\",\"p0516\"],\"how\":\"p0464: its coral is softened towards apricot for the cover field (#FF9E80) and thinned to a peach tint for inner slides; its yellow is dropped because yellow rests. p0516: its violet is greyed for object paint, its magenta is darkened to a plum text accent, and a pale lilac tint is drawn from the same family.\"},\"theme\":\"coral-empty-moneybox\",\"accent\":\"#FF9E80\",\"accent_text\":\"#7A0F4B\",\"accent_hi\":\"#C2347F\",\"counter\":\"#5B3FC4\",\"counter_text\":\"#4B2FB0\",\"counter_hi\":\"#7C63DB\",\"gain\":\"#0B6B4F\",\"loss\":\"#A3163A\",\"ground\":[\"#FBFAFD\",\"#FFDDD0\",\"#E9E2FA\"],\"base\":\"#FBFAFD\",\"type\":\"#1A1730\",\"type_soft\":\"#4C4A63\",\"scrim\":\"rgba(251,250,253,0.92)\",\"hairline\":\"rgba(26,23,48,0.16)\",\"roles\":{\"coral\":{\"hex\":\"#FF9E80\",\"role\":\"Cover FIELD on both options and small object paint inside; carries type and accent_text only, never type_soft.\"},\"plum\":{\"hex\":\"#7A0F4B\",\"role\":\"The tension word on the cover and key words on inner slides.\"},\"violet\":{\"hex\":\"#5B3FC4\",\"role\":\"OBJECT paint: the aircraft's tail and engines, the captain's uniform; also rules and markers on inner slides.\"},\"peach\":{\"hex\":\"#FFDDD0\",\"role\":\"Inner-slide ground for the slides about money and the echo.\"},\"lilac\":{\"hex\":\"#E9E2FA\",\"role\":\"Inner-slide ground for the slides about the regulator and the exchange.\"}},\"chromeColors\":{\"swipe\":\"#1A1730\",\"wordmark\":\"#1A1730\",\"date\":\"#1A1730\",\"note\":\"Ink chrome on every slide, no box behind Swipe. The coral field stays clear behind the wordmark band.\"},\"explainer\":{\"ground\":[\"#FBFAFD\",\"#E9E2FA\"],\"type\":\"#1A1730\",\"type_soft\":\"#4C4A63\",\"accent_role\":\"7A0F4B for the key word\",\"counter_role\":\"4B2FB0 for markers and secondary labels\",\"hairline\":\"rgba(26,23,48,0.16)\"},\"seedream\":\"Bold hand-inked editorial illustration, confident black contour lines of varied weight, large flat colour shapes, solid graphic shadows, light print grain; flat coral-apricot ground, violet, plum and white paint; no text, no letters, no logos\",\"seedream_c\":\"Real studio still-life photograph, seamless flat coral-apricot backdrop, large soft key light from upper left, one soft shadow, crisp glazed ceramic highlights, white and violet object; no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#FF9E80\",\"accent\":\"#7A0F4B\"},\"note\":\"Both covers: coral field, ink type, plum tension word, white and violet subject.\"},\"2\":{\"palette\":{\"ground\":\"#FBFAFD\",\"accent\":\"#7A0F4B\"}},\"3\":{\"palette\":{\"ground\":\"#FFDDD0\",\"accent\":\"#7A0F4B\"},\"note\":\"Echo slide: the cover object returns in a new pose.\"},\"4\":{\"palette\":{\"ground\":\"#E9E2FA\",\"accent\":\"#4B2FB0\"}},\"5\":{\"palette\":{\"ground\":\"#FBFAFD\",\"accent\":\"#A3163A\"}},\"6\":{\"palette\":{\"ground\":\"#E9E2FA\",\"accent\":\"#4B2FB0\"}},\"7\":{\"palette\":{\"ground\":\"#FFDDD0\",\"accent\":\"#7A0F4B\"}},\"8\":{\"palette\":{\"ground\":\"#FBFAFD\",\"accent\":\"#7A0F4B\"}}},\"rhythm\":\"1 coral · 2 paper · 3 peach · 4 lilac · 5 paper · 6 lilac · 7 peach · 8 paper\",\"rejected\":\"Aqua, amber, sky blue and rose fields (all on recent covers); pale yellow and pale green inner grounds (recent); red and yellow together (too close to an airline livery); cream, tan and near-black grounds (house rule).\",\"approved\":[\"#1A1730\",\"#4C4A63\",\"#FF9E80\",\"#7A0F4B\",\"#5B3FC4\",\"#4B2FB0\",\"#FFDDD0\",\"#E9E2FA\",\"#FBFAFD\",\"#A3163A\",\"#0B6B4F\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Cap in hand\",\"idea\":\"An airline captain holds out his upturned, empty cap with both hands. The airline is asking for money, and nothing is in the cap yet.\",\"beats\":\"Read the claim at left, meet the captain's face at right, then follow his arms down to the big empty cap.\",\"alt\":\"Inked illustration of an airline captain in a violet uniform holding out an empty upturned cap on a coral background.\",\"art\":{\"prompt\":\"Bold hand-inked editorial illustration, portrait 4:5. A fictional middle-aged Indian airline captain in a plain violet uniform jacket, white shirt and dark plum tie stands on the right side of the frame, seen from the thighs up, his head and body kept within the right 38 percent. He leans slightly forward and holds out a very large upturned white-and-violet peaked pilot cap with both hands, towards the lower left. The cap is empty, its dark inside clearly visible, and it fills the lower centre of the frame below 72 percent of the height. His expression is hopeful and a little embarrassed. Confident black contour lines of varied weight, large flat colour shapes, solid graphic shadows, light print grain. The background is one flat, empty coral-apricot colour, hex FF9E80. The left 58 percent of the frame, from the top down to 70 percent of the height, is completely empty flat background. The top 10 percent of the frame is empty. Plain uniform with no badges or insignia, no text, no letters, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-33/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"27 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"SpiceJet\",\"*seeks*\",\"up to\",\"₹55 billion\"],\"x\":60,\"y\":222,\"w\":580,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The airline needs money\",\"to shore up its\",\"finances. Its auditor\",\"resigned in early\",\"December.\"],\"x\":60,\"y\":650,\"w\":540,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Hand-inked editorial illustration with flat colour\",\"kept\":\"Heavy black contours, a suited figure drawn large, and solid graphic shadows from the bookmark.\",\"fresh\":\"A new character, a single flat coral field, and an empty cap as the story's object.\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"No offered picture shows an airline short of money. The closest in mood, 20261130-173110-shots-25, carries printed percentages that would read as false figures here.\",\"taste\":{\"from\":\"20261128-191440-shots-33\",\"took\":\"The heavy ink line, the large suited figure and the flat blocks of shadow.\"}}},\"motion\":{\"action\":\"The captain's two hands slowly tilt the big empty cap a few degrees towards us and ease it back level, in one steady repeating movement.\",\"still\":\"The captain's face and body, the coral ground and all the text fields stay still.\"},\"echo\":{\"element\":\"The airline captain with his cap\",\"s3\":\"Cap tucked under one arm, the captain holds open a large ring binder and finds no pages inside.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The empty money box\",\"idea\":\"A glazed ceramic airliner is a money box with a coin slot in its back. Two hands tip it to check for savings, and nothing comes out.\",\"beats\":\"The huge claim gives the sum, the aeroplane money box gives the reason, and the dek adds the auditor's exit.\",\"alt\":\"Studio photograph of two hands tilting a white and violet ceramic aeroplane money box on a coral background.\",\"art\":{\"prompt\":\"Real studio still-life photograph, portrait 4:5. One large glossy white ceramic money box shaped like a chubby passenger airliner, with a violet tail fin and violet engines, and one clear dark coin slot cut into the top of its fuselage. It is seen from the side and slightly above, nose pointing left, and spans about 75 percent of the frame width. Two adult Indian hands with plain violet sleeves enter from the left and right edges and hold it firmly at the nose and the tail, tilting it slightly. No coins anywhere. The aeroplane and hands sit entirely in the band between 50 and 78 percent of the frame height. Seamless flat coral-apricot backdrop, hex FF9E80, perfectly plain and empty across the top 48 percent and the bottom 20 percent of the frame. Large soft key light from upper left, crisp glaze highlights, one faint soft shadow, natural skin texture, correct five-fingered hands. Plain unmarked aeroplane, no text, no letters, no logos.\",\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"27 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"SpiceJet\",\"*seeks* up to\",\"₹55 billion\"],\"x\":60,\"y\":216,\"w\":960,\"size\":140,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The airline needs money to shore\",\"up its finances. Its auditor\",\"resigned in early December.\"],\"x\":60,\"y\":1092,\"w\":760,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph of a ceramic object\",\"kept\":\"One everyday object, shot cleanly on a flat, loud colour, with very large type.\",\"fresh\":\"An airliner that is also a money box, held in two hands, with the claim above and the dek below it.\"},\"artwork\":{\"offered\":[\"20261130-173110-shots-04\",\"20261130-173110-shots-25\",\"20261130-173110-shots-03\"],\"chose\":null,\"why\":\"The offered pictures lend a way of staging one object, but none shows an aircraft and a shortage of money together.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"A single photographed object on one flat, saturated ground with oversized type.\"}}},\"motion\":{\"action\":\"The two hands slowly tilt the big ceramic aeroplane a few degrees nose-down and ease it back level, in one steady repeating movement.\",\"still\":\"The coral ground, the light and all the text fields stay still; nothing falls out of the money box.\"},\"echo\":{\"element\":\"The white and violet ceramic aeroplane money box\",\"s3\":\"It lies belly-up with its stopper out while a hand shines a torch into the dark, empty inside.\"}}],\"chosen\":\"c\",\"why\":\"The aeroplane money box says airline and money in one object that reads at phone size. The hero claim carries the checkable figure, and two hands tilting one large thing is a simple movement to film. It also gives slide 3 a clear second act: someone tries to look inside and cannot find enough.\"},\"strategy\":\"## Idea\\nAn airline that needs money becomes a money box shaped like an airliner. Two hands tip it and nothing comes out.\\n\\n## Why this picture tells the news\\n- The aircraft gives the sector and the coin slot gives the subject: cash.\\n- The empty tilt is a metaphor for needing funds. It does not claim that the airline has no money, so the copy should not say so either.\\n- The claim answers the planner's question with the cited figure: up to ₹55 billion.\\n- The aircraft is unmarked and avoids red and yellow, so it does not imitate a livery.\\n\\n## Palette story\\n- Coral is the cover field. Recent covers used aqua, amber, sky blue and rose, so those rest.\\n- Plum marks the tension word. Violet belongs to the object.\\n- Inside, peach carries money and operations, lilac carries the regulator, and paper gives rest between them.\\n\\n## Layout\\nThe claim sits above the object and the dek below it. The dek stops at x 820 to leave the lower right corner clear for the video badge.\\n\\n## What each later slide carries\\n- **2:** ₹55 billion as the hero figure on paper, with a small violet rule. State that it is a target.\\n- **3:** The money box returns belly-up, stopper out, with a torch shining inside. This acts out the auditor's lack of evidence.\\n- **4:** A real photo of Tuhin Kanta Pandey on lilac. Keep the line that an investigation is not a finding.\\n- **5:** A real photo of the BSE building on paper, with the halt in the loss colour.\\n- **6:** A photo of account books or files on lilac, with violet markers for accounts, results and use of funds.\\n- **7:** A photo of a parked, unbranded aircraft or an empty check-in hall on peach. The date is 31 December 2026.\\n- **8:** Paper ground, plum key word, follow line about the audit probe.\\n\\n## Series thread\\nCoral appears once in each inner picture as a small object or light. The money box itself returns only on slide 3.\"}"
+ }
+}
