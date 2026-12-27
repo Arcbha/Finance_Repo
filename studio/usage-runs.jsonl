@@ -379,3 +379,4 @@
 {"at": "2026-12-27T09:17:03+00:00", "kind": "evening", "slug": "evening-2026-12-27-v2", "account": "main", "accounts": ["main"], "session_pct": 1.0, "weekly_pct": 0.0, "tokens": 12237, "minutes": 0.4, "status": "failed"}
 {"at": "2026-12-27T09:32:58+00:00", "kind": "evening", "slug": "evening-2026-12-27-v6", "account": "main", "accounts": ["main"], "session_pct": 1.0, "weekly_pct": 0.0, "tokens": 28487, "minutes": 0.7, "status": "failed"}
 {"at": "2026-12-27T09:56:48+00:00", "kind": "evening", "slug": "evening-2026-12-27-v3", "account": "main", "accounts": ["main"], "session_pct": 5.0, "weekly_pct": 0.0, "tokens": 65547, "minutes": 2.3, "status": "done"}
+{"at": "2026-12-27T10:23:30+00:00", "kind": "evening", "slug": "evening-2026-12-27-v4", "account": "B", "accounts": ["main", "B"], "session_pct": 1.0, "weekly_pct": 0.0, "tokens": 34751, "minutes": 1.7, "status": "failed"}
