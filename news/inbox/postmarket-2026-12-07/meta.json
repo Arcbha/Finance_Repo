@@ -37,5 +37,6 @@
       "what": "The US Federal Reserve begins its rate meeting on 8 December. Milestone Gears opens its initial public offering.",
       "why": "Watch whether buying spreads beyond software before the US rate decision."
     }
-  ]
+  ],
+  "read_error": "Couldn't read https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-adani-enterprises-iocl-share-price-07-december-2026/liveblog/136512124.cms: plain: only 15 words of story; browser: the page needs a browser and none could open it: node:internal/modules/cjs/loader:1580. Fallback: screenshot the article and upload the pictures in RM Inbox (or drop them in news/inbox/<slug>/), or paste a second outlet's link."
 }

@@ -37,5 +37,6 @@
       "what": "The rupee closed at about 92.76 per dollar, 0.25% weaker than Wednesday's 92.53. Brent's February contract traded at $89 in the morning and about $90.35 later in the day, up 0.7%. No FII/DII provisional for 10 December was published at the close, so no flow figure is claimed; the latest (9 December: FII +₹3,412.23 crore, DII −₹654.44 crore) may appear only labelled as Wednesday's. US index futures fell (S&P 500 futures 0.8%, Nasdaq 100 futures 1.2%) while Asia rose: KOSPI +1.71%, Nikkei 225 +0.77%.",
       "why": "A stronger dollar and higher US yields pull money home; on Friday the same three forces — US rates, tech earnings, the rupee — decide whether the Nifty holds 25,700."
     }
-  ]
+  ],
+  "read_error": "Couldn't read https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-coal-india-sail-share-price-10-december-2026/liveblog/136608534.cms: plain: only 15 words of story; browser: the page needs a browser and none could open it: node:internal/modules/cjs/loader:1580. Fallback: screenshot the article and upload the pictures in RM Inbox (or drop them in news/inbox/<slug>/), or paste a second outlet's link."
 }
