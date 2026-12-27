@@ -800,7 +800,7 @@ def refused_yet_fine(slug):
             except ValueError:
                 whole = False
             if not whole:               # the repair was a patch: laid on the whole answer it repaired, of the same attempt (E-612)
-                base = next((x["refused_reply"] for _, x in mine[i + 1:] if x.get("attempt") == r.get("attempt")), None)
+                base = next((x["refused_reply"] for _, x in mine[i + 1:] if x.get("attempt") and x["attempt"] == r.get("attempt")), None)
                 if not base:
                     continue
                 got = extract(base)
