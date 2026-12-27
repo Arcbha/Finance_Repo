@@ -4022,3 +4022,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: news/inbox/evening-2026-12-08 has a file name ("article-lead.md") among its leads. `article.read_leads` asked for it as a web page, and the error ended the run before anything was committed.
 - Rule: a lead that is no link is named and passed over; one bad entry never stops the others.
 - Check: engine/test_article_leads.py.
+
+## E-602 · 2026-12-27 · A replay that broke on a full disk was called a worse build
+- Symptom: two recovery cards of 27 December (09:39 and 10:33 IST) lost one and two builds to "no scratch copy: unable to write new index file", and two of the three were listed as worse.
+- Cause: three copies of the studio run side by side on GitHub's machine. Each copy grew by 100 to 130 MB with the neighbours' pictures (E-594). A full disk is the likely cause; the log does not say how much was left.
+- Rule: the workflow first removes the tool sets it never uses and prints the room left. A broken replay is listed as broken, never as worse.
+- Check: engine/test_replay_history.py.
