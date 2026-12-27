@@ -1990,6 +1990,36 @@
    "cause": "slide 4 as written: {\"kicker\": \"Power Grid payouts\", \"heading\": \"Power Grid paid a dividend at least twice a year for a decade\", \"dek\": \"Its annual payout stayed between ₹3 and ₹15 per share from 2016",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261227-143750-evening-2026-12-27-v2",
+   "slug": "evening-2026-12-27-v2",
+   "at": "2026-12-27T14:47:16+05:30",
+   "stage": "review",
+   "commit": "62a7fc011313ae3c2fbcaaf0c9cacf83f3ab9ca8",
+   "cause": "slide 1 · desk: Change the headline to \"RBI forex reserves fell by $1.17 billion\", so readers know which reserves fell.; slide 1: ‘RBI reserves fell by $1.17 billion’ — The cover never says these ar",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-143751-evening-2026-12-27-v6",
+   "slug": "evening-2026-12-27-v6",
+   "at": "2026-12-27T15:05:01+05:30",
+   "stage": "review",
+   "commit": "e4f11b1268dac05468c0ab77cec79a2341412405",
+   "cause": "sentence is tangled: I had to guess why Indian investors are pa repair failed left: copy: slide 3: US-China trade truce lifting US shares is told twice (slides [2, 3]): remove it here and say something new from the slide's facts [repair refused: lost figure(s) ['0.71']; adds: 500 appears in both ‘S&P 500 gains 52.66 points from previous clo’ and ‘The S&P 500 ended at 7,431.10 on 2",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-143753-evening-2026-12-27-v4",
+   "slug": "evening-2026-12-27-v4",
+   "at": "2026-12-27T15:53:41+05:30",
+   "stage": "creative",
+   "commit": "f5978c117474ac888a1a88dc1a2c33db024d226e",
+   "cause": "if sorted(o.get(\"kind\") for o in opts) != sorted(KINDS):; ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; TypeError: '<' not supported between instances of 'NoneType' and 'NoneType'",
+   "outage": false,
+   "testable": true
   }
  ]
 }
