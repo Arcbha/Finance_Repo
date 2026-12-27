@@ -3996,3 +3996,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the refusal was added behind the whole old order. And the last two pictures never reached the slides: the review's new last line broke "Follow slide", no slide was blamed for it, and the whole round went back.
 - Rule: when the review names another scene, that scene is the order; only the way it is photographed, its place and what no picture may show are kept. No other scene named, or one that recent posts show or this post was refused for: nothing is bought. "Follow slide" blames the last slide alone.
 - Check: engine/test_other_scene.py.
+
+## E-592 · 2026-12-27 · Two growth rates for one thing on two slides
+- Symptom: evening-2026-12-26-v2: the cover said gold loan growth slowed to about 67%, slide 2 that the gold loan book grew 61%. They are another month and another count. The pair stood in the paid looks of five builds; three of them asked about it.
+- Cause: nothing compared what two growth figures count. Both facts are true, so no check on facts could see it.
+- Rule: the planner is told, before it chooses, which confirmed facts give the growth of one thing twice: tell one growth, the other its size or share. The plan's own lines and the words call get the pair as a hint. It is advice, never a stop. A forecast, a share, a level, a price move, another company and a part of the company are no pair, nor are two lines that each say when and for whom.
+- Check: engine/test_two_rates.py.
