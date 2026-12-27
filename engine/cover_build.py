@@ -475,7 +475,7 @@ def settle(o, page, color):
     pool = [n for n in ("type", "type_soft", "accent_text", "loss", "gain", "counter_hi", "plate", "base", "black", "white")
             if ink(color, n)]
     page, freed = free_wordmark(o, page, pool, lambda n: lum(tuple(int(ink(color, n)[i:i + 2], 16) for i in (1, 3, 5))))
-    notes += [freed] if freed else []
+    notes += [x for x in (freed, step_in(o, page, color, pool)) if x]
     for kind in ("label", "claim", "dek"):
         b = o.get(kind) or {}
         if not (b.get("lines") or b.get("text")):
@@ -518,7 +518,79 @@ def settle(o, page, color):
                     notes.append(f"{o['id']} {kind}: emphasis {e} reads {reads(e):.1f}:1 and no other approved ink does → bold only")
                     b["emph"] = None
         o[kind] = b
+        if not b.get("plate") and unread(page, b, kind, color):       # no room beside it: a plate, never two bought covers refused
+            b["plate"] = "plate" if ink(color, "plate") else "base"
+            notes.append(f"{o['id']} {kind}: a part of the line does not read on the art → {b['plate']} plate")
     return notes
+
+
+ASIDE = 96                  # px: how far the words step in from the page's edge to clear a trunk or a curtain that stands there
+DEK_LEAST = 40              # px: the second line may lose 4 px for it, no more
+WEIGHT = {"label": 700, "claim": 800, "dek": 500}
+
+
+def width_of(text, size, weight):
+    """the printed width of a line; Inter itself measures it, a tight guess where the font can't be read"""
+    from PIL import ImageFont
+    try:
+        f = ImageFont.truetype(str(ROOT / "engine/runtime/fonts/Inter-Variable.woff2"), size)
+        f.set_variation_by_axes([weight] if len(f.get_variation_axes()) == 1 else [min(32, max(14, size)), weight])
+        return f.getlength(text)
+    except (OSError, NotImplementedError, ValueError):
+        return len(text) * size * 0.55
+
+
+def printed(b, k):
+    return [str(x).replace("*", "") for x in b.get("lines") or [b.get("text") or ""]]
+
+
+def unread(page, b, k, color, most=.25, air=0):
+    """a part of a line does not read on the picture: each line in the pixel gate's own small tiles (editorial.inspect_cover)"""
+    import numpy as np
+    size, said = int(b.get("size") or 28), printed(b, k)
+    step, tile, need = box(b, k)[3] / len(said), max(32, round(size * 1.5)), 3 if size >= 72 else 4.5
+    own = lum(tuple(int(ink(color, b.get("ink") or ("type_soft" if k == "label" else "type"))[i:i + 2], 16) for i in (1, 3, 5)))
+    for i, text in enumerate(said):
+        top, x = int(b.get("y", 0) + i * step), int(b.get("x", 0)) - air
+        row = page.crop((max(0, x), top, min(W, int(x + width_of(text, size, WEIGHT[k]) + 2 * air)), int(top + step))).convert("RGB")
+        px = np.asarray(row) / 255.0
+        light = np.where(px <= .04045, px / 12.92, ((px + .055) / 1.055) ** 2.4) @ [.2126, .7152, .0722]
+        ratio = np.maximum((own + .05) / (light + .05), (light + .05) / (own + .05))
+        if any(np.mean(ratio[:, at:at + tile] < need) > most for at in range(0, ratio.shape[1], tile)):
+            return True
+    return False
+
+
+def fitting(page, b, k, color, pool):
+    """the block with the ink settle() will give it: its own where that reads on most of the ground, else the pool's best"""
+    x, y, w, h = box(b, k)
+    small = page.crop((max(0, x), max(0, y), min(W, x + w), min(H, y + h))).convert("RGB").resize((48, 24))
+    mid = sorted(lum(small.getpixel((i, j))) for i in range(48) for j in range(24))[576]
+    size = int(b.get("size") or 28)
+    reads = lambda n: contrast_l(lum(tuple(int(ink(color, n)[i:i + 2], 16) for i in (1, 3, 5))), mid)  # noqa: E731
+    own = b.get("ink") or ("type_soft" if k == "label" else "type")
+    return {**b, "ink": own if reads(own) >= (3 if size >= 48 else 4.75) else max(pool, key=reads)}
+
+
+def step_in(o, page, color, pool):
+    """one word over a palm trunk at the page's edge is lost in the measure of the whole line, and the pixel gate then refuses two bought
+    covers (evening-2026-12-27-v2, "to" of the second line). All words step in together to the first place where every line reads with
+    air around it, the second line a little smaller where that makes the room → note or None. Nothing moves when no line is hidden"""
+    blocks = [k for k in WEIGHT if (o.get(k) or {}).get("lines") or (o.get(k) or {}).get("text")]
+    at = {(o[k].get("x"), bool(o[k].get("plate"))) for k in blocks}
+    if len(at) != 1 or (o.get("art") or {}).get("stays") or not any(unread(page, fitting(page, o[k], k, color, pool), k, color) for k in blocks):
+        return None
+    x0 = next(iter(at))[0] or 0
+    for size in range(int((o.get("dek") or {}).get("size") or 44), DEK_LEAST - 1, -2):
+        for x in range(x0 + 6, x0 + ASIDE + 1, 6):
+            new = {k: {**o[k], "x": x, **({"size": size} if k == "dek" else {})} for k in blocks}
+            new = {k: fitting(page, b, k, color, pool) for k, b in new.items()}
+            if all(x + max(width_of(s, int(b.get("size") or 28), WEIGHT[k]) for s in printed(b, k)) <= W - SIDE and not unread(page, b, k, color, .02, 12)
+                   for k, b in new.items()):
+                for k, b in new.items():
+                    o[k] = {**b, "w": min(b["w"], W - x - SIDE)} if b.get("w") else b
+                return f"{o.get('id')}: the picture's edge stood under the words → {x - x0} px in" + (f", second line {size} px" if size < 44 else "")
+    return None
 
 
 def md(text, color, emph):

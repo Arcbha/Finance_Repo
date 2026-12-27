@@ -4022,3 +4022,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: news/inbox/evening-2026-12-08 has a file name ("article-lead.md") among its leads. `article.read_leads` asked for it as a web page, and the error ended the run before anything was committed.
 - Rule: a lead that is no link is named and passed over; one bad entry never stops the others.
 - Check: engine/test_article_leads.py.
+
+## E-596 · 2026-12-27 · Two bought covers were refused because one word stood over a palm trunk
+- Symptom: evening-2026-12-27-v2 stopped at its cover options on the first build: "local contrast below 4.5:1 on ‘to $700.87 billion by 18 December.’". Both pictures were bought; the other option passed.
+- Cause: `cover_build.settle` measures the ground under a whole block. One word ("to") over the trunk at the page's edge is lost in that measure, and the pixel gate, which reads small tiles, refuses it.
+- Rule: settle reads each line in the gate's own tiles. All words step in together to the first place where they read with air around them, the second line down to 40 px where that makes the room; no room for that: a plate.
+- Measured on 68 saved cover options of 34 posts: it moves this one and one option that was not chosen (PhonePe, option c). The stopped cover passes the real gate with the words 54 px further in and no plate.
+- Check: engine/test_step_in.py.
