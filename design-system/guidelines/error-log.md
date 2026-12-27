@@ -4124,3 +4124,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: whole sentences of the paid answers were put together only under the last headline. The plan's lines for another fact counted among them.
 - Rule: a headline over its limit is tightened, or replaced by a shorter one from the answers that keeps its "at least" or "up to". Lines the plan wrote for another fact are not used. A restart puts the paid answers together this way before it asks.
 - Check: engine/test_second_round.py.
+
+## E-615 · 2026-12-27 · A follow line right under a photo was "not found on the render"
+- Symptom: the free rehearsal of evening-2026-12-27-v3 stopped at its render although slide 3 prints its follow line, two bold rows close under the photo.
+- Cause: both readings, of the page and of its lower half, took the two rows for a part of the photo.
+- Rule: the foot of the slide is read once more alone, as one block of text, before the line is called missing.
+- Check: engine/test_second_round.py.

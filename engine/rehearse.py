@@ -403,7 +403,8 @@ class Studio:
         placed = pdir / "cover-settled.json"            # where the words stand on the page: the artist's own plan had SpiceJet's second line at the foot,
         if placed.is_file():                            # and the discs went round behind the printed one (evening-2026-12-27-v7)
             plan["options"] = json.loads(placed.read_text())["options"]
-        o = next(x for x in plan["options"] if x["id"] == plan["chosen"])
+        pick = json.loads((pdir / "poster.json").read_text()).get("chosenOption") or plan["chosen"]          # the cover that was picked, not the plan's first
+        o = next(x for x in plan["options"] if x["id"] == pick)
         boxes = [(x - 50, y - 50, x + bw + 50, y + bh + 50) for k in ("label", "claim", "dek") if o.get(k) for x, y, bw, bh in [cover_build.box(o[k], k)]]
         room = lambda x, y: min([x, cover_build.W - x, y - cover_build.BAND, cover_build.H - cover_build.FOOT - y]  # noqa: E731
                                 + [math.hypot(max(a - x, 0, x - c), max(b - y, 0, y - e)) for a, b, c, e in boxes])

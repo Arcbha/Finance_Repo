@@ -88,3 +88,16 @@ def test_a_headline_never_loses_its_at_least():
     s = {"type": "clip", "block": "para", "heading": "The company has now paid out at least two separate dividends in every single year", "dek": "x", "copy": ["y"]}
     sb.from_answers(s, [{"heading": "It paid two dividends", "dek": "A dividend is paid.", "copy": ["It is cash."]}], lambda: [], lambda: [])
     assert "at least" in s["heading"]
+
+
+def test_a_follow_line_right_under_a_photo_is_read(tmp_path):
+    import shutil
+    import pytest
+    pytest.importorskip("pytesseract")
+    if not shutil.which("tesseract"):
+        pytest.skip("no tesseract here")
+    import carousel
+    d = tmp_path / "evening-2026-12-27-v3"
+    (d / "out").mkdir(parents=True)
+    shutil.copy(Path(__file__).parent / "fixtures/follow_under_photo.png", d / "out/03.png")
+    assert carousel.follow_accent(d) == []
