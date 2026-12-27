@@ -4,8 +4,11 @@
   "note": "Editor's story link: https://economictimes.indiatimes.com/markets/forex/forex-news/oil-prices-corporate-flows-push-rupee-to-sharpest-weekly-fall-in-sixteen/articleshow/137016101.cms",
   "by": "chat",
   "controller_test": true,
-  "status": "pending",
+  "status": "running",
   "controller_redo": "render",
   "why": "Rupee: slide 7 tells the week's 0.7% fall (PR 799). Rehearsed free to done. Not a milestone post.",
-  "added": "2026-12-27T05:20:29+05:30"
+  "added": "2026-12-27T05:20:29+05:30",
+  "started": "2026-12-27T05:37:40+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
