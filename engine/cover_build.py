@@ -568,7 +568,7 @@ def faint_words(b, kind, light_of, dx=0):
 
 def step_in(o, page, light, first=False):
     """one word on a leaf at the frame's edge is lost in the measure of its block: "to $700.87 billion" passed settle(), and the render gate
-    stopped the post after both pictures were bought (evening-2026-12-27-v2, E-596). All the words move in together, as far as the lines
+    stopped the post after both pictures were bought (evening-2026-12-27-v2, E-606). All the words move in together, as far as the lines
     fit → note; where no such place is clear → [the blocks that need a plate]; None: every word reads. light: a token's light;
     first: before the inks are settled, when the label may still take the headline's"""
     import numpy as np
@@ -682,7 +682,7 @@ CLAIM_SHARE = 0.32          # poster.py cover_type_problems: the headline ≤ 32
 
 def set_height(lines, size):
     """how tall poster.py measures a headline: the last line counts with the font's own height, 1.21 × its size. Three lines of 140 px passed
-    here as 420 px and were refused as 449 after both pictures were bought (evening-2026-12-27-v7, E-597)"""
+    here as 420 px and were refused as 449 after both pictures were bought (evening-2026-12-27-v7, E-607)"""
     return math.ceil(size * (lines - 1 + 1.215))
 
 

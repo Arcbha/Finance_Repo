@@ -1,4 +1,4 @@
-"""Art under the cover's wordmark: it stands in the middle of the header band (E-599)."""
+"""Art under the cover's wordmark: it stands in the middle of the header band (E-609)."""
 import sys
 from pathlib import Path
 

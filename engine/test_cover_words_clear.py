@@ -1,4 +1,4 @@
-"""a cover's words on the picture as painted: what poster.py refuses is settled by code first (E-596, E-597). No network, no browser."""
+"""a cover's words on the picture as painted: what poster.py refuses is settled by code first (E-606, E-607). No network, no browser."""
 import json
 
 from PIL import Image, ImageDraw

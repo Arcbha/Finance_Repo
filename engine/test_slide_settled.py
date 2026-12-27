@@ -1,4 +1,4 @@
-"""What stopped evening-2026-12-27-v6 at its slides, settled by code (E-598)."""
+"""What stopped evening-2026-12-27-v6 at its slides, settled by code (E-608)."""
 import json
 import sys
 from pathlib import Path

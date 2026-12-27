@@ -626,7 +626,7 @@ def plain_terms(slug, spec, pack, allowed):
             if k in s and (new := plain(s[k])) != s[k]:
                 s[k] = new
                 done += [f"slide {n}: basis points, P/E, Rs or margin in the house form"] if k != "fact" else []
-        # "0.25 percentage points" for the fact's "a quarter-point rate hike": a figure the fact does not print, refused in every round (E-598)
+        # "0.25 percentage points" for the fact's "a quarter-point rate hike": a figure the fact does not print, refused in every round (E-608)
         if re.search(r"(?i)\bquarter[- ](?:percentage[- ])?point\b", str(s.get("fact") or "")) and "0.25" not in str(s["fact"]):
             for k in ("dek", "copy", "bullets", "items"):
                 if k in s and (new := json.loads(QUARTER_POINT.sub("a quarter of a percentage point", json.dumps(s[k], ensure_ascii=False)))) != s[k]:
@@ -1197,7 +1197,7 @@ def other_figure(value, top):
 def without_echo(text, top):
     """a line of three sentences or more without the one whose only figure stands in the heading: "By 23 December it had shed more than 3%
     that week" under "Philadelphia Semiconductor Index drops more than 3% for the week" cost two more answers and then the stage
-    (evening-2026-12-27-v6 slide 5, E-598). Kept when it holds another figure or a limit, or when the next sentence points back to it"""
+    (evening-2026-12-27-v6 slide 5, E-608). Kept when it holds another figure or a limit, or when the next sentence points back to it"""
     import editorial
     lines = [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z₹$])", text) if x]
     for i, x in enumerate(lines) if len(lines) > 2 else ():
@@ -1486,7 +1486,7 @@ def own_line(slug, spec, n, start, todo, pack, allowed):
     if n in again and only_long(again[n]) and shorten(spec, n, lambda: look().get(n)):
         again = look()
     if n in again and start.get("dek") and s.get("dek") != start["dek"] and not retold(start.get("reword")):
-        s["dek"] = start["dek"]             # what that dek still had to explain is a bracket, which code writes (E-598)
+        s["dek"] = start["dek"]             # what that dek still had to explain is a bracket, which code writes (E-608)
         plain_terms(slug, spec, pack, allowed)
         again = look()
     if n in again:
@@ -1501,7 +1501,7 @@ def earlier_answers(slug, spec, todo, free_repairs, unclear, long=None, own=None
     Straive's dek was two words over; the fix for it was merged, and the next attempt paid three new answers that failed otherwise
     (evening-2026-12-25-v2 slide 5, E-407). An attempt's corrections build on its first answer, so they are put on in their order.
     long: takes {slide: faults} of a slide whose last answer was refused for its length alone (E-578)
-    own: (n, the plan's slide) → True when the plan's own lines complete such an answer (E-598)"""
+    own: (n, the plan's slide) → True when the plan's own lines complete such an answer (E-608)"""
     try:
         rows = [r for r in json.loads((folder(slug) / ".paid-calls.json").read_text()).values() if r.get("step") == "slides"]
     except (OSError, ValueError, AttributeError):

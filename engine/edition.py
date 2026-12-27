@@ -79,7 +79,7 @@ def meant(term, before):
 
 # a bracket only fits after the whole noun: never inside "the Fed's meeting", "bond market" or "25 basis point rise"
 AFTER = r"(?=[.,;:]|$| (?:and|or|at|in|on|by|to|is|are|was|were|will|may|could|has|have|as|from|after|before|for|this|next|last"\
-        r"|delivers|meets|raises|raised|lowers|lowered|keeps|kept|decides|signals|signalled|expects|expected|says|said|sets)\b)"        # E-598
+        r"|delivers|meets|raises|raised|lowers|lowered|keeps|kept|decides|signals|signalled|expects|expected|says|said|sets)\b)"        # E-608
 
 
 # "The one-year implied yield, the extra cost of fixing a future dollar rate, fell" tells what it is, in its own words (E-482)

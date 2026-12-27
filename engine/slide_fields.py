@@ -258,7 +258,7 @@ def fill_colours(d, slides, slug=""):
 
 REGIONS = {"wm": (58, 46, 380, 110), "swipe": (860, 1242, 1036, 1310)}   # x0, y0, x1, y1 at 1080×1350: the chrome boxes (.wm 28 px at the top-left, the .foot row at y 1256) + the gate's 14 px ring
 
-CENTRE = (379, 46, 701, 110)        # the wordmark in the middle of the header band, its ring with it (E-599)
+CENTRE = (379, 46, 701, 110)        # the wordmark in the middle of the header band, its ring with it (E-609)
 
 
 def chrome_boxes(s):
@@ -268,7 +268,7 @@ def chrome_boxes(s):
 
 def centre_wordmark(s, im, pool):
     """art at the cover's upper left leaves no ink that reads under the wordmark: a palm trunk ran through it at 1.8:1, and no picture could go
-    down (evening-2026-12-27-v2, E-599). It stands in the middle of the band when an ink reads well there → True"""
+    down (evening-2026-12-27-v2, E-609). It stands in the middle of the band when an ink reads well there → True"""
     best = lambda box: max(p10(h, im[box[1]:box[3], box[0]:box[2]].reshape(-1, 3)) for h in pool)  # noqa: E731
     if best(REGIONS["wm"]) >= 3.2 or best(CENTRE) < 4.5:
         return False
