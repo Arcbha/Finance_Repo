@@ -6980,6 +6980,16 @@
    "owner": null,
    "finding": "A2-20261226-tell-a-financial-period-in-months-only-where-the-article-sho",
    "assigned_at": "2026-12-26T06:55:20+00:00"
+  },
+  {
+   "id": "A1-20261227-a-headline-states-as-fact-what-its-own-saved-fact-calls-an-e",
+   "title": "A headline states as fact what its own saved fact calls an estimate or a proposal",
+   "area": "engine/claims.py (forecast), engine/repair_round.py",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-27T01:07:42+00:00"
   }
  ]
 }
