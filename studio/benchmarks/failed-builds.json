@@ -1900,6 +1900,26 @@
    "cause": "slide 7: ‘RBI weighs gold loan relief as retail credit growth slows’ — The other slides show only gold loan growth slowing, and this slide gives no figure or evi; reader score 3 < 4; desk: slide 7: St",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261227-091628-evening-2026-12-27-v2",
+   "slug": "evening-2026-12-27-v2",
+   "at": "2026-12-27T09:28:08+05:30",
+   "stage": "options",
+   "commit": "d03acc2f6a36c653ff148e8927b2f9330b6bbfdb",
+   "cause": "c dek: type reads 4.1:1 on the art → black (5.1:1); COVER OPTIONS FAILED: poster.py concepts exit 1; ✗ cover option a · local contrast below 4.5:1 on ‘to $700.87 billion by 18 December.’ — move the",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-091629-evening-2026-12-27-v3",
+   "slug": "evening-2026-12-27-v3",
+   "at": "2026-12-27T09:35:02+05:30",
+   "stage": "plan",
+   "commit": "babf139961bf30eb83b0a641d5e7620de0204fa1",
+   "cause": "✗ clarity: slide 5: “On 24 December 2026, the closing price came from trading, no” says slide 4 again (“Its shareholders get more shares. Face value is th”): say something new; ✗ slide 4: F01 is alrea",
+   "outage": false,
+   "testable": true
   }
  ]
 }
