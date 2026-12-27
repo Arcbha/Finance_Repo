@@ -3971,6 +3971,14 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: `poster.py loop` draws the poster again first when a line it was drawn with is no longer on its page.
 - Check: engine/test_old_words.py.
 
+## E-593 · 2026-12-27 · A headline told an estimate and a proposal as settled
+- Symptom: two paid builds stopped in one night. evening-2026-12-26-v2, slide 7: "RBI weighs gold loan relief as retail credit growth slows", where Jefferies says it could. midday-2026-12-25-v2, slides 2 and 5: "Sebi sets start date…", "Sebi gives newly listed companies a later start", where Sebi proposed it.
+- Cause: `claims.forecast` looked only for a printed figure, and one hedge word anywhere on the slide cleared all of it.
+- Rule: a headline answers for itself, part by part: a "weighs" about something else or a "sees" in the body does not clear it. Its subject and move are matched with the clause of the fact that carries the doubt; a part the fact is sure of passes. Code words it where it can ("may slow", "proposes"), with no call.
+- "predictable" is no prediction, and "its proposed IPO" in a fact does not forbid the IPO's size in a headline.
+- Measured on 1,799 saved slide versions of 110 posts since 5 December: 5 headlines named, all five told as settled what the fact does not; no certified post is named.
+- Check: engine/test_unsettled_headline.py.
+
 ## E-587 · 2026-12-27 · A cover's repair was told "# words (≤ #)"
 - Symptom: evening-2026-12-26-v2: the review asked for a clearer second line on the cover. Both answers had one sentence over 16 words, both were refused, and the finished post ended needs-repair.
 - Cause: `repair_round.cover_patch` compares faults with their figures blanked out, and handed that blanked text to the second try. The third, short try knew "too many words on the slide" but not "a long dek sentence".
@@ -4003,3 +4011,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the posts before a build are laid as that build's commit has them: finished slides, words, palette and elements.
 - Any change of the card at this commit is a correction of the replay, never recovery.
 - Check: engine/test_replay_of_its_day.py (`replay_history.neighbours`).
+## E-592 · 2026-12-27 · Two growth rates for one thing on two slides
+- Symptom: evening-2026-12-26-v2: the cover said gold loan growth slowed to about 67%, slide 2 that the gold loan book grew 61%. They are another month and another count. The pair stood in the paid looks of five builds; three of them asked about it.
+- Cause: nothing compared what two growth figures count. Both facts are true, so no check on facts could see it.
+- Rule: the planner is told, before it chooses, which confirmed facts give the growth of one thing twice: tell one growth, the other its size or share. The plan's own lines and the words call get the pair as a hint. It is advice, never a stop. A forecast, a share, a level, a price move, another company and a part of the company are no pair, nor are two lines that each say when and for whom.
+- Check: engine/test_two_rates.py.
