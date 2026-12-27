@@ -1016,7 +1016,34 @@ SIDE_FIRST = re.compile(r"(?:After|Following|With|Amid|As) [^,.;:\d]{3,60}, (?=[
 def leans_back(lines, i):
     """the sentence after this one says "it" or "them" of something named here: alone, it means nothing. "The CareEdge industry report puts it
     at 33 days" stood without the sentence that named the cash cycle (midday-2026-12-25-v4, E-457)"""
-    return i + 1 < len(lines) and bool(re.search(r"(?<=[a-z] )(?:it|them)\b", lines[i + 1]))
+    return i + 1 < len(lines) and bool(re.search(r"(?<=[a-z] )(?:it|them)\b", lines[i + 1])
+                                       or clear_copy.points_at_nothing(lines[i + 1], " ".join(lines[:i])))          # "That range is …" (E-602)
+
+
+def to_the_story(slides, n, faults):
+    """what a line only points at is put right in the words of the slides: the company for "a refiner", and a body sentence that points at
+    nothing, or at the next slide, goes when another one is left (E-602) → [what changed]"""
+    s, out = slides[n - 1], []
+    was = len(faults() or [])
+    for at, who in clear_copy.named_next(slides, n):
+        for box in (s, s.get("lockedCopy") or {}):
+            for k in ("dek", "copy", "openLine"):
+                v = box.get(k)
+                if v:
+                    box[k] = [x.replace(at, who) if isinstance(x, str) else x for x in v] if isinstance(v, list) else str(v).replace(at, who)
+        out.append(f"“{at}” is {who}")
+    if s.get("block") == "para" and isinstance(s.get("copy"), list) and all(isinstance(x, str) for x in s["copy"]):
+        had, above = s["copy"], f"{s.get('heading') or ''} {s.get('dek') or ''} "
+        left, gone = [], []
+        for x in [y for line in had for y in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", line.strip()) if y]:
+            (gone if clear_copy.points_at_nothing(x, above + " ".join(left)) or clear_copy.ABOUT_THE_POST.search(x) else left).append(x)
+        if gone and left:
+            s["copy"] = [" ".join(left)] if len(had) == 1 else left
+            if len(faults() or []) > was:
+                s["copy"] = had
+            else:
+                out += [f"“{x[:60]}” points at nothing on the slide" for x in gone]
+    return out
 
 
 def untold(line, above):
@@ -1090,6 +1117,22 @@ def shorten(spec, n, check):
         left = left[:last] + left[last + 1:]              # one sentence was not enough: the next one goes too
         tries.append(left)
     had = s["copy"]
+    tells = lambda x: sized(re.sub(r"(?i)\b\d+[- ](?:year|month|week|day)s?\b", "", x))  # noqa: E731  ("a 10-year streak" gives no size)
+    if not tells(f"{s.get('heading')} {dek}"):              # no figure above: the sentence that gives the size goes last (E-602)
+        alone = [[x] for x in whole if tells(x) and not clear_copy.points_at_nothing(x, "") and not any(stays(y) for y in whole if y != x)]
+        tries += alone
+        first = re.split(r"(?<=[.!?])\s+(?=[A-Z])", dek)
+        for body in alone if len(first) > 1 and not LIMITS.search(first[-1]) else ():         # the dek's last sentence tells less than the figure
+            s["dek"], s["copy"] = " ".join(first[:-1]), body
+            if not any(visible_words({**s, "dek": dek, "copy": t}) <= copy_limit(s) for t in alone) and visible_words(s) <= copy_limit(s) and not check():
+                if (s.get("lockedCopy") or {}).get("dek") == dek:
+                    s["lockedCopy"]["dek"] = s["dek"]
+                if s.get("openLine") == first[-1]:
+                    s["openLine"] = body[-1]
+                print(f"slide {n}: “{first[-1][:60]}” goes from the dek, so the sentence with the slide's figure stays")
+                return True
+            s["dek"], s["copy"] = dek, had
+        tries = sorted(tries, key=lambda body: not tells(" ".join(body)))
     for body in tries:
         s["copy"] = [" ".join(body)] if len(had) == 1 else body
         if visible_words(s) <= copy_limit(s) and not check():
@@ -1664,6 +1707,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             if s.get("block") == "rows" and any("name the affected group" in x for x in fails[n]) and repair_round.group_told(spec, n, s.get("who") or ""):
                 s["whoTold"] = True
         fails = check_all(spec, todo, pack, allowed)
+        for n in todo:
+            for x in to_the_story(spec["slides"], n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
+                print(f"slide {n}: put right by code: {x}")
         for n in list(fails):
             for x in drop_told(spec["slides"][n - 1], lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 print(f"slide {n}: put right by code: {x}")

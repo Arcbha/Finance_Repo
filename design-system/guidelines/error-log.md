@@ -4061,3 +4061,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the director's prompt read that list from fresh-brief.md, which no step writes any more, so it said "none". The printed brief gave numbers in place of names.
 - Rule: the prompt names the resting elements itself, from the same list the review uses.
 - Check: engine/test_fresh_five.py.
+
+## E-602 · 2026-12-27 · A slide said "That range" and had no range
+- Symptom: the first review of evening-2026-12-27-v4 read twelve unclear lines and gave 2 of 5. "That range is the amount each share received" stood on a slide without a range; "a refiner" was a company the reader had not met; "shows this next" spoke of the post.
+- Cause: the writer had printed the range. Our own shortening took that sentence out, for being the longest way to the word limit, and left the one that points at it. The other lines came from the plan's lead-on lines. "Finished session" was our own prompt's wording.
+- Rule: a shortening takes the sentence with the slide's only figure last, and never one that the next sentence points at. A body sentence that points at nothing goes when another is left; "a refiner" becomes the company of the next slide when that slide calls it so. What code can't settle is a hint to the writer, never a stop.
+- Measured on 1,799 saved slide versions of 110 posts: none is named, so the fault is rare and the check raises no false alarm there.
+- Check: engine/test_points_at_nothing.py.

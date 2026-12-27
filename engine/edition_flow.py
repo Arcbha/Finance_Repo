@@ -377,7 +377,7 @@ def ticker_for(name, fetch=None):
 def brief(sub):
     s = sub["session"]
     when = ("The market is open now: a price from today is an intraday price, never a close." if s.get("market_open") else
-            f"The last finished session is {s.get('session')}." + (" Today is a closed day: never call it today's move." if s.get("closed_day") else ""))
+            f"The last trading day was {s.get('session')}." + (" Today is a closed day: never call it today's move." if s.get("closed_day") else ""))
     return (f"This post explains ONE subject: {sub['subject'] or 'the story of the first source'}. {sub['angle']} Every fact is about that "
             "subject or explains it: what happened, how it works, its history, its peers, what it does to profits, what comes next with "
             f"its date. {when}" + (f" Look first for: {'; '.join(map(str, sub['figures'][:3]))}." if sub["figures"] else "") +
