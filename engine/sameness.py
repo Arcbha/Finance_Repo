@@ -400,7 +400,7 @@ def brief(slug):
     print(f"✓ {(d / 'recent.jpg').relative_to(ROOT)} · last {len(sheets)} posts: " + ", ".join(p for p, _ in sheets))
     print("Resting for this post (seen in ≥ 2 of the last 5 — don't use, not even renamed):")
     for e, ps in sorted(rest.items(), key=lambda kv: -len(kv[1])):
-        print(f"  · {e}  ({', '.join(ps)})")
+        print(f"  · {name(ledger(), e)}  ({', '.join(ps)})")
     if not rest:
         print("  (none)")
     return d / "recent.jpg"

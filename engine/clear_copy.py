@@ -593,11 +593,56 @@ def spans_twice(slides, pack):
             for n, x in spans_elsewhere(slides, pack).items()}
 
 
+A_RANGE = re.compile(r"(?i)\d[\d,.]*\s?(?:%|crore|lakh)?\s?(?:[-–—]|to|and)\s?[₹$]?\s?\d|\b(?:range|band)\b")
+WENT_DOWN = re.compile(r"(?i)\b(?:f[ae]ll\w*|drop\w*|declin\w*|slid\w*|slip\w*|lost|los[es]\w*|lower|down|shed|cut\w*|slump\w*|tumbl\w*|sank|sink\w*|plung\w*|weak\w*|"
+                       r"crash\w*|decreas\w*|reduc\w*|eas\w*|slow\w*|cool\w*|smaller|less)\b|[-−–]\s?\d[\d.,]*\s?%")
+WENT_UP = re.compile(r"(?i)\b(?:r[io]s\w*|gain\w*|up|higher|jump\w*|climb\w*|surg\w*|gr[eo]w\w*|increas\w*|rall\w*|more|add\w*|advanc\w*|record|highest|soar\w*|expand\w*|"
+                     r"doubl\w*|improv\w*|sw[iu]ng\w*|rais\w*|above|hik\w*|widen\w*)\b|\+\s?\d")
+POINTED = {**dict.fromkeys(("range", "band"), A_RANGE), **dict.fromkeys(("amount", "figure", "total", "sum", "number", "level"), re.compile(r"\d")),
+           **dict.fromkeys(("fall", "drop", "decline", "slide", "slump"), WENT_DOWN), **dict.fromkeys(("rise", "gain", "increase", "jump", "growth"), WENT_UP)}
+POINTER = re.compile(rf"\b(?:That|This)\s+(?:(?!is|was|means|does|will|can|has|may|would|could)[a-z-]+\s+)?({'|'.join(POINTED)})\b")
+OLD_NEWS = re.compile(r"(The (?:share |stock )?(?:price|stock|shares)) (fell|rose|dropped|slipped|declined|climbed|jumped|gained) (?:while|as|even though|although|but)\b")
+ABOUT_THE_POST = re.compile(r"(?i)\bshows? (?:this|it|that) next\b|\bnext slide\b")
+
+
+def points_at_nothing(x, before):
+    """what the sentence points at, when nothing before it on the slide is one: "That range is the amount each share received" where no range
+    is told (evening-2026-12-27-v4, E-604) → "That range" or None"""
+    if (m := OLD_NEWS.match(x)) and not re.search(r"\d", x):         # "The price fell while the payout held", and no fall was told
+        return None if (WENT_DOWN if WENT_DOWN.search(m[2]) else WENT_UP).search(before) else m[0]
+    m = POINTER.search(x)
+    return m[0] if m and not POINTED[m[1]].search(f"{before} {x[:m.start()]}") else None
+
+
+TRADE = r"(?:state-run |private |public sector )?(?:refiner|miner|lender|carmaker|airline|drugmaker|steelmaker|insurer|retailer|brokerage|jeweller|chipmaker|power producer|software firm)"
+A_TRADE = re.compile(rf"\b[Aa]n? ({TRADE})\b(?!s| is)")
+
+
+ANY_ONE = re.compile(r"(?i)\b(?:can|must|may|might|should|will|would|if|when|any|every)\b")
+
+
+def named_next(slides, n):
+    """a line that leads on to "a refiner" while the next slide is about Indian Oil, the refiner: the reader has not met it (E-604) →
+    [(what stands there, the company)]"""
+    # only in the plan's own lead-on line: "a lender can refuse a top-up" is any lender, not the one on the next slide
+    s = slides[n - 1]
+    here, then = " ".join(lines(s)), slides[n] if n < len(slides) - 1 else {}
+    who = re.match(r"((?:[A-Z][\w&]+)(?: [A-Z][\w&]+)*)(?:['’]s)? [a-z]", str(then.get("heading") or ""))
+    about = " ".join(lines(then))
+    return [(m[0], who[1]) for m in A_TRADE.finditer(str(s.get("openLine") or "")) if who and m[0] in here and not ANY_ONE.search(s["openLine"]) and who[1] not in here and re.search(rf"\b{m[1].split()[-1]}\b", about)]
+
+
 def one(n, s, pack):
     """one slide on its own: period of a % move, the cause and comparison its fact offers, its label"""
     out, text = [], " ".join(lines(s))
     ls = [x for x in lines(s) if not is_gift(x)]
     plain = " ".join(ls)
+    for i, x in enumerate(ls):
+        for y in re.split(r"(?<=[.!?])\s+", x):
+            if at := points_at_nothing(y, " ".join([*ls[:i], x[:x.index(y)]])):
+                out.append(f"“{y[:70]}” points at “{at}”, which this slide never gives: give it, or leave the line out")
+    if m := ABOUT_THE_POST.search(plain):
+        out.append(f"“{m[0]}” is about the post, not the story: say what is told")
     if m := NOTE.search(plain):
         out.append(f"“{m[0]}” is a drafting note, not copy: start with the point itself")
     moved = next((x for x in ls if "%" in x and MOVE.search(re.sub(r"(?i)\b(?:up|down) to\b", " ", x))), None)
@@ -676,6 +721,8 @@ def read(slides, pack=None, nums=None, slug=""):
     for n in range(2, last):
         if labelled and not slides[n - 1].get("kicker"):
             out.setdefault(n, []).append("no kicker: 2–4 words that name this slide's story")
+        for at, who in named_next(slides, n):
+            out.setdefault(n, []).append(f"“{at}” is {who}, whom the reader has not met: name it")
         if p := one(n, slides[n - 1], pack):
             out.setdefault(n, []).extend(p)
     return {n: list(dict.fromkeys(p)) for n, p in sorted(out.items()) if nums is None or n in nums}

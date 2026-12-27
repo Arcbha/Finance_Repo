@@ -4028,6 +4028,68 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: three copies of the studio run side by side on GitHub's machine. Each copy grew by 100 to 130 MB with the neighbours' pictures (E-594). A full disk is the likely cause; the log does not say how much was left.
 - Rule: the workflow first removes the tool sets it never uses and prints the room left. A broken replay is listed as broken, never as worse.
 - Check: engine/test_replay_history.py.
+## E-606 · 2026-12-27 · A cover's words stood on a leaf at the picture's edge
+- Symptom: evening-2026-12-27-v2 stopped at its cover options: "to $700.87 billion by 18 December." was below 4.5:1. The pictures were already bought.
+- Cause: the inks are chosen for the whole block. A small dark piece of art under its first letters is averaged away, and the page's own tile check saw it only after the purchase.
+- Rule: code measures the words tile by tile, as the check does. Label, headline and second line move in together, at most 84 px; when no step clears them, the block gets its plate.
+- Check: engine/test_cover_words_clear.py. Of 76 saved cover options two change, both by a step to the side.
+
+## E-607 · 2026-12-27 · A three-line headline passed the plan and was too tall on the page
+- Symptom: evening-2026-12-27-v7 stopped at its cover options: the headline took more than 32% of the cover's height (449 px, limit 432).
+- Cause: the fit counted lines times size. The page adds the room above and below the letters of the last line.
+- Rule: `cover_build.set_height` gives the height as the page sets it, and the fit uses it.
+- Check: engine/test_cover_words_clear.py.
+
+## E-608 · 2026-12-27 · Three answers and no slide: a repeated headline, a quarter-point in digits, a second line too long
+- Symptom: evening-2026-12-27-v6 stopped at its slides after three DeepSeek calls. Slide 5 told the headline's 3% again, slide 7 had 52 words for 38 and wrote 0.25 where its fact says "a quarter-point".
+- Cause: a sentence that only repeats the headline was kept whenever its figure could not be cut out of it. The plan's own body was a last resort, but never with the plan's own second line, because one name in it still had to be explained.
+- Rule: in a paragraph of three sentences or more, the one whose only figure stands in the headline goes, unless the next sentence points back to it. A quarter-point stays in words. The plan's own second line and body together replace answers that stay too long; the bracket for "Federal Reserve" is written by code. Answers already paid for are judged this way first on a restart.
+- Check: engine/test_slide_settled.py (the post's own saved answers).
+
+## E-609 · 2026-12-27 · A palm trunk stood under the cover's wordmark
+- Symptom: the free rehearsal of evening-2026-12-27-v2 stopped at its render: "The Rupee Magazine" read 1.8:1 over the trunk at the upper left.
+- Cause: the wordmark has one place. When no ink reads there the picture goes down (E-519), which a trunk that runs off the top does not allow.
+- Rule: when no approved ink reads at the upper left and one reads well in the middle of the header band, the cover's wordmark stands in the middle. Every other slide keeps its place.
+- Check: engine/test_wordmark_centre.py.
+## E-597 · 2026-12-27 · A plan was refused because three true facts had been thrown away
+- Symptom: evening-2026-12-27-v3 stopped at its plan after two calls to the planner (22,031 tokens): "slide 5 says slide 4 again". Its record date, its one-year rise and its 52-week low were missing from the confirmed facts, so two slides had to share one.
+- Cause: the title began "Stock split: …", so "stock" was taken for the article's own matter, as gold is in a gold story, and "the stock has surged 40%" was no longer the company's. And a day that was moved is told in two sentences, the new day in one and the old one in the next; the check wanted both in one.
+- Rule: stock, share, scrip, company and firm are never a matter apart from the company. A moved day may stand in two neighbouring sentences when one tells the new day as moved to and the other the old one as the earlier one; swapped, changed or denied days are still refused.
+- Measured on the 406 saved facts of 45 posts: these three change and nothing else.
+- Check: engine/test_moved_day.py.
+
+## E-599 · 2026-12-27 · Three paid answers were thrown away because none was right as a whole
+- Symptom: evening-2026-12-27-v6 stopped at its slide words. Slide 5 said its figure twice in every answer; slide 7 was too long and gave "0.25", which its fact does not print.
+- Cause: each answer was judged only whole. A good dek stood in one and a good body in another.
+- Rule: before a post stops, code puts the slide together from whole sentences the answers and the plan already hold. The heading stays, a locked dek too; a sentence that points at one that went, or loses a "not" or "may", is no choice; every check has to pass.
+- Check: engine/test_fresh_five.py.
+
+## E-600 · 2026-12-27 · Sub-headings glued to the next sentence cost a post its facts
+- Symptom: evening-2026-12-27-v4 lost three of ten true facts (TCS, HCL Technologies, ONGC), and its slides told about dividends without the figures. Reader score 2.
+- Cause: the page came as "TCSTCS shares closed …" and "share price trendShares of HCLTech …". The figure belonged to a name nobody has. 66 of 173 saved articles have such places.
+- Rule: a sub-heading is let go of the sentence behind it where both halves are words the article prints alone. "HCLTech" and "HCL Technologies" are one name when the article prints both. "Whereas" is no name.
+- Measured on the 430 saved facts of 48 posts: six change, all from lost to confirmed.
+- Check: engine/test_fresh_five.py.
+
+## E-601 · 2026-12-27 · The cover director was never told what the review refuses as seen before
+- Symptom: evening-2026-12-27-v4: the bought cover was refused for "dateline plate over a headline stacked at the cover's foot", which was on the list of resting elements before the cover was ordered.
+- Cause: the director's prompt read that list from fresh-brief.md, which no step writes any more, so it said "none". The printed brief gave numbers in place of names.
+- Rule: the prompt names the resting elements itself, from the same list the review uses.
+- Check: engine/test_fresh_five.py.
+
+## E-604 · 2026-12-27 · A slide said "That range" and had no range
+- Symptom: the first review of evening-2026-12-27-v4 read twelve unclear lines and gave 2 of 5. "That range is the amount each share received" stood on a slide without a range; "a refiner" was a company the reader had not met; "shows this next" spoke of the post.
+- Cause: the writer had printed the range. Our own shortening took that sentence out, for being the longest way to the word limit, and left the one that points at it. The other lines came from the plan's lead-on lines. "Finished session" was our own prompt's wording.
+- Rule: a shortening takes the sentence with the slide's only figure last, and never one that the next sentence points at. A body sentence that points at nothing goes when another is left; "a refiner" becomes the company of the next slide when that slide calls it so. What code can't settle is a hint to the writer, never a stop.
+- Measured on 1,799 saved slide versions of 110 posts: none is named, so the fault is rare and the check raises no false alarm there.
+- Check: engine/test_points_at_nothing.py.
+
+## E-603 · 2026-12-27 · A plan stopped on faults that were none
+- Symptom: evening-2026-12-27-v3 stopped after two planner calls (20,151 tokens) with one fact on two slides while another had none.
+- Cause: the step that gives such a slide the untold fact (E-515) was undone because the move left slide 2 without its group's name, a wording point the slide words call settles. The second call had been bought partly by two false faults: "₹3,225.70" for a fact that prints "₹3225.70", and "touched ₹4,160.25" because "touched" was held to own the 52 of "52-week high".
+- Rule: a fact moves when all that is left is wording. A comma inside a number changes nothing. The number in "52-week" belongs to no word.
+- Measured: with its two saved answers this plan now passes. Of the 45 saved plans no other gains or loses a pass.
+- Check: engine/test_plan_false_faults.py.
 
 ## E-549 · 2026-12-27 · A headline said "keeps ₹30.6 of every ₹100" and left out "as operating profit"
 - Symptom: the live reel flow-2026-12-27 (IRCTC). After depreciation, interest, tax and a one-off IRCTC kept ₹19.8. The label and the line under the headline said operating profit, so the desk passed it.

@@ -213,7 +213,7 @@ class CoverBuild(unittest.TestCase):
         self.assertGreaterEqual(spec["options"][0]["dek"]["size"], cover_build.MIN_SIZE["dek"])
 
     def test_a_claim_too_tall_is_set_again_by_code(self):
-        """premarket-2026-12-23, live: five lines at 124 px (620 px) stopped the 7:00 post after two Opus calls (E-136)"""
+        """premarket-2026-12-23, live: five lines at 124 px (620 px as a block, 647 px as letters, E-607) stopped the 7:00 post after two Opus calls (E-136)"""
         spec = {"options": [option("c", "wild")]}
         spec["options"][0]["claim"].update(lines=["US chips", "fell.", "Your", "portfolio", "*felt it.*"], x=60, y=222, w=600, size=124)
         spec["options"][0]["dek"] = {"lines": ["AMD fell 8%."], "x": 60, "y": 1000, "w": 600, "size": 44}
@@ -221,7 +221,7 @@ class CoverBuild(unittest.TestCase):
         bad = cover_build.preflight(spec, COLOR)
         if not bad:
             self.skipTest("no browser here")
-        self.assertIn("620 px tall", " ".join(bad))
+        self.assertIn("647 px tall", " ".join(bad))
         ladder = lambda s: [] if s["options"][0]["claim"]["size"] in (96, 118, 128, 140) else ["c: off the ladder"]      # noqa: E731
         self.assertEqual(cover_build.fit_type(spec, COLOR, None, ladder), [])
         words = lambda s: " ".join(s["options"][0]["claim"]["lines"]).replace("*", "")      # noqa: E731
