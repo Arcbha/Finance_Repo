@@ -4,7 +4,10 @@
   "note": "Editor's story link: https://www.livemint.com/market/commodities/indias-forex-reserves-fall-by-1-17-billion-why-gold-holdings-dragged-down-the-rbis-kitty-11798301626467.html",
   "by": "chat",
   "controller_test": true,
-  "status": "pending",
+  "status": "running",
   "why": "Batch 2, story 1 of 5: one paid build each on the same unchanged main. The page was read for free first. Nothing is corrected until all five have run.",
-  "added": "2026-12-27T09:16:28+05:30"
+  "added": "2026-12-27T09:16:28+05:30",
+  "started": "2026-12-27T09:21:45+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
