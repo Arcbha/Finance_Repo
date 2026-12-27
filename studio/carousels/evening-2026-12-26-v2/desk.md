@@ -81,3 +81,27 @@ Why: Slide 2's figures match F04; the clearer wording introduces Jefferies and s
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-26T23:59:43+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: e74038b66c8189b2
+
+- Fix slide 7: Remove the unsupported link between RBI relief and retail credit, and add the September-quarter growth baseline.
+
+Why: Slide 7's headline ties RBI relief to retail credit, and its growth forecast lacks a baseline.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
+
+## Final · combined review (2026-12-27T00:01:10+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: d933fa940acc5dcc
+
+- Fix slide 7: Stop stating retail credit growth is slowing; present both slowdowns as Jefferies' possible outcome, not current fact.
+
+Why: The headline states retail credit growth is slowing, but F06 only says it could.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

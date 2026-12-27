@@ -814,7 +814,7 @@
    "kind": "carousel",
    "title": "Retail gold loan growth slows to about 67%",
    "theme": "",
-   "audit": "PASS",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "video",
@@ -859,7 +859,7 @@
     }
    ],
    "caption": "The gold you pledged can lose value before you miss a single loan payment.",
-   "rendered": "2026-12-26T23:16:47Z",
+   "rendered": "2026-12-27T00:00:41Z",
    "created": "2026-12-26T17:21:12Z",
    "postDate": "2026-12-26",
    "coverOptions": {
@@ -899,28 +899,29 @@
      "main": {
       "session_pct": 0.0,
       "weekly_pct": 0.0,
-      "minutes": 1.0
+      "minutes": 0.6
      }
     },
     "tokens": {
      "input": 8,
-     "output": 8310,
+     "output": 5222,
      "cache_read": 0,
-     "cache_write": 29339,
-     "total": 37657
+     "cache_write": 14942,
+     "total": 20172
     },
-    "minutes": 1.0,
+    "minutes": 0.6,
     "failovers": 0,
-    "finished": "2026-12-26T23:17:09+00:00",
+    "finished": "2026-12-27T00:01:06+00:00",
     "kind": "evening",
     "total_pct": 4.0,
-    "runs": 5
+    "runs": 6
    },
    "state": "needs-repair",
    "issues": [
-    "fresh reader: slide 2: ‘Gold loan portfolio grew 61% from a year ago’ — Slide 1 says growth slowed to about 67% in October from 101% in March, but this says 61% f",
-    "fresh reader: slide 2: ‘Jefferies tracks the overall gold loan portfolio.’ — Jefferies is not introduced here, and I had to guess what \"overall\" covers, whose portfoli",
-    "fresh reader: reader score 3 < 4"
+    "Pending review: visual freshness",
+    "slide 7: ‘RBI weighs gold loan relief as retail credit growth slows’ — The other slides show only gold loan growth slowing, and this slide gives no figure or evi",
+    "reader score 3 < 4",
+    "desk: slide 7: Stop stating retail credit growth is slowing; present both slowdowns as Jefferies' possible outcome, not current fact."
    ]
   },
   {

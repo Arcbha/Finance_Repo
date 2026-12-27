@@ -1,16 +1,21 @@
 {
  "slug": "evening-2026-12-26-v2",
- "export": "731b3f4a71d6576c",
+ "export": "d933fa940acc5dcc",
  "defects": [
   {
-   "slide": 2,
+   "slide": 7,
    "area": "reader",
-   "what": "“Gold loan portfolio grew 61% from a year ago”: Slide 1 says growth slowed to about 67% in October from 101% in March, but this says 61% for the September quarter. I could not tell whether these are different measures or whether growth actually rose from September to October."
+   "what": "“Jefferies sees gold loan growth easing to 25% to 30%.”: No period or date is given, so I had to guess by when growth would fall from about 67% to this range, and whether it is a yearly rate."
   },
   {
-   "slide": 2,
+   "slide": 7,
    "area": "reader",
-   "what": "“Jefferies tracks the overall gold loan portfolio.”: Jefferies is not introduced here, and I had to guess what \"overall\" covers, whose portfolio it is and whether the 61% and 13% figures come from Jefferies."
+   "what": "“RBI weighs gold loan relief as retail credit growth slows”: The other slides show only gold loan growth slowing, and this slide gives no figure or evidence that retail credit as a whole is slowing. I had to guess whether it was a current fact or a likely effect of slower gold loans."
+  },
+  {
+   "slide": 7,
+   "area": "desk",
+   "what": "Stop stating retail credit growth is slowing; present both slowdowns as Jefferies' possible outcome, not current fact."
   }
  ]
 }

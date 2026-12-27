@@ -1,27 +1,26 @@
 {
   "step": "review",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "slide 7: ‘RBI weighs gold loan relief as retail credit growth slows’ — The other slides show only gold loan growth slowing, and this slide gives no figure or evi",
+    "reader score 3 < 4",
+    "desk: slide 7: Stop stating retail credit growth is slowing; present both slowdowns as Jefferies' possible outcome, not current fact."
+  ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 27.6,
+      "seconds": 29.6,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/audit.txt": "b36c45ca890fd802b68e32263fdc479e58930151d97834d3f9130d40a97ca589"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/audit.txt": "2ea3f3b9c309cc4bb08c1172fc2a7c2c73d09d781daffbee0a2bd995f9a3c481"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/desk.md": "fa89c7247cde62a27c9d0a623682f981d6ae9e6c07a457734cc4a29ca2dbcd7d",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/cold-read.json": "037d2f4e8aee4d46e4888a14f775489de0fad7c47a06390a0f473f7571616cbf"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/desk.md": "5245e136fc86d26cb4a4cdbeadcb2e0d38594d1efdcace9eed54b22d65df7a93",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-26-v2/cold-read.json": "f45561cdc071e16e6e50ac105483b5bbc93772f2875f49dd2f5c61eae1e303f5"
   },
-  "at": "2026-12-26T23:17:14+00:00",
-  "req": "build-20261227-042618-evening-2026-12-26-v2",
-  "attempt": "52022635804.1",
-  "needs_repair": [
-    "slide 2: ‘Gold loan portfolio grew 61% from a year ago’ — Slide 1 says growth slowed to about 67% in October from 101% in March, but this says 61% f",
-    "slide 2: ‘Jefferies tracks the overall gold loan portfolio.’ — Jefferies is not introduced here, and I had to guess what \"overall\" covers, whose portfoli",
-    "reader score 3 < 4"
-  ]
+  "at": "2026-12-27T00:01:10+00:00",
+  "req": "build-20261227-052028-evening-2026-12-26-v2",
+  "attempt": "52027535910.1"
 }

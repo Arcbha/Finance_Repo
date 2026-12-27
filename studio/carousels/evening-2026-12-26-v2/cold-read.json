@@ -1,21 +1,21 @@
 {
-  "export": "731b3f4a71d6576cbac9e6417ab5df57b79619a0ea5a8d477064acf92605ec03",
+  "export": "d933fa940acc5dcc56588837482402b0661af64ea5946f499dfd34249ddf46fb",
   "reader": "sonnet",
-  "at": "2026-12-26T23:17:12+00:00",
-  "what": "Gold loan growth has slowed, and the RBI is weighing proposals to give borrowers and gold lenders some relief.",
-  "why": "The slides say falling gold prices have added stress, since pledged jewellery may no longer cover a loan and lenders can then sell it.",
-  "soWhat": "If I hold shares in gold lenders or banks, or have a gold loan, I should watch what the RBI decides, because Jefferies expects slower gold loan growth that could pull down retail credit growth.",
+  "at": "2026-12-27T00:01:08+00:00",
+  "what": "Retail gold loan growth slowed from 101% in March to about 67% in October, and RBI is weighing relief such as longer repayment, while Jefferies expects growth to ease further to 25% to 30%.",
+  "why": "Gold prices fell, which added stress for lenders and borrowers because pledged jewellery may no longer cover the loans.",
+  "soWhat": "As an investor I would expect slower growth at gold lenders, and would watch whether RBI turns the relief proposals into rules.",
   "score": 3,
   "confusions": [
     {
-      "slide": 2,
-      "line": "Gold loan portfolio grew 61% from a year ago",
-      "why": "Slide 1 says growth slowed to about 67% in October from 101% in March, but this says 61% for the September quarter. I could not tell whether these are different measures or whether growth actually rose from September to October."
+      "slide": 7,
+      "line": "Jefferies sees gold loan growth easing to 25% to 30%.",
+      "why": "No period or date is given, so I had to guess by when growth would fall from about 67% to this range, and whether it is a yearly rate."
     },
     {
-      "slide": 2,
-      "line": "Jefferies tracks the overall gold loan portfolio.",
-      "why": "Jefferies is not introduced here, and I had to guess what \"overall\" covers, whose portfolio it is and whether the 61% and 13% figures come from Jefferies."
+      "slide": 7,
+      "line": "RBI weighs gold loan relief as retail credit growth slows",
+      "why": "The other slides show only gold loan growth slowing, and this slide gives no figure or evidence that retail credit as a whole is slowing. I had to guess whether it was a current fact or a likely effect of slower gold loans."
     }
   ],
   "repeats": [],
@@ -25,7 +25,13 @@
     "figures": [
       {
         "slide": 2,
-        "figure": "61%",
+        "figure": "₹23 trillion",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "September quarter",
         "fact": "F04",
         "ok": true
       },
@@ -34,23 +40,31 @@
         "figure": "13%",
         "fact": "F04",
         "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "25% to 30%",
+        "fact": "F06",
+        "ok": true
       }
     ],
-    "fixes": [],
-    "clearer": [
+    "fixes": [
       {
-        "slide": 2,
+        "slide": 7,
+        "change": "Stop stating retail credit growth is slowing; present both slowdowns as Jefferies' possible outcome, not current fact.",
         "set": {
-          "dek": "Jefferies, an investment bank, estimates this for the September quarter. Gold loans were 13% of retail credit.",
+          "headline": "RBI weighs gold loan relief; growth may slow further",
+          "dek": "After gold’s price fall, Jefferies estimates gold loan growth could ease to 25% to 30%.",
           "body": [
-            "India’s total reached about ₹23 trillion, counted separately from October’s growth figure. Gold loans are cash borrowed against jewellery."
+            "That could also slow growth in retail credit, meaning loans to individuals."
           ]
         }
       }
     ],
+    "clearer": [],
     "voice": "PASS",
-    "verdict": "PASS",
-    "why": "Slide 2's figures match F04; the clearer wording introduces Jefferies and separates this reading from October's."
+    "verdict": "FIX",
+    "why": "The headline states retail credit growth is slowing, but F06 only says it could."
   },
   "freshness": {
     "elements": [
@@ -74,22 +88,18 @@
   },
   "recheck": {
     "slides": [
-      2
-    ],
-    "own": [
-      5,
       7
     ],
-    "first": "63fec5bf31976731"
+    "first": "e74038b66c8189b2"
   },
   "files": {
     "01.mp4": "e2263c648f23c0387562c18c236923370ccdd2d7e24ddea7fafb32cbde68257b",
-    "02.png": "14c12ad03884a744ad769aa2be2ebcb4af39c8558ac097d46e13f02f4e328e4a",
+    "02.png": "4b0bb61b8fdb295b05143de213465235fe031ba51d73f5f98394664dec7ecbb7",
     "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
     "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
     "05.png": "0975e04c341805f3509cfc019568a4d0abc879045c71c321841502af31e663ff",
     "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
-    "07.png": "b4e8973d762dec5cf0b6b177269afa43f223b838a7e0437efb1b3d28bbcc1d3e",
+    "07.png": "737ad0224654937628dc75720aa27127849c461a5ee1016ad4a1b5609977323f",
     "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
   },
   "looks": {
