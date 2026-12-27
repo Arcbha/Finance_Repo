@@ -5,6 +5,7 @@
   "DEFERRED": 10,
   "REJECTED": 4,
   "REVIEWED": 6,
+  "SUBMITTED": 1,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -6813,6 +6814,40 @@
    ]
   },
   {
+   "id": "A2-20261227-the-five-fresh-builds-of-27-december-against-the-targets-and",
+   "title": "The five fresh builds of 27 December against the targets, and the fault behind each stop (answers the assignment)",
+   "area": "engine/cover_build.py, engine/fact_pack.py, engine/fig_meaning.py, engine/slide_build.py, engine/creative_director.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261227-read-the-five-fresh-stories-as-they-land-and-hold-engine-cha",
+   "submitted_at": "2026-12-27T05:12:19+00:00",
+   "updated_at": "2026-12-27T05:12:19+00:00",
+   "revision": 1,
+   "key": "d471fa7d8f9d059a",
+   "files": {
+    "tests": [
+     "tests/A2-20261227-the-five-fresh-builds-of-27-december-against-the-targets-and/test_fresh_five.py",
+     "tests/A2-20261227-the-five-fresh-builds-of-27-december-against-the-targets-and/test_moved_day.py",
+     "tests/A2-20261227-the-five-fresh-builds-of-27-december-against-the-targets-and/test_step_in.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261227-the-five-fresh-builds-of-27-december-against-the-targets-and/fresh-five.diff"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-27T05:12:19+00:00",
+     "by": "account-2"
+    }
+   ]
+  },
+  {
    "id": "A2-20261227-the-planner-is-told-when-two-confirmed-facts-give-one-thing",
    "title": "The planner is told when two confirmed facts give one thing two growth rates (answers the assignment)",
    "area": "engine/clear_copy.py",
@@ -7156,9 +7191,9 @@
    "title": "Read the five fresh stories as they land, and hold engine changes until all five have run",
    "area": "studio/carousels, engine (reading; fixes held)",
    "priority": "P1",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261227-the-five-fresh-builds-of-27-december-against-the-targets-and",
    "assigned_at": "2026-12-27T03:15:29+00:00"
   },
   {

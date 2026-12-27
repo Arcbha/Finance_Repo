@@ -1,0 +1,641 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 27cbbdbe..a7791d2c 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -4022,3 +4022,42 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Cause: news/inbox/evening-2026-12-08 has a file name ("article-lead.md") among its leads. `article.read_leads` asked for it as a web page, and the error ended the run before anything was committed.
+ - Rule: a lead that is no link is named and passed over; one bad entry never stops the others.
+ - Check: engine/test_article_leads.py.
++
++## E-596 · 2026-12-27 · Two bought covers were refused because one word stood over a palm trunk
++- Symptom: evening-2026-12-27-v2 stopped at its cover options on the first build: "local contrast below 4.5:1 on ‘to $700.87 billion by 18 December.’". Both pictures were bought; the other option passed.
++- Cause: `cover_build.settle` measures the ground under a whole block. One word ("to") over the trunk at the page's edge is lost in that measure, and the pixel gate, which reads small tiles, refuses it.
++- Rule: settle reads each line in the gate's own tiles. All words step in together to the first place where they read with air around them, the second line down to 40 px where that makes the room; no room for that: a plate.
++- Measured on 68 saved cover options of 34 posts: it moves this one and one option that was not chosen (PhonePe, option c). The stopped cover passes the real gate with the words 54 px further in and no plate.
++- Check: engine/test_step_in.py.
++
++## E-597 · 2026-12-27 · A plan was refused because three true facts had been thrown away
++- Symptom: evening-2026-12-27-v3 stopped at its plan after two calls to the planner (22,031 tokens): "slide 5 says slide 4 again". Its record date, its one-year rise and its 52-week low were missing from the confirmed facts, so two slides had to share one.
++- Cause: the title began "Stock split: …", so "stock" was taken for the article's own matter, as gold is in a gold story, and "the stock has surged 40%" was no longer the company's. And a day that was moved is told in two sentences, the new day in one and the old one in the next; the check wanted both in one.
++- Rule: stock, share, scrip, company and firm are never a matter apart from the company. A moved day may stand in two neighbouring sentences when one tells the new day as moved to and the other the old one as the earlier one; swapped, changed or denied days are still refused.
++- Measured on the 406 saved facts of 45 posts: these three change and nothing else.
++- Check: engine/test_moved_day.py.
++
++## E-598 · 2026-12-27 · A bought cover was refused for a headline 17 px too tall
++- Symptom: evening-2026-12-27-v7 stopped at its cover options: "headline occupies over 32% of the cover height". Both pictures were bought.
++- Cause: the free check before the purchase measured the headline's block (three lines of 140 px, 420 px). The gate after it measures the letters' own boxes, about 449 px of the 432 allowed.
++- Rule: the free check measures as the gate does, and sets the type smaller (140 to 131 px here) before a picture is bought.
++- Check: engine/test_fresh_five.py.
++
++## E-599 · 2026-12-27 · Three paid answers were thrown away because none was right as a whole
++- Symptom: evening-2026-12-27-v6 stopped at its slide words. Slide 5 said its figure twice in every answer; slide 7 was too long and gave "0.25", which its fact does not print.
++- Cause: each answer was judged only whole. A good dek stood in one and a good body in another.
++- Rule: before a post stops, code puts the slide together from whole sentences the answers and the plan already hold. The heading stays, a locked dek too; a sentence that points at one that went, or loses a "not" or "may", is no choice; every check has to pass.
++- Check: engine/test_fresh_five.py.
++
++## E-600 · 2026-12-27 · Sub-headings glued to the next sentence cost a post its facts
++- Symptom: evening-2026-12-27-v4 lost three of ten true facts (TCS, HCL Technologies, ONGC), and its slides told about dividends without the figures. Reader score 2.
++- Cause: the page came as "TCSTCS shares closed …" and "share price trendShares of HCLTech …". The figure belonged to a name nobody has. 66 of 173 saved articles have such places.
++- Rule: a sub-heading is let go of the sentence behind it where both halves are words the article prints alone. "HCLTech" and "HCL Technologies" are one name when the article prints both. "Whereas" is no name.
++- Measured on the 430 saved facts of 48 posts: six change, all from lost to confirmed.
++- Check: engine/test_fresh_five.py.
++
++## E-601 · 2026-12-27 · The cover director was never told what the review refuses as seen before
++- Symptom: evening-2026-12-27-v4: the bought cover was refused for "dateline plate over a headline stacked at the cover's foot", which was on the list of resting elements before the cover was ordered.
++- Cause: the director's prompt read that list from fresh-brief.md, which no step writes any more, so it said "none". The printed brief gave numbers in place of names.
++- Rule: the prompt names the resting elements itself, from the same list the review uses.
++- Check: engine/test_fresh_five.py.
+diff --git a/engine/cover_build.py b/engine/cover_build.py
+index 68bec2a3..9b26a19e 100644
+--- a/engine/cover_build.py
++++ b/engine/cover_build.py
+@@ -475,7 +475,7 @@ def settle(o, page, color):
+     pool = [n for n in ("type", "type_soft", "accent_text", "loss", "gain", "counter_hi", "plate", "base", "black", "white")
+             if ink(color, n)]
+     page, freed = free_wordmark(o, page, pool, lambda n: lum(tuple(int(ink(color, n)[i:i + 2], 16) for i in (1, 3, 5))))
+-    notes += [freed] if freed else []
++    notes += [x for x in (freed, step_in(o, page, color, pool)) if x]
+     for kind in ("label", "claim", "dek"):
+         b = o.get(kind) or {}
+         if not (b.get("lines") or b.get("text")):
+@@ -518,9 +518,81 @@ def settle(o, page, color):
+                     notes.append(f"{o['id']} {kind}: emphasis {e} reads {reads(e):.1f}:1 and no other approved ink does → bold only")
+                     b["emph"] = None
+         o[kind] = b
++        if not b.get("plate") and unread(page, b, kind, color):       # no room beside it: a plate, never two bought covers refused
++            b["plate"] = "plate" if ink(color, "plate") else "base"
++            notes.append(f"{o['id']} {kind}: a part of the line does not read on the art → {b['plate']} plate")
+     return notes
+ 
+ 
++ASIDE = 96                  # px: how far the words step in from the page's edge to clear a trunk or a curtain that stands there
++DEK_LEAST = 40              # px: the second line may lose 4 px for it, no more
++WEIGHT = {"label": 700, "claim": 800, "dek": 500}
++
++
++def width_of(text, size, weight):
++    """the printed width of a line; Inter itself measures it, a tight guess where the font can't be read"""
++    from PIL import ImageFont
++    try:
++        f = ImageFont.truetype(str(ROOT / "engine/runtime/fonts/Inter-Variable.woff2"), size)
++        f.set_variation_by_axes([weight] if len(f.get_variation_axes()) == 1 else [min(32, max(14, size)), weight])
++        return f.getlength(text)
++    except (OSError, NotImplementedError, ValueError):
++        return len(text) * size * 0.55
++
++
++def printed(b, k):
++    return [str(x).replace("*", "") for x in b.get("lines") or [b.get("text") or ""]]
++
++
++def unread(page, b, k, color, most=.25, air=0):
++    """a part of a line does not read on the picture: each line in the pixel gate's own small tiles (editorial.inspect_cover)"""
++    import numpy as np
++    size, said = int(b.get("size") or 28), printed(b, k)
++    step, tile, need = box(b, k)[3] / len(said), max(32, round(size * 1.5)), 3 if size >= 72 else 4.5
++    own = lum(tuple(int(ink(color, b.get("ink") or ("type_soft" if k == "label" else "type"))[i:i + 2], 16) for i in (1, 3, 5)))
++    for i, text in enumerate(said):
++        top, x = int(b.get("y", 0) + i * step), int(b.get("x", 0)) - air
++        row = page.crop((max(0, x), top, min(W, int(x + width_of(text, size, WEIGHT[k]) + 2 * air)), int(top + step))).convert("RGB")
++        px = np.asarray(row) / 255.0
++        light = np.where(px <= .04045, px / 12.92, ((px + .055) / 1.055) ** 2.4) @ [.2126, .7152, .0722]
++        ratio = np.maximum((own + .05) / (light + .05), (light + .05) / (own + .05))
++        if any(np.mean(ratio[:, at:at + tile] < need) > most for at in range(0, ratio.shape[1], tile)):
++            return True
++    return False
++
++
++def fitting(page, b, k, color, pool):
++    """the block with the ink settle() will give it: its own where that reads on most of the ground, else the pool's best"""
++    x, y, w, h = box(b, k)
++    small = page.crop((max(0, x), max(0, y), min(W, x + w), min(H, y + h))).convert("RGB").resize((48, 24))
++    mid = sorted(lum(small.getpixel((i, j))) for i in range(48) for j in range(24))[576]
++    size = int(b.get("size") or 28)
++    reads = lambda n: contrast_l(lum(tuple(int(ink(color, n)[i:i + 2], 16) for i in (1, 3, 5))), mid)  # noqa: E731
++    own = b.get("ink") or ("type_soft" if k == "label" else "type")
++    return {**b, "ink": own if reads(own) >= (3 if size >= 48 else 4.75) else max(pool, key=reads)}
++
++
++def step_in(o, page, color, pool):
++    """one word over a palm trunk at the page's edge is lost in the measure of the whole line, and the pixel gate then refuses two bought
++    covers (evening-2026-12-27-v2, "to" of the second line). All words step in together to the first place where every line reads with
++    air around it, the second line a little smaller where that makes the room → note or None. Nothing moves when no line is hidden"""
++    blocks = [k for k in WEIGHT if (o.get(k) or {}).get("lines") or (o.get(k) or {}).get("text")]
++    at = {(o[k].get("x"), bool(o[k].get("plate"))) for k in blocks}
++    if len(at) != 1 or (o.get("art") or {}).get("stays") or not any(unread(page, fitting(page, o[k], k, color, pool), k, color) for k in blocks):
++        return None
++    x0 = next(iter(at))[0] or 0
++    for size in range(int((o.get("dek") or {}).get("size") or 44), DEK_LEAST - 1, -2):
++        for x in range(x0 + 6, x0 + ASIDE + 1, 6):
++            new = {k: {**o[k], "x": x, **({"size": size} if k == "dek" else {})} for k in blocks}
++            new = {k: fitting(page, b, k, color, pool) for k, b in new.items()}
++            if all(x + max(width_of(s, int(b.get("size") or 28), WEIGHT[k]) for s in printed(b, k)) <= W - SIDE and not unread(page, b, k, color, .02, 12)
++                   for k, b in new.items()):
++                for k, b in new.items():
++                    o[k] = {**b, "w": min(b["w"], W - x - SIDE)} if b.get("w") else b
++                return f"{o.get('id')}: the picture's edge stood under the words → {x - x0} px in" + (f", second line {size} px" if size < 44 else "")
++    return None
++
++
+ def md(text, color, emph):
+     t = html.escape(text)
+     e = ink(color, emph) if emph else None
+@@ -593,7 +665,12 @@ PREFLIGHT_JS = """() => [...document.querySelectorAll('.lab,.hl,.dk')].map(el =>
+     const natural = c.getBoundingClientRect().width; c.style.whiteSpace = ws; c.style.display = '';
+     return {w: c.scrollWidth, h, lh, natural};
+   });
+-  return {kind: {lab: 'label', hl: 'claim', dk: 'dek'}[el.className], x: r.left, y: r.top, w: r.width, h: r.height,
++  // the letters' own boxes, as poster.py's gate reads them: a font is taller than its line (1.21 × the size), so three 140 px lines are
++  // 420 px as a block and 449 px to the gate (evening-2026-12-27-v7, E-598)
++  const set = document.createRange(); set.selectNodeContents(el);
++  const ink = [...set.getClientRects()].filter(q => q.width > 0 && q.height > 0);
++  const tall = ink.length ? Math.max(...ink.map(q => q.bottom)) - Math.min(...ink.map(q => q.top)) : 0;
++  return {kind: {lab: 'label', hl: 'claim', dk: 'dek'}[el.className], x: r.left, y: r.top, w: r.width, h: r.height, tall,
+           inner: el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) - parseFloat(getComputedStyle(el).paddingRight),
+           widest: Math.max(0, ...lines.map(l => Math.max(l.w, l.natural))),
+           wrapped: lines.filter(l => l.h > l.lh * 1.4).length, nlines: lines.length};
+@@ -660,7 +737,7 @@ def preflight(spec, color, slug=None, fit=False):
+                             k["inner"] = need
+                         scale = min(1.0, k["inner"] / k["widest"]) if k["widest"] > k["inner"] + 1 else 1.0
+                         if k["kind"] == "claim":
+-                            scale = min(scale, H * CLAIM_SHARE / max(1, k["nlines"] * size, k["h"]))      # as it sets: line height and plate too
++                            scale = min(scale, H * CLAIM_SHARE / max(1, k["nlines"] * size, k["h"], k["tall"]))      # as it sets: line height, plate and the letters' own boxes
+                         if scale < 0.999 and opt is not None:
+                             new = max(MIN_SIZE[k["kind"]], int(size * scale * 0.98))
+                             if new < size:
+@@ -676,8 +753,8 @@ def preflight(spec, color, slug=None, fit=False):
+                     if k.get("wrapped"):
+                         out.append(f"{oid}: {k['kind']} — {k['wrapped']} line(s) wrap in the browser: shorten the line, give it "
+                                    "width or a smaller size")
+-                    if k["kind"] == "claim" and k["h"] > H * CLAIM_SHARE:
+-                        out.append(f"{oid}: claim sets {k['h']:.0f} px tall, over {CLAIM_SHARE:.0%} of the cover")
++                    if k["kind"] == "claim" and max(k["h"], k["tall"]) > H * CLAIM_SHARE:
++                        out.append(f"{oid}: claim sets {max(k['h'], k['tall']):.0f} px tall, over {CLAIM_SHARE:.0%} of the cover")
+                     if k["widest"] > k["inner"] + 2:
+                         out.append(f"{oid}: {k['kind']} — a line sets {k['widest']:.0f} px wide in a {k['inner']:.0f} px block "
+                                    f"(measured in the browser): shorten the line, give it width or a smaller size")
+diff --git a/engine/creative_director.py b/engine/creative_director.py
+index 1c9b8711..ed0cceef 100644
+--- a/engine/creative_director.py
++++ b/engine/creative_director.py
+@@ -179,6 +179,19 @@ def sheets_ready(slug, d):
+                 print(f"{name} not made ({' '.join(cmd)} exit {r.returncode}): {(r.stderr or r.stdout).strip()[-160:]}", file=sys.stderr)
+ 
+ 
++def resting_words(slug):
++    """what the freshness review will refuse on this post, by name. The prompt read it from fresh-brief.md, which no step writes any more, so
++    it said "none"; the bought cover of evening-2026-12-27-v4 was refused for a layout on that list (E-601)"""
++    import sameness
++    try:
++        rest = sameness.resting(slug)
++        names = [x for x in (sameness.name(sameness.ledger(), e) for e in rest) if not sameness.HOUSE_END.search(x)]     # the follow slide is not the cover's
++    except (OSError, ValueError, KeyError):
++        return ""
++    return "\n".join(["Seen on two or more of the last five posts. The review refuses the cover for any of them, the place of the words included:",
++                      *[f"- {x}" for x in names[:12]]]) if names else ""
++
++
+ def art_lines(arts):
+     """the offered pictures by path, one line per upload: 40 paths that differ in two digits were 1,900 of the prompt's 17,000 characters"""
+     groups, single = {}, []
+@@ -217,7 +230,7 @@ def brief(slug):
+     story = [f"{i}. {s.get('heading') or s.get('title') or ''} — {s.get('dek') or s.get('sub') or ''}".strip(" —")
+              for i, s in enumerate(slides, 1)]
+     seeds = json.loads((d / "palette-seeds.json").read_text()).get("seeds", []) if (d / "palette-seeds.json").is_file() else []
+-    fresh = (d / "fresh-brief.md").read_text()[:2500] if (d / "fresh-brief.md").is_file() else ""
++    fresh = resting_words(slug) or ((d / "fresh-brief.md").read_text()[:2500] if (d / "fresh-brief.md").is_file() else "")
+     m = re.match(r"(premarket|postmarket|midday|evening)-(\d{4}-\d{2}-\d{2})", slug)
+     sheets = [str(d / s) for s in SHEETS if (d / s).is_file()]
+     facts = confirmed_facts(notes)
+diff --git a/engine/fact_pack.py b/engine/fact_pack.py
+index b89d9e38..547bdb33 100644
+--- a/engine/fact_pack.py
++++ b/engine/fact_pack.py
+@@ -22,6 +22,7 @@ import os
+ import re
+ import sys
+ import time
++from collections import Counter
+ from datetime import date, datetime
+ from decimal import Decimal
+ from pathlib import Path
+@@ -264,10 +265,25 @@ def refreshed(d, urls, have):
+     return reg
+ 
+ 
++SAID_TWICE = re.compile(r"\b([A-Z][A-Za-z&]{2,})(?=\1\b)")
++HEAD_ON = re.compile(r"\b([A-Za-z]*[A-Za-z])([A-Z][a-z]+)\b")
++
++
++def unglued(text):
++    """the article with its sub-headings let go of the sentence behind them: some pages come as "TCSTCS shares closed 0.88% lower" and
++    "share price trendShares of HCLTech", and the company of the figure was a name nobody has (E-600). Cut only where both halves are words
++    the same article prints alone; SpiceJet, HCLTech and PhonePe stay one word"""
++    often = Counter(re.findall(r"(?<![\w-])[A-Za-z]+(?![\w-])", text))
++    alone = set(often)
++    text = SAID_TWICE.sub(r"\1. ", text)
++    known = lambda m: m[2] in alone or m[2].lower() in alone and not m[1][:2].istitle()  # noqa: E731  ("trendShares": "shares" is a word here)
++    return HEAD_ON.sub(lambda m: f"{m[1]}. {m[2]}" if often[m[0]] < 2 and len(m[1]) > 2 and m[1] in alone and known(m) else m[0], text)
++
++
+ def source_texts(slug):
+     d = folder(slug)
+     reg = json.loads((d / "sources.json").read_text()) if (d / "sources.json").is_file() else []
+-    return {r["id"]: (d / "sources" / f"{r['id']}.md").read_text() for r in reg
++    return {r["id"]: unglued((d / "sources" / f"{r['id']}.md").read_text()) for r in reg
+             if r.get("ok") and (d / "sources" / f"{r['id']}.md").is_file()}
+ 
+ 
+@@ -374,14 +390,37 @@ def dated_as(text, source):
+ 
+ 
+ 
++MOVED_DAY = re.compile(r"(?i)\b(?:revis|reschedul|postpon|defer|advanc|extend|shift|chang|mov|pushed|brought forward)\w*")
++OLD_DAY = re.compile(r"(?i)\b(?:from|earlier|previously|originally|initially|instead of|rather than)\b")
++
++
++def moved_day(text, source):
++    """a day that was moved ("revised the record date to 8 January, from 28 December"): an article gives the new day in one sentence and the
++    old one in the next. Each day must be told there as the fact tells it, the new one as moved to and the old one as the earlier one"""
++    both = list(DATE.finditer(text))
++    if len(both) != 2 or not MOVED_DAY.search(text):
++        return False
++    day = lambda m: (int(m[1] or m[4]), (m[2] or m[3]).lower())  # noqa: E731
++    cue = [bool(OLD_DAY.search(x)) for x in (text[:both[0].start()], text[both[0].end():both[1].start()])]
++    if cue[0] == cue[1]:
++        return False
++    old, new = both if cue[0] else both[::-1]
++    words = lambda t: set(re.findall(r"[a-z]{4,}", DATE.sub(" ", t).lower()))  # noqa: E731
++    parts, said = re.split(r"(?<=[.!?])(?!\s+[a-z])\s+|\n+", source), words(text)
++    told = lambda m, p: [day(x) for x in DATE.finditer(p)] == [day(m)]  # noqa: E731
++    return any(told(new, a) and told(old, b) and MOVED_DAY.search(a) and not OLD_DAY.search(a) and OLD_DAY.search(b)
++               and not fig_meaning.NEG.search(a) and not fig_meaning.NEG.search(b) and len(said & words(a + " " + b)) >= len(said) / 2
++               for x, y in zip(parts, parts[1:]) for a, b in ((x, y), (y, x)))
++
++
+ def dated(text, source):
+     """a fact whose only number is a date ("results on 5 February 2027"): one sentence of the source prints every date and at least
+     half of the fact's other words"""
+     dates = lambda t: {(int(a or d), (b or c).lower()) for a, b, c, d in DATE.findall(t)}  # noqa: E731
+     words = lambda t: set(re.findall(r"[a-z]{4,}", DATE.sub(" ", t).lower()))  # noqa: E731
+     want, said = dates(text), words(text)
+-    return bool(want and said) and any(want <= dates(s) and len(said & words(s)) >= len(said) / 2
+-                                       for s in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+|\n+", source))
++    return bool(want and said) and (any(want <= dates(s) and len(said & words(s)) >= len(said) / 2
++                                        for s in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+|\n+", source)) or moved_day(text, source))
+ 
+ 
+ AS_OF = re.compile(r"(,?)\s+(?:as of|dated|(?:(?:as )?(?:reported|stated|announced|disclosed) )?on)\s+(?:[A-Z][a-z]+day,?\s+)?"
+diff --git a/engine/fig_meaning.py b/engine/fig_meaning.py
+index 46086923..992c13e3 100644
+--- a/engine/fig_meaning.py
++++ b/engine/fig_meaning.py
+@@ -27,7 +27,7 @@ NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "Tha
+             "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec", "January", "February", "March", "April", "June", "July",
+             "August", "September", "October", "November", "December", "IST", "Rs", "Cr", "Q1", "Q2", "Q3", "Q4", "IPO", "IPOs", "PSU", "PSUs",
+             "DRHP", "RHP", "OFS", "According", "While", "Based", "Together", "Between", "Having", "Unlike", "Among", "Around", "Not", "Another", "Several", "Other", "Most",
+-            "All", "Both", "But", "And", "However", "Meanwhile", "Also", "Here", "There", "They", "He", "She", "As", "Since", "Despite", "Although",
++            "All", "Both", "But", "And", "However", "Whereas", "Meanwhile", "Also", "Here", "There", "They", "He", "She", "As", "Since", "Despite", "Although",
+             "Though", "About", "Nearly", "Almost", "Some", "Many", "More", "Is", "Are", "Can", "Will", "Retail", "Consumer", "Wholesale", "Headline", "Core", "Inflation",
+             "Slower", "Faster", "Weaker", "Stronger", "Lower", "Higher", "Rising", "Falling"}
+ NAME = re.compile(r"\b[A-Z][\w&'’.-]*[A-Za-z0-9]|\b[A-Z]{2,}\b")
+@@ -335,6 +335,10 @@ def short_forms(source_text):
+             if "".join(w[0] for w in words[i:] if w[0].isupper()) == m[2]:
+                 out[" ".join(words[i:])] = m[2]
+                 break
++    # "HCL Technologies" in the first line, "HCLTech" in every other: one name, when the article prints both (evening-2026-12-27-v4, E-600)
++    for m in re.finditer(r"\b([A-Z]{2,}|[A-Z][a-z]+)([A-Z][a-z]{2,})\b", source_text):
++        if full := re.search(rf"\b{m[1]} {m[2]}[a-z]+\b", source_text):
++            out[full[0]] = m[0]
+     return out
+ 
+ 
+@@ -384,6 +388,9 @@ PLACES = {"india", "china", "japan", "switzerland", "russia", "europe", "us", "a
+ AS_TOLD = re.compile(rf"\b(?:[Aa]s per|[Aa]ccording to|[Cc]iting) (?:the |an? )?[A-Z][\w&-]+ {TELLS}\b")
+ 
+ 
++OWN_PAPER = {"stock", "stocks", "share", "shares", "scrip", "company", "firm"}       # a company's own share is no thing apart from it, as gold is
++
++
+ class Entities:
+     """who one article names, read once from the article itself: a capital counts as a name where a sentence is already running, or where
+     no article of the post writes the word small ("Further, the board …", "Profit after tax …" name nobody). `articles`: the post's other
+@@ -397,7 +404,7 @@ class Entities:
+         self.letters = {y for t in (source_text, *map(str, articles)) for x in plain_short_forms(t) for y in (x.lower(), x.lower() + "s")}
+         self.text = self.plain(source_text)
+         m = re.match(r"# (\w{3,})\b", self.text)
+-        self.matter = m[1].lower() if m and m[1].lower() in self.small and m[1] not in self.running else ""
++        self.matter = m[1].lower() if m and m[1].lower() in self.small and m[1] not in self.running and m[1].lower() not in OWN_PAPER else ""
+         self.sentences = self.owners()
+ 
+     def plain(self, text):
+diff --git a/engine/sameness.py b/engine/sameness.py
+index 41e400f9..e41fc5b4 100644
+--- a/engine/sameness.py
++++ b/engine/sameness.py
+@@ -400,7 +400,7 @@ def brief(slug):
+     print(f"✓ {(d / 'recent.jpg').relative_to(ROOT)} · last {len(sheets)} posts: " + ", ".join(p for p, _ in sheets))
+     print("Resting for this post (seen in ≥ 2 of the last 5 — don't use, not even renamed):")
+     for e, ps in sorted(rest.items(), key=lambda kv: -len(kv[1])):
+-        print(f"  · {e}  ({', '.join(ps)})")
++        print(f"  · {name(ledger(), e)}  ({', '.join(ps)})")
+     if not rest:
+         print("  (none)")
+     return d / "recent.jpg"
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index f69d344f..294065be 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -20,6 +20,7 @@ briefs. A slide that already has a heading is left alone unless --overwrite. Sli
+ """
+ import argparse
+ import functools
++import itertools
+ import json
+ import re
+ import subprocess
+@@ -1488,6 +1489,49 @@ def earlier_answers(slug, spec, todo, free_repairs, unclear, long=None):
+     return got
+ 
+ 
++LEANS = re.compile(r"(?i)^(?:it|its|that|this|these|those|they|their|he|she|but|so|also|and|then|yet|instead|both|such)\b|\b(?:then|too|also)\b")
++
++
++def whole_parts(text):
++    """the ways to print a text with whole sentences left out: none that points at a sentence that went. The longest first"""
++    lines = [x for x in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", " ".join(text.split())) if x]
++    ways = []
++    for k in range(len(lines), 0, -1):
++        for keep in itertools.combinations(range(len(lines)), k):
++            gone = [i for i in range(len(lines)) if i not in keep]
++            if not any(i - 1 in gone and LEANS.search(lines[i]) for i in keep) and not any(LIMITS.search(lines[i]) for i in gone):
++                ways.append(" ".join(lines[i] for i in keep))
++    return ways
++
++
++def from_answers(s, said, faults, unclear):
++    """the slide's words put together from what its answers and the plan already say, when every answer was refused as it stood: whole
++    sentences only, the heading as it is, a locked dek too. Three paid answers for the US markets post held a good dek and a good body, never
++    in one answer, and the build stopped (evening-2026-12-27-v6, E-599). → True when the slide passes"""
++    if s.get("block") != "para" or not isinstance(s.get("copy"), list):
++        return False
++    text = lambda x: " ".join(y for y in x if isinstance(y, str)) if isinstance(x, list) else str(x or "")  # noqa: E731
++    had = {k: s.get(k) for k in ("dek", "copy")}
++    deks = [str(s.get("dek") or "")] if "dek" in (s.get("lockedCopy") or {}) else [w for a in said for w in whole_parts(text(a.get("dek")))]
++    bodies = [w for a in said for w in whole_parts(text(a.get("copy")))]
++    top, most = words([s.get("heading") or s.get("line")]), copy_limit(s)
++    size = lambda x: words(list(x))  # noqa: E731
++    pairs = sorted({(d, b) for d in deks for b in bodies if d != b and top + size((d, b)) <= most}, key=lambda x: (-size(x), x))
++    spare = None
++    for dek, body in pairs[:200]:
++        s["dek"], s["copy"] = dek, [body]
++        if faults():
++            continue
++        if not unclear():
++            return True
++        spare = spare or (dek, body)
++    if spare:
++        s["dek"], s["copy"] = spare[0], [spare[1]]
++        return True
++    s.update(had)
++    return False
++
++
+ NO_SIZE = re.compile(r"(?i)\b(?:19|20)\d\d(?:-\d\d)?\b|\bFY\s?\d\d(?:-\d\d)?\b|\b[QH]\d\b|\b\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b"
+                      r"|\b(?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]* \d{1,2}\b")
+ 
+@@ -1579,6 +1623,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+             print(f"slide {n}: put right by code: {x}")
+     calls, used, keys = 0, {"input": 0, "output": 0}, []
+     unchanged, start = set(), {n: json.loads(json.dumps(spec["slides"][n - 1])) for n in todo}
++    said_so = {n: [start[n]] for n in todo}          # the plan's words and every answer's, for from_answers()
+     clear, unclear, said = clear_copy.on(slug), {}, {}
+     if clear:
+         for n in todo:
+@@ -1672,6 +1717,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+         used["output"] += int(u.get("output_tokens") or 0)
+         merge(spec, ask_nums, answer)
+         was, fails = fails or {}, free_repairs(ask_nums)
++        for n in ask_nums:
++            said_so[n].insert(0, {k: spec["slides"][n - 1].get(k) for k in ("dek", "copy")})
+         if clear and not fails:                     # what a word means goes to the slide that uses it first; every slide passes by now (E-583)
+             for x in clear_copy.meaning_first(spec["slides"], lambda n: [*check_all(spec, [n], pack, allowed).get(n, []), *clear_copy.read(spec["slides"], pack, [n], slug).get(n, [])],
+                                               todo if drawn else None, writer_next=rnd == 0):
+@@ -1708,6 +1755,11 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+             else:
+                 print(f"slide {n}: the plan's own line is used, the rewrites kept failing")
+                 fails = again
++    for n in sorted(fails or {}):
++        if from_answers(spec["slides"][n - 1], said_so[n], lambda n=n: check_all(spec, todo, pack, allowed).get(n),
++                        lambda n=n: clear and clear_copy.read(spec["slides"], pack, [n], slug).get(n)):
++            print(f"slide {n}: put together by code from sentences already written, no answer passed whole")
++            fails = check_all(spec, todo, pack, allowed)
+     if not fails:
+         if n := claims.add_condition(spec, pack, lambda n: not check_all(spec, todo, pack, allowed)):
+             print(f"slide {n}: what the deal still needs is added in the source's words")
+diff --git a/engine/test_cover_build.py b/engine/test_cover_build.py
+index 22056c40..e50aaf03 100644
+--- a/engine/test_cover_build.py
++++ b/engine/test_cover_build.py
+@@ -213,7 +213,7 @@ class CoverBuild(unittest.TestCase):
+         self.assertGreaterEqual(spec["options"][0]["dek"]["size"], cover_build.MIN_SIZE["dek"])
+ 
+     def test_a_claim_too_tall_is_set_again_by_code(self):
+-        """premarket-2026-12-23, live: five lines at 124 px (620 px) stopped the 7:00 post after two Opus calls (E-136)"""
++        """premarket-2026-12-23, live: five lines at 124 px (620 px as a block, 646 px as letters, E-598) stopped the 7:00 post after two Opus calls (E-136)"""
+         spec = {"options": [option("c", "wild")]}
+         spec["options"][0]["claim"].update(lines=["US chips", "fell.", "Your", "portfolio", "*felt it.*"], x=60, y=222, w=600, size=124)
+         spec["options"][0]["dek"] = {"lines": ["AMD fell 8%."], "x": 60, "y": 1000, "w": 600, "size": 44}
+@@ -221,7 +221,7 @@ class CoverBuild(unittest.TestCase):
+         bad = cover_build.preflight(spec, COLOR)
+         if not bad:
+             self.skipTest("no browser here")
+-        self.assertIn("620 px tall", " ".join(bad))
++        self.assertIn("646 px tall", " ".join(bad))
+         ladder = lambda s: [] if s["options"][0]["claim"]["size"] in (96, 118, 128, 140) else ["c: off the ladder"]      # noqa: E731
+         self.assertEqual(cover_build.fit_type(spec, COLOR, None, ladder), [])
+         words = lambda s: " ".join(s["options"][0]["claim"]["lines"]).replace("*", "")      # noqa: E731
+diff --git a/engine/test_fresh_five.py b/engine/test_fresh_five.py
+new file mode 100644
+index 00000000..9ac30f13
+--- /dev/null
++++ b/engine/test_fresh_five.py
+@@ -0,0 +1,75 @@
++"""what stopped stories 3, 4 and 5 of the five fresh builds of 27 December 2026 (E-598 to E-601)"""
++import creative_director
++import cover_build
++import fact_pack
++import poster
++import sameness
++import slide_build
++
++GLUED = """# Dividend payers: 3 stocks that never missed a payout - Alpha, Beta Technologies, Gamma
++
++Alpha, Beta Technologies and Gamma never missed a dividend. The share price trend of each is below. BetaTech and Gamma pay twice.
++
++AlphaAlpha shares closed 0.88% lower at ₹2472 per share on Thursday. The IT stock has declined 25.5% in one year.
++
++BetaTech dividend, share price trendShares of BetaTech closed 2.27% lower at ₹1392 per share. The IT services stock has declined 16.89% in one year.
++"""
++
++
++def state(text):
++    return fact_pack.check([{"id": "F01", "text": text, "sources": ["S01"]}], {"S01": fact_pack.unglued(GLUED)}, single_source=True, dates=True)[0]["status"]
++
++
++def test_a_sub_heading_lets_go_of_the_sentence_behind_it():
++    text = fact_pack.unglued(GLUED)
++    assert "Alpha. Alpha shares closed" in text and "trend. Shares of BetaTech" in text
++    assert fact_pack.unglued("SpiceJet and HCLTech rose. Spice and Jet are words, HCLTech and SpiceJet are names.").count(". ") == 1
++
++
++def test_the_figures_behind_a_sub_heading_are_the_company_s():
++    assert state("Alpha shares closed 0.88% lower at ₹2472 per share, down 25.5% in one year.") == "OK"
++    assert state("Beta Technologies shares closed 2.27% lower at ₹1392 per share, down 16.89% in one year.") == "OK"
++    for wrong in ("Alpha shares closed 2.27% lower at ₹1392 per share.", "Beta Technologies shares closed 0.88% lower at ₹2472 per share.",
++                  "Gamma shares closed 0.88% lower at ₹2472 per share."):
++        assert state(wrong) != "OK", wrong
++
++
++def test_a_slide_is_put_together_from_answers_that_each_failed():
++    s = {"block": "para", "heading": "Markets expect a January hike", "dek": "x", "copy": ["y"]}
++    said = [{"dek": "The central bank sets interest rates.", "copy": ["A quarter-point hike means 0.25 points. New borrowing can then cost more."]},
++            {"dek": "Higher rates cost companies more.", "copy": ["Watch whether the bank delivers the increase."]}]
++    faults = lambda: ["0.25 is not in the facts"] if "0.25" in s["copy"][0] else ["explain the bank"] if "central" not in s["dek"] else []  # noqa: E731
++    assert slide_build.from_answers(s, said, faults, lambda: [])
++    assert s["dek"] == "The central bank sets interest rates." and s["copy"] == ["Watch whether the bank delivers the increase."]
++
++
++def test_a_sentence_never_loses_what_it_points_at_or_its_limit():
++    ways = slide_build.whole_parts("Shares fell. It was the third fall. The company did not say why.")
++    assert "It was the third fall. The company did not say why." not in ways
++    assert all("did not say why" in w for w in ways)
++
++
++def test_nothing_changes_when_no_mix_passes():
++    s = {"block": "para", "heading": "H", "dek": "One.", "copy": ["Two."], "lockedCopy": {"dek": "One."}}
++    assert not slide_build.from_answers(s, [{"dek": "Three.", "copy": ["Four."]}], lambda: ["no"], lambda: [])
++    assert s["dek"] == "One." and s["copy"] == ["Two."]
++
++
++def test_the_free_check_measures_the_headline_as_the_paid_gate_does():
++    o = {"id": "c", "label": {"text": "27 December", "x": 60, "y": 150, "size": 28, "w": 352},
++         "claim": {"lines": ["SpiceJet", "*seeks* up to", "₹55 billion"], "x": 60, "y": 216, "w": 960, "size": 140, "ink": "type", "emph": "accent"}}
++    color = {"base": "#FFFFFF", "type": "#111111", "type_soft": "#444444", "accent": "#7A0F4B"}
++    if not (left := cover_build.preflight({"options": [o]}, color)):
++        import pytest
++        pytest.skip("no browser")
++    assert any("claim sets" in x and "over 32%" in x for x in left)
++    cover_build.preflight({"options": [o]}, color, fit=True)
++    assert o["claim"]["size"] * 3.21 <= 1350 * 0.32
++    assert "0.32" in open(poster.__file__).read()
++
++
++def test_the_cover_director_is_told_what_the_review_refuses(monkeypatch):
++    monkeypatch.setattr(sameness, "resting", lambda slug: {"E1": ["a", "b"], "E2": ["a", "b"]})
++    monkeypatch.setattr(sameness, "ledger", lambda: {"elements": {"E1": {"name": "date plate over a headline at the foot"}, "E2": {"name": "follow slide with logo"}}})
++    told = creative_director.resting_words("any")
++    assert "date plate over a headline at the foot" in told and "follow slide" not in told
+diff --git a/engine/test_moved_day.py b/engine/test_moved_day.py
+new file mode 100644
+index 00000000..3c04657c
+--- /dev/null
++++ b/engine/test_moved_day.py
+@@ -0,0 +1,50 @@
++"""the facts of evening-2026-12-27-v3 that the check lost: a moved record date, and what "the stock" did in an article about one company (E-597).
++The article below is written for the test in the shape of the real one."""
++import fact_pack
++import fig_meaning
++
++ART = """# Stock split: Meera Rao's Alpha portfolio stock to split into 5 shares, up 40% in 1 yr - Check record date
++
++Stock split alert: Bharat Panels shares will remain in focus. The board of directors has revised stock split record date to Friday, January 8, 2027. Earlier, the board had fixed December 28 as the record date to determine the eligibility of shareholders.
++
++Bharat Panels share price trend
++
++The stock has surged 40% in one year, 32% in two years, and 83% in three years.
++
++Shares of Bharat Panels touched their 52-week high level of ₹4,160.25 per share on July 22, 2026. The stock dipped to its 52-week low level of ₹2,118.55 per share on December 26, 2025.
++"""
++
++
++def state(text):
++    return fact_pack.check([{"id": "F01", "text": text, "sources": ["S01"]}], {"S01": ART}, single_source=True, dates=True)[0]["status"]
++
++
++def test_a_moved_day_told_in_two_sentences_is_kept():
++    assert state("Bharat Panels' board revised the stock split record date to Friday, January 8, 2027, from an earlier fixed date of December 28.") == "OK"
++    assert state("The stock split record date, earlier fixed for December 28, was revised by the board to January 8.") == "OK"
++
++
++def test_the_two_days_are_never_swapped_or_replaced():
++    for wrong in ("Bharat Panels' board revised the stock split record date to December 28, from an earlier fixed date of January 8, 2027.",
++                  "Bharat Panels' board revised the stock split record date to January 9, 2027, from an earlier fixed date of December 28.",
++                  "Bharat Panels' board revised the stock split record date to January 8, 2027, from an earlier fixed date of December 26.",
++                  "Bharat Panels' board fixed the stock split record date for January 8 and December 28."):
++        assert state(wrong) != "OK", wrong
++
++
++def test_a_day_that_was_not_moved_stays_out():
++    art = ART.replace("has revised", "has not revised")
++    assert not fact_pack.moved_day("The board revised the stock split record date to January 8, from December 28.", art)
++
++
++def test_the_stock_is_the_company_s_own():
++    assert state("Bharat Panels shares have surged 40% in one year and 32% in two years.") == "OK"
++    assert state("Bharat Panels shares touched a 52-week high of ₹4,160.25 on July 22, 2026, and a 52-week low of ₹2,118.55 on December 26, 2025.") == "OK"
++    for wrong in ("Bharat Panels shares have fallen 40% in one year.", "Bharat Panels shares have surged 41% in one year.",
++                  "Zenith Steel shares have surged 40% in one year and 32% in two years."):
++        assert state(wrong) != "OK", wrong
++
++
++def test_gold_is_still_a_thing_of_its_own():
++    art = "# Gold slips as traders wait\n\nKitco Metals said buyers were cautious. The price of gold has declined 14% since June.\n"
++    assert not fig_meaning.backs("Kitco Metals has declined 14% since June.", art)
+diff --git a/engine/test_step_in.py b/engine/test_step_in.py
+new file mode 100644
+index 00000000..7053e72a
+--- /dev/null
++++ b/engine/test_step_in.py
+@@ -0,0 +1,41 @@
++"""Words over a trunk at the page's edge step in; two bought covers are not refused for one word (evening-2026-12-27-v2, E-596)"""
++import copy
++import sys
++from pathlib import Path
++
++from PIL import Image, ImageDraw
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import cover_build as cb  # noqa: E402
++
++COLOR = {"type": "#1E1A2E", "type_soft": "#57506A", "accent_text": "#8A1246", "base": "#FBFAFC"}
++COVER = {"id": "a", "art": {}, "label": {"text": "27 December · Evening", "x": 54, "y": 150, "size": 28, "w": 352},
++         "claim": {"lines": ["RBI reserves *fell*", "by $1.17 billion"], "x": 54, "y": 222, "w": 972, "size": 96, "ink": "type", "emph": "accent_text"},
++         "dek": {"lines": ["Gold's lower value pulled India's total down", "to $700.87 billion by 18 December."], "x": 54, "y": 450, "w": 972, "size": 44, "ink": "type"}}
++
++
++def picture(left=0, right=0):
++    im = Image.new("RGB", (cb.W, cb.H), "#F06D5E")
++    d = ImageDraw.Draw(im)
++    d.rectangle((0, 0, left, cb.H), fill="#6B4A3A")
++    d.rectangle((cb.W - right, 0, cb.W, cb.H), fill="#6B4A3A")
++    return im
++
++
++def test_the_words_step_in_together_and_read():
++    o, pic = copy.deepcopy(COVER), picture(92, 90)
++    notes = cb.settle(o, pic, COLOR)
++    assert any("px in" in n for n in notes) and len({o[k]["x"] for k in ("label", "claim", "dek")}) == 1
++    assert o["dek"]["x"] >= 104 and 40 <= o["dek"]["size"] <= 44 and not any(o[k].get("plate") for k in ("label", "claim", "dek"))
++    assert not any(cb.unread(pic, o[k], k, COLOR) for k in ("label", "claim", "dek"))
++
++
++def test_a_clear_picture_moves_nothing():
++    o = copy.deepcopy(COVER)
++    assert not any("px in" in n for n in cb.settle(o, picture(), COLOR)) and o["dek"]["x"] == 54 and o["dek"]["size"] == 44
++
++
++def test_no_room_beside_it_gets_a_plate():
++    o = copy.deepcopy(COVER)
++    cb.settle(o, picture(95, 260), COLOR)
++    assert o["dek"]["x"] == 54 and o["dek"].get("plate")
