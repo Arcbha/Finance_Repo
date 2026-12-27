@@ -1783,8 +1783,8 @@ def follow_accent(d, i=2):
         return [f"slide {i + 1}: no render to read"]
     im = Image.open(src).convert("RGB")
 
-    def read(img, dy=0, z=1):
-        D = pytesseract.image_to_data(img, output_type=pytesseract.Output.DICT)
+    def read(img, dy=0, z=1, how=""):
+        D = pytesseract.image_to_data(img, output_type=pytesseract.Output.DICT, config=how)
         return [(D["text"][k], (D["left"][k] // z, dy + D["top"][k] // z, D["width"][k] // z, D["height"][k] // z)) for k in range(len(D["text"]))
                 if D["text"][k].strip() and float(D["conf"][k]) > 50 and D["width"][k] > 2 * z and D["height"][k] > 2 * z]
     words = read(im)
@@ -1811,6 +1811,11 @@ def follow_accent(d, i=2):
         low = read(im.crop((0, half, im.width, im.height)).resize((im.width * 2, (im.height - half) * 2)), half, 2)
         if fol := line(low):
             words = [w for w in words if w[1][1] < half] + low
+    if not fol:                                      # two clear lines right under a photo, both reads took them for the photo: the foot alone, as one
+        foot = im.height * 4 // 5                    # block of text (evening-2026-12-27-v3, E-615)
+        low = read(im.crop((0, foot, im.width, im.height)).resize((im.width * 2, (im.height - foot) * 2)), foot, 2, "--psm 6")
+        if fol := line(low):
+            words = [w for w in words if w[1][1] < foot] + low
     if not fol:
         return [f"slide {i + 1}: \"{phrase}\" not found on the render"]
     # the rest of the follow sentence ("… for gold's link to lending stocks") is the follow line, not body text: on a short

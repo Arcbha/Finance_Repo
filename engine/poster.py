@@ -438,7 +438,7 @@ def loop_band_slide(frames):
     h = F.shape[1]
     worst = (0.0, "", 0, 0)
     for name, (y0, y1) in {"top": (0, h // 3), "middle": (h // 3, 2 * h // 3), "bottom": (2 * h // 3, h)}.items():
-        A = F[0][y0:y1]
+        A, here, at = F[0][y0:y1], (0.0, "", 0, 0), None
         for k in range(1, len(F), 6):
             B = F[k][y0:y1]
             if (np.abs(B - A) > 24).mean() < 0.15:
@@ -449,9 +449,30 @@ def loop_band_slide(frames):
             err, dx, dy = min((np.abs(B[13:-13, 13:-13] - np.roll(np.roll(A, dy, 0), dx, 1)[13:-13, 13:-13]).mean(), dx, dy)
                               for dy in range(-12, 13, 2) for dx in range(-12, 13, 2) if abs(dx) + abs(dy) >= 4)
             score = 1 - err / core
-            if score > worst[0]:
-                worst = (float(score), name, dx, dy)
+            if score > here[0]:
+                here, at = (float(score), name, dx, dy), B
+        if here[0] > worst[0] and not sides_hold(A, at, *here[2:]):
+            worst = here
     return worst
+
+
+def sides_hold(A, B, dx, dy, edge=22, tile=9):
+    """does the picture stand still at BOTH sides of a band that seems to move as one? A shifted crop moves to its very edges (the oil cover);
+    a wide hammock that swings between two palm trunks leaves the trunks and the ground beside it where they are. Its good, paid clip was
+    refused as a shaking ground (evening-2026-12-27-v2, E-611). Only tiles the shift would change are asked, at least three a side"""
+    import numpy as np
+    S = np.roll(np.roll(A, dy, 0), dx, 1)
+    w = A.shape[1]
+    for cols in (range(4, edge - tile + 1, tile), range(w - edge, w - tile - 3, tile)):
+        seen = []
+        for r in range(13, A.shape[0] - 13 - tile + 1, tile):
+            for c in cols:
+                a, b, s = (X[r:r + tile, c:c + tile] for X in (A, B, S))
+                if (would := np.abs(s - a).mean()) >= 4:
+                    seen.append(np.abs(b - a).mean() < 0.35 * would)
+        if len(seen) < 3 or sum(seen) < 0.6 * len(seen):
+            return False
+    return True
 
 
 def loop_strip(frames_rgb, out, n=6):

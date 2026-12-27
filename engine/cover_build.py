@@ -143,6 +143,35 @@ def told_negatives(o):
     return out
 
 
+CLAUSE = re.compile(r",(\s)(while|and|but)(\s)(?=(?:(?:the|its|their|a|an|this|these)\s)?([A-Za-z][\w'’&-]*))")
+
+
+def two_breaths(spec):
+    """"A longer trade truce helped US shares, while markets largely expect a quarter-point rate hike in January." is one word over a
+    sentence's limit, and it was the last call allowed (evening-2026-12-27-v6, E-612). Two whole clauses are told as two sentences: only
+    where each side has five words or more and the joint is "while", or "and"/"but" before a named subject. → [option ids changed]"""
+    import grammar
+    done = []
+    for o in (spec or {}).get("options") or []:
+        lines = (o.get("dek") or {}).get("lines") if isinstance(o.get("dek"), dict) else None
+        if not isinstance(lines, list) or not all(isinstance(x, str) for x in lines):
+            continue
+        text = "\n".join(lines)
+        if len(re.split(r"(?<=[.!?])\s+", text.strip())) != 1 or len(text.split()) <= grammar.DEK_SENT_WORDS:
+            continue
+        m = next((m for m in CLAUSE.finditer(text) if len(text[:m.start()].split()) >= 5 and len(text[m.end():].split()) >= 5
+                  and (m[2] == "while" and not m[4].endswith("ing") or m[2] != "while" and re.match(r"(?:the|its|their|an?|this|these)\s|[A-Z]", text[m.end():]))), None)
+        if not m:
+            continue
+        gap = "\n" if "\n" in (m[1], m[3]) else " "
+        rest = text[m.end():]
+        new = text[:m.start()] + "." + gap + ("But " + rest if m[2] == "but" else rest[0].upper() + rest[1:])
+        if max(len(x.split()) for x in re.split(r"(?<=[.!?])\s+", new)) <= grammar.DEK_SENT_WORDS:
+            o["dek"]["lines"] = new.split("\n")
+            done.append(o.get("id"))
+    return done
+
+
 def target_once(spec):
     """"still far above 2%" over "The US central bank wants 2%." prints one figure twice, and the render refuses that. The dek says
     whose figure it is, so the claim says "above target". Test 41 (premarket-2026-12-24-v2) stopped on it with both pictures bought

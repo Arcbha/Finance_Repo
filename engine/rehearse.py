@@ -400,19 +400,29 @@ class Studio:
         out = pdir / "assets/seedance" / (spec.get("name", "loop") + ".mp4")
         out.parent.mkdir(parents=True, exist_ok=True)
         plan = json.loads((pdir / "cover-spec.json").read_text())
-        o = next(x for x in plan["options"] if x["id"] == plan["chosen"])
+        placed = pdir / "cover-settled.json"            # where the words stand on the page: the artist's own plan had SpiceJet's second line at the foot,
+        if placed.is_file():                            # and the discs went round behind the printed one (evening-2026-12-27-v7)
+            plan["options"] = json.loads(placed.read_text())["options"]
+        pick = json.loads((pdir / "poster.json").read_text()).get("chosenOption") or plan["chosen"]          # the cover that was picked, not the plan's first
+        o = next(x for x in plan["options"] if x["id"] == pick)
         boxes = [(x - 50, y - 50, x + bw + 50, y + bh + 50) for k in ("label", "claim", "dek") if o.get(k) for x, y, bw, bh in [cover_build.box(o[k], k)]]
         room = lambda x, y: min([x, cover_build.W - x, y - cover_build.BAND, cover_build.H - cover_build.FOOT - y]  # noqa: E731
                                 + [math.hypot(max(a - x, 0, x - c), max(b - y, 0, y - e)) for a, b, c, e in boxes])
-        cx, cy = max(((x, y) for x in range(60, cover_build.W, 20) for y in range(cover_build.BAND, cover_build.H, 20)), key=lambda p: room(*p))
-        free = room(cx, cy)                                               # the widest circle no words touch: the disc goes round in it
+        spots = [(x, y) for x in range(60, cover_build.W, 20) for y in range(cover_build.BAND, cover_build.H, 20)]
+        rings = [(*(p := max(spots, key=lambda p: room(*p))), room(*p))]         # the widest circle no words touch: the discs go round in it
+        apart = lambda p: min(room(*p), *(math.hypot(p[0] - x, p[1] - y) - f for x, y, f in rings))  # noqa: E731
+        for _ in range(0 if self.dull else 2):              # large words leave small circles: the next ones move too, as much as a real subject does
+            if sum(f * f for *_, f in rings) < 260 ** 2 and apart(p := max(spots, key=apart)) >= 60:
+                rings.append((*p, apart(p)))
         w, h, frames = 832, 1120, 97
         s = w / cover_build.W
-        cx, cy, r = cx * s, (h - cover_build.H * s) / 2 + cy * s, free * s * (0.08 if self.dull else 0.48)
+        rings = [(x * s, (h - cover_build.H * s) / 2 + y * s, f * s * (0.08 if self.dull else 0.48)) for x, y, f in rings]
         plate = Image.open(root / spec["plate"]).convert("RGB").resize((w, h))
-        disc = Image.new("L", (int(2 * r) + 24,) * 2, 0)
-        ImageDraw.Draw(disc).ellipse((12, 12, 12 + 2 * r, 12 + 2 * r), fill=255)
-        disc = disc.filter(ImageFilter.GaussianBlur(3))
+        discs = []
+        for *_, r in rings:
+            disc = Image.new("L", (int(2 * r) + 24,) * 2, 0)
+            ImageDraw.Draw(disc).ellipse((12, 12, 12 + 2 * r, 12 + 2 * r), fill=255)
+            discs.append(disc.filter(ImageFilter.GaussianBlur(3)))
         dark = sum(plate.resize((1, 1)).getpixel((0, 0))) > 380
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", "24", "-i", "-",
                                "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
@@ -420,7 +430,7 @@ class Studio:
             turn = 2 * math.pi * i / 48
             seen = 0.95 * min(1, 1.5 * abs(math.sin(turn / 2)))      # gone at the cycle's ends: the clip opens on the plate itself
             im = plate.copy()
-            for side in (0, math.pi):
+            for (cx, cy, r), disc, side in ((ring, disc, side) for ring, disc in zip(rings, discs) for side in (0, math.pi)):
                 at = (round(cx + r * math.cos(turn + side) - disc.width / 2), round(cy + r * math.sin(turn + side) - disc.height / 2))
                 im.paste((0, 0, 0) if dark else (255, 255, 255), at, disc.point(lambda v: v * seen))
             ff.stdin.write(im.tobytes())

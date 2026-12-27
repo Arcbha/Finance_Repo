@@ -1,0 +1,94 @@
+{
+ "3": [
+  {
+   "layout": "cards-grid",
+   "kicker": "Abakkus stake",
+   "heading": "Abakkus Growth Funds-2 holds 1.98% of Stylam",
+   "dek": "A fund run by Sunil Singhania owns a small slice of the company.",
+   "block": "numbered",
+   "items": [
+    "Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.",
+    "Abakkus Growth Funds-2 holds nearly 1.98% of Stylam Industries' shares.",
+    "That stake equals 3.35 lakh shares."
+   ],
+   "picture": {
+    "subject": "A fund manager's desk with a trading terminal showing share holdings",
+    "kind": "place",
+    "why": "Shows where a fund's stake is held and tracked",
+    "medium": "editorial photograph"
+   },
+   "art": "Over-the-shoulder view of a fund manager's desk, trading terminal glowing, stacked share certificates blurred in foreground, soft office light",
+   "motif": "Fund terminal glow",
+   "answers": {
+    "what": "Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equal to 3.35 lakh shares.",
+    "why": null,
+    "care": "A well-known fund manager's tiny holding shows institutional interest, though it does not set the share price.",
+    "compared_with": "Total shares of Stylam Industries outstanding.",
+    "fact": "F06"
+   }
+  },
+  {
+   "heading": "Abakkus Growth Funds-2 holds nearly 1.98% of Stylam Industries",
+   "dek": "A fund run by Sunil Singhania owns a small slice of the company.",
+   "copy": [
+    "Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.",
+    "That stake equals 3.35 lakh shares."
+   ]
+  },
+  {
+   "kicker": "Abakkus stake",
+   "heading": "Abakkus Growth Funds-2 holds nearly 1.98% of Stylam Industries",
+   "dek": "A fund run by Sunil Singhania owns a small slice of the company.",
+   "block": "para",
+   "copy": [
+    "Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.",
+    "That stake equals 3.35 lakh shares."
+   ]
+  }
+ ],
+ "4": [
+  {
+   "layout": "frame-in-frame",
+   "kicker": "Power Grid payouts",
+   "heading": "Power Grid paid twice a year for a decade",
+   "dek": "The power transmission company sent shareholders money at least twice in every year over the last 10 years.",
+   "block": "numbered",
+   "items": [
+    "Power Grid announced at least two dividends each year for the last decade.",
+    "Its annual payout stayed between ₹3 and ₹15 per share from 2016 to 2026.",
+    "A dividend is a share of profit paid to shareholders."
+   ],
+   "answers": {
+    "what": "Power Grid has paid a dividend at least twice in every year over the last decade, with annual payouts between ₹3 and ₹15 per share between 2016 and 2026.",
+    "why": null,
+    "care": "A steady twice-a-year payout gives shareholders cash through the year rather than one lump sum.",
+    "compared_with": "Each year over the last decade.",
+    "fact": "F05"
+   },
+   "picture": {
+    "subject": "Power Grid transmission tower and substation",
+    "kind": "place",
+    "why": "The real physical network that earns the money the company pays out.",
+    "medium": "photographic print with a grain texture"
+   },
+   "art": "High-voltage transmission towers and a substation yard in an Indian field, wires crossing a pale evening sky, grass at the base, photographic grain, no signs, no letters, no logos.",
+   "motif": "A small brass coin edge running down the left margin"
+  },
+  {
+   "heading": "Power Grid paid a dividend at least twice in every year over the last decade",
+   "dek": "Its annual payout stayed between ₹3 and ₹15 per share from 2016 to 2026.",
+   "block": "para",
+   "copy": [
+    "A dividend is a share of profit paid to shareholders. Power Grid has kept the same habit, sending money to its owners at least twice every year over the last decade."
+   ]
+  },
+  {
+   "heading": "Power Grid paid a dividend at least twice a year for a decade",
+   "dek": "Its annual payout stayed between ₹3 and ₹15 per share from 2016 to 2026.",
+   "block": "para",
+   "copy": [
+    "A dividend is a share of profit paid to shareholders, paid out at least twice a year."
+   ]
+  }
+ ]
+}
