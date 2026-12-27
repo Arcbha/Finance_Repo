@@ -4068,3 +4068,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a shortening takes the sentence with the slide's only figure last, and never one that the next sentence points at. A body sentence that points at nothing goes when another is left; "a refiner" becomes the company of the next slide when that slide calls it so. What code can't settle is a hint to the writer, never a stop.
 - Measured on 1,799 saved slide versions of 110 posts: none is named, so the fault is rare and the check raises no false alarm there.
 - Check: engine/test_points_at_nothing.py.
+
+## E-603 · 2026-12-27 · A plan stopped on faults that were none
+- Symptom: evening-2026-12-27-v3 stopped after two planner calls (20,151 tokens) with one fact on two slides while another had none.
+- Cause: the step that gives such a slide the untold fact (E-515) was undone because the move left slide 2 without its group's name, a wording point the slide words call settles. The second call had been bought partly by two false faults: "₹3,225.70" for a fact that prints "₹3225.70", and "touched ₹4,160.25" because "touched" was held to own the 52 of "52-week high".
+- Rule: a fact moves when all that is left is wording. A comma inside a number changes nothing. The number in "52-week" belongs to no word.
+- Measured: with its two saved answers this plan now passes. Of the 45 saved plans no other gains or loses a pass.
+- Check: engine/test_plan_false_faults.py.
