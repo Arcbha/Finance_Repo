@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261227-a-plan-s-repeated-fact-is-swapped-by-code-and-slide-lines-ne",
+ "history": [
+  {
+   "at": "2026-12-27T06:13:37+00:00",
+   "status": "ADAPTED",
+   "key": "324bebbf41f70b44",
+   "reason": "Comes in through PR 817. Corrected: a warning (That rise may not last) was deleted as pointing at nothing; A lender can refuse a top-up was rewritten to the bank of the next slide, a false claim, now only the plan's lead-on line is rewritten. E-602 was taken, yours is E-604",
+   "finding_commit": "a881ff87f756cfe3afa9e3b0fba920004c5ae1ef",
+   "reproduced": "yes"
+  }
+ ]
+}
