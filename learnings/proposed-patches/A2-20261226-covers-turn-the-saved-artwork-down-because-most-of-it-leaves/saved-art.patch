@@ -1,18 +1,21 @@
 diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
-index 532feff6..813e16be 100644
+index 416a9c84..307907c5 100644
 --- a/design-system/guidelines/error-log.md
 +++ b/design-system/guidelines/error-log.md
-@@ -3831,3 +3831,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
- - Rule: a figure told twice on one slide keeps one telling. An order to swap what only the picture shows goes to the picture. An announcement without a purpose is background. "The next 1,000" is another group. Five market terms get plain words in the glossary.
- - Measured: all five rewrites print with no writer call. Whether the reader would pass the post is unknown.
- - Check: engine/test_desk_words_kept.py.
-+
+@@ -3965,6 +3965,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Rule: a cover on its free loop stays on it, as long as code can still move the subject.
+ - Check: engine/test_afloat.py.
+ 
 +## E-565 · 2026-12-26 · The editor's saved pictures were offered by age, and nearly every cover turned them down
 +- Symptom: of 29 covers two took a saved picture, the same one. The rest said that the picture has no calm ground for the words or is a page of someone else's lettering.
 +- Cause: the cover call was offered the 40 oldest unused pictures by path, beside a sheet that shows each about 76 px wide.
 +- Rule: code measures which pictures can carry a cover (`engine/cover_ready.py`) and offers at most 16, whole and large enough to judge. A picture without a calm part stands at the foot of the cover on a flat ground. Those that blend in come first, busy ones after them (the editor on 26 December: both may be used).
 +- Unknown: whether the cover call takes them more often, and how the clip looks on a flat ground. No paid cover has been made with it.
 +- Check: engine/test_cover_ready.py.
++
+ ## E-586 · 2026-12-27 · A cover with new words was compared with its old picture
+ - Symptom: evening-2026-12-26-v2: the cover's words were edited, and both loops failed "the loop must open on the finished poster" (difference 15). Two smaller edits (Jakson, India-EU) passed under the limit and left an old poster.png behind.
+ - Cause: the loop draws the page as it is now and compares it with poster.png, which only `poster.py render` draws.
 diff --git a/engine/cover_build.py b/engine/cover_build.py
 index 68bec2a3..5dd8e9f2 100644
 --- a/engine/cover_build.py
@@ -312,7 +315,7 @@ index 00000000..1ea1452f
 +          f"{sum(r['use'] == 'ground' for r in rows)} on a ground · "
 +          f"{sum(r['use'] == 'strip' for r in rows)} as a strip · {len(have) - len(rows)} taste only (lettering or no picture)")
 diff --git a/engine/creative_director.py b/engine/creative_director.py
-index 6635266c..8978bdc9 100644
+index 1c9b8711..299fa93f 100644
 --- a/engine/creative_director.py
 +++ b/engine/creative_director.py
 @@ -26,9 +26,10 @@ from pathlib import Path
