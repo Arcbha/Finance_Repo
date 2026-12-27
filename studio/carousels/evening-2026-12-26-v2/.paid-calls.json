@@ -754,11 +754,11 @@
  "recheck-8f37931386d4f28c6e61": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-27T00:00:42+00:00",
   "req": "build-20261227-052028-evening-2026-12-26-v2",
   "attempt": "52027535910.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Retail gold loan growth slowed from 101% in March to about 67% in October, and RBI is weighing relief such as longer repayment, while Jefferies expects growth to ease further to 25% to 30%.\", \"why\": \"Gold prices fell, which added stress for lenders and borrowers because pledged jewellery may no longer cover the loans.\", \"soWhat\": \"As an investor I would expect slower growth at gold lenders, and would watch whether RBI turns the relief proposals into rules.\", \"confusions\": [{\"slide\": 7, \"line\": \"Jefferies sees gold loan growth easing to 25% to 30%.\", \"why\": \"No period or date is given, so I had to guess by when growth would fall from about 67% to this range, and whether it is a yearly rate.\"}, {\"slide\": 7, \"line\": \"RBI weighs gold loan relief as retail credit growth slows\", \"why\": \"The other slides show only gold loan growth slowing, and this slide gives no figure or evidence that retail credit as a whole is slowing. I had to guess whether it was a current fact or a likely effect of slower gold loans.\"}], \"repeats\": [], \"score\": 3}",
@@ -779,6 +779,80 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-c3f378f37d9ea7b65fb4": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-27T01:13:14+00:00",
+  "req": "build-20261227-062838-evening-2026-12-26-v2",
+  "attempt": "52035694627.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Retail gold loan growth slowed to about 67% in October from 101% in March, and Jefferies estimates it could ease further to 25% to 30%.\",\"why\":\"The slides link the slowdown and added stress on lenders to falling gold prices, which has led lenders to seek RBI relief that is still only proposed.\",\"soWhat\":\"As an investor, I would expect slower growth at gold lenders and possibly in retail credit overall, and would watch what RBI decides on the relief proposals.\",\"confusions\":[{\"slide\":7,\"line\":\"No date is given.\",\"why\":\"I had to guess that it means Jefferies did not say by when growth could slow to 25% to 30%, as it could also read as the estimate itself being undated.\"}],\"repeats\":[],\"score\":4}",
+    "{\"desk\":{\"figures\":[{\"slide\":7,\"figure\":\"25% to 30%\",\"fact\":\"F06\",\"ok\":true},{\"slide\":7,\"figure\":\"2.5 percentage points or more\",\"fact\":\"F06\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":7,\"set\":{\"dek\":\"After gold’s price fall, it estimates growth could ease to 25% to 30%. Jefferies leaves the timing open.\"}}],\"question\":{\"slide\":7,\"understood\":true,\"missing\":\"The date or period by which gold loan growth could ease to 25% to 30%.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures match F06, the slowdown reads as a possibility, and only the timing line needs clearer words.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1876,
+        "cache_read": 0,
+        "cache_write": 6664,
+        "total": 8544
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-6f083214339b42e6e5c7": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-27T01:14:32+00:00",
+  "req": "build-20261227-062838-evening-2026-12-26-v2",
+  "attempt": "52035694627.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Retail gold loan growth slowed to about 67% in October from 101% in March, and Jefferies estimates it could ease further to 25% to 30%, while RBI weighs relief measures.\", \"why\": \"Falling gold prices have added stress for gold lenders and borrowers, and Jefferies links the expected further slowdown to that price fall.\", \"soWhat\": \"As an investor, I should expect slower growth at gold lenders and possibly in overall retail credit, and watch what RBI decides on repayment and capital rules.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":7,\"figure\":\"25% to 30%\",\"fact\":\"F06\",\"ok\":true},{\"slide\":7,\"figure\":\"2.5 percentage points or more\",\"fact\":\"F06\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 7's figures match F06, and the new dek settles the date concern by saying the timing is open.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1151,
+        "cache_read": 0,
+        "cache_write": 6579,
+        "total": 7734
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }

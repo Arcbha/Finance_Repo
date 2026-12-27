@@ -1,7 +1,7 @@
 {
  "counts": {
   "full": 2,
-  "changed": 7
+  "changed": 9
  },
  "decisions": [
   {
@@ -98,6 +98,26 @@
    "at": "2026-12-27T00:00:41+00:00",
    "req": "build-20261227-052028-evening-2026-12-26-v2",
    "attempt": "52027535910.1",
+   "action": "changed",
+   "why": "slides 7 changed since the last look",
+   "slides": [
+    7
+   ]
+  },
+  {
+   "at": "2026-12-27T01:13:13+00:00",
+   "req": "build-20261227-062838-evening-2026-12-26-v2",
+   "attempt": "52035694627.1",
+   "action": "changed",
+   "why": "slides 7 changed since the last look",
+   "slides": [
+    7
+   ]
+  },
+  {
+   "at": "2026-12-27T01:14:31+00:00",
+   "req": "build-20261227-062838-evening-2026-12-26-v2",
+   "attempt": "52035694627.1",
    "action": "changed",
    "why": "slides 7 changed since the last look",
    "slides": [
@@ -462,6 +482,55 @@
      "RBI weighs gold loan relief as retail credit growth slows"
     ]
    ]
+  },
+  {
+   "at": "2026-12-27T01:13:37+00:00",
+   "req": "build-20261227-062838-evening-2026-12-26-v2",
+   "attempt": "52035694627.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "8c18b3706bca",
+   "files": {
+    "01.mp4": "e2263c648f23c0387562c18c236923370ccdd2d7e24ddea7fafb32cbde68257b",
+    "02.png": "4b0bb61b8fdb295b05143de213465235fe031ba51d73f5f98394664dec7ecbb7",
+    "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
+    "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
+    "05.png": "0975e04c341805f3509cfc019568a4d0abc879045c71c321841502af31e663ff",
+    "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
+    "07.png": "383125ce90be03ecbb25686680bd7817ad840b19f9dd71f47643b275269d559f",
+    "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     7,
+     "No date is given."
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-27T01:14:51+00:00",
+   "req": "build-20261227-062838-evening-2026-12-26-v2",
+   "attempt": "52035694627.1",
+   "action": "changed",
+   "slides": [
+    7
+   ],
+   "engine": "8c18b3706bca",
+   "files": {
+    "01.mp4": "e2263c648f23c0387562c18c236923370ccdd2d7e24ddea7fafb32cbde68257b",
+    "02.png": "4b0bb61b8fdb295b05143de213465235fe031ba51d73f5f98394664dec7ecbb7",
+    "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
+    "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
+    "05.png": "0975e04c341805f3509cfc019568a4d0abc879045c71c321841502af31e663ff",
+    "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
+    "07.png": "335260b3f78747b6806c2cfb9bf767973abeb2af6130c732aca740bee51de96c",
+    "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
+   },
+   "blocking": [],
+   "asked": []
   }
  ],
  "rounds": [
@@ -609,6 +678,27 @@
     "05.png": "0975e04c341805f3509cfc019568a4d0abc879045c71c321841502af31e663ff",
     "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
     "07.png": "737ad0224654937628dc75720aa27127849c461a5ee1016ad4a1b5609977323f",
+    "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
+   }
+  },
+  {
+   "at": "2026-12-27T01:14:31+00:00",
+   "req": "build-20261227-062838-evening-2026-12-26-v2",
+   "attempt": "52035694627.1",
+   "stage": "review",
+   "fixed": [
+    "slide 7: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "e2263c648f23c0387562c18c236923370ccdd2d7e24ddea7fafb32cbde68257b",
+    "02.png": "4b0bb61b8fdb295b05143de213465235fe031ba51d73f5f98394664dec7ecbb7",
+    "03.png": "3d5bb81a5a25f859998572029e633cf39de0b198970d4d6367b2d7bcb79f8e18",
+    "04.png": "2027614fe5fc4b8fcaef4f1af0f4fb3561a9aab87fb5bae282b9603e44bca76b",
+    "05.png": "0975e04c341805f3509cfc019568a4d0abc879045c71c321841502af31e663ff",
+    "06.png": "f51ae08aea77e2181978238c4852e2066f093eb01513495644d271f92c4de49d",
+    "07.png": "335260b3f78747b6806c2cfb9bf767973abeb2af6130c732aca740bee51de96c",
     "08.png": "69b68c5070e3f9d53380b470d305829f56f2b21e11b1f65257424cdbf1132789"
    }
   }

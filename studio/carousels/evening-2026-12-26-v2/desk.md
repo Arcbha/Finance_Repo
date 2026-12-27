@@ -105,3 +105,25 @@ Why: The headline states retail credit growth is slowing, but F06 only says it c
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-27T01:13:37+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: be5b83747e33ea6a
+
+
+Why: Figures match F06, the slowdown reads as a possibility, and only the timing line needs clearer words.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-27T01:14:50+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 73bd143dd693963d
+
+
+Why: Slide 7's figures match F06, and the new dek settles the date concern by saying the timing is open.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS
