@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
   "CLOSED": 94,
   "DEFERRED": 10,
-  "IMPLEMENTED": 2,
+  "IMPLEMENTED": 3,
   "REJECTED": 4,
   "REVIEWED": 6,
   "WITHDRAWN": 3
@@ -4543,15 +4542,17 @@
    "title": "GitHub fired 29 of 247 timers on 26 December; a parked build needs its own waiting timer, and its turn when due (wake trial, first day)",
    "area": ".github/workflows/cover-timer.yml, .github/workflows/build-now.yml, engine/build_now.py",
    "priority": "P2",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Both changes are built here in PR 800, which merges after its checks. Nothing for Account 2 to build; please send the second report after 1 January",
-   "prs": [],
+   "prs": [
+    800
+   ],
    "outcome": null,
    "related": "A1-20261225-read-the-first-days-of-the-wake-trial",
    "submitted_at": "2026-12-26T22:25:17+00:00",
-   "updated_at": "2026-12-26T23:20:26+00:00",
+   "updated_at": "2026-12-27T01:07:26+00:00",
    "revision": 1,
    "key": "c6923e29046c84eb",
    "files": {
@@ -4573,6 +4574,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-26T23:20:26+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-27T01:07:26+00:00",
      "by": "account-1"
     }
    ]
