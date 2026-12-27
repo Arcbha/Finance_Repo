@@ -238,7 +238,8 @@ def plan_text(slug):
     lines = [f"{r['id']}: " + " · ".join(f"{k}: {v}" for k, v in context(r).items()) for r in rows if context(r)]
     use = explain(" ".join(json.dumps([r.get("text"), context(r)], ensure_ascii=False) for r in rows))
     return (PLAN_RULES + ("CONTEXT (verified, by fact ID; print a figure from it only if the fact itself has it):\n" + "\n".join(lines) + "\n" if lines else "")
-            + ("Terms to explain where first used: " + "; ".join(f"{t} = {p}" for t, p in use.items()) + "\n" if use else ""))
+            + ("Terms to explain where first used: " + "; ".join(f"{t} = {p}" for t, p in use.items()) + "\n" if use else "")
+            + rates_note([(r["id"], r["text"]) for r in rows]))
 
 
 def words_text(spec, nums, pack):
@@ -435,6 +436,73 @@ def told_elsewhere(slides, n):
                 yield rest
 
 
+# ------------------------------------------------------------------ two growth rates for one thing (E-592)
+RATE = r"\d+(?:\.\d+)?%"
+GREW = re.compile(rf"(?i)\b(?:grew|grown|growing|expanded)\b|\b(?:rose|risen|up|increased|climbed|jumped|surged)\b(?=[^.;]*?{RATE}[^.;]*\b(?:year[- ]on[- ]year|YoY|(?:from|than|over) (?:a|the previous|last) year)\b)|\bgrowth\b")
+AHEAD = re.compile(r"(?i)\b(?:could|may|might|would|will|likely|estimates?|sees|expects?|expected|forecasts?|projects?|projected|target\w*|aims?)\b")
+SCOPE = re.compile(r"(?i)\b(?:retail|overall|all|total|entire|only|non-?bank|NBFCs?|banks?|corporate|home market|exports?|domestic|rural|urban|secured|unsecured)\b")
+WHEN = re.compile(r"(?i)\b(?:(?:Jan|Febr)uary|March|April|May|June|July|August|(?:Sept|Nov|Dec)ember|October|(?:first|second|third|fourth) quarter|quarter|[QH][1-4]|FY ?\d\d|20\d\d)\b")
+WHOLE = set("india indias indian portfolio book books market business figure around about slow slows slowed slowing ease eases eased easing fall falls falling fell the its their this that "
+            "annual yearly strong faster slower according investment bank firm data says shows with while but and for from has have had was were is are been of in on to a an "
+            "overall total entire retail all".split())
+
+
+def growth_rates(text):
+    """the growth a text prints as a fact → [(what grew, {its %}, the sentence)]; a forecast is no rival of what was measured"""
+    out = []
+    for x in re.split(r"(?<=[.!?])\s+", str(text or "").replace("*", "").replace("’", "'")):
+        got, m = set(re.findall(RATE, x)), GREW.search(x)
+        if not got or not m or AHEAD.search(x):
+            continue
+        head = re.split(r"[,;:]|\b(?:as|while|because|after|when)\b", x[:m.start()])[-1]
+        what = {re.sub(r"(?:'s|s)$", "", w) for w in set(re.findall(r"[a-z][\w'-]+", head.lower().replace("lending", "loan"))) - WHOLE} - WHOLE
+        rest = set(re.findall(RATE, x[m.start():]))
+        if what and rest:
+            out.append((frozenset(what), rest, x))
+    return out
+
+
+def differs(a, b):
+    """what two growth lines do not share, in words: their dates and what they count"""
+    said = [", ".join(dict.fromkeys(m.group(0) for rx in (WHEN, SCOPE) for m in rx.finditer(x))) or "no period, nothing on what is counted" for x in (a, b)]
+    return f"the first says {said[0]}; the second {said[1]}" if said[0] != said[1] else "neither says how they differ"
+
+
+def told_apart(a, b):
+    """each line itself says for when and for whom, and they are not the same"""
+    when, who = [{m.group(0).lower() for m in WHEN.finditer(x)} for x in (a, b)], [{m.group(0).lower() for m in SCOPE.finditer(x)} for x in (a, b)]
+    return all(when) and all(who) and when[0] != when[1] and who[0] != who[1]
+
+
+def two_rates(texts, apart=told_apart):
+    """[(key, text)] → [(key, key, sentence, sentence)]: one thing grew by two different rates in two places. "Retail gold loan growth slows to
+    about 67%" on the cover and "gold loan book grew 61%" on slide 2, another month and another count, stood in every paid look at
+    evening-2026-12-26-v2; three readers asked (E-592)"""
+    seen, out = [], []
+    for key, text in texts:
+        for what, rates, x in growth_rates(text):
+            for k, w, r, y in seen:
+                if k != key and w == what and not r & rates and not apart(y, x) and not any({k, key} == {o[0], o[1]} for o in out):
+                    out.append((k, key, y, x))
+            seen.append((key, what, rates, x))
+    return out
+
+
+def rival_rates(slides):
+    """{n: [problem]} for the slides of a post; the cover's own line stands, so the later slide is told"""
+    out = {}
+    for m, n, y, x in two_rates([(n, " ".join(f"{str(t).rstrip('.')}." for t in lines(s) if not is_gift(t))) for n, s in enumerate(slides, 1)]):
+        out.setdefault(n, []).append(f"“{x[:70].rstrip('.')}” and slide {m}'s “{y[:70].rstrip('.')}” give one thing two growth rates ({differs(y, x)}): print one of them, "
+                                     "or say in both lines for when and what each counts")
+    return out
+
+
+def rates_note(facts):
+    """for the planner, before it chooses: the confirmed facts that would put two growth rates for one thing on two slides"""
+    return "".join(f"{a} and {b} give the growth of one thing in two ways ({differs(x, y)}). Tell the growth of one of them only; the other may give its size "
+                   "or its share. If both must stand, each line says for when and what it counts.\n" for a, b, x, y in two_rates(facts, lambda *_: False))
+
+
 def meaning_first(slides, faults, nums=None, writer_next=False):
     """the meaning goes where the reader meets the word, before anything is drawn or asked → what was done. It is printed after the body
     line that uses the word, else first in the body, and the later slide gives it up: told twice, the paid reader named the repeat
@@ -598,6 +666,9 @@ def read(slides, pack=None, nums=None, slug=""):
     import event_words                             # wording of a buyback date, a close, a cost …; code has put right what it can by now
     for n, p in event_words.read(slides[:-1], slug, pack).items() if slug else ():
         out.setdefault(n, []).extend(p)
+    for n, p in rival_rates(slides[:-1]).items():      # only a line the words call may change: the plan is told about its own (plan_problems)
+        lock = " ".join(str(v) for v in (slides[n - 1].get("lockedCopy") or {}).values()).replace("’", "'")
+        out.setdefault(n, []).extend(x for x in p if x[1:].split("”")[0] not in lock)
     import clause_check                             # the cover's own move is told with its base on a later slide (E-523)
     for p in clause_check.cover_base([lines(s) for s in slides[:-1]], [str(pack[c].get(k) or "") for c in cited(slides[0]) if c in pack for k in ("text", *CONTEXT)]) if last > 2 else ():
         out.setdefault(2, []).append(p)
@@ -614,7 +685,7 @@ def plan_problems(plan, slug):
     """what the plan's own headings and deks repeat. "clarity:" lines never cost a planner call of their own (editorial_coordinator)"""
     sl = [x for x in plan.get("slides") or [] if isinstance(x, dict)]
     heads = [{"heading": x.get("heading"), "dek": x.get("dek")} for x in sl]
-    return [f"clarity: slide {n}: {p}" for n, ps in repeats(heads[:-1]).items() for p in ps]
+    return [f"clarity: slide {n}: {p}" for found in (repeats(heads[:-1]), rival_rates(heads[:-1])) for n, ps in found.items() for p in ps]
 
 
 def answers(reply, nums, spec):
