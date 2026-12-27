@@ -596,7 +596,9 @@
     "gloved hands counting banknote stacks, photo band across the top over the headline",
     "headline and text stacked over a modern institutional building photo, foot band",
     "headline and text over an empty hall of glass display cases, foot band",
-    "dim desk with lit monitor and teacup, photo band across the top over the headline"
+    "dim desk with lit monitor and teacup, photo band across the top over the headline",
+    "photo band across the top over headline, dek and body",
+    "centred headline and text under a top photo, roundel below"
    ],
    "concepts": [
     "block",
@@ -715,7 +717,9 @@
     "two suited hands signing a paper on a container top, top band",
     "two hands signing one sheet on a container top",
     "crowded rows of trading desks with monitors in a foot band, slide 2",
-    "hand posting a paper slip into a dark drop box, foot band"
+    "hand posting a paper slip into a dark drop box, foot band",
+    "screen with a price chart in a dim trading room, top band",
+    "desk with model plane, calculator and papers, foot photo band"
    ],
    "concepts": [
     "block",
@@ -13140,6 +13144,63 @@
     "vault",
     "zone"
    ]
+  },
+  "E1299": {
+   "name": "two hands holding a ceramic aeroplane money box",
+   "aliases": [],
+   "concepts": [
+    "aeroplane",
+    "box",
+    "ceramic",
+    "hand",
+    "hold",
+    "money"
+   ]
+  },
+  "E1300": {
+   "name": "parked airliner at an airport, photo band",
+   "aliases": [],
+   "concepts": [
+    "airliner",
+    "airport",
+    "park",
+    "photo",
+    "zone"
+   ]
+  },
+  "E1301": {
+   "name": "opened model plane lit by a torch, inspector with clipboard behind",
+   "aliases": [],
+   "concepts": [
+    "clipboard",
+    "inspector",
+    "lit",
+    "model",
+    "open",
+    "plane",
+    "torch"
+   ]
+  },
+  "E1302": {
+   "name": "two walkers approaching a parked airliner",
+   "aliases": [],
+   "concepts": [
+    "airliner",
+    "approach",
+    "park",
+    "walker"
+   ]
+  },
+  "E1303": {
+   "name": "parked airliner at an airport, photo band",
+   "aliases": [],
+   "concepts": [
+    "airliner",
+    "airport",
+    "park",
+    "photo",
+    "zone"
+   ]
   }
  },
  "posts": {
@@ -16025,6 +16086,31 @@
     "headline and text stacked over a modern institutional building photo, foot band",
     "headline and text over an empty hall of glass display cases, foot band",
     "dim desk with lit monitor and teacup, photo band across the top over the headline"
+   ]
+  },
+  "evening-2026-12-27-v7": {
+   "elements": [
+    "E1299",
+    "E1025",
+    "E433",
+    "E039",
+    "E041",
+    "E1303",
+    "E1301",
+    "E1302"
+   ],
+   "phrases": [
+    "two hands holding a ceramic aeroplane money box",
+    "cover headline and dek stacked above a single large object on a plain ground",
+    "looping video cover over a photograph",
+    "photo band across the top over headline, dek and body",
+    "screen with a price chart in a dim trading room, top band",
+    "parked airliner at an airport, photo band",
+    "opened model plane lit by a torch, inspector with clipboard behind",
+    "two walkers approaching a parked airliner",
+    "headline over a three-row list block on a light ground",
+    "desk with model plane, calculator and papers, foot photo band",
+    "centred headline and text under a top photo, roundel below"
    ]
   }
  }

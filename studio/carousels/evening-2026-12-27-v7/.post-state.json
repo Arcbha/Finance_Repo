@@ -1,0 +1,163 @@
+{
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-27T07:12:04+00:00",
+   "req": "build-20261227-121627-evening-2026-12-27-v7",
+   "attempt": "52072153321.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-27T07:14:31+00:00",
+   "req": "build-20261227-121627-evening-2026-12-27-v7",
+   "attempt": "52072153321.1",
+   "action": "changed",
+   "why": "slides 1, 2, 4, 5, 6, 7 changed since the last look; 2, 4, 5, 6, 7 in its own words",
+   "slides": [
+    1
+   ],
+   "own": [
+    2,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-27T07:12:59+00:00",
+   "req": "build-20261227-121627-evening-2026-12-27-v7",
+   "attempt": "52072153321.1",
+   "action": "full",
+   "slides": [],
+   "engine": "515051f4b098",
+   "files": {
+    "01.mp4": "d1a193018ecb9c1fa3c8d427c29f45c7712757f8848dee9fe75a0889835fc3cf",
+    "02.png": "c75db2fb2db36a83e19d840be09a6d6c829e76eae4b3f4d4eccbe92ce5cfc00c",
+    "03.png": "b455c8f985e89aae5ed429b5a9c1d6640c535bdd019500c9b1b1d034f5cad466",
+    "04.png": "a34cc7c3bec9ce7d8b1b2651c31ef8dbaad0c6b43f75320573ed3a1b0d618a93",
+    "05.png": "e02a18613efeeb3f6594f4bceafb94324ef3da0373b4f7b2b53389638b075da3",
+    "06.png": "41c1912b77a753fabae8fed1d43b484f3686f68f7bb9bc66be3a7118f6213176",
+    "07.png": "116b1bee75446dde6fa11bf36c21cebef0db01da6194709383579e34adaf6cb4",
+    "08.png": "9c50709367c5dd41135aa42149fdae79ce33966ef3d3fb65a07ab5c6cedef247"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "persistent shortfall in audit evidence is told twice (slides [3, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "tribunal rejected the challenge is told twice (slides [5, 5]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "past couple of years is told twice (slides [6, 6]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "31 December 2026 is told twice on this slide: say it once and use the other line for something new from the slide's facts"
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Remove the unexplained borrowing line and the unsupported claim of repeated cash shortfalls."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Give Pandey his role, say auditor resignation, and drop the reason already told on slide 3."
+    },
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: State the end date once and replace the circular restart sentence."
+    },
+    {
+     "id": "s1-animation-cover-loop",
+     "slide": 1,
+     "what": "cover loop: fail: The plane swings far beyond a slight tilt, and its raised wing covers the cover's dek text."
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "The funding target does not tell you what borrowing would cost."
+    ],
+    [
+     4,
+     "Tuhin Kanta Pandey confirmed the probe on 22 December 2026."
+    ],
+    [
+     5,
+     "SpiceJet Limited’s shareholders still can’t trade on BSE after the tribunal rejected the airline’s challenge."
+    ],
+    [
+     7,
+     "A restart would show scheduled services are operating again."
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-27T07:14:56+00:00",
+   "req": "build-20261227-121627-evening-2026-12-27-v7",
+   "attempt": "52072153321.1",
+   "action": "changed",
+   "slides": [
+    1
+   ],
+   "engine": "515051f4b098",
+   "files": {
+    "01.mp4": "e453ea654f297b8ed1b7856113d6106ac8e34765e450b3d6dc01344d77801ac4",
+    "02.png": "b8b71b306d792b5846214db5592774e7693e204b9c68ce5886355f2db43b5037",
+    "03.png": "b455c8f985e89aae5ed429b5a9c1d6640c535bdd019500c9b1b1d034f5cad466",
+    "04.png": "1ff9df483e2ddfd84a59745bed02aa2317f4bf92b873e423a47dbe10a2ee473a",
+    "05.png": "e7b5dd88fadbe68fe3a790d63a9fe40dd1419085168efec59a21b1d4fd8b1cba",
+    "06.png": "c20ebbb1a36b1cfebf38c08c5578db200fd1619f7b2a7ab275cb23b4c8436c7a",
+    "07.png": "08082bcd14e2d973553b9881d5f0911ee51c2adc8f859ef7b17cc963760804ce",
+    "08.png": "9c50709367c5dd41135aa42149fdae79ce33966ef3d3fb65a07ab5c6cedef247"
+   },
+   "blocking": [],
+   "asked": []
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-27T07:14:31+00:00",
+   "req": "build-20261227-121627-evening-2026-12-27-v7",
+   "attempt": "52072153321.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek, copy rewritten in the review's own words",
+    "slide 4: heading, dek, copy rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 6: bullets rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words",
+    "slide 1: a new take of the loop"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "e453ea654f297b8ed1b7856113d6106ac8e34765e450b3d6dc01344d77801ac4",
+    "02.png": "b8b71b306d792b5846214db5592774e7693e204b9c68ce5886355f2db43b5037",
+    "03.png": "b455c8f985e89aae5ed429b5a9c1d6640c535bdd019500c9b1b1d034f5cad466",
+    "04.png": "1ff9df483e2ddfd84a59745bed02aa2317f4bf92b873e423a47dbe10a2ee473a",
+    "05.png": "e7b5dd88fadbe68fe3a790d63a9fe40dd1419085168efec59a21b1d4fd8b1cba",
+    "06.png": "c20ebbb1a36b1cfebf38c08c5578db200fd1619f7b2a7ab275cb23b4c8436c7a",
+    "07.png": "08082bcd14e2d973553b9881d5f0911ee51c2adc8f859ef7b17cc963760804ce",
+    "08.png": "9c50709367c5dd41135aa42149fdae79ce33966ef3d3fb65a07ab5c6cedef247"
+   }
+  }
+ ]
+}

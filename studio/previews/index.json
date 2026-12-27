@@ -852,6 +852,88 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-27-v7",
+   "kind": "carousel",
+   "title": "SpiceJet seeks up to ₹55 billion",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-27-v7/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-27-v7/01.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v7/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v7/02.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v7/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v7/03.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v7/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v7/04.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v7/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v7/05.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v7/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v7/06.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v7/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v7/07.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v7/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v7/08.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v7/out/08.png"
+    }
+   ],
+   "caption": "SpiceJet Limited needs cash, but its auditor left because it couldn’t get enough evidence.",
+   "rendered": "2026-12-27T07:14:31Z",
+   "created": "2026-12-27T04:37:08Z",
+   "postDate": "2026-12-27",
+   "coverOptions": {
+    "poster": "evening-2026-12-27-v7-cover",
+    "chosen": "c",
+    "why": "The aeroplane money box says airline and money in one object that reads at phone size. The hero claim carries the checkable figure, and two hands tilting one large thing is a simple movement to film. It also gives slide 3 a clear second act: someone tries to look inside and cannot find enough.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Cap in hand",
+      "idea": "An airline captain holds out his upturned, empty cap with both hands. The airline is asking for money, and nothing is in the cap yet.",
+      "beats": "Read the claim at left, meet the captain's face at right, then follow his arms down to the big empty cap.",
+      "src": "studio/posters/evening-2026-12-27-v7-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The empty money box",
+      "idea": "A glazed ceramic airliner is a money box with a coin slot in its back. Two hands tip it to check for savings, and nothing comes out.",
+      "beats": "The huge claim gives the sum, the aeroplane money box gives the reason, and the dek adds the auditor's exit.",
+      "src": "studio/posters/evening-2026-12-27-v7-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "evening-2026-12-27-v2",
    "kind": "carousel",
    "title": "RBI reserves fell by $1.17 billion",

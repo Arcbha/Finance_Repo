@@ -1,26 +1,22 @@
 {
   "step": "options",
-  "status": "failed",
-  "problems": [
-    "· c claim: art under the words (spread 0.15, edges 0.005) → base plate",
-    "COVER OPTIONS FAILED: poster.py concepts exit 1",
-    "✗ cover option c · headline occupies over 32% of the cover height; tighten the copy or type block"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 55.5,
-      "rc": 1
+      "seconds": 14.6,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v7/carousel.json": "d16b6836354d197ac85bc08fd30fca08ee4e52d65e4e0bc3b8f86b8ae0dc929e",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-27-v7-cover/cover-spec.json": "1d28b20b9ab87a1c3cbc5a07c034b1ca2afee5fec4c3ea0429605681bfe5ecd7"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-27-v7-cover/cover-spec.json": "50654efc427917a7f52230bc873ba722e2af86d662c1110d15d19edc9dd02bbb"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-27-v7-cover/concepts/concepts.json": "c967b7f5d508ce13a1db33cf7df6a6b924492426155d2d70f204a9bee3cc4536"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-27-v7-cover/concepts/concepts.json": "2edf8fae7e80130b3e97af131a8115c333717eb593685be4920fb48badaccbb4"
   },
-  "at": "2026-12-27T04:41:58+00:00",
-  "req": "build-20261227-091632-evening-2026-12-27-v7",
-  "attempt": "52057190099.1"
+  "at": "2026-12-27T07:06:06+00:00",
+  "req": "build-20261227-121627-evening-2026-12-27-v7",
+  "attempt": "52072153321.1"
 }

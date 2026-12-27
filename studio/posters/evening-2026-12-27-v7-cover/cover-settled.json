@@ -130,12 +130,13 @@
    "art": {
     "prompt": "Real studio still-life photograph, portrait 4:5. One large glossy white ceramic money box shaped like a chubby passenger airliner, with a violet tail fin and violet engines, and one clear dark coin slot cut into the top of its fuselage. It is seen from the side and slightly above, nose pointing left, and spans about 75 percent of the frame width. Two adult Indian hands with plain violet sleeves enter from the left and right edges and hold it firmly at the nose and the tail, tilting it slightly. No coins anywhere. The aeroplane and hands sit entirely in the band between 50 and 78 percent of the frame height. Seamless flat coral-apricot backdrop, hex FF9E80, perfectly plain and empty across the top 48 percent and the bottom 20 percent of the frame. Large soft key light from upper left, crisp glaze highlights, one faint soft shadow, natural skin texture, correct five-fingered hands. Plain unmarked aeroplane, no text, no letters, no logos.",
     "size": "1280x1600",
-    "position": "50% 50%"
+    "position": "50% 50%",
+    "shift": 288
    },
    "label": {
     "text": "27 December · Evening",
     "x": 60,
-    "y": 150,
+    "y": 132,
     "size": 28,
     "w": 352,
     "ink": "black"
@@ -147,12 +148,11 @@
      "₹55 billion"
     ],
     "x": 60,
-    "y": 216,
+    "y": 197,
     "w": 960,
-    "size": 140,
+    "size": 131,
     "ink": "type",
-    "emph": "accent_text",
-    "plate": "base"
+    "emph": "accent_text"
    },
    "dek": {
     "lines": [
@@ -161,7 +161,7 @@
      "resigned in early December."
     ],
     "x": 60,
-    "y": 1092,
+    "y": 622,
     "w": 760,
     "size": 44,
     "ink": "type"

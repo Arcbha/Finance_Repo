@@ -1,12 +1,12 @@
 {
  "slug": "evening-2026-12-27-v7",
  "kind": "evening",
- "at": "2026-12-27T10:07+05:30",
+ "at": "2026-12-27T12:35+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "537c15cc",
-  "subject": "job evening-2026-12-27-v7: start — /evening 2026-12-27",
-  "date": "2026-12-27T10:07:09+05:30"
+  "sha": "b221852b",
+  "subject": "build-now: running build-20261227-121627-evening-2026-12-27-v7",
+  "date": "2026-12-27T12:34:26+05:30"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,

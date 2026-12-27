@@ -1,0 +1,128 @@
+{
+  "export": "581df5ee120b408713e6316ba791d40ba189f119e8b70bbe76a70fe6a158f871",
+  "reader": "sonnet",
+  "at": "2026-12-27T07:14:53+00:00",
+  "what": "SpiceJet, a Gurgaon-based airline, is trying to raise up to ₹55 billion, and its auditor resigned in early December.",
+  "why": "The airline is short of cash and wants the money to shore up its finances.",
+  "soWhat": "As an investor I should be very cautious, since the company needs money, its auditor quit, Sebi is investigating and its shares can't be traded on BSE.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked clarity for newcomers hardest; slide 4 leaves Pandey's role unstated and slide 2 assumes borrowing.",
+    "slide3": "A torch lights the opened aeroplane money box beside an inspector, suggesting a search for evidence, and every line reads fully.",
+    "figures": [
+      {
+        "slide": 1,
+        "figure": "₹55 billion",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "early December",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "₹55 billion",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "$596.66 million",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "22 December 2026",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "10 December 2026",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "31 December 2026",
+        "fact": "F05",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 1's figure and dates match the pack, and no line misleads."
+  },
+  "freshness": {
+    "elements": [
+      "two hands holding a ceramic aeroplane money box",
+      "cover headline and dek stacked above a single large object on a plain ground",
+      "looping video cover over a photograph",
+      "photo band across the top over headline, dek and body",
+      "screen with a price chart in a dim trading room, top band",
+      "parked airliner at an airport, photo band",
+      "opened model plane lit by a torch, inspector with clipboard behind",
+      "two walkers approaching a parked airliner",
+      "headline over a three-row list block on a light ground",
+      "desk with model plane, calculator and papers, foot photo band",
+      "centred headline and text under a top photo, roundel below"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The aeroplane money box and aviation scenes are new; only common layouts recur, and none is resting."
+  },
+  "motion": {
+    "review": "pass: The hands gently tilt the ceramic aeroplane and bring it back, while the background and text stay still."
+  },
+  "recheck": {
+    "slides": [
+      1
+    ],
+    "own": [
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "first": "ce5079f8271accc6"
+  },
+  "files": {
+    "01.mp4": "e453ea654f297b8ed1b7856113d6106ac8e34765e450b3d6dc01344d77801ac4",
+    "02.png": "b8b71b306d792b5846214db5592774e7693e204b9c68ce5886355f2db43b5037",
+    "03.png": "b455c8f985e89aae5ed429b5a9c1d6640c535bdd019500c9b1b1d034f5cad466",
+    "04.png": "1ff9df483e2ddfd84a59745bed02aa2317f4bf92b873e423a47dbe10a2ee473a",
+    "05.png": "e7b5dd88fadbe68fe3a790d63a9fe40dd1419085168efec59a21b1d4fd8b1cba",
+    "06.png": "c20ebbb1a36b1cfebf38c08c5578db200fd1619f7b2a7ab275cb23b4c8436c7a",
+    "07.png": "08082bcd14e2d973553b9881d5f0911ee51c2adc8f859ef7b17cc963760804ce",
+    "08.png": "9c50709367c5dd41135aa42149fdae79ce33966ef3d3fb65a07ab5c6cedef247"
+  },
+  "looks": {
+    "1": "879923da020d1533",
+    "2": "3e54bdfeb7b479ca",
+    "3": "64fbc1bbe8c353de",
+    "4": "b181156c7b222d5e",
+    "5": "2f22f8a253156b83",
+    "6": "e621139804333e71",
+    "7": "32b0ede6299f5a21",
+    "8": "76f8d3b8d55b4166"
+  },
+  "facts": {
+    "F01": "edfebc383225dbc5",
+    "F02": "db3f93fb44c4d152",
+    "F03": "1366d5a1edfb6008",
+    "F04": "dfbe3ab8b3cee746",
+    "F05": "49b8a5379b6b0b60",
+    "F06": "6a2e1d226da7fe4d"
+  },
+  "cover": "c2659756dd91bedd",
+  "rules": 1
+}

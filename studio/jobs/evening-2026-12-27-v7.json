@@ -1,44 +1,52 @@
 {
-  "id": "evening-2026-12-27-v7",
-  "started": "2026-12-27T04:37:08Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2026-12-27T04:37:08Z",
-      "note": "/evening 2026-12-27"
-    }
+ "id": "evening-2026-12-27-v7",
+ "started": "2026-12-27T04:37:08Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-27T04:37:08Z",
+   "note": "/evening 2026-12-27"
+  },
+  {
+   "stage": "done",
+   "at": "2026-12-27T07:15:46Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/evening 2026-12-27",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2026-12-27T07:15:46Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/evening 2026-12-27",
-  "pipeline": "carousel",
-  "status": "open",
-  "stage": "start",
-  "updated": "2026-12-27T04:37:08Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 1.0,
-        "minutes": 1.4
-      }
-    },
-    "tokens": {
-      "input": 2,
-      "output": 10140,
-      "cache_read": 0,
-      "cache_write": 12157,
-      "total": 22299
-    },
-    "minutes": 1.4,
-    "failovers": 0,
-    "finished": "2026-12-27T04:40:26+00:00",
-    "kind": "evening"
-  }
+    "minutes": 1.4
+   }
+  },
+  "tokens": {
+   "input": 2,
+   "output": 10140,
+   "cache_read": 0,
+   "cache_write": 12157,
+   "total": 22299
+  },
+  "minutes": 1.4,
+  "failovers": 0,
+  "finished": "2026-12-27T04:40:26+00:00",
+  "kind": "evening"
+ },
+ "publish": "ready",
+ "issues": [],
+ "reader_question": ""
 }

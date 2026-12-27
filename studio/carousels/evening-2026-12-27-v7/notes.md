@@ -15,10 +15,10 @@
 
 ## Structure
 
-HOOK: How much cash is SpiceJet Limited seeking?
+HOOK: SpiceJet seeks up to ₹55 billion
 LOCK-IN (contrast): A funding target is not cash in the bank.
 BODY 1 — slides 4 — insight: The regulator’s investigation follows the auditor’s departure; it is not a finding against the airline.
-REHOOK 1: The departure prompted a separate check.
+REHOOK 1: In early December, SpiceJet’s auditor resigned, citing a persistent shortfall in that evidence.
 BODY 2 — slides 5, 6 — insight: The trading halt limits what shareholders can do on BSE, while the probe examines accounts and spending.
 CLOSING: A restart would show scheduled services are operating again.
 CTA: Follow The Rupee Magazine as the audit probe develops.
