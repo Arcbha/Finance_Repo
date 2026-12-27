@@ -4028,3 +4028,26 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: three copies of the studio run side by side on GitHub's machine. Each copy grew by 100 to 130 MB with the neighbours' pictures (E-594). A full disk is the likely cause; the log does not say how much was left.
 - Rule: the workflow first removes the tool sets it never uses and prints the room left. A broken replay is listed as broken, never as worse.
 - Check: engine/test_replay_history.py.
+## E-596 · 2026-12-27 · A cover's words stood on a leaf at the picture's edge
+- Symptom: evening-2026-12-27-v2 stopped at its cover options: "to $700.87 billion by 18 December." was below 4.5:1. The pictures were already bought.
+- Cause: the inks are chosen for the whole block. A small dark piece of art under its first letters is averaged away, and the page's own tile check saw it only after the purchase.
+- Rule: code measures the words tile by tile, as the check does. Label, headline and second line move in together, at most 84 px; when no step clears them, the block gets its plate.
+- Check: engine/test_cover_words_clear.py. Of 76 saved cover options two change, both by a step to the side.
+
+## E-597 · 2026-12-27 · A three-line headline passed the plan and was too tall on the page
+- Symptom: evening-2026-12-27-v7 stopped at its cover options: the headline took more than 32% of the cover's height (449 px, limit 432).
+- Cause: the fit counted lines times size. The page adds the room above and below the letters of the last line.
+- Rule: `cover_build.set_height` gives the height as the page sets it, and the fit uses it.
+- Check: engine/test_cover_words_clear.py.
+
+## E-598 · 2026-12-27 · Three answers and no slide: a repeated headline, a quarter-point in digits, a second line too long
+- Symptom: evening-2026-12-27-v6 stopped at its slides after three DeepSeek calls. Slide 5 told the headline's 3% again, slide 7 had 52 words for 38 and wrote 0.25 where its fact says "a quarter-point".
+- Cause: a sentence that only repeats the headline was kept whenever its figure could not be cut out of it. The plan's own body was a last resort, but never with the plan's own second line, because one name in it still had to be explained.
+- Rule: in a paragraph of three sentences or more, the one whose only figure stands in the headline goes, unless the next sentence points back to it. A quarter-point stays in words. The plan's own second line and body together replace answers that stay too long; the bracket for "Federal Reserve" is written by code. Answers already paid for are judged this way first on a restart.
+- Check: engine/test_slide_settled.py (the post's own saved answers).
+
+## E-599 · 2026-12-27 · A palm trunk stood under the cover's wordmark
+- Symptom: the free rehearsal of evening-2026-12-27-v2 stopped at its render: "The Rupee Magazine" read 1.8:1 over the trunk at the upper left.
+- Cause: the wordmark has one place. When no ink reads there the picture goes down (E-519), which a trunk that runs off the top does not allow.
+- Rule: when no approved ink reads at the upper left and one reads well in the middle of the header band, the cover's wordmark stands in the middle. Every other slide keeps its place.
+- Check: engine/test_wordmark_centre.py.
