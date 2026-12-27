@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261227-the-planner-is-told-when-two-confirmed-facts-give-one-thing",
+ "history": [
+  {
+   "at": "2026-12-27T04:00:30+00:00",
+   "status": "VERIFIED",
+   "main_commit": "b1ad2e969846b46c857f9afd3b5b5855904907de",
+   "reason": "On main b1ad2e96: clear_copy.py and test_two_rates.py are identical to the tested pull request 803; 58 tests of the merged checks pass; 309 saved cases pass, E-592 among them. Whether a paid planner follows the note is still unknown.",
+   "after": 2
+  }
+ ]
+}
