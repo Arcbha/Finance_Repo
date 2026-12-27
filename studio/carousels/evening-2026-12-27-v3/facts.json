@@ -1,0 +1,193 @@
+{
+ "slug": "evening-2026-12-27-v3",
+ "at": "2026-12-27T09:33:31",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Stylam Industries' board approved a stock split in the ratio of 5:1, sub-dividing each existing equity share of face value of ₹5 into five equity shares of face value of Re 1.",
+   "who": "Stylam Industries shareholders",
+   "sources": [
+    "S01"
+   ],
+   "background": "Stylam Industries is a listed company backed by Sunil Singhania's Abakkus; a stock split raises the number of shares.",
+   "figures": [
+    "5"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "Stylam Industries' board revised the stock split record date to Friday, January 8, 2027, from an earlier fixed date of December 28.",
+   "who": "Stylam Industries shareholders",
+   "sources": [
+    "S01"
+   ],
+   "background": "The record date decides which shareholders are eligible for the corporate action.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F03",
+   "text": "Stylam Industries closed 0.69% higher at ₹3225.70 per share on BSE on Thursday, December 24, 2026, with a market capitalisation of ₹5,466.94 crore.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Stylam Industries is backed by Sunil Singhania's Abakkus and is set for a stock split.",
+   "figures": [
+    "0.69%",
+    "3225.70",
+    "5466.94cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "Stylam Industries shares have surged 40% in one year and 32% in two years.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Stylam Industries is backed by Sunil Singhania's Abakkus and is set for a stock split.",
+   "compare": "Returns over one year and two years.",
+   "figures": [
+    "32%",
+    "40%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F05",
+   "text": "Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equivalent to 3.35 lakh shares.",
+   "who": "Indian retail investors tracking Abakkus",
+   "sources": [
+    "S01"
+   ],
+   "background": "Abakkus is an investment firm founded by Sunil Singhania; the fund holds a stake in Stylam Industries.",
+   "figures": [
+    "1.98%",
+    "3.35lakh"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Stylam Industries shares touched a 52-week high of ₹4,160.25 per share on July 22, 2026, and a 52-week low of ₹2,118.55 per share on December 26, 2025.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "Stylam Industries is backed by Sunil Singhania's Abakkus and is set for a stock split.",
+   "compare": "52-week high and low levels.",
+   "figures": [
+    "2118.55",
+    "4160.25",
+    "52"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "text": "Stock split alert: Stylam Industries shares will remain in focus in the coming days due to the upcoming corporate action.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F07",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "text": "Backed by Sunil Singhania’s Abakkus, the stock has rallied nearly 200% in five years and is now set for a stock split in the coming weeks.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F08",
+   "figures": [
+    "200%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "text": "Shares of Stylam Industries touched their 52-week high level of ₹4,160.25 per share on July 22, 2026.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F09",
+   "figures": [
+    "4160.25",
+    "52"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1080,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 672,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "✗ clarity: slide 5: “On 24 December 2026, the closing price came from trading, no” says slide 4 again (“Its shareholders get more shares. Face value is th”): say something new",
+    "✗ slide 4: F01 is already slide 2's fact, and F08 has no slide: tell one of those",
+    "FLAG regression: plan 2 calls vs median 1 of 10 comparable editions"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 81.1,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/facts.json": "379bbf9c8d25181f27a79abd1250d75077f0637476c0515ce3de3ca0eea4ae31"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/notes.md": "5b68b16ba361a543f76952d6c6f9070b3dbd6f89144bcd9524cdf8300c347df6"
+  },
+  "at": "2026-12-27T04:04:53+00:00",
+  "req": "build-20261227-091629-evening-2026-12-27-v3",
+  "attempt": "52053738522.1"
+}
