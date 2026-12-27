@@ -14,15 +14,19 @@
   {
    "stage": "chart",
    "at": "2026-12-27T05:46:40Z"
+  },
+  {
+   "stage": "desk",
+   "at": "2026-12-27T05:46:48Z"
   }
  ],
  "command": "/flowviz 2026-12-27",
  "pipeline": "reel",
  "status": "open",
- "stage": "chart",
- "updated": "2026-12-27T05:46:40Z",
+ "stage": "desk",
+ "updated": "2026-12-27T05:46:48Z",
  "branch": "main",
  "where": "github",
- "agent": "engine",
- "progress": "2/4"
+ "agent": "desk-editor",
+ "progress": "3/4"
 }
