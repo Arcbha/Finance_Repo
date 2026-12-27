@@ -4,15 +4,14 @@
   "note": "Editor's story link: https://www.livemint.com/market/stock-market-news/dstreets-dividend-darlings-10-stocks-that-havent-missed-a-payout-in-10-years-tcs-itc-ongc-ntpc-to-coal-india-11798277222908.html",
   "by": "chat",
   "controller_test": true,
-  "status": "limited",
+  "status": "running",
   "why": "Batch 2, third round on PR 819: continues at the slides from the paid answers (E-614).",
   "added": "2026-12-27T14:37:53+05:30",
-  "started": "2026-12-27T15:32:56+05:30",
-  "attempts": 1,
+  "started": "2026-12-27T15:50:05+05:30",
+  "attempts": 2,
   "provider": "studio",
   "setup_failed": 1,
   "retry_at": "2026-12-27T15:42:53+05:30",
-  "error": "The build machine's set-up failed before the studio started. Nothing was bought. Retry after 15:42 IST.",
   "finished": "2026-12-27T15:42:53+05:30",
   "card": {
     "build": {
