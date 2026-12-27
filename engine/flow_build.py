@@ -42,7 +42,8 @@ SYSTEM = """You write the headline of one flow chart for ordinary Indian readers
 Return ONE JSON object, no prose: {"title": ["line 1", "line 2"], "about": "…"}.
 title: the finding named below, as one plain sentence over 2 lines (3 at most), each line within the length given. Name the
 company the way people say it. Carry the finding's own ₹ figure exactly as given, once, and no other figure except ₹100.
-Present tense, simple words a 12-year-old follows, no advice, no hype, no question, no full stop.
+Present tense, simple words a 12-year-old follows, no advice, no hype, no question, no full stop. A finding about profit
+names it: "operating profit" or "profit".
 about: 2 or 3 plain sentences that explain the flow, using only the figures given, exactly as given. Every sentence states a
 figure. Never explain a cause, and never say who feels it or what it means: the figures do not show that."""
 
@@ -359,6 +360,9 @@ def title_problems(lines, name, match, point, b, width):
     for word, (lo, hi) in FRACTIONS.items():
         if re.search(rf"\b{word}\b", text, re.I) and not lo <= v <= hi:
             out.append(f'"{word}" is not {v}')
+    what = {"operating": "operating profit", "profit": "profit"}.get(point)
+    if what and what not in text.lower():          # "IRCTC keeps ₹30.6 of every ₹100": it keeps ₹19.8 (E-549)
+        out.append(f'what is kept must be named: "{what}"')
     if HYPE.search(text) or "<" in text or "*" in text or "_" in text:
         out.append("advice, hype or markup")
     return out
