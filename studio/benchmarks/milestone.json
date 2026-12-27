@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T07:25:03+00:00",
+ "at": "2026-12-27T07:35:44+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,9 +24,9 @@
  "all": {
   "stories": 12,
   "certified": 6,
-  "attempts": 36,
-  "tokens_per_post": 179807,
-  "usd_per_post": 0.2738,
+  "attempts": 37,
+  "tokens_per_post": 183528,
+  "usd_per_post": 0.2741,
   "reader_lowest": 2,
   "repeats": 0
  },
@@ -122,13 +122,13 @@
   {
    "slug": "evening-2026-12-27-v3",
    "title": "Abakkus portfolio stock to split one share into five",
-   "state": "queued",
-   "attempts": 1,
-   "tokens": 22031,
-   "usd": 0.0004,
+   "state": "failed",
+   "attempts": 2,
+   "tokens": 44360,
+   "usd": 0.0025,
    "reader": null,
    "repeats": 0,
-   "why": ""
+   "why": "adopted from disk: selection, facts, plan readiness done market done selection skipped facts done plan done slides failed slide 4 as written: {\"kicker\": \"Abakkus stake\", \"heading\": \"Abakkus Growth Fun"
   },
   {
    "slug": "evening-2026-12-27-v4",

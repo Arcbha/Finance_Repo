@@ -1,0 +1,52 @@
+{
+ "slug": "evening-2026-12-27-v3",
+ "answers": {
+  "2": {
+   "what": "Stylam Industries settled 0.69% higher at ₹3225.70 on BSE on Thursday, December 24, 2026.",
+   "why": null,
+   "care": "Shows what buyers actually paid that day, compared with the ₹5 face value printed on each share.",
+   "compared_with": "The previous trading day's close on BSE.",
+   "fact": "F03"
+  },
+  "3": {
+   "what": "Stylam Industries will split each existing equity share of face value ₹5 into 5 equity shares of face value ₹1 each.",
+   "why": null,
+   "care": "Each held share becomes five, while the total value of the stake stays the same.",
+   "compared_with": "Each existing share with face value of ₹5 becomes five shares of Re 1 each.",
+   "fact": "F01"
+  },
+  "4": {
+   "what": "Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equal to 3.35 lakh shares.",
+   "why": null,
+   "care": "A well-known fund manager's tiny holding shows institutional interest, though it does not set the share price.",
+   "compared_with": "Total shares of Stylam Industries outstanding.",
+   "fact": "F06"
+  },
+  "5": {
+   "what": "Stylam Industries touched a 52-week high of ₹4,160.25 on July 22, 2026, and a low of ₹2,118.55 on December 26, 2025.",
+   "why": null,
+   "care": "Shows the price swing over a year, so readers do not read the range as a gain.",
+   "compared_with": "52-week high versus 52-week low.",
+   "fact": "F05"
+  },
+  "6": {
+   "what": "Stylam Industries stock surged 40% in one year, 32% in two years, 83% in three years, and delivered 206% return over five years.",
+   "why": null,
+   "care": "Shows the stock has risen steadily over several periods, so a single-year move is one part of a longer run.",
+   "compared_with": "Returns measured over one, two, three and five years.",
+   "fact": "F04"
+  },
+  "7": {
+   "what": "Stylam Industries revised its stock split record date to Friday, January 8, 2027, from December 28, 2026.",
+   "why": null,
+   "care": "A shareholder must already hold the shares in the demat account on the record date to qualify for the split.",
+   "compared_with": "The earlier fixed record date of December 28, 2026.",
+   "fact": "F02"
+  }
+ },
+ "left": {
+  "3": [
+   "“face value” is never explained: add “the price printed on the share, not its market price” in the sentence that uses it"
+  ]
+ }
+}

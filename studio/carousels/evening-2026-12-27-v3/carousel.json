@@ -1,0 +1,314 @@
+{
+  "slug": "evening-2026-12-27-v3",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F03",
+      "dek": "The listed company trades on BSE and plans to divide its shares into smaller units.",
+      "picture": {
+        "subject": "BSE trading floor",
+        "kind": "market",
+        "why": "Shows where the shares trade, with all screens out of focus."
+      },
+      "title": "What did a Stylam Industries share cost?",
+      "sub": "The listed company trades on BSE and plans to divide its shares into smaller units.",
+      "fact": "F03 | Stylam Industries shares closed 0.69% higher at ₹3225.70 per share on BSE on Thursday, December 24, 2026, with a market capitalisation of ₹5,466.94 crore. | Stylam Industries investors | S01 | — | OK · values +0.69% 0.69% 01 03 1 2026 24 3 ₹3225.70 ₹5,466.94",
+      "layout": "centered-poster",
+      "medium": "chart"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F03",
+      "who": "Stylam Industries shareholders",
+      "whoTold": true,
+      "dek": "The market price is what buyers pay, not the amount printed on a share.",
+      "block": "para",
+      "copy": [
+        "Stylam Industries shares closed 0.69% higher on BSE on Thursday, December 24, 2026.",
+        "Its market capitalisation was ₹5,466.94 crore."
+      ],
+      "picture": {
+        "subject": "A stock exchange trading floor screen showing share prices",
+        "kind": "market",
+        "why": "Shows the real market where the closing price was set",
+        "medium": "editorial photograph"
+      },
+      "heading": "Stylam Industries closed at ₹3225.70",
+      "fact": "F03 | Stylam Industries shares closed 0.69% higher at ₹3225.70 per share on BSE on Thursday, December 24, 2026, with a market capitalisation of ₹5,466.94 crore. | Stylam Industries investors | S01 | — | OK · values +0.69% 0.69% 01 03 1 2026 24 3 ₹3225.70 ₹5,466.94",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The split changes the share count.",
+      "pays": "Gives the last traded price before explaining what the split changes.",
+      "artFact": "BSE trading terminal: Shows the setting for a traded price without legible screens.",
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Stylam Industries closed at ₹3225.70",
+        "dek": "The market price is what buyers pay, not the amount printed on a share."
+      },
+      "blockFixed": true,
+      "kicker": "Stylam Industries closing price",
+      "art": "Wide shot of a busy stock exchange floor with glowing price screens blurred behind traders, cool blue light, glossy floor reflections. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "Market board glow",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F01",
+      "who": "Stylam Industries shareholders",
+      "dek": "Its shareholders get more shares for the same stake.",
+      "block": "para",
+      "copy": [
+        "Each existing share of ₹5 face value becomes five shares of ₹1 face value."
+      ],
+      "picture": {
+        "subject": "A single ceramic tile being cut into five smaller tiles on a factory line",
+        "kind": "product",
+        "why": "Stylam makes laminate sheets and tiles, so one sheet dividing into five mirrors the split",
+        "medium": "macro photograph"
+      },
+      "heading": "Stylam Industries sets a 5:1 split",
+      "fact": "F01 | Stylam Industries will split each existing equity share of face value ₹5 into 5 equity shares of face value ₹1 each, a 5:1 ratio approved by its board in October 2026. | Stylam Industries shareholders | S01 | — | OK · values 01 1 2026 5 ₹1 ₹5",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for what the split does to each share",
+      "line": "Follow The Rupee Magazine",
+      "kind": "data-art",
+      "openLine": "The amount printed on each share changes too.",
+      "pays": "Gives the ratio and explains what happens to each owner's stake.",
+      "artFact": "A rectangle divided into equal pieces: Shows the same whole divided into more pieces, without labels.",
+      "textOn": "plate",
+      "layout": "diagonal",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Stylam Industries sets a 5:1 split",
+        "dek": "Its shareholders get more shares for the same stake."
+      },
+      "blockFixed": true,
+      "kicker": "5:1 stock split",
+      "art": "Extreme close-up of one large glossy laminate tile splitting into five smaller tiles on a factory conveyor, warm tungsten light, deep shadows. No readable text, no numbers, no names, no logos.",
+      "motif": "Split tile pattern",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "reword": {
+        "heading": [
+          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “Stylam Industries lowers face value per share”"
+        ],
+        "dek": [
+          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “Face value is the amount printed on a share, not its market price. Trading can still move the price.”"
+        ]
+      },
+      "component": "BODY 1",
+      "cite": "F06",
+      "who": "Investors tracking Abakkus portfolio holdings",
+      "whoTold": true,
+      "dek": "Face value is the amount printed on a share, not its market price. Trading can still move the price.",
+      "block": "para",
+      "heading": "Stylam Industries lowers face value per share",
+      "fact": "F06 | Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equivalent to 3.35 lakh shares. | Investors tracking Abakkus portfolio holdings | S01 | — | OK · values -2 01 06 1 1.98% 2 3.35 6 −2",
+      "kind": "steps",
+      "pays": "Shows the old and new face values and separates the split from company profit.",
+      "artFact": "",
+      "layout": "corner-stack",
+      "medium": "photo",
+      "lockedCopy": {},
+      "blockFixed": true
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F05",
+      "who": "Stylam Industries shareholders",
+      "whoTold": true,
+      "dek": "The low and high show the range, not the return over the full period.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "52-week high, July 22, 2026",
+          "value": "₹4,160.25"
+        },
+        {
+          "name": "52-week low, December 26, 2025",
+          "value": "₹2,118.55"
+        }
+      ],
+      "picture": {
+        "subject": "A stock chart screen showing a year of price hills and valleys",
+        "kind": "market",
+        "why": "The chart shape shows the low and high points of the year",
+        "medium": "editorial photograph"
+      },
+      "heading": "Stylam Industries traded at widely different prices",
+      "fact": "F05 | Stylam Industries touched a 52-week high of ₹4,160.25 per share on July 22, 2026, and a 52-week low of ₹2,118.55 per share on December 26, 2025. | Stylam Industries investors tracking price levels | S01 | — | OK · values 01 05 1 2025 2026 22 26 5 52 ₹2,118.55 ₹4,160.25",
+      "kind": "chart",
+      "openLine": "The low and high show the range, not the return over the full period.",
+      "pays": "Shows how widely the actual market price has moved.",
+      "artFact": "Stylam Industries trading history: Shows the actual price trace without readable labels.",
+      "layout": "magazine-columns",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Stylam Industries traded at widely different prices",
+        "dek": "The low and high show the range, not the return over the full period."
+      },
+      "blockFixed": true,
+      "kicker": "52-week range",
+      "art": "Close-up of a market chart monitor with a jagged green line running from low to high over a dark year grid, cool screen glow, shallow focus. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "Chart peaks",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F04",
+      "who": "Stylam Industries shareholders",
+      "whoTold": true,
+      "dek": "The past year's gain compares the price with a year ago.",
+      "block": "para",
+      "copy": [
+        "The gain was already there before the split."
+      ],
+      "picture": {
+        "subject": "A factory worker inspecting stacked laminate sheets ready for shipment",
+        "kind": "product",
+        "why": "The business behind the share price gain is laminate manufacturing",
+        "medium": "editorial photograph"
+      },
+      "heading": "Stylam Industries gained 40% over one year",
+      "fact": "F04 | Stylam Industries stock has surged 40% in one year, 32% in two years, and 83% in three years, and delivered 206% return over the last five years. | Stylam Industries long-term investors | S01 | — | OK · values +40% 01 04 1 206% 32% 4 40% 83% -2",
+      "kind": "sentence",
+      "pays": "Distinguishes the annual price gain from the gap between the low and high.",
+      "artFact": "Stylam Industries share-price trace: Shows historical trading without readable words or numbers.",
+      "layout": "frame-in-frame",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Stylam Industries gained 40% over one year"
+      },
+      "blockFixed": true,
+      "kicker": "Five-year returns",
+      "art": "Factory worker in safety gloves checking a tall stack of laminate sheets, warm industrial light streaming from a high window, clean concrete floor. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "Laminate stack",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F02",
+      "who": "Stylam Industries shareholders",
+      "whoTold": true,
+      "dek": "Watch the revised record date because it decides who qualifies.",
+      "block": "para",
+      "picture": {
+        "subject": "A wall calendar in a brokerage office with a circled date",
+        "kind": "document",
+        "why": "The timeline change is the story, and a calendar shows the new date plainly",
+        "medium": "editorial photograph"
+      },
+      "heading": "Stylam Industries moves eligibility into January",
+      "fact": "F02 | Stylam Industries revised its stock split record date to Friday, January 8, 2027, from the earlier fixed December 28, 2026. | Stylam Industries shareholders eligible for the split | S01 | — | OK · values 01 02 1 2 2026 2027 28 8",
+      "kind": "document",
+      "pays": "Moves from past returns to the upcoming date that controls eligibility.",
+      "artFact": "BSE trading floor: Shows the market where the shares trade without displaying a filing or readable words.",
+      "layout": "timeline-rail",
+      "medium": "collage",
+      "lockedCopy": {
+        "heading": "Stylam Industries moves eligibility into January",
+        "dek": "Watch the revised record date because it decides who qualifies."
+      },
+      "blockFixed": true,
+      "kicker": "Record date shift",
+      "copy": [
+        "The record date is Friday, January 8, 2027, moved from December 28, 2026."
+      ],
+      "art": "Close-up of a desk calendar with a red circle on one square, pen resting beside it, soft morning light, wooden desk edge. No readable text, no numbers, no names, no logos.",
+      "motif": "Circled date",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for more on Stylam Industries",
+      "component": "CTA",
+      "cite": "F01",
+      "who": "Stylam Industries shareholders",
+      "whoTold": true,
+      "dek": "See how company decisions change the shares you own.",
+      "picture": {
+        "subject": "BSE building facade",
+        "kind": "place",
+        "why": "Brings the story back to the exchange, with signage out of frame."
+      },
+      "heading": "Follow The Rupee Magazine for more on Stylam Industries",
+      "fact": "F01 | Stylam Industries will split each existing equity share of face value ₹5 into 5 equity shares of face value ₹1 each, a 5:1 ratio approved by its board in October 2026. | Stylam Industries shareholders | S01 | — | OK · values 01 1 2026 5 ₹1 ₹5",
+      "follow": true,
+      "cta": "See how company decisions change the shares you own.",
+      "layout": "centered-poster",
+      "medium": "photo"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-27",
+  "edition": "explained",
+  "lens": "sector",
+  "shape": "zoom",
+  "shapeWhy": "Start at the last close, then zoom into the split terms, price history and revised eligibility date.",
+  "insight": {
+    "line": "Its shareholders get more shares for the same stake.",
+    "slide": 3
+  },
+  "screenshot": {
+    "slide": 7,
+    "why": "It names the company, gives both dates and explains which date decides eligibility."
+  },
+  "dinnerNumber": {
+    "text": "5:1",
+    "slide": 3,
+    "cite": "F01"
+  },
+  "practical": {
+    "companies": [
+      "Stylam Industries"
+    ],
+    "effectSlide": 3
+  },
+  "caption": "Stylam Industries can give you more shares without giving you a bigger stake.",
+  "picks": [
+    {
+      "key": "F03",
+      "why": "The last traded price separates what buyers paid from the value printed on a share."
+    },
+    {
+      "key": "F01",
+      "why": "The split ratio tells you how the share count changes."
+    },
+    {
+      "key": "F05",
+      "why": "The trading range shows how far the market price has moved before the split."
+    },
+    {
+      "key": "F04",
+      "why": "The annual return puts the price rise before the split in context."
+    },
+    {
+      "key": "F02",
+      "why": "The revised date determines whose shares qualify for the split."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}

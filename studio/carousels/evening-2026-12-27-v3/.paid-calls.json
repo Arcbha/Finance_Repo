@@ -2,35 +2,10 @@
  "facts-3b04d89b30d6e5f0b29b": {
   "step": "facts",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-27T04:03:26+00:00",
   "req": "build-20261227-091629-evening-2026-12-27-v3",
-  "attempt": "52053738522.1",
-  "reply": {
-   "id": "316d06e0-7478-45cf-b151-84de52d3e036",
-   "type": "message",
-   "role": "assistant",
-   "model": "deepseek-flash",
-   "content": [
-    {
-     "type": "text",
-     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Stylam Industries' board approved a stock split in the ratio of 5:1, sub-dividing each existing equity share of face value of ₹5 into five equity shares of face value of Re 1.\", \"who\": \"Stylam Industries shareholders\", \"sources\": [\"S01\"], \"why\": \"Stylam Industries' board approved the sub-division of each ₹5 share into five Re 1 shares.\", \"background\": \"Stylam Industries is a listed company backed by Sunil Singhania's Abakkus; a stock split raises the number of shares.\", \"compare\": \"\"}, {\"id\": \"F02\", \"text\": \"Stylam Industries' board revised the stock split record date to Friday, January 8, 2027, from an earlier fixed date of December 28.\", \"who\": \"Stylam Industries shareholders\", \"sources\": [\"S01\"], \"why\": \"Stylam Industries' board revised the fixed record date for the stock split.\", \"background\": \"The record date decides which shareholders are eligible for the corporate action.\", \"compare\": \"Earlier fixed record date of December 28.\"}, {\"id\": \"F03\", \"text\": \"Stylam Industries closed 0.69% higher at ₹3225.70 per share on BSE on Thursday, December 24, 2026, with a market capitalisation of ₹5,466.94 crore.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Stylam Industries is backed by Sunil Singhania's Abakkus and is set for a stock split.\", \"compare\": \"\"}, {\"id\": \"F04\", \"text\": \"Stylam Industries shares have surged 40% in one year and 32% in two years.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Stylam Industries is backed by Sunil Singhania's Abakkus and is set for a stock split.\", \"compare\": \"Returns over one year and two years.\"}, {\"id\": \"F05\", \"text\": \"Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equivalent to 3.35 lakh shares.\", \"who\": \"Indian retail investors tracking Abakkus\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Abakkus is an investment firm founded by Sunil Singhania; the fund holds a stake in Stylam Industries.\", \"compare\": \"\"}, {\"id\": \"F06\", \"text\": \"Stylam Industries shares touched a 52-week high of ₹4,160.25 per share on July 22, 2026, and a 52-week low of ₹2,118.55 per share on December 26, 2025.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Stylam Industries is backed by Sunil Singhania's Abakkus and is set for a stock split.\", \"compare\": \"52-week high and low levels.\"}]}"
-    }
-   ],
-   "stop_reason": "end_turn",
-   "stop_sequence": null,
-   "usage": {
-    "input_tokens": 1080,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 128,
-    "output_tokens": 672,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  }
+  "attempt": "52053738522.1"
  },
  "plan-494a94f81da6de047ce7": {
   "step": "plan",
@@ -49,5 +24,319 @@
   "req": "build-20261227-091629-evening-2026-12-27-v3",
   "attempt": "52053738522.1",
   "refused_reply": "{\n  \"slides\": [\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F01\",\n      \"who\": \"Stylam Industries shareholders\",\n      \"heading\": \"Stylam Industries changes the value printed on shares\",\n      \"dek\": \"Its shareholders get more shares. Face value is the price printed on a share, not its market price.\",\n      \"block\": \"para\",\n      \"copy\": [\"Face value example: ₹5 printed on the old share becomes Re 1 on each new share.\"],\n      \"picture\": {\n        \"subject\": \"Stylam Industries office\",\n        \"kind\": \"place\",\n        \"why\": \"Carry the tabletop edge into the company office without showing paperwork.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Face value example: ₹5 printed on the old share becomes Re 1 on each new share.\",\n      \"pays\": \"Shows what changes for shareholders when the same stake is divided into more units.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"Stylam Industries shareholders\",\n      \"heading\": \"Stylam Industries closes at ₹3225.70 a share\",\n      \"dek\": \"On 24 December 2026, the closing price came from trading, not the value printed on shares.\",\n      \"block\": \"para\",\n      \"copy\": [\"The last close is only one point in the stock’s trading history.\"],\n      \"picture\": {\n        \"subject\": \"Indian stock market trading screens\",\n        \"kind\": \"market\",\n        \"why\": \"Carry the office edge into trading screens with no readable labels or numbers.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"The last close is only one point in the stock’s trading history.\",\n      \"pays\": \"Shows the actual trading price that face value does not tell you.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"Stylam Industries shareholders\",\n      \"heading\": \"Stylam Industries hit a high of ₹4,160.25 per share\",\n      \"dek\": \"That was the 52-week peak, reached on 22 July 2026 before the upcoming split.\",\n      \"block\": \"para\",\n      \"copy\": [\"That high records a past trade, not a price the split promises.\"],\n      \"picture\": {\n        \"subject\": \"Stylam Industries trading chart with no readable labels\",\n        \"kind\": \"market\",\n        \"why\": \"Continue the trading screen into a chart detail showing the earlier peak.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Adds a dated high to put the last close in context.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F07\",\n      \"who\": \"Stylam Industries shareholders\",\n      \"heading\": \"Follow The Rupee Magazine for Stylam Industries price updates\",\n      \"dek\": \"You’ll see how the shares trade around the split.\",\n      \"picture\": {\n        \"subject\": \"Stylam Industries premises from the street\",\n        \"kind\": \"place\",\n        \"why\": \"Continue the exterior to the street and finish the scene without readable signage.\"\n      },\n      \"whoTold\": true\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to see how the share count changes\",\n    \"last\": \"Follow The Rupee Magazine for Stylam Industries price updates\"\n  }\n}"
+ },
+ "facts-78b66feed53de2774f23": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-27T07:32:59+00:00",
+  "req": "build-20261227-121629-evening-2026-12-27-v3",
+  "attempt": "52074827051.1",
+  "reply": {
+   "id": "37544d81-1526-4427-92a4-acca8aecfbdf",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Stylam Industries will split each existing equity share of face value ₹5 into 5 equity shares of face value ₹1 each, a 5:1 ratio approved by its board in October 2026.\", \"who\": \"Stylam Industries shareholders\", \"sources\": [\"S01\"], \"why\": \"Stylam Industries' board approved the sub-division of shares in October 2026.\", \"background\": \"A stock split divides each share into more shares of lower face value; the company's total capital stays the same.\", \"compare\": \"Each existing share with face value of ₹5 becomes five shares of Re 1 each.\"}, {\"id\": \"F02\", \"text\": \"Stylam Industries revised its stock split record date to Friday, January 8, 2027, from the earlier fixed December 28, 2026.\", \"who\": \"Stylam Industries shareholders eligible for the split\", \"sources\": [\"S01\"], \"why\": \"Stylam Industries' board revised the record date to January 8, 2027.\", \"background\": \"The record date decides which shareholders are eligible for the corporate action.\", \"compare\": \"Earlier record date was December 28, 2026.\"}, {\"id\": \"F03\", \"text\": \"Stylam Industries shares closed 0.69% higher at ₹3225.70 per share on BSE on Thursday, December 24, 2026, with a market capitalisation of ₹5,466.94 crore.\", \"who\": \"Stylam Industries investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Stylam Industries is a listed company backed by Sunil Singhania's Abakkus; its shares trade on BSE.\", \"compare\": \"Previous close before the 0.69% gain on December 24, 2026.\"}, {\"id\": \"F04\", \"text\": \"Stylam Industries stock has surged 40% in one year, 32% in two years, and 83% in three years, and delivered 206% return over the last five years.\", \"who\": \"Stylam Industries long-term investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Stylam Industries shares are backed by Sunil Singhania's Abakkus Growth Funds-2.\", \"compare\": \"Returns measured over one, two, three and five years.\"}, {\"id\": \"F05\", \"text\": \"Stylam Industries touched a 52-week high of ₹4,160.25 per share on July 22, 2026, and a 52-week low of ₹2,118.55 per share on December 26, 2025.\", \"who\": \"Stylam Industries investors tracking price levels\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"52-week high and low mark the highest and lowest prices in the past year.\", \"compare\": \"52-week high versus 52-week low.\"}, {\"id\": \"F06\", \"text\": \"Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equivalent to 3.35 lakh shares.\", \"who\": \"Investors tracking Abakkus portfolio holdings\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.\", \"compare\": \"Stake of nearly 1.98% of Stylam Industries.\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1082,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 750,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-5ba000dae58e5f7fe53e": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-27T07:33:07+00:00",
+  "req": "build-20261227-121629-evening-2026-12-27-v3",
+  "attempt": "52074827051.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\":\"F03\",\"why\":\"The last traded price separates what buyers paid from the value printed on a share.\"},\n    {\"key\":\"F01\",\"why\":\"The split ratio tells you how the share count changes.\"},\n    {\"key\":\"F05\",\"why\":\"The trading range shows how far the market price has moved before the split.\"},\n    {\"key\":\"F04\",\"why\":\"The annual return puts the price rise before the split in context.\"},\n    {\"key\":\"F02\",\"why\":\"The revised date determines whose shares qualify for the split.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"What did a Stylam Industries share cost?\",\n    \"LOCK-IN\":{\"type\":\"contrast\",\"text\":\"The market price is what buyers pay, not the amount printed on a share.\"},\n    \"BODY 1\":{\"slides\":[4],\"insight\":\"The split changes the units of ownership without creating profit.\"},\n    \"REHOOK 1\":\"The amount printed on each share changes too.\",\n    \"BODY 2\":{\"slides\":[5,6],\"insight\":\"The historical price range and annual gain show that market returns are separate from the split.\"},\n    \"CLOSING\":\"Watch the revised record date because it decides who qualifies.\",\n    \"CTA\":\"Follow The Rupee Magazine for more on Stylam Industries\"\n  },\n  \"slides\": [\n    {\n      \"n\":1,\"component\":\"HOOK\",\"cite\":\"F03\",\"who\":\"\",\n      \"heading\":\"What did a Stylam Industries share cost?\",\n      \"dek\":\"The listed company trades on BSE and plans to divide its shares into smaller units.\",\n      \"block\":\"para\",\"copy\":[\"Start with what buyers paid before the split.\"],\n      \"picture\":{\"subject\":\"BSE trading floor\",\"kind\":\"market\",\"why\":\"Shows where the shares trade, with all screens out of focus.\"}\n    },\n    {\n      \"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F03\",\"who\":\"\",\n      \"heading\":\"Stylam Industries closed at ₹3225.70\",\n      \"dek\":\"The market price is what buyers pay, not the amount printed on a share.\",\n      \"block\":\"para\",\"copy\":[\"The BSE price is per share at the 24 December 2026 close. The split changes the share count.\"],\n      \"kind\":\"number\",\n      \"openLine\":\"The split changes the share count.\",\n      \"pays\":\"Gives the last traded price before explaining what the split changes.\",\n      \"picture\":{\"subject\":\"BSE trading terminal\",\"kind\":\"market\",\"why\":\"Shows the setting for a traded price without legible screens.\"}\n    },\n    {\n      \"n\":3,\"component\":\"REHOOK 1\",\"cite\":\"F01\",\"who\":\"Stylam Industries shareholders\",\n      \"heading\":\"Stylam Industries sets a 5:1 split\",\n      \"dek\":\"Its shareholders get more shares for the same stake.\",\n      \"block\":\"para\",\"copy\":[\"The amount printed on each share changes too.\"],\n      \"kind\":\"data-art\",\n      \"openLine\":\"The amount printed on each share changes too.\",\n      \"pays\":\"Gives the ratio and explains what happens to each owner's stake.\",\n      \"picture\":{\"subject\":\"A rectangle divided into equal pieces\",\"kind\":\"metaphor\",\"why\":\"Shows the same whole divided into more pieces, without labels.\"}\n    },\n    {\n      \"n\":4,\"component\":\"BODY 1\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"Stylam Industries lowers face value per share\",\n      \"dek\":\"Face value is the amount printed on a share, not its market price. Trading can still move the price.\",\n      \"block\":\"rows\",\n      \"rows\":[\n        {\"name\":\"Rupee example: old share\",\"value\":\"₹5 face value\"},\n        {\"name\":\"After the split\",\"value\":\"₹1 face value each\"},\n        {\"name\":\"Company profit\",\"value\":\"Unchanged by the split\"}\n      ],\n      \"kind\":\"steps\",\n      \"openLine\":\"Trading can still move the price.\",\n      \"pays\":\"Shows the old and new face values and separates the split from company profit.\",\n      \"picture\":{\"subject\":\"BSE trading workstation\",\"kind\":\"market\",\"why\":\"Connects the example to the actual listed shares without showing readable words.\"}\n    },\n    {\n      \"n\":5,\"component\":\"BODY 2\",\"cite\":\"F05\",\"who\":\"\",\n      \"heading\":\"Stylam Industries traded at widely different prices\",\n      \"dek\":\"The low and high show the range, not the return over the full period.\",\n      \"block\":\"rows\",\n      \"rows\":[\n        {\"name\":\"Low per share · 26 December 2025\",\"value\":\"₹2,118.55\"},\n        {\"name\":\"High per share · 22 July 2026\",\"value\":\"₹4,160.25\"}\n      ],\n      \"kind\":\"chart\",\n      \"openLine\":\"The low and high show the range, not the return over the full period.\",\n      \"pays\":\"Shows how widely the actual market price has moved.\",\n      \"picture\":{\"subject\":\"Stylam Industries trading history\",\"kind\":\"market\",\"why\":\"Shows the actual price trace without readable labels.\"}\n    },\n    {\n      \"n\":6,\"component\":\"BODY 2\",\"cite\":\"F04\",\"who\":\"\",\n      \"heading\":\"Stylam Industries gained 40% over one year\",\n      \"dek\":\"The gain compares the share price with its level a year earlier, not with the trading low.\",\n      \"block\":\"para\",\"copy\":[\"The gain was already there before the split.\"],\n      \"kind\":\"sentence\",\n      \"pays\":\"Distinguishes the annual price gain from the gap between the low and high.\",\n      \"picture\":{\"subject\":\"Stylam Industries share-price trace\",\"kind\":\"market\",\"why\":\"Shows historical trading without readable words or numbers.\"}\n    },\n    {\n      \"n\":7,\"component\":\"CLOSING\",\"cite\":\"F02\",\"who\":\"\",\n      \"heading\":\"Stylam Industries moves eligibility into January\",\n      \"dek\":\"Watch the revised record date because it decides who qualifies.\",\n      \"block\":\"rows\",\n      \"rows\":[\n        {\"name\":\"Revised date\",\"value\":\"8 January 2027\"},\n        {\"name\":\"Earlier date\",\"value\":\"28 December 2026\"}\n      ],\n      \"kind\":\"document\",\n      \"pays\":\"Moves from past returns to the upcoming date that controls eligibility.\",\n      \"picture\":{\"subject\":\"BSE trading floor\",\"kind\":\"market\",\"why\":\"Shows the market where the shares trade without displaying a filing or readable words.\"}\n    },\n    {\n      \"n\":8,\"component\":\"CTA\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"Follow The Rupee Magazine for more on Stylam Industries\",\n      \"dek\":\"See how company decisions change the shares you own.\",\n      \"picture\":{\"subject\":\"BSE building facade\",\"kind\":\"place\",\"why\":\"Brings the story back to the exchange, with signage out of frame.\"}\n    }\n  ],\n  \"follow\":{\n    \"slide3\":\"Follow The Rupee Magazine for what the split does to each share\",\n    \"last\":\"Follow The Rupee Magazine for more on Stylam Industries\"\n  },\n  \"caption\":\"Stylam Industries can give you more shares without giving you a bigger stake.\",\n  \"deep\":{\n    \"lens\":\"sector\",\n    \"shape\":\"zoom\",\n    \"shapeWhy\":\"Start at the last close, then zoom into the split terms, price history and revised eligibility date.\",\n    \"companies\":[\"Stylam Industries\"],\n    \"effect\":{\"slide\":4,\"text\":\"Company profit: Unchanged by the split\"},\n    \"insight\":{\"line\":\"Its shareholders get more shares for the same stake.\",\"slide\":3},\n    \"dinnerNumber\":{\"text\":\"5:1\",\"slide\":3},\n    \"rupeeMaths\":{\"text\":\"After the split: ₹1 face value each\",\"slide\":4},\n    \"screenshot\":{\"slide\":7,\"why\":\"It names the company, gives both dates and explains which date decides eligibility.\"}\n  }\n}"
+ },
+ "slides-86b1f279c7514fa89695": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-27T07:34:06+00:00",
+  "req": "build-20261227-121629-evening-2026-12-27-v3",
+  "attempt": "52074827051.1",
+  "refused_reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "Stylam closing price",
+     "heading": "Stylam Industries closed at ₹3225.70",
+     "dek": "The market price is what buyers pay, not the amount printed on a share.",
+     "block": "para",
+     "copy": [
+      "Stylam Industries shares closed 0.69% higher on BSE on Thursday, December 24, 2026.",
+      "Its market capitalisation was ₹5,466.94 crore."
+     ],
+     "picture": {
+      "subject": "A stock exchange trading floor screen showing share prices",
+      "kind": "market",
+      "why": "Shows the real market where the closing price was set",
+      "medium": "editorial photograph"
+     },
+     "art": "Wide shot of a busy stock exchange floor with glowing price screens blurred behind traders, cool blue light, glossy floor reflections",
+     "motif": "Market board glow",
+     "answers": {
+      "what": "Stylam Industries settled 0.69% higher at ₹3225.70 on BSE on Thursday, December 24, 2026.",
+      "why": null,
+      "care": "Shows what buyers actually paid that day, compared with the ₹5 face value printed on each share.",
+      "compared_with": "The previous trading day's close on BSE.",
+      "fact": "F03"
+     }
+    },
+    "3": {
+     "layout": "diagonal",
+     "kicker": "5:1 stock split",
+     "heading": "Stylam Industries sets a 5:1 split",
+     "dek": "Its shareholders get more shares for the same stake.",
+     "block": "para",
+     "copy": [
+      "Each existing share of ₹5 face value becomes five shares of ₹1 face value.",
+      "Holders keep the same stake."
+     ],
+     "picture": {
+      "subject": "A single ceramic tile being cut into five smaller tiles on a factory line",
+      "kind": "product",
+      "why": "Stylam makes laminate sheets and tiles, so one sheet dividing into five mirrors the split",
+      "medium": "macro photograph"
+     },
+     "art": "Extreme close-up of one large glossy laminate tile splitting into five smaller tiles on a factory conveyor, warm tungsten light, deep shadows",
+     "motif": "Split tile pattern",
+     "answers": {
+      "what": "Stylam Industries will split each existing equity share of face value ₹5 into 5 equity shares of face value ₹1 each.",
+      "why": null,
+      "care": "Each held share becomes five, while the total value of the stake stays the same.",
+      "compared_with": "Each existing share with face value of ₹5 becomes five shares of Re 1 each.",
+      "fact": "F01"
+     }
+    },
+    "4": {
+     "layout": "cards-grid",
+     "kicker": "Abakkus stake",
+     "heading": "Abakkus Growth Funds-2 holds 1.98% of Stylam",
+     "dek": "A fund run by Sunil Singhania owns a small slice of the company.",
+     "block": "numbered",
+     "items": [
+      "Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.",
+      "Abakkus Growth Funds-2 holds nearly 1.98% of Stylam Industries' shares.",
+      "That stake equals 3.35 lakh shares."
+     ],
+     "picture": {
+      "subject": "A fund manager's desk with a trading terminal showing share holdings",
+      "kind": "place",
+      "why": "Shows where a fund's stake is held and tracked",
+      "medium": "editorial photograph"
+     },
+     "art": "Over-the-shoulder view of a fund manager's desk, trading terminal glowing, stacked share certificates blurred in foreground, soft office light",
+     "motif": "Fund terminal glow",
+     "answers": {
+      "what": "Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equal to 3.35 lakh shares.",
+      "why": null,
+      "care": "A well-known fund manager's tiny holding shows institutional interest, though it does not set the share price.",
+      "compared_with": "Total shares of Stylam Industries outstanding.",
+      "fact": "F06"
+     }
+    },
+    "5": {
+     "layout": "magazine-columns",
+     "kicker": "52-week range",
+     "heading": "Stylam Industries traded at widely different prices",
+     "dek": "The low and high show the range, not the return over the full period.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "52-week high, July 22, 2026",
+       "value": "₹4,160.25"
+      },
+      {
+       "name": "52-week low, December 26, 2025",
+       "value": "₹2,118.55"
+      }
+     ],
+     "picture": {
+      "subject": "A stock chart screen showing a year of price hills and valleys",
+      "kind": "market",
+      "why": "The chart shape shows the low and high points of the year",
+      "medium": "editorial photograph"
+     },
+     "art": "Close-up of a market chart monitor with a jagged green line running from low to high over a dark year grid, cool screen glow, shallow focus",
+     "motif": "Chart peaks",
+     "answers": {
+      "what": "Stylam Industries touched a 52-week high of ₹4,160.25 on July 22, 2026, and a low of ₹2,118.55 on December 26, 2025.",
+      "why": null,
+      "care": "Shows the price swing over a year, so readers do not read the range as a gain.",
+      "compared_with": "52-week high versus 52-week low.",
+      "fact": "F05"
+     }
+    },
+    "6": {
+     "layout": "frame-in-frame",
+     "kicker": "Five-year returns",
+     "heading": "Stylam Industries gained 40% over one year",
+     "dek": "The gain compares the year's price with where it stood a year ago.",
+     "block": "para",
+     "copy": [
+      "Stylam Industries stock rose 40% in one year and 32% in two years.",
+      "Over three years it gained 83%, and 206% over the last five years."
+     ],
+     "picture": {
+      "subject": "A factory worker inspecting stacked laminate sheets ready for shipment",
+      "kind": "product",
+      "why": "The business behind the share price gain is laminate manufacturing",
+      "medium": "editorial photograph"
+     },
+     "art": "Factory worker in safety gloves checking a tall stack of laminate sheets, warm industrial light streaming from a high window, clean concrete floor",
+     "motif": "Laminate stack",
+     "answers": {
+      "what": "Stylam Industries stock surged 40% in one year, 32% in two years, 83% in three years, and delivered 206% return over five years.",
+      "why": null,
+      "care": "Shows the stock has risen steadily over several periods, so a single-year move is one part of a longer run.",
+      "compared_with": "Returns measured over one, two, three and five years.",
+      "fact": "F04"
+     }
+    },
+    "7": {
+     "layout": "timeline-rail",
+     "kicker": "Record date shift",
+     "heading": "Stylam Industries moves eligibility into January",
+     "dek": "Watch the revised record date because it decides who qualifies.",
+     "block": "para",
+     "copy": [
+      "The record date is Friday, January 8, 2027, moved from December 28, 2026.",
+      "A share bought on the record date arrives a day late."
+     ],
+     "picture": {
+      "subject": "A wall calendar in a brokerage office with a circled date",
+      "kind": "document",
+      "why": "The timeline change is the story, and a calendar shows the new date plainly",
+      "medium": "editorial photograph"
+     },
+     "art": "Close-up of a desk calendar with a red circle on one square, pen resting beside it, soft morning light, wooden desk edge",
+     "motif": "Circled date",
+     "answers": {
+      "what": "Stylam Industries revised its stock split record date to Friday, January 8, 2027, from December 28, 2026.",
+      "why": null,
+      "care": "A shareholder must already hold the shares in the demat account on the record date to qualify for the split.",
+      "compared_with": "The earlier fixed record date of December 28, 2026.",
+      "fact": "F02"
+     }
+    }
+   },
+   {
+    "input_tokens": 2168,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1965,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-5625742af28f93230aa3": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-27T07:34:33+00:00",
+  "req": "build-20261227-121629-evening-2026-12-27-v3",
+  "attempt": "52074827051.1",
+  "refused_reply": [
+   {
+    "3": {
+     "copy": [
+      "Each existing share with face value ₹5 — the price printed on the share, not its market price — becomes five shares of ₹1 each."
+     ]
+    },
+    "4": {
+     "heading": "Abakkus Growth Funds-2 holds nearly 1.98% of Stylam Industries",
+     "dek": "A fund run by Sunil Singhania owns a small slice of the company.",
+     "copy": [
+      "Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.",
+      "That stake equals 3.35 lakh shares."
+     ]
+    },
+    "6": {
+     "dek": "The gain compares the year's price with where it stood a year ago.",
+     "copy": [
+      "Stylam Industries stock gained 32% in two years and 83% in three years.",
+      "Over the last five years it delivered 206% return."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1406,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 176,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-108413f3d825eb318e9e": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-27T07:34:49+00:00",
+  "req": "build-20261227-121629-evening-2026-12-27-v3",
+  "attempt": "52074827051.1",
+  "refused_reply": [
+   {
+    "4": {
+     "kicker": "Abakkus stake",
+     "heading": "Abakkus Growth Funds-2 holds nearly 1.98% of Stylam Industries",
+     "dek": "A fund run by Sunil Singhania owns a small slice of the company.",
+     "block": "para",
+     "copy": [
+      "Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.",
+      "That stake equals 3.35 lakh shares."
+     ]
+    },
+    "6": {
+     "heading": "Stylam Industries gained 40% over one year",
+     "dek": "The past year's gain compares the price with a year ago.",
+     "block": "para",
+     "copy": [
+      "Over two years, the rise was 32%.",
+      "Over three years, 83%.",
+      "Over five years, 206%."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1046,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 210,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }
