@@ -166,14 +166,19 @@ def lay(row, sb):
     return d
 
 
+NEAR = 15            # no check looks further back: the likeness of pictures takes 5 posts, the last line and the headlines 15
+
+
 def of_its_day(row, sb):
     """the posts a build is compared with are the ones there were when it ran. Three posts finished on 26 December, and nine replays of
-    older builds stopped on "seen in the last posts" for them: the card said 7 posts finishing, then 5, with no fault in the engine (E-446)"""
-    car, known = "studio/carousels/", {row["slug"]}
+    older builds stopped on "seen in the last posts" for them: the card said 7 posts finishing, then 5, with no fault in the engine (E-446).
+    And they are as they were: a post redrawn since looked like four older builds for one card, "worse" with no fault either (E-594)"""
+    car, known, then = "studio/carousels/", {row["slug"]}, {}
     for name in ("palettes", "sameness"):
         r = git("show", f"{row['commit']}:{car}{name}.json")
         d = json.loads(r.stdout) if r.returncode == 0 else {}
-        known |= set(d.get("posts") or {} if name == "sameness" else d)
+        then[name] = (d.get("posts") or {}) if name == "sameness" else d
+        known |= set(then[name])
     if len(known) == 1:                     # nothing to go by: today's list stays
         return []
     gone = set()
@@ -185,11 +190,27 @@ def of_its_day(row, sb):
             kept = [x for x in posts if x.get("slug") in known]
             gone |= {x.get("slug") for x in posts} - known
         else:
-            kept = {k: v for k, v in (posts or {}).items() if k in known}
+            old = {k: v for k, v in then.get(name, {}).items() if k in (posts or {}) and k != row["slug"]}
+            kept = {**old, **{k: v for k, v in (posts or {}).items() if k in known and k not in old}}
             gone |= set(posts or {}) - known
         if posts:
             p.write_text(json.dumps({**d, "posts": kept} if name == "sameness" else kept, ensure_ascii=False, indent=1) + "\n")
+    neighbours(row, sb, [k for k in then["palettes"] if k != row["slug"]][-NEAR:])
     return sorted(gone)
+
+
+def neighbours(row, sb, slugs):
+    """the finished slides and words of the posts before it, as that build's commit has them: the checks compare the pictures themselves"""
+    for slug in slugs:
+        home = f"studio/carousels/{slug}"
+        have = [p for p in (f"{home}/out", f"{home}/carousel.json") if git("ls-tree", row["commit"], p).stdout.strip()]
+        r = git("archive", "--format=tar", row["commit"], *have, text=False) if have else None
+        if not r or r.returncode:
+            continue                        # that commit does not hold it: today's stays
+        if f"{home}/out" in have:
+            shutil.rmtree(sb / home / "out", ignore_errors=True)
+        with tarfile.open(fileobj=io.BytesIO(r.stdout)) as t:
+            t.extractall(sb, filter="data")
 
 
 # the cover plan lent to a build that never bought one: a finished post's, as it stood on 24 December (studio/benchmarks/lent-cover)

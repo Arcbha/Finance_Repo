@@ -4005,6 +4005,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: when the review names another scene, that scene is the order; only the way it is photographed, its place and what no picture may show are kept. No other scene named, or one that recent posts show or this post was refused for: nothing is bought. "Follow slide" blames the last slide alone.
 - Check: engine/test_other_scene.py.
 
+## E-594 · 2026-12-27 · Four finished builds were called worse because another post was being redrawn
+- Symptom: the recovery card of 27 December, 05:09 IST, marked four builds worse and 15 posts finishing where the one before had 18. Two of them, replayed on the same engine code three hours later, finish.
+- Cause: a replay kept the list of posts of its day (E-446) but read their slides and their row of elements as they are today. evening-2026-12-26-v2 was between two redraws when the card was made. The scratch copy also left out the pictures of older neighbours, so an old build was compared with fewer posts than on its day.
+- Rule: the posts before a build are laid as that build's commit has them: finished slides, words, palette and elements.
+- Any change of the card at this commit is a correction of the replay, never recovery.
+- Check: engine/test_replay_of_its_day.py (`replay_history.neighbours`).
 ## E-592 · 2026-12-27 · Two growth rates for one thing on two slides
 - Symptom: evening-2026-12-26-v2: the cover said gold loan growth slowed to about 67%, slide 2 that the gold loan book grew 61%. They are another month and another count. The pair stood in the paid looks of five builds; three of them asked about it.
 - Cause: nothing compared what two growth figures count. Both facts are true, so no check on facts could see it.
