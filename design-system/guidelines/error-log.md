@@ -4090,3 +4090,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a fact moves when all that is left is wording. A comma inside a number changes nothing. The number in "52-week" belongs to no word.
 - Measured: with its two saved answers this plan now passes. Of the 45 saved plans no other gains or loses a pass.
 - Check: engine/test_plan_false_faults.py.
+
+## E-549 · 2026-12-27 · A headline said "keeps ₹30.6 of every ₹100" and left out "as operating profit"
+- Symptom: the live reel flow-2026-12-27 (IRCTC). After depreciation, interest, tax and a one-off IRCTC kept ₹19.8. The label and the line under the headline said operating profit, so the desk passed it.
+- Rule: a headline about profit names it, "operating profit" or "profit". One that doesn't is replaced by the code's own line, with no second call.
+- Check: `title_problems` in engine/flow_build.py, test_title_checks.
