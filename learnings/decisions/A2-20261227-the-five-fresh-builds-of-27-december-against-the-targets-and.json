@@ -1,0 +1,14 @@
+{
+ "finding": "A2-20261227-the-five-fresh-builds-of-27-december-against-the-targets-and",
+ "history": [
+  {
+   "at": "2026-12-27T06:13:42+00:00",
+   "status": "ADAPTED",
+   "key": "d471fa7d8f9d059a",
+   "reason": "Comes in through PR 817. The cover part (E-596, E-598) is replaced by ours, measured on 76 saved options and rehearsed to done, with a centred wordmark that v2 also needed; E-599 stays behind our own fix as the last resort; another company's date is no moved date",
+   "finding_commit": "9b294807e58ca4750a5a7108a802ad4563dc2886",
+   "reproduced": "yes",
+   "overlap": "covers and US stocks were also fixed here (E-606 to E-609)"
+  }
+ ]
+}
