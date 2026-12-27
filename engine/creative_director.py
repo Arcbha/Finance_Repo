@@ -790,12 +790,23 @@ def refused_yet_fine(slug):
     told = max((r.get("at") or "" for r in rows.values() if r.get("step") in ("facts", "plan", "slides")), default="")
     if os.environ.get("RM_PAID_FRESH") == "1":
         return None, None
-    for key, r in sorted(rows.items(), key=lambda x: x[1].get("at") or "", reverse=True):
-        if r.get("step") != "creative" or r.get("status") != "rejected" or not r.get("refused_reply") or (r.get("at") or "") <= told:
-            continue
+    mine = [(key, r) for key, r in sorted(rows.items(), key=lambda x: x[1].get("at") or "", reverse=True)
+            if r.get("step") == "creative" and r.get("status") == "rejected" and r.get("refused_reply") and (r.get("at") or "") > told]
+    for i, (key, r) in enumerate(mine):
         try:
-            got = extract(r["refused_reply"])
-            normalize(got), edition_plan.cover_label(slug, got), cover_build.right_spans(got.get("cover_spec"), slug)
+            try:
+                got = extract(r["refused_reply"])
+                whole = len((got.get("cover_spec") or {}).get("options") or []) == 2 and got.get("color")
+            except ValueError:
+                whole = False
+            if not whole:               # the repair was a patch: laid on the whole answer it repaired, of the same attempt (E-612)
+                base = next((x["refused_reply"] for _, x in mine[i + 1:] if x.get("attempt") == r.get("attempt")), None)
+                if not base:
+                    continue
+                got = extract(base)
+                normalize(got), edition_plan.cover_label(slug, got), cover_build.right_spans(got.get("cover_spec"), slug)
+                got = patched(got, read_patch(r["refused_reply"]))
+            normalize(got), edition_plan.cover_label(slug, got), cover_build.right_spans(got.get("cover_spec"), slug), cover_build.two_breaths(got.get("cover_spec"))
             if len((got.get("cover_spec") or {}).get("options") or []) == 2 and got.get("color") and not problems(got, slug):
                 return got, key
         except (ValueError, KeyError, TypeError, AttributeError):       # a repair's fragment is no whole answer
@@ -865,7 +876,8 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
         import cover_build
         offered_ids(got, slug)
         fixed = normalize(got) + edition_plan.cover_label(slug, got) \
-            + [f"{i}: “since listing” told as this year, as its fact does" for i in cover_build.right_spans(got.get("cover_spec"), slug)]
+            + [f"{i}: “since listing” told as this year, as its fact does" for i in cover_build.right_spans(got.get("cover_spec"), slug)] \
+            + [f"{i}: a second line too long for one breath is two sentences" for i in cover_build.two_breaths(got.get("cover_spec"))]
         if fixed and log_rows:
             log_rows[-1]["normalized"] = fixed
         found = problems(got, slug)

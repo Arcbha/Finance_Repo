@@ -281,7 +281,9 @@ def window_ids(L, posts):
 LAYOUT = set("headline headlines dek body text copy card cards zone rows row wordmark title kicker caption captions cover video loop looping "
              "above below beneath over under across centred centered stacked block blocks paragraph list numbered bullets bullet line lines "
              "serif sans type plain pale dark light ground grounds slide-number number numbers art stack content top-left top-right "
-             "bottom-left bottom-right".split())
+             "bottom-left bottom-right "
+             # the cover's date line and the plate its words may need are the house's too (gate "Date label", E-610)
+             "s dateline datelines date dates label labels plate plates".split())
 
 
 def shows(phrase):

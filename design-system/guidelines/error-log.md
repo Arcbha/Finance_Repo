@@ -4095,3 +4095,32 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the live reel flow-2026-12-27 (IRCTC). After depreciation, interest, tax and a one-off IRCTC kept ₹19.8. The label and the line under the headline said operating profit, so the desk passed it.
 - Rule: a headline about profit names it, "operating profit" or "profit". One that doesn't is replaced by the code's own line, with no second call.
 - Check: `title_problems` in engine/flow_build.py, test_title_checks.
+
+## E-610 · 2026-12-27 · A finished post was stopped for its own date line
+- Symptom: evening-2026-12-27-v2 had its reader at 5 and the desk's PASS; the look check stopped it for "dateline plate over a headline stacked at the cover's foot". Its date line has no plate and the headline is at the top.
+- Cause: the reviewer named the look rightly. The engine merged "dateline and headline stacked at the cover's top" into an older look, because only the house's own furniture was in both names and the date line was not known as furniture.
+- Rule: the cover's date line and the plate under its words belong to the house structure, like headline and second line. A look made of them alone never rests.
+- Check: engine/test_second_round.py.
+
+## E-611 · 2026-12-27 · A swinging hammock was refused as a shaking ground
+- Symptom: the paid clip of evening-2026-12-27-v2 was refused: "a band of the picture is translated". Only the hammock with the tiger swings; both trunks and the ground stand still.
+- Cause: the check asks whether one shift explains the band, and a subject almost as wide as the picture does that.
+- Rule: a band that slides moves to its very edges. When the picture stands still at both sides, the subject moved, not the band.
+- Check: engine/test_second_round.py. Of all saved clips only this one is judged otherwise; the nine others stay refused, the oil cover among them.
+
+## E-612 · 2026-12-27 · A cover's second line one word too long ended the build
+- Symptom: evening-2026-12-27-v6: Opus's first second line said what did not happen; its repair had 17 words in one sentence (limit 16) and no call was left.
+- Rule: two whole clauses joined by "while", or by "and"/"but" before a named subject, are told as two sentences. A saved repair is laid on the answer it repaired and judged again before anything is asked.
+- Check: engine/test_second_round.py.
+
+## E-613 · 2026-12-27 · A list stayed under a paragraph and refused it twice more
+- Symptom: slide 4 of evening-2026-12-27-v3 and -v4 stayed refused through two right corrections: "1.98% appears twice", "44 words".
+- Cause: the first answer gave a list for a paragraph slide. It stood beside the corrected paragraph, and every check read both.
+- Rule: a body goes into the field of the slide's block, and no other body stays.
+- Check: engine/test_second_round.py (the posts' own saved answers).
+
+## E-614 · 2026-12-27 · A headline one word too long kept good sentences out
+- Symptom: evening-2026-12-27-v4 slide 4: the last answer was right but for a headline of 13 words (limit 12).
+- Cause: whole sentences of the paid answers were put together only under the last headline. The plan's lines for another fact counted among them.
+- Rule: a headline over its limit is tightened, or replaced by a shorter one from the answers that keeps its "at least" or "up to". Lines the plan wrote for another fact are not used. A restart puts the paid answers together this way before it asks.
+- Check: engine/test_second_round.py.
