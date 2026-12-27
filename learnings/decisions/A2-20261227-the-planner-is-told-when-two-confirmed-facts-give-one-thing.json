@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261227-the-planner-is-told-when-two-confirmed-facts-give-one-thing",
+ "history": [
+  {
+   "at": "2026-12-27T03:02:04+00:00",
+   "status": "ACCEPTED",
+   "key": "4b35e115252b085e",
+   "reason": "Comes in through PR 806, unchanged",
+   "finding_commit": "a53dcd520cb598d880a775dbe2784dac366dcdbe",
+   "reproduced": "yes"
+  }
+ ]
+}
