@@ -1920,6 +1920,36 @@
    "cause": "✗ clarity: slide 5: “On 24 December 2026, the closing price came from trading, no” says slide 4 again (“Its shareholders get more shares. Face value is th”): say something new; ✗ slide 4: F01 is alrea",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261227-091630-evening-2026-12-27-v4",
+   "slug": "evening-2026-12-27-v4",
+   "at": "2026-12-27T09:53:11+05:30",
+   "stage": "loop",
+   "commit": "9d9bdf970ead1bd74bf8b9d60583bb027532cb85",
+   "cause": "ember was the last finished session before the market shut.”: I had to guess what 'last finished session' and 'the market shut' mean, such as a holiday or weekend c repair failed left: art or engine: slide 1: seen in recent posts: do not show dateline plate over a headline stacked at the cover's foot; show Run the headline across the top, with the date as a small line beneath the crane.",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-091631-evening-2026-12-27-v6",
+   "slug": "evening-2026-12-27-v6",
+   "at": "2026-12-27T10:01:20+05:30",
+   "stage": "slides",
+   "commit": "693399a52414eb378b12b0bdb176a164109bf46c",
+   "cause": "slide 7 as written: {\"kicker\": \"January rate odds\", \"heading\": \"Federal Reserve: markets expect a quarter-point January hike\", \"dek\": \"The Federal Reserve, the US central bank, sets US interest rates.",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-091632-evening-2026-12-27-v7",
+   "slug": "evening-2026-12-27-v7",
+   "at": "2026-12-27T10:12:07+05:30",
+   "stage": "options",
+   "commit": "e6d56c8d425d74f04b485419dcfb76fe97957233",
+   "cause": "c claim: art under the words (spread 0.15, edges 0.005) → base plate; COVER OPTIONS FAILED: poster.py concepts exit 1; ✗ cover option c · headline occupies over 32% of the cover height; tighten the",
+   "outage": false,
+   "testable": true
   }
  ]
 }
