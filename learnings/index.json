@@ -7249,6 +7249,16 @@
    "assigned_at": "2026-12-27T05:06:39+00:00"
   },
   {
+   "id": "A1-20261227-clear-the-one-saved-writing-session-that-keeps-every-replay",
+   "title": "Clear the one saved writing session that keeps every replay red (post-market of 21 December, slide 6)",
+   "area": "engine/slide_build.py",
+   "priority": "P2",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-27T09:58:57+00:00"
+  },
+  {
    "id": "A1-20261227-how-often-a-first-answer-breaks-a-limit-its-request-had-stat",
    "title": "How often a first answer breaks a limit its request had stated, and which wording would have prevented it",
    "area": "engine/slide_build.py, engine/edition_plan.py, engine/editorial_coordinator.py, engine/creative_director.py (the requests)",
