@@ -135,12 +135,13 @@
       "dek": "Through Wednesday's close, Indian retail investors in semiconductor-linked stocks saw the US chip index fall.",
       "block": "para",
       "copy": [
-        "The chip slump doesn't tell you how the wider market had done over the year."
+        "The chip index tracks US semiconductor makers. Indian investors who own shares linked to chips should note this weak start."
       ],
       "picture": {
-        "subject": "Semiconductor wafer",
+        "subject": "A semiconductor wafer in a cleanroom fabrication machine",
         "kind": "product",
-        "why": "Make the chip industry identifiable without text or logos."
+        "why": "It shows the chip manufacturing that the index measures",
+        "medium": "editorial photograph"
       },
       "heading": "Philadelphia Semiconductor Index drops more than 3% for the week",
       "fact": "F06 | Through Wednesday's close, 23 December 2026, the Philadelphia Semiconductor Index had shed more than 3% this week. | Indian retail investors in semiconductor-linked stocks | S01 | — | OK · values 01 06 1 2026 23 3% 6",
@@ -154,7 +155,11 @@
         "heading": "Philadelphia Semiconductor Index drops more than 3% for the week",
         "dek": "Through Wednesday's close, Indian retail investors in semiconductor-linked stocks saw the US chip index fall."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "kicker": "US chip index",
+      "art": "Cleanroom scene, a technician in a white clean suit holding a silicon wafer under yellow light, fabrication machine behind, glossy floor, photojournalism. No readable text, no numbers, no names, no logos.",
+      "motif": "yellow cleanroom light",
+      "builtBy": "slide_build"
     },
     {
       "type": "clip",
@@ -192,11 +197,6 @@
     },
     {
       "type": "clip",
-      "reword": {
-        "dek": [
-          "explain Federal Reserve at first use, in the sentence that uses it, or write it in plain words"
-        ]
-      },
       "component": "CLOSING",
       "cite": "F08",
       "who": "Indian retail investors in semiconductor-linked stocks",
@@ -204,12 +204,13 @@
       "dek": "Higher policy rates can make new borrowing costlier for companies.",
       "block": "para",
       "copy": [
-        "Watch whether the Federal Reserve delivers the increase markets expect."
+        "Watch whether the Federal Reserve (the US central bank) delivers the increase markets expect."
       ],
       "picture": {
-        "subject": "Federal Reserve headquarters",
+        "subject": "The Federal Reserve's Marriner S. Eccles building on Constitution Avenue",
         "kind": "place",
-        "why": "Show where US rate decisions are made, without readable signage."
+        "why": "It shows the institution whose January decision markets are pricing",
+        "medium": "editorial photograph"
       },
       "heading": "Federal Reserve: markets expect a quarter-point January hike",
       "fact": "F08 | Markets were largely pricing in a quarter-point rate hike when the Federal Reserve meets in January, CME's FedWatch Tool showed. | Indian retail investors tracking US interest rates | S01 | — | OK · values 01 08 1 8",
@@ -221,7 +222,11 @@
       "lockedCopy": {
         "heading": "Federal Reserve: markets expect a quarter-point January hike"
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "kicker": "January rate call",
+      "art": "Exterior of a white marble neoclassical central bank building on a broad avenue, columns and steps, pale winter light, pavement foreground, photojournalism. No readable text, no numbers, no names, no logos.",
+      "motif": "marble columns in winter light",
+      "builtBy": "slide_build"
     },
     {
       "type": "end",
