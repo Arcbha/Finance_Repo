@@ -1591,3 +1591,12 @@
 {"at": "2026-12-27T00:10:11Z", "kind": "loop", "slug": "evening-2026-12-24-v4-cover", "run": 5, "verdict": "PASS", "spec": "2de389397c58", "fails": []}
 {"at": "2026-12-27T00:10:52Z", "kind": "carousel", "slug": "evening-2026-12-24-v4", "run": 18, "verdict": "FAIL", "spec": "a25863ef9b8a", "fails": []}
 {"at": "2026-12-27T00:11:51Z", "kind": "carousel", "slug": "evening-2026-12-24-v4", "run": 19, "verdict": "PASS", "spec": "a25863ef9b8a", "fails": []}
+{"at": "2026-12-27T00:17:58Z", "kind": "poster", "slug": "midday-2026-12-25-v2-cover", "run": 4, "verdict": "PASS", "spec": "472a9eb26406", "fails": []}
+{"at": "2026-12-27T00:19:31Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 14, "verdict": "FAIL", "spec": "8fbf52cad490", "fails": []}
+{"at": "2026-12-27T00:20:26Z", "kind": "loop", "slug": "midday-2026-12-25-v2-cover", "run": 5, "verdict": "PASS", "spec": "472a9eb26406", "fails": []}
+{"at": "2026-12-27T00:21:11Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 15, "verdict": "FAIL", "spec": "8fbf52cad490", "fails": []}
+{"at": "2026-12-27T00:22:39Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 16, "verdict": "FAIL", "spec": "19e4f0ed1ee2", "fails": [{"gate": "Follow slide", "got": "26 words (≤ 24: one line + the follow)", "want": "the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), \"Follow The Rupee Magazine\", no figures, ≤ 24 words (studio/follow/README.md)"}]}
+{"at": "2026-12-27T00:23:26Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 17, "verdict": "FAIL", "spec": "a1ac886f063b", "fails": []}
+{"at": "2026-12-27T00:24:42Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 18, "verdict": "FAIL", "spec": "051e7404ea7f", "fails": [{"gate": "Follow slide", "got": "26 words (≤ 24: one line + the follow)", "want": "the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), \"Follow The Rupee Magazine\", no figures, ≤ 24 words (studio/follow/README.md)"}]}
+{"at": "2026-12-27T00:25:31Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 19, "verdict": "FAIL", "spec": "ffd523bd3b42", "fails": []}
+{"at": "2026-12-27T00:26:36Z", "kind": "carousel", "slug": "midday-2026-12-25-v2", "run": 20, "verdict": "PASS", "spec": "ffd523bd3b42", "fails": []}

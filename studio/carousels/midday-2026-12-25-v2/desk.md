@@ -37,3 +37,37 @@ Why: Slide 5's headline presents a proposal as settled, and its start quarter is
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2026-12-27T00:21:52+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 05eed463614eb2c5
+
+
+Why: Figures match the pack, slide 5 now reads as a proposal, and the one repeat gets optional wording.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-27T00:23:54+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 17b802a37234cfa8
+
+- Fix slide 4: Make bullet two conditional and limit it to some staff and close relatives.
+
+Why: Bullet two reads as a current block on all staff, though Sebi only proposes it for designated persons.
+Cold read: PASS
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2026-12-27T00:25:53+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 9f1fbd9e66b6ab4a
+
+
+Why: Bullet two is now conditional and limited to some staff and relatives, and nothing on slide 4 misleads.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

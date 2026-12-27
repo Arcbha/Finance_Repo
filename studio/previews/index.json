@@ -810,6 +810,116 @@
  ],
  "carousels": [
   {
+   "slug": "midday-2026-12-25-v2",
+   "kind": "carousel",
+   "title": "Sebi seeks wider trading freeze for company staff",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/01.mp4",
+     "poster": "studio/previews/carousels/midday-2026-12-25-v2/01.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/02.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/03.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/04.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/05.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/06.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/07.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/midday-2026-12-25-v2/08.jpg",
+     "full": "studio/carousels/midday-2026-12-25-v2/out/08.png"
+    }
+   ],
+   "caption": "A pause on trading one company’s shares doesn’t have to stop every trade you make.",
+   "rendered": "2026-12-27T00:25:34Z",
+   "created": "2026-12-26T09:55:06Z",
+   "postDate": "2026-12-25",
+   "coverOptions": {
+    "poster": "midday-2026-12-25-v2-cover",
+    "chosen": "a",
+    "why": "The barrier says 'blocked' at a glance, and the family adds the detail that relatives are covered too. The boom is one large object with one simple movement. Option c is cleaner, but it relies on readers knowing the phrase 'trading window'.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The family at the barrier",
+      "idea": "An office worker, spouse and child sit on one scooter, stopped by a huge lowered barrier. The proposal covers designated persons and their immediate relatives, so the whole family waits together.",
+      "beats": "First the giant violet boom, then the family stuck behind it, then the word 'freeze'.",
+      "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The trading window is shut",
+      "idea": "Companies call the no-trade period a 'trading window closure'. A real window with heavy violet shutters makes that phrase literal.",
+      "beats": "First the yellow wall, then the big violet shutters, then the word 'block'.",
+      "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.6
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 5380,
+     "cache_read": 0,
+     "cache_write": 13683,
+     "total": 19067
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2026-12-26T20:35:58+00:00",
+    "kind": "midday",
+    "total_pct": 4.0,
+    "runs": 4
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "evening-2026-12-24-v4",
    "kind": "carousel",
    "title": "Why did the rupee close 0.1% lower?",
@@ -1032,123 +1142,6 @@
     "slide 7: ‘RBI weighs gold loan relief as retail credit growth slows’ — The other slides show only gold loan growth slowing, and this slide gives no figure or evi",
     "reader score 3 < 4",
     "desk: slide 7: Stop stating retail credit growth is slowing; present both slowdowns as Jefferies' possible outcome, not current fact."
-   ]
-  },
-  {
-   "slug": "midday-2026-12-25-v2",
-   "kind": "carousel",
-   "title": "Sebi seeks wider trading freeze for company staff",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/01.mp4",
-     "poster": "studio/previews/carousels/midday-2026-12-25-v2/01.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/02.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/03.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/04.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/05.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/06.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/07.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/midday-2026-12-25-v2/08.jpg",
-     "full": "studio/carousels/midday-2026-12-25-v2/out/08.png"
-    }
-   ],
-   "caption": "A pause on trading one company’s shares doesn’t have to stop every trade you make.",
-   "rendered": "2026-12-26T20:38:46Z",
-   "created": "2026-12-26T09:55:06Z",
-   "postDate": "2026-12-25",
-   "coverOptions": {
-    "poster": "midday-2026-12-25-v2-cover",
-    "chosen": "a",
-    "why": "The barrier says 'blocked' at a glance, and the family adds the detail that relatives are covered too. The boom is one large object with one simple movement. Option c is cleaner, but it relies on readers knowing the phrase 'trading window'.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The family at the barrier",
-      "idea": "An office worker, spouse and child sit on one scooter, stopped by a huge lowered barrier. The proposal covers designated persons and their immediate relatives, so the whole family waits together.",
-      "beats": "First the giant violet boom, then the family stuck behind it, then the word 'freeze'.",
-      "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The trading window is shut",
-      "idea": "Companies call the no-trade period a 'trading window closure'. A real window with heavy violet shutters makes that phrase literal.",
-      "beats": "First the yellow wall, then the big violet shutters, then the word 'block'.",
-      "src": "studio/posters/midday-2026-12-25-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.6
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 5380,
-     "cache_read": 0,
-     "cache_write": 13683,
-     "total": 19067
-    },
-    "minutes": 0.6,
-    "failovers": 0,
-    "finished": "2026-12-26T20:35:58+00:00",
-    "kind": "midday",
-    "total_pct": 4.0,
-    "runs": 4
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "engine: the repair was taken back, it opened: ✗ Follow slide",
-    "copy: slide 5: reader: “One full quarter would pass after the quarter they list in. The freeze would apply from the first day of the next quarter.” — I had to reread and guess that \"next quarter\" mean",
-    "copy: slide 5: desk: Headline states a proposal as decided, and the start quarter needs a reread. Print the set words.",
-    "picture: slide 5: seen in recent posts: do not show hanging exchange bell in a trading hall; show A new company nameplate being unwrapped beside an office entrance.",
-    "picture: slide 7: seen in recent posts: do not show pale modern institutional building facade in a top band; show Close view of hands sealing a marked-up draft into a large envelope."
    ]
   },
   {

@@ -17,11 +17,14 @@ Elements:
 - brass listing bell on a table, rung by two people before applauding staff
 - hand posting a paper slip into a dark drop box, foot band
 - modern glass institutional building with flag behind an iron gate, foot band
+- man peeling thin plastic film off a framed metal panel
+- office building glass entrance behind a standing man
+- hands handling a large paper-filled envelope on a wooden desk
+- open doorway with potted plants behind a desk
 
 Resting hits:
-- slide 5: hanging exchange bell in a trading hall → A new company nameplate being unwrapped beside an office entrance.
-- slide 7: pale modern institutional building facade in a top band → Close view of hands sealing a marked-up draft into a large envelope.
+- none
 
-Why: Slide 5 reuses the resting listing bell, and slide 7 reuses the resting institutional facade.
+Why: Neither new picture shows the hanging exchange bell or the follow slide lockup.
 
-Verdict: FAIL
+Verdict: PASS

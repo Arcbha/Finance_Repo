@@ -1,28 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "engine: the repair was taken back, it opened: ✗ Follow slide",
-    "copy: slide 5: reader: “One full quarter would pass after the quarter they list in. The freeze would apply from the first day of the next quarter.” — I had to reread and guess that \"next quarter\" means the one after the full gap quarter, not the one right after the listing quarter. [3 versions of this line failed. Do not explain it again: leave out its term and its definition, and say in one whole everyday sentence, with no figure, what the headline means for the reader]",
-    "copy: slide 5: desk: Headline states a proposal as decided, and the start quarter needs a reread. Print the set words.",
-    "picture: slide 5: seen in recent posts: do not show hanging exchange bell in a trading hall; show A new company nameplate being unwrapped beside an office entrance.",
-    "picture: slide 7: seen in recent posts: do not show pale modern institutional building facade in a top band; show Close view of hands sealing a marked-up draft into a large envelope."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 50.0,
-      "rc": 1
+      "seconds": 19.6,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/audit.txt": "58f60516ef43e129a5d0c22befbfd49393d5896e9394ca072a0f551dfb8c3604"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/audit.txt": "b52d8c43baaa86431799cad43d723d291aa6d4e4315211ecc539d4a226d47879"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/desk.md": "0678c08f2464cb3c054256bcf315f24937dde0baa788f7b4bee9c6a311e5c286",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/cold-read.json": "0e0d25f252fa9a0bab70c21029c3ecec314205e9bd19ce236ddfddd10dc2bacb"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/desk.md": "13d6454411bd628001c286aea91ad2506f0c1a286ed2de0eb37cdf53a2d2ecdf",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-25-v2/cold-read.json": "a7be74f5d53a27b4bba59c2b78b59c9d841fde4999d6facf755cfaed68b32a6b"
   },
-  "at": "2026-12-26T20:36:04+00:00",
-  "req": "build-20261227-013643-midday-2026-12-25-v2",
-  "attempt": "52004118601.1"
+  "at": "2026-12-27T00:25:54+00:00",
+  "req": "build-20261227-052030-midday-2026-12-25-v2",
+  "attempt": "52029840057.1"
 }

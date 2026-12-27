@@ -1,62 +1,34 @@
 {
- "at": "2026-12-26T20:38:46+00:00",
- "req": "build-20261227-013643-midday-2026-12-25-v2",
- "attempt": "52004118601.1",
+ "at": "2026-12-27T00:25:34+00:00",
+ "req": "build-20261227-052030-midday-2026-12-25-v2",
+ "attempt": "52029840057.1",
  "asked": false,
  "stages": {
   "review": {
    "status": "done",
-   "fixed": [],
-   "left": [
-    {
-     "owner": "engine",
-     "slide": null,
-     "what": "the repair was taken back, it opened: ✗ Follow slide",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "reader: “One full quarter would pass after the quarter they list in. The freeze would apply from the first day of the next quarter.” — I had to reread and guess that \"next quarter\" means the one after the full gap quarter, not the one right after the listing quarter. [3 versions of this line failed. Do not explain it again: leave out its term and its definition, and say in one whole everyday sentence, with no figure, what the headline means for the reader]",
-     "drop": [],
-     "worn": true
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "desk: Headline states a proposal as decided, and the start quarter needs a reread. Print the set words.",
-     "drop": []
-    },
-    {
-     "owner": "picture",
-     "slide": 5,
-     "what": "seen in recent posts: do not show hanging exchange bell in a trading hall; show A new company nameplate being unwrapped beside an office entrance.",
-     "drop": []
-    },
-    {
-     "owner": "picture",
-     "slide": 7,
-     "what": "seen in recent posts: do not show pale modern institutional building facade in a top band; show Close view of hands sealing a marked-up draft into a large envelope.",
-     "drop": []
-    }
+   "second": true,
+   "open": 1,
+   "blocked": [
+    4
    ],
+   "fixed": [
+    "slide 4: bullets rewritten in the review's own words"
+   ],
+   "left": [],
    "asked": false,
-   "retry": false,
+   "retry": true,
    "seen": {
-    "01.mp4": "48f8eeb6bb7e6deb7f3c3f91a0f7517ed11f84f35354f99cf6f5b31e2a1f0118",
+    "01.mp4": "7df7dbdcb88e5c11abd0729acf3a922e69d58a377ac72c6afaab65b412104b7d",
     "02.png": "79ac04bf306bfcecc3081dd35b22d365559688f6f622d5ac5b3d4fc27931ac02",
-    "03.png": "58b03df83200de5d885db28b80b32f35136fa7205985286bacec8052a98d22d8",
-    "04.png": "19777931d144e8d0990f7ca95b26a10ab4e952c97513ae20b11d667d73feb26b",
-    "05.png": "fdf75eca46cba2078962c4b4a0497e81fc7688183a61e258392185f0f42d3d72",
+    "03.png": "abb31a4bb02a74e7cc138ee767c116ac867c4bce49d32c8197e64ff69a79f92d",
+    "04.png": "c8af5957d030be1b2f3824591931ece2500c86abb9a7ba6d7b37fd7da54af16b",
+    "05.png": "87ab1fa4f6363bf2b322736e6842e4e0ed77c533bbf17beb159b8a99d110d2ca",
     "06.png": "8c50f474bc9980fc65e5652c369ea557f6667074c6121f9d08aa76f080463265",
-    "07.png": "d9d4cd1a63a243953319e41879f876d189721438aa80250bb36e3705b12b74af",
+    "07.png": "abfd98626adc2f7a4183dcdd46e0441c35001104c433736a4a8f87e2ad038006",
     "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
    },
    "pictures": []
   }
  },
- "bought": [
-  "picture-5",
-  "picture-7"
- ]
+ "bought": []
 }

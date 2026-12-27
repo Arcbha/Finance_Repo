@@ -1568,87 +1568,6 @@
  ],
  "Follow slide": [
   {
-   "post": "evening-2026-12-19",
-   "kind": "carousel",
-   "at": "2026-12-19T18:26:46Z",
-   "changed": 15,
-   "changes": [
-    {
-     "path": "acronyms[0]",
-     "from": null,
-     "to": "JNPA"
-    },
-    {
-     "path": "acronyms[1]",
-     "from": null,
-     "to": "TEU"
-    },
-    {
-     "path": "acronyms[2]",
-     "from": null,
-     "to": "DMIC"
-    },
-    {
-     "path": "acronyms[3]",
-     "from": null,
-     "to": "IITGNL"
-    },
-    {
-     "path": "slides[0].dek",
-     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
-     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
-    },
-    {
-     "path": "slides[0].sub",
-     "from": "Dmic iitgnl awarded Essar Ports its first inland hub — 769 acres at Dadri, Great",
-     "to": "DMIC IITGNL gave Essar Ports its first inland hub: 769 acres at Dadri. Investmen"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Essar Ports won the Dadri hub contract",
-     "to": "Essar Ports wins its first inland hub at Dadri"
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Essar Group Chief Executive Prashant Ruia, pictured: the hub links the jnpa, Mun",
-     "to": "Pictured: Prashant Ruia, Essar Group chief executive. The hub links JNPA, Mundra"
-    },
-    {
-     "path": "slides[2].copy[1]",
-     "from": null,
-     "to": "Follow The Rupee Magazine"
-    },
-    {
-     "path": "slides[4].dek",
-     "from": "A teu is one 20-foot container, so 1.44 million teu a year is 1.44 million boxes",
-     "to": "A teu is one twenty-foot box. The hub handles 1.44 million teu a year, plus 7.8 "
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "Essar Ports plans 5.5 million sq ft of warehouses and 0.5 million sq ft of cold ",
-     "to": "Essar Ports plans 5.5 million sq ft of warehouses. Cold storage is 0.5 million s"
-    },
-    {
-     "path": "slides[7].copy[0]",
-     "from": "Follow The Rupee Magazine for the next inland logistics deal.",
-     "to": null
-    }
-   ]
-  },
-  {
-   "post": "midday-2026-12-21",
-   "kind": "carousel",
-   "at": "2026-12-21T07:44:30Z",
-   "changed": 1,
-   "changes": [
-    {
-     "path": "slides[7].line",
-     "from": "Follow The Rupee Magazine for 2027 unlock dates.",
-     "to": "Follow The Rupee Magazine — dates first, rumours never."
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-26-v2",
    "kind": "carousel",
    "at": "2026-12-26T05:55:24Z",
@@ -1780,6 +1699,42 @@
      "from": "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s7-d3",
      "to": "studio/carousels/midday-2026-12-25-v2/assets/seedream/midday-2026-12-25-v2-s7-41"
     },
+    {
+     "path": "slides[7].cta",
+     "from": "Sebi is India’s markets regulator, and this draft could still change before it a",
+     "to": "Readers tracking the draft still have to wait for confirmed rules."
+    },
+    {
+     "path": "slides[7].dek",
+     "from": "Sebi is India’s markets regulator, and this draft could still change before it a",
+     "to": "Readers tracking the draft still have to wait for confirmed rules."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-25-v2",
+   "kind": "carousel",
+   "at": "2026-12-27T00:23:26Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[7].cta",
+     "from": "Sebi is India’s markets regulator, and this draft could still change before it a",
+     "to": "Readers tracking the draft still have to wait for confirmed rules."
+    },
+    {
+     "path": "slides[7].dek",
+     "from": "Sebi is India’s markets regulator, and this draft could still change before it a",
+     "to": "Readers tracking the draft still have to wait for confirmed rules."
+    }
+   ]
+  },
+  {
+   "post": "midday-2026-12-25-v2",
+   "kind": "carousel",
+   "at": "2026-12-27T00:25:31Z",
+   "changed": 2,
+   "changes": [
     {
      "path": "slides[7].cta",
      "from": "Sebi is India’s markets regulator, and this draft could still change before it a",

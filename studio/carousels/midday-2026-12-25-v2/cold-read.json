@@ -1,31 +1,16 @@
 {
-  "export": "2df822a587b3d003fc1692a0f0ee1b7762fd1d51ee704c59cb4c05529525e481",
+  "export": "9f1fbd9e66b6ab4acf7dd2728c295aa785d35878aec1bef49dbb5d14516fc206",
   "reader": "sonnet",
-  "at": "2026-12-26T20:36:01+00:00",
-  "what": "On 25 December, Sebi proposed that some company staff and their close relatives pause trading in their own company's shares whenever there is unpublished price-sensitive news, not only around financial results, with phased start dates and comments open until January 14, 2027.",
-  "why": "Sebi wants to stop insider trading, which means trading on company news that is still secret.",
-  "soWhat": "As an ordinary investor I am not blocked unless I am covered staff or a close relative, though the rule aims to stop insiders using secret news ahead of me, and I can send comments on the draft before the deadline.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 5,
-      "line": "One full quarter would pass after the quarter they list in. The freeze would apply from the first day of the next quarter.",
-      "why": "I had to reread and guess that \"next quarter\" means the one after the full gap quarter, not the one right after the listing quarter."
-    }
-  ],
-  "repeats": [
-    {
-      "slides": [
-        7,
-        8
-      ],
-      "figure": "proposals apply after Sebi finalises them",
-      "why": "Slide 8's line about waiting for confirmed rules says the same thing again and adds nothing new."
-    }
-  ],
+  "at": "2026-12-27T00:25:52+00:00",
+  "what": "Sebi has proposed a wider trading freeze that would stop some company staff and their close relatives from trading their own company's shares while price-sensitive news is still unpublished.",
+  "why": "Today the automatic freeze applies only around financial results, and Sebi wants to stop insider trading on other secret company news too.",
+  "soWhat": "As an ordinary investor I am not blocked unless I am one of the covered staff or relatives, and the rules are still a draft open to comments until January 14, 2027.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
   "desk": {
     "rule": "I checked confirmed-fact accuracy hardest; slide 3 overstates today's limit, which concerns only the automatic freeze.",
-    "slide3": "The cover family sits under the barrier before trading screens, and every line below reads in full.",
+    "slide3": "The family shares a snack beneath the striped barrier before trading screens, above a headline, explanation and follow line that all read in full.",
     "figures": [
       {
         "slide": 1,
@@ -35,7 +20,7 @@
       },
       {
         "slide": 5,
-        "figure": "one full quarter",
+        "figure": "second quarter after the listing quarter",
         "fact": "F07",
         "ok": true
       },
@@ -46,18 +31,10 @@
         "ok": true
       }
     ],
-    "fixes": [
-      {
-        "slide": 5,
-        "change": "Headline states a proposal as decided, and the start quarter needs a reread. Print the set words.",
-        "set": {
-          "headline": "Sebi proposes a later start for new listings",
-          "body": [
-            "The quarter right after listing would be skipped. The freeze would start with the second quarter after the listing quarter."
-          ]
-        }
-      }
-    ],
+    "fixes": [],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Bullet two is now conditional and limited to some staff and relatives, and nothing on slide 4 misleads.",
     "clearer": [
       {
         "slide": 8,
@@ -65,16 +42,7 @@
           "dek": "Sebi is India’s markets regulator, and this draft could still change before it applies."
         }
       }
-    ],
-    "question": {
-      "slide": 5,
-      "understood": false,
-      "missing": "A plain statement that the freeze starts in the second quarter after the listing quarter.",
-      "kind": "blocking"
-    },
-    "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 5's headline presents a proposal as settled, and its start quarter is hard to follow."
+    ]
   },
   "freshness": {
     "elements": [
@@ -91,47 +59,30 @@
       "pale modern institutional building facade with a flag, foot band, slide 7",
       "brass listing bell on a table, rung by two people before applauding staff",
       "hand posting a paper slip into a dark drop box, foot band",
-      "modern glass institutional building with flag behind an iron gate, foot band"
+      "modern glass institutional building with flag behind an iron gate, foot band",
+      "man peeling thin plastic film off a framed metal panel",
+      "office building glass entrance behind a standing man",
+      "hands handling a large paper-filled envelope on a wooden desk",
+      "open doorway with potted plants behind a desk"
     ],
-    "resting_hits": [
-      {
-        "slide": 5,
-        "element": "hanging exchange bell in a trading hall",
-        "instead": "A new company nameplate being unwrapped beside an office entrance."
-      },
-      {
-        "slide": 7,
-        "element": "pale modern institutional building facade in a top band",
-        "instead": "Close view of hands sealing a marked-up draft into a large envelope."
-      }
-    ],
-    "verdict": "FAIL",
-    "why": "Slide 5 reuses the resting listing bell, and slide 7 reuses the resting institutional facade."
-  },
-  "motion": {
-    "review": "pass: The striped barrier bar lifts slightly and settles back, while the family, scooter, background and text stay still."
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "Neither new picture shows the hanging exchange bell or the follow slide lockup."
   },
   "recheck": {
     "slides": [
-      1,
-      5,
-      7
-    ],
-    "own": [
-      2,
-      3,
       4
     ],
-    "first": "9c57cb3dc184c0e3"
+    "first": "17b802a37234cfa8"
   },
   "files": {
-    "01.mp4": "48f8eeb6bb7e6deb7f3c3f91a0f7517ed11f84f35354f99cf6f5b31e2a1f0118",
+    "01.mp4": "7df7dbdcb88e5c11abd0729acf3a922e69d58a377ac72c6afaab65b412104b7d",
     "02.png": "79ac04bf306bfcecc3081dd35b22d365559688f6f622d5ac5b3d4fc27931ac02",
-    "03.png": "58b03df83200de5d885db28b80b32f35136fa7205985286bacec8052a98d22d8",
-    "04.png": "19777931d144e8d0990f7ca95b26a10ab4e952c97513ae20b11d667d73feb26b",
-    "05.png": "fdf75eca46cba2078962c4b4a0497e81fc7688183a61e258392185f0f42d3d72",
+    "03.png": "abb31a4bb02a74e7cc138ee767c116ac867c4bce49d32c8197e64ff69a79f92d",
+    "04.png": "578572633f43bfa8d455101364036fd9deed1d35afebaa793b64392495f5e7ab",
+    "05.png": "87ab1fa4f6363bf2b322736e6842e4e0ed77c533bbf17beb159b8a99d110d2ca",
     "06.png": "8c50f474bc9980fc65e5652c369ea557f6667074c6121f9d08aa76f080463265",
-    "07.png": "d9d4cd1a63a243953319e41879f876d189721438aa80250bb36e3705b12b74af",
+    "07.png": "abfd98626adc2f7a4183dcdd46e0441c35001104c433736a4a8f87e2ad038006",
     "08.png": "322912c399e3f552f3ed5cce263bb28a96f57e53a64664256bdff5cc25f9e0a6"
   },
   "looks": {
@@ -139,9 +90,9 @@
     "2": "1c6e01bf72decbc1",
     "3": "f0d3982b7f9db5b7",
     "4": "cbf24ec1f7b90c3b",
-    "5": "048f35fb793e8e56",
+    "5": "877ac412545e2bff",
     "6": "a608c2a835597189",
-    "7": "d3e85510dbfe53c7",
+    "7": "ca340a9a01160d19",
     "8": "bad40038e61808f1"
   },
   "facts": {

@@ -415,11 +415,11 @@
  "recheck-0368fdc415600bb2a8a2": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-26T20:35:17+00:00",
   "req": "build-20261227-013643-midday-2026-12-25-v2",
   "attempt": "52004118601.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"On 25 December, Sebi proposed that some company staff and their close relatives pause trading in their own company's shares whenever there is unpublished price-sensitive news, not only around financial results, with phased start dates and comments open until January 14, 2027.\", \"why\": \"Sebi wants to stop insider trading, which means trading on company news that is still secret.\", \"soWhat\": \"As an ordinary investor I am not blocked unless I am covered staff or a close relative, though the rule aims to stop insiders using secret news ahead of me, and I can send comments on the draft before the deadline.\", \"confusions\": [{\"slide\": 5, \"line\": \"One full quarter would pass after the quarter they list in. The freeze would apply from the first day of the next quarter.\", \"why\": \"I had to reread and guess that \\\"next quarter\\\" means the one after the full gap quarter, not the one right after the listing quarter.\"}], \"repeats\": [{\"slides\": [7, 8], \"figure\": \"proposals apply after Sebi finalises them\", \"why\": \"Slide 8's line about waiting for confirmed rules says the same thing again and adds nothing new.\"}], \"score\": 4}",
@@ -440,6 +440,117 @@
        "requests": 2,
        "session_pct": 1.0,
        "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-1b778c2818ee3f523e64": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-27T00:21:20+00:00",
+  "req": "build-20261227-052030-midday-2026-12-25-v2",
+  "attempt": "52029840057.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"On 25 December, Sebi proposed that some company staff and their close relatives pause trading in their own company's shares whenever there is unpublished price-sensitive news, not just around financial results, with phased start dates and public comments open until January 14, 2027.\", \"why\": \"Sebi wants to stop insider trading, meaning trading on secret company news.\", \"soWhat\": \"As an investor, I should have some more protection against insiders trading ahead of news, and if I or a relative work at a listed company we may face more trading pauses and can comment on the draft.\", \"confusions\": [], \"repeats\": [{\"slides\": [3, 4], \"figure\": \"trading on secret company news\", \"why\": \"Slide 3 already says Sebi wants to stop trading on secret company news, and slide 4 says it targets the same thing again with nothing new in that line.\"}], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"25 December\",\"fact\":\"none\",\"ok\":true},{\"slide\":5,\"figure\":\"second quarter after the listing quarter\",\"fact\":\"F07\",\"ok\":true},{\"slide\":7,\"figure\":\"January 14, 2027\",\"fact\":\"F08\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":4,\"set\":{\"body\":[\"Sebi calls this pause a trading window closure.\",\"Staff and relatives face this block while news stays secret.\",\"Shares of other companies stay open to them.\"]}}],\"slide3\":\"The family shares a snack beneath the striped barrier before trading screens, above a headline, explanation and follow line that all read in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures match the pack, slide 5 now reads as a proposal, and the one repeat gets optional wording.\"},\"freshness\":{\"elements\":[\"man peeling thin plastic film off a framed metal panel\",\"office building glass entrance behind a standing man\",\"hands handling a large paper-filled envelope on a wooden desk\",\"open doorway with potted plants behind a desk\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"Neither new picture shows the hanging exchange bell or the follow slide lockup.\"},\"motion\":{\"review\":\"pass: The striped barrier bar swings gently up and down on its post, while the family, scooter and background stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 3104,
+        "cache_read": 0,
+        "cache_write": 15770,
+        "total": 18878
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.4,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-1a49670fa77ff510c6aa": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-27T00:23:31+00:00",
+  "req": "build-20261227-052030-midday-2026-12-25-v2",
+  "attempt": "52029840057.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Sebi has proposed widening the automatic trading freeze on some company staff and their close relatives, so it applies to any unpublished price-sensitive news and not only financial results, with phased start dates and public comments open until January 14, 2027.\",\"why\":\"Sebi wants to stop insider trading, which is trading on secret company news.\",\"soWhat\":\"If I or a close relative is among the covered staff at a listed company, we could be blocked through PAN from trading that company's shares while such news is unpublished, though we could still trade other companies' shares.\",\"confusions\":[],\"repeats\":[],\"score\":5}",
+    "{\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":4,\"change\":\"Make bullet two conditional and limit it to some staff and close relatives.\",\"set\":{\"body\":[\"Sebi calls this pause a trading window closure.\",\"Some staff and close relatives would face this block while news stays secret.\",\"Shares of other companies stay open to them.\"]}}],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Bullet two reads as a current block on all staff, though Sebi only proposes it for designated persons.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1911,
+        "cache_read": 0,
+        "cache_write": 6617,
+        "total": 8532
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-7412154da38565392bec": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-27T00:25:35+00:00",
+  "req": "build-20261227-052030-midday-2026-12-25-v2",
+  "attempt": "52029840057.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"Sebi has proposed a wider trading freeze that would stop some company staff and their close relatives from trading their own company's shares while price-sensitive news is still unpublished.\",\"why\":\"Today the automatic freeze applies only around financial results, and Sebi wants to stop insider trading on other secret company news too.\",\"soWhat\":\"As an ordinary investor I am not blocked unless I am one of the covered staff or relatives, and the rules are still a draft open to comments until January 14, 2027.\",\"confusions\":[],\"repeats\":[],\"score\":5}",
+    "{\"desk\":{\"figures\":[],\"fixes\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Bullet two is now conditional and limited to some staff and relatives, and nothing on slide 4 misleads.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1192,
+        "cache_read": 0,
+        "cache_write": 6619,
+        "total": 7815
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }
