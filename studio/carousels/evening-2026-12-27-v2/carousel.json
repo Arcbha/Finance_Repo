@@ -1,0 +1,414 @@
+{
+  "slug": "evening-2026-12-27-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "dek": "The central bank holds India's foreign currencies and gold and reports their value each week.",
+      "picture": {
+        "subject": "Gold bars beside foreign banknotes with no visible print",
+        "kind": "literal",
+        "why": "Shows the holdings before the next slides separate their movements."
+      },
+      "title": "How much did Reserve Bank of India reserves fall?",
+      "sub": "The central bank holds India's foreign currencies and gold and reports their value each week.",
+      "fact": "F01 | India's foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026, RBI data showed (compare: $700.869 billion in the reporting week). | Indian retail investors tracking macro data and the rupee | S01 | — | OK · values 01 1 1.17 18 2026 700.869 700.87",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "palette": {
+        "ground": "#FFB59A",
+        "accent": "#8A1246"
+      },
+      "chromeColors": {
+        "wm": "#1E1A2E",
+        "brand": "#8A1246",
+        "swipe": "#1E1A2E",
+        "wmBg": "#FFB59A",
+        "swipeBg": "#FFB59A"
+      },
+      "chromeBy": "engine-ground",
+      "poster": "evening-2026-12-27-v2-cover"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F01",
+      "who": "Investors tracking the RBI's foreign currency holdings",
+      "whoTold": true,
+      "dek": "The total fell even though foreign currency assets rose. Gold explains why those moves can happen together.",
+      "block": "para",
+      "copy": [
+        "In the week ended 18 December, India's gold holdings were worth less, which dragged the total down."
+      ],
+      "picture": {
+        "subject": "RBI building, opening hours",
+        "kind": "place",
+        "why": "The weekly release is the central bank's statement, made at its headquarters.",
+        "medium": "photo-montage"
+      },
+      "heading": "RBI reserves fell by $1.17 billion",
+      "fact": "F01 | India's foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026, RBI data showed (compare: $700.869 billion in the reporting week). | Indian retail investors tracking macro data and the rupee | S01 | — | OK · values 01 1 1.17 18 2026 700.869 700.87",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "Gold explains why those moves can happen together.",
+      "pays": "It gives the size and date of the fall.",
+      "artFact": "Gold bullion and foreign banknotes with identifying print out of frame: Shows two holdings included in the total.",
+      "layout": "corner-stack",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "RBI reserves fell by $1.17 billion",
+        "dek": "The total fell even though foreign currency assets rose. Gold explains why those moves can happen together."
+      },
+      "blockFixed": true,
+      "kicker": "Reserves weekly",
+      "art": "Exterior of the Reserve Bank of India building in Mumbai, the stone facade and entrance steps, late afternoon light, shot from street level, wide angle. No readable text, no numbers, no names, no logos.",
+      "motif": "gold-bar",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#8A1246"
+      },
+      "chromeColors": {
+        "wm": "#1E1A2E",
+        "brand": "#8A1246",
+        "swipe": "#1E1A2E",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F02",
+      "who": "Investors tracking the RBI's foreign currency holdings",
+      "whoTold": true,
+      "dek": "The drop from the previous week was bigger than the decline across all holdings. Foreign currency assets moved the other way.",
+      "block": "para",
+      "copy": [
+        "Gold is only one part of India's reserves, but its value swing was the largest fall in the week."
+      ],
+      "picture": {
+        "subject": "Stacked gold bars inside a vault",
+        "kind": "product",
+        "why": "The fall came from what gold holdings are worth, so the bars are the thing itself.",
+        "medium": "photo-montage"
+      },
+      "heading": "RBI gold value fell by $2.089 billion",
+      "fact": "F02 | India's gold reserves declined by $2.089 billion to $93.289 billion in the week ended 18 December 2026, the biggest contributor to the overall fall in forex reserves. | Investors watching gold's role in RBI reserves | S01 | — | OK · values 01 02 1 18 2 2.089 2026 93.289",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for why gold moves India's reserves.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "data-art",
+      "openLine": "Foreign currency assets moved the other way.",
+      "pays": "It identifies gold as the part that drove the decline.",
+      "artFact": "A close-up of unmarked gold bars: Zooms from the whole reserve mix to the holding that drove the fall.",
+      "textOn": "plate",
+      "layout": "annotated-object",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "RBI gold value fell by $2.089 billion",
+        "dek": "The drop from the previous week was bigger than the decline across all holdings. Foreign currency assets moved the other way."
+      },
+      "blockFixed": true,
+      "kicker": "Gold holdings",
+      "art": "Warm-lit stack of gold bars on a metal shelf inside a bank vault, shallow depth of field, soft overhead light, steel walls behind. No readable text, no numbers, no names, no logos.",
+      "motif": "gold-bar",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#8A1246"
+      },
+      "chromeColors": {
+        "wm": "#1E1A2E",
+        "brand": "#8A1246",
+        "swipe": "#1E1A2E",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F03",
+      "who": "Investors tracking the RBI's foreign currency holdings",
+      "dek": "Investors following the RBI's dollar holdings saw the biggest reserve part rise from the week before. Another reserve asset fell.",
+      "block": "para",
+      "copy": [
+        "Foreign currency assets are the largest share of India's reserves, at $584.629 billion in the week ended 18 December."
+      ],
+      "picture": {
+        "subject": "Stacks of US dollar banknotes counted at a central bank counter",
+        "kind": "product",
+        "why": "The figure is about the dollars the RBI keeps, so it shows the notes themselves.",
+        "medium": "photo-montage"
+      },
+      "heading": "RBI foreign currency assets rose by $920 million",
+      "fact": "F03 | Foreign currency assets, the largest share of India's forex reserves, increased by $920 million to $584.629 billion in the week ended 18 December 2026. | Investors tracking the RBI's foreign currency holdings | S01 | — | OK · values 01 03 1 18 2026 3 584.629 920",
+      "kind": "steps",
+      "openLine": "Another reserve asset also fell.",
+      "pays": "It explains how a currency gain offset part of the gold decline.",
+      "artFact": "Stacks of foreign banknotes seen edge-on: Shows the currency side of the reserve mix without readable print.",
+      "layout": "split-horizontal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "RBI foreign currency assets rose by $920 million"
+      },
+      "blockFixed": true,
+      "kicker": "Dollar holdings",
+      "art": "Stacks of US dollar bills on a bank counter, counted by gloved hands, cool fluorescent light, close-up, a scale and ledger out of focus behind. No readable text, no numbers, no names, no logos.",
+      "motif": "gold-bar",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#0B5D50"
+      },
+      "chromeColors": {
+        "wm": "#1E1A2E",
+        "brand": "#0B5D50",
+        "swipe": "#1E1A2E",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F04",
+      "who": "Investors tracking the RBI's foreign currency holdings",
+      "whoTold": true,
+      "dek": "These international reserve assets were worth less than the previous week. The direction changes when you compare the total with March.",
+      "block": "para",
+      "copy": [
+        "India's Special Drawing Rights fell to $18.224 billion in the week ended 18 December 2026."
+      ],
+      "picture": {
+        "subject": "IMF headquarters building in Washington, D.C.",
+        "kind": "place",
+        "why": "Special Drawing Rights are created by the International Monetary Fund, so it shows that body's building.",
+        "medium": "photo-montage"
+      },
+      "heading": "RBI's Special Drawing Rights fell by $133 million",
+      "fact": "F04 | India's Special Drawing Rights fell by $133 million to $18.224 billion in the week ended 18 December 2026. | Investors tracking the RBI's IMF-linked reserve assets | S01 | — | OK · values 01 04 1 133 18 18.224 2026 4",
+      "kind": "sentence",
+      "openLine": "The direction changes when you compare the total with March.",
+      "pays": "It names the other reserve asset that contributed to the weekly decline.",
+      "artFact": "International Monetary Fund headquarters exterior with signage out of frame: Shows the institution that creates these reserve assets.",
+      "layout": "stack-top-left",
+      "medium": "archive",
+      "lockedCopy": {
+        "heading": "RBI's Special Drawing Rights fell by $133 million",
+        "dek": "These international reserve assets were worth less than the previous week. The direction changes when you compare the total with March."
+      },
+      "blockFixed": true,
+      "kicker": "Special Drawing Rights",
+      "art": "The International Monetary Fund headquarters building in Washington, D.C., a modern glass-and-concrete facade, morning light on the entrance, pedestrians blurred. No readable text, no numbers, no names, no logos.",
+      "motif": "gold-bar",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#F6E6F4",
+        "accent": "#8A1246"
+      },
+      "chromeColors": {
+        "wm": "#1E1A2E",
+        "brand": "#8A1246",
+        "swipe": "#1E1A2E",
+        "wmBg": "#F6E6F4",
+        "swipeBg": "#F6E6F4"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F06",
+      "who": "Investors tracking the RBI's foreign currency holdings",
+      "whoTold": true,
+      "dek": "A weekly decline doesn't mean India has less set aside in foreign assets than in March.",
+      "block": "para",
+      "copy": [
+        "The weekly fall sits inside a longer rise, so the level at the end of March 2026 was lower."
+      ],
+      "picture": {
+        "subject": "RBI foreign exchange reserves window and currency counters",
+        "kind": "place",
+        "why": "Reserves are held and reported by the central bank, so the stock is shown where it sits.",
+        "medium": "photo-montage"
+      },
+      "heading": "RBI reserves gained $9.762 billion since March-end",
+      "fact": "F06 | India's foreign exchange reserves have increased by $9.762 billion since the end of March 2026. | Indian retail investors looking beyond weekly swings | S01 | — | OK · values 01 06 1 2026 6 9.762",
+      "kind": "chart",
+      "pays": "It shows the gain over the longer comparison from March-end.",
+      "artFact": "Gold bars and foreign banknotes with readable markings out of frame: Returns to the combined holdings for the longer comparison.",
+      "layout": "diagonal",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "RBI reserves gained $9.762 billion since March-end"
+      },
+      "blockFixed": true,
+      "kicker": "Since March",
+      "art": "Interior of the Reserve Bank of India, a tidy counter hall with teller windows and stacked notes behind glass, warm ceiling lights, nobody in frame. No readable text, no numbers, no names, no logos.",
+      "motif": "gold-bar",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#0B5D50"
+      },
+      "chromeColors": {
+        "wm": "#1E1A2E",
+        "brand": "#0B5D50",
+        "swipe": "#1E1A2E",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F07",
+      "who": "Investors tracking the RBI's foreign currency holdings",
+      "whoTold": true,
+      "dek": "Watch the next weekly release to see whether the annual gain narrows.",
+      "block": "para",
+      "copy": [
+        "The next weekly release lands on Friday and will show if the yearly gain shrinks."
+      ],
+      "picture": {
+        "subject": "Reserve Bank of India weekly data release on screen",
+        "kind": "document",
+        "why": "The yearly comparison comes straight from the central bank's report; the release is shown on screen.",
+        "medium": "photo-montage"
+      },
+      "heading": "RBI reserves were $7.551 billion above year-ago levels",
+      "fact": "F07 | India's total foreign exchange reserves were higher by $7.551 billion year-on-year, according to RBI data. | Investors comparing reserves across years | S01 | — | OK · values 01 07 1 7 7.551",
+      "kind": "number",
+      "pays": "It adds a year-ago benchmark to track in the next release.",
+      "artFact": "Reserve Bank of India building with signage out of frame: Shows the central bank responsible for the next weekly release.",
+      "layout": "corner-stack",
+      "medium": "engraving",
+      "lockedCopy": {
+        "heading": "RBI reserves were $7.551 billion above year-ago levels",
+        "dek": "Watch the next weekly release to see whether the annual gain narrows."
+      },
+      "blockFixed": true,
+      "kicker": "Year on year",
+      "art": "A dark room lit by a single monitor showing a plain spreadsheet of rows on a desk, a cup of chai beside it. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "gold-bar",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#0B5D50"
+      },
+      "chromeColors": {
+        "wm": "#1E1A2E",
+        "brand": "#0B5D50",
+        "swipe": "#1E1A2E",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-ground"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to read India's next reserves update.",
+      "component": "CTA",
+      "cite": "F01",
+      "who": "Investors tracking the RBI's foreign currency holdings",
+      "whoTold": true,
+      "dek": "See which holdings changed in value.",
+      "picture": {
+        "subject": "An unmarked gold bar beside the edges of foreign banknotes",
+        "kind": "literal",
+        "why": "Connects the next reserves update to the assets explained in the post."
+      },
+      "heading": "Follow The Rupee Magazine to read India's next reserves update.",
+      "fact": "F01 | India's foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026, RBI data showed (compare: $700.869 billion in the reporting week). | Indian retail investors tracking macro data and the rupee | S01 | — | OK · values 01 1 1.17 18 2026 700.869 700.87",
+      "follow": true,
+      "cta": "See which holdings changed in value.",
+      "layout": "centered-poster",
+      "medium": "collage",
+      "palette": {
+        "ground": "#F6E6F4",
+        "accent": "#8A1246"
+      },
+      "chromeColors": {
+        "wm": "#1E1A2E",
+        "brand": "#8A1246",
+        "swipe": "#1E1A2E",
+        "wmBg": "#F6E6F4",
+        "swipeBg": "#F6E6F4"
+      },
+      "chromeBy": "engine-ground"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": null,
+    "BODY 2": [
+      4,
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-27",
+  "edition": "explained",
+  "lens": "macro",
+  "shape": "zoom",
+  "shapeWhy": "Start with the total, zoom into each changing reserve asset, then pull back to compare across time.",
+  "insight": {
+    "line": "The drop from the previous week was bigger than the decline across all holdings.",
+    "slide": 3
+  },
+  "screenshot": {
+    "slide": 2,
+    "why": "It gives the dated total, the weekly fall and the direction of foreign currency holdings on one slide."
+  },
+  "dinnerNumber": {
+    "text": "$1.17 billion",
+    "slide": 2,
+    "cite": "F01"
+  },
+  "practical": {
+    "companies": [],
+    "effectSlide": 7
+  },
+  "caption": "Gold lost more value than India's reserves did overall. Here’s how the other holdings changed the total.",
+  "picks": [
+    {
+      "key": "F01",
+      "why": "Sets the size of the weekly fall in India's foreign exchange reserves."
+    },
+    {
+      "key": "F02",
+      "why": "Identifies gold as the biggest contributor to the weekly decline."
+    },
+    {
+      "key": "F03",
+      "why": "Shows that the largest reserve component moved against the headline direction."
+    },
+    {
+      "key": "F04",
+      "why": "Identifies another reserve asset that fell alongside gold."
+    },
+    {
+      "key": "F06",
+      "why": "Puts the weekly decline in context with the change since March."
+    },
+    {
+      "key": "F07",
+      "why": "Shows why the weekly change and the annual comparison tell different stories."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}

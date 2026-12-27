@@ -1,0 +1,232 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The hoard dips",
+   "idea": "A big tiger lies in a plum hammock slung between two palms, its paws around a pile of gold bars. The load makes the cloth sag. India's reserve is still huge and guarded, but it sits a little lower this week, and gold is the weight.",
+   "beats": "1. The tiger and the gold stop the thumb. 2. The claim gives the fall in dollars. 3. The dek says gold pulled the total down. 4. The sagging cloth shows it.",
+   "alt": "Illustration of a large tiger lying in a sagging plum hammock between two palm trees, holding a pile of gold bars, on a plain coral background.",
+   "art": {
+    "prompt": "Warm hand-painted editorial illustration with visible dry-brush texture and fine print grain, bold simple shapes. One very large friendly tiger lies in a wide deep-plum cloth hammock, both front paws wrapped around a snug pile of plain, unmarked gold bars. The heavy cloth sags low in the middle under the load. The hammock is tied to two sturdy palm trunks at the far left and right edges; the trunks stay slim and a few deep green leaves show only at the outer edges. The tiger looks down at the gold with a slightly worried face. The hammock, tiger and gold fill the lower half of the picture across almost the full width. The entire upper 46 percent between the trunks is flat, empty, plain coral with no objects, no clouds and no texture. Low simple coral ground with one soft shadow under the hammock. Colours: coral, deep plum, rich gold, deep green, tiger orange and white. Vertical 4:5 composition, no text, no letters, no logos",
+    "ref": [
+     "studio/editor-assets/evening-2026-12-27-v2/taste-20261128-191440-shots-38-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 100%"
+   },
+   "label": {
+    "text": "27 December · Evening",
+    "x": 54,
+    "y": 150,
+    "size": 28,
+    "w": 352,
+    "plate": "base"
+   },
+   "claim": {
+    "lines": [
+     "RBI reserves *fell*",
+     "by $1.17 billion"
+    ],
+    "x": 54,
+    "y": 222,
+    "w": 972,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Gold's lower value pulled India's total down",
+     "to $700.87 billion by 18 December."
+    ],
+    "x": 54,
+    "y": 450,
+    "w": 972,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Hand-painted, grainy editorial animal illustration",
+     "kept": "The warm grain, simple bold shapes and single dominant animal of the bookmark",
+     "fresh": "A new animal, a new scene (hammock, palms, gold bars), and a coral and plum palette"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "None of the offered pictures shows gold, savings or a guarded store, so using one as the base would need the words to explain it. The bookmark's language is used for a picture that carries the news.",
+     "taste": {
+      "from": "20261128-191440-shots-38",
+      "took": "The warm, grainy illustrated finish and one large animal as the whole subject"
+     }
+    }
+   },
+   "motion": {
+    "action": "The wide plum hammock swings a few degrees from its two ties and eases back, carrying the tiger and gold as one piece, in one slow, steady repeating movement.",
+    "still": "The label, claim and dek, the plain background, both palm trunks and the ground stay still; the tiger and bars do not shift inside the cloth."
+   },
+   "echo": {
+    "element": "The tiger with its gold bars in the plum hammock",
+    "s3": "Close side view: the tiger peers over the hammock's edge as one large gold bar sags the cloth lower."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Gold sinks in",
+   "idea": "A real studio photograph of one oversized plain gold bar sunk deep into a plum velvet cushion. The metal is all there, but it sits lower: the value of the gold fell, and it led the drop in the total.",
+   "beats": "1. The huge gold bar reads at once. 2. The hero claim gives the size of the fall. 3. The dek names gold and the new total. 4. The deep dent shows the drop.",
+   "alt": "Studio photograph of a large plain gold bar sinking into a deep plum velvet cushion against a coral backdrop.",
+   "art": {
+    "prompt": "Real studio still-life photograph, vertical 4:5. One oversized, plain, unmarked polished gold bar lies across a large deep-plum velvet cushion and sinks heavily into it, with deep folds and a clear dent around the bar. The cushion and bar fill the lower 40 percent of the frame and span about 85 percent of its width, seen from slightly above the front. The entire upper 58 percent is a flat, empty, seamless coral backdrop, evenly lit. Large soft key light from the left, crisp velvet texture, gentle contact shadow, no other objects, no people, no text, no letters, no logos",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 120
+   },
+   "label": {
+    "text": "27 December · Evening",
+    "x": 54,
+    "y": 132,
+    "size": 28,
+    "w": 352,
+    "ink": "white"
+   },
+   "claim": {
+    "lines": [
+     "RBI reserves",
+     "*fell* by",
+     "$1.17 billion"
+    ],
+    "x": 54,
+    "y": 197,
+    "w": 972,
+    "size": 118,
+    "ink": "type",
+    "emph": "black"
+   },
+   "dek": {
+    "lines": [
+     "Gold lost the most value in the week to",
+     "18 December. The total is $700.87 billion."
+    ],
+    "x": 54,
+    "y": 583,
+    "w": 972,
+    "size": 44,
+    "ink": "black"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph",
+     "kept": "One bold object on a plain colour field, as in the taste sheet's single-object posters",
+     "fresh": "Gold shown by weight and softness, with no jewellery, vault or trading screen"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "The wild option is a new photograph; no offered picture shows gold losing value.",
+     "taste": {
+      "from": "20261130-173110-shots-04",
+      "took": "One everyday-simple object, shown large on a flat, bright field"
+     }
+    }
+   },
+   "motion": {
+    "action": "A broad band of soft light travels slowly across the gold bar and the velvet, then eases back, in one steady repeating cycle.",
+    "still": "The label, claim and dek, the plain background, the bar and the cushion all stay still; only the light moves."
+   },
+   "echo": {
+    "element": "The gold bar on the plum velvet cushion",
+    "s3": "Seen from the side at eye level, the bar tilts with one end pressed deep into the velvet."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The tiger gives a dry weekly number a character, and the sagging hammock shows both halves of the story: a hoard that is still large, sitting slightly lower because of gold. It also has one big, simple movement and a clear field for the words. Option c is cleaner but says less about the reserve as a whole."
+}

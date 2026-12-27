@@ -1,0 +1,150 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A small weekly dip in a very large hoard: warm and calm, with no alarm red.",
+  "news": "RBI reserves fell $1.17 billion to $700.87 billion in the week ended 18 December 2026. Gold fell $2.089 billion while foreign currency assets rose $920 million.",
+  "brand": "Editor bookmark 20261128-191440-shots-38 (warm, grainy animal illustration) lends its texture and big single animal, not its yellow-orange ground.",
+  "sector": "Gold is object paint only, on the bars. It is never a ground or a text colour.",
+  "moment": "Sunday evening edition: an even, late-day coral field with no dusk photo and no dark sky.",
+  "hook_word": "The claim is ink on coral (about 10:1). 'fell' is plum on coral (about 5.4:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0457",
+   "p0458"
+  ],
+  "how": "p0457: its mid peach becomes one flat coral field, FFB59A, and its yellow end is dropped. p0458: its wine is lifted towards plum, 8A1246, for falls and the hammock cloth; its beiges and brown are dropped. Deep green 0B5D50, bar gold EFA92E and pale orchid F6E6F4 are added from outside the seeds."
+ },
+ "theme": "coral-hammock-plum-gold",
+ "accent": "#EFA92E",
+ "accent_text": "#8A1246",
+ "accent_hi": "#B3205F",
+ "counter": "#0B5D50",
+ "counter_text": "#0B5D50",
+ "counter_hi": "#0B5D50",
+ "gain": "#0B5D50",
+ "loss": "#8A1246",
+ "ground": [
+  "#FBFAFC",
+  "#FFE6D9",
+  "#F6E6F4"
+ ],
+ "base": "#FBFAFC",
+ "type": "#1E1A2E",
+ "type_soft": "#57506A",
+ "scrim": "rgba(251,250,252,0.92)",
+ "hairline": "rgba(30,26,46,0.16)",
+ "roles": {
+  "coral": {
+   "hex": "#FFB59A",
+   "role": "Cover FIELD for both options. Ink sits on it at about 10:1. It does not return as a full ground inside."
+  },
+  "gold": {
+   "hex": "#EFA92E",
+   "role": "OBJECT paint only: the gold bars. Never text."
+  },
+  "plum": {
+   "hex": "#8A1246",
+   "role": "Every fall as text (total, gold, Special Drawing Rights), the cover's tension word, and the hammock or cushion cloth."
+  },
+  "green": {
+   "hex": "#0B5D50",
+   "role": "Every rise as text (foreign currency assets, since March-end, year on year) and the palm leaves."
+  },
+  "peach": {
+   "hex": "#FFE6D9",
+   "role": "Pale inner ground, the quiet echo of the cover field."
+  },
+  "orchid": {
+   "hex": "#F6E6F4",
+   "role": "Pale inner ground, the quiet echo of the plum cloth."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1E1A2E",
+  "wordmark": "#1E1A2E",
+  "date": "#1E1A2E",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FBFAFC",
+   "#FFE6D9"
+  ],
+  "type": "#1E1A2E",
+  "type_soft": "#57506A",
+  "accent_role": "8A1246 for falls",
+  "counter_role": "0B5D50 for rises",
+  "hairline": "rgba(30,26,46,0.16)"
+ },
+ "seedream": "Warm hand-painted editorial illustration, bold simple shapes, visible dry-brush and fine print grain, soft rounded shading, one large animal character, flat plain coral background #FFB59A, plum #8A1246 cloth, deep green #0B5D50 leaves, rich gold #EFA92E bars, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless flat coral backdrop #FFB59A, deep plum velvet, polished plain gold, large soft key light from the left, crisp natural texture, gentle contact shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FFB59A",
+    "accent": "#8A1246"
+   },
+   "note": "Cover a: coral field, tiger and gold in a plum hammock, ink type. Cover c: coral backdrop, gold bar on a plum cushion."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBFAFC",
+    "accent": "#8A1246"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFE6D9",
+    "accent": "#8A1246"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#FBFAFC",
+    "accent": "#0B5D50"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F6E6F4",
+    "accent": "#8A1246"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FFE6D9",
+    "accent": "#0B5D50"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FBFAFC",
+    "accent": "#0B5D50"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F6E6F4",
+    "accent": "#8A1246"
+   }
+  }
+ },
+ "rhythm": "1 coral · 2 paper · 3 peach · 4 paper · 5 orchid · 6 peach · 7 paper · 8 orchid",
+ "rejected": "Aqua, golden yellow, sky blue and rose grounds are resting after the recent covers. Pale mint, pale yellow and pale blue inner grounds rest too. p0458's beige and brown are out under the no-earth rule.",
+ "approved": [
+  "#1E1A2E",
+  "#57506A",
+  "#FFB59A",
+  "#FFE6D9",
+  "#F6E6F4",
+  "#FBFAFC",
+  "#8A1246",
+  "#B3205F",
+  "#0B5D50",
+  "#EFA92E"
+ ],
+ "madeBy": "creative-director"
+}

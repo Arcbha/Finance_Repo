@@ -1,0 +1,181 @@
+{
+ "slug": "evening-2026-12-27-v2",
+ "at": "2026-12-27T09:22:32",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "India's foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026, RBI data showed (compare: $700.869 billion in the reporting week).",
+   "who": "Indian retail investors tracking macro data and the rupee",
+   "sources": [
+    "S01"
+   ],
+   "why": "A sharp decline in the value of India's gold holdings outweighed gains in foreign currency assets.",
+   "background": "The Reserve Bank of India is the central bank that holds and reports the country's forex reserves weekly.",
+   "compare": "$700.869 billion in the reporting week",
+   "figures": [
+    "1.17billion",
+    "700.87billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "India's gold reserves declined by $2.089 billion to $93.289 billion in the week ended 18 December 2026, the biggest contributor to the overall fall in forex reserves.",
+   "who": "Investors watching gold's role in RBI reserves",
+   "sources": [
+    "S01"
+   ],
+   "background": "Gold is a component of India's foreign exchange reserves reported in the RBI's Weekly Statistical Supplement.",
+   "figures": [
+    "2.089billion",
+    "93.289billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Foreign currency assets, the largest share of India's forex reserves, increased by $920 million to $584.629 billion in the week ended 18 December 2026.",
+   "who": "Investors tracking the RBI's foreign currency holdings",
+   "sources": [
+    "S01"
+   ],
+   "why": "Foreign currency assets rose while gold and SDR holdings declined.",
+   "background": "Foreign currency assets are the largest component of India's forex reserves, held by the Reserve Bank of India.",
+   "figures": [
+    "584.629billion",
+    "920million"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "India's Special Drawing Rights fell by $133 million to $18.224 billion in the week ended 18 December 2026.",
+   "who": "Investors tracking the RBI's IMF-linked reserve assets",
+   "sources": [
+    "S01"
+   ],
+   "background": "SDRs are reserve assets created by the International Monetary Fund and held by member countries; Special Drawing Rights declined during the week, adding to the fall in reserves.",
+   "figures": [
+    "133million",
+    "18.224billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "India's reserve position with the IMF rose by $129 million to $4.726 billion in the week ended 18 December 2026, partly offsetting the decline in gold and SDR holdings.",
+   "who": "Investors tracking India's IMF-linked reserve position",
+   "sources": [
+    "S01"
+   ],
+   "background": "The reserve position with the IMF is part of India's forex reserves held by the RBI.",
+   "figures": [
+    "129million",
+    "4.726billion"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F06",
+   "text": "India's foreign exchange reserves have increased by $9.762 billion since the end of March 2026.",
+   "who": "Indian retail investors looking beyond weekly swings",
+   "sources": [
+    "S01"
+   ],
+   "why": "Reserves rose over the period despite the latest weekly decline.",
+   "figures": [
+    "9.762billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "India's total foreign exchange reserves were higher by $7.551 billion year-on-year, according to RBI data.",
+   "who": "Investors comparing reserves across years",
+   "sources": [
+    "S01"
+   ],
+   "why": "Year-on-year reserves were higher despite the latest weekly decline.",
+   "figures": [
+    "7.551billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "In rupee terms, India's forex reserves declined by ₹18,716 crore during the week to ₹64.71 lakh crore as of 18 December 2026.",
+   "who": "Domestic investors tracking reserves in rupee terms",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "18716cr",
+    "64.71lakh"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  }
+ ],
+ "usage": {
+  "input_tokens": 995,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 892,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

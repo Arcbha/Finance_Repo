@@ -1,0 +1,26 @@
+{
+  "step": "options",
+  "status": "failed",
+  "problems": [
+    "· c dek: type reads 4.1:1 on the art → black (5.1:1)",
+    "COVER OPTIONS FAILED: poster.py concepts exit 1",
+    "✗ cover option a · local contrast below 4.5:1 on ‘to $700.87 billion by 18 December.’ — move the text off the artwork"
+  ],
+  "calls": [
+    {
+      "model": "seedream",
+      "seconds": 53.9,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/carousel.json": "265a9a693a5e32aa75905d473956e94d4fcd1001d2123db442d0395833da2ae4",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-27-v2-cover/cover-spec.json": "05bc1b7a4c5710b39d9d9e027e034e6bc23b06f1444fb69da7c3b6550c3f0dd7"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-27-v2-cover/concepts/concepts.json": "1108ee467df836df17877b9a6dc6367d2e92b24a4479039179decde95ee2ee39"
+  },
+  "at": "2026-12-27T03:57:59+00:00",
+  "req": "build-20261227-091628-evening-2026-12-27-v2",
+  "attempt": "52052619724.1"
+}

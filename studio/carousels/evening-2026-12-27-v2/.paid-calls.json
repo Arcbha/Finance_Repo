@@ -1,0 +1,256 @@
+{
+ "facts-c76267674ab5c15c27cd": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-27T03:52:26+00:00",
+  "req": "build-20261227-091628-evening-2026-12-27-v2",
+  "attempt": "52052619724.1",
+  "reply": {
+   "id": "7e9991bd-42fc-42ff-8966-d55566ceefd7",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\":[{\"id\":\"F01\",\"text\":\"India's foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026, RBI data showed.\",\"who\":\"Indian retail investors tracking macro data and the rupee\",\"sources\":[\"S01\"],\"why\":\"A sharp decline in the value of India's gold holdings outweighed gains in foreign currency assets.\",\"background\":\"The Reserve Bank of India is the central bank that holds and reports the country's forex reserves weekly.\",\"compare\":\"$700.869 billion in the reporting week\"},{\"id\":\"F02\",\"text\":\"India's gold reserves declined by $2.089 billion to $93.289 billion in the week ended 18 December 2026, the biggest contributor to the overall fall in forex reserves.\",\"who\":\"Investors watching gold's role in RBI reserves\",\"sources\":[\"S01\"],\"why\":\"The decline in gold holdings was the biggest contributor to the overall fall in forex reserves.\",\"background\":\"Gold is a component of India's foreign exchange reserves reported in the RBI's Weekly Statistical Supplement.\",\"compare\":\"$95.378 billion before the week's fall\"},{\"id\":\"F03\",\"text\":\"Foreign currency assets, the largest share of India's forex reserves, increased by $920 million to $584.629 billion in the week ended 18 December 2026.\",\"who\":\"Investors tracking the RBI's foreign currency holdings\",\"sources\":[\"S01\"],\"why\":\"Foreign currency assets rose while gold and SDR holdings declined.\",\"background\":\"Foreign currency assets are the largest component of India's forex reserves, held by the Reserve Bank of India.\",\"compare\":\"$583.709 billion before the rise\"},{\"id\":\"F04\",\"text\":\"India's Special Drawing Rights fell by $133 million to $18.224 billion in the week ended 18 December 2026.\",\"who\":\"Investors tracking the RBI's IMF-linked reserve assets\",\"sources\":[\"S01\"],\"why\":\"Special Drawing Rights declined during the week, adding to the fall in reserves.\",\"background\":\"SDRs are reserve assets created by the International Monetary Fund and held by member countries.\",\"compare\":\"$18.357 billion before the fall\"},{\"id\":\"F05\",\"text\":\"India's reserve position with the IMF rose by $129 million to $4.726 billion in the week ended 18 December 2026, partly offsetting the decline in gold and SDR holdings.\",\"who\":\"Investors tracking India's IMF-linked reserve position\",\"sources\":[\"S01\"],\"why\":\"The IMF reserve position rose, partly offsetting declines in gold and SDR holdings.\",\"background\":\"The reserve position with the IMF is part of India's forex reserves held by the RBI.\",\"compare\":\"$4.597 billion before the rise\"},{\"id\":\"F06\",\"text\":\"India's foreign exchange reserves have increased by $9.762 billion since the end of March 2026.\",\"who\":\"Indian retail investors looking beyond weekly swings\",\"sources\":[\"S01\"],\"why\":\"Reserves rose over the period despite the latest weekly decline.\",\"background\":\"The RBI reports forex reserves weekly, and comparisons are often made from the end of the fiscal year.\",\"compare\":\"End of March 2026 level\"},{\"id\":\"F07\",\"text\":\"India's total foreign exchange reserves were higher by $7.551 billion year-on-year, according to RBI data.\",\"who\":\"Investors comparing reserves across years\",\"sources\":[\"S01\"],\"why\":\"Year-on-year reserves were higher despite the latest weekly decline.\",\"background\":\"The RBI's weekly data allow comparison of reserves with the same week a year earlier.\",\"compare\":\"Reserves a year earlier\"},{\"id\":\"F08\",\"text\":\"In rupee terms, India's forex reserves declined by ₹18,716 crore during the week to ₹64.71 lakh crore as of 18 December 2026.\",\"who\":\"Domestic investors tracking reserves in rupee terms\",\"sources\":[\"S01\"],\"why\":\"The rupee-denominated value fell along with the weekly decline in reserves.\",\"background\":\"The RBI reports forex reserves both in US dollars and in rupee terms.\",\"compare\":\"₹64.71 lakh crore as of 18 December 2026\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 995,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 892,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-e0debcb0c43b3a0bb888": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-27T03:52:34+00:00",
+  "req": "build-20261227-091628-evening-2026-12-27-v2",
+  "attempt": "52052619724.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\":\"F01\",\"why\":\"Sets the size of the weekly fall in India's foreign exchange reserves.\"},\n    {\"key\":\"F02\",\"why\":\"Identifies gold as the biggest contributor to the weekly decline.\"},\n    {\"key\":\"F03\",\"why\":\"Shows that the largest reserve component moved against the headline direction.\"},\n    {\"key\":\"F04\",\"why\":\"Identifies another reserve asset that fell alongside gold.\"},\n    {\"key\":\"F06\",\"why\":\"Puts the weekly decline in context with the change since March.\"},\n    {\"key\":\"F07\",\"why\":\"Shows why the weekly change and the annual comparison tell different stories.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"How much did Reserve Bank of India reserves fall?\",\n    \"LOCK-IN\":{\"type\":\"contrast\",\"text\":\"The total fell even though foreign currency assets rose.\"},\n    \"BODY 1\":{\"slides\":[3],\"insight\":\"The drop in the value of gold holdings was bigger than the drop in total reserves.\"},\n    \"REHOOK 1\":\"Foreign currency assets moved the other way.\",\n    \"BODY 2\":{\"slides\":[4,5,6],\"insight\":\"Reserve components can move in opposite directions, and the weekly total can fall while the longer comparison stays positive.\"},\n    \"CLOSING\":\"Watch the next weekly release to see whether the annual gain narrows.\",\n    \"CTA\":\"Follow The Rupee Magazine to read India's next reserves update.\"\n  },\n  \"slides\": [\n    {\n      \"n\":1,\"component\":\"HOOK\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"How much did Reserve Bank of India reserves fall?\",\n      \"dek\":\"The central bank holds India's foreign currencies and gold and reports their value each week.\",\n      \"block\":\"para\",\"copy\":[\"Gold accounted for most of the latest weekly decline.\"],\n      \"picture\":{\"subject\":\"Gold bars beside foreign banknotes with no visible print\",\"kind\":\"literal\",\"why\":\"Shows the holdings before the next slides separate their movements.\"}\n    },\n    {\n      \"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"RBI reserves fell by $1.17 billion\",\n      \"dek\":\"The total fell even though foreign currency assets rose. Gold explains why those moves can happen together.\",\n      \"block\":\"para\",\"copy\":[\"India's foreign exchange holdings ended the week of 18 December 2026 at $700.87 billion.\"],\n      \"kind\":\"number\",\n      \"openLine\":\"Gold explains why those moves can happen together.\",\n      \"pays\":\"It gives the size and date of the fall.\",\n      \"picture\":{\"subject\":\"Gold bullion and foreign banknotes with identifying print out of frame\",\"kind\":\"literal\",\"why\":\"Shows two holdings included in the total.\"}\n    },\n    {\n      \"n\":3,\"component\":\"BODY 1\",\"cite\":\"F02\",\"who\":\"\",\n      \"heading\":\"RBI gold value fell by $2.089 billion\",\n      \"dek\":\"The drop from the previous week was bigger than the decline across all holdings. Foreign currency assets moved the other way.\",\n      \"block\":\"para\",\"copy\":[\"India's gold holdings were worth $93.289 billion at the end of the reporting week.\"],\n      \"kind\":\"data-art\",\n      \"openLine\":\"Foreign currency assets moved the other way.\",\n      \"pays\":\"It identifies gold as the part that drove the decline.\",\n      \"picture\":{\"subject\":\"A close-up of unmarked gold bars\",\"kind\":\"product\",\"why\":\"Zooms from the whole reserve mix to the holding that drove the fall.\"}\n    },\n    {\n      \"n\":4,\"component\":\"BODY 2\",\"cite\":\"F03\",\"who\":\"Investors tracking the RBI's foreign currency holdings\",\n      \"heading\":\"RBI foreign currency assets rose by $920 million\",\n      \"dek\":\"Investors tracking the RBI's foreign currency holdings saw its biggest reserve component rise from the previous week. Another reserve asset also fell.\",\n      \"block\":\"para\",\"copy\":[\"When one holding gains value, it offsets part of the loss in another.\"],\n      \"kind\":\"steps\",\n      \"openLine\":\"Another reserve asset also fell.\",\n      \"pays\":\"It explains how a currency gain offset part of the gold decline.\",\n      \"picture\":{\"subject\":\"Stacks of foreign banknotes seen edge-on\",\"kind\":\"literal\",\"why\":\"Shows the currency side of the reserve mix without readable print.\"}\n    },\n    {\n      \"n\":5,\"component\":\"BODY 2\",\"cite\":\"F04\",\"who\":\"\",\n      \"heading\":\"RBI's Special Drawing Rights fell by $133 million\",\n      \"dek\":\"These international reserve assets were worth less than the previous week. The direction changes when you compare the total with March.\",\n      \"block\":\"para\",\"copy\":[\"The International Monetary Fund creates these reserve assets for member countries.\"],\n      \"kind\":\"sentence\",\n      \"openLine\":\"The direction changes when you compare the total with March.\",\n      \"pays\":\"It names the other reserve asset that contributed to the weekly decline.\",\n      \"picture\":{\"subject\":\"International Monetary Fund headquarters exterior with signage out of frame\",\"kind\":\"place\",\"why\":\"Shows the institution that creates these reserve assets.\"}\n    },\n    {\n      \"n\":6,\"component\":\"BODY 2\",\"cite\":\"F06\",\"who\":\"\",\n      \"heading\":\"RBI reserves gained $9.762 billion since March-end\",\n      \"dek\":\"A weekly decline doesn't mean India has less set aside in foreign assets than it did at that earlier point.\",\n      \"block\":\"para\",\"copy\":[\"The gain is measured from the end of March 2026.\"],\n      \"kind\":\"chart\",\n      \"pays\":\"It shows the gain over the longer comparison from March-end.\",\n      \"picture\":{\"subject\":\"Gold bars and foreign banknotes with readable markings out of frame\",\"kind\":\"literal\",\"why\":\"Returns to the combined holdings for the longer comparison.\"}\n    },\n    {\n      \"n\":7,\"component\":\"CLOSING\",\"cite\":\"F07\",\"who\":\"\",\n      \"heading\":\"RBI reserves were $7.551 billion above year-ago levels\",\n      \"dek\":\"Watch the next weekly release to see whether the annual gain narrows.\",\n      \"block\":\"para\",\"copy\":[\"The annual comparison alone doesn't tell you whether borrowing costs have changed.\"],\n      \"kind\":\"number\",\n      \"pays\":\"It adds a year-ago benchmark to track in the next release.\",\n      \"picture\":{\"subject\":\"Reserve Bank of India building with signage out of frame\",\"kind\":\"place\",\"why\":\"Shows the central bank responsible for the next weekly release.\"}\n    },\n    {\n      \"n\":8,\"component\":\"CTA\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"Follow The Rupee Magazine to read India's next reserves update.\",\n      \"dek\":\"See which holdings changed in value.\",\n      \"picture\":{\"subject\":\"An unmarked gold bar beside the edges of foreign banknotes\",\"kind\":\"literal\",\"why\":\"Connects the next reserves update to the assets explained in the post.\"}\n    }\n  ],\n  \"follow\":{\n    \"slide3\":\"Follow The Rupee Magazine for why gold moves India's reserves.\",\n    \"last\":\"Follow The Rupee Magazine to read India's next reserves update.\"\n  },\n  \"caption\":\"Gold lost more value than India's reserves did overall. Here’s how the other holdings changed the total.\",\n  \"deep\":{\n    \"lens\":\"macro\",\n    \"shape\":\"zoom\",\n    \"shapeWhy\":\"Start with the total, zoom into each changing reserve asset, then pull back to compare across time.\",\n    \"companies\":[],\n    \"effect\":{\"slide\":7,\"text\":\"The annual comparison alone doesn't tell you whether borrowing costs have changed.\"},\n    \"insight\":{\"line\":\"The drop from the previous week was bigger than the decline across all holdings.\",\"slide\":3},\n    \"dinnerNumber\":{\"text\":\"$1.17 billion\",\"slide\":2},\n    \"rupeeMaths\":{\"text\":null,\"slide\":null},\n    \"screenshot\":{\"slide\":2,\"why\":\"It gives the dated total, the weekly fall and the direction of foreign currency holdings on one slide.\"}\n  }\n}"
+ },
+ "slides-38cb5585c78d37636c98": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-27T03:53:26+00:00",
+  "req": "build-20261227-091628-evening-2026-12-27-v2",
+  "attempt": "52052619724.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "corner-stack",
+     "kicker": "Reserves weekly",
+     "heading": "RBI reserves fell by $1.17 billion",
+     "dek": "The total fell even though foreign currency assets rose. Gold explains why those moves can happen together.",
+     "block": "para",
+     "copy": [
+      "In the week ended 18 December, India's gold holdings were worth less, which dragged the total down.",
+      "Foreign currency assets kept rising in the same week."
+     ],
+     "picture": {
+      "subject": "RBI building, opening hours",
+      "kind": "place",
+      "why": "The weekly release is the central bank's statement, made at its headquarters.",
+      "medium": "photo-montage"
+     },
+     "art": "Exterior of the Reserve Bank of India building in Mumbai, the stone facade and entrance steps, late afternoon light, shot from street level, wide angle.",
+     "motif": "gold-bar",
+     "answers": {
+      "what": "India's forex reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026.",
+      "why": "A sharp decline in the value of India's gold holdings outweighed gains in foreign currency assets.",
+      "care": "A lower headline total does not mean the dollar holdings shrank; gold's value pulled the sum down.",
+      "compared_with": "$700.869 billion in the reporting week",
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "annotated-object",
+     "kicker": "Gold holdings",
+     "heading": "RBI gold value fell by $2.089 billion",
+     "dek": "The drop from the previous week was bigger than the decline across all holdings. Foreign currency assets moved the other way.",
+     "block": "para",
+     "copy": [
+      "Gold is only one part of India's reserves, but its value swing was the largest fall in the week.",
+      "The dollars RBI holds rose meanwhile."
+     ],
+     "picture": {
+      "subject": "Stacked gold bars inside a vault",
+      "kind": "product",
+      "why": "The fall came from what gold holdings are worth, so the bars are the thing itself.",
+      "medium": "photo-montage"
+     },
+     "art": "Warm-lit stack of gold bars on a metal shelf inside a bank vault, shallow depth of field, soft overhead light, steel walls behind.",
+     "motif": "gold-bar",
+     "answers": {
+      "what": "India's gold reserves declined by $2.089 billion to $93.289 billion in the week ended 18 December 2026.",
+      "why": null,
+      "care": "Gold's value moved the total reserve number more than any other piece.",
+      "compared_with": "the previous week",
+      "fact": "F02"
+     }
+    },
+    "4": {
+     "layout": "split-horizontal",
+     "kicker": "Dollar holdings",
+     "heading": "RBI foreign currency assets rose by $920 million",
+     "dek": "Investors following the RBI's dollar holdings saw the biggest reserve part rise from the week before. Another reserve asset fell.",
+     "block": "para",
+     "copy": [
+      "Foreign currency assets are the largest share of India's reserves, at $584.629 billion in the week ended 18 December."
+     ],
+     "picture": {
+      "subject": "Stacks of US dollar banknotes counted at a central bank counter",
+      "kind": "product",
+      "why": "The figure is about the dollars the RBI keeps, so it shows the notes themselves.",
+      "medium": "photo-montage"
+     },
+     "art": "Stacks of US dollar bills on a bank counter, counted by gloved hands, cool fluorescent light, close-up, a scale and ledger out of focus behind.",
+     "motif": "gold-bar",
+     "answers": {
+      "what": "Foreign currency assets increased by $920 million to $584.629 billion in the week ended 18 December 2026.",
+      "why": null,
+      "care": "The largest part of reserves grew even as the headline total fell.",
+      "compared_with": "the previous week",
+      "fact": "F03"
+     }
+    },
+    "5": {
+     "layout": "stack-top-left",
+     "kicker": "Special Drawing Rights",
+     "heading": "RBI's Special Drawing Rights fell by $133 million",
+     "dek": "These international reserve assets were worth less than the previous week. The direction changes when you compare the total with March.",
+     "block": "para",
+     "copy": [
+      "Special Drawing Rights are reserve assets the International Monetary Fund creates for its members; India's were worth less in the week ended 18 December."
+     ],
+     "picture": {
+      "subject": "IMF headquarters building in Washington, D.C.",
+      "kind": "place",
+      "why": "Special Drawing Rights are created by the International Monetary Fund, so it shows that body's building.",
+      "medium": "photo-montage"
+     },
+     "art": "The International Monetary Fund headquarters building in Washington, D.C., a modern glass-and-concrete facade, morning light on the entrance, pedestrians blurred.",
+     "motif": "gold-bar",
+     "answers": {
+      "what": "India's Special Drawing Rights fell by $133 million to $18.224 billion in the week ended 18 December 2026.",
+      "why": null,
+      "care": "This is a small reserve piece that fell, adding to the weekly decline.",
+      "compared_with": "the previous week",
+      "fact": "F04"
+     }
+    },
+    "6": {
+     "layout": "diagonal",
+     "kicker": "Since March",
+     "heading": "RBI reserves gained $9.762 billion since March-end",
+     "dek": "A weekly decline doesn't mean India has less set aside in foreign assets than in March.",
+     "block": "para",
+     "copy": [
+      "The weekly fall sits inside a longer rise, so the level at the end of March 2026 was lower."
+     ],
+     "picture": {
+      "subject": "RBI foreign exchange reserves window and currency counters",
+      "kind": "place",
+      "why": "Reserves are held and reported by the central bank, so the stock is shown where it sits.",
+      "medium": "photo-montage"
+     },
+     "art": "Interior of the Reserve Bank of India, a tidy counter hall with teller windows and stacked notes behind glass, warm ceiling lights, nobody in frame.",
+     "motif": "gold-bar",
+     "answers": {
+      "what": "India's foreign exchange reserves have increased by $9.762 billion since the end of March 2026.",
+      "why": "Reserves rose over the period despite the latest weekly decline.",
+      "care": "The weekly dip is small next to the gain since the financial year began.",
+      "compared_with": "the end of March 2026",
+      "fact": "F06"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Year on year",
+     "heading": "RBI reserves were $7.551 billion above year-ago levels",
+     "dek": "Watch the next weekly release to see whether the annual gain narrows.",
+     "block": "para",
+     "copy": [
+      "The next weekly release lands on Friday and will show if the yearly gain shrinks."
+     ],
+     "picture": {
+      "subject": "Reserve Bank of India weekly data release on screen",
+      "kind": "document",
+      "why": "The yearly comparison comes straight from the central bank's report; the release is shown on screen.",
+      "medium": "photo-montage"
+     },
+     "art": "A dark room lit by a single monitor showing a plain spreadsheet of rows on a desk, a cup of chai beside it, no readable words.",
+     "motif": "gold-bar",
+     "answers": {
+      "what": "India's total foreign exchange reserves were higher by $7.551 billion year-on-year, according to RBI data.",
+      "why": null,
+      "care": "Even after the weekly fall, the reserve pile is above where it stood a year earlier.",
+      "compared_with": "a year earlier",
+      "fact": "F07"
+     }
+    }
+   },
+   {
+    "input_tokens": 2412,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1845,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-301ee334c03bb6cfab60": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-27T03:53:42+00:00",
+  "req": "build-20261227-091628-evening-2026-12-27-v2",
+  "attempt": "52052619724.1",
+  "reply": [
+   {
+    "5": {
+     "copy": [
+      "India's Special Drawing Rights fell to $18.224 billion in the week ended 18 December 2026."
+     ]
+    }
+   },
+   {
+    "input_tokens": 664,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 33,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-2a3b6349f768ed3f714f": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-27T03:53:56+00:00",
+  "req": "build-20261227-091628-evening-2026-12-27-v2",
+  "attempt": "52052619724.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A small weekly dip in a very large hoard: warm and calm, with no alarm red.\",\"news\":\"RBI reserves fell $1.17 billion to $700.87 billion in the week ended 18 December 2026. Gold fell $2.089 billion while foreign currency assets rose $920 million.\",\"brand\":\"Editor bookmark 20261128-191440-shots-38 (warm, grainy animal illustration) lends its texture and big single animal, not its yellow-orange ground.\",\"sector\":\"Gold is object paint only, on the bars. It is never a ground or a text colour.\",\"moment\":\"Sunday evening edition: an even, late-day coral field with no dusk photo and no dark sky.\",\"hook_word\":\"The claim is ink on coral (about 10:1). 'fell' is plum on coral (about 5.4:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0457\",\"p0458\"],\"how\":\"p0457: its mid peach becomes one flat coral field, FFB59A, and its yellow end is dropped. p0458: its wine is lifted towards plum, 8A1246, for falls and the hammock cloth; its beiges and brown are dropped. Deep green 0B5D50, bar gold EFA92E and pale orchid F6E6F4 are added from outside the seeds.\"},\"theme\":\"coral-hammock-plum-gold\",\"accent\":\"#EFA92E\",\"accent_text\":\"#8A1246\",\"accent_hi\":\"#B3205F\",\"counter\":\"#0B5D50\",\"counter_text\":\"#0B5D50\",\"counter_hi\":\"#0B5D50\",\"gain\":\"#0B5D50\",\"loss\":\"#8A1246\",\"ground\":[\"#FBFAFC\",\"#FFE6D9\",\"#F6E6F4\"],\"base\":\"#FBFAFC\",\"type\":\"#1E1A2E\",\"type_soft\":\"#57506A\",\"scrim\":\"rgba(251,250,252,0.92)\",\"hairline\":\"rgba(30,26,46,0.16)\",\"roles\":{\"coral\":{\"hex\":\"#FFB59A\",\"role\":\"Cover FIELD for both options. Ink sits on it at about 10:1. It does not return as a full ground inside.\"},\"gold\":{\"hex\":\"#EFA92E\",\"role\":\"OBJECT paint only: the gold bars. Never text.\"},\"plum\":{\"hex\":\"#8A1246\",\"role\":\"Every fall as text (total, gold, Special Drawing Rights), the cover's tension word, and the hammock or cushion cloth.\"},\"green\":{\"hex\":\"#0B5D50\",\"role\":\"Every rise as text (foreign currency assets, since March-end, year on year) and the palm leaves.\"},\"peach\":{\"hex\":\"#FFE6D9\",\"role\":\"Pale inner ground, the quiet echo of the cover field.\"},\"orchid\":{\"hex\":\"#F6E6F4\",\"role\":\"Pale inner ground, the quiet echo of the plum cloth.\"}},\"chromeColors\":{\"swipe\":\"#1E1A2E\",\"wordmark\":\"#1E1A2E\",\"date\":\"#1E1A2E\",\"note\":\"Ink chrome on every slide, with no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#FBFAFC\",\"#FFE6D9\"],\"type\":\"#1E1A2E\",\"type_soft\":\"#57506A\",\"accent_role\":\"8A1246 for falls\",\"counter_role\":\"0B5D50 for rises\",\"hairline\":\"rgba(30,26,46,0.16)\"},\"seedream\":\"Warm hand-painted editorial illustration, bold simple shapes, visible dry-brush and fine print grain, soft rounded shading, one large animal character, flat plain coral background #FFB59A, plum #8A1246 cloth, deep green #0B5D50 leaves, rich gold #EFA92E bars, no text, no letters, no logos\",\"seedream_c\":\"Real studio still-life photograph, seamless flat coral backdrop #FFB59A, deep plum velvet, polished plain gold, large soft key light from the left, crisp natural texture, gentle contact shadow, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#FFB59A\",\"accent\":\"#8A1246\"},\"note\":\"Cover a: coral field, tiger and gold in a plum hammock, ink type. Cover c: coral backdrop, gold bar on a plum cushion.\"},\"2\":{\"palette\":{\"ground\":\"#FBFAFC\",\"accent\":\"#8A1246\"}},\"3\":{\"palette\":{\"ground\":\"#FFE6D9\",\"accent\":\"#8A1246\"}},\"4\":{\"palette\":{\"ground\":\"#FBFAFC\",\"accent\":\"#0B5D50\"}},\"5\":{\"palette\":{\"ground\":\"#F6E6F4\",\"accent\":\"#8A1246\"}},\"6\":{\"palette\":{\"ground\":\"#FFE6D9\",\"accent\":\"#0B5D50\"}},\"7\":{\"palette\":{\"ground\":\"#FBFAFC\",\"accent\":\"#0B5D50\"}},\"8\":{\"palette\":{\"ground\":\"#F6E6F4\",\"accent\":\"#8A1246\"}}},\"rhythm\":\"1 coral · 2 paper · 3 peach · 4 paper · 5 orchid · 6 peach · 7 paper · 8 orchid\",\"rejected\":\"Aqua, golden yellow, sky blue and rose grounds are resting after the recent covers. Pale mint, pale yellow and pale blue inner grounds rest too. p0458's beige and brown are out under the no-earth rule.\",\"approved\":[\"#1E1A2E\",\"#57506A\",\"#FFB59A\",\"#FFE6D9\",\"#F6E6F4\",\"#FBFAFC\",\"#8A1246\",\"#B3205F\",\"#0B5D50\",\"#EFA92E\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The hoard dips\",\"idea\":\"A big tiger lies in a plum hammock slung between two palms, its paws around a pile of gold bars. The load makes the cloth sag. India's reserve is still huge and guarded, but it sits a little lower this week, and gold is the weight.\",\"beats\":\"1. The tiger and the gold stop the thumb. 2. The claim gives the fall in dollars. 3. The dek says gold pulled the total down. 4. The sagging cloth shows it.\",\"alt\":\"Illustration of a large tiger lying in a sagging plum hammock between two palm trees, holding a pile of gold bars, on a plain coral background.\",\"art\":{\"prompt\":\"Warm hand-painted editorial illustration with visible dry-brush texture and fine print grain, bold simple shapes. One very large friendly tiger lies in a wide deep-plum cloth hammock, both front paws wrapped around a snug pile of plain, unmarked gold bars. The heavy cloth sags low in the middle under the load. The hammock is tied to two sturdy palm trunks at the far left and right edges; the trunks stay slim and a few deep green leaves show only at the outer edges. The tiger looks down at the gold with a slightly worried face. The hammock, tiger and gold fill the lower half of the picture across almost the full width. The entire upper 46 percent between the trunks is flat, empty, plain coral #FFB59A with no objects, no clouds and no texture. Low simple coral ground with one soft shadow under the hammock. Colours: coral, deep plum, rich gold, deep green, tiger orange and white. Vertical 4:5 composition, no text, no letters, no logos\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-38/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"27 December · Evening\",\"x\":48,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"RBI reserves *fell*\",\"by $1.17 billion\"],\"x\":48,\"y\":222,\"w\":984,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Gold's lower value pulled India's total down\",\"to $700.87 billion by 18 December.\"],\"x\":48,\"y\":450,\"w\":984,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Hand-painted, grainy editorial animal illustration\",\"kept\":\"The warm grain, simple bold shapes and single dominant animal of the bookmark\",\"fresh\":\"A new animal, a new scene (hammock, palms, gold bars), and a coral and plum palette\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"None of the offered pictures shows gold, savings or a guarded store, so using one as the base would need the words to explain it. The bookmark's language is used for a picture that carries the news.\",\"taste\":{\"from\":\"20261128-191440-shots-38\",\"took\":\"The warm, grainy illustrated finish and one large animal as the whole subject\"}}},\"motion\":{\"action\":\"The wide plum hammock swings a few degrees from its two ties and eases back, carrying the tiger and gold as one piece, in one slow, steady repeating movement.\",\"still\":\"The label, claim and dek, the coral field, both palm trunks and the ground stay still; the tiger and bars do not shift inside the cloth.\"},\"echo\":{\"element\":\"The tiger with its gold bars in the plum hammock\",\"s3\":\"Close side view: the tiger peers over the hammock's edge as one large gold bar sags the cloth lower.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Gold sinks in\",\"idea\":\"A real studio photograph of one oversized plain gold bar sunk deep into a plum velvet cushion. The metal is all there, but it sits lower: the value of the gold fell, and it led the drop in the total.\",\"beats\":\"1. The huge gold bar reads at once. 2. The hero claim gives the size of the fall. 3. The dek names gold and the new total. 4. The deep dent shows the drop.\",\"alt\":\"Studio photograph of a large plain gold bar sinking into a deep plum velvet cushion against a coral backdrop.\",\"art\":{\"prompt\":\"Real studio still-life photograph, vertical 4:5. One oversized, plain, unmarked polished gold bar lies across a large deep-plum velvet cushion and sinks heavily into it, with deep folds and a clear dent around the bar. The cushion and bar fill the lower 40 percent of the frame and span about 85 percent of its width, seen from slightly above the front. The entire upper 58 percent is a flat, empty, seamless coral backdrop #FFB59A, evenly lit. Large soft key light from the left, crisp velvet texture, gentle contact shadow, no other objects, no people, no text, no letters, no logos\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"27 December · Evening\",\"x\":48,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"RBI reserves\",\"*fell* by\",\"$1.17 billion\"],\"x\":48,\"y\":222,\"w\":984,\"size\":118,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Gold lost the most value in the week to\",\"18 December. The total is $700.87 billion.\"],\"x\":48,\"y\":612,\"w\":984,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph\",\"kept\":\"One bold object on a plain colour field, as in the taste sheet's single-object posters\",\"fresh\":\"Gold shown by weight and softness, with no jewellery, vault or trading screen\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-05\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-22\",\"20261130-173110-shots-24\",\"20261130-173110-shots-25\",\"20261130-173110-shots-26\",\"20261130-173110-shots-27\"],\"chose\":null,\"why\":\"The wild option is a new photograph; no offered picture shows gold losing value.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"One everyday-simple object, shown large on a flat, bright field\"}}},\"motion\":{\"action\":\"A broad band of soft light travels slowly across the gold bar and the velvet, then eases back, in one steady repeating cycle.\",\"still\":\"The label, claim and dek, the coral backdrop, the bar and the cushion all stay still; only the light moves.\"},\"echo\":{\"element\":\"The gold bar on the plum velvet cushion\",\"s3\":\"Seen from the side at eye level, the bar tilts with one end pressed deep into the velvet.\"}}],\"chosen\":\"a\",\"why\":\"The tiger gives a dry weekly number a character, and the sagging hammock shows both halves of the story: a hoard that is still large, sitting slightly lower because of gold. It also has one big, simple movement and a clear field for the words. Option c is cleaner but says less about the reserve as a whole.\"},\"strategy\":\"## Idea\\nIndia's reserves are a guarded hoard that dipped this week. A tiger holds the gold in a hammock, and the load makes the cloth sag.\\n\\n## Why this picture tells the news\\n- The gold bars name the part that fell most: $2.089 billion.\\n- The full hammock keeps the scale honest: the total is still $700.87 billion.\\n- No bar is missing or falling out. The gold's value fell, and the facts do not say any was sold.\\n- The tiger is a character, not the central bank's emblem. Keep it free of seals and badges.\\n\\n## Palette story\\n- Coral is the cover field, resting the recent aqua, golden yellow, sky blue and rose.\\n- Plum means a fall and green means a rise, on every slide.\\n- Gold is paint for the bars only, never text or ground.\\n- Inner grounds rotate through paper, peach and orchid.\\n\\n## What each later slide carries\\n- **2:** Paper ground. The $1.17 billion fall in plum.\\n- **3:** Peach ground. The tiger returns, peering over the hammock's edge at one large bar. The $2.089 billion fall in plum.\\n- **4:** Paper ground. The $920 million rise in green, the first change of direction.\\n- **5:** Orchid ground. The $133 million fall in plum.\\n- **6:** Peach ground. The $9.762 billion gain since March-end in green.\\n- **7:** Paper ground. The $7.551 billion annual gain in green.\\n- **8:** Orchid ground. Follow slide, type only, with a plum accent.\\n\\n## Guardrails\\n- The tiger appears on slides 1 and 3 only.\\n- Avoid balance scales, gold jewellery, shutters and trading screens, which the recent posts have used.\\n- Keep the upper cover field empty so the type never touches the art.\"}"
+ }
+}
