@@ -1,11 +1,10 @@
 {
  "schema": 1,
  "totals": {
-  "CLOSED": 97,
+  "CLOSED": 99,
   "DEFERRED": 10,
   "REJECTED": 4,
   "REVIEWED": 6,
-  "VERIFIED": 2,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -6764,8 +6763,8 @@
    "title": "A headline keeps the doubt of its fact, with a figure or without (answers the assignment)",
    "area": "engine/claims.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Comes in through PR 806. Corrected: true events were put in doubt when the fact also holds a forecast. Rupee weakens (closed down 0.1%, may weaken to 93) was rewritten to may weaken; the same with home loan rates; and a rule proposed in May that takes effect was called a proposal",
    "prs": [
@@ -6774,7 +6773,7 @@
    "outcome": null,
    "related": "A1-20261227-a-headline-states-as-fact-what-its-own-saved-fact-calls-an-e",
    "submitted_at": "2026-12-27T01:41:40+00:00",
-   "updated_at": "2026-12-27T04:00:35+00:00",
+   "updated_at": "2026-12-27T04:21:46+00:00",
    "revision": 1,
    "key": "ffba57199fb592ae",
    "files": {
@@ -6805,6 +6804,11 @@
      "status": "VERIFIED",
      "at": "2026-12-27T04:00:35+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-27T04:21:46+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -6813,8 +6817,8 @@
    "title": "The planner is told when two confirmed facts give one thing two growth rates (answers the assignment)",
    "area": "engine/clear_copy.py",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Comes in through PR 806, unchanged",
    "prs": [
@@ -6823,7 +6827,7 @@
    "outcome": null,
    "related": "A1-20261226-two-growth-rates-for-one-subject-on-different-slides-with-an",
    "submitted_at": "2026-12-27T01:13:45+00:00",
-   "updated_at": "2026-12-27T04:00:30+00:00",
+   "updated_at": "2026-12-27T04:21:46+00:00",
    "revision": 1,
    "key": "4b35e115252b085e",
    "files": {
@@ -6857,6 +6861,11 @@
      "status": "VERIFIED",
      "at": "2026-12-27T04:00:30+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-27T04:21:46+00:00",
+     "by": "account-1"
     }
    ]
   }
