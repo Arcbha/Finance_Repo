@@ -6,13 +6,18 @@
       "stage": "start",
       "at": "2026-12-24T10:35:37Z",
       "note": "/premarket 2026-12-24"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-27T01:24:21Z",
+      "note": "stale: dated 2026-12-24, more than 3 days old, left open at start"
     }
   ],
   "command": "/premarket 2026-12-24",
   "pipeline": "carousel",
-  "status": "open",
+  "status": "dead",
   "stage": "start",
-  "updated": "2026-12-24T10:35:37Z",
+  "updated": "2026-12-27T01:24:21Z",
   "branch": "main",
   "where": "github",
   "cost": {
@@ -40,5 +45,6 @@
     "failovers": 0,
     "finished": "2026-12-24T11:25:35+00:00",
     "kind": "premarket"
-  }
+  },
+  "dead_why": "stale: dated 2026-12-24, more than 3 days old, left open at start"
 }
