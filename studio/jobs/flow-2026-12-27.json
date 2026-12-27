@@ -6,13 +6,19 @@
    "stage": "start",
    "at": "2026-12-27T05:46:31Z",
    "note": "/flowviz 2026-12-27"
+  },
+  {
+   "stage": "facts",
+   "at": "2026-12-27T05:46:31Z"
   }
  ],
  "command": "/flowviz 2026-12-27",
  "pipeline": "reel",
  "status": "open",
- "stage": "start",
+ "stage": "facts",
  "updated": "2026-12-27T05:46:31Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "agent": "engine",
+ "progress": "1/4"
 }
