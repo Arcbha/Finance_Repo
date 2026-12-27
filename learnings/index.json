@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
   "ADAPTED": 1,
   "CLOSED": 97,
   "DEFERRED": 10,
+  "IMPLEMENTED": 1,
   "REJECTED": 4,
   "REVIEWED": 6,
   "WITHDRAWN": 3
@@ -6802,15 +6802,17 @@
    "title": "The planner is told when two confirmed facts give one thing two growth rates (answers the assignment)",
    "area": "engine/clear_copy.py",
    "priority": "P1",
-   "status": "ACCEPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ACCEPTED",
    "reason": "Comes in through PR 806, unchanged",
-   "prs": [],
+   "prs": [
+    806
+   ],
    "outcome": null,
    "related": "A1-20261226-two-growth-rates-for-one-subject-on-different-slides-with-an",
    "submitted_at": "2026-12-27T01:13:45+00:00",
-   "updated_at": "2026-12-27T03:02:04+00:00",
+   "updated_at": "2026-12-27T03:15:03+00:00",
    "revision": 1,
    "key": "4b35e115252b085e",
    "files": {
@@ -6833,6 +6835,11 @@
     {
      "status": "ACCEPTED",
      "at": "2026-12-27T03:02:04+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-27T03:15:03+00:00",
      "by": "account-1"
     }
    ]
