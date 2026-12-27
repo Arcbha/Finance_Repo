@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-github-fired-29-of-247-timers-on-26-december-a-parked-build",
+ "history": [
+  {
+   "at": "2026-12-27T01:14:19+00:00",
+   "status": "VERIFIED",
+   "main_commit": "41b700fbe44958c31473ef935c1f448e6c470831",
+   "reason": "Offline: the new loop of cover-timer.yml was run with a stand-in clock and stand-in GitHub calls. A build parked for 3,000 s is started at 3,000 s; a cover pick and two parked builds are each started at their own time; one parked past the job's limit is handed to a fresh timer; with nothing waiting it stops. waiting() ranks a due build by age (read, test_parked_timer.py passes). No real parked build has used it yet: the timer has not run since 24 December.",
+   "after": 3
+  }
+ ]
+}
