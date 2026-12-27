@@ -1,0 +1,24 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "copy: slide 3: US-China trade truce lifting US shares is told twice (slides [2, 3]): remove it here and say something new from the slide's facts [repair refused: lost figure(s) ['0.71']; adds: 500  appears in both ‘S&P 500 gains 52.66 points from previous clo’ and ‘The S&P 500 ended at 7,431.10 on 24 December’]"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 54.5,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v6/audit.txt": "0d28ebc8fcd7855f5cbecd0e78a51fff5f86af44b08d5f81fb75abbd33eee799"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v6/desk.md": "b15f0f3f486b452c2811f5dff8da24995311fac5640507648c4b108987eeca35",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v6/cold-read.json": "2d5291175e72d8f2585c7a3ce5de24148cc7948dbcc917c86884a710864ba7ae"
+  },
+  "at": "2026-12-27T09:33:04+00:00",
+  "req": "build-20261227-143751-evening-2026-12-27-v6",
+  "attempt": "52086938935.1"
+}

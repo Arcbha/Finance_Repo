@@ -1,0 +1,21 @@
+{
+  "step": "render",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 56.9,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v6/carousel.json": "0d90c1c6457ae280ecb6f0e5ccc2a59ea97f4c71e0bb68f6c8100b7c446978a1"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v6/audit.txt": "a2a7abf2d9b2cdaf4e51d4058f930073ad60bc3e3feb90caeee1554dac669b67"
+  },
+  "at": "2026-12-27T09:30:16+00:00",
+  "req": "build-20261227-143751-evening-2026-12-27-v6",
+  "attempt": "52086938935.1"
+}

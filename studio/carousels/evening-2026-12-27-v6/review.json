@@ -1,0 +1,46 @@
+{
+ "slug": "evening-2026-12-27-v6",
+ "export": "7cc704bb1b929ba3",
+ "defects": [
+  {
+   "slide": 1,
+   "area": "reader",
+   "what": "“A longer trade truce helped US shares. Markets largely expect a quarter-point rate hike in January.”: The cover does not say who the truce is between or whose rate is expected to rise, and the second sentence does not connect to why the Dow rose."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“Dow gains 0.86% vs previous close on 24 December”: At first read I could not tell whether 24 December was the day of the gain or the date of the previous close."
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "Make the date clearly the day of the gain, and replace 'tech gains' with the supported very large companies."
+  },
+  {
+   "slide": 3,
+   "area": "repeat",
+   "what": "US-China trade truce lifting US shares told on slides [2, 3]: Slide 3 gives the same reason for the rise again without adding anything about the truce."
+  },
+  {
+   "slide": 4,
+   "area": "desk",
+   "what": "Remove the false claim that the Nasdaq Composite holds mostly very large companies."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“Through Wednesday's close, Indian retail investors in semiconductor-linked stocks saw the US chip index fall.”: The sentence is tangled: I had to guess why Indian investors are part of what happened, and no reason is given for the chip fall right after slides about tech-led gains."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“Indian investors who own shares linked to chips should note this weak start.”: I could not tell what 'weak start' is the start of, since the headline is about a fall over the week, or which shares count as linked to chips."
+  },
+  {
+   "slide": 5,
+   "area": "desk",
+   "what": "Untangle the dek, date Wednesday, drop 'weak start' and explain semiconductor-linked stocks."
+  }
+ ]
+}

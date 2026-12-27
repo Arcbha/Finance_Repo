@@ -19,7 +19,7 @@
 HOOK: Why did the Dow rise on Christmas Eve?
 LOCK-IN (contrast): US shares rose even with a rate hike still expected.
 BODY 1 — slides 4 — insight: Gains in very large companies can lift a broad index without every industry rising.
-REHOOK 1: The rise in big stocks tells only part of the story.
+REHOOK 1: It rose 158.19 points to 25,187.15 on 24 December 2026.
 BODY 2 — slides 5, 6 — insight: Chip stocks were down for the week through Wednesday even as the broader market was up for the year.
 CLOSING: Watch whether the Federal Reserve delivers the increase markets expect.
 CTA: Follow The Rupee Magazine for how US rates affect shares.

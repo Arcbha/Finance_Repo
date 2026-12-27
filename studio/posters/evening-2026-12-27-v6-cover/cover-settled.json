@@ -1,0 +1,170 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The truce ribbon",
+   "idea": "Two dancers, one in cobalt and one in raspberry, hold the ends of one huge ribbon. The two sides of the trade truce keep hold of the same cloth, and it lifts between them as US shares did.",
+   "beats": "The eye lands on the lifted ribbon, reads the two colours as two sides, then drops to the question and the dek.",
+   "alt": "Illustration of two dancers, one in blue and one in red, lifting a very broad two-coloured ribbon between them on a pale green ground.",
+   "art": {
+    "prompt": "Contemporary flat gouache editorial illustration, portrait 4:5. In the upper half of the frame, two graceful invented adult dancers face each other at the far left and far right edges, one in a plain cobalt blue costume, one in a plain raspberry red costume, each with small sprigs of fir tucked in the hair. Between them they hold the two ends of one enormous broad ribbon, as wide as a bedsheet, cobalt blue on the left half turning raspberry red on the right half, billowing upward in one high generous arch that fills most of the upper half. Bold simplified shapes, long sweeping curves, light paper grain, bright even daylight. The dancers' feet end just above the middle of the picture. The entire lower 53 percent of the frame is empty, flat, uninterrupted pistachio green, and the top 9 percent is also calm flat pistachio green. No flags, no text, no letters, no logos.",
+    "ref": [
+     "studio/editor-assets/evening-2026-12-27-v6/taste-20261128-191440-shots-42-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "27 December · Evening",
+    "x": 60,
+    "y": 664,
+    "size": 28,
+    "w": 352,
+    "plate": "base"
+   },
+   "claim": {
+    "lines": [
+     "Why did the",
+     "Dow *rise* on",
+     "Christmas Eve?"
+    ],
+    "x": 60,
+    "y": 730,
+    "w": 760,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "A longer trade truce helped US shares.",
+     "Markets largely expect a",
+     "quarter-point rate hike in January."
+    ],
+    "x": 60,
+    "y": 1050,
+    "w": 966,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat gouache editorial illustration",
+     "kept": "The ribbon dance: bright flat costumes, a long sweeping curve and a light, open ground.",
+     "fresh": "Two dancers share one cloth-wide ribbon in two colours, so the dance becomes the trade truce. The picture sits above and all the words sit below."
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-09",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-25"
+     ],
+     "chose": null,
+     "why": "The ribbon dancer (shots-42) is the closest fit and its editor note is about dancing to news. But its ribbons run through the space the words need, and one lone dancer cannot show a truce between two sides. It serves as taste only.",
+     "taste": {
+      "from": "20261128-191440-shots-42",
+      "took": "The looping ribbon as the main line of the picture, the dancer's stretched pose and the flat bright colour."
+     }
+    }
+   },
+   "motion": {
+    "action": "The broad ribbon swells upward between the two dancers and settles back to its arch in one slow, steady repeating breath.",
+    "still": "The dancers stay in their poses; the plain background, label, claim and dek do not move."
+   },
+   "echo": {
+    "element": "The two dancers and their shared blue and red ribbon",
+    "s3": "Seen from the side, both dancers leap the same way, the ribbon stretched longer and streaming high behind them."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The fir on Wall Street",
+   "idea": "A towering Christmas fir stands before a columned exchange building, wrapped in one wide ribbon that is blue on one side and red on the other. The holiday, the market and the truce share one picture.",
+   "beats": "The large question reads down the left while the fir climbs the right edge, then the dek answers at the foot.",
+   "alt": "Photographic collage of a tall fir tree wrapped in a wide blue and red ribbon, in front of a columned stone building on a pale green ground.",
+   "art": {
+    "prompt": "Photographic cut-out collage, portrait 4:5. On the right 38 percent of the frame, a towering real photographed fir tree, dense deep evergreen branches, rising from the bottom edge almost to the top, its right side cropped by the frame edge. One very wide satin ribbon winds around the tree, cobalt blue on one stretch and raspberry red on the other. Behind the tree, at the far right edge only, a slice of a grand neoclassical stone building with tall fluted columns, in cool pale grey. Crisp scissor-cut edges, fine print grain, clear winter daylight. The entire left 60 percent of the frame, from top to bottom, is empty, flat, uninterrupted pistachio green paper, with no branches, shadows or objects entering it. The top 9 percent is calm. No people, no flags, no text, no letters, no logos.",
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "27 December · Evening",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 352,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Why did the",
+     "Dow *rise* on",
+     "Christmas",
+     "Eve?"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 560,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "A longer trade truce",
+     "helped US shares.",
+     "Markets largely expect a",
+     "quarter-point rate hike",
+     "in January."
+    ],
+    "x": 60,
+    "y": 930,
+    "w": 540,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Photographic cut-out collage",
+     "kept": "The taste sheet's collage habit: a real object with cut edges on flat, confident colour.",
+     "fresh": "A full-height fir on the right edge, with the question running down the left and the dek held apart at the foot."
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-09",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-25"
+     ],
+     "chose": null,
+     "why": "This option is the wild one, so it needs its own photographic picture. None of the offered artworks shows Christmas on Wall Street.",
+     "taste": {
+      "from": "20261207-172447-shots-13",
+      "took": "The collage style: cut-out pictures set on a clean flat ground."
+     }
+    }
+   },
+   "motion": {
+    "action": "The tall crown of the fir sways gently from its trunk and eases back upright, the wide ribbon moving with it, in one slow, steady repeating cycle.",
+    "still": "The stone columns, the plain background, the label, claim and dek do not move."
+   },
+   "echo": {
+    "element": "The fir tree with its wide blue and red ribbon",
+    "s3": "The fir leans on a low cart as its long ribbon, pulled taut from above, hoists it upright."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells the cause as well as the date: two sides hold one ribbon and it rises. The ribbon is also a large, simple thing to animate. Option c sets Christmas on Wall Street quickly, but the truce is only a detail on the tree."
+}

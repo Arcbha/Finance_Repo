@@ -1,0 +1,107 @@
+{
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-27T09:32:10+00:00",
+   "req": "build-20261227-143751-evening-2026-12-27-v6",
+   "attempt": "52086938935.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-27T09:33:04+00:00",
+   "req": "build-20261227-143751-evening-2026-12-27-v6",
+   "attempt": "52086938935.1",
+   "action": "full",
+   "slides": [],
+   "engine": "2164b73b3c0f",
+   "files": {
+    "01.mp4": "483c084d3183cd655d933ddcf0a8049cad23e53ddb3cfa3ee3997c3c0396c723",
+    "02.png": "9a0273bf6053343ed2293e890675ba335e4671092c27faa5ad1d4e9c49224330",
+    "03.png": "b689e60c9acc80e9fff72a0d15424236b8b03f52840ac569e0772ef5bb1436ee",
+    "04.png": "6a20d11b353e82a973f5e229caffed1331827b3e7c974f88e08f1a92fe3a9399",
+    "05.png": "f5a58eed08472b9786dcafa7c7fa8b4cae225366cbd666685dba68bf0e5691e3",
+    "06.png": "5c77b8c91fd343f063df681394856b4cfdf0a82bf639592d56c7b23b67a21221",
+    "07.png": "d76de4ce2994ab0985730d65a845ce3386f2ccf0f69cc4bcbf157d42765b21ec",
+    "08.png": "d6a6970d9cfbee108b1fa8de00269407aec34c2e2e6b5797a2bf3376013282ce"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-repeat",
+     "slide": 3,
+     "what": "US-China trade truce lifting US shares is told twice (slides [2, 3]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Remove the false claim that the Nasdaq Composite holds mostly very large companies."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Untangle the dek, date Wednesday, drop 'weak start' and explain semiconductor-linked stocks."
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Make the date clearly the day of the gain, and replace 'tech gains' with the supported very large companies."
+    }
+   ],
+   "asked": [
+    [
+     1,
+     "A longer trade truce helped US shares. Markets largely expect a quarter-point rate hike in January."
+    ],
+    [
+     2,
+     "Dow gains 0.86% vs previous close on 24 December"
+    ],
+    [
+     5,
+     "Through Wednesday's close, Indian retail investors in semiconductor-linked stocks saw the US chip index fall."
+    ],
+    [
+     5,
+     "Indian investors who own shares linked to chips should note this weak start."
+    ]
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-27T09:34:54+00:00",
+   "req": "build-20261227-143751-evening-2026-12-27-v6",
+   "attempt": "52086938935.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: heading, dek, copy rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 1: cover dek: “A longer trade truce helped US shares. Markets largely expect a quarter-point rate hike in January.” → “A longer US-China trade truce helped US shares. Markets expect a quarter-point US rate hike.”"
+   ],
+   "open": [
+    {
+     "id": "s3-copy-repeat",
+     "slide": 3,
+     "what": "US-China trade truce lifting US shares is told twice (slides [2, 3]): remove it here and say something new from the slide's facts [repair refused: lost figure(s) ['0.71']; adds: 500  appears in both ‘S&P 500 gains 52.66 points from previous clo’ and ‘The S&P 500 ended at 7,431.10 on 24 December’]"
+    }
+   ],
+   "asked": true,
+   "files": {
+    "01.mp4": "4e450d461bd8236a2c966e512fedcabbae827029fc5812153409f7b57f073b39",
+    "02.png": "31c53e76fe160a59e58299c8ef2574a24ba7bbe9ebce3ce43cd1cfd9346d1c74",
+    "03.png": "b689e60c9acc80e9fff72a0d15424236b8b03f52840ac569e0772ef5bb1436ee",
+    "04.png": "ac592d08f84eecd3768c77b846b7b9ccc4fc433fc41fc6582f9a63e94a9261a0",
+    "05.png": "ef2a28bfaec0ad6d873898d84775ab1f4b6c8fbd268368d829c022823a5bd874",
+    "06.png": "5c77b8c91fd343f063df681394856b4cfdf0a82bf639592d56c7b23b67a21221",
+    "07.png": "d76de4ce2994ab0985730d65a845ce3386f2ccf0f69cc4bcbf157d42765b21ec",
+    "08.png": "d6a6970d9cfbee108b1fa8de00269407aec34c2e2e6b5797a2bf3376013282ce"
+   }
+  }
+ ]
+}

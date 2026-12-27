@@ -1,0 +1,46 @@
+{
+ "at": "2026-12-27T09:34:54+00:00",
+ "req": "build-20261227-143751-evening-2026-12-27-v6",
+ "attempt": "52086938935.1",
+ "asked": true,
+ "stages": {
+  "review": {
+   "status": "done",
+   "blocked": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fixed": [
+    "slide 2: heading, dek, copy rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 1: cover dek: “A longer trade truce helped US shares. Markets largely expect a quarter-point rate hike in January.” → “A longer US-China trade truce helped US shares. Markets expect a quarter-point US rate hike.”"
+   ],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 3,
+     "what": "US-China trade truce lifting US shares is told twice (slides [2, 3]): remove it here and say something new from the slide's facts [repair refused: lost figure(s) ['0.71']; adds: 500  appears in both ‘S&P 500 gains 52.66 points from previous clo’ and ‘The S&P 500 ended at 7,431.10 on 24 December’]",
+     "drop": []
+    }
+   ],
+   "asked": true,
+   "retry": false,
+   "seen": {
+    "01.mp4": "483c084d3183cd655d933ddcf0a8049cad23e53ddb3cfa3ee3997c3c0396c723",
+    "02.png": "9a0273bf6053343ed2293e890675ba335e4671092c27faa5ad1d4e9c49224330",
+    "03.png": "b689e60c9acc80e9fff72a0d15424236b8b03f52840ac569e0772ef5bb1436ee",
+    "04.png": "6a20d11b353e82a973f5e229caffed1331827b3e7c974f88e08f1a92fe3a9399",
+    "05.png": "f5a58eed08472b9786dcafa7c7fa8b4cae225366cbd666685dba68bf0e5691e3",
+    "06.png": "5c77b8c91fd343f063df681394856b4cfdf0a82bf639592d56c7b23b67a21221",
+    "07.png": "d76de4ce2994ab0985730d65a845ce3386f2ccf0f69cc4bcbf157d42765b21ec",
+    "08.png": "d6a6970d9cfbee108b1fa8de00269407aec34c2e2e6b5797a2bf3376013282ce"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}

@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The truce ribbon",
+   "idea": "Two dancers, one in cobalt and one in raspberry, hold the ends of one huge ribbon. The two sides of the trade truce keep hold of the same cloth, and it lifts between them as US shares did.",
+   "beats": "The eye lands on the lifted ribbon, reads the two colours as two sides, then drops to the question and the dek.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-27-v6-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-27-v6-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The fir on Wall Street",
+   "idea": "A towering Christmas fir stands before a columned exchange building, wrapped in one wide ribbon that is blue on one side and red on the other. The holiday, the market and the truce share one picture.",
+   "beats": "The large question reads down the left while the fir climbs the right edge, then the dek answers at the foot.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-27-v6-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-27-v6-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells the cause as well as the date: two sides hold one ribbon and it rises. The ribbon is also a large, simple thing to animate. Option c sets Christmas on Wall Street quickly, but the truce is only a detail on the tree."
+}

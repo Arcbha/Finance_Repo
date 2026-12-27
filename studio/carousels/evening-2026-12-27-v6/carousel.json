@@ -5,17 +5,33 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F02",
-      "dek": "The trade truce extension helped US shares, but rising prices didn't settle the interest rate outlook.",
+      "dek": "A longer US-China trade truce helped US shares. Markets expect a quarter-point US rate hike.",
       "picture": {
         "subject": "New York Stock Exchange trading floor",
         "kind": "market",
         "why": "Place the story in the US stock market without visible signs or screen text."
       },
       "title": "Why did the Dow rise on Christmas Eve?",
-      "sub": "The trade truce extension helped US shares, but rising prices didn't settle the interest rate outlook.",
+      "sub": "A longer US-China trade truce helped US shares. Markets expect a quarter-point US rate hike.",
       "fact": "F02 | The Dow Jones Industrial Average rose 432.16 points, or 0.86%, to 50,538.62 on 24 December 2026. | Indian retail investors with US market exposure | S01 | — | OK · values +0.86% 0.86% 01 02 1 2 2026 24 432.16 50,538.62",
       "layout": "full-bleed-caption",
-      "medium": "chart"
+      "medium": "chart",
+      "palette": {
+        "ground": "#C4E6A6",
+        "accent": "#0B5D3B"
+      },
+      "poster": "evening-2026-12-27-v6-cover",
+      "chromeColors": {
+        "wm": "#14213D",
+        "brand": "#14213D",
+        "swipe": "#14213D",
+        "wmBg": "#C4E6A6",
+        "swipeBg": "#C4E6A6"
+      },
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/evening-2026-12-27-v6-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -23,10 +39,10 @@
       "cite": "F02",
       "who": "Indian retail investors in semiconductor-linked stocks",
       "whoTold": true,
-      "dek": "US shares rose even with a rate hike still expected. Trade news offered a separate reason for buying.",
+      "dek": "The Dow tracks a group of large US companies. It rose although markets expect a January rate hike.",
       "block": "para",
       "copy": [
-        "Big US tech gains and a longer US-China trade truce lifted the Dow Jones Industrial Average 432.16 points to 50,538.62."
+        "Very large companies gained, and the US-China trade truce was extended. The Dow Jones Industrial Average rose 432.16 points to 50,538.62."
       ],
       "picture": {
         "subject": "The New York Stock Exchange trading floor with traders at their posts",
@@ -34,7 +50,7 @@
         "why": "It shows the US market where the Dow is priced",
         "medium": "editorial photograph"
       },
-      "heading": "Dow gains 0.86% vs previous close on 24 December",
+      "heading": "Dow gains 0.86% on 24 December",
       "fact": "F02 | The Dow Jones Industrial Average rose 432.16 points, or 0.86%, to 50,538.62 on 24 December 2026. | Indian retail investors with US market exposure | S01 | — | OK · values +0.86% 0.86% 01 02 1 2 2026 24 432.16 50,538.62",
       "slot": "data",
       "kind": "number",
@@ -44,14 +60,31 @@
       "layout": "numeral-bleed",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "Dow gains 0.86% vs previous close on 24 December",
-        "dek": "US shares rose even with a rate hike still expected. Trade news offered a separate reason for buying."
+        "heading": "Dow gains 0.86% on 24 December",
+        "dek": "The Dow tracks a group of large US companies. It rose although markets expect a January rate hike."
       },
       "blockFixed": true,
       "kicker": "Dow closes up",
       "art": "Wide view of the New York Stock Exchange trading floor, traders in blue jackets at wooden posts, glass and steel building facade, warm morning light through tall windows, floor foreground, photojournalism. No readable text, no numbers, no names, no logos.",
       "motif": "trading floor in morning light",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFCF8",
+        "accent": "#0B5D3B"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v6/assets/seedream/evening-2026-12-27-v6-s2.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v6/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#14213D",
+        "brand": "#0B5D3B",
+        "swipe": "#44536B",
+        "wmBg": "#FAFCF8",
+        "swipeBg": "#FAFCF8"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -88,9 +121,36 @@
       },
       "blockFixed": true,
       "kicker": "US market close",
-      "art": "Elevated view of a container port, rows of stacked shipping containers, gantry cranes above, calm sea behind, late afternoon light, concrete and water ground, photojournalism. No readable text, no numbers, no names, no logos.",
+      "art": "Close view of The two dancers and their shared blue and red ribbon: Seen from the side, both dancers leap the same way, the ribbon stretched longer and streaming high behind them. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Elevated view of a container port, rows of stacked shipping containers, gantry cranes above, calm sea behind, late afternoon light, concrete and water ground, photojournalism. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
       "motif": "container cranes at dusk",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E3F2D3",
+        "accent": "#0B5D3B"
+      },
+      "coverEcho": {
+        "element": "The two dancers and their shared blue and red ribbon",
+        "cover": "Illustration of two dancers, one in blue and one in red, lifting a very broad two-coloured ribbon between them on a pale green ground",
+        "s3": "Seen from the side, both dancers leap the same way, the ribbon stretched longer and streaming high behind them",
+        "context": "S&P 500 gains 52.66 points from previous close"
+      },
+      "followCarrier": "The two dancers and their shared blue and red ribbon: Seen from the side, both dancers leap the same way, the ribbon stretched longer and streaming high behind them",
+      "artRefs": [
+        "studio/posters/evening-2026-12-27-v6-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v6/assets/seedream/evening-2026-12-27-v6-s3.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v6/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#14213D",
+        "brand": "#0B5D3B",
+        "swipe": "#14213D",
+        "wmBg": "#E3F2D3",
+        "swipeBg": "#E3F2D3"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -101,7 +161,7 @@
       "dek": "On Christmas Eve, gains in very large companies helped pull the index higher.",
       "block": "para",
       "copy": [
-        "The tech-heavy index holds mostly very large companies. It rose 158.19 points to 25,187.15, a rise from the previous close on 24 December 2026."
+        "The Nasdaq Composite has many technology companies. It rose 158.19 points to 25,187.15 on 24 December 2026."
       ],
       "picture": {
         "subject": "A Nasdaq-listed tech company's data centre server racks",
@@ -125,17 +185,34 @@
       "kicker": "Nasdaq Composite close",
       "art": "Interior of a data centre, tall server racks in neat rows, tiny indicator lights, cool blue-white overhead light, reflective floor, photojournalism. No readable text, no numbers, no names, no logos.",
       "motif": "server rack lights",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFCF8",
+        "accent": "#0B5D3B"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v6/assets/seedream/evening-2026-12-27-v6-s4.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v6/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#14213D",
+        "brand": "#0B5D3B",
+        "swipe": "#44536B",
+        "wmBg": "#FAFCF8",
+        "swipeBg": "#FAFCF8"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
       "component": "BODY 2",
       "cite": "F06",
       "who": "Indian retail investors in semiconductor-linked stocks",
-      "dek": "Through Wednesday's close, Indian retail investors in semiconductor-linked stocks saw the US chip index fall.",
+      "dek": "This US index tracks chip makers. It had fallen this week by Wednesday's close, 23 December.",
       "block": "para",
       "copy": [
-        "The chip index tracks US semiconductor makers. Indian investors who own shares linked to chips should note this weak start."
+        "This matters for Indian retail investors in semiconductor-linked stocks, meaning shares tied to the chip business."
       ],
       "picture": {
         "subject": "A semiconductor wafer in a cleanroom fabrication machine",
@@ -153,13 +230,30 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Philadelphia Semiconductor Index drops more than 3% for the week",
-        "dek": "Through Wednesday's close, Indian retail investors in semiconductor-linked stocks saw the US chip index fall."
+        "dek": "This US index tracks chip makers. It had fallen this week by Wednesday's close, 23 December."
       },
       "blockFixed": true,
       "kicker": "US chip index",
       "art": "Cleanroom scene, a technician in a white clean suit holding a silicon wafer under yellow light, fabrication machine behind, glossy floor, photojournalism. No readable text, no numbers, no names, no logos.",
       "motif": "yellow cleanroom light",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EDEFF2",
+        "accent": "#A12A4B"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v6/assets/seedream/evening-2026-12-27-v6-s5.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v6/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#14213D",
+        "brand": "#A12A4B",
+        "swipe": "#44536B",
+        "wmBg": "#EDEFF2",
+        "swipeBg": "#EDEFF2"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -193,7 +287,24 @@
       "kicker": "Broad US index",
       "art": "City skyline at sunrise with a hospital block on the left and a power plant with cooling towers on the right, warm light on glass and concrete, open street ground, photojournalism. No readable text, no numbers, no names, no logos.",
       "motif": "sunrise over sectors",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E3F2D3",
+        "accent": "#0B5D3B"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v6/assets/seedream/evening-2026-12-27-v6-s6.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v6/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#14213D",
+        "brand": "#0B5D3B",
+        "swipe": "#000000",
+        "wmBg": "#E3F2D3",
+        "swipeBg": "#E3F2D3"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -226,7 +337,24 @@
       "kicker": "January rate call",
       "art": "Exterior of a white marble neoclassical central bank building on a broad avenue, columns and steps, pale winter light, pavement foreground, photojournalism. No readable text, no numbers, no names, no logos.",
       "motif": "marble columns in winter light",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFCF8",
+        "accent": "#A12A4B"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v6/assets/seedream/evening-2026-12-27-v6-s7.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v6/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#14213D",
+        "brand": "#A12A4B",
+        "swipe": "#14213D",
+        "wmBg": "#FAFCF8",
+        "swipeBg": "#FAFCF8"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "end",
@@ -246,7 +374,21 @@
       "follow": true,
       "cta": "See why shares can rise while borrowing looks set to get costlier.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#E3F2D3",
+        "accent": "#0B5D3B"
+      },
+      "src": "studio/carousels/evening-2026-12-27-v6/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#14213D",
+        "brand": "#0B5D3B",
+        "swipe": "#14213D",
+        "wmBg": "#E3F2D3",
+        "swipeBg": "#E3F2D3"
+      },
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {
@@ -312,5 +454,9 @@
   "engineFields": true,
   "acronyms": [
     "CME"
-  ]
+  ],
+  "artShelf": {
+    "bookmark": "none",
+    "why": "The ribbon dancer (shots-42) is the closest fit and its editor note is about dancing to news. But its ribbons run through the space the words need, and one lone dancer cannot show a truce between two sides. It serves as taste only."
+  }
 }

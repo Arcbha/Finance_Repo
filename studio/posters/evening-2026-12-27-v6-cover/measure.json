@@ -1,0 +1,189 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "27 December · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 412,
+   "t": 664,
+   "b": 698,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Why did the",
+   "px": 96,
+   "l": 60,
+   "r": 820,
+   "t": 730,
+   "b": 826,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Dow rise on",
+   "px": 96,
+   "l": 60,
+   "r": 820,
+   "t": 826,
+   "b": 922,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Christmas Eve?",
+   "px": 96,
+   "l": 60,
+   "r": 820,
+   "t": 922,
+   "b": 1018,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "A longer US-China trade truce",
+   "px": 44,
+   "l": 60,
+   "r": 1026,
+   "t": 1050,
+   "b": 1103,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "helped US shares. Markets expect",
+   "px": 44,
+   "l": 60,
+   "r": 1026,
+   "t": 1103,
+   "b": 1156,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "a quarter-point US rate hike.",
+   "px": 44,
+   "l": 60,
+   "r": 1026,
+   "t": 1156,
+   "b": 1209,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 595.328125,
+   "t": 720,
+   "b": 836,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 279.484375,
+   "t": 816,
+   "b": 932,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 279.484375,
+   "r": 447.96875,
+   "t": 816,
+   "b": 932,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 447.96875,
+   "r": 580.34375,
+   "t": 816,
+   "b": 932,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 761.6875,
+   "t": 912,
+   "b": 1028,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}
