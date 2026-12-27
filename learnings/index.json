@@ -7142,6 +7142,16 @@
    "assigned_at": "2026-12-27T01:07:42+00:00"
   },
   {
+   "id": "A1-20261227-a-plan-with-a-story-of-six-facts-stops-on-repeats-that-code",
+   "title": "A plan with a story of six facts stops on repeats that code could have settled (stock split, evening-2026-12-27-v3)",
+   "area": "engine/editorial_coordinator.py, engine/clear_copy.py, engine/edition_plan.py",
+   "priority": "P1",
+   "status": "ASSIGNED",
+   "owner": "account-2",
+   "finding": null,
+   "assigned_at": "2026-12-27T05:06:39+00:00"
+  },
+  {
    "id": "A1-20261227-read-the-five-fresh-stories-as-they-land-and-hold-engine-cha",
    "title": "Read the five fresh stories as they land, and hold engine changes until all five have run",
    "area": "studio/carousels, engine (reading; fixes held)",
