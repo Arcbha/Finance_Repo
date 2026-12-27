@@ -931,7 +931,35 @@
     ]
    },
    "state": "ready",
-   "issues": []
+   "issues": [],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.9
+     }
+    },
+    "tokens": {
+     "input": 8,
+     "output": 7907,
+     "cache_read": 0,
+     "cache_write": 31074,
+     "total": 38989
+    },
+    "minutes": 0.9,
+    "failovers": 0,
+    "finished": "2026-12-27T07:14:49+00:00",
+    "kind": "evening",
+    "total_pct": 2.0,
+    "runs": 2
+   }
   },
   {
    "slug": "evening-2026-12-27-v2",
