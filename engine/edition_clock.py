@@ -108,7 +108,7 @@ def line(slug):
         return ""
     today = "" if c["last_session"] == c["publication_date"] else " Today has no close yet: call that close yesterday's or by its date, never today's."
     return (f"DATES: this post is for {day_text(c['publication_date'])}, {SAID[c['market_state']]}. "
-            f"The last finished session is {day_text(c['last_session'])}.{today} Nothing after {c['data_cutoff'][11:16]} IST that day is known.")
+            f"The last trading day was {day_text(c['last_session'])}.{today} Nothing after {c['data_cutoff'][11:16]} IST that day is known.")
 
 
 TODAYS_CLOSE = re.compile(r"(?i)\btoday[’']s\s+(?:\w+\s+)?close\b|\bclosed\b[^.!?;]{0,60}\btoday\b|\btoday\b[^.!?;]{0,40}\bclosed\b")

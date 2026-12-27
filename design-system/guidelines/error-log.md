@@ -4022,3 +4022,56 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: news/inbox/evening-2026-12-08 has a file name ("article-lead.md") among its leads. `article.read_leads` asked for it as a web page, and the error ended the run before anything was committed.
 - Rule: a lead that is no link is named and passed over; one bad entry never stops the others.
 - Check: engine/test_article_leads.py.
+
+## E-596 · 2026-12-27 · Two bought covers were refused because one word stood over a palm trunk
+- Symptom: evening-2026-12-27-v2 stopped at its cover options on the first build: "local contrast below 4.5:1 on ‘to $700.87 billion by 18 December.’". Both pictures were bought; the other option passed.
+- Cause: `cover_build.settle` measures the ground under a whole block. One word ("to") over the trunk at the page's edge is lost in that measure, and the pixel gate, which reads small tiles, refuses it.
+- Rule: settle reads each line in the gate's own tiles. All words step in together to the first place where they read with air around them, the second line down to 40 px where that makes the room; no room for that: a plate.
+- Measured on 68 saved cover options of 34 posts: it moves this one and one option that was not chosen (PhonePe, option c). The stopped cover passes the real gate with the words 54 px further in and no plate.
+- Check: engine/test_step_in.py.
+
+## E-597 · 2026-12-27 · A plan was refused because three true facts had been thrown away
+- Symptom: evening-2026-12-27-v3 stopped at its plan after two calls to the planner (22,031 tokens): "slide 5 says slide 4 again". Its record date, its one-year rise and its 52-week low were missing from the confirmed facts, so two slides had to share one.
+- Cause: the title began "Stock split: …", so "stock" was taken for the article's own matter, as gold is in a gold story, and "the stock has surged 40%" was no longer the company's. And a day that was moved is told in two sentences, the new day in one and the old one in the next; the check wanted both in one.
+- Rule: stock, share, scrip, company and firm are never a matter apart from the company. A moved day may stand in two neighbouring sentences when one tells the new day as moved to and the other the old one as the earlier one; swapped, changed or denied days are still refused.
+- Measured on the 406 saved facts of 45 posts: these three change and nothing else.
+- Check: engine/test_moved_day.py.
+
+## E-598 · 2026-12-27 · A bought cover was refused for a headline 17 px too tall
+- Symptom: evening-2026-12-27-v7 stopped at its cover options: "headline occupies over 32% of the cover height". Both pictures were bought.
+- Cause: the free check before the purchase measured the headline's block (three lines of 140 px, 420 px). The gate after it measures the letters' own boxes, about 449 px of the 432 allowed.
+- Rule: the free check measures as the gate does, and sets the type smaller (140 to 131 px here) before a picture is bought.
+- Check: engine/test_fresh_five.py.
+
+## E-599 · 2026-12-27 · Three paid answers were thrown away because none was right as a whole
+- Symptom: evening-2026-12-27-v6 stopped at its slide words. Slide 5 said its figure twice in every answer; slide 7 was too long and gave "0.25", which its fact does not print.
+- Cause: each answer was judged only whole. A good dek stood in one and a good body in another.
+- Rule: before a post stops, code puts the slide together from whole sentences the answers and the plan already hold. The heading stays, a locked dek too; a sentence that points at one that went, or loses a "not" or "may", is no choice; every check has to pass.
+- Check: engine/test_fresh_five.py.
+
+## E-600 · 2026-12-27 · Sub-headings glued to the next sentence cost a post its facts
+- Symptom: evening-2026-12-27-v4 lost three of ten true facts (TCS, HCL Technologies, ONGC), and its slides told about dividends without the figures. Reader score 2.
+- Cause: the page came as "TCSTCS shares closed …" and "share price trendShares of HCLTech …". The figure belonged to a name nobody has. 66 of 173 saved articles have such places.
+- Rule: a sub-heading is let go of the sentence behind it where both halves are words the article prints alone. "HCLTech" and "HCL Technologies" are one name when the article prints both. "Whereas" is no name.
+- Measured on the 430 saved facts of 48 posts: six change, all from lost to confirmed.
+- Check: engine/test_fresh_five.py.
+
+## E-601 · 2026-12-27 · The cover director was never told what the review refuses as seen before
+- Symptom: evening-2026-12-27-v4: the bought cover was refused for "dateline plate over a headline stacked at the cover's foot", which was on the list of resting elements before the cover was ordered.
+- Cause: the director's prompt read that list from fresh-brief.md, which no step writes any more, so it said "none". The printed brief gave numbers in place of names.
+- Rule: the prompt names the resting elements itself, from the same list the review uses.
+- Check: engine/test_fresh_five.py.
+
+## E-602 · 2026-12-27 · A slide said "That range" and had no range
+- Symptom: the first review of evening-2026-12-27-v4 read twelve unclear lines and gave 2 of 5. "That range is the amount each share received" stood on a slide without a range; "a refiner" was a company the reader had not met; "shows this next" spoke of the post.
+- Cause: the writer had printed the range. Our own shortening took that sentence out, for being the longest way to the word limit, and left the one that points at it. The other lines came from the plan's lead-on lines. "Finished session" was our own prompt's wording.
+- Rule: a shortening takes the sentence with the slide's only figure last, and never one that the next sentence points at. A body sentence that points at nothing goes when another is left; "a refiner" becomes the company of the next slide when that slide calls it so. What code can't settle is a hint to the writer, never a stop.
+- Measured on 1,799 saved slide versions of 110 posts: none is named, so the fault is rare and the check raises no false alarm there.
+- Check: engine/test_points_at_nothing.py.
+
+## E-603 · 2026-12-27 · A plan stopped on faults that were none
+- Symptom: evening-2026-12-27-v3 stopped after two planner calls (20,151 tokens) with one fact on two slides while another had none.
+- Cause: the step that gives such a slide the untold fact (E-515) was undone because the move left slide 2 without its group's name, a wording point the slide words call settles. The second call had been bought partly by two false faults: "₹3,225.70" for a fact that prints "₹3225.70", and "touched ₹4,160.25" because "touched" was held to own the 52 of "52-week high".
+- Rule: a fact moves when all that is left is wording. A comma inside a number changes nothing. The number in "52-week" belongs to no word.
+- Measured: with its two saved answers this plan now passes. Of the 45 saved plans no other gains or loses a pass.
+- Check: engine/test_plan_false_faults.py.

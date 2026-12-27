@@ -179,6 +179,19 @@ def sheets_ready(slug, d):
                 print(f"{name} not made ({' '.join(cmd)} exit {r.returncode}): {(r.stderr or r.stdout).strip()[-160:]}", file=sys.stderr)
 
 
+def resting_words(slug):
+    """what the freshness review will refuse on this post, by name. The prompt read it from fresh-brief.md, which no step writes any more, so
+    it said "none"; the bought cover of evening-2026-12-27-v4 was refused for a layout on that list (E-601)"""
+    import sameness
+    try:
+        rest = sameness.resting(slug)
+        names = [x for x in (sameness.name(sameness.ledger(), e) for e in rest) if not sameness.HOUSE_END.search(x)]     # the follow slide is not the cover's
+    except (OSError, ValueError, KeyError):
+        return ""
+    return "\n".join(["Seen on two or more of the last five posts. The review refuses the cover for any of them, the place of the words included:",
+                      *[f"- {x}" for x in names[:12]]]) if names else ""
+
+
 def art_lines(arts):
     """the offered pictures by path, one line per upload: 40 paths that differ in two digits were 1,900 of the prompt's 17,000 characters"""
     groups, single = {}, []
@@ -217,7 +230,7 @@ def brief(slug):
     story = [f"{i}. {s.get('heading') or s.get('title') or ''} — {s.get('dek') or s.get('sub') or ''}".strip(" —")
              for i, s in enumerate(slides, 1)]
     seeds = json.loads((d / "palette-seeds.json").read_text()).get("seeds", []) if (d / "palette-seeds.json").is_file() else []
-    fresh = (d / "fresh-brief.md").read_text()[:2500] if (d / "fresh-brief.md").is_file() else ""
+    fresh = resting_words(slug) or ((d / "fresh-brief.md").read_text()[:2500] if (d / "fresh-brief.md").is_file() else "")
     m = re.match(r"(premarket|postmarket|midday|evening)-(\d{4}-\d{2}-\d{2})", slug)
     sheets = [str(d / s) for s in SHEETS if (d / s).is_file()]
     facts = confirmed_facts(notes)
