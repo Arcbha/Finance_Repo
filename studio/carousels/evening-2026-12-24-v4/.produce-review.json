@@ -1,26 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "1 finding(s), by slide → studio/carousels/evening-2026-12-24-v4/review.json",
-    "  slide 7 · repeat: paying extra told on slides [7, 7]: \"They pay extra over the current rate.\" says again what \"can fix the rate now by paying extra\" had just said, adding only that the extra is measured against the current rate.",
-    "slides [7, 7]: paying extra told twice"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 20.5,
-      "rc": 1
+      "seconds": 17.9,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/audit.txt": "31bb2fb53bceebf9aae93f2ea07209b4342f0f40f0a9a05eb254fa1e72bba2dd"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/audit.txt": "725e30bfac1f51a923dde99f3b42de9a731bb9f418bceadc26c8ca18b84ea433"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/desk.md": "a5641ec63f491a6eaa398a7146c80d531dc6ff4053f76775fa866254d6e5e57a",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/cold-read.json": "955667e64ea927f67198784ffcc0f719d11dbe09926f6002222cbeb7505eb3eb"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/desk.md": "2328d045d0e01b8aa0c02ee1d5b50e8b2f7acec285433a0aebd4ed30219e206c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-24-v4/cold-read.json": "afc576c8858cc48236b42aec336c7333dc0c3e1db4ec0712c0fca7025b5a90b3"
   },
-  "at": "2026-12-26T20:26:53+00:00",
-  "req": "build-20261227-013642-evening-2026-12-24-v4",
-  "attempt": "52002801556.1"
+  "at": "2026-12-27T00:11:15+00:00",
+  "req": "build-20261227-052029-evening-2026-12-24-v4",
+  "attempt": "52028646307.1"
 }

@@ -117,3 +117,14 @@ Why: The figure matches F03 and the rewritten dek explains the headline; only on
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-27T00:11:14+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 4f4ece56ea27cca5
+
+
+Why: Slide 7 matches F01, the repeated extra-cost point is gone, and slide 8 is clean.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

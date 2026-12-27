@@ -1,30 +1,13 @@
 {
-  "export": "5eaed497040b9cd8d1441b6c77b2c46d551aa938c2a7a1163c26a54f1d151aca",
+  "export": "4f4ece56ea27cca519a0353c4249bf30f5b0b50b9e0eb4c452f2537890c8bf55",
   "reader": "sonnet",
-  "at": "2026-12-26T20:26:51+00:00",
-  "what": "The rupee closed 0.1% lower at 92.93 per dollar on Thursday, after giving up an early gain.",
-  "why": "Companies bought dollars, partly to pay royalties and dividends to parent firms abroad, and a stronger dollar added pressure that cheaper crude and a small foreign purchase of shares did not offset.",
-  "soWhat": "A weaker rupee makes paying in dollars costlier, and companies that want to lock in a rate for a year ahead must pay a bit under 4% above today's rate.",
-  "score": 4,
+  "at": "2026-12-27T00:11:13+00:00",
+  "what": "The rupee closed Thursday at 92.93 per dollar, down 0.1% on the day and 0.7% over the week, its sharpest weekly fall since mid-September.",
+  "why": "The slides blame a stronger dollar and companies buying dollars, partly to pay royalties and dividends to overseas parents, which outweighed the help from cheaper crude and a small inflow from foreign funds.",
+  "soWhat": "A weaker rupee means anything paid for in dollars, including imports, costs more rupees than it did a week earlier.",
+  "score": 5,
   "confusions": [],
-  "repeats": [
-    {
-      "slides": [
-        3,
-        8
-      ],
-      "figure": "Follow The Rupee Magazine",
-      "why": "Slide 3 asks readers to follow the page for what moves the rupee, and slide 8 makes the same request again with nothing new."
-    },
-    {
-      "slides": [
-        7,
-        7
-      ],
-      "figure": "paying extra",
-      "why": "\"They pay extra over the current rate.\" says again what \"can fix the rate now by paying extra\" had just said, adding only that the extra is measured against the current rate."
-    }
-  ],
+  "repeats": [],
   "desk": {
     "rule": "Figure accuracy was checked hardest: numbers match, but slide 7 misstates the 4% milestone as a first drop.",
     "slide3": "A drawn hand holds balance scales over a trading desk, above centred text and the follow footer, with every line fully readable.",
@@ -103,31 +86,16 @@
       },
       {
         "slide": 7,
-        "figure": "under 4%",
-        "fact": "F03",
-        "ok": true
-      },
-      {
-        "slide": 7,
-        "figure": "one year",
-        "fact": "F03",
+        "figure": "0.7%",
+        "fact": "F01",
         "ok": true
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 7,
-        "set": {
-          "body": [
-            "On Thursday, this extra cost fell below that level, a first in over a month."
-          ]
-        }
-      }
-    ],
+    "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "The figure matches F03 and the rewritten dek explains the headline; only one line repeats it."
+    "why": "Slide 7 matches F01, the repeated extra-cost point is gone, and slide 8 is clean."
   },
   "freshness": {
     "elements": [
@@ -147,9 +115,10 @@
   },
   "recheck": {
     "slides": [
-      7
+      7,
+      8
     ],
-    "first": "bb3a7a06b18775b0"
+    "first": "5eaed497040b9cd8"
   },
   "files": {
     "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
@@ -158,8 +127,8 @@
     "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
     "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
     "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
-    "07.png": "fb227396bb8499217f74156b651e82f4ce609331dc9ff44297574e7a33d82e5b",
-    "08.png": "e42884680dffcfbc3476bec309ca82838c69d45a4d8dffa1e30eaaa3447da7c2"
+    "07.png": "d33ed45c824ae4e755f3db53de988dceec8f97e4d773cacc3f77de1c177f8f37",
+    "08.png": "7d7767c10fd3b6c3eab39fde3280dbce5b17cd0bb7c0fa7dda08bc76827c8015"
   },
   "looks": {
     "1": "ac8d8342bbb2362d",
@@ -174,7 +143,6 @@
   "facts": {
     "F01": "301f233edc841475",
     "F02": "2c64d708be7c105f",
-    "F03": "b129e315058c14f4",
     "F04": "d78caa9d2b99ace4",
     "F05": "5f8d1457727d343b",
     "F06": "fc90b3d75efb6242"

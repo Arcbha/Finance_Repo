@@ -208,7 +208,7 @@
  ],
  "counts": {
   "full": 1,
-  "changed": 9,
+  "changed": 10,
   "repair": 1
  },
  "decisions": [
@@ -328,6 +328,17 @@
    "why": "slides 7 changed since the last look",
    "slides": [
     7
+   ]
+  },
+  {
+   "at": "2026-12-27T00:10:57+00:00",
+   "req": "build-20261227-052029-evening-2026-12-24-v4",
+   "attempt": "52028646307.1",
+   "action": "changed",
+   "why": "slides 7, 8 changed since the last look",
+   "slides": [
+    7,
+    8
    ]
   }
  ],
@@ -629,6 +640,29 @@
      "what": "paying extra is told twice (slides [7, 7]): remove it here and say something new from the slide's facts"
     }
    ],
+   "asked": []
+  },
+  {
+   "at": "2026-12-27T00:11:15+00:00",
+   "req": "build-20261227-052029-evening-2026-12-24-v4",
+   "attempt": "52028646307.1",
+   "action": "changed",
+   "slides": [
+    7,
+    8
+   ],
+   "engine": "8c18b3706bca",
+   "files": {
+    "01.mp4": "64cd822fa97ba94105ac085cf8a7856f61e6ffcfe89cf64b47139b455e854b77",
+    "02.png": "dd3777034c797003a905da4b5a58e6f1664abc37eea7cfa367f829e2c9fa306b",
+    "03.png": "b70df9d8d18f42ed59e8c04944f705ba5a9f3e9f1b53ea435cb3965fbd0b4a0e",
+    "04.png": "16ff39f9bb8510abfea83741548504071409ff9d01c5ae21c4d7e4bada0d4c14",
+    "05.png": "bf098be8ac197e2e491b2928fc14473626cbe2f282d5edc82f0a5115585c02f3",
+    "06.png": "86bd683a94e340abd796ca5bf72408a8faed483ea108bbca89b0bb6288b104fb",
+    "07.png": "d33ed45c824ae4e755f3db53de988dceec8f97e4d773cacc3f77de1c177f8f37",
+    "08.png": "7d7767c10fd3b6c3eab39fde3280dbce5b17cd0bb7c0fa7dda08bc76827c8015"
+   },
+   "blocking": [],
    "asked": []
   }
  ]
