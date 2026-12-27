@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-picture-refused-as-too-alike-is-ordered-with-the-new-scene",
+ "history": [
+  {
+   "at": "2026-12-27T01:13:35+00:00",
+   "status": "VERIFIED",
+   "main_commit": "41b700fbe44958c31473ef935c1f448e6c470831",
+   "reason": "Actual paid result: midday-2026-12-25-v2 bought its two pictures on the clean orders at 05:46 IST; both show the named scene alone (looked at), neither was named as too alike, and the post was certified at 05:56 (reader 5 of 5, desk PASS). test_other_scene.py passes on main, with your wider NO_SCENE. One post only.",
+   "after": 2
+  }
+ ]
+}
