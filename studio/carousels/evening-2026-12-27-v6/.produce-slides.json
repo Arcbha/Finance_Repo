@@ -1,0 +1,26 @@
+{
+  "step": "slides",
+  "status": "failed",
+  "problems": [
+    "slide 7 as written: {\"kicker\": \"January rate odds\", \"heading\": \"Federal Reserve: markets expect a quarter-point January hike\", \"dek\": \"The Federal Reserve, the US central bank, sets US interest rates. Market-implied odds on Wednesday showed traders largely expecting a quarter-point hike in January.\", \"copy\": [\"A quarter-point hike means US rates go up by 0.25 percentage points. New borrowing by companies can then cost more.\"]}",
+    "3 DeepSeek call(s), 6013 in / 2466 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 5: 3 % appears in both ‘Philadelphia Semiconductor Index drops more ’ and ‘The US chip index had fallen more than 3% so’; slide 7: 52 words on the slide (≤ 38) · figure(s) ['0.25'] are not in this slide's fact rows"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 53.5,
+      "rc": 3
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v6/facts.json": "3f553772a4bc76b114980968c88eaa1263d2778c3acf49d7b86a281ef337566f",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v6/carousel.json": "8decab31203dba02c030e17c5f30ba079b91b7abeed3b7388a028c64a53bafd0"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v6/carousel.json": "8decab31203dba02c030e17c5f30ba079b91b7abeed3b7388a028c64a53bafd0"
+  },
+  "at": "2026-12-27T04:31:16+00:00",
+  "req": "build-20261227-091631-evening-2026-12-27-v6",
+  "attempt": "52056345765.1"
+}

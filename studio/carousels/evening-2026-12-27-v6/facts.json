@@ -1,0 +1,175 @@
+{
+ "slug": "evening-2026-12-27-v6",
+ "at": "2026-12-27T09:59:28",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The US and China agreed to extend their trade truce by six months, announced 24 December 2026.",
+   "who": "Indian retail investors tracking US-China trade and export-linked sectors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F02",
+   "text": "The Dow Jones Industrial Average rose 432.16 points, or 0.86%, to 50,538.62 on 24 December 2026.",
+   "who": "Indian retail investors with US market exposure",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "0.86%",
+    "432.16pts",
+    "50538.62"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "Megacap stocks gained and the US-China trade truce was extended"
+  },
+  {
+   "id": "F03",
+   "text": "The S&P 500 gained 52.66 points, or 0.71%, to 7,431.10 on 24 December 2026.",
+   "who": "Indian retail investors with US market exposure",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "0.71%",
+    "52.66pts",
+    "7431.10"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "Megacap stocks gained and the US-China trade truce was extended"
+  },
+  {
+   "id": "F04",
+   "text": "The Nasdaq Composite gained 158.19 points, or 0.63%, to 25,187.15 on 24 December 2026.",
+   "who": "Indian retail investors with US market exposure",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "0.63%",
+    "158.19pts",
+    "25187.15"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "Megacap stocks gained and the US-China trade truce was extended"
+  },
+  {
+   "id": "F05",
+   "text": "Anthropic hit a post-debut high in early trade on 24 December 2026, after raising $81.3 billion in November in the largest stock-market listing on record.",
+   "who": "Indian retail investors watching AI listings",
+   "sources": [
+    "S01"
+   ],
+   "background": "Anthropic is an AI company whose November listing was the largest on record.",
+   "figures": [
+    "81.3billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Through Wednesday's close, 23 December 2026, the Philadelphia Semiconductor Index had shed more than 3% this week.",
+   "who": "Indian retail investors in semiconductor-linked stocks",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "3%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "As of Wednesday's close, 23 December 2026, the S&P 500 had advanced over 7% for this year.",
+   "who": "Indian retail investors tracking US market returns",
+   "sources": [
+    "S01"
+   ],
+   "why": "Gains in energy, consumer and healthcare sectors buoyed the benchmark gauge",
+   "figures": [
+    "7%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "Markets were largely pricing in a quarter-point rate hike when the Federal Reserve meets in January, CME's FedWatch Tool showed.",
+   "who": "Indian retail investors tracking US interest rates",
+   "sources": [
+    "S01"
+   ],
+   "background": "The Federal Reserve sets US interest rates; CME's FedWatch Tool shows market-implied odds; Wednesday's data pointed to sticky inflation and a robust economy",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1113,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 832,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
