@@ -5,17 +5,30 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F03",
-      "dek": "The listed company trades on BSE and plans to divide its shares into smaller units.",
+      "dek": "Owners get more shares for the same stake. The stock closed at ₹3225.70 on Thursday.",
       "picture": {
         "subject": "BSE trading floor",
         "kind": "market",
         "why": "Shows where the shares trade, with all screens out of focus."
       },
-      "title": "What did a Stylam Industries share cost?",
-      "sub": "The listed company trades on BSE and plans to divide its shares into smaller units.",
+      "title": "Stylam Industries will split each share into five",
+      "sub": "Owners get more shares for the same stake. The stock closed at ₹3225.70 on Thursday.",
       "fact": "F03 | Stylam Industries shares closed 0.69% higher at ₹3225.70 per share on BSE on Thursday, December 24, 2026, with a market capitalisation of ₹5,466.94 crore. | Stylam Industries investors | S01 | — | OK · values +0.69% 0.69% 01 03 1 2026 24 3 ₹3225.70 ₹5,466.94",
       "layout": "centered-poster",
-      "medium": "chart"
+      "medium": "chart",
+      "palette": {
+        "ground": "#CDE6A0",
+        "accent": "#E8408F"
+      },
+      "poster": "evening-2026-12-27-v3-cover",
+      "chromeColors": {
+        "wm": "#17211B",
+        "brand": "#17211B",
+        "swipe": "#17211B",
+        "wmBg": "#CDE6A0",
+        "swipeBg": "#CDE6A0"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -23,7 +36,7 @@
       "cite": "F03",
       "who": "Stylam Industries shareholders",
       "whoTold": true,
-      "dek": "The market price is what buyers pay, not the amount printed on a share.",
+      "dek": "Market price is what buyers pay; face value is a fixed amount assigned to each share.",
       "block": "para",
       "copy": [
         "Stylam Industries shares closed 0.69% higher on BSE on Thursday, December 24, 2026.",
@@ -46,13 +59,30 @@
       "medium": "chart",
       "lockedCopy": {
         "heading": "Stylam Industries closed at ₹3225.70",
-        "dek": "The market price is what buyers pay, not the amount printed on a share."
+        "dek": "Market price is what buyers pay; face value is a fixed amount assigned to each share."
       },
       "blockFixed": true,
       "kicker": "Stylam Industries closing price",
       "art": "Wide shot of a busy stock exchange floor with glowing price screens blurred behind traders, cool blue light, glossy floor reflections. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
       "motif": "Market board glow",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFCF8",
+        "accent": "#176B3A"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v3/assets/seedream/evening-2026-12-27-v3-s2.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v3/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17211B",
+        "brand": "#176B3A",
+        "swipe": "#435046",
+        "wmBg": "#FAFCF8",
+        "swipeBg": "#FAFCF8"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -88,35 +118,85 @@
       },
       "blockFixed": true,
       "kicker": "5:1 stock split",
-      "art": "Extreme close-up of one large glossy laminate tile splitting into five smaller tiles on a factory conveyor, warm tungsten light, deep shadows. No readable text, no numbers, no names, no logos.",
+      "art": "Close view of The dancer and her pink five-tailed ribbon: She kneels and gathers all five tails into one fist: five parts, still one ribbon. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Extreme close-up of one large glossy laminate tile splitting into five smaller tiles on a factory conveyor, warm tungsten light, deep shadows. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
       "motif": "Split tile pattern",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EAF4D6",
+        "accent": "#A3195B"
+      },
+      "coverEcho": {
+        "element": "The dancer and her pink five-tailed ribbon",
+        "cover": "Illustration of a dancer holding one wide pink ribbon that divides into five equal tails, on a pistachio green ground",
+        "s3": "She kneels and gathers all five tails into one fist: five parts, still one ribbon",
+        "context": "Stylam Industries sets a 5:1 split"
+      },
+      "followCarrier": "The dancer and her pink five-tailed ribbon: She kneels and gathers all five tails into one fist: five parts, still one ribbon",
+      "artRefs": [
+        "studio/posters/evening-2026-12-27-v3-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v3/assets/seedream/evening-2026-12-27-v3-s3.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v3/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17211B",
+        "brand": "#A3195B",
+        "swipe": "#17211B",
+        "wmBg": "#EAF4D6",
+        "swipeBg": "#EAF4D6"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
-      "reword": {
-        "heading": [
-          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “Stylam Industries lowers face value per share”"
-        ],
-        "dek": [
-          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “Face value is the amount printed on a share, not its market price. Trading can still move the price.”"
-        ]
-      },
       "component": "BODY 1",
       "cite": "F06",
       "who": "Investors tracking Abakkus portfolio holdings",
       "whoTold": true,
-      "dek": "Face value is the amount printed on a share, not its market price. Trading can still move the price.",
+      "dek": "If it holds its shares on the record date, they will split too.",
       "block": "para",
-      "heading": "Stylam Industries lowers face value per share",
+      "heading": "An Abakkus fund holds nearly 1.98% of Stylam Industries",
       "fact": "F06 | Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equivalent to 3.35 lakh shares. | Investors tracking Abakkus portfolio holdings | S01 | — | OK · values -2 01 06 1 1.98% 2 3.35 6 −2",
       "kind": "steps",
       "pays": "Shows the old and new face values and separates the split from company profit.",
       "artFact": "",
-      "layout": "corner-stack",
+      "layout": "cards-grid",
       "medium": "photo",
       "lockedCopy": {},
-      "blockFixed": true
+      "blockFixed": true,
+      "kicker": "Abakkus stake",
+      "picture": {
+        "subject": "A fund manager's desk with a trading terminal showing share holdings",
+        "kind": "place",
+        "why": "Shows where a fund's stake is held and tracked",
+        "medium": "editorial photograph"
+      },
+      "art": "Over-the-shoulder view of a fund manager's desk, trading terminal glowing, stacked share certificates blurred in foreground, soft office light. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "Fund terminal glow",
+      "copy": [
+        "Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.",
+        "That stake equals 3.35 lakh shares."
+      ],
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFCF8",
+        "accent": "#A3195B"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v3/assets/seedream/evening-2026-12-27-v3-s4.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v3/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17211B",
+        "brand": "#A3195B",
+        "swipe": "#435046",
+        "wmBg": "#FAFCF8",
+        "swipeBg": "#FAFCF8"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -158,7 +238,24 @@
       "kicker": "52-week range",
       "art": "Close-up of a market chart monitor with a jagged green line running from low to high over a dark year grid, cool screen glow, shallow focus. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "Chart peaks",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#DCEBC0",
+        "accent": "#A3195B"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v3/assets/seedream/evening-2026-12-27-v3-s5.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v3/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17211B",
+        "brand": "#A3195B",
+        "swipe": "#17211B",
+        "wmBg": "#DCEBC0",
+        "swipeBg": "#DCEBC0"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -169,7 +266,7 @@
       "dek": "The past year's gain compares the price with a year ago.",
       "block": "para",
       "copy": [
-        "The gain was already there before the split."
+        "This rise happened before the share split takes effect."
       ],
       "picture": {
         "subject": "A factory worker inspecting stacked laminate sheets ready for shipment",
@@ -185,13 +282,31 @@
       "layout": "frame-in-frame",
       "medium": "chart",
       "lockedCopy": {
-        "heading": "Stylam Industries gained 40% over one year"
+        "heading": "Stylam Industries gained 40% over one year",
+        "dek": "The past year's gain compares the price with a year ago."
       },
       "blockFixed": true,
       "kicker": "Five-year returns",
       "art": "Factory worker in safety gloves checking a tall stack of laminate sheets, warm industrial light streaming from a high window, clean concrete floor. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
       "motif": "Laminate stack",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFCF8",
+        "accent": "#176B3A"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v3/assets/seedream/evening-2026-12-27-v3-s6.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v3/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17211B",
+        "brand": "#176B3A",
+        "swipe": "#435046",
+        "wmBg": "#FAFCF8",
+        "swipeBg": "#FAFCF8"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "clip",
@@ -199,7 +314,7 @@
       "cite": "F02",
       "who": "Stylam Industries shareholders",
       "whoTold": true,
-      "dek": "Watch the revised record date because it decides who qualifies.",
+      "dek": "The record date decides which shareholders qualify for the split.",
       "block": "para",
       "picture": {
         "subject": "A wall calendar in a brokerage office with a circled date",
@@ -207,7 +322,7 @@
         "why": "The timeline change is the story, and a calendar shows the new date plainly",
         "medium": "editorial photograph"
       },
-      "heading": "Stylam Industries moves eligibility into January",
+      "heading": "Stylam Industries moves its split record date into January",
       "fact": "F02 | Stylam Industries revised its stock split record date to Friday, January 8, 2027, from the earlier fixed December 28, 2026. | Stylam Industries shareholders eligible for the split | S01 | — | OK · values 01 02 1 2 2026 2027 28 8",
       "kind": "document",
       "pays": "Moves from past returns to the upcoming date that controls eligibility.",
@@ -215,8 +330,8 @@
       "layout": "timeline-rail",
       "medium": "collage",
       "lockedCopy": {
-        "heading": "Stylam Industries moves eligibility into January",
-        "dek": "Watch the revised record date because it decides who qualifies."
+        "heading": "Stylam Industries moves its split record date into January",
+        "dek": "The record date decides which shareholders qualify for the split."
       },
       "blockFixed": true,
       "kicker": "Record date shift",
@@ -225,7 +340,24 @@
       ],
       "art": "Close-up of a desk calendar with a red circle on one square, pen resting beside it, soft morning light, wooden desk edge. No readable text, no numbers, no names, no logos.",
       "motif": "Circled date",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EAF4D6",
+        "accent": "#A3195B"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v3/assets/seedream/evening-2026-12-27-v3-s7.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v3/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17211B",
+        "brand": "#A3195B",
+        "swipe": "#435046",
+        "wmBg": "#EAF4D6",
+        "swipeBg": "#EAF4D6"
+      },
+      "chromeBy": "engine-pixels"
     },
     {
       "type": "end",
@@ -245,7 +377,21 @@
       "follow": true,
       "cta": "See how company decisions change the shares you own.",
       "layout": "centered-poster",
-      "medium": "photo"
+      "medium": "photo",
+      "palette": {
+        "ground": "#DCEBC0",
+        "accent": "#A3195B"
+      },
+      "src": "studio/carousels/evening-2026-12-27-v3/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#17211B",
+        "brand": "#A3195B",
+        "swipe": "#17211B",
+        "wmBg": "#DCEBC0",
+        "swipeBg": "#DCEBC0"
+      },
+      "chromeBy": "engine-pixels"
     }
   ],
   "structure": {
@@ -310,5 +456,12 @@
     }
   ],
   "plannedBy": "editorial-coordinator",
-  "engineFields": true
+  "engineFields": true,
+  "artShelf": {
+    "bookmark": "none",
+    "why": "No offered picture shows one thing becoming five equal parts. The ribbon dancer is closest, but the figure fills its frame, leaving no calm area for the words, and its ribbons do not tell a split. It serves as taste only."
+  },
+  "editorOverrides": {
+    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
+  }
 }

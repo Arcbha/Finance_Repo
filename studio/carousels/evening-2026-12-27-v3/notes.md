@@ -15,10 +15,10 @@
 
 ## Structure
 
-HOOK: What did a Stylam Industries share cost?
+HOOK: Stylam Industries will split each share into five
 LOCK-IN (contrast): The market price is what buyers pay, not the amount printed on a share.
 BODY 1 — slides 4 — insight: The split changes the units of ownership without creating profit.
-REHOOK 1: The amount printed on each share changes too.
+REHOOK 1: That stake equals 3.35 lakh shares.
 BODY 2 — slides 5, 6 — insight: The historical price range and annual gain show that market returns are separate from the split.
 CLOSING: Watch the revised record date because it decides who qualifies.
 CTA: Follow The Rupee Magazine for more on Stylam Industries

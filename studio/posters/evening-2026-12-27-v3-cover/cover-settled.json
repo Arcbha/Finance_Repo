@@ -1,0 +1,234 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "One ribbon, five tails",
+   "idea": "A dancer swings one broad pink ribbon that divides into five equal tails. It is still one piece of cloth, just as a split gives more shares for the same stake.",
+   "beats": "The eye lands on the dancer's raised arm, follows the wide ribbon across the frame to its five tails, then drops to the claim and the dek.",
+   "alt": "Illustration of a dancer holding one wide pink ribbon that divides into five equal tails, on a pistachio green ground.",
+   "art": {
+    "prompt": "Flat contemporary editorial illustration with fine print grain. In the upper half of a vertical frame, an Indian woman dancer in a white kurta and dark green trousers leans back at the left, seen from the knees up, both hands gripping one very broad hot-pink fabric ribbon. The ribbon sweeps in a single generous curve across to the right edge, and its far half is cleanly cut lengthwise into exactly five equal wide tails, all the same hot pink, spread apart like the fingers of an open hand and still joined to the one uncut band. The ribbon is huge, filling more than a third of the upper half. The whole lower half of the frame is empty, flat, even pistachio green, hex CDE6A0, with nothing in it. The figure and ribbon stay entirely within the upper half, with a little clear green above them. Even light, no shadow on the ground, no text, no letters, no logos.",
+    "ref": [
+     "studio/editor-assets/evening-2026-12-27-v3/taste-20261128-191440-shots-42-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 0%"
+   },
+   "label": {
+    "text": "27 December · Evening",
+    "x": 60,
+    "y": 712,
+    "size": 28,
+    "w": 352
+   },
+   "claim": {
+    "lines": [
+     "Stylam Industries",
+     "will *split* each",
+     "share into five"
+    ],
+    "x": 60,
+    "y": 780,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Owners get more shares for the same stake.",
+     "The stock closed at ₹3225.70 on Thursday."
+    ],
+    "x": 60,
+    "y": 1104,
+    "w": 960,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat editorial illustration with print grain",
+     "kept": "The dancing figure, the long sweeping ribbon and the open space around them",
+     "fresh": "A new dancer and pose, one pink ribbon instead of many colours, five equal tails that tell the split, a pistachio field, words below the picture"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "No offered picture shows one thing becoming five equal parts. The ribbon dancer is closest, but the figure fills its frame, leaving no calm area for the words, and its ribbons do not tell a split. It serves as taste only.",
+     "taste": {
+      "from": "20261128-191440-shots-42",
+      "took": "The dancer with a sweeping ribbon, the flat shapes and the light, airy mood"
+     }
+    }
+   },
+   "motion": {
+    "action": "The broad pink ribbon with its five joined tails swells gently and settles back where it hangs, in one slow, steady repeating wave.",
+    "still": "The dancer's body and hands, the plain background, the label, the claim and the dek stay still."
+   },
+   "echo": {
+    "element": "The dancer and her pink five-tailed ribbon",
+    "s3": "She kneels and gathers all five tails into one fist: five parts, still one ribbon."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "One panel, five leaves",
+   "idea": "A real hand holds a sample fan of five identical pink decorative panels joined at one pivot. One block opens into five equal leaves, and nothing is added or lost.",
+   "beats": "The hand enters at the top right, the five long leaves spread down the right side, and the words hold the calm left column.",
+   "alt": "Photograph of a hand holding five identical pink panels fanned out from one pivot, against a pistachio green wall.",
+   "art": {
+    "prompt": "Real studio photograph, vertical frame. A person's hand and forearm in a rolled white cotton sleeve enters from the top right corner and holds the pivot end of a large sample fan made of exactly five identical long rectangular decorative laminate panels, all the same matte hot pink, joined by one steel rivet. The five panels hang downward and spread slightly apart, long and oversized, filling the right 42 percent of the frame from near the top to near the bottom. The entire left 55 percent of the frame is an empty, smooth, evenly lit matte pistachio green painted wall, hex CDE6A0, with no shadows or objects on it. Soft daylight from the left, a gentle true shadow falling to the right, crisp panel edges, natural skin texture, no text, no letters, no logos.",
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "27 December · Evening",
+    "x": 60,
+    "y": 432,
+    "size": 28,
+    "w": 352
+   },
+   "claim": {
+    "lines": [
+     "Stylam",
+     "Industries",
+     "will *split* each",
+     "share into five"
+    ],
+    "x": 60,
+    "y": 500,
+    "w": 966,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "Owners get more shares",
+     "for the same stake.",
+     "The stock closed at",
+     "₹3225.70 on Thursday."
+    ],
+    "x": 60,
+    "y": 1020,
+    "w": 520,
+    "size": 44,
+    "ink": "type",
+    "plate": "base"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio photograph",
+     "kept": "The taste sheet's bold single-colour objects and clean colour fields",
+     "fresh": "A hand-held fan of five panels down the right side, with all the words in a low left column"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ],
+     "chose": null,
+     "why": "The wild option is a new photograph built around the split, so no editor picture is its base.",
+     "taste": {
+      "from": "20261128-191440-shots-25",
+      "took": "One pink object with crisp planes, given the whole stage"
+     }
+    }
+   },
+   "motion": {
+    "action": "The hand slowly tilts the whole pink fan a few degrees and eases it back, the five panels moving together as one piece in a steady repeating movement.",
+    "still": "The green wall, the spread between the panels, the label, the claim and the dek stay still."
+   },
+   "echo": {
+    "element": "The hand and the fan of five pink panels",
+    "s3": "Two hands press the five panels shut into one solid block, seen from the side."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The ribbon explains the split at a glance: five tails, one cloth. It moves naturally as a large piece of fabric, follows the editor's taste, and puts the words below the picture, away from the resting headline-on-top layout. Option c is the sturdier photographic alternative, but a sample fan needs a second look."
+}

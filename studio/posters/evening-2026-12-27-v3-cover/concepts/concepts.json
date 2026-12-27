@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "One ribbon, five tails",
+   "idea": "A dancer swings one broad pink ribbon that divides into five equal tails. It is still one piece of cloth, just as a split gives more shares for the same stake.",
+   "beats": "The eye lands on the dancer's raised arm, follows the wide ribbon across the frame to its five tails, then drops to the claim and the dek.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-27-v3-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-27-v3-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "One panel, five leaves",
+   "idea": "A real hand holds a sample fan of five identical pink decorative panels joined at one pivot. One block opens into five equal leaves, and nothing is added or lost.",
+   "beats": "The hand enters at the top right, the five long leaves spread down the right side, and the words hold the calm left column.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-27-v3-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-27-v3-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The ribbon explains the split at a glance: five tails, one cloth. It moves naturally as a large piece of fabric, follows the editor's taste, and puts the words below the picture, away from the resting headline-on-top layout. Option c is the sturdier photographic alternative, but a sample fan needs a second look."
+}

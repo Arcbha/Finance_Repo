@@ -1,0 +1,107 @@
+{
+  "export": "3e9ec4517c9dbe59bbffcfaedd39116426f28f88a749b5bd5ee1fdf6eb0535a9",
+  "reader": "sonnet",
+  "at": "2026-12-27T09:56:50+00:00",
+  "what": "Stylam Industries will split each ₹5 share into five ₹1 shares, and slide 4 adds that an Abakkus fund owns about 1.98% of the company, or 3.35 lakh shares.",
+  "why": "The slides give no reason for the split; they only say shareholders get more shares for the same stake.",
+  "soWhat": "If I hold Stylam shares on the record date, January 8, 2027, each will become five, but my ownership stake stays the same.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 4,
+      "line": "holds nearly 1.98%",
+      "why": "\"Nearly\" before a figure as exact as 1.98% left me unsure whether the stake is 1.98% or slightly less than that."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked figures hardest; slide 4 prints 1.98% although the confirmed fact says nearly 1.98%.",
+    "slide3": "The ribbon-pulling woman returns over a laminate press line, with headline, body and follow footer all reading in full.",
+    "figures": [
+      {
+        "slide": 4,
+        "figure": "1.98%",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "3.35 lakh",
+        "fact": "F06",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 4,
+        "set": {
+          "headline": "An Abakkus fund holds just under 1.98% of Stylam Industries"
+        }
+      }
+    ],
+    "question": {
+      "slide": 4,
+      "understood": true,
+      "missing": "none",
+      "kind": "minor"
+    },
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 4's figures match F06, and the earlier line-break problem in the fund's name is settled."
+  },
+  "freshness": {
+    "elements": [
+      "painted woman pulling a giant slit ribbon that fans into five strips, above the cover headline",
+      "dateline kicker over a cover headline stacked at the foot",
+      "photo band across the top over headline, dek and body",
+      "crowded trading floor under wall screens, photo across the top",
+      "headline and body above a picture band, with a follow line beneath",
+      "laminate press line with flat sheets behind the ribbon figure, slide 3",
+      "person at candlestick monitors beside a stack of papers",
+      "wall of monitors with a rising line chart",
+      "two label-and-value rows between thin rules below a photo",
+      "worker checking a tall stack of laminate sheets in a factory",
+      "blank desk calendar with a circled date beside a pen"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The ribbon-splitting cover and laminate scenes are new, and no resting element appears beyond fixed chrome."
+  },
+  "recheck": {
+    "slides": [
+      4
+    ],
+    "first": "77d4eaad35c8047f"
+  },
+  "files": {
+    "01.png": "15421dee79c0a83d2d44a97ee2d773717a068e5658773f4bfcdfeccb7850e165",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "72462b4f22de1db1246957400e2c35c99f1ef917d125e34209bfb852173120c5",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "111e001e2b863924",
+    "3": "f5c5a706e517430f",
+    "4": "f514d6c30de95f12",
+    "5": "3429c0d6b9d14235",
+    "6": "d4ed7071b2027f3a",
+    "7": "5c7252bbd33e1e12",
+    "8": "58bf9ffab8c9fa3b"
+  },
+  "facts": {
+    "F01": "252b5896b5d8646f",
+    "F02": "18d9cfbd35c4ba60",
+    "F03": "e10564ec75b06e1c",
+    "F04": "a3c81c921b133849",
+    "F05": "62402e230da347a2",
+    "F06": "3112fc52f7b6553f"
+  },
+  "cover": "2336b63e575dfa49",
+  "rules": 1
+}

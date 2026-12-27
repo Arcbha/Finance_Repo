@@ -1632,3 +1632,10 @@
 {"at": "2026-12-27T09:33:34Z", "kind": "poster", "slug": "evening-2026-12-27-v6-cover", "run": 2, "verdict": "PASS", "spec": "bafb0507f777", "fails": []}
 {"at": "2026-12-27T09:33:58Z", "kind": "loop", "slug": "evening-2026-12-27-v6-cover", "run": 2, "verdict": "PASS", "spec": "f2b0e6734662", "fails": []}
 {"at": "2026-12-27T09:34:50Z", "kind": "carousel", "slug": "evening-2026-12-27-v6", "run": 3, "verdict": "FAIL", "spec": "a18cef97d9a8", "fails": []}
+{"at": "2026-12-27T09:47:52Z", "kind": "poster", "slug": "evening-2026-12-27-v3-cover", "run": 1, "verdict": "PASS", "spec": "bc91cf2c7c6a", "fails": []}
+{"at": "2026-12-27T09:51:20Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 1, "verdict": "FAIL", "spec": "cf5996222823", "fails": []}
+{"at": "2026-12-27T09:52:17Z", "kind": "loop", "slug": "evening-2026-12-27-v3-cover", "run": 1, "verdict": "FAIL", "spec": "bc91cf2c7c6a", "fails": [{"gate": "Loop gates", "got": "loop.json ok=false", "want": "every ✓ line of poster.py loop"}]}
+{"at": "2026-12-27T09:53:16Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 2, "verdict": "FAIL", "spec": "b9416d89692a", "fails": []}
+{"at": "2026-12-27T09:55:03Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 3, "verdict": "FAIL", "spec": "4c56945b8b7a", "fails": []}
+{"at": "2026-12-27T09:56:30Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 4, "verdict": "FAIL", "spec": "cfa85cd3c4e8", "fails": []}
+{"at": "2026-12-27T09:57:40Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 5, "verdict": "PASS", "spec": "cfa85cd3c4e8", "fails": []}

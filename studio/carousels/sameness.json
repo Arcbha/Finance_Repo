@@ -125,7 +125,9 @@
     "photo or art band across the top under the wordmark, headline and text below",
     "headline and text block above a narrow painted band",
     "glass jar of risen dough with a band, below the cover text",
-    "two painted women stretching a billowing two-tone ribbon between them, filling the cover's top"
+    "two painted women stretching a billowing two-tone ribbon between them, filling the cover's top",
+    "painted woman pulling a giant slit ribbon that fans into five strips, above the cover headline",
+    "laminate press line with flat sheets behind the ribbon figure, slide 3"
    ],
    "concepts": [
     "frame",
@@ -603,7 +605,8 @@
     "stock exchange trading floor with traders, photo band across the top over the headline",
     "painted ribbon-holding pair over a container port photo, top band above headline and follow line",
     "server aisle without people, photo band across the top over the headline",
-    "top-left headline and text block over a photo foot band"
+    "top-left headline and text block over a photo foot band",
+    "headline and body above a picture band, with a follow line beneath"
    ],
    "concepts": [
     "block",
@@ -724,7 +727,8 @@
     "crowded rows of trading desks with monitors in a foot band, slide 2",
     "hand posting a paper slip into a dark drop box, foot band",
     "screen with a price chart in a dim trading room, top band",
-    "desk with model plane, calculator and papers, foot photo band"
+    "desk with model plane, calculator and papers, foot photo band",
+    "crowded trading floor under wall screens, photo across the top"
    ],
    "concepts": [
     "block",
@@ -5933,7 +5937,8 @@
   "E717": {
    "name": "wall calendar with a date circled",
    "aliases": [
-    "wall calendar with one date circled over magazine columns"
+    "wall calendar with one date circled over magazine columns",
+    "blank desk calendar with a circled date beside a pen"
    ],
    "concepts": [
     "calendar",
@@ -10081,7 +10086,9 @@
   },
   "E1063": {
    "name": "two label-and-value rows between thin rules above a photo",
-   "aliases": [],
+   "aliases": [
+    "two label-and-value rows between thin rules below a photo"
+   ],
    "concepts": [
     "above",
     "between",
@@ -12160,7 +12167,8 @@
   "E1226": {
    "name": "dateline plate over a headline stacked at the cover's foot",
    "aliases": [
-    "dateline and headline stacked at the cover's top over the art"
+    "dateline and headline stacked at the cover's top over the art",
+    "dateline kicker over a cover headline stacked at the foot"
    ],
    "concepts": [
     "cover",
@@ -13275,6 +13283,41 @@
     "institutional",
     "pale",
     "zone"
+   ]
+  },
+  "E1309": {
+   "name": "person at candlestick monitors beside a stack of papers",
+   "aliases": [],
+   "concepts": [
+    "candlestick",
+    "document",
+    "figure",
+    "monitor",
+    "stack"
+   ]
+  },
+  "E1310": {
+   "name": "wall of monitors with a rising line chart",
+   "aliases": [],
+   "concepts": [
+    "chart",
+    "line",
+    "monitor",
+    "ris",
+    "wall"
+   ]
+  },
+  "E1311": {
+   "name": "worker checking a tall stack of laminate sheets in a factory",
+   "aliases": [],
+   "concepts": [
+    "check",
+    "factory",
+    "laminate",
+    "sheet",
+    "stack",
+    "tall",
+    "worker"
    ]
   }
  },
@@ -16186,6 +16229,39 @@
     "headline and text stacked over a modern institutional building photo, foot band",
     "headline and text over an empty hall of glass display cases, foot band",
     "dim desk with lit monitor and teacup, photo band across the top over the headline"
+   ]
+  },
+  "evening-2026-12-27-v3": {
+   "elements": [
+    "E005",
+    "E1265",
+    "E1287",
+    "E1288",
+    "E1289",
+    "E1290",
+    "E1292",
+    "E1303",
+    "E1226",
+    "E039",
+    "E041",
+    "E1309",
+    "E1310",
+    "E1063",
+    "E1311",
+    "E717"
+   ],
+   "phrases": [
+    "painted woman pulling a giant slit ribbon that fans into five strips, above the cover headline",
+    "dateline kicker over a cover headline stacked at the foot",
+    "photo band across the top over headline, dek and body",
+    "crowded trading floor under wall screens, photo across the top",
+    "headline and body above a picture band, with a follow line beneath",
+    "laminate press line with flat sheets behind the ribbon figure, slide 3",
+    "person at candlestick monitors beside a stack of papers",
+    "wall of monitors with a rising line chart",
+    "two label-and-value rows between thin rules below a photo",
+    "worker checking a tall stack of laminate sheets in a factory",
+    "blank desk calendar with a circled date beside a pen"
    ]
   }
  }
