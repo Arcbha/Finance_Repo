@@ -1,0 +1,13 @@
+{
+ "finding": "A2-20261227-a-headline-keeps-the-doubt-of-its-fact-with-a-figure-or-with",
+ "history": [
+  {
+   "at": "2026-12-27T03:02:09+00:00",
+   "status": "ADAPTED",
+   "key": "ffba57199fb592ae",
+   "reason": "Comes in through PR 806. Corrected: true events were put in doubt when the fact also holds a forecast. Rupee weakens (closed down 0.1%, may weaken to 93) was rewritten to may weaken; the same with home loan rates; and a rule proposed in May that takes effect was called a proposal",
+   "finding_commit": "a1f8725b8c1e82c2cad3e5f4a9290212cd6ab2ca",
+   "reproduced": "yes"
+  }
+ ]
+}
