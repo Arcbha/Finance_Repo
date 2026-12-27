@@ -9,6 +9,15 @@
    "finding_commit": "9b294807e58ca4750a5a7108a802ad4563dc2886",
    "reproduced": "yes",
    "overlap": "covers and US stocks were also fixed here (E-606 to E-609)"
+  },
+  {
+   "at": "2026-12-27T06:26:46+00:00",
+   "status": "IMPLEMENTED",
+   "key": "d471fa7d8f9d059a",
+   "reason": "Merged in PR 817",
+   "finding_commit": "21fda7e7f312f6ed1761c607649480fe90a9d06a",
+   "pr": "817",
+   "commit": "7fccf57a"
   }
  ]
 }

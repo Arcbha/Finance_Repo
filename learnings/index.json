@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "totals": {
-  "ADAPTED": 1,
   "CLOSED": 99,
   "DEFERRED": 10,
-  "IMPLEMENTED": 1,
+  "IMPLEMENTED": 2,
   "REJECTED": 4,
   "REVIEWED": 6,
   "WITHDRAWN": 3
@@ -6869,15 +6868,17 @@
    "title": "The five fresh builds of 27 December against the targets, and the fault behind each stop (answers the assignment)",
    "area": "engine/cover_build.py, engine/fact_pack.py, engine/fig_meaning.py, engine/slide_build.py, engine/creative_director.py",
    "priority": "P1",
-   "status": "ADAPTED",
-   "owner": "account-1",
+   "status": "IMPLEMENTED",
+   "owner": "account-2",
    "decision": "ADAPTED",
    "reason": "Comes in through PR 817. The cover part (E-596, E-598) is replaced by ours, measured on 76 saved options and rehearsed to done, with a centred wordmark that v2 also needed; E-599 stays behind our own fix as the last resort; another company's date is no moved date",
-   "prs": [],
+   "prs": [
+    817
+   ],
    "outcome": null,
    "related": "A1-20261227-read-the-five-fresh-stories-as-they-land-and-hold-engine-cha",
    "submitted_at": "2026-12-27T05:12:19+00:00",
-   "updated_at": "2026-12-27T06:13:42+00:00",
+   "updated_at": "2026-12-27T06:26:46+00:00",
    "revision": 1,
    "key": "d471fa7d8f9d059a",
    "files": {
@@ -6899,6 +6900,11 @@
     {
      "status": "ADAPTED",
      "at": "2026-12-27T06:13:42+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "IMPLEMENTED",
+     "at": "2026-12-27T06:26:46+00:00",
      "by": "account-1"
     }
    ]
