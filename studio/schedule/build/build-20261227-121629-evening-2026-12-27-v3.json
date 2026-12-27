@@ -5,8 +5,10 @@
   "by": "chat",
   "controller_test": true,
   "controller_redo": "facts",
-  "status": "pending",
+  "status": "running",
   "why": "Batch 2, second round, one paid build each on the same main (PR 817): starts again from the facts: two facts had been lost, and the plan's stop was false.",
   "added": "2026-12-27T12:16:29+05:30",
-  "kicked_at": "2026-12-27T12:54:43+05:30"
+  "started": "2026-12-27T12:59:01+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
