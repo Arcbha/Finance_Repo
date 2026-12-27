@@ -1,5 +1,7 @@
 """E-446: a replay is compared with the posts of its day. E-447: a thin saved page asks no model."""
 import json
+import shutil
+import subprocess
 import types
 
 import pytest
@@ -17,7 +19,9 @@ def test_later_posts_leave_the_scratch_copy(tmp_path, monkeypatch):
     for k, v in now.items():
         (car / f"{k}.json").write_text(json.dumps(v))
 
-    def git(_, ref):
+    def git(cmd, ref, *_):
+        if cmd == "ls-tree":
+            return types.SimpleNamespace(returncode=0, stdout="")
         name = ref.rsplit("/", 1)[1][:-5]
         return types.SimpleNamespace(returncode=0, stdout=json.dumps(then[name]))
     monkeypatch.setattr(replay_history, "git", git)
@@ -25,6 +29,37 @@ def test_later_posts_leave_the_scratch_copy(tmp_path, monkeypatch):
     got = {k: json.loads((car / f"{k}.json").read_text()) for k in now}
     assert list(got["palettes"]) == ["old-a", "old-b"] and got["motifs"] == [{"slug": "old-a"}]
     assert list(got["sameness"]["posts"]) == ["old-a", "old-b", "mine"] and got["sameness"]["elements"] == {"E1": {}}
+
+
+def test_a_neighbour_redrawn_since_is_put_back_as_it_was(tmp_path, monkeypatch):
+    """evening-2026-12-26-v2 was being redrawn when a card was made, and four finished builds were called worse (E-594)"""
+    repo, sb = tmp_path / "repo", tmp_path / "sb"
+
+    def git(*a, text=True):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t", *a], cwd=repo, capture_output=True, text=text)
+
+    def lay(top, pictures, words, elements):
+        shutil.rmtree(top / "studio", ignore_errors=True)
+        car = top / "studio/carousels"
+        (car / "near/out").mkdir(parents=True)
+        for k, v in pictures.items():
+            (car / "near/out" / k).write_text(v)
+        (car / "near/carousel.json").write_text(words)
+        (car / "palettes.json").write_text(json.dumps({"near": [words]}))
+        (car / "sameness.json").write_text(json.dumps({"elements": {"E1": {}, "E2": {}}, "posts": {"near": {"elements": elements}}}))
+    repo.mkdir()
+    git("init", "-q")
+    lay(repo, {"01.png": "coin", "02.png": "ring"}, "old words", ["E1"])
+    git("add", ".")
+    git("commit", "-qm", "then")
+    monkeypatch.setattr(replay_history, "git", git)
+    lay(sb, {"01.png": "bangle", "03.png": "later"}, "new words", ["E2"])
+    replay_history.of_its_day({"slug": "mine", "commit": "HEAD"}, sb)
+    near = sb / "studio/carousels/near"
+    assert {f.name: f.read_text() for f in (near / "out").iterdir()} == {"01.png": "coin", "02.png": "ring"}
+    assert (near / "carousel.json").read_text() == "old words"
+    assert json.loads((sb / "studio/carousels/sameness.json").read_text())["posts"]["near"]["elements"] == ["E1"]
+    assert json.loads((sb / "studio/carousels/palettes.json").read_text()) == {"near": ["old words"]}
 
 
 def test_a_thin_saved_page_asks_nothing(monkeypatch):
