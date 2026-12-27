@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T03:58:23+00:00",
+ "at": "2026-12-27T04:05:22+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,8 +24,8 @@
  "all": {
   "stories": 12,
   "certified": 5,
-  "attempts": 29,
-  "tokens_per_post": 160833,
+  "attempts": 30,
+  "tokens_per_post": 165239,
   "usd_per_post": 0.2152,
   "reader_lowest": 5,
   "repeats": 0
@@ -122,13 +122,13 @@
   {
    "slug": "evening-2026-12-27-v3",
    "title": "Abakkus portfolio stock to split one share into five",
-   "state": "queued",
-   "attempts": 0,
-   "tokens": 0,
-   "usd": 0,
+   "state": "failed",
+   "attempts": 1,
+   "tokens": 22031,
+   "usd": 0.0004,
    "reader": null,
    "repeats": 0,
-   "why": ""
+   "why": "readiness done market done selection done facts done plan failed ✗ clarity: slide 5: “On 24 December 2026, the closing price came from trading, no” says slide 4 again (“Its shareholders get more share"
   },
   {
    "slug": "evening-2026-12-27-v4",
