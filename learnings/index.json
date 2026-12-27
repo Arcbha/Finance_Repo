@@ -3,10 +3,9 @@
  "totals": {
   "CLOSED": 97,
   "DEFERRED": 10,
-  "IMPLEMENTED": 1,
   "REJECTED": 4,
   "REVIEWED": 6,
-  "VERIFIED": 1,
+  "VERIFIED": 2,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -6765,8 +6764,8 @@
    "title": "A headline keeps the doubt of its fact, with a figure or without (answers the assignment)",
    "area": "engine/claims.py",
    "priority": "P1",
-   "status": "IMPLEMENTED",
-   "owner": "account-2",
+   "status": "VERIFIED",
+   "owner": "account-1",
    "decision": "ADAPTED",
    "reason": "Comes in through PR 806. Corrected: true events were put in doubt when the fact also holds a forecast. Rupee weakens (closed down 0.1%, may weaken to 93) was rewritten to may weaken; the same with home loan rates; and a rule proposed in May that takes effect was called a proposal",
    "prs": [
@@ -6775,7 +6774,7 @@
    "outcome": null,
    "related": "A1-20261227-a-headline-states-as-fact-what-its-own-saved-fact-calls-an-e",
    "submitted_at": "2026-12-27T01:41:40+00:00",
-   "updated_at": "2026-12-27T03:15:08+00:00",
+   "updated_at": "2026-12-27T04:00:35+00:00",
    "revision": 1,
    "key": "ffba57199fb592ae",
    "files": {
@@ -6801,6 +6800,11 @@
      "status": "IMPLEMENTED",
      "at": "2026-12-27T03:15:08+00:00",
      "by": "account-1"
+    },
+    {
+     "status": "VERIFIED",
+     "at": "2026-12-27T04:00:35+00:00",
+     "by": "account-2"
     }
    ]
   },
@@ -7123,8 +7127,8 @@
    "title": "A headline states as fact what its own saved fact calls an estimate or a proposal",
    "area": "engine/claims.py (forecast), engine/repair_round.py",
    "priority": "P1",
-   "status": "DELIVERED",
-   "owner": "account-1",
+   "status": "DONE",
+   "owner": null,
    "finding": "A2-20261227-a-headline-keeps-the-doubt-of-its-fact-with-a-figure-or-with",
    "assigned_at": "2026-12-27T01:07:42+00:00"
   },

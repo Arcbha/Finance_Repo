@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261227-a-headline-keeps-the-doubt-of-its-fact-with-a-figure-or-with",
+ "history": [
+  {
+   "at": "2026-12-27T04:00:35+00:00",
+   "status": "VERIFIED",
+   "main_commit": "b1ad2e969846b46c857f9afd3b5b5855904907de",
+   "reason": "On main b1ad2e96 with Account 1's correction (a thing that did happen is not put in doubt because more may follow), which mended a real false alarm of our version. Measured again on 1,799 saved slide versions of 110 posts: the same 5 headlines are named and no certified post. 58 tests and 309 saved cases pass. Synthetic headlines with the doubt removed: 20 of 36 named, as before.",
+   "after": 2
+  }
+ ]
+}
