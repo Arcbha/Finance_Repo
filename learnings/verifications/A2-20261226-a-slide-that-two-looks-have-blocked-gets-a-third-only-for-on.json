@@ -1,0 +1,12 @@
+{
+ "finding": "A2-20261226-a-slide-that-two-looks-have-blocked-gets-a-third-only-for-on",
+ "history": [
+  {
+   "at": "2026-12-27T01:13:40+00:00",
+   "status": "VERIFIED",
+   "main_commit": "41b700fbe44958c31473ef935c1f448e6c470831",
+   "reason": "Actual paid result: gold loans' build of 05:25 IST had two looks that blocked slide 7, the second at score 3 with two questions; no third was bought and the build ended needs-repair. Rupee, whose slide 7 tells another fact now, was certified at 05:41 on one short look (9,168 tokens, reader 5 of 5). test_repair_round.py passes on main. The tokens a third look would have cost are not known.",
+   "after": 2
+  }
+ ]
+}
