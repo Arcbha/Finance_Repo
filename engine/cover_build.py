@@ -476,49 +476,125 @@ def settle(o, page, color):
             if ink(color, n)]
     page, freed = free_wordmark(o, page, pool, lambda n: lum(tuple(int(ink(color, n)[i:i + 2], 16) for i in (1, 3, 5))))
     notes += [freed] if freed else []
-    for kind in ("label", "claim", "dek"):
-        b = o.get(kind) or {}
-        if not (b.get("lines") or b.get("text")):
-            continue
-        size = int(b.get("size") or 28)
-        need = 3.0 if size >= 48 else 4.5          # poster.py reads small type at 4.5:1
-        dark, light, spread, edges = ground_under(page, b, kind)
-        def reads(name):
-            li = lum(tuple(int(ink(color, name)[i:i + 2], 16) for i in (1, 3, 5)))
-            return min(contrast_l(li, dark), contrast_l(li, light))
-        want = b.get("ink") or ("type_soft" if kind == "label" else "type")   # the ink page() renders it in
-        if spread > BUSY or edges > EDGES:
-            b["plate"] = "plate" if ink(color, "plate") else "base"
-            notes.append(f"{o['id']} {kind}: art under the words (spread {spread:.2f}, edges {edges:.3f}) → {b['plate']} plate")
-        elif reads(want) < need + (0.25 if size < 48 else 0):
-            # small type a hair over the line passes on one machine and fails the pixel gate on another: 4.6:1 on
-            # premarket-2026-12-23's date label stopped run 5 and passed in the same second look (E-155)
-            best = "type" if reads(want) >= need and "type" in pool and reads("type") >= need + 0.7 else max(pool, key=reads)
-            if reads(best) >= need:
-                notes.append(f"{o['id']} {kind}: {want} reads {reads(want):.1f}:1 on the art → {best} ({reads(best):.1f}:1)")
-                b["ink"] = best
-            else:
+    def inked():
+        for kind in ("label", "claim", "dek"):
+            b = o.get(kind) or {}
+            if not (b.get("lines") or b.get("text")):
+                continue
+            size = int(b.get("size") or 28)
+            need = 3.0 if size >= 48 else 4.5          # poster.py reads small type at 4.5:1
+            dark, light, spread, edges = ground_under(page, b, kind)
+            def reads(name):
+                li = lum(tuple(int(ink(color, name)[i:i + 2], 16) for i in (1, 3, 5)))
+                return min(contrast_l(li, dark), contrast_l(li, light))
+            want = b.get("ink") or ("type_soft" if kind == "label" else "type")   # the ink page() renders it in
+            if spread > BUSY or edges > EDGES:
                 b["plate"] = "plate" if ink(color, "plate") else "base"
-                notes.append(f"{o['id']} {kind}: no approved ink reads on the art → {b['plate']} plate")
-        # the emphasised word is drawn in its own ink (md()): it must read too, or the gate fails the cover (premarket-2026-12-22
-        # test 2: `accent_text` on fuchsia silk 2.9:1). A plate makes the ground the plate token, so measure on that.
-        e = b.get("emph")
-        if e and ink(color, e):
-            if b.get("plate"):
-                pl = lum(tuple(int(ink(color, b["plate"])[i:i + 2], 16) for i in (1, 3, 5)))
-                dark = light = pl
-            if reads(e) < need:
-                main = b.get("ink") or want
-                alt = [n for n in pool if n not in (main, b.get("plate")) and reads(n) >= need]
-                if alt:
-                    best = max(alt, key=reads)
-                    notes.append(f"{o['id']} {kind}: emphasis {e} reads {reads(e):.1f}:1 → {best} ({reads(best):.1f}:1)")
-                    b["emph"] = best
+                notes.append(f"{o['id']} {kind}: art under the words (spread {spread:.2f}, edges {edges:.3f}) → {b['plate']} plate")
+            elif reads(want) < need + (0.25 if size < 48 else 0):
+                # small type a hair over the line passes on one machine and fails the pixel gate on another: 4.6:1 on
+                # premarket-2026-12-23's date label stopped run 5 and passed in the same second look (E-155)
+                best = "type" if reads(want) >= need and "type" in pool and reads("type") >= need + 0.7 else max(pool, key=reads)
+                if reads(best) >= need:
+                    notes.append(f"{o['id']} {kind}: {want} reads {reads(want):.1f}:1 on the art → {best} ({reads(best):.1f}:1)")
+                    b["ink"] = best
                 else:
-                    notes.append(f"{o['id']} {kind}: emphasis {e} reads {reads(e):.1f}:1 and no other approved ink does → bold only")
-                    b["emph"] = None
-        o[kind] = b
+                    b["plate"] = "plate" if ink(color, "plate") else "base"
+                    notes.append(f"{o['id']} {kind}: no approved ink reads on the art → {b['plate']} plate")
+            # the emphasised word is drawn in its own ink (md()): it must read too, or the gate fails the cover (premarket-2026-12-22
+            # test 2: `accent_text` on fuchsia silk 2.9:1). A plate makes the ground the plate token, so measure on that.
+            e = b.get("emph")
+            if e and ink(color, e):
+                if b.get("plate"):
+                    pl = lum(tuple(int(ink(color, b["plate"])[i:i + 2], 16) for i in (1, 3, 5)))
+                    dark = light = pl
+                if reads(e) < need:
+                    main = b.get("ink") or want
+                    alt = [n for n in pool if n not in (main, b.get("plate")) and reads(n) >= need]
+                    if alt:
+                        best = max(alt, key=reads)
+                        notes.append(f"{o['id']} {kind}: emphasis {e} reads {reads(e):.1f}:1 → {best} ({reads(best):.1f}:1)")
+                        b["emph"] = best
+                    else:
+                        notes.append(f"{o['id']} {kind}: emphasis {e} reads {reads(e):.1f}:1 and no other approved ink does → bold only")
+                        b["emph"] = None
+            o[kind] = b
+    light = lambda n: lum(tuple(int(ink(color, n)[i:i + 2], 16) for i in (1, 3, 5)))
+    if ink(color, "type") and isinstance(got := step_in(o, page, light, first=True), str):
+        notes.append(got)
+    inked()
+    got = step_in(o, page, light)
+    if isinstance(got, list):
+        for kind in got:
+            o[kind]["plate"] = "plate" if ink(color, "plate") else "base"
+            notes.append(f"{o['id']} {kind}: a word stands on the art → {o[kind]['plate']} plate")
+        inked()                                    # the emphasis is read on the plate now
+    elif got:
+        notes.append(got)
     return notes
+
+
+SIDESTEP, SIDESTEP_STEP = 84, 6     # how far the words may move in from the frame's edge, all of them together
+FAINT = 0.2                 # share of a word's ground that may miss the contrast; editorial.py refuses the cover at a quarter
+
+
+def set_width(b, kind):
+    """how wide each line of a block sets, in the page's own type; an estimate where no font can be read"""
+    from compose import text_px
+    size, weight = int(b.get("size") or (28 if kind == "label" else 44)), {"label": 700, "claim": 800}.get(kind, 500)
+    said = [str(x).replace("*", "") for x in b.get("lines") or [b["text"]]]
+    return [round(text_px(x, size, weight, -0.03 if kind == "claim" else 0) or len(x) * size * 0.55) for x in said]
+
+
+def faint_words(b, kind, light_of, dx=0):
+    """the worst share of ground, word by word, on which this block's ink misses the render gate's contrast (editorial.contrast_issues).
+    light_of: (the picture's light as an array, the ink's light)"""
+    import numpy as np
+    ground, ink_l = light_of
+    x, y, _, h = box(b, kind)
+    size, wide = int(b.get("size") or (28 if kind == "label" else 44)), set_width(b, kind)
+    step, tile, least = h / len(wide), max(32, round(size * 1.5)), 3 if size >= 72 else 4.5
+    worst = 0
+    for i, width in enumerate(wide):
+        end = min(W, x + dx + width)
+        for left in range(x + dx, end, tile):
+            if end - left < tile / 4 and left > x + dx:
+                continue
+            part = ground[round(y + i * step):round(y + (i + 1) * step), left:min(end, left + tile)]
+            if part.size:
+                worst = max(worst, float(((np.maximum(part, ink_l) + 0.05) / (np.minimum(part, ink_l) + 0.05) < least).mean()))
+    return worst
+
+
+def step_in(o, page, light, first=False):
+    """one word on a leaf at the frame's edge is lost in the measure of its block: "to $700.87 billion" passed settle(), and the render gate
+    stopped the post after both pictures were bought (evening-2026-12-27-v2, E-596). All the words move in together, as far as the lines
+    fit → note; where no such place is clear → [the blocks that need a plate]; None: every word reads. light: a token's light;
+    first: before the inks are settled, when the label may still take the headline's"""
+    import numpy as np
+    blocks = [k for k in ("label", "claim", "dek") if (o.get(k) or {}).get("lines") or (o.get(k) or {}).get("text")]
+    open_ = [k for k in blocks if not o[k].get("plate")]
+    a = np.asarray(page.convert("RGB")).astype(float) / 255
+    ground = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4) @ [0.2126, 0.7152, 0.0722]
+    inks = lambda k: {o[k].get("ink") or ("type_soft" if k == "label" else "type")} | ({"type"} if first else set())  # noqa: E731
+    seen = lambda k, dx=0: min(faint_words(o[k], k, (ground, light(n)), dx) for n in inks(k))  # noqa: E731
+    lost = [k for k in open_ if seen(k) > FAINT]
+    if not lost:
+        return None
+    if first and any(o[k].get("plate") for k in blocks):
+        return lost
+    widths = {k: max(set_width(o[k], k)) for k in blocks}
+    if open_ == blocks:
+        at = {dx: max(seen(k, dx) for k in blocks) for dx in range(SIDESTEP_STEP, SIDESTEP + 1, SIDESTEP_STEP)
+              if all(int(o[k].get("x", 0)) + dx + widths[k] + 8 <= W - SIDE for k in blocks)}
+        if at and min(at.values()) <= FAINT * 0.6:
+            dx = next(dx for dx, worst in at.items() if worst <= min(at.values()) + 0.02)
+            for k in blocks:
+                o[k]["x"] = int(o[k].get("x", 0)) + dx
+                if o[k].get("w"):
+                    o[k]["w"] = min(int(o[k]["w"]), W - SIDE - o[k]["x"])
+            return f"{o.get('id')}: a word stood on the art at the edge → the words {dx} px in"
+    return lost
 
 
 def md(text, color, emph):
@@ -604,6 +680,12 @@ MIN_SIZE = {"label": 22, "claim": 64, "dek": 30}
 CLAIM_SHARE = 0.32          # poster.py cover_type_problems: the headline ≤ 32 % of the cover height
 
 
+def set_height(lines, size):
+    """how tall poster.py measures a headline: the last line counts with the font's own height, 1.21 × its size. Three lines of 140 px passed
+    here as 420 px and were refused as 449 after both pictures were bought (evening-2026-12-27-v7, E-597)"""
+    return math.ceil(size * (lines - 1 + 1.215))
+
+
 def preflight(spec, color, slug=None, fit=False):
     """the options' type as the browser sets it (real fonts, real widths), before any picture is bought: a line wider than its
     block, a block outside the safe frame, two blocks overlapping. The editor's picture is used when the option names one
@@ -660,7 +742,7 @@ def preflight(spec, color, slug=None, fit=False):
                             k["inner"] = need
                         scale = min(1.0, k["inner"] / k["widest"]) if k["widest"] > k["inner"] + 1 else 1.0
                         if k["kind"] == "claim":
-                            scale = min(scale, H * CLAIM_SHARE / max(1, k["nlines"] * size, k["h"]))      # as it sets: line height and plate too
+                            scale = min(scale, H * CLAIM_SHARE / max(1, set_height(k["nlines"], size), k["h"]))      # as it sets: line height and plate too
                         if scale < 0.999 and opt is not None:
                             new = max(MIN_SIZE[k["kind"]], int(size * scale * 0.98))
                             if new < size:

@@ -600,6 +600,9 @@ def whole_names(spec):
     return out
 
 
+QUARTER_POINT = re.compile(r"(?i)(?<![\d.,])0\.25(?: percentage points?|%| per ?cent)(?! ?(?:to|or|[-–]) ?\d)")
+
+
 def plain_terms(slug, spec, pack, allowed):
     """terms the render's Edition copy check wants explained, put right by code (E-198) → [what changed]"""
     import edition
@@ -623,6 +626,12 @@ def plain_terms(slug, spec, pack, allowed):
             if k in s and (new := plain(s[k])) != s[k]:
                 s[k] = new
                 done += [f"slide {n}: basis points, P/E, Rs or margin in the house form"] if k != "fact" else []
+        # "0.25 percentage points" for the fact's "a quarter-point rate hike": a figure the fact does not print, refused in every round (E-598)
+        if re.search(r"(?i)\bquarter[- ](?:percentage[- ])?point\b", str(s.get("fact") or "")) and "0.25" not in str(s["fact"]):
+            for k in ("dek", "copy", "bullets", "items"):
+                if k in s and (new := json.loads(QUARTER_POINT.sub("a quarter of a percentage point", json.dumps(s[k], ensure_ascii=False)))) != s[k]:
+                    s[k] = new
+                    done.append(f"slide {n}: a quarter-point stays in words, as in its fact")
     if edition.applies(slug, spec):
         def bad(n):
             s = spec["slides"][n - 1]
@@ -1185,6 +1194,23 @@ def other_figure(value, top):
     return m[2] if a & top and b and not b & top else ""
 
 
+def without_echo(text, top):
+    """a line of three sentences or more without the one whose only figure stands in the heading: "By 23 December it had shed more than 3%
+    that week" under "Philadelphia Semiconductor Index drops more than 3% for the week" cost two more answers and then the stage
+    (evening-2026-12-27-v6 slide 5, E-598). Kept when it holds another figure or a limit, or when the next sentence points back to it"""
+    import editorial
+    lines = [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z₹$])", text) if x]
+    for i, x in enumerate(lines) if len(lines) > 2 else ():
+        figures = set(editorial.figures(NO_SIZE.sub("", x)))
+        after = lines[i + 1] if i + 1 < len(lines) else ""
+        if figures and figures <= top and not LIMITS.search(x) and not leans_back(lines, i) and not POINTS_TO_LAST.match(after):
+            return " ".join(lines[:i] + lines[i + 1:])
+    return text
+
+
+POINTS_TO_LAST = re.compile(r"(?i)(?:it|its|they|their|this|that|these|those|he|she|so|but|yet|still|however|also|instead|then)\b")
+
+
 def heading_echo(s):
     """a body line that repeats the heading's or dek's figure loses that figure (test 21, third try, 2026-12-24: five DeepSeek rounds
     wrote "to $3,706.70 per ounce" under the heading "Spot gold climbs to $3,706.70 per ounce" and the slides stage stopped, E-182).
@@ -1240,7 +1266,7 @@ def heading_echo(s):
             new = text
         # not a safe place: the line goes when it says nothing more and another line stays, else it is left for the writer (E-387)
         if new != text and not whole and (len(new.split()) >= 5 or any(editorial.figures(re.sub(r"\b(Nifty|Sensex|S&P) \d+\b", r"\1", new)))):
-            new = text
+            new = without_echo(text, top)
         new = re.sub(r"\b([Aa])n? (?=([a-z]))", lambda m: f"{m[1]}{'n' if m[2] in 'aeio' else ''} ", new) if new != text else new
         if new != text:
             out.append(f"{text[:60]} → {new[:60]}")
@@ -1445,11 +1471,37 @@ def put_right(slug, spec, nums, pack, allowed):
     return list(dict.fromkeys(out))
 
 
-def earlier_answers(slug, spec, todo, free_repairs, unclear, long=None):
+def own_line(slug, spec, n, start, todo, pack, allowed):
+    """a refused slide with the plan's own body, its table or list too: tests 35 and 36 threw a good table away for three bad ones (E-260);
+    then with the plan's own dek as well → what still fails on the asked slides, None when this slide is no better and stays as it was"""
+    s = spec["slides"][n - 1]
+    key = {"rows": "rows", "bullets": "bullets", "numbered": "items"}.get(s.get("block"), "copy")
+    own = start.get(key)
+    if not s.get("lockedCopy") or start.get("block") not in (s.get("block"), None, "") or not own or own == s.get(key):
+        return None
+    look = lambda: check_all(spec, todo, pack, allowed)  # noqa: E731
+    had = json.loads(json.dumps(s))
+    s[key], s["kicker"] = json.loads(json.dumps(own)), start.get("kicker") or s.get("kicker") or ""
+    again = look()
+    if n in again and only_long(again[n]) and shorten(spec, n, lambda: look().get(n)):
+        again = look()
+    if n in again and start.get("dek") and s.get("dek") != start["dek"] and not retold(start.get("reword")):
+        s["dek"] = start["dek"]             # what that dek still had to explain is a bracket, which code writes (E-598)
+        plain_terms(slug, spec, pack, allowed)
+        again = look()
+    if n in again:
+        s.clear()
+        s.update(had)
+        return None
+    return again
+
+
+def earlier_answers(slug, spec, todo, free_repairs, unclear, long=None, own=None):
     """answers an earlier attempt bought and refused are judged again by today's code, before anything is asked → [slides they fill].
     Straive's dek was two words over; the fix for it was merged, and the next attempt paid three new answers that failed otherwise
     (evening-2026-12-25-v2 slide 5, E-407). An attempt's corrections build on its first answer, so they are put on in their order.
-    long: takes {slide: faults} of a slide whose last answer was refused for its length alone (E-578)"""
+    long: takes {slide: faults} of a slide whose last answer was refused for its length alone (E-578)
+    own: (n, the plan's slide) → True when the plan's own lines complete such an answer (E-598)"""
     try:
         rows = [r for r in json.loads((folder(slug) / ".paid-calls.json").read_text()).values() if r.get("step") == "slides"]
     except (OSError, ValueError, AttributeError):
@@ -1474,6 +1526,8 @@ def earlier_answers(slug, spec, todo, free_repairs, unclear, long=None):
                 left = free_repairs([n])
                 if n in left and long is not None:
                     long[n] = left[n]
+                if n in left and own and only_long(left[n]) and own(n, base):
+                    left = {}
                 if n not in left:
                     if not unclear(n):
                         got.append(n)
@@ -1634,7 +1688,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
 
     if not ask_fn and fails is None:
         long = {}
-        for n in earlier_answers(slug, spec, todo, free_repairs, lambda n: clear and clear_copy.read(spec["slides"], pack, [n], slug).get(n), long):
+        for n in earlier_answers(slug, spec, todo, free_repairs, lambda n: clear and clear_copy.read(spec["slides"], pack, [n], slug).get(n), long,
+                                 lambda n, plan: own_line(slug, spec, n, plan, todo, pack, allowed) is not None):
             print(f"slide {n}: an answer an earlier attempt paid for passes today's checks, so nothing is asked")
             todo = [k for k in todo if k != n]
         if not todo:
@@ -1694,20 +1749,10 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         if not fails and not (unclear and rnd == 0):
             break
     for n in sorted(fails or {}):          # the plan's own line passed Sol's checks: better than stopping the post (E-186)
-        s = spec["slides"][n - 1]              # its table or list too: tests 35 and 36 threw a good table away for three bad ones (E-260)
-        key = {"rows": "rows", "bullets": "bullets", "numbered": "items"}.get(s.get("block"), "copy")
-        own = start[n].get(key)
-        if s.get("lockedCopy") and start[n].get("block") in (s.get("block"), None, "") and own and own != s.get(key):
-            had = {k: s.get(k) for k in (key, "kicker")}
-            s[key], s["kicker"] = own, start[n].get("kicker") or s.get("kicker") or ""
-            again = check_all(spec, todo, pack, allowed)
-            if n in again and only_long(again[n]) and shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
-                again = check_all(spec, todo, pack, allowed)
-            if n in again or len(again) >= len(fails):
-                s.update(had)
-            else:
-                print(f"slide {n}: the plan's own line is used, the rewrites kept failing")
-                fails = again
+        again = own_line(slug, spec, n, start[n], todo, pack, allowed)
+        if again is not None and len(again) < len(fails):
+            print(f"slide {n}: the plan's own line is used, the rewrites kept failing")
+            fails = again
     if not fails:
         if n := claims.add_condition(spec, pack, lambda n: not check_all(spec, todo, pack, allowed)):
             print(f"slide {n}: what the deal still needs is added in the source's words")
