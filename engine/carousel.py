@@ -913,6 +913,8 @@ def slide_html(s, n, N, T, transparent=False):
                    # a slide drawn by the engine (meme frame, end card) on the post's own ground + ink instead of the theme canvas (E-051)
                    + (f"#s{{background:{cc['ground']}!important}}" if cc.get("ground") else "")
                    + (f"#s .box > [data-t],#s .box .body{{color:{cc['ink']}!important}}" if cc.get("ink") else "") + "</style>")
+    if s.get("wmAt") == "centre":                    # art under its usual place: slide_fields.centre_wordmark (E-599)
+        layers += "<style>#s .bar{justify-content:center}</style>"
     ch = chrome(n, N, T, foot_l, foot_r, on_photo).replace(f'data-bg="{T["canvas"][1]}"', f'data-bg="{(s.get("palette") or {}).get("ground", "#F4F2FB")}"') if s.get('chromeInk') == 'dark' else chrome(n, N, T, foot_l, foot_r, on_photo)
     if cc.get("ground"):                             # the contrast audit reads data-bg: point it at the real ground
         body = body.replace(f'data-bg="{bg}"', f'data-bg="{cc["ground"]}"')

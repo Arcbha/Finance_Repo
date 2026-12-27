@@ -4040,3 +4040,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: a sentence that only repeats the headline was kept whenever its figure could not be cut out of it. The plan's own body was a last resort, but never with the plan's own second line, because one name in it still had to be explained.
 - Rule: in a paragraph of three sentences or more, the one whose only figure stands in the headline goes, unless the next sentence points back to it. A quarter-point stays in words. The plan's own second line and body together replace answers that stay too long; the bracket for "Federal Reserve" is written by code. Answers already paid for are judged this way first on a restart.
 - Check: engine/test_slide_settled.py (the post's own saved answers).
+
+## E-599 · 2026-12-27 · A palm trunk stood under the cover's wordmark
+- Symptom: the free rehearsal of evening-2026-12-27-v2 stopped at its render: "The Rupee Magazine" read 1.8:1 over the trunk at the upper left.
+- Cause: the wordmark has one place. When no ink reads there the picture goes down (E-519), which a trunk that runs off the top does not allow.
+- Rule: when no approved ink reads at the upper left and one reads well in the middle of the header band, the cover's wordmark stands in the middle. Every other slide keeps its place.
+- Check: engine/test_wordmark_centre.py.

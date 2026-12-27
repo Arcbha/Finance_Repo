@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import compose  # noqa: E402
-from slide_fields import REGIONS  # noqa: E402
+from slide_fields import chrome_boxes  # noqa: E402
 
 LAYOUT_GATES = ("Spacing", "Paragraphs", "Text on clear ground", "Picture sandwich", "Header band", "Whitespace", "Text fits its box",
                 "Safe area")
@@ -153,7 +153,7 @@ def main():
                 continue
             top, foot = band_pixels(d, n, (40, 40, 700, 124)), band_pixels(d, n, (40, 1240, 1040, 1320))
             if n == 1 and top is not None:                         # a picture differs from place to place: measure where the words stand (E-467)
-                top, foot = around(d, n, REGIONS["wm"]), around(d, n, REGIONS["swipe"])
+                top, foot = around(d, n, chrome_boxes(s)["wm"]), around(d, n, chrome_boxes(s)["swipe"])
             if top is None:
                 continue
             wm, wm_bg, score = best_ink(top, pool)
@@ -163,7 +163,7 @@ def main():
                 done.append("slide 1: the picture stood under the wordmark, moved down")
                 S[:] = json.loads(cj.read_text())["slides"]
                 s = S[0]
-                top, foot = around(d, n, REGIONS["wm"]), around(d, n, REGIONS["swipe"])
+                top, foot = around(d, n, chrome_boxes(s)["wm"]), around(d, n, chrome_boxes(s)["swipe"])
                 wm, wm_bg, score = best_ink(top, pool)
             sw, sw_bg, seen = best_ink(foot, pool) if foot is not None else (wm, wm_bg, 0)
             if n == 1 and foot is not None and seen < 3.2:           # no ink reads on a busy foot, and a box there is refused (E-092): the
