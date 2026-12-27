@@ -4029,3 +4029,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: settle reads each line in the gate's own tiles. All words step in together to the first place where they read with air around them, the second line down to 40 px where that makes the room; no room for that: a plate.
 - Measured on 68 saved cover options of 34 posts: it moves this one and one option that was not chosen (PhonePe, option c). The stopped cover passes the real gate with the words 54 px further in and no plate.
 - Check: engine/test_step_in.py.
+
+## E-597 · 2026-12-27 · A plan was refused because three true facts had been thrown away
+- Symptom: evening-2026-12-27-v3 stopped at its plan after two calls to the planner (22,031 tokens): "slide 5 says slide 4 again". Its record date, its one-year rise and its 52-week low were missing from the confirmed facts, so two slides had to share one.
+- Cause: the title began "Stock split: …", so "stock" was taken for the article's own matter, as gold is in a gold story, and "the stock has surged 40%" was no longer the company's. And a day that was moved is told in two sentences, the new day in one and the old one in the next; the check wanted both in one.
+- Rule: stock, share, scrip, company and firm are never a matter apart from the company. A moved day may stand in two neighbouring sentences when one tells the new day as moved to and the other the old one as the earlier one; swapped, changed or denied days are still refused.
+- Measured on the 406 saved facts of 45 posts: these three change and nothing else.
+- Check: engine/test_moved_day.py.

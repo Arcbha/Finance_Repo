@@ -384,6 +384,9 @@ PLACES = {"india", "china", "japan", "switzerland", "russia", "europe", "us", "a
 AS_TOLD = re.compile(rf"\b(?:[Aa]s per|[Aa]ccording to|[Cc]iting) (?:the |an? )?[A-Z][\w&-]+ {TELLS}\b")
 
 
+OWN_PAPER = {"stock", "stocks", "share", "shares", "scrip", "company", "firm"}       # a company's own share is no thing apart from it, as gold is
+
+
 class Entities:
     """who one article names, read once from the article itself: a capital counts as a name where a sentence is already running, or where
     no article of the post writes the word small ("Further, the board …", "Profit after tax …" name nobody). `articles`: the post's other
@@ -397,7 +400,7 @@ class Entities:
         self.letters = {y for t in (source_text, *map(str, articles)) for x in plain_short_forms(t) for y in (x.lower(), x.lower() + "s")}
         self.text = self.plain(source_text)
         m = re.match(r"# (\w{3,})\b", self.text)
-        self.matter = m[1].lower() if m and m[1].lower() in self.small and m[1] not in self.running else ""
+        self.matter = m[1].lower() if m and m[1].lower() in self.small and m[1] not in self.running and m[1].lower() not in OWN_PAPER else ""
         self.sentences = self.owners()
 
     def plain(self, text):

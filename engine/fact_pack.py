@@ -374,14 +374,37 @@ def dated_as(text, source):
 
 
 
+MOVED_DAY = re.compile(r"(?i)\b(?:revis|reschedul|postpon|defer|advanc|extend|shift|chang|mov|pushed|brought forward)\w*")
+OLD_DAY = re.compile(r"(?i)\b(?:from|earlier|previously|originally|initially|instead of|rather than)\b")
+
+
+def moved_day(text, source):
+    """a day that was moved ("revised the record date to 8 January, from 28 December"): an article gives the new day in one sentence and the
+    old one in the next. Each day must be told there as the fact tells it, the new one as moved to and the old one as the earlier one"""
+    both = list(DATE.finditer(text))
+    if len(both) != 2 or not MOVED_DAY.search(text):
+        return False
+    day = lambda m: (int(m[1] or m[4]), (m[2] or m[3]).lower())  # noqa: E731
+    cue = [bool(OLD_DAY.search(x)) for x in (text[:both[0].start()], text[both[0].end():both[1].start()])]
+    if cue[0] == cue[1]:
+        return False
+    old, new = both if cue[0] else both[::-1]
+    words = lambda t: set(re.findall(r"[a-z]{4,}", DATE.sub(" ", t).lower()))  # noqa: E731
+    parts, said = re.split(r"(?<=[.!?])(?!\s+[a-z])\s+|\n+", source), words(text)
+    told = lambda m, p: [day(x) for x in DATE.finditer(p)] == [day(m)]  # noqa: E731
+    return any(told(new, a) and told(old, b) and MOVED_DAY.search(a) and not OLD_DAY.search(a) and OLD_DAY.search(b)
+               and not fig_meaning.NEG.search(a) and not fig_meaning.NEG.search(b) and len(said & words(a + " " + b)) >= len(said) / 2
+               for x, y in zip(parts, parts[1:]) for a, b in ((x, y), (y, x)))
+
+
 def dated(text, source):
     """a fact whose only number is a date ("results on 5 February 2027"): one sentence of the source prints every date and at least
     half of the fact's other words"""
     dates = lambda t: {(int(a or d), (b or c).lower()) for a, b, c, d in DATE.findall(t)}  # noqa: E731
     words = lambda t: set(re.findall(r"[a-z]{4,}", DATE.sub(" ", t).lower()))  # noqa: E731
     want, said = dates(text), words(text)
-    return bool(want and said) and any(want <= dates(s) and len(said & words(s)) >= len(said) / 2
-                                       for s in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+|\n+", source))
+    return bool(want and said) and (any(want <= dates(s) and len(said & words(s)) >= len(said) / 2
+                                        for s in re.split(r"(?<=[.!?])(?!\s+[a-z])\s+|\n+", source)) or moved_day(text, source))
 
 
 AS_OF = re.compile(r"(,?)\s+(?:as of|dated|(?:(?:as )?(?:reported|stated|announced|disclosed) )?on)\s+(?:[A-Z][a-z]+day,?\s+)?"
