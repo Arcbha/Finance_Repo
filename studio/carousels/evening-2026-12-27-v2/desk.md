@@ -23,3 +23,26 @@ Why: Figures and dates match confirmed facts, and the last review's points are s
 Cold read: PASS
 Voice: PASS
 Verdict: PASS
+
+## Final · combined review (2026-12-27T09:16:00+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 43c2d62a6f22d778
+
+
+Why: Figures and dates match confirmed facts, and the last review's points are settled.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS
+
+## Final · combined review (2026-12-27T09:17:07+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: ca7d44c50698e141
+
+- Fix slide 1: Change the headline to "RBI forex reserves fell by $1.17 billion", so readers know which reserves fell.
+
+Why: Figures and date are correct, but the cover does not say which reserves fell.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

@@ -1,5 +1,16 @@
 {
  "slug": "evening-2026-12-27-v2",
  "export": "ca7d44c50698e141",
- "defects": []
+ "defects": [
+  {
+   "slide": 1,
+   "area": "reader",
+   "what": "“RBI reserves fell by $1.17 billion”: The cover never says these are foreign exchange reserves, so I had to guess what kind of reserves were meant."
+  },
+  {
+   "slide": 1,
+   "area": "desk",
+   "what": "Change the headline to \"RBI forex reserves fell by $1.17 billion\", so readers know which reserves fell."
+  }
+ ]
 }

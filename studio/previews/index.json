@@ -852,6 +852,120 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-27-v2",
+   "kind": "carousel",
+   "title": "RBI reserves fell by $1.17 billion",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v2/01.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v2/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v2/02.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v2/03.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v2/04.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v2/05.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v2/06.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v2/07.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v2/08.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v2/out/08.png"
+    }
+   ],
+   "caption": "Gold lost more value than India's reserves did overall. Here’s how the other holdings changed the total.",
+   "rendered": "2026-12-27T09:16:42Z",
+   "created": "2026-12-27T03:52:24Z",
+   "postDate": "2026-12-27",
+   "coverOptions": {
+    "poster": "evening-2026-12-27-v2-cover",
+    "chosen": "a",
+    "why": "The tiger gives a dry weekly number a character, and the sagging hammock shows both halves of the story: a hoard that is still large, sitting slightly lower because of gold. It also has one big, simple movement and a clear field for the words. Option c is cleaner but says less about the reserve as a whole.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The hoard dips",
+      "idea": "A big tiger lies in a plum hammock slung between two palms, its paws around a pile of gold bars. The load makes the cloth sag. India's reserve is still huge and guarded, but it sits a little lower this week, and gold is the weight.",
+      "beats": "1. The tiger and the gold stop the thumb. 2. The claim gives the fall in dollars. 3. The dek says gold pulled the total down. 4. The sagging cloth shows it.",
+      "src": "studio/posters/evening-2026-12-27-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Gold sinks in",
+      "idea": "A real studio photograph of one oversized plain gold bar sunk deep into a plum velvet cushion. The metal is all there, but it sits lower: the value of the gold fell, and it led the drop in the total.",
+      "beats": "1. The huge gold bar reads at once. 2. The hero claim gives the size of the fall. 3. The dek names gold and the new total. 4. The deep dent shows the drop.",
+      "src": "studio/posters/evening-2026-12-27-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.4
+     }
+    },
+    "tokens": {
+     "input": 6,
+     "output": 2827,
+     "cache_read": 0,
+     "cache_write": 9404,
+     "total": 12237
+    },
+    "minutes": 0.4,
+    "failovers": 0,
+    "finished": "2026-12-27T09:17:03+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 3
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 1 · desk: Change the headline to \"RBI forex reserves fell by $1.17 billion\", so readers know which reserves fell.",
+    "slide 1: ‘RBI reserves fell by $1.17 billion’ — The cover never says these are foreign exchange reserves, so I had to guess what kind of r",
+    "desk: slide 1: Change the headline to \"RBI forex reserves fell by $1.17 billion\", so readers know which reserves fell."
+   ]
+  },
+  {
    "slug": "evening-2026-12-27-v7",
    "kind": "carousel",
    "title": "SpiceJet seeks up to ₹55 billion",
@@ -956,120 +1070,6 @@
     "minutes": 0.9,
     "failovers": 0,
     "finished": "2026-12-27T07:14:49+00:00",
-    "kind": "evening",
-    "total_pct": 2.0,
-    "runs": 2
-   }
-  },
-  {
-   "slug": "evening-2026-12-27-v2",
-   "kind": "carousel",
-   "title": "RBI reserves fell by $1.17 billion",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v2/01.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v2/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v2/02.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v2/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v2/03.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v2/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v2/04.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v2/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v2/05.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v2/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v2/06.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v2/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v2/07.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v2/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v2/08.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v2/out/08.png"
-    }
-   ],
-   "caption": "Gold lost more value than India's reserves did overall. Here’s how the other holdings changed the total.",
-   "rendered": "2026-12-27T06:59:00Z",
-   "created": "2026-12-27T03:52:24Z",
-   "postDate": "2026-12-27",
-   "coverOptions": {
-    "poster": "evening-2026-12-27-v2-cover",
-    "chosen": "a",
-    "why": "The tiger gives a dry weekly number a character, and the sagging hammock shows both halves of the story: a hoard that is still large, sitting slightly lower because of gold. It also has one big, simple movement and a clear field for the words. Option c is cleaner but says less about the reserve as a whole.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The hoard dips",
-      "idea": "A big tiger lies in a plum hammock slung between two palms, its paws around a pile of gold bars. The load makes the cloth sag. India's reserve is still huge and guarded, but it sits a little lower this week, and gold is the weight.",
-      "beats": "1. The tiger and the gold stop the thumb. 2. The claim gives the fall in dollars. 3. The dek says gold pulled the total down. 4. The sagging cloth shows it.",
-      "src": "studio/posters/evening-2026-12-27-v2-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "Gold sinks in",
-      "idea": "A real studio photograph of one oversized plain gold bar sunk deep into a plum velvet cushion. The metal is all there, but it sits lower: the value of the gold fell, and it led the drop in the total.",
-      "beats": "1. The huge gold bar reads at once. 2. The hero claim gives the size of the fall. 3. The dek names gold and the new total. 4. The deep dent shows the drop.",
-      "src": "studio/posters/evening-2026-12-27-v2-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: visual freshness",
-    "✓ 4 elements recorded for evening-2026-12-27-v2 (a wrong merge: re-record that phrase with a trailing ! to keep it separate)",
-    "0 finding(s), by slide → studio/carousels/evening-2026-12-27-v2/review.json",
-    "resting elements used: dateline plate over a headline stacked at the cover's foot (midday-2026-12-26-v6, midday-2026-12-25-v2)"
-   ],
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.8
-     }
-    },
-    "tokens": {
-     "input": 8,
-     "output": 6967,
-     "cache_read": 0,
-     "cache_write": 32999,
-     "total": 39974
-    },
-    "minutes": 0.8,
-    "failovers": 0,
-    "finished": "2026-12-27T06:59:21+00:00",
     "kind": "evening",
     "total_pct": 2.0,
     "runs": 2

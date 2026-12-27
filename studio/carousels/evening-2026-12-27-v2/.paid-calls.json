@@ -293,11 +293,11 @@
  "recheck-af45c3506a20c88ba9e0": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-27T06:59:01+00:00",
   "req": "build-20261227-121626-evening-2026-12-27-v2",
   "attempt": "52070843138.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"India's foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026, although foreign currency assets rose by $920 million.\",\"why\":\"Gold holdings lost $2.089 billion in value and Special Drawing Rights fell by $133 million, which outweighed the rise in foreign currency assets.\",\"soWhat\":\"The weekly dip looks modest, since reserves are still $9.762 billion higher than at the end of March 2026 and $7.551 billion higher than a year earlier.\",\"confusions\":[],\"repeats\":[],\"score\":5}",
@@ -317,6 +317,79 @@
        "turns": 2,
        "requests": 2,
        "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-46c9aee9364132187cb4": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2026-12-27T09:15:47+00:00",
+  "req": "build-20261227-143750-evening-2026-12-27-v2",
+  "attempt": "52085839203.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"motion\": {\"review\": \"fail: the planned swing is not visible. The hammock, gold and tiger's body stay in the same place across all six frames, and the noticeable change is the tiger opening its eyes and shifting its face before settling again. The printed words stay whole and clear, and no holes or torn pieces show in these frames.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 2,
+        "output": 594,
+        "cache_read": 0,
+        "cache_write": 2572,
+        "total": 3168
+       },
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.1,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 1
+    }
+   ]
+  }
+ },
+ "recheck-182f22f994451e2a871e": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-27T09:16:43+00:00",
+  "req": "build-20261227-143750-evening-2026-12-27-v2",
+  "attempt": "52085839203.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India's reserves held by the RBI fell by $1.17 billion to $700.87 billion in the week ended 18 December.\", \"why\": \"The value of the gold in the reserves fell by $2.089 billion and Special Drawing Rights fell by $133 million, which outweighed a $920 million rise in foreign currency assets.\", \"soWhat\": \"It looks like a small weekly dip rather than a worry, since reserves are still up $9.762 billion since March-end and $7.551 billion from a year ago.\", \"confusions\": [{\"slide\": 1, \"line\": \"RBI reserves fell by $1.17 billion\", \"why\": \"The cover never says these are foreign exchange reserves, so I had to guess what kind of reserves were meant.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"$1.17 billion\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"$700.87 billion\",\"fact\":\"F01\",\"ok\":true},{\"slide\":1,\"figure\":\"18 December\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[{\"slide\":1,\"change\":\"Change the headline to \\\"RBI forex reserves fell by $1.17 billion\\\", so readers know which reserves fell.\"}],\"clearer\":[],\"question\":{\"slide\":1,\"understood\":false,\"missing\":\"The cover never says these are foreign exchange reserves.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and date are correct, but the cover does not say which reserves fell.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2233,
+        "cache_read": 0,
+        "cache_write": 6832,
+        "total": 9069
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
        "minutes": 0.3,
        "account": "main",
        "outcome": "ok"

@@ -1,12 +1,18 @@
 {
   "export": "ca7d44c50698e14141395d9b8df0d07a11679501a2a2461aaa57e7e1b015d416",
   "reader": "sonnet",
-  "at": "2026-12-27T06:59:25+00:00",
-  "what": "India's foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026, although foreign currency assets rose by $920 million.",
-  "why": "Gold holdings lost $2.089 billion in value and Special Drawing Rights fell by $133 million, which outweighed the rise in foreign currency assets.",
-  "soWhat": "The weekly dip looks modest, since reserves are still $9.762 billion higher than at the end of March 2026 and $7.551 billion higher than a year earlier.",
-  "score": 5,
-  "confusions": [],
+  "at": "2026-12-27T09:17:05+00:00",
+  "what": "India's reserves held by the RBI fell by $1.17 billion to $700.87 billion in the week ended 18 December.",
+  "why": "The value of the gold in the reserves fell by $2.089 billion and Special Drawing Rights fell by $133 million, which outweighed a $920 million rise in foreign currency assets.",
+  "soWhat": "It looks like a small weekly dip rather than a worry, since reserves are still up $9.762 billion since March-end and $7.551 billion from a year ago.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "RBI reserves fell by $1.17 billion",
+      "why": "The cover never says these are foreign exchange reserves, so I had to guess what kind of reserves were meant."
+    }
+  ],
   "repeats": [],
   "desk": {
     "rule": "I checked plain clarity hardest; slide 6's backwards logic and slide 5's unexplained March comparison broke it.",
@@ -65,13 +71,42 @@
         "figure": "$7.551 billion",
         "fact": "F07",
         "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "$1.17 billion",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "$700.87 billion",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "18 December",
+        "fact": "F01",
+        "ok": true
       }
     ],
-    "fixes": [],
+    "fixes": [
+      {
+        "slide": 1,
+        "change": "Change the headline to \"RBI forex reserves fell by $1.17 billion\", so readers know which reserves fell."
+      }
+    ],
     "clearer": [],
+    "question": {
+      "slide": 1,
+      "understood": false,
+      "missing": "The cover never says these are foreign exchange reserves.",
+      "kind": "blocking"
+    },
     "voice": "PASS",
-    "verdict": "PASS",
-    "why": "Figures and dates match confirmed facts, and the last review's points are settled."
+    "verdict": "FIX",
+    "why": "Figures and date are correct, but the cover does not say which reserves fell."
   },
   "freshness": {
     "elements": [
@@ -90,15 +125,9 @@
   },
   "recheck": {
     "slides": [
-      4,
-      5,
-      6,
-      7
+      1
     ],
-    "own": [
-      3
-    ],
-    "first": "c4b430cd36922abe"
+    "first": "43c2d62a6f22d778"
   },
   "files": {
     "01.png": "da608f800267157ac36a97d19a2d577550018b6843b698d0d0812cdd9e98c594",

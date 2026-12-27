@@ -7576,24 +7576,6 @@
  ],
  "Loop gates": [
   {
-   "post": "midday-2026-12-19-cover",
-   "kind": "loop",
-   "at": "2026-12-19T09:08:58Z",
-   "changed": 2,
-   "changes": [
-    {
-     "path": "motion.review",
-     "from": null,
-     "to": "pass: the chairman's head and shoulders sway and the ingot tilts with a travelli"
-    },
-    {
-     "path": "motion.still",
-     "from": "type block and mill floor",
-     "to": "the type block and the flat aluminium ground"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-23-cover",
    "kind": "loop",
    "at": "2026-12-23T16:21:25Z",
@@ -7640,6 +7622,17 @@
      "path": "motion.free",
      "from": null,
      "to": "True"
+    }
+   ]
+  },
+  {
+   "post": "evening-2026-12-27-v2-cover",
+   "kind": "loop",
+   "at": "2026-12-27T09:14:51Z",
+   "changed": 0,
+   "changes": [
+    {
+     "path": "(no spec change: assets, page or engine)"
     }
    ]
   }

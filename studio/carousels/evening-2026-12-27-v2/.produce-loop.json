@@ -5,22 +5,19 @@
   "calls": [
     {
       "model": "seedance",
-      "seconds": 67.3,
-      "rc": 1
+      "seconds": 81.3,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/carousel.json": "6416566a6ab8e4bcb9deca8416f066a13be49bce97defe91b3cb3f65045a6283"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/carousel.json": "b69460865d1790ab9304ed28bae3ff7d34c2ac1646f3391e20ece2e066c72fdb"
   },
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-27-v2-cover/loop.mp4": "e58c52f334c78e4046dd40179aa27cfe76c98bb9d3d51043234858576add8c6d",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/audit.txt": "e08166ce693f8c65ffe631b073c4e20c7a0875ed24f2c270ea6f75ad50dbd95d",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/carousel.json": "6416566a6ab8e4bcb9deca8416f066a13be49bce97defe91b3cb3f65045a6283"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/audit.txt": "31170c1e0006dfe03c3b63c437766246718a4025b4daf3b3cc027331ac383c7a",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/carousel.json": "b69460865d1790ab9304ed28bae3ff7d34c2ac1646f3391e20ece2e066c72fdb"
   },
-  "at": "2026-12-27T06:56:34+00:00",
-  "req": "build-20261227-121626-evening-2026-12-27-v2",
-  "attempt": "52070843138.1",
-  "needs_repair": [
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: a band of the picture slid as one piece"
-  ]
+  "at": "2026-12-27T09:15:43+00:00",
+  "req": "build-20261227-143750-evening-2026-12-27-v2",
+  "attempt": "52085839203.1"
 }
