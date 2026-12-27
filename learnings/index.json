@@ -6,6 +6,7 @@
   "IMPLEMENTED": 1,
   "REJECTED": 4,
   "REVIEWED": 6,
+  "SUBMITTED": 1,
   "VERIFIED": 2,
   "WITHDRAWN": 3
  },
@@ -6729,6 +6730,41 @@
      "by": "account-1"
     }
    ]
+  },
+  {
+   "id": "A2-20261227-the-planner-is-told-when-two-confirmed-facts-give-one-thing",
+   "title": "The planner is told when two confirmed facts give one thing two growth rates (answers the assignment)",
+   "area": "engine/clear_copy.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": "A1-20261226-two-growth-rates-for-one-subject-on-different-slides-with-an",
+   "submitted_at": "2026-12-27T01:13:45+00:00",
+   "updated_at": "2026-12-27T01:13:45+00:00",
+   "revision": 1,
+   "key": "4b35e115252b085e",
+   "files": {
+    "tests": [
+     "tests/A2-20261227-the-planner-is-told-when-two-confirmed-facts-give-one-thing/test_two_rates.py"
+    ],
+    "patches": [
+     "proposed-patches/A2-20261227-the-planner-is-told-when-two-confirmed-facts-give-one-thing/rates.patch"
+    ],
+    "benchmarks": [
+     "benchmarks/A2-20261227-the-planner-is-told-when-two-confirmed-facts-give-one-thing/full3.txt"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-27T01:13:45+00:00",
+     "by": "account-2"
+    }
+   ]
   }
  ],
  "assignments": [
@@ -6977,9 +7013,9 @@
    "title": "Two growth rates for one subject on different slides, with another date or scope, reach the paid review",
    "area": "engine/fact_pack.py, engine/clear_copy.py (plan and slide words)",
    "priority": "P1",
-   "status": "ASSIGNED",
-   "owner": "account-2",
-   "finding": null,
+   "status": "DELIVERED",
+   "owner": "account-1",
+   "finding": "A2-20261227-the-planner-is-told-when-two-confirmed-facts-give-one-thing",
    "assigned_at": "2026-12-26T23:36:34+00:00"
   },
   {
