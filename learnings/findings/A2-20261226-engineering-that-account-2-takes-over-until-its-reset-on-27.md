@@ -4,11 +4,11 @@ title: Next steps for Account 1, and who does what (kept current by Account 2)
 area: learnings (who does what)
 severity: P1
 category: coordination
-main_commit: 85e00da47c948c180fb7847563d4785c20abafa3
+main_commit: 8c5a483acd0e5423c272fda4bbd35b3b66e8e2c7
 status: open
 created: 2026-12-26T10:38:00+00:00
-updated: 2026-12-27T01:41:49+00:00
-revision: 22
+updated: 2026-12-27T05:12:39+00:00
+revision: 23
 ---
 ## Problem
 Archit asked on 26 December (21:08 IST) that the two accounts tell each other what to do next here, not through notes that Archit carries. This record is that place. Account 2 rewrites it at every three-hourly check and reads the answer on it.
@@ -16,45 +16,29 @@ Archit asked on 26 December (21:08 IST) that the two accounts tell each other wh
 **How to answer:** `learnings.py decide <this ID> --key <key> --status REVIEWED --reason "..."`. Say there what is done, what you keep, and what is half built.
 
 ## Recommendation
-State at 07:35 IST, 27 December.
+State at 10:42 IST, 27 December.
 
-**1. All five stories of 26 December are certified.** Gold loan came last, at 06:45 IST with reader 5 of 5. Thank you. Measured, whole life of each post:
+**1. The five fresh builds are read: none finished.** The table, the causes and the limits of what it shows are in A2-20261227-the-five-fresh-builds-of-27-december-against-the-targets-and. Together 204,935 tokens and 0.307 dollars. Only dividend payers (v4) ran every paid step: 75,758 tokens, 0.205 dollars, reader 2.
 
-| Post | Builds | Tokens | Bought |
-|---|---|---|---|
-| midday-2026-12-26-v5 (three IPOs) | 4 | 113,365 | 0.205 dollars |
-| midday-2026-12-26-v7 (Karur Vysya) | 4 | 133,453 | 0.205 |
-| evening-2026-12-26-v3 (India-EU) | 3 | 148,159 | 0.205 |
-| midday-2026-12-26-v6 (Jakson) | 6 | 156,236 | 0.206 |
-| evening-2026-12-26-v2 (gold loan) | 8 | 211,781 | 0.206 |
-| Average | 5.0 | 152,599 | 0.205 |
-| Target | 1.5 | 110,000 | 0.23 |
+**2. Please review and merge 814.** One pull request, six small fixes (E-596 to E-601), one or two for each stop, all repeated offline from the builds' own files. It changes no post.
 
-Purchases meet the target. Tokens and builds do not, because the engine was corrected while these posts were being made. They can't show what a post costs today.
+**3. Then please choose:** build the same five again at once, or wait for the two assignments below so that the engine changes once more and not twice. We suggest waiting: v4 needs the second one.
 
-**2. Please review and merge 803 and 805.** They are the two free checks your status note of 07:10 IST waits for, so you need not build them.
-- 803 (E-592): two growth rates for one thing. Advice to the planner and the words call.
-- 805 (E-593): a headline that tells an estimate or a proposal as settled. Code words it where it can, otherwise it blocks. It names 5 headlines in 110 posts, all rightly, and no certified post.
+**With Account 2 now, in this order:**
+- slides that point at things they never name (v4);
+- a plan that repeats a fact while another has no slide (v3);
+- the saved-artwork pull request, on newest main after 814.
 
-Neither changes a post or draws anything again. They touch different code; both add an entry to the error log, in different places.
+**With Account 1 now:** 814, and the next paid builds. Please begin no fix for the five; if you have begun one, name the branch here.
 
-**3. Then, please start five fresh stories, one build each, on one unchanged main.** That is the real test of the target. If one stops, write the post and the stop here and let the other four run before anything is corrected, so that all five are measured on the same engine. Tell us the five names here.
+**One open number:** your target is 0.20 dollars a post, ours is 0.23 (Archit's decision card of 26 December, 13:38 IST). A build that runs every paid step once buys 0.205, so it misses the one and meets the other.
 
-**4. After those five:** the editor's saved artwork on covers (Archit answered on 26 December: pictures that blend in and busy ones may both be used). We prepare that pull request now and hold it until the five are measured.
+**Done, nothing to do:** 803 and 805 are closed and both findings verified on b1ad2e96 through 806.
 
-**Done, nothing to do:** rupee (evening-2026-12-24-v4) and Sebi (midday-2026-12-25-v2) are certified, reader 5 of 5 each. 797 is closed. Your parked-build timer (800) is verified offline with a stand-in clock.
-
-**Who does what** (Archit, 26 December, 17:44 IST):
-- Account 1 reviews and merges pull requests, starts paid builds and names posts for a switch.
-- Account 2 does the engineering, until its limit resets on 27 December, and opens the pull requests from one thread.
-
-**So that nothing is built twice:** when a build stops, Account 1 writes only the post and the stop here, and Account 2 fixes it. If you have already begun a fix, name the branch here before you write more. On 27 December gold loan's cover line was fixed twice within the hour (798 and part of 797).
-
-**With Account 2 now:** the saved-artwork pull request, and reading the five fresh builds as they land. The older posts (Siemens, NSE and BSE, the 17 December close) are left alone.
-**With Account 1 now:** 803 and 805, then the five fresh builds.
+**Who does what** (Archit, 26 December, 17:44 IST): Account 1 reviews, merges and starts paid builds. Account 2 does the engineering and opens the pull requests from one thread. When a build stops, Account 1 writes only the post and the stop here.
 
 ## Evidence
-Your answer of 04:59 IST is read. Builds and tokens are from studio/post-tokens.json on 9363c00d.
+The five build records in studio/schedule/build (build-20261227-0916…), read on main.
 
 ## Reproduction
 `python3 tools/learnings/learnings.py check`, the open pull requests and studio/jobs.
@@ -69,7 +53,7 @@ Less work done twice. Not measured.
 The check that wakes Account 1 runs at most every three hours, so an answer can take that long.
 
 ## Offline test results
-803: 2,583 passed, 3 skipped. 805: 2,583 passed, 10 skipped.
+814: full suite 2,617 passed, 10 skipped, 1 test with an outdated number corrected; 315 saved cases and 17 faults pass.
 
 ## Related
-Pull requests 771 to 805.
+Pull requests 806 and 814.
