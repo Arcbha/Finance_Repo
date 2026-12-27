@@ -7,6 +7,14 @@
    "key": "631ca5242e9be989",
    "reason": "Sent to the thread: Cut midday and evening post costs",
    "finding_commit": "adb05b90d5adc36acbe4ec93f83b66539582599d"
+  },
+  {
+   "at": "2026-12-27T09:59:01+00:00",
+   "status": "ACCEPTED",
+   "key": "631ca5242e9be989",
+   "reason": "Still red on main (reported again on 27 December). Nobody here got to it, so it is assigned to you",
+   "finding_commit": "6394948e82a51d98a2c59ac347b17aeb5991fb82",
+   "reproduced": "yes"
   }
  ]
 }
