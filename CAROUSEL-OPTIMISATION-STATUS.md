@@ -6,6 +6,10 @@ evening post costs") and the leaks thread ("Find the next token and call leaks")
 
 ## Handoff (read first)
 
+- 27 Dec 07:10 IST: milestone not met. The current run of five is certified (reader 5 each): 152,599 tokens and $0.205 a post,
+  26 attempts, 28 with the two thin pages. Reviews were 61 % of tokens. No new milestone stories until two free checks are on main
+  (clashing growth rates; an estimate stated as fact): Account 2 has until 18:00 IST, then the carousel thread v2 builds them.
+  Then gather fresh stories and append.
 - 26 Dec 20:50 IST: milestone: v5 and v7 certified (4 attempts each, reader 5); v6, evening-24-v5 and v4 not. Stories 6 and 7
   appended from the 20:41 gather: midday-2026-12-26-v8 (gold loan relief), -v9 (India-EU trade deal), with the carousel thread v2.
   The short-cover paid comparison (25_short_cover_answer) waits until the milestone is met.
