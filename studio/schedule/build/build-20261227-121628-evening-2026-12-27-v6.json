@@ -4,7 +4,10 @@
   "note": "Editor's story link: https://economictimes.indiatimes.com/markets/us-stocks/news/us-stocks-end-higher-on-christmas-eve-on-trade-optimism-megacap-gains/articleshow/137025192.cms",
   "by": "chat",
   "controller_test": true,
-  "status": "pending",
+  "status": "running",
   "why": "Batch 2, second round, one paid build each on the same main (PR 817): continues at the slides: both refused slides pass from the paid answers (E-609).",
-  "added": "2026-12-27T12:16:28+05:30"
+  "added": "2026-12-27T12:16:28+05:30",
+  "started": "2026-12-27T12:51:14+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
