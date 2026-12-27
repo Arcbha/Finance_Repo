@@ -1610,3 +1610,8 @@
 {"at": "2026-12-27T04:20:21Z", "kind": "loop", "slug": "evening-2026-12-27-v4-cover", "run": 1, "verdict": "FAIL", "spec": "28869bd5ae18", "fails": [{"gate": "Loop clip matches plate", "got": "Δ 9.2", "want": ""}]}
 {"at": "2026-12-27T04:21:04Z", "kind": "carousel", "slug": "evening-2026-12-27-v4", "run": 2, "verdict": "FAIL", "spec": "0566f4571d94", "fails": []}
 {"at": "2026-12-27T04:23:03Z", "kind": "carousel", "slug": "evening-2026-12-27-v4", "run": 3, "verdict": "FAIL", "spec": "f6e07e3d6558", "fails": []}
+{"at": "2026-12-27T06:52:15Z", "kind": "poster", "slug": "evening-2026-12-27-v2-cover", "run": 1, "verdict": "PASS", "spec": "8c501cd99127", "fails": []}
+{"at": "2026-12-27T06:55:23Z", "kind": "carousel", "slug": "evening-2026-12-27-v2", "run": 1, "verdict": "FAIL", "spec": "66e804f06bbb", "fails": []}
+{"at": "2026-12-27T06:56:34Z", "kind": "loop", "slug": "evening-2026-12-27-v2-cover", "run": 1, "verdict": "FAIL", "spec": "8c501cd99127", "fails": [{"gate": "Loop gates", "got": "loop.json ok=false", "want": "every ✓ line of poster.py loop"}]}
+{"at": "2026-12-27T06:57:20Z", "kind": "carousel", "slug": "evening-2026-12-27-v2", "run": 2, "verdict": "FAIL", "spec": "9475e9885c13", "fails": []}
+{"at": "2026-12-27T06:58:59Z", "kind": "carousel", "slug": "evening-2026-12-27-v2", "run": 3, "verdict": "FAIL", "spec": "27a67259daca", "fails": []}

@@ -591,7 +591,12 @@
     "headline and text over a photo band at the foot",
     "queue of men at a lit street counter window at dusk",
     "top picture band over headline, dek, body and bold follow line",
-    "headline and text stacked over an open-pit mine photo at the foot"
+    "headline and text stacked over an open-pit mine photo at the foot",
+    "stone reserve bank facade photo band across the top over the headline",
+    "gloved hands counting banknote stacks, photo band across the top over the headline",
+    "headline and text stacked over a modern institutional building photo, foot band",
+    "headline and text over an empty hall of glass display cases, foot band",
+    "dim desk with lit monitor and teacup, photo band across the top over the headline"
    ],
    "concepts": [
     "block",
@@ -12144,7 +12149,9 @@
   },
   "E1226": {
    "name": "dateline plate over a headline stacked at the cover's foot",
-   "aliases": [],
+   "aliases": [
+    "dateline and headline stacked at the cover's top over the art"
+   ],
    "concepts": [
     "cover",
     "dateline",
@@ -13084,6 +13091,53 @@
     "rows",
     "shelv",
     "shop",
+    "zone"
+   ]
+  },
+  "E1296": {
+   "name": "tiger lying in a slung hammock on gold bars, between palm trunks, filling the cover",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "between",
+    "cover",
+    "fill",
+    "gold",
+    "hammock",
+    "ly",
+    "palm",
+    "slung",
+    "tiger",
+    "trunk"
+   ]
+  },
+  "E1297": {
+   "name": "same tiger in hammock before a vault shelf of gold bars, top band",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "before",
+    "gold",
+    "hammock",
+    "same",
+    "shelf",
+    "tiger",
+    "vault",
+    "zone"
+   ]
+  },
+  "E1298": {
+   "name": "same tiger in hammock before a vault shelf of gold bars, top band",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "before",
+    "gold",
+    "hammock",
+    "same",
+    "shelf",
+    "tiger",
+    "vault",
     "zone"
    ]
   }
@@ -15953,6 +16007,24 @@
     "navy jewellery showroom frontage with lit display windows at night",
     "follow slide with brand lockup and plain headline",
     "looping video cover over an illustration"
+   ]
+  },
+  "evening-2026-12-27-v2": {
+   "elements": [
+    "E1296",
+    "E1226",
+    "E1298",
+    "E039"
+   ],
+   "phrases": [
+    "tiger lying in a slung hammock on gold bars, between palm trunks, filling the cover",
+    "dateline and headline stacked at the cover's top over the art",
+    "same tiger in hammock before a vault shelf of gold bars, top band",
+    "stone reserve bank facade photo band across the top over the headline",
+    "gloved hands counting banknote stacks, photo band across the top over the headline",
+    "headline and text stacked over a modern institutional building photo, foot band",
+    "headline and text over an empty hall of glass display cases, foot band",
+    "dim desk with lit monitor and teacup, photo band across the top over the headline"
    ]
   }
  }

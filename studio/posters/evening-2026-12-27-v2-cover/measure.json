@@ -1,0 +1,137 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "27 December · Evening",
+   "px": 28,
+   "l": 90,
+   "r": 442,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "RBI reserves fell",
+   "px": 96,
+   "l": 90,
+   "r": 1026,
+   "t": 222,
+   "b": 318,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "by $1.17 billion",
+   "px": 96,
+   "l": 90,
+   "r": 1026,
+   "t": 318,
+   "b": 414,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Gold's lower value pulled India's total down",
+   "px": 44,
+   "l": 90,
+   "r": 1026,
+   "t": 450,
+   "b": 503,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "to $700.87 billion by 18 December.",
+   "px": 44,
+   "l": 90,
+   "r": 1026,
+   "t": 503,
+   "b": 556,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 90,
+   "r": 669.5625,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 669.5625,
+   "r": 807.046875,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 90,
+   "r": 720.921875,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

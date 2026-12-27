@@ -5,4 +5,8 @@ Written by `engine/audit_learn.py review` after every audit (editor 2026-12-08).
 try the fix that cleared it before. A lesson retires by itself after it stops failing. Generated: never hand-edit;
 the editor's rules stay in PLAYBOOK / AGENTS.md.
 
-_No repeat failures in the last posts._
+## Loop gates — failed in 3 of the last 10 posts
+- **Needs:** every ✓ line of poster.py loop
+- **Last seen:** evening-2026-12-27-v2 — loop.json ok=false
+- **Cleared before** on midday-2026-12-26-v5-cover by changing: `motion.free` → True
+- **Cleared before** on midday-2026-12-25-v2-cover by changing: `motion.free` → True

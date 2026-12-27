@@ -1,0 +1,133 @@
+{
+  "export": "ca7d44c50698e14141395d9b8df0d07a11679501a2a2461aaa57e7e1b015d416",
+  "reader": "sonnet",
+  "at": "2026-12-27T06:59:25+00:00",
+  "what": "India's foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026, although foreign currency assets rose by $920 million.",
+  "why": "Gold holdings lost $2.089 billion in value and Special Drawing Rights fell by $133 million, which outweighed the rise in foreign currency assets.",
+  "soWhat": "The weekly dip looks modest, since reserves are still $9.762 billion higher than at the end of March 2026 and $7.551 billion higher than a year earlier.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked plain clarity hardest; slide 6's backwards logic and slide 5's unexplained March comparison broke it.",
+    "slide3": "The sad tiger rests in its hammock before stacked gold bars, supporting the gold-fall story, with every line fully readable.",
+    "figures": [
+      {
+        "slide": 4,
+        "figure": "$920 million",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "$584.629 billion",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "18 December",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "$133 million",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "$18.224 billion",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "18 December 2026",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "$9.762 billion",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "end of March 2026",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "$7.551 billion",
+        "fact": "F07",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures and dates match confirmed facts, and the last review's points are settled."
+  },
+  "freshness": {
+    "elements": [
+      "tiger lying in a slung hammock on gold bars, between palm trunks, filling the cover",
+      "dateline and headline stacked at the cover's top over the art",
+      "same tiger in hammock before a vault shelf of gold bars, top band",
+      "stone Reserve Bank facade photo band across the top over the headline",
+      "gloved hands counting banknote stacks, photo band across the top over the headline",
+      "headline and text stacked over a modern institutional building photo, foot band",
+      "headline and text over an empty hall of glass display cases, foot band",
+      "dim desk with lit monitor and teacup, photo band across the top over the headline"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The tiger-and-hammock world is new, and the shared photo-band layouts are not resting; the follow slide is fixed chrome."
+  },
+  "recheck": {
+    "slides": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "own": [
+      3
+    ],
+    "first": "c4b430cd36922abe"
+  },
+  "files": {
+    "01.png": "da608f800267157ac36a97d19a2d577550018b6843b698d0d0812cdd9e98c594",
+    "02.png": "1b7511121a8957156422dd0fd9da98cd738def995209f11c9c87a9a4a7aa7716",
+    "03.png": "4d161a3505dffdd882fb495b3fdefb67a77e390c28d17858e4bce0a9eb31b664",
+    "04.png": "48048761191eba93663eee1eb516a73b7c7119d080f548552cb62e421754cc2b",
+    "05.png": "f2fa5cce9dd3b940f7c394a42d4d9e63f3d78637872fd5a95529ff337f4b92ea",
+    "06.png": "984123de54a9c8823f6baec932c5d2b504374af1a3049dac3e6ff2e0a90e7e5e",
+    "07.png": "bdd7a1339df69bf4ab4f0ee63b0d97d23009581f0b78189584285404a26e7af7",
+    "08.png": "70072f933b87362cbb7c5e9bc308a2f358aa3807eac5a05d418ba4bc8adcc8a7"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "fabb9816cfe5ae59",
+    "3": "7cbc74ab6d101926",
+    "4": "ae1741d965a17d03",
+    "5": "7b390b38511c545c",
+    "6": "126a2c83ffe45511",
+    "7": "597ab8f3d593be96",
+    "8": "ca8377309efd44e7"
+  },
+  "facts": {
+    "F01": "898510e7b3d6a255",
+    "F02": "acdc341afc28e4c4",
+    "F03": "4b472dd52fb2c52e",
+    "F04": "2358ecf3731b50dc",
+    "F06": "50b14645253cfb3b",
+    "F07": "37080adb76de8f98"
+  },
+  "cover": "46f9a6987515708d",
+  "rules": 1
+}

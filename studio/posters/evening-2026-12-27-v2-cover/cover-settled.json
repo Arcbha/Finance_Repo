@@ -17,20 +17,20 @@
    },
    "label": {
     "text": "27 December · Evening",
-    "x": 54,
+    "x": 90,
     "y": 150,
     "size": 28,
     "w": 352,
-    "plate": "base"
+    "ink": "black"
    },
    "claim": {
     "lines": [
      "RBI reserves *fell*",
      "by $1.17 billion"
     ],
-    "x": 54,
+    "x": 90,
     "y": 222,
-    "w": 972,
+    "w": 936,
     "size": 96,
     "ink": "type",
     "emph": "accent_text"
@@ -40,9 +40,9 @@
      "Gold's lower value pulled India's total down",
      "to $700.87 billion by 18 December."
     ],
-    "x": 54,
+    "x": 90,
     "y": 450,
-    "w": 972,
+    "w": 936,
     "size": 44,
     "ink": "type"
    },
