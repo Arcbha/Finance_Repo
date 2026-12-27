@@ -1,22 +1,26 @@
 {
   "step": "slides",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "slide 4 as written: {\"kicker\": \"Power Grid payouts\", \"heading\": \"Power Grid paid a dividend at least twice a year for a decade\", \"dek\": \"Its annual payout stayed between ₹3 and ₹15 per share from 2016 to 2026.\", \"items\": [\"Power Grid announced at least two dividends each year for the last decade.\", \"Its annual payout stayed between ₹3 and ₹15 per share from 2016 to 2026.\", \"A dividend is a share of profit paid to shareholders.\"], \"copy\": [\"A dividend is a share of profit paid to shareholders, paid out at least twice a year.\"]}",
+    "3 DeepSeek call(s), 3517 in / 2289 out → carousel.json",
+    "STILL FAILING (repair.py / a fix stage takes these): slide 4: heading 13 words (≤ 12) · 44 words on the slide (≤ 38) · a headline of 13 words (≤ 12): name the subject in a short headline"
+  ],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 35.1,
-      "rc": 0
+      "seconds": 47.3,
+      "rc": 3
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v4/facts.json": "3f43bd0b60fe21d5c4e74f6100a03402cf911646eb246770459ae929fc263f57",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v4/carousel.json": "0b181365132dd80ed7434dd1994ad772c425ca5a1a93fd24b5f001106ad37270"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v4/facts.json": "17cd3aab8b5a57b05172de2f4e8df1283389d2e73c987780349868d54ad771c7",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v4/carousel.json": "871d96b7f722ea6bd0845eddf614719fa8a0b9c4c032958d040176ca381ff834"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v4/carousel.json": "0b181365132dd80ed7434dd1994ad772c425ca5a1a93fd24b5f001106ad37270"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v4/carousel.json": "871d96b7f722ea6bd0845eddf614719fa8a0b9c4c032958d040176ca381ff834"
   },
-  "at": "2026-12-27T04:11:34+00:00",
-  "req": "build-20261227-091630-evening-2026-12-27-v4",
-  "attempt": "52054469083.1"
+  "at": "2026-12-27T07:43:01+00:00",
+  "req": "build-20261227-121630-evening-2026-12-27-v4",
+  "attempt": "52075926636.1"
 }

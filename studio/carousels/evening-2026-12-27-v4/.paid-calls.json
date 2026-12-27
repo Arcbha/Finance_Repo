@@ -2,44 +2,18 @@
  "facts-02af7727b90a422378cb": {
   "step": "facts",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-27T04:09:54+00:00",
   "req": "build-20261227-091630-evening-2026-12-27-v4",
-  "attempt": "52054469083.1",
-  "reply": {
-   "id": "881d2104-9ba4-49fb-a469-0f3a6839e4e1",
-   "type": "message",
-   "role": "assistant",
-   "model": "deepseek-flash",
-   "content": [
-    {
-     "type": "text",
-     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"TCS shares closed 0.88% lower at ₹2472 per share on BSE on Thursday, 24 December 2026, down 25.5% in one year.\", \"who\": \"Retail investors tracking TCS dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Tata Consultancy Services is an IT services company with an unbroken 10-year dividend streak.\", \"compare\": \"One year ago\"}, {\"id\": \"F02\", \"text\": \"Infosys shares closed 2% lower at ₹1082 per share on BSE on Thursday, 24 December 2026, down 34.9% in one year.\", \"who\": \"Retail investors tracking Infosys dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Infosys is an IT services firm with an unbroken 10-year dividend streak.\", \"compare\": \"One year ago\"}, {\"id\": \"F03\", \"text\": \"HCL Technologies shares closed 2.27% lower at ₹1392 per share, down 16.89% in one year.\", \"who\": \"Retail investors tracking HCLTech dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"HCL Technologies is an IT services firm with an unbroken 10-year dividend streak.\", \"compare\": \"One year ago\"}, {\"id\": \"F04\", \"text\": \"ITC shares closed 2.68% lower at ₹295.50 per share on BSE, down 27.3% in one year.\", \"who\": \"Retail investors tracking ITC dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"ITC is an FMCG company with an unbroken 10-year dividend streak.\", \"compare\": \"One year ago\"}, {\"id\": \"F05\", \"text\": \"NTPC shares closed 0.82% lower at ₹314.90 per share on BSE, down 2.39% in one year.\", \"who\": \"Retail investors tracking NTPC dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"NTPC is a state-run power producer with an unbroken 10-year dividend streak.\", \"compare\": \"One year ago\"}, {\"id\": \"F06\", \"text\": \"ONGC paid nearly ₹10-₹15 per share as annual dividends between 2022 and 2026, after ₹3-₹10 per share between 2016 and 2021.\", \"who\": \"Retail investors tracking ONGC dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"ONGC is a state-run oil and gas producer with a 10-year dividend streak.\", \"compare\": \"₹3-₹10 per share between 2016 and 2021\"}, {\"id\": \"F07\", \"text\": \"Power Grid paid a dividend at least twice in every year over the last decade, with its annual payout in the ₹3-₹15 per share range between 2016-2026.\", \"who\": \"Retail investors tracking Power Grid dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Power Grid Corporation of India runs the country's power transmission network.\", \"compare\": \"Annual payout range over ten years\"}, {\"id\": \"F08\", \"text\": \"Coal India's annual dividend payout stayed between ₹10 and ₹30 per share, with 2019 an exception at a single dividend of ₹5.85 per share.\", \"who\": \"Retail investors tracking Coal India dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Coal India is a state-run miner that paid dividends two to three times a year.\", \"compare\": \"₹10-₹30 per share annual payout\"}, {\"id\": \"F09\", \"text\": \"Indian Oil paid dividends of ₹15-₹30 per share in 2017, 2018 and 2021, and single-digit payouts in 2019, 2020 and 2022-2026.\", \"who\": \"Retail investors tracking Indian Oil dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Indian Oil is a state-run refiner with a 10-year dividend streak.\", \"compare\": \"₹15-₹30 per share in 2017, 2018 and 2021\"}, {\"id\": \"F10\", \"text\": \"CRISIL shares closed 1.63% lower at ₹3859.05 per share, down 10% in one year, with its annual dividend in the ₹25-₹60 per share range over the last ten years.\", \"who\": \"Retail investors tracking CRISIL dividends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"CRISIL is a ratings and research firm with an unbroken 10-year dividend streak.\", \"compare\": \"One year ago\"}]}"
-    }
-   ],
-   "stop_reason": "end_turn",
-   "stop_sequence": null,
-   "usage": {
-    "input_tokens": 1483,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 128,
-    "output_tokens": 1069,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  }
+  "attempt": "52054469083.1"
  },
  "plan-3cf0e79c9b5c7eb34216": {
   "step": "plan",
   "provider": "sol",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-27T04:10:02+00:00",
   "req": "build-20261227-091630-evening-2026-12-27-v4",
-  "attempt": "52054469083.1",
-  "reply": "{\n  \"picks\": [\n    {\"key\": \"F07\", \"why\": \"Power Grid shows how regular payments can still produce different annual totals.\"},\n    {\"key\": \"F08\", \"why\": \"Coal India shows how far a payout can fall below its usual range.\"},\n    {\"key\": \"F09\", \"why\": \"Indian Oil shows why a dividend streak tells you little about the amount.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Does Power Grid pay the same every year?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"A company can keep paying without keeping the amount steady.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"Cash paid per share tells you what owning a share actually gets you.\"\n    },\n    \"REHOOK 1\": \"Indian Oil kept paying dividends\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"A payout streak can include both an unusually low year and several years of smaller payments.\"\n    },\n    \"CLOSING\": \"Check the period on the next dividend announcement before comparing it with a full year's total.\",\n    \"CTA\": \"Follow The Rupee Magazine to compare dividend payouts.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F07\",\n      \"who\": \"\",\n      \"heading\": \"Does Power Grid pay the same every year?\",\n      \"dek\": \"The electricity transmission company gives you a way to separate a dividend streak from steady cash.\",\n      \"picture\": {\n        \"subject\": \"Power Grid electricity transmission towers\",\n        \"kind\": \"literal\",\n        \"why\": \"The towers show what the company does and start the continuous scene.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F07\",\n      \"who\": \"\",\n      \"heading\": \"Power Grid's annual dividend ranged from ₹3 to ₹15\",\n      \"dek\": \"A company can keep paying without keeping the amount steady. The same distinction matters for a refiner.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Amount measured\", \"value\": \"Cash per share\"},\n        {\"name\": \"Payments counted\", \"value\": \"All dividends within each year\"}\n      ],\n      \"picture\": {\n        \"subject\": \"Power Grid transmission lines running towards an industrial area\",\n        \"kind\": \"literal\",\n        \"why\": \"The lines carry the scene from the grid towards the refinery.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The same distinction matters for a refiner.\",\n      \"pays\": \"shows how widely the annual amount varied\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F09\",\n      \"who\": \"\",\n      \"heading\": \"Indian Oil kept paying dividends\",\n      \"dek\": \"The state-run refiner's streak tells you cash was paid, not how much. The amount starts with what each share receives.\",\n      \"picture\": {\n        \"subject\": \"A calendar beside uneven stacks of coins\",\n        \"kind\": \"metaphor\",\n        \"why\": \"The unmarked calendar separates the habit of paying from the size of each payment.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The amount starts with what each share receives.\",\n      \"pays\": \"shows that a refiner also maintained a payout streak\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F08\",\n      \"who\": \"Coal India shareholders\",\n      \"heading\": \"Coal India usually paid out several times a year\",\n      \"dek\": \"Coal India is a state-run miner. Its shareholders receive cash for each share they own.\",\n      \"block\": \"para\",\n      \"copy\": [\"Paying a dividend leaves less cash for the miner to fund its operations, even though the payment itself doesn't reduce profit.\"],\n      \"picture\": {\n        \"subject\": \"Coal India mine with a conveyor running across the frame\",\n        \"kind\": \"place\",\n        \"why\": \"The conveyor continues the industrial scene and anchors the cash explanation in the miner's operations.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Paying a dividend leaves less cash for the miner to fund its operations, even though the payment itself doesn't reduce profit.\",\n      \"pays\": \"explains how cash per share reaches the miner's owners\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F08\",\n      \"who\": \"\",\n      \"heading\": \"Coal India made just one dividend payment in 2019\",\n      \"dek\": \"The yearly total otherwise stayed between ₹10 and ₹30 per share.\",\n      \"block\": \"para\",\n      \"copy\": [\"Cash example: Each share received ₹5.85 that year. Smaller payouts can also recur.\"],\n      \"picture\": {\n        \"subject\": \"Coal India coal-loading equipment beside a rail siding\",\n        \"kind\": \"literal\",\n        \"why\": \"The loading equipment keeps the exception tied to the same miner.\"\n      },\n      \"kind\": \"answer\",\n      \"openLine\": \"Smaller payouts can also recur.\",\n      \"pays\": \"shows how a year with one payment changed the cash per share\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"\",\n      \"heading\": \"Indian Oil's annual payout fell after 2021\",\n      \"dek\": \"The refiner still distributed cash throughout the lower stretch.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"2017, 2018 and 2021\", \"value\": \"₹15–₹30 per share\"},\n        {\"name\": \"2019, 2020 and 2022–2026\", \"value\": \"Single-digit rupees per share\"}\n      ],\n      \"picture\": {\n        \"subject\": \"Indian Oil refinery tanks and pipework\",\n        \"kind\": \"place\",\n        \"why\": \"The refinery identifies the company behind the payout history.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"shows that smaller annual payouts persisted at the refiner\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F07\",\n      \"who\": \"\",\n      \"heading\": \"Power Grid's payout record spans 2016–2026\",\n      \"dek\": \"Check the period on the next dividend announcement before comparing it with a full year's total.\",\n      \"block\": \"bullets\",\n      \"items\": [\"Declaration: when the company announces it\", \"Payment: when the cash goes out\"],\n      \"picture\": {\n        \"subject\": \"Power Grid substation at the end of the industrial corridor\",\n        \"kind\": \"place\",\n        \"why\": \"The substation brings the continuous scene back to Power Grid.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"distinguishes a fresh announcement from the annual totals shown before it\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F07\",\n      \"who\": \"\",\n      \"heading\": \"Power Grid paid dividends more than once a year\",\n      \"dek\": \"See how payment frequency differs from cash per share.\",\n      \"copy\": [\"Follow The Rupee Magazine to compare dividend payouts.\"],\n      \"picture\": {\n        \"subject\": \"Power Grid transmission lines continuing beyond the substation\",\n        \"kind\": \"literal\",\n        \"why\": \"The lines extend the same scene beyond the final frame.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to understand dividend streaks and payouts.\",\n    \"last\": \"Follow The Rupee Magazine to compare dividend payouts.\"\n  },\n  \"caption\": \"A company can pay a dividend every year and still send you less cash.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"panorama\",\n    \"shapeWhy\": \"One industrial landscape runs from transmission lines to refinery and mine, then back to the grid.\",\n    \"companies\": [\"Power Grid\", \"Indian Oil\", \"Coal India\"],\n    \"effect\": {\n      \"slide\": 4,\n      \"text\": \"Paying a dividend leaves less cash for the miner to fund its operations, even though the payment itself doesn't reduce profit.\"\n    },\n    \"insight\": {\n      \"line\": \"A company can keep paying without keeping the amount steady.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹3 to ₹15\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Each share received ₹5.85 that year.\",\n      \"slide\": 5\n    },\n    \"screenshot\": {\n      \"slide\": 5,\n      \"why\": \"It names Coal India, dates the exception and puts the cash per share beside the usual annual range.\"\n    }\n  }\n}"
+  "attempt": "52054469083.1"
  },
  "slides-143b469d6cafa1c9be5f": {
   "step": "slides",
@@ -379,6 +353,300 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 896,
     "output_tokens": 92,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "facts-53e0bfc5504f8931499c": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-27T07:41:04+00:00",
+  "req": "build-20261227-121630-evening-2026-12-27-v4",
+  "attempt": "52075926636.1",
+  "reply": {
+   "id": "2e884648-984e-443f-b36c-2d35cf9ae497",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Ten listed players — TCS, Infosys, HCLTech, ITC, NTPC, ONGC, Power Grid Corporation of India, Coal India, Indian Oil Corporation and CRISIL — have never skipped a dividend payout in the last 10 years.\", \"who\": \"Indian retail investors hunting steady dividend income\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"A dividend is a portion of a company's profit that it distributes among shareholders.\", \"compare\": \"the last 10 years\"}, {\"id\": \"F02\", \"text\": \"TCS shares closed 0.88% lower at ₹2472 per share on BSE on Thursday, December 24, and the stock has declined 25.5% in one year.\", \"who\": \"TCS shareholders and dividend-focused retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Tata Consultancy Services is an IT services company and one of the ten decade-long dividend payers.\", \"compare\": \"one year earlier\"}, {\"id\": \"F03\", \"text\": \"Infosys shares closed 2% lower at ₹1082 per share on BSE on Thursday, and the stock has declined 34.9% in one year.\", \"who\": \"Infosys shareholders and dividend-focused retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Infosys is an IT services company and one of the ten decade-long dividend payers.\", \"compare\": \"one year earlier\"}, {\"id\": \"F04\", \"text\": \"ONGC paid nearly ₹10- ₹15 per share as annual dividends between 2022 and 2026, against ₹3- ₹10 between 2016 and 2021.\", \"who\": \"ONGC shareholders tracking payout trends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"ONGC is a state-run oil and gas producer with a 10-year dividend streak.\", \"compare\": \"₹3- ₹10 per share between 2016 and 2021\"}, {\"id\": \"F05\", \"text\": \"Power Grid has paid a dividend at least twice in every year over the last decade, with its annual payout hovering in the range of ₹3- ₹15 per share between 2016-2026.\", \"who\": \"Power Grid shareholders tracking payout frequency\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Power Grid Corporation of India is a state-run power transmission utility.\", \"compare\": \"the last decade\"}, {\"id\": \"F06\", \"text\": \"Coal India kept its 10-year dividend streak by announcing payouts around two to three times a year, with annual dividends in the range of ₹10 and ₹30 per share; in 2019 it paid only one dividend of ₹5.85 per share.\", \"who\": \"Coal India shareholders tracking payout frequency\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Coal India is a state-run coal miner and one of the ten decade-long dividend payers.\", \"compare\": \"₹10 and ₹30 per share in other years\"}, {\"id\": \"F07\", \"text\": \"Indian Oil paid dividends in the range of ₹15- ₹30 in 2017, 2018 and 2021, while paying single-digit payouts in 2019, 2020, 2022, 2023, 2024, 2025 and 2026.\", \"who\": \"Indian Oil shareholders tracking payout trends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Indian Oil Corporation is a state-run refiner and one of the ten decade-long dividend payers.\", \"compare\": \"₹15- ₹30 in 2017, 2018 and 2021\"}, {\"id\": \"F08\", \"text\": \"CRISIL's annual dividend payout stood in the range of ₹25- ₹60 per share over the last ten years.\", \"who\": \"CRISIL shareholders tracking payout trends\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"CRISIL is a ratings and research company and one of the ten decade-long dividend payers.\", \"compare\": \"the last ten years\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1489,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 915,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-676b7a16d558db4e611a": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-27T07:41:14+00:00",
+  "req": "build-20261227-121630-evening-2026-12-27-v4",
+  "attempt": "52075926636.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"The streak measures whether dividends kept coming, not whether the amounts stayed steady.\"},\n    {\"key\": \"F02\", \"why\": \"The last traded price puts Tata Consultancy Services’ payout record alongside its share price.\"},\n    {\"key\": \"F06\", \"why\": \"Coal India shows how a streak can survive a year with just one payment.\"},\n    {\"key\": \"F04\", \"why\": \"Oil and Natural Gas Corporation shows how annual dividends varied across periods.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"How steady are Tata Consultancy Services dividends?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"A streak tells you whether money came in, not how much.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"Use one familiar company to show what earns a place on the list.\"\n    },\n    \"REHOOK 1\": \"The cash comes from profit the company has already made.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"A company can keep its streak even when the number or size of payments changes.\"\n    },\n    \"CLOSING\": \"The next declaration will tell you how much cash each share is due.\",\n    \"CTA\": \"Follow The Rupee Magazine for dividend records explained.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"How steady are Tata Consultancy Services dividends?\",\n      \"dek\": \"The IT services company made the list by paying every year of the study.\",\n      \"picture\": {\"subject\": \"Tata Consultancy Services office exterior\", \"kind\": \"place\", \"why\": \"Start the continuous street scene at the office, with no readable signage.\"}\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"10 companies kept paying dividends\",\n      \"dek\": \"A streak tells you whether money came in, not how much. Tata Consultancy Services shows what qualified.\",\n      \"kind\": \"number\",\n      \"openLine\": \"Tata Consultancy Services shows what qualified.\",\n      \"pays\": \"Gives the size of the group behind the cover story\",\n      \"picture\": {\"subject\": \"Indian share market trading floor\", \"kind\": \"market\", \"why\": \"Carry the street line into a view of the market, with screens out of focus.\"}\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"Tata Consultancy Services kept its payout streak\",\n      \"dek\": \"A decade without a missed payment earned the IT firm a place on the list.\",\n      \"block\": \"para\",\n      \"copy\": [\"The record tracks money the company sends to people who own its shares.\"],\n      \"kind\": \"data-art\",\n      \"openLine\": \"The record tracks money the company sends to people who own its shares.\",\n      \"pays\": \"Shows how the IT firm qualified\",\n      \"picture\": {\"subject\": \"An unbroken line of unmarked coins\", \"kind\": \"metaphor\", \"why\": \"Continue the horizontal line with coins to show payments without implying equal amounts.\"}\n    },\n    {\n      \"n\": 4,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"How Tata Consultancy Services dividends work\",\n      \"dek\": \"The cash comes from profit the company has already made. A dividend leaves less of that profit inside the business.\",\n      \"block\": \"para\",\n      \"copy\": [\"An annual streak can survive a year with fewer payments.\"],\n      \"kind\": \"steps\",\n      \"openLine\": \"An annual streak can survive a year with fewer payments.\",\n      \"pays\": \"Explains where the money sent to shareholders comes from\",\n      \"picture\": {\"subject\": \"Tata Consultancy Services office workstations\", \"kind\": \"place\", \"why\": \"Show the operating business behind the profit, with no visible text on screens.\"}\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"Coal India shareholders\",\n      \"heading\": \"Coal India paid only once in 2019\",\n      \"dek\": \"The coal producer usually announced several payouts a year, but its shareholders received just one dividend that year.\",\n      \"block\": \"para\",\n      \"copy\": [\"Cash example: ₹5.85 per share. The annual amount can also vary across periods.\"],\n      \"kind\": \"answer\",\n      \"openLine\": \"The annual amount can also vary across periods.\",\n      \"pays\": \"Shows the exception that did not break the streak\",\n      \"picture\": {\"subject\": \"Coal India mine conveyor\", \"kind\": \"literal\", \"why\": \"Extend the left-to-right line along the conveyor at the coal producer’s mine.\"}\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F04\",\n      \"who\": \"\",\n      \"heading\": \"Oil and Natural Gas Corporation paid more\",\n      \"dek\": \"The state-run oil and gas producer kept its streak while its annual payments moved into a higher range.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"2016 to 2021\", \"value\": \"Lower annual range\"},\n        {\"name\": \"2022 to 2026\", \"value\": \"Nearly ₹10 to ₹15 per share annually\"}\n      ],\n      \"kind\": \"chart\",\n      \"pays\": \"Shows that annual amounts changed even without a break in payments\",\n      \"picture\": {\"subject\": \"Oil and Natural Gas Corporation drilling platform\", \"kind\": \"literal\", \"why\": \"Carry the horizon across to the producer’s platform without adding any signage.\"}\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"Tata Consultancy Services closed at ₹2472 per share\",\n      \"dek\": \"December 24 gives you the last traded price, not the next payout.\",\n      \"block\": \"para\",\n      \"copy\": [\"The next declaration will tell you how much cash each share is due.\"],\n      \"kind\": \"sentence\",\n      \"pays\": \"Separates what the market last priced from what the company next declares\",\n      \"picture\": {\"subject\": \"Tata Consultancy Services office at dusk\", \"kind\": \"place\", \"why\": \"Bring the panorama back to the company as the market day ends.\"}\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Follow The Rupee Magazine for dividend records explained.\",\n      \"dek\": \"You’ll see what a payout history can tell you.\",\n      \"picture\": {\"subject\": \"Indian share market building at dusk\", \"kind\": \"market\", \"why\": \"End the continuous scene with an unlettered view of the market building.\"}\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for what dividend streaks count.\",\n    \"last\": \"Follow The Rupee Magazine for dividend records explained.\"\n  },\n  \"caption\": \"A dividend can turn up every year without bringing in the same cash.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"panorama\",\n    \"shapeWhy\": \"One continuous market scene moves from the payout record through the businesses that fund it and back to the share price.\",\n    \"companies\": [\"Tata Consultancy Services\", \"Coal India\", \"Oil and Natural Gas Corporation\"],\n    \"effect\": {\n      \"slide\": 4,\n      \"text\": \"A dividend leaves less of that profit inside the business.\"\n    },\n    \"insight\": {\n      \"line\": \"A streak tells you whether money came in, not how much.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"10 companies kept paying dividends\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Cash example: ₹5.85 per share.\",\n      \"slide\": 5\n    },\n    \"screenshot\": {\n      \"slide\": 5,\n      \"why\": \"It names the company and year, contrasts the usual frequency with the exception, and gives the cash paid per share.\"\n    }\n  }\n}"
+ },
+ "slides-7c30e0e538a9d65b9b69": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-27T07:42:14+00:00",
+  "req": "build-20261227-121630-evening-2026-12-27-v4",
+  "attempt": "52075926636.1",
+  "refused_reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "Ten steady payers",
+     "heading": "10 companies kept paying dividends",
+     "dek": "A streak tells you whether money came in, not how much. Tata Consultancy Services shows what qualified.",
+     "block": "para",
+     "copy": [
+      "TCS, Infosys, HCLTech, ITC, NTPC, ONGC, Power Grid and others made a payout each year. A dividend is a share of profit paid to shareholders."
+     ],
+     "answers": {
+      "what": "Ten listed companies have never skipped a dividend payout in the last 10 years.",
+      "why": null,
+      "care": "A long streak shows steady payouts, not a measure of how much each payout is worth.",
+      "compared_with": "The last 10 years.",
+      "fact": "F01"
+     },
+     "picture": {
+      "subject": "Tata Consultancy Services office building in Mumbai",
+      "kind": "place",
+      "why": "TCS is one of the ten companies named in the fact, and a real office shows a listed company the reader can recognise.",
+      "medium": "photographic print with a grain texture"
+     },
+     "art": "A modern IT services office building in Mumbai, glass facade and entrance gate, shot from across the road in soft morning light, people walking past the pavement, photographic grain, no signs, no letters, no logos.",
+     "motif": "A small brass coin edge running down the left margin"
+    },
+    "3": {
+     "layout": "stack-top-left",
+     "kicker": "TCS dividend streak",
+     "heading": "Tata Consultancy Services kept its payout streak",
+     "dek": "A decade without a missed payment earned the IT firm a place on the list.",
+     "block": "para",
+     "copy": [
+      "TCS shares closed 0.88% lower at ₹2472 on BSE on Thursday, December 24. They are down 25.5% in one year."
+     ],
+     "answers": {
+      "what": "TCS shares closed 0.88% lower at ₹2472 on BSE on Thursday, December 24, and the stock has declined 25.5% in one year.",
+      "why": null,
+      "care": "A 10-year payout record sits beside a 25.5% fall in one year, so shareholders saw a lower share price even while dividends kept coming.",
+      "compared_with": "The previous close on December 24, and one year ago.",
+      "fact": "F02"
+     },
+     "picture": {
+      "subject": "TCS office building and entrance",
+      "kind": "place",
+      "why": "The company named on the slide, shown as the real place its employees work.",
+      "medium": "photographic print with a grain texture"
+     },
+     "art": "A large IT campus office building in an Indian city, entrance with turnstiles and a security desk, low afternoon sun across the facade, a few employees walking, photographic grain, no signs, no letters, no logos.",
+     "motif": "A small brass coin edge running down the left margin"
+    },
+    "4": {
+     "layout": "frame-in-frame",
+     "kicker": "Power Grid payouts",
+     "heading": "Power Grid paid twice a year for a decade",
+     "dek": "The power transmission company sent shareholders money at least twice in every year over the last 10 years.",
+     "block": "numbered",
+     "items": [
+      "Power Grid announced at least two dividends each year for the last decade.",
+      "Its annual payout stayed between ₹3 and ₹15 per share from 2016 to 2026.",
+      "A dividend is a share of profit paid to shareholders."
+     ],
+     "answers": {
+      "what": "Power Grid has paid a dividend at least twice in every year over the last decade, with annual payouts between ₹3 and ₹15 per share between 2016 and 2026.",
+      "why": null,
+      "care": "A steady twice-a-year payout gives shareholders cash through the year rather than one lump sum.",
+      "compared_with": "Each year over the last decade.",
+      "fact": "F05"
+     },
+     "picture": {
+      "subject": "Power Grid transmission tower and substation",
+      "kind": "place",
+      "why": "The real physical network that earns the money the company pays out.",
+      "medium": "photographic print with a grain texture"
+     },
+     "art": "High-voltage transmission towers and a substation yard in an Indian field, wires crossing a pale evening sky, grass at the base, photographic grain, no signs, no letters, no logos.",
+     "motif": "A small brass coin edge running down the left margin"
+    },
+    "5": {
+     "layout": "corner-stack",
+     "kicker": "Coal India dividend",
+     "heading": "Coal India paid only once in 2019",
+     "dek": "The coal producer usually announced several payouts a year. Its shareholders received just one dividend that year.",
+     "block": "para",
+     "copy": [
+      "Coal India shares still met the 10-year streak. Most years its annual payout was between ₹10 and ₹30."
+     ],
+     "answers": {
+      "what": "Coal India paid only one dividend of ₹5.85 per share in 2019, while usually announcing two to three payouts a year.",
+      "why": null,
+      "care": "Shareholders who count on several payouts a year can see that the number of payouts changes.",
+      "compared_with": "Its usual two to three payouts a year.",
+      "fact": "F06"
+     },
+     "picture": {
+      "subject": "Coal India open-cast mine and coal loader",
+      "kind": "place",
+      "why": "The company's coal is the real product behind its dividends.",
+      "medium": "photographic print with a grain texture"
+     },
+     "art": "An Indian open-cast coal mine with a large excavator loading a dump truck, black coal benches, dusty afternoon light, photographic grain, no signs, no letters, no logos.",
+     "motif": "A small brass coin edge running down the left margin"
+    },
+    "6": {
+     "layout": "split-vertical",
+     "kicker": "ONGC payouts",
+     "heading": "Oil and Natural Gas Corporation paid more",
+     "dek": "The state-run oil and gas producer kept its streak.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "ONGC annual dividend, 2016–2021",
+       "value": "₹3–₹10 per share"
+      },
+      {
+       "name": "ONGC annual dividend, 2022–2026",
+       "value": "₹10–₹15 per share"
+      }
+     ],
+     "answers": {
+      "what": "ONGC paid nearly ₹10–₹15 per share as annual dividends between 2022 and 2026, against ₹3–₹10 between 2016 and 2021.",
+      "why": null,
+      "care": "A shareholder who held ONGC shares across both periods received a higher annual payout in the later five years.",
+      "compared_with": "The five years from 2016 to 2021.",
+      "fact": "F04"
+     },
+     "picture": {
+      "subject": "ONGC oil drilling rig",
+      "kind": "place",
+      "why": "The state-run producer's real field equipment.",
+      "medium": "photographic print with a grain texture"
+     },
+     "art": "An onshore oil drilling rig in a flat Indian landscape, tall steel derrick against a clear blue sky, ground in warm dust, photographic grain, no signs, no letters, no logos.",
+     "motif": "A small brass coin edge running down the left margin"
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "CRISIL dividend",
+     "heading": "CRISIL paid ₹25 to ₹60 a share",
+     "dek": "The rating firm kept its streak over the last ten years.",
+     "block": "para",
+     "copy": [
+      "CRISIL's annual dividend stayed in that band across the decade. A dividend is a share of profit paid to shareholders."
+     ],
+     "answers": {
+      "what": "CRISIL's annual dividend payout stood in the range of ₹25–₹60 per share over the last ten years.",
+      "why": null,
+      "care": "A shareholder who owns CRISIL stock saw payouts between ₹25 and ₹60 per share each year.",
+      "compared_with": "Each year over the last ten years.",
+      "fact": "F08"
+     },
+     "picture": {
+      "subject": "CRISIL office building in Mumbai",
+      "kind": "place",
+      "why": "The rating company named on the slide, shown as its real office.",
+      "medium": "photographic print with a grain texture"
+     },
+     "art": "A glass office building in Mumbai's business district, entrance canopy and pavement, morning light reflected on the windows, a guard at the gate, photographic grain, no signs, no letters, no logos.",
+     "motif": "A small brass coin edge running down the left margin"
+    }
+   },
+   {
+    "input_tokens": 1888,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2055,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-9481ad90ebf18dc8e0da": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-27T07:42:36+00:00",
+  "req": "build-20261227-121630-evening-2026-12-27-v4",
+  "attempt": "52075926636.1",
+  "refused_reply": [
+   {
+    "4": {
+     "heading": "Power Grid paid a dividend at least twice in every year over the last decade",
+     "dek": "Its annual payout stayed between ₹3 and ₹15 per share from 2016 to 2026.",
+     "block": "para",
+     "copy": [
+      "A dividend is a share of profit paid to shareholders. Power Grid has kept the same habit, sending money to its owners at least twice every year over the last decade."
+     ]
+    },
+    "7": {
+     "heading": "The rating firm paid ₹25 to ₹60 a share each year over the last decade",
+     "dek": "Its annual dividend stayed in that band across the decade. A dividend is a share of profit paid to shareholders.",
+     "block": "para",
+     "copy": [
+      "The rating firm's annual dividend stayed in that band over the last decade."
+     ]
+    }
+   },
+   {
+    "input_tokens": 860,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 161,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-bc45d5574e7c5759cddf": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2026-12-27T07:42:48+00:00",
+  "req": "build-20261227-121630-evening-2026-12-27-v4",
+  "attempt": "52075926636.1",
+  "refused_reply": [
+   {
+    "4": {
+     "heading": "Power Grid paid a dividend at least twice a year for a decade",
+     "dek": "Its annual payout stayed between ₹3 and ₹15 per share from 2016 to 2026.",
+     "block": "para",
+     "copy": [
+      "A dividend is a share of profit paid to shareholders, paid out at least twice a year."
+     ]
+    }
+   },
+   {
+    "input_tokens": 769,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 73,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,

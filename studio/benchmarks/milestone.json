@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T07:35:44+00:00",
+ "at": "2026-12-27T07:43:20+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,9 +24,9 @@
  "all": {
   "stories": 12,
   "certified": 6,
-  "attempts": 37,
-  "tokens_per_post": 183528,
-  "usd_per_post": 0.2741,
+  "attempts": 38,
+  "tokens_per_post": 187192,
+  "usd_per_post": 0.2745,
   "reader_lowest": 2,
   "repeats": 0
  },
@@ -133,13 +133,13 @@
   {
    "slug": "evening-2026-12-27-v4",
    "title": "Ten stocks that paid a dividend every year for ten years",
-   "state": "queued",
-   "attempts": 1,
-   "tokens": 75758,
-   "usd": 0.205,
+   "state": "failed",
+   "attempts": 2,
+   "tokens": 97743,
+   "usd": 0.207,
    "reader": 2,
    "repeats": 0,
-   "why": ""
+   "why": "adopted from disk: selection, facts, plan, creative readiness done market done selection skipped facts done plan done slides failed slide 4 as written: {\"kicker\": \"Power Grid payouts\", \"heading\": \"Pow"
   },
   {
    "slug": "evening-2026-12-27-v7",
