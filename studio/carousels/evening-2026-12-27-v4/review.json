@@ -1,0 +1,97 @@
+{
+ "slug": "evening-2026-12-27-v4",
+ "export": "8cf298ccf096d441",
+ "defects": [
+  {
+   "slide": 1,
+   "area": "freshness",
+   "what": "dateline plate over a headline stacked at the cover's foot",
+   "fix": "Run the headline across the top, with the date as a small line beneath the crane."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“The same distinction matters for a refiner.”: The refiner is not named, so I had to wait to learn which company was meant."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“A refiner's payout pattern shows this next.”: It is still an unnamed refiner, and 'shows this next' reads like an internal note rather than information."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“The amount starts with what each share receives.”: I could not tell what 'the amount starts with' means, and no amount follows."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“That range is the amount each share received.”: No range or figure for Indian Oil appears on this slide, so 'That range' points to nothing."
+  },
+  {
+   "slide": 3,
+   "area": "desk",
+   "what": "10-year does not match a confirmed fact (named: F09)"
+  },
+  {
+   "slide": 3,
+   "area": "desk",
+   "what": "Remove the background-only 10-year figure and the missing range. State Indian Oil's confirmed payout pattern."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“Coal India usually paid out several times a year”: No period or amount is given, so I had to guess which years this covers and how it compares with the others."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“This cash reward means profit is shared out as dividends.”: 'This cash reward' has not been introduced, and the sentence seems to define a dividend in a circle."
+  },
+  {
+   "slide": 4,
+   "area": "desk",
+   "what": "Give Coal India's confirmed range and the 2019 exception, replacing the circular dividend explanation."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“Star rating agency crisil”: I could not tell whether 'Star' means a leading agency, a star rating or part of the name."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“Its annual dividend held its range through ten years.”: I had to guess that this means the yearly total always stayed between ₹25 and ₹60."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“The price fell while the yearly payout stayed inside this band.”: No price fall was mentioned before, and it does not say which price, by how much or when."
+  },
+  {
+   "slide": 5,
+   "area": "desk",
+   "what": "Drop the confusing 'Star' wording and introduce the share price fall with its figures."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Infosys shares closed 2% lower at ₹1082”: The story jumps from dividends to a one-day price fall with nothing to set it up or explain it."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Thursday 24 December was the last finished session before the market shut.”: I had to guess what 'last finished session' and 'the market shut' mean, such as a holiday or weekend closure."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“ITC shares closed 2.68% lower at ₹295.50”: No date is given on this slide and nothing links this price fall to the dividend story."
+  },
+  {
+   "slide": 7,
+   "area": "repeat",
+   "what": "previous close told on slides [7, 7]: The slide says twice that the fall was measured from the previous close, with nothing new about the fall itself."
+  }
+ ]
+}

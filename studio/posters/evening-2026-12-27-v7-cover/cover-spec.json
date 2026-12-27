@@ -1,0 +1,197 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Cap in hand",
+      "idea": "An airline captain holds out his upturned, empty cap with both hands. The airline is asking for money, and nothing is in the cap yet.",
+      "beats": "Read the claim at left, meet the captain's face at right, then follow his arms down to the big empty cap.",
+      "alt": "Inked illustration of an airline captain in a violet uniform holding out an empty upturned cap on a coral background.",
+      "art": {
+        "prompt": "Bold hand-inked editorial illustration, portrait 4:5. A fictional middle-aged Indian airline captain in a plain violet uniform jacket, white shirt and dark plum tie stands on the right side of the frame, seen from the thighs up, his head and body kept within the right 38 percent. He leans slightly forward and holds out a very large upturned white-and-violet peaked pilot cap with both hands, towards the lower left. The cap is empty, its dark inside clearly visible, and it fills the lower centre of the frame below 72 percent of the height. His expression is hopeful and a little embarrassed. Confident black contour lines of varied weight, large flat colour shapes, solid graphic shadows, light print grain. The background is one flat, empty coral-apricot colour, hex FF9E80. The left 58 percent of the frame, from the top down to 70 percent of the height, is completely empty flat background. The top 10 percent of the frame is empty. Plain uniform with no badges or insignia, no text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/evening-2026-12-27-v7/taste-20261128-191440-shots-33-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "27 December · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 352
+      },
+      "claim": {
+        "lines": [
+          "SpiceJet",
+          "*seeks*",
+          "up to",
+          "₹55 billion"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 580,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The airline needs money",
+          "to shore up its",
+          "finances. Its auditor",
+          "resigned in early",
+          "December."
+        ],
+        "x": 60,
+        "y": 650,
+        "w": 540,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Hand-inked editorial illustration with flat colour",
+          "kept": "Heavy black contours, a suited figure drawn large, and solid graphic shadows from the bookmark.",
+          "fresh": "A new character, a single flat coral field, and an empty cap as the story's object."
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-22",
+            "20261130-173110-shots-24",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-26",
+            "20261130-173110-shots-27"
+          ],
+          "chose": null,
+          "why": "No offered picture shows an airline short of money. The closest in mood, 20261130-173110-shots-25, carries printed percentages that would read as false figures here.",
+          "taste": {
+            "from": "20261128-191440-shots-33",
+            "took": "The heavy ink line, the large suited figure and the flat blocks of shadow."
+          }
+        }
+      },
+      "motion": {
+        "action": "The captain's two hands slowly tilt the big empty cap a few degrees towards us and ease it back level, in one steady repeating movement.",
+        "still": "The captain's face and body, the plain background and all the text fields stay still."
+      },
+      "echo": {
+        "element": "The airline captain with his cap",
+        "s3": "Cap tucked under one arm, the captain holds open a large ring binder and finds no pages inside."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The empty money box",
+      "idea": "A glazed ceramic airliner is a money box with a coin slot in its back. Two hands tip it to check for savings, and nothing comes out.",
+      "beats": "The huge claim gives the sum, the aeroplane money box gives the reason, and the dek adds the auditor's exit.",
+      "alt": "Studio photograph of two hands tilting a white and violet ceramic aeroplane money box on a coral background.",
+      "art": {
+        "prompt": "Real studio still-life photograph, portrait 4:5. One large glossy white ceramic money box shaped like a chubby passenger airliner, with a violet tail fin and violet engines, and one clear dark coin slot cut into the top of its fuselage. It is seen from the side and slightly above, nose pointing left, and spans about 75 percent of the frame width. Two adult Indian hands with plain violet sleeves enter from the left and right edges and hold it firmly at the nose and the tail, tilting it slightly. No coins anywhere. The aeroplane and hands sit entirely in the band between 50 and 78 percent of the frame height. Seamless flat coral-apricot backdrop, hex FF9E80, perfectly plain and empty across the top 48 percent and the bottom 20 percent of the frame. Large soft key light from upper left, crisp glaze highlights, one faint soft shadow, natural skin texture, correct five-fingered hands. Plain unmarked aeroplane, no text, no letters, no logos.",
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "27 December · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 352
+      },
+      "claim": {
+        "lines": [
+          "SpiceJet",
+          "*seeks* up to",
+          "₹55 billion"
+        ],
+        "x": 60,
+        "y": 216,
+        "w": 960,
+        "size": 140,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The airline needs money to shore",
+          "up its finances. Its auditor",
+          "resigned in early December."
+        ],
+        "x": 60,
+        "y": 1092,
+        "w": 760,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio still-life photograph of a ceramic object",
+          "kept": "One everyday object, shot cleanly on a flat, loud colour, with very large type.",
+          "fresh": "An airliner that is also a money box, held in two hands, with the claim above and the dek below it."
+        },
+        "artwork": {
+          "offered": [
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-25",
+            "20261130-173110-shots-03"
+          ],
+          "chose": null,
+          "why": "The offered pictures lend a way of staging one object, but none shows an aircraft and a shortage of money together.",
+          "taste": {
+            "from": "20261130-173110-shots-04",
+            "took": "A single photographed object on one flat, saturated ground with oversized type."
+          }
+        }
+      },
+      "motion": {
+        "action": "The two hands slowly tilt the big ceramic aeroplane a few degrees nose-down and ease it back level, in one steady repeating movement.",
+        "still": "The plain background, the light and all the text fields stay still; nothing falls out of the money box."
+      },
+      "echo": {
+        "element": "The white and violet ceramic aeroplane money box",
+        "s3": "It lies belly-up with its stopper out while a hand shines a torch into the dark, empty inside."
+      }
+    }
+  ],
+  "chosen": "c",
+  "why": "The aeroplane money box says airline and money in one object that reads at phone size. The hero claim carries the checkable figure, and two hands tilting one large thing is a simple movement to film. It also gives slide 3 a clear second act: someone tries to look inside and cannot find enough."
+}

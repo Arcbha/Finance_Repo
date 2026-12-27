@@ -1,0 +1,55 @@
+{
+ "slug": "evening-2026-12-27-v7",
+ "answers": {
+  "2": {
+   "what": "SpiceJet Limited is seeking to raise up to 55 billion rupees, or $596.66 million.",
+   "why": "The cash-strapped airline wants to shore up its finances.",
+   "care": "A funding target is a plan, not money in hand; borrowing cost is still unknown.",
+   "compared_with": null,
+   "fact": "F03"
+  },
+  "3": {
+   "what": "SpiceJet Limited's auditor resigned in early December.",
+   "why": "It cited a persistent inability to obtain sufficient audit evidence.",
+   "care": "When an auditor cannot check the books, the reliability of reported numbers is less clear.",
+   "compared_with": null,
+   "fact": "F02"
+  },
+  "4": {
+   "what": "Sebi Chairman Tuhin Kanta Pandey said on 22 December 2026 that the regulator is investigating SpiceJet's auditor resignation.",
+   "why": "The auditor resigned in early December citing persistent inability to obtain sufficient audit evidence.",
+   "care": "A probe can raise questions about the reliability of financial disclosures; it is not a verdict.",
+   "compared_with": null,
+   "fact": "F01"
+  },
+  "5": {
+   "what": "BSE suspended trading in SpiceJet Limited’s shares on 10 December 2026, and the halt remains in place.",
+   "why": "The Securities Appellate Tribunal rejected the airline’s challenge.",
+   "care": "SpiceJet Limited shareholders cannot buy or sell the shares on BSE while the halt stays.",
+   "compared_with": null,
+   "fact": "F04"
+  },
+  "6": {
+   "what": "Sebi is examining SpiceJet Limited’s accounts and financial results over the past couple of years and assessing the use of company funds.",
+   "why": null,
+   "care": "The review looks at past numbers, so the reliability of those reports is in question until it is finished.",
+   "compared_with": "the past couple of years",
+   "fact": "F06"
+  },
+  "7": {
+   "what": "SpiceJet Limited extended the suspension of its scheduled flights until 31 December 2026.",
+   "why": null,
+   "care": "Passengers with SpiceJet bookings in that period should check flight status before travel.",
+   "compared_with": null,
+   "fact": "F05"
+  }
+ },
+ "left": {
+  "4": [
+   "“Its probe follows the auditor’s early-December resignation, ” says slide 3 again (“In early December, SpiceJet’s auditor resigned, ci”): say something new"
+  ],
+  "6": [
+   "“Sebi is checking how company funds were used.” repeats this slide's own heading or dek: use the line for the why or the comparison"
+  ]
+ }
+}

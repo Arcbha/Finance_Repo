@@ -4,7 +4,568 @@
   "note": "Editor's story link: https://www.livemint.com/market/stock-market-news/dstreets-dividend-darlings-10-stocks-that-havent-missed-a-payout-in-10-years-tcs-itc-ongc-ntpc-to-coal-india-11798277222908.html",
   "by": "chat",
   "controller_test": true,
-  "status": "pending",
+  "status": "failed",
   "why": "Batch 2, story 3 of 5: one paid build each on the same unchanged main. The page was read for free first. Nothing is corrected until all five have run.",
-  "added": "2026-12-27T09:16:30+05:30"
+  "added": "2026-12-27T09:16:30+05:30",
+  "started": "2026-12-27T09:39:09+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "error": "ember was the last finished session before the market shut.”: I had to guess what 'last finished session' and 'the market shut' mean, such as a holiday or weekend c repair failed left: art or engine: slide 1: seen in recent posts: do not show dateline plate over a headline stacked at the cover's foot; show Run the headline across the top, with the date as a small line beneath the crane.",
+  "finished": "2026-12-27T09:53:11+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.2
+      }
+    },
+    "tokens": {
+      "input": 6,
+      "output": 17279,
+      "cache_read": 0,
+      "cache_write": 34677,
+      "total": 51962
+    },
+    "minutes": 2.2,
+    "failovers": 0,
+    "finished": "2026-12-27T04:21:57+00:00",
+    "kind": "evening"
+  },
+  "cost_note": [
+    "Whole post, every run so far: 3 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 5 DeepSeek request(s) · 12,742 tokens · about $0.002",
+    "Whole post, every run so far — evening-2026-12-27-v4: DeepSeek $0.002 of $0.20 · tier normal"
+  ],
+  "card": {
+    "build": {
+      "run": "build-20261227-091630-evening-2026-12-27-v4",
+      "slug": "evening-2026-12-27-v4",
+      "status": "failed",
+      "stopped": "loop",
+      "stages": {
+        "readiness": "fresh",
+        "market": "fresh",
+        "selection": "fresh",
+        "facts": "fresh",
+        "plan": "fresh",
+        "slides": "fresh",
+        "copy": "fresh",
+        "creative": "fresh",
+        "layout": "fresh",
+        "dry": "fresh",
+        "options": "fresh",
+        "pick": "fresh",
+        "art": "fresh",
+        "render": "fresh",
+        "loop": "failed",
+        "review": "failed",
+        "certify": "not reached",
+        "done": "not reached"
+      },
+      "began": "selection",
+      "reach": 14,
+      "first_pass": [
+        12,
+        14
+      ],
+      "use": {
+        "deepseek_calls": 5,
+        "deepseek_tokens": 12742,
+        "sol_calls": 1,
+        "opus_calls": 1,
+        "review_calls": 1,
+        "claude_pct": 2.0,
+        "codex_pct": 0.0,
+        "commands": 0,
+        "pictures": 8,
+        "pictures_usd": 0.158,
+        "clips": 1,
+        "video_usd": 0.0446,
+        "usd": 0.205,
+        "minutes": 14.0
+      },
+      "floor": [],
+      "per": {
+        "selection": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "facts": {
+          "tokens": 2680,
+          "usd": 0.0006
+        },
+        "plan": {
+          "tokens": 11054,
+          "usd": 0
+        },
+        "slides": {
+          "tokens": 7875,
+          "usd": 0.0016
+        },
+        "copy": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "creative": {
+          "tokens": 22918,
+          "usd": 0
+        },
+        "layout": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "dry": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "options": {
+          "tokens": 0,
+          "usd": 0.048
+        },
+        "pick": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "art": {
+          "tokens": 0,
+          "usd": 0.11
+        },
+        "render": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "loop": {
+          "tokens": 0,
+          "usd": 0.0446
+        },
+        "review": {
+          "tokens": 29044,
+          "usd": 0
+        }
+      }
+    },
+    "previous": {
+      "run": "build-20261227-091629-evening-2026-12-27-v3",
+      "slug": "evening-2026-12-27-v3",
+      "status": "failed",
+      "stopped": "plan",
+      "stages": {
+        "readiness": "fresh",
+        "market": "fresh",
+        "selection": "fresh",
+        "facts": "fresh",
+        "plan": "failed",
+        "slides": "not reached",
+        "copy": "not reached",
+        "creative": "not reached",
+        "layout": "not reached",
+        "options": "not reached",
+        "pick": "not reached",
+        "art": "not reached",
+        "render": "not reached",
+        "loop": "not reached",
+        "review": "not reached",
+        "certify": "not reached",
+        "done": "not reached"
+      },
+      "began": "selection",
+      "reach": 4,
+      "first_pass": [
+        2,
+        3
+      ],
+      "use": {
+        "deepseek_calls": 1,
+        "deepseek_tokens": 1880,
+        "sol_calls": 2,
+        "opus_calls": 0,
+        "review_calls": 0,
+        "claude_pct": 0,
+        "codex_pct": 1.0,
+        "commands": 0,
+        "pictures": 0,
+        "pictures_usd": 0,
+        "clips": 0,
+        "video_usd": 0,
+        "usd": 0.0004,
+        "minutes": 2.5
+      },
+      "floor": [],
+      "per": {
+        "selection": {
+          "tokens": 0,
+          "usd": 0
+        },
+        "facts": {
+          "tokens": 1880,
+          "usd": 0.0004
+        },
+        "plan": {
+          "tokens": 20151,
+          "usd": 0
+        }
+      }
+    },
+    "post": {
+      "attempts": 1,
+      "tests": 1,
+      "finished": false,
+      "outcome": "",
+      "slugs": [
+        "evening-2026-12-27-v4"
+      ],
+      "use": {
+        "deepseek_calls": 5,
+        "deepseek_tokens": 12742,
+        "sol_calls": 1,
+        "opus_calls": 1,
+        "review_calls": 1,
+        "claude_pct": 2.0,
+        "codex_pct": 0.0,
+        "commands": 0,
+        "pictures": 8,
+        "pictures_usd": 0.158,
+        "clips": 1,
+        "video_usd": 0.0446,
+        "usd": 0.2026,
+        "minutes": 14.0
+      },
+      "unknown": [],
+      "floor": []
+    },
+    "verdict": "Inconclusive",
+    "why": "got 10 step(s) further, dearer over the 2 paid step(s) both ran",
+    "per_finished": {
+      "days": 7,
+      "finished": 20,
+      "needs_repair": 5,
+      "started": 46,
+      "usd": {
+        "finished": 0.824,
+        "unfinished": 1.483,
+        "tests": 7.921
+      },
+      "usd_per_finished": 2.307,
+      "claude_pct_per_finished": 76.0
+    },
+    "targets": {
+      "deepseek_calls": 5,
+      "deepseek_tokens": 50000,
+      "sol_calls": 2,
+      "opus_calls": 2,
+      "review_calls": 1,
+      "claude_pct": 5,
+      "codex_pct": 3,
+      "commands": 0,
+      "pictures": 7,
+      "pictures_usd": 0.14,
+      "clips": 1,
+      "video_usd": 0.045,
+      "usd": 0.2,
+      "minutes": 15
+    }
+  },
+  "scorecard": {
+    "slug": "evening-2026-12-27-v4",
+    "run": "build-20261227-091630-evening-2026-12-27-v4",
+    "steps": 27,
+    "first_pass": 24,
+    "first_steps": 27,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "deepseek": {
+        "calls": 5,
+        "tokens": 12742,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "codex": {
+        "calls": 1,
+        "tokens": 11054,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "claude": {
+        "calls": 2,
+        "tokens": 51962,
+        "pct": 2.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 71296,
+        "pct": 0.0,
+        "usd": 0.158,
+        "unread": 0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "pct": 0.0,
+        "usd": 0.0446,
+        "unread": 0
+      }
+    },
+    "call_seconds": 141,
+    "audit": "FAIL",
+    "cold_read": 2,
+    "desk": "FIX",
+    "usd": 0.203,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 12742,
+        "claude tokens": 51962,
+        "claude session %": 2.0,
+        "codex tokens": 11054,
+        "seedream tokens": 71296,
+        "seedance tokens": 44590
+      },
+      "estimated": {
+        "seedream USD": 0.158,
+        "seedance USD": 0.0446
+      },
+      "unavailable": []
+    },
+    "requests": "deepseek 5 = 5 · opus 1 = 1 · seedance 1 metered · seedream 8 = 8 · sol 1 = 1 · sonnet 1 = 1"
+  },
+  "post_total": {
+    "runs": 1,
+    "test_runs": 1,
+    "finished": false,
+    "phases": {
+      "first-build": 1
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 22918,
+        "session_pct": 1.0
+      },
+      "claude": {
+        "calls": 2,
+        "requests": 3,
+        "turns": 3,
+        "tokens": 51962,
+        "session_pct": 2.0
+      },
+      "sonnet": {
+        "calls": 1,
+        "requests": 2,
+        "turns": 2,
+        "tokens": 29044,
+        "session_pct": 1.0
+      },
+      "sol": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 11054
+      },
+      "codex": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 11054
+      },
+      "deepseek": {
+        "requests": 5,
+        "tokens": 12742
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 71296,
+        "usd": 0.158
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "usd": 0.0446
+      }
+    },
+    "over_target": []
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        12,
+        14
+      ],
+      "first_pass_rate": 0.857,
+      "tokens": 75758,
+      "models": {
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 22918,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12491,
+          "output": 10425
+        },
+        "sonnet": {
+          "calls": 1,
+          "requests": 2,
+          "tokens": 29044,
+          "input": 4,
+          "cache_read": 0,
+          "cache_write": 22186,
+          "output": 6854
+        },
+        "sol": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 11054,
+          "input": 6100,
+          "cache_read": 2816,
+          "cache_write": 0,
+          "output": 2138
+        },
+        "deepseek": {
+          "calls": 5,
+          "requests": 5,
+          "tokens": 12742,
+          "input": 6706,
+          "cache_read": 2688,
+          "cache_write": 0,
+          "output": 3348
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 2680
+        },
+        "plan": {
+          "sol": 11054
+        },
+        "slides": {
+          "deepseek": 7875
+        },
+        "creative": {
+          "opus": 22918
+        },
+        "review": {
+          "sonnet": 29044
+        },
+        "repair": {
+          "deepseek": 2187
+        }
+      },
+      "repair_tokens": 2187,
+      "reviews": [
+        1,
+        0
+      ],
+      "usd": 0.205,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        12,
+        14
+      ],
+      "first_pass_rate": 0.857,
+      "tokens": 75758,
+      "models": {
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 22918,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12491,
+          "output": 10425
+        },
+        "sonnet": {
+          "calls": 1,
+          "requests": 2,
+          "tokens": 29044,
+          "input": 4,
+          "cache_read": 0,
+          "cache_write": 22186,
+          "output": 6854
+        },
+        "sol": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 11054,
+          "input": 6100,
+          "cache_read": 2816,
+          "cache_write": 0,
+          "output": 2138
+        },
+        "deepseek": {
+          "calls": 5,
+          "requests": 5,
+          "tokens": 12742,
+          "input": 6706,
+          "cache_read": 2688,
+          "cache_write": 0,
+          "output": 3348
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 2680
+        },
+        "plan": {
+          "sol": 11054
+        },
+        "slides": {
+          "deepseek": 7875
+        },
+        "creative": {
+          "opus": 22918
+        },
+        "review": {
+          "sonnet": 29044
+        },
+        "repair": {
+          "deepseek": 2187
+        }
+      },
+      "repair_tokens": 2187,
+      "reviews": [
+        1,
+        0
+      ],
+      "usd": 0.205,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }

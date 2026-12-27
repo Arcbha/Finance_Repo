@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The tower and its ribbon",
+   "idea": "A transmission tower stands firm and holds one huge ribbon that rises in a tall wave and dips in a low one. The tower is the unbroken streak; the ribbon is the amount that changes.",
+   "beats": "Read the claim on clear coral, meet the steady tower, then follow the ribbon from its high wave to its low one.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-27-v4-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-27-v4-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The payout on a swing",
+   "idea": "A wooden swing hangs from the arm of a real transmission tower and carries a bowl of plain coins. The tower holds steady while the payout swings, so the picture acts out the claim's key word.",
+   "beats": "See a swing where a power line should hang, spot the coins on its seat, then read 'swings' directly below.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2026-12-27-v4-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2026-12-27-v4-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "c",
+ "why": "The picture acts out the claim's key word: the tower stays put while the payout swings. The photo collage also breaks from the flat illustrations on the last five covers, and the swing is one large object with one simple movement."
+}

@@ -1890,6 +1890,16 @@
    "cause": "connects, so I had to guess whether falling gold prices caused the slowdown, or are the reason RBI may ease rules, or both. [repair refu copy: slide 1: desk: Replace the dek's second sentence with: \"Falling gold prices have lenders seeking RBI relief for themselves and borrowers.\" Rewrap so no word sits alone. [repair refused: the dek still has the old words, and the desk asked to replace them]",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261227-052028-evening-2026-12-26-v2",
+   "slug": "evening-2026-12-26-v2",
+   "at": "2026-12-27T05:31:20+05:30",
+   "stage": "review",
+   "commit": "1cd2e4e33be7a277b9cc2c8b5e968f4aaf863b8d",
+   "cause": "slide 7: ‘RBI weighs gold loan relief as retail credit growth slows’ — The other slides show only gold loan growth slowing, and this slide gives no figure or evi; reader score 3 < 4; desk: slide 7: St",
+   "outage": false,
+   "testable": true
   }
  ]
 }

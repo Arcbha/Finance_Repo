@@ -1,0 +1,218 @@
+{
+  "export": "8cf298ccf096d44141d00ef12d8f740ba8d6a5ba241baa1d1d05bd7aa9c240dc",
+  "reader": "sonnet",
+  "at": "2026-12-27T04:22:00+00:00",
+  "what": "The slides compare dividends at Power Grid, Indian Oil, Coal India and Crisil, then report that Infosys closed 2% lower and ITC 2.68% lower on BSE.",
+  "why": "The slides give no reason for the differing dividends or the share price falls, and only say that a company can keep paying without keeping the amount steady.",
+  "soWhat": "A long record of paying dividends does not tell me I will get the same cash per share each year, though I could not tell how the Infosys and ITC price falls connect to this.",
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "The same distinction matters for a refiner.",
+      "why": "The refiner is not named, so I had to wait to learn which company was meant."
+    },
+    {
+      "slide": 2,
+      "line": "A refiner's payout pattern shows this next.",
+      "why": "It is still an unnamed refiner, and 'shows this next' reads like an internal note rather than information."
+    },
+    {
+      "slide": 3,
+      "line": "The amount starts with what each share receives.",
+      "why": "I could not tell what 'the amount starts with' means, and no amount follows."
+    },
+    {
+      "slide": 3,
+      "line": "That range is the amount each share received.",
+      "why": "No range or figure for Indian Oil appears on this slide, so 'That range' points to nothing."
+    },
+    {
+      "slide": 4,
+      "line": "Coal India usually paid out several times a year",
+      "why": "No period or amount is given, so I had to guess which years this covers and how it compares with the others."
+    },
+    {
+      "slide": 4,
+      "line": "This cash reward means profit is shared out as dividends.",
+      "why": "'This cash reward' has not been introduced, and the sentence seems to define a dividend in a circle."
+    },
+    {
+      "slide": 5,
+      "line": "Star rating agency crisil",
+      "why": "I could not tell whether 'Star' means a leading agency, a star rating or part of the name."
+    },
+    {
+      "slide": 5,
+      "line": "Its annual dividend held its range through ten years.",
+      "why": "I had to guess that this means the yearly total always stayed between ₹25 and ₹60."
+    },
+    {
+      "slide": 5,
+      "line": "The price fell while the yearly payout stayed inside this band.",
+      "why": "No price fall was mentioned before, and it does not say which price, by how much or when."
+    },
+    {
+      "slide": 6,
+      "line": "Infosys shares closed 2% lower at ₹1082",
+      "why": "The story jumps from dividends to a one-day price fall with nothing to set it up or explain it."
+    },
+    {
+      "slide": 6,
+      "line": "Thursday 24 December was the last finished session before the market shut.",
+      "why": "I had to guess what 'last finished session' and 'the market shut' mean, such as a holiday or weekend closure."
+    },
+    {
+      "slide": 7,
+      "line": "ITC shares closed 2.68% lower at ₹295.50",
+      "why": "No date is given on this slide and nothing links this price fall to the dividend story."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        7,
+        7
+      ],
+      "figure": "previous close",
+      "why": "The slide says twice that the fall was measured from the previous close, with nothing new about the fall itself."
+    }
+  ],
+  "score": 2,
+  "freshness": {
+    "elements": [
+      "giant blue lattice crane holding a rope swing with a coin bowl, filling the cover",
+      "steel bowl of coins on a roped wooden swing seat, cover and slide 3",
+      "dateline plate over a headline stacked at the cover's foot",
+      "photo band across the top over the headline",
+      "top picture band over headline, dek, body and bold follow line",
+      "transmission pylons over dry fields at dusk, top band",
+      "lit refinery towers and storage tank behind the swing, slide 3",
+      "headline and text stacked over an open-pit mine photo at the foot",
+      "candlestick monitors before a glass office block, top band",
+      "glass campus and reflecting pool behind blurred chart screens, top band",
+      "shop shelves lined with rows of small cartons, top band"
+    ],
+    "resting_hits": [
+      {
+        "slide": 1,
+        "element": "dateline plate over a headline stacked at the cover's foot",
+        "instead": "Run the headline across the top, with the date as a small line beneath the crane."
+      }
+    ],
+    "verdict": "FAIL",
+    "why": "The cover repeats the resting dateline plate over a headline stacked at its foot."
+  },
+  "desk": {
+    "figures": [
+      {
+        "slide": 3,
+        "figure": "10-year",
+        "fact": "F09",
+        "ok": false
+      }
+    ],
+    "fixes": [
+      {
+        "slide": 3,
+        "change": "Remove the background-only 10-year figure and the missing range. State Indian Oil's confirmed payout pattern.",
+        "set": {
+          "headline": "Indian Oil Corporation's dividend per share has varied",
+          "dek": "Indian Oil is a state-run refiner. Its dividend is cash paid for each share.",
+          "body": [
+            "It paid higher amounts per share in 2017, 2018 and 2021.",
+            "Payouts were single-digit rupees in 2019, 2020 and from 2022 to 2026."
+          ]
+        }
+      },
+      {
+        "slide": 4,
+        "change": "Give Coal India's confirmed range and the 2019 exception, replacing the circular dividend explanation.",
+        "set": {
+          "headline": "Coal India's annual dividend usually stayed ₹10-₹30",
+          "dek": "Coal India is a state-run miner. Coal India shareholders receive dividends as cash per share.",
+          "body": [
+            "In most years, the total was ₹10 to ₹30 per share.",
+            "2019 was an exception, with one dividend of ₹5.85 per share."
+          ]
+        }
+      },
+      {
+        "slide": 5,
+        "change": "Drop the confusing 'Star' wording and introduce the share price fall with its figures.",
+        "set": {
+          "headline": "CRISIL paid ₹25-₹60 per share a year",
+          "dek": "CRISIL rates companies' ability to repay loans. Its yearly dividend stayed within this range.",
+          "body": [
+            "That range covers the last ten years.",
+            "CRISIL shares closed 1.63% lower at ₹3859.05, down 10% in one year."
+          ]
+        }
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 2,
+        "set": {
+          "dek": "Power Grid moves electricity across India. Its total dividend each year has changed.",
+          "body": [
+            "From 2016 to 2026, each year's total per share stayed within this range.",
+            "It paid at least twice in every year over the last decade."
+          ]
+        }
+      },
+      {
+        "slide": 6,
+        "set": {
+          "body": [
+            "BSE is the Bombay Stock Exchange, where the shares trade.",
+            "This was Thursday 24 December's close. The shares are down 34.9% in one year."
+          ]
+        }
+      },
+      {
+        "slide": 7,
+        "set": {
+          "body": [
+            "That was Thursday's close.",
+            "ITC shares are down 27.3% in one year."
+          ]
+        }
+      }
+    ],
+    "slide3": "The coin bowl swings before a lit refinery, linking cover and Indian Oil, and every line reads fully.",
+    "rule": "I checked figures hardest; slide 3 prints a 10-year figure found only in F09's background line.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Slides 3, 4 and 5 leave out or muddle the figures a newcomer needs."
+  },
+  "files": {
+    "01.png": "338c9937e57674d80f3a48b504556043698c6192035f34d3b7bd4477989a509b",
+    "02.png": "a401eaaead4d65bb4337cb0fea0c67ee187eb92269c8e44d9272a6a3436b7b67",
+    "03.png": "7000eaed5546a1aa9d52764bf7ca9815e85eadb997eabdff5b9c2be22cd7b628",
+    "04.png": "a3e1afde29a46f1aa60fbefe87f53e36fa801667cb0f75c0fcdcea76936fe77b",
+    "05.png": "310bdee49fa191a5b7cc82d654b13ec95e52ee598bb293267e76116d3a2ed480",
+    "06.png": "bfd62512ff28a0c2547fbb09789389675fac4a74a2a8e9b9760dd17a912e8b53",
+    "07.png": "acdd9cc69aac0ccea59bde1516ffe613731c68190bd303153200346965bfee47",
+    "08.png": "8f13ff85bfa7be93b47fa2b8c00ae040e79787031b3ed5fa0b261c70058d8690"
+  },
+  "looks": {
+    "1": "879923da020d1533",
+    "2": "64aa4b8e9cfa192f",
+    "3": "77de19cf932b369c",
+    "4": "6563a974681be8ff",
+    "5": "d615386eae9de571",
+    "6": "81361dc8180cf934",
+    "7": "19bc81ef7b31f6fd",
+    "8": "9f194d2f76db1a85"
+  },
+  "facts": {
+    "F02": "0d2c89ef621cfb12",
+    "F04": "2e36594073052e6e",
+    "F07": "655dd07bf7f92587",
+    "F08": "900d24131b639386",
+    "F09": "7f3de30bf5a6ed68",
+    "F10": "a34547228e1abb86"
+  },
+  "cover": "c665df3c1bc2dc8e",
+  "rules": 1
+}

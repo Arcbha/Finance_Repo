@@ -1,0 +1,311 @@
+{
+  "slug": "evening-2026-12-27-v6",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F02",
+      "dek": "The trade truce extension helped US shares, but rising prices didn't settle the interest rate outlook.",
+      "picture": {
+        "subject": "New York Stock Exchange trading floor",
+        "kind": "market",
+        "why": "Place the story in the US stock market without visible signs or screen text."
+      },
+      "title": "Why did the Dow rise on Christmas Eve?",
+      "sub": "The trade truce extension helped US shares, but rising prices didn't settle the interest rate outlook.",
+      "fact": "F02 | The Dow Jones Industrial Average rose 432.16 points, or 0.86%, to 50,538.62 on 24 December 2026. | Indian retail investors with US market exposure | S01 | — | OK · values +0.86% 0.86% 01 02 1 2 2026 24 432.16 50,538.62",
+      "layout": "full-bleed-caption",
+      "medium": "chart"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F02",
+      "who": "Indian retail investors in semiconductor-linked stocks",
+      "whoTold": true,
+      "dek": "US shares rose even with a rate hike still expected. Trade news offered a separate reason for buying.",
+      "block": "para",
+      "copy": [
+        "Big US tech gains and a longer US-China trade truce lifted the Dow Jones Industrial Average 432.16 points to 50,538.62."
+      ],
+      "picture": {
+        "subject": "The New York Stock Exchange trading floor with traders at their posts",
+        "kind": "place",
+        "why": "It shows the US market where the Dow is priced",
+        "medium": "editorial photograph"
+      },
+      "heading": "Dow gains 0.86% vs previous close on 24 December",
+      "fact": "F02 | The Dow Jones Industrial Average rose 432.16 points, or 0.86%, to 50,538.62 on 24 December 2026. | Indian retail investors with US market exposure | S01 | — | OK · values +0.86% 0.86% 01 02 1 2 2026 24 432.16 50,538.62",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "Trade news offered a separate reason for buying.",
+      "pays": "It puts a number on the rise and contrasts it with the rate outlook.",
+      "artFact": "US stock trading screens: Show a market move through unlabelled traces with no readable text.",
+      "layout": "numeral-bleed",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Dow gains 0.86% vs previous close on 24 December",
+        "dek": "US shares rose even with a rate hike still expected. Trade news offered a separate reason for buying."
+      },
+      "blockFixed": true,
+      "kicker": "Dow closes up",
+      "art": "Wide view of the New York Stock Exchange trading floor, traders in blue jackets at wooden posts, glass and steel building facade, warm morning light through tall windows, floor foreground, photojournalism. No readable text, no numbers, no names, no logos.",
+      "motif": "trading floor in morning light",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F03",
+      "who": "Indian retail investors in semiconductor-linked stocks",
+      "whoTold": true,
+      "dek": "On Christmas Eve, the US-China trade truce extension helped lift the broad US stock index.",
+      "block": "para",
+      "copy": [
+        "The broad US index ended at 7,431.10, up 0.71% on the day of 24 December."
+      ],
+      "picture": {
+        "subject": "A port container terminal with stacked shipping containers",
+        "kind": "place",
+        "why": "It shows the goods trade that the US-China truce extension affects",
+        "medium": "editorial photograph"
+      },
+      "heading": "S&P 500 gains 52.66 points from previous close",
+      "fact": "F03 | The S&P 500 gained 52.66 points, or 0.71%, to 7,431.10 on 24 December 2026. | Indian retail investors with US market exposure | S01 | — | OK · values +0.71% 0.71% 01 03 1 2026 24 3 500 52.66 7,431.10",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for what trade news means for shares.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "photo",
+      "openLine": "The rise in big stocks tells only part of the story.",
+      "pays": "It identifies the trade development alongside the rise.",
+      "artFact": "Shipping containers at a port: Show the physical trade behind the truce story, with no readable markings.",
+      "textOn": "plate",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "S&P 500 gains 52.66 points from previous close",
+        "dek": "On Christmas Eve, the US-China trade truce extension helped lift the broad US stock index."
+      },
+      "blockFixed": true,
+      "kicker": "US market close",
+      "art": "Elevated view of a container port, rows of stacked shipping containers, gantry cranes above, calm sea behind, late afternoon light, concrete and water ground, photojournalism. No readable text, no numbers, no names, no logos.",
+      "motif": "container cranes at dusk",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F04",
+      "who": "Indian retail investors in semiconductor-linked stocks",
+      "whoTold": true,
+      "dek": "On Christmas Eve, gains in very large companies helped pull the index higher.",
+      "block": "para",
+      "copy": [
+        "The tech-heavy index holds mostly very large companies. It rose 158.19 points to 25,187.15, a rise from the previous close on 24 December 2026."
+      ],
+      "picture": {
+        "subject": "A Nasdaq-listed tech company's data centre server racks",
+        "kind": "product",
+        "why": "It shows the large technology businesses that drive the Nasdaq",
+        "medium": "editorial photograph"
+      },
+      "heading": "Nasdaq Composite gains 0.63% vs previous close",
+      "fact": "F04 | The Nasdaq Composite gained 158.19 points, or 0.63%, to 25,187.15 on 24 December 2026. | Indian retail investors with US market exposure | S01 | — | OK · values +0.63% 0.63% 01 04 1 158.19 2026 24 25,187.15 4",
+      "kind": "steps",
+      "openLine": "A rising index doesn't mean every industry rose.",
+      "pays": "It explains how strength in very large companies can lift an index.",
+      "artFact": "Stock trading screens with separate price traces: Show a group measure beside individual price paths without readable labels.",
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Nasdaq Composite gains 0.63% vs previous close",
+        "dek": "On Christmas Eve, gains in very large companies helped pull the index higher."
+      },
+      "blockFixed": true,
+      "kicker": "Nasdaq Composite close",
+      "art": "Interior of a data centre, tall server racks in neat rows, tiny indicator lights, cool blue-white overhead light, reflective floor, photojournalism. No readable text, no numbers, no names, no logos.",
+      "motif": "server rack lights",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F06",
+      "who": "Indian retail investors in semiconductor-linked stocks",
+      "dek": "Through Wednesday's close, Indian retail investors in semiconductor-linked stocks saw the US chip index fall.",
+      "block": "para",
+      "copy": [
+        "The chip slump doesn't tell you how the wider market had done over the year."
+      ],
+      "picture": {
+        "subject": "Semiconductor wafer",
+        "kind": "product",
+        "why": "Make the chip industry identifiable without text or logos."
+      },
+      "heading": "Philadelphia Semiconductor Index drops more than 3% for the week",
+      "fact": "F06 | Through Wednesday's close, 23 December 2026, the Philadelphia Semiconductor Index had shed more than 3% this week. | Indian retail investors in semiconductor-linked stocks | S01 | — | OK · values 01 06 1 2026 23 3% 6",
+      "kind": "versus",
+      "openLine": "The chip slump doesn't tell you how the wider market had done over the year.",
+      "pays": "It shows a weaker industry trend without claiming chips fell on Christmas Eve.",
+      "artFact": "Semiconductor wafer: Make the chip industry identifiable without text or logos.",
+      "layout": "annotated-object",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Philadelphia Semiconductor Index drops more than 3% for the week",
+        "dek": "Through Wednesday's close, Indian retail investors in semiconductor-linked stocks saw the US chip index fall."
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F07",
+      "who": "Indian retail investors in semiconductor-linked stocks",
+      "whoTold": true,
+      "dek": "Through Wednesday's close, gains in energy, consumer and healthcare stocks had helped the broad index.",
+      "block": "para",
+      "copy": [
+        "Energy, consumer and healthcare companies led the climb for the year to 23 December."
+      ],
+      "picture": {
+        "subject": "A hospital and an energy plant side by side in a city skyline",
+        "kind": "place",
+        "why": "It shows the healthcare and energy sectors that drove the index's yearly gain",
+        "medium": "editorial photograph"
+      },
+      "heading": "S&P 500 rises over 7% for the year",
+      "fact": "F07 | As of Wednesday's close, 23 December 2026, the S&P 500 had advanced over 7% for this year. | Indian retail investors tracking US market returns | S01 | — | OK · values +7% 01 07 1 2026 23 500 7 7%",
+      "kind": "chart",
+      "pays": "It gives the wider market's year-to-date direction and names sectors that helped.",
+      "artFact": "US stock exchange trading screens: Anchor the longer view in the broad market, with all text out of focus.",
+      "layout": "diagonal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "S&P 500 rises over 7% for the year",
+        "dek": "Through Wednesday's close, gains in energy, consumer and healthcare stocks had helped the broad index."
+      },
+      "blockFixed": true,
+      "kicker": "Broad US index",
+      "art": "City skyline at sunrise with a hospital block on the left and a power plant with cooling towers on the right, warm light on glass and concrete, open street ground, photojournalism. No readable text, no numbers, no names, no logos.",
+      "motif": "sunrise over sectors",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "reword": {
+        "dek": [
+          "explain Federal Reserve at first use, in the sentence that uses it, or write it in plain words"
+        ]
+      },
+      "component": "CLOSING",
+      "cite": "F08",
+      "who": "Indian retail investors in semiconductor-linked stocks",
+      "whoTold": true,
+      "dek": "Higher policy rates can make new borrowing costlier for companies.",
+      "block": "para",
+      "copy": [
+        "Watch whether the Federal Reserve delivers the increase markets expect."
+      ],
+      "picture": {
+        "subject": "Federal Reserve headquarters",
+        "kind": "place",
+        "why": "Show where US rate decisions are made, without readable signage."
+      },
+      "heading": "Federal Reserve: markets expect a quarter-point January hike",
+      "fact": "F08 | Markets were largely pricing in a quarter-point rate hike when the Federal Reserve meets in January, CME's FedWatch Tool showed. | Indian retail investors tracking US interest rates | S01 | — | OK · values 01 08 1 8",
+      "kind": "sentence",
+      "pays": "It turns the stock-market recap into a dated borrowing-cost watch.",
+      "artFact": "Federal Reserve headquarters: Show where US rate decisions are made, without readable signage.",
+      "layout": "stack-bottom",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Federal Reserve: markets expect a quarter-point January hike"
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for how US rates affect shares.",
+      "component": "CTA",
+      "cite": "F08",
+      "who": "Indian retail investors in semiconductor-linked stocks",
+      "whoTold": true,
+      "dek": "See why shares can rise while borrowing looks set to get costlier.",
+      "picture": {
+        "subject": "Federal Reserve headquarters exterior",
+        "kind": "place",
+        "why": "Tie the follow message to US rate decisions without readable signage."
+      },
+      "heading": "Federal Reserve sets US interest rates",
+      "fact": "F08 | Markets were largely pricing in a quarter-point rate hike when the Federal Reserve meets in January, CME's FedWatch Tool showed. | Indian retail investors tracking US interest rates | S01 | — | OK · values 01 08 1 8",
+      "follow": true,
+      "cta": "See why shares can rise while borrowing looks set to get costlier.",
+      "layout": "centered-poster",
+      "medium": "collage"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-27",
+  "edition": "explained",
+  "lens": "macro",
+  "shape": "versus",
+  "shapeWhy": "Trade relief and gains in large stocks supported shares, while expectations still pointed to higher borrowing costs.",
+  "insight": {
+    "line": "US shares rose even with a rate hike still expected.",
+    "slide": 2
+  },
+  "screenshot": {
+    "slide": 2,
+    "why": "It names the index, dates the move, gives the comparison base and flags the separate rate risk."
+  },
+  "dinnerNumber": {
+    "text": "0.86% vs previous close",
+    "slide": 2,
+    "cite": "F02"
+  },
+  "practical": {
+    "companies": [],
+    "effectSlide": 7
+  },
+  "caption": "US shares rose on Christmas Eve, but the rally didn't tell you where borrowing costs might go next.",
+  "picks": [
+    {
+      "key": "F02",
+      "why": "Puts a number on the Christmas Eve rise in US stocks."
+    },
+    {
+      "key": "F03",
+      "why": "Connects the rise in large US stocks with the trade truce extension."
+    },
+    {
+      "key": "F06",
+      "why": "Shows why the rally headline doesn't tell you how chip stocks had done."
+    },
+    {
+      "key": "F07",
+      "why": "Separates a single session from the broader trend in US stocks."
+    },
+    {
+      "key": "F08",
+      "why": "Shows what markets expected from US interest rates despite the stock rally."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "CME"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No single market move leads this post: it compares ten years of dividends, so the ground is warm and even. Berry marks the swing in the amount and the two share-price falls.",
+  "news": "Power Grid paid a dividend at least twice in every year of the last decade, while its annual payout ranged from ₹3 to ₹15 per share.",
+  "brand": "Editor bookmark 20261128-191440-shots-42 (dancer with sweeping ribbons) lends option a its movement; the collage bookmarks lend option c its cut-paper look.",
+  "sector": "Petrol blue is the steel of the transmission tower, used as object paint and as the calm counter colour.",
+  "moment": "Sunday evening explainer, so no dusk and no trading-screen glow: flat, bright apricot-coral daylight.",
+  "hook_word": "'swings' sits in berry on the coral at about 5.6:1; the rest of the claim is ink at about 9.5:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0468",
+   "p0016"
+  ],
+  "how": "p0468: its peach is deepened to the coral cover field FFBC9C and lightened to FFE4D6 for inside slides; its pale lime is greyed to EAF3CF. p0016: its pink is deepened to C2255C for objects and 8C1246 for text; its dark teal is shifted to petrol 0B5563. No seed is copied whole."
+ },
+ "theme": "coral-swing-petrol-steel",
+ "accent": "#C2255C",
+ "accent_text": "#8C1246",
+ "accent_hi": "#DB4A7B",
+ "counter": "#0B5563",
+ "counter_text": "#0B5563",
+ "counter_hi": "#0B5563",
+ "gain": "#1B6B45",
+ "loss": "#8C1246",
+ "ground": [
+  "#FBFAFC",
+  "#FFE4D6",
+  "#EAF3CF"
+ ],
+ "base": "#FBFAFC",
+ "type": "#12263A",
+ "type_soft": "#47566A",
+ "scrim": "rgba(251,250,252,0.92)",
+ "hairline": "rgba(18,38,58,0.16)",
+ "roles": {
+  "coral": {
+   "hex": "#FFBC9C",
+   "role": "Cover FIELD for both options; carries ink and berry type. Not used as a full ground inside."
+  },
+  "berry_pink": {
+   "hex": "#C2255C",
+   "role": "OBJECT paint only: the ribbon in option a, the swing's ropes and seat in option c."
+  },
+  "berry": {
+   "hex": "#8C1246",
+   "role": "Text accent: the tension word, and the falls in Infosys and ITC."
+  },
+  "petrol": {
+   "hex": "#0B5563",
+   "role": "The steel tower, and the counter colour for steady payment and frequency."
+  },
+  "pale_apricot": {
+   "hex": "#FFE4D6",
+   "role": "Inside ground that carries the cover's warmth."
+  },
+  "pistachio": {
+   "hex": "#EAF3CF",
+   "role": "Inside ground for rest between the warm slides."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#12263A",
+  "wordmark": "#12263A",
+  "date": "#12263A",
+  "note": "Ink chrome on every slide, with no box behind Swipe. On cover c the wordmark band stays plain coral above the tower arm."
+ },
+ "explainer": {
+  "ground": [
+   "#FBFAFC",
+   "#EAF3CF"
+  ],
+  "type": "#12263A",
+  "type_soft": "#47566A",
+  "accent_role": "8C1246 for changing amounts and falls",
+  "counter_role": "0B5563 for steady payment and frequency",
+  "hairline": "rgba(18,38,58,0.16)"
+ },
+ "seedream": "Flat editorial illustration with bold simplified shapes, clean confident contours, light print grain, large areas of plain colour, apricot-coral ground, petrol blue steel, one berry pink ribbon, no text, no letters, no logos",
+ "seedream_c": "Cut-paper photo collage, real photographic cut-outs with crisp scissor edges and soft paper shadows, monochrome petrol-tinted steel, one berry pink object, plain apricot-coral paper ground, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FFBC9C",
+    "accent": "#C2255C"
+   },
+   "note": "Both covers: coral field, petrol tower, berry pink moving object, ink type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBFAFC",
+    "accent": "#8C1246"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFE4D6",
+    "accent": "#8C1246"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#EAF3CF",
+    "accent": "#0B5563"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FBFAFC",
+    "accent": "#0B5563"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FFE4D6",
+    "accent": "#8C1246"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FBFAFC",
+    "accent": "#8C1246"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#EAF3CF",
+    "accent": "#0B5563"
+   }
+  }
+ },
+ "rhythm": "1 coral · 2 paper · 3 pale apricot · 4 pistachio · 5 paper · 6 pale apricot · 7 paper · 8 pistachio",
+ "rejected": "Teal, amber, sky blue and rose cover fields, because the last five posts used them. Yellow inside grounds, for the same reason. Cream, tan and brown grounds, by house rule. Gold as the lead accent, because the gold loan post just carried it.",
+ "approved": [
+  "#12263A",
+  "#47566A",
+  "#FFBC9C",
+  "#C2255C",
+  "#8C1246",
+  "#0B5563",
+  "#1B6B45",
+  "#FBFAFC",
+  "#FFE4D6",
+  "#EAF3CF"
+ ],
+ "madeBy": "creative-director"
+}
