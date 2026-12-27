@@ -3971,6 +3971,14 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: `poster.py loop` draws the poster again first when a line it was drawn with is no longer on its page.
 - Check: engine/test_old_words.py.
 
+## E-593 · 2026-12-27 · A headline told an estimate and a proposal as settled
+- Symptom: two paid builds stopped in one night. evening-2026-12-26-v2, slide 7: "RBI weighs gold loan relief as retail credit growth slows", where Jefferies says it could. midday-2026-12-25-v2, slides 2 and 5: "Sebi sets start date…", "Sebi gives newly listed companies a later start", where Sebi proposed it.
+- Cause: `claims.forecast` looked only for a printed figure, and one hedge word anywhere on the slide cleared all of it.
+- Rule: a headline answers for itself, part by part: a "weighs" about something else or a "sees" in the body does not clear it. Its subject and move are matched with the clause of the fact that carries the doubt; a part the fact is sure of passes. Code words it where it can ("may slow", "proposes"), with no call.
+- "predictable" is no prediction, and "its proposed IPO" in a fact does not forbid the IPO's size in a headline.
+- Measured on 1,799 saved slide versions of 110 posts since 5 December: 5 headlines named, all five told as settled what the fact does not; no certified post is named.
+- Check: engine/test_unsettled_headline.py.
+
 ## E-587 · 2026-12-27 · A cover's repair was told "# words (≤ #)"
 - Symptom: evening-2026-12-26-v2: the review asked for a clearer second line on the cover. Both answers had one sentence over 16 words, both were refused, and the finished post ended needs-repair.
 - Cause: `repair_round.cover_patch` compares faults with their figures blanked out, and handed that blanked text to the second try. The third, short try knew "too many words on the slide" but not "a long dek sentence".

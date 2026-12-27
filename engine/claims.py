@@ -6,7 +6,7 @@ against the facts it stands on. No AI.
   owner      a right number under the wrong company: "Belrise Industries' margin is above 30%" when the fact gives that to AE Group
   not_close  a price of the trading day called a close, also when the same fact names a second day's close, which used to hide it
   distance   "around 30% below its ₹538 high" beside a close of ₹349.80: 35%, worked out here from the two prices
-  forecast   an estimate, a target or a "could" printed as if it had happened
+  forecast   an estimate, a target or a "could" printed as if it had happened; a headline answers for itself, with a figure or without (E-593)
   quarter    a figure of the second quarter told as the third's, or as another year's
   condition  what a deal still needs ("subject to regulatory approvals, including …"), kept in the source's words and told on a slide
 
@@ -319,7 +319,7 @@ def set_right(s, pack):
                 s["fact"] += ("" if " · values " in s["fact"] else " · values") + " " + n
             else:
                 s["worked"] = sorted({*(s.get("worked") or []), n})
-    out += planned(s, fact) + companys_own(s)
+    out += planned(s, fact) + head_kept(s, fact) + companys_own(s)
     for k in ("copy", "bullets"):
         for i, x in enumerate(s[k] if isinstance(s.get(k), list) else []):
             if x and (new := right_span(x, every)) not in ("", x):
@@ -561,24 +561,121 @@ def field_text(v):
 
 
 # ------------------------------------------------------------------ a forecast stays a forecast
-FORECAST = re.compile(r"(?i)\b(?:expect\w*|estimat\w*|forecast\w*|project(?:s|ed|ions?)|predict\w*|could|may(?! \d)|might|likely|target\w*|aims?|guidance|proposed|proposes)\b")
-HEDGE = re.compile(r"(?i)\b(?:expect\w*|estimat\w*|est\.|forecast\w*|project(?:s|ed|ions?)|predict\w*|could|may(?! \d)|might|would|will|likely|target\w*|aims?|aiming|goal|guid(?:ance|es|ed)|"
+FORECAST = re.compile(r"(?i)\b(?:expect\w*|estimat\w*|forecast\w*|project(?:s|ed|ions?)|predict(?!abl)\w*|could|may(?! \d)|might|likely|target\w*|aims?|guidance|proposed|proposes)\b")
+HEDGE = re.compile(r"(?i)\b(?:expect\w*|estimat\w*|est\.|forecast\w*|project(?:s|ed|ions?)|predict(?!abl)\w*|could|may(?! \d)|might|would|will|likely|target\w*|aims?|aiming|goal|guid(?:ance|es|ed)|"
                    r"seen|sees|plans?|planned|propos\w+|if|set to|to (?:buy|raise|invest|spend|acquire|sell|build)|up to|as much as|bets?|odds|chance|probability|pric(?:es|ing) in|awaits?|outlook|agree[sd]?|"
                    r"potential\w*|can|due|schedul\w*|wants?)\b")
 
 
+HEAD_HEDGE = re.compile(HEDGE.pattern[:-3] + r"|weigh(?:s|ed|ing)?|consider(?:s|ed|ing)?|seeks?|sought|asks?|asked|mulls?|eyes|faces|risks?|hopes?|draft|pegs?|unlikely|to (?!their\b|the\b|its\b|this\b|that\b|about\b|nearly\b|around\b|over\b|new\b)[a-z]{3,})\b")
+HEAD_FORECAST = re.compile(FORECAST.pattern.replace("|proposed|proposes", ""))          # "its proposed ₹720 crore IPO" names the sale, and so may a headline
+TELLER = re.compile(r"(?i)\b(?:expects?|estimates?|forecasts?|predicts?|projects?|sees|says?|said|reckons|believes?|warns?|according to)\b|\?|^\W*(?:if|whether|will|can|could|watch)\b")     # rules the whole line
+PROPOSED = re.compile(r"(?i)(?<!(?:the|its|his|her|any|new) )(?<!(?:an|as) )(?<!\ba )(?<!their )(?<!['’]s )\b(?:has |have |had )?(?:proposed|proposes)\b(?! [\w₹$,.-]+ (?:ipo|deal|merger|issue|buyback|acquisition)\b)")
+MAYBE = re.compile(r"(?i)\b(?P<h>could|may(?! \d)|might|(?:is|are|was|were) (?:likely|expected|projected|estimated|forecast|seen)(?= to\b)|expects?|estimates?|forecasts?|projects?|targets?|aims)\b")
+MOVES = {"down": r"slows?|slowed|eases?|eased|moderat(?:es?|ed)|cools?|cooled|cuts?|reduc(?:es?|ed)|shrinks?|shrank|narrow(?:s|ed)?|falls?|fell|drops?|dropped|declin(?:es?|ed)|slips?|slipped|slides?|slid|dips?|dipped|weakens?|weakened|loses?|lost",
+         "up": r"rises?|rose|grows?|grew|gains?|gained|climbs?|climbed|jumps?|jumped|surg(?:es?|ed)|increas(?:es?|ed)|widens?|widened|expands?|expanded|accelerat(?:es?|ed)|doubl(?:es?|ed)|improv(?:es?|ed)|raises?|raised|lifts?|lifted"}
+MOVES = {k: re.compile(rf"(?i)(?<![\w-])(?:{v})(?![\w-])") for k, v in MOVES.items()}
+DECIDES = re.compile(r"(?i)\b(?:sets?|gives?|fixes|orders?|makes?|bans?|approves?|ties|brings?|extends?|allows?|lets|gets?|tightens?|eases?|changes?|adds?|starts?|ends?|requires?)\b")
+THEN = re.compile(r"(?i),\s(?!\d{3})|;\s|\s(?:as|while|after|before|but|and|when|because|though|although|despite|which|amid)\s")
+SMALL_WORDS = set("will would could might must shall have been this that with from they their them these those than more less after before about around over under into onto also when where which while first next last year month".split())
+
+
+def stems(text):
+    """the words a line is about, in a form that "listed", "listing" and "listings" share"""
+    return {re.sub(r"(?:ings?|ed|es|s|e)$", "", w)[:7] for w in re.findall(r"[a-z][a-z-]{3,}", text.lower()) if w not in SMALL_WORDS and not any(m.fullmatch(w) for m in MOVES.values())}
+
+
+def way(text):
+    return {k for k, m in MOVES.items() if m.search(text)}
+
+
+def unsettled(head, rows):
+    """(the part of the headline, the source's own hedge word, the source's words) where a headline tells as happening or decided what its fact
+    only estimates or proposes, figure or none. "Sebi gives newly listed companies a later start" for "…, Sebi proposed" (midday-2026-12-25-v2);
+    "retail credit growth slows" for "could reduce overall retail credit growth" (evening-2026-12-26-v2), which a "weighs" about something else
+    in the same headline must not clear"""
+    if TELLER.search(head):
+        return None
+    sentences = [x for r in rows for x in SENTENCES.split(bare(r.get("text"))) if x.strip()]
+    for part in THEN.split(head):
+        if HEAD_HEDGE.search(part) or clause_check.NOT_SAID.search(part):
+            continue
+        about, moves = stems(part), way(part)
+        for x in sentences:
+            if m := PROPOSED.search(x):
+                who = re.search(r"([A-Z][\w&.’'-]*)\W*$", x[:m.start()])
+                deed = about - (stems(who[1]) if who else set())
+                near = len(deed & stems(x))
+                done = who and any(who[1] in y and len(deed & stems(y)) >= near for y in sentences if not PROPOSED.search(y) and not MAYBE.search(y))
+                if who and not done and re.match(rf"\W*(?:The )?{re.escape(who[1])}\b", part) and near >= (1 if DECIDES.search(part) else 2):
+                    return part.strip(), m[0].strip(), x
+        sure, maybe = [], []
+        for x in sentences:
+            so_far = ""
+            for c in THEN.split(x):
+                m = MAYBE.search(c)
+                deed = re.match(r"\W*(?:to )?([a-z]{3,})\b", c[m.end():]) if m else None
+                so_far = "" if m else so_far + " " + c                   # "growth across banks and NBFCs eased": the subject stands before the "and"
+                if moves & way(c) or deed and re.search(rf"\b{re.escape(deed[1])}e?s\b", part):
+                    (maybe if m else sure).append((len(about & stems(c if m else so_far)), m["h"] if m else "", c))
+        best = max(maybe, default=(0, "", ""))
+        if best[0] >= 2 and best[0] > max((n for n, *_ in sure), default=0):
+            return part.strip(), best[1], best[2]
+    return None
+
+
+def doubted(part, word):
+    """the same words with the source's doubt kept, or "" where code can't word it: "retail credit growth may slow" """
+    if re.search(r"(?i)propos", word):
+        if m := re.fullmatch(r"(.+?) (?:gives|grants|offers|allows) (.+?) (an? .+)", part):
+            return f"{m[1]} proposes {m[3]} for {m[2]}"
+        return re.sub(r"\bsets\b", "proposes", part, count=1) if re.search(r"\bsets\b", part) else ""
+    v = next((v for m in MOVES.values() if (v := m.search(part))), None)
+    return f"{part[:v.start()]}may {plain_verb(v[0])}{part[v.end():]}" if v and plain_verb(v[0]) in BASES else ""
+
+
+def head_kept(s, fact):
+    """the headline gets that wording by code, no call, where it still fits on its two lines → [what changed]"""
+    head = str(s.get("heading") or "")
+    found = unsettled(head, [{"text": fact}]) if fact else None
+    new = found and doubted(*found[:2])
+    if not new or len((line := head.replace(found[0], new)).split()) > (9 if s.get("n") == 1 else 12) or len(line) > HEAD_FITS or unsettled(line, [{"text": fact}]):
+        return []
+    s["heading"] = line
+    if (s.get("lockedCopy") or {}).get("heading"):
+        s["lockedCopy"]["heading"] = line
+    return [f"“{head}” is “{found[1]}” in its fact: “{line}”"]
+
+
+HEAD_FITS = 62              # letters on two lines; the plan's own limits are 12 words, 9 on the cover
+PAST = {"fell": "fall", "rose": "rise", "grew": "grow", "slid": "slide", "shrank": "shrink", "lost": "lose"}
+
+
+def plain_verb(v):
+    v = v.lower()
+    return PAST.get(v) or next((b for b in (re.sub(r"(?:es|ed|s|d)$", "", v), re.sub(r"(?:s|d)$", "", v)) if b in BASES), v)
+
+
+BASES = set("slow ease moderate cool cut reduce shrink narrow fall drop decline slip slide dip weaken lose rise grow gain climb jump surge increase widen expand accelerate double improve raise lift".split())
+
+
 def forecast(s, rows):
     """"AE Group's margin is above 30%" for "is estimated above 30%": the slide prints the figure of an estimate, a target or a "could" and no
-    word on it says so"""
+    word on it says so. The headline answers for itself: a "sees" in the body is no cover for it"""
     from fact_pack import NOT_FIGURES
-    told = "\n".join(field_text(s.get(k)) for k in ("title", "heading", "dek", "rows", "items", "bullets", "copy"))
-    if HEDGE.search(told):
-        return []
-    said = {(f["num"], f["unit"]) for f in fig_meaning.read(told, NOT_FIGURES)}
-    for r in rows:
-        for f in fig_meaning.read(bare(r.get("text")), NOT_FIGURES):
-            if (word := FORECAST.search(f["clause"])) and (f["num"], f["unit"]) in said:
-                return [f"prints {f['num']}{f['unit']} as a fact; its source says “{word[0]}” (“{f['clause'][:80]}”): keep that word"]
+    head = "\n".join(field_text(s.get(k)) for k in ("title", "heading"))
+    told = head + "\n" + "\n".join(field_text(s.get(k)) for k in ("dek", "rows", "items", "bullets", "copy"))
+    for text, hedge, source in ((head, HEAD_HEDGE, HEAD_FORECAST), (told, HEDGE, FORECAST)):
+        if hedge.search(text):
+            continue
+        said = {(f["num"], f["unit"]) for f in fig_meaning.read(text, NOT_FIGURES)}
+        for r in rows:
+            for f in fig_meaning.read(bare(r.get("text")), NOT_FIGURES):
+                if (word := source.search(f["clause"])) and (f["num"], f["unit"]) in said:
+                    return [f"prints {f['num']}{f['unit']} as a fact; its source says “{word[0]}” (“{f['clause'][:80]}”): keep that word"]
+    if found := unsettled(head, rows):
+        part, word, source = found
+        return [f"the headline tells “{part[:60]}” as settled; its source says “{word}” (“{source.strip()[:80]}”): say “{doubted(part, word) or ('proposes' if 'propos' in word.lower() else 'may')}”"]
     return []
 
 
