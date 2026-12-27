@@ -341,6 +341,9 @@ def read_leads(slug):
         f = out / f"{i:02d}.md"
         if f.exists():
             continue
+        if not str(u).startswith("http"):       # a file name saved as a lead ended the whole run, and nothing it had read was saved (E-595)
+            print(f"✗ lead {i:02d} {u}: not a link")
+            continue
         try:
             d, m = read(u)
             out.mkdir(exist_ok=True)

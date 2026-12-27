@@ -4010,3 +4010,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: nothing compared what two growth figures count. Both facts are true, so no check on facts could see it.
 - Rule: the planner is told, before it chooses, which confirmed facts give the growth of one thing twice: tell one growth, the other its size or share. The plan's own lines and the words call get the pair as a hint. It is advice, never a stop. A forecast, a share, a level, a price move, another company and a part of the company are no pair, nor are two lines that each say when and for whom.
 - Check: engine/test_two_rates.py.
+
+## E-595 · 2026-12-27 · No saved link was read by the news Action
+- Symptom: the news Action failed on 26 and 27 December; the links it had read were never saved.
+- Cause: news/inbox/evening-2026-12-08 has a file name ("article-lead.md") among its leads. `article.read_leads` asked for it as a web page, and the error ended the run before anything was committed.
+- Rule: a lead that is no link is named and passed over; one bad entry never stops the others.
+- Check: engine/test_article_leads.py.
