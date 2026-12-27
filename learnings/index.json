@@ -1,13 +1,12 @@
 {
  "schema": 1,
  "totals": {
-  "CLOSED": 94,
+  "CLOSED": 96,
   "DEFERRED": 10,
   "IMPLEMENTED": 1,
   "REJECTED": 4,
   "REVIEWED": 6,
   "SUBMITTED": 1,
-  "VERIFIED": 2,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -3680,8 +3679,8 @@
    "title": "A picture refused as too alike is ordered with the new scene alone, and a broken last line no longer takes bought pictures back",
    "area": "engine/repair_round.py, studio/carousels/midday-2026-12-25-v2",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ADAPTED",
    "reason": "Comes in through PR 799. Corrected: N/A, something else, a different picture were taken as a named scene and would have been bought",
    "prs": [
@@ -3690,7 +3689,7 @@
    "outcome": null,
    "related": "A1-20261226-a-picture-bought-again-after-too-alike-still-gets-the-refuse",
    "submitted_at": "2026-12-26T22:22:50+00:00",
-   "updated_at": "2026-12-27T01:13:35+00:00",
+   "updated_at": "2026-12-27T01:14:01+00:00",
    "revision": 2,
    "key": "4eaba9f6846c2e6e",
    "files": {
@@ -3724,6 +3723,11 @@
      "status": "VERIFIED",
      "at": "2026-12-27T01:13:35+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-27T01:14:01+00:00",
+     "by": "account-1"
     }
    ]
   },
@@ -4110,8 +4114,8 @@
    "title": "A slide that two looks have blocked gets a third only for one last point, and never a fourth (answers the assignment on four looks)",
    "area": "engine/repair_round.py, studio/carousels/evening-2026-12-24-v4",
    "priority": "P1",
-   "status": "VERIFIED",
-   "owner": "account-1",
+   "status": "CLOSED",
+   "owner": null,
    "decision": "ACCEPTED",
    "reason": "Comes in through PR 799, renumbered E-591 because E-588 was taken on main by PR 798",
    "prs": [
@@ -4120,7 +4124,7 @@
    "outcome": null,
    "related": "A1-20261226-one-build-bought-four-looks-at-the-same-slide-each-with-a-ne",
    "submitted_at": "2026-12-26T22:22:40+00:00",
-   "updated_at": "2026-12-27T01:13:40+00:00",
+   "updated_at": "2026-12-27T01:14:01+00:00",
    "revision": 1,
    "key": "ee40e2b640050695",
    "files": {
@@ -4154,6 +4158,11 @@
      "status": "VERIFIED",
      "at": "2026-12-27T01:13:40+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2026-12-27T01:14:01+00:00",
+     "by": "account-1"
     }
    ]
   },
