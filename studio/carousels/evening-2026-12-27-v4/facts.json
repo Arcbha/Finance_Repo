@@ -1,0 +1,226 @@
+{
+ "slug": "evening-2026-12-27-v4",
+ "at": "2026-12-27T09:40:00",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "TCS shares closed 0.88% lower at ₹2472 per share on BSE on Thursday, 24 December 2026, down 25.5% in one year.",
+   "who": "Retail investors tracking TCS dividends",
+   "sources": [
+    "S01"
+   ],
+   "background": "Tata Consultancy Services is an IT services company with an unbroken 10-year dividend streak.",
+   "figures": [
+    "0.88%",
+    "2472",
+    "25.5%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F02",
+   "text": "Infosys shares closed 2% lower at ₹1082 per share on BSE on Thursday, 24 December 2026, down 34.9% in one year.",
+   "who": "Retail investors tracking Infosys dividends",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1082",
+    "2%",
+    "34.9%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "HCL Technologies shares closed 2.27% lower at ₹1392 per share, down 16.89% in one year.",
+   "who": "Retail investors tracking HCLTech dividends",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1392",
+    "16.89%",
+    "2.27%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "ITC shares closed 2.68% lower at ₹295.50 per share on BSE, down 27.3% in one year.",
+   "who": "Retail investors tracking ITC dividends",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "2.68%",
+    "27.3%",
+    "295.50"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "NTPC shares closed 0.82% lower at ₹314.90 per share on BSE, down 2.39% in one year.",
+   "who": "Retail investors tracking NTPC dividends",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "0.82%",
+    "2.39%",
+    "314.90"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "ONGC paid nearly ₹10-₹15 per share as annual dividends between 2022 and 2026, after ₹3-₹10 per share between 2016 and 2021.",
+   "who": "Retail investors tracking ONGC dividends",
+   "sources": [
+    "S01"
+   ],
+   "background": "ONGC is a state-run oil and gas producer with a 10-year dividend streak.",
+   "figures": [
+    "10",
+    "15",
+    "3"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F07",
+   "text": "Power Grid paid a dividend at least twice in every year over the last decade, with its annual payout in the ₹3-₹15 per share range between 2016-2026.",
+   "who": "Retail investors tracking Power Grid dividends",
+   "sources": [
+    "S01"
+   ],
+   "compare": "Annual payout range over ten years",
+   "figures": [
+    "15",
+    "3"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "Coal India's annual dividend payout stayed between ₹10 and ₹30 per share, with 2019 an exception at a single dividend of ₹5.85 per share.",
+   "who": "Retail investors tracking Coal India dividends",
+   "sources": [
+    "S01"
+   ],
+   "background": "Coal India is a state-run miner that paid dividends two to three times a year.",
+   "figures": [
+    "10",
+    "30",
+    "5.85"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "Indian Oil paid dividends of ₹15-₹30 per share in 2017, 2018 and 2021, and single-digit payouts in 2019, 2020 and 2022-2026.",
+   "who": "Retail investors tracking Indian Oil dividends",
+   "sources": [
+    "S01"
+   ],
+   "background": "Indian Oil is a state-run refiner with a 10-year dividend streak.",
+   "figures": [
+    "15",
+    "30"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "CRISIL shares closed 1.63% lower at ₹3859.05 per share, down 10% in one year, with its annual dividend in the ₹25-₹60 per share range over the last ten years.",
+   "who": "Retail investors tracking CRISIL dividends",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1.63%",
+    "10%",
+    "25",
+    "3859.05",
+    "60"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1483,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1069,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

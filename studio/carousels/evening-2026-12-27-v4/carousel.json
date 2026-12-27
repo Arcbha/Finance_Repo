@@ -1,0 +1,464 @@
+{
+  "slug": "evening-2026-12-27-v4",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F07",
+      "dek": "It paid at least twice a year for a decade.",
+      "picture": {
+        "subject": "Power Grid electricity transmission towers",
+        "kind": "literal",
+        "why": "The towers show what the company does and start the continuous scene."
+      },
+      "title": "Power Grid's dividend swings between ₹3 and ₹15",
+      "sub": "It paid at least twice a year for a decade.",
+      "fact": "F07 | Power Grid paid a dividend at least twice in every year over the last decade, with its annual payout in the ₹3-₹15 per share range between 2016-2026. | Retail investors tracking Power Grid dividends | S01 | — | OK · values -2026 -₹15 01 07 1 2016 2026 7 ₹15 ₹3 −2026 −₹15",
+      "layout": "full-bleed-caption",
+      "medium": "photo",
+      "palette": {
+        "ground": "#FFBC9C",
+        "accent": "#C2255C"
+      },
+      "poster": "evening-2026-12-27-v4-cover",
+      "chromeColors": {
+        "wm": "#12263A",
+        "brand": "#12263A",
+        "swipe": "#12263A",
+        "wmBg": "#FFBC9C",
+        "swipeBg": "#FFBC9C"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F07",
+      "who": "Coal India shareholders",
+      "whoTold": true,
+      "dek": "Power Grid moves electricity across India. Its total dividend each year has changed.",
+      "block": "para",
+      "picture": {
+        "subject": "Power Grid transmission towers and lines across open land",
+        "kind": "place",
+        "why": "Power Grid pays dividends from running the national grid; the towers are the asset that earns it.",
+        "medium": "photo collage with cut-out type"
+      },
+      "heading": "Power Grid's annual dividend ranged from ₹3 to ₹15",
+      "fact": "F07 | Power Grid paid a dividend at least twice in every year over the last decade, with its annual payout in the ₹3-₹15 per share range between 2016-2026. | Retail investors tracking Power Grid dividends | S01 | — | OK · values -2026 -₹15 01 07 1 2016 2026 7 ₹15 ₹3 −2026 −₹15",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The same distinction matters for a refiner.",
+      "pays": "shows how widely the annual amount varied",
+      "artFact": "Power Grid transmission lines running towards an industrial area: The lines carry the scene from the grid towards the refinery.",
+      "layout": "split-horizontal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Power Grid's annual dividend ranged from ₹3 to ₹15",
+        "dek": "Power Grid moves electricity across India. Its total dividend each year has changed."
+      },
+      "blockFixed": true,
+      "kicker": "Power Grid dividend",
+      "copy": [
+        "From 2016 to 2026, each year's total per share stayed within this range. It paid at least twice in every year over the last decade."
+      ],
+      "art": "Wide shot of tall steel transmission towers and power lines running across open farmland at golden hour, deep blue sky, soft dust haze, ground-level composition, realistic photo. No readable text, no numbers, no names, no logos.",
+      "motif": "diagonal power lines",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#8C1246"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v4/assets/seedream/evening-2026-12-27-v4-s2.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v4/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12263A",
+        "brand": "#8C1246",
+        "swipe": "#47566A",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F09",
+      "who": "Coal India shareholders",
+      "whoTold": true,
+      "dek": "Indian Oil is a state-run refiner. Its dividend is cash paid for each share.",
+      "block": "para",
+      "picture": {
+        "subject": "Indian Oil refinery towers and storage tanks",
+        "kind": "place",
+        "why": "The refiner's payouts come from refining crude into fuel, shown by its refinery.",
+        "medium": "photo collage with cut-out type"
+      },
+      "heading": "Indian Oil Corporation's dividend per share has varied",
+      "fact": "F09 | Indian Oil paid dividends of ₹15-₹30 per share in 2017, 2018 and 2021, and single-digit payouts in 2019, 2020 and 2022-2026. | Retail investors tracking Indian Oil dividends | S01 | — | OK · values -2026 -₹30 01 09 1 2017 2018 2019 2020 2021 2022 2026 9 ₹15 ₹30 −2026 −₹30 10",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to understand dividend streaks and payouts.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "data-art",
+      "openLine": "The amount starts with what each share receives.",
+      "pays": "shows that a refiner also maintained a payout streak",
+      "artFact": "A calendar beside uneven stacks of coins: The unmarked calendar separates the habit of paying from the size of each payment.",
+      "textOn": "plate",
+      "layout": "stack-bottom",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Indian Oil Corporation's dividend per share has varied",
+        "dek": "Indian Oil is a state-run refiner. Its dividend is cash paid for each share."
+      },
+      "blockFixed": true,
+      "kicker": "Indian Oil payouts",
+      "copy": [
+        "It paid higher amounts per share in 2017, 2018 and 2021.",
+        "Payouts were single-digit rupees in 2019, 2020 and from 2022 to 2026."
+      ],
+      "art": "Close view of The berry pink rope swing with its bowl of coins: Seen side-on beside a plain oil drum, the swing hangs level and low, its bowl holding only a few coins. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Indian oil refinery complex at dusk, tall distillation towers, white storage tanks, pipes and warm flare light, wide low angle, dust in air, realistic photo. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
+      "motif": "stacked refinery cylinders",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#8C1246"
+      },
+      "coverEcho": {
+        "element": "The berry pink rope swing with its bowl of coins",
+        "cover": "Photo collage of a steel electricity tower arm with a large berry pink swing hanging from it, carrying a bowl of coins, on a coral paper ground",
+        "s3": "Seen side-on beside a plain oil drum, the swing hangs level and low, its bowl holding only a few coins",
+        "context": "Indian Oil kept paying dividends"
+      },
+      "followCarrier": "The berry pink rope swing with its bowl of coins: Seen side-on beside a plain oil drum, the swing hangs level and low, its bowl holding only a few coins",
+      "artRefs": [
+        "studio/posters/evening-2026-12-27-v4-cover/assets/seedream/option-c.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v4/assets/seedream/evening-2026-12-27-v4-s3.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v4/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12263A",
+        "brand": "#8C1246",
+        "swipe": "#47566A",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F08",
+      "who": "Coal India shareholders",
+      "dek": "Coal India is a state-run miner. Coal India shareholders receive dividends as cash per share.",
+      "block": "para",
+      "copy": [
+        "Paying a dividend uses cash the miner could put into its operations. This cash reward means profit is shared out as dividends."
+      ],
+      "picture": {
+        "subject": "Coal India open-pit coal mine with excavator and haul truck",
+        "kind": "place",
+        "why": "The miner's dividends come from coal it digs; the pit shows that work.",
+        "medium": "photo collage with cut-out type"
+      },
+      "heading": "Coal India paid ₹10 to ₹30 a share, 2019 the exception",
+      "fact": "F08 | Coal India's annual dividend payout stayed between ₹10 and ₹30 per share, with 2019 an exception at a single dividend of ₹5.85 per share. | Retail investors tracking Coal India dividends | S01 | — | OK · values 01 08 1 2019 8 ₹10 ₹30 ₹5.85",
+      "kind": "steps",
+      "openLine": "Paying a dividend leaves less cash for the miner to fund its operations, even though the payment itself doesn't reduce profit.",
+      "pays": "explains how cash per share reaches the miner's owners",
+      "artFact": "Coal India mine with a conveyor running across the frame: The conveyor continues the industrial scene and anchors the cash explanation in the miner's operations.",
+      "layout": "stack-top-left",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Coal India paid ₹10 to ₹30 a share, 2019 the exception",
+        "dek": "Coal India is a state-run miner. Coal India shareholders receive dividends as cash per share."
+      },
+      "blockFixed": true,
+      "kicker": "Coal India dividends",
+      "items": [
+        "Coal India is a state-run miner that paid dividends two to three times a year.",
+        "Its annual payout stayed between ₹10 and ₹30 per share.",
+        "2019 was an exception, with a single dividend of ₹5.85 per share.",
+        "That single dividend is the amount each share received."
+      ],
+      "art": "Large open-pit coal mine with black coal seams, a yellow excavator and a haul truck loading coal, terraced benches, harsh midday light, wide shot, realistic photo. No readable text, no numbers, no names, no logos.",
+      "motif": "numbered mine benches",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#EAF3CF",
+        "accent": "#0B5563"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v4/assets/seedream/evening-2026-12-27-v4-s4.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v4/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12263A",
+        "brand": "#0B5563",
+        "swipe": "#47566A",
+        "wmBg": "#EAF3CF",
+        "swipeBg": "#EAF3CF"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F10",
+      "who": "Retail investors tracking CRISIL dividends",
+      "whoTold": true,
+      "dek": "Crisil rates companies' ability to repay loans. Its yearly dividend stayed within this range.",
+      "block": "para",
+      "heading": "Crisil paid ₹25-₹60 per share a year",
+      "fact": "F10 | CRISIL shares closed 1.63% lower at ₹3859.05 per share, down 10% in one year, with its annual dividend in the ₹25-₹60 per share range over the last ten years. | Retail investors tracking CRISIL dividends | S01 | — | OK · values -1.63% -10% -₹60 01 1 1.63% 10 10% ₹25 ₹3859.05 ₹60 −1.63% −10% −₹60",
+      "kind": "answer",
+      "pays": "shows how a year with one payment changed the cash per share",
+      "artFact": "",
+      "layout": "frame-in-frame",
+      "medium": "photo",
+      "lockedCopy": {},
+      "blockFixed": true,
+      "kicker": "Crisil payout",
+      "copy": [
+        "That range covers the last ten years.",
+        "Crisil shares closed 1.63% lower at ₹3859.05, down 10% in one year."
+      ],
+      "picture": {
+        "subject": "CRISIL office building and trading screens",
+        "kind": "market",
+        "why": "The rating firm's shares traded on BSE; the building and screens are what the price move belongs to.",
+        "medium": "photo collage with cut-out type"
+      },
+      "art": "Modern office building facade beside desk monitors showing blurred red and green market charts, cool morning light, framed view through a window, realistic photo. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "nested frame windows",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#0B5563"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v4/assets/seedream/evening-2026-12-27-v4-s5.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v4/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12263A",
+        "brand": "#0B5563",
+        "swipe": "#47566A",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F02",
+      "who": "Retail investors tracking Infosys dividends",
+      "whoTold": true,
+      "dek": "Infosys is a big Indian software firm. The fall came from its previous close on BSE.",
+      "block": "para",
+      "heading": "Infosys shares closed 2% lower at ₹1082",
+      "fact": "F02 | Infosys shares closed 2% lower at ₹1082 per share on BSE on Thursday, 24 December 2026, down 34.9% in one year. | Retail investors tracking Infosys dividends | S01 | — | OK · values -2% -34.9% 01 02 1 2 2% 2026 24 34.9% ₹1082 −2% −34.9%",
+      "kind": "chart",
+      "pays": "shows that smaller annual payouts persisted at the refiner",
+      "artFact": "",
+      "layout": "corner-stack",
+      "medium": "archive",
+      "lockedCopy": {},
+      "blockFixed": true,
+      "kicker": "Infosys share fall",
+      "copy": [
+        "BSE is the Bombay Stock Exchange, where the shares trade.",
+        "This was Thursday 24 December's close. The shares are down 34.9% in one year."
+      ],
+      "picture": {
+        "subject": "Infosys campus buildings and software screens",
+        "kind": "place",
+        "why": "The IT company's business is what its share price reflects; the campus is the real subject.",
+        "medium": "photo collage with cut-out type"
+      },
+      "art": "Modern software company campus with glass buildings at dusk, lit windows, a few blurred code screens in the foreground, cool blue evening light, vertical composition, realistic photo. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "vertical bars falling",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#8C1246"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v4/assets/seedream/evening-2026-12-27-v4-s6.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v4/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12263A",
+        "brand": "#8C1246",
+        "swipe": "#47566A",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F04",
+      "who": "Retail investors tracking ITC dividends",
+      "whoTold": true,
+      "dek": "ITC sells cigarettes, food and hotels. The slip came from its previous close on BSE.",
+      "block": "para",
+      "heading": "ITC shares closed 2.68% lower at ₹295.50",
+      "fact": "F04 | ITC shares closed 2.68% lower at ₹295.50 per share on BSE, down 27.3% in one year. | Retail investors tracking ITC dividends | S01 | — | OK · values -2.68% -27.3% 01 04 1 2.68% 27.3% 4 ₹295.50 −2.68% −27.3%",
+      "kind": "sentence",
+      "pays": "distinguishes a fresh announcement from the annual totals shown before it",
+      "artFact": "",
+      "layout": "split-vertical",
+      "medium": "engraving",
+      "lockedCopy": {},
+      "blockFixed": true,
+      "kicker": "ITC shares",
+      "copy": [
+        "That was Thursday's close. ITC shares are down 27.3% in one year."
+      ],
+      "picture": {
+        "subject": "ITC cigarette and packaged food products on a shop shelf",
+        "kind": "product",
+        "why": "ITC earns from cigarettes and food brands; the products are what the share price tracks.",
+        "medium": "photo collage with cut-out type"
+      },
+      "art": "Shop shelf with plain unmarked cigarette packs and packaged food boxes, warm store lighting, shallow depth of field, centered product arrangement, realistic photo. No readable text, no numbers, no names, no logos.",
+      "motif": "centered product frame",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBFAFC",
+        "accent": "#8C1246"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2026-12-27-v4/assets/seedream/evening-2026-12-27-v4-s7.png"
+      ],
+      "src": "studio/carousels/evening-2026-12-27-v4/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12263A",
+        "brand": "#8C1246",
+        "swipe": "#47566A",
+        "wmBg": "#FBFAFC",
+        "swipeBg": "#FBFAFC"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to compare dividend payouts.",
+      "component": "CTA",
+      "cite": "F07",
+      "who": "Coal India shareholders",
+      "whoTold": true,
+      "dek": "See how payment frequency differs from cash per share.",
+      "copy": [
+        "Follow The Rupee Magazine to compare dividend payouts."
+      ],
+      "picture": {
+        "subject": "Power Grid transmission lines continuing beyond the substation",
+        "kind": "literal",
+        "why": "The lines extend the same scene beyond the final frame."
+      },
+      "heading": "Power Grid paid dividends more than once a year",
+      "fact": "F07 | Power Grid paid a dividend at least twice in every year over the last decade, with its annual payout in the ₹3-₹15 per share range between 2016-2026. | Retail investors tracking Power Grid dividends | S01 | — | OK · values -2026 -₹15 01 07 1 2016 2026 7 ₹15 ₹3 −2026 −₹15",
+      "follow": true,
+      "cta": "See how payment frequency differs from cash per share.",
+      "layout": "centered-poster",
+      "medium": "collage",
+      "palette": {
+        "ground": "#EAF3CF",
+        "accent": "#0B5563"
+      },
+      "src": "studio/carousels/evening-2026-12-27-v4/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#12263A",
+        "brand": "#0B5563",
+        "swipe": "#12263A",
+        "wmBg": "#EAF3CF",
+        "swipeBg": "#EAF3CF"
+      },
+      "chromeBy": "engine-pixels"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2026-12-27",
+  "edition": "explained",
+  "lens": "sector",
+  "shape": "panorama",
+  "shapeWhy": "One industrial landscape runs from transmission lines to refinery and mine, then back to the grid.",
+  "insight": {
+    "line": "A company can keep paying without keeping the amount steady.",
+    "slide": 2
+  },
+  "screenshot": {
+    "slide": 5,
+    "why": "It names Coal India, dates the exception and puts the cash per share beside the usual annual range."
+  },
+  "dinnerNumber": {
+    "text": "₹3 to ₹15",
+    "slide": 2,
+    "cite": "F07"
+  },
+  "practical": {
+    "companies": [
+      "Power Grid",
+      "Indian Oil",
+      "Coal India"
+    ],
+    "effectSlide": 4
+  },
+  "leaderFace": {
+    "none": "The post explains D-street's dividend darlings: 10 stocks that haven't missed a payout in 10 years - TCS, ITC, ONGC, NTPC, to Coal India; Infosys is only mentioned in passing, not its subject."
+  },
+  "caption": "A company can pay a dividend every year and still send you less cash.",
+  "picks": [
+    {
+      "key": "F07",
+      "why": "Power Grid shows how regular payments can still produce different annual totals."
+    },
+    {
+      "key": "F08",
+      "why": "Coal India shows how far a payout can fall below its usual range."
+    },
+    {
+      "key": "F09",
+      "why": "Indian Oil shows why a dividend streak tells you little about the amount."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "ITC"
+  ],
+  "artShelf": {
+    "bookmark": "none",
+    "why": "This is the wild option, so it builds its own picture. None of the offered artworks shows a power tower or a payout that changes in size."
+  },
+  "editorOverrides": {
+    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the picture was reframed or restyled; the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
+  }
+}

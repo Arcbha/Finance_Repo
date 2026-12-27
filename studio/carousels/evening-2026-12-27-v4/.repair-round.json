@@ -1,0 +1,82 @@
+{
+ "at": "2026-12-27T04:23:03+00:00",
+ "req": "build-20261227-091630-evening-2026-12-27-v4",
+ "attempt": "52054469083.1",
+ "asked": true,
+ "stages": {
+  "loop": {
+   "status": "done",
+   "blocked": [
+    1
+   ],
+   "fixed": [],
+   "left": [
+    {
+     "owner": "animation",
+     "slide": 1,
+     "what": "the picture was reframed or restyled; the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": false,
+   "seen": {
+    "01.png": "338c9937e57674d80f3a48b504556043698c6192035f34d3b7bd4477989a509b",
+    "02.png": "a401eaaead4d65bb4337cb0fea0c67ee187eb92269c8e44d9272a6a3436b7b67",
+    "03.png": "7000eaed5546a1aa9d52764bf7ca9815e85eadb997eabdff5b9c2be22cd7b628",
+    "04.png": "a3e1afde29a46f1aa60fbefe87f53e36fa801667cb0f75c0fcdcea76936fe77b",
+    "05.png": "310bdee49fa191a5b7cc82d654b13ec95e52ee598bb293267e76116d3a2ed480",
+    "06.png": "bfd62512ff28a0c2547fbb09789389675fac4a74a2a8e9b9760dd17a912e8b53",
+    "07.png": "acdd9cc69aac0ccea59bde1516ffe613731c68190bd303153200346965bfee47",
+    "08.png": "8f13ff85bfa7be93b47fa2b8c00ae040e79787031b3ed5fa0b261c70058d8690"
+   },
+   "pictures": [],
+   "clips_refused": "the picture was reframed or restyled; the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
+  },
+  "review": {
+   "status": "done",
+   "blocked": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "fixed": [
+    "slide 2: dek, copy rewritten in the review's own words",
+    "slide 3: heading, dek, copy rewritten in the review's own words",
+    "slide 4: dek rewritten in the review's own words",
+    "slide 5: heading, dek, copy rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 7: copy rewritten in the review's own words",
+    "slide 4: heading rewritten"
+   ],
+   "left": [
+    {
+     "owner": "art or engine",
+     "slide": 1,
+     "what": "seen in recent posts: do not show dateline plate over a headline stacked at the cover's foot; show Run the headline across the top, with the date as a small line beneath the crane.",
+     "drop": []
+    }
+   ],
+   "asked": true,
+   "retry": false,
+   "seen": {
+    "01.png": "338c9937e57674d80f3a48b504556043698c6192035f34d3b7bd4477989a509b",
+    "02.png": "a401eaaead4d65bb4337cb0fea0c67ee187eb92269c8e44d9272a6a3436b7b67",
+    "03.png": "7000eaed5546a1aa9d52764bf7ca9815e85eadb997eabdff5b9c2be22cd7b628",
+    "04.png": "a3e1afde29a46f1aa60fbefe87f53e36fa801667cb0f75c0fcdcea76936fe77b",
+    "05.png": "310bdee49fa191a5b7cc82d654b13ec95e52ee598bb293267e76116d3a2ed480",
+    "06.png": "bfd62512ff28a0c2547fbb09789389675fac4a74a2a8e9b9760dd17a912e8b53",
+    "07.png": "acdd9cc69aac0ccea59bde1516ffe613731c68190bd303153200346965bfee47",
+    "08.png": "8f13ff85bfa7be93b47fa2b8c00ae040e79787031b3ed5fa0b261c70058d8690"
+   },
+   "pictures": []
+  }
+ },
+ "bought": [
+  "clip"
+ ]
+}

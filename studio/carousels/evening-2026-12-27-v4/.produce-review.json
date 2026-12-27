@@ -1,0 +1,24 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "art or engine: slide 1: seen in recent posts: do not show dateline plate over a headline stacked at the cover's foot; show Run the headline across the top, with the date as a small line beneath the crane."
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 57.7,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v4/audit.txt": "315063aa31426124733671a0714240d9be2b7de9d8062b62b384216c354bc103"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v4/desk.md": "43395dbd15b8c857aa5b4e34fb5d5d60f2ff3fc8d8f51e379440b105305f0652",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v4/cold-read.json": "a5dec547fba9916cdbdb5369cbb6924fc91c1464e87bff1a1a432bfdfdb7f8f1"
+  },
+  "at": "2026-12-27T04:22:02+00:00",
+  "req": "build-20261227-091630-evening-2026-12-27-v4",
+  "attempt": "52054469083.1"
+}

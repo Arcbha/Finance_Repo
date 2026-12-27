@@ -1,0 +1,177 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-27T04:20:24+00:00",
+   "req": "build-20261227-091630-evening-2026-12-27-v4",
+   "attempt": "52054469083.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the picture was reframed or restyled; the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "338c9937e57674d80f3a48b504556043698c6192035f34d3b7bd4477989a509b",
+    "02.png": "a401eaaead4d65bb4337cb0fea0c67ee187eb92269c8e44d9272a6a3436b7b67",
+    "03.png": "7000eaed5546a1aa9d52764bf7ca9815e85eadb997eabdff5b9c2be22cd7b628",
+    "04.png": "a3e1afde29a46f1aa60fbefe87f53e36fa801667cb0f75c0fcdcea76936fe77b",
+    "05.png": "310bdee49fa191a5b7cc82d654b13ec95e52ee598bb293267e76116d3a2ed480",
+    "06.png": "bfd62512ff28a0c2547fbb09789389675fac4a74a2a8e9b9760dd17a912e8b53",
+    "07.png": "acdd9cc69aac0ccea59bde1516ffe613731c68190bd303153200346965bfee47",
+    "08.png": "8f13ff85bfa7be93b47fa2b8c00ae040e79787031b3ed5fa0b261c70058d8690"
+   }
+  },
+  {
+   "at": "2026-12-27T04:23:03+00:00",
+   "req": "build-20261227-091630-evening-2026-12-27-v4",
+   "attempt": "52054469083.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek, copy rewritten in the review's own words",
+    "slide 3: heading, dek, copy rewritten in the review's own words",
+    "slide 4: dek rewritten in the review's own words",
+    "slide 5: heading, dek, copy rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 7: copy rewritten in the review's own words",
+    "slide 4: heading rewritten"
+   ],
+   "open": [
+    {
+     "id": "s1-art or engine-seen-in-recent-posts",
+     "slide": 1,
+     "what": "seen in recent posts: do not show dateline plate over a headline stacked at the cover's foot; show Run the headline across the top, with the date as a small line beneath the crane."
+    }
+   ],
+   "asked": true,
+   "files": {
+    "01.png": "338c9937e57674d80f3a48b504556043698c6192035f34d3b7bd4477989a509b",
+    "02.png": "c1628e46bf0a1fce72437fce9f4134ff62f81256c3587c0ed416889510e454bd",
+    "03.png": "50570d4de07daa9536ea50f33010b1bc656d87cfa789692abe1a843adc9758ba",
+    "04.png": "1610d724d400eeb9c371afd598f1f016ff37a0e2c1395dff9036cd460a1173aa",
+    "05.png": "2a7845f32ec101207d3c3974df4470561b060d8fdd3ed4036be7dcccf020134f",
+    "06.png": "546de362abc17cf3630c6a955ce9afced32f8c6c8ccf1e05f12801d6cde8a280",
+    "07.png": "cbed907233aa927113ce2fa730f843cb8f1cd3705f01a237a149f79e9716ded6",
+    "08.png": "8f13ff85bfa7be93b47fa2b8c00ae040e79787031b3ed5fa0b261c70058d8690"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-27T04:21:05+00:00",
+   "req": "build-20261227-091630-evening-2026-12-27-v4",
+   "attempt": "52054469083.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-27T04:22:02+00:00",
+   "req": "build-20261227-091630-evening-2026-12-27-v4",
+   "attempt": "52054469083.1",
+   "action": "full",
+   "slides": [],
+   "engine": "3a3e851f5c40",
+   "files": {
+    "01.png": "338c9937e57674d80f3a48b504556043698c6192035f34d3b7bd4477989a509b",
+    "02.png": "a401eaaead4d65bb4337cb0fea0c67ee187eb92269c8e44d9272a6a3436b7b67",
+    "03.png": "7000eaed5546a1aa9d52764bf7ca9815e85eadb997eabdff5b9c2be22cd7b628",
+    "04.png": "a3e1afde29a46f1aa60fbefe87f53e36fa801667cb0f75c0fcdcea76936fe77b",
+    "05.png": "310bdee49fa191a5b7cc82d654b13ec95e52ee598bb293267e76116d3a2ed480",
+    "06.png": "bfd62512ff28a0c2547fbb09789389675fac4a74a2a8e9b9760dd17a912e8b53",
+    "07.png": "acdd9cc69aac0ccea59bde1516ffe613731c68190bd303153200346965bfee47",
+    "08.png": "8f13ff85bfa7be93b47fa2b8c00ae040e79787031b3ed5fa0b261c70058d8690"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "previous close is told twice (slides [7, 7]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Remove the background-only 10-year figure and the missing range. State Indian Oil's confirmed payout pattern."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Give Coal India's confirmed range and the 2019 exception, replacing the circular dividend explanation."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Drop the confusing 'Star' wording and introduce the share price fall with its figures."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: 10-year has no confirmed fact: remove it"
+    },
+    {
+     "id": "s1-art or engine-seen-in-recent-posts",
+     "slide": 1,
+     "what": "seen in recent posts: do not show dateline plate over a headline stacked at the cover's foot; show Run the headline across the top, with the date as a small line beneath the crane."
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "The same distinction matters for a refiner."
+    ],
+    [
+     2,
+     "A refiner's payout pattern shows this next."
+    ],
+    [
+     3,
+     "The amount starts with what each share receives."
+    ],
+    [
+     3,
+     "That range is the amount each share received."
+    ],
+    [
+     4,
+     "Coal India usually paid out several times a year"
+    ],
+    [
+     4,
+     "This cash reward means profit is shared out as dividends."
+    ],
+    [
+     5,
+     "Star rating agency crisil"
+    ],
+    [
+     5,
+     "Its annual dividend held its range through ten years."
+    ],
+    [
+     5,
+     "The price fell while the yearly payout stayed inside this band."
+    ],
+    [
+     6,
+     "Infosys shares closed 2% lower at ₹1082"
+    ],
+    [
+     6,
+     "Thursday 24 December was the last finished session before the market shut."
+    ],
+    [
+     7,
+     "ITC shares closed 2.68% lower at ₹295.50"
+    ]
+   ]
+  }
+ ]
+}

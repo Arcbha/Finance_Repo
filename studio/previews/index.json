@@ -810,6 +810,116 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-27-v4",
+   "kind": "carousel",
+   "title": "Power Grid's dividend swings between ₹3 and ₹15",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v4/01.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v4/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v4/02.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v4/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v4/03.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v4/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v4/04.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v4/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v4/05.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v4/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v4/06.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v4/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v4/07.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v4/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v4/08.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v4/out/08.png"
+    }
+   ],
+   "caption": "A company can pay a dividend every year and still send you less cash.",
+   "rendered": "2026-12-27T04:23:03Z",
+   "created": "2026-12-27T04:09:52Z",
+   "postDate": "2026-12-27",
+   "coverOptions": {
+    "poster": "evening-2026-12-27-v4-cover",
+    "chosen": "c",
+    "why": "The picture acts out the claim's key word: the tower stays put while the payout swings. The photo collage also breaks from the flat illustrations on the last five covers, and the swing is one large object with one simple movement.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The tower and its ribbon",
+      "idea": "A transmission tower stands firm and holds one huge ribbon that rises in a tall wave and dips in a low one. The tower is the unbroken streak; the ribbon is the amount that changes.",
+      "beats": "Read the claim on clear coral, meet the steady tower, then follow the ribbon from its high wave to its low one.",
+      "src": "studio/posters/evening-2026-12-27-v4-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The payout on a swing",
+      "idea": "A wooden swing hangs from the arm of a real transmission tower and carries a bowl of plain coins. The tower holds steady while the payout swings, so the picture acts out the claim's key word.",
+      "beats": "See a swing where a power line should hang, spot the coins on its seat, then read 'swings' directly below.",
+      "src": "studio/posters/evening-2026-12-27-v4-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "art or engine: slide 1: seen in recent posts: do not show dateline plate over a headline stacked at the cover's foot; show Run the headline across the top, with the date as a small line beneath the cr"
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.2
+     }
+    },
+    "tokens": {
+     "input": 6,
+     "output": 17279,
+     "cache_read": 0,
+     "cache_write": 34677,
+     "total": 51962
+    },
+    "minutes": 2.2,
+    "failovers": 0,
+    "finished": "2026-12-27T04:21:57+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "evening-2026-12-26-v2",
    "kind": "carousel",
    "title": "Retail gold loan growth slows to about 67%",

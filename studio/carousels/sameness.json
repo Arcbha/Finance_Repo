@@ -154,7 +154,9 @@
     "tray of gold coins, bangles and bars",
     "photo band of gold coins, bars and chains in a tray",
     "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover",
-    "woman tipping a pot with one coin beside rail tracks"
+    "woman tipping a pot with one coin beside rail tracks",
+    "giant blue lattice crane holding a rope swing with a coin bowl, filling the cover",
+    "steel bowl of coins on a roped wooden swing seat, cover and slide 3"
    ],
    "concepts": [
     "coin",
@@ -587,7 +589,9 @@
     "painted bangle and woman art band between body text and follow line, with pawn counter behind",
     "hand holding a tray of gold bangles and chains",
     "headline and text over a photo band at the foot",
-    "queue of men at a lit street counter window at dusk"
+    "queue of men at a lit street counter window at dusk",
+    "top picture band over headline, dek, body and bold follow line",
+    "headline and text stacked over an open-pit mine photo at the foot"
    ],
    "concepts": [
     "block",
@@ -10162,7 +10166,8 @@
    "name": "monitor with candlestick chart beside a glass of tea",
    "aliases": [
     "candlestick chart monitor in the top band",
-    "twin monitors with bar and candlestick charts"
+    "twin monitors with bar and candlestick charts",
+    "candlestick monitors before a glass office block, top band"
    ],
    "concepts": [
     "candlestick",
@@ -10714,7 +10719,8 @@
    "aliases": [
     "rooftop skyline with water tanks and two lit windows along the foot of the cover",
     "empty boardroom with city window photo across the upper half",
-    "refinery towers and storage tanks"
+    "refinery towers and storage tanks",
+    "lit refinery towers and storage tank behind the swing, slide 3"
    ],
    "concepts": [
     "apartment",
@@ -13040,6 +13046,44 @@
     "kneel",
     "middle",
     "photo",
+    "zone"
+   ]
+  },
+  "E1293": {
+   "name": "transmission pylons over dry fields at dusk, top band",
+   "aliases": [],
+   "concepts": [
+    "dry",
+    "field",
+    "pylon",
+    "time",
+    "transmission",
+    "zone"
+   ]
+  },
+  "E1294": {
+   "name": "glass campus and reflecting pool behind blurred chart screens, top band",
+   "aliases": [],
+   "concepts": [
+    "blurr",
+    "campu",
+    "chart",
+    "glas",
+    "pool",
+    "reflect",
+    "screen",
+    "zone"
+   ]
+  },
+  "E1295": {
+   "name": "shop shelves lined with rows of small cartons, top band",
+   "aliases": [],
+   "concepts": [
+    "carton",
+    "lin",
+    "rows",
+    "shelv",
+    "shop",
     "zone"
    ]
   }
