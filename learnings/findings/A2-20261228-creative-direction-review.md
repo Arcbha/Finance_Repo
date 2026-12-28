@@ -7,8 +7,8 @@ category: editorial
 main_commit: e8af66742d0912951cf29e6281580ea0b78269c0
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-28T15:40:56+00:00
-revision: 8
+updated: 2026-12-28T15:41:42+00:00
+revision: 9
 ---
 ## Problem
 The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, eighth milestone, 28 December 2026: Archit has judged the six covers, and an offline replacement for the automatic white boxes is ready for review. The five patches here replace the earlier ones and are for review; production integration waits.
@@ -82,7 +82,7 @@ Eighth round (offline, no model call, no picture bought; the saved pictures, spe
 - engine/cover_place.py, settled(): keeps today's cover_build.settle() answer to the letter where it needs no box and keeps the coloured word. Otherwise it searches, cheapest change first: words moved, lines broken elsewhere, picture lowered, raised or 6 to 12 % closer, another approved ink, a soft wash of 30 to 60 % in an approved colour, and only then today's box in the nearest pale or dark palette colour. Lines are measured where the letters stand, against the render gate's contrast with a margin. A `plate` the artist asked for stays.
 - Six trial covers: automatic boxes on four before, on none after. All six pass editorial.inspect_cover's contrast check in the browser.
 - All 80 saved cover options since 16 December that have a spec and their picture: with today's engine 23 carry a box; with this one 3. 50 pages are identical byte for byte. 7 more only get their coloured word back, which settle() had turned black. The 23 and the 7 were looked at by eye, before and after, and pass the contrast check. The first version moved 74 of 80 pages and spoiled some with a visible glow; that is why pages that read today are now left alone.
-- CATCH: 8 of the 20 freed covers, and two of the six trial covers (guard, pause doorway), need a headline of 80 to 91 px. carousel.ladder_problems allows only 96 +/- 3 or a hero from 118 px, so production would refuse them. The notes say so on each. Allowing 80 to 95 px on covers is Archit's decision.
+- CATCH: 7 of the 20 freed covers, and two of the six trial covers (guard, pause doorway), need a headline of 80 to 86 px. carousel.ladder_problems allows only 96 +/- 3 or a hero from 118 px, so production would refuse them. The notes say so on each. Allowing 80 to 95 px on covers is Archit's decision.
 - Weak spots: the glow behind a coloured word can be seen on a plain dark sky (premarket-2026-12-17-v2); a wash softens the edge of the picture on evening-2026-12-27-v3; the search takes up to 80 seconds of processor time on the hardest cover, 7 on average. The "words clear of the moving part" check of the cover clip has not been run on moved words. A picture already filmed is never moved.
 - engine/cover_form.py: headline alone, a context line of at most eight words, or an explanation. repeats() finds a dek that says the headline again; among 80 saved options it flags only Karur Vysya's two. Nine sample covers were set. Integration: grammar.dek_problems wants a dek on every slide, so headline-only covers need an exception for slide 1.
 - Artistic quality and editorial fit are now separate verdicts. studio/artwork/looks.json keeps how the stamps, the face behind a bar and the ladder photograph were made, with the kinds of story they suit; engine/looks.py offers at most one, when the confirmed facts speak of such a story. The brief then carries one line.
