@@ -5,10 +5,260 @@
   "item": "2026-12-28-flowviz",
   "prefer": "main",
   "added": "2026-12-28T11:02:57+05:30",
-  "status": "running",
+  "status": "done",
   "by": "scheduler",
   "kicked_at": "2026-12-28T11:02:58+05:30",
   "started": "2026-12-28T11:13:33+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "verdict": "PASS · flowviz · look A · checks ✓ · colour gate ✓ · layout ✓ · loop ✓",
+  "preview": "studio/previews/flow-2026-12-28.mp4",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner flow-build directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-28T11:21:35+05:30",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": null,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 565,
+      "cache_read": 0,
+      "cache_write": 3853,
+      "total": 4420
+    },
+    "minutes": 0.1,
+    "failovers": 1,
+    "finished": "2026-12-28T05:45:28+00:00",
+    "kind": "flowviz"
+  },
+  "cost_note": [
+    "This run: 2 DeepSeek request(s) · 486 tokens · about $0.000",
+    "Whole post, every run so far — flow-2026-12-28: DeepSeek $0.000 of $0.20 · tier normal"
+  ],
+  "scorecard": {
+    "slug": "flow-2026-12-28",
+    "run": "build-20261228-110257-flow-2026-12-28",
+    "steps": 5,
+    "first_pass": 5,
+    "first_steps": 5,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "deepseek": {
+        "calls": 2,
+        "tokens": 486,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "claude": {
+        "calls": 2,
+        "tokens": 4420,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "PASS",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 486,
+        "claude tokens": 4420
+      },
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "claude-other 1 metered, 0 in stage records ✗ · deepseek 2 metered, 0 in stage records ✗ · sonnet 1 metered, 0 in stage records ✗"
+  },
+  "post_total": {
+    "runs": 1,
+    "test_runs": 0,
+    "finished": true,
+    "phases": {
+      "first-build": 1
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "claude-other": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1
+      },
+      "claude": {
+        "calls": 2,
+        "requests": 2,
+        "turns": 2,
+        "tokens": 4420
+      },
+      "sonnet": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 4420
+      },
+      "deepseek": {
+        "requests": 2,
+        "tokens": 486
+      },
+      "codex": {
+        "not_read": 1
+      }
+    },
+    "over_target": [
+      "Sonnet review calls"
+    ]
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        0,
+        0
+      ],
+      "first_pass_rate": null,
+      "tokens": 4906,
+      "models": {
+        "claude-other": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "sonnet": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 4420,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 3853,
+          "output": 565
+        },
+        "deepseek": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 486,
+          "input": 380,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 106
+        }
+      },
+      "stages": {
+        "slides": {
+          "deepseek": 486
+        },
+        "review": {
+          "sonnet": 4420
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0001,
+      "commands": 0,
+      "commands_unread": 1,
+      "unread": 1
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        0,
+        0
+      ],
+      "first_pass_rate": null,
+      "tokens": 4906,
+      "models": {
+        "claude-other": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "sonnet": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 4420,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 3853,
+          "output": 565
+        },
+        "deepseek": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 486,
+          "input": 380,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 106
+        }
+      },
+      "stages": {
+        "slides": {
+          "deepseek": 486
+        },
+        "review": {
+          "sonnet": 4420
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0001,
+      "commands": 0,
+      "commands_unread": 1,
+      "unread": 1
+    }
+  }
 }

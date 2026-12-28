@@ -1,36 +1,68 @@
 {
- "id": "flow-2026-12-28",
- "started": "2026-12-28T05:45:12Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-28T05:45:12Z",
-   "note": "/flowviz 2026-12-28"
-  },
-  {
-   "stage": "facts",
-   "at": "2026-12-28T05:45:12Z"
-  },
-  {
-   "stage": "chart",
-   "at": "2026-12-28T05:45:15Z"
-  },
-  {
-   "stage": "desk",
-   "at": "2026-12-28T05:45:29Z"
-  },
-  {
-   "stage": "done",
-   "at": "2026-12-28T05:51:27Z"
+  "id": "flow-2026-12-28",
+  "started": "2026-12-28T05:45:12Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-28T05:45:12Z",
+      "note": "/flowviz 2026-12-28"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-28T05:45:12Z"
+    },
+    {
+      "stage": "chart",
+      "at": "2026-12-28T05:45:15Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-28T05:45:29Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-28T05:51:27Z"
+    }
+  ],
+  "command": "/flowviz 2026-12-28",
+  "pipeline": "reel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-28T05:51:27Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "desk-editor",
+  "progress": "3/4",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": null,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 565,
+      "cache_read": 0,
+      "cache_write": 3853,
+      "total": 4420
+    },
+    "minutes": 0.1,
+    "failovers": 1,
+    "finished": "2026-12-28T05:45:28+00:00",
+    "kind": "flowviz"
   }
- ],
- "command": "/flowviz 2026-12-28",
- "pipeline": "reel",
- "status": "done",
- "stage": "done",
- "updated": "2026-12-28T05:51:27Z",
- "branch": "main",
- "where": "github",
- "agent": "desk-editor",
- "progress": "3/4"
 }
