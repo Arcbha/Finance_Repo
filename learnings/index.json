@@ -6991,13 +6991,14 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-28T07:29:50+00:00",
-   "updated_at": "2026-12-28T12:47:54+00:00",
-   "revision": 6,
-   "key": "46a802833e98dcd3",
+   "updated_at": "2026-12-28T14:33:04+00:00",
+   "revision": 7,
+   "key": "796e3fe41313e8da",
    "files": {
     "patches": [
      "proposed-patches/A2-20261228-creative-direction-review/artwork-shortlist.patch",
      "proposed-patches/A2-20261228-creative-direction-review/layouts-and-inner-slides.patch",
+     "proposed-patches/A2-20261228-creative-direction-review/pledge-is-an-event.patch",
      "proposed-patches/A2-20261228-creative-direction-review/totals-check.patch"
     ],
     "benchmarks": [

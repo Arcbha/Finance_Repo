@@ -1,9 +1,9 @@
 diff --git a/engine/artwork_brief.py b/engine/artwork_brief.py
 new file mode 100644
-index 00000000..9c29833a
+index 00000000..0f455829
 --- /dev/null
 +++ b/engine/artwork_brief.py
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,143 @@
 +#!/usr/bin/env python3
 +"""engine/artwork_brief.py — what the creative call would receive with the six-picture shortlist, beside what it receives today.
 +
@@ -27,11 +27,14 @@ index 00000000..9c29833a
 +SHEET = "artwork-shortlist.jpg"
 +PRINCIPLE = "The artwork decides HOW this story is shown; the news decides WHAT is shown. Never add a fact, a cause or a subject because a picture suggests it."
 +OPTIONS = '''- Two options, exactly. Id "a" kind "same-art" is led by ONE of the six: take how it is made (arrangement, crop, light, medium), name what you
-+  took, and show this story's own subject with it. Id "c" kind "wild" is led by the story: the one thing that changed, in any PIXEL medium
++  took, and show this story's own subject with it: its concept, composition or technique, never only a colour or a small detail. Id "c" kind "wild" is led by the story: the one thing that changed, in any PIXEL medium
 +  (photo, archive print, 3D, collage, engraving). Pictures are pixels: never an SVG or code-drawn figure, face, prop or scene.
 +- The six are for learning: coverTest.artwork.chose is null, the picture may sit in a Seedream art.ref, mode "own", and taste says what it lent.
 +  Never its subject, its words or its person. If none of the six helps, say so in why and make your own.
-+- The two options differ in arrangement, not only in subject. A headline above one object on a plain ground is allowed once, never twice.
++- The two options differ in at least two of: where the words stand, headline size (96, or a hero of 118 to 140 for few words), view (from above, inside,
++  very close, far away), medium. A headline above one object on a plain ground is allowed once, never twice.
++- A picture claims things too. Show as done only what a fact above says is done: a proposal stays open, a deal awaiting consent stays unfinished, and a
++  service is shown working again only when a fact says so. A real, named place is drawn, engraved or built, never given a photographic look.
 +- Pictures lead: illustration, collage, photograph, archive print, engraving, 3D or a craft, and the two options never share a medium. Large type
 +  is the exception, for ONE option at most, and only when no picture tells this story as well. An option without "layout" is a picture under its words.
 +- "layout" may be "scene-labels" (the art, with 1 to 6 "labels": [{"text", "who", "at": [x, y], "size": "s|m|l"}] on points of it, "shape": "disc|tag";
@@ -40,12 +43,11 @@ index 00000000..9c29833a
 +- A figure keeps its owner, its direction and its period: rose, fell or this year only when its fact says so.'''
 +MOVES = ''' Choose the
 +  picture for the story first, then one simple movement its largest thing really makes; if nothing in it would move, light travelling over it.'''
-+AGAIN = '''- The cover's object may act again inside, in another pose, angle or job. No slide shows the cover's picture as it was. `echo` is what it does on
-+  the slide where it matters most.'''
++AGAIN = '''- Inside, the pictures explain: each shows one thing the slide before did not (what it is, who it touches, how it works, how much, what comes next), in
++  one shared look. An object returns only when its new state IS that slide's news, never to look connected. `echo` names the slide where it does, or none.'''
 +INNER = ''' "strategy": "<first line: why this picture tells the news. Then one line for each slide 2 to 7, in one of these forms, each figure
 +   and its label or date in the words of ONE fact:
-+   `SLIDE n: PICTURE | the medium, what it shows and its job` (the usual form; vary the medium, let the cover's object act again where it helps, never only
-+   a building, an office or a screen, and never a photograph, archive or documentary look for a real, named place or event: draw, build or engrave those) · `SLIDE n: PAGE | 60% 20% x1.6` (closer on a part of the cover's picture, once) ·
++   `SLIDE n: PICTURE | the medium, what it shows | what the reader learns from it` (the usual form; never only a building, an office or a screen) · `SLIDE n: PAGE | 60% 20% x1.6` (closer on a part of the cover's picture, once) ·
 +   `SLIDE n: SCALE | label = figure; label = figure` (2 to 4 in one unit: bars cut from the cover's picture) ·
 +   `SLIDE n: CHART | subject | 5 January 2026 = 26,373; …` (3 to 6 full dates) · `SLIDE n: TYPE ONLY` (only where a picture would add nothing;
 +   most posts need none or one, never more than three). SCALE or CHART only where the comparison IS the point.
@@ -84,7 +86,11 @@ index 00000000..9c29833a
 +    text = swap(text, '{"mode": "keep|reimagine|own"', ', "language"', '{"mode": "own"')
 +    text = swap(text, '"chose": "<art.src path or null>"', ', "why"', '"chose": null')
 +    text = swap(text, '"offered": [<offered ids>], ', '"chose"', "") if '"offered": [<offered ids>], ' in text else text     # the engine fills it (offered_ids)
++    # every size and place in the example came back as it stood: 66 of the last 80 saved covers, and all six of the trial, are set at 96
++    text = swap(text, '"claim": {"lines": ["…"], "x": 60, "y": 222, "w": 600, "size": 96', ', "ink"', '"claim": {"lines": ["…"], "x": <n>, "y": <n>, "w": <n>, "size": <96, or 118 to 140>')
++    text = swap(text, '"coverTest": {"mode": "own", "language": {"medium": "…"', ', "kept"', '"coverTest": {"mode": "own", "language": {"medium": "…", "view": "…"')
 +    text = swap(text, "<taste-sheet picture id>", '"', f"<{SHEET} picture id>")
++    text = swap(text, '"took": "<what you took from it>"', "}", '"how": ["concept|composition|technique|detail"], "took": "<what you took from it>"')
 +    # thirty covers swayed, swelled or tilted, because this advice names cloth and hands and shows back the movements that passed
 +    text = swap(text, " One simple movement of one\n", " Never things that knock", MOVES)
 +    text = swap(text, "- The cover's main character or object comes back once, on slide 3,", "\n\n", AGAIN)
@@ -428,12 +434,72 @@ index 00000000..3f29b0d8
 +
 +if __name__ == "__main__":
 +    sys.exit(main())
+diff --git a/engine/concept_check.py b/engine/concept_check.py
+new file mode 100644
+index 00000000..4faf7ba8
+--- /dev/null
++++ b/engine/concept_check.py
+@@ -0,0 +1,54 @@
++"""engine/concept_check.py — remarks on a creative answer before its pictures are bought: what a picture claims, how unlike the two
++covers are, and what the saved artwork really lent.
++
++ADVISORY, NO CALLER, NO MODEL. It never refuses an answer: a remark is for the review that already reads the post.
++"""
++import re
++
++# a picture that shows one of these says it happened. Karur Vysya Bank, 28 December 2026: a customer walking in "shows access
++# returning", and the only fact that said so was held
++DONE = {"return": "return|normal", "restor": "restor|normal", "reopen": "reopen|normal", "resum": "resum", "recover": "recover",
++        "approv": "approv", "complet": "complet", "walks through": "return|restor|reopen|resum|normal", "arriv": "arriv", "in force": "in force|took effect"}
++REAL = re.compile(r"\b(photo\w*|documentary|archive\b|archive-style|newsreel)\b", re.I)
++NAMED = re.compile(r"\b(?:NSE|BSE|RBI|SEBI|Parliament|Commission|[A-Z][a-z]+ (?:Bank|Exchange|Airport|Court|Ministry))(?:'s|’s)? (?:building|headquarters|office|hall|tower|branch|chamber|floor)\b")
++LENT = ("concept", "composition", "technique", "detail")
++
++
++def claims(text, facts):
++    """outcomes a picture shows that no confirmed fact holds"""
++    held = " ".join(f.get("text") or "" for f in facts if f.get("status") == "OK").lower()
++    return [f"the picture shows ‘{m[0].lower()}’; no confirmed fact says it happened" for key, needs in DONE.items()
++            if (m := re.search(rf"\b{key}\w*", text, re.I)) and not re.search(rf"\b(?:{needs})", held)
++            and not re.search(r"\b(?:not|no|yet|still|pending|before|would|until)\b[^.;]{0,40}$", text[:m.start()], re.I)]
++
++
++def real_place(text):
++    """a made picture that would pass for a photograph of a real, named place"""
++    m = NAMED.search(text)
++    return [f"{m[0]}: a real place in a photographic look; draw, build or engrave it"] if m and REAL.search(text) else []
++
++
++def arrangement(o):
++    """how a cover is laid out, from the answer's own boxes and words"""
++    c = o.get("claim") or {}
++    lines = c.get("lines") or [c.get("text") or ""]
++    end = (c.get("y") or 0) + len(lines) * (c.get("size") or 96)
++    lang = (o.get("coverTest") or {}).get("language") or {}
++    medium = next((k for k, words in (("collage", "collage|cut-?paper"), ("engraving", "engrav|print|riso|woodcut"), ("3D", "3d|render|model"), ("craft", "craft|clay|stitch|origami"),
++                                      ("photograph", "photo"), ("illustration", "illustrat|paint|gouache|anime|cel")) if re.search(words, lang.get("medium") or "", re.I)), "other")
++    return {"words": "column" if (c.get("w") or 984) <= 700 else "above" if end <= 675 else "below", "type": "hero" if (c.get("size") or 96) >= 118 else "standard",
++            "view": lang.get("view") or "", "medium": medium}
++
++
++def alike(a, b):
++    """the two covers should differ in at least two of: where the words stand, the size of the type, the view, the medium"""
++    x, y = arrangement(a), arrangement(b)
++    differ = [k for k in x if x[k] != y[k] and x[k] and y[k]]
++    return [] if len(differ) >= 2 else [f"the two covers differ only in {differ[0] if differ else 'subject'}"]
++
++
++def lent(o):
++    """what the saved picture lent, as the answer says it: only a concept, a composition or a technique counts as influence"""
++    how = ((o.get("coverTest") or {}).get("artwork") or {}).get("taste", {}).get("how") or []
++    how = [h for h in ([how] if isinstance(how, str) else how) if h in LENT]
++    return {"counts": bool(set(how) - {"detail"}), "how": how}
 diff --git a/engine/test_artwork_brief.py b/engine/test_artwork_brief.py
 new file mode 100644
-index 00000000..64d24072
+index 00000000..6d18ae4c
 --- /dev/null
 +++ b/engine/test_artwork_brief.py
-@@ -0,0 +1,81 @@
+@@ -0,0 +1,88 @@
 +"""the creative call's brief with six chosen pictures: only four things change, and nothing is sent"""
 +from pathlib import Path
 +
@@ -515,6 +581,13 @@ index 00000000..64d24072
 +def test_the_planners_pictures_are_not_handed_over(pair):
 +    """the trial of 28 December 2026 gave Opus the finished posts' inner pictures, and half its slides came back as the same ones"""
 +    assert "PICTURES PLANNED" not in pair["new"][0] and "real, named place" in pair["new"][0]
++
++
++def test_what_archit_asked_after_the_trial(pair):
++    new = pair["new"][0]
++    for part in ("A picture claims things too", "at least two of", "never only a colour", "what the reader learns", "never to look connected", '"view"', '"how": ["concept'):
++        assert part in new, part
++    assert '"y": 222' not in new
 diff --git a/engine/test_artwork_shortlist.py b/engine/test_artwork_shortlist.py
 new file mode 100644
 index 00000000..c3d43802
@@ -693,6 +766,47 @@ index 00000000..c3d43802
 +    for name in ("artwork_shortlist", "totals_check"):
 +        users = [p.name for p in here.glob("*.py") if name in p.read_text() and p.name not in (f"{name}.py", f"test_{name}.py", "test_artwork_shortlist.py", "artwork_brief.py", "test_artwork_brief.py")]
 +        assert users == []
+diff --git a/engine/test_concept_check.py b/engine/test_concept_check.py
+new file mode 100644
+index 00000000..1730f9b5
+--- /dev/null
++++ b/engine/test_concept_check.py
+@@ -0,0 +1,35 @@
++import concept_check as K
++
++HELD = [{"status": "OK", "text": "DLite Mobile App services were briefly paused over suspicious IPs."},
++        {"status": "HOLD", "text": "The application is now working normally."}]
++
++
++def cover(w=984, y=222, size=96, medium="photograph", **more):
++    return {"claim": {"lines": ["a", "b"], "w": w, "y": y, "size": size}, "coverTest": {"language": {"medium": medium, **more}}}
++
++
++def test_a_picture_may_not_show_a_held_outcome():
++    line = "the bars are level with the floor and the customer walks through; it shows access returning"
++    assert len(K.claims(line, HELD)) == 2
++    assert not K.claims(line, HELD + [{"status": "OK", "text": "The application is now working normally."}])
++    assert not K.claims("the approval is not yet given: an empty chamber, approval still to come", [{"status": "OK", "text": "Parliament must give approval."}])
++
++
++def test_a_real_place_is_never_given_a_photographic_look():
++    assert K.real_place("documentary photograph: a passer-by in front of the NSE building")
++    assert not K.real_place("fine engraving of the NSE building") and not K.real_place("photograph of a server room")
++
++
++def test_two_covers_differ_in_two_ways():
++    assert K.alike(cover(), cover()) and K.alike(cover(), cover(medium="gouache illustration"))
++    assert not K.alike(cover(), cover(w=600, medium="collage")) and not K.alike(cover(view="front"), cover(size=128, view="from above"))
++
++
++def test_a_borrowed_detail_is_not_influence():
++    o = lambda how: {"coverTest": {"artwork": {"taste": {"how": how}}}}
++    assert K.lent(o(["composition", "technique"]))["counts"] and not K.lent(o("detail"))["counts"] and not K.lent({})["counts"]
++
++
++def test_no_caller():
++    from pathlib import Path
++    assert not [p.name for p in Path(K.__file__).parent.glob("*.py") if "concept_check" in p.read_text() and p.name not in ("concept_check.py", "test_concept_check.py")]
 diff --git a/studio/artwork/catalogue.json b/studio/artwork/catalogue.json
 new file mode 100644
 index 00000000..8bdaeb31

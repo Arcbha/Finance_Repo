@@ -1,0 +1,29 @@
+diff --git a/engine/creative_director.py b/engine/creative_director.py
+index 8be2e423..bbbae11c 100644
+--- a/engine/creative_director.py
++++ b/engine/creative_director.py
+@@ -467,6 +467,8 @@ CHANGE = re.compile(
+ EVENT_VERB = re.compile(r"\b(?:files|filed|filing|goes public|go(?:es|ing)? public|agree[sd]?|agreeing|appoint(?:s|ed|ing)?|"
+                         r"revers(?:e|es|ed|ing)|names? (?:a |its )?new|"
+                         # E-573: "RBI weighs relief for gold loan lenders" and "IIFL Finance suspends gold auctions" were no event
++                        # "EU pledges steadier access for Indian service firms": a promise made is an event; pledged shares are a standing state
++                        r"(?<!promoter )(?<!share )(?<!stock )(?<!loan )(?<!gold )pledges (?!(?:by|on|of|from|and|are|remain|stay|keep|worry)\b)(?=\w)|"
+                         r"weigh(?:s|ed)?(?! on\b)|consider(?:s|ed)|explor(?:es|ed)|asks?(?! about\b)|asked|seeks?|sought|urge[sd]?|propos(?:es|ed)|"
+                         r"plans to|relax(?:es|ed)?|stops?|stopped|suspend(?:s|ed)?|allow(?:s|ed)|reject(?:s|ed)?|refuse[sd]?)\b", re.I)   # E-423: verb forms only, so "keeps a file" tells no event
+ NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|half|twice|"
+diff --git a/engine/test_cover_false_refusals.py b/engine/test_cover_false_refusals.py
+index 468a394c..31ed6c4f 100644
+--- a/engine/test_cover_false_refusals.py
++++ b/engine/test_cover_false_refusals.py
+@@ -15,3 +15,11 @@ def test_same_regex_in_both_files():
+ def test_filing_is_an_event():
+     assert cd.says_what_changed("Scripbox Wealth Managers privately files to go public")
+     assert not cd.says_what_changed("Bank keeps a file on every loan")
++
++
++def test_a_pledge_made_is_an_event_and_pledged_shares_are_not():
++    """creative trial, 28 December 2026: the India-EU cover was refused, though its fact says the EU has agreed to give the access"""
++    assert cd.says_what_changed("EU pledges steadier access for Indian service firms")
++    for head in ("Promoter pledges worry lenders", "Share pledges remain with lenders", "Why EU pledges matter for Indian firms", "Pledges are common at small firms",
++                 "Manappuram Finance lends against a moving gold price", "Belrise Industries looks beyond car parts"):
++        assert not cd.says_what_changed(head), head
