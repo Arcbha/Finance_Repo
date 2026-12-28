@@ -1,0 +1,18 @@
+{
+ "3-doors-again": {
+  "model": "FLASH",
+  "prompt": "Same handmade world as the reference picture: matte 3D miniature, white room parts, glossy marigold liquid #FFB81C, raspberry armchairs #B4234F, plain deep teal workshop #0B6B74, soft clear winter daylight, gentle shadows, crisp simple shapes. Borrow its materials, colours and light, not its view or layout. A frontal eye-level view at middle distance: three equal, plain, closed teal doors, evenly spaced in one long white wall. Well in front of each door, clearly away from it, stands its own complete round white basin filled with still marigold liquid. Between every door and its basin runs a wide band of clean, dry, bare white floor, so no liquid touches a door or the wall. Three basins of the same size, not touching each other. Wide empty margins, plain very pale ground #F3F8FB. No people, no coins, no screens, no text, no letters, no numbers, no logos.",
+  "ref": [
+   "COVER"
+  ],
+  "size": "2048x1152"
+ },
+ "4-dry-channel-again": {
+  "model": "FLASH",
+  "prompt": "Same handmade world as the reference picture: matte 3D miniature, white room parts, glossy marigold liquid #FFB81C, raspberry armchairs #B4234F, plain deep teal workshop #0B6B74, soft clear winter daylight, gentle shadows, crisp simple shapes. Borrow its materials, colours and light, not its view or layout. A flat map-like view from directly overhead, the camera pointing straight down at the floor, a completely different angle from the reference picture: walls appear only as thin white lines, chairs and roof are seen from their tops. Everything sits in the lower 45 percent of a tall 4:5 frame. A white floor plate has channels sunk into it: one short stem at the top splits into two equally wide straight channels. The left channel is brim-full of marigold and ends at three raspberry armchairs seen from above. At the start of the right channel a solid teal gate is shut, and the whole right channel behind it is empty, dry and white all the way to the small teal workshop roof. The upper 55 percent of the frame is empty, smooth, even pale blush #FBE3EA. No people, no coins, no screens, no text, no letters, no numbers, no logos.",
+  "ref": [
+   "COVER"
+  ],
+  "size": "1280x1600"
+ }
+}

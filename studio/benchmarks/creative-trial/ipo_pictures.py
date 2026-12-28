@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The four pictures of the three-IPO storyboard, once each, approved by Archit on 28 December 2026. Test branch only.
+"""Slides 3 and 4 of the three-IPO storyboard, once more with a corrected order (Archit, 29 December 2026: buying needs no question tonight).
+    Test branch only.
 
-    ipo_pictures.py <out>     the cover with production's cover model, then slides 3, 4 and 5 with production's inner model and the
-                              bought cover as their reference. No retry; without a cover nothing else is asked. Prints no key or prompt
+    ipo_pictures.py <out>     production's inner model with the bought cover as the reference, one request each. No retry. Prints no key or prompt
 """
 import base64, hashlib, io, json, os, sys
 from pathlib import Path
@@ -18,13 +18,13 @@ def main(out):
     key = os.environ.pop("SEEDANCE_API_KEYS", "").strip()
     if not key:
         sys.exit("no picture sign-in: stopped before any request")
-    asks = json.loads((Path(__file__).parent / "ipo-pictures.json").read_text())
+    asks = json.loads((Path(__file__).parent / "ipo-pictures-again.json").read_text())
     pixels = lambda a: int(a["size"].split("x")[0]) * int(a["size"].split("x")[1])  # noqa: E731
     cost = {n: seedream.estimate(pixels(a), len(a["ref"]), getattr(seedream, a["model"])) for n, a in asks.items()}
-    if len(asks) != 4 or sum(cost.values()) > MOST:
-        sys.exit("not the four approved pictures: stopped before any request")
+    if len(asks) != 2 or sum(cost.values()) > MOST:
+        sys.exit("not the two corrected pictures: stopped before any request")
     out.mkdir(parents=True, exist_ok=True)
-    made, cover = {}, None
+    made, cover = {}, (Path(__file__).parent / "ipo-cover.jpg").read_bytes()
     for name, a in asks.items():
         shown = []
         for r in a["ref"]:
@@ -43,14 +43,10 @@ def main(out):
             content = seedream.download(result["data"][0]["url"])       # only the download may be tried again, never the purchase
             (out / f"{name}.png").write_bytes(content)
             made[name].update(made=True, sha256=hashlib.sha256(content).hexdigest())
-            cover = cover or content
         except (seedream.ImageError, KeyError, IndexError, TypeError) as e:
             made[name]["error"] = f"{type(e).__name__}: {e}"
         (out / "receipt.json").write_text(json.dumps(made, indent=1))
         print(f"{name}: made {made[name]['made']} {made[name].get('error', '')}")
-        if not cover:
-            print("no cover: nothing more is asked")
-            break
 
 
 if __name__ == "__main__":
