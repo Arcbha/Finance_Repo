@@ -1,8 +1,11 @@
 name: Coordinator benchmark
-# TEST BRANCH ONLY, never for main: the three creative calls Archit approved on 28 December 2026, started by hand.
+# TEST BRANCH ONLY, never for main: the three creative calls Archit approved on 28 December 2026, started
+# once, by the commit that adds the file named below (Archit, 28 December: "Always start this yourself").
 # main's own copy of this file is unchanged; this one is put back right after the run.
 on:
-  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-1kyqit']
+    paths: ['studio/benchmarks/creative-trial/start.txt']
 permissions:
   contents: read
 jobs:
