@@ -1,0 +1,547 @@
+{
+ "slug": "premarket-2026-12-28",
+ "at": "2026-12-28T07:16:47",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Sensex closed at 82179.20 on Thursday, down 786.13 points or 0.95%.",
+   "who": "Indian equity investors tracking the benchmark",
+   "sources": [
+    "S03"
+   ],
+   "why": "Heavy selling in IT and FMCG stocks dragged the market lower.",
+   "figures": [
+    "0.95%",
+    "786.13pts",
+    "82179.20"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S03"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F02",
+   "text": "Nifty 50 closed at 25280.40 on Thursday, down 245.60 points or 0.96%.",
+   "who": "Indian equity investors tracking the benchmark",
+   "sources": [
+    "S03",
+    "S06"
+   ],
+   "why": "Profit booking across key sectors extended the market decline.",
+   "figures": [
+    "0.96%",
+    "245.60pts",
+    "25280.40"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S03",
+    "S06"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F03",
+   "text": "Foreign institutional investors sold Indian equities worth ₹13,805 crore during the week ended Thursday (compare: Domestic institutions bought around ₹13,358 crore in the same week).",
+   "who": "Indian retail investors watching fund flows",
+   "sources": [
+    "S03"
+   ],
+   "why": "Higher crude oil prices, rising US bond yields and sustained FII selling kept sentiment weak.",
+   "compare": "Domestic institutions bought around ₹13,358 crore in the same week",
+   "figures": [
+    "13805cr"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "US core PCE price index rose 3.4% year-on-year in November.",
+   "who": "Investors watching US inflation and Fed policy",
+   "sources": [
+    "S02"
+   ],
+   "background": "Core PCE excludes volatile food and energy prices and is the Fed's preferred inflation gauge; Inflation remains well above the Fed's long-term target of 2 per cent.",
+   "compare": "Above the Fed's 2 per cent target",
+   "figures": [
+    "3.4%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S02"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F05",
+   "text": "Gold spot was down 0.5% at $3,621.48 per ounce by 0015 GMT on Monday.",
+   "who": "Investors in gold and gold-linked funds",
+   "sources": [
+    "S01"
+   ],
+   "why": "Persistent US inflation reinforced expectations of further Federal Reserve rate hikes.",
+   "compare": "Down 0.5% in early Asian trade",
+   "figures": [
+    "0.5%",
+    "0015",
+    "3621.48"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Gold has lost over 16% so far this year, on track for its biggest annual decline since 2013.",
+   "who": "Investors in gold and gold-linked funds",
+   "sources": [
+    "S01"
+   ],
+   "why": "Central banks around the world raised interest rates to combat inflation fuelled by the Middle East war.",
+   "background": "Gold is considered a hedge against inflation but higher rates reduce its appeal.",
+   "figures": [
+    "16%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Traders see an 85% chance of a US rate hike in January, according to CME's FedWatch Tool.",
+   "who": "Investors watching US rates and the dollar",
+   "sources": [
+    "S01"
+   ],
+   "why": "Persistent underlying US price pressures bolstered expectations of another Fed rate hike.",
+   "figures": [
+    "85%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "The Federal Reserve raised its policy rate earlier this month to a range of 4.00%-4.25%.",
+   "who": "Investors watching US rates and emerging markets",
+   "sources": [
+    "S01",
+    "S09"
+   ],
+   "background": "The Fed sets US interest rates; higher rates raise returns on interest-bearing assets.",
+   "figures": [
+    "4.00%",
+    "4.25%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01",
+    "S09"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F09",
+   "text": "The RBI has raised the repo rate by 0.75 percentage points since October to 6%.",
+   "who": "Indian borrowers and equity investors",
+   "sources": [
+    "S09"
+   ],
+   "why": "Retail inflation is above the RBI's 6% upper limit.",
+   "figures": [
+    "0.75",
+    "6%"
+   ],
+   "verified_in": [
+    "S09"
+   ],
+   "cited": [
+    "S09"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "Retail inflation rose from 3.48% in April to 6.17% in November.",
+   "who": "Indian retail investors and households",
+   "sources": [
+    "S09"
+   ],
+   "figures": [
+    "3.48%",
+    "6.17%"
+   ],
+   "verified_in": [
+    "S09"
+   ],
+   "cited": [
+    "S09"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "War in West Asia effectively shut the Strait of Hormuz from end-February and oil spiked."
+  },
+  {
+   "id": "F11",
+   "text": "Foreign investors poured in a record ₹1.56 lakh crore in November.",
+   "who": "Indian equity investors watching fund flows",
+   "sources": [
+    "S09"
+   ],
+   "figures": [
+    "1.56lakh"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S09"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match",
+   "background": "Foreign investors turned buyers after being net sellers for the financial year."
+  },
+  {
+   "id": "F12",
+   "text": "The RBI forecasts GDP growth of 7.5% for the current financial year.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S09"
+   ],
+   "figures": [
+    "7.5%"
+   ],
+   "verified_in": [
+    "S09"
+   ],
+   "cited": [
+    "S09"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "Baanganga Gold & Diamond Ltd reported profit after tax of ₹111.78 crore, compared with ₹35.55 crore in FY25.",
+   "who": "Investors considering the IPO",
+   "sources": [
+    "S05"
+   ],
+   "why": "Organised, fully integrated jewellery manufacturing under a B2B model.",
+   "background": "The company supplies plain gold, studded gold and diamond jewellery to retail chains and wholesalers.",
+   "figures": [
+    "111.78cr",
+    "35.55cr"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S05"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F14",
+   "text": "Straive Ltd's revenue from operations rose 20.34% to ₹3,482.79 crore in FY26.",
+   "who": "Investors considering the IPO",
+   "sources": [
+    "S07",
+    "S08"
+   ],
+   "why": "The company repositioned from operations and data services to building and running AI solutions.",
+   "background": "Straive is a Mumbai-headquartered AI operationalisation services provider backed by EQT.",
+   "compare": "20.34% increase over the previous year",
+   "figures": [
+    "20.34%",
+    "3482.79cr"
+   ],
+   "verified_in": [
+    "S07",
+    "S08"
+   ],
+   "cited": [
+    "S07",
+    "S08"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F15",
+   "text": "The benchmark 6.94% 2036 bond yield settled at 7.2706% on 24 December 2026, up 0.05 percentage points on the week.",
+   "who": "Indian government bond investors",
+   "sources": [
+    "S15"
+   ],
+   "compare": "Up 0.05 percentage points on the week, snapping a two-week rally.",
+   "figures": [
+    "0.05",
+    "6.94%",
+    "7.2706%"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "A renewed rise in Brent crude and fiscal concerns heightened year-end risk aversion."
+  },
+  {
+   "id": "F16",
+   "text": "Oil prices stood above $90 a barrel for a second week in the week ended 24 December 2026.",
+   "who": "Indian debt and equity investors",
+   "sources": [
+    "S15"
+   ],
+   "why": "A renewed rise in Brent crude drove the selloff in Indian government bonds.",
+   "compare": "Above $90 a barrel for a second consecutive week.",
+   "figures": [
+    "90"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F17",
+   "text": "New Delhi requested approval of 1.1 trillion rupees ($11.9 billion) in additional net spending in the week ended 24 December 2026.",
+   "who": "Indian government bond investors",
+   "sources": [
+    "S15"
+   ],
+   "why": "The additional spending request added to supply woes for the debt market.",
+   "figures": [
+    "1.1trillion",
+    "11.9billion"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F18",
+   "text": "The one-year overnight index swap rate gained 0.015 percentage points to 6.57% in the week ended 24 December 2026.",
+   "who": "Indian rates market investors",
+   "sources": [
+    "S15"
+   ],
+   "why": "Overnight index swap rates surged after falling for two weeks on oil-led caution.",
+   "compare": "Gained 0.015 percentage points after falling for two weeks.",
+   "figures": [
+    "0.015",
+    "6.57%"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F19",
+   "text": "CII proposed reducing the existing 37 TDS rates to just two rates of 1% and 5% in its suggestions for Budget 2027-28.",
+   "who": "Indian businesses and taxpayers",
+   "sources": [
+    "S16"
+   ],
+   "background": "TDS is tax deducted before certain payments; the industry body CII made the suggestions, not the government; CII believes this will make tax rules easier to understand and reduce paperwork.",
+   "figures": [
+    "1%",
+    "37",
+    "5%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S16"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F20",
+   "text": "CII proposed major tax cases involving disputed tax amounts of more than ₹5 crore be resolved within 12 months.",
+   "who": "Indian businesses with pending tax disputes",
+   "sources": [
+    "S16"
+   ],
+   "background": "CII is an industry body; its suggestions cover large pending cases before tax authorities; CII sought faster solutions to tax disputes for businesses.",
+   "figures": [
+    "12",
+    "5cr"
+   ],
+   "verified_in": [
+    "S16"
+   ],
+   "cited": [
+    "S16"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F21",
+   "text": "Pending appeals before Commissioners of Income Tax (Appeals) fell from 5.40 lakh to 4.95 lakh during 2025-26.",
+   "who": "Indian taxpayers and businesses",
+   "sources": [
+    "S16"
+   ],
+   "figures": [
+    "4.95lakh",
+    "5.40lakh"
+   ],
+   "verified_in": [
+    "S16"
+   ],
+   "cited": [
+    "S16"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "CII cited the decline while seeking resolution of major tax disputes within 12 months."
+  },
+  {
+   "id": "F22",
+   "text": "The new Income-tax Act, 2025 came into effect on 1 April 2026.",
+   "who": "Indian taxpayers and businesses",
+   "sources": [
+    "S16"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S16"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F23",
+   "text": "The Dow Jones Industrial Average closed with a 1.95% weekly gain at 50,539.15 in the week ended 27 December 2026.",
+   "who": "Global equity investors",
+   "sources": [
+    "S14"
+   ],
+   "background": "The Dow Jones Industrial Average is a US blue-chip stock index; Santa Claus rally amid Christmas cheers fuelled the gains.",
+   "figures": [
+    "1.95%",
+    "50539.15"
+   ],
+   "verified_in": [
+    "S14"
+   ],
+   "cited": [
+    "S14"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F24",
+   "text": "The Nasdaq Composite closed 1.20% higher at 25,187.15 for the week ended 27 December 2026.",
+   "who": "Global equity investors",
+   "sources": [
+    "S14"
+   ],
+   "figures": [
+    "1.20%",
+    "25187.15"
+   ],
+   "verified_in": [
+    "S14"
+   ],
+   "cited": [
+    "S14"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "Santa Claus rally amid Christmas cheers fuelled the gains."
+  },
+  {
+   "id": "F25",
+   "text": "The S&P 500 ended the week at 7,430.93, up 52.49 points, for the week ended 27 December 2026.",
+   "who": "Global equity investors",
+   "sources": [
+    "S14"
+   ],
+   "compare": "Rose 52.49 points to 7,430.93.",
+   "figures": [
+    "52.49pts",
+    "7430.93"
+   ],
+   "verified_in": [
+    "S14"
+   ],
+   "cited": [
+    "S14"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 5308,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1504,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ },
+ "usage_reserve": {
+  "input_tokens": 2861,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1409,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

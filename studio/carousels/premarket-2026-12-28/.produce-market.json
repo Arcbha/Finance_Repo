@@ -1,0 +1,19 @@
+{
+  "step": "market",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.2,
+      "rc": 0
+    }
+  ],
+  "inputs": {},
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-28/market-gate.json": "a9eab6f547b91d93b42f5b2db526f8ca911b0ec29625f88c9a2c5f8c7ca5f304"
+  },
+  "at": "2026-12-28T01:46:38+00:00",
+  "req": "build-20261228-070300-premarket-2026-12-28",
+  "attempt": "52203565155.1"
+}
