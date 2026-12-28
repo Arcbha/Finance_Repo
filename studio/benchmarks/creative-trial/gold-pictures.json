@@ -1,0 +1,40 @@
+{
+ "1-cover": {
+  "model": "MODEL",
+  "prompt": "Vertical 4:5 surreal full-bleed photograph, wide side view from a low camera on an empty, unnamed white salt flat at early morning. One gigantic engraved Indian gold bangle, as tall as a house, stands upright on its edge like a rolling wheel at the lower right, facing right. Behind it on the left, a large round drag parachute of deep wine-coloured silk is fully open and billowing, joined to the rear edge of the bangle by a few taut cords. A single shallow wheel track runs behind the bangle across the salt. Real silk folds with light glowing through them, crisp gold engraving, long soft shadows, believable scale. The bangle, cords and parachute all stay within the lower 42 percent of the picture. The upper 58 percent is a perfectly smooth, empty blush pink sky with no clouds, haze bands or objects. No people, no vehicles, no buildings, no text, no letters, no numbers, no logos.",
+  "ref": [],
+  "size": "1280x1600"
+ },
+ "2-locker": {
+  "model": "MODEL",
+  "prompt": "Real still-life photograph, close and from slightly above, soft morning window light. The open small steel locker compartment of an Indian household cupboard, its plain steel door swung aside. Inside, on folded wine-coloured silk, lie a pair of engraved gold bangles and one gold bead necklace, a family's own jewellery, all whole and inside the frame. Quiet, intimate, true metal and silk texture. No hands, no people, no money, no papers. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+  "ref": [],
+  "size": "1600x1280"
+ },
+ "3-ramp": {
+  "model": "FLASH",
+  "prompt": "Photograph of a handmade cut-paper model in layered card, wide straight side view, on a smooth flat pale water-blue paper ground #D3EAF0. The whole model lies between 48 and 78 percent of the height of a tall 4:5 frame. In the middle a high platform: on its left a short, very steep paper staircase of only three tall steps goes down to the ground, on its right one long gentle ramp slopes down. The last third of the ramp is not built yet: only an open lattice of thin wine-coloured paper struts, with no surface on it. One gold paper bangle stands upright on the platform. Everything above 48 percent and below 78 percent of the height is empty flat pale blue paper. Visible paper edges, small soft shadows. No people. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+  "ref": [],
+  "size": "1280x1600"
+ },
+ "4-scale": {
+  "model": "FLASH",
+  "prompt": "Fine copperplate engraving with flat printed colour, eye level, on a plain cool white ground #F3F9FB. A traditional two-pan balance scale in dark teal line work, tilted: the left pan rides high and holds one gold necklace, the right pan hangs low and holds one plain heavy teal block. From the upper left a borrower's hand in a wine-coloured sleeve holds three plain gold coins just above the left, high pan, about to add them to the necklace. Dense hatched line, crisp, generous margins, the whole scale inside the frame. Only one hand. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+  "ref": [],
+  "size": "1600x1280"
+ },
+ "5-cushion": {
+  "model": "FLASH",
+  "prompt": "3D craft render, felt and stitched cloth, very close side view, in a tall narrow frame on a plain pale water-blue ground #D3EAF0. A neat stack of five plump dark teal cushions. A heavy gold bead necklace lies on the stack and presses it down in the middle. One thin teal cushion near the top is being slipped out sideways, already half out of the stack, so the stack is about to become a little thinner. The whole stack is inside the frame with a margin on both sides. No people, no hands. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+  "ref": [],
+  "size": "1152x2048"
+ },
+ "7-flat": {
+  "model": "FLASH",
+  "prompt": "Surreal photograph of the same scene as the reference picture, now seen from far away and from high above: the engraved gold bangle, small in the lower third of the frame, still rolling upright on the white salt flat, its wine silk parachute wide open behind it, taut cords, one long single wheel track behind them. Ahead of the bangle the flat fades into pale blush mist where nothing can be seen. The upper 55 percent of the frame is smooth, empty, pale blush mist #F9DEE6. Use the bangle, silk and light of the reference, but not its low close view. No people, no vehicles, no buildings. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+  "ref": [
+   "COVER"
+  ],
+  "size": "1280x1600"
+ }
+}
