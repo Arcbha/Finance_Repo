@@ -1,0 +1,17 @@
+{
+ "note": "Ways of making a picture that the editor rated highly, kept apart from the story they were first used on. art and fit are separate verdicts: a strong picture that told the wrong story keeps its look.",
+ "looks": [
+  {"id": "stamps", "from": "20261207-172447-shots-30", "art": "excellent", "fit": "weak", "tried_on": "midday-2026-12-25-v2",
+   "how": "A few people as portraits on large perforated paper stamps, each painted in long wind-blown strokes of one blue on white, one warm accent, on a plain coloured paper ground with real shadows.",
+   "suits": ["people", "money"], "words": "family|heirs?|inherit\\w*|promoters?|founders?|generation\\w*|succession|chairman",
+   "for": "family businesses, inheritance, founders and succession"},
+  {"id": "face-behind-bar", "from": "20261128-191440-shots-28", "art": "excellent", "fit": "weak", "tried_on": "midday-2026-12-26-v7",
+   "how": "One face filling the frame, drawn with hard comic light and heavy flat shadows, cut across by a single straight bright object, the words on the plain ground below it.",
+   "suits": ["risk", "policy"], "words": "fraud|cyber\\w*|probe\\w*|raid\\w*|penalt\\w+|enforcement|ban(?:s|ned)?|court|dispute|showdown",
+   "for": "fraud, cybersecurity, enforcement and confrontations"},
+  {"id": "window-and-ladder", "from": "20261128-191440-shots-47", "art": "good", "fit": "weak", "tried_on": "evening-2026-12-26-v3",
+   "how": "A quiet photograph of one wall seen straight on, one open window far up, one person on a thin bright ladder, cloth in the wind, a wide empty wall for the words.",
+   "suits": ["money", "people"], "words": "home loans?|housing|afford\\w*|first-time|salar\\w+|education loans?|eligib\\w+",
+   "for": "housing, affordability, opportunity and barriers to entry"}
+ ]
+}
