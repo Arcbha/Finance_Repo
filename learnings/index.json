@@ -7,6 +7,7 @@
   "IMPLEMENTED": 2,
   "REJECTED": 4,
   "REVIEWED": 4,
+  "SUBMITTED": 1,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -6974,6 +6975,37 @@
      "status": "CLOSED",
      "at": "2026-12-27T04:21:46+00:00",
      "by": "account-1"
+    }
+   ]
+  },
+  {
+   "id": "A2-20261228-creative-direction-review",
+   "title": "CREATIVE-DIRECTION-REVIEW",
+   "area": "engine/creative_director.py",
+   "priority": "P1",
+   "status": "SUBMITTED",
+   "owner": "account-1",
+   "decision": null,
+   "reason": null,
+   "prs": [],
+   "outcome": null,
+   "related": null,
+   "submitted_at": "2026-12-28T07:29:50+00:00",
+   "updated_at": "2026-12-28T07:29:50+00:00",
+   "revision": 1,
+   "key": "899971bb13cb0e0f",
+   "files": {
+    "benchmarks": [
+     "benchmarks/A2-20261228-creative-direction-review/cover-and-slide-labels.csv",
+     "benchmarks/A2-20261228-creative-direction-review/sample-palettes.json",
+     "benchmarks/A2-20261228-creative-direction-review/sample_pages.py"
+    ]
+   },
+   "events": [
+    {
+     "status": "SUBMITTED",
+     "at": "2026-12-28T07:29:50+00:00",
+     "by": "account-2"
     }
    ]
   }
