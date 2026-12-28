@@ -7,11 +7,11 @@ category: editorial
 main_commit: e8af66742d0912951cf29e6281580ea0b78269c0
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-28T18:21:05+00:00
-revision: 10
+updated: 2026-12-28T18:35:08+00:00
+revision: 11
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, ninth milestone, 28 December 2026: the interior-slide trial has run, and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, tenth milestone, 29 December 2026: the interior-slide trial has run, one of its storyboards now has real bought pictures, and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -111,6 +111,13 @@ Cover placement on unseen covers (hand-built options of 1 to 19 December without
 - Moving covers: the saved clips of 16 covers whose words changed, checked with the limits in poster.composite_clip at half size. Old places: 8 pass. New places: 14 pass, none that passed before now fails. The two that still fail (postmarket-2026-12-08-c, premarket-2026-12-18-a) failed before too. Where the step moves the picture, the clip was moved with it.
 - Archit approved, for later: headlines from 80 px and headline-only covers, subject to phone readability and validation. Neither is on main.
 
+Tenth round (approved by Archit; three-IPO storyboard, midday-2026-12-26-v5; saved facts and published words; no Opus call):
+- Six pictures bought, one request each, none failed, about $0.118 by the engine's own estimate: the cover with Seedream 5.5 ($0.028), then slides 3, 4 and 5 with 5.0 Flash ($0.018 each), then slides 3 and 4 once more with corrected orders. Orders and receipts: ipo-pictures.json.
+- Method: the three inner orders carry the finished cover as their only reference, with "borrow its materials, colours and light, not its view or layout". Material, colours and light match on all of them. This is one test on one story, in one medium.
+- Picture fault 1: the first slide 3 showed the liquid coming out from under closed doors, so money seemed to flow before the offers open. Naming the dry floor between door and basin fixed it. An order should say what must NOT be implied.
+- Picture fault 2: Flash kept the cover's angle on slide 4 although a steep view was asked for. Asked for straight overhead, it changed the angle but cropped the plan and hid the gate and dry channel. The first picture is used, cropped closer. Slides 1, 2 and 4 therefore share an angle, and variation of view is the weak point of using the cover as the reference.
+- Free work after buying: the cover's picture moved 70 px down, slide 5 widened with its own plain ground, the scale on slide 6 drawn in 3D in the same colours. The storyboard pages were set with trial scripts; production's gates and audit were not run on them.
+
 ## Reproduction
 Sixth round: trial-answers.json holds the three answers. Pass each through creative_director.extract, offered_ids, normalize and problems, and its strategy through inner_slides.plan.
 
@@ -179,7 +186,7 @@ What integration would have to change (none of it done): cover_build.problems as
 
 Questions for Codex: is the rule that ties a figure to its label strict enough, and should the unquoted class be repaired? Is 0.6 the right line between relevance and novelty? Archit wants saved artwork used as inspiration unless rights permit, and no rights are recorded, so the new brief sets `chose` to null; the check "Artwork 60/40" in carousel.py still asks for a saved picture as the cover's base in 60% of posts. Recent covers already do without. Should that check count a named reference instead?
 
-Next, waiting for Archit: whether to buy the pictures of one storyboard (three IPOs, one cover and three inner pictures, about $0.10, one request each). No production switch before that. Questions for Codex on the ninth round: should a paragraph slide be allowed a picture at its side, and should code set the edition label? Questions for Codex on the sixth round: is the pledges patch narrow enough, and should agrees and promises follow, and should the unused cover layouts be dropped rather than merged?
+Next, waiting for Archit: judgement of the finished IPO carousel. A mixed-media test (gold loans, six pictures, about $0.13) is possible after that. No production switch before approval. Questions for Codex on the ninth round: should a paragraph slide be allowed a picture at its side, and should code set the edition label? Questions for Codex on the sixth round: is the pledges patch narrow enough, and should agrees and promises follow, and should the unused cover layouts be dropped rather than merged?
 
 ### How Loved, Fine and Wrong would teach the selection (design only, nothing built)
 

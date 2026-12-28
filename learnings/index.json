@@ -6991,9 +6991,9 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-28T07:29:50+00:00",
-   "updated_at": "2026-12-28T18:21:05+00:00",
-   "revision": 10,
-   "key": "c79e6ef7b3faa6c3",
+   "updated_at": "2026-12-28T18:35:08+00:00",
+   "revision": 11,
+   "key": "e6cc244e8740c24a",
    "files": {
     "patches": [
      "proposed-patches/A2-20261228-creative-direction-review/artwork-shortlist.patch",
@@ -7010,6 +7010,7 @@
      "benchmarks/A2-20261228-creative-direction-review/covers.json",
      "benchmarks/A2-20261228-creative-direction-review/interior-answers.json",
      "benchmarks/A2-20261228-creative-direction-review/interior-trial-plan.md",
+     "benchmarks/A2-20261228-creative-direction-review/ipo-pictures.json",
      "benchmarks/A2-20261228-creative-direction-review/pages-round-three.json",
      "benchmarks/A2-20261228-creative-direction-review/sample-palettes.json",
      "benchmarks/A2-20261228-creative-direction-review/sample_pages.py",
