@@ -1,0 +1,1387 @@
+[
+ {
+  "id": "evening-2026-12-18-v2-a",
+  "old": [
+   "a label: type_soft reads 3.7:1 on the art \u2192 black (9.7:1)"
+  ],
+  "new": [
+   "a label: type_soft reads 3.7:1 on the art \u2192 black (9.7:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-18-v2-c",
+  "old": [
+   "c label: type_soft reads 2.8:1 on the art \u2192 black (7.4:1)",
+   "c claim: art under the words (spread 0.11, edges 0.002) \u2192 base plate",
+   "c dek: art under the words (spread 0.21, edges 0.045) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -108 px",
+   "the claim moved -6 px",
+   "the claim 128 \u2192 96 px",
+   "the label in type",
+   "the picture 132 px lower",
+   "a soft light (30%) behind the coloured word keeps its colour"
+  ],
+  "t": 25.3,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "evening-2026-12-19-v2-a",
+  "old": [
+   "a label: type_soft reads 3.5:1 on the art \u2192 black (9.1:1)"
+  ],
+  "new": [
+   "a label: type_soft reads 3.5:1 on the art \u2192 black (9.1:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-19-v2-c",
+  "old": [
+   "c label: type_soft reads 3.4:1 on the art \u2192 black (8.8:1)",
+   "c claim: emphasis accent_text reads 2.4:1 \u2192 black (6.9:1)"
+  ],
+  "new": [
+   "c label: type_soft reads 3.4:1 on the art \u2192 black (8.8:1)",
+   "c claim: emphasis accent_text reads 2.4:1 \u2192 black (6.9:1)"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-21-v3-a",
+  "old": [
+   "a label: type_soft reads 4.6:1 on the art \u2192 type (8.7:1)"
+  ],
+  "new": [
+   "a label: type_soft reads 4.6:1 on the art \u2192 type (8.7:1)"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-21-v3-c",
+  "old": [
+   "c claim: art under the words (spread 0.24, edges 0.011) \u2192 base plate"
+  ],
+  "new": [
+   "c claim: art under the words (spread 0.24, edges 0.011) \u2192 base plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 47.6,
+  "boxes": [
+   "claim"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-21-v4-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 120 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 120 px down"
+  ],
+  "t": 0.8,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-21-v4-c",
+  "old": [
+   "c label: type_soft reads 3.2:1 on the art \u2192 black (7.8:1)",
+   "c claim: art under the words (spread 0.10, edges 0.007) \u2192 base plate",
+   "c dek: art under the words (spread 0.15, edges 0.001) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -148 px",
+   "the claim moved -12 px",
+   "the claim breaks as Pernod Ricard India / files for IPO / confidentially",
+   "the claim 96 \u2192 82 px",
+   "the label moved -6 px",
+   "the label in type",
+   "the picture 108 px lower",
+   "a soft light (30%) behind the coloured word keeps its colour",
+   "82 px is between the house's headline sizes: today's type gate would refuse it"
+  ],
+  "t": 55.6,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "evening-2026-12-21-v5-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 60 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 60 px down"
+  ],
+  "t": 0.9,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-21-v5-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 48 px down",
+   "c label: type_soft reads 4.3:1 on the art \u2192 black (10.0:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 48 px down",
+   "c label: type_soft reads 4.3:1 on the art \u2192 black (10.0:1)"
+  ],
+  "t": 0.6,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-24-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 300 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 300 px down"
+  ],
+  "t": 1.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-24-v2-c",
+  "old": [
+   "c: a word stood on the art at the edge \u2192 the words 66 px in",
+   "c label: art under the words (spread 0.07, edges 0.008) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved +0 px, +96 px across",
+   "the claim moved +0 px, +96 px across",
+   "the label moved +0 px, +96 px across"
+  ],
+  "t": 4.2,
+  "boxes": [
+   "label"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-24-v4-a",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-24-v4-c",
+  "old": [
+   "c label: type_soft reads 4.4:1 on the art \u2192 black (10.7:1)",
+   "c claim: art under the words (spread 0.13, edges 0.014) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -64 px",
+   "the dek 44 \u2192 42 px",
+   "the claim 118 \u2192 96 px",
+   "the label in type"
+  ],
+  "t": 4.9,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-25-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 300 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 300 px down"
+  ],
+  "t": 1.1,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-25-v2-c",
+  "old": [
+   "c label: type_soft reads 3.6:1 on the art \u2192 black (9.4:1)",
+   "c claim: art under the words (spread 0.14, edges 0.011) \u2192 base plate",
+   "c dek: art under the words (spread 0.13, edges 0.001) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -36 px",
+   "the dek breaks as Owners would sell / shares worth up / to \u20b93,000 crore. / The company would / get no new money.",
+   "the claim moved -24 px",
+   "the claim 96 \u2192 93 px",
+   "the label moved -18 px",
+   "the label in type",
+   "the picture 108 px lower"
+  ],
+  "t": 22.8,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-26-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 228 px down",
+   "a label: type_soft reads 4.5:1 on the art \u2192 black (12.2:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 228 px down",
+   "a label: type_soft reads 4.5:1 on the art \u2192 black (12.2:1)"
+  ],
+  "t": 1.0,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-26-v2-c",
+  "old": [
+   "c label: type_soft reads 3.6:1 on the art \u2192 black (9.8:1)",
+   "c claim: art under the words (spread 0.09, edges 0.015) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -558 px",
+   "the dek breaks as RBI is weighing relief, as cheaper gold can / cover less of what borrowers owe.",
+   "the claim moved -18 px",
+   "the label moved -12 px",
+   "the label in type",
+   "the picture 276 px lower"
+  ],
+  "t": 27.0,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-26-v3-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 72 px down",
+   "a label: type_soft reads 4.3:1 on the art \u2192 black (11.4:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 72 px down",
+   "a label: type_soft reads 4.3:1 on the art \u2192 black (11.4:1)"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-26-v3-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 84 px down",
+   "c label: type_soft reads 3.6:1 on the art \u2192 black (9.5:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 84 px down",
+   "c label: type_soft reads 3.6:1 on the art \u2192 black (9.5:1)"
+  ],
+  "t": 0.6,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-27-v2-a",
+  "old": [
+   "a: a word stood on the art at the edge \u2192 the words 36 px in",
+   "a label: type_soft reads 2.5:1 on the art \u2192 black (7.0:1)"
+  ],
+  "new": [
+   "a: a word stood on the art at the edge \u2192 the words 36 px in",
+   "a label: type_soft reads 2.5:1 on the art \u2192 black (7.0:1)"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-27-v2-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 120 px down",
+   "c label: type_soft reads 1.3:1 on the art \u2192 white (4.7:1)",
+   "c claim: emphasis accent_text reads 1.8:1 \u2192 black (4.2:1)",
+   "c dek: type reads 4.1:1 on the art \u2192 black (5.1:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 120 px down",
+   "c label: type_soft reads 1.3:1 on the art \u2192 white (4.7:1)",
+   "c claim: emphasis accent_text reads 1.8:1 \u2192 black (4.2:1)",
+   "c dek: type reads 4.1:1 on the art \u2192 black (5.1:1)"
+  ],
+  "t": 1.0,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-27-v3-a",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-27-v3-c",
+  "old": [
+   "c claim: art under the words (spread 0.21, edges 0.009) \u2192 base plate",
+   "c dek: art under the words (spread 0.10, edges 0.003) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -324 px",
+   "the dek breaks as Owners get more / shares for the same / stake. The stock / closed at \u20b93225.70 / on Thursday.",
+   "the claim moved -164 px",
+   "the claim 96 \u2192 82 px",
+   "the label moved -162 px",
+   "a soft wash (60%) behind the claim and the dek",
+   "82 px is between the house's headline sizes: today's type gate would refuse it"
+  ],
+  "t": 29.3,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": 0.6
+ },
+ {
+  "id": "evening-2026-12-27-v4-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 24 px down",
+   "a label: type_soft reads 3.4:1 on the art \u2192 black (9.7:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 24 px down",
+   "a label: type_soft reads 3.4:1 on the art \u2192 black (9.7:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-27-v4-c",
+  "old": [
+   "c label: art under the words (spread 0.20, edges 0.015) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved +54 px",
+   "the claim moved +98 px",
+   "the claim 96 \u2192 82 px",
+   "the label moved +98 px",
+   "the label in type",
+   "82 px is between the house's headline sizes: today's type gate would refuse it"
+  ],
+  "t": 14.7,
+  "boxes": [
+   "label"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-27-v6-a",
+  "old": [
+   "a label: art under the words (spread 0.10, edges 0.024) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved +42 px",
+   "the claim moved +44 px",
+   "the label moved +44 px",
+   "the label in type"
+  ],
+  "t": 3.8,
+  "boxes": [
+   "label"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-27-v6-c",
+  "old": [
+   "c label: type_soft reads 4.3:1 on the art \u2192 black (11.5:1)",
+   "c claim: art under the words (spread 0.11, edges 0.007) \u2192 base plate",
+   "c dek: art under the words (spread 0.22, edges 0.033) \u2192 base plate"
+  ],
+  "new": [
+   "c label: type_soft reads 4.3:1 on the art \u2192 black (11.5:1)",
+   "c claim: art under the words (spread 0.11, edges 0.007) \u2192 base plate",
+   "c dek: art under the words (spread 0.22, edges 0.033) \u2192 base plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 20.1,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-27-v7-a",
+  "old": [
+   "a label: type_soft reads 4.0:1 on the art \u2192 black (10.0:1)",
+   "a claim: art under the words (spread 0.08, edges 0.007) \u2192 base plate",
+   "a dek: art under the words (spread 0.24, edges 0.054) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -140 px",
+   "the dek breaks as The airline needs / money to shore up / its finances. / Its auditor resigned / in early December.",
+   "the claim moved -24 px",
+   "the claim breaks as SpiceJet / seeks up / to \u20b955 billion",
+   "the claim 96 \u2192 93 px",
+   "the label moved -18 px",
+   "the label in type",
+   "the picture 60 px lower"
+  ],
+  "t": 10.5,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "evening-2026-12-27-v7-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 288 px down",
+   "c label: type_soft reads 2.9:1 on the art \u2192 black (7.2:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 288 px down",
+   "c label: type_soft reads 2.9:1 on the art \u2192 black (7.2:1)"
+  ],
+  "t": 1.1,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-17-v2-a",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-17-v2-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 108 px down",
+   "c label: type_soft reads 4.6:1 on the art \u2192 type (9.7:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 108 px down",
+   "c label: type_soft reads 4.6:1 on the art \u2192 type (9.7:1)"
+  ],
+  "t": 0.6,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-17-v3-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 84 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 84 px down"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-17-v3-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 276 px down",
+   "c label: type_soft reads 4.3:1 on the art \u2192 black (10.8:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 276 px down",
+   "c label: type_soft reads 4.3:1 on the art \u2192 black (10.8:1)"
+  ],
+  "t": 1.0,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-19-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 72 px down",
+   "a label: type_soft reads 4.1:1 on the art \u2192 black (9.0:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 72 px down",
+   "a label: type_soft reads 4.1:1 on the art \u2192 black (9.0:1)"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-19-v2-c",
+  "old": [
+   "c label: type_soft reads 2.9:1 on the art \u2192 black (6.3:1)"
+  ],
+  "new": [
+   "c label: type_soft reads 2.9:1 on the art \u2192 black (6.3:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-19-v3-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 72 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 72 px down"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-19-v3-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 120 px down",
+   "c label: type_soft reads 3.7:1 on the art \u2192 black (9.4:1)",
+   "c claim: art under the words (spread 0.08, edges 0.000) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -2 px",
+   "the claim moved -6 px",
+   "the label in type",
+   "the picture 84 px lower"
+  ],
+  "t": 15.4,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-20-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 144 px down",
+   "a label: type_soft reads 4.5:1 on the art \u2192 type (8.2:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 144 px down",
+   "a label: type_soft reads 4.5:1 on the art \u2192 type (8.2:1)"
+  ],
+  "t": 1.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-20-v2-c",
+  "old": [
+   "c label: type_soft reads 4.3:1 on the art \u2192 black (10.1:1)"
+  ],
+  "new": [
+   "c label: type_soft reads 4.3:1 on the art \u2192 black (10.1:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-20-v3-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down",
+   "a label: type_soft reads 4.3:1 on the art \u2192 black (10.2:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down",
+   "a label: type_soft reads 4.3:1 on the art \u2192 black (10.2:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-20-v3-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 24 px down"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 24 px down"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-21-v2-a",
+  "old": [
+   "a label: type_soft reads 1.8:1 on the art \u2192 black (4.8:1)",
+   "a claim: emphasis accent_text reads 2.1:1 \u2192 black (5.0:1)",
+   "a dek: no approved ink reads on the art \u2192 base plate"
+  ],
+  "new": [
+   "a label: type_soft reads 1.8:1 on the art \u2192 black (4.8:1)",
+   "a claim: emphasis accent_text reads 2.1:1 \u2192 black (5.0:1)",
+   "a dek: no approved ink reads on the art \u2192 base plate",
+   "a soft light (30%) behind the coloured word keeps its colour",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 13.1,
+  "boxes": [
+   "dek"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "midday-2026-12-21-v2-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 96 px down"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 96 px down"
+  ],
+  "t": 0.6,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-24-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 36 px down",
+   "a label: type_soft reads 3.7:1 on the art \u2192 black (9.2:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 36 px down",
+   "a label: type_soft reads 3.7:1 on the art \u2192 black (9.2:1)"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-24-v2-c",
+  "old": [
+   "c label: type_soft reads 2.6:1 on the art \u2192 black (6.5:1)",
+   "c claim: emphasis accent_text reads 2.0:1 \u2192 black (4.6:1)",
+   "c dek: no approved ink reads on the art \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved +496 px",
+   "the claim moved +54 px",
+   "the label moved +54 px",
+   "the label in type",
+   "the picture 120 px higher",
+   "a soft light (30%) behind the coloured word keeps its colour"
+  ],
+  "t": 24.3,
+  "boxes": [
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "midday-2026-12-24-v3-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 96 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 96 px down"
+  ],
+  "t": 0.6,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-24-v3-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 288 px down",
+   "c dek: art under the words (spread 0.12, edges 0.013) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -616 px, +24 px across",
+   "the claim moved -24 px, +24 px across",
+   "the claim 96 \u2192 82 px",
+   "the label moved -18 px, +24 px across",
+   "the picture 276 px lower",
+   "82 px is between the house's headline sizes: today's type gate would refuse it"
+  ],
+  "t": 33.1,
+  "boxes": [
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-25-v2-a",
+  "old": [
+   "a: the picture stood under the wordmark \u2192 48 px down",
+   "a label: art under the words (spread 0.09, edges 0.041) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved +14 px, +60 px across",
+   "the dek 44 \u2192 42 px",
+   "the claim moved +24 px, +60 px across",
+   "the claim 96 \u2192 93 px",
+   "the label moved +26 px, +60 px across"
+  ],
+  "t": 5.2,
+  "boxes": [
+   "label"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-25-v2-c",
+  "old": [
+   "c claim: art under the words (spread 0.27, edges 0.008) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -616 px",
+   "the claim moved -24 px",
+   "the claim 96 \u2192 82 px",
+   "the label moved -18 px",
+   "the picture 300 px lower",
+   "82 px is between the house's headline sizes: today's type gate would refuse it"
+  ],
+  "t": 79.6,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-25-v4-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 132 px down",
+   "a label: type_soft reads 4.2:1 on the art \u2192 black (10.3:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 132 px down",
+   "a label: type_soft reads 4.2:1 on the art \u2192 black (10.3:1)"
+  ],
+  "t": 0.7,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-25-v4-c",
+  "old": [
+   "c label: art under the words (spread 0.19, edges 0.014) \u2192 base plate",
+   "c claim: art under the words (spread 0.21, edges 0.030) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved +4 px, +12 px across",
+   "the dek breaks as IPO buyers could get a chance to own / shares in the Mumbai jewellery maker.",
+   "the claim moved +158 px, +12 px across",
+   "the claim breaks as Baanganga Gold & / Diamond wins \u20b9720 crore / IPO go-ahead",
+   "the claim 96 \u2192 80 px",
+   "the label moved +164 px, +12 px across",
+   "the picture 120 px higher",
+   "80 px is between the house's headline sizes: today's type gate would refuse it"
+  ],
+  "t": 54.7,
+  "boxes": [
+   "label",
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-26-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down",
+   "a label: type_soft reads 2.1:1 on the art \u2192 black (5.3:1)",
+   "a claim: emphasis accent_text reads 1.9:1 \u2192 black (5.3:1)",
+   "a dek: type reads 4.2:1 on the art \u2192 black (5.3:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down",
+   "a label: type_soft reads 2.1:1 on the art \u2192 black (5.3:1)",
+   "a claim: emphasis accent_text reads 1.9:1 \u2192 black (5.3:1)",
+   "a dek: type reads 4.2:1 on the art \u2192 black (5.3:1)"
+  ],
+  "t": 0.8,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-26-v2-c",
+  "old": [
+   "c label: type_soft reads 4.5:1 on the art \u2192 type (9.0:1)"
+  ],
+  "new": [
+   "c label: type_soft reads 4.5:1 on the art \u2192 type (9.0:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-26-v5-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 180 px down",
+   "a label: type_soft reads 3.2:1 on the art \u2192 black (7.9:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 180 px down",
+   "a label: type_soft reads 3.2:1 on the art \u2192 black (7.9:1)"
+  ],
+  "t": 0.9,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-26-v5-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 60 px down",
+   "c label: type_soft reads 2.0:1 on the art \u2192 black (4.9:1)",
+   "c claim: emphasis accent_text reads 2.5:1 \u2192 black (5.3:1)",
+   "c dek: type reads 4.3:1 on the art \u2192 black (5.2:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 60 px down",
+   "c label: type_soft reads 2.0:1 on the art \u2192 black (4.9:1)",
+   "c claim: emphasis accent_text reads 2.5:1 \u2192 black (5.3:1)",
+   "c dek: type reads 4.3:1 on the art \u2192 black (5.2:1)",
+   "a soft light (30%) behind the coloured word keeps its colour"
+  ],
+  "t": 0.8,
+  "boxes": [],
+  "panel": false,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "midday-2026-12-26-v6-a",
+  "old": [
+   "a label: art under the words (spread 0.27, edges 0.086) \u2192 base plate"
+  ],
+  "new": [
+   "the label moved +2 px",
+   "the picture 36 px higher"
+  ],
+  "t": 5.0,
+  "boxes": [
+   "label"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-26-v6-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 288 px down",
+   "c label: type_soft reads 2.1:1 on the art \u2192 black (5.1:1)",
+   "c claim: emphasis accent_text reads 1.7:1 \u2192 black (5.0:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 288 px down",
+   "c label: type_soft reads 2.1:1 on the art \u2192 black (5.1:1)",
+   "c claim: emphasis accent_text reads 1.7:1 \u2192 black (5.0:1)"
+  ],
+  "t": 1.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-26-v7-a",
+  "old": [
+   "a label: type_soft reads 1.5:1 on the art \u2192 white (5.3:1)",
+   "a claim: emphasis accent_text reads 1.5:1 \u2192 white (5.4:1)",
+   "a dek: type reads 3.1:1 on the art \u2192 white (5.3:1)"
+  ],
+  "new": [
+   "a label: type_soft reads 1.5:1 on the art \u2192 white (5.3:1)",
+   "a claim: emphasis accent_text reads 1.5:1 \u2192 white (5.4:1)",
+   "a dek: type reads 3.1:1 on the art \u2192 white (5.3:1)"
+  ],
+  "t": 0.6,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "midday-2026-12-26-v7-c",
+  "old": [
+   "c label: type_soft reads 1.4:1 on the art \u2192 white (4.9:1)",
+   "c claim: emphasis accent_text reads 1.6:1 \u2192 black (4.0:1)",
+   "c dek: type reads 3.9:1 on the art \u2192 black (4.6:1)"
+  ],
+  "new": [
+   "c label: type_soft reads 1.4:1 on the art \u2192 white (4.9:1)",
+   "c claim: emphasis accent_text reads 1.6:1 \u2192 black (4.0:1)",
+   "c dek: type reads 3.9:1 on the art \u2192 black (4.6:1)"
+  ],
+  "t": 0.9,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "postmarket-2026-12-16-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "postmarket-2026-12-16-v2-c",
+  "old": [
+   "c label: type_soft reads 4.7:1 on the art \u2192 type (9.3:1)"
+  ],
+  "new": [
+   "c label: type_soft reads 4.7:1 on the art \u2192 type (9.3:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "postmarket-2026-12-17-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 36 px down",
+   "a label: type_soft reads 2.4:1 on the art \u2192 black (5.9:1)",
+   "a claim: emphasis accent_text reads 2.7:1 \u2192 black (6.0:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 36 px down",
+   "a label: type_soft reads 2.4:1 on the art \u2192 black (5.9:1)",
+   "a claim: emphasis accent_text reads 2.7:1 \u2192 black (6.0:1)",
+   "a soft light (30%) behind the coloured word keeps its colour"
+  ],
+  "t": 0.6,
+  "boxes": [],
+  "panel": false,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "postmarket-2026-12-17-v2-c",
+  "old": [
+   "c label: type_soft reads 2.2:1 on the art \u2192 black (5.5:1)",
+   "c claim: emphasis accent_text reads 2.1:1 \u2192 black (4.7:1)",
+   "c dek: type reads 4.4:1 on the art \u2192 black (5.2:1)"
+  ],
+  "new": [
+   "c label: type_soft reads 2.2:1 on the art \u2192 black (5.5:1)",
+   "c claim: emphasis accent_text reads 2.1:1 \u2192 black (4.7:1)",
+   "c dek: type reads 4.4:1 on the art \u2192 black (5.2:1)"
+  ],
+  "t": 0.6,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "postmarket-2026-12-21-v2-a",
+  "old": [
+   "a label: type_soft reads 3.9:1 on the art \u2192 black (8.4:1)"
+  ],
+  "new": [
+   "a label: type_soft reads 3.9:1 on the art \u2192 black (8.4:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "postmarket-2026-12-21-v2-c",
+  "old": [
+   "c label: type_soft reads 2.5:1 on the art \u2192 black (5.5:1)",
+   "c claim: art under the words (spread 0.10, edges 0.020) \u2192 base plate",
+   "c dek: art under the words (spread 0.16, edges 0.001) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved +22 px",
+   "the claim moved -6 px",
+   "the claim breaks as Nifty sags, / Belrise / springs up / 15.6%.",
+   "the claim 96 \u2192 80 px",
+   "the label in type",
+   "the picture 60 px higher",
+   "a soft light (30%) behind the coloured word keeps its colour",
+   "80 px is between the house's headline sizes: today's type gate would refuse it"
+  ],
+  "t": 48.1,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "premarket-2026-12-17-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down",
+   "a label: type_soft reads 1.9:1 on the art \u2192 black (4.8:1)",
+   "a claim: emphasis accent_text reads 2.1:1 \u2192 black (4.8:1)",
+   "a dek: type reads 4.4:1 on the art \u2192 black (5.7:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down",
+   "a label: type_soft reads 1.9:1 on the art \u2192 black (4.8:1)",
+   "a claim: emphasis accent_text reads 2.1:1 \u2192 black (4.8:1)",
+   "a dek: type reads 4.4:1 on the art \u2192 black (5.7:1)",
+   "a soft light (30%) behind the coloured word keeps its colour"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "premarket-2026-12-17-v2-c",
+  "old": [
+   "c label: type_soft reads 2.9:1 on the art \u2192 black (7.5:1)",
+   "c claim: art under the words (spread 0.11, edges 0.000) \u2192 base plate",
+   "c dek: art under the words (spread 0.28, edges 0.051) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -116 px",
+   "the claim moved -24 px",
+   "the claim 136 \u2192 93 px",
+   "the label moved -18 px",
+   "the label in type",
+   "the picture 36 px lower"
+  ],
+  "t": 5.7,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-18-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 48 px down",
+   "a label: type_soft reads 4.5:1 on the art \u2192 black (11.9:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 48 px down",
+   "a label: type_soft reads 4.5:1 on the art \u2192 black (11.9:1)"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-18-v2-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 156 px down",
+   "c label: type_soft reads 4.0:1 on the art \u2192 black (10.8:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 156 px down",
+   "c label: type_soft reads 4.0:1 on the art \u2192 black (10.8:1)"
+  ],
+  "t": 0.6,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-22-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 264 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 264 px down"
+  ],
+  "t": 1.0,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-22-c",
+  "old": [
+   "c label: type_soft reads 2.6:1 on the art \u2192 black (6.9:1)",
+   "c claim: emphasis accent_text reads 2.5:1 \u2192 black (7.2:1)"
+  ],
+  "new": [
+   "c label: type_soft reads 2.6:1 on the art \u2192 black (6.9:1)",
+   "c claim: emphasis accent_text reads 2.5:1 \u2192 black (7.2:1)",
+   "a soft light (30%) behind the coloured word keeps its colour"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "premarket-2026-12-23-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 60 px down",
+   "a label: type_soft reads 4.6:1 on the art \u2192 type (9.3:1)"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 60 px down",
+   "a label: type_soft reads 4.6:1 on the art \u2192 type (9.3:1)"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-23-c",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-23-v9-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 12 px down"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-23-v9-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 12 px down"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 12 px down"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-24-a",
+  "old": [
+   "a label: type_soft reads 4.3:1 on the art \u2192 black (10.6:1)",
+   "a dek: art under the words (spread 0.08, edges 0.004) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -86 px",
+   "the label in type"
+  ],
+  "t": 4.7,
+  "boxes": [
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-24-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 108 px down",
+   "c label: type_soft reads 2.6:1 on the art \u2192 black (6.4:1)",
+   "c claim: emphasis accent_text reads 2.3:1 \u2192 black (6.7:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 108 px down",
+   "c label: type_soft reads 2.6:1 on the art \u2192 black (6.4:1)",
+   "c claim: emphasis accent_text reads 2.3:1 \u2192 black (6.7:1)",
+   "a soft light (30%) behind the coloured word keeps its colour"
+  ],
+  "t": 0.8,
+  "boxes": [],
+  "panel": false,
+  "same": false,
+  "wash": 0.3
+ },
+ {
+  "id": "premarket-2026-12-24-v2-a",
+  "old": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 276 px down"
+  ],
+  "new": [
+   "a: the words ran onto the subject \u2192 moved up, the picture 276 px down"
+  ],
+  "t": 1.0,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null
+ },
+ {
+  "id": "premarket-2026-12-24-v2-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 24 px down",
+   "c label: type_soft reads 3.3:1 on the art \u2192 black (8.1:1)",
+   "c claim: emphasis accent_text reads 2.7:1 \u2192 black (7.3:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 24 px down",
+   "c label: type_soft reads 3.3:1 on the art \u2192 black (8.1:1)",
+   "c claim: emphasis accent_text reads 2.7:1 \u2192 black (7.3:1)"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": false,
+  "wash": null
+ }
+]

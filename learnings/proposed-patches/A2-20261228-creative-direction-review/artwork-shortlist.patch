@@ -1,9 +1,9 @@
 diff --git a/engine/artwork_brief.py b/engine/artwork_brief.py
 new file mode 100644
-index 00000000..0f455829
+index 00000000..213e4688
 --- /dev/null
 +++ b/engine/artwork_brief.py
-@@ -0,0 +1,143 @@
+@@ -0,0 +1,151 @@
 +#!/usr/bin/env python3
 +"""engine/artwork_brief.py — what the creative call would receive with the six-picture shortlist, beside what it receives today.
 +
@@ -23,6 +23,7 @@ index 00000000..0f455829
 +ROOT = Path(__file__).resolve().parent.parent
 +sys.path.insert(0, str(ROOT / "engine"))
 +import artwork_shortlist as shortlist  # noqa: E402
++import looks  # noqa: E402
 +
 +SHEET = "artwork-shortlist.jpg"
 +PRINCIPLE = "The artwork decides HOW this story is shown; the news decides WHAT is shown. Never add a fact, a cause or a subject because a picture suggests it."
@@ -40,12 +41,15 @@ index 00000000..0f455829
 +- "layout" may be "scene-labels" (the art, with 1 to 6 "labels": [{"text", "who", "at": [x, y], "size": "s|m|l"}] on points of it, "shape": "disc|tag";
 +  `who` says whose figure it is, in its fact's words), "word-picture" ("word" of 2 to 7 letters that the claim or dek says, filled with the art) or
 +  "type-only" (no art; "grounds" and "inks" as color.json tokens, two of each with "split": the claim line the second starts at; "notes": a line each).
-+- A figure keeps its owner, its direction and its period: rose, fell or this year only when its fact says so.'''
++- A figure keeps its owner, its direction and its period: rose, fell or this year only when its fact says so.
++- "form" of each option, never the same for both: "headline" (no dek, claim 118 to 140; only if no reader is misled without a line, so never for news
++  that is not final unless the claim says so) · "context" (a dek of at most 8 words: when, how sure, what next) · "explain" (a dek that says why or what
++  it means). A dek never says the claim again in other words. Keep the ground calm where the words stand, 40 px past them on every side.'''
 +MOVES = ''' Choose the
 +  picture for the story first, then one simple movement its largest thing really makes; if nothing in it would move, light travelling over it.'''
 +AGAIN = '''- Inside, the pictures explain: each shows one thing the slide before did not (what it is, who it touches, how it works, how much, what comes next), in
 +  one shared look. An object returns only when its new state IS that slide's news, never to look connected. `echo` names the slide where it does, or none.'''
-+INNER = ''' "strategy": "<first line: why this picture tells the news. Then one line for each slide 2 to 7, in one of these forms, each figure
++INNER = ''' "strategy": "<first line: why this picture tells the news. Second line `SERIES: …`: the one medium, light and distance slides 2 to 7 share. Then one line for each slide 2 to 7, in one of these forms, each figure
 +   and its label or date in the words of ONE fact:
 +   `SLIDE n: PICTURE | the medium, what it shows | what the reader learns from it` (the usual form; never only a building, an office or a screen) · `SLIDE n: PAGE | 60% 20% x1.6` (closer on a part of the cover's picture, once) ·
 +   `SLIDE n: SCALE | label = figure; label = figure` (2 to 4 in one unit: bars cut from the cover's picture) ·
@@ -89,6 +93,7 @@ index 00000000..0f455829
 +    # every size and place in the example came back as it stood: 66 of the last 80 saved covers, and all six of the trial, are set at 96
 +    text = swap(text, '"claim": {"lines": ["…"], "x": 60, "y": 222, "w": 600, "size": 96', ', "ink"', '"claim": {"lines": ["…"], "x": <n>, "y": <n>, "w": <n>, "size": <96, or 118 to 140>')
 +    text = swap(text, '"coverTest": {"mode": "own", "language": {"medium": "…"', ', "kept"', '"coverTest": {"mode": "own", "language": {"medium": "…", "view": "…"')
++    text = swap(text, '"dek": {"lines": ["…"], "x": 60, "y": 980, "w": 520, "size": 44', ', "ink"', '"form": "headline|context|explain", "dek": {"lines": ["…"], "x": <n>, "y": <n>, "w": <n>, "size": 44')
 +    text = swap(text, "<taste-sheet picture id>", '"', f"<{SHEET} picture id>")
 +    text = swap(text, '"took": "<what you took from it>"', "}", '"how": ["concept|composition|technique|detail"], "took": "<what you took from it>"')
 +    # thirty covers swayed, swelled or tilted, because this advice names cloth and hands and shows back the movements that passed
@@ -107,10 +112,13 @@ index 00000000..0f455829
 +    got = shortlist.pick(shortlist.catalogue(), slug, shortlist.rj(d / "facts.json").get("facts", []), history, resting)
 +    if not got["pictures"]:                                  # nothing confirmed to match: the call keeps what it has today
 +        return {"old": (text, sheets), "new": (text, sheets), "shortlist": got}
++    look = looks.offer(shortlist.confirmed(shortlist.rj(d / "facts.json").get("facts", [])))
 +    sheet = Path(out or d) / SHEET
 +    sheet.parent.mkdir(parents=True, exist_ok=True)
 +    shortlist.sheet(got, sheet)
 +    new = rewrite(text, got)
++    if look:
++        new = swap(new, "LAYOUTS UNUSED FOR LONGEST", "\nPALETTE SEEDS", looks.line(look) + "\n" + new[new.index("LAYOUTS UNUSED FOR LONGEST"):new.index("\nPALETTE SEEDS")])
 +    return {"old": (text, sheets), "new": (new, [str(sheet) if s.endswith("taste-sheet.jpg") else s for s in sheets]), "shortlist": got}
 +
 +
@@ -494,6 +502,44 @@ index 00000000..4faf7ba8
 +    how = ((o.get("coverTest") or {}).get("artwork") or {}).get("taste", {}).get("how") or []
 +    how = [h for h in ([how] if isinstance(how, str) else how) if h in LENT]
 +    return {"counts": bool(set(how) - {"detail"}), "how": how}
+diff --git a/engine/looks.py b/engine/looks.py
+new file mode 100644
+index 00000000..02e49633
+--- /dev/null
++++ b/engine/looks.py
+@@ -0,0 +1,32 @@
++#!/usr/bin/env python3
++"""engine/looks.py — looks that worked, offered again when a story suits them (offline; nothing in production calls it).
++
++A cover is judged on two things that never cancel each other: how good the picture is (`art`) and whether it tells this story (`fit`).
++studio/artwork/looks.json keeps the way of making of every picture whose art was rated high, also when its story was the wrong one.
++offer() names at most one, only when two confirmed facts, or the first, speak of what the look is for. It lends the how, never the
++people, props or words of the old cover."""
++import json
++import re
++from pathlib import Path
++
++LOOKS = Path(__file__).resolve().parents[1] / "studio/artwork/looks.json"
++
++
++def looks(path=None):
++    p = Path(path or LOOKS)
++    return json.loads(p.read_text())["looks"] if p.exists() else []
++
++
++def offer(facts, resting=(), rows=None):
++    """facts: the texts of the confirmed facts · resting: ids of looks shown on the last covers → the look or None"""
++    best = None
++    for row in looks() if rows is None else rows:
++        hits = [i for i, t in enumerate(facts) if re.search(rf"\b(?:{row['words']})\b", t, re.I)]
++        strength = len(hits) + (2 if 0 in hits else 0)
++        if row["id"] not in resting and row["art"] in ("excellent", "good") and strength >= 2 and (best is None or strength > best[0]):
++            best = (strength, row)
++    return best and best[1]
++
++
++def line(row):
++    return f"A LOOK THAT WORKED (for {row['for']}; use how it is made or leave it, never its old subject): {row['how']}"
 diff --git a/engine/test_artwork_brief.py b/engine/test_artwork_brief.py
 new file mode 100644
 index 00000000..6d18ae4c
@@ -807,6 +853,34 @@ index 00000000..1730f9b5
 +def test_no_caller():
 +    from pathlib import Path
 +    assert not [p.name for p in Path(K.__file__).parent.glob("*.py") if "concept_check" in p.read_text() and p.name not in ("concept_check.py", "test_concept_check.py")]
+diff --git a/engine/test_looks.py b/engine/test_looks.py
+new file mode 100644
+index 00000000..b7677171
+--- /dev/null
++++ b/engine/test_looks.py
+@@ -0,0 +1,22 @@
++import json
++import sys
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import looks  # noqa: E402
++
++
++def test_a_look_comes_back_for_a_story_it_suits():
++    assert looks.offer(["The founder's family will hand the group to the next generation."])["id"] == "stamps"
++    assert looks.offer(["The bank reported a cyber fraud of ₹92 crore."])["id"] == "face-behind-bar"
++
++
++def test_a_passing_word_is_not_enough_and_a_resting_look_waits():
++    assert looks.offer(["Shares closed at ₹308.", "The founder owns 4%."]) is None
++    assert looks.offer(["The bank reported a fraud."], resting=["face-behind-bar"]) is None
++
++
++def test_every_look_keeps_both_verdicts_and_names_no_old_subject():
++    rows = json.loads(looks.LOOKS.read_text())["looks"]
++    assert rows and all(r["art"] and r["fit"] and r["from"] for r in rows)
++    assert not any(w in r["how"].lower() for r in rows for w in ("sebi", "bank", "guard", "karur"))
 diff --git a/studio/artwork/catalogue.json b/studio/artwork/catalogue.json
 new file mode 100644
 index 00000000..8bdaeb31
@@ -2377,5 +2451,28 @@ index 00000000..8bdaeb31
 +   ],
 +   "how": "text above, painting below"
 +  }
++ ]
++}
+diff --git a/studio/artwork/looks.json b/studio/artwork/looks.json
+new file mode 100644
+index 00000000..fc60c3a5
+--- /dev/null
++++ b/studio/artwork/looks.json
+@@ -0,0 +1,17 @@
++{
++ "note": "Ways of making a picture that the editor rated highly, kept apart from the story they were first used on. art and fit are separate verdicts: a strong picture that told the wrong story keeps its look.",
++ "looks": [
++  {"id": "stamps", "from": "20261207-172447-shots-30", "art": "excellent", "fit": "weak", "tried_on": "midday-2026-12-25-v2",
++   "how": "A few people as portraits on large perforated paper stamps, each painted in long wind-blown strokes of one blue on white, one warm accent, on a plain coloured paper ground with real shadows.",
++   "suits": ["people", "money"], "words": "family|heirs?|inherit\\w*|promoters?|founders?|generation\\w*|succession|chairman",
++   "for": "family businesses, inheritance, founders and succession"},
++  {"id": "face-behind-bar", "from": "20261128-191440-shots-28", "art": "excellent", "fit": "weak", "tried_on": "midday-2026-12-26-v7",
++   "how": "One face filling the frame, drawn with hard comic light and heavy flat shadows, cut across by a single straight bright object, the words on the plain ground below it.",
++   "suits": ["risk", "policy"], "words": "fraud|cyber\\w*|probe\\w*|raid\\w*|penalt\\w+|enforcement|ban(?:s|ned)?|court|dispute|showdown",
++   "for": "fraud, cybersecurity, enforcement and confrontations"},
++  {"id": "window-and-ladder", "from": "20261128-191440-shots-47", "art": "good", "fit": "weak", "tried_on": "evening-2026-12-26-v3",
++   "how": "A quiet photograph of one wall seen straight on, one open window far up, one person on a thin bright ladder, cloth in the wind, a wide empty wall for the words.",
++   "suits": ["money", "people"], "words": "home loans?|housing|afford\\w*|first-time|salar\\w+|education loans?|eligib\\w+",
++   "for": "housing, affordability, opportunity and barriers to entry"}
 + ]
 +}

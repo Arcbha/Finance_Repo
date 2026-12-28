@@ -6991,12 +6991,13 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-28T07:29:50+00:00",
-   "updated_at": "2026-12-28T14:33:04+00:00",
-   "revision": 7,
-   "key": "796e3fe41313e8da",
+   "updated_at": "2026-12-28T15:40:56+00:00",
+   "revision": 8,
+   "key": "f5a42834711fb61e",
    "files": {
     "patches": [
      "proposed-patches/A2-20261228-creative-direction-review/artwork-shortlist.patch",
+     "proposed-patches/A2-20261228-creative-direction-review/cover-placement.patch",
      "proposed-patches/A2-20261228-creative-direction-review/layouts-and-inner-slides.patch",
      "proposed-patches/A2-20261228-creative-direction-review/pledge-is-an-event.patch",
      "proposed-patches/A2-20261228-creative-direction-review/totals-check.patch"
@@ -7006,9 +7007,11 @@
      "benchmarks/A2-20261228-creative-direction-review/before-and-after.csv",
      "benchmarks/A2-20261228-creative-direction-review/cover-and-slide-labels.csv",
      "benchmarks/A2-20261228-creative-direction-review/covers.json",
+     "benchmarks/A2-20261228-creative-direction-review/interior-trial-plan.md",
      "benchmarks/A2-20261228-creative-direction-review/pages-round-three.json",
      "benchmarks/A2-20261228-creative-direction-review/sample-palettes.json",
      "benchmarks/A2-20261228-creative-direction-review/sample_pages.py",
+     "benchmarks/A2-20261228-creative-direction-review/saved-covers.json",
      "benchmarks/A2-20261228-creative-direction-review/slide-lines.json",
      "benchmarks/A2-20261228-creative-direction-review/stories.json",
      "benchmarks/A2-20261228-creative-direction-review/trial-answers.json"

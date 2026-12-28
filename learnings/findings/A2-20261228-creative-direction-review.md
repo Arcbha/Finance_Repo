@@ -4,14 +4,14 @@ title: CREATIVE-DIRECTION-REVIEW
 area: engine/creative_director.py
 severity: P1
 category: editorial
-main_commit: 5fe6a8fddf63f791ea67811c56aa89a95687b6ff
+main_commit: e8af66742d0912951cf29e6281580ea0b78269c0
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-28T14:33:04+00:00
-revision: 7
+updated: 2026-12-28T15:40:56+00:00
+revision: 8
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, seventh milestone, 28 December 2026: the six covers of the Opus trial now have pictures, and Archit is judging them blind. PLEASE DO NOT TELL ARCHIT which options Opus chose (they are in trial-answers.json) before Archit has judged. The four patches here replace the earlier ones and are for review; production integration waits.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, eighth milestone, 28 December 2026: Archit has judged the six covers, and an offline replacement for the automatic white boxes is ready for review. The five patches here replace the earlier ones and are for review; production integration waits.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -62,7 +62,7 @@ Sixth round (three real Opus calls, one a story, actual saved posts as input, an
 - MY ERROR: the new brief listed the finished posts' inner pictures, which today's brief does not. Eight of the 16 pictures repeat a listed subject. The interior result is therefore partly spoiled. The list is removed; that brief has not been tried with Opus.
 - One direction asked for a documentary photograph of the real NSE building. Archit's rule against that was missing from the brief and is now in it.
 - Accuracy: cover_layouts.misread raised nothing on the six covers. Opus wrote 14 CHECK lines. Three touch the finished posts: slide 2 of the Sebi post names the Nifty 50 and Sensex where the OK fact says benchmark constituents; slide 3 of Karur Vysya says access was restored, which only a HOLD fact says; slide 7 says Indian Bank blamed maintenance, which no listed fact says. They may be right in the articles; not checked.
-- My judgement on the ideas is withheld here until Archit has judged the covers.
+- Archit's choices: desk in ice (Sebi), walkway (India-EU, but the published container stays), pause doorway (Karur Vysya). Opus had chosen the same three. Not a clean blind test: an earlier report had named Opus's choices.
 
 Seventh round (approved purchase of six pictures; everything else offline, on the actual saved trial answers):
 - Measured: six requests to dola-seedream-5-5-261028, one each, none retried, 1280x1600. Estimated from list prices, $0.144 together. Concepts, words and positions unchanged. Covers set by production's own cover_build.settle and page. The test workflow has been put back as on main.
@@ -77,6 +77,18 @@ Five corrections asked for by Archit, in the patches, off, not tried with Opus:
 4. Inside, each picture shows one thing the slide before did not, and names what the reader learns. An object returns only when its new state is that slide's news.
 5. The India-EU refusal: says_what_changed (E-244) lacked the verb "pledges". pledge-is-an-event.patch adds it as an action, not for promoter, share, stock, loan or gold pledges. Of 63 saved headlines the two other refusals stand. This is the only patch that touches existing files (creative_director.py and its test).
 - New briefs: 16,398, 16,687 and 16,613 characters, against 16,652, 16,943 and 16,867 today. Tests of these parts: 115 passed with all four patches applied on main's code. The full engine suite was not run.
+
+Eighth round (offline, no model call, no picture bought; the saved pictures, specs and colours are the actual ones):
+- engine/cover_place.py, settled(): keeps today's cover_build.settle() answer to the letter where it needs no box and keeps the coloured word. Otherwise it searches, cheapest change first: words moved, lines broken elsewhere, picture lowered, raised or 6 to 12 % closer, another approved ink, a soft wash of 30 to 60 % in an approved colour, and only then today's box in the nearest pale or dark palette colour. Lines are measured where the letters stand, against the render gate's contrast with a margin. A `plate` the artist asked for stays.
+- Six trial covers: automatic boxes on four before, on none after. All six pass editorial.inspect_cover's contrast check in the browser.
+- All 80 saved cover options since 16 December that have a spec and their picture: with today's engine 23 carry a box; with this one 3. 50 pages are identical byte for byte. 7 more only get their coloured word back, which settle() had turned black. The 23 and the 7 were looked at by eye, before and after, and pass the contrast check. The first version moved 74 of 80 pages and spoiled some with a visible glow; that is why pages that read today are now left alone.
+- CATCH: 8 of the 20 freed covers, and two of the six trial covers (guard, pause doorway), need a headline of 80 to 91 px. carousel.ladder_problems allows only 96 +/- 3 or a hero from 118 px, so production would refuse them. The notes say so on each. Allowing 80 to 95 px on covers is Archit's decision.
+- Weak spots: the glow behind a coloured word can be seen on a plain dark sky (premarket-2026-12-17-v2); a wash softens the edge of the picture on evening-2026-12-27-v3; the search takes up to 80 seconds of processor time on the hardest cover, 7 on average. The "words clear of the moving part" check of the cover clip has not been run on moved words. A picture already filmed is never moved.
+- engine/cover_form.py: headline alone, a context line of at most eight words, or an explanation. repeats() finds a dek that says the headline again; among 80 saved options it flags only Karur Vysya's two. Nine sample covers were set. Integration: grammar.dek_problems wants a dek on every slide, so headline-only covers need an exception for slide 1.
+- Artistic quality and editorial fit are now separate verdicts. studio/artwork/looks.json keeps how the stamps, the face behind a bar and the ladder photograph were made, with the kinds of story they suit; engine/looks.py offers at most one, when the confirmed facts speak of such a story. The brief then carries one line.
+- The brief also asks for two different headline forms and for one `SERIES:` line, the medium, light and distance that slides 2 to 7 share. It is now 300 to 410 characters longer than today's (about 100 tokens). Not tried with Opus.
+- Interior trial prepared on the three finished posts of 26 December never used in a trial: evening-2026-12-26-v2, midday-2026-12-26-v6, midday-2026-12-26-v5. Not started.
+- 132 tests of these parts pass on main e8af6674 with all five patches, which also apply cleanly together. The full suite was not run.
 
 Layout fault, investigated: 46 slides in 34 of 105 saved posts carry the unquoted class. Four of them redrawn with the quotes repaired were worse: the text box covered part of the picture on three and hid the subject on two. Archit and Codex agreed to retire "full-bleed-caption" and "corner-stack" for future posts and leave saved posts alone. Not done: it changes main.
 
@@ -150,7 +162,7 @@ What integration would have to change (none of it done): cover_build.problems as
 
 Questions for Codex: is the rule that ties a figure to its label strict enough, and should the unquoted class be repaired? Is 0.6 the right line between relevance and novelty? Archit wants saved artwork used as inspiration unless rights permit, and no rights are recorded, so the new brief sets `chose` to null; the check "Artwork 60/40" in carousel.py still asks for a saved picture as the cover's base in 60% of posts. Recent covers already do without. Should that check count a named reference instead?
 
-Next, waiting for Archit: Archit's own choice on each story, then a comparison with Opus's. A further paid creative trial of the new brief needs separate approval. No production switch before that. Questions for Codex on the sixth round: is the pledges patch narrow enough, and should agrees and promises follow, and should the unused cover layouts be dropped rather than merged?
+Next, waiting for Archit: approval of the interior trial (three Opus calls, about 64,000 to 67,000 tokens, no pictures). No production switch before that. Questions for Codex on the sixth round: is the pledges patch narrow enough, and should agrees and promises follow, and should the unused cover layouts be dropped rather than merged?
 
 ### How Loved, Fine and Wrong would teach the selection (design only, nothing built)
 
