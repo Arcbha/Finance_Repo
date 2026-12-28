@@ -1,0 +1,133 @@
+diff --git a/engine/test_totals_check.py b/engine/test_totals_check.py
+new file mode 100644
+index 00000000..65c5ddce
+--- /dev/null
++++ b/engine/test_totals_check.py
+@@ -0,0 +1,38 @@
++"""parts and totals: reports, never blocks"""
++import totals_check as T
++
++RBI = [("F01", "India's reserves fell by $1.17 billion to $700.87 billion in the week", "OK"),
++       ("F02", "Gold reserves declined by $2.089 billion to $93.289 billion", "OK"),
++       ("F03", "Foreign currency assets increased by $920 million to $584.629 billion", "OK"),
++       ("F04", "Special Drawing Rights fell by $133 million to $18.224 billion", "OK"),
++       ("F05", "The reserve position with the IMF rose by $129 million to $4.726 billion", "DROPPED")]
++
++
++def facts(rows=RBI, **change):
++    return [{"id": i, "text": change.get(i, t), "status": s} for i, t, s in rows]
++
++
++def test_the_real_reserves_story_names_the_dropped_part():
++    assert T.check(facts()) == [{"total": "F01", "parts": ["F02", "F03", "F04", "F05"], "says": "a part was dropped", "dropped": ["F05"], "gap": 3e6}]
++
++
++def test_all_parts_kept_adds_up():
++    assert T.check([{**f, "status": "OK"} for f in facts()])[0]["says"] == "adds up"
++
++
++def test_a_wrong_move_is_reported():
++    got = T.check(facts(F02="Gold reserves declined by $2.980 billion to $93.289 billion"))
++    assert got[0]["says"] == "moves differ"
++
++
++def test_unrelated_facts_are_left_alone():
++    assert T.check(facts(RBI[:3])) == []
++    assert T.check([{"id": "a", "text": "Profit rose by ₹10 crore to ₹90 crore", "status": "OK"},
++                    {"id": "b", "text": "Exports rose by $10 million to $90 million", "status": "OK"}]) == []
++    assert T.check([]) == [] and T.check([{"id": "a"}]) == []
++
++
++def test_indian_units():
++    rows = [("a", "Total income rose by ₹30 crore to ₹1,000 crore", "OK"), ("b", "Retail rose by ₹50 crore to ₹700 crore", "OK"),
++            ("c", "Exports fell by ₹20 crore to ₹300 crore", "OK")]
++    assert T.check(facts(rows)) == [{"total": "a", "parts": ["b", "c"], "says": "adds up", "dropped": [], "gap": 0.0}]
+diff --git a/engine/totals_check.py b/engine/totals_check.py
+new file mode 100644
+index 00000000..194bf0ff
+--- /dev/null
++++ b/engine/totals_check.py
+@@ -0,0 +1,83 @@
++#!/usr/bin/env python3
++"""engine/totals_check.py — do the parts of a total add up, and was one of them dropped?
++
++OFF BY DEFAULT: nothing in the engine calls this file, and it never blocks. It reports; a person or the planner decides.
++
++    python3 engine/totals_check.py <slug>      from studio/carousels/<slug>/facts.json
++    python3 engine/totals_check.py --all       every saved post
++
++It reads facts of one form: something rose or fell BY an amount TO a level (evening-2026-12-27-v2: reserves fell by $1.17 billion to
++$700.87 billion). When the levels of two or more facts add up to the level of another, those are its parts. Three answers:
++  adds up             the parts give the total, for the levels and for the moves
++  a part was dropped  they do so only with a fact the engine marked DROPPED or HOLD: a slide that lists the parts would not add up
++  moves differ        the levels add up and the moves don't: one figure is wrong or of another period
++Facts that never add up to anything are left alone. Silence means "nothing to say", never "checked and right".
++"""
++import json, re, sys
++from itertools import combinations
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++UNIT = {"million": 1e6, "mn": 1e6, "billion": 1e9, "bn": 1e9, "trillion": 1e12, "crore": 1e7, "cr": 1e7, "lakh crore": 1e12, "lakh": 1e5}
++MONEY = r"(₹|rs\.?|\$|usd|inr|€)\s?([\d,]+(?:\.\d+)?)\s?(lakh crore|million|billion|trillion|crore|lakh|mn|bn|cr)\b"
++MOVE = re.compile(rf"\b(rose|risen|increased|gained|grew|climbed|jumped|up|fell|fallen|declined|decreased|dropped|slipped|down)\b[^.;$₹€]{{0,25}}?\bby {MONEY}"
++                  rf"[^.;$₹€]{{0,12}}?\bto {MONEY}", re.I)
++DOWN = {"fell", "fallen", "declined", "decreased", "dropped", "slipped", "down"}
++MOST = 9                        # facts of one currency compared; more would take long and match by luck
++
++
++def amount(num, unit):
++    """value and how far rounding may have moved it"""
++    num = num.replace(",", "")
++    places = len(num.partition(".")[2])
++    return float(num) * UNIT[unit.lower()], .5 * 10 ** -places * UNIT[unit.lower()]
++
++
++def moves(facts):
++    out = []
++    for f in facts:
++        m = MOVE.search(f.get("text", ""))
++        if not m:
++            continue
++        (by, e1), (to, e2) = amount(m[3], m[4]), amount(m[6], m[7])
++        cur = "₹" if m[5].lower().rstrip(".") in ("₹", "rs", "inr") else "€" if m[5] == "€" else "$"
++        out.append({"id": f.get("id"), "used": f.get("status") == "OK", "cur": cur, "by": -by if m[1].lower() in DOWN else by, "to": to, "e_by": e1, "e_to": e2})
++    return out
++
++
++def close(total, parts, key, err):
++    return abs(total[key] - sum(p[key] for p in parts)) <= total[err] + sum(p[err] for p in parts)
++
++
++def check(facts):
++    """one answer a total: {"total", "parts", "says", "dropped", "gap"}"""
++    out = []
++    for cur in "$₹€":
++        rows = [r for r in moves(facts) if r["cur"] == cur][:MOST]
++        for t in rows:
++            rest = [r for r in rows if r is not t and r["to"] < t["to"]]
++            sets = [c for n in range(2, len(rest) + 1) for c in combinations(rest, n) if close(t, c, "to", "e_to")]
++            if not sets:
++                continue
++            best = max(sets, key=lambda c: (close(t, c, "by", "e_by"), all(p["used"] for p in c), len(c)))
++            lost = [p["id"] for p in best if not p["used"]]
++            says = "moves differ" if not close(t, best, "by", "e_by") else "a part was dropped" if lost else "adds up"
++            out.append({"total": t["id"], "parts": [p["id"] for p in best], "says": says, "dropped": lost, "gap": round(t["by"] - sum(p["by"] for p in best), 2)})
++    return out
++
++
++def main(argv):
++    if not argv:
++        print(__doc__.split("\n\n")[2]); return 2
++    base = ROOT / "studio/carousels"
++    files = sorted(base.glob("*/facts.json")) if argv[0] == "--all" else [base / argv[0] / "facts.json"]
++    for p in files:
++        if not p.exists():
++            print(f"{p.parent.name}: no facts.json"); return 2
++        for r in check(json.loads(p.read_text()).get("facts", [])):
++            print(f"{p.parent.name}: {r['total']} = {' + '.join(r['parts'])}: {r['says']}" + (f" ({', '.join(r['dropped'])})" if r["dropped"] else ""))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
