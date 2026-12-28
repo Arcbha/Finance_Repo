@@ -6991,9 +6991,9 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-28T07:29:50+00:00",
-   "updated_at": "2026-12-28T09:47:45+00:00",
-   "revision": 5,
-   "key": "a7c9a4a3f8178e62",
+   "updated_at": "2026-12-28T12:47:54+00:00",
+   "revision": 6,
+   "key": "46a802833e98dcd3",
    "files": {
     "patches": [
      "proposed-patches/A2-20261228-creative-direction-review/artwork-shortlist.patch",
@@ -7009,7 +7009,8 @@
      "benchmarks/A2-20261228-creative-direction-review/sample-palettes.json",
      "benchmarks/A2-20261228-creative-direction-review/sample_pages.py",
      "benchmarks/A2-20261228-creative-direction-review/slide-lines.json",
-     "benchmarks/A2-20261228-creative-direction-review/stories.json"
+     "benchmarks/A2-20261228-creative-direction-review/stories.json",
+     "benchmarks/A2-20261228-creative-direction-review/trial-answers.json"
     ]
    },
    "events": [

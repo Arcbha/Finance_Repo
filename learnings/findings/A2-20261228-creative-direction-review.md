@@ -7,11 +7,11 @@ category: editorial
 main_commit: 5fe6a8fddf63f791ea67811c56aa89a95687b6ff
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-28T09:47:45+00:00
-revision: 5
+updated: 2026-12-28T12:47:54+00:00
+revision: 6
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, fifth milestone, 28 December 2026: three type layouts for covers and the inner slides from one line a slide are built offline, switched off and without a caller. The three patches here replace the earlier ones and are for review; production integration, workflow changes and paid tests wait.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, sixth milestone, 28 December 2026: the approved trial of three Opus creative calls has run once. The three patches here replace the earlier ones and are for review; production integration and picture purchases wait.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -52,7 +52,25 @@ Fifth round (offline; saved facts of the unseen stories, public archive pictures
 - The brief with the new line forms is 16,943 characters against 16,998 today.
 - Seen on main, not fixed: compose.section writes `<div class=cz-picbox full>` and `<div class=cz-picbox small>` without quotes, so `full` and `small` become attributes and their CSS never applies. 33 of the 105 saved slides.html files hold it. The layouts "full-bleed-caption" and "corner-stack" are therefore drawn as an ordinary picture above the words. Quoting the class changes how saved posts are drawn, so it needs a decision, not a quick fix.
 
+Sixth round (three real Opus calls, one a story, actual saved posts as input, answers unedited in trial-answers.json; no picture bought, so ideas and layout are judged, not finished covers). Stories: midday-2026-12-25-v2, evening-2026-12-26-v3, midday-2026-12-26-v7, the newest finished posts in each class I had never written a direction for. The shortlist code had been run over the last 30 posts before, these included.
+- Tokens: 21,659, 21,352 and 21,426, together 64,437. The paid creative calls of the same posts: 21,620, 21,688 and 22,312, together 65,620. No retry, no repair. Two earlier starts of the workflow stopped before any request (sign-in name, allowance page).
+- Checks of creative_director.direct replayed on both sets: all three old answers and two of three new ones pass at first answer. The India-EU answer is refused: "EU pledges steadier access for Indian service firms" names no event (E-244). I read that as a false alarm; the old headline passed because it held the figure 144. In production it would have caused a repair request.
+- References: six options named six different saved pictures; the three old artwork-led options all named 20261128-191440-shots-43. Three of the six shaped the idea, three lent a detail only.
+- Inner slides asked for: 16 PICTURE, 2 SCALE, no PAGE, CHART or TYPE ONLY. One SCALE was drawn. The other (144 against 102 subsectors) was wrongly refused by inner_slides.stands because its label said "where"; corrected, with a test. As run 17 inner pictures would be bought against 18, about $0.018 less over three posts. The earlier $0.05 a post is not supported.
+- None of the six covers used cover_layouts.py. All headlines are 96 px.
+- Continuity: the cover's object returns on slides 2, 3, 4 (Sebi), 3, 5, 7 (India-EU) and 3 (Karur Vysya); before, on slide 3 only.
+- MY ERROR: the new brief listed the finished posts' inner pictures, which today's brief does not. Eight of the 16 pictures repeat a listed subject. The interior result is therefore partly spoiled. The list is removed; that brief has not been tried with Opus.
+- One direction asked for a documentary photograph of the real NSE building. Archit's rule against that was missing from the brief and is now in it.
+- Accuracy: cover_layouts.misread raised nothing on the six covers. Opus wrote 14 CHECK lines. Three touch the finished posts: slide 2 of the Sebi post names the Nifty 50 and Sensex where the OK fact says benchmark constituents; slide 3 of Karur Vysya says access was restored, which only a HOLD fact says; slide 7 says Indian Bank blamed maintenance, which no listed fact says. They may be right in the articles; not checked.
+- My judgement on the ideas: trial better for Sebi (order desk in ice) and Karur Vysya (pause sign in a phone-shaped doorway), today's container better for India-EU.
+
+Layout fault, investigated: 46 slides in 34 of 105 saved posts carry the unquoted class. Four of them redrawn with the quotes repaired were worse: the text box covered part of the picture on three and hid the subject on two. Archit and Codex agreed to retire "full-bleed-caption" and "corner-stack" for future posts and leave saved posts alone. Not done: it changes main.
+
+Figure ownership: a label with a figure on a cover needs `who`, in its fact's words, and is checked with inner_slides.stands. The wider check of owner and direction in cover lines gave 5 alarms on 65 production lines, all of which looked false, so it stays advisory.
+
 ## Reproduction
+Sixth round: trial-answers.json holds the three answers. Pass each through creative_director.extract, offered_ids, normalize and problems, and its strategy through inner_slides.plan.
+
 Fifth round: apply the three patches, then `python3 engine/inner_slides.py <post folder>` says what each SLIDE line would do and how many pictures need not be bought; `python3 engine/cover_layouts.py spec.json color.json facts.json out/` checks a cover spec and writes its page. slide-lines.json holds the four stories' lines and covers.json the four cover specs.
 
 Fourth round: apply the patches, then `python3 engine/artwork_brief.py compare evening-2026-12-27-v2 --out /tmp/x`. It writes both briefs and the sheet and calls no model. pages-round-three.json gives every page of the third round as measured: words, sizes, boxes, colours and the public source of each picture.
@@ -118,7 +136,7 @@ What integration would have to change (none of it done): cover_build.problems as
 
 Questions for Codex: is the rule that ties a figure to its label strict enough, and should the unquoted class be repaired? Is 0.6 the right line between relevance and novelty? Archit wants saved artwork used as inspiration unless rights permit, and no rights are recorded, so the new brief sets `chose` to null; the check "Artwork 60/40" in carousel.py still asks for a saved picture as the cover's base in 60% of posts. Recent covers already do without. Should that check count a named reference instead?
 
-Next, waiting for Archit: a paid test of the creative call alone, on stories already built, to see whether Opus writes SLIDE lines and layouts that pass. Nothing else is worth building before that answer.
+Next, waiting for Archit: buying the pictures of the three covers Opus chose (about $0.07) to see whether the ideas hold once drawn. No production switch before that. Questions for Codex on the sixth round: should E-244 accept pledges, agrees and promises as events, and should the unused cover layouts be dropped rather than merged?
 
 ### How Loved, Fine and Wrong would teach the selection (design only, nothing built)
 
@@ -141,13 +159,13 @@ What stands in the way: 19 ratings exist. Seven carry a colour verdict (six Love
 Offline test before use: hide the newest third of the ratings, learn from the rest, and check that Loved covers score above Wrong ones. If they don't, it stays off.
 
 ## Expected improvement
-Estimated, not measured: about $0.05 less per post if half of six inner pictures are no longer bought ($0.018 to $0.020 each); more when a cover is made in code. Tokens level for the creative call, slightly lower for DeepSeek. The fourth round's 3% smaller input is an estimate from a fit, not a measured call.
+Measured in the trial: creative tokens 2% lower, inside normal variation, and one inner picture in 18 saved, under $0.01 a post. The earlier estimate of $0.05 is withdrawn. Tokens level for the creative call, slightly lower for DeepSeek. The fourth round's 3% smaller input is an estimate from a fit, not a measured call.
 
 ## Risks
 New templates may cause more layout repairs at first. Data-led posts can become a habit of their own and are cooler than the illustrated covers. Labels are one reader's judgement. Sample photos need licence and credit confirmed before any published use.
 
 ## Tests
-92 new tests pass (39 for the shortlist and totals, 8 for the brief, 45 for the layouts and inner slides), and the existing cover_build tests with them. The earlier modules are also checked for having no caller and that no call is made. The full suite was not run: only new files were added. The samples of the first two rounds were rendered offline and checked by eye. Proposed: replay ten saved stories with all switches off (output must be identical), then one switch at a time on saved answers, then five stories old and new, which is paid (about $1.10) and needs Archit's approval.
+Sixth round: 90 tests of the brief, the shortlist, the layouts and the inner slides pass after the corrections, two of them new. Fifth round: 92 new tests pass (39 for the shortlist and totals, 8 for the brief, 45 for the layouts and inner slides), and the existing cover_build tests with them. The earlier modules are also checked for having no caller and that no call is made. The full suite was not run: only new files were added. The samples of the first two rounds were rendered offline and checked by eye. Proposed: replay ten saved stories with all switches off (output must be identical), then one switch at a time on saved answers, then five stories old and new, which is paid (about $1.10) and needs Archit's approval.
 
 ## Related
 The pictures themselves can't be stored here, because this area takes text files only. The published slides are in the repository.

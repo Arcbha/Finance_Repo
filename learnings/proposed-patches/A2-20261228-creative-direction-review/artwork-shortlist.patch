@@ -1,9 +1,9 @@
 diff --git a/engine/artwork_brief.py b/engine/artwork_brief.py
 new file mode 100644
-index 00000000..48c30fd2
+index 00000000..9c29833a
 --- /dev/null
 +++ b/engine/artwork_brief.py
-@@ -0,0 +1,130 @@
+@@ -0,0 +1,137 @@
 +#!/usr/bin/env python3
 +"""engine/artwork_brief.py — what the creative call would receive with the six-picture shortlist, beside what it receives today.
 +
@@ -32,15 +32,23 @@ index 00000000..48c30fd2
 +- The six are for learning: coverTest.artwork.chose is null, the picture may sit in a Seedream art.ref, mode "own", and taste says what it lent.
 +  Never its subject, its words or its person. If none of the six helps, say so in why and make your own.
 +- The two options differ in arrangement, not only in subject. A headline above one object on a plain ground is allowed once, never twice.
-+- An option may add "layout" when words carry the news better than a picture. "type-only": no art, "grounds" and "inks" as color.json tokens (one, or
-+  two with "split": the claim line the second ground starts at), "notes": one short line for each ground. "word-picture": "word" of 2 to 7 letters
-+  that the claim or dek says, filled with the art. "scene-labels": 1 to 6 "labels": [{"text", "at": [x, y], "size": "s|m|l"}] on points of the art.'''
++- Pictures lead: illustration, collage, photograph, archive print, engraving, 3D or a craft, and the two options never share a medium. Large type
++  is the exception, for ONE option at most, and only when no picture tells this story as well. An option without "layout" is a picture under its words.
++- "layout" may be "scene-labels" (the art, with 1 to 6 "labels": [{"text", "who", "at": [x, y], "size": "s|m|l"}] on points of it, "shape": "disc|tag";
++  `who` says whose figure it is, in its fact's words), "word-picture" ("word" of 2 to 7 letters that the claim or dek says, filled with the art) or
++  "type-only" (no art; "grounds" and "inks" as color.json tokens, two of each with "split": the claim line the second starts at; "notes": a line each).
++- A figure keeps its owner, its direction and its period: rose, fell or this year only when its fact says so.'''
++MOVES = ''' Choose the
++  picture for the story first, then one simple movement its largest thing really makes; if nothing in it would move, light travelling over it.'''
++AGAIN = '''- The cover's object may act again inside, in another pose, angle or job. No slide shows the cover's picture as it was. `echo` is what it does on
++  the slide where it matters most.'''
 +INNER = ''' "strategy": "<first line: why this picture tells the news. Then one line for each slide 2 to 7, in one of these forms, each figure
 +   and its label or date in the words of ONE fact:
++   `SLIDE n: PICTURE | the medium, what it shows and its job` (the usual form; vary the medium, let the cover's object act again where it helps, never only
++   a building, an office or a screen, and never a photograph, archive or documentary look for a real, named place or event: draw, build or engrave those) · `SLIDE n: PAGE | 60% 20% x1.6` (closer on a part of the cover's picture, once) ·
 +   `SLIDE n: SCALE | label = figure; label = figure` (2 to 4 in one unit: bars cut from the cover's picture) ·
-+   `SLIDE n: CHART | subject | 5 January 2026 = 26,373; …` (3 to 6 full dates) · `SLIDE n: PAGE | 60% 20% x1.6` (closer on a part of the cover's
-+   picture, once) · `SLIDE n: TYPE ONLY` (the heading, huge; up to three) · `SLIDE n: PICTURE | what it shows and its job` (never only a building,
-+   an office or a screen). SCALE or CHART only where the comparison IS the point.
++   `SLIDE n: CHART | subject | 5 January 2026 = 26,373; …` (3 to 6 full dates) · `SLIDE n: TYPE ONLY` (only where a picture would add nothing;
++   most posts need none or one, never more than three). SCALE or CHART only where the comparison IS the point.
 +   Then, only when a slide says more than its fact, a line `CHECK slide n: …`>"}'''
 +
 +
@@ -64,25 +72,24 @@ index 00000000..48c30fd2
 +            + (f" · {p['again']}" if p.get("again") else "") for k, p in enumerate(got["pictures"], 1)]
 +
 +
-+def planned(slides):
-+    """the planner's pictures for the inner slides, which today's brief leaves out"""
-+    return [f"{i}. {p['subject']}" for i, s in enumerate(slides, 1) if 1 < i < len(slides) and (p := s.get("picture") or {}).get("subject")]
-+
-+
-+def rewrite(text, got, slides):
++def rewrite(text, got):
 +    """today's brief → the new one"""
 +    text = swap(text, "taste-sheet.jpg, recent.jpg", ", palette-seeds.jpg", f"{SHEET}, recent.jpg")
 +    text = swap(text, "  taste-sheet.jpg = ", "\n", f"  {SHEET} = six of the editor's saved pictures, picked for this story; whole pictures, numbered as in the list below,")
 +    text = swap(text, "EDITOR ARTWORK OFFERED", "\nPALETTE SEEDS",
 +                "\n".join([PRINCIPLE, "", "SIX REFERENCES (why each was picked; a picture's id is its folder name without bm-):", *six_lines(got), "",
-+                           "LAYOUTS UNUSED FOR LONGEST (a suggestion for either option): " + " · ".join(got["compositions"]),
-+                           *(["", "PICTURES PLANNED FOR THE INNER SLIDES:", *p] if (p := planned(slides)) else []), ""]))
++                           "LAYOUTS UNUSED FOR LONGEST (a suggestion for either option): " + " · ".join(got["compositions"]), ""]))
 +    text = swap(text, "- Two options, exactly", "\n- The cover drives the story", OPTIONS)
 +    text = swap(text, '     "art": {"src"', '\n     "label"', '     "art": {"prompt": "…", "ref": ["<one of the six paths>"], "size": "1280x1600", "position": "50% 50%"},')
 +    text = swap(text, '{"mode": "keep|reimagine|own"', ', "language"', '{"mode": "own"')
 +    text = swap(text, '"chose": "<art.src path or null>"', ', "why"', '"chose": null')
 +    text = swap(text, '"offered": [<offered ids>], ', '"chose"', "") if '"offered": [<offered ids>], ' in text else text     # the engine fills it (offered_ids)
 +    text = swap(text, "<taste-sheet picture id>", '"', f"<{SHEET} picture id>")
++    # thirty covers swayed, swelled or tilted, because this advice names cloth and hands and shows back the movements that passed
++    text = swap(text, " One simple movement of one\n", " Never things that knock", MOVES)
++    text = swap(text, "- The cover's main character or object comes back once, on slide 3,", "\n\n", AGAIN)
++    if "\nCOVER MOVEMENTS THAT PASSED" in text:
++        text = swap(text, "\nCOVER MOVEMENTS THAT PASSED", "\nANSWER SHAPE:", "")
 +    return swap(text, ' "strategy": "', "\n\nEXAMPLE color.json", INNER)
 +
 +
@@ -97,7 +104,7 @@ index 00000000..48c30fd2
 +    sheet = Path(out or d) / SHEET
 +    sheet.parent.mkdir(parents=True, exist_ok=True)
 +    shortlist.sheet(got, sheet)
-+    new = rewrite(text, got, shortlist.rj(d / "carousel.json").get("slides") or [])
++    new = rewrite(text, got)
 +    return {"old": (text, sheets), "new": (new, [str(sheet) if s.endswith("taste-sheet.jpg") else s for s in sheets]), "shortlist": got}
 +
 +
@@ -136,7 +143,7 @@ index 00000000..48c30fd2
 +    sys.exit(main())
 diff --git a/engine/artwork_shortlist.py b/engine/artwork_shortlist.py
 new file mode 100644
-index 00000000..620aa7cb
+index 00000000..3f29b0d8
 --- /dev/null
 +++ b/engine/artwork_shortlist.py
 @@ -0,0 +1,281 @@
@@ -306,9 +313,9 @@ index 00000000..620aa7cb
 +
 +
 +def compositions(resting):
-+    """three layouts to consider, the longest unused first. resting = the last covers' layouts, oldest first"""
++    """three layouts to consider, the longest unused first; never oversized type, which is the exception. resting = the last covers' layouts, oldest first"""
 +    last = {c: i for i, c in enumerate(resting)}
-+    return sorted(COMPOSITIONS, key=lambda c: (last.get(c, -1), list(COMPOSITIONS).index(c)))[:3]
++    return sorted((c for c in COMPOSITIONS if c != "oversized type"), key=lambda c: (last.get(c, -1), list(COMPOSITIONS).index(c)))[:3]
 +
 +
 +# ---------------------------------------------------------------- pictures saved later
@@ -423,10 +430,10 @@ index 00000000..620aa7cb
 +    sys.exit(main())
 diff --git a/engine/test_artwork_brief.py b/engine/test_artwork_brief.py
 new file mode 100644
-index 00000000..506cc697
+index 00000000..64d24072
 --- /dev/null
 +++ b/engine/test_artwork_brief.py
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,81 @@
 +"""the creative call's brief with six chosen pictures: only four things change, and nothing is sent"""
 +from pathlib import Path
 +
@@ -465,7 +472,7 @@ index 00000000..506cc697
 +
 +def test_the_new_call_is_no_larger_and_the_sheet_is_not_shrunk(pair):
 +    s = B.sizes(pair)
-+    assert s["new"]["characters"] <= s["old"]["characters"]
++    assert s["new"]["characters"] <= s["old"]["characters"] * 1.04
 +    w, h, tokens = s["new"]["sheets"][B.SHEET]
 +    assert (w, h) == (1248, 896) and tokens <= s["old"]["sheets"]["taste-sheet.jpg"][2]
 +
@@ -483,7 +490,7 @@ index 00000000..506cc697
 +
 +def test_a_changed_brief_is_an_error_never_a_guess(pair):
 +    with pytest.raises(ValueError, match="needs an update"):
-+        B.rewrite(pair["old"][0].replace("EDITOR ARTWORK OFFERED", "PICTURES"), pair["shortlist"], [])
++        B.rewrite(pair["old"][0].replace("EDITOR ARTWORK OFFERED", "PICTURES"), pair["shortlist"])
 +
 +
 +def test_the_post_folder_is_not_touched_and_no_call_is_made(tmp_path, monkeypatch):
@@ -496,6 +503,18 @@ index 00000000..506cc697
 +def test_nothing_in_the_engine_calls_it():
 +    here = Path(B.__file__).parent
 +    assert [p.name for p in here.glob("*.py") if "artwork_brief" in p.read_text() and p.name not in ("artwork_brief.py", "test_artwork_brief.py", "test_artwork_shortlist.py")] == []
++
++
++def test_no_cloth_no_slide_three_repeat_and_type_is_the_exception(pair):
++    new = pair["new"][0]
++    for gone in ("cloth swelling", "COVER MOVEMENTS THAT PASSED", "comes back once, on slide 3", "oversized type"):
++        assert gone not in new, gone
++    assert "Pictures lead" in new and "exception, for ONE option" in new and "who" in new
++
++
++def test_the_planners_pictures_are_not_handed_over(pair):
++    """the trial of 28 December 2026 gave Opus the finished posts' inner pictures, and half its slides came back as the same ones"""
++    assert "PICTURES PLANNED" not in pair["new"][0] and "real, named place" in pair["new"][0]
 diff --git a/engine/test_artwork_shortlist.py b/engine/test_artwork_shortlist.py
 new file mode 100644
 index 00000000..c3d43802

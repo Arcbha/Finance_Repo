@@ -1,0 +1,905 @@
+{
+ "midday-2026-12-25-v2": {
+  "tokens": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 11924,
+   "output_tokens": 9733
+  },
+  "answer": {
+   "color": {
+    "chosen_by": "colorist",
+    "signals": {
+     "move": "No price move in this story: a regulator's proposal, so the colour carries cold and pause, not rise or fall.",
+     "news": "Sebi proposed on 24 December 2026 to extend the automated PAN freeze to all unpublished price-sensitive news; comments are open until January 14, 2027.",
+     "brand": "Editor bookmark 20261207-172447-shots-30: blue-and-white brushwork inside perforated stamps, cooled here with lilac and a raspberry accent.",
+     "sector": "Ice aqua stands for the freeze; raspberry marks the people and the trade that is held.",
+     "moment": "Midday: clear, even daylight with no dusk and no dark room.",
+     "hook_word": "'freeze' in raspberry on aqua or lilac, with the rest of the claim in violet ink."
+    },
+    "seeds": {
+     "from": "library",
+     "used": [
+      "p0003",
+      "p0469",
+      "p0470"
+     ],
+     "how": "p0003: the lilac is lightened and cooled into the cover a field. p0469: the pink is deepened to raspberry for text and a stronger pink for objects. p0470: the aqua is paled into ice and the blue is pulled to a deep teal for the second accent."
+    },
+    "theme": "ice-aqua-lilac-freeze",
+    "accent": "#DB4C8E",
+    "accent_text": "#8C1D5A",
+    "accent_hi": "#DB4C8E",
+    "counter": "#0B5A73",
+    "counter_text": "#0B5A73",
+    "counter_hi": "#0B5A73",
+    "gain": "#0B5A73",
+    "loss": "#8C1D5A",
+    "ground": [
+     "#F8F9FC",
+     "#E8E0F5",
+     "#DAEFF1"
+    ],
+    "base": "#F8F9FC",
+    "type": "#1B1730",
+    "type_soft": "#4A4463",
+    "scrim": "rgba(248,249,252,0.92)",
+    "hairline": "rgba(27,23,48,0.16)",
+    "roles": {
+     "lilac": {
+      "hex": "#D9CCF0",
+      "role": "cover a FIELD behind the stamps and the words; ink and raspberry both read on it"
+     },
+     "ice": {
+      "hex": "#CDE9EC",
+      "role": "cover c FIELD: the wall and floor of the set, and the tint of the ice"
+     },
+     "pink": {
+      "hex": "#DB4C8E",
+      "role": "OBJECT paint only: a scarf, the telephone in the ice, a ribbon; never small text"
+     },
+     "raspberry": {
+      "hex": "#8C1D5A",
+      "role": "the tension word and accent text"
+     },
+     "teal": {
+      "hex": "#0B5A73",
+      "role": "second accent: dates and labels on inner slides"
+     }
+    },
+    "chromeColors": {
+     "swipe": "#1B1730",
+     "wordmark": "#1B1730",
+     "date": "#1B1730",
+     "note": "Ink chrome on every slide, no box behind Swipe."
+    },
+    "explainer": {
+     "ground": [
+      "#F8F9FC",
+      "#DAEFF1"
+     ],
+     "type": "#1B1730",
+     "type_soft": "#4A4463",
+     "accent_role": "8C1D5A for what is paused",
+     "counter_role": "0B5A73 for dates and start points",
+     "hairline": "rgba(27,23,48,0.16)"
+    },
+    "seedream": "Painterly gouache illustration in cobalt, ice blue and white with one raspberry pink accent, long flowing brush strokes, perforated paper stamp edges, plain flat pale lilac ground, no text, no letters, no logos",
+    "seedream_c": "Real studio set photograph, pale ice-aqua wall and floor, soft even midday light, clear ice with fine cracks and frost, one raspberry pink object, natural skin tones, no text, no letters, no logos",
+    "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.02,noise=alls=3:allf=t",
+    "slides": {
+     "1": {
+      "palette": {
+       "ground": "#CDE9EC",
+       "accent": "#DB4C8E"
+      },
+      "note": "cover c: ice-aqua set, pink telephone in the ice, ink type. cover a: lilac D9CCF0 field, cobalt and white stamps."
+     },
+     "2": {
+      "palette": {
+       "ground": "#F8F9FC",
+       "accent": "#0B5A73"
+      }
+     },
+     "3": {
+      "palette": {
+       "ground": "#E8E0F5",
+       "accent": "#8C1D5A"
+      }
+     },
+     "4": {
+      "palette": {
+       "ground": "#DAEFF1",
+       "accent": "#8C1D5A"
+      }
+     },
+     "5": {
+      "palette": {
+       "ground": "#F8F9FC",
+       "accent": "#0B5A73"
+      }
+     },
+     "6": {
+      "palette": {
+       "ground": "#E8E0F5",
+       "accent": "#0B5A73"
+      }
+     },
+     "7": {
+      "palette": {
+       "ground": "#DAEFF1",
+       "accent": "#8C1D5A"
+      }
+     },
+     "8": {
+      "palette": {
+       "ground": "#F8F9FC",
+       "accent": "#8C1D5A"
+      }
+     }
+    },
+    "rhythm": "1 ice aqua · 2 paper · 3 lilac · 4 aqua · 5 paper · 6 lilac · 7 aqua · 8 paper",
+    "rejected": "Yellow, peach, rose and strong teal grounds rest after the last posts; the black ground of the key picture is a noir ground; the savanna oranges are too warm for a freeze.",
+    "approved": [
+     "#1B1730",
+     "#4A4463",
+     "#D9CCF0",
+     "#CDE9EC",
+     "#F8F9FC",
+     "#E8E0F5",
+     "#DAEFF1",
+     "#DB4C8E",
+     "#8C1D5A",
+     "#0B5A73"
+    ]
+   },
+   "cover_spec": {
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The frosted family stamps",
+      "idea": "A company employee and two close relatives appear as a set of perforated stamps, all touched by the same frost: the freeze reaches the staff member and the family.",
+      "beats": "The large frosted portrait first, then the two relatives beside it, then the claim and the dek below.",
+      "alt": "Three perforated stamps in blue and white: a large portrait of an Indian office worker and two smaller portraits of relatives, with frost on their hair and scarves.",
+      "art": {
+       "prompt": "Painterly gouache illustration on a plain flat pale lilac ground, hex D9CCF0. In the upper half of the frame only, between 11 and 49 percent of the height, an asymmetric set of three perforated paper stamps: one large stamp on the left with the profile portrait of an Indian woman office worker wearing a plain lanyard, and two smaller stamps stacked on the right, one with an older Indian man, one with a young Indian man, her relatives. All fictional people. Cobalt, ice blue and white long flowing brush strokes, hair and scarves streaming sideways in a cold wind and turning to frost crystals at the ends, one raspberry pink scarf on the woman. Crisp perforated edges, soft small shadows. The whole lower half is empty flat pale lilac. The stamps carry no writing. No text, no letters, no numbers, no logos.",
+       "ref": [
+        "studio/artwork/bm-20261207-172447-shots-30/01.jpg"
+       ],
+       "size": "1280x1600",
+       "position": "50% 50%"
+      },
+      "label": {
+       "text": "25 December · Midday",
+       "x": 60,
+       "y": 712,
+       "size": 28
+      },
+      "claim": {
+       "lines": [
+        "Sebi seeks wider",
+        "trading *freeze*",
+        "for company staff"
+       ],
+       "x": 60,
+       "y": 778,
+       "w": 900,
+       "size": 96,
+       "ink": "type",
+       "emph": "accent_text"
+      },
+      "dek": {
+       "lines": [
+        "Some staff and close relatives would pause",
+        "trades in their company’s shares. The draft",
+        "covers all unpublished price-sensitive news."
+       ],
+       "x": 60,
+       "y": 1098,
+       "w": 972,
+       "size": 44,
+       "ink": "type"
+      },
+      "coverTest": {
+       "mode": "own",
+       "language": {
+        "medium": "painterly gouache illustration in perforated stamps",
+        "kept": "the stamp set, the perforated edges and the blue-and-white flowing brushwork",
+        "fresh": "an uneven set with one large stamp and two small ones, people instead of animals, frost, a lilac field and one raspberry scarf"
+       },
+       "artwork": {
+        "chose": null,
+        "why": "The stamp set shows separate people as one linked group, which suits a rule for staff and their immediate relatives. Its animals and words are left out.",
+        "taste": {
+         "from": "20261207-172447-shots-30",
+         "took": "portraits held in perforated stamps, painted in cobalt and white with long wind-blown strokes"
+        }
+       }
+      },
+      "motion": {
+       "action": "The woman's long hair and raspberry scarf stream sideways in a steady cold wind, rising and settling in one slow repeating wave inside her large stamp.",
+       "still": "The stamps, their edges, the faces, the lilac ground and all the text fields stay still."
+      },
+      "echo": {
+       "element": "the woman office worker in the large stamp",
+       "s3": "She stands beside several closed news folders as frost spreads from the first folder across all the others."
+      }
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The order desk in ice",
+      "idea": "A trading desk is sealed inside a huge block of clear ice while an employee and a relative stand beside it with their hands off: the trade has to wait.",
+      "beats": "The claim on the pale wall, then the pink telephone deep in the ice, then the two people waiting, then the dek on the floor.",
+      "alt": "A desk with a pink telephone and a keyboard frozen inside a large block of ice, with an Indian office worker and an older relative standing beside it.",
+      "art": {
+       "prompt": "Surreal full-bleed photograph of a real studio set, wide view, pale ice-aqua wall and matching smooth floor, hex CDE9EC, soft even midday light. In the middle band of the frame, between 41 and 77 percent of the height, a huge clear block of ice stands right of centre and spans more than half the width. Sealed inside it are a small office desk, a raspberry pink desk telephone, a blank keyboard and an office chair, seen sharply through the ice with fine cracks and frosted edges. To the left of the block stand a fictional Indian woman office worker in a violet shirt with a blank lanyard and an older Indian man, her relative, both with hands at their sides, looking at the ice. Low cold vapour rolls off the block close to its base. The top 40 percent is empty plain wall and the bottom 20 percent is empty plain floor. Natural skin tones, realistic ice. No text, no letters, no numbers, no logos, no screens.",
+       "ref": [],
+       "size": "1280x1600",
+       "position": "50% 50%"
+      },
+      "label": {
+       "text": "25 December · Midday",
+       "x": 60,
+       "y": 150,
+       "size": 28
+      },
+      "claim": {
+       "lines": [
+        "Sebi seeks wider",
+        "trading *freeze*",
+        "for company staff"
+       ],
+       "x": 60,
+       "y": 222,
+       "w": 900,
+       "size": 96,
+       "ink": "type",
+       "emph": "accent_text"
+      },
+      "dek": {
+       "lines": [
+        "Some staff and close relatives would pause",
+        "trades in their company’s shares. The draft",
+        "covers all unpublished price-sensitive news."
+       ],
+       "x": 60,
+       "y": 1090,
+       "w": 972,
+       "size": 44,
+       "ink": "type"
+      },
+      "coverTest": {
+       "mode": "own",
+       "language": {
+        "medium": "surreal studio set photograph",
+        "kept": "light that travels through and along one solid object",
+        "fresh": "a full scene with people, a desk sealed in ice, a pale aqua room, and the words split between wall and floor"
+       },
+       "artwork": {
+        "chose": null,
+        "why": "The story leads here: the headline word is freeze, so a trading desk is literally frozen. The key picture lent only its way of lighting a solid object; its black ground is left out.",
+        "taste": {
+         "from": "20261130-173110-shots-02",
+         "took": "coloured light sliding along the edges of one heavy, solid object"
+        }
+       }
+      },
+      "motion": {
+       "action": "Cold white vapour rolls slowly down the faces of the ice block and curls at its base in a steady repeating cycle, while soft light travels through the ice.",
+       "still": "The ice block, the desk inside it, the two people, the wall, the floor and all the text fields stay still."
+      },
+      "echo": {
+       "element": "the ice from the frozen order desk",
+       "s3": "Frost spreads from one closed results folder across a row of other company news folders on a desk."
+      }
+     }
+    ],
+    "chosen": "c",
+    "why": "A trading desk sealed in ice shows the pause at phone size before a word is read, and the two people beside it show who is affected. Option a is the softer, illustrated alternative and shows the family link more than the trade."
+   },
+   "strategy": "A trading desk frozen in ice, with an employee and a relative standing back, shows Sebi's proposed pause on trades and who it would cover.\nSLIDE 2: PICTURE | archive-style print of a stock exchange trading hall, wide and full of desks, with a thin rim of frost along the front rail; it shows the broad market of listed companies the July start would reach\nSLIDE 3: PICTURE | close photograph from above of a desk where frost spreads from one closed results folder across a row of other blank news folders; it shows the pause reaching beyond financial results\nSLIDE 4: PICTURE | 3D render of a cabinet with many small drawers, one sealed in ice and the others free to open; it shows that only one company's shares are blocked\nSLIDE 5: PICTURE | daylight photograph of hands unwrapping a blank new company nameplate beside a doorway, raspberry ribbon falling away; it shows a newly listed company\nSLIDE 6: PICTURE | layered paper-cut collage of two groups of company staff at one entrance, the first walking in and the second waiting behind a line; it shows the second group starting later\nSLIDE 7: PICTURE | fine engraving with a raspberry tint, close view of hands sealing a marked-up draft into a large envelope; it shows feedback being sent to Sebi\nCHECK slide 1: 'some staff' stands for designated persons and 'close relatives' for immediate relatives in F01.\nCHECK slide 2: F04 says 'excluding benchmark constituents'; it does not name the Nifty 50 or the Sensex, so confirm both names in the source.\nCHECK slide 3: F01 says all unpublished price sensitive information events; 'beyond financial results' needs the source's line on what the freeze covers today.\nCHECK slide 4: F01 says the PAN is frozen 'at the securities level'; confirm that this means the person's own company only.\nCHECK slide 5: F07 gives the first day of the second quarter following the listing quarter; 'later start' should not be read as later than October 1, 2027.\nCHECK slide 6: F05 says 'the next 1,000 companies'; 'rank just below' is our reading of that phrase."
+  }
+ },
+ "evening-2026-12-26-v3": {
+  "tokens": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 12024,
+   "output_tokens": 9326
+  },
+  "answer": {
+   "color": {
+    "chosen_by": "colorist",
+    "signals": {
+     "move": "No market move in this story: a promise of access with a consent still pending, so the palette is open and calm, neither gain green nor loss red.",
+     "news": "India-EU Free Trade Agreement signed in Brussels on 16 December 2026; the EU has agreed more predictable access to 144 service subsectors; the European Parliament must still give its consent.",
+     "brand": "Editor bookmark 20261207-172447-shots-11: a white cut-out and one bright line over a real landscape, so one loud object colour on a quiet field.",
+     "sector": "Coral is the access route, as object paint only; white is the Indian professional.",
+     "moment": "Evening edition kept in clear daylight, because the last evening covers were peach and lavender.",
+     "hook_word": "'steadier' in deep sea blue on sea glass, about 5:1; the rest of the claim in navy ink, about 12:1."
+    },
+    "seeds": {
+     "from": "library",
+     "used": [
+      "p0041",
+      "p0007"
+     ],
+     "how": "p0041: the coral stays as object paint, and its blue is deepened to 00608A for text. p0007: the pale aqua is lightened to a sea-glass field and the navy darkened to an ink. The cream and peach of p0041 are dropped; shell pink and cool paper are new."
+    },
+    "theme": "sea-glass-coral-walkway",
+    "accent": "#F07167",
+    "accent_text": "#00608A",
+    "accent_hi": "#0A7FB0",
+    "counter": "#00608A",
+    "counter_text": "#A63A32",
+    "counter_hi": "#D9574D",
+    "gain": "#0B6B57",
+    "loss": "#A3253B",
+    "ground": [
+     "#F7FBFC",
+     "#FBE3E6",
+     "#D3ECEE"
+    ],
+    "base": "#F7FBFC",
+    "type": "#10243A",
+    "type_soft": "#40566B",
+    "scrim": "rgba(247,251,252,0.92)",
+    "hairline": "rgba(16,36,58,0.16)",
+    "roles": {
+     "seaglass": {
+      "hex": "#BFE5E6",
+      "role": "Cover FIELD: the sky in option a, the painted wall in option c. Ink type sits on it at about 12:1."
+     },
+     "coral": {
+      "hex": "#F07167",
+      "role": "OBJECT paint only: the walkway, the ladder and the SCALE bars. Never text."
+     },
+     "seablue": {
+      "hex": "#00608A",
+      "role": "The tension word, links and key figures as text."
+     },
+     "shell": {
+      "hex": "#FBE3E6",
+      "role": "Inner ground that warms the run between paper and sea glass."
+     }
+    },
+    "chromeColors": {
+     "swipe": "#10243A",
+     "wordmark": "#10243A",
+     "date": "#10243A",
+     "note": "Ink chrome on every slide, with no box behind Swipe."
+    },
+    "explainer": {
+     "ground": [
+      "#F7FBFC",
+      "#D3ECEE"
+     ],
+     "type": "#10243A",
+     "type_soft": "#40566B",
+     "accent_role": "00608A for key figures and links",
+     "counter_role": "A63A32 for what is still pending",
+     "hairline": "rgba(16,36,58,0.16)"
+    },
+    "seedream": "Handmade photo collage: a real daylight sea landscape with crisp white cut-paper figures and one coral painted-paper structure, visible scissor edges, soft paper shadows, pale sea-glass sky, no text, no letters, no logos",
+    "seedream_c": "Real full-bleed editorial photograph, soft morning daylight, pale sea-glass painted plaster, one coral object, natural skin and fabric texture, no text, no letters, no logos",
+    "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+    "slides": {
+     "1": {
+      "palette": {
+       "ground": "#BFE5E6",
+       "accent": "#F07167"
+      },
+      "note": "Cover a: sea-glass sky, coral walkway, white cut-out, ink type. Cover c: sea-glass wall, coral ladder, ink type."
+     },
+     "2": {
+      "palette": {
+       "ground": "#F7FBFC",
+       "accent": "#00608A"
+      }
+     },
+     "3": {
+      "palette": {
+       "ground": "#FBE3E6",
+       "accent": "#00608A"
+      }
+     },
+     "4": {
+      "palette": {
+       "ground": "#D3ECEE",
+       "accent": "#00608A"
+      }
+     },
+     "5": {
+      "palette": {
+       "ground": "#F7FBFC",
+       "accent": "#00608A"
+      }
+     },
+     "6": {
+      "palette": {
+       "ground": "#FBE3E6",
+       "accent": "#00608A"
+      }
+     },
+     "7": {
+      "palette": {
+       "ground": "#D3ECEE",
+       "accent": "#A63A32"
+      }
+     },
+     "8": {
+      "palette": {
+       "ground": "#F7FBFC",
+       "accent": "#00608A"
+      }
+     }
+    },
+    "rhythm": "1 sea glass · 2 paper · 3 shell · 4 pale sea glass · 5 paper · 6 shell · 7 pale sea glass · 8 paper",
+    "rejected": "Yellow, peach, mauve, indigo and lavender fields, which the last five covers used; EU blue with gold stars, which reads as a flag; cream and tan, a house rule.",
+    "approved": [
+     "#10243A",
+     "#40566B",
+     "#BFE5E6",
+     "#F7FBFC",
+     "#FBE3E6",
+     "#D3ECEE",
+     "#F07167",
+     "#00608A",
+     "#A63A32",
+     "#0B6B57",
+     "#A3253B"
+    ]
+   },
+   "cover_spec": {
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The walkway with one section to go",
+      "idea": "A white paper professional with a laptop bag walks a firm coral walkway over open sea towards a European shore. The last section is not in place yet: access is promised, and consent is pending.",
+      "beats": "First the white walker on the coral line, then the far gabled shore, then the gap before it.",
+      "alt": "Collage of a white paper cut-out professional with a laptop bag walking a coral walkway across a real sea towards European townhouses; the walkway stops just short of the shore.",
+      "art": {
+       "prompt": "Handmade photo collage, vertical 4:5. A real daylight photograph of a wide teal sea with a long rolling swell fills the middle of the frame. A sturdy coral-red painted-paper walkway with handrails and solid posts runs in a bold diagonal from the lower left towards a distant shore of narrow gabled European townhouses at the right, and stops clearly short of the shore, leaving one open gap of water. On the walkway a large flat white cut-paper silhouette of an Indian office professional with a laptop bag on the shoulder strides forward, crisp scissor edges, soft paper shadow. The top 40 percent is a completely empty, smooth pale sea-glass sky, colour #BFE5E6. The bottom 18 percent is a plain torn-paper foreground in the same pale sea-glass colour, empty and flat. All action sits between the two empty areas. No flags, no boats, no birds, no text, no letters, no logos",
+       "ref": [
+        "studio/artwork/bm-20261207-172447-shots-11/01.jpg"
+       ],
+       "size": "1280x1600",
+       "position": "50% 50%"
+      },
+      "label": {
+       "text": "26 December · Evening",
+       "x": 60,
+       "y": 150,
+       "size": 28
+      },
+      "claim": {
+       "lines": [
+        "EU pledges *steadier*",
+        "access for Indian",
+        "service firms"
+       ],
+       "x": 60,
+       "y": 222,
+       "w": 972,
+       "size": 96,
+       "ink": "type",
+       "emph": "accent_text"
+      },
+      "dek": {
+       "lines": [
+        "The India-EU trade deal covers IT services.",
+        "The European Parliament must still agree."
+       ],
+       "x": 60,
+       "y": 1130,
+       "w": 972,
+       "size": 44,
+       "ink": "type"
+      },
+      "coverTest": {
+       "mode": "own",
+       "language": {
+        "medium": "Cut-paper and photo collage",
+        "kept": "A flat white cut-out figure in a real landscape, with one bright line leading the eye through it.",
+        "fresh": "The line becomes a built walkway over sea with its last section missing, and the words split between sky and foreground."
+       },
+       "artwork": {
+        "chose": null,
+        "why": "Picture 1 shows how one flat figure and one bright route can carry a journey through a real place, which is what access means here. Its runner, hills and words are not used.",
+        "taste": {
+         "from": "20261207-172447-shots-11",
+         "took": "The white cut-out set into a photographed landscape, and the single bright line that leads the eye."
+        }
+       }
+      },
+      "motion": {
+       "action": "The broad sea swell under the walkway rises and sinks in place in a slow, steady, repeating cycle.",
+       "still": "The sky, the torn-paper foreground, the text, the walkway, the walker and the far shore stay still."
+      },
+      "echo": {
+       "element": "The coral walkway",
+       "s3": "A short coral walkway section lies across the signing table as two hands sign bound papers."
+      }
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Someone is holding the ladder",
+      "idea": "An Indian IT engineer climbs to an open window in a European townhouse while two suited hands hold the ladder steady. One shutter is still closed, because Parliament has yet to agree.",
+      "beats": "First the big curtain streaming from the window, then the climber on the coral ladder, then the hands at its foot and the closed shutter.",
+      "alt": "Photograph of an Indian woman with a laptop bag climbing a coral ladder to an open townhouse window, a long white curtain blowing out, while two suited hands steady the ladder.",
+      "art": {
+       "prompt": "Real full-bleed editorial photograph, vertical 4:5, surreal but believable, soft morning daylight. The tall facade of an old European townhouse in smooth pale sea-glass painted plaster, colour #BFE5E6, fills the frame. At the top right a tall window has one shutter open and one shutter closed. A very large sheer white curtain streams out of the open side to the left across the top third of the frame. A coral-red wooden ladder stands upright along the far right edge, within the right 28 percent of the frame, reaching the window. An Indian woman IT engineer in a navy shirt with a laptop bag climbs it, seen from behind. At the bottom right corner two hands in dark suit sleeves grip the ladder firmly to steady it. The left 70 percent of the frame below the top third is bare, smooth, evenly lit plaster with nothing on it. No flags, no signs, no text, no letters, no logos",
+       "ref": [],
+       "size": "1280x1600",
+       "position": "50% 50%"
+      },
+      "label": {
+       "text": "26 December · Evening",
+       "x": 60,
+       "y": 500,
+       "size": 28
+      },
+      "claim": {
+       "lines": [
+        "EU pledges",
+        "*steadier*",
+        "access for",
+        "Indian",
+        "service firms"
+       ],
+       "x": 60,
+       "y": 570,
+       "w": 680,
+       "size": 96,
+       "ink": "type",
+       "emph": "accent_text"
+      },
+      "dek": {
+       "lines": [
+        "The India-EU trade deal covers",
+        "IT services. The European",
+        "Parliament must still agree."
+       ],
+       "x": 60,
+       "y": 1084,
+       "w": 680,
+       "size": 44,
+       "ink": "type"
+      },
+      "coverTest": {
+       "mode": "own",
+       "language": {
+        "medium": "Full-bleed photograph",
+        "kept": "The house habit of one clear action that a reader understands at a glance.",
+        "fresh": "An asymmetric frame: the action climbs the right edge, cloth fills the top, and the words sit low on a bare wall."
+       },
+       "artwork": {
+        "chose": null,
+        "why": "None of the six shows someone being steadied, so the story leads and the picture is our own.",
+        "taste": {
+         "from": "20261128-191440-shots-47",
+         "took": "Only the tension between two people in one frame, told through their hands."
+        }
+       }
+      },
+      "motion": {
+       "action": "The large white curtain billows out from the window and sinks back in place in a slow, steady, repeating cycle.",
+       "still": "The wall, the text, the ladder, the climber, the hands and both shutters stay still."
+      },
+      "echo": {
+       "element": "The coral ladder",
+       "s3": "The coral ladder leans on a tall shelf of bound papers while two hands sign one below."
+      }
+     }
+    ],
+    "chosen": "a",
+    "why": "Option a tells both halves of the news in one look: a firm route towards Europe, and one section still missing until Parliament agrees. Its swell is also the larger and simpler movement. Option c is warmer, but its closed shutter is a quieter sign of the pending consent."
+   },
+   "strategy": "The walkway is the access the EU has promised, and the gap before the shore is the consent the European Parliament must still give.\nSLIDE 2: PICTURE | documentary photograph, an Indian IT engineer's hands on a laptop beside a headset and an architect's scale ruler, showing that the promise covers IT and professional services\nSLIDE 3: PICTURE | fine engraving with one coral accent, two anonymous hands signing bound papers on a long table with a short coral walkway section lying across it, marking the signing without posing as a record of it\nSLIDE 4: PICTURE | studio still-life photograph from above, an open export crate with folded textiles, leather shoes, prawns on ice and gold earrings, showing the goods set to become duty-free\nSLIDE 5: PICTURE | cut-paper collage, the white professional from the cover steps off the coral walkway onto a giant contract page with blank lines, showing work under specific contracts\nSLIDE 6: SCALE | service subsectors where the EU has agreed more predictable access for Indian businesses = 144; service subsectors where India has made similar commitments to the EU = 102\nSLIDE 7: PICTURE | handmade 3D wooden model of an empty semicircular chamber, low sun across the seats and one coral walkway section waiting at the centre, showing that Parliament's consent is still to come\nCHECK slide 3: the cut in import taxes is supported only for the exports named in F02, so 'It will cut import taxes once it starts' should not read as covering all goods.\nCHECK slide 4: the duty-free entry begins only once the agreement takes effect; the slide should say so.\nCHECK slide 6: F04 says India made 'similar commitments'; 'more predictable access' for EU businesses is read across from F03."
+  }
+ },
+ "midday-2026-12-26-v7": {
+  "tokens": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 12108,
+   "output_tokens": 9316
+  },
+  "answer": {
+   "color": {
+    "chosen_by": "colorist",
+    "signals": {
+     "move": "No market move leads this post: a brief pause in a banking app, so the colour is calm with one bright stop signal.",
+     "news": "Karur Vysya Bank's DLite Mobile App services were briefly paused over suspicious IPs; shares closed at ₹308.40 on Thursday, December 24.",
+     "brand": "Reference 6 lends tall upright colour bars beside an open field; the hues are our own, not the bank's.",
+     "sector": "Petrol stands for the bank and its systems, as object paint and counter text.",
+     "moment": "Midday on a Saturday: clear, even daylight, no dusk and no trading-screen glow.",
+     "hook_word": "'pause' in plum on lilac, about 5.8:1; the rest of the claim in indigo ink, about 9.8:1."
+    },
+    "seeds": {
+     "from": "library",
+     "used": [
+      "p0003",
+      "p0468",
+      "p0524"
+     ],
+     "how": "p0003: lilac CDB4DB cooled and brightened to CDBDF0 for the cover field. p0468: pale lime EEF8CD pushed to citron DDE04B for the pause bars and thinned to F3F5D3 for a ground. p0524: petrol 005F73 darkened to 00596B for the bank's objects and rises. Plum and indigo ink are mixed for this post."
+    },
+    "theme": "lilac-citron-pause",
+    "accent": "#DDE04B",
+    "accent_text": "#7A1458",
+    "accent_hi": "#A12B78",
+    "counter": "#00596B",
+    "counter_text": "#00596B",
+    "counter_hi": "#00596B",
+    "gain": "#00596B",
+    "loss": "#9C2F1B",
+    "ground": [
+     "#FAF9FD",
+     "#ECE6FA",
+     "#F3F5D3"
+    ],
+    "base": "#FAF9FD",
+    "type": "#1E1640",
+    "type_soft": "#4A4368",
+    "scrim": "rgba(250,249,253,0.92)",
+    "hairline": "rgba(30,22,64,0.16)",
+    "roles": {
+     "lilac": {
+      "hex": "#CDBDF0",
+      "role": "Cover field only, both options: wall, floor and gate panel behind the words."
+     },
+     "citron": {
+      "hex": "#DDE04B",
+      "role": "Object paint only: the two pause bars, the boom and one small object inside. Never text."
+     },
+     "plum": {
+      "hex": "#7A1458",
+      "role": "The tension word and short emphasis in text."
+     },
+     "petrol": {
+      "hex": "#00596B",
+      "role": "The phone-shaped gateway, and the 52-week high as text."
+     },
+     "rust": {
+      "hex": "#9C2F1B",
+      "role": "The 52-week low as text, nowhere else."
+     }
+    },
+    "chromeColors": {
+     "swipe": "#1E1640",
+     "wordmark": "#1E1640",
+     "date": "#1E1640",
+     "note": "Indigo ink chrome on every slide, no box behind Swipe. The cover art keeps its top band plain lilac for the wordmark."
+    },
+    "explainer": {
+     "ground": [
+      "#FAF9FD",
+      "#F3F5D3"
+     ],
+     "type": "#1E1640",
+     "type_soft": "#4A4368",
+     "accent_role": "7A1458 for emphasis, 9C2F1B for the low",
+     "counter_role": "00596B for the high",
+     "hairline": "rgba(30,22,64,0.16)"
+    },
+    "seedream": "Hand-painted cinematic anime cel illustration, angular planes of light and shadow, crisp dark contours, tight crop, lilac field, citron yellow and deep petrol accents, no text, no letters, no logos",
+    "seedream_c": "Real studio photograph of a large hand-built set, matte painted surfaces, soft clear daylight from the left, one long shadow, lilac wall and floor, citron yellow and deep petrol objects, no text, no letters, no logos",
+    "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+    "slides": {
+     "1": {
+      "palette": {
+       "ground": "#CDBDF0",
+       "accent": "#DDE04B"
+      },
+      "note": "Both covers: lilac field, citron barrier, indigo type, plum tension word."
+     },
+     "2": {
+      "palette": {
+       "ground": "#FAF9FD",
+       "accent": "#7A1458"
+      }
+     },
+     "3": {
+      "palette": {
+       "ground": "#F3F5D3",
+       "accent": "#00596B"
+      }
+     },
+     "4": {
+      "palette": {
+       "ground": "#ECE6FA",
+       "accent": "#7A1458"
+      }
+     },
+     "5": {
+      "palette": {
+       "ground": "#FAF9FD",
+       "accent": "#9C2F1B"
+      }
+     },
+     "6": {
+      "palette": {
+       "ground": "#F3F5D3",
+       "accent": "#00596B"
+      }
+     },
+     "7": {
+      "palette": {
+       "ground": "#ECE6FA",
+       "accent": "#7A1458"
+      }
+     },
+     "8": {
+      "palette": {
+       "ground": "#FAF9FD",
+       "accent": "#7A1458"
+      }
+     }
+    },
+    "rhythm": "1 lilac · 2 paper · 3 citron mist · 4 lilac mist · 5 paper · 6 citron mist · 7 lilac mist · 8 paper",
+    "rejected": "Aqua, pink, peach, sky blue and leaf green rest as cover fields after the last five posts; crimson rests as the accent; hacker black and neon green are a cliché and break the no-noir rule.",
+    "approved": [
+     "#1E1640",
+     "#4A4368",
+     "#CDBDF0",
+     "#DDE04B",
+     "#7A1458",
+     "#00596B",
+     "#9C2F1B",
+     "#FAF9FD",
+     "#ECE6FA",
+     "#F3F5D3"
+    ]
+   },
+   "cover_spec": {
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The guard at the gate",
+      "idea": "A bank guard's wary eyes look over a barrier that swings from a phone-shaped gatepost: the way into the app is held shut while someone checks.",
+      "beats": "Eyes first, then the citron boom across the face, then the phone-shaped post, then the claim on the gate panel below.",
+      "alt": "Painted close-up of a bank guard looking over a yellow barrier arm hinged to a gatepost shaped like a smartphone, above a plain lilac gate panel.",
+      "art": {
+       "prompt": "Hand-painted cinematic anime cel illustration, portrait 4:5. Borrow only the tight face crop, the horizontal bar across the face and the angular light of the reference, not its person or its weapon. An original fictional middle-aged Indian bank security guard with a moustache and a plain deep petrol peaked cap, seen frontally, wary narrowed eyes, his face filling the width between 12 and 48 percent of the height. One thick smooth citron yellow barrier boom crosses the whole frame horizontally just below his nose, at about 45 percent of the height. The boom is hinged on the left to a tall gatepost shaped like a giant smartphone with a blank deep petrol screen. Everything below 50 percent of the height is one smooth, empty, flat lilac gate panel, colour #CDBDF0, with no detail or shadow. The top 10 percent is plain lilac sky. Hard side light, crisp dark contours. No text, no letters, no logos, no badge, no weapon.",
+       "ref": [
+        "studio/artwork/bm-20261128-191440-shots-28/01.jpg"
+       ],
+       "size": "1280x1600",
+       "position": "50% 50%"
+      },
+      "label": {
+       "text": "26 December · Midday",
+       "x": 60,
+       "y": 830,
+       "size": 28
+      },
+      "claim": {
+       "lines": [
+        "Why did Karur Vysya",
+        "Bank *pause* its app?"
+       ],
+       "x": 60,
+       "y": 896,
+       "w": 970,
+       "size": 96,
+       "ink": "type",
+       "emph": "accent_text"
+      },
+      "dek": {
+       "lines": [
+        "The lender briefly stopped its customers",
+        "from using mobile banking."
+       ],
+       "x": 60,
+       "y": 1124,
+       "w": 960,
+       "size": 44,
+       "ink": "type"
+      },
+      "coverTest": {
+       "mode": "own",
+       "language": {
+        "medium": "Painted anime cel illustration",
+        "kept": "Tight frontal face crop, one hard bar across it, angular side light",
+        "fresh": "The blade becomes a barrier boom on a phone-shaped post, and the words sit on the gate panel under the face"
+       },
+       "artwork": {
+        "chose": null,
+        "why": "Picture 5 makes one bar across a stare feel like a halt, which is this story's action. Only its crop, light and medium are used; the guard, boom and phone post are ours.",
+        "taste": {
+         "from": "20261128-191440-shots-28",
+         "took": "The extreme face crop with one horizontal object cutting across it, and the hard angular light"
+        }
+       }
+      },
+      "motion": {
+       "action": "The citron boom tilts up a few degrees from its hinge on the phone-shaped post, then lowers back to level, in a slow steady cycle.",
+       "still": "The guard's head, the phone-shaped post, the lilac gate panel and all the words stay still."
+      },
+      "echo": {
+       "element": "The citron barrier boom on its phone-shaped post",
+       "s3": "The boom stands fully upright beside the phone-shaped post, and a customer walks through the open way."
+      }
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The pause sign in the doorway",
+      "idea": "The app is a phone-shaped doorway, and two tall bars standing in it make a pause sign. A customer waits outside.",
+      "beats": "The two citron bars read as pause, the petrol frame reads as a phone, the small customer gives the scale, and the claim answers from the lower left.",
+      "alt": "Photograph of a tall phone-shaped doorway on the right, blocked by two upright yellow bars that look like a pause sign, with one customer waiting in front.",
+      "art": {
+       "prompt": "Real studio photograph of a large hand-built surreal set, portrait 4:5, asymmetric composition. On the right, between 60 and 95 percent of the width and 13 and 88 percent of the height, stands a monumental doorway shaped exactly like an upright smartphone: a thick rounded deep petrol frame around an open doorway with soft pale light inside. Two identical thick upright citron yellow bars stand side by side in the opening with a clear gap between them, reading at once as a pause symbol and blocking the way. In front of the doorway, at its foot, one small Indian woman in a plain plum kurta waits, seen from behind, about a fifth of the doorway's height. The left 57 percent of the frame is a smooth, empty lilac wall running seamlessly into a lilac floor, colour #CDBDF0, evenly lit, with no objects. The top 10 percent is plain lilac. Soft clear daylight from the left, one long shadow falling to the right, matte painted surfaces, true photographic texture. No text, no letters, no logos, no icons on the frame.",
+       "ref": [],
+       "size": "1280x1600",
+       "position": "50% 50%"
+      },
+      "label": {
+       "text": "26 December · Midday",
+       "x": 60,
+       "y": 530,
+       "size": 28
+      },
+      "claim": {
+       "lines": [
+        "Why did",
+        "Karur Vysya",
+        "Bank *pause*",
+        "its app?"
+       ],
+       "x": 60,
+       "y": 600,
+       "w": 580,
+       "size": 96,
+       "ink": "type",
+       "emph": "accent_text"
+      },
+      "dek": {
+       "lines": [
+        "The lender briefly",
+        "stopped its customers",
+        "from using",
+        "mobile banking."
+       ],
+       "x": 60,
+       "y": 1020,
+       "w": 520,
+       "size": 44,
+       "ink": "type"
+      },
+      "coverTest": {
+       "mode": "own",
+       "language": {
+        "medium": "Studio photograph of a built surreal set",
+        "kept": "Tall upright bars at the right of an open colour field",
+        "fresh": "The pause symbol becomes a physical barrier in a phone-shaped doorway, with the words low on the left"
+       },
+       "artwork": {
+        "chose": null,
+        "why": "The story leads: the one thing that changed is that a way in was paused. None of the six shows that, so the scene is our own, with only a sense of upright bars borrowed.",
+        "taste": {
+         "from": "20261207-172447-shots-16",
+         "took": "The upright colour bars standing at the right edge of a calm open field in its lower-right tile"
+        }
+       }
+      },
+      "motion": {
+       "action": "The two citron bars sink together about a quarter of their height straight down into the floor, then rise back to full height, in a slow steady cycle.",
+       "still": "The phone-shaped frame, the waiting customer, the lilac wall and floor, and all the words stay still."
+      },
+      "echo": {
+       "element": "The two citron pause bars in the phone-shaped doorway",
+       "s3": "The bars have sunk level with the floor, and the customer walks through the open doorway."
+      }
+     }
+    ],
+    "chosen": "c",
+    "why": "The pause sign blocking a phone-shaped doorway tells the whole story before a word is read, and it can open again on slide 3. It is a photographed set after a run of illustrated covers, with the words low on the left instead of stacked above an object. Option a has the stronger stare, but its guard needs the claim to explain him."
+   },
+   "strategy": "The app was a way in that was briefly paused, so the cover shows a phone-shaped doorway held shut by two bars that form a pause sign.\nSLIDE 2: PICTURE | documentary photograph, street level: a passer-by with a folded newspaper in front of the NSE building; it places the closing price on the exchange\nSLIDE 3: PICTURE | studio photograph of the cover's set from a low side angle: the citron bars are level with the floor and the customer walks through; it shows access returning\nSLIDE 4: PICTURE | cut-paper and photo collage: network cables running into a server rack, each with a blank paper address tag, one tag citron; it explains an internet address as a marker of where a connection comes from\nSLIDE 5: PICTURE | close overhead photograph: a hand filling in a blank share purchase slip at a broker's counter; it puts the buyer at the centre of the low price\nSLIDE 6: SCALE | 52-week low on December 24, 2025 = ₹247.62; 52-week high on November 17, 2026 = ₹397.85\nSLIDE 7: PICTURE | fine-line engraving with one plum tint: a customer waiting at a closed bank service counter, no signage; it marks Indian Bank's outage as a separate case\nCHECK slide 2: the facts do not date the app pause news to Saturday; F04 gives the 0.61% without a direction, so do not write rose or fell.\nCHECK slide 3: F01 says services were briefly paused; no listed fact says outright that access was restored, so source it before publishing.\nCHECK slide 4: F09 says the pause came amid concerns about AI-led cyberattacks; do not say AI caused it.\nCHECK slide 7: F08 confirms the outage but not that Indian Bank blamed maintenance work; source that or cut it.\nCHECK slide 8: the line that access returned needs the same source as slide 3."
+  }
+ }
+}
