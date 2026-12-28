@@ -6991,11 +6991,12 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-28T07:29:50+00:00",
-   "updated_at": "2026-12-28T07:29:50+00:00",
-   "revision": 1,
-   "key": "899971bb13cb0e0f",
+   "updated_at": "2026-12-28T07:58:41+00:00",
+   "revision": 2,
+   "key": "d3dfe47083b0636c",
    "files": {
     "benchmarks": [
+     "benchmarks/A2-20261228-creative-direction-review/artwork-library-tags.csv",
      "benchmarks/A2-20261228-creative-direction-review/cover-and-slide-labels.csv",
      "benchmarks/A2-20261228-creative-direction-review/sample-palettes.json",
      "benchmarks/A2-20261228-creative-direction-review/sample_pages.py"
