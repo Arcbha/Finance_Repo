@@ -1,2 +1,3 @@
 one run, 28 December 2026
 Second start, 28 December 2026: the first stopped before any request, because the sign-in's name was wrong. No call had been made.
+Third start: the second stopped before any request too, because a plan sign-in may not read its own allowance page. No call had been made.

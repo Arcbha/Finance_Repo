@@ -4,7 +4,8 @@
     trial.py prepare <work>     the three briefs and sheets, and a stop if a brief differs from its frozen fingerprint (no call)
     trial.py ask <work>         one request a story. No retry, no repair; the first failure ends it. Prints no key and no answer
 """
-import hashlib, json, os, sys, tempfile, time
+import hashlib, json, os, sys, tempfile, time, urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -12,6 +13,19 @@ sys.path.insert(0, str(ROOT / "engine"))
 FROZEN = json.loads((Path(__file__).parent / "frozen.json").read_text())
 MOST, EACH = 80000, 26000           # tokens for the whole trial, and the room one more request needs
 SYSTEM = "You review finished Instagram slides for an Indian markets page. Answer only with the JSON asked for."      # production's (claude_run.sh)
+
+# a plan sign-in may not read its own allowance page, so this is the engine's published reading of the same account (usage.yml)
+USAGE = "https://raw.githubusercontent.com/arcbha/finance_repo/usage/usage.json"
+
+
+def allowance(read, now=None):
+    """True when the second account has at least 40% of its week and of its five-hour window left, read within six hours."""
+    now = now or datetime.now(timezone.utc)
+    b = next((a for a in read["accounts"] if a["label"] == "B" and a["ok"]), None)
+    if not b or (now - datetime.fromisoformat(read["updated"])).total_seconds() > 6 * 3600:
+        return False
+    fresh = datetime.fromisoformat(b["session"]["resets_at"]) <= now      # the window has begun again since the reading
+    return b["weekly"]["left"] >= 40 and (fresh or b["session"]["left"] >= 40)
 
 
 def prepare(work):
@@ -34,15 +48,10 @@ def prepare(work):
 
 def ask(work):
     import claude_stream
-    import claude_usage
     token = "".join(os.environ.pop("TRIAL_TOKEN", "").split())
     if not token.startswith("sk-ant-oat"):
         sys.exit("no plan sign-in: stopped before any request")
-    try:
-        session, weekly = claude_usage.by_endpoint(token)            # reads the allowance and asks no model
-    except Exception as e:  # noqa: BLE001 — never print the reply
-        sys.exit(f"the allowance could not be read ({type(e).__name__}): stopped before any request")
-    if not session or not weekly or min(session["left"] or 0, weekly["left"] or 0) < 40:
+    if not allowance(json.loads(urllib.request.urlopen(USAGE, timeout=30).read())):
         sys.exit("not enough allowance: stopped before any request")
     print("allowance confirmed")
     os.environ.update(CLAUDE_CODE_OAUTH_TOKEN=token, CLAUDE_CODE_MAX_RETRIES="0", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
