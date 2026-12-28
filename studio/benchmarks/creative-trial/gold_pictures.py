@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""The six pictures of the gold loan storyboard, once each (Archit, 29 December 2026: buying needs no question tonight). Test branch only.
+"""Slides 3, 5 and 7 of the gold loan storyboard, once more with corrected orders (Archit, 29 December 2026: buying needs no question tonight). Test branch only.
 
-    gold_pictures.py <out>    cover and slide 2 with the cover model, the others with the inner model as in production; slide 7 has the
-                              bought cover as its reference. No retry; without a cover nothing else is asked. Prints no key or prompt
+    gold_pictures.py <out>    the inner model as in production, one request each, no reference and no retry. Prints no key or prompt
 """
 import base64, hashlib, io, json, os, sys
 from pathlib import Path
@@ -18,11 +17,11 @@ def main(out):
     key = os.environ.pop("SEEDANCE_API_KEYS", "").strip()
     if not key:
         sys.exit("no picture sign-in: stopped before any request")
-    asks = json.loads((Path(__file__).parent / "gold-pictures.json").read_text())
+    asks = json.loads((Path(__file__).parent / "gold-pictures-again.json").read_text())
     pixels = lambda a: int(a["size"].split("x")[0]) * int(a["size"].split("x")[1])  # noqa: E731
     cost = {n: seedream.estimate(pixels(a), len(a["ref"]), getattr(seedream, a["model"])) for n, a in asks.items()}
-    if len(asks) != 6 or sum(cost.values()) > MOST:
-        sys.exit("not the six pictures: stopped before any request")
+    if len(asks) != 3 or sum(cost.values()) > MOST:
+        sys.exit("not the three corrected pictures: stopped before any request")
     out.mkdir(parents=True, exist_ok=True)
     made, cover = {}, None
     for name, a in asks.items():
@@ -48,9 +47,6 @@ def main(out):
             made[name]["error"] = f"{type(e).__name__}: {e}"
         (out / "receipt.json").write_text(json.dumps(made, indent=1))
         print(f"{name}: made {made[name]['made']} {made[name].get('error', '')}")
-        if not cover:
-            print("no cover: nothing more is asked")
-            break
 
 
 if __name__ == "__main__":
