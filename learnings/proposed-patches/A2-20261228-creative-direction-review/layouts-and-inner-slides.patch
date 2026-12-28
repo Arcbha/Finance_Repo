@@ -1,0 +1,692 @@
+diff --git a/engine/cover_layouts.py b/engine/cover_layouts.py
+new file mode 100644
+index 00000000..f41a6de6
+--- /dev/null
++++ b/engine/cover_layouts.py
+@@ -0,0 +1,232 @@
++#!/usr/bin/env python3
++"""engine/cover_layouts.py — three cover layouts that cover_build.py, one picture under three text boxes, cannot set.
++
++OFF BY DEFAULT: nothing in the engine calls this file. A later caller asks on() first, which needs RM_COVER_LAYOUTS=1.
++No model is called and no picture is bought here. An option of cover-spec.json keeps every field it has and adds `layout`:
++
++  "type-only"     the words are the picture. No art. "grounds": 1 or 2 color.json tokens, "split": the claim line the second ground starts at,
++                  "inks" and "notes": one for each ground
++  "word-picture"  one word of at most 7 letters, filled with the option's picture. "word": "GOLD", "fall": true lets the letters sink
++  "scene-labels"  the option's picture with 1 to 6 labels set on points of it. "labels": [{"text": "$5,100", "at": [815, 545], "size": "l"}],
++                  "shape": "disc" or "tag", "label_ground" and "label_ink": tokens, "turn": up to 6 degrees for a tag
++
++    python3 engine/cover_layouts.py <spec.json> <color.json> <facts.json> <out dir>     checks, then a page and a picture for each option
++
++Colours are color.json token names (iron gate), the type is Inter, and every figure must stand in a fact marked OK.
++"""
++import html, json, os, re, sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "engine"))
++import compose  # noqa: E402
++import cover_build as cb  # noqa: E402
++
++LAYOUTS = ("type-only", "word-picture", "scene-labels")
++LEFT, WIDE = 72, 936
++DISC = {"s": 130, "m": 180, "l": 240}
++TAG = {"s": 30, "m": 44, "l": 64}
++FIGURE = re.compile(r"\d(?:[\d,]*\d)?(?:\.\d+)?\s?%?")
++
++
++def on():
++    return os.environ.get("RM_COVER_LAYOUTS") == "1"
++
++
++# ---------------------------------------------------------------- figures
++def confirmed(facts):
++    return [f["text"] for f in facts if f.get("status") == "OK" and f.get("text")]
++
++
++def has_figure(text, figure):
++    """the same digits, and a percentage only for a percentage"""
++    core = figure.rstrip("% ")
++    return re.search(rf"(?<![\d.,]){re.escape(core)}" + (r"\s?(?:%|per ?cent)" if "%" in figure else r"(?![\d]|[.,]\d|\s?%)"), text) is not None
++
++
++def untold(text, facts):
++    """figures of a text that no confirmed fact holds"""
++    return [f.strip() for f in FIGURE.findall(str(text)) if not any(has_figure(t, f.strip()) for t in confirmed(facts))]
++
++
++def joined(o, *keys):
++    return " ".join(str(x) for k in keys for x in ((o.get(k) or {}).get("lines") or [(o.get(k) or {}).get("text") or ""]))
++
++
++# ---------------------------------------------------------------- sizes
++def set_size(lines, wide, high, most, weight=900, gap=.95):
++    """the largest size at which every line fits the width and all of them the height"""
++    size = most
++    while size > 60 and (max(compose.text_px(x.replace("*", ""), size, weight, -.04) or len(x) * size * .6 for x in lines) > wide or len(lines) * size * gap > high):
++        size -= 2
++    return size
++
++
++def hexes(o, color, key, default):
++    return [cb.ink(color, t) for t in (o.get(key) or default)]
++
++
++def disc_px(l):
++    return max(DISC[l.get("size", "m")], round((compose.text_px(l["text"], 100, 800, -.04) or len(l["text"]) * 60) / 100 * DISC[l.get("size", "m")] * .235 + 40))
++
++
++def label_box(o, l):
++    """x, y, width and height of one label, its point at the middle"""
++    if o.get("shape") == "tag":
++        px = TAG[l.get("size", "m")]
++        w, h = round((compose.text_px(l["text"], px, 800, -.03) or len(l["text"]) * px * .6) + px * 1.1), round(px * 1.75)
++    else:
++        w = h = disc_px(l)
++    return round(l["at"][0] - w / 2), round(l["at"][1] - h / 2), w, h
++
++
++def apart(a, b):
++    """two discs that do not touch, though the squares round them do"""
++    return ((a[0] + a[2] / 2 - b[0] - b[2] / 2) ** 2 + (a[1] + a[3] / 2 - b[1] - b[3] / 2) ** 2) ** .5 > (a[2] + b[2]) / 2
++
++
++# ---------------------------------------------------------------- checks
++def problems(o, color, facts):
++    """what stops this option before a page is made. An option without `layout` is cover_build.py's"""
++    out, kind = [], o.get("layout")
++    if kind not in LAYOUTS:
++        return [f"layout {kind!r} is not one of {', '.join(LAYOUTS)}"]
++    claim = (o.get("claim") or {}).get("lines") or []
++    if not claim:
++        return ["no claim lines"]
++    if cb.words(claim) > cb.CLAIM_WORDS:
++        out.append(f"claim of {cb.words(claim)} words, at most {cb.CLAIM_WORDS}")
++    said = " ".join([joined(o, "claim", "dek"), *(o.get("notes") or []), o.get("word") or "", *(str(l.get("text")) for l in o.get("labels") or [])])
++    if (lost := untold(said, facts)):
++        out.append(f"no confirmed fact holds {', '.join(lost)}")
++
++    def reads(ink, ground, need, what):
++        if not ink or not ground:
++            out.append(f"{what}: a colour is not a color.json token")
++        elif compose.contrast(ink, ground) < need:
++            out.append(f"{what}: {compose.contrast(ink, ground):.1f}:1, needs {need}:1")
++    if kind == "type-only":
++        n = 2 if o.get("split") else 1
++        grounds, inks = hexes(o, color, "grounds", ["base"]), hexes(o, color, "inks", ["type"] * n)
++        if len(grounds) != n or len(inks) != n or len(o.get("notes") or []) > n:
++            return out + [f"{n} ground(s) want as many grounds and inks, and no more notes"]
++        if o.get("split") and not 0 < o["split"] < len(claim):
++            return out + ["split must leave a claim line on both grounds"]
++        for i in range(n):
++            reads(inks[i], grounds[i], 4.5, f"ground {i + 1}")
++        if min(sizes(o)) < 118:
++            out.append(f"the claim sets at {min(sizes(o))} px: too long for type only")
++    if kind != "type-only" and not (o.get("art") or {}).get("src"):
++        out.append("needs a picture")
++    if kind == "word-picture":
++        w = str(o.get("word") or "")
++        if not 2 <= len(w) <= 7 or " " in w or w.lower() not in joined(o, "claim", "dek").lower():
++            out.append("word: one word of 2 to 7 letters that the claim or the dek says")
++    if kind == "scene-labels":
++        labels = o.get("labels") or []
++        if not 1 <= len(labels) <= 6:
++            return out + ["1 to 6 labels"]
++        reads(cb.ink(color, o.get("label_ink") or "type"), cb.ink(color, o.get("label_ground") or "base"), 4.5, "labels")
++        if abs(o.get("turn") or 0) > 6:
++            out.append("turn is at most 6 degrees")
++        seen = [(k, cb.box(o[k], k)) for k in ("label", "claim", "dek") if (o.get(k) or {}).get("lines") or (o.get(k) or {}).get("text")]
++        round_ = o.get("shape") != "tag"
++        for l in labels:
++            x, y, w, h = b = label_box(o, l)
++            if x < 24 or x + w > cb.W - 24 or y < cb.BAND or y + h > cb.H - 24:
++                out.append(f"label {l['text']!r} leaves the frame")
++            out += [f"label {l['text']!r} covers {name}" for name, other in seen if cb.overlap(b, other) and not (round_ and name[0] == "'" and apart(b, other))]
++            seen.append((repr(l["text"]), b))
++    return out
++
++
++# ---------------------------------------------------------------- pages
++def sizes(o):
++    """the claim's size on each ground of a type-only cover: one size for both, so the halves weigh the same"""
++    lines, cut = o["claim"]["lines"], o.get("split")
++    halves = [lines[:cut], lines[cut:]] if cut else [lines]
++    foot = 45 * len((o.get("dek") or {}).get("lines") or [])
++    high = (min(430, 526 - foot - 70 * bool(foot)) if cut else 1000 - foot)      # a note under each half, the dek under the last
++    return [min(set_size(h, WIDE, high, 330) for h in halves)] * len(halves)
++
++
++def text_div(text, x, y, w, px, weight, colour, more=""):
++    return f'<div data-t="copy" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;font-size:{px}px;line-height:1.25;font-weight:{weight};color:{colour};{more}">{text}</div>'
++
++
++def type_only(o, color):
++    lines, cut = o["claim"]["lines"], o.get("split")
++    halves = [lines[:cut], lines[cut:]] if cut else [lines]
++    grounds, inks, size = hexes(o, color, "grounds", ["base"]), hexes(o, color, "inks", ["type"] * len(halves)), sizes(o)[0]
++    emph, out, step = cb.ink(color, o["claim"].get("emph")) if o["claim"].get("emph") else None, [], round(size * .95)
++    for i, half in enumerate(halves):
++        top, high = (0, cb.H) if not cut else (i * cb.H // 2, cb.H // 2)
++        y = top + (150 if i == 0 else 44)
++        set_ = "".join(f'<div data-t="headline" style="font-size:{size}px;line-height:{step}px;font-weight:900;letter-spacing:-.04em;white-space:nowrap">'
++                       + (re.sub(r"\*([^*]+)\*", rf'<span style="color:{emph or inks[i]}">\1</span>', html.escape(x))) + "</div>" for x in half)
++        out.append(f'<div style="position:absolute;left:0;top:{top}px;width:{cb.W}px;height:{high}px;background:{grounds[i]}"></div>'
++                   f'<div class="hl" style="left:{LEFT - min(8, round(size * .04))}px;top:{y}px;color:{inks[i]}">{set_}</div>')
++        note = (o.get("notes") or [])[i:i + 1]
++        if note and note[0]:
++            out.append(text_div(cb.md(note[0], color, None), LEFT, y + step * len(half) + 32, WIDE, 34, 500, inks[i]))
++    if (o.get("dek") or {}).get("lines"):
++        out.append(text_div(" ".join(cb.md(x, color, None) for x in o["dek"]["lines"]), LEFT, cb.H - 84 - 45 * len(o["dek"]["lines"]), WIDE, 36, 600, inks[-1]))
++    return "".join(out)
++
++
++def word_picture(o, color, art):
++    word, n = o["word"], len(o["word"])
++    size = set_size([word], 940 if o.get("fall") else 980, 640, 460)
++    drop = round(size * .3) if o.get("fall") else 0
++    y, x, out = (cb.H - 90 - size - drop * (n - 1) // 2 if drop else cb.H - 150 - size), LEFT - 18, []
++    for i, c in enumerate(word):
++        wide = compose.text_px(c, size, 900, 0) or size * .7
++        turn = i * 4 if drop else 0
++        out.append(f'<div style="position:absolute;left:{x:.0f}px;top:{y + i * drop // 2}px;font-size:{size}px;line-height:1;font-weight:900;transform:rotate({turn}deg);'
++                   f'background:url(/{art}) {-i * 180 - 60}px {-120 - i * 40}px/1700px;-webkit-background-clip:text;background-clip:text;color:transparent">{html.escape(c)}</div>')
++        x += wide * .955
++    return f'<div data-t="object" role="img" aria-label="{html.escape(o.get("alt") or word)}">{"".join(out)}</div>'
++
++
++def scene_labels(o, color):
++    ground, ink, out = cb.ink(color, o.get("label_ground") or "base"), cb.ink(color, o.get("label_ink") or "type"), []
++    for l in o["labels"]:
++        x, y, w, h = label_box(o, l)
++        tag = o.get("shape") == "tag"
++        px = TAG[l.get("size", "m")] if tag else round(DISC[l.get("size", "m")] * .235)
++        out.append(f'<div data-t="object" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;line-height:{h}px;text-align:center;white-space:nowrap;font-size:{px}px;'
++                   f'font-weight:800;letter-spacing:-.03em;color:{ink};background:{ground};border-radius:{"6px" if tag else "50%"};transform:rotate({o.get("turn") or 0}deg)">{html.escape(l["text"])}</div>')
++    return "".join(out)
++
++
++def page(o, color, title=""):
++    """the option's page, in cover_build.page's own frame, fonts and text boxes"""
++    kind, art = o["layout"], (o.get("art") or {}).get("src") or ""
++    if kind == "scene-labels":
++        return cb.page(o, color, art, title).replace("</main>", scene_labels(o, color) + "</main>")
++    plain = {**o, **({"claim": {}, "dek": {}, "label": {}} if kind == "type-only" else {})}
++    whole = cb.page(plain, color, "", title)
++    body = type_only(o, color) if kind == "type-only" else word_picture(o, color, art)
++    ground = cb.ink(color, (o.get("grounds") or ["base"])[0])
++    whole = re.sub(r'<img class="art"[^>]*>', lambda m: f'<div style="position:absolute;inset:0;background:{ground}"></div>' + body, whole)
++    label = o.get("label") or {}
++    if kind == "type-only" and label.get("text"):
++        whole = whole.replace("</main>", text_div(html.escape(label["text"]), 640, 62, 368, 24, 700, hexes(o, color, "inks", ["type"])[0], "text-align:right") + "</main>")
++    return whole
++
++
++def main(argv):
++    if len(argv) != 4:
++        print(__doc__); return 2
++    spec, color, facts = (json.loads(Path(p).read_text()) for p in argv[:3])
++    out, bad = Path(argv[3]), 0
++    out.mkdir(parents=True, exist_ok=True)
++    for o in spec["options"]:
++        if (p := problems(o, color, facts.get("facts", []))):
++            bad += 1; print(f"✗ {o.get('id')}: " + "; ".join(p)); continue
++        (out / f"{o['id']}.html").write_text(page(o, color, o.get("title") or "")); print(f"✓ {o['id']} · {o['layout']}")
++    return 1 if bad else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/engine/inner_slides.py b/engine/inner_slides.py
+new file mode 100644
+index 00000000..8b031917
+--- /dev/null
++++ b/engine/inner_slides.py
+@@ -0,0 +1,271 @@
++#!/usr/bin/env python3
++"""engine/inner_slides.py — an inner slide's scale, chart, page or type-only setting from one line of the cover strategy.
++
++OFF BY DEFAULT: nothing in the engine calls this file. A later caller asks on() first, which needs RM_INNER_SLIDES=1.
++No model is called and no picture is bought. The creative call writes the strategy today; these are its lines, one a slide:
++
++  SLIDE 2: CHART | Nifty | 5 January 2026 = 26,373; 8 October 2026 = 22,180; 23 December 2026 = 25,526
++  SLIDE 3: SCALE | Track added in Uttar Pradesh = 5,700 km; Switzerland's entire network = 5,500 km
++  SLIDE 4: PAGE | 60% 20% x1.6            a part of the cover's own picture: the place, and how close, at most x2 (once a post)
++  SLIDE 5: TYPE ONLY                      no picture, the heading as large as the page allows (up to three a post)
++  SLIDE 6: PICTURE | what it shows        the planned picture, changed. This is the only line that still buys one
++
++A figure is drawn only when one confirmed fact holds it together with its own label or date. A line that fails any check changes nothing:
++the slide keeps what the planner gave it, and the reason is printed. The words of a slide are never touched.
++
++    python3 engine/inner_slides.py <post folder>          what each line would do, and how many pictures need not be bought
++    python3 engine/inner_slides.py <post folder> --out D  and the sections, as D/custom-<n>.html (compose.py's own hook, build/custom-<n>.html)
++"""
++import html, json, os, re, sys
++from datetime import date
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "engine"))
++import compose  # noqa: E402
++
++JOBS = ("SCALE", "CHART", "PAGE", "TYPE ONLY", "PICTURE")
++MOST = {"PAGE": 1, "TYPE ONLY": 3}
++MONTHS = "January February March April May June July August September October November December".split()
++DATED = re.compile(rf"\b\d{{1,2}} (?:{'|'.join(MONTHS)})\b")
++LINE = re.compile(r"^[-*\s]*SLIDE (\d+):\s*(.+?)\s*$", re.M)
++VALUE = re.compile(r"^([₹$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|[A-Za-z][A-Za-z ]*)?$")
++SMALL = set("the and for its with from has have had was were are over about around only this that their there".split())
++
++
++def on():
++    return os.environ.get("RM_INNER_SLIDES") == "1"
++
++
++# ---------------------------------------------------------------- reading
++def read(strategy):
++    """→ [(n, job, rest)]; a line whose job is not one of ours is left alone"""
++    out = []
++    for n, text in LINE.findall(strategy or ""):
++        job = next((j for j in JOBS if re.match(rf"{j}(?=\s*(?:\||$|[.:]))", text)), None)
++        if job:
++            out.append((int(n), job, text[len(job):].strip(" |.:")))
++    return out
++
++
++def value(text):
++    """"₹20,000 crore" → (20000.0, "₹ crore"); None when it is not one figure and its unit"""
++    m = VALUE.match(text.strip())
++    return (float(m[2].replace(",", "")), f"{m[1]} {(m[3] or '').strip()}".strip()) if m else None
++
++
++def pairs(text):
++    out = []
++    for part in filter(None, (p.strip() for p in text.split(";"))):
++        label, eq, figure = part.rpartition("=")
++        if not eq or not label.strip() or not value(figure):
++            raise ValueError(f"{part!r} is not “label = figure”")
++        out.append((label.strip(), figure.strip(), *value(figure)))
++    return out
++
++
++def day(text):
++    m = re.fullmatch(rf"(\d{{1,2}}) ({'|'.join(MONTHS)}) (\d{{4}})", text.strip())
++    try:
++        return m and date(int(m[3]), MONTHS.index(m[2]) + 1, int(m[1]))
++    except ValueError:
++        return None
++
++
++# ---------------------------------------------------------------- figures against the facts
++def figures(text, unit):
++    """every figure of this unit in a text, with where it stands. No unit: a plain number, so no year, day, percentage or amount"""
++    sign, _, word = unit.partition(" ") if unit[:1] in "₹$€£" and unit else ("", "", unit)
++    after = r"\s?(?:%|per ?cent)" if word == "%" else rf"\s?{re.escape(word)}\b" if word else r"(?![\d%]|[.,]\d|\s?(?:%|per ?cent|crore|lakh|million|billion|trillion|km))"
++    before = re.escape(sign) + r"\s?" if sign else r"(?<![\d.,₹$€£])"
++    clean = re.sub(rf"\b\d{{1,2}} (?:{'|'.join(MONTHS)})(?: \d{{4}})?|\b(?:in|of|by|since|until) \d{{4}}\b", lambda m: "·" * len(m[0]), text)
++    return [(m.start(1), m.end(1), float(m[1].replace(",", ""))) for m in re.finditer(before + r"(\d[\d,]*(?:\.\d+)?)(?<!,)" + after, clean)]
++
++
++def stems(text):
++    return {w[:-1] if w.endswith("s") else w for w in re.findall(r"[a-z]{3,}", text.lower().replace("'s", "").replace("’s", "")) if w not in SMALL}
++
++
++def stands(facts, label, number, unit, when=None):
++    """the id of the confirmed fact that ties this figure to this label (or, on a chart, subject and date). ValueError says why not"""
++    why = "no confirmed fact holds it"
++    for f in facts:
++        text = f.get("text") or ""
++        found = figures(text, unit)
++        if f.get("status") != "OK" or number not in [x[2] for x in found]:
++            continue
++        if (lost := stems(label) - stems(text)):
++            why = f"the fact that holds it does not say {label!r}"
++            continue
++        if when and when not in text:
++            why = f"the fact that holds it does not say {when}"
++            continue
++        # two figures, or two dates, in one sentence: only "26,373 on 5 January 2026" says which belongs to which
++        if (len({x[2] for x in found}) > 1 or when and len(DATED.findall(text)) > 1) and not any(
++                x[2] == number and re.match(r"[a-z ]{0,24}\b(?:on|in|by|at) " + re.escape(when or label) + r"(?!\w)", text[x[1]:]) for x in found):
++            why = "its fact holds several figures or dates and does not tie this one to it"
++            continue
++        return f.get("id") or text[:30]
++    raise ValueError(f"{label} {when or ''} {number:g} {unit}: {why}".replace("  ", " "))
++
++
++# ---------------------------------------------------------------- drawings
++def art_url(path):
++    """the cover's picture as build/slides.html reaches it"""
++    return html.escape("../../../../" + path if path else "", quote=True)
++
++
++def scale(rest, facts, T, art):
++    got = pairs(rest)
++    if not 2 <= len(got) <= 4:
++        raise ValueError("a scale compares 2 to 4 things")
++    if len({g[3] for g in got}) != 1:
++        raise ValueError("its figures have different units")
++    for label, _, number, unit in got:
++        stands(facts, label, number, unit)
++    top, high = max(g[2] for g in got), {2: 250, 3: 156, 4: 100}[len(got)]
++    if not top:
++        raise ValueError("nothing to compare")
++    # the bars are windows on ONE picture, so it is seen once and each bar uncovers its own part; the line at a bar's end is its measure
++    step = high + 73
++    whole = step * len(got)
++    if art:
++        from PIL import Image
++        with Image.open(ROOT / art) as im:
++            wide = max(936, round(whole * im.width / im.height)); tall = round(wide * im.height / im.width)
++    fill = lambda i: f"url('{art_url(art)}') {(936 - wide) // 2}px {(whole - tall) // 2 - i * step}px/{wide}px {tall}px" if art else T["accent"]  # noqa: E731
++    rows = "".join(f'<div style="height:{step}px"><div style="display:flex;justify-content:space-between;align-items:center;height:60px;font-size:30px;color:{T["ink"]}">'
++                   f'<span>{html.escape(label[:1].upper() + label[1:])}</span><b style="font-size:46px;font-weight:800">{html.escape(figure)}</b></div>'
++                   f'<div style="height:{high}px;box-sizing:border-box;border-right:8px solid {T["ink"]};width:{max(8, 936 * number / top):.0f}px;background:{fill(i)}"></div></div>'
++                   for i, (label, figure, number, _) in enumerate(got))
++    return f'<div data-inner="scale" style="flex:0 0 auto;padding:28px 72px 0">{rows}</div>'
++
++
++def nice_floor(low, high):
++    """the round number the vertical scale starts at, and it is printed"""
++    span = (high - low) or high or 1
++    step = 10 ** (len(str(int(span))) - 1)
++    return max(0, (int((low - span * .25) // step)) * step)
++
++
++def chart(rest, facts, T, art=None):
++    subject, bar, body = rest.partition("|")
++    if not bar:
++        raise ValueError("a chart names its subject first")
++    subject, got = subject.strip(), pairs(body)
++    days = [day(g[0]) for g in got]
++    if not 3 <= len(got) <= 6 or None in days or days != sorted(set(days)):
++        raise ValueError("a chart wants 3 to 6 full dates in order")
++    if len({g[3] for g in got}) != 1:
++        raise ValueError("its figures have different units")
++    for when, _, number, unit in got:
++        stands(facts, subject, number, unit, when)
++    low, high = min(g[2] for g in got), max(g[2] for g in got)
++    if low == high:
++        raise ValueError("nothing moved")
++    floor = nice_floor(low, high)
++    X, Y = (lambda d: 160 + 760 * (d - days[0]).days / (days[-1] - days[0]).days), (lambda v: 640 - 500 * (v - floor) / (high - floor))
++    pts = [(X(d), Y(g[2])) for d, g in zip(days, got)]
++    if min(b[0] - a[0] for a, b in zip(pts, pts[1:])) < 100:
++        raise ValueError("two dates stand too close to be labelled")
++    text = lambda x, y, t, px, w, c: f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="middle" font-size="{px}" font-weight="{w}" fill="{c}">{html.escape(t)}</text>'  # noqa: E731
++    marks = "".join(f'<line x1="{x:.0f}" x2="{x:.0f}" y1="{y:.0f}" y2="640" stroke="{T["ink"]}" stroke-opacity=".25" stroke-width="2"/>'
++                    f'<circle cx="{x:.0f}" cy="{y:.0f}" r="13" fill="{T["accent"]}"/>' + text(x, y + 66 if low == g[2] and Y(low) < 560 else y - 32, g[1], 46, 800, T["ink"])
++                    + text(x, 686, f"{d.day} {MONTHS[d.month - 1][:3]}" + (f" {d.year}" if len({x.year for x in days}) > 1 else ""), 28, 500, T["ink"]) for (x, y), d, g in zip(pts, days, got))
++    unit = got[0][3]
++    note = f"{subject}{', ' + str(days[0].year) if days[0].year == days[-1].year else ''}. The scale starts at {floor:,.0f}{' ' + unit if unit else ''}. Straight lines join the dates shown."
++    alt = f"{subject}: " + ", ".join(f"{g[1]} on {g[0]}" for g in got)
++    return (f'<div data-inner="chart" style="flex:0 0 auto;padding:24px 0 0"><svg viewBox="0 0 1080 760" width="1080" height="760" role="img" aria-label="{html.escape(alt)}" '
++            f'style="display:block;font-family:Inter,sans-serif"><polyline fill="none" stroke="{T["accent"]}" stroke-width="7" stroke-linejoin="round" points="'
++            + " ".join(f"{x:.0f},{y:.0f}" for x, y in pts) + f'"/><line x1="72" x2="1008" y1="640" y2="640" stroke="{T["ink"]}" stroke-width="2"/>{marks}'
++            f'<text x="72" y="744" font-size="24" fill="{T["soft"]}">{html.escape(note)}</text></svg></div>')
++
++
++# ---------------------------------------------------------------- one slide
++def big(heading):
++    """the heading as large as the page allows: (px, its lines), at most 936 px wide and 700 px high"""
++    said = heading.replace("*", "").split()
++    if not said:
++        raise ValueError("no heading to set")
++    for px in range(220, 94, -4):
++        rows, wide = [""], lambda x: compose.text_px(x, px, 900) or len(x) * px * .62  # noqa: E731, B023
++        for w in said:
++            joined = f"{rows[-1]} {w}".strip()
++            rows = rows[:-1] + [joined] if wide(joined) <= 936 else rows + [w]
++        if max(map(wide, rows)) <= 936 and len(rows) * px <= 700:
++            return px, rows
++    raise ValueError("the heading is too long for type only")
++
++
++DROP = ("seedreamAssets", "picture", "photo", "image", "numeral", "composition", "layout")
++
++
++def setting(n, job, rest, slides, color, facts, art, d):
++    """→ the slide's section. The words, the follow line, the footer and the colours are compose.py's own"""
++    s = {k: v for k, v in slides[n - 1].items() if k not in DROP}
++    T = compose.tokens(color, s, n)
++    if job == "TYPE ONLY":
++        px, rows = big(s.get("heading") or "")
++        whole = compose.section({**s, "composition": "statement"}, n, len(slides), color, d)
++        lines = "<br>".join(compose.mk(x, T) for x in rows)
++        return re.sub(r'<h1 class="g-title[^>]*>.*?</h1>', lambda m: f'<h1 class="g-title" style="font-size:{px}px;font-weight:900;line-height:1;margin-bottom:44px;white-space:nowrap;max-width:none">{lines}</h1>', whole, count=1)
++    if job == "PAGE":
++        if not art:
++            raise ValueError("the cover has no picture to use")
++        at = re.fullmatch(r"(\d{1,2}|100)% (\d{1,2}|100)%(?: x(1(?:\.\d)?|2))?", rest or "50% 50%")
++        if not at:
++            raise ValueError("PAGE takes a place, such as 60% 20%, and at most x2 to go closer")
++        whole = compose.section({**s, "composition": "top", "image": str(ROOT / art)}, n, len(slides), color, d)
++        if 'class="cz-pic"' not in whole:
++            raise ValueError("the cover's picture is missing")
++        return whole.replace('class="cz-pic"', f'class="cz-pic" style="object-position:{at[1]}% {at[2]}%;transform-origin:{at[1]}% {at[2]}%;transform:scale({at[3] or 1})"', 1)
++    drawing = {"SCALE": scale, "CHART": chart}[job](rest, facts, T, art)
++    whole = compose.section({**s, "composition": "top"}, n, len(slides), color, d)
++    return whole.replace('<div class="cz-text">', drawing + '<div class="cz-text" style="margin-top:auto">', 1)
++
++
++def plan(strategy, spec, color, facts, art=None, d=None):
++    """→ {n: {"job", "html"?, "why"?, "buys": bool}} for the slides the strategy names"""
++    slides, out, used = spec["slides"], {}, {}
++    d = Path(d or ROOT / "studio/carousels" / spec.get("slug", "none"))
++    for n, job, rest in read(strategy):
++        if n in out:                                        # the first line for a slide counts
++            continue
++        got = out[n] = {"job": job, "buys": True}
++        try:
++            if not 2 <= n < len(slides) or slides[n - 1].get("type") == "end":
++                raise ValueError("not an inner slide")
++            if (d / "build" / f"custom-{n}.html").exists():
++                raise ValueError("the slide has a page of its own already")
++            if used.get(job, 0) >= MOST.get(job, 9):
++                raise ValueError(f"at most {MOST[job]} a post")
++            if job == "PICTURE":
++                continue
++            got["html"], got["buys"] = setting(n, job, rest, slides, color, facts, art, d), False
++            used[job] = used.get(job, 0) + 1
++        except ValueError as e:
++            got["why"] = str(e)
++    return out
++
++
++def main(argv):
++    if not argv:
++        print(__doc__); return 2
++    d = Path(argv[0]).resolve()
++    rj = lambda p: json.loads(p.read_text()) if p.exists() else {}  # noqa: E731
++    cover = rj(d / "cover-spec.json")
++    chosen = next((o for o in cover.get("options") or [] if (o.get("art") or {}).get("src")), {})
++    said = d / "cover-strategy.md"
++    got = plan(said.read_text() if said.exists() else "", rj(d / "carousel.json"), rj(d / "color.json"), rj(d / "facts.json").get("facts", []), (chosen.get("art") or {}).get("src"), d)
++    for n, g in sorted(got.items()):
++        print(f"slide {n}: {g['job']} · " + (f"kept as planned: {g['why']}" if g.get("why") else "the planned picture is bought" if g["buys"] else "no picture to buy"))
++    print(f"{sum(not g['buys'] for g in got.values())} pictures need not be bought")
++    if "--out" in argv:
++        out = Path(argv[argv.index("--out") + 1])
++        out.mkdir(parents=True, exist_ok=True)
++        [(out / f"custom-{n}.html").write_text(g["html"]) for n, g in got.items() if g.get("html")]
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/engine/test_cover_layouts.py b/engine/test_cover_layouts.py
+new file mode 100644
+index 00000000..07e42c9c
+--- /dev/null
++++ b/engine/test_cover_layouts.py
+@@ -0,0 +1,75 @@
++"""three cover layouts: what is refused before a page is made, and what the page holds"""
++import copy
++
++import pytest
++
++import cover_build as cb
++import cover_layouts as L
++
++COLOR = {"base": "#FAFBFA", "type": "#14211F", "ground": "#0B4F7D", "paper": "#EDF3F6", "accent2": "#F4B92F"}
++FACTS = [{"id": "F01", "status": "OK", "text": "CII asked the government to reduce the existing 37 TDS rates to two rates of 1% and 5%."},
++         {"id": "F02", "status": "OK", "text": "Standard Chartered projects gold at $5,100 by the fourth quarter of 2027."},
++         {"id": "F03", "status": "DROPPED", "text": "Another bank sees $6,000."}]
++TYPE = {"id": "a", "layout": "type-only", "split": 2, "claim": {"lines": ["37 tax", "rates now.", "Just two", "next?"]}, "grounds": ["paper", "ground"],
++        "inks": ["type", "paper"], "notes": ["TDS is tax cut before you are paid.", "Nothing is approved."]}
++WORD = {"id": "a", "layout": "word-picture", "word": "GOLD", "fall": True, "art": {"src": "studio/x.jpg"}, "claim": {"lines": ["Gold is falling"], "x": 72, "y": 202, "size": 80}}
++SCENE = {"id": "a", "layout": "scene-labels", "art": {"src": "studio/x.jpg"}, "labels": [{"text": "$5,100", "at": [815, 545], "size": "l"}],
++         "claim": {"lines": ["Banks see more"], "x": 72, "y": 202, "w": 900, "size": 90}, "label_ground": "paper"}
++
++
++def but(o, **change):
++    return {**copy.deepcopy(o), **change}
++
++
++def test_off_unless_asked(monkeypatch):
++    monkeypatch.delenv("RM_COVER_LAYOUTS", raising=False)
++    assert not L.on()
++    monkeypatch.setenv("RM_COVER_LAYOUTS", "1")
++    assert L.on()
++
++
++@pytest.mark.parametrize("o", [TYPE, WORD, SCENE])
++def test_the_three_pass(o):
++    assert L.problems(o, COLOR, FACTS) == []
++
++
++@pytest.mark.parametrize("o, says", [
++    (but(TYPE, notes=["48 rates", ""]), "no confirmed fact holds 48"),
++    (but(TYPE, notes=["37% tax", ""]), "no confirmed fact holds 37%"),
++    (but(TYPE, inks=["type", "type"]), "ground 2"),
++    (but(TYPE, inks=["nobody", "paper"]), "not a color.json token"),
++    (but(TYPE, split=4), "both grounds"),
++    (but(TYPE, split=None, grounds=["paper", "ground"]), "1 ground(s)"),
++    (but(TYPE, claim={"lines": ["A line that is far too long to be large", "x"]}, split=1), "too long"),
++    (but(WORD, word="SILVER"), "word:"),
++    (but(WORD, art={}), "needs a picture"),
++    (but(SCENE, labels=[{"text": "$6,000", "at": [815, 545]}]), "$6,000" [1:]),
++    (but(SCENE, labels=[{"text": "$5,100", "at": [815, 230]}]), "covers claim"),
++    (but(SCENE, labels=[{"text": "$5,100", "at": [1040, 700]}]), "leaves the frame"),
++    (but(SCENE, labels=[{"text": "$5,100", "at": [500, 700]}, {"text": "$5,100", "at": [560, 760]}]), "covers"),
++    (but(SCENE, turn=12), "6 degrees"),
++    (but(SCENE, layout="poster"), "not one of")])
++def test_refused(o, says):
++    assert says in "; ".join(L.problems(o, COLOR, FACTS))
++
++
++def test_discs_may_stand_corner_to_corner():
++    near = but(SCENE, labels=[{"text": "$5,100", "at": [815, 545], "size": "l"}, {"text": "$5,100", "at": [640, 735], "size": "m"}])
++    assert L.problems(near, COLOR, FACTS) == [] and L.problems(but(near, shape="tag"), COLOR, FACTS) == []
++
++
++def test_pages():
++    page = L.page(TYPE, COLOR, "t")
++    assert "<img" not in page and "#0B4F7D" in page and page.count('data-t="headline"') == 4
++    page = L.page(WORD, COLOR, "t")
++    assert page.count("background-clip:text") == 2 * 4 and 'aria-label="GOLD"' in page
++    assert "$5,100</div></main>" in L.page(SCENE, COLOR, "t")
++
++
++def test_words_are_escaped():
++    assert "<script>" not in L.page(but(SCENE, labels=[{"text": "<script>", "at": [500, 700]}]), COLOR, "t")
++
++
++def test_a_cover_without_a_layout_is_not_ours():
++    o = {k: v for k, v in SCENE.items() if k != "layout"}
++    assert "not one of" in L.problems(o, COLOR, FACTS)[0] and cb.CLAIM_WORDS == 9
+diff --git a/engine/test_inner_slides.py b/engine/test_inner_slides.py
+new file mode 100644
+index 00000000..7f175bba
+--- /dev/null
++++ b/engine/test_inner_slides.py
+@@ -0,0 +1,90 @@
++"""one line a slide → its section. A figure that no single fact ties to its label is never drawn, and the slide stays as planned"""
++import pytest
++
++import inner_slides as I
++
++COLOR = {"base": "#FAFBFA", "type": "#14211F", "type_soft": "#50605D", "accent": "#8A4A17"}
++TEXTS = ["The Nifty touched a record 26,373 on 5 January 2026.", "The Nifty had sunk to 22,180 by 8 October 2026.",
++         "The Nifty stood at 25,526 on 23 December 2026, down 2.3% from 26,130 on the last day of 2025.",
++         "Brent crude rose from $62 a barrel in early January to $138 on 7 April 2026.",
++         "Uttar Pradesh has added 5,700 km of railway tracks over the past 12 years.", "Switzerland's entire railway network is around 5,500 km."]
++FACTS = [{"id": f"F{i:02d}", "status": "OK", "text": t} for i, t in enumerate(TEXTS, 1)] + [{"id": "F99", "status": "DROPPED", "text": "India laid 36,000 km of track."}]
++SPEC = {"slug": "none", "slides": [{"type": "cover"}] + [{"type": "clip", "heading": f"Heading {i}", "dek": "A dek.", "picture": {"subject": "x"}} for i in range(2, 8)] + [{"type": "end"}]}
++CHART = "CHART | Nifty | 5 January 2026 = 26,373; 8 October 2026 = 22,180; 23 December 2026 = 25,526"
++
++
++def run(tmp_path, *lines, art=None, facts=FACTS):
++    return I.plan("\n".join(lines), SPEC, COLOR, facts, art, tmp_path)
++
++
++def why(tmp_path, line):
++    got = run(tmp_path, line)[2]
++    assert got["buys"] and "html" not in got                 # nothing drawn: the planner's slide stays
++    return got["why"]
++
++
++def test_off_unless_asked(monkeypatch):
++    monkeypatch.delenv("RM_INNER_SLIDES", raising=False)
++    assert not I.on()
++
++
++def test_a_scale_starts_at_zero(tmp_path):
++    got = run(tmp_path, "SLIDE 2: SCALE | Track added in Uttar Pradesh = 5,700 km; Switzerland's entire network = 5,500 km")[2]
++    assert not got["buys"] and "width:936px" in got["html"] and f"width:{936 * 55 / 57:.0f}px" in got["html"]
++
++
++def test_a_chart_is_dated_and_says_where_it_starts(tmp_path):
++    page = run(tmp_path, "- SLIDE 3: " + CHART)[3]["html"]
++    assert "The scale starts at 21,000" in page and "8 Oct" in page and "Heading 3" in page and 'id="s3"' in page
++
++
++def test_one_fact_with_two_figures_needs_the_figure_tied_to_its_date(tmp_path):
++    assert "html" in run(tmp_path, "SLIDE 2: SCALE | early January = $62; 7 April 2026 = $138")[2]
++    assert "several figures" in why(tmp_path, "SLIDE 2: SCALE | early January = $138; 7 April 2026 = $62")
++    assert "several figures" in why(tmp_path, "SLIDE 2: SCALE | Brent crude = $138; early January = $62")
++
++
++@pytest.mark.parametrize("line, says", [
++    ("SCALE | Uttar Pradesh = 5,800 km; Switzerland = 5,500 km", "no confirmed fact"),
++    ("SCALE | Switzerland = 5,700 km; Uttar Pradesh = 5,700 km", "does not say"),
++    ("SCALE | India = 36,000 km; Switzerland = 5,500 km", "no confirmed fact"),                  # its fact was dropped
++    ("SCALE | Uttar Pradesh = 5,700 km; Nifty = 22,180", "different units"),
++    ("SCALE | Uttar Pradesh = 5,700 km", "2 to 4"),
++    ("SCALE | Uttar Pradesh 5,700 km", "label = figure"),
++    ("CHART | Nifty | 5 January 2026 = 26,373; 8 October 2026 = 22,180", "3 to 6"),
++    ("CHART | Nifty | 8 October 2026 = 22,180; 5 January 2026 = 26,373; 23 December 2026 = 25,526", "in order"),
++    ("CHART | Nifty | 5 January 2026 = 26,373; 8 October 2026 = 22,180; 23 December 2026 = 26,130", "several figures"),
++    ("CHART | Sensex | 5 January 2026 = 26,373; 8 October 2026 = 22,180; 23 December 2026 = 25,526", "does not say 'Sensex'"),
++    ("CHART | 5 January 2026 = 26,373; 8 October 2026 = 22,180", "subject"),
++    ("PAGE | 20% 20%", "no picture"), ("PAGE | top", "no picture")])
++def test_refused(tmp_path, line, says):
++    assert says in why(tmp_path, "SLIDE 2: " + line)
++
++
++def test_type_only_three_times_and_no_more(tmp_path):
++    got = run(tmp_path, *[f"SLIDE {n}: TYPE ONLY" for n in range(2, 6)])
++    assert [got[n]["buys"] for n in range(2, 6)] == [False, False, False, True] and "<img" not in got[2]["html"]
++
++
++def test_other_lines_change_nothing(tmp_path):
++    got = run(tmp_path, "Why this picture tells the news.", "SLIDE 2: the coaster again, smaller", "SLIDE 3: PICTURE | banknotes", "SLIDE 8: TYPE ONLY", "SLIDE 1: TYPE ONLY")
++    assert 2 not in got and got[3] == {"job": "PICTURE", "buys": True} and got[8]["why"] == got[1]["why"] == "not an inner slide"
++
++
++def test_a_page_goes_closer_on_the_covers_picture(tmp_path):
++    from PIL import Image
++    art = tmp_path / "cover.png"
++    Image.new("RGB", (108, 135)).save(art)
++    got = run(tmp_path, "SLIDE 2: PAGE | 60% 20% x1.6", "SLIDE 3: PAGE | 10% 10%", "SLIDE 4: PAGE | 50% 50% x5", art=str(art))
++    assert "scale(1.6)" in got[2]["html"] and "at most 1" in got[3]["why"] and got[4]["buys"]
++
++
++def test_a_slide_made_by_hand_is_never_replaced(tmp_path):
++    (tmp_path / "build").mkdir()
++    (tmp_path / "build/custom-2.html").write_text("mine")
++    assert "its own already" in run(tmp_path, "SLIDE 2: TYPE ONLY")[2]["why"]
++
++
++def test_words_are_escaped(tmp_path):
++    fact = [{"id": "F1", "status": "OK", "text": "Alpha <b> 10 km"}, {"id": "F2", "status": "OK", "text": "Beta 5 km"}]
++    assert "Alpha &lt;b&gt;" in run(tmp_path, "SLIDE 2: SCALE | Alpha <b> = 10 km; Beta = 5 km", facts=fact)[2]["html"]

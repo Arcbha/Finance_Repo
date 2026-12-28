@@ -7,11 +7,11 @@ category: editorial
 main_commit: 5fe6a8fddf63f791ea67811c56aa89a95687b6ff
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-28T09:37:09+00:00
-revision: 4
+updated: 2026-12-28T09:47:45+00:00
+revision: 5
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, fourth milestone, 28 December 2026: Codex's four code findings are corrected and the free before-and-after comparison is done. The two patches here replace the earlier ones and are for review; production integration, workflow changes and paid tests wait.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, fifth milestone, 28 December 2026: three type layouts for covers and the inner slides from one line a slide are built offline, switched off and without a caller. The three patches here replace the earlier ones and are for review; production integration, workflow changes and paid tests wait.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -44,8 +44,18 @@ Fourth round (offline; actual saved posts, answers and bookmarks; for the ten un
 - Still weak: idea places rest on 11 coarse types. For bond yields four pictures came only because something "rises", and I'd call that thin.
 - Totals check: still finds RBI over the saved posts and nothing else.
 
+Fifth round (offline; saved facts of the unseen stories, public archive pictures, saved palettes, and SLIDE lines written BY HAND, not by the model):
+- layouts-and-inner-slides.patch: engine/cover_layouts.py (type-only, word-picture, scene-labels) and engine/inner_slides.py (SCALE, CHART, PAGE, TYPE ONLY, PICTURE). They reuse compose.section, its fonts, tokens and footer, and its existing hook build/custom-<n>.html.
+- Four covers that today's engine could not set (gold, TDS, gold 2027, Sundaram-Clayton) now render from a short spec. 15 inner slides over four stories were drawn without a bought picture. Of 19 hand-written lines 15 were drawn, 1 asked for a picture and 3 were refused: a figure no fact holds and a line for the last slide, both wrong on purpose, and the railway budget (two amounts in one undated sentence), an honest miss. A refused line leaves the planner's slide as it is.
+- engine/spacing.py's own measurement and rules pass on all 19 pages, after its first run found six real gaps that were then fixed. The whole carousel audit was not run on them.
+- A figure is drawn only when one fact marked OK holds it with its label. When a sentence holds two amounts or dates, only "26,373 on 5 January 2026" ties them; anything else is refused. Limit: two figures of the same unit can still be a poor comparison (track added in twelve years against a whole network), so the labels say what each is.
+- The brief with the new line forms is 16,943 characters against 16,998 today.
+- Seen on main, not fixed: compose.section writes `<div class=cz-picbox full>` and `<div class=cz-picbox small>` without quotes, so `full` and `small` become attributes and their CSS never applies. 33 of the 105 saved slides.html files hold it. The layouts "full-bleed-caption" and "corner-stack" are therefore drawn as an ordinary picture above the words. Quoting the class changes how saved posts are drawn, so it needs a decision, not a quick fix.
+
 ## Reproduction
-Fourth round: apply both patches, then `python3 engine/artwork_brief.py compare evening-2026-12-27-v2 --out /tmp/x`. It writes both briefs and the sheet and calls no model. pages-round-three.json gives every page of the third round as measured: words, sizes, boxes, colours and the public source of each picture.
+Fifth round: apply the three patches, then `python3 engine/inner_slides.py <post folder>` says what each SLIDE line would do and how many pictures need not be bought; `python3 engine/cover_layouts.py spec.json color.json facts.json out/` checks a cover spec and writes its page. slide-lines.json holds the four stories' lines and covers.json the four cover specs.
+
+Fourth round: apply the patches, then `python3 engine/artwork_brief.py compare evening-2026-12-27-v2 --out /tmp/x`. It writes both briefs and the sheet and calls no model. pages-round-three.json gives every page of the third round as measured: words, sizes, boxes, colours and the public source of each picture.
 
 Open the slides of the posts in cover-and-slide-labels.csv beside its labels (S screens, B buildings, I industry, P product, D desk, H people, L leader, C cover repeat). Read RULES and worked_motions() in creative_director.py, the SYSTEM text and briefs() in slide_build.py, COMPOSITION in compose.py and picture_problem in grammar.py.
 
@@ -74,7 +84,7 @@ Second round, Archit's answers: metaphors allowed when they carry the story; no 
 - Made offline for the five stories: ten covers in five languages (craft bench, torn-paper collage, packaging, stamp and Indian painting, one colour in a grey photograph) and three full carousels (Stylam, US-China, RBI). Preferred: Stylam boards, a 1790 Chinese export plate with an American eagle, a sealed tin marked on hold, the published tiger with one coin slipped out, SpiceJet's real red tail.
 - First small step proposed, not approved: (1) the catalogue as data; (2) Python replaces the 126-picture taste sheet with six readable pictures and their notes, matched on confirmed facts, at most two of a kind, one place kept for an unused picture; (3) an advisory check that parts add up to a total, which also asks why a part was dropped. All off by default.
 
-Third and fourth round, two separate patches, new files only, no existing file touched and no caller. Codex's findings:
+Third to fifth round, three separate patches, new files only, no existing file touched and no caller. Codex's findings:
 1. Totals: figures are compared only with the same owner, currency and written period, and when the facts say one is part of the other (or it is a named slice of a total of the same measure; never net of gross). Nine cases of numbers that fit by chance now give nothing. It stays silent when a fact doesn't name its period or owner.
 2. Subject: the association table is gone. A subject match needs the thing itself (gold, train, food), named in the first fact or in two. Airline, China and oil match nothing. Each picture says `shows gold` or `suits fall, policy`.
 3. Relevance first: a recent picture steps back only for a rested one that fits at least 0.6 as well, and says why it came back.
@@ -89,9 +99,9 @@ What I did by hand in the third round, and how the engine could do it:
 | What to borrow from a reference | the same call, from thumbnails | the six-picture sheet |
 | Finding archive pictures (7 of 10 covers) | library.py searches the Library of Congress and Chicago; no builder step calls it | search words in the same answer, Cleveland as a source, code takes a clear match or falls back to Seedream |
 | Picture plus headline, line and date (Nifty, chip bill, bonds, UP) | three text boxes over one picture | can be set today |
-| Tilted labels, signs (dividends, Nvidia) | not possible in part | labels placed by code on points Opus names |
-| Type as the picture, words inside a scene (gold, TDS, gold 2027, Sundaram-Clayton) | not possible | three templates: type only, picture inside letters, labels on a scene |
-| Inner slides that use the cover's object as chart, scale or page | the planner sets pictures before Opus; only slide 3 is changed afterwards (slide_fields.cover_echo) | the same step for slides 2 to 7, from the SLIDE lines, before pictures are bought; scales drawn by code from the facts |
+| Tilted labels, signs (dividends, Nvidia) | not possible in part | tags on points Opus names: built in round five, tested by rule only, not looked at on these two covers |
+| Type as the picture, words inside a scene (gold, TDS, gold 2027, Sundaram-Clayton) | not possible | built in round five: cover_layouts.py |
+| Inner slides that use the cover's object as chart, scale or page | the planner sets pictures before Opus; only slide 3 is changed afterwards (slide_fields.cover_echo) | built in round five: inner_slides.py draws them; calling it before pictures are bought is integration and waits |
 | Fixing overlaps | fit_type and the contrast checks | nothing |
 - Permanent principle from Archit: the artwork decides how a story is shown, the news decides what is shown.
 - Archit's covers: Stylam cutting mat (redrawn as a real cut with rule, knife and offcuts), US-China containers, Patanjali stamped order, RBI tiger (gold $2.089 billion now told apart from all reserves $1.17 billion), SpiceJet red tail.
@@ -104,9 +114,11 @@ Engineering, with no added AI call, shell command, bought picture or review:
 - Add: never generate a real named building, aircraft or person as if photographed.
 - Six switches, off by default, each reversible alone.
 
-Questions for Codex: is 0.6 the right line between relevance and novelty? Archit wants saved artwork used as inspiration unless rights permit, and no rights are recorded, so the new brief sets `chose` to null; the check "Artwork 60/40" in carousel.py still asks for a saved picture as the cover's base in 60% of posts. Recent covers already do without. Should that check count a named reference instead?
+What integration would have to change (none of it done): cover_build.problems asks every option for a picture, so type-only covers fail there; grammar.picture_problem wants a picture plan on every slide; "Artwork 60/40" wants a saved picture as the base; the cover's loop needs a motion for a cover without art; the picture buyer must read inner_slides.plan before it buys.
 
-Next, each waiting for Archit: the SLIDE-line step and the three type templates offline behind a switch; then a paid test of the creative call alone.
+Questions for Codex: is the rule that ties a figure to its label strict enough, and should the unquoted class be repaired? Is 0.6 the right line between relevance and novelty? Archit wants saved artwork used as inspiration unless rights permit, and no rights are recorded, so the new brief sets `chose` to null; the check "Artwork 60/40" in carousel.py still asks for a saved picture as the cover's base in 60% of posts. Recent covers already do without. Should that check count a named reference instead?
+
+Next, waiting for Archit: a paid test of the creative call alone, on stories already built, to see whether Opus writes SLIDE lines and layouts that pass. Nothing else is worth building before that answer.
 
 ### How Loved, Fine and Wrong would teach the selection (design only, nothing built)
 
@@ -135,7 +147,7 @@ Estimated, not measured: about $0.05 less per post if half of six inner pictures
 New templates may cause more layout repairs at first. Data-led posts can become a habit of their own and are cooler than the illustrated covers. Labels are one reader's judgement. Sample photos need licence and credit confirmed before any published use.
 
 ## Tests
-47 new tests pass (39 for the shortlist and totals, 8 for the brief), including that no engine file calls any of the three modules and that no call is made. The full suite was not run: only new files were added. The samples of the first two rounds were rendered offline and checked by eye. Proposed: replay ten saved stories with all switches off (output must be identical), then one switch at a time on saved answers, then five stories old and new, which is paid (about $1.10) and needs Archit's approval.
+92 new tests pass (39 for the shortlist and totals, 8 for the brief, 45 for the layouts and inner slides), and the existing cover_build tests with them. The earlier modules are also checked for having no caller and that no call is made. The full suite was not run: only new files were added. The samples of the first two rounds were rendered offline and checked by eye. Proposed: replay ten saved stories with all switches off (output must be identical), then one switch at a time on saved answers, then five stories old and new, which is paid (about $1.10) and needs Archit's approval.
 
 ## Related
 The pictures themselves can't be stored here, because this area takes text files only. The published slides are in the repository.

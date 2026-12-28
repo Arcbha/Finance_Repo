@@ -1,9 +1,9 @@
 diff --git a/engine/artwork_brief.py b/engine/artwork_brief.py
 new file mode 100644
-index 00000000..9781a0b2
+index 00000000..48c30fd2
 --- /dev/null
 +++ b/engine/artwork_brief.py
-@@ -0,0 +1,124 @@
+@@ -0,0 +1,130 @@
 +#!/usr/bin/env python3
 +"""engine/artwork_brief.py — what the creative call would receive with the six-picture shortlist, beside what it receives today.
 +
@@ -31,10 +31,16 @@ index 00000000..9781a0b2
 +  (photo, archive print, 3D, collage, engraving). Pictures are pixels: never an SVG or code-drawn figure, face, prop or scene.
 +- The six are for learning: coverTest.artwork.chose is null, the picture may sit in a Seedream art.ref, mode "own", and taste says what it lent.
 +  Never its subject, its words or its person. If none of the six helps, say so in why and make your own.
-+- The two options differ in arrangement, not only in subject. A headline above one object on a plain ground is allowed once, never twice.'''
-+INNER = ''' "strategy": "<first line: why this picture tells the news. Then one line for each slide 2 to 7, `SLIDE n: …`, at most 25 words: what its picture
-+   shows and what job it does there. Where it helps, the cover's object works again as the chart, the scale, the map or the page, never as
-+   decoration. `SLIDE n: TYPE ONLY` is fine up to three times. Change the planned picture when it is only a building, an office or a screen.
++- The two options differ in arrangement, not only in subject. A headline above one object on a plain ground is allowed once, never twice.
++- An option may add "layout" when words carry the news better than a picture. "type-only": no art, "grounds" and "inks" as color.json tokens (one, or
++  two with "split": the claim line the second ground starts at), "notes": one short line for each ground. "word-picture": "word" of 2 to 7 letters
++  that the claim or dek says, filled with the art. "scene-labels": 1 to 6 "labels": [{"text", "at": [x, y], "size": "s|m|l"}] on points of the art.'''
++INNER = ''' "strategy": "<first line: why this picture tells the news. Then one line for each slide 2 to 7, in one of these forms, each figure
++   and its label or date in the words of ONE fact:
++   `SLIDE n: SCALE | label = figure; label = figure` (2 to 4 in one unit: bars cut from the cover's picture) ·
++   `SLIDE n: CHART | subject | 5 January 2026 = 26,373; …` (3 to 6 full dates) · `SLIDE n: PAGE | 60% 20% x1.6` (closer on a part of the cover's
++   picture, once) · `SLIDE n: TYPE ONLY` (the heading, huge; up to three) · `SLIDE n: PICTURE | what it shows and its job` (never only a building,
++   an office or a screen). SCALE or CHART only where the comparison IS the point.
 +   Then, only when a slide says more than its fact, a line `CHECK slide n: …`>"}'''
 +
 +

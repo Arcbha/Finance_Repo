@@ -6991,22 +6991,24 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-28T07:29:50+00:00",
-   "updated_at": "2026-12-28T09:37:09+00:00",
-   "revision": 4,
-   "key": "cb123b04e01d7630",
+   "updated_at": "2026-12-28T09:47:45+00:00",
+   "revision": 5,
+   "key": "a7c9a4a3f8178e62",
    "files": {
     "patches": [
      "proposed-patches/A2-20261228-creative-direction-review/artwork-shortlist.patch",
+     "proposed-patches/A2-20261228-creative-direction-review/layouts-and-inner-slides.patch",
      "proposed-patches/A2-20261228-creative-direction-review/totals-check.patch"
     ],
     "benchmarks": [
      "benchmarks/A2-20261228-creative-direction-review/artwork-library-tags.csv",
      "benchmarks/A2-20261228-creative-direction-review/before-and-after.csv",
      "benchmarks/A2-20261228-creative-direction-review/cover-and-slide-labels.csv",
+     "benchmarks/A2-20261228-creative-direction-review/covers.json",
      "benchmarks/A2-20261228-creative-direction-review/pages-round-three.json",
-     "benchmarks/A2-20261228-creative-direction-review/proposed-brief-bond-yields.txt",
      "benchmarks/A2-20261228-creative-direction-review/sample-palettes.json",
      "benchmarks/A2-20261228-creative-direction-review/sample_pages.py",
+     "benchmarks/A2-20261228-creative-direction-review/slide-lines.json",
      "benchmarks/A2-20261228-creative-direction-review/stories.json"
     ]
    },

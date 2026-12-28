@@ -1,0 +1,234 @@
+[
+ {
+  "layout": "word-picture",
+  "word": "GOLD",
+  "fall": true,
+  "art": {
+   "src": "out/r5/kcoin.jpg"
+  },
+  "alt": "The word gold, made of a worn gold coin, sinking",
+  "label": {
+   "text": "28 December",
+   "x": 72,
+   "y": 136,
+   "size": 28,
+   "w": 400
+  },
+  "claim": {
+   "lines": [
+    "Gold heads for its",
+    "worst year since 2013"
+   ],
+   "x": 72,
+   "y": 202,
+   "w": 936,
+   "size": 80
+  },
+  "dek": {
+   "lines": [
+    "Down more than 16% so far in 2026."
+   ],
+   "x": 72,
+   "y": 396,
+   "w": 936,
+   "size": 38
+  },
+  "id": "gold",
+  "color": {
+   "ground": "#121518",
+   "paper": "#F5F5F3",
+   "dark": "#1E2429",
+   "ink": "#16191C",
+   "ink_soft": "#585E63",
+   "accent": "#E3202B",
+   "accent_text": "#BE1420",
+   "accent2": "#F2B705",
+   "gain": "#1D7048",
+   "loss": "#BE1420",
+   "hairline": "#D0D2D2",
+   "ground_alt": "#B5121E",
+   "type": "#F5F5F3",
+   "type_soft": "#F5F5F3",
+   "base": "#121518"
+  },
+  "story": "28#1"
+ },
+ {
+  "layout": "type-only",
+  "split": 2,
+  "claim": {
+   "lines": [
+    "37 tax",
+    "rates now.",
+    "Just two",
+    "next?"
+   ]
+  },
+  "grounds": [
+   "paper",
+   "ground"
+  ],
+  "inks": [
+   "ink",
+   "paper"
+  ],
+  "notes": [
+   "TDS is tax cut before you are paid.",
+   "Industry body CII asked for it. Nothing is approved."
+  ],
+  "label": {
+   "text": "28 December"
+  },
+  "id": "tds",
+  "color": {
+   "ground": "#0B4F7D",
+   "paper": "#EDF3F6",
+   "dark": "#08314F",
+   "ink": "#0A2233",
+   "ink_soft": "#48606F",
+   "accent": "#E2471C",
+   "accent_text": "#B4330E",
+   "accent2": "#F4B92F",
+   "gain": "#14704F",
+   "loss": "#B32020",
+   "hairline": "#C2D1DA",
+   "type": "#0A2233",
+   "type_soft": "#48606F",
+   "base": "#0B4F7D"
+  },
+  "story": "28#14"
+ },
+ {
+  "layout": "scene-labels",
+  "art": {
+   "src": "out/r5/bubbles.png"
+  },
+  "shape": "disc",
+  "label_ground": "paper",
+  "label_ink": "ink",
+  "alt": "A 1901 cartoon of a bull blowing bubbles over a crowd",
+  "labels": [
+   {
+    "text": "$5,100",
+    "at": [
+     815,
+     545
+    ],
+    "size": "l"
+   },
+   {
+    "text": "$4,650",
+    "at": [
+     640,
+     735
+    ],
+    "size": "m"
+   },
+   {
+    "text": "$4,000",
+    "at": [
+     855,
+     880
+    ],
+    "size": "s"
+   }
+  ],
+  "label": {
+   "text": "28 December",
+   "x": 72,
+   "y": 136,
+   "size": 28,
+   "w": 400,
+   "ink": "type"
+  },
+  "claim": {
+   "lines": [
+    "Wall Street sees",
+    "gold *bouncing* back"
+   ],
+   "x": 72,
+   "y": 202,
+   "w": 936,
+   "size": 96
+  },
+  "dek": {
+   "lines": [
+    "Bank forecasts for the end of 2027, per ounce."
+   ],
+   "x": 72,
+   "y": 1200,
+   "w": 936,
+   "size": 34,
+   "plate": "paper"
+  },
+  "id": "gold27",
+  "color": {
+   "ground": "#0B4F7D",
+   "paper": "#EDF3F6",
+   "dark": "#08314F",
+   "ink": "#0A2233",
+   "ink_soft": "#48606F",
+   "accent": "#E2471C",
+   "accent_text": "#B4330E",
+   "accent2": "#F4B92F",
+   "gain": "#14704F",
+   "loss": "#B32020",
+   "hairline": "#C2D1DA",
+   "type": "#14211F",
+   "type_soft": "#48606F",
+   "base": "#0B4F7D"
+  },
+  "story": "27#12"
+ },
+ {
+  "layout": "type-only",
+  "split": 2,
+  "claim": {
+   "lines": [
+    "Works",
+    "here.",
+    "Paid",
+    "there?"
+   ]
+  },
+  "grounds": [
+   "accent2",
+   "spare"
+  ],
+  "inks": [
+   "ink",
+   "accent2"
+  ],
+  "notes": [
+   "Company secretary at *Sundaram-Clayton*",
+   "Salary from *TVS Motor* until March 2026"
+  ],
+  "dek": {
+   "lines": [
+    "Sebi's first finding: this broke listing rules."
+   ]
+  },
+  "label": {
+   "text": "28 December"
+  },
+  "id": "tvs",
+  "color": {
+   "ground": "#0B4F7D",
+   "paper": "#EDF3F6",
+   "dark": "#08314F",
+   "ink": "#0A2233",
+   "ink_soft": "#48606F",
+   "accent": "#E2471C",
+   "accent_text": "#B4330E",
+   "accent2": "#F4B92F",
+   "gain": "#14704F",
+   "loss": "#B32020",
+   "hairline": "#C2D1DA",
+   "type": "#0A2233",
+   "type_soft": "#48606F",
+   "base": "#0B4F7D",
+   "spare": "#0A2233"
+  },
+  "story": "25#9"
+ }
+]
