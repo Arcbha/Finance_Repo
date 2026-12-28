@@ -1,9 +1,9 @@
 diff --git a/engine/artwork_brief.py b/engine/artwork_brief.py
 new file mode 100644
-index 00000000..213e4688
+index 00000000..679e0786
 --- /dev/null
 +++ b/engine/artwork_brief.py
-@@ -0,0 +1,151 @@
+@@ -0,0 +1,180 @@
 +#!/usr/bin/env python3
 +"""engine/artwork_brief.py — what the creative call would receive with the six-picture shortlist, beside what it receives today.
 +
@@ -12,7 +12,7 @@ index 00000000..213e4688
 +  1. six pictures at a readable size take the place of the sheet of every saved picture, and each comes with the reason it was picked
 +  2. the list of offered paths goes: the six carry their own
 +  3. option a is led by one of the six, option c by the story; three layouts unused for longest are offered
-+  4. the strategy, which today is up to 40 lines of notes, becomes one line a slide: what its picture does
++  4. the strategy, which today is up to 40 lines of notes, becomes one line a slide: what its picture does and teaches
 +
 +    python3 engine/artwork_brief.py show <slug> [--out DIR]        the new brief and its sheet, for a post folder that has a plan
 +    python3 engine/artwork_brief.py compare <slug> …               sizes of both, old and new
@@ -32,7 +32,7 @@ index 00000000..213e4688
 +  (photo, archive print, 3D, collage, engraving). Pictures are pixels: never an SVG or code-drawn figure, face, prop or scene.
 +- The six are for learning: coverTest.artwork.chose is null, the picture may sit in a Seedream art.ref, mode "own", and taste says what it lent.
 +  Never its subject, its words or its person. If none of the six helps, say so in why and make your own.
-+- The two options differ in at least two of: where the words stand, headline size (96, or a hero of 118 to 140 for few words), view (from above, inside,
++- The two options differ in at least two of: where the words stand, headline size (80 to 96, or a hero of 118 to 140 for few words), view (from above, inside,
 +  very close, far away), medium. A headline above one object on a plain ground is allowed once, never twice.
 +- A picture claims things too. Show as done only what a fact above says is done: a proposal stays open, a deal awaiting consent stays unfinished, and a
 +  service is shown working again only when a fact says so. A real, named place is drawn, engraved or built, never given a photographic look.
@@ -47,14 +47,18 @@ index 00000000..213e4688
 +  it means). A dek never says the claim again in other words. Keep the ground calm where the words stand, 40 px past them on every side.'''
 +MOVES = ''' Choose the
 +  picture for the story first, then one simple movement its largest thing really makes; if nothing in it would move, light travelling over it.'''
-+AGAIN = '''- Inside, the pictures explain: each shows one thing the slide before did not (what it is, who it touches, how it works, how much, what comes next), in
-+  one shared look. An object returns only when its new state IS that slide's news, never to look connected. `echo` names the slide where it does, or none.'''
-+INNER = ''' "strategy": "<first line: why this picture tells the news. Second line `SERIES: …`: the one medium, light and distance slides 2 to 7 share. Then one line for each slide 2 to 7, in one of these forms, each figure
-+   and its label or date in the words of ONE fact:
-+   `SLIDE n: PICTURE | the medium, what it shows | what the reader learns from it` (the usual form; never only a building, an office or a screen) · `SLIDE n: PAGE | 60% 20% x1.6` (closer on a part of the cover's picture, once) ·
++AGAIN = '''- Inside, slides 2 to 8 are ONE magazine feature. Each visual teaches what its words and the slides before do not (what it is, who it touches, how it works,
++  how much, what next) and could belong to no other story: no trading screens, office workers, unrelated buildings or decoration. One artistic identity;
++  medium, composition, view, distance and scale are free to change. An object may return to develop the story, never by habit. `echo` names it, or none.'''
++SIZES = '''- Type ladder (the audit's gate): label 28 px, dek 44 px, claim 80 to 96 px (96 where there is room) or ONE hero ≥ 118 px, no other. Stacked'''
++INNER = ''' "strategy": "<first line: why this picture tells the news. Second line `SERIES: …`: what makes slides 2 to 8 one feature and how they vary. Then one line for each slide 2 to 8, in one of these forms, each figure and its label or date in the words of ONE fact:
++   `SLIDE n: PICTURE | full page, upper, lower, left, right or strip | medium, view and distance, what it shows | what the reader learns from it` ·
++   `SLIDE n: PAGE | 60% 20% x1.6` (closer on a part of the cover's picture, once) ·
 +   `SLIDE n: SCALE | label = figure; label = figure` (2 to 4 in one unit: bars cut from the cover's picture) ·
-+   `SLIDE n: CHART | subject | 5 January 2026 = 26,373; …` (3 to 6 full dates) · `SLIDE n: TYPE ONLY` (only where a picture would add nothing;
-+   most posts need none or one, never more than three). SCALE or CHART only where the comparison IS the point.
++   `SLIDE n: CHART | subject | 5 January 2026 = 26,373; …` (3 to 6 full dates) ·
++   `SLIDE n: STEPS | first step; second step; …` (2 to 4: how it works, each in one fact's words) ·
++   `SLIDE n: TYPE ONLY` (where a picture would add nothing; most posts need none, never over three) ·
++   `SLIDE 8: CLOSE | how the feature ends` (no new picture). Drawn ones only where that IS the point.
 +   Then, only when a slide says more than its fact, a line `CHECK slide n: …`>"}'''
 +
 +
@@ -91,7 +95,7 @@ index 00000000..213e4688
 +    text = swap(text, '"chose": "<art.src path or null>"', ', "why"', '"chose": null')
 +    text = swap(text, '"offered": [<offered ids>], ', '"chose"', "") if '"offered": [<offered ids>], ' in text else text     # the engine fills it (offered_ids)
 +    # every size and place in the example came back as it stood: 66 of the last 80 saved covers, and all six of the trial, are set at 96
-+    text = swap(text, '"claim": {"lines": ["…"], "x": 60, "y": 222, "w": 600, "size": 96', ', "ink"', '"claim": {"lines": ["…"], "x": <n>, "y": <n>, "w": <n>, "size": <96, or 118 to 140>')
++    text = swap(text, '"claim": {"lines": ["…"], "x": 60, "y": 222, "w": 600, "size": 96', ', "ink"', '"claim": {"lines": ["…"], "x": <n>, "y": <n>, "w": <n>, "size": <80 to 96, or 118 to 140>')
 +    text = swap(text, '"coverTest": {"mode": "own", "language": {"medium": "…"', ', "kept"', '"coverTest": {"mode": "own", "language": {"medium": "…", "view": "…"')
 +    text = swap(text, '"dek": {"lines": ["…"], "x": 60, "y": 980, "w": 520, "size": 44', ', "ink"', '"form": "headline|context|explain", "dek": {"lines": ["…"], "x": <n>, "y": <n>, "w": <n>, "size": 44')
 +    text = swap(text, "<taste-sheet picture id>", '"', f"<{SHEET} picture id>")
@@ -99,12 +103,36 @@ index 00000000..213e4688
 +    # thirty covers swayed, swelled or tilted, because this advice names cloth and hands and shows back the movements that passed
 +    text = swap(text, " One simple movement of one\n", " Never things that knock", MOVES)
 +    text = swap(text, "- The cover's main character or object comes back once, on slide 3,", "\n\n", AGAIN)
++    text = swap(text, "- Type ladder (the audit's gate)", "\n  blocks keep", SIZES)
 +    if "\nCOVER MOVEMENTS THAT PASSED" in text:
 +        text = swap(text, "\nCOVER MOVEMENTS THAT PASSED", "\nANSWER SHAPE:", "")
 +    return swap(text, ' "strategy": "', "\n\nEXAMPLE color.json", INNER)
 +
 +
-+def both(slug, history=(), resting=(), out=None):
++def words_out(x):
++    """an example's shape without another post's pictures: hexes, sizes and filter settings stay, sentences go"""
++    if isinstance(x, dict):
++        return {k: v if k in ("chosen_by", "from", "grade_vf") else words_out(v) for k, v in x.items()}
++    if isinstance(x, list):
++        return [words_out(v) for v in x]
++    return x if not isinstance(x, str) or re.fullmatch(r"#[0-9A-Fa-f]{6}|p\d{4}|rgba\([^)]*\)", x) else "…"
++
++
++def unaided(text):
++    """for a trial: the brief without what earlier posts looked like (Archit, 28 December 2026: "without access to the existing posts'
++    picture descriptions or previous visual solutions"). Production keeps these parts; a trial's answer is checked against them afterwards"""
++    text = swap(text, ", recent.jpg", ", palette-seeds.jpg", "")
++    text = swap(text, "  recent.jpg = ", "palette-seeds.jpg = ", "  ")
++    text = swap(text, "FRESHNESS BRIEF:", "House rules", "")
++    text = swap(text, "; the\n  last posts' grounds", " Neutrals are free", ".")
++    text = swap(text, "- Freshness: nothing", "\n- The cover is a short loop", "- Freshness: nothing a finance page always shows.")
++    text = swap(text, " Two paid clips of a kite", " Choose the", "")
++    text = swap(text, " (chips against a shutter", ". If the news", "")
++    a = text.index("{", text.index("EXAMPLE color.json"))
++    return text[:a] + json.dumps(words_out(json.loads(text[a:])), ensure_ascii=False)
++
++
++def both(slug, history=(), resting=(), out=None, alone=False):
 +    """→ {"old": (text, sheets), "new": (text, sheets), "shortlist": …}. Writes the sheet to out, never into the post"""
 +    import creative_director as cd
 +    d = ROOT / "studio/carousels" / slug
@@ -119,7 +147,8 @@ index 00000000..213e4688
 +    new = rewrite(text, got)
 +    if look:
 +        new = swap(new, "LAYOUTS UNUSED FOR LONGEST", "\nPALETTE SEEDS", looks.line(look) + "\n" + new[new.index("LAYOUTS UNUSED FOR LONGEST"):new.index("\nPALETTE SEEDS")])
-+    return {"old": (text, sheets), "new": (new, [str(sheet) if s.endswith("taste-sheet.jpg") else s for s in sheets]), "shortlist": got}
++    seen = [str(sheet) if s.endswith("taste-sheet.jpg") else s for s in sheets if not (alone and s.endswith("recent.jpg"))]
++    return {"old": (text, sheets), "new": (unaided(new) if alone else new, seen), "shortlist": got}
 +
 +
 +def pixels(path, most):
@@ -444,7 +473,7 @@ index 00000000..3f29b0d8
 +    sys.exit(main())
 diff --git a/engine/concept_check.py b/engine/concept_check.py
 new file mode 100644
-index 00000000..4faf7ba8
+index 00000000..625c9a28
 --- /dev/null
 +++ b/engine/concept_check.py
 @@ -0,0 +1,54 @@
@@ -458,7 +487,7 @@ index 00000000..4faf7ba8
 +# a picture that shows one of these says it happened. Karur Vysya Bank, 28 December 2026: a customer walking in "shows access
 +# returning", and the only fact that said so was held
 +DONE = {"return": "return|normal", "restor": "restor|normal", "reopen": "reopen|normal", "resum": "resum", "recover": "recover",
-+        "approv": "approv", "complet": "complet", "walks through": "return|restor|reopen|resum|normal", "arriv": "arriv", "in force": "in force|took effect"}
++        "approv": "approv", "complet(?!ely)": "complet", "walks through": "return|restor|reopen|resum|normal", "arriv": "arriv", "in force": "in force|took effect"}
 +REAL = re.compile(r"\b(photo\w*|documentary|archive\b|archive-style|newsreel)\b", re.I)
 +NAMED = re.compile(r"\b(?:NSE|BSE|RBI|SEBI|Parliament|Commission|[A-Z][a-z]+ (?:Bank|Exchange|Airport|Court|Ministry))(?:'s|’s)? (?:building|headquarters|office|hall|tower|branch|chamber|floor)\b")
 +LENT = ("concept", "composition", "technique", "detail")
@@ -542,10 +571,10 @@ index 00000000..02e49633
 +    return f"A LOOK THAT WORKED (for {row['for']}; use how it is made or leave it, never its old subject): {row['how']}"
 diff --git a/engine/test_artwork_brief.py b/engine/test_artwork_brief.py
 new file mode 100644
-index 00000000..6d18ae4c
+index 00000000..3f1794fe
 --- /dev/null
 +++ b/engine/test_artwork_brief.py
-@@ -0,0 +1,88 @@
+@@ -0,0 +1,98 @@
 +"""the creative call's brief with six chosen pictures: only four things change, and nothing is sent"""
 +from pathlib import Path
 +
@@ -569,7 +598,7 @@ index 00000000..6d18ae4c
 +    kept = [x for x in old if x in new]
 +    lost = [x for x in old if x not in new]
 +    assert [x for x in new if x and x in old] == [x for x in kept if x]             # the same lines in the same order
-+    for part in ("VERIFIED FACTS", "PALETTE SEEDS", "FRESHNESS BRIEF", "- Claim:", "- Type ladder", "- Boxes stay", "- Colour:", "- The cover is a short loop", "EXAMPLE color.json"):
++    for part in ("VERIFIED FACTS", "PALETTE SEEDS", "FRESHNESS BRIEF", "- Claim:", "- Boxes stay", "- Colour:", "- The cover is a short loop", "EXAMPLE color.json"):
 +        assert any(x.startswith(part) for x in kept), part
 +    assert not [x for x in lost if x.startswith(("- F0", "- p0", "- Claim"))]
 +
@@ -631,9 +660,19 @@ index 00000000..6d18ae4c
 +
 +def test_what_archit_asked_after_the_trial(pair):
 +    new = pair["new"][0]
-+    for part in ("A picture claims things too", "at least two of", "never only a colour", "what the reader learns", "never to look connected", '"view"', '"how": ["concept'):
++    for part in ("A picture claims things too", "at least two of", "never only a colour", "what the reader learns", "never by habit", "80 to 96", "could belong to no other story", "SLIDE 8: CLOSE", "free to change", '"view"', '"how": ["concept'):
 +        assert part in new, part
 +    assert '"y": 222' not in new
++
++
++def test_a_trial_sees_nothing_of_what_earlier_posts_looked_like(tmp_path):
++    got = B.both(POST, out=tmp_path, alone=True)
++    text, sheets = got["new"]
++    assert [Path(s).name for s in sheets] == [B.SHEET, "palette-seeds.jpg"]
++    for gone in ("recent.jpg", "recent sheet", "FRESHNESS BRIEF", "kite were", "chips against", "PICTURES PLANNED", "comic", "caricature"):
++        assert gone not in text, gone
++    for part in ("VERIFIED FACTS", "PALETTE SEEDS", "House rules", "- Claim:", "ANSWER SHAPE", '"grade_vf": "eq='):
++        assert part in text, part
 diff --git a/engine/test_artwork_shortlist.py b/engine/test_artwork_shortlist.py
 new file mode 100644
 index 00000000..c3d43802

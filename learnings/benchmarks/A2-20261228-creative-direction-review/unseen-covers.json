@@ -1,0 +1,971 @@
+[
+ {
+  "id": "evening-2026-12-08-c",
+  "old": [
+   "c claim: art under the words (spread 0.06, edges 0.016) \u2192 plate plate"
+  ],
+  "new": [
+   "the claim moved -14 px, +36 px across",
+   "the claim breaks as Tata Steel's \u20b92,301 lifts / only part of your stake",
+   "the claim 96 \u2192 82 px",
+   "a soft wash (45%) behind the claim",
+   "82 px is between the house's headline sizes: today's type gate would refuse it"
+  ],
+  "t": 9.9,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": 0.45,
+  "size": 82
+ },
+ {
+  "id": "evening-2026-12-09-a",
+  "old": [
+   "c: the picture stood under the wordmark \u2192 24 px down",
+   "c claim: art under the words (spread 0.17, edges 0.033) \u2192 base plate"
+  ],
+  "new": [
+   "c: the picture stood under the wordmark \u2192 24 px down",
+   "c claim: art under the words (spread 0.17, edges 0.033) \u2192 base plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 9.5,
+  "boxes": [
+   "claim"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "evening-2026-12-09-c",
+  "old": [],
+  "new": [],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "evening-2026-12-10-a",
+  "old": [
+   "c claim: art under the words (spread 0.12, edges 0.001) \u2192 plate plate"
+  ],
+  "new": [
+   "the claim moved +58 px"
+  ],
+  "t": 1.5,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "evening-2026-12-10-c",
+  "old": [
+   "c: the picture stood under the wordmark \u2192 24 px down",
+   "c claim: art under the words (spread 0.11, edges 0.009) \u2192 plate plate"
+  ],
+  "new": [
+   "c: the picture stood under the wordmark \u2192 24 px down",
+   "c claim: art under the words (spread 0.11, edges 0.009) \u2192 plate plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 6.6,
+  "boxes": [
+   "claim"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "evening-2026-12-11-c",
+  "skip": "words do not fit the house type"
+ },
+ {
+  "id": "evening-2026-12-17-a",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "evening-2026-12-17-c",
+  "old": [
+   "c claim: art under the words (spread 0.23, edges 0.023) \u2192 base plate"
+  ],
+  "new": [
+   "the claim 118 \u2192 96 px"
+  ],
+  "t": 1.0,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-02-c",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-07-c",
+  "old": [
+   "c claim: art under the words (spread 0.02, edges 0.007) \u2192 plate plate"
+  ],
+  "new": [
+   "the claim moved -42 px",
+   "the claim 118 \u2192 93 px",
+   "the claim in white",
+   "the picture 24 px lower"
+  ],
+  "t": 1.4,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 93
+ },
+ {
+  "id": "midday-2026-12-08-a",
+  "old": [],
+  "new": [],
+  "t": 0.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-09-a",
+  "old": [
+   "c claim: art under the words (spread 0.19, edges 0.002) \u2192 plate plate"
+  ],
+  "new": [
+   "the claim 118 \u2192 96 px",
+   "the picture 84 px lower"
+  ],
+  "t": 2.3,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-09-c",
+  "old": [
+   "c claim: art under the words (spread 0.11, edges 0.008) \u2192 plate plate"
+  ],
+  "new": [
+   "the claim moved +104 px, +48 px across",
+   "the claim 118 \u2192 96 px",
+   "a soft wash (30%) behind the claim"
+  ],
+  "t": 1.8,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": 0.3,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-10-a",
+  "old": [
+   "c claim: art under the words (spread 0.12, edges 0.006) \u2192 plate plate",
+   "c dek: art under the words (spread 0.25, edges 0.034) \u2192 plate plate"
+  ],
+  "new": [
+   "the dek moved -10 px",
+   "the claim moved -14 px",
+   "the picture 60 px lower"
+  ],
+  "t": 4.4,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "midday-2026-12-10-c",
+  "old": [],
+  "new": [],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "midday-2026-12-11-a",
+  "old": [
+   "c claim: type reads 1.2:1 on the art \u2192 white (11.6:1)"
+  ],
+  "new": [
+   "c claim: type reads 1.2:1 on the art \u2192 white (11.6:1)"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-11-c",
+  "old": [
+   "c claim: art under the words (spread 0.21, edges 0.048) \u2192 plate plate"
+  ],
+  "new": [
+   "c claim: art under the words (spread 0.21, edges 0.048) \u2192 plate plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 5.1,
+  "boxes": [
+   "claim"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-15-a",
+  "old": [
+   "c claim: art under the words (spread 0.06, edges 0.017) \u2192 plate plate",
+   "c dek: art under the words (spread 0.20, edges 0.011) \u2192 plate plate"
+  ],
+  "new": [
+   "the dek moved -11 px",
+   "the dek breaks as JPMorgan cut / its rating on GAIL / to \u201cneutral\u201d.",
+   "the claim moved +65 px",
+   "the claim 118 \u2192 93 px",
+   "the claim in white",
+   "the dek in white",
+   "the picture 6 % closer"
+  ],
+  "t": 11.5,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 93
+ },
+ {
+  "id": "midday-2026-12-15-c",
+  "old": [
+   "c claim: art under the words (spread 0.08, edges 0.001) \u2192 plate plate",
+   "c dek: art under the words (spread 0.13, edges 0.002) \u2192 plate plate"
+  ],
+  "new": [
+   "c claim: art under the words (spread 0.08, edges 0.001) \u2192 plate plate",
+   "c dek: art under the words (spread 0.13, edges 0.002) \u2192 plate plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 4.3,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-16-a",
+  "old": [
+   "c dek: art under the words (spread 0.17, edges 0.022) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -40 px",
+   "the dek 44 \u2192 42 px",
+   "the claim moved -38 px",
+   "the picture 84 px lower"
+  ],
+  "t": 7.0,
+  "boxes": [
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "midday-2026-12-16-c",
+  "old": [
+   "c claim: art under the words (spread 0.21, edges 0.003) \u2192 base plate",
+   "c dek: art under the words (spread 0.20, edges 0.039) \u2192 base plate"
+  ],
+  "new": [
+   "c claim: art under the words (spread 0.21, edges 0.003) \u2192 base plate",
+   "c dek: art under the words (spread 0.20, edges 0.039) \u2192 base plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 8.4,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-17-a",
+  "old": [
+   "c claim: art under the words (spread 0.06, edges 0.009) \u2192 base plate"
+  ],
+  "new": [
+   "c claim: art under the words (spread 0.06, edges 0.009) \u2192 base plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 7.2,
+  "boxes": [
+   "claim"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-17-c",
+  "old": [
+   "c claim: emphasis accent_text reads 1.4:1 \u2192 black (4.8:1)"
+  ],
+  "new": [
+   "c claim: emphasis accent_text reads 1.4:1 \u2192 black (4.8:1)"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-18-a",
+  "old": [],
+  "new": [],
+  "t": 0.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-19-c",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-21-a",
+  "old": [
+   "c claim: type reads 1.2:1 on the art \u2192 white (10.8:1)",
+   "c claim: emphasis accent_text reads 1.7:1 and no other approved ink does \u2192 bold only"
+  ],
+  "new": [
+   "c claim: type reads 1.2:1 on the art \u2192 white (10.8:1)",
+   "c claim: emphasis accent_text reads 1.7:1 and no other approved ink does \u2192 bold only"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "midday-2026-12-21-c",
+  "old": [
+   "c claim: type reads 1.0:1 on the art \u2192 white (17.6:1)",
+   "c claim: emphasis accent_text reads 2.8:1 \u2192 counter_hi (4.0:1)"
+  ],
+  "new": [
+   "c claim: type reads 1.0:1 on the art \u2192 white (17.6:1)",
+   "c claim: emphasis accent_text reads 2.8:1 \u2192 counter_hi (4.0:1)"
+  ],
+  "t": 0.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "postmarket-2026-12-01-c",
+  "old": [
+   "c claim: type reads 1.0:1 on the art \u2192 white (15.6:1)"
+  ],
+  "new": [
+   "c claim: type reads 1.0:1 on the art \u2192 white (15.6:1)"
+  ],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "postmarket-2026-12-03-a",
+  "skip": "words do not fit the house type"
+ },
+ {
+  "id": "postmarket-2026-12-03-c",
+  "old": [
+   "c claim: art under the words (spread 0.18, edges 0.003) \u2192 plate plate"
+  ],
+  "new": [
+   "the claim moved +28 px"
+  ],
+  "t": 1.0,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "postmarket-2026-12-04-c",
+  "old": [
+   "c claim: art under the words (spread 0.04, edges 0.025) \u2192 base plate"
+  ],
+  "new": [
+   "the claim moved -674 px",
+   "the claim 118 \u2192 93 px"
+  ],
+  "t": 2.5,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 93
+ },
+ {
+  "id": "postmarket-2026-12-08-c",
+  "old": [
+   "c claim: art under the words (spread 0.11, edges 0.034) \u2192 base plate",
+   "c claim: emphasis accent_text reads 2.5:1 \u2192 white (17.6:1)"
+  ],
+  "new": [
+   "c claim: art under the words (spread 0.11, edges 0.034) \u2192 base plate",
+   "c claim: emphasis accent_text reads 2.5:1 \u2192 white (17.6:1)",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 7.1,
+  "boxes": [
+   "claim"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "postmarket-2026-12-09-a",
+  "old": [
+   "c claim: art under the words (spread 0.10, edges 0.000) \u2192 base plate"
+  ],
+  "new": [
+   "the claim moved +98 px, +36 px across",
+   "the claim 96 \u2192 93 px"
+  ],
+  "t": 1.1,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 93
+ },
+ {
+  "id": "postmarket-2026-12-09-c",
+  "old": [
+   "c claim: type reads 1.1:1 on the art \u2192 white (8.4:1)",
+   "c claim: emphasis accent_text reads 1.4:1 \u2192 base (7.1:1)"
+  ],
+  "new": [
+   "c claim: type reads 1.1:1 on the art \u2192 white (8.4:1)",
+   "c claim: emphasis accent_text reads 1.4:1 \u2192 base (7.1:1)"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "postmarket-2026-12-10-a",
+  "old": [
+   "c claim: art under the words (spread 0.16, edges 0.005) \u2192 base plate"
+  ],
+  "new": [
+   "the claim moved -38 px",
+   "the picture 132 px lower"
+  ],
+  "t": 3.3,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "postmarket-2026-12-10-c",
+  "old": [
+   "c claim: art under the words (spread 0.25, edges 0.013) \u2192 base plate"
+  ],
+  "new": [
+   "the claim moved -8 px",
+   "the claim 118 \u2192 93 px"
+  ],
+  "t": 2.0,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 93
+ },
+ {
+  "id": "postmarket-2026-12-11-a",
+  "old": [
+   "c claim: art under the words (spread 0.11, edges 0.014) \u2192 base plate"
+  ],
+  "new": [
+   "the claim moved -64 px",
+   "the claim in base",
+   "the picture 108 px lower"
+  ],
+  "t": 4.5,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "postmarket-2026-12-11-c",
+  "old": [
+   "c claim: art under the words (spread 0.08, edges 0.024) \u2192 base plate"
+  ],
+  "new": [
+   "the claim breaks as Banks / said no / to the / Fed.",
+   "the claim in base"
+  ],
+  "t": 2.9,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "postmarket-2026-12-16-a",
+  "old": [
+   "c claim: type reads 2.0:1 on the art \u2192 white (7.2:1)",
+   "c claim: emphasis accent_text reads 1.1:1 \u2192 plate (6.7:1)"
+  ],
+  "new": [
+   "c claim: type reads 2.0:1 on the art \u2192 white (7.2:1)",
+   "c claim: emphasis accent_text reads 1.1:1 \u2192 plate (6.7:1)"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "postmarket-2026-12-16-c",
+  "old": [],
+  "new": [],
+  "t": 0.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "postmarket-2026-12-17-a",
+  "old": [],
+  "new": [],
+  "t": 0.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "postmarket-2026-12-17-c",
+  "old": [
+   "c claim: art under the words (spread 0.24, edges 0.000) \u2192 base plate"
+  ],
+  "new": [
+   "the claim moved -4 px, +60 px across",
+   "a soft wash (45%) behind the claim"
+  ],
+  "t": 3.1,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": 0.45,
+  "size": 96
+ },
+ {
+  "id": "postmarket-2026-12-18-a",
+  "old": [
+   "c claim: art under the words (spread 0.29, edges 0.101) \u2192 base plate"
+  ],
+  "new": [
+   "c claim: art under the words (spread 0.29, edges 0.101) \u2192 base plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 5.4,
+  "boxes": [
+   "claim"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "postmarket-2026-12-18-c",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "premarket-2026-12-02-a",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "premarket-2026-12-07-a",
+  "old": [
+   "c label: type_soft reads 2.0:1 on the art \u2192 black (6.2:1)",
+   "c claim: art under the words (spread 0.16, edges 0.033) \u2192 base plate"
+  ],
+  "new": [
+   "the claim moved +21 px, +12 px across",
+   "the claim 118 \u2192 82 px",
+   "the label moved +21 px, +12 px across",
+   "the label in type",
+   "82 px is between the house's headline sizes: today's type gate would refuse it"
+  ],
+  "t": 5.3,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 82
+ },
+ {
+  "id": "premarket-2026-12-07-c",
+  "old": [
+   "c label: type_soft reads 4.5:1 on the art \u2192 type (9.6:1)",
+   "c claim: art under the words (spread 0.08, edges 0.002) \u2192 base plate"
+  ],
+  "new": [
+   "the claim breaks as The closing bell / splits.",
+   "the claim 118 \u2192 93 px",
+   "the label in type"
+  ],
+  "t": 1.1,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 93
+ },
+ {
+  "id": "premarket-2026-12-09-a",
+  "old": [
+   "c claim: type reads 1.4:1 on the art \u2192 white (10.7:1)",
+   "c claim: emphasis accent_text reads 1.4:1 \u2192 base (8.7:1)"
+  ],
+  "new": [
+   "c claim: type reads 1.4:1 on the art \u2192 white (10.7:1)",
+   "c claim: emphasis accent_text reads 1.4:1 \u2192 base (8.7:1)",
+   "the coloured word: accent_text does not read here \u2192 counter_hi"
+  ],
+  "t": 0.4,
+  "boxes": [],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "premarket-2026-12-09-c",
+  "old": [
+   "c claim: art under the words (spread 0.02, edges 0.006) \u2192 base plate"
+  ],
+  "new": [
+   "the claim 118 \u2192 96 px",
+   "the claim in base",
+   "the coloured word: accent_text does not read here \u2192 counter_hi"
+  ],
+  "t": 1.5,
+  "boxes": [
+   "claim"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "premarket-2026-12-10-a",
+  "old": [
+   "c claim: art under the words (spread 0.24, edges 0.009) \u2192 base plate",
+   "c dek: art under the words (spread 0.29, edges 0.015) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -20 px",
+   "the claim moved -20 px"
+  ],
+  "t": 1.0,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "premarket-2026-12-10-c",
+  "old": [
+   "c claim: art under the words (spread 0.16, edges 0.001) \u2192 base plate",
+   "c dek: art under the words (spread 0.28, edges 0.005) \u2192 base plate"
+  ],
+  "new": [
+   "the dek moved -242 px, +108 px across",
+   "the claim moved -64 px, +108 px across",
+   "the claim breaks as The Fed hiked. Asia / bought anyway.",
+   "the claim 118 \u2192 93 px",
+   "the claim in base",
+   "the dek in base",
+   "the picture 24 px lower",
+   "the coloured word: accent_text does not read here \u2192 bold only"
+  ],
+  "t": 2.4,
+  "boxes": [
+   "claim",
+   "dek"
+  ],
+  "panel": false,
+  "same": false,
+  "wash": null,
+  "size": 93
+ },
+ {
+  "id": "premarket-2026-12-11-a",
+  "old": [],
+  "new": [],
+  "t": 0.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "premarket-2026-12-11-c",
+  "old": [
+   "c claim: art under the words (spread 0.25, edges 0.065) \u2192 base plate"
+  ],
+  "new": [
+   "c claim: art under the words (spread 0.25, edges 0.065) \u2192 base plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 4.2,
+  "boxes": [
+   "claim"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "premarket-2026-12-16-a",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 168 px down",
+   "c label: type_soft reads 1.2:1 on the art \u2192 white (7.1:1)",
+   "c claim: type reads 2.5:1 on the art \u2192 white (7.1:1)",
+   "c claim: emphasis accent_text reads 1.1:1 \u2192 base (6.2:1)",
+   "c dek: type reads 2.4:1 on the art \u2192 white (7.4:1)"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 168 px down",
+   "c label: type_soft reads 1.2:1 on the art \u2192 white (7.1:1)",
+   "c claim: type reads 2.5:1 on the art \u2192 white (7.1:1)",
+   "c claim: emphasis accent_text reads 1.1:1 \u2192 base (6.2:1)",
+   "c dek: type reads 2.4:1 on the art \u2192 white (7.4:1)"
+  ],
+  "t": 1.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "premarket-2026-12-16-c",
+  "old": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 216 px down"
+  ],
+  "new": [
+   "c: the words ran onto the subject \u2192 moved up, the picture 216 px down"
+  ],
+  "t": 1.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "premarket-2026-12-17-a",
+  "old": [
+   "c claim: type reads 1.6:1 on the art \u2192 white (7.7:1)",
+   "c claim: emphasis accent_text reads 1.2:1 \u2192 plate (7.2:1)"
+  ],
+  "new": [
+   "c claim: type reads 1.6:1 on the art \u2192 white (7.7:1)",
+   "c claim: emphasis accent_text reads 1.2:1 \u2192 plate (7.2:1)"
+  ],
+  "t": 0.5,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "premarket-2026-12-17-c",
+  "old": [],
+  "new": [],
+  "t": 0.3,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 118
+ },
+ {
+  "id": "premarket-2026-12-18-c",
+  "old": [],
+  "new": [],
+  "t": 0.2,
+  "boxes": [],
+  "panel": false,
+  "same": true,
+  "wash": null,
+  "size": 96
+ },
+ {
+  "id": "premarket-2026-12-18-a",
+  "old": [
+   "c claim: art under the words (spread 0.24, edges 0.041) \u2192 plate plate"
+  ],
+  "new": [
+   "c claim: art under the words (spread 0.24, edges 0.041) \u2192 plate plate",
+   "no calmer place found: the box stays, in the palette's nearest pale or dark colour"
+  ],
+  "t": 4.1,
+  "boxes": [
+   "claim"
+  ],
+  "panel": true,
+  "same": false,
+  "wash": null,
+  "size": 96
+ }
+]

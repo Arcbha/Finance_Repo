@@ -7,11 +7,11 @@ category: editorial
 main_commit: e8af66742d0912951cf29e6281580ea0b78269c0
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-28T15:41:42+00:00
-revision: 9
+updated: 2026-12-28T18:21:05+00:00
+revision: 10
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, eighth milestone, 28 December 2026: Archit has judged the six covers, and an offline replacement for the automatic white boxes is ready for review. The five patches here replace the earlier ones and are for review; production integration waits.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, ninth milestone, 28 December 2026: the interior-slide trial has run, and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -94,6 +94,23 @@ Layout fault, investigated: 46 slides in 34 of 105 saved posts carry the unquote
 
 Figure ownership: a label with a figure on a cover needs `who`, in its fact's words, and is checked with inner_slides.stands. The wider check of owner and direction in cover lines gave 5 alarms on 65 production lines, all of which looked false, so it stays advisory.
 
+Ninth round (three real Opus calls, one a story, none repeated, answers unedited in interior-answers.json; saved posts evening-2026-12-26-v2, midday-2026-12-26-v6, midday-2026-12-26-v5; everything after the calls offline, nothing bought):
+- Tokens: 19,476, 19,758 and 19,170, together 58,404 (approved 64,000 to 67,000; the last trial 64,437). The brief asked for one magazine feature with free medium, view, distance and scale, and an object may return only to develop the story. It held no picture description, no recent-cover sheet and no freshness list from earlier posts.
+- Eight-slide storyboards for all three were drawn beside the published ones. Slides 2 to 7 keep the published words. Pictures that would be bought are shown by rough 3D stand-ins, so subject, layout and lesson are judged, not finished art.
+- Reading by one person (me): no trading screen, office worker or unrelated building in 18 inner slides. 16 teach something the words alone don't show. The two weak ones: Jakson slide 5 (a closer crop of the cover) and slide 6 (many small paper figures, which would suit any IPO story). The published 18 hold three cover repeats, five buildings or shopfronts, three trading rooms or screens and seven others.
+- Pictures to buy inside: 5, 3 and 3, together 11 against 18 today. At the $0.02 of the last test that is $0.10, $0.06 and $0.06 against $0.12 each. Estimate, not a purchase.
+- What went wrong: (1) two of three chosen covers came close to the published ideas without seeing them (a giant bangle, a covered generator), so the same facts lead to the same first object; the giant bangle on a flat ground also resembles a 25 December cover, and production's freshness check could refuse it. (2) The gold cover is labelled "Close" on an evening edition of a Saturday. Nothing in the engine corrects an edition label (edition_plan.cover_label sets only stock tickers). (3) inner_slides.py refused four lines on form alone ("around 67%", "is offers for sale", "this calendar year", "files" for "filing"); fixed with those lines as a test. (4) The fixed published words limit the storytelling: a drawing sometimes says what the words say.
+- Found while drawing, fixed in the patch: a STEPS or SCALE drawing was followed by the same list again and ran over the footer; bars over an empty part of the cover were blank boxes. Not fixed: a slide with three rows leaves about a third of the page for a "full page" picture, and compose.arranged puts any paragraph slide's "right" picture on top.
+- A published line worth checking: evening-2026-12-26-v2 slide 4 says "RBI weighs an option before jewellery sales", while F03 says only that lenders have sought it. Opus flagged it.
+- Growth rates must not be drawn as piles of gold: a smaller pile says there is less gold. The storyboard uses distance rolled.
+
+Cover placement on unseen covers (hand-built options of 1 to 19 December without a saved spec; words and places read from their pages, house type put on them):
+- 57 usable of 59. Automatic boxes 32 before, 10 after (22 freed, 69%; 87% on the covers used for tuning). 24 pages identical. Two need headlines under 93 px. Middle time about 2.5 seconds, longest 13. By eye none is worse.
+- Five covers crashed at first: a coloured word whose colour the colourist never wrote. Fixed, and the 80 earlier covers then gave the same result as before.
+- Phone size: a text reader found 11 of 12 headline words on the two 82 px covers at profile-grid size (390 real pixels). 24 covers of 96 px and more, shrunk further to a size equal to 64 px type, still gave 99% of 152 words. A machine's reading, not a person's.
+- Moving covers: the saved clips of 16 covers whose words changed, checked with the limits in poster.composite_clip at half size. Old places: 8 pass. New places: 14 pass, none that passed before now fails. The two that still fail (postmarket-2026-12-08-c, premarket-2026-12-18-a) failed before too. Where the step moves the picture, the clip was moved with it.
+- Archit approved, for later: headlines from 80 px and headline-only covers, subject to phone readability and validation. Neither is on main.
+
 ## Reproduction
 Sixth round: trial-answers.json holds the three answers. Pass each through creative_director.extract, offered_ids, normalize and problems, and its strategy through inner_slides.plan.
 
@@ -162,7 +179,7 @@ What integration would have to change (none of it done): cover_build.problems as
 
 Questions for Codex: is the rule that ties a figure to its label strict enough, and should the unquoted class be repaired? Is 0.6 the right line between relevance and novelty? Archit wants saved artwork used as inspiration unless rights permit, and no rights are recorded, so the new brief sets `chose` to null; the check "Artwork 60/40" in carousel.py still asks for a saved picture as the cover's base in 60% of posts. Recent covers already do without. Should that check count a named reference instead?
 
-Next, waiting for Archit: approval of the interior trial (three Opus calls, about 64,000 to 67,000 tokens, no pictures). No production switch before that. Questions for Codex on the sixth round: is the pledges patch narrow enough, and should agrees and promises follow, and should the unused cover layouts be dropped rather than merged?
+Next, waiting for Archit: whether to buy the pictures of one storyboard (three IPOs, one cover and three inner pictures, about $0.10, one request each). No production switch before that. Questions for Codex on the ninth round: should a paragraph slide be allowed a picture at its side, and should code set the edition label? Questions for Codex on the sixth round: is the pledges patch narrow enough, and should agrees and promises follow, and should the unused cover layouts be dropped rather than merged?
 
 ### How Loved, Fine and Wrong would teach the selection (design only, nothing built)
 
@@ -191,6 +208,7 @@ Measured in the trial: creative tokens 2% lower, inside normal variation, and on
 New templates may cause more layout repairs at first. Data-led posts can become a habit of their own and are cooler than the illustrated covers. Labels are one reader's judgement. Sample photos need licence and credit confirmed before any published use.
 
 ## Tests
+Ninth round: 137 tests of the brief, shortlist, looks, concept check, placement, forms, layouts, inner slides, totals and false refusals pass, two of them new for the drawings. All five patches apply together on main. The full suite was not run.
 Sixth round: 90 tests of the brief, the shortlist, the layouts and the inner slides pass after the corrections, two of them new. Fifth round: 92 new tests pass (39 for the shortlist and totals, 8 for the brief, 45 for the layouts and inner slides), and the existing cover_build tests with them. The earlier modules are also checked for having no caller and that no call is made. The full suite was not run: only new files were added. The samples of the first two rounds were rendered offline and checked by eye. Proposed: replay ten saved stories with all switches off (output must be identical), then one switch at a time on saved answers, then five stories old and new, which is paid (about $1.10) and needs Archit's approval.
 
 ## Related

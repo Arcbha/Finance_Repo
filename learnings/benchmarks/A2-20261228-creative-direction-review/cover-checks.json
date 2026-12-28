@@ -1,0 +1,622 @@
+{
+ "moving_covers": [
+  {
+   "id": "evening-2026-12-24-v2-c",
+   "boxed": true,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": true,
+    "under": 0.046,
+    "cross": 0.009,
+    "line": 0.044,
+    "bare": true,
+    "d0": 3.1
+   },
+   "new": {
+    "ok": true,
+    "under": 0.035,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 3.1
+   }
+  },
+  {
+   "id": "evening-2026-12-27-v4-c",
+   "boxed": true,
+   "same": false,
+   "was_ok": false,
+   "old": {
+    "ok": false,
+    "under": 0.088,
+    "cross": 0.092,
+    "line": 0.452,
+    "bare": true,
+    "d0": 6.4
+   },
+   "new": {
+    "ok": true,
+    "under": 0.034,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 6.4
+   }
+  },
+  {
+   "id": "evening-2026-12-27-v6-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": true,
+    "under": 0.066,
+    "cross": 0.02,
+    "line": 0.097,
+    "bare": true,
+    "d0": 3.7
+   },
+   "new": {
+    "ok": true,
+    "under": 0.048,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 3.7
+   }
+  },
+  {
+   "id": "midday-2026-12-25-v2-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": true,
+    "under": 0.026,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 2.0
+   },
+   "new": {
+    "ok": true,
+    "under": 0.022,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 2.0
+   }
+  },
+  {
+   "id": "midday-2026-12-26-v6-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": true,
+    "under": 0.014,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 0.8
+   },
+   "new": {
+    "ok": true,
+    "under": 0.012,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 0.7
+   }
+  },
+  {
+   "id": "premarket-2026-12-22-c",
+   "boxed": false,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": true,
+    "under": 0.049,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 4.2
+   },
+   "new": {
+    "ok": true,
+    "under": 0.058,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 4.2
+   }
+  },
+  {
+   "id": "premarket-2026-12-24-c",
+   "boxed": false,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": true,
+    "under": 0.063,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 3.3
+   },
+   "new": {
+    "ok": true,
+    "under": 0.081,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 3.3
+   }
+  },
+  {
+   "id": "evening-2026-12-09-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": false,
+   "old": {
+    "ok": false,
+    "under": 0.154,
+    "cross": 0.064,
+    "line": 0.064,
+    "bare": false,
+    "d0": 10.4
+   },
+   "new": {
+    "ok": true,
+    "under": 0.132,
+    "cross": 0.102,
+    "line": 0.102,
+    "bare": false,
+    "d0": 10.4
+   }
+  },
+  {
+   "id": "midday-2026-12-09-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": false,
+   "old": {
+    "ok": false,
+    "under": 0.186,
+    "cross": 0.154,
+    "line": 0.154,
+    "bare": false,
+    "d0": 13.1
+   },
+   "new": {
+    "ok": true,
+    "under": 0.025,
+    "cross": 0.0,
+    "line": 0.0,
+    "bare": true,
+    "d0": 12.0
+   }
+  },
+  {
+   "id": "midday-2026-12-16-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": false,
+    "under": 0.249,
+    "cross": 0.336,
+    "line": 0.63,
+    "bare": false,
+    "d0": 9.2
+   },
+   "new": {
+    "ok": true,
+    "under": 0.051,
+    "cross": 0.048,
+    "line": 0.273,
+    "bare": true,
+    "d0": 8.9
+   }
+  },
+  {
+   "id": "postmarket-2026-12-08-c",
+   "boxed": true,
+   "same": false,
+   "was_ok": false,
+   "old": {
+    "ok": false,
+    "under": 0.391,
+    "cross": 0.769,
+    "line": 0.769,
+    "bare": false,
+    "d0": 28.6
+   },
+   "new": {
+    "ok": false,
+    "under": 0.309,
+    "cross": 0.782,
+    "line": 0.782,
+    "bare": false,
+    "d0": 28.6
+   }
+  },
+  {
+   "id": "postmarket-2026-12-09-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": false,
+   "old": {
+    "ok": true,
+    "under": 0.124,
+    "cross": 0.706,
+    "line": 0.706,
+    "bare": false,
+    "d0": 5.0
+   },
+   "new": {
+    "ok": true,
+    "under": 0.027,
+    "cross": 0.013,
+    "line": 0.013,
+    "bare": true,
+    "d0": 5.0
+   }
+  },
+  {
+   "id": "postmarket-2026-12-18-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": false,
+   "old": {
+    "ok": false,
+    "under": 0.172,
+    "cross": 0.078,
+    "line": 0.078,
+    "bare": false,
+    "d0": 16.2
+   },
+   "new": {
+    "ok": true,
+    "under": 0.121,
+    "cross": 0.069,
+    "line": 0.069,
+    "bare": false,
+    "d0": 16.2
+   }
+  },
+  {
+   "id": "premarket-2026-12-09-a",
+   "boxed": false,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": true,
+    "under": 0.009,
+    "cross": 0.038,
+    "line": 0.1,
+    "bare": true,
+    "d0": 29.2
+   },
+   "new": {
+    "ok": true,
+    "under": 0.009,
+    "cross": 0.038,
+    "line": 0.1,
+    "bare": true,
+    "d0": 29.2
+   }
+  },
+  {
+   "id": "premarket-2026-12-10-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": false,
+    "under": 0.307,
+    "cross": 0.355,
+    "line": 0.764,
+    "bare": false,
+    "d0": 5.9
+   },
+   "new": {
+    "ok": true,
+    "under": 0.04,
+    "cross": 0.001,
+    "line": 0.011,
+    "bare": true,
+    "d0": 5.9
+   }
+  },
+  {
+   "id": "premarket-2026-12-18-a",
+   "boxed": true,
+   "same": false,
+   "was_ok": true,
+   "old": {
+    "ok": false,
+    "under": 0.477,
+    "cross": 0.396,
+    "line": 0.396,
+    "bare": false,
+    "d0": 6.2
+   },
+   "new": {
+    "ok": false,
+    "under": 0.229,
+    "cross": 0.289,
+    "line": 0.289,
+    "bare": false,
+    "d0": 6.2
+   }
+  }
+ ],
+ "phone_size": [
+  [
+   "postmarket-2026-12-18-a-new.html",
+   96.0,
+   9,
+   9,
+   9,
+   9
+  ],
+  [
+   "postmarket-2026-12-11-a-new.html",
+   118.0,
+   4,
+   4,
+   4,
+   4
+  ],
+  [
+   "postmarket-2026-12-17-c-new.html",
+   96.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "midday-2026-12-16-c-new.html",
+   96.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "midday-2026-12-15-a-new.html",
+   93.0,
+   4,
+   4,
+   4,
+   4
+  ],
+  [
+   "premarket-2026-12-18-a-new.html",
+   96.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "evening-2026-12-09-a-new.html",
+   96.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "premarket-2026-12-07-a-new.html",
+   82.0,
+   4,
+   4,
+   3,
+   4
+  ],
+  [
+   "premarket-2026-12-07-c-new.html",
+   93.0,
+   4,
+   4,
+   4,
+   4
+  ],
+  [
+   "evening-2026-12-17-c-new.html",
+   96.0,
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   "premarket-2026-12-10-a-new.html",
+   118.0,
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   "postmarket-2026-12-10-a-new.html",
+   118.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "postmarket-2026-12-10-c-new.html",
+   93.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "midday-2026-12-10-a-new.html",
+   118.0,
+   5,
+   5,
+   5,
+   5
+  ],
+  [
+   "postmarket-2026-12-03-c-new.html",
+   96.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "premarket-2026-12-10-c-new.html",
+   93.0,
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   "postmarket-2026-12-11-c-new.html",
+   96.0,
+   4,
+   4,
+   4,
+   4
+  ],
+  [
+   "midday-2026-12-11-c-new.html",
+   96.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "midday-2026-12-16-a-new.html",
+   118.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "midday-2026-12-15-c-new.html",
+   96.0,
+   4,
+   4,
+   4,
+   4
+  ],
+  [
+   "premarket-2026-12-11-c-new.html",
+   96.0,
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   "midday-2026-12-09-a-new.html",
+   96.0,
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   "midday-2026-12-07-c-new.html",
+   93.0,
+   5,
+   5,
+   5,
+   5
+  ],
+  [
+   "evening-2026-12-08-c-new.html",
+   82.0,
+   8,
+   8,
+   8,
+   8
+  ],
+  [
+   "postmarket-2026-12-09-a-new.html",
+   93.0,
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   "postmarket-2026-12-04-c-new.html",
+   93.0,
+   7,
+   7,
+   7,
+   7
+  ],
+  [
+   "midday-2026-12-17-a-new.html",
+   96.0,
+   7,
+   7,
+   7,
+   6
+  ],
+  [
+   "premarket-2026-12-09-c-new.html",
+   96.0,
+   6,
+   4,
+   6,
+   6
+  ],
+  [
+   "postmarket-2026-12-08-c-new.html",
+   118.0,
+   5,
+   5,
+   5,
+   4
+  ],
+  [
+   "evening-2026-12-10-c-new.html",
+   118.0,
+   8,
+   8,
+   8,
+   8
+  ],
+  [
+   "evening-2026-12-10-a-new.html",
+   118.0,
+   8,
+   8,
+   8,
+   8
+  ],
+  [
+   "midday-2026-12-09-c-new.html",
+   96.0,
+   6,
+   6,
+   6,
+   6
+  ],
+  [
+   "premarket-2026-12-09-a-new.html",
+   96.0,
+   6,
+   5,
+   6,
+   6
+  ]
+ ]
+}

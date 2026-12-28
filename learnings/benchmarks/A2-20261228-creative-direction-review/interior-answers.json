@@ -1,0 +1,913 @@
+{
+ "evening-2026-12-26-v2": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "Growth is slower but still strong: 67% in October against 101% in March",
+    "news": "Gold loans lose speed after gold's price fall, and lenders ask the RBI for relief",
+    "brand": "The Rupee Magazine: bright, printed, picture-led",
+    "sector": "Gold loans, banks and NBFCs",
+    "moment": "Evening edition, 26 December 2026",
+    "hook_word": "slows"
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0538",
+     "p0458"
+    ],
+    "how": "Took the teal and pale-water idea from p0538 and the wine from p0458. Cooled the paper, turned the peach into a blush sky, brightened the wine towards silk, dropped the tans and browns, and added marigold for the gold itself."
+   },
+   "theme": "Wine silk and marigold gold in cold morning air",
+   "accent": "#F0AE2B",
+   "accent_text": "#8C1546",
+   "accent_hi": "#B82560",
+   "counter": "#0B5F6B",
+   "counter_text": "#0B5F6B",
+   "counter_hi": "#0B5F6B",
+   "gain": "#0B6B58",
+   "loss": "#A3203A",
+   "ground": [
+    "#F3F9FB",
+    "#F9DEE6",
+    "#D3EAF0"
+   ],
+   "base": "#F3F9FB",
+   "type": "#10242E",
+   "type_soft": "#40565F",
+   "scrim": "rgba(243,249,251,0.92)",
+   "hairline": "rgba(16,36,46,0.16)",
+   "roles": {
+    "blush": {
+     "hex": "#F9DEE6",
+     "role": "The cover sky and the ground for the slides about the slowdown"
+    },
+    "water": {
+     "hex": "#D3EAF0",
+     "role": "The cool ground for the slides about the RBI proposals"
+    },
+    "marigold": {
+     "hex": "#F0AE2B",
+     "role": "Gold jewellery only, never small text"
+    },
+    "wine": {
+     "hex": "#8C1546",
+     "role": "The silk that slows the gold, and the stressed word"
+    },
+    "teal": {
+     "hex": "#0B5F6B",
+     "role": "Relief, rules and the lender's side"
+    }
+   },
+   "chromeColors": {
+    "swipe": "#10242E",
+    "wordmark": "#10242E",
+    "date": "#10242E",
+    "note": "Dark ink on every pale ground"
+   },
+   "explainer": {
+    "ground": [
+     "#F3F9FB",
+     "#D3EAF0"
+    ],
+    "type": "#10242E",
+    "type_soft": "#40565F",
+    "accent_role": "Wine marks what slows or falls short",
+    "counter_role": "Teal marks what lenders have asked for",
+    "hairline": "rgba(16,36,46,0.16)"
+   },
+   "seedream": "Flat pale aqua paper #D3EAF0, marigold gold #F0AE2B, deep wine #8C1546 and dark teal #0B5F6B hatching, no cream, no brown",
+   "seedream_c": "Smooth blush sky #F9DEE6, cool white salt ground #F3F9FB, rich marigold gold #F0AE2B, wine silk #8C1546, faint teal shadows, no cream, no brown",
+   "grade_vf": "eq=contrast=1.04:saturation=1.06:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#F9DEE6",
+      "accent": "#8C1546"
+     },
+     "note": "Blush sky, wine silk and one gold bangle. If option a runs, use the water ground #D3EAF0."
+    },
+    "2": {
+     "palette": {
+      "ground": "#F3F9FB",
+      "accent": "#8C1546"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#D3EAF0",
+      "accent": "#0B5F6B"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#F3F9FB",
+      "accent": "#0B5F6B"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#D3EAF0",
+      "accent": "#0B5F6B"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#F9DEE6",
+      "accent": "#8C1546"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#F9DEE6",
+      "accent": "#8C1546"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#F3F9FB",
+      "accent": "#0B5F6B"
+     }
+    }
+   },
+   "rhythm": "Blush for the slowdown (1, 6, 7), water for the lenders' requests (3, 5), near-white for the pauses (2, 4, 8)",
+   "rejected": "p0012 and p0525: navy with orange is the usual finance look. p0038 and p0001: earth grounds make gold look dull.",
+   "approved": [
+    "#10242E",
+    "#40565F",
+    "#F3F9FB",
+    "#F9DEE6",
+    "#D3EAF0",
+    "#F0AE2B",
+    "#8C1546",
+    "#B82560",
+    "#0B5F6B",
+    "#0B6B58",
+    "#A3203A"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "Gold, measured again",
+     "idea": "A huge gold jhumka earring hangs from the jaws of a steel caliper. The gold behind the loans is being measured again after its price fell.",
+     "beats": "See the earring, notice the caliper gripping it, then read that growth has cooled.",
+     "alt": "Hatched print of a large gold jhumka earring held at its top by a steel caliper on a pale aqua ground.",
+     "art": {
+      "prompt": "Vertical 4:5 illustration in the manner of a risograph print with dense coloured-pencil cross-hatching. One monumental Indian gold jhumka earring, seen very close from the front, fills the centre of the upper half of the frame. Its round floral stud is gripped between the two jaws of a large steel vernier caliper that enters horizontally from the left edge. The domed bell of the earring hangs freely below the stud, with a fringe of small gold beads along its rim. Fine thin construction circles and guide lines are drawn around the earring, as in a measuring study. Marigold gold hatching with deep wine and dark teal shadow lines, slight misregistration, visible paper grain. The whole earring and caliper stay within the upper half of the picture. The entire lower half is flat, empty, even pale aqua paper with no objects, lines or shadows. No people, no hands, no text, no letters, no numbers, no logos, plain unmarked caliper.",
+      "ref": [
+       "studio/artwork/bm-20261207-172447-shots-20/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "26 December · Close",
+      "x": 60,
+      "y": 752,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Gold loan growth",
+       "*cools* to around",
+       "67%"
+      ],
+      "x": 60,
+      "y": 824,
+      "w": 960,
+      "size": 96,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "form": "context",
+     "dek": {
+      "lines": [
+       "Retail loans in October,",
+       "against 101% in March."
+      ],
+      "x": 60,
+      "y": 1148,
+      "w": 960,
+      "size": 44,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "Risograph-style print with coloured-pencil hatching",
+       "view": "Very close, straight on, object in the upper half",
+       "kept": "One monumental subject gripped by a measuring tool, with drawn guide lines and hatched colour",
+       "fresh": "The subject is pledged jewellery, and the measuring stands for gold's value being checked again"
+      },
+      "artwork": {
+       "chose": null,
+       "why": "Picture 2 turns judging value into a physical act of measuring, which suits loans backed by gold whose price has fallen.",
+       "taste": {
+        "from": "2",
+        "how": [
+         "concept",
+         "composition",
+         "technique"
+        ],
+        "took": "The caliper closing on one large subject, the construction lines around it and the hatched print finish; not its bust, cosmetics, pixels or words"
+       }
+      }
+     },
+     "motion": {
+      "action": "The large domed bell of the earring sways gently left and right below its gripped stud, in a slow, steady cycle.",
+      "still": "The caliper, the stud, the guide lines, the aqua ground and all text fields stay still."
+     },
+     "echo": {
+      "element": "The gold jhumka earring",
+      "s3": "The earring rests at the top of a long, gentle, unfinished ramp beside a short, steep stair."
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "The drag chute",
+     "idea": "A giant gold bangle rolls forward like a wheel while a wine silk parachute opens behind it. Growth is still moving ahead, but it is losing speed.",
+     "beats": "See the gold wheel, see the silk pulling back, then read the slowdown and the two figures.",
+     "alt": "A giant engraved gold bangle stands upright on a white salt flat with a large wine-coloured silk parachute billowing behind it.",
+     "art": {
+      "prompt": "Vertical 4:5 surreal full-bleed photograph, wide side view from a low camera on an empty, unnamed white salt flat at early morning. One gigantic engraved Indian gold bangle, as tall as a house, stands upright on its edge like a rolling wheel at the lower right, facing right. Behind it on the left, a large round drag parachute of deep wine-coloured silk is fully open and billowing, joined to the rear edge of the bangle by a few taut cords. A single shallow wheel track runs behind the bangle across the salt. Real silk folds with light glowing through them, crisp gold engraving, long soft shadows, believable scale. The bangle, cords and parachute all stay within the lower 42 percent of the picture. The upper 58 percent is a perfectly smooth, empty blush pink sky with no clouds, haze bands or objects. No people, no vehicles, no buildings, no text, no letters, no numbers, no logos.",
+      "ref": [],
+      "size": "1280x1600",
+      "position": "50% 100%"
+     },
+     "label": {
+      "text": "26 December · Close",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Retail gold loan",
+       "growth *slows* to",
+       "about 67%"
+      ],
+      "x": 60,
+      "y": 220,
+      "w": 960,
+      "size": 96,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "form": "explain",
+     "dek": {
+      "lines": [
+       "That was October, against 101% in March.",
+       "With gold prices down,",
+       "lenders want relief from the RBI."
+      ],
+      "x": 60,
+      "y": 544,
+      "w": 960,
+      "size": 44,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "Surreal full-bleed photograph",
+       "view": "Far away, low side view, scene in the lower part",
+       "kept": "Nothing from the six; the story's own change of speed leads",
+       "fresh": "Jewellery behaves like a fast vehicle under braking, so the picture says slower, not stopped or falling"
+      },
+      "artwork": {
+       "chose": null,
+       "why": "None of the six shows something still moving ahead while losing speed, so this picture is made from the news alone.",
+       "taste": {
+        "from": null,
+        "how": [],
+        "took": "Nothing; this option is led by the story"
+       }
+      }
+     },
+     "motion": {
+      "action": "The large silk parachute swells and softens in place as the wind fills it, its folds rippling in a slow, steady cycle.",
+      "still": "The bangle, the salt flat, the sky and all text fields stay still."
+     },
+     "echo": {
+      "element": "The giant gold bangle",
+      "s3": "The bangle rests at the top of a long, gentle, unfinished ramp beside a short, steep stair."
+     }
+    }
+   ],
+   "chosen": "c",
+   "why": "The drag chute shows the exact news: growth is still positive but slower. It reads at phone size, and the silk gives the loop one large, natural movement. Option a is about gold's value, which is the background to the news. One check for the editor: 26 December 2026 is a Saturday, so confirm that the house label should say Close."
+  },
+  "strategy": "A gold bangle still rolling ahead against an open drag chute shows growth that has slowed, not stopped or reversed.\nSERIES: One feature about gold under pressure, in marigold, wine silk and teal. Jewellery is always the subject, while the medium, distance and view change from home, to ramp, to scale, to cushion, to open flat.\nSLIDE 2: PICTURE | lower | still-life photograph, close and from above, family bangles and a necklace on wine silk inside an open steel cupboard locker | gold loans are backed by jewellery that households own\nSLIDE 3: PICTURE | full page | cut-paper model, wide side view, the bangle at the top of a short steep stair and a long gentle ramp whose last section is still scaffolding | more time makes each step of repayment easier, and the proposal is not finished\nSLIDE 4: PICTURE | upper | engraving with flat colour, eye level, a balance scale with a gold necklace riding too high on one pan and a borrower's hand holding coins above it | an additional payment could cover a shortfall before the jewellery is sold\nSLIDE 5: PICTURE | right | 3D craft render, very close side view, a heavy gold necklace pressing into a stack of teal cushions with the top thin cushion half lifted | a lender's own money is the cushion under its loans, and lenders are asking to hold a thinner one\nSLIDE 6: SCALE | March = 101%; October 2026 = around 67%\nSLIDE 7: PICTURE | full page | surreal photograph, far away and from above, the bangle small on the salt flat with its silk chute wide open and its track leading towards pale mist | growth could slow further, and nobody has said when\nSLIDE 8: CLOSE | the feature ends on the open question of which repayment proposals reach the RBI's rules\nCHECK slide 4: F03 says lenders have sought this flexibility; it does not say the RBI is weighing it, so confirm the headline's wording.\nCHECK slide 5: the line that Tier I capital is a lender's own money and absorbs losses is a plain explanation, not part of F02.\nCHECK slide 7: Jefferies leaving the timing open is read from F06 giving no date; confirm it against the source."
+ },
+ "midday-2026-12-26-v6": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "No price move: a private filing, so neither gain nor loss colour leads",
+    "news": "Jakson Powergen has sent Sebi a pre-filed draft that the public cannot read yet",
+    "brand": "No brand colour is given in the facts, so none is imitated",
+    "sector": "Diesel generators: painted steel, warning yellow, cool workshop light",
+    "moment": "Midday edition, late December: bright, clear, high sun",
+    "hook_word": "privately"
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0538",
+     "p0458"
+    ],
+    "how": "The teal and icy tints of p0538 are cooled and brightened into the inside grounds and the counter. The wine of p0458 is pushed to a livelier raspberry for the tension word. Its tans and browns are dropped, and an engine-yellow marigold is added as the cover field."
+   },
+   "theme": "Engine yellow, sealed white paper, raspberry string",
+   "accent": "#FFB627",
+   "accent_text": "#A8174F",
+   "accent_hi": "#D42A6C",
+   "counter": "#006D6B",
+   "counter_text": "#006D6B",
+   "counter_hi": "#0A8C88",
+   "gain": "#006D6B",
+   "loss": "#B3261E",
+   "ground": [
+    "#F5F9FB",
+    "#D9EFF0",
+    "#E9E6F7"
+   ],
+   "base": "#F5F9FB",
+   "type": "#10242E",
+   "type_soft": "#3E5560",
+   "scrim": "rgba(245,249,251,0.92)",
+   "hairline": "rgba(16,36,46,0.16)",
+   "roles": {
+    "marigold": {
+     "hex": "#FFB627",
+     "role": "The cover field and the machine's world; a graphic colour, never small text on a light ground"
+    },
+    "raspberry": {
+     "hex": "#A8174F",
+     "role": "The string that keeps the papers shut, and the tension word"
+    },
+    "teal": {
+     "hex": "#006D6B",
+     "role": "The generator's painted steel and the review process"
+    },
+    "aqua": {
+     "hex": "#BFE6E3",
+     "role": "The flat field of the stamp cover"
+    },
+    "lilac": {
+     "hex": "#E9E6F7",
+     "role": "The quiet ground for what is still undisclosed"
+    }
+   },
+   "chromeColors": {
+    "swipe": "#10242E",
+    "wordmark": "#10242E",
+    "date": "#10242E",
+    "note": "Dark ink reads on marigold, aqua and every inside ground"
+   },
+   "explainer": {
+    "ground": [
+     "#F5F9FB",
+     "#D9EFF0"
+    ],
+    "type": "#10242E",
+    "type_soft": "#3E5560",
+    "accent_role": "Raspberry marks what is private or undisclosed",
+    "counter_role": "Teal marks the generator and the steps of review",
+    "hairline": "rgba(16,36,46,0.16)"
+   },
+   "seedream": "Flat pale aqua field #BFE6E3, white perforated paper, deep teal #006D6B machine, marigold #FFB627 lamplight, raspberry #A8174F folder, dark blue-green line #10242E. No cream, tan or brown.",
+   "seedream_c": "Seamless marigold field #FFB627, crisp cool-white paper, raspberry #A8174F string, deep teal #006D6B painted steel, soft midday shadow in a deeper marigold. No cream, tan or brown.",
+   "grade_vf": "eq=contrast=1.04:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#FFB627",
+      "accent": "#A8174F"
+     },
+     "note": "Marigold belongs to chosen option c; if option a runs, use ground #BFE6E3 with the same accent"
+    },
+    "2": {
+     "palette": {
+      "ground": "#D9EFF0",
+      "accent": "#006D6B"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#F5F9FB",
+      "accent": "#A8174F"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#D9EFF0",
+      "accent": "#006D6B"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#E9E6F7",
+      "accent": "#A8174F"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#F5F9FB",
+      "accent": "#006D6B"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#D9EFF0",
+      "accent": "#A8174F"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#E9E6F7",
+      "accent": "#A8174F"
+     }
+    }
+   },
+   "rhythm": "One loud marigold cover, then cool light pages. Raspberry returns where something is private, and teal where a machine or a process is explained.",
+   "rejected": "Navy with gold (the usual finance look), red and green as leads (no price moved), and the seeds' creams, tans and browns.",
+   "approved": [
+    "#10242E",
+    "#3E5560",
+    "#F5F9FB",
+    "#D9EFF0",
+    "#E9E6F7",
+    "#BFE6E3",
+    "#FFB627",
+    "#A8174F",
+    "#D42A6C",
+    "#006D6B",
+    "#0A8C88",
+    "#B3261E"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The private reading",
+     "idea": "Inside the arched window of a giant postage stamp, a reader sits behind a huge open folder. A diesel generator powers the lamp. The reader sees the pages; we see only the blank back cover.",
+     "beats": "First the folder turned away from us, then the lamp and the generator feeding it, then the point: the draft is being shown to someone, but not to us.",
+     "alt": "Illustration of a large perforated stamp with an arched window. A reader is hidden behind a big raspberry folder, lit by a lamp wired to a teal diesel generator.",
+     "art": {
+      "prompt": "Detailed ink-and-gouache illustration with fine engraved hatching, portrait poster. The top 52 percent of the image is one completely flat, empty pale aqua field, hex BFE6E3. From 54 percent down, a very wide white postage stamp with perforated edges rises from the bottom edge, nearly the full width, its lower part cropped by the frame. Set in the stamp is one broad arched window. Through the arch, at eye level, an anonymous reader sits behind an enormous open raspberry folder held upright, its plain blank back cover facing us, so only the fingertips and the top of the hair show. The folder is the largest thing in the arch. Beside it stands a boxy deep teal industrial diesel generator set with radiator grille, engine and short exhaust pipe, and one cable runs from it to a hanging marigold lamp that lights the hidden side of the folder. Deep blue-green shadows inside the arch. The pages are never visible. No text, no letters, no numbers, no logos, no emblems.",
+      "ref": [
+       "studio/artwork/bm-20261207-172447-shots-14/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "IPO filing",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Jakson Powergen",
+       "files IPO papers",
+       "*privately*"
+      ],
+      "x": 60,
+      "y": 220,
+      "w": 960,
+      "size": 96,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "form": "explain",
+     "dek": {
+      "lines": [
+       "The generator maker sent Sebi a draft.",
+       "IPO investors cannot read it yet."
+      ],
+      "x": 60,
+      "y": 544,
+      "w": 960,
+      "size": 44,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "Ink-and-gouache illustration with engraved hatching",
+       "view": "Eye level, looking in through an arched window",
+       "kept": "A detailed picture inside an arch, set in a perforated stamp on one flat field",
+       "fresh": "The stamp becomes a window onto a private reading, with the document turned away from the viewer"
+      },
+      "artwork": {
+       "chose": null,
+       "why": "The framed arch makes the viewer an outsider looking in, which is where IPO investors stand in this story. The stamp also suits papers that have been sent.",
+       "taste": {
+        "from": "studio/artwork/bm-20261207-172447-shots-14/01.jpg",
+        "how": [
+         "composition",
+         "concept"
+        ],
+        "took": "The arched picture set in a perforated stamp on a single flat colour field, with all the detail kept inside the arch"
+       }
+      }
+     },
+     "motion": {
+      "action": "The huge open folder tilts gently back and then forward in the reader's hands, in a slow, steady repeating cycle.",
+      "still": "The aqua field, all text, the stamp frame, the generator and the lamp stay still."
+     },
+     "echo": {
+      "element": "The raspberry folder",
+      "s3": "The closed folder lies on a receiving counter as identical sealed copies go to Sebi and the exchanges."
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Under wraps",
+     "idea": "A full-size diesel generator is wrapped in blank white paper and tied with raspberry string. The machine is recognisable, but its details are covered, like the draft investors cannot read.",
+     "beats": "First a strange white parcel on bright yellow, then the grille and exhaust that show it is a generator, then the string: the papers exist, and they are closed.",
+     "alt": "High-angle photograph of a large diesel generator wrapped in blank white paper and tied with raspberry string, with its teal grille and exhaust pipe showing, on a marigold floor.",
+     "art": {
+      "prompt": "Surreal large-format studio photograph, portrait, seen from high above at a steep three-quarter angle. A full-size industrial diesel generator set, long and boxy, is wrapped like a parcel in many overlapping sheets of crisp blank cool-white paper and tied with thick raspberry string in one large knot. The wrapping is open only at one end, where a deep teal painted radiator grille shows, and at the top, where a short steel exhaust pipe pokes through, so it is clearly a generator. It sits diagonally in the upper half of the frame, between 12 and 54 percent of the height, spanning about 80 percent of the width. The floor is a seamless marigold surface, hex FFB627, filling the whole frame. Clear midday light, one soft short shadow falling close to the machine. The lower 42 percent and the top 9 percent of the image are completely empty, even marigold floor. Real paper creases and tactile detail. All paper is blank. No people, no text, no letters, no numbers, no logos.",
+      "ref": [],
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "IPO filing",
+      "x": 60,
+      "y": 800,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Jakson Powergen",
+       "files IPO papers",
+       "*privately*"
+      ],
+      "x": 60,
+      "y": 870,
+      "w": 960,
+      "size": 96,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "form": "context",
+     "dek": {
+      "lines": [
+       "The public cannot read the draft yet."
+      ],
+      "x": 60,
+      "y": 1194,
+      "w": 960,
+      "size": 44,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "Surreal studio photograph of a wrapped machine",
+       "view": "From high above, steep three-quarter angle",
+       "kept": "Nothing from the six; the story leads",
+       "fresh": "The company's own product is sealed in the blank paper of its unread draft"
+      },
+      "artwork": {
+       "chose": null,
+       "why": "None of the six leads this option. The news supplies both parts of the picture: a generator maker, and papers kept closed.",
+       "taste": {
+        "from": "studio/artwork/bm-20261207-172447-shots-01/01.jpg",
+        "how": [
+         "technique"
+        ],
+        "took": "Only the confidence of one saturated field with a single strong subject; its layout, creature and words are not used"
+       }
+      }
+     },
+     "motion": {
+      "action": "The loose paper wrapping around the generator swells slightly and settles back against the machine, like slow breathing, in a steady repeating cycle.",
+      "still": "The marigold floor, all text, the string knot, the grille and the exhaust pipe stay still."
+     },
+     "echo": {
+      "element": "The blank white paper tied with raspberry string",
+      "s3": "The same paper and string now seal the draft packets delivered to Sebi and the stock exchanges."
+     }
+    }
+   ],
+   "chosen": "c",
+   "why": "Option c joins the company and the news in one object: a generator, closed up in paper. It reads at phone size without explanation, and the marigold field stands apart from usual finance covers. Option a explains who can read the draft, but needs a longer look."
+  },
+  "strategy": "A generator sealed in blank paper shows what happened: the maker has filed, and the public cannot see the details.\nSERIES: One photographic world of real machines, blank white paper and raspberry string in clear midday light. Slides move from product to filing, process, missing terms and the wider IPO market, changing view, distance and scale each time.\nSLIDE 2: PICTURE | full page | Photograph, low eye-level view from mid-distance, a small portable teal generator in front of a container-sized one with an engineer standing between them, no text or logos | Generators range from 5 kVA to 3,750 kVA, so one product name covers very different machines.\nSLIDE 3: PICTURE | lower | Photograph, close view from directly above, identical blank white packets tied with raspberry string on a receiving counter, one set apart and two together, no text or logos | The draft went to both Sebi and the stock exchanges, not to the regulator alone.\nSLIDE 4: STEPS | Issuer submits a draft offer document to Sebi for review; The draft is not immediately made public; Issuer files an updated draft red herring prospectus\nSLIDE 5: PAGE | 55% 34% x1.6\nSLIDE 6: PICTURE | upper | Photograph of a handmade paper diorama, wide aerial view, many small paper figures each carrying one blank slip towards several different paper workshops and factories, no text or logos | IPO money is a total built from many investors and many companies, not one large cheque.\nSLIDE 7: SCALE | 2025 = ₹1.76 lakh crore; this calendar year = ₹1.93 lakh crore\nSLIDE 8: CLOSE | The parcel stays tied: the issue size and structure are undisclosed, and an updated draft red herring prospectus is the document to watch for.\nCHECK slide 2: The picture shows a small and a large machine as types; it is not a measured scale or a photograph of Jakson Powergen's own models.\nCHECK slide 3: The explanation of the main board as the segment for larger companies is general background, not in the verified facts.\nCHECK slide 5: The definitions of issue size and structure are general background, not in the verified facts.\nCHECK slide 6: That IPO money comes from many investors and companies is general background, not in the verified facts.\nCHECK slide 7: The 2026 figure is for a year not yet finished, so keep 'on course' for the third straight record.\nCHECK slide 8: No fact gives a date for a public filing or says the listing will go ahead, so keep the 'if'."
+ },
+ "midday-2026-12-26-v5": {
+  "color": {
+   "chosen_by": "colorist",
+   "signals": {
+    "move": "No price move: three offers totalling ₹1,014 crore open on December 28",
+    "news": "Over half of the week's issue money goes to existing shareholders",
+    "brand": "Three companies share the story, so no single brand colour leads",
+    "sector": "Primary market, mainboard IPOs",
+    "moment": "Midday, the Saturday before the offers open: clear winter light",
+    "hook_word": "joins"
+   },
+   "seeds": {
+    "from": "library",
+    "used": [
+     "p0470",
+     "p0464"
+    ],
+    "how": "p0470's navy and aqua are deepened into ink and teal and thinned into an icy ground. p0464's yellow is pushed to marigold for the money and its coral is cooled to raspberry for the owners' side."
+   },
+   "theme": "Marigold money on winter ice",
+   "accent": "#FFB81C",
+   "accent_text": "#B4234F",
+   "accent_hi": "#D93A68",
+   "counter": "#0B6B74",
+   "counter_text": "#0B6B74",
+   "counter_hi": "#0E8691",
+   "gain": "#0F6B52",
+   "loss": "#B4234F",
+   "ground": [
+    "#F3F8FB",
+    "#D9EEF3",
+    "#FBE3EA"
+   ],
+   "base": "#F3F8FB",
+   "type": "#10243E",
+   "type_soft": "#45586F",
+   "scrim": "rgba(243,248,251,0.92)",
+   "hairline": "rgba(16,36,62,0.16)",
+   "roles": {
+    "ice": {
+     "hex": "#D9EEF3",
+     "role": "Cover ground and calm field behind the words"
+    },
+    "marigold": {
+     "hex": "#FFB81C",
+     "role": "The IPO money, wherever it appears"
+    },
+    "raspberry": {
+     "hex": "#B4234F",
+     "role": "Existing owners and the tension word"
+    },
+    "teal": {
+     "hex": "#0B6B74",
+     "role": "The companies and the fresh money they receive"
+    },
+    "blush": {
+     "hex": "#FBE3EA",
+     "role": "Ground for slides about existing owners"
+    }
+   },
+   "chromeColors": {
+    "swipe": "#10243E",
+    "wordmark": "#10243E",
+    "date": "#10243E",
+    "note": "Navy chrome on every pale ground"
+   },
+   "explainer": {
+    "ground": [
+     "#F3F8FB",
+     "#D9EEF3"
+    ],
+    "type": "#10243E",
+    "type_soft": "#45586F",
+    "accent_role": "Raspberry marks existing owners",
+    "counter_role": "Teal marks the companies",
+    "hairline": "rgba(16,36,62,0.16)"
+   },
+   "seedream": "Matte 3D miniature, isometric view, soft clear winter daylight, pale ice-blue ground #D9EEF3, glossy marigold liquid #FFB81C, raspberry armchairs #B4234F, deep teal workshop #0B6B74, white walls, gentle shadows, no text, no letters, no logos",
+   "seedream_c": "Full-bleed photograph, wide eye-level view, clear early winter light, pale ice-blue sky and smooth pale ground, canvas pavilions in marigold #FFB81C, raspberry #B4234F and deep teal #0B6B74, natural fabric texture, no text, no letters, no logos",
+   "grade_vf": "eq=contrast=1.04:saturation=1.06:gamma=1.0,noise=alls=3:allf=t",
+   "slides": {
+    "1": {
+     "palette": {
+      "ground": "#D9EEF3",
+      "accent": "#B4234F"
+     },
+     "note": "Ice ground lets the marigold stream lead"
+    },
+    "2": {
+     "palette": {
+      "ground": "#D9EEF3",
+      "accent": "#B4234F"
+     }
+    },
+    "3": {
+     "palette": {
+      "ground": "#F3F8FB",
+      "accent": "#0B6B74"
+     }
+    },
+    "4": {
+     "palette": {
+      "ground": "#FBE3EA",
+      "accent": "#B4234F"
+     }
+    },
+    "5": {
+     "palette": {
+      "ground": "#D9EEF3",
+      "accent": "#0B6B74"
+     }
+    },
+    "6": {
+     "palette": {
+      "ground": "#F3F8FB",
+      "accent": "#B4234F"
+     }
+    },
+    "7": {
+     "palette": {
+      "ground": "#D9EEF3",
+      "accent": "#0B6B74"
+     }
+    },
+    "8": {
+     "palette": {
+      "ground": "#FBE3EA",
+      "accent": "#B4234F"
+     }
+    }
+   },
+   "rhythm": "Ice for the whole offer, near-white for comparison, blush when existing owners take the lead. Marigold always means money.",
+   "rejected": "p0028 navy and gold: the usual finance look. p0001 and p0038: earth grounds. p0019 red and green: reads as gain and loss, which this story does not have.",
+   "approved": [
+    "#F3F8FB",
+    "#D9EEF3",
+    "#FBE3EA",
+    "#10243E",
+    "#45586F",
+    "#FFB81C",
+    "#B4234F",
+    "#D93A68",
+    "#0B6B74",
+    "#0E8691",
+    "#0F6B52"
+   ]
+  },
+  "cover_spec": {
+   "options": [
+    {
+     "id": "a",
+     "kind": "same-art",
+     "title": "The money splits",
+     "idea": "An isometric cutaway room shows the IPO money as one marigold stream that divides. The wider channel runs to the existing owners' armchairs, the narrower one to the companies' workshop.",
+     "beats": "See the bright stream, notice the wider branch, find the armchairs at its end, then read that over half goes to current owners.",
+     "alt": "Isometric 3D model of a white room where a marigold stream from three inlets splits into a wide channel leading to raspberry armchairs and a narrower channel leading to a small teal workshop.",
+     "art": {
+      "prompt": "Matte 3D miniature in isometric view from above: a cutaway white room with two low back walls and an open front, sitting in the lower half of a tall 4:5 frame. Three identical round inlets in the back wall feed one glossy marigold liquid stream across the floor. The stream divides into two clean channels: the left channel is clearly wider, about three fifths of the flow, and ends in a broad basin beside a group of empty raspberry armchairs; the right channel is narrower and ends in a smaller basin beside a small plain deep teal workshop building. The stream and basins are large and dominate the room. Soft clear winter daylight, gentle shadows, crisp simple shapes. The whole upper half of the frame is empty, smooth, even pale ice blue #D9EEF3, with nothing in it. The room stays entirely below the middle of the frame with a small margin at the bottom and sides. No people, no coins, no screens, no text, no letters, no logos.",
+      "ref": [
+       "studio/artwork/bm-20261130-173110-shots-36/01.jpg"
+      ],
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "26 December · Midday",
+      "x": 60,
+      "y": 150,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Transline Technologies",
+       "*joins* ₹1,014 crore",
+       "IPO week"
+      ],
+      "x": 60,
+      "y": 218,
+      "w": 972,
+      "size": 84,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "form": "explain",
+     "dek": {
+      "lines": [
+       "Three companies open IPOs on December 28.",
+       "Over half the money goes to current owners."
+      ],
+      "x": 60,
+      "y": 504,
+      "w": 972,
+      "size": 44,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "Matte 3D miniature",
+       "view": "Isometric, from above",
+       "kept": "The open cutaway box that lets a reader see a whole system at once",
+       "fresh": "The room is a working model of who receives IPO money, with the split as its main event"
+      },
+      "artwork": {
+       "chose": null,
+       "why": "The isometric box suits a story about where money goes, because inlets, split and both destinations are visible in one look. The other five show a single object or figure and would hide the split.",
+       "taste": {
+        "from": "20261130-173110-shots-36",
+        "how": [
+         "composition",
+         "technique"
+        ],
+        "took": "The isometric cutaway room on a plain ground, its soft 3D finish and one bright material leading the eye"
+       }
+      }
+     },
+     "motion": {
+      "action": "The broad marigold stream flows steadily from the inlets through both channels, its glossy surface rippling in place in an even repeating cycle.",
+      "still": "The text fields, the pale blue ground, the room, the armchairs and the workshop stay still."
+     },
+     "echo": {
+      "element": "The marigold stream",
+      "s3": "It waits in three separate pools before three closed doors, one for each company's offer."
+     }
+    },
+    {
+     "id": "c",
+     "kind": "wild",
+     "title": "Three pavilions, still closed",
+     "idea": "Three great canvas pavilions stand ready on an empty plain with their entrances tied shut. They are the three offers two days before they open.",
+     "beats": "See three bold tents, notice every entrance is closed, read the amount sought, then learn the opening date.",
+     "alt": "Photograph of three large canvas pavilions in raspberry, marigold and teal standing in a row on a pale empty plain, all with their entrances tied shut.",
+     "art": {
+      "prompt": "Full-bleed photograph, tall 4:5 frame, wide eye-level view from a distance. Three very large plain canvas pavilions of equal size stand side by side in the upper half of the frame and nearly fill its width: raspberry on the left, marigold in the centre, deep teal on the right. Every entrance flap is closed and tied. The loose canvas walls swell slightly in the wind. Clear early winter morning light, pale ice-blue sky, long soft shadows close to the tents. The entire lower half of the frame is smooth, empty, evenly lit pale ice-white ground with no objects, tracks or shadows. Unnamed open plain, no landmarks, no people, no flags, no stripes, no circus details, no text, no letters, no logos.",
+      "ref": [],
+      "size": "1280x1600",
+      "position": "50% 50%"
+     },
+     "label": {
+      "text": "26 December · Midday",
+      "x": 60,
+      "y": 760,
+      "size": 28
+     },
+     "claim": {
+      "lines": [
+       "Three IPOs *seek*",
+       "₹1,014 crore"
+      ],
+      "x": 60,
+      "y": 828,
+      "w": 972,
+      "size": 118,
+      "ink": "type",
+      "emph": "accent_text"
+     },
+     "form": "context",
+     "dek": {
+      "lines": [
+       "Transline Technologies and two others",
+       "open December 28."
+      ],
+      "x": 60,
+      "y": 1100,
+      "w": 972,
+      "size": 44,
+      "ink": "type"
+     },
+     "coverTest": {
+      "mode": "own",
+      "language": {
+       "medium": "Photograph",
+       "view": "Eye level, far away",
+       "kept": "A strong symmetrical front view",
+       "fresh": "The offers are shown before opening, as three closed pavilions instead of a market scene"
+      },
+      "artwork": {
+       "chose": null,
+       "why": "The story leads this option: three offers, all still closed. Only the balanced frontal arrangement of picture 6 helped, so no reference is sent with the prompt.",
+       "taste": {
+        "from": "20261130-173110-shots-15",
+        "how": [
+         "composition"
+        ],
+        "took": "The symmetrical arrangement, with one central form balanced by a form on each side"
+       }
+      }
+     },
+     "motion": {
+      "action": "The canvas walls of the three pavilions swell and settle together in a slow, steady wind, with the entrances staying tied.",
+      "still": "The text fields, the pale ground, the sky and the tent positions stay still."
+     },
+     "echo": {
+      "element": "The three closed pavilions",
+      "s3": "They return seen from above, one for each company, with their entrances still tied shut."
+     }
+    }
+   ],
+   "chosen": "a",
+   "why": "Option a shows the part readers may miss: over half the money goes to existing owners. Option c shows the opening date clearly but leaves the split to later slides."
+  },
+  "strategy": "One stream dividing into a wider and a narrower channel shows at a glance that existing owners receive more of the IPO money than the companies.\nSERIES: One 3D miniature world follows marigold money, with raspberry for existing owners and teal for companies. The view moves from room to doors, a dry channel, a close basin, bars and dates.\nSLIDE 2: PAGE | 50% 68% x1.6\nSLIDE 3: PICTURE | lower | 3D miniature, frontal eye-level view at middle distance, three equal closed doors in one white wall with a separate still marigold pool before each | There are three separate offers, one each from Transline Technologies, Shriram Food Industry and Oswal Cables, and none is open yet\nSLIDE 4: PICTURE | full page | 3D miniature, steep view from above, one marigold channel runs to raspberry armchairs while the channel to a teal workshop is dry | In an offer made only of existing shares, the money goes to the selling owners and the company receives none\nSLIDE 5: PICTURE | right | 3D miniature, very close side view, a large marigold basin beside a teal workshop and a much smaller basin beside one raspberry armchair | Fresh capital is over 80% of Shriram Food Industry's issue, so most of the money reaches the company\nSLIDE 6: SCALE | Offers for sale by existing shareholders = ₹593.71 crore; Fresh equity issuance = ₹420.79 crore\nSLIDE 7: STEPS | Open for subscription on December 28; Close for subscription on December 30; Plan to list shares on both the BSE and NSE\nSLIDE 8: CLOSE | The feature ends on the reader's question for the next IPO: how much of the issue reaches the company itself?\nCHECK slide 4: The supplied facts give Transline Technologies' issue size, dates and price band, but do not say that the offer is entirely existing shares or that the company gets none of the money. Confirm this from the offer document before the slide and its picture run."
+ }
+}

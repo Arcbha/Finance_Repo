@@ -64,7 +64,7 @@ index 00000000..26655871
 +    return out
 diff --git a/engine/cover_place.py b/engine/cover_place.py
 new file mode 100644
-index 00000000..42357a3b
+index 00000000..df640276
 --- /dev/null
 +++ b/engine/cover_place.py
 @@ -0,0 +1,567 @@
@@ -365,7 +365,7 @@ index 00000000..42357a3b
 +        b = o.get(k) or {}
 +        e = b.get("emph")
 +        row = next(((i, t) for i, t in enumerate(said(b)) if "*" in t), None)
-+        if not e or not row:
++        if not row or not cb.ink(color, e or ""):         # nothing coloured, or a colour the colorist never wrote
 +            continue
 +        i, t = row
 +        size = size_of(b, k)

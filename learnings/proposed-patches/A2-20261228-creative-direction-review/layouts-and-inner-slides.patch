@@ -290,10 +290,10 @@ index 00000000..31afd090
 +    sys.exit(main(sys.argv[1:]))
 diff --git a/engine/inner_slides.py b/engine/inner_slides.py
 new file mode 100644
-index 00000000..84678466
+index 00000000..bc3e07f8
 --- /dev/null
 +++ b/engine/inner_slides.py
-@@ -0,0 +1,271 @@
+@@ -0,0 +1,308 @@
 +#!/usr/bin/env python3
 +"""engine/inner_slides.py — an inner slide's scale, chart, page or type-only setting from one line of the cover strategy.
 +
@@ -304,7 +304,9 @@ index 00000000..84678466
 +  SLIDE 3: SCALE | Track added in Uttar Pradesh = 5,700 km; Switzerland's entire network = 5,500 km
 +  SLIDE 4: PAGE | 60% 20% x1.6            a part of the cover's own picture: the place, and how close, at most x2 (once a post)
 +  SLIDE 5: TYPE ONLY                      no picture, the heading as large as the page allows (up to three a post)
-+  SLIDE 6: PICTURE | what it shows        the planned picture, changed. This is the only line that still buys one
++  SLIDE 6: STEPS | Company files a draft; Sebi reviews it        2 to 4 steps, each in the words of one confirmed fact
++  SLIDE 7: PICTURE | what it shows        the planned picture, changed. This is the only line that still buys one
++  SLIDE 8: CLOSE | how the feature ends   a note for the last page; it draws and buys nothing
 +
 +A figure is drawn only when one confirmed fact holds it together with its own label or date. A line that fails any check changes nothing:
 +the slide keeps what the planner gave it, and the reason is printed. The words of a slide are never touched.
@@ -320,12 +322,12 @@ index 00000000..84678466
 +sys.path.insert(0, str(ROOT / "engine"))
 +import compose  # noqa: E402
 +
-+JOBS = ("SCALE", "CHART", "PAGE", "TYPE ONLY", "PICTURE")
++JOBS = ("SCALE", "CHART", "STEPS", "PAGE", "TYPE ONLY", "PICTURE", "CLOSE")
 +MOST = {"PAGE": 1, "TYPE ONLY": 3}
 +MONTHS = "January February March April May June July August September October November December".split()
 +DATED = re.compile(rf"\b\d{{1,2}} (?:{'|'.join(MONTHS)})\b")
 +LINE = re.compile(r"^[-*\s]*SLIDE (\d+):\s*(.+?)\s*$", re.M)
-+VALUE = re.compile(r"^([₹$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|[A-Za-z][A-Za-z ]*)?$")
++VALUE = re.compile(r"^(?:(?:around|about|nearly|over) )?([₹$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|[A-Za-z][A-Za-z ]*)?$")
 +SMALL = set("the and for its with from has have had was were are over about around only this that their there where".split())
 +
 +
@@ -398,7 +400,7 @@ index 00000000..84678466
 +            continue
 +        # two figures, or two dates, in one sentence: only "26,373 on 5 January 2026" says which belongs to which
 +        if (len({x[2] for x in found}) > 1 or when and len(DATED.findall(text)) > 1) and not any(
-+                x[2] == number and re.match(r"[a-z ]{0,24}\b(?:on|in|by|at) " + re.escape(when or label) + r"(?!\w)", text[x[1]:]) for x in found):
++                x[2] == number and re.match(rf"(?:\s?{re.escape(unit.split(' ', 1)[-1] if unit[:1] in '₹$€£' else unit)})?" + r"(?:[a-z ]{0,24}\b(?:on|in|by|at|is) | )" + re.escape(when or label) + r"(?!\w)", text[x[1]:], 0 if when else re.I) for x in found):
 +            why = "its fact holds several figures or dates and does not tie this one to it"
 +            continue
 +        return f.get("id") or text[:30]
@@ -426,9 +428,14 @@ index 00000000..84678466
 +    step = high + 73
 +    whole = step * len(got)
 +    if art:
-+        from PIL import Image
++        from PIL import Image, ImageStat
 +        with Image.open(ROOT / art) as im:
 +            wide = max(936, round(whole * im.width / im.height)); tall = round(wide * im.height / im.width)
++            seen = im.convert("L").resize((wide, tall))
++            left, down = (wide - 936) // 2, (tall - whole) // 2
++            # a bar over an empty part of the picture is a blank box beside a busy one: then every bar is plain colour
++            if any(ImageStat.Stat(seen.crop((left, down + i * step, left + max(8, round(936 * g[2] / top)), down + i * step + high))).stddev[0] < 12 for i, g in enumerate(got)):
++                art = None
 +    fill = lambda i: f"url('{art_url(art)}') {(936 - wide) // 2}px {(whole - tall) // 2 - i * step}px/{wide}px {tall}px" if art else T["accent"]  # noqa: E731
 +    rows = "".join(f'<div style="height:{step}px"><div style="display:flex;justify-content:space-between;align-items:center;height:60px;font-size:30px;color:{T["ink"]}">'
 +                   f'<span>{html.escape(label[:1].upper() + label[1:])}</span><b style="font-size:46px;font-weight:800">{html.escape(figure)}</b></div>'
@@ -477,6 +484,29 @@ index 00000000..84678466
 +            f'<text x="72" y="744" font-size="24" fill="{T["soft"]}">{html.escape(note)}</text></svg></div>')
 +
 +
++def roots(text):
++    """the words of a step without their endings, so "files" is said by "filing"; a "not" needs a "not" or "without" in the fact"""
++    odd = {"made": "mak", "without": "not", "sought": "seek", "sold": "sell"}
++    return {odd.get(w) or re.sub(r"(?:ing|ly|ed|es|e|s)$", "", w) for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in SMALL}
++
++
++def steps(rest, facts, T, art=None):
++    said = [x.strip(" .") for x in rest.split(";") if x.strip(" .")]
++    if not 2 <= len(said) <= 4:
++        raise ValueError("steps are 2 to 4")
++    held = [roots(f.get("text") or "") for f in facts if f.get("status") == "OK"]
++    for x in said:
++        if len(x) > 70:
++            raise ValueError(f"{x[:40]!r} is too long for a step")
++        if not any(roots(x) <= h for h in held):
++            raise ValueError(f"no confirmed fact says {x!r}")
++    high = {2: 300, 3: 214, 4: 164}[len(said)]
++    rows = "".join(f'<div style="display:flex;align-items:center;gap:36px;height:{high}px;border-bottom:3px solid {T["ink"]}">'
++                   f'<b style="flex:0 0 132px;font-size:{min(170, high - 40)}px;line-height:1;font-weight:900;color:{T["accent"]}">{i}</b>'
++                   f'<span style="font-size:46px;line-height:1.16;font-weight:700;color:{T["ink"]}">{html.escape(x[:1].upper() + x[1:])}</span></div>' for i, x in enumerate(said, 1))
++    return f'<div data-inner="steps" style="flex:0 0 auto;padding:20px 72px 0">{rows}</div>'
++
++
 +# ---------------------------------------------------------------- one slide
 +def big(heading):
 +    """the heading as large as the page allows: (px, its lines), at most 936 px wide and 700 px high"""
@@ -515,7 +545,11 @@ index 00000000..84678466
 +        if 'class="cz-pic"' not in whole:
 +            raise ValueError("the cover's picture is missing")
 +        return whole.replace('class="cz-pic"', f'class="cz-pic" style="object-position:{at[1]}% {at[2]}%;transform-origin:{at[1]}% {at[2]}%;transform:scale({at[3] or 1})"', 1)
-+    drawing = {"SCALE": scale, "CHART": chart}[job](rest, facts, T, art)
++    drawing = {"SCALE": scale, "CHART": chart, "STEPS": steps}[job](rest, facts, T, art)
++    # what the drawing already says is not listed again under it
++    told = [str(x.get("value") or "") for x in s.get("rows") or [] if isinstance(x, dict)]
++    if job == "STEPS" and s.get("block") == "numbered" or s.get("block") == "rows" and told and all(x and html.escape(x) in drawing for x in told):
++        s = {k: v for k, v in s.items() if k not in ("block", "rows", "items")}
 +    whole = compose.section({**s, "composition": "top"}, n, len(slides), color, d)
 +    return whole.replace('<div class="cz-text">', drawing + '<div class="cz-text" style="margin-top:auto">', 1)
 +
@@ -528,6 +562,9 @@ index 00000000..84678466
 +        if n in out:                                        # the first line for a slide counts
 +            continue
 +        got = out[n] = {"job": job, "buys": True}
++        if job == "CLOSE":
++            got["buys"] = False
++            continue
 +        try:
 +            if not 2 <= n < len(slides) or slides[n - 1].get("type") == "end":
 +                raise ValueError("not an inner slide")
@@ -663,10 +700,10 @@ index 00000000..c0965a92
 +    assert says in got and bool(says) == bool(got)
 diff --git a/engine/test_inner_slides.py b/engine/test_inner_slides.py
 new file mode 100644
-index 00000000..b28f3e55
+index 00000000..8ac137d0
 --- /dev/null
 +++ b/engine/test_inner_slides.py
-@@ -0,0 +1,99 @@
+@@ -0,0 +1,156 @@
 +"""one line a slide → its section. A figure that no single fact ties to its label is never drawn, and the slide stays as planned"""
 +import pytest
 +
@@ -766,3 +803,60 @@ index 00000000..b28f3e55
 +    line = ("SLIDE 6: SCALE | service subsectors where the EU has agreed more predictable access for Indian businesses = 144; "
 +            "service subsectors where India has made similar commitments to the EU = 102")
 +    assert "html" in run(tmp_path, line, facts=facts)[6]
++
++
++def test_steps_need_a_fact_each_and_the_close_buys_nothing():
++    facts = [{"id": "F01", "status": "OK", "text": "The company filed a draft with Sebi for review before a public filing."}]
++    T = {"ink": "#111", "accent": "#a33", "soft": "#555"}
++    page = I.steps("Company filed a draft; Sebi review; Public filing", facts, T)
++    assert page.count("<b ") == 3 and "Public filing" in page
++    with pytest.raises(ValueError, match="no confirmed fact"):
++        I.steps("Company filed a draft; Sebi approved it", facts, T)
++    assert I.read("SLIDE 8: CLOSE | one page") == [(8, "CLOSE", "one page")]
++    assert I.plan("SLIDE 8: CLOSE | one page", {"slides": [{}] * 8}, {}, [])[8]["buys"] is False
++
++
++def test_the_lines_opus_really_wrote_on_28_december():
++    """the interior trial: three drawn lines were refused for form alone, though a confirmed fact held each"""
++    f = lambda *x: [{"id": f"F{i}", "status": "OK", "text": t} for i, t in enumerate(x)]  # noqa: E731
++    gold = f("Retail gold loan growth across banks and NBFCs eased to around 67% in October 2026, compared with 101% in March.")
++    assert "around 67%" in I.scale("March = 101%; October 2026 = around 67%", gold, T9, None)
++    split = f("Of the upcoming week's total issue amount, ₹420.79 crore is fresh equity issuance and ₹593.71 crore is offers for sale by existing shareholders.")
++    I.scale("Offers for sale by existing shareholders = ₹593.71 crore; Fresh equity issuance = ₹420.79 crore", split, T9, None)
++    with pytest.raises(ValueError):
++        I.scale("Offers for sale by existing shareholders = ₹420.79 crore; Fresh equity issuance = ₹593.71 crore", split, T9, None)
++    year = f("IPO fundraising of ₹1.93 lakh crore this calendar year is nearly 10% higher than the previous record of ₹1.76 lakh crore in 2025.")
++    I.scale("2025 = ₹1.76 lakh crore; this calendar year = ₹1.93 lakh crore", year, T9, None)
++    route = f("The confidential route lets issuers submit draft offer documents to Sebi for review without immediately making them publicly available, before filing an updated draft red herring prospectus.")
++    I.steps("Issuer submits a draft offer document to Sebi for review; The draft is not immediately made public; Issuer files an updated draft red herring prospectus", route, T9)
++    with pytest.raises(ValueError):
++        I.steps("Issuer submits a draft offer document to Sebi for review; The draft is not reviewed", f("Sebi will review the draft offer document the issuer submits."), T9)
++
++
++T9 = {"ink": "#111", "accent": "#a33", "soft": "#555"}
++
++
++def test_a_drawing_does_not_list_its_own_words_again(tmp_path):
++    rows = [{"name": "Uttar Pradesh", "value": "5,700 km"}, {"name": "Switzerland", "value": "5,500 km"}]
++    scale = "SLIDE 2: SCALE | Uttar Pradesh = 5,700 km; Switzerland = 5,500 km"
++
++    def drawn(line, **more):
++        spec = {**SPEC, "slides": [dict(s, **more) if i == 1 else s for i, s in enumerate(SPEC["slides"])]}
++        return I.plan(line, spec, COLOR, FACTS, None, tmp_path)[2]["html"]
++    assert "g-rows" not in drawn(scale, block="rows", rows=rows)
++    assert "g-rows" in drawn(scale, block="rows", rows=rows + [{"name": "Tracks in India", "value": "68,000 km"}])   # a fact the bars don't show stays
++
++
++def test_bars_over_an_empty_picture_are_plain_colour(tmp_path):
++    import random
++
++    from PIL import Image
++    line = "SLIDE 2: SCALE | Uttar Pradesh = 5,700 km; Switzerland = 5,500 km"
++    quiet, busy = tmp_path / "quiet.png", tmp_path / "busy.png"
++    Image.new("RGB", (400, 500), "#F9DEE6").save(quiet)
++    random.seed(1)
++    im = Image.new("L", (40, 50))
++    im.putdata([random.randrange(256) for _ in range(2000)])
++    im.convert("RGB").resize((400, 500), 0).save(busy)
++    assert "url(" not in run(tmp_path, line, art=str(quiet))[2]["html"]
++    assert "url(" in run(tmp_path, line, art=str(busy))[2]["html"]
