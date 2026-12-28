@@ -30,7 +30,7 @@ jobs:
         run: python3 studio/benchmarks/creative-trial/trial.py prepare "$RUNNER_TEMP/trial"
       - name: One request a story
         env:
-          TRIAL_TOKEN: ${{ secrets.CLAUDE_TOKEN_B }}
+          TRIAL_TOKEN: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}  # the same line production uses for this sign-in
         run: python3 studio/benchmarks/creative-trial/trial.py ask "$RUNNER_TEMP/trial"
       - name: Keep the answers
         if: always()
