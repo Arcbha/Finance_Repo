@@ -1,0 +1,185 @@
+{
+ "first": {
+  "1-cover": {
+   "model": "MODEL",
+   "prompt": "Vertical 4:5 surreal full-bleed photograph, wide side view from a low camera on an empty, unnamed white salt flat at early morning. One gigantic engraved Indian gold bangle, as tall as a house, stands upright on its edge like a rolling wheel at the lower right, facing right. Behind it on the left, a large round drag parachute of deep wine-coloured silk is fully open and billowing, joined to the rear edge of the bangle by a few taut cords. A single shallow wheel track runs behind the bangle across the salt. Real silk folds with light glowing through them, crisp gold engraving, long soft shadows, believable scale. The bangle, cords and parachute all stay within the lower 42 percent of the picture. The upper 58 percent is a perfectly smooth, empty blush pink sky with no clouds, haze bands or objects. No people, no vehicles, no buildings, no text, no letters, no numbers, no logos.",
+   "ref": [],
+   "size": "1280x1600"
+  },
+  "2-locker": {
+   "model": "MODEL",
+   "prompt": "Real still-life photograph, close and from slightly above, soft morning window light. The open small steel locker compartment of an Indian household cupboard, its plain steel door swung aside. Inside, on folded wine-coloured silk, lie a pair of engraved gold bangles and one gold bead necklace, a family's own jewellery, all whole and inside the frame. Quiet, intimate, true metal and silk texture. No hands, no people, no money, no papers. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+   "ref": [],
+   "size": "1600x1280"
+  },
+  "3-ramp": {
+   "model": "FLASH",
+   "prompt": "Photograph of a handmade cut-paper model in layered card, wide straight side view, on a smooth flat pale water-blue paper ground #D3EAF0. The whole model lies between 48 and 78 percent of the height of a tall 4:5 frame. In the middle a high platform: on its left a short, very steep paper staircase of only three tall steps goes down to the ground, on its right one long gentle ramp slopes down. The last third of the ramp is not built yet: only an open lattice of thin wine-coloured paper struts, with no surface on it. One gold paper bangle stands upright on the platform. Everything above 48 percent and below 78 percent of the height is empty flat pale blue paper. Visible paper edges, small soft shadows. No people. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+   "ref": [],
+   "size": "1280x1600"
+  },
+  "4-scale": {
+   "model": "FLASH",
+   "prompt": "Fine copperplate engraving with flat printed colour, eye level, on a plain cool white ground #F3F9FB. A traditional two-pan balance scale in dark teal line work, tilted: the left pan rides high and holds one gold necklace, the right pan hangs low and holds one plain heavy teal block. From the upper left a borrower's hand in a wine-coloured sleeve holds three plain gold coins just above the left, high pan, about to add them to the necklace. Dense hatched line, crisp, generous margins, the whole scale inside the frame. Only one hand. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+   "ref": [],
+   "size": "1600x1280"
+  },
+  "5-cushion": {
+   "model": "FLASH",
+   "prompt": "3D craft render, felt and stitched cloth, very close side view, in a tall narrow frame on a plain pale water-blue ground #D3EAF0. A neat stack of five plump dark teal cushions. A heavy gold bead necklace lies on the stack and presses it down in the middle. One thin teal cushion near the top is being slipped out sideways, already half out of the stack, so the stack is about to become a little thinner. The whole stack is inside the frame with a margin on both sides. No people, no hands. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+   "ref": [],
+   "size": "1152x2048"
+  },
+  "7-flat": {
+   "model": "FLASH",
+   "prompt": "Surreal photograph of the same scene as the reference picture, now seen from far away and from high above: the engraved gold bangle, small in the lower third of the frame, still rolling upright on the white salt flat, its wine silk parachute wide open behind it, taut cords, one long single wheel track behind them. Ahead of the bangle the flat fades into pale blush mist where nothing can be seen. The upper 55 percent of the frame is smooth, empty, pale blush mist #F9DEE6. Use the bangle, silk and light of the reference, but not its low close view. No people, no vehicles, no buildings. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+   "ref": [
+    "COVER"
+   ],
+   "size": "1280x1600"
+  }
+ },
+ "again": {
+  "3-ramp-again": {
+   "model": "FLASH",
+   "prompt": "Photograph of a handmade cut-paper model, exact flat side view like a cross-section, camera at table height, on a smooth pale water-blue paper ground #D3EAF0. The model spans the full width with small margins and lies between 50 and 76 percent of the height of a tall 4:5 frame. Far left: a narrow, tall, dark teal paper stair with only two very high steps, almost a cliff. It leads up to a small flat top at the left, on which one gold paper bangle stands upright. From that top one single smooth straight ramp in wine paper slopes gently down to the right, four times as long as the stair is wide. The ramp has no steps. Its last third, at the far right, is unfinished: an open lattice of thin wine paper struts with gaps and no surface. Everything above and below the model is empty flat pale blue paper. Visible paper edges, small soft shadows. No people. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+   "ref": [],
+   "size": "1280x1600"
+  },
+  "5-cushion-again": {
+   "model": "FLASH",
+   "prompt": "3D craft render in felt and stitched cloth, straight side view, in a tall narrow frame on a plain pale water-blue ground #D3EAF0. In the middle, whole and inside the frame with clear empty margins left and right, a small neat stack: three plump dark teal cushions, and between the top two one much thinner deep wine cushion that has been pulled halfway out of the stack to the right. On the very top lies one heavy coiled necklace of large marigold gold beads, sinking into the top cushion and pressing it down. Only four cushions in total, only one of them wine. Plain ground above and below. No people, no hands. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+   "ref": [],
+   "size": "1152x2048"
+  },
+  "7-far-again": {
+   "model": "FLASH",
+   "prompt": "Surreal aerial photograph from a drone high above, looking steeply down on an endless empty white salt flat. In the lower third of a tall 4:5 frame, tiny in the emptiness, about one eighth of the frame's width, one engraved gold bangle rolls upright like a wheel with a small round parachute of deep wine silk wide open behind it on short taut cords; both throw long thin shadows. Behind them one single thin wheel track curves back to the bottom edge. In front of them no track, only untouched salt fading upwards into pale blush mist #F9DEE6. The upper 55 percent of the frame is smooth, empty, pale blush mist. No people, no vehicles, no buildings. Colours only: rich marigold gold #F0AE2B for jewellery, deep wine #8C1546, dark teal #0B5F6B, cool white, no cream, no brown. No text, no letters, no numbers, no logos.",
+   "ref": [],
+   "size": "1280x1600"
+  }
+ },
+ "receipts": [
+  {
+   "1-cover": {
+    "estimated_usd": 0.02,
+    "model": "dola-seedream-5-5-261028",
+    "made": true,
+    "usage": {
+     "input_images": 0,
+     "generated_images": 1,
+     "output_tokens": 8000,
+     "total_tokens": 8000
+    },
+    "size": "1280x1600",
+    "sha256": "21019e729af8c2066f3621b25912feb786bea3c83f7cf5d4fc61ad78cc50ecf0"
+   },
+   "2-locker": {
+    "estimated_usd": 0.02,
+    "model": "dola-seedream-5-5-261028",
+    "made": true,
+    "usage": {
+     "input_images": 0,
+     "generated_images": 1,
+     "output_tokens": 8000,
+     "total_tokens": 8000
+    },
+    "size": "1600x1280",
+    "sha256": "b3edbff705513ff363339738cde3e40b027bad3a2eb1676f04836de75ec2f944"
+   },
+   "3-ramp": {
+    "estimated_usd": 0.018,
+    "model": "dola-seedream-5-0-flash-260915",
+    "made": true,
+    "usage": {
+     "input_images": 0,
+     "generated_images": 1,
+     "output_tokens": 8000,
+     "total_tokens": 8000
+    },
+    "size": "1280x1600",
+    "sha256": "d4bb8f2850bb5566f6df6d992181ccd582ad8aef8d48d85d6ceff7b6feb6ad0e"
+   },
+   "4-scale": {
+    "estimated_usd": 0.018,
+    "model": "dola-seedream-5-0-flash-260915",
+    "made": true,
+    "usage": {
+     "input_images": 0,
+     "generated_images": 1,
+     "output_tokens": 8000,
+     "total_tokens": 8000
+    },
+    "size": "1600x1280",
+    "sha256": "7992924d418aa36ba8e6f516de65a783398eefc7baf281e975549f20914c483b"
+   },
+   "5-cushion": {
+    "estimated_usd": 0.018,
+    "model": "dola-seedream-5-0-flash-260915",
+    "made": true,
+    "usage": {
+     "input_images": 0,
+     "generated_images": 1,
+     "output_tokens": 9216,
+     "total_tokens": 9216
+    },
+    "size": "1152x2048",
+    "sha256": "0c74e0455a61ebac10701319485086803d3fcb96e3b7289b162f5bb8d83fdb9d"
+   },
+   "7-flat": {
+    "estimated_usd": 0.018,
+    "model": "dola-seedream-5-0-flash-260915",
+    "made": true,
+    "usage": {
+     "input_images": 1,
+     "generated_images": 1,
+     "output_tokens": 8000,
+     "total_tokens": 8000
+    },
+    "size": "1280x1600",
+    "sha256": "6fdfcaac0949415dc1ebe78a856e2082405fcd9189e2b7c8ac8b14bf4b81fd4c"
+   }
+  },
+  {
+   "3-ramp-again": {
+    "estimated_usd": 0.018,
+    "model": "dola-seedream-5-0-flash-260915",
+    "made": true,
+    "usage": {
+     "input_images": 0,
+     "generated_images": 1,
+     "output_tokens": 8000,
+     "total_tokens": 8000
+    },
+    "size": "1280x1600",
+    "sha256": "229732e0af88bdf69ac9795111574e9e948809e739d1cf3cb931b1f48a4582e3"
+   },
+   "5-cushion-again": {
+    "estimated_usd": 0.018,
+    "model": "dola-seedream-5-0-flash-260915",
+    "made": true,
+    "usage": {
+     "input_images": 0,
+     "generated_images": 1,
+     "output_tokens": 9216,
+     "total_tokens": 9216
+    },
+    "size": "1152x2048",
+    "sha256": "9e7ecf96c0c1d8bb8dda93fdf22b0571d9651d2be6cd52a5ab9b356ef22b748e"
+   },
+   "7-far-again": {
+    "estimated_usd": 0.018,
+    "model": "dola-seedream-5-0-flash-260915",
+    "made": true,
+    "usage": {
+     "input_images": 0,
+     "generated_images": 1,
+     "output_tokens": 8000,
+     "total_tokens": 8000
+    },
+    "size": "1280x1600",
+    "sha256": "a8dcfc2a1d0de80c671a08f3c825b28fcf122ce1af2c4ab1450b59510c00061c"
+   }
+  }
+ ]
+}

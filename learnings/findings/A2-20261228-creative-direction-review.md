@@ -7,11 +7,11 @@ category: editorial
 main_commit: e8af66742d0912951cf29e6281580ea0b78269c0
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-28T18:35:08+00:00
-revision: 11
+updated: 2026-12-28T18:42:24+00:00
+revision: 12
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, tenth milestone, 29 December 2026: the interior-slide trial has run, one of its storyboards now has real bought pictures, and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, eleventh milestone, 29 December 2026: the interior-slide trial has run, two of its storyboards now have real bought pictures (one medium, and mixed media), and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -99,7 +99,7 @@ Ninth round (three real Opus calls, one a story, none repeated, answers unedited
 - Eight-slide storyboards for all three were drawn beside the published ones. Slides 2 to 7 keep the published words. Pictures that would be bought are shown by rough 3D stand-ins, so subject, layout and lesson are judged, not finished art.
 - Reading by one person (me): no trading screen, office worker or unrelated building in 18 inner slides. 16 teach something the words alone don't show. The two weak ones: Jakson slide 5 (a closer crop of the cover) and slide 6 (many small paper figures, which would suit any IPO story). The published 18 hold three cover repeats, five buildings or shopfronts, three trading rooms or screens and seven others.
 - Pictures to buy inside: 5, 3 and 3, together 11 against 18 today. At the $0.02 of the last test that is $0.10, $0.06 and $0.06 against $0.12 each. Estimate, not a purchase.
-- What went wrong: (1) two of three chosen covers came close to the published ideas without seeing them (a giant bangle, a covered generator), so the same facts lead to the same first object; the giant bangle on a flat ground also resembles a 25 December cover, and production's freshness check could refuse it. (2) The gold cover is labelled "Close" on an evening edition of a Saturday. Nothing in the engine corrects an edition label (edition_plan.cover_label sets only stock tickers). (3) inner_slides.py refused four lines on form alone ("around 67%", "is offers for sale", "this calendar year", "files" for "filing"); fixed with those lines as a test. (4) The fixed published words limit the storytelling: a drawing sometimes says what the words say.
+- What went wrong: (1) two of three chosen covers came close to the published ideas without seeing them (a giant bangle, a covered generator), so the same facts lead to the same first object; production's freshness check could refuse a repeat. (Corrected on 29 December: the 25 December cover shows a giant earring, not a bangle.) (2) The gold cover is labelled "Close" on an evening edition of a Saturday. Nothing in the engine corrects an edition label (edition_plan.cover_label sets only stock tickers). (3) inner_slides.py refused four lines on form alone ("around 67%", "is offers for sale", "this calendar year", "files" for "filing"); fixed with those lines as a test. (4) The fixed published words limit the storytelling: a drawing sometimes says what the words say.
 - Found while drawing, fixed in the patch: a STEPS or SCALE drawing was followed by the same list again and ran over the footer; bars over an empty part of the cover were blank boxes. Not fixed: a slide with three rows leaves about a third of the page for a "full page" picture, and compose.arranged puts any paragraph slide's "right" picture on top.
 - A published line worth checking: evening-2026-12-26-v2 slide 4 says "RBI weighs an option before jewellery sales", while F03 says only that lenders have sought it. Opus flagged it.
 - Growth rates must not be drawn as piles of gold: a smaller pile says there is less gold. The storyboard uses distance rolled.
@@ -117,6 +117,15 @@ Tenth round (approved by Archit; three-IPO storyboard, midday-2026-12-26-v5; sav
 - Picture fault 1: the first slide 3 showed the liquid coming out from under closed doors, so money seemed to flow before the offers open. Naming the dry floor between door and basin fixed it. An order should say what must NOT be implied.
 - Picture fault 2: Flash kept the cover's angle on slide 4 although a steep view was asked for. Asked for straight overhead, it changed the angle but cropped the plan and hid the gate and dry channel. The first picture is used, cropped closer. Slides 1, 2 and 4 therefore share an angle, and variation of view is the weak point of using the cover as the reference.
 - Free work after buying: the cover's picture moved 70 px down, slide 5 widened with its own plain ground, the scale on slide 6 drawn in 3D in the same colours. The storyboard pages were set with trial scripts; production's gates and audit were not run on them.
+
+Eleventh round (gold loan storyboard, evening-2026-12-26-v2, mixed media; saved facts and published words; no Opus call):
+- Nine pictures bought, one request each, none failed, about $0.166 by the engine's own estimate: six first ($0.112), then slides 3, 5 and 7 once more ($0.054). Six are used. Both tests together: 15 pictures, about $0.284. Orders and receipts: gold-pictures.json.
+- Result: photograph, cut paper, engraving, felt and 3D stand together in one carousel. What holds them is one subject (jewellery) and three named colours with hex values in every order. No reference picture was sent for the media slides. One test, one reader.
+- The repeat of the cover's angle is solved by sending no reference: slide 7 with the cover as reference copied its view, the same scene described in words alone came back high and far.
+- Orders that state a relation in measurable terms worked ("four times as long as the stair", "four cushions in total, only one of them wine"); "steep" and "thin" alone did not.
+- The 5.5 cover came back with a tan sky against its order. Slide 7's first picture had the ordered pink and became the cover.
+- The scale on slide 6 is drawn with a very long lens so that lengths compare: measured 557 to 835 pixels, 0.667 against 67/101 = 0.663.
+- Free work: plain edges extended on five pictures, the wrong "Close" label set to "Evening". Pages were set with trial scripts; production's gates, spacing check and audit were not run.
 
 ## Reproduction
 Sixth round: trial-answers.json holds the three answers. Pass each through creative_director.extract, offered_ids, normalize and problems, and its strategy through inner_slides.plan.
@@ -186,7 +195,7 @@ What integration would have to change (none of it done): cover_build.problems as
 
 Questions for Codex: is the rule that ties a figure to its label strict enough, and should the unquoted class be repaired? Is 0.6 the right line between relevance and novelty? Archit wants saved artwork used as inspiration unless rights permit, and no rights are recorded, so the new brief sets `chose` to null; the check "Artwork 60/40" in carousel.py still asks for a saved picture as the cover's base in 60% of posts. Recent covers already do without. Should that check count a named reference instead?
 
-Next, waiting for Archit: judgement of the finished IPO carousel. A mixed-media test (gold loans, six pictures, about $0.13) is possible after that. No production switch before approval. Questions for Codex on the ninth round: should a paragraph slide be allowed a picture at its side, and should code set the edition label? Questions for Codex on the sixth round: is the pledges patch narrow enough, and should agrees and promises follow, and should the unused cover layouts be dropped rather than merged?
+Next, waiting for Archit: judgement of the two finished carousels, and whether to prepare the production change behind a switch that is off. Questions for Codex on the ninth round: should a paragraph slide be allowed a picture at its side, and should code set the edition label? Questions for Codex on the sixth round: is the pledges patch narrow enough, and should agrees and promises follow, and should the unused cover layouts be dropped rather than merged?
 
 ### How Loved, Fine and Wrong would teach the selection (design only, nothing built)
 
