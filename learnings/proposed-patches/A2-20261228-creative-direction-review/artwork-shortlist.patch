@@ -1,9 +1,139 @@
+diff --git a/engine/artwork_brief.py b/engine/artwork_brief.py
+new file mode 100644
+index 00000000..9781a0b2
+--- /dev/null
++++ b/engine/artwork_brief.py
+@@ -0,0 +1,124 @@
++#!/usr/bin/env python3
++"""engine/artwork_brief.py — what the creative call would receive with the six-picture shortlist, beside what it receives today.
++
++OFF BY DEFAULT AND NEVER SENT: nothing in the engine calls this file and this file calls no model. It takes today's brief from
++creative_director.brief and changes four things, so everything else (rules, checks, answer shape, one repair) stays as it is:
++  1. six pictures at a readable size take the place of the sheet of every saved picture, and each comes with the reason it was picked
++  2. the list of offered paths goes: the six carry their own
++  3. option a is led by one of the six, option c by the story; three layouts unused for longest are offered
++  4. the strategy, which today is up to 40 lines of notes, becomes one line a slide: what its picture does
++
++    python3 engine/artwork_brief.py show <slug> [--out DIR]        the new brief and its sheet, for a post folder that has a plan
++    python3 engine/artwork_brief.py compare <slug> …               sizes of both, old and new
++"""
++import argparse, json, re, sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / "engine"))
++import artwork_shortlist as shortlist  # noqa: E402
++
++SHEET = "artwork-shortlist.jpg"
++PRINCIPLE = "The artwork decides HOW this story is shown; the news decides WHAT is shown. Never add a fact, a cause or a subject because a picture suggests it."
++OPTIONS = '''- Two options, exactly. Id "a" kind "same-art" is led by ONE of the six: take how it is made (arrangement, crop, light, medium), name what you
++  took, and show this story's own subject with it. Id "c" kind "wild" is led by the story: the one thing that changed, in any PIXEL medium
++  (photo, archive print, 3D, collage, engraving). Pictures are pixels: never an SVG or code-drawn figure, face, prop or scene.
++- The six are for learning: coverTest.artwork.chose is null, the picture may sit in a Seedream art.ref, mode "own", and taste says what it lent.
++  Never its subject, its words or its person. If none of the six helps, say so in why and make your own.
++- The two options differ in arrangement, not only in subject. A headline above one object on a plain ground is allowed once, never twice.'''
++INNER = ''' "strategy": "<first line: why this picture tells the news. Then one line for each slide 2 to 7, `SLIDE n: …`, at most 25 words: what its picture
++   shows and what job it does there. Where it helps, the cover's object works again as the chart, the scale, the map or the page, never as
++   decoration. `SLIDE n: TYPE ONLY` is fine up to three times. Change the planned picture when it is only a building, an office or a screen.
++   Then, only when a slide says more than its fact, a line `CHECK slide n: …`>"}'''
++
++
++def swap(text, start, end, new):
++    """replace from start up to end, both of which stand exactly once in today's brief. A changed brief is an error here, never a guess"""
++    if text.count(start) != 1:
++        raise ValueError(f"today's brief has {text.count(start)} × ‘{start[:50]}’: artwork_brief.py needs an update")
++    a = text.index(start)
++    b = text.find(end, a + len(start))
++    if b < 0:
++        raise ValueError(f"today's brief has no ‘{end[:50]}’ after ‘{start[:50]}’")
++    return text[:a] + new + text[b:]
++
++
++def six_lines(got, rows=None):
++    src = {}
++    for p in got["pictures"]:
++        img = shortlist.rj(shortlist.BOOKMARKS / p["id"] / "bookmark.json").get("images", ["01.jpg"])[0]
++        src[p["id"]] = f"studio/artwork/bm-{p['id']}/{img}"
++    return [f"- {k}. {src[p['id']]} · {p['why']}: {p['match']}" + (f" · how it is arranged: {p['how']}" if p.get("how") else "")
++            + (f" · {p['again']}" if p.get("again") else "") for k, p in enumerate(got["pictures"], 1)]
++
++
++def planned(slides):
++    """the planner's pictures for the inner slides, which today's brief leaves out"""
++    return [f"{i}. {p['subject']}" for i, s in enumerate(slides, 1) if 1 < i < len(slides) and (p := s.get("picture") or {}).get("subject")]
++
++
++def rewrite(text, got, slides):
++    """today's brief → the new one"""
++    text = swap(text, "taste-sheet.jpg, recent.jpg", ", palette-seeds.jpg", f"{SHEET}, recent.jpg")
++    text = swap(text, "  taste-sheet.jpg = ", "\n", f"  {SHEET} = six of the editor's saved pictures, picked for this story; whole pictures, numbered as in the list below,")
++    text = swap(text, "EDITOR ARTWORK OFFERED", "\nPALETTE SEEDS",
++                "\n".join([PRINCIPLE, "", "SIX REFERENCES (why each was picked; a picture's id is its folder name without bm-):", *six_lines(got), "",
++                           "LAYOUTS UNUSED FOR LONGEST (a suggestion for either option): " + " · ".join(got["compositions"]),
++                           *(["", "PICTURES PLANNED FOR THE INNER SLIDES:", *p] if (p := planned(slides)) else []), ""]))
++    text = swap(text, "- Two options, exactly", "\n- The cover drives the story", OPTIONS)
++    text = swap(text, '     "art": {"src"', '\n     "label"', '     "art": {"prompt": "…", "ref": ["<one of the six paths>"], "size": "1280x1600", "position": "50% 50%"},')
++    text = swap(text, '{"mode": "keep|reimagine|own"', ', "language"', '{"mode": "own"')
++    text = swap(text, '"chose": "<art.src path or null>"', ', "why"', '"chose": null')
++    text = swap(text, '"offered": [<offered ids>], ', '"chose"', "") if '"offered": [<offered ids>], ' in text else text     # the engine fills it (offered_ids)
++    text = swap(text, "<taste-sheet picture id>", '"', f"<{SHEET} picture id>")
++    return swap(text, ' "strategy": "', "\n\nEXAMPLE color.json", INNER)
++
++
++def both(slug, history=(), resting=(), out=None):
++    """→ {"old": (text, sheets), "new": (text, sheets), "shortlist": …}. Writes the sheet to out, never into the post"""
++    import creative_director as cd
++    d = ROOT / "studio/carousels" / slug
++    text, sheets = cd.brief(slug)
++    got = shortlist.pick(shortlist.catalogue(), slug, shortlist.rj(d / "facts.json").get("facts", []), history, resting)
++    if not got["pictures"]:                                  # nothing confirmed to match: the call keeps what it has today
++        return {"old": (text, sheets), "new": (text, sheets), "shortlist": got}
++    sheet = Path(out or d) / SHEET
++    sheet.parent.mkdir(parents=True, exist_ok=True)
++    shortlist.sheet(got, sheet)
++    new = rewrite(text, got, shortlist.rj(d / "carousel.json").get("slides") or [])
++    return {"old": (text, sheets), "new": (new, [str(sheet) if s.endswith("taste-sheet.jpg") else s for s in sheets]), "shortlist": got}
++
++
++def pixels(path, most):
++    """width, height and image tokens as sent: creative_director.small_sheets makes a sheet above `most` pixels smaller; a token is about 750 pixels"""
++    from PIL import Image
++    with Image.open(path) as im:
++        w, h = im.size
++    k = min(1, (most / (w * h)) ** .5)
++    return int(w * k), int(h * k), round(int(w * k) * int(h * k) / 750)
++
++
++def sizes(pair):
++    import creative_director as cd
++    out = {}
++    for side in ("old", "new"):
++        text, sheets = pair[side]
++        out[side] = {"characters": len(text), "sheets": {Path(s).name: pixels(s, cd.LEAN_PIXELS) for s in sheets}}
++    return out
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser()
++    ap.add_argument("cmd", choices=["show", "compare"]); ap.add_argument("slugs", nargs="+"); ap.add_argument("--out", required=True)
++    a = ap.parse_args(argv)
++    for slug in a.slugs:
++        past, resting = shortlist.history(slug)
++        pair = both(slug, past, resting, Path(a.out) / slug)
++        for side in ("old", "new"):
++            (Path(a.out) / slug / f"brief-{side}.txt").write_text(pair[side][0])
++        print(pair["new"][0] if a.cmd == "show" else f"{slug}: {json.dumps(sizes(pair))}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
 diff --git a/engine/artwork_shortlist.py b/engine/artwork_shortlist.py
 new file mode 100644
-index 00000000..a01fd40e
+index 00000000..620aa7cb
 --- /dev/null
 +++ b/engine/artwork_shortlist.py
-@@ -0,0 +1,251 @@
+@@ -0,0 +1,281 @@
 +#!/usr/bin/env python3
 +"""engine/artwork_shortlist.py — six of the editor's saved pictures for one story, instead of all of them on one tall sheet.
 +
@@ -16,19 +146,26 @@ index 00000000..a01fd40e
 +        fills in what the creative call said about a picture it was shown (its existing answer: no call is made here)
 +
 +The artwork decides HOW a story is shown; the news decides WHAT is shown (editor 2026-12-28).
-+The six places are preferences, never a gate: 2 closest in subject · 2 closest in idea and composition · 1 from the medium shown least
-+lately · 1 unexpected. A place that finds nothing passes to the next. A picture shown in the last RESTS shortlists stays home while
-+others can fill its place. No model is called and nothing is bought.
++The six places are preferences, never a gate: 2 that show the story's own subject · 2 closest in idea and composition · 1 from the medium
++shown least lately · 1 unexpected. A place that finds nothing passes to the ideas.
++  subject   the picture shows the very thing the news is about: gold for gold, a train for a railway. An association is never a subject:
++            no dragon for China, no bus for an airline (Codex, 2026-12-28)
++  idea      the picture's arrangement suits what happened (a split, a fall, a pause)
++Relevance comes before novelty: a picture shown lately gives way only to one that fits nearly as well. When it comes back, `again` says why.
++Only facts marked OK are read. Held, dropped and unchecked facts, headlines and the facts' own background lines never steer the choice.
++No model is called and nothing is bought.
 +"""
-+import argparse, hashlib, json, os, re, sys
++import argparse, hashlib, json, math, os, re, sys
 +from collections import Counter
 +from pathlib import Path
 +
 +ROOT = Path(__file__).resolve().parent.parent
 +CATALOGUE = ROOT / "studio/artwork/catalogue.json"
 +BOOKMARKS = ROOT / "bookmarks"
-+RESTS = 8                       # shortlists a shown picture sits out
-+PER_MEDIUM = 2                  # at most two of one medium in the six
++RESTS = 8                       # among pictures that fit alike, one shown in the last 8 shortlists waits
++PER_MEDIUM = 2                  # at most two of one medium in the six; a subject place may pass it
++SAME = 0.6                      # a rested picture takes a recent one's place unless it fits less than this share as well: the tags are coarse, so
++                                # a small lead is chance and a large one is a reason to bring the picture back
 +PURPOSES = (("subject", 2), ("idea", 2), ("medium", 1), ("unexpected", 1))
 +COMPOSITIONS = {               # a cover's layout → how a saved picture with that lesson is catalogued
 +    "full-bleed photograph": "close", "oversized type": "type-led", "asymmetric layout": "diagonal", "surreal scene": "centred",
@@ -38,8 +175,8 @@ index 00000000..a01fd40e
 +STORY = {
 +    "split": r"split|demerg\w*|spin-?off|bonus share\w*|carve\w*|37 (?:different )?(?:tds )?rates",
 +    "hold": r"on hold|paus\w+|halt\w*|suspen\w+|defer\w*|postpone\w*|freez\w+|cancel\w+|block\w*|curb\w*",
-+    "fall": r"f[ae]ll\w*|slip\w*|drop\w*|declin\w+|lost|lower|weaker?|slump\w*|tumbl\w+|sell-?off",
-+    "rise": r"r[io]se\w*|risen|gain\w*|jump\w*|record high|surg\w+|climb\w*|rebound\w*|grew|added|accelerat\w+",
++    "fall": r"down|s[au]nk|f[ae]ll\w*|slip\w*|drop\w*|declin\w+|lost|lower|weaker?|slump\w*|tumbl\w+|sell-?off",
++    "rise": r"r[io]se\w*|risen|gain\w*|jump\w*|record high|surg\w+|climb\w*|rebound\w*|grew|added|accelerat\w+|doubled|up \d\S*",
 +    "money": r"ipo|dividends?|payouts?|buyback|refunds?|loans?|reserves|raise\w* (?:up to )?(?:rs|₹|\$)|budget|allocation|deficit",
 +    "risk": r"probe\w*|fraud|resign\w*|default\w*|war|penalt\w+|breach\w*|broke \w+ rules|scrutiny|volatil\w+|shock\w*",
 +    "deal": r"truce|merger|acqui\w+|agree\w*|pact|tariffs?|exports?|treaty|stake sale|joint venture",
@@ -48,15 +185,15 @@ index 00000000..a01fd40e
 +    "compare": r"versus|more than|compared|surpass\w*|instead of|while|against",
 +    "product": r"launch\w*|brand|products?|store|vehicles?|chips?|medicine|airline|app",
 +}
-+# words of a story → words a saved picture is catalogued under
++# what a picture plainly shows → how a story names the same thing. Only the thing itself or another word for it. Words with a money or
++# computer sense as well (cloud, key, chart, card, field) are left out
 +SUBJECT = {
-+    "gold": "gold coin", "bullion": "gold coin", "jeweller": "gold coin", "railway": "train rail road", "train": "train rail road", "car": "car road", "auto": "car road",
-+    "airline": "bus road travel", "oil": "fuel tin food", "crude": "fuel tin food", "chip": "computer key machine grid", "nvidia": "computer key machine grid",
-+    "technology": "computer key machine", "app": "computer key phone", "china": "dragon tiger ink", "food": "food tin box", "family": "group mother king family",
-+    "daughter": "mother king family", "bank": "building coin", "parliament": "capitol building", "congress": "capitol building", "government": "capitol building stamp",
-+    "tax": "stamp form crossword", "form": "stamp form crossword", "war": "battle sword boxer", "dispute": "boxer sword battle", "battle": "boxer sword battle", "vote": "campaign poster",
-+    "election": "campaign poster", "cricket": "sport batter ball", "farm": "garden tree plant", "crop": "garden tree plant", "town": "town street", "city": "town street bridge",
-+    "dividend": "coin gift letter", "calendar": "phase", "year": "phase season", "index": "slope line", "yield": "slope line", "nifty": "slope line", "rupee": "coin money", "dollar": "coin money flag",
++    "gold": r"gold|bullion", "car": r"cars?|suvs?|passenger vehicles?", "bus": r"bus(?:es)?", "train": r"trains?|railways?|rail", "motorcycle": r"motorcycles?|two-wheelers?",
++    "robot": r"robots?|robotics", "medicine": r"medicines?|pharma\w*|drugmakers?", "food": r"foods?|restaurants?|snacks?", "farmer": r"farmers?|crops?|harvests?",
++    "flower": r"flowers?|florists?", "cricket": r"cricket\w*|ipl", "sport": r"sports?|sportswear", "parliament": r"parliament|congress|senate", "election": r"elections?|polls|voters?",
++    "family": r"family|daughter|brothers?|heirs?", "stamp": r"stamps?|postal|india post", "game": r"gaming|video games?", "toy": r"toys?", "musician": r"concerts?|music", "theatre": r"cinemas?|multiplex\w*|theatres?",
++    "circus": r"circus", "war": r"war|army|defence orders?", "bridge": r"bridges?", "crowd": r"crowds?", "drink": r"beverages?|soft drinks?|beer|liquor", "takeaway": r"food delivery|takeaways?",
++    "document": r"tax forms?|filings?|paperwork", "book": r"books|publishers?", "poster": r"posters?", "tree": r"timber|forests?", "paper": r"paper mills?|packaging paper", "sofa": r"furniture", "tiger": r"tigers?",
 +}
 +
 +
@@ -75,73 +212,91 @@ index 00000000..a01fd40e
 +
 +
 +# ---------------------------------------------------------------- the story
-+def story_words(facts, headline=""):
-+    """the confirmed facts as one text; the headline and the first fact count double, for they say what happened"""
-+    texts = [f.get("text", "") for f in facts if f.get("status") != "DROPPED"]
-+    return "\n".join([headline, *texts[:1], headline, *texts]).lower()
++def confirmed(facts):
++    """the texts of the facts marked OK. A fact with no mark is not confirmed"""
++    return [f.get("text", "") for f in facts if f.get("status") == "OK" and f.get("text")]
 +
 +
-+def story_types(text):
-+    """story types, strongest first. A type needs one word of the story; ties keep the order of STORY"""
++def story_types(texts):
++    """story types, strongest first, with how strong: the first fact counts double, for it says what happened. Ties keep the order of STORY"""
++    text = "\n".join([*texts[:1], *texts]).lower()
 +    n = {k: len(re.findall(rf"\b(?:{p})\b", text)) for k, p in STORY.items()}
 +    return [k for k, v in sorted(n.items(), key=lambda kv: -kv[1]) if v][:4]
 +
 +
-+def subjects(text):
-+    out = Counter()
-+    for word, tags in SUBJECT.items():
-+        hits = len(re.findall(rf"\b{word}(?:s|es|ies|lery)?\b", text))
-+        for t in tags.split() if hits else ():
-+            out[t] += hits
-+    return out
++def subjects(texts):
++    """things the story is about: named in the first fact or in two facts. One passing mention is not a subject"""
++    out = []
++    for thing, p in SUBJECT.items():
++        hits = [i for i, t in enumerate(texts) if re.search(rf"\b(?:{p})\b", t.lower())]
++        if hits and (hits[0] == 0 or len(hits) > 1):
++            out.append((len(hits) + (hits[0] == 0), thing))
++    return [t for _, t in sorted(out, key=lambda x: -x[0])]
 +
 +
 +# ---------------------------------------------------------------- the six
-+def pick(rows, slug, text, history=(), resting=()):
-+    """rows = the catalogue · history = earlier shortlists, oldest first, each a list of ids · resting = compositions of the last covers"""
-+    types, subj = story_types(text), subjects(text)
++def pick(rows, slug, facts, history=(), resting=()):
++    """rows = the catalogue · facts = facts.json's list · history = earlier shortlists, oldest first, each a list of ids ·
++    resting = compositions of the last covers"""
++    texts = confirmed(facts)
++    if not texts:
++        return {"slug": slug, "types": [], "subjects": [], "pictures": [], "compositions": compositions(resting), "note": "no confirmed fact: nothing to match"}
++    types, things = story_types(texts), subjects(texts)
 +    shown = Counter(i for ids in history for i in ids)
-+    late = {i for ids in list(history)[-RESTS:] for i in ids}
++    ago = {i: n for n, ids in reversed(list(enumerate(reversed(list(history)[-RESTS:]), 1))) for i in ids}      # shortlists since it was last shown
 +    medium_of = {r["id"]: r.get("medium", "") for r in rows}
 +    size = Counter(medium_of.values())
 +    seen_medium = Counter(medium_of.get(i, "") for ids in list(history)[-RESTS:] for i in ids)
 +    usable = [r for r in rows if r.get("usable", True)]
++    rare = {t: math.log(1 + len(usable) / (1 + sum(t in r.get("suits", []) for r in usable))) for t in STORY}   # a type half the library suits says little
 +    tired = {COMPOSITIONS.get(c) for c in resting}
 +    chance = lambda r: hashlib.sha1(f"{slug}:{r['id']}".encode()).hexdigest()          # steady for a post, different between posts
 +
 +    def idea(r):
-+        s = sum(4 - types.index(t) for t in r.get("suits", []) if t in types)
-+        return s + (.5 if s and r.get("composition") not in tired else 0)
++        s = sum((4 - types.index(t)) * rare[t] for t in r.get("suits", []) if t in types)
++        return s / max(1, len(r.get("suits", []))) ** .5 * (1.1 if r.get("composition") not in tired else 1)     # a picture tagged for everything suits nothing well
 +
 +    def subject(r):
-+        return sum(subj[t] ** .5 for t in r.get("subjects", []) if t in subj)
++        return sum(2 ** -things.index(t) for t in r.get("shows", []) if t in things)
 +
 +    out, used = [], Counter()
 +
++    def order(pool, score):
++        """best first; a recent picture steps behind every rested one that fits nearly as well"""
++        best = sorted(pool, key=lambda r: (-round(score(r), 3), r["id"] in ago, shown[r["id"]], chance(r)))
++        rested = [r for r in best if r["id"] not in ago]
++        done, seen = [], set()
++        for r in best:
++            for x in [x for x in rested if r["id"] in ago and score(x) >= SAME * score(r)] + [r]:
++                if x["id"] not in seen:
++                    seen.add(x["id"]); done.append(x)
++        return done
++
 +    def take(purpose, pool, score, n):
-+        for r in sorted(pool, key=lambda r: (r["id"] in late, -score(r), shown[r["id"]], chance(r))):
++        for r in order(pool, score):
 +            if n == 0:
 +                break
-+            if r in out or used[r.get("medium")] >= PER_MEDIUM:
++            if any(r["id"] == x["id"] for x in out) or purpose != "subject" and used[r.get("medium")] >= PER_MEDIUM:
 +                continue
 +            used[r.get("medium")] += 1
-+            out.append(r); why.append(purpose); n -= 1
++            same = [t for t in things if t in r.get("shows", [])]
++            suits = [t for t in types if t in r.get("suits", [])]
++            row = {"id": r["id"], "why": purpose, "match": ("shows " + ", ".join(same)) if purpose == "subject" else ("suits " + ", ".join(suits)) if suits else "no link looked for",
++                   "medium": r.get("medium"), "composition": r.get("composition"), "how": r.get("how", "")}
++            if r["id"] in ago:
++                row["again"] = f"shown {ago[r['id']]} shortlist{'s' if ago[r['id']] > 1 else ''} ago; no rested picture fits nearly as well"
++            out.append(row); n -= 1
 +        return n
-+    why = []
 +    left = take("subject", [r for r in usable if subject(r)], subject, 2)
 +    take("idea", [r for r in usable if idea(r)], idea, 2 + left)
-+    least = sorted((m for m in size if m and m != "new"), key=lambda m: (seen_medium[m] / size[m], m))
-+    for m in least:
++    for m in sorted((m for m in size if m and m != "new"), key=lambda m: (seen_medium[m] / size[m], m)):
 +        if used[m] == 0 and take("medium", [r for r in usable if r.get("medium") == m], idea, 1) == 0:
 +            break
 +    fresh = [r for r in usable if r.get("medium") == "new"]                             # a picture saved today is seen soon
-+    odd = [r for r in usable if not idea(r) and not subject(r)]
 +    if not fresh or take("unexpected", fresh, lambda r: 0, 1):
-+        take("unexpected", odd, lambda r: 0, 1)
++        take("unexpected", [r for r in usable if not idea(r) and not subject(r)], lambda r: 0, 1)
 +    take("spare", usable, idea, 6 - len(out))
-+    return {"slug": slug, "types": types, "subjects": [t for t, _ in subj.most_common(6)],
-+            "pictures": [{"id": r["id"], "why": w, "medium": r.get("medium"), "composition": r.get("composition")} for r, w in zip(out, why)],
-+            "compositions": compositions(resting)}
++    return {"slug": slug, "types": types, "subjects": things, "pictures": out, "compositions": compositions(resting)}
 +
 +
 +def compositions(resting):
@@ -181,7 +336,8 @@ index 00000000..a01fd40e
 +            print(f"– {i}: can't be opened ({e}); left out"); continue
 +        words = set(re.findall(r"[a-z]+", note.lower()))
 +        new.append({"id": i, "medium": "new", "composition": "", "suits": [], "look": look,
-+                    "subjects": sorted({t for tags in SUBJECT.values() for t in tags.split()} & words)})
++                    "how": "",
++                    "shows": sorted(t for t, p in SUBJECT.items() if any(re.fullmatch(p, w) for w in words))})
 +    kept = [r for r in rows if r["id"] in have]
 +    if new or len(kept) != len(rows):
 +        save(kept + new, path)
@@ -189,6 +345,7 @@ index 00000000..a01fd40e
 +
 +
 +def learn(pid, medium=None, composition=None, suits=(), path=None):
++    """the creative call's own words about a new picture, from the answer it gives anyway"""
 +    rows = catalogue(path)
 +    r = next((r for r in rows if r["id"] == pid), None)
 +    if r is None:
@@ -210,19 +367,20 @@ index 00000000..a01fd40e
 +
 +
 +def sheet(result, out, shelf=None):
++    """the six on one sheet of at most 1.15 million pixels: creative_director.LEAN_PIXELS, so it is never made smaller on the way"""
 +    from PIL import Image, ImageDraw, ImageOps
 +    shelf = Path(shelf or BOOKMARKS)
-+    tw, th, g = 480, 480, 16
-+    im = Image.new("RGB", (3 * (tw + g) + g, 2 * (th + 40 + g) + g), (246, 246, 246))
++    tw, th, g = 400, 400, 12
++    im = Image.new("RGB", (3 * (tw + g) + g, 2 * (th + 30 + g) + g), (246, 246, 246))
 +    dr = ImageDraw.Draw(im)
 +    for k, p in enumerate(result["pictures"]):
-+        x, y = g + k % 3 * (tw + g), g + k // 3 * (th + 40 + g)
++        x, y = g + k % 3 * (tw + g), g + k // 3 * (th + 30 + g)
 +        d = shelf / p["id"]
 +        with Image.open(d / rj(d / "bookmark.json")["images"][0]) as src:
 +            a = ImageOps.contain(src.convert("RGB"), (tw, th))                         # whole picture: composition is half of what it teaches
 +        im.paste(a, (x + (tw - a.width) // 2, y + (th - a.height) // 2))
-+        dr.text((x + 4, y + th + 8), f"{p['id'][:26]} · {p['why']}", fill=(30, 30, 30), font_size=20)
-+    im.save(out, quality=80)
++        dr.text((x + 4, y + th + 5), f"{k + 1} · {p['id']} · {p['why']}", fill=(30, 30, 30), font_size=16)
++    im.save(out, quality=84)
 +
 +
 +def main(argv=None):
@@ -239,7 +397,9 @@ index 00000000..a01fd40e
 +        print(learn(a.id, a.medium, a.composition, [s for s in a.suits.split(",") if s])); return 0
 +    post = ROOT / "studio/carousels" / a.slug
 +    past, resting = history(a.slug)
-+    got = pick(catalogue(), a.slug, story_words(rj(post / "facts.json").get("facts", []), rj(post / "carousel.json").get("title", "")), past, resting)
++    got = pick(catalogue(), a.slug, rj(post / "facts.json").get("facts", []), past, resting)
++    if not got["pictures"]:
++        print(f"– {a.slug}: {got.get('note', 'the catalogue is empty')}; no shortlist written"); return 1
 +    out = Path(a.out) if a.out else post
 +    out.mkdir(parents=True, exist_ok=True)
 +    from datetime import datetime, timezone
@@ -255,12 +415,87 @@ index 00000000..a01fd40e
 +
 +if __name__ == "__main__":
 +    sys.exit(main())
+diff --git a/engine/test_artwork_brief.py b/engine/test_artwork_brief.py
+new file mode 100644
+index 00000000..506cc697
+--- /dev/null
++++ b/engine/test_artwork_brief.py
+@@ -0,0 +1,69 @@
++"""the creative call's brief with six chosen pictures: only four things change, and nothing is sent"""
++from pathlib import Path
++
++import pytest
++
++import artwork_brief as B
++import artwork_shortlist as A
++import creative_director as C
++
++POST = "evening-2026-12-27-v2"
++pytestmark = pytest.mark.skipif(not (B.ROOT / "studio/carousels" / POST / "facts.json").exists(), reason="the saved post is gone")
++
++
++@pytest.fixture
++def pair(tmp_path):
++    return B.both(POST, out=tmp_path)
++
++
++def test_everything_else_in_the_brief_stays(pair):
++    old, new = pair["old"][0].splitlines(), pair["new"][0].splitlines()
++    kept = [x for x in old if x in new]
++    lost = [x for x in old if x not in new]
++    assert [x for x in new if x and x in old] == [x for x in kept if x]             # the same lines in the same order
++    for part in ("VERIFIED FACTS", "PALETTE SEEDS", "FRESHNESS BRIEF", "- Claim:", "- Type ladder", "- Boxes stay", "- Colour:", "- The cover is a short loop", "EXAMPLE color.json"):
++        assert any(x.startswith(part) for x in kept), part
++    assert not [x for x in lost if x.startswith(("- F0", "- p0", "- Claim"))]
++
++
++def test_the_six_are_the_only_saved_pictures_offered(pair):
++    new = pair["new"][0]
++    ids = [p["id"] for p in pair["shortlist"]["pictures"]]
++    assert len(ids) == 6 and all(new.count(i) == 1 for i in ids)
++    assert "taste-sheet" not in new and "OFFERED" not in new and "art.src path" not in new
++    assert [Path(s).name for s in pair["new"][1]] == [B.SHEET, "recent.jpg", "palette-seeds.jpg"]
++
++
++def test_the_new_call_is_no_larger_and_the_sheet_is_not_shrunk(pair):
++    s = B.sizes(pair)
++    assert s["new"]["characters"] <= s["old"]["characters"]
++    w, h, tokens = s["new"]["sheets"][B.SHEET]
++    assert (w, h) == (1248, 896) and tokens <= s["old"]["sheets"]["taste-sheet.jpg"][2]
++
++
++def test_a_held_fact_reaches_neither_the_six_nor_the_facts(pair):
++    held = [f["text"] for f in A.rj(B.ROOT / "studio/carousels" / POST / "facts.json")["facts"] if f["status"] != "OK"]
++    assert held and not [t for t in held if t[:60] in pair["new"][0]]
++
++
++def test_no_confirmed_fact_leaves_today_s_call(tmp_path, monkeypatch):
++    monkeypatch.setattr(A, "pick", lambda *a, **k: {"pictures": [], "compositions": []})
++    got = B.both(POST, out=tmp_path)
++    assert got["new"] == got["old"] and not list(tmp_path.iterdir())
++
++
++def test_a_changed_brief_is_an_error_never_a_guess(pair):
++    with pytest.raises(ValueError, match="needs an update"):
++        B.rewrite(pair["old"][0].replace("EDITOR ARTWORK OFFERED", "PICTURES"), pair["shortlist"], [])
++
++
++def test_the_post_folder_is_not_touched_and_no_call_is_made(tmp_path, monkeypatch):
++    monkeypatch.setattr(C, "call", lambda *a, **k: pytest.fail("a paid call"))
++    before = {p: p.stat().st_mtime for p in (B.ROOT / "studio/carousels" / POST).iterdir()}
++    B.both(POST, out=tmp_path)
++    assert before == {p: p.stat().st_mtime for p in (B.ROOT / "studio/carousels" / POST).iterdir()}
++
++
++def test_nothing_in_the_engine_calls_it():
++    here = Path(B.__file__).parent
++    assert [p.name for p in here.glob("*.py") if "artwork_brief" in p.read_text() and p.name not in ("artwork_brief.py", "test_artwork_brief.py", "test_artwork_shortlist.py")] == []
 diff --git a/engine/test_artwork_shortlist.py b/engine/test_artwork_shortlist.py
 new file mode 100644
-index 00000000..85856de6
+index 00000000..c3d43802
 --- /dev/null
 +++ b/engine/test_artwork_shortlist.py
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,172 @@
 +"""six saved pictures for one story: 2 subject, 2 idea, 1 medium, 1 unexpected; the same few are not shown again and again"""
 +import json, subprocess, sys
 +from collections import Counter
@@ -271,13 +506,17 @@ index 00000000..85856de6
 +
 +import artwork_shortlist as A
 +
-+STORY = "gold fell 5% as the fed lifted rates. bullion lost value and gold demand dropped"
++def ok(*texts):
++    return [{"text": t, "status": "OK"} for t in texts]
++
++
++STORY = ok("Gold fell 5% as the Fed lifted rates", "Bullion lost value and gold demand dropped")
 +
 +
 +def rows(n=40):
 +    media = ["photo", "print", "collage", "craft", "3D", "illustration"]
 +    return [{"id": f"p{i:02d}", "medium": media[i % 6], "composition": ["close", "pattern", "centred"][i % 3],
-+             "suits": [["fall", "policy"], ["rise"], []][i % 3], "subjects": [["gold"], [], ["train"], []][i % 4]} for i in range(n)]
++             "suits": [["fall", "policy"], ["rise"], []][i % 3], "shows": [["gold"], [], ["train"], []][i % 4]} for i in range(n)]
 +
 +
 +def test_six_places_each_with_its_reason():
@@ -285,7 +524,7 @@ index 00000000..85856de6
 +    assert [p["why"] for p in got["pictures"]] == ["subject", "subject", "idea", "idea", "medium", "unexpected"]
 +    assert len({p["id"] for p in got["pictures"]}) == 6
 +    by = {r["id"]: r for r in rows()}
-+    assert all("gold" in by[p["id"]]["subjects"] for p in got["pictures"][:2])
++    assert all("gold" in by[p["id"]]["shows"] for p in got["pictures"][:2])
 +    assert all({"fall", "policy"} & set(by[p["id"]]["suits"]) for p in got["pictures"][2:4])
 +    assert max(Counter(p["medium"] for p in got["pictures"]).values()) <= A.PER_MEDIUM
 +
@@ -294,12 +533,45 @@ index 00000000..85856de6
 +    assert A.pick(rows(), "a-post", STORY) == A.pick(rows(), "a-post", STORY)
 +
 +
-+def test_a_picture_just_shown_rests():
++def test_among_equals_a_picture_just_shown_rests():
 +    past = []
 +    for i in range(3):
 +        ids = [p["id"] for p in A.pick(rows(120), f"post-{i}", STORY, past)["pictures"]]
 +        assert not set(ids) & {x for h in past for x in h}
 +        past.append(ids)
++
++
++def test_the_one_right_picture_comes_back_and_says_why():
++    r = [{**x, "shows": []} for x in rows()]
++    r[7]["shows"] = ["gold"]
++    got = A.pick(r, "a-post", STORY, [["p07"], ["p01"]])["pictures"][0]
++    assert got["id"] == "p07" and got["why"] == "subject" and got["match"] == "shows gold"
++    assert got["again"] == "shown 2 shortlists ago; no rested picture fits nearly as well"
++
++
++def test_a_much_better_idea_beats_a_rested_weak_one():
++    r = [{"id": f"p{i}", "medium": f"m{i}", "composition": "close", "suits": s, "shows": []} for i, s in enumerate([["fall"], ["people"], [], [], [], [], []])]
++    story = ok("Shares fell and slipped and dropped, a record decline", "The regulator and the RBI spoke", "Its chairman left")
++    assert A.pick(r, "a-post", story, [["p0"]])["pictures"][0]["id"] == "p0"
++
++
++def test_an_association_is_not_a_subject():
++    """Codex, 2026-12-28: airline → bus, China → dragon or tiger, oil → tin or food"""
++    for text in ("SpiceJet, the airline, cancelled flights", "China and the US agreed a truce", "Crude oil rose past $90 a barrel"):
++        assert A.subjects([text, text]) == []
++    r = [{"id": t, "medium": t, "composition": "", "suits": [], "shows": [t]} for t in ("bus", "tiger", "food", "gold")]
++    assert "subject" not in {p["why"] for p in A.pick(r, "a-post", ok("SpiceJet, the airline, cancelled flights"))["pictures"]}
++
++
++def test_a_passing_mention_is_not_a_subject():
++    assert A.subjects(["Sebi opened a probe", "Its chairman spoke", "Gold rose too"]) == []
++    assert A.subjects(["Sebi opened a probe", "Gold rose too", "Gold loans grew"]) == ["gold"]
++
++
++def test_every_picture_says_what_links_it():
++    got = A.pick(rows(), "a-post", STORY)["pictures"]
++    assert all(p["match"] for p in got)
++    assert got[-1]["match"] == "no link looked for"
 +
 +
 +def test_a_small_library_still_fills_what_it_can():
@@ -308,7 +580,7 @@ index 00000000..85856de6
 +
 +
 +def test_a_story_with_no_known_words_still_gets_six():
-+    assert len(A.pick(rows(), "a-post", "zebra quartz")["pictures"]) == 6
++    assert len(A.pick(rows(), "a-post", ok("zebra quartz"))["pictures"]) == 6
 +
 +
 +def test_an_unusable_picture_is_never_offered():
@@ -318,9 +590,15 @@ index 00000000..85856de6
 +    assert not {x["id"] for x in r[:6]} & {p["id"] for p in A.pick(r, "a-post", STORY)["pictures"]}
 +
 +
-+def test_dropped_facts_do_not_steer_the_choice():
-+    facts = [{"text": "Gold fell", "status": "OK"}, {"text": "the railway grew", "status": "DROPPED"}]
-+    assert "railway" not in A.story_words(facts)
++@pytest.mark.parametrize("status", ["DROPPED", "HOLD", "SINGLE-SOURCE,", "", None])
++def test_only_confirmed_facts_steer_the_choice(status):
++    bad = {"text": "The railway collapsed in a gold fraud", "status": status}
++    assert A.pick(rows(), "a-post", [*STORY, bad]) == A.pick(rows(), "a-post", STORY)
++    assert A.pick(rows(), "a-post", [bad])["pictures"] == []
++
++
++def test_a_fact_s_own_background_line_does_not_steer_it():
++    assert A.pick(rows(), "a-post", [{**f, "why": "a train war", "background": "tigers"} for f in STORY]) == A.pick(rows(), "a-post", STORY)
 +
 +
 +def test_layouts_offered_are_the_longest_unused():
@@ -340,35 +618,36 @@ index 00000000..85856de6
 +
 +def test_a_picture_saved_later_joins_alone(tmp_path, monkeypatch):
 +    s, cat = shelf(tmp_path, "one", "two"), tmp_path / "catalogue.json"
-+    A.save([{"id": "one", "medium": "print", "composition": "close", "suits": ["fall"], "subjects": []}], cat)
++    A.save([{"id": "one", "medium": "print", "composition": "close", "suits": ["fall"], "shows": []}], cat)
 +    opened, real = [], A.measure
 +    monkeypatch.setattr(A, "measure", lambda p: opened.append(p.parent.name) or real(p))
 +    assert A.sync(cat, s) == (["two"], 0)
 +    assert opened == ["two"]
 +    new = A.catalogue(cat)[1]
-+    assert new["medium"] == "new" and new["subjects"] == ["coin", "gold"] and new["look"]["shape"] == "tall"
++    assert new["medium"] == "new" and new["shows"] == ["gold"] and new["look"]["shape"] == "tall"
 +    assert A.catalogue(cat)[0]["suits"] == ["fall"]
 +    assert A.sync(cat, s) == ([], 0) and opened == ["two"]
 +
 +
 +def test_a_new_picture_takes_the_unexpected_place():
-+    r = rows() + [{"id": "today", "medium": "new", "composition": "", "suits": [], "subjects": []}]
-+    assert A.pick(r, "a-post", STORY)["pictures"][-1] == {"id": "today", "why": "unexpected", "medium": "new", "composition": ""}
++    r = rows() + [{"id": "today", "medium": "new", "composition": "", "suits": [], "shows": []}]
++    last = A.pick(r, "a-post", STORY)["pictures"][-1]
++    assert (last["id"], last["why"]) == ("today", "unexpected")
 +
 +
 +def test_a_removed_or_broken_picture_does_no_harm(tmp_path):
 +    s, cat = shelf(tmp_path, "one"), tmp_path / "catalogue.json"
 +    (s / "bad").mkdir(); (s / "bad/01.jpg").write_text("not a picture"); (s / "bad/bookmark.json").write_text('{"images": ["01.jpg"]}')
-+    A.save([{"id": "gone", "medium": "print", "suits": [], "subjects": []}], cat)
++    A.save([{"id": "gone", "medium": "print", "suits": [], "shows": []}], cat)
 +    assert A.sync(cat, s) == (["one"], 1)
 +    assert [r["id"] for r in A.catalogue(cat)] == ["one"]
 +
 +
 +def test_what_the_creative_call_said_is_kept(tmp_path):
 +    cat = tmp_path / "catalogue.json"
-+    A.save([{"id": "one", "medium": "new", "composition": "", "suits": [], "subjects": []}], cat)
++    A.save([{"id": "one", "medium": "new", "composition": "", "suits": [], "shows": []}], cat)
 +    A.learn("one", "collage", "pattern", ["deal", "nonsense"], cat)
-+    assert A.catalogue(cat)[0] == {"id": "one", "medium": "collage", "composition": "pattern", "suits": ["deal"], "subjects": []}
++    assert A.catalogue(cat)[0] == {"id": "one", "medium": "collage", "composition": "pattern", "suits": ["deal"], "shows": []}
 +    with pytest.raises(SystemExit):
 +        A.learn("two", "collage", path=cat)
 +
@@ -377,6 +656,9 @@ index 00000000..85856de6
 +    c = A.catalogue()
 +    assert len({r["id"] for r in c}) == len(c) > 100
 +    assert all(set(r["suits"]) <= set(A.STORY) for r in c)
++    assert not any("subjects" in r for r in c)
++    shown = {t for r in c for t in r["shows"]}
++    assert set(A.SUBJECT) <= shown
 +
 +
 +def test_it_is_off_and_nothing_calls_it(monkeypatch):
@@ -384,25 +666,24 @@ index 00000000..85856de6
 +    assert A.on() is False
 +    here = Path(A.__file__).parent
 +    for name in ("artwork_shortlist", "totals_check"):
-+        users = [p.name for p in here.glob("*.py") if name in p.read_text() and p.name not in (f"{name}.py", f"test_{name}.py", "test_artwork_shortlist.py")]
++        users = [p.name for p in here.glob("*.py") if name in p.read_text() and p.name not in (f"{name}.py", f"test_{name}.py", "test_artwork_shortlist.py", "artwork_brief.py", "test_artwork_brief.py")]
 +        assert users == []
 diff --git a/studio/artwork/catalogue.json b/studio/artwork/catalogue.json
 new file mode 100644
-index 00000000..6a7727fc
+index 00000000..8bdaeb31
 --- /dev/null
 +++ b/studio/artwork/catalogue.json
-@@ -0,0 +1,1333 @@
+@@ -0,0 +1,1566 @@
 +{
-+ "version": 1,
++ "version": 2,
 + "pictures": [
 +  {
 +   "id": "20261126-173349-shots",
 +   "medium": "illustration",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": [
-+    "form"
-+   ]
++   "shows": [],
++   "how": "stacked cards"
 +  },
 +  {
 +   "id": "20261126-180916-shots",
@@ -412,10 +693,12 @@ index 00000000..6a7727fc
 +    "fall",
 +    "rise"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "car",
-+    "road"
-+   ]
++    "road",
++    "night"
++   ],
++   "how": "dark field, low subject"
 +  },
 +  {
 +   "id": "20261126-205945-shots",
@@ -424,9 +707,8 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "rise"
 +   ],
-+   "subjects": [
-+    "group"
-+   ]
++   "shows": [],
++   "how": "centred bust on white"
 +  },
 +  {
 +   "id": "20261126-214040-shots",
@@ -436,10 +718,10 @@ index 00000000..6a7727fc
 +    "compare",
 +    "product"
 +   ],
-+   "subjects": [
-+    "form",
-+    "grid"
-+   ]
++   "shows": [
++    "product"
++   ],
++   "how": "tile grid"
 +  },
 +  {
 +   "id": "20261127-122411-shots",
@@ -448,13 +730,14 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "money"
 +   ],
-+   "subjects": [
++   "shows": [
++    "hen",
 +    "computer",
-+    "gift",
-+    "letter",
-+    "plant",
-+    "poster"
-+   ]
++    "flower",
++    "tower",
++    "table"
++   ],
++   "how": "one centred hero under a huge headline"
 +  },
 +  {
 +   "id": "20261128-191440-shots-01",
@@ -464,7 +747,10 @@ index 00000000..6a7727fc
 +    "compare",
 +    "deal"
 +   ],
-+   "subjects": []
++   "shows": [
++    "billboard"
++   ],
++   "how": "paired panels"
 +  },
 +  {
 +   "id": "20261128-191440-shots-02",
@@ -473,9 +759,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": [
-+    "group"
-+   ]
++   "shows": [
++    "robe"
++   ],
++   "how": "tiny head, vast ground"
 +  },
 +  {
 +   "id": "20261128-191440-shots-03",
@@ -484,9 +771,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "split"
 +   ],
-+   "subjects": [
-+    "phase"
-+   ]
++   "shows": [
++    "circle"
++   ],
++   "how": "perfect symmetry"
 +  },
 +  {
 +   "id": "20261128-191440-shots-04",
@@ -495,14 +783,22 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "risk"
 +   ],
-+   "subjects": []
++   "shows": [
++    "torch",
++    "creature"
++   ],
++   "how": "face fills frame"
 +  },
 +  {
 +   "id": "20261128-191440-shots-05",
 +   "medium": "illustration",
 +   "composition": "full scene",
 +   "suits": [],
-+   "subjects": []
++   "shows": [
++    "fair",
++    "crowd"
++   ],
++   "how": "wide panorama"
 +  },
 +  {
 +   "id": "20261128-191440-shots-06",
@@ -511,7 +807,8 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": []
++   "shows": [],
++   "how": "centred bust, dark"
 +  },
 +  {
 +   "id": "20261128-191440-shots-07",
@@ -520,22 +817,32 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "risk"
 +   ],
-+   "subjects": []
++   "shows": [
++    "cat"
++   ],
++   "how": "cropped eyes at bottom edge"
 +  },
 +  {
 +   "id": "20261128-191440-shots-08",
 +   "medium": "craft",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": [],
-+   "usable": false
++   "usable": false,
++   "shows": [
++    "cat",
++    "paper"
++   ],
++   "how": "line-up on plain ground"
 +  },
 +  {
 +   "id": "20261128-191440-shots-09",
 +   "medium": "illustration",
 +   "composition": "full scene",
 +   "suits": [],
-+   "subjects": []
++   "shows": [
++    "palace"
++   ],
++   "how": "low wide view"
 +  },
 +  {
 +   "id": "20261128-191440-shots-10",
@@ -544,10 +851,12 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "rise"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "garden",
++    "farmer",
 +    "plant"
-+   ]
++   ],
++   "how": "figure among plants"
 +  },
 +  {
 +   "id": "20261128-191440-shots-11",
@@ -556,7 +865,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "policy"
 +   ],
-+   "subjects": []
++   "shows": [
++    "lion",
++    "statue"
++   ],
++   "how": "type across the subject"
 +  },
 +  {
 +   "id": "20261128-191440-shots-12",
@@ -565,11 +878,12 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "product"
 +   ],
-+   "subjects": [
++   "shows": [
++    "woman",
 +    "car",
-+    "road",
 +    "street"
-+   ]
++   ],
++   "how": "street scene, side-on"
 +  },
 +  {
 +   "id": "20261128-191440-shots-13",
@@ -578,9 +892,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "fall"
 +   ],
-+   "subjects": [
-+    "machine"
-+   ]
++   "shows": [
++    "capsule",
++    "fog"
++   ],
++   "how": "off-centre object"
 +  },
 +  {
 +   "id": "20261128-191440-shots-14",
@@ -589,7 +905,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "risk"
 +   ],
-+   "subjects": []
++   "shows": [
++    "cat",
++    "crowd"
++   ],
++   "how": "all-over pattern"
 +  },
 +  {
 +   "id": "20261128-191440-shots-15",
@@ -598,7 +918,8 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "product"
 +   ],
-+   "subjects": []
++   "shows": [],
++   "how": "centred, wide margins"
 +  },
 +  {
 +   "id": "20261128-191440-shots-16",
@@ -607,19 +928,22 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": [
-+    "food"
-+   ]
++   "shows": [
++    "fisherman",
++    "gull"
++   ],
++   "how": "half figure, square crop"
 +  },
 +  {
 +   "id": "20261128-191440-shots-17",
 +   "medium": "collage",
 +   "composition": "type-led",
 +   "suits": [],
-+   "subjects": [
-+    "computer",
-+    "grid"
-+   ]
++   "shows": [
++    "eye",
++    "star"
++   ],
++   "how": "cropped face, type at foot"
 +  },
 +  {
 +   "id": "20261128-191440-shots-18",
@@ -629,10 +953,12 @@ index 00000000..6a7727fc
 +    "hold",
 +    "product"
 +   ],
-+   "subjects": [
-+    "gold",
-+    "tin"
-+   ]
++   "shows": [
++    "hand",
++    "tin",
++    "food"
++   ],
++   "how": "object fills frame, tilted"
 +  },
 +  {
 +   "id": "20261128-191440-shots-20",
@@ -641,24 +967,33 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "ball",
 +    "sport"
-+   ]
++   ],
++   "how": "black figure on flat ground"
 +  },
 +  {
 +   "id": "20261128-191440-shots-21",
 +   "medium": "illustration",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": []
++   "shows": [
++    "child",
++    "crowd"
++   ],
++   "how": "dense crowd scene"
 +  },
 +  {
 +   "id": "20261128-191440-shots-22",
 +   "medium": "illustration",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": []
++   "shows": [
++    "dinosaur",
++    "space"
++   ],
++   "how": "scattered stickers"
 +  },
 +  {
 +   "id": "20261128-191440-shots-23",
@@ -667,9 +1002,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "fall"
 +   ],
-+   "subjects": [
-+    "food"
-+   ]
++   "shows": [
++    "glass",
++    "drink"
++   ],
++   "how": "single object, tone on tone"
 +  },
 +  {
 +   "id": "20261128-191440-shots-24",
@@ -680,10 +1017,11 @@ index 00000000..6a7727fc
 +    "deal",
 +    "policy"
 +   ],
-+   "subjects": [
-+    "building",
-+    "capitol"
-+   ]
++   "shows": [
++    "capitol",
++    "parliament"
++   ],
++   "how": "centred dome"
 +  },
 +  {
 +   "id": "20261128-191440-shots-25",
@@ -692,10 +1030,12 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "split"
 +   ],
-+   "subjects": [
++   "shows": [
++    "paper",
 +    "form",
-+    "grid"
-+   ]
++    "document"
++   ],
++   "how": "raking close-up"
 +  },
 +  {
 +   "id": "20261128-191440-shots-26",
@@ -704,15 +1044,23 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": []
++   "shows": [
++    "musician",
++    "horn"
++   ],
++   "how": "symmetrical figure on black"
 +  },
 +  {
 +   "id": "20261128-191440-shots-27",
 +   "medium": "photo",
 +   "composition": "close",
 +   "suits": [],
-+   "subjects": [],
-+   "usable": false
++   "usable": false,
++   "shows": [
++    "monster",
++    "sofa"
++   ],
++   "how": "tight portrait"
 +  },
 +  {
 +   "id": "20261128-191440-shots-28",
@@ -721,10 +1069,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "hold"
 +   ],
-+   "subjects": [
-+    "ink",
++   "shows": [
 +    "sword"
-+   ]
++   ],
++   "how": "face with blade across"
 +  },
 +  {
 +   "id": "20261128-191440-shots-29",
@@ -733,9 +1081,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "rise"
 +   ],
-+   "subjects": [
++   "shows": [
++    "child",
 +    "dragon"
-+   ]
++   ],
++   "how": "sweeping S-curve"
 +  },
 +  {
 +   "id": "20261128-191440-shots-30",
@@ -745,10 +1095,11 @@ index 00000000..6a7727fc
 +    "split",
 +    "money"
 +   ],
-+   "subjects": [
-+    "coin",
-+    "gift"
-+   ]
++   "shows": [
++    "tortoise",
++    "trophy"
++   ],
++   "how": "object and small repeat"
 +  },
 +  {
 +   "id": "20261128-191440-shots-31",
@@ -757,7 +1108,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "compare"
 +   ],
-+   "subjects": []
++   "shows": [
++    "face"
++   ],
++   "how": "triptych on black"
 +  },
 +  {
 +   "id": "20261128-191440-shots-32",
@@ -766,18 +1120,22 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "fall"
 +   ],
-+   "subjects": []
++   "shows": [
++    "hand",
++    "face"
++   ],
++   "how": "profile crop"
 +  },
 +  {
 +   "id": "20261128-191440-shots-33",
 +   "medium": "illustration",
 +   "composition": "full scene",
 +   "suits": [],
-+   "subjects": [
-+    "battle",
-+    "ink",
++   "shows": [
++    "knight",
 +    "train"
-+   ]
++   ],
++   "how": "seated figure, deep view"
 +  },
 +  {
 +   "id": "20261128-191440-shots-34",
@@ -787,7 +1145,10 @@ index 00000000..6a7727fc
 +    "people",
 +    "policy"
 +   ],
-+   "subjects": []
++   "shows": [
++    "face"
++   ],
++   "how": "tight crop on grey"
 +  },
 +  {
 +   "id": "20261128-191440-shots-35",
@@ -797,26 +1158,29 @@ index 00000000..6a7727fc
 +    "deal",
 +    "people"
 +   ],
-+   "subjects": []
++   "shows": [
++    "portrait",
++    "paint"
++   ],
++   "how": "centred figure, burst around"
 +  },
 +  {
 +   "id": "20261128-191440-shots-36",
 +   "medium": "illustration",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": [
-+    "battle",
-+    "group"
-+   ]
++   "shows": [
++    "battle"
++   ],
++   "how": "diagonal crowd"
 +  },
 +  {
 +   "id": "20261128-191440-shots-37",
 +   "medium": "photo",
 +   "composition": "centred",
 +   "suits": [],
-+   "subjects": [
-+    "line"
-+   ]
++   "shows": [],
++   "how": "silhouette, slit scan"
 +  },
 +  {
 +   "id": "20261128-191440-shots-38",
@@ -825,10 +1189,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "policy"
 +   ],
-+   "subjects": [
-+    "tiger",
++   "shows": [
++    "leopard",
 +    "tree"
-+   ]
++   ],
++   "how": "animal in landscape"
 +  },
 +  {
 +   "id": "20261128-191440-shots-39",
@@ -837,16 +1202,24 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "policy"
 +   ],
-+   "subjects": []
++   "shows": [
++    "theatre",
++    "spectacles",
++    "curtain"
++   ],
++   "how": "stage curtain frame"
 +  },
 +  {
 +   "id": "20261128-191440-shots-40",
 +   "medium": "illustration",
 +   "composition": "empty space",
 +   "suits": [],
-+   "subjects": [
-+    "garden"
-+   ]
++   "shows": [
++    "deer",
++    "star",
++    "night"
++   ],
++   "how": "dark field, one light"
 +  },
 +  {
 +   "id": "20261128-191440-shots-42",
@@ -855,9 +1228,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": [
-+    "line"
-+   ]
++   "shows": [
++    "dancer",
++    "ribbon"
++   ],
++   "how": "figure in motion, loops"
 +  },
 +  {
 +   "id": "20261128-191440-shots-43",
@@ -866,10 +1241,12 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "bus",
-+    "road"
-+   ]
++    "commuter",
++    "book"
++   ],
++   "how": "framed window"
 +  },
 +  {
 +   "id": "20261128-191440-shots-44",
@@ -879,9 +1256,10 @@ index 00000000..6a7727fc
 +    "split",
 +    "deal"
 +   ],
-+   "subjects": [
-+    "travel"
-+   ]
++   "shows": [
++    "carpet"
++   ],
++   "how": "object centred, burst"
 +  },
 +  {
 +   "id": "20261128-191440-shots-46",
@@ -891,10 +1269,12 @@ index 00000000..6a7727fc
 +    "hold",
 +    "product"
 +   ],
-+   "subjects": [
-+    "box",
-+    "food"
-+   ]
++   "shows": [
++    "takeaway",
++    "food",
++    "box"
++   ],
++   "how": "product on curve"
 +  },
 +  {
 +   "id": "20261128-191440-shots-47",
@@ -903,10 +1283,12 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "deal"
 +   ],
-+   "subjects": [
-+    "gold",
-+    "king"
-+   ]
++   "shows": [
++    "king",
++    "shaman",
++    "gold"
++   ],
++   "how": "two figures, lamplight"
 +  },
 +  {
 +   "id": "20261128-191440-shots-48",
@@ -915,10 +1297,12 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "split"
 +   ],
-+   "subjects": [
-+    "family",
-+    "mother"
-+   ]
++   "shows": [
++    "mother",
++    "child",
++    "family"
++   ],
++   "how": "nested symmetrical shapes"
 +  },
 +  {
 +   "id": "20261128-191440-shots-49",
@@ -928,7 +1312,10 @@ index 00000000..6a7727fc
 +    "hold",
 +    "product"
 +   ],
-+   "subjects": []
++   "shows": [
++    "bag"
++   ],
++   "how": "cropped body"
 +  },
 +  {
 +   "id": "20261128-191440-shots-50",
@@ -938,9 +1325,10 @@ index 00000000..6a7727fc
 +    "compare",
 +    "deal"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "boxer"
-+   ]
++   ],
++   "how": "locked figures, circle behind"
 +  },
 +  {
 +   "id": "20261130-173110-shots-01",
@@ -949,9 +1337,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "compare"
 +   ],
-+   "subjects": [
-+    "sport"
-+   ]
++   "shows": [
++    "card",
++    "player"
++   ],
++   "how": "card frame with stats"
 +  },
 +  {
 +   "id": "20261130-173110-shots-02",
@@ -960,17 +1350,22 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "hold"
 +   ],
-+   "subjects": [
-+    "computer",
-+    "key"
-+   ]
++   "shows": [
++    "key",
++    "keyboard"
++   ],
++   "how": "single object on black"
 +  },
 +  {
 +   "id": "20261130-173110-shots-03",
 +   "medium": "3D",
 +   "composition": "empty space",
 +   "suits": [],
-+   "subjects": []
++   "shows": [
++    "cloud",
++    "field"
++   ],
++   "how": "tiny object, vast field"
 +  },
 +  {
 +   "id": "20261130-173110-shots-04",
@@ -980,9 +1375,11 @@ index 00000000..6a7727fc
 +    "split",
 +    "product"
 +   ],
-+   "subjects": [
++   "shows": [
++    "hot-dog",
 +    "food"
-+   ]
++   ],
++   "how": "type above and below object"
 +  },
 +  {
 +   "id": "20261130-173110-shots-05",
@@ -991,7 +1388,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": []
++   "shows": [
++    "opera",
++    "singer"
++   ],
++   "how": "figure in wedge shapes"
 +  },
 +  {
 +   "id": "20261130-173110-shots-06",
@@ -1000,10 +1401,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "compare"
 +   ],
-+   "subjects": [
-+    "computer",
-+    "grid"
-+   ]
++   "shows": [
++    "game"
++   ],
++   "how": "type as image"
 +  },
 +  {
 +   "id": "20261130-173110-shots-07",
@@ -1012,9 +1413,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "money"
 +   ],
-+   "subjects": [
-+    "poster"
-+   ]
++   "shows": [
++    "poster",
++    "hand"
++   ],
++   "how": "framed poster"
 +  },
 +  {
 +   "id": "20261130-173110-shots-08",
@@ -1024,20 +1427,22 @@ index 00000000..6a7727fc
 +    "money",
 +    "deal"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "flag",
-+    "money"
-+   ]
++    "number"
++   ],
++   "how": "huge cropped numbers"
 +  },
 +  {
 +   "id": "20261130-173110-shots-09",
 +   "medium": "illustration",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": [
-+    "grid",
-+    "poster"
-+   ]
++   "shows": [
++    "poster",
++    "festival"
++   ],
++   "how": "grid of ornate frames"
 +  },
 +  {
 +   "id": "20261130-173110-shots-10",
@@ -1047,10 +1452,10 @@ index 00000000..6a7727fc
 +    "hold",
 +    "product"
 +   ],
-+   "subjects": [
-+    "grid",
-+    "machine"
-+   ]
++   "shows": [
++    "cassette"
++   ],
++   "how": "catalogue grid"
 +  },
 +  {
 +   "id": "20261130-173110-shots-11",
@@ -1059,9 +1464,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "compare"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "poster"
-+   ]
++   ],
++   "how": "three panels"
 +  },
 +  {
 +   "id": "20261130-173110-shots-12",
@@ -1070,9 +1476,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "risk"
 +   ],
-+   "subjects": [
-+    "letter"
-+   ]
++   "shows": [
++    "letter",
++    "grass"
++   ],
++   "how": "object on texture"
 +  },
 +  {
 +   "id": "20261130-173110-shots-13",
@@ -1082,10 +1490,12 @@ index 00000000..6a7727fc
 +    "money",
 +    "deal"
 +   ],
-+   "subjects": [
-+    "gift",
-+    "plant"
-+   ]
++   "shows": [
++    "flower",
++    "hand",
++    "gift"
++   ],
++   "how": "large hand, tiny gift"
 +  },
 +  {
 +   "id": "20261130-173110-shots-14",
@@ -1095,9 +1505,11 @@ index 00000000..6a7727fc
 +    "hold",
 +    "product"
 +   ],
-+   "subjects": [
-+    "grid"
-+   ]
++   "shows": [
++    "cassette",
++    "packaging"
++   ],
++   "how": "tight grid"
 +  },
 +  {
 +   "id": "20261130-173110-shots-15",
@@ -1108,7 +1520,11 @@ index 00000000..6a7727fc
 +    "risk",
 +    "policy"
 +   ],
-+   "subjects": []
++   "shows": [
++    "tightrope",
++    "circus"
++   ],
++   "how": "symmetrical figure"
 +  },
 +  {
 +   "id": "20261130-173110-shots-16",
@@ -1117,24 +1533,30 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "split"
 +   ],
-+   "subjects": []
++   "shows": [
++    "beast"
++   ],
++   "how": "single creature, margins"
 +  },
 +  {
 +   "id": "20261130-173110-shots-17",
 +   "medium": "illustration",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": [
++   "shows": [
++    "bird",
 +    "bridge"
-+   ]
++   ],
++   "how": "full pattern"
 +  },
 +  {
 +   "id": "20261130-173110-shots-18",
 +   "medium": "type and graphic",
 +   "composition": "centred",
 +   "suits": [],
-+   "subjects": [],
-+   "usable": false
++   "usable": false,
++   "shows": [],
++   "how": ""
 +  },
 +  {
 +   "id": "20261130-173110-shots-19",
@@ -1143,9 +1565,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": [
-+    "ink"
-+   ]
++   "shows": [
++    "face",
++    "hand"
++   ],
++   "how": "face with hands"
 +  },
 +  {
 +   "id": "20261130-173110-shots-20",
@@ -1154,9 +1578,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "split"
 +   ],
-+   "subjects": [
-+    "form"
-+   ]
++   "shows": [
++    "circle"
++   ],
++   "how": "diagonal shapes"
 +  },
 +  {
 +   "id": "20261130-173110-shots-21",
@@ -1165,17 +1590,20 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "hold"
 +   ],
-+   "subjects": [
++   "shows": [
++    "traffic-light",
 +    "road"
-+   ]
++   ],
++   "how": "cropped signals"
 +  },
 +  {
 +   "id": "20261130-173110-shots-22",
 +   "medium": "type and graphic",
 +   "composition": "centred",
 +   "suits": [],
-+   "subjects": [],
-+   "usable": false
++   "usable": false,
++   "shows": [],
++   "how": "wide gradient bar"
 +  },
 +  {
 +   "id": "20261130-173110-shots-23",
@@ -1184,9 +1612,12 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "fall"
 +   ],
-+   "subjects": [
-+    "slope"
-+   ]
++   "shows": [
++    "chart",
++    "motorcycle",
++    "rider"
++   ],
++   "how": "bars become a slope"
 +  },
 +  {
 +   "id": "20261130-173110-shots-24",
@@ -1195,7 +1626,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "risk"
 +   ],
-+   "subjects": []
++   "shows": [
++    "wolf",
++    "paper"
++   ],
++   "how": "figure breaking a page"
 +  },
 +  {
 +   "id": "20261130-173110-shots-25",
@@ -1204,10 +1639,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "rise"
 +   ],
-+   "subjects": [
-+    "machine",
-+    "slope"
-+   ]
++   "shows": [
++    "robot",
++    "chart"
++   ],
++   "how": "object works on a chart"
 +  },
 +  {
 +   "id": "20261130-173110-shots-26",
@@ -1216,10 +1652,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": [
-+    "group",
-+    "ring"
-+   ]
++   "shows": [
++    "face",
++    "crowd"
++   ],
++   "how": "repeating portraits"
 +  },
 +  {
 +   "id": "20261130-173110-shots-27",
@@ -1228,7 +1665,8 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "compare"
 +   ],
-+   "subjects": []
++   "shows": [],
++   "how": "dot matrix"
 +  },
 +  {
 +   "id": "20261130-173110-shots-28",
@@ -1238,9 +1676,10 @@ index 00000000..6a7727fc
 +    "split",
 +    "money"
 +   ],
-+   "subjects": [
-+    "form"
-+   ]
++   "shows": [
++    "card"
++   ],
++   "how": "overlapping pieces"
 +  },
 +  {
 +   "id": "20261130-173110-shots-29",
@@ -1249,16 +1688,22 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": [
-+    "campaign"
-+   ]
++   "shows": [
++    "politician",
++    "election"
++   ],
++   "how": "figure with raised hands"
 +  },
 +  {
 +   "id": "20261130-173110-shots-30",
 +   "medium": "3D",
 +   "composition": "full scene",
 +   "suits": [],
-+   "subjects": []
++   "shows": [
++    "book",
++    "campfire"
++   ],
++   "how": "small scene in the dark"
 +  },
 +  {
 +   "id": "20261130-173110-shots-31",
@@ -1267,7 +1712,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": []
++   "shows": [
++    "bird"
++   ],
++   "how": "seated figure on flat ground"
 +  },
 +  {
 +   "id": "20261130-173110-shots-32",
@@ -1276,20 +1724,23 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "rise"
 +   ],
-+   "subjects": [
++   "shows": [
++    "deer",
 +    "tree"
-+   ]
++   ],
++   "how": "centred bust"
 +  },
 +  {
 +   "id": "20261130-173110-shots-33",
 +   "medium": "craft",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": [
-+    "form",
-+    "line",
-+    "machine"
-+   ]
++   "shows": [
++    "bird",
++    "crow",
++    "cable"
++   ],
++   "how": "gathered forms on white"
 +  },
 +  {
 +   "id": "20261130-173110-shots-34",
@@ -1298,15 +1749,25 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "risk"
 +   ],
-+   "subjects": []
++   "shows": [
++    "crocodile",
++    "soldier",
++    "tank",
++    "war"
++   ],
++   "how": "crowd with tank"
 +  },
 +  {
 +   "id": "20261130-173110-shots-35",
 +   "medium": "3D",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": [],
-+   "usable": false
++   "usable": false,
++   "shows": [
++    "toy",
++    "pool"
++   ],
++   "how": "crowded party"
 +  },
 +  {
 +   "id": "20261130-173110-shots-36",
@@ -1316,9 +1777,10 @@ index 00000000..6a7727fc
 +    "split",
 +    "product"
 +   ],
-+   "subjects": [
-+    "box"
-+   ]
++   "shows": [
++    "room"
++   ],
++   "how": "isometric box"
 +  },
 +  {
 +   "id": "20261130-173110-shots-37",
@@ -1327,10 +1789,12 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": [
-+    "batter",
-+    "sport"
-+   ]
++   "shows": [
++    "cricket",
++    "sport",
++    "player"
++   ],
++   "how": "figure in square frame"
 +  },
 +  {
 +   "id": "20261130-173110-shots-38",
@@ -1339,9 +1803,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "compare"
 +   ],
-+   "subjects": [
-+    "food"
-+   ]
++   "shows": [
++    "pill",
++    "medicine"
++   ],
++   "how": "paired black panels"
 +  },
 +  {
 +   "id": "20261130-173110-shots-39",
@@ -1351,17 +1817,21 @@ index 00000000..6a7727fc
 +    "compare",
 +    "deal"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "ring"
-+   ]
++   ],
++   "how": "overlapping circles"
 +  },
 +  {
 +   "id": "20261130-173110-shots-40",
 +   "medium": "illustration",
 +   "composition": "centred",
 +   "suits": [],
-+   "subjects": [],
-+   "usable": false
++   "usable": false,
++   "shows": [
++    "cloud"
++   ],
++   "how": "clouds at foot"
 +  },
 +  {
 +   "id": "20261130-173110-shots-41",
@@ -1370,9 +1840,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "policy"
 +   ],
-+   "subjects": [
-+    "building"
-+   ]
++   "shows": [
++    "statue",
++    "sky"
++   ],
++   "how": "small figure, large sky"
 +  },
 +  {
 +   "id": "20261130-173110-shots-42",
@@ -1381,9 +1853,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "rise"
 +   ],
-+   "subjects": [
-+    "line"
-+   ]
++   "shows": [
++    "line",
++    "chart"
++   ],
++   "how": "thin line on black"
 +  },
 +  {
 +   "id": "20261130-173110-shots-43",
@@ -1392,7 +1866,8 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "rise"
 +   ],
-+   "subjects": []
++   "shows": [],
++   "how": "type fills frame"
 +  },
 +  {
 +   "id": "20261207-172447-shots-01",
@@ -1401,7 +1876,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "hold"
 +   ],
-+   "subjects": []
++   "shows": [
++    "beast"
++   ],
++   "how": "type above, creature below"
 +  },
 +  {
 +   "id": "20261207-172447-shots-02",
@@ -1410,9 +1888,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "policy"
 +   ],
-+   "subjects": [
-+    "gold"
-+   ]
++   "shows": [
++    "sage"
++   ],
++   "how": "seated figure, curls"
 +  },
 +  {
 +   "id": "20261207-172447-shots-03",
@@ -1421,26 +1900,32 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "split"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "crossword",
-+    "grid"
-+   ]
++    "people"
++   ],
++   "how": "grid seen from above"
 +  },
 +  {
 +   "id": "20261207-172447-shots-04",
 +   "medium": "illustration",
 +   "composition": "full scene",
 +   "suits": [],
-+   "subjects": [
-+    "garden"
-+   ]
++   "shows": [
++    "garden",
++    "mountain"
++   ],
++   "how": "landscape with text in it"
 +  },
 +  {
 +   "id": "20261207-172447-shots-05",
 +   "medium": "photo",
 +   "composition": "type-led",
 +   "suits": [],
-+   "subjects": []
++   "shows": [
++    "sign"
++   ],
++   "how": "projected words"
 +  },
 +  {
 +   "id": "20261207-172447-shots-06",
@@ -1449,9 +1934,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "split"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "poster"
-+   ]
++   ],
++   "how": "figures and type"
 +  },
 +  {
 +   "id": "20261207-172447-shots-07",
@@ -1461,18 +1947,20 @@ index 00000000..6a7727fc
 +    "risk",
 +    "product"
 +   ],
-+   "subjects": [
-+    "letter"
-+   ]
++   "shows": [
++    "dog"
++   ],
++   "how": "loose drawings, big word"
 +  },
 +  {
 +   "id": "20261207-172447-shots-08",
 +   "medium": "print",
 +   "composition": "type-led",
 +   "suits": [],
-+   "subjects": [
++   "shows": [
 +    "poster"
-+   ]
++   ],
++   "how": "type over blur"
 +  },
 +  {
 +   "id": "20261207-172447-shots-09",
@@ -1482,14 +1970,19 @@ index 00000000..6a7727fc
 +    "compare",
 +    "deal"
 +   ],
-+   "subjects": []
++   "shows": [
++    "sage",
++    "demon"
++   ],
++   "how": "two figures in landscape"
 +  },
 +  {
 +   "id": "20261207-172447-shots-10",
 +   "medium": "type and graphic",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": []
++   "shows": [],
++   "how": "even texture"
 +  },
 +  {
 +   "id": "20261207-172447-shots-11",
@@ -1498,16 +1991,18 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "deal"
 +   ],
-+   "subjects": []
++   "shows": [
++    "field"
++   ],
++   "how": "cut-out in photo landscape"
 +  },
 +  {
 +   "id": "20261207-172447-shots-12",
 +   "medium": "collage",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": [
-+    "poster"
-+   ]
++   "shows": [],
++   "how": "small examples on white"
 +  },
 +  {
 +   "id": "20261207-172447-shots-13",
@@ -1516,9 +2011,8 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "deal"
 +   ],
-+   "subjects": [
-+    "poster"
-+   ]
++   "shows": [],
++   "how": "small examples on white"
 +  },
 +  {
 +   "id": "20261207-172447-shots-14",
@@ -1530,11 +2024,11 @@ index 00000000..6a7727fc
 +    "money",
 +    "policy"
 +   ],
-+   "subjects": [
-+    "gold",
-+    "stamp",
-+    "tiger"
-+   ]
++   "shows": [
++    "tiger",
++    "stamp"
++   ],
++   "how": "arched picture in a frame"
 +  },
 +  {
 +   "id": "20261207-172447-shots-15",
@@ -1543,7 +2037,8 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": []
++   "shows": [],
++   "how": "silhouette, dark"
 +  },
 +  {
 +   "id": "20261207-172447-shots-16",
@@ -1552,26 +2047,31 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "money"
 +   ],
-+   "subjects": []
++   "shows": [],
++   "how": "four tiles"
 +  },
 +  {
 +   "id": "20261207-172447-shots-17",
 +   "medium": "illustration",
 +   "composition": "pattern",
 +   "suits": [],
-+   "subjects": [
-+    "tree"
-+   ]
++   "shows": [
++    "tree",
++    "pencil"
++   ],
++   "how": "vertical pattern"
 +  },
 +  {
 +   "id": "20261207-172447-shots-18",
 +   "medium": "illustration",
 +   "composition": "full scene",
 +   "suits": [],
-+   "subjects": [
++   "shows": [
++    "town",
 +    "street",
-+    "town"
-+   ]
++    "crowd"
++   ],
++   "how": "dense street scene"
 +  },
 +  {
 +   "id": "20261207-172447-shots-19",
@@ -1580,7 +2080,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": []
++   "shows": [
++    "people",
++    "dusk"
++   ],
++   "how": "backs to viewer"
 +  },
 +  {
 +   "id": "20261207-172447-shots-20",
@@ -1590,10 +2094,10 @@ index 00000000..6a7727fc
 +    "money",
 +    "policy"
 +   ],
-+   "subjects": [
-+    "grid",
-+    "group"
-+   ]
++   "shows": [
++    "statue"
++   ],
++   "how": "bust, tools around"
 +  },
 +  {
 +   "id": "20261207-172447-shots-21",
@@ -1602,7 +2106,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "policy"
 +   ],
-+   "subjects": []
++   "shows": [
++    "statue"
++   ],
++   "how": "wide crop"
 +  },
 +  {
 +   "id": "20261207-172447-shots-22",
@@ -1611,10 +2118,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "risk"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "bus",
 +    "road"
-+   ]
++   ],
++   "how": "small subject, vast grey"
 +  },
 +  {
 +   "id": "20261207-172447-shots-23",
@@ -1623,10 +2131,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "compare"
 +   ],
-+   "subjects": [
-+    "building",
-+    "group"
-+   ]
++   "shows": [
++    "statue",
++    "people"
++   ],
++   "how": "close group"
 +  },
 +  {
 +   "id": "20261207-172447-shots-24",
@@ -1635,10 +2144,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "product"
 +   ],
-+   "subjects": [
-+    "ink",
-+    "machine"
-+   ]
++   "shows": [
++    "lamp"
++   ],
++   "how": "objects in a row"
 +  },
 +  {
 +   "id": "20261207-172447-shots-25",
@@ -1647,9 +2156,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "risk"
 +   ],
-+   "subjects": [
-+    "poster"
-+   ]
++   "shows": [
++    "poster",
++    "politician"
++   ],
++   "how": "diagonal shouting type"
 +  },
 +  {
 +   "id": "20261207-172447-shots-26",
@@ -1658,7 +2169,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "people"
 +   ],
-+   "subjects": []
++   "shows": [
++    "people",
++    "night"
++   ],
++   "how": "figures in dark"
 +  },
 +  {
 +   "id": "20261207-172447-shots-27",
@@ -1667,12 +2182,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "fall"
 +   ],
-+   "subjects": [
-+    "computer",
-+    "gift",
-+    "grid",
-+    "plant"
-+   ]
++   "shows": [
++    "flower"
++   ],
++   "how": "pixels sliding"
 +  },
 +  {
 +   "id": "20261207-172447-shots-28",
@@ -1681,9 +2194,10 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "risk"
 +   ],
-+   "subjects": [
-+    "building"
-+   ]
++   "shows": [
++    "statue"
++   ],
++   "how": "figure on black"
 +  },
 +  {
 +   "id": "20261207-172447-shots-29",
@@ -1692,11 +2206,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "money"
 +   ],
-+   "subjects": [
-+    "ink",
++   "shows": [
 +    "stamp",
 +    "tiger"
-+   ]
++   ],
++   "how": "four small stamps"
 +  },
 +  {
 +   "id": "20261207-172447-shots-30",
@@ -1705,11 +2219,11 @@ index 00000000..6a7727fc
 +   "suits": [
 +    "policy"
 +   ],
-+   "subjects": [
-+    "ink",
++   "shows": [
 +    "stamp",
 +    "tiger"
-+   ]
++   ],
++   "how": "four small stamps"
 +  },
 +  {
 +   "id": "20261207-172447-shots-31",
@@ -1719,9 +2233,10 @@ index 00000000..6a7727fc
 +    "fall",
 +    "policy"
 +   ],
-+   "subjects": [
++   "shows": [
 +    "tiger"
-+   ]
++   ],
++   "how": "text above, painting below"
 +  }
 + ]
 +}

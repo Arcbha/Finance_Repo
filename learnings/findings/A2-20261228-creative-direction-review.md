@@ -7,11 +7,11 @@ category: editorial
 main_commit: 5fe6a8fddf63f791ea67811c56aa89a95687b6ff
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-28T09:16:20+00:00
-revision: 3
+updated: 2026-12-28T09:37:09+00:00
+revision: 4
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, third milestone, 28 December 2026. Archit approved a limited offline Python step, off by default. The two patches here are for review; production integration, workflow changes and paid tests wait.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, fourth milestone, 28 December 2026: Codex's four code findings are corrected and the free before-and-after comparison is done. The two patches here replace the earlier ones and are for review; production integration, workflow changes and paid tests wait.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -28,14 +28,25 @@ Second round (actual saved facts and pictures, offline):
 - All 126 saved pictures are now catalogued once by eye (artwork-library-tags.csv holds the ID, kind and story types only; the full notes stay private). Trial shortlist on headlines alone, last 30 posts: 73 different pictures offered, none more than 7 times; 7 of 30 headlines matched no story type. It found the reference already chosen in 3 of 5 stories, and the tags were written after choosing, so that is flattering.
 
 Third round (offline, actual saved facts, bookmarks and news articles):
-- Shortlist in order over the last 30 posts: 100 different pictures offered (119 usable), none more than 5 times, always 6, always at least 3 media. For the five known stories it contains the reference chosen by hand in 2 of 5 (RBI, SpiceJet), so it is a source of ideas and no substitute for the eye.
 - Ten unseen stories, taken by rule from the morning lists of 28, 27, 26 and 25 December in order: never built as a carousel, not a roundup or a stock tip, not a repeat of a story already taken unless a different angle, link readable with 120 words or more. 59 different pictures offered, none more than twice.
 - Ten covers in one pass with one correction round for layout, using all eight layouts. 7 of 10 drew on a shortlisted picture, 3 did not. Four stories were carried into three inner slides each. The figures rest on one article each and are samples, not checked for publishing.
 - Limit of this test: the concepts were written by Claude in this session, not by the production creative call, and the archive pictures were found by hand (Library of Congress, Cleveland Museum of Art). It shows the direction works on new stories, not that the pipeline reaches it unaided.
-- Totals check over 49 saved facts files: one finding, RBI (F01 = F02 + F03 + F04 + F05, F05 dropped), no false alarm. Only that post has three or more facts of the form it reads, so its value outside such stories is unproven.
 - SpiceJet: the auditor's resignation and the trading suspension are in several outlets; the flight cancellation to 31 December rests on unnamed sources in all of them, so the cover now says reported.
 
+Fourth round (offline; actual saved posts, answers and bookmarks; for the ten unseen stories the facts and the plan are stand-ins written by hand from one article each, the same for both sides):
+- Cause of the repeats: today's sheet of 127 pictures is 1,884 by 9,406 pixels and is sent at 479 by 2,396, so a saved picture reaches Opus about 76 by 95 pixels, cropped, with its label unreadable. In the 44 options of the last 22 cover plans (23 to 27 December) four pictures were named as the reference 23 times, and what was taken is mostly general ("one object on a flat ground").
+- The path list stops at 40 of 74 unused pictures, oldest first. The newest 34 are never listed.
+- Proposed: six whole pictures, up to 400 by 400 pixels each, on a sheet that is not made smaller, each with the reason it was picked.
+- Input, ten stories: 667 to 976 characters fewer. Estimated 220 to 325 text tokens and 39 image tokens fewer, about 3% of a 12,200 token input. The rate (0.332 token a character) is fitted on 19 real calls, error about 70 tokens.
+- Output, estimated only: the engine fills the list of offered IDs itself (1,745 characters today, middle of 20 saved answers), and one line a slide replaces the strategy text (1,829 today). About 600 tokens fewer if Opus keeps to it. Its hidden thinking can't be predicted offline.
+- Four saved paid answers put into the new form pass every check of creative_director.problems, as they do today.
+- Shortlist over the last 30 posts: 92 different pictures, none more than 6 times, always 6, at least 3 media. 23 places went to a picture shown lately because no rested one fitted nearly as well. 8 posts had a direct subject match. The reference chosen by hand appears in 3 of 5 known stories (was 2). One scoring rule was changed after seeing that one picture came up 16 times, so this isn't a blind result.
+- Still weak: idea places rest on 11 coarse types. For bond yields four pictures came only because something "rises", and I'd call that thin.
+- Totals check: still finds RBI over the saved posts and nothing else.
+
 ## Reproduction
+Fourth round: apply both patches, then `python3 engine/artwork_brief.py compare evening-2026-12-27-v2 --out /tmp/x`. It writes both briefs and the sheet and calls no model. pages-round-three.json gives every page of the third round as measured: words, sizes, boxes, colours and the public source of each picture.
+
 Open the slides of the posts in cover-and-slide-labels.csv beside its labels (S screens, B buildings, I industry, P product, D desk, H people, L leader, C cover repeat). Read RULES and worked_motions() in creative_director.py, the SYSTEM text and briefs() in slide_build.py, COMPOSITION in compose.py and picture_problem in grammar.py.
 
 ## Root cause
@@ -63,9 +74,25 @@ Second round, Archit's answers: metaphors allowed when they carry the story; no 
 - Made offline for the five stories: ten covers in five languages (craft bench, torn-paper collage, packaging, stamp and Indian painting, one colour in a grey photograph) and three full carousels (Stylam, US-China, RBI). Preferred: Stylam boards, a 1790 Chinese export plate with an American eagle, a sealed tin marked on hold, the published tiger with one coin slipped out, SpiceJet's real red tail.
 - First small step proposed, not approved: (1) the catalogue as data; (2) Python replaces the 126-picture taste sheet with six readable pictures and their notes, matched on confirmed facts, at most two of a kind, one place kept for an unused picture; (3) an advisory check that parts add up to a total, which also asks why a part was dropped. All off by default.
 
-Third round, two separate patches, new files only, no existing file touched and no caller:
-- artwork-shortlist.patch: engine/artwork_shortlist.py, its tests and studio/artwork/catalogue.json (IDs, kinds, layouts and generic words). Six places: 2 closest in subject, 2 in idea and layout, 1 from the medium shown least lately, 1 unexpected; at most 2 of one medium; a shown picture sits out 8 shortlists. sync opens only pictures saved since the last run, records light, colour and shape, and offers a new one in the unexpected place. learn stores the kind and layout the creative call already names, so no picture is described by an extra call. It also offers three layouts, the longest unused first.
-- totals-check.patch: engine/totals_check.py and its tests. Reports, never blocks.
+Third and fourth round, two separate patches, new files only, no existing file touched and no caller. Codex's findings:
+1. Totals: figures are compared only with the same owner, currency and written period, and when the facts say one is part of the other (or it is a named slice of a total of the same measure; never net of gross). Nine cases of numbers that fit by chance now give nothing. It stays silent when a fact doesn't name its period or owner.
+2. Subject: the association table is gone. A subject match needs the thing itself (gold, train, food), named in the first fact or in two. Airline, China and oil match nothing. Each picture says `shows gold` or `suits fall, policy`.
+3. Relevance first: a recent picture steps back only for a rested one that fits at least 0.6 as well, and says why it came back.
+4. Only facts marked OK are read. DROPPED, HOLD, unmarked facts, headlines and the facts' own background lines have no influence. With no confirmed fact there is no shortlist, and today's call stands. Until now HOLD facts did count, which was a real fault.
+5. Learning from Loved, Fine and Wrong: design only, described below.
+- artwork-shortlist.patch also holds engine/artwork_brief.py, which rewrites today's brief in four places and calls no model. If today's wording changes it stops with an error.
+
+What I did by hand in the third round, and how the engine could do it:
+| By hand | Today's engine | Needed |
+|---|---|---|
+| The idea for each cover | Opus's creative call | Nothing new; only a paid test shows whether it reaches this level |
+| What to borrow from a reference | the same call, from thumbnails | the six-picture sheet |
+| Finding archive pictures (7 of 10 covers) | library.py searches the Library of Congress and Chicago; no builder step calls it | search words in the same answer, Cleveland as a source, code takes a clear match or falls back to Seedream |
+| Picture plus headline, line and date (Nifty, chip bill, bonds, UP) | three text boxes over one picture | can be set today |
+| Tilted labels, signs (dividends, Nvidia) | not possible in part | labels placed by code on points Opus names |
+| Type as the picture, words inside a scene (gold, TDS, gold 2027, Sundaram-Clayton) | not possible | three templates: type only, picture inside letters, labels on a scene |
+| Inner slides that use the cover's object as chart, scale or page | the planner sets pictures before Opus; only slide 3 is changed afterwards (slide_fields.cover_echo) | the same step for slides 2 to 7, from the SLIDE lines, before pictures are bought; scales drawn by code from the facts |
+| Fixing overlaps | fit_type and the contrast checks | nothing |
 - Permanent principle from Archit: the artwork decides how a story is shown, the news decides what is shown.
 - Archit's covers: Stylam cutting mat (redrawn as a real cut with rule, knife and offcuts), US-China containers, Patanjali stamped order, RBI tiger (gold $2.089 billion now told apart from all reserves $1.17 billion), SpiceJet red tail.
 
@@ -77,18 +104,38 @@ Engineering, with no added AI call, shell command, bought picture or review:
 - Add: never generate a real named building, aircraft or person as if photographed.
 - Six switches, off by default, each reversible alone.
 
-Questions for Codex: is the resting period of 8 shortlists right for a library of 126? The subject words are a small hand-written table and the weakest part: keep it, or match on the article's own nouns? When this is wired in, should the six-picture sheet replace the full taste sheet at once, or first be compared on saved answers? Should a search of the free archives (engine/library.py) take its words from the creative call's existing answer?
+Questions for Codex: is 0.6 the right line between relevance and novelty? Archit wants saved artwork used as inspiration unless rights permit, and no rights are recorded, so the new brief sets `chose` to null; the check "Artwork 60/40" in carousel.py still asks for a saved picture as the cover's base in 60% of posts. Recent covers already do without. Should that check count a named reference instead?
 
-Waiting for Archit: a view on the ten unseen covers and inner slides, before any production integration.
+Next, each waiting for Archit: the SLIDE-line step and the three type templates offline behind a switch; then a paid test of the creative call alone.
+
+### How Loved, Fine and Wrong would teach the selection (design only, nothing built)
+
+Where the verdict comes from: the existing rating (studio/ratings.json, /rate, the app's one tap). Nothing new is asked. A post published without a word counts as Fine, as the colour shelf already does.
+
+What is remembered: at the final render code writes one row for the post from answers that already exist: story types, layout, medium, the reference by ID, what it lent, literal or metaphor, and what the inner pictures did (chart, scale, page, type only, scene). No model describes anything.
+
+How a verdict is spread
+- Words from Archit that name a part ("wrong headline", "loved the tiger") touch that part alone. The rating step already reads the notes; code only stores the parts it names.
+- A one-tap Loved or Wrong adds a quarter point to each trait, because it doesn't say which one earned it. Fine adds nothing.
+- Wrong is kept to that reference with that treatment, as the colour shelf keeps it to that artwork. It becomes general only when Archit says so.
+
+How it is used
+- A trait counts from three verdicts on. Its score is (loved - wrong) / (verdicts + 4), so few verdicts move little.
+- It changes the idea score by at most a quarter, after relevance and before novelty. A direct subject match, the unexpected place and the story-led cover are not touched, so taste can still change.
+- Only the last 60 rated posts count. Every shortlist says when taste moved a picture up or down, and one switch turns it off.
+
+What stands in the way: 19 ratings exist. Seven carry a colour verdict (six Loved, one Wrong) and none is newer than 8 December. Several Loved ones have no comment. On that base any score would be noise. It is worth building once about 30 carousels have a verdict, which needs one tap a post.
+
+Offline test before use: hide the newest third of the ratings, learn from the rest, and check that Loved covers score above Wrong ones. If they don't, it stays off.
 
 ## Expected improvement
-Estimated, not measured: about $0.05 less per post if half of six inner pictures are no longer bought ($0.018 to $0.020 each); more when a cover is made in code. Tokens level for the creative call, slightly lower for DeepSeek. No token saving is claimed until measured, including for the smaller sheet.
+Estimated, not measured: about $0.05 less per post if half of six inner pictures are no longer bought ($0.018 to $0.020 each); more when a cover is made in code. Tokens level for the creative call, slightly lower for DeepSeek. The fourth round's 3% smaller input is an estimate from a fit, not a measured call.
 
 ## Risks
 New templates may cause more layout repairs at first. Data-led posts can become a habit of their own and are cooler than the illustrated covers. Labels are one reader's judgement. Sample photos need licence and credit confirmed before any published use.
 
 ## Tests
-19 new tests pass (14 shortlist, 5 totals), including one that no engine file calls either module. The full suite was not run: only new files were added. The samples of the first two rounds were rendered offline and checked by eye. Proposed: replay ten saved stories with all switches off (output must be identical), then one switch at a time on saved answers, then five stories old and new, which is paid (about $1.10) and needs Archit's approval.
+47 new tests pass (39 for the shortlist and totals, 8 for the brief), including that no engine file calls any of the three modules and that no call is made. The full suite was not run: only new files were added. The samples of the first two rounds were rendered offline and checked by eye. Proposed: replay ten saved stories with all switches off (output must be identical), then one switch at a time on saved answers, then five stories old and new, which is paid (about $1.10) and needs Archit's approval.
 
 ## Related
 The pictures themselves can't be stored here, because this area takes text files only. The published slides are in the repository.
