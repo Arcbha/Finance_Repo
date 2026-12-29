@@ -143,6 +143,8 @@ def set_again(slug, fixed):
     page = d / "build/slides.html"
     if not nums or not page.is_file() or "engine/compose.py" not in page.read_text(errors="ignore")[:400]:
         return ""
+    import art_direction
+    art_direction.pages_now(slug, set(nums))
     r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug, "--slides", ",".join(map(str, nums))], cwd=ROOT, capture_output=True, text=True)
     said = (r.stdout + r.stderr).strip()
     return "" if not r.returncode or "nothing to compose" in said else said[-200:]

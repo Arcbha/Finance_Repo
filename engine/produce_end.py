@@ -82,6 +82,8 @@ def words_on_slides(slug):
     some = [] if every else compose.reworded(folder(slug))                  # only these: a slide nobody touched keeps the picture its review passed
     if (every or some) and (folder(slug) / "build/slides.html").is_file():
         part = ["--slides", ",".join(map(str, some))] if some else []
+        import art_direction
+        art_direction.pages_now(slug, set(some))
         r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug, *part], cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
             return [f"compose: {ln}" for ln in (r.stdout + r.stderr).strip().splitlines()[-3:]]

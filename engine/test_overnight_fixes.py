@@ -175,3 +175,34 @@ def test_a_drawn_page_is_drawn_again_and_not_handed_back(tmp_path, monkeypatch):
     f = [{"id": "F1", "status": "OK", "text": "18 of the 97 aerodromes built do not have flights."}]
     high = lambda t: int(__import__("re").search(r"height:(\d+)px;box", inner_slides.scale("aerodromes built = 97; do not have flights = 18", f, t, None))[1])  # noqa: E731
     assert high({**T, "tight": True}) < high(T)
+
+
+def test_the_review_words_that_were_refused_now_stand(monkeypatch):
+    import editorial
+    import repair_round as rr
+    both = ["UDAN 6.0 can consider airports without scheduled flights", "UDAN 6.0, the scheme's ongoing bidding round, can consider them"]
+    assert not editorial.copy_issues(both)
+    assert editorial.copy_issues(["Prices rose 6.0% in the month of May", "The rise of 6.0% in prices was the fastest"])
+    monkeypatch.setattr(ad, "on", lambda name, slug: slug == "on")
+    who = "Indian retail investors tracking aviation and infrastructure"
+    line = f"For {who}, a built airport may lack regular flights."
+    assert rr.without_note(line, who, "on") == "A built airport may lack regular flights."
+    assert rr.without_note(line, who, "off") == "" and rr.without_note("For gold borrowers, rates fell.", "gold borrowers", "on") == ""
+    assert rr.plural("That is 18 of the 97 airports built") == "These are 18 of the 97 airports built"
+    for same in ("That is 18% of the total", "That is 1 of the 97 airports", "That is ₹18 crore a year", "That is 18 per cent of it"):
+        assert rr.plural(same) == same, same
+
+
+def test_a_figure_told_twice_goes_from_the_slide_that_does_not_draw_it(tmp_path, monkeypatch):
+    import cold_read
+    import repair_round as rr
+    spec = {"slides": [{"type": "cover"}, {"heading": "It spent ₹707.91 crore", "copy": ["It went on 18 airports."]},
+                       {"heading": "18 of 97 airports lack flights", "drawn": "SCALE", "copy": ["The ministry said 18 have none."]}, {"heading": "x"}]}
+    monkeypatch.setattr(rr, "words_owner", lambda d, s, n: "copy")
+    monkeypatch.setattr(cold_read, "money_gate", lambda slug: [])
+    monkeypatch.setattr(cold_read, "told_twice", lambda rec, d: rec["repeats"])
+    (tmp_path / "cold-read.json").write_text(json.dumps({"export": "e", "score": 5, "repeats": [{"slides": [2, 3], "figure": "18"}]}))
+    at = lambda: [f["slide"] for f in rr.review_findings(tmp_path, spec, "e") if "told twice" in f["what"]]  # noqa: E731
+    assert at() == [2]
+    spec["slides"][2].pop("drawn")
+    assert at() == [3]

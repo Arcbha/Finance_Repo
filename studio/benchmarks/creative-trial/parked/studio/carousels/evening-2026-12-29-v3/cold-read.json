@@ -1,0 +1,178 @@
+{
+  "export": "d68631d547ec8deaa096ea7d9d8813e25be3fdb71c9507cc9b9958ba894396d0",
+  "reader": "sonnet",
+  "at": "2026-12-29T19:25:46+00:00",
+  "what": "The UDAN regional air travel scheme spent ₹707.91 crore on 18 of its 97 airports that currently have no scheduled flights, the Civil Aviation Ministry told Parliament.",
+  "why": "The slides give no direct reason for the 18 idle airports, but say 191 UDAN routes ended after three years of government funding stopped, with low demand and pricier fuel among the reasons.",
+  "soWhat": "As an investor, I shouldn't assume a completed airport has flights, and should watch whether the new bidding round and next phase lead to actual published timetables.",
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "That is 18 of the 97 airports built under India’s regional air travel scheme.",
+      "why": "\"That\" seems to point to ₹707.91 crore, so I had to work out that it means the airports without flights."
+    },
+    {
+      "slide": 2,
+      "line": "The airport count shows how widespread the gap is.",
+      "why": "\"The airport count\" and \"the gap\" are vague, and this slide gives no total to show how widespread it is."
+    },
+    {
+      "slide": 3,
+      "line": "Indian retail investors tracking aviation and infrastructure can’t count every completed airport.",
+      "why": "I had to guess that \"can't count\" means investors can't assume every completed airport is in use."
+    },
+    {
+      "slide": 5,
+      "line": "No scheduled flights currently serve the operational airport.",
+      "why": "It is unclear how an airport with no scheduled flights is \"operational\", and the slide does not say whether Kushinagar is one of the 18."
+    },
+    {
+      "slide": 6,
+      "line": "UDAN 6.0 can consider airports without scheduled flights",
+      "why": "\"UDAN 6.0\" appears without introduction, and I had to guess it is a new version of the scheme."
+    },
+    {
+      "slide": 7,
+      "line": "UDAN’s next phase targets 120 new destinations",
+      "why": "I could not tell whether the \"next phase\" is the same as UDAN 6.0, whose bidding is described as ongoing, or a later one."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        2,
+        3
+      ],
+      "figure": "18",
+      "why": "The 18 airports without scheduled flights are told again, and the 97 total was already on the cover."
+    },
+    {
+      "slides": [
+        4,
+        4
+      ],
+      "figure": "three years",
+      "why": "The body line repeats the government funding for three years already stated just above it."
+    },
+    {
+      "slides": [
+        5,
+        5
+      ],
+      "figure": "FY 2025-26",
+      "why": "The body line restates the yearly running and maintenance cost already given in the headline and subtitle."
+    }
+  ],
+  "score": 3,
+  "freshness": {
+    "elements": [
+      "painted ground marshal raising two wands beside a runway, filling the cover's top",
+      "dateline and headline stacked at the cover's foot",
+      "paper model airport with control tower on a board, foot band",
+      "two labelled magnitude bars with large values above the headline",
+      "cutaway toy aircraft cabin with seated figurines, top band",
+      "painted tractor mowing grass beside a runway, foot band",
+      "hand holding a model plane over a patchwork paper map, top band",
+      "flap board grid with one flap lifted, foot band",
+      "headline and dek over ruled list rows, photo band at foot",
+      "headline and supporting text above a photo band at the foot",
+      "photo band across the top over the headline"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "Shared layouts are house habits, none is resting, and the airport pictures make this post distinct."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 2,
+        "change": "Replace the dek and body, which wrongly suggest flights never started and leave the gap vague.",
+        "set": {
+          "dek": "This is the total spent on airports that currently lack regular, timetabled flights.",
+          "body": [
+            "UDAN, India’s regional air travel scheme, spent this sum on 18 such airports."
+          ]
+        }
+      },
+      {
+        "slide": 3,
+        "change": "Replace the desk-note dek, and add the cover's marshal in a new pose beside the bars.",
+        "set": {
+          "dek": "For Indian retail investors tracking aviation and infrastructure, a built airport may lack regular flights."
+        }
+      },
+      {
+        "slide": 1,
+        "change": "Change the cover dek to: 'The money went on 18 of India’s 97 regional-scheme airports lacking scheduled flights.'"
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 4,
+        "set": {
+          "dek": "Low demand and pricier fuel were among the reasons routes closed.",
+          "body": [
+            "The government’s viability gap funding, which supports route costs, lasted three years."
+          ]
+        }
+      },
+      {
+        "slide": 5,
+        "set": {
+          "dek": "This covers running and maintaining the Uttar Pradesh airport in FY 2025-26.",
+          "body": [
+            "Kushinagar is open for operations, but currently lacks scheduled, timetabled flights."
+          ]
+        }
+      },
+      {
+        "slide": 6,
+        "set": {
+          "dek": "UDAN 6.0, the scheme’s ongoing bidding round, can consider airports with little or no service."
+        }
+      },
+      {
+        "slide": 7,
+        "set": {
+          "dek": "These are targets for the scheme’s coming phase. Watch which destinations get published flight timetables."
+        }
+      }
+    ],
+    "slide3": "Two accurately proportioned bars show 97 against 18 above the headline, every line reads fully, and the marshal is missing.",
+    "rule": "Slide 3 carries the follow footer but breaks the rule that the cover's character returns there in a new pose.",
+    "voice": "FAIL",
+    "verdict": "FIX",
+    "why": "Slide 3 prints a desk note and lacks the cover character, and slides 1 and 2 need clearer wording."
+  },
+  "files": {
+    "01.png": "d14985a185491b186ec467947bdf31efed67262318f51e57689a64b84f2b90f0",
+    "02.png": "f1d1ce98be3d92e67c3b521cefcb1dddece0c50265faafada46852b97847bd01",
+    "03.png": "93985de2515d8c53494cd657385720dfc79cabefa7bec205ba993f026c038969",
+    "04.png": "1131eb94f415fee4c9d32757b98c61a87144fa152f5a9968b4e74e2303a9ac16",
+    "05.png": "28a9f509bed83a956c2206e8b3f79d182871fa74507e3960f26a0542482fa578",
+    "06.png": "f42ba86a437918a40224f54fa6c0039b9324d1eabb71f481b9953b2a227741cf",
+    "07.png": "3ea05bc57709530daa565d9c8a4efe44eb521c360d3b4a3a781c79a5be43a014",
+    "08.png": "bcf4e7744cffc1fa8237a81c2e060b6d24bda8dae2de1e5ae9c64f1c1a17ab71"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "15863ecb96d684a0",
+    "3": "3447072798f7db81",
+    "4": "fd8248e6ebf24254",
+    "5": "5502a4b041142ca7",
+    "6": "84abbded3e7820b6",
+    "7": "747bec2725fb4223",
+    "8": "827120bc67a6487a"
+  },
+  "facts": {
+    "F01": "644e70bb0b6b3137",
+    "F02": "263bfc849573adea",
+    "F03": "49a0de7de1f9c3f6",
+    "F05": "1060a284980d9c97",
+    "F06": "2edef658d4360a4f",
+    "F07": "892e54e16340e183"
+  },
+  "cover": "2579243e6c9c21f2",
+  "rules": 1
+}

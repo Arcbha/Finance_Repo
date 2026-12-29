@@ -299,5 +299,123 @@
   "req": "build-20261229-233500-evening-2026-12-29-v3",
   "attempt": "52578244496.1",
   "reply": "{\"cover_spec\":{\"options\":[{\"id\":\"c\",\"claim\":{\"size\":100},\"dek\":{\"lines\":[\"₹707.91 crore was spent on these 18 under\",\"India’s regional air travel scheme.\"],\"x\":60,\"y\":648,\"w\":960,\"size\":40,\"ink\":\"type\"}}]}}"
+ },
+ "review-0e554bf7e25459e99a84": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-29T19:24:52+00:00",
+  "req": "build-20261230-004500-evening-2026-12-29-v3",
+  "attempt": "52593958478.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"The UDAN regional air travel scheme spent ₹707.91 crore on 18 of its 97 airports that currently have no scheduled flights, the Civil Aviation Ministry told Parliament.\",\"why\":\"The slides give no direct reason for the 18 idle airports, but say 191 UDAN routes ended after three years of government funding stopped, with low demand and pricier fuel among the reasons.\",\"soWhat\":\"As an investor, I shouldn't assume a completed airport has flights, and should watch whether the new bidding round and next phase lead to actual published timetables.\",\"confusions\":[{\"slide\":1,\"line\":\"That is 18 of the 97 airports built under India’s regional air travel scheme.\",\"why\":\"\\\"That\\\" seems to point to ₹707.91 crore, so I had to work out that it means the airports without flights.\"},{\"slide\":2,\"line\":\"The airport count shows how widespread the gap is.\",\"why\":\"\\\"The airport count\\\" and \\\"the gap\\\" are vague, and this slide gives no total to show how widespread it is.\"},{\"slide\":3,\"line\":\"Indian retail investors tracking aviation and infrastructure can’t count every completed airport.\",\"why\":\"I had to guess that \\\"can't count\\\" means investors can't assume every completed airport is in use.\"},{\"slide\":5,\"line\":\"No scheduled flights currently serve the operational airport.\",\"why\":\"It is unclear how an airport with no scheduled flights is \\\"operational\\\", and the slide does not say whether Kushinagar is one of the 18.\"},{\"slide\":6,\"line\":\"UDAN 6.0 can consider airports without scheduled flights\",\"why\":\"\\\"UDAN 6.0\\\" appears without introduction, and I had to guess it is a new version of the scheme.\"},{\"slide\":7,\"line\":\"UDAN’s next phase targets 120 new destinations\",\"why\":\"I could not tell whether the \\\"next phase\\\" is the same as UDAN 6.0, whose bidding is described as ongoing, or a later one.\"}],\"repeats\":[{\"slides\":[2,3],\"figure\":\"18\",\"why\":\"The 18 airports without scheduled flights are told again, and the 97 total was already on the cover.\"},{\"slides\":[4,4],\"figure\":\"three years\",\"why\":\"The body line repeats the government funding for three years already stated just above it.\"},{\"slides\":[5,5],\"figure\":\"FY 2025-26\",\"why\":\"The body line restates the yearly running and maintenance cost already given in the headline and subtitle.\"}],\"score\":3}",
+    "{\"freshness\":{\"elements\":[\"painted ground marshal raising two wands beside a runway, filling the cover's top\",\"dateline and headline stacked at the cover's foot\",\"paper model airport with control tower on a board, foot band\",\"two labelled magnitude bars with large values above the headline\",\"cutaway toy aircraft cabin with seated figurines, top band\",\"painted tractor mowing grass beside a runway, foot band\",\"hand holding a model plane over a patchwork paper map, top band\",\"flap board grid with one flap lifted, foot band\",\"headline and dek over ruled list rows, photo band at foot\",\"headline and supporting text above a photo band at the foot\",\"photo band across the top over the headline\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"Shared layouts are house habits, none is resting, and the airport pictures make this post distinct.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":2,\"change\":\"Replace the dek and body, which wrongly suggest flights never started and leave the gap vague.\",\"set\":{\"dek\":\"This is the total spent on airports that currently lack regular, timetabled flights.\",\"body\":[\"UDAN, India’s regional air travel scheme, spent this sum on 18 such airports.\"]}},{\"slide\":3,\"change\":\"Replace the desk-note dek, and add the cover's marshal in a new pose beside the bars.\",\"set\":{\"dek\":\"For Indian retail investors tracking aviation and infrastructure, a built airport may lack regular flights.\"}},{\"slide\":1,\"change\":\"Change the cover dek to: 'The money went on 18 of India’s 97 regional-scheme airports lacking scheduled flights.'\"}],\"clearer\":[{\"slide\":4,\"set\":{\"dek\":\"Low demand and pricier fuel were among the reasons routes closed.\",\"body\":[\"The government’s viability gap funding, which supports route costs, lasted three years.\"]}},{\"slide\":5,\"set\":{\"dek\":\"This covers running and maintaining the Uttar Pradesh airport in FY 2025-26.\",\"body\":[\"Kushinagar is open for operations, but currently lacks scheduled, timetabled flights.\"]}},{\"slide\":6,\"set\":{\"dek\":\"UDAN 6.0, the scheme’s ongoing bidding round, can consider airports with little or no service.\"}},{\"slide\":7,\"set\":{\"dek\":\"These are targets for the scheme’s coming phase. Watch which destinations get published flight timetables.\"}}],\"slide3\":\"Two accurately proportioned bars show 97 against 18 above the headline, every line reads fully, and the marshal is missing.\",\"rule\":\"Slide 3 carries the follow footer but breaks the rule that the cover's character returns there in a new pose.\",\"voice\":\"FAIL\",\"verdict\":\"FIX\",\"why\":\"Slide 3 prints a desk note and lacks the cover character, and slides 1 and 2 need clearer wording.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.0,
+       "account": "main",
+       "outcome": "limited"
+      },
+      {
+       "tokens": {
+        "input": 4,
+        "output": 7000,
+        "cache_read": 0,
+        "cache_write": 23498,
+        "total": 30502
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.8,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-0fc83c426e531632c334": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-29T19:25:50+00:00",
+  "req": "build-20261230-004500-evening-2026-12-29-v3",
+  "attempt": "52593958478.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "dek": [
+       "The money went on 18 of India’s 97 regional-scheme airports",
+       "lacking scheduled flights."
+      ]
+     },
+     "why": "Names the airports for the ₹707.91 crore instead of the vague “That”, in the desk’s words, two lines fit the dek limit."
+    },
+    "3": {
+     "set": {
+      "heading": "Most UDAN airports lack scheduled flights",
+      "dek": "Indian retail investors tracking aviation and infrastructure should know many completed airports sit idle.",
+      "copy": [
+       "The Civil Aviation Ministry told Parliament on 28 December 2026 that these aerodromes built under the scheme have no scheduled flights now."
+      ]
+     },
+     "why": "Drops the figure 18 that must not print, keeps the who words, and states plainly that completed airports sit unused."
+    },
+    "6": {
+     "set": {
+      "heading": "UDAN 6.0 can consider airports without flights",
+      "copy": [
+       "These airports qualify as “unserved & underserved airports”, the ministry said, and are eligible for consideration in the ongoing bidding round under UDAN 6.0."
+      ]
+     },
+     "why": "Keeps the scheme name in full in the heading and copy, drops the figure 18, and uses the ministry’s own words for eligibility."
+    }
+   },
+   {
+    "input_tokens": 1095,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 256,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-422c935cd969210b811c": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-29T19:25:52+00:00",
+  "req": "build-20261230-004500-evening-2026-12-29-v3",
+  "attempt": "52593958478.1",
+  "reply": [
+   {},
+   {
+    "input_tokens": 1201,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 245,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

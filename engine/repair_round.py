@@ -294,6 +294,11 @@ def cover_full_name(o, found, pack):
     return out
 
 
+def plural(line):
+    """"That is 18 of the 97 airports" under a headline about money: the reader takes "That" for the money. "These are 18 of …" can only be the airports"""
+    return re.sub(r"^(?:That is|That’s|That's|This is) (?=(?!1 )\d{1,3} (?:of (?:the|its|India)|[a-z]+s\b))", "These are ", line)
+
+
 def cover_own_words(d, o):
     """the headline and dek the review itself wrote for the cover → {field: lines} in the cover's own seat, with the accent on the word that
     had it. A headline that lost that word, or does not fit, is left to the words call (E-341)"""
@@ -314,6 +319,11 @@ def cover_own_words(d, o):
                 continue
         if block := seat(o[k], k, [text]):
             out[k] = block["lines"]
+    was = said(cover_lines(o).get("dek") or [])
+    if "dek" not in out and (new := plural(was)) != was and any(
+            c.get("slide") == 1 and repair.flat(str(c.get("line", ""))) == repair.flat(was) for c in read(Path(d) / "cold-read.json").get("confusions") or []):
+        if laid := refit([new], len(o["dek"]["lines"]), room(o["dek"])) or (seat(o["dek"], "dek", [new]) or {}).get("lines"):
+            out["dek"] = laid                         # "That" read as the money above it, not the airports (E-623)
     return out
 
 
@@ -865,6 +875,10 @@ def review_findings(d, spec, export=""):
         fig = repair.numbers(told) if len(re.findall(r"[A-Za-z]{2,}", told)) <= 3 else set()     # a repeated idea names dates too
         at = [n for n in sorted({x for x in r.get("slides") or [] if isinstance(x, int)}, reverse=True)
               if n > 1 and words_owner(d, spec, n) == "copy" and slide(n).get("type") != "end" and (not fig or editable(slide(n), fig))]
+        # a slide whose drawing IS the figure keeps it: bars of 97 and 18 were told to drop the 18 their heading may not lose, so nothing on
+        # that slide could be repaired (evening-2026-12-29-v3, E-623). The other telling goes
+        if fig and len(at) > 1 and (rest_ := [n for n in at if not (slide(n).get("drawn") and fig & repair.numbers(slide(n).get("heading")))]):
+            at = rest_
         ends = [n for n in r.get("slides") or [] if isinstance(n, int) and slide(n).get("type") == "end" and words_owner(d, spec, n) == "copy"]
         if ends and not fig and at:             # the closing promised "see where IPO money goes", and the slide that told it was asked to drop it (E-452)
             out.append(finding("copy", f"the closing promises what slide {at[0]} already told ({told}): promise what the reader can look out for next, "
@@ -1771,6 +1785,17 @@ def group_told(spec, n, who):
     return group_named_here({}, " · ".join(map(str, grammar.words_of(others))), who)
 
 
+def without_note(dek, who, slug):
+    """the review keeps the desk's own long note about the reader because it is asked to: "For Indian retail investors tracking aviation and
+    infrastructure, a built airport may lack regular flights." is one word over and says the note again. Its own thought is the line (E-623) → "" when
+    there is nothing to do, or the art direction is off"""
+    import art_direction
+    m = re.match(rf"For (?:the )?{re.escape(who)},\s+(?=\S)", dek, re.I) if len(who.split()) > 4 else None
+    if not m or not art_direction.on(art_direction.APPROACHES, slug):
+        return ""
+    return dek[m.end()].upper() + dek[m.end() + 1:]
+
+
 def group_inside(dek, who, spec=None, n=0):
     """the review's own "For Indian pharma investors: Lupin Ltd keeps serving Brazil …" with the group inside the sentence, as the who
     rule wants it. The line was right and was refused for its opening alone, twice, so the reader's question stood through three looks
@@ -1881,6 +1906,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
             rest = patch["dek"][len(who) + 2:]
             small = re.match(r"(The|A|An|This|It|Its|Their|Your|Shares|New|Rising)\b", rest)
             patch = {**patch, "dek": f"For {who}, {rest[0].lower() + rest[1:] if small else rest}"}
+        if theirs and isinstance(patch.get("dek"), str) and (rest := without_note(patch["dek"], who, spec.get("slug") or "")):
+            patch, s["whoTold"] = {**patch, "dek": rest}, True
         if theirs and isinstance(patch.get("dek"), str):
             patch = {**patch, "dek": group_inside(patch["dek"], who, spec, n)}
             if s.get("type") == "end":
@@ -1973,6 +2000,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
 # ---- the pieces that touch the build (replaced in the tests)
 
 def compose_slides(slug, nums):
+    import art_direction
+    art_direction.pages_now(slug, set(nums))
     r = subprocess.run([sys.executable, str(ROOT / "engine/compose.py"), slug, "--slides", ",".join(map(str, sorted(nums)))],
                        cwd=ROOT, capture_output=True, text=True)
     return "" if r.returncode == 0 else ((r.stderr or r.stdout).strip().splitlines() or [f"exit {r.returncode}"])[-1][:200]

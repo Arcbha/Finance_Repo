@@ -317,6 +317,8 @@ def check_repair(before, after):
 
 
 def compose_and_check(slug, changed, d, before):
+    import art_direction
+    art_direction.pages_now(slug, set(changed))
     cmd = [sys.executable, str(ROOT / "engine/compose.py"), slug, "--slides", ",".join(map(str, changed))]
     if subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).returncode:
         raise AuditFailed("composition failed")

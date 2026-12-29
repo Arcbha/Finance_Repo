@@ -247,6 +247,12 @@ def answer(reply, slug):
         if not isinstance(opt, dict):
             continue
         done += on_ladder(opt)
+        dek = opt.get("dek") if isinstance(opt.get("dek"), dict) else {}
+        if isinstance(dek.get("lines"), list) and dek["lines"] and isinstance(dek["lines"][0], str):
+            import repair_round
+            if (new := repair_round.plural(dek["lines"][0])) != dek["lines"][0] and len(new) <= max(41, *map(len, map(str, dek["lines"]))):
+                dek["lines"][0] = new
+                done.append(f"{opt.get('id')}: the second line says which things it counts: “{new}”")
         if not isinstance((opt.get("art") or {}).get("order"), dict):
             continue
         art, may = opt["art"], WORDS.get(opt.get("id"), orders.APPROACHES)
@@ -432,6 +438,8 @@ def review_notes(slug, spec):
                "to show. " + ("The post has had all its corrected pictures: name no other." if again >= picture_limits.AGAIN_POST else
                f"Name at most {picture_limits.AGAIN_POST - again}, the worst first, among your fixes, as {{\"slide\": n, \"change\": \"Regenerate the picture with <what has to stand in it, counted, and where>\"}}. "
                "A wrong word or figure comes before a wrong picture."), *out]
+    out += ["", "## Two house rules that differ for this post", "The editor has retired the return of the cover's character on the third slide: do not ask for it and do not name its absence. "
+            "A `who` of more than four words is the desk's own note: it need not stand on a slide, and no line you write repeats it."]
     facts = ROOT / "studio/carousels" / slug / "facts.json"
     facts = [f for f in (json.loads(facts.read_text()).get("facts") or [] if facts.is_file() else []) if f.get("status") == "OK"]
     odd = []
@@ -654,6 +662,21 @@ def pages(slug, spec):
             s["pictureOrder"]["at"] = "lower"
             s["composition"] = "bottom"
             print(f"· slide {n}: the words would stand on busy ground: the picture goes in a band under them")
+    return out
+
+
+def pages_now(slug, nums=None):
+    """the same, from the saved carousel.json: a repair writes that file itself and has compose.py set the slide, which took the old page"""
+    at = ROOT / "studio/carousels" / slug / "carousel.json"
+    if not (on(INNER, slug) and at.is_file()):
+        return []
+    spec = json.loads(at.read_text())
+    was = [s.get("chromeColors") for s in spec.get("slides") or []]
+    if out := pages(slug, spec):
+        for n in out:
+            if nums and n not in nums and was[n - 1]:            # it is not set again now: the colours measured on it stay
+                spec["slides"][n - 1]["chromeColors"] = was[n - 1]
+        at.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     return out
 
 

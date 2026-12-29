@@ -1,0 +1,44 @@
+# Desk pack — evening-2026-12-29-v3
+Edition day: 2026-12-29. Judge every date as of that day.
+
+## Confirmed facts (only these may print a figure)
+A background or compare line under a fact stands in the fact's own article: a slide may say it, its figures are not printed. A why was found near the fact: check that it can be this fact's cause (right period, right company) before you accept a slide that says so.
+- F01: | F01 | 18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the Civil Aviation Ministry told Parliament on 28 December 2026. | Indian retail investors tracking aviation and infrastructure | S01 | — | OK |
+  compare: 97 aerodromes built in total under UDAN
+- F02: | F02 | Total expenditure incurred under UDAN for the 18 airports without scheduled flights is ₹707.91 crore, the Civil Aviation Ministry said on 28 December 2026. | Indian retail investors tracking government infrastructure spending | S01 | — | OK |
+- F03: | F03 | 191 UDAN routes have been discontinued after completion of the three-year viability gap funding provided by the government, the Civil Aviation Ministry said on 28 December 2026. | Indian retail investors tracking regional aviation | S01 | — | OK |
+  why: Aircraft grounding, airline closures, rising ATF prices and low passenger demand
+  background: UDAN routes get government viability gap funding for three years
+- F05: | F05 | Kushinagar International Airport incurred approximately ₹12.92 crore towards annual operation and maintenance during FY 2025-26, the Civil Aviation Ministry said on 28 December 2026. | Indian retail investors tracking Uttar Pradesh aviation assets | S0
+  why: No scheduled flights currently operate from the airport
+  background: Kushinagar is an operational AAI airport in Uttar Pradesh under UDAN
+- F06: | F06 | The next phase of UDAN aims to connect 120 new destinations and facilitate air travel for approximately four crore passengers over the next ten years, with a total scheme outlay of ₹28,840 crore. | Indian retail investors tracking aviation policy | S01
+  background: UDAN 6.0 bidding is ongoing for unserved and underserved airports
+- F07: | F07 | Regarding commencement of flight operations from these 18 airports, Mohol said they qualify as “unserved & underserved airports” and are eligible for consideration in the ongoing bidding round under UDAN 6.0. | | S01 | — | OK |
+
+## Planned words, slide by slide
+1. UDAN spent ₹707.91 crore on airports without scheduled flights | That is 18 of the 97 airports built under India’s regional air travel scheme. | That is 18 of the 97 airports built under India’s regional air travel scheme.  [cites F01]
+2. UDAN spent ₹707.91 crore at airports without service | The airport count shows how widespread the gap is. | body: ["The regional airport scheme spent the sum on 18 airports where airlines have yet to start scheduled flights."]  [cites F02]  [35 of at most 50 words]
+3. 18 of 97 UDAN airports lack scheduled flights | Indian retail investors tracking aviation and infrastructure can’t count every completed airport. | body: ["The Civil Aviation Ministry told Parliament on 28 December 2026 that 18 of the 97 aerodromes built under the scheme have no scheduled flights now."] | who: Indian retail investors tracking aviation and infrastructure  [cites F01]  [45 of at most 50 words]
+4. 191 UDAN routes ended after government funding stopped | The government helped cover route costs for three years. Low demand and pricier fuel were among the reasons routes closed. | body: ["Airlines flew UDAN routes with government viability gap funding for three years."]  [cites F03]  [40 of at most 50 words]
+5. Kushinagar International Airport spent about ₹12.92 crore | Running and maintaining the Uttar Pradesh site cost money in FY 2025-26. No scheduled flights currently serve the operational airport. | body: ["The airport’s yearly operation and maintenance cost was this much in FY 2025-26."]  [cites F05]  [40 of at most 50 words]
+6. UDAN 6.0 can consider airports without scheduled flights | The ongoing bidding round can consider airports with no service or limited service. | body: ["The ministry said these 18 airports qualify as unserved and underserved, so the ongoing bidding round can consider them."]  [cites F07]  [40 of at most 50 words]
+7. UDAN’s next phase targets 120 new destinations | Watch which destinations get published timetables, not just which are named in bids. | body: ["Passengers aimed at: about 4 crore over ten years.", "Scheme outlay: ₹28,840 crore."]  [cites F06]  [33 of at most 38 words]
+8. Follow The Rupee Magazine as UDAN bids progress | You’ll see whether eligible airports get scheduled routes.  [cites F07]
+
+## What each picture was ordered to show
+Compare each slide's picture with its line and count what can be counted. Differences that still tell the same fact are fine and are not named. A picture is WRONG when a missing or miscounted thing makes it tell another fact, contradicts a figure on the slide, or loses the one change it was there to show. Name at most 2, the worst first, among your fixes, as {"slide": n, "change": "Regenerate the picture with <what has to stand in it, counted, and where>"}. A wrong word or figure comes before a wrong picture.
+- slide 2: count or measure: one runway, one terminal, one tower, one fire station; count or measure: the runway is about five times as long as the terminal; count or measure: no aircraft anywhere on the model; visible and whole: the full runway; visible and whole: the terminal; visible and whole: the control tower; visible and whole: the empty apron; must not suggest: a real, named airport; must not suggest: an itemised bill. It should teach: An airport is a whole set of connected facilities, all of which can stand complete without a flight
+- slide 4: count or measure: six seats, two occupied and four empty; count or measure: the four empty seats sit side by side; count or measure: all six seats are the same size and colour; visible and whole: all six seats; visible and whole: both passengers; visible and whole: the cut edge of the cabin; must not suggest: a crash or damaged aircraft; must not suggest: a measured share of seats sold. It should teach: Why a route may need support: the plane makes the same trip whether its seats are filled or empty
+- slide 5: count or measure: one worker on one tractor; count or measure: grass ahead of the tractor is about three times as tall as the grass behind it; count or measure: four edge lights stand along the runway; visible and whole: the tractor and driver; visible and whole: the line between mown and tall grass; visible and whole: the empty runway; must not suggest: a photographic record of Kushinagar; must not suggest: flights in operation. It should teach: What upkeep means in practice: routine work such as mowing continues whether or not a plane lands
+- slide 6: count or measure: one hand, one plane, three empty runways; count or measure: the gap between plane and paper is about as tall as the plane is long; count or measure: the plane's shadow touches none of the runways; visible and whole: the whole model plane; visible and whole: all three runways; visible and whole: the gap beneath the plane; must not suggest: a route already awarded; must not suggest: a chosen real location. It should teach: Being eligible means an airport can be picked, not that it has been picked
+- slide 7: count or measure: four rows of flaps; count or measure: one flap is half turned and all the others are flat; count or measure: the turning flap is in the top row; visible and whole: the half-turned flap; visible and whole: the blank rows beneath it; visible and whole: the metal frame of the board; must not suggest: flights already scheduled; must not suggest: cancelled flights. It should teach: The sign to watch for is a filled departure row, because a destination named in a plan is not yet a flight
+
+## Lines code found that need a fix
+- slide 2 says that something never began, where the facts say it is not there now or was ended: “The regional airport scheme spent the sum on 18 airports where airlines have yet to start scheduled flights.”
+- slide 3 prints the desk's own note about who the reader is, which is no sentence for a reader: “Indian retail investors tracking aviation and infrastructure can’t count every completed airport.”
+
+## Points the creative director left open
+Settle each against the confirmed facts and their background above: where neither holds the line on the slide, that line gets a fix.
+- CHECK slide 4: low demand and pricier fuel as reasons for closures are not in F03 or any other verified fact; source them or cut them.
+- CHECK slide 5: F05 gives only the upkeep cost; that Kushinagar is operational and has no scheduled flights needs its own source.

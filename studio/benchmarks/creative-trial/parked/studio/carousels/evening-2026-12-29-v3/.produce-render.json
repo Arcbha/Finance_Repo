@@ -1,23 +1,21 @@
 {
   "step": "render",
-  "status": "failed",
-  "problems": [
-    "layout: Spacing · slide 3: blocks overlap (-20 px) — “The Civil Aviation Minis” / “Follow The Rupee Magazin”"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "none",
-      "seconds": 46.2,
-      "rc": 1
+      "seconds": 45.9,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/carousel.json": "5e8b12ce1ea15f5dee850cf72529ba2e1543f8581693584ceca833c8915df557"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/carousel.json": "816b59811fc4899cd3812d26bbeaff49015effae3b6649706ab9fcfc034851d4"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/audit.txt": "4ec0102c5c5c162fbb02b5677df84aa50fb71b048be1fedb7b4d21ea6d353246"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/audit.txt": "52a38e350001c47f002b6033faea33f102e7e5041f4015ef90a6f198884fe88e"
   },
-  "at": "2026-12-29T18:51:47+00:00",
-  "req": "build-20261230-001500-evening-2026-12-29-v3",
-  "attempt": "52588455130.1"
+  "at": "2026-12-29T19:23:19+00:00",
+  "req": "build-20261230-004500-evening-2026-12-29-v3",
+  "attempt": "52593958478.1"
 }

@@ -16,7 +16,7 @@
   "branch": "claude/project-thread-1kyqit",
   "where": "github",
   "cost": {
-    "session_pct": 3.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "B",
     "accounts": [
@@ -30,21 +30,21 @@
         "minutes": 0.0
       },
       "B": {
-        "session_pct": 3.0,
+        "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 1.9
+        "minutes": 0.8
       }
     },
     "tokens": {
       "input": 4,
-      "output": 12892,
-      "cache_read": 649,
-      "cache_write": 24539,
-      "total": 38084
+      "output": 7000,
+      "cache_read": 0,
+      "cache_write": 23498,
+      "total": 30502
     },
-    "minutes": 1.9,
+    "minutes": 0.8,
     "failovers": 1,
-    "finished": "2026-12-29T17:56:05+00:00",
+    "finished": "2026-12-29T19:25:46+00:00",
     "kind": "evening"
   }
 }

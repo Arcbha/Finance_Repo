@@ -1,12 +1,12 @@
 {
  "slug": "evening-2026-12-29-v3",
  "kind": "evening",
- "at": "2026-12-30T00:19+05:30",
+ "at": "2026-12-30T00:52+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "33f2c566",
-  "subject": "Overnight trial: start build 1c (test branch only)",
-  "date": "2026-12-29T18:41:57Z"
+  "sha": "fb3f6444",
+  "subject": "Overnight trial: start build 1d (test branch only)",
+  "date": "2026-12-29T19:12:47Z"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,

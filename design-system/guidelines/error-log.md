@@ -4173,3 +4173,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: art_direction.pages drew the page again through compose.section, which hands back a page already standing in build/custom-<n>.html. So a repaired word or a corrected drawing never reached any page code draws. Second: a slide set again carries its own ground as chrome colour, and a short "approved" list from the creative call stopped the render although color_gate.py approves that ground.
 - Rule: the old page goes before the new one is drawn (and comes back when it cannot be drawn); drawings on slide 3 and beside long words are lower; the grounds the colorist gave each slide are approved in the render too.
 - Check: engine/test_overnight_fixes.py; the whole render of the parked post passes offline.
+
+## E-623 · 2026-12-30 · Overnight build 1d: the review was right, and three of its corrections could not be made
+- Symptom: evening-2026-12-29-v3, run 52593958478: reader 3 of 5. Slides 2, 4, 5 and 7 took the review's words; slides 1, 3 and 6 refused every answer.
+- Causes: (1) bars of 97 and 18 were told to drop the 18 their own heading may not lose; (2) "UDAN 6.0" counted as a figure told twice; (3) the review repeats the desk's long note about the reader because it is asked to, one word over the limit; (4) "That is 18 of …" under a headline about money points at the money; (5) after a repair the drawn slide was set from its old page; (6) the review asked for the cover's character on slide 3, a rule the editor retired for this trial.
+- Rule: the telling that is not a drawing goes; a version number is part of a name; the desk's note about the reader is never a sentence on a slide; things counted take "These are"; every repair path draws code-owned pages again before they are set.
+- Check: engine/test_overnight_fixes.py; the saved post repaired offline with the review's own answer, no model asked, every gate but the pending review passes.
