@@ -3,18 +3,25 @@
 
     build.py setup              on the build machine only: declares the post in every usual switch and in the four creative ones, and
                                 writes its one build request. Nothing of this is ever committed.
+    build.py resume             the same, then the parked request and its records of 16:54 IST are put back (DeepSeek answered HTTP 500 to the
+                                first request, before any model had answered; production parks such a request and continues it)
+    build.py loop               engine/studio_run.sh, and again each time the provider parks the request, at the time the engine names
     build.py collect <dir>      copies everything the build changed, finished or not, and its receipts; no login file ever
 
 The story is the editor's-link kind of request the test builds of 27 December used; no angle, tone, object or reference is given.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "engine"))
 SLUG = "evening-2026-12-29-v2"
 REQUEST = "build-20261229-180000-" + SLUG
@@ -49,8 +56,60 @@ def setup():
     print("ready:", REQUEST)
 
 
+def resume():
+    setup()
+    for f in (HERE / "parked").rglob("*"):
+        if f.is_file():
+            to = ROOT / f.relative_to(HERE / "parked")
+            to.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, to)
+    print("parked request put back:", json.loads((QUEUE / f"{REQUEST}.json").read_text())["status"])
+
+
+def run_files():
+    """what one run leaves outside the repository: its spend, its receipts, its log"""
+    temp = Path(os.environ["RUNNER_TEMP"])
+    return [f for f in [*temp.glob("*.json"), *temp.glob("*.jsonl"), *temp.glob("run-cost-note"), *(temp / "planner").glob("*"), *(temp / "planner/claude").glob("*"),
+                        *(Path("/tmp") / n for n in ("claude.txt", "claude_cost.json", "flash-stages.jsonl", "coordinator_used_planner"))]
+            if f.is_file() and "auth" not in f.name]
+
+
+def loop(hours=1.9, runs=6):
+    """production starts a new run on a fresh machine for each continuation; here the same machine waits, with its run files cleared"""
+    end = time.time() + float(hours) * 3600
+    keys = ("CODEX_AUTH_JSON", "OAUTH_SECRET", "KEY_SECRET", "CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B", "DEEPSEEK_API_KEY", "SEEDANCE_API_KEYS")
+    plain = {k: v for k, v in os.environ.items() if k not in keys}
+    request = QUEUE / f"{REQUEST}.json"
+    for n in range(1, int(runs) + 1):
+        while True:
+            r = json.loads(request.read_text())
+            wait = (datetime.fromisoformat(r["retry_at"]) - datetime.now(timezone.utc)).total_seconds() if r["status"] == "limited" else 0
+            if time.time() + max(wait, 0) > end:
+                print("the machine's time is over before the retry time", r.get("retry_at"))
+                return
+            if wait > 0:
+                print("waiting until", r["retry_at"], flush=True)
+                time.sleep(wait + 2)
+            if "nothing pending" not in subprocess.run([sys.executable, "engine/build_now.py", "prepare"], cwd=ROOT, env=plain, capture_output=True, text=True).stdout:
+                break
+            print("held back by the queue's own rule", flush=True)
+            time.sleep(120)
+        r = json.loads(request.read_text())
+        env = {**os.environ, "REQ": REQUEST, "SLUG": SLUG, "KIND": "evening", "ITEM": "", "NOTE": r["note"], "GITHUB_RUN_ATTEMPT": str(n)}
+        rc = subprocess.run(["bash", "engine/studio_run.sh"], cwd=ROOT, env=env).returncode
+        subprocess.run([sys.executable, "engine/build_now.py", "finish", REQUEST, "failure" if rc else "success"], cwd=ROOT, env={**plain, "CLAUDE_LOG": "/tmp/claude.txt"})
+        box = Path(os.environ["RUNNER_TEMP"]) / f"round-{n}"
+        box.mkdir()
+        for f in run_files():
+            shutil.copy2(f, box / f"{f.parent.name}-{f.name}")
+            f.unlink()
+        r = json.loads(request.read_text())
+        print(f"run {n}: exit {rc}, {r['status']}", flush=True)
+        if r["status"] != "limited":
+            return
+
+
 def collect(out):
-    import os
     out = Path(out)
     git = ["git", "-C", str(ROOT), "ls-files", "-z", "-m", "-o"]
     names = subprocess.run(git, capture_output=True, check=True).stdout.decode().split("\0")          # ignored files too: a post's renders may be
@@ -58,11 +117,8 @@ def collect(out):
     names += subprocess.run(["git", "-C", str(ROOT), "diff", "-z", "--name-only", os.environ["GITHUB_SHA"], "HEAD"], capture_output=True, check=True).stdout.decode().split("\0")
     keep = [n for n in dict.fromkeys(names) if n and n.split("/")[0] in ("studio", "news") and (ROOT / n).is_file()]
     todo = [(ROOT / n, out / "repo" / n) for n in keep]
-    temp = Path(os.environ["RUNNER_TEMP"])
-    for f in [*temp.glob("*.json"), *temp.glob("*.jsonl"), *temp.glob("run-cost-note"), *(temp / "planner").glob("*"), *(temp / "planner/claude").glob("*"),
-              Path("/tmp/claude.txt"), Path("/tmp/claude_cost.json"), Path("/tmp/flash-stages.jsonl"), Path("/tmp/coordinator_used_planner")]:
-        if f.is_file() and "auth" not in f.name:
-            todo.append((f, out / "run" / f"{f.parent.name}-{f.name}"))
+    for d in sorted(Path(os.environ["RUNNER_TEMP"]).glob("round-*")):
+        todo += [(f, out / d.name / f.name) for f in d.iterdir() if f.is_file()]
     n = 0
     for src, dst in todo:
         if src.stat().st_size < 5_000_000 and SECRET.search(src.read_bytes()):
@@ -75,4 +131,4 @@ def collect(out):
 
 
 if __name__ == "__main__":
-    setup() if sys.argv[1] == "setup" else collect(sys.argv[2])
+    {"setup": setup, "resume": resume, "loop": loop, "collect": collect}[sys.argv[1]](*sys.argv[2:])

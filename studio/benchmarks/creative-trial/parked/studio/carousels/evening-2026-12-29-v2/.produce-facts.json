@@ -1,0 +1,29 @@
+{
+  "step": "facts",
+  "status": "waiting",
+  "problems": [
+    "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 639, in http_error_default",
+    "    raise HTTPError(req.full_url, code, msg, hdrs, fp)",
+    "urllib.error.HTTPError: HTTP Error 500: Internal Server Error · {\"type\":\"error\",\"error\":{\"type\":\"api_error\",\"message\":\"Internal Server Error (request_id: 4570840e-f6bf-4bc7-81b0-fe280127b36d)\"}}"
+  ],
+  "calls": [
+    {
+      "model": "deepseek",
+      "seconds": 15.9,
+      "rc": 1
+    }
+  ],
+  "retry_at": "2026-12-29T11:34:41+00:00",
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v2/subject.json": "5dbf759d975f95350595090e737c4c0013e5d207bcd1ee61309a6beb7de39742"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v2/facts.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v2/notes.md": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v2/subject.json": "5dbf759d975f95350595090e737c4c0013e5d207bcd1ee61309a6beb7de39742"
+  },
+  "at": "2026-12-29T11:24:41+00:00",
+  "req": "build-20261229-180000-evening-2026-12-29-v2",
+  "attempt": "52509219003.1",
+  "waits": 1
+}
