@@ -1,18 +1,24 @@
 {
- "id": "midday-2026-12-26-v4",
- "started": "2026-12-26T08:39:45Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-26T08:39:45Z",
-   "note": "/midday 2026-12-26"
-  }
- ],
- "command": "/midday 2026-12-26",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-26T08:39:45Z",
- "branch": "main",
- "where": "github"
+  "id": "midday-2026-12-26-v4",
+  "started": "2026-12-26T08:39:45Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-26T08:39:45Z",
+      "note": "/midday 2026-12-26"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-29T01:22:58Z",
+      "note": "stale: dated 2026-12-26, more than 3 days old, left open at start"
+    }
+  ],
+  "command": "/midday 2026-12-26",
+  "pipeline": "carousel",
+  "status": "dead",
+  "stage": "start",
+  "updated": "2026-12-29T01:22:58Z",
+  "branch": "main",
+  "where": "github",
+  "dead_why": "stale: dated 2026-12-26, more than 3 days old, left open at start"
 }
