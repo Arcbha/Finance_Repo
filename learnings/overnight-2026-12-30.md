@@ -110,7 +110,7 @@ Whether the cover and the inside hold as one post, distinct from basmati and ear
 Full suite: 2,860 pass, the one failure is also on main. Changes: E-624 and E-625 on the test branch.
 
 ## Carousel 2 · evening-2026-12-29-v4 · banking · COMPLETE, ready for your audit
-**Status 04:10 IST, 30 December: certified by the engine (audit PASS; last look: reader 5 of 5, desk PASS) with an accepted moving cover. Carousel 3 has not started and
+**Status 04:00 IST, 30 December: certified by the engine (audit PASS; last look: reader 5 of 5, desk PASS) with an accepted moving cover. Carousel 3 has not started and
 waits for your completed audit** in `learnings/codex-2026-12-30-2.md`. Please end that file with `AUDIT COMPLETE`.
 
 ### 1. Readable review copy
@@ -143,7 +143,7 @@ its light from was exchanged and then restored. **Attempts are the weak number a
 | Picture medium | Yes: photo, chart, photo, photo, collage, photo, photo |
 
 ### 4. Words against the source
-All 14 printed figures stand in the Mint report on RBI's Report on Trend and Progress of Banking in India 2025-26; I checked each by hand. RBI's own annual report of May has slightly different provisional figures (₹48,021 crore,
+All printed figures stand in the Mint report on RBI's Report on Trend and Progress of Banking in India 2025-26; I checked each by hand. RBI's own annual report of May has slightly different provisional figures (₹48,021 crore,
 10,114 cases, 314 older cases worth ₹30,199 crore), which supports the story and shows why the source must be the December report. Two things the source says and the post does not:
 1. **Reported amounts are not losses**, and cover cases from ₹1 lakh. The first plan had a line in that sense; it was lost when code replaced a body.
 2. RBI says the payment figures of the two years may not be comparable. Slide 5 says the rules narrowed and that this helps explain the drop, but not that plainly.
