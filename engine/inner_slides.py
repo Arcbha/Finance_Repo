@@ -100,7 +100,7 @@ def stands(facts, label, number, unit, when=None):
             continue
         # two figures, or two dates, in one sentence: only "26,373 on 5 January 2026" says which belongs to which
         if (len({x[2] for x in found}) > 1 or when and len(DATED.findall(text)) > 1) and not any(
-                x[2] == number and re.match(rf"(?:\s?{re.escape(unit.split(' ', 1)[-1] if unit[:1] in '₹$€£' else unit)})?" + r"(?:[a-z ]{0,24}\b(?:on|in|by|at|is) | )" + re.escape(when or label) + r"(?!\w)", text[x[1]:], 0 if when else re.I) for x in found):
+                x[2] == number and re.match(rf"(?:\s?{re.escape(unit.split(' ', 1)[-1] if unit[:1] in '₹$€£' else unit)})?" + r"(?:[a-z ]{0,24}\b(?:on|in|by|at|is) (?:the )?| )" + re.escape(when or label) + r"(?!\w)", text[x[1]:], 0 if when else re.I) for x in found):
             why = "its fact holds several figures or dates and does not tie this one to it"
             continue
         return f.get("id") or text[:30]

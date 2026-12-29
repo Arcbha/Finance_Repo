@@ -91,9 +91,13 @@ def coloured(color, ground=None):
 
 
 def words_space(empty):
-    """empty: ("top"|"bottom", % of the frame) → the sentence that keeps the words' ground calm"""
+    """empty: ("top"|"bottom", % of the frame) or ("both", top %, foot %) → the sentence that keeps the words' ground calm"""
     if not empty:
         return ""
+    if empty[0] == "both":
+        _, top, foot = empty
+        return (f"The upper {top} percent of the tall 4:5 frame is smooth, empty and even, with nothing in it, and so is the lowest {foot} percent. "
+                f"The whole scene, its tallest part included, stands in the {100 - top - foot} percent between them.")
     side, share = empty
     a, b = ("upper", "lower") if side == "top" else ("lower", "upper")
     return f"The {a} {share} percent of the tall 4:5 frame is smooth, empty and even, with nothing in it. The whole scene stands in the {b} {100 - share} percent, with a small margin at every edge."

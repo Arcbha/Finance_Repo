@@ -181,15 +181,27 @@ def felt(slug, reply):
     return {**row, "agree": False, "left_out": sorted(wrong.values())}, wrong
 
 
+MIDDLE = 34                    # % of the cover left for the picture between the words above and the words below
+
+
 def empty_side(o):
-    """("top"|"bottom", %) of the cover its words need, from the boxes the answer itself placed; None when they stand on both sides"""
+    """("top"|"bottom", %) of the cover its words need, from the boxes the answer itself placed; ("both", top %, foot %) when they stand at both
+    ends; None when they leave the picture less than MIDDLE % (E-618: a headline above and one line below used to ask for no space at all)"""
     import cover_build as cb
     rows = [cb.box(o[k], k) for k in ("label", "claim", "dek") if isinstance(o.get(k), dict) and (o[k].get("lines") or o[k].get("text"))]
     if not rows:
         return None
     low, high = max(y + h for _, y, _, h in rows), min(y for _, y, _, _ in rows)
     top, foot = round(100 * (low + 40) / cb.H), round(100 * (cb.H - high + 40) / cb.H)
-    return ("top", top) if top <= 66 and top <= foot else ("bottom", foot) if foot <= 66 else None
+    if min(top, foot) <= 66:
+        return ("top", top) if top <= foot else ("bottom", foot)
+    rows.sort(key=lambda r: r[1])
+    gaps = [(rows[i + 1][1] - max(y + h for _, y, _, h in rows[:i + 1]), i) for i in range(len(rows) - 1)]
+    gap, i = max(gaps, default=(0, 0))
+    if gap <= 0:
+        return None
+    top, foot = round(100 * (max(y + h for _, y, _, h in rows[:i + 1]) + 40) / cb.H), round(100 * (cb.H - rows[i + 1][1] + 40) / cb.H)
+    return ("both", top, foot) if 100 - top - foot >= MIDDLE else None
 
 
 def answer(reply, slug):
@@ -227,7 +239,10 @@ def answer(reply, slug):
             continue                                   # no prompt: cover_build.problems names it, as it does today
         if lacks:
             done.append(f"{opt.get('id')}: the order has no {', '.join(lacks)}")
-        art["prompt"] = orders.text(o, color, ground(color, 1), empty_side(opt))
+        space = empty_side(opt)
+        if not space:
+            done.append(f"{opt.get('id')}: its words leave no clear room for the picture: they may cover the subject")
+        art["prompt"] = orders.text(o, color, ground(color, 1), space)
     return done
 
 
