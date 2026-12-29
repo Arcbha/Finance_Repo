@@ -1,0 +1,632 @@
+diff --git a/engine/art_direction.py b/engine/art_direction.py
+index 45d62bda..6b6112b5 100644
+--- a/engine/art_direction.py
++++ b/engine/art_direction.py
+@@ -40,6 +40,14 @@ CHOICE = '''- First decide how this news should FEEL to the person it touches, b
+   ({"implies": "money already arriving", "so": "a wide band of dry floor lies between every closed door and its basin"}). An order about something
+   only asked for, proposed or awaited has at least one. Code adds the space for the words, the colours and "no text".
+ '''
++FEELING = '''
++Also add one top-level key: "feeling": {{"mood": "…", "second": "… or empty", "because": "<at most 10 words>"}}. How should this news feel to the person it
++touches? One word of: {moods}. Judge what happened to somebody, not single words: losses that fell are good news, a rate cut can hurt a saver. Pictures are
++chosen from it before anybody designs. A roundup takes the feeling of its lead story.
++'''
++MANY = '''- No feeling has one look. A serious story can be a documentary photograph, an engraving, one small thing in a large calm space, a collage or an object
++  made by hand; it is not dark by default. Take the way of showing that fits THIS story, and make the two options differ in it.
++'''
+ SHAPE = '''"approach": "reference|direction|hybrid", "art": {"order": {"medium": "…", "view": "…", "shows": "<≤ 60 words>", "relations": ["…"], "visible": ["…"],
+         "never": [{"implies": "…", "so": "…"}]}, "ref": ["<one of the six paths, or empty for direction>"], "size": "1280x1600", "position": "50% 50%"},'''
+ SLIDES = ''' "orders": [{"slide": n, "approach": "…", "at": "upper|lower|full page", "medium": "…", "view": "…", "shows": "<≤ 50 words>", "relations": ["…"], "visible": ["…"],
+@@ -69,7 +77,8 @@ def brief(slug, text, sheets, out=None):
+         new = ab.swap(new, '"art": {"prompt"', "\n", SHAPE)
+         hint = got["shortlist"].get("mood") or {}
+         if hint.get("mood"):
+-            new = new.replace("- First decide how", f"- The facts' words suggest {hint['mood']}; words are often wrong about this, so judge it yourself.\n- First decide how", 1)
++            new = new.replace("- First decide how", feeling_line(hint) + "- First decide how", 1)
++        new = new.replace("""- "approach" of each option""", MANY + """- "approach" of each option""", 1)
+         a, b = new.index("   `SLIDE n: PICTURE |"), new.index("   `SLIDE n: SCALE |")      # pictures are orders; PAGE, a crop of the cover, is refused by a gate
+         new = new[:a] + new[b:]
+         new = ab.swap(new, "Then one line for each slide 2 to 8, in one of these forms", ", each figure", "Then, only for a slide that needs NO new picture, one line in one of these forms")
+@@ -89,6 +98,54 @@ def brief(slug, text, sheets, out=None):
+         return text, sheets
+ 
+ 
++def feeling_line(hint):
++    """what the six references were chosen for, and what a picture for it must not suggest"""
++    import artwork_tone
++    if hint.get("from") != "plan":
++        return f"- The facts' words suggest {hint['mood']}; words are often wrong about this, so judge it yourself.\n"
++    also = f", with some {hint['second']}" if hint.get("second") else ""
++    why = f" ({hint['because']})" if hint.get("because") else ""
++    return (f"- The plan calls this news {hint['mood']}{also}{why}, and the six references were chosen for that. Check it against the facts and write your own word "
++            f"in \"mood\": the plan can be wrong. If yours differs, a reference that does not suit yours is left out.\n"
++            f"- For {hint['mood']}: {artwork_tone.NEVER[hint['mood']]}.\n")
++
++
++def ask_feeling(slug):
++    """one more key in the answer the planner gives anyway: no call of its own, and never a reason to ask the planner again"""
++    if not on(APPROACHES, slug):
++        return ""
++    import artwork_tone
++    return FEELING.format(moods=", ".join(f"{k} ({v[0]})" for k, v in artwork_tone.MOODS.items()))
++
++
++def keep_feeling(slug, plan, spec):
++    """the plan's feeling into carousel.json, where artwork_tone.known reads it before the six references are chosen"""
++    if on(APPROACHES, slug):
++        import artwork_tone
++        if said := artwork_tone.sound(plan.get("feeling")):
++            spec["feeling"] = said
++
++
++def felt(slug, reply):
++    """the creative call's word beside the plan's → (what is recorded, the references that are wrong for the creative call's word)"""
++    import artwork_tone
++    was = artwork_tone.known(slug)
++    said = str((reply.get("cover_spec") or {}).get("mood") or "").strip().lower()
++    row = {"plan": was["mood"] if was["from"] == "plan" else "", "words": was["mood"] if was["from"] == "words" else "", "creative": said}
++    if said not in artwork_tone.MOODS or said == was["mood"]:
++        return {**row, "agree": said == was["mood"]}, {}
++    facts = ROOT / "studio/carousels" / slug / "facts.json"
++    text = " ".join(artwork_tone.confirmed(json.loads(facts.read_text()).get("facts") or [])) if facts.is_file() else ""
++    m, cards, wrong = {**was, "mood": said, "second": ""}, artwork_tone.cards(), {}
++    for o in (reply.get("cover_spec") or {}).get("options") or []:
++        for r in ((o.get("art") or {}).get("ref") or []) if isinstance(o, dict) and isinstance(o.get("art"), dict) else []:
++            pid = Path(str(r)).parent.name
++            pid = next((i for i in (pid, pid.removeprefix("bm-")) if i in cards), None)
++            if pid and artwork_tone.fit(cards[pid], m, text) == 0:
++                wrong[r] = pid
++    return {**row, "agree": False, "left_out": sorted(wrong.values())}, wrong
++
++
+ def empty_side(o):
+     """("top"|"bottom", %) of the cover its words need, from the boxes the answer itself placed; None when they stand on both sides"""
+     import cover_build as cb
+@@ -105,11 +162,19 @@ def answer(reply, slug):
+     that today's checks would take, except an order that says nothing"""
+     color, done = reply.get("color") if isinstance(reply.get("color"), dict) else {}, []
+     used = set()
++    row, wrong = felt(slug, reply)
++    if row["creative"]:
++        reply["feeling"] = row
++    if row["creative"] and not row["agree"]:
++        done.append(f"the plan's feeling was {row['plan'] or row['words'] or 'not given'}, the creative call's is {row['creative']}")
+     for opt in (reply.get("cover_spec") or {}).get("options") or []:
+         if not isinstance(opt, dict) or not isinstance((opt.get("art") or {}).get("order"), dict):
+             continue
+         art, may = opt["art"], WORDS.get(opt.get("id"), orders.APPROACHES)
+         wanted = opt.get("approach")
++        if gone := [r for r in art.get("ref") or [] if r in wrong]:
++            art["ref"] = [r for r in art["ref"] if r not in wrong]
++            done.append(f"{opt.get('id')}: {', '.join(wrong[r] for r in gone)} does not suit {row['creative']}: the story leads, nothing is sent")
+         approach = next((x for x in (wanted, *may) if x in may and x not in used), may[0])
+         if not art.get("ref") and approach != "direction":
+             approach = "direction"
+@@ -143,7 +208,7 @@ def keep(slug, reply):
+     """after a sound answer is saved: the inner orders beside it, for the art stage"""
+     d = ROOT / "studio/carousels" / slug
+     got = [o for o in reply.get("orders") or [] if isinstance(o, dict)]
+-    (d / "picture-orders.json").write_text(json.dumps({"orders": got}, indent=1, ensure_ascii=False) + "\n")
++    (d / "picture-orders.json").write_text(json.dumps({"orders": got, **({"feeling": reply["feeling"]} if reply.get("feeling") else {})}, indent=1, ensure_ascii=False) + "\n")
+ 
+ 
+ # ---------------------------------------------------------------- the inner slides, before a picture is bought
+@@ -216,12 +281,140 @@ def prepare(slug, spec, nums=None):
+         s["artRefs"], s["artSize"], s["pictureOrder"] = refs, orders.PLACES[o["at"]], o
+         s["composition"] = {"upper": "top", "lower": "bottom"}.get(o["at"], "top")
+         done.append(f"slide {n}: {o['approach']}, {o['at']}")
++    done += unrelated(slug, spec, color, facts, cover, nums)
+     waits = open_facts(slides, facts)
+     done += [f"slide {n}: its fact is only asked for, proposed or awaited, and its order does not say what the picture must not imply"
+              for n in waits if slides[n - 1].get("pictureOrder") and not slides[n - 1]["pictureOrder"]["never"]]
+     return done
+ 
+ 
++GENERIC = re.compile(r"(?i)\btrading (?:screen|floor|desk|terminal|hall|room|workstation|phone)s?\b|\b(?:price|equity|share|stock)[- ](?:price )?(?:market )?(?:screen|ticker)s?\b|"
++                     r"\b(?:dealing|broker(?:'s|’s)?) desks?\b|\bskyline\b|\bticker boards?\b|\boffice (?:building|exterior|tower|district|block|entrance)s?\b|"
++                     r"\b(?:staff|employees|worker|workers|team)\b[^:]{0,40}\b(?:office|desk|screens?|meeting)\b|\bmeeting (?:table|room)\b")
++HOUSE = re.compile(r"(?i)\b(?:stock exchange|exchange(?:'s|’s)?|bse(?:'s|’s)?|nse(?:'s|’s)?) (?:building|facade|headquarters|exterior|entrance|tower)")
++
++
++def stock_scene(s):
++    """the plan's picture for this slide when it could stand on any market story, else "". The exchange's own house is no stock scene where the
++    slide is about the exchange; a named institution's building never is"""
++    subject = str(s.get("artFact") or s.get("art") or "").split(":")[0][:160]
++    said = json.dumps([s.get(k) for k in ("kicker", "heading")], ensure_ascii=False)
++    m = GENERIC.search(subject) or not re.search(r"(?i)\b(?:BSE|NSE|exchange)\b", said) and HOUSE.search(subject)
++    return " ".join(subject.split()) if m else ""
++
++
++def unrelated(slug, spec, color, facts, cover, nums=None):
++    """a slide the creative call ordered nothing for would get the plan's own picture. When that is a trading screen, an office or a skyline it
++    teaches nothing: the slide is set in type instead, three a post at most. → what was done"""
++    out, slides = [], spec["slides"]
++    for n, s in enumerate(slides, 1):
++        if not 2 <= n < len(slides) or nums and n not in nums or s.get("type") == "end" or not s.get("art") or s.get("drawn") or s.get("seedreamAssets") or s.get("pictureOrder"):
++            continue
++        scene = stock_scene(s)
++        if not scene:
++            continue
++        got, why = {}, "the drawn pages are switched off"
++        if on(INNER, slug):
++            s["drawn"], s["unrelated"] = "TYPE ONLY", scene
++            got = settings(slug, spec, color, facts, cover).get(n) or {}
++            why = got.get("why") or "no page came"
++        if got.get("html"):
++            s["labels"] = drawn_words(got["html"])
++            out.append(f"slide {n}: “{scene[:60]}” could stand on any market story: set in type, no picture is bought")
++        else:
++            s.pop("drawn", None); s.pop("unrelated", None)
++            out.append(f"slide {n}: LOOK AT THIS: “{scene[:60]}” could stand on any market story and is bought all the same: {why}")
++    return out
++
++
++# ---------------------------------------------------------------- the first picture or the corrected one
++CHOICE_ASK = """
++
++THE PICTURE TO KEEP. Slide(s) {slides} had a first picture, refused for the reason below, and got a new one, which is what you see on the slide.{shown}
++{why}
++A newer picture is not always the better one. Keep "first" only when it tells the slide's fact better, its fault is the smaller one and it may be published as it is;
++otherwise "new". Judge the slide in every other part of this answer as it will be printed, with the picture you keep.
++Key: "picture_choice": [{{"slide": 4, "keep": "new or first", "why": "one sentence"}}]"""
++SEEN_BEFORE = re.compile(r"(?i)\brecent posts?\b|\bresting\b|\balready (?:seen|shown)\b")
++
++
++def choice_file(slug):
++    return ROOT / "studio/carousels" / slug / "picture-choice.json"
++
++
++def remember(slug, n, old, refused):
++    """a slide got its corrected picture: where the first one is, for the look that is bought anyway. A picture refused because recent posts
++    showed the same thing never comes back"""
++    if not on(APPROACHES, slug) or not old.get("seedreamAssets") or SEEN_BEFORE.search(refused or ""):
++        return
++    at = choice_file(slug)
++    rows = json.loads(at.read_text()) if at.is_file() else {}
++    rows[str(n)] = {"first": {k: old[k] for k in ("art", "seedreamAssets", "pictureOrder", "composition", "artRefs", "artSize") if k in old}, "refused": " ".join(refused.split())[:400]}
++    at.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
++
++
++def to_choose(slug, pictures):
++    """{slide: its first picture's row} for the new pictures this look judges"""
++    if not on(APPROACHES, slug) or not choice_file(slug).is_file():
++        return {}
++    rows = json.loads(choice_file(slug).read_text())
++    return {n: rows[str(n)] for n in pictures if str(n) in rows and not rows[str(n)].get("kept") and (ROOT / rows[str(n)]["first"]["seedreamAssets"][0]).is_file()}
++
++
++def ask_choice(slug, pictures, attached):
++    """→ (the question, [(label, picture)]), or ("", [])"""
++    rows = to_choose(slug, pictures)
++    if not rows:
++        return "", []
++    files = [(f"Slide {n}, first picture", ROOT / r["first"]["seedreamAssets"][0]) for n, r in sorted(rows.items())]
++    shown = " The first is attached as " + ", ".join(f"“{a}”" for a, _ in files) + ", without its words." if attached else \
++        " Read the first, without its words: " + ", ".join(p.relative_to(ROOT).as_posix() for _, p in files) + "."
++    return CHOICE_ASK.format(slides=", ".join(map(str, sorted(rows))), shown=shown, why="\n".join(f"- slide {n} was refused: {r['refused']}" for n, r in sorted(rows.items()))), files
++
++
++def choose(slug, said, pictures):
++    """the look's answer → what was done. "first" puts the first picture back, composes and renders again; a row that opens in the audit, or
++    anything that breaks, puts the new one back. No answer keeps the new one"""
++    rows = to_choose(slug, pictures)
++    said = [x for x in said or [] if isinstance(x, dict) and x.get("slide") in rows and x.get("keep") in ("new", "first")]
++    if not said:
++        return []
++    import cold_read
++    import repair_round
++    import slide_build
++    d, at = ROOT / "studio/carousels" / slug, choice_file(slug)
++    held, kept = json.loads(at.read_text()), {x["slide"]: x for x in said}
++    back, done = sorted(n for n, x in kept.items() if x["keep"] == "first"), [f"slide {n}: the new picture stays" for n, x in sorted(kept.items()) if x["keep"] == "new"]
++    if back:
++        spec = slide_build.load(slug)
++        before = json.dumps(spec)
++        for n in back:
++            s = spec["slides"][n - 1]
++            for k in ("art", "seedreamAssets", "pictureOrder", "composition", "artRefs", "artSize"):
++                s.pop(k, None)
++            s.update(copy.deepcopy(rows[n]["first"]))
++        why = ""
++        try:
++            slide_build.save(slug, spec)
++            why = repair_round.compose_slides(slug, back) or ""
++            if not why:
++                repair_round.render(slug)
++                why = "; ".join(cold_read.audit_gate(d))
++        except Exception as e:  # noqa: BLE001: the slide keeps the picture it had
++            why = f"{type(e).__name__} {str(e)[:120]}"
++        if why:
++            slide_build.save(slug, json.loads(before))
++            repair_round.compose_slides(slug, back)
++            repair_round.render(slug)
++        for n in back:
++            done.append(f"slide {n}: the first picture is better and could not go back: {why[:160]}" if why else f"slide {n}: the first picture is back: {str(kept[n].get('why') or '')[:160]}")
++            kept[n]["keep"] = "new" if why else "first"
++    for n, x in kept.items():
++        held[str(n)]["kept"], held[str(n)]["why"] = x["keep"], str(x.get("why") or "")[:300]
++    at.write_text(json.dumps(held, indent=1, ensure_ascii=False) + "\n")
++    return done
++
++
+ def words_need(s):
+     """% of a full page its words need: heading, dek and body, set by the page builder's own sizes"""
+     import slide_build
+@@ -245,7 +438,8 @@ def settings(slug, spec, color, facts, cover):
+         return {}
+     ours = [n for n, s in enumerate(spec["slides"], 1) if s.get("drawn")]
+     # never the cover's own picture: the gate "One picture, one slide" refuses a crop of it (the editor, 14 December), found by the rehearsal of 29 December
+-    got = inner_slides.plan(said.read_text(), {**spec, "slug": slug}, color, facts, None, d, ours=ours)
++    own = "".join(f"SLIDE {n}: TYPE ONLY\n" for n, s in enumerate(spec["slides"], 1) if s.get("unrelated"))          # the first line for a slide counts
++    got = inner_slides.plan(own + said.read_text(), {**spec, "slug": slug}, color, facts, None, d, ours=ours)
+     return {n: g for n, g in got.items() if g["job"] not in ("PICTURE", "CLOSE")}
+ 
+ 
+diff --git a/engine/artwork_shortlist.py b/engine/artwork_shortlist.py
+index eb7b7138..dd8a0ee5 100644
+--- a/engine/artwork_shortlist.py
++++ b/engine/artwork_shortlist.py
+@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
+ CATALOGUE = ROOT / "studio/artwork/catalogue.json"
+ BOOKMARKS = ROOT / "bookmarks"
+ RESTS = 8                       # among pictures that fit alike, one shown in the last 8 shortlists waits
++LONG, TIRED, SPEAKS = 24, 1.0, 1.3      # with a known feeling: each time a picture was offered in the last 24 shortlists it weighs a little less
+ PER_MEDIUM = 2                  # at most two of one medium in the six; a subject place may pass it
+ SAME = 0.6                      # a rested picture takes a recent one's place unless it fits less than this share as well: the tags are coarse, so
+                                 # a small lead is chance and a large one is a reason to bring the picture back
+@@ -119,7 +120,9 @@ def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None):
+         text = " ".join(texts)
+         feel = {r["id"]: artwork_tone.fit(cards.get(r["id"]), mood, text) if r["id"] in cards else 1.0 for r in usable}     # not described yet: neither helped nor hurt
+         usable = [r for r in usable if feel[r["id"]] > 0]
+-    moved = lambda score: lambda r: score(r) * feel[r["id"]]
++    known = bool(mood and mood.get("mood") and cards)             # the feeling is known: what follows keeps a serious story from always looking the same
++    often = Counter(i for ids in list(history)[-LONG:] for i in ids)
++    moved = lambda score: lambda r: score(r) * feel[r["id"]] / (1 + TIRED * often[r["id"]] if known else 1)
+     rare = {t: math.log(1 + len(usable) / (1 + sum(t in r.get("suits", []) for r in usable))) for t in STORY}   # a type half the library suits says little
+     tired = {COMPOSITIONS.get(c) for c in resting}
+     chance = lambda r: hashlib.sha1(f"{slug}:{r['id']}".encode()).hexdigest()          # steady for a post, different between posts
+@@ -161,12 +164,15 @@ def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None):
+         return n
+     left = take("subject", [r for r in usable if subject(r)], moved(subject), 2)
+     take("idea", [r for r in usable if idea(r)], moved(idea), 2 + left)
++    suited = [r for r in usable if feel[r["id"]] >= SPEAKS] if known else usable               # a rare medium is no excuse for a picture that says nothing here
+     for m in sorted((m for m in size if m and m != "new"), key=lambda m: (seen_medium[m] / size[m], m)):
+-        if used[m] == 0 and take("medium", [r for r in usable if r.get("medium") == m], moved(lambda r: idea(r) + bool(mood and mood.get("mood")) * .5), 1) == 0:
++        if used[m] == 0 and take("medium", [r for r in suited if r.get("medium") == m], moved(lambda r: idea(r) + bool(mood and mood.get("mood")) * .5), 1) == 0:
+             break
+     fresh = [r for r in usable if r.get("medium") == "new"]                             # a picture saved today is seen soon
+     if not fresh or take("unexpected", fresh, lambda r: 0, 1):
+-        take("unexpected", [r for r in usable if not idea(r) and not subject(r)], moved(lambda r: bool(mood and mood.get("mood"))), 1)
++        shapes = {x["composition"] for x in out}
++        new = [r for r in suited if r.get("composition") not in shapes and not subject(r)] if known else []       # an arrangement none of the others has
++        take("unexpected", new or [r for r in usable if not idea(r) and not subject(r)], moved(lambda r: bool(mood and mood.get("mood"))), 1)
+     take("spare", usable, moved(idea), 6 - len(out))
+     got = {"slug": slug, "types": types, "subjects": things, "pictures": out, "compositions": compositions(resting)}
+     if mood is not None:
+diff --git a/engine/artwork_tone.py b/engine/artwork_tone.py
+index 5a0debe2..ba1c3ee4 100644
+--- a/engine/artwork_tone.py
++++ b/engine/artwork_tone.py
+@@ -22,7 +22,7 @@ TONES = ("calm", "warm", "confident", "celebratory", "playful", "curious", "nost
+ MOODS = {
+     "triumph": ("a record, a milestone, a turnaround", ("confident", "celebratory", "warm"), ("sombre", "tense", "confrontational"), 5),
+     "gain": ("steady good news", ("confident", "calm", "warm"), ("sombre", "tense", "confrontational"), 4),
+-    "strain": ("a loss, a fall or a squeeze", ("sombre", "tense", "calm"), ("celebratory", "playful"), 3),
++    "strain": ("a loss, a fall or a squeeze", ("sombre", "tense", "calm"), ("celebratory", "playful", "confrontational"), 3),
+     "alarm": ("people's money, jobs or access hurt or at risk", ("sombre", "tense", "investigative"), ("celebratory", "playful", "satirical"), 2),
+     "inquiry": ("something hidden or not proven", ("investigative", "curious", "tense", "authoritative"), ("celebratory", "playful", "warm"), 3),
+     "ruling": ("a rule, an order or a proposal from an authority", ("authoritative", "calm", "curious", "investigative"), ("celebratory", "playful", "confrontational"), 3),
+@@ -31,6 +31,19 @@ MOODS = {
+     "wait": ("on hold, pending or about to open", ("calm", "curious", "tense"), ("celebratory", "confrontational"), 4),
+     "explain": ("how something works, or how figures compare", ("curious", "calm", "authoritative", "nostalgic"), ("confrontational", "sombre"), 4),
+ }
++# what a picture for this feeling must never suggest: a treatment, not an object, and no more than a line
++NEVER = {
++    "triumph": "nothing that promises the record will be repeated, and no guaranteed return",
++    "gain": "no jackpot, rocket or money rain: a good quarter is not a promise of the next one",
++    "strain": "no glamorous wealth, no party colours, and no ruin or collapse the facts do not state",
++    "alarm": "no joke at the expense of the people hurt, no celebration, and no villain nobody has named",
++    "inquiry": "no celebration, and no guilt: nothing proven, no handcuffs, no verdict",
++    "ruling": "a proposal is not yet a rule: nothing already sealed, enforced or punished unless the facts say so",
++    "contest": "no winner before there is one, and no violence",
++    "accord": "no finished deal while approvals are open, and no handshake cliché",
++    "wait": "not the outcome: nothing already open, arrived or paid",
++    "explain": "no alarm and no verdict: a comparison is not a warning",
++}
+ # what somebody lost or gained. Each is (pattern, mood, weight)
+ SIGNS = [
+     (r"record high|all-time high|post-debut high|crossed [\d.]+ (?:crore|lakh|trillion)|milestone|first(?:-| )ever|turn(?:ed|s|ing)? (?:a )?profit\w*|net profit of .{0,60}loss|net profit .{0,70}a loss|never skipped", "triumph", 3),
+@@ -95,10 +108,20 @@ def mood(facts):
+ 
+ 
+ def known(slug):
+-    """the post's mood: the plan's own word when it gave one, else what the words show when they show it clearly"""
++    """the post's mood: the plan's own word when it gave one (art_direction.keep_feeling), else what the words show when they show it clearly"""
+     post = ROOT / "studio/carousels" / slug
+-    m, said = mood(rj(post / "facts.json").get("facts", [])), rj(post / "plan.json").get("mood", "")
+-    return {**m, "mood": said, "second": m["mood"] if m["mood"] != said else m["second"], "from": "plan"} if said in MOODS else {**m, "from": "words"}
++    m, said = mood(rj(post / "facts.json").get("facts", [])), sound(rj(post / "carousel.json").get("feeling"))
++    return {**m, **said, "from": "plan"} if said else {**m, "from": "words"}
++
++
++def sound(said):
++    """the plan's {"mood", "second", "because"} when its mood is one of ours, else {}"""
++    said = said if isinstance(said, dict) else {}
++    word = lambda k: re.sub(r"[^a-z]", "", str(said.get(k) or "").lower())  # noqa: E731
++    if word("mood") not in MOODS:
++        return {}
++    return {"mood": word("mood"), "second": word("second") if word("second") in MOODS and word("second") != word("mood") else "",
++            "because": " ".join(str(said.get("because") or "").split())[:120]}
+ 
+ 
+ def cards(path=None):
+diff --git a/engine/cold_read.py b/engine/cold_read.py
+index b9633a2a..1f7c2fa5 100644
+--- a/engine/cold_read.py
++++ b/engine/cold_read.py
+@@ -407,7 +407,8 @@ def merge(results):
+     for k in ("freshness", "desk", "motion"):
+         data.pop(k, None)
+     second = (mend(results[1]) or {}) if len(results) > 1 else {}
+-    return {**data, **{k: second[k] for k in ("freshness", "desk", "motion") if isinstance(second.get(k), dict)}}
++    kept = second.get("picture_choice")                      # asked only after a corrected picture (art_direction.ask_choice)
++    return {**data, **{k: second[k] for k in ("freshness", "desk", "motion") if isinstance(second.get(k), dict)}, **({"picture_choice": kept} if isinstance(kept, list) else {})}
+ 
+ 
+ def ask_inline(slug, both):
+diff --git a/engine/edition_plan.py b/engine/edition_plan.py
+index 05e9a1d1..37c682d8 100644
+--- a/engine/edition_plan.py
++++ b/engine/edition_plan.py
+@@ -129,6 +129,11 @@ def format_note(slug):
+ 
+ 
+ def rules(slug):
++    import art_direction
++    return story_rules(slug) + art_direction.ask_feeling(slug)          # nothing while its switch is off
++
++
++def story_rules(slug):
+     if closing(slug):
+         return CLOSE_RULES.format(key=flow().KEY, room=room())
+     if not asks(slug):
+@@ -356,6 +361,8 @@ def plain_who(slides, companies):
+ 
+ 
+ def apply(slug, plan, spec):
++    import art_direction
++    art_direction.keep_feeling(slug, plan, spec)
+     f = flow()
+     slides = spec["slides"]
+     if closing(slug):
+diff --git a/engine/recheck.py b/engine/recheck.py
+index ef336994..dd1eb45a 100644
+--- a/engine/recheck.py
++++ b/engine/recheck.py
+@@ -218,6 +218,12 @@ def parts(slug, job, attached):
+                              rest="; ".join(sameness.name(L, e) for e in sameness.resting(slug)) or "(none)")
+         more.append(("Recent posts", recent))
+         keys.append("freshness")
++    import art_direction
++    choice, first_pictures = art_direction.ask_choice(slug, job["pictures"], attached)          # nothing while its switch is off
++    if choice:
++        rest += choice
++        more += first_pictures
++        keys.append("picture_choice")
+     pack = cold_read.desk_pack(slug)
+     rest += reviewer_words.desk(DESK, slug).format(these=these, changes=since(slug, job) + own_words(job), asked=asked_before(job["old"], n, printed_now(d, n)),
+                         pack=": the pack is at the end of this message" if attached else f": now Read {rel(pack)}")
+@@ -367,6 +373,10 @@ def run(slug, job):
+     paid_calls.settle(d, [key], bool(new.get("desk") or job.get("clip")))
+     for x in [] if job.get("clip") else answered_beside(job["old"], new, job["changed"]):
+         print(x)
++    if new.get("picture_choice"):                        # before the review is saved: it speaks of the slides as they are printed
++        import art_direction
++        for x in art_direction.choose(slug, new["picture_choice"], job["pictures"]):
++            print(x)
+     data, reader = with_clip(job["old"], new) if job.get("clip") else merged(job["old"], new, job), reply.get("model", "claude")
+     cold_read.standing_motion(slug, data)
+     bad = judge(slug, data, reader, cold_read.save(slug, data, reader))
+diff --git a/engine/repair_round.py b/engine/repair_round.py
+index 3f0d21c0..2ebf98c0 100644
+--- a/engine/repair_round.py
++++ b/engine/repair_round.py
+@@ -599,6 +599,8 @@ def new_picture(slug, n, refused):
+     spec = slide_build.load(slug)
+     got = spec["slides"][n - 1].get("seedreamAssets")
+     if got and got != old.get("seedreamAssets"):
++        import art_direction
++        art_direction.remember(slug, n, old, refused)          # nothing while its switch is off
+         return ""
+     spec["slides"][n - 1] = old
+     slide_build.save(slug, spec)
+diff --git a/engine/test_plan_feeling.py b/engine/test_plan_feeling.py
+new file mode 100644
+index 00000000..f913adf2
+--- /dev/null
++++ b/engine/test_plan_feeling.py
+@@ -0,0 +1,170 @@
++"""The feeling travels from the plan to the shortlist and is checked by the creative call; a stock scene is never the fallback; the first
++picture can win over the corrected one. No model is called."""
++import json
++
++import pytest
++
++import art_direction as D
++import artwork_shortlist as S
++import artwork_tone as T
++import cold_read
++import edition_plan as ep
++import recheck
++from test_recheck import FIRST, GOOD, SLUG, post  # noqa: F401
++
++FACTS = [{"id": "F01", "status": "OK", "text": "Alpha Bank froze the accounts of 4,000 customers on 5 January 2099"}]
++
++
++@pytest.fixture
++def desk(tmp_path, monkeypatch):
++    for m in (D, T):
++        monkeypatch.setattr(m, "ROOT", tmp_path)
++    monkeypatch.setattr(D, "on", lambda name, slug: True)
++    d = tmp_path / "studio/carousels/x"
++    d.mkdir(parents=True)
++    (d / "facts.json").write_text(json.dumps({"facts": FACTS}))
++    return d
++
++
++def test_off_the_plan_is_asked_nothing_and_keeps_nothing():
++    spec = {"slides": []}
++    D.keep_feeling("x", {"feeling": {"mood": "alarm"}}, spec)
++    assert D.ask_feeling("x") == "" and spec == {"slides": []} and ep.rules("premarket-2099-01-05") == ep.story_rules("premarket-2099-01-05")
++    assert D.ask_choice("x", [4], True) == ("", [])
++
++
++def test_the_plans_word_reaches_the_shortlist(desk):
++    assert all(m in D.ask_feeling("x") for m in T.MOODS)
++    spec = {"slides": []}
++    D.keep_feeling("x", {"feeling": {"mood": "Alarm.", "second": "ruling", "because": "customers cannot reach their money"}}, spec)
++    (desk / "carousel.json").write_text(json.dumps(spec))
++    got = T.known("x")
++    assert (got["mood"], got["second"], got["from"]) == ("alarm", "ruling", "plan")
++    assert "calls this news alarm" in D.feeling_line(got) and T.NEVER["alarm"] in D.feeling_line(got)
++
++
++@pytest.mark.parametrize("said", [None, "alarm", {}, {"mood": "gloomy"}, {"mood": None}])
++def test_no_word_or_a_strange_one_is_never_a_problem(desk, said):
++    spec = {}
++    D.keep_feeling("x", {"feeling": said}, spec)
++    (desk / "carousel.json").write_text(json.dumps(spec))
++    assert spec == {} and T.known("x")["from"] == "words"
++
++
++def test_the_creative_call_can_overrule_the_plan_and_a_wrong_reference_is_dropped(desk, monkeypatch):
++    (desk / "carousel.json").write_text(json.dumps({"feeling": {"mood": "triumph"}}))
++    monkeypatch.setattr(T, "cards", lambda: {"p1": {"tone": ["celebratory"], "playful": 4}, "p2": {"tone": ["sombre"], "playful": 1}})
++    order = {"medium": "Photograph", "view": "eye level", "shows": "a locked door", "relations": ["one door"], "visible": ["the door"], "never": []}
++    opts = [{"id": i, "approach": a, "art": {"order": dict(order), "ref": [f"studio/artwork/bm-{r}/01.jpg"]}} for i, a, r in (("a", "reference", "p1"), ("c", "hybrid", "p2"))]
++    reply = {"color": {}, "cover_spec": {"mood": "alarm", "options": opts}}
++    done = D.answer(reply, "x")
++    assert reply["feeling"] == {"plan": "triumph", "words": "", "creative": "alarm", "agree": False, "left_out": ["p1"]}
++    assert opts[0]["approach"] == "direction" and not opts[0]["art"]["ref"] and opts[1]["art"]["ref"] and any("does not suit alarm" in x for x in done)
++    D.keep("x", reply)
++    assert json.loads((desk / "picture-orders.json").read_text())["feeling"]["agree"] is False
++
++
++def test_every_mood_has_its_line():
++    assert set(T.NEVER) == set(T.MOODS)
++
++
++def rows(n=40):
++    media = ("photo", "print", "craft", "illustration")
++    return [{"id": f"p{i}", "medium": media[i % 4], "composition": f"c{i % 9}", "suits": ["rise"] if i % 3 else [], "shows": []} for i in range(n)]
++
++
++def test_with_a_feeling_the_same_pictures_do_not_come_back_every_time():
++    R, facts, cards = rows(), [{"status": "OK", "text": "Alpha shares rose 5% on Monday"}], {}
++    for i, r in enumerate(R):
++        cards[r["id"]] = {"tone": ["confident"] if i % 5 < 3 else ["sombre"], "playful": 1, "polish": 3}
++    past, m = [], {"mood": "gain", "second": ""}
++    for k in range(6):
++        got = S.pick(R, f"s{k}", facts, past, mood=m, cards=cards)["pictures"]
++        assert len(got) == 6 and not any(cards[x["id"]]["tone"] == ["sombre"] for x in got)
++        assert len({x["medium"] for x in got}) >= 2
++        past.append([x["id"] for x in got])
++    assert len({i for ids in past for i in ids}) >= 18                    # 24 fit at all
++
++
++@pytest.mark.parametrize("art,heading,stock", [
++    ("A stock exchange trading floor with screens out of focus: shows the market", "Alpha's debt fell", True),
++    ("Bombay Stock Exchange building facade", "Three IPOs open", True),
++    ("The National Stock Exchange building: the business being valued", "NSE's own shares go on sale", False),
++    ("Reserve Bank of India building: the central bank responsible", "RBI cut its rate", False),
++    ("Bank staff across a meeting table in an office: a talk", "Alpha Bank cut its rate", True),
++    ("Gold bangles in a pawnbroker's tray: the loan's security", "Gold loans doubled", False),
++    ("An Indian port handling imported cargo: the trade behind it", "Imports rose", False)])
++def test_a_scene_that_fits_any_market_story(art, heading, stock):
++    assert bool(D.stock_scene({"artFact": art, "heading": heading})) == stock
++
++
++def test_such_a_scene_becomes_a_page_of_type_at_most_three_times(desk):
++    (desk / "cover-strategy.md").write_text("SLIDE 2: SCALE | this line does not work\n")
++    (desk / "color.json").write_text(json.dumps({"tokens": {}, "accent": "#8C1546", "counter": "#0F6E5C", "ground": "#F3E9D8"}))
++    slides = [{"type": "cover"}] + [{"type": "clip", "block": "para", "heading": f"Heading {n}", "copy": ["Body"], "art": "A trading floor: the market"} for n in range(2, 7)] + [{"type": "end"}]
++    spec = {"slides": slides}
++    done = D.prepare("x", spec)
++    typed = [n for n, s in enumerate(slides, 1) if s.get("drawn") == "TYPE ONLY"]
++    assert typed == [2, 3, 4] and sum("set in type" in x for x in done) == 3 and sum("LOOK AT THIS" in x for x in done) == 2, done
++    again = D.prepare("x", spec)
++    assert [n for n, s in enumerate(slides, 1) if s.get("drawn")] == typed and not any("set in type" in x for x in again)
++
++
++@pytest.fixture
++def bought_again(post, monkeypatch, tmp_path):  # noqa: F811
++    import repair_round
++    import slide_build
++    monkeypatch.setattr(D, "ROOT", tmp_path)
++    monkeypatch.setattr(D, "on", lambda name, slug: True)
++    monkeypatch.setattr(slide_build, "ROOT", tmp_path)
++    monkeypatch.setattr(slide_build, "load", lambda slug: json.loads((post.d / "carousel.json").read_text()))
++    monkeypatch.setattr(slide_build, "save", lambda slug, spec: (post.d / "carousel.json").write_text(json.dumps(spec)))
++    monkeypatch.setattr(repair_round, "compose_slides", lambda slug, nums: "")
++    picture = lambda: json.loads((post.d / "carousel.json").read_text())["slides"][3]["seedreamAssets"][0]  # noqa: E731
++    monkeypatch.setattr(repair_round, "render", lambda slug: (post.d / "out/04.png").write_bytes(b"with " + picture().encode()))
++    for x in ("first", "second"):
++        (tmp_path / f"{x}.jpg").write_bytes(x.encode())
++    cold_read.save(SLUG, FIRST)
++    spec = json.loads((post.d / "carousel.json").read_text())
++    old = {**spec["slides"][3], "art": "one", "seedreamAssets": ["first.jpg"]}
++    spec["slides"][3] = {**old, "art": "two", "seedreamAssets": ["second.jpg"]}
++    (post.d / "carousel.json").write_text(json.dumps(spec))
++    (post.d / "out/04.png").write_bytes(b"with second.jpg")
++    D.remember(SLUG, 4, old, "desk: the hand has six fingers")
++    post.picture, post.old = picture, json.loads((post.d / "cold-read.json").read_text())
++    return post
++
++
++def job(p):
++    return {"changed": [4], "own": [], "pictures": [4], "old": p.old, "clip": False}
++
++
++def test_the_look_that_is_bought_anyway_can_put_the_first_picture_back(bought_again):
++    p = bought_again
++    p.answer = {**GOOD, "picture_choice": [{"slide": 4, "keep": "first", "why": "it shows the locked door"}]}
++    recheck.run(SLUG, job(p))
++    assert len(p.sent) == 1 and "six fingers" in p.sent[0] and "first.jpg" in p.sent[0]
++    assert p.picture() == "first.jpg"
++    rec = json.loads((p.d / "cold-read.json").read_text())
++    assert rec["export"] == cold_read.export_hash(p.d) and "picture_choice" not in rec             # the review is bound to what is printed
++    assert not D.to_choose(SLUG, [4])                                                           # asked once
++
++
++@pytest.mark.parametrize("said", [None, [], [{"slide": 4, "keep": "new", "why": "x"}], [{"slide": 5, "keep": "first"}], ["first"]])
++def test_otherwise_the_new_picture_stays(bought_again, said):
++    p = bought_again
++    p.answer = {**GOOD, **({"picture_choice": said} if said is not None else {})}
++    recheck.run(SLUG, job(p))
++    assert p.picture() == "second.jpg"
++
++
++def test_a_first_picture_the_audit_refuses_is_taken_out_again(bought_again, monkeypatch):
++    p = bought_again
++    monkeypatch.setattr(cold_read, "audit_gate", lambda d: ["Spacing"] if p.picture() == "first.jpg" else [])
++    assert "could not go back" in D.choose(SLUG, [{"slide": 4, "keep": "first", "why": "x"}], [4])[0] and p.picture() == "second.jpg"
++
++
++def test_a_picture_recent_posts_already_showed_never_comes_back(bought_again):
++    D.choice_file(SLUG).unlink()
++    D.remember(SLUG, 4, {"seedreamAssets": ["first.jpg"]}, "seen in recent posts: do not show coins")
++    assert not D.choice_file(SLUG).exists()
+diff --git a/studio/artwork/tone.json b/studio/artwork/tone.json
+index d4be2794..e4e848b5 100644
+--- a/studio/artwork/tone.json
++++ b/studio/artwork/tone.json
+@@ -24,8 +24,7 @@
+    "abstract": 3,
+    "polish": 4,
+    "world": "motor sport",
+-   "lesson": "speed drawn as streaks behind a small sharp subject"
+-  },
++   "lesson": "speed drawn as streaks behind a small sharp subject", "avoid": ["strain", "alarm"]},
+   "20261126-205945-shots": {
+    "tone": [
+     "tense",

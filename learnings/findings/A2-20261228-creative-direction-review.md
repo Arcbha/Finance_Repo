@@ -4,14 +4,14 @@ title: CREATIVE-DIRECTION-REVIEW
 area: engine/creative_director.py
 severity: P1
 category: editorial
-main_commit: 02e831b689d2d0505f2330a9770cb9c534b27f77
+main_commit: f0d06a051f4864013d47f0e577522dfa3616c9aa
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-29T08:25:27+00:00
-revision: 13
+updated: 2026-12-29T10:29:20+00:00
+revision: 14
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, twelfth milestone, 29 December 2026: the integration is ready for review on the branch claude/project-thread-1kyqit, behind four switches that are off (see "Twelfth round"). Before it: the interior-slide trial has run, two of its storyboards now have real bought pictures (one medium, and mixed media), and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, thirteenth milestone, 29 December 2026: the feeling now comes from the existing planning call, tested with three approved Opus calls (see "Thirteenth round"); all code is on the branch claude/project-thread-1kyqit, commit f6fb5c15, behind four switches that are off. Before it: the interior-slide trial has run, two of its storyboards now have real bought pictures (one medium, and mixed media), and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -137,7 +137,24 @@ Twelfth round (actual saved facts, posts, answers and bought pictures; offline; 
 - Attribution over 50 posts: two flagged lines, both true hits, evening-2026-12-26-v2 slides 3 and 4 (lenders' proposals told as RBI weighing them; the fact pack dropped that RBI has committed to nothing).
 - The 15 test pictures: about $0.284, 10 first and 5 corrections, no failures or automatic retries, 10 used. The limits (3 cover pictures, 1 correction a slide, 2 a post, $0.20 a post) would have refused one.
 
+Thirteenth round (three real Opus calls on actual saved facts; the rest offline; no picture bought):
+- Codex's finding was right and larger than stated: artwork_tone.known read a plan.json that production never writes, so a named feeling could not reach the shortlist at all.
+- Now, behind 30_creative_approaches: edition_plan.rules adds one question to the planning call that is made anyway (key "feeling"; ten words, a second and a reason). edition_plan.apply saves it in carousel.json, artwork_tone.known reads it before the six are picked, the creative brief states it with one line on what such a picture must not suggest, and the creative call writes its own word. When the words differ, code drops a reference that is wrong for the creative call's word; that option becomes story-led. No answer, or a strange word, falls back to the shortlist without feeling and never causes a second call.
+- Limit of the trial: the real planner is Sol or Sonnet and was NOT asked. In call 1 Opus answered the planner's own question for the two other stories, as a stand-in.
+- Stories: evening-2026-12-10 (Tata Sons and the RBI), midday-2026-12-11 (jewellers after the gold fall), midday-2026-12-08 (bulk Scotch at customs). My own judgement of their feeling was committed before the calls (feeling-mine.json). Tokens 23,216, 22,409 and 21,732, together 67,357. No retry. Answers unedited in feeling-answers.json.
+- Feeling: Opus's first word equals mine in 3 of 3 (ruling, strain, wait); the second word never does. In calls 2 and 3 Opus confirmed the word it was given, which it may simply have followed. Three stories do not prove a rate.
+- Shortlists, 18 places each, judged on shuffled sheets by one person: without feeling 5 suit, 9 neutral, 4 wrong, 18 different pictures; automatic 9, 7, 2, 17 different; my own feeling 9, 9, 0, 16 different. For the jewellers the automatic list was WORSE than the original (2 wrong against 0): a festival racing poster and an angry red face, both only "tense". For Tata Sons the call itself saw the original list; its automatic list was computed afterwards.
+- After the trial, so not counted above: a loss no longer accepts a confrontational picture, and the festival poster is marked as wrong for losses. With that the jewellers get no wrong picture.
+- Use of the references: in all three reference-led options the reference shaped idea, arrangement and making (3 of 3; the earlier audit found 9 of 35). One of those three pictures was in the automatic list only.
+- Six cover ideas use six ways of making (painted collage, paper set, gouache, miniature set, folded paper, documentary photograph with one surreal element); none is dark. They are ideas, not finished pictures.
+- Opus wrote 11 CHECK lines. Several are right about our own decks: the facts given do not support "most owners want to stay private" (Tata Sons slide 4), the suspended holder (slide 5) or "the cost reaches the blend" (Scotch slide 5). The first two rest on facts the desk had marked single source.
+- Variety on the 25 audited stories, now in 40 different orders because one order is luck: without feeling 80 different pictures on average, last round 60, now 72. Suitable share of the judged places 39, 47 and 46%; wrong 13, 2 and 2%. Judged share of places 58, 84 and 77%, so the wrong share without feeling is understated; the full audit found 44 of 150. The same picture in two stories running: 5, 12 and 5 times.
+- How: a picture weighs less each time it was offered in the last 24 shortlists (TIRED), the rare-medium and unexpected places take only pictures that speak for the feeling (SPEAKS), and the unexpected place takes an arrangement none of the others has.
+- First or corrected picture: engine/art_direction.py remember, ask_choice, choose. The second look that is bought anyway sees both pictures and may keep the first. Code then puts it back, renders and audits again before the review is saved, or returns to the new one if a check fails. A picture refused as a repeat never returns. When most slides changed, the full review runs instead and the newest picture stays. Tested with a stand-in reviewer only.
+- Unrelated fallback: when the creative call orders nothing for a slide and the plan's picture is a trading screen, office, skyline or an exchange building on a story that is not about the exchange, the slide is set in type, at most three a post. 95 of 526 planned pictures in December match a wider word search for such scenes. From the fourth on the picture is still bought, with a printed warning. In the IPO rehearsal the exchange building on slide 2 is gone. The other post's picture seen there in round twelve came from the rehearsal tool, not from production.
+
 ## Reproduction
+Thirteenth round: on the branch, `python3 studio/benchmarks/creative-trial/feeling.py prepare WORK` makes the first brief (commit of feeling-start.txt; the code has moved on since, so its fingerprints refuse newer code). The patch feeling-from-the-plan.patch is the round's change against the twelfth round.
 Sixth round: trial-answers.json holds the three answers. Pass each through creative_director.extract, offered_ids, normalize and problems, and its strategy through inner_slides.plan.
 
 Fifth round: apply the three patches, then `python3 engine/inner_slides.py <post folder>` says what each SLIDE line would do and how many pictures need not be bought; `python3 engine/cover_layouts.py spec.json color.json facts.json out/` checks a cover spec and writes its page. slide-lines.json holds the four stories' lines and covers.json the four cover specs.
@@ -231,10 +248,12 @@ Offline test before use: hide the newest third of the ratings, learn from the re
 Measured in the trial: creative tokens 2% lower, inside normal variation, and one inner picture in 18 saved, under $0.01 a post. The earlier estimate of $0.05 is withdrawn. Tokens level for the creative call, slightly lower for DeepSeek. The fourth round's 3% smaller input is an estimate from a fit, not a measured call.
 
 ## Risks
+Thirteenth round: the real planner has never been asked for a feeling; a wrong one steers all six references, and the creative call can only drop a reference, not see others. Opus may follow the word it is given. All suitability figures are one person's.
 Twelfth round: a story-led cover may name no saved picture when switch 30 is on, which loosens gate "Artwork 60/40" for that case; only correct tone cards help; variety falls; about 850 more input tokens in the creative call. Opus has never been asked in the new form.
 New templates may cause more layout repairs at first. Data-led posts can become a habit of their own and are cooler than the illustrated covers. Labels are one reader's judgement. Sample photos need licence and credit confirmed before any published use.
 
 ## Tests
+Thirteenth round: 26 new tests in engine/test_plan_feeling.py. Full suite 2,784 pass, 1 fails (test_lean_roles.py::test_switch_is_one_post, on main too); rules_check passes. Both carousels pass every stage in engine/rehearse.py with the switches on, 73 of 73 audit rows each (hand-written creative answers, stand-in review, no purchase). Switches off: 1,431 of 1,431 outputs over the December posts equal main's.
 Twelfth round: On the final code 2,758 tests pass and one fails, test_lean_roles.py::test_switch_is_one_post, which fails on main too. carousel_replay.py cases 327 of 327, faults 17 of 17, sessions 10 pass and 1 fails (postmarket-2026-12-21-v2 slide 6), word for word as on main. rules_check passes.
 Ninth round: 137 tests of the brief, shortlist, looks, concept check, placement, forms, layouts, inner slides, totals and false refusals pass, two of them new for the drawings. All five patches apply together on main. The full suite was not run.
 Sixth round: 90 tests of the brief, the shortlist, the layouts and the inner slides pass after the corrections, two of them new. Fifth round: 92 new tests pass (39 for the shortlist and totals, 8 for the brief, 45 for the layouts and inner slides), and the existing cover_build tests with them. The earlier modules are also checked for having no caller and that no call is made. The full suite was not run: only new files were added. The samples of the first two rounds were rendered offline and checked by eye. Proposed: replay ten saved stories with all switches off (output must be identical), then one switch at a time on saved answers, then five stories old and new, which is paid (about $1.10) and needs Archit's approval.

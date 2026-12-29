@@ -1,0 +1,1964 @@
+{
+ "about": "The three approved Opus calls of 29 December 2026, 67,357 tokens, no retry. shortlists: S suits it, N neutral, W wrong (one judge, pictures judged shuffled, before the three lists were set side by side). The automatic list is computed with the code the trial ran (commit of feeling-start.txt)",
+ "stories": {
+  "evening-2026-12-10": {
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11960,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 11254,
+    "output_tokens_details": {
+     "thinking_tokens": 5328
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 11960,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "seconds": 99,
+   "shortlists": {
+    "original": [
+     {
+      "id": "20261130-173110-shots-41",
+      "why": "idea",
+      "medium": "collage",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261128-191440-shots-39",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "full scene",
+      "judged": "N"
+     },
+     {
+      "id": "20261128-191440-shots-38",
+      "why": "idea",
+      "medium": "print",
+      "composition": "full scene",
+      "judged": "N"
+     },
+     {
+      "id": "20261207-172447-shots-21",
+      "why": "idea",
+      "medium": "photo",
+      "composition": "close",
+      "judged": "S"
+     },
+     {
+      "id": "20261128-191440-shots-13",
+      "why": "medium",
+      "medium": "3D",
+      "composition": "empty space",
+      "judged": "W"
+     },
+     {
+      "id": "20261130-173110-shots-16",
+      "why": "unexpected",
+      "medium": "illustration",
+      "composition": "empty space",
+      "judged": "W"
+     }
+    ],
+    "automatic": [
+     {
+      "id": "20261130-173110-shots-41",
+      "why": "idea",
+      "medium": "collage",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261207-172447-shots-21",
+      "why": "idea",
+      "medium": "photo",
+      "composition": "close",
+      "judged": "S"
+     },
+     {
+      "id": "20261128-191440-shots-11",
+      "why": "idea",
+      "medium": "photo",
+      "composition": "type-led",
+      "judged": "S"
+     },
+     {
+      "id": "20261128-191440-shots-38",
+      "why": "idea",
+      "medium": "print",
+      "composition": "full scene",
+      "judged": "N"
+     },
+     {
+      "id": "20261130-173110-shots-03",
+      "why": "medium",
+      "medium": "3D",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261207-172447-shots-29",
+      "why": "unexpected",
+      "medium": "print",
+      "composition": "pattern",
+      "judged": "N"
+     }
+    ],
+    "mine": [
+     {
+      "id": "20261130-173110-shots-41",
+      "why": "idea",
+      "medium": "collage",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261128-191440-shots-38",
+      "why": "idea",
+      "medium": "print",
+      "composition": "full scene",
+      "judged": "N"
+     },
+     {
+      "id": "20261207-172447-shots-21",
+      "why": "idea",
+      "medium": "photo",
+      "composition": "close",
+      "judged": "S"
+     },
+     {
+      "id": "20261128-191440-shots-11",
+      "why": "idea",
+      "medium": "photo",
+      "composition": "type-led",
+      "judged": "S"
+     },
+     {
+      "id": "20261130-173110-shots-03",
+      "why": "medium",
+      "medium": "3D",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261207-172447-shots-29",
+      "why": "unexpected",
+      "medium": "print",
+      "composition": "pattern",
+      "judged": "N"
+     }
+    ]
+   },
+   "answer": {
+    "color": {
+     "chosen_by": "colorist",
+     "signals": {
+      "move": "No price move; an order with a date on it",
+      "news": "Tata Sons must give the RBI its plan to list by 11 December 2026",
+      "brand": "No brand colour borrowed",
+      "sector": "Holding company under RBI supervision",
+      "moment": "Evening before the deadline, last clear light",
+      "hook_word": "answer"
+     },
+     "seeds": {
+      "from": "library",
+      "used": [
+       "p0461",
+       "p0008"
+      ],
+      "how": "The orchid of p0461 is lifted into a wide dusk sky and its purple deepened into a readable plum; the amber of p0008 is softened into lamplight on one small house, and its teal is darkened for shutters and shawls."
+     },
+     "theme": "Orchid dusk, one marigold house",
+     "accent": "#FFB238",
+     "accent_text": "#7E1F80",
+     "accent_hi": "#A83AA6",
+     "counter": "#0A565D",
+     "counter_text": "#0A565D",
+     "counter_hi": "#2C8790",
+     "gain": "#0A565D",
+     "loss": "#9C1F3A",
+     "ground": [
+      "#FCF6FA",
+      "#F3DDEB",
+      "#DCEBF0"
+     ],
+     "base": "#FCF6FA",
+     "type": "#1E1B4A",
+     "type_soft": "#45426B",
+     "scrim": "rgba(252,246,250,0.92)",
+     "hairline": "rgba(30,27,74,0.16)",
+     "roles": {
+      "dusk": {
+       "hex": "#E9B9DA",
+       "role": "The large calm sky and wall behind the words"
+      },
+      "marigold": {
+       "hex": "#FFB238",
+       "role": "The private house and its lamplight, the one warm thing"
+      },
+      "plum": {
+       "hex": "#7E1F80",
+       "role": "The tension word and key marks"
+      },
+      "teal": {
+       "hex": "#0A565D",
+       "role": "Closed shutters, doors and a few shawls"
+      },
+      "indigo": {
+       "hex": "#1E1B4A",
+       "role": "Type and the deepest shadows"
+      }
+     },
+     "chromeColors": {
+      "swipe": "#1E1B4A",
+      "wordmark": "#1E1B4A",
+      "date": "#1E1B4A",
+      "note": "Indigo chrome on every light ground"
+     },
+     "explainer": {
+      "ground": [
+       "#FCF6FA",
+       "#DCEBF0"
+      ],
+      "type": "#1E1B4A",
+      "type_soft": "#45426B",
+      "accent_role": "Plum marks what the RBI requires",
+      "counter_role": "Teal marks what the owners decide",
+      "hairline": "rgba(30,27,74,0.16)"
+     },
+     "seedream": "Wide even orchid-pink dusk sky, one marigold-yellow house with dark teal shutters, pale stone column, crowd in plum, teal, indigo and soft white shawls, warm low side light, clean clear colour, no brown cast",
+     "seedream_c": "Smooth orchid-pink wall and pale pink floor, tall dark teal double doors, one large soft-white paper leaf, a small marigold-yellow binding strip, clear evening side light, deep indigo shadows, no brown cast",
+     "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+     "slides": {
+      "1": {
+       "palette": {
+        "ground": "#E9B9DA",
+        "accent": "#FFB238"
+       },
+       "note": "Dusk sky holds the words; the house is the only marigold"
+      },
+      "2": {
+       "palette": {
+        "ground": "#FCF6FA",
+        "accent": "#7E1F80"
+       }
+      },
+      "3": {
+       "palette": {
+        "ground": "#DCEBF0",
+        "accent": "#0A565D"
+       }
+      },
+      "4": {
+       "palette": {
+        "ground": "#F3DDEB",
+        "accent": "#7E1F80"
+       }
+      },
+      "5": {
+       "palette": {
+        "ground": "#DCEBF0",
+        "accent": "#0A565D"
+       }
+      },
+      "6": {
+       "palette": {
+        "ground": "#FCF6FA",
+        "accent": "#7E1F80"
+       }
+      },
+      "7": {
+       "palette": {
+        "ground": "#F3DDEB",
+        "accent": "#0A565D"
+       }
+      },
+      "8": {
+       "palette": {
+        "ground": "#E9B9DA",
+        "accent": "#7E1F80"
+       }
+      }
+     },
+     "rhythm": "Full orchid on the cover and the close; pale pink, cool mist and near-white take turns between them, with marigold kept for the house and what belongs to it.",
+     "rejected": "Navy with gold (the usual finance look), a red alarm ground (nobody has lost money here), and the saturated blue of picture 1 (its arrangement is the lesson, not its colour).",
+     "approved": [
+      "#1E1B4A",
+      "#45426B",
+      "#7E1F80",
+      "#A83AA6",
+      "#0A565D",
+      "#2C8790",
+      "#9C1F3A",
+      "#FFB238",
+      "#E9B9DA",
+      "#FCF6FA",
+      "#F3DDEB",
+      "#DCEBF0"
+     ]
+    },
+    "cover_spec": {
+     "mood": "ruling",
+     "options": [
+      {
+       "id": "a",
+       "kind": "same-art",
+       "title": "The house everyone is looking at",
+       "idea": "A private company is a small shuttered house raised high on a column. The public it has been told to open to stands below, looking up and waiting.",
+       "beats": "See the lone bright house, find its shutters closed, then notice the crowd waiting for an answer.",
+       "alt": "A small marigold house with closed teal shutters stands on top of a tall stone column against a pink dusk sky, while a crowd in shawls looks up from below.",
+       "approach": "reference",
+       "art": {
+        "order": {
+         "medium": "Classical oil painting cut and placed as a clean collage on a flat painted sky, fine canvas grain",
+         "view": "From behind the crowd at ground level, looking up, far from the house",
+         "shows": "In the right quarter, a tall pale stone column carries one small marigold house with closed teal shutters. Along the bottom quarter, a dense crowd of present-day Indian women and men in shawls and loose cloaks, seen from behind, tilts their heads up towards it. The rest is open, even dusk sky.",
+         "relations": [
+          "One house only, standing on one column",
+          "The column is at least four times as tall as the house",
+          "The crowd fills the bottom quarter of the picture from edge to edge",
+          "The column and house stay inside the right quarter of the width"
+         ],
+         "visible": [
+          "The whole house with its roof and closed shutters",
+          "The column from its top down to the crowd",
+          "Heads tilted up, seen from behind"
+         ],
+         "never": [
+          {
+           "implies": "The company has already opened to public shareholders",
+           "so": "every shutter and the door of the house are fully closed, and no ladder or stair touches the column"
+          },
+          {
+           "implies": "An angry protest",
+           "so": "all hands are down and the people stand still and calm"
+          }
+         ]
+        },
+        "ref": [
+         "studio/artwork/bm-20261130-173110-shots-41/01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+       },
+       "label": {
+        "text": "10 December · Close",
+        "x": 60,
+        "y": 150,
+        "size": 28
+       },
+       "claim": {
+        "lines": [
+         "Tata Sons has",
+         "one day to",
+         "*answer* the RBI"
+        ],
+        "x": 60,
+        "y": 224,
+        "w": 704,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+       },
+       "form": "context",
+       "dek": {
+        "lines": [
+         "Its plan to list",
+         "is due 11 December."
+        ],
+        "x": 60,
+        "y": 552,
+        "w": 660,
+        "size": 44,
+        "ink": "type"
+       },
+       "coverTest": {
+        "mode": "own",
+        "language": {
+         "medium": "Classical oil painting used as collage",
+         "view": "Looking up from behind a crowd",
+         "kept": "The tall column at the right, the crowd along the bottom edge and the large empty sky for the words",
+         "fresh": "The raised figure becomes a shuttered private house, and the crowd becomes the public waiting for it to open"
+        },
+        "artwork": {
+         "chose": null,
+         "why": "Picture 1 already turns distance and height into authority, which suits a regulator's order to a closely held company. Its figure, words and blue are left behind.",
+         "taste": {
+          "from": "1",
+          "how": [
+           "concept",
+           "composition",
+           "technique"
+          ],
+          "took": "One small raised subject watched by a crowd below, set in a large calm sky, with classical painting cut into a modern layout"
+         }
+        }
+       },
+       "motion": {
+        "action": "The shawls and cloaks of the crowd across the bottom quarter billow gently to the right in the evening wind and settle back, in a slow repeating cycle.",
+        "still": "The sky behind the words, the column, the house and all text stay still."
+       },
+       "echo": {
+        "element": "The small marigold house with closed teal shutters",
+        "s3": "Its front door is seen close up, with a blank metal plate still bolted on."
+       }
+      },
+      {
+       "id": "c",
+       "kind": "wild",
+       "title": "The last leaf",
+       "idea": "One day is left, so one huge blank calendar leaf hangs across a pair of closed doors. The answer is not written and the doors have not opened.",
+       "beats": "See the giant single leaf, notice that it is blank, then see the closed doors behind it.",
+       "alt": "One very large blank paper leaf hangs from a torn calendar binding across tall closed teal doors, above a smooth pale pink floor.",
+       "approach": "direction",
+       "art": {
+        "order": {
+         "medium": "Photograph of a full-size handmade studio set, real paper and painted wood, soft evening side light",
+         "view": "Straight on at eye level, close to the doors",
+         "shows": "In the upper half, tall dark teal double doors stand closed in an orchid-pink wall. One enormous blank soft-white paper leaf hangs across both doors from a marigold binding strip with thin torn paper stubs along it. The lower half is a smooth, empty pale pink floor.",
+         "relations": [
+          "Exactly one paper leaf remains on the binding strip",
+          "The leaf is more than half as wide as the whole picture",
+          "The leaf crosses the line where the two doors meet",
+          "The empty floor fills the lower two fifths of the picture"
+         ],
+         "visible": [
+          "The whole blank leaf",
+          "The torn stubs on the binding strip",
+          "The closed line between the two doors"
+         ],
+         "never": [
+          {
+           "implies": "The answer has already been given",
+           "so": "the leaf is completely blank and still fixed to its binding"
+          },
+          {
+           "implies": "The listing has already happened",
+           "so": "the two doors are shut tight with no light between them"
+          }
+         ]
+        },
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 50%"
+       },
+       "label": {
+        "text": "10 December · Close",
+        "x": 60,
+        "y": 772,
+        "size": 28
+       },
+       "claim": {
+        "lines": [
+         "Tata Sons has",
+         "one day to",
+         "*answer* RBI"
+        ],
+        "x": 60,
+        "y": 842,
+        "w": 940,
+        "size": 132,
+        "ink": "type",
+        "emph": "accent_text"
+       },
+       "form": "headline",
+       "coverTest": {
+        "mode": "own",
+        "language": {
+         "medium": "Photograph of a handmade paper and wood set",
+         "view": "Straight on, close, at eye level",
+         "kept": "Nothing from the six; the deadline leads",
+         "fresh": "The days left become one door-sized leaf that is also the unwritten answer"
+        },
+        "artwork": {
+         "chose": null,
+         "why": "None of the six shows time running out without adding a creature or a comic mood, so the story leads and nothing is sent.",
+         "taste": {
+          "from": "none",
+          "how": [],
+          "took": "Nothing; this option is made from the deadline itself"
+         }
+        }
+       },
+       "motion": {
+        "action": "The lower edge of the huge paper leaf lifts slowly away from the doors in a draught and settles back, in a steady repeating cycle.",
+        "still": "The binding strip, the doors, the floor and all text stay still."
+       },
+       "echo": {
+        "element": "The single blank paper leaf",
+        "s3": "It lies unsigned on a counter beside a metal plate that remains bolted down."
+       }
+      }
+     ],
+     "chosen": "a",
+     "why": "Option a shows what is at stake, a private house facing the public, and gives slides 2 to 7 a place to enter. Option c shows the deadline faster but says less about listing. A leader's photograph was left out because no verified fact concerns a named person."
+    },
+    "strategy": "A closely held company has been told to open to public shareholders, so the cover shows a shuttered house on a column with the public waiting below; the closed shutters keep the answer open.\nSERIES: One private house, explored from outside to inside. Slide 2 cuts it open, slide 3 goes close to its door, slide 4 sits inside at the owners' table, slide 5 looks down on a meeting that cannot be called, and slide 7 shows two ways to let the public in. The orchid, teal and marigold world holds while view, distance and medium change.\nSLIDE 6: STEPS | Shareholders approve the plan; Tata Sons would list within six months\nSLIDE 8: CLOSE | The orchid dusk sky returns empty behind the words, with one thin plum line under the last sentence\nCHECK slide 2: the facts tie Tata Sons to the upper layer of lenders the RBI supervises; holding shares alone is not given as the reason it must list.\nCHECK slide 4: no verified fact says most owners want to stay private or that a minority wants an exit.\nCHECK slide 5: no verified fact covers a suspension, the Trusts or their power to call a meeting.\nCHECK slide 6: the approval and six months are verified; new shares or holders selling is not.\nCHECK slide 7: the facts say a plan is due by 11 December 2026, not that it will be made public that day or which route it will take.",
+    "orders": [
+     {
+      "slide": 2,
+      "approach": "hybrid",
+      "at": "lower",
+      "medium": "Classical oil painting used as collage, matching the cover",
+      "view": "Straight on at eye level, close, with the front wall removed",
+      "shows": "The marigold house is cut open like a doll's house. Inside are only plain shelves, and on the shelves stand many smaller closed houses in teal, plum and soft white. There are no machines, desks or goods anywhere.",
+      "relations": [
+       "One large house contains at least nine small houses",
+       "Every small house is less than a quarter as tall as the large one",
+       "Each small house stands on a shelf with clear space around it"
+      ],
+      "visible": [
+       "The outline of the large house",
+       "The small houses on their shelves"
+      ],
+      "never": [
+       {
+        "implies": "The holding company makes or sells goods itself",
+        "so": "the rooms hold only shelves and small houses, with bare floors"
+       },
+       {
+        "implies": "An exact number of companies held",
+        "so": "the lowest shelf runs out of the picture"
+       }
+      ],
+      "teaches": "A holding company's contents are other companies, not products of its own."
+     },
+     {
+      "slide": 3,
+      "approach": "hybrid",
+      "at": "upper",
+      "medium": "Classical oil painting used as collage, matching the cover",
+      "view": "Very close, at eye level, on the front door",
+      "shows": "The closed teal front door fills the picture. A blank pale metal plate is fixed to it with four large bolts. A wrench lies unused on the stone doorstep below.",
+      "relations": [
+       "One plate is held by exactly four bolts",
+       "All four bolts are fully screwed in",
+       "The wrench lies on the step and does not touch the door"
+      ],
+      "visible": [
+       "The whole blank plate",
+       "All four bolts",
+       "The wrench on the step"
+      ],
+      "never": [
+       {
+        "implies": "The registration was removed",
+        "so": "the plate sits flat on the door with every bolt in place"
+       }
+      ],
+      "teaches": "The registration stays attached, and the rules that come with it stay too."
+     },
+     {
+      "slide": 4,
+      "approach": "hybrid",
+      "at": "lower",
+      "medium": "Classical oil painting used as collage, matching the cover",
+      "view": "Inside the house, at the eye level of someone seated at the table",
+      "shows": "Unnamed adults in plain shawls sit along a long table in a lamplit room with teal shutters closed. Most face inward with their hands resting. Two others stand at the far shutters with their backs to the table.",
+      "relations": [
+       "Six people sit at the table and two stand",
+       "The two standing people face the shutters",
+       "The table runs out of the picture on the left"
+      ],
+      "visible": [
+       "The seated group",
+       "The two standing figures",
+       "The closed shutters"
+      ],
+      "never": [
+       {
+        "implies": "Somebody has already left or sold",
+        "so": "both standing people are still inside and the shutters are closed"
+       },
+       {
+        "implies": "An exact count of the owners",
+        "so": "the table continues beyond the edge of the picture"
+       }
+      ],
+      "teaches": "Owners of one company share a room but can want different things from a listing."
+     },
+     {
+      "slide": 5,
+      "approach": "direction",
+      "at": "full page",
+      "medium": "Photograph of a handmade paper and wood model",
+      "view": "From directly above",
+      "shows": "A round pale wooden table stands on an orchid-pink floor inside a ring of empty teal paper chairs. One marigold chair has a plum cord tied across its seat. At the centre of the table lies a brass handbell, its mouth wrapped in white cloth.",
+      "relations": [
+       "Eight chairs, only one of them marigold",
+       "Only the marigold chair has a cord across it",
+       "One bell lies at the centre of the table"
+      ],
+      "visible": [
+       "The full ring of chairs",
+       "The cord across the marigold chair",
+       "The wrapped bell"
+      ],
+      "never": [
+       {
+        "implies": "The meeting is taking place",
+        "so": "every chair is empty and the bell is wrapped"
+       },
+       {
+        "implies": "The holder has been removed for good",
+        "so": "the marigold chair keeps its place in the ring"
+       }
+      ],
+      "teaches": "One blocked seat can stop the whole meeting, because the call to gather never goes out."
+     },
+     {
+      "slide": 7,
+      "approach": "direction",
+      "at": "lower",
+      "medium": "Hand-cut layered paper illustration with real paper shadows",
+      "view": "Straight on, far enough away to see two whole houses",
+      "shows": "Two matching marigold paper houses stand side by side on a pale pink ground. The left one has the bare teal frame of one extra room beside it. The right one has no extra room, but one of its existing windows is outlined in plum with a key hanging below it.",
+      "relations": [
+       "Two main houses of equal size",
+       "Only the left house has an extra room frame",
+       "Only the right house has a key, and there is one key",
+       "A clear gap as wide as one door separates the two"
+      ],
+      "visible": [
+       "Both whole houses",
+       "The unfinished room frame",
+       "The hanging key"
+      ],
+      "never": [
+       {
+        "implies": "One route has already been chosen",
+        "so": "both houses are the same size and equally lit"
+       },
+       {
+        "implies": "New shares have already been issued",
+        "so": "the extra room is only an open frame with no walls or roof"
+       }
+      ],
+      "teaches": "New shares add to the company, while a holder's sale passes on a part that already exists."
+     }
+    ],
+    "feelings": {
+     "midday-2026-12-11": {
+      "mood": "strain",
+      "second": "",
+      "because": "Jewellers' shares and the value of their gold stock fell"
+     },
+     "midday-2026-12-08": {
+      "mood": "wait",
+      "second": "ruling",
+      "because": "Cargo can leave, but the final duty is undecided"
+     }
+    }
+   }
+  },
+  "midday-2026-12-11": {
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11243,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 11164,
+    "output_tokens_details": {
+     "thinking_tokens": 4993
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 11243,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "seconds": 95,
+   "shortlists": {
+    "original": [
+     {
+      "id": "20261128-191440-shots-32",
+      "why": "idea",
+      "medium": "photo",
+      "composition": "close",
+      "judged": "N"
+     },
+     {
+      "id": "20261128-191440-shots-23",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261207-172447-shots-27",
+      "why": "idea",
+      "medium": "type and graphic",
+      "composition": "centred",
+      "judged": "N"
+     },
+     {
+      "id": "20261130-173110-shots-23",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "diagonal",
+      "judged": "S"
+     },
+     {
+      "id": "20261130-173110-shots-33",
+      "why": "medium",
+      "medium": "craft",
+      "composition": "pattern",
+      "judged": "N"
+     },
+     {
+      "id": "20261128-191440-shots-18",
+      "why": "unexpected",
+      "medium": "photo",
+      "composition": "close",
+      "judged": "N"
+     }
+    ],
+    "automatic": [
+     {
+      "id": "20261130-173110-shots-23",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "diagonal",
+      "judged": "S"
+     },
+     {
+      "id": "20261207-172447-shots-27",
+      "why": "idea",
+      "medium": "type and graphic",
+      "composition": "centred",
+      "judged": "N"
+     },
+     {
+      "id": "20261128-191440-shots-23",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261126-180916-shots",
+      "why": "idea",
+      "medium": "photo",
+      "composition": "full scene",
+      "judged": "W"
+     },
+     {
+      "id": "20261130-173110-shots-33",
+      "why": "medium",
+      "medium": "craft",
+      "composition": "pattern",
+      "judged": "N"
+     },
+     {
+      "id": "20261128-191440-shots-34",
+      "why": "unexpected",
+      "medium": "type and graphic",
+      "composition": "close",
+      "judged": "W"
+     }
+    ],
+    "mine": [
+     {
+      "id": "20261130-173110-shots-23",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "diagonal",
+      "judged": "S"
+     },
+     {
+      "id": "20261128-191440-shots-23",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261207-172447-shots-27",
+      "why": "idea",
+      "medium": "type and graphic",
+      "composition": "centred",
+      "judged": "N"
+     },
+     {
+      "id": "20261130-173110-shots-39",
+      "why": "idea",
+      "medium": "type and graphic",
+      "composition": "centred",
+      "judged": "N"
+     },
+     {
+      "id": "20261130-173110-shots-32",
+      "why": "medium",
+      "medium": "craft",
+      "composition": "centred",
+      "judged": "N"
+     },
+     {
+      "id": "20261130-173110-shots-33",
+      "why": "unexpected",
+      "medium": "craft",
+      "composition": "pattern",
+      "judged": "N"
+     }
+    ]
+   },
+   "answer": {
+    "color": {
+     "chosen_by": "colorist",
+     "signals": {
+      "move": "Jewellers' shares and spot gold are all lower on 11 December 2026",
+      "news": "cheaper gold marks down stock a shop already holds",
+      "brand": "no single brand colour; Kalyan, PC Jeweller and Titan share the story",
+      "sector": "jewellery retail, so gold appears only as the metal itself",
+      "moment": "midday, flat overcast light",
+      "hook_word": "lose"
+     },
+     "seeds": {
+      "from": "library",
+      "used": [
+       "p0541",
+       "p0467"
+      ],
+      "how": "The slate, plum and rose of p0541 are cooled and deepened for type and loss; the blue and lilac of p0467 are thinned into pale overcast grounds. A muted metal gold is added for the jewellery alone."
+     },
+     "theme": "Overcast shop window: pale slate blue and dusk lilac, with dulled gold as the only warm thing",
+     "accent": "#D19A3A",
+     "accent_text": "#9A2F4A",
+     "accent_hi": "#C04A66",
+     "counter": "#2F6485",
+     "counter_text": "#2F6485",
+     "counter_hi": "#4E86A8",
+     "gain": "#1F6B57",
+     "loss": "#9A2F4A",
+     "ground": [
+      "#E9EDF4",
+      "#DCE4EE",
+      "#EFE6EE"
+     ],
+     "base": "#E9EDF4",
+     "type": "#1B2A3C",
+     "type_soft": "#45566B",
+     "scrim": "rgba(233,237,244,0.92)",
+     "hairline": "rgba(27,42,60,0.16)",
+     "roles": {
+      "overcast": {
+       "hex": "#C9D8E6",
+       "role": "wall behind the shelf on cover c"
+      },
+      "dusk": {
+       "hex": "#DDCBD9",
+       "role": "single tone of ground and jeweller on cover a"
+      },
+      "metal": {
+       "hex": "#D19A3A",
+       "role": "gold jewellery only, never type"
+      },
+      "wine": {
+       "hex": "#9A2F4A",
+       "role": "the tension word and every fall"
+      },
+      "slate": {
+       "hex": "#2F6485",
+       "role": "the shop: shelf, counter, trays"
+      }
+     },
+     "chromeColors": {
+      "swipe": "#1B2A3C",
+      "wordmark": "#1B2A3C",
+      "date": "#1B2A3C",
+      "note": "Dark slate chrome on every slide, since all grounds are pale"
+     },
+     "explainer": {
+      "ground": [
+       "#E9EDF4",
+       "#DCE4EE"
+      ],
+      "type": "#1B2A3C",
+      "type_soft": "#45566B",
+      "accent_role": "wine marks what lost value",
+      "counter_role": "slate marks what belongs to the shop",
+      "hairline": "rgba(27,42,60,0.16)"
+     },
+     "seedream": "Dusk lilac ground #DDCBD9, one continuous flat tone; the background figure in slightly deeper lilac of the same hue; muted gold #D19A3A only on the necklace; slate blue #2F6485 on the display bust; soft overcast light, no glitter",
+     "seedream_c": "Pale overcast blue wall #C9D8E6; slate blue painted shelf #2F6485; muted brushed gold #D19A3A on the bangles only; soft grey daylight from the left, gentle shadows, no sparkle, no warm brown",
+     "grade_vf": "eq=contrast=1.03:saturation=0.96:gamma=1.0,noise=alls=3:allf=t",
+     "slides": {
+      "1": {
+       "palette": {
+        "ground": "#C9D8E6",
+        "accent": "#9A2F4A"
+       },
+       "note": "Cover c wall; cover a uses #DDCBD9 instead"
+      },
+      "2": {
+       "palette": {
+        "ground": "#E9EDF4",
+        "accent": "#9A2F4A"
+       }
+      },
+      "3": {
+       "palette": {
+        "ground": "#DCE4EE",
+        "accent": "#2F6485"
+       }
+      },
+      "4": {
+       "palette": {
+        "ground": "#EFE6EE",
+        "accent": "#9A2F4A"
+       }
+      },
+      "5": {
+       "palette": {
+        "ground": "#DCE4EE",
+        "accent": "#2F6485"
+       }
+      },
+      "6": {
+       "palette": {
+        "ground": "#E9EDF4",
+        "accent": "#9A2F4A"
+       }
+      },
+      "7": {
+       "palette": {
+        "ground": "#EFE6EE",
+        "accent": "#2F6485"
+       }
+      },
+      "8": {
+       "palette": {
+        "ground": "#C9D8E6",
+        "accent": "#9A2F4A"
+       }
+      }
+     },
+     "rhythm": "Overcast blue opens and closes; pale slate and lilac alternate between. Wine leads where value is lost, slate where the shop's workings are explained.",
+     "rejected": "p0012 and p0028: black, navy and bright gold look like glamorous wealth. p0038 and p0540: earth grounds. p0016 and p0459: party colours on a loss.",
+     "approved": [
+      "#1B2A3C",
+      "#45566B",
+      "#E9EDF4",
+      "#DCE4EE",
+      "#EFE6EE",
+      "#C9D8E6",
+      "#DDCBD9",
+      "#D19A3A",
+      "#9A2F4A",
+      "#C04A66",
+      "#2F6485",
+      "#4E86A8",
+      "#1F6B57"
+     ]
+    },
+    "cover_spec": {
+     "mood": "strain",
+     "options": [
+      {
+       "id": "a",
+       "kind": "same-art",
+       "title": "The jeweller behind his stock",
+       "idea": "The necklace is solid and fully coloured while the jeweller who paid for it fades into the ground: the stock is all there, and its owner carries the loss.",
+       "beats": "See the necklace, then find the worried jeweller behind it, then read that Kalyan fell as gold slipped.",
+       "alt": "Illustration of a gold necklace on a slate display bust, with a seated jeweller behind it drawn faintly in the same lilac as the background.",
+       "approach": "reference",
+       "art": {
+        "order": {
+         "medium": "hand-painted gouache and ink illustration with visible brush grain",
+         "view": "eye level, medium distance, straight on",
+         "shows": "In the lower half, left of centre, a slate-blue display bust wears one broad traditional Indian gold necklace in full colour. Behind it to the right, an older Indian jeweller sits at a small counter, chin on hand, looking at the necklace, drawn only in a slightly deeper tone of the lilac ground. The upper half is plain lilac.",
+         "relations": [
+          "exactly one necklace and exactly one person",
+          "the display bust is about as tall as the seated jeweller",
+          "only the necklace and bust have full colour; the jeweller and counter share the ground's single hue"
+         ],
+         "visible": [
+          "the whole necklace",
+          "the whole display bust",
+          "the jeweller's face and resting hand"
+         ],
+         "never": [
+          {
+           "implies": "the shop is ruined or closed",
+           "so": "the jeweller sits upright at an intact, tidy counter"
+          },
+          {
+           "implies": "the gold has been sold or lost",
+           "so": "the necklace is complete and still on its bust"
+          }
+         ]
+        },
+        "ref": [
+         "studio/artwork/bm-20261128-191440-shots-23/01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+       },
+       "label": {
+        "text": "11 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28
+       },
+       "claim": {
+        "lines": [
+         "Kalyan *falls*",
+         "over 6% as",
+         "gold slips"
+        ],
+        "x": 60,
+        "y": 220,
+        "w": 940,
+        "size": 118,
+        "ink": "type",
+        "emph": "accent_text"
+       },
+       "form": "context",
+       "dek": {
+        "lines": [
+         "Low on 11 December,",
+         "against Thursday's close"
+        ],
+        "x": 60,
+        "y": 610,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+       },
+       "coverTest": {
+        "mode": "own",
+        "language": {
+         "medium": "gouache and ink illustration",
+         "view": "eye level, medium distance",
+         "kept": "one fully coloured object in front of a figure drawn in the ground's own tone",
+         "fresh": "the faded figure is the owner of the stock, so the fading carries the news"
+        },
+        "artwork": {
+         "chose": null,
+         "why": "Picture 3 is quiet enough for a loss and its two levels of presence separate the stock from the person who paid for it. Its drink, reader and lamp are left out.",
+         "taste": {
+          "from": "20261128-191440-shots-23",
+          "how": [
+           "composition",
+           "technique"
+          ],
+          "took": "A single solid object overlapping a tone-on-tone figure on one flat ground, with wide calm space around them"
+         }
+        }
+       },
+       "motion": {
+        "action": "A soft band of grey daylight passes slowly across the necklace and bust, dims, and returns in a steady cycle.",
+        "still": "The text fields, the lilac ground, the jeweller and the counter stay still."
+       },
+       "echo": {
+        "element": "the gold necklace on its slate display bust",
+        "s3": "It stands in the shop window, unsold, while a buyer outside looks at it and waits."
+       }
+      },
+      {
+       "id": "c",
+       "kind": "wild",
+       "title": "The shelf that bows",
+       "idea": "A jeweller's shelf is full and nothing is missing, yet it bows in the middle: the stock itself has become the strain.",
+       "beats": "See the full shelf, notice it bend, then read that cheaper gold took value off what sits on it.",
+       "alt": "Photograph of a handmade miniature shelf in slate blue, bowed in the middle under a row of seven gold bangles, against a pale blue wall.",
+       "approach": "direction",
+       "art": {
+        "order": {
+         "medium": "studio photograph of a handmade miniature set in painted card, wood and brushed brass",
+         "view": "straight on at shelf height, close",
+         "shows": "One long slate-blue shelf crosses the upper half of the frame, held by a bracket at each end and bowed downward in the middle. Seven plain gold bangles stand upright along it in small slate holders. The wall is pale overcast blue, and the lower half of the frame is bare wall.",
+         "relations": [
+          "exactly seven bangles on one shelf",
+          "the middle of the shelf hangs lower than its ends by half the height of a bangle",
+          "the shelf spans about four fifths of the frame's width"
+         ],
+         "visible": [
+          "the full length of the shelf",
+          "both end brackets",
+          "all seven bangles, whole"
+         ],
+         "never": [
+          {
+           "implies": "the shop has collapsed",
+           "so": "the shelf is one unbroken piece and both brackets hold firmly to the wall"
+          },
+          {
+           "implies": "gold has been sold, stolen or dropped",
+           "so": "all seven holders are filled and the wall below is bare"
+          }
+         ]
+        },
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 50%"
+       },
+       "label": {
+        "text": "11 December · Midday",
+        "x": 60,
+        "y": 736,
+        "size": 28
+       },
+       "claim": {
+        "lines": [
+         "Gold down about 2%.",
+         "Jewellers' shelves",
+         "*lose* value."
+        ],
+        "x": 60,
+        "y": 806,
+        "w": 965,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+       },
+       "form": "explain",
+       "dek": {
+        "lines": [
+         "Example: a 5% fall takes ₹5 lakh",
+         "off ₹1 crore of gold stock, before a sale."
+        ],
+        "x": 60,
+        "y": 1130,
+        "w": 965,
+        "size": 44,
+        "ink": "type"
+       },
+       "coverTest": {
+        "mode": "own",
+        "language": {
+         "medium": "photograph of a handmade miniature set",
+         "view": "shelf height, straight on, close",
+         "kept": "the idea that the thing holding the value is itself what bends",
+         "fresh": "a full shelf under strain in place of a price chart or a pile of gold"
+        },
+        "artwork": {
+         "chose": null,
+         "why": "The story leads and no picture is sent. Picture 1 only confirmed that one bent line can carry a fall; its bars, riders and figures are left out.",
+         "taste": {
+          "from": "20261130-173110-shots-23",
+          "how": [
+           "concept"
+          ],
+          "took": "A straight, orderly form that turns into a downward curve"
+         }
+        }
+       },
+       "motion": {
+        "action": "The long shelf slowly bows a little deeper in the middle and eases back, carrying its bangles with it, in a steady repeating cycle.",
+        "still": "The text fields, the wall and both end brackets stay still."
+       },
+       "echo": {
+        "element": "the bowed slate-blue shelf with its gold bangles",
+        "s3": "It stands full inside the shop window while a buyer waits outside with her purse closed."
+       }
+      }
+     ],
+     "chosen": "c",
+     "why": "The shelf is the subject of the story, and its bend shows strain at phone size without a chart, a crash or a show of wealth. It also shows that no gold is missing, which is the point readers are most likely to get wrong. Option a is quieter and centres on Kalyan."
+    },
+    "strategy": "A full shelf that bows tells the news in one look: the gold is all still there, but holding it has become the strain.\nSERIES: Slides 2 to 8 are one handmade miniature jewellery shop in slate blue, pale daylight and dull brass, photographed as a set. The feature moves from the measured falls to the shop window, a tray from above, the delivery counter, a close look at leased gold and one bangle in dust, so distance and view change while the materials stay.\nNo leader face: Kalyan and PC Jeweller fell most, while Tata's Titan slipped only about 1%, so a Tata leader would mislead.\nSLIDE 2: SCALE | Kalyan Jewellers = more than 6%; PC Jeweller = about 6%; Spot gold = about 2%; Titan = about 1%\nSLIDE 8: CLOSE | the shelf from the cover returns, still full, and the reader now knows to ask what the stock on it is worth\nCHECK slide 2: \"The shops fell harder than the metal\" holds for Kalyan and PC Jeweller but not for Titan, which fell about 1% against about 2% for gold. Say \"Two of three jewellers fell harder than gold\".\nCHECK slide 3: no verified fact says buyers are waiting. Word it as something buyers may do.\nCHECK slide 5: that new gold costs the shop less is reasoning from F2, not a reported fact. \"Costlier today\" is unclear and needs plainer words.\nCHECK slide 6: F5 says Titan leases some gold, not that leasing caused its smaller fall. Do not link the two as cause.\nCHECK slide 7: the three things to watch are editorial suggestions, not verified facts.",
+    "orders": [
+     {
+      "slide": 3,
+      "approach": "hybrid",
+      "at": "lower",
+      "medium": "studio photograph of a handmade miniature set in painted card, wood and brushed brass",
+      "view": "eye level from the street, medium distance",
+      "shows": "A small slate-blue jewellery shop window with one full shelf of gold bangles inside. Outside on the left, a miniature Indian woman in a plain sari stands looking in, her closed purse held in both hands. Inside on the right, the jeweller stands behind his counter.",
+      "relations": [
+       "exactly two people, one on each side of the glass",
+       "one shelf holding seven bangles",
+       "the woman stands about one arm's length from the glass"
+      ],
+      "visible": [
+       "the woman and her closed purse",
+       "the jeweller",
+       "the full shelf"
+      ],
+      "never": [
+       {
+        "implies": "a sale is taking place",
+        "so": "the purse is closed and the glass stands between the two people"
+       },
+       {
+        "implies": "the shop has shut",
+        "so": "the shop is lit and its door stands open"
+       }
+      ],
+      "teaches": "Waiting costs the buyer nothing, while the shop goes on holding gold it has already bought."
+     },
+     {
+      "slide": 4,
+      "approach": "direction",
+      "at": "lower",
+      "medium": "studio photograph of a handmade miniature set in painted card and brushed brass",
+      "view": "from directly above",
+      "shows": "A slate-blue jeweller's tray on a pale lilac surface holds twenty identical plain bangles in a neat grid of four rows of five. Nineteen are dull brushed gold. The one at the lower right has turned pale grey but sits in its place like the others. Soft overcast daylight.",
+      "relations": [
+       "four rows of five bangles, twenty in all",
+       "exactly one bangle is grey and nineteen are gold",
+       "all twenty bangles are the same size"
+      ],
+      "visible": [
+       "the whole tray",
+       "all twenty bangles",
+       "the single grey bangle"
+      ],
+      "never": [
+       {
+        "implies": "gold was stolen or sold",
+        "so": "the grey bangle is whole and every place in the tray is filled"
+       }
+      ],
+      "teaches": "A 5% fall equals the value of one piece in every twenty, though every piece is still there."
+     },
+     {
+      "slide": 5,
+      "approach": "hybrid",
+      "at": "lower",
+      "medium": "studio photograph of a handmade miniature set in painted card, wood and brushed brass",
+      "view": "eye level at the shop's counter, close",
+      "shows": "A slate-blue counter seen from the front. On the left, an open plain delivery box holds one new gold bangle in tissue. On the right, an identical bangle stands in a holder on a short shelf. The jeweller's two hands rest on the counter between them.",
+      "relations": [
+       "exactly two bangles, identical in size and design",
+       "one bangle is in the box and one is on the shelf",
+       "the hands are midway between the two"
+      ],
+      "visible": [
+       "the open box with its bangle",
+       "the shelf with its bangle",
+       "both hands"
+      ],
+      "never": [
+       {
+        "implies": "the older gold is damaged or less pure",
+        "so": "both bangles have the same finish and colour"
+       }
+      ],
+      "teaches": "The two pieces are the same metal; what differs is when the shop paid for each."
+     },
+     {
+      "slide": 6,
+      "approach": "hybrid",
+      "at": "lower",
+      "medium": "studio photograph of a handmade miniature set in painted card, wood and brushed brass",
+      "view": "close, slightly above counter height",
+      "shows": "Four gold bangles stand in a row on a slate-blue counter. The one on the far right carries a blank white price tag, and a wine-coloured ribbon runs from it to a small closed metal safe at the right edge. The other three have no tag or ribbon.",
+      "relations": [
+       "exactly four bangles in one row",
+       "only one bangle has a tag and a ribbon",
+       "the ribbon joins that bangle to the safe"
+      ],
+      "visible": [
+       "all four bangles",
+       "the blank tag",
+       "the ribbon from end to end",
+       "the small safe"
+      ],
+      "never": [
+       {
+        "implies": "all of the company's gold is leased",
+        "so": "three of the four bangles have no ribbon"
+       },
+       {
+        "implies": "the price is already fixed",
+        "so": "the tag is completely blank"
+       }
+      ],
+      "teaches": "Some of Titan's gold is leased from banks, and its price stays open until a customer buys."
+     },
+     {
+      "slide": 7,
+      "approach": "direction",
+      "at": "lower",
+      "medium": "studio photograph of a handmade miniature set in painted card, wood and brushed brass",
+      "view": "very close, just above shelf level",
+      "shows": "A slate-blue painted shelf under a thin, even layer of pale dust, against a pale lilac wall. One gold bangle has just been lifted and set down to the right. Where it lay on the left, a clean ring shows in the dust. Soft grey daylight comes from the side.",
+      "relations": [
+       "exactly one bangle and one clean ring in the dust",
+       "the ring is the same size as the bangle",
+       "the gap between ring and bangle is about one bangle wide"
+      ],
+      "visible": [
+       "the whole bangle",
+       "the whole clean ring",
+       "the dust around both"
+      ],
+      "never": [
+       {
+        "implies": "the shop is abandoned",
+        "so": "the bangle is clean and the shelf paint is fresh and unbroken"
+       }
+      ],
+      "teaches": "Time on the shelf can be seen: the longer a piece sits, the longer the shop is exposed to gold's price."
+     }
+    ]
+   }
+  },
+  "midday-2026-12-08": {
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11048,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 10682,
+    "output_tokens_details": {
+     "thinking_tokens": 4970
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 11048,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "seconds": 94,
+   "shortlists": {
+    "original": [
+     {
+      "id": "20261207-172447-shots-11",
+      "why": "idea",
+      "medium": "collage",
+      "composition": "full scene",
+      "judged": "N"
+     },
+     {
+      "id": "20261128-191440-shots-44",
+      "why": "idea",
+      "medium": "collage",
+      "composition": "centred",
+      "judged": "N"
+     },
+     {
+      "id": "20261128-191440-shots-01",
+      "why": "idea",
+      "medium": "print",
+      "composition": "pattern",
+      "judged": "W"
+     },
+     {
+      "id": "20261128-191440-shots-50",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "centred",
+      "judged": "W"
+     },
+     {
+      "id": "20261130-173110-shots-39",
+      "why": "medium",
+      "medium": "type and graphic",
+      "composition": "centred",
+      "judged": "N"
+     },
+     {
+      "id": "20261207-172447-shots-22",
+      "why": "unexpected",
+      "medium": "photo",
+      "composition": "empty space",
+      "judged": "S"
+     }
+    ],
+    "automatic": [
+     {
+      "id": "20261130-173110-shots-39",
+      "why": "idea",
+      "medium": "type and graphic",
+      "composition": "centred",
+      "judged": "N"
+     },
+     {
+      "id": "20261130-173110-shots-13",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "empty space",
+      "judged": "N"
+     },
+     {
+      "id": "20261207-172447-shots-30",
+      "why": "idea",
+      "medium": "print",
+      "composition": "pattern",
+      "judged": "S"
+     },
+     {
+      "id": "20261207-172447-shots-20",
+      "why": "idea",
+      "medium": "collage",
+      "composition": "pattern",
+      "judged": "N"
+     },
+     {
+      "id": "20261130-173110-shots-03",
+      "why": "medium",
+      "medium": "3D",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261128-191440-shots-25",
+      "why": "unexpected",
+      "medium": "craft",
+      "composition": "close",
+      "judged": "S"
+     }
+    ],
+    "mine": [
+     {
+      "id": "20261130-173110-shots-39",
+      "why": "idea",
+      "medium": "type and graphic",
+      "composition": "centred",
+      "judged": "N"
+     },
+     {
+      "id": "20261130-173110-shots-13",
+      "why": "idea",
+      "medium": "illustration",
+      "composition": "empty space",
+      "judged": "N"
+     },
+     {
+      "id": "20261207-172447-shots-30",
+      "why": "idea",
+      "medium": "print",
+      "composition": "pattern",
+      "judged": "S"
+     },
+     {
+      "id": "20261207-172447-shots-11",
+      "why": "idea",
+      "medium": "collage",
+      "composition": "full scene",
+      "judged": "N"
+     },
+     {
+      "id": "20261130-173110-shots-03",
+      "why": "medium",
+      "medium": "3D",
+      "composition": "empty space",
+      "judged": "S"
+     },
+     {
+      "id": "20261128-191440-shots-25",
+      "why": "unexpected",
+      "medium": "craft",
+      "composition": "close",
+      "judged": "S"
+     }
+    ]
+   },
+   "answer": {
+    "color": {
+     "chosen_by": "colorist",
+     "signals": {
+      "move": "Cargo may leave port; the final duty is undecided",
+      "news": "A customs directive lets seized UK bulk Scotch out on a written promise to pay",
+      "brand": "No single company leads; United Spirits Limited and Allied Blenders and Distillers Limited appear inside",
+      "sector": "Spirits, customs and trade",
+      "moment": "Midday, a calm wait after a release",
+      "hook_word": "undecided"
+     },
+     "seeds": {
+      "from": "library",
+      "used": [
+       "p0462",
+       "p0467"
+      ],
+      "how": "From p0462, the navy is deepened into the type and the amber made richer for the Scotch. From p0467, the lilac is thinned to a pale ground and the slate blue becomes a clear harbour blue. A cognac red-brown is added for emphasis."
+     },
+     "theme": "Harbour daylight with one amber cask",
+     "accent": "#F2A033",
+     "accent_text": "#9C3D10",
+     "accent_hi": "#D9661F",
+     "counter": "#1F5F8B",
+     "counter_text": "#1F5F8B",
+     "counter_hi": "#2F7DB3",
+     "gain": "#1B6B52",
+     "loss": "#A8233A",
+     "ground": [
+      "#F7F9FC",
+      "#DCEAF6",
+      "#ECE5F4"
+     ],
+     "base": "#F7F9FC",
+     "type": "#14244A",
+     "type_soft": "#465677",
+     "scrim": "rgba(247,249,252,0.92)",
+     "hairline": "rgba(20,36,74,0.16)",
+     "roles": {
+      "harbour": {
+       "hex": "#DCEAF6",
+       "role": "Open sky and pale paving, the calm field for words"
+      },
+      "amber": {
+       "hex": "#F2A033",
+       "role": "The Scotch and its cask, the one warm thing in each picture"
+      },
+      "cognac": {
+       "hex": "#9C3D10",
+       "role": "The tension word and key figures"
+      },
+      "quay_blue": {
+       "hex": "#1F5F8B",
+       "role": "Customs structures: gateway, posts and bays"
+      },
+      "lilac": {
+       "hex": "#ECE5F4",
+       "role": "Soft shadow and the quieter inside grounds"
+      }
+     },
+     "chromeColors": {
+      "swipe": "#14244A",
+      "wordmark": "#14244A",
+      "date": "#14244A",
+      "note": "Navy chrome on pale sky or pale paving throughout"
+     },
+     "explainer": {
+      "ground": [
+       "#F7F9FC",
+       "#DCEAF6"
+      ],
+      "type": "#14244A",
+      "type_soft": "#465677",
+      "accent_role": "Amber fills the bars and marks the Scotch",
+      "counter_role": "Quay blue marks customs and its decision",
+      "hairline": "rgba(20,36,74,0.16)"
+     },
+     "seedream": "Pale harbour blue paper ground, one amber and cognac cask, deep quay blue cradles, soft lilac shadows, clean daylight, no brown or cream background",
+     "seedream_c": "Pale blue morning sky, light blue-grey paving, deep quay blue gateway, one amber oak cask, clean white paper strip, soft lilac shadows, clear daylight",
+     "grade_vf": "eq=contrast=1.04:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+     "slides": {
+      "1": {
+       "palette": {
+        "ground": "#DCEAF6",
+        "accent": "#F2A033"
+       },
+       "note": "Amber cask against harbour blue"
+      },
+      "2": {
+       "palette": {
+        "ground": "#F7F9FC",
+        "accent": "#1F5F8B"
+       }
+      },
+      "3": {
+       "palette": {
+        "ground": "#DCEAF6",
+        "accent": "#9C3D10"
+       }
+      },
+      "4": {
+       "palette": {
+        "ground": "#ECE5F4",
+        "accent": "#9C3D10"
+       }
+      },
+      "5": {
+       "palette": {
+        "ground": "#F7F9FC",
+        "accent": "#F2A033"
+       }
+      },
+      "6": {
+       "palette": {
+        "ground": "#ECE5F4",
+        "accent": "#9C3D10"
+       }
+      },
+      "7": {
+       "palette": {
+        "ground": "#DCEAF6",
+        "accent": "#1F5F8B"
+       }
+      },
+      "8": {
+       "palette": {
+        "ground": "#F7F9FC",
+        "accent": "#9C3D10"
+       }
+      }
+     },
+     "rhythm": "Harbour blue opens, returns at the promise and again at the undecided category; white and lilac give rest between them. Amber always belongs to the Scotch.",
+     "rejected": "p0038 and other whisky browns, because they make an earth ground and a bar advertisement; p0037, because its reds shout alarm over an undecided bill.",
+     "approved": [
+      "#14244A",
+      "#465677",
+      "#F7F9FC",
+      "#DCEAF6",
+      "#ECE5F4",
+      "#F2A033",
+      "#9C3D10",
+      "#D9661F",
+      "#1F5F8B",
+      "#2F7DB3",
+      "#1B6B52",
+      "#A8233A"
+     ]
+    },
+    "cover_spec": {
+     "mood": "wait",
+     "options": [
+      {
+       "id": "a",
+       "kind": "same-art",
+       "title": "One cask, two cradles",
+       "idea": "A handmade paper cask rests between two identical empty cradles. It has a place to go, but nobody has decided which one.",
+       "beats": "The amber cask is seen first, then the empty cradle on each side, then the word open.",
+       "alt": "A folded paper whisky cask stands between two empty blue paper cradles on a pale blue paper surface.",
+       "approach": "reference",
+       "art": {
+        "order": {
+         "medium": "Photograph of a handmade folded paper model, crisp facets and visible paper grain",
+         "view": "Low raking close-up, soft side daylight",
+         "shows": "One amber paper cask lies on its side at the centre of the lower half. One empty deep blue paper cradle stands to its left and an identical one to its right, each slightly cropped by the picture edge. Plain pale blue paper fills the whole upper half.",
+         "relations": [
+          "One cask and exactly two cradles",
+          "The gap from the cask to the left cradle equals the gap to the right cradle",
+          "The cask is twice as wide as either gap",
+          "The cask and cradles all stand in the lower half of the picture"
+         ],
+         "visible": [
+          "The whole cask with its hoops and round end",
+          "The empty curved seat of both cradles"
+         ],
+         "never": [
+          {
+           "implies": "Customs has already chosen a category",
+           "so": "Both cradles are empty and the cask rests on the bare paper between them"
+          },
+          {
+           "implies": "The duty has been paid",
+           "so": "Only the cask and two cradles stand on the paper, with bare surface around them"
+          }
+         ]
+        },
+        "ref": [
+         "studio/artwork/bm-20261128-191440-shots-25/01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 50%"
+       },
+       "label": {
+        "text": "8 December · Midday",
+        "x": 60,
+        "y": 150,
+        "size": 28
+       },
+       "claim": {
+        "lines": [
+         "India frees seized",
+         "Scotch. Its duty",
+         "stays *open*."
+        ],
+        "x": 60,
+        "y": 216,
+        "w": 960,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+       },
+       "form": "context",
+       "dek": {
+        "lines": [
+         "Customs has yet to decide its category."
+        ],
+        "x": 60,
+        "y": 540,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+       },
+       "coverTest": {
+        "mode": "own",
+        "language": {
+         "medium": "Folded paper model, photographed",
+         "view": "Low raking close-up",
+         "kept": "The faceted paper build, the side light and the large forms cropped at the edges",
+         "fresh": "A cask waiting between two equal, empty places turns a customs category into something you can see"
+        },
+        "artwork": {
+         "chose": null,
+         "why": "Picture 6 shows a handmade thing on a work surface, calm and curious, which suits a decision still being made. Its flower-like subject, pink colour and cutting mat are left out.",
+         "taste": {
+          "from": "6",
+          "how": [
+           "technique",
+           "composition"
+          ],
+          "took": "Folded paper construction seen in a raking close-up, with a central form and cropped forms around it"
+         }
+        }
+       },
+       "motion": {
+        "action": "The paper cask rocks slowly a few degrees left and right on the spot, never touching either cradle, in a steady repeating cycle.",
+        "still": "The two cradles, the pale paper ground and all the text fields stay still."
+       },
+       "echo": {
+        "element": "The amber cask",
+        "s3": "It moves beyond the gateway while the paper promise stays fixed to the post."
+       }
+      },
+      {
+       "id": "c",
+       "kind": "wild",
+       "title": "The bill that follows the cask",
+       "idea": "The cask is outside the customs gateway, but a long blank bill still runs back through it. The cargo has moved and the amount is not written.",
+       "beats": "The amber cask is seen first, then the white paper strip leading back through the gateway, then the blank bill makes sense of undecided.",
+       "alt": "An oak cask stands outside a blue harbour gateway, with a long blank strip of paper running from it back through the gateway.",
+       "approach": "direction",
+       "art": {
+        "order": {
+         "medium": "Full-bleed documentary photograph with one surreal element, natural morning light",
+         "view": "Eye level, wide view across an unnamed harbour quay",
+         "shows": "In the upper half, a plain deep blue harbour gateway stands at left under pale sky. One amber oak cask stands upright outside it at right. A broad blank white paper strip, fixed to the cask, runs back along the ground through the gateway and out of sight. Bare pale paving fills the lower half.",
+         "relations": [
+          "One cask and one continuous paper strip",
+          "The visible strip is at least five times as long as the cask is wide",
+          "The strip is about half as wide as the cask",
+          "The gateway is three times as tall as the cask"
+         ],
+         "visible": [
+          "The whole cask with its metal hoops",
+          "The strip joined to the cask and passing through the gateway",
+          "The full outline of the gateway"
+         ],
+         "never": [
+          {
+           "implies": "The bill is settled or its amount is known",
+           "so": "The paper strip is completely blank and its far end is out of sight beyond the gateway"
+          },
+          {
+           "implies": "The Scotch has reached its buyer",
+           "so": "The cask stands alone on the quay just outside the gateway, with empty paving around it"
+          }
+         ]
+        },
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 50%"
+       },
+       "label": {
+        "text": "8 December · Midday",
+        "x": 60,
+        "y": 684,
+        "size": 28
+       },
+       "claim": {
+        "lines": [
+         "India releases",
+         "seized Scotch.",
+         "Duty *undecided*."
+        ],
+        "x": 60,
+        "y": 752,
+        "w": 960,
+        "size": 118,
+        "ink": "type",
+        "emph": "accent_text"
+       },
+       "form": "explain",
+       "dek": {
+        "lines": [
+         "Importers can promise payment now, and",
+         "may owe extra duty and interest later."
+        ],
+        "x": 60,
+        "y": 1142,
+        "w": 960,
+        "size": 44,
+        "ink": "type"
+       },
+       "coverTest": {
+        "mode": "own",
+        "language": {
+         "medium": "Documentary photograph with a surreal paper bill",
+         "view": "Wide, at eye level on the quay",
+         "kept": "Nothing is borrowed from the six; the story sets the subject and arrangement",
+         "fresh": "The unpaid part of the story is a physical thing that still ties the cargo to customs"
+        },
+        "artwork": {
+         "chose": null,
+         "why": "None of the six shows cargo released with an obligation attached, so this option is made from the story alone.",
+         "taste": {
+          "from": null,
+          "how": [],
+          "took": "Nothing; this option follows the story's own direction"
+         }
+        }
+       },
+       "motion": {
+        "action": "The long paper strip ripples along the ground in a light harbour wind, rising and settling in place in a slow repeating wave.",
+        "still": "The cask, the gateway, the lower paving and all the text fields stay still."
+       },
+       "echo": {
+        "element": "The blank paper strip",
+        "s3": "Its end is fixed to the gatepost as the promise, while the cask stands beyond the gateway."
+       }
+      }
+     ],
+     "chosen": "c",
+     "why": "It tells both halves of the news in one look: the cask is out, and the blank bill still ties it to customs. Option a explains the undecided category well, but shows less of the release."
+    },
+    "strategy": "The cask stands outside customs while its blank bill still runs back through the gateway, so the reader sees a release without a final amount.\nSERIES: One photographic feature in clear harbour daylight follows an amber cask and its blank paper bill from the coast to the promise, the importer, the blend and the undecided category. Views move from far away to close, eye level and overhead; the paper returns only where the obligation matters.\nSLIDE 6: SCALE | customs value = ₹100; old duty = ₹150; opening treaty duty = ₹75\nSLIDE 8: CLOSE | The blank paper strip runs off the page, still without an amount\nCHECK slide 5: The title says the cost reaches the blend, but F5 says only that United Spirits Limited uses bulk Scotch in some blends; no fact shows a cost passed on.",
+    "orders": [
+     {
+      "slide": 2,
+      "approach": "direction",
+      "at": "lower",
+      "medium": "Documentary photograph, cool clear daylight",
+      "view": "Far away, from a low hill above an unnamed northern coast",
+      "shows": "A small stone jetty reaches from a green shore into calm pale blue water. Four amber oak casks stand together on the jetty beside one moored deep blue cargo boat. Wide open water and pale sky lie beyond.",
+      "relations": [
+       "Exactly four casks stand on the jetty",
+       "The boat is about four times as long as the row of casks",
+       "Open water fills at least half of the picture's width"
+      ],
+      "visible": [
+       "The four casks",
+       "The whole boat",
+       "The jetty joined to the shore"
+      ],
+      "never": [
+       {
+        "implies": "The treaty has already brought the cargo to India",
+        "so": "The boat is moored at the northern jetty and all four casks still stand ashore"
+       }
+      ],
+      "teaches": "The duty cut concerns a product that starts in the UK and crosses the sea in bulk, before any bottle reaches a shop."
+     },
+     {
+      "slide": 3,
+      "approach": "hybrid",
+      "at": "lower",
+      "medium": "Documentary photograph, natural morning light",
+      "view": "Close, at eye level beside the gatepost",
+      "shows": "A deep blue gatepost fills the left foreground. The end of a blank white paper strip is held to it by one plain metal clamp. Beyond the gateway, slightly soft, one amber cask stands on a low hand trolley on pale paving.",
+      "relations": [
+       "One paper strip is held by one clamp",
+       "The clamp is in the foreground and the cask stands behind it",
+       "The gatepost looks at least twice as tall as the cask"
+      ],
+      "visible": [
+       "The clamp holding the paper",
+       "The whole cask on its trolley"
+      ],
+      "never": [
+       {
+        "implies": "Money or a bank guarantee was handed over",
+        "so": "Only the blank paper is fixed to the post, and the ground around it is bare"
+       }
+      ],
+      "teaches": "The written promise stays with customs while the goods move on; it takes the place of the bank guarantee."
+     },
+     {
+      "slide": 4,
+      "approach": "direction",
+      "at": "lower",
+      "medium": "Documentary photograph, soft side daylight",
+      "view": "Eye level inside a plain storage shed, from behind the person",
+      "shows": "An importer in a plain navy shirt stands with their back to us beside one amber oak cask. They hold the loose end of a broad blank white paper strip, which runs across the pale concrete floor and out through a bright doorway.",
+      "relations": [
+       "One person, one cask and one paper strip",
+       "The strip on the floor is at least three times as long as the cask is wide",
+       "The cask reaches about the person's waist"
+      ],
+      "visible": [
+       "The person's hands holding the paper",
+       "The strip passing through the doorway",
+       "The whole cask"
+      ],
+      "never": [
+       {
+        "implies": "The extra duty is already fixed",
+        "so": "The strip is blank along its whole visible length and continues out of the doorway"
+       },
+       {
+        "implies": "The importer has been found guilty",
+        "so": "The person stands freely and alone in a bright, orderly shed"
+       }
+      ],
+      "teaches": "The obligation stays with the importer even after the cask has left the port."
+     },
+     {
+      "slide": 5,
+      "approach": "direction",
+      "at": "lower",
+      "medium": "Still-life photograph, clean window light",
+      "view": "Close, at eye level with a blending bench",
+      "shows": "On a pale blue-grey bench, one small clear glass jug of deep amber Scotch stands beside one large round glass vessel of paler golden spirit. An empty tasting glass stands in front. The wall behind is plain pale lilac.",
+      "relations": [
+       "One small jug, one large vessel and one empty glass",
+       "The large vessel is about twice as tall as the jug",
+       "The liquid in the jug is darker than the liquid in the vessel"
+      ],
+      "visible": [
+       "The whole jug",
+       "The whole blending vessel",
+       "The empty tasting glass"
+      ],
+      "never": [
+       {
+        "implies": "A known recipe or share of Scotch",
+        "so": "All the glassware is plain, without measuring marks, and the jug stands apart from the vessel"
+       },
+       {
+        "implies": "A particular brand is shown",
+        "so": "There are only unmarked laboratory-style glass vessels on the bench"
+       }
+      ],
+      "teaches": "Bulk Scotch can be an ingredient that meets other spirit before bottling, not only a finished drink."
+     },
+     {
+      "slide": 7,
+      "approach": "direction",
+      "at": "lower",
+      "medium": "Documentary photograph, even daylight with soft lilac shadows",
+      "view": "Directly from above",
+      "shows": "One amber oak cask stands upright on pale blue-grey paving, seen as a round wooden top with metal hoops. To its left and right are two identical empty square bays outlined in deep blue paint. The cask stands on the bare paving midway between them.",
+      "relations": [
+       "One cask and exactly two bays",
+       "Both bays are the same size",
+       "The cask is the same distance from each bay",
+       "Each bay is about twice as wide as the cask"
+      ],
+      "visible": [
+       "The complete round top of the cask",
+       "The full outlines of both empty bays"
+      ],
+      "never": [
+       {
+        "implies": "Customs has decided the category",
+        "so": "Both bays are empty and the cask stands fully outside their painted lines"
+       }
+      ],
+      "teaches": "The same liquid could be placed in either of two categories, whisky or ingredient, and that choice is still to be made."
+     }
+    ]
+   }
+  }
+ }
+}
