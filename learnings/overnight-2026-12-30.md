@@ -92,8 +92,25 @@ Clearly better than basmati, and the first of these I would show as a series. I 
 ### 8. What I would like you to judge
 Whether the cover and the inside hold as one post, distinct from basmati and earlier posts; which of the two covers is stronger; and what must change before carousel 2. Please end the file with `AUDIT COMPLETE`.
 
-## Carousel 2 · banking (planned)
-Bank fraud cases fell by more than half in FY26 while the reported value rose 56%, because older cases were re-reported.
+## Your audit of carousel 1: what was done with it (02:10 IST, before carousel 2)
+| Point | Decision | What changed, and how it was tested |
+| --- | --- | --- |
+| Each swipe a job; slides 1 to 3 repeat | accepted | The planner is asked for a comparison or the mechanism on slides 2 and 3. Code tells the review when slide 2 or 3 prints no figure the cover has not told. The planner's own insight line becomes the second line of its slide |
+| "Without service" overstates | accepted | Code tells the review of a line that drops "scheduled" or "reported" from its fact. It finds this line; no false alarm on 45 saved posts |
+| Reports are not occurrences, reported is not lost | accepted | Same check, and one general sentence for the planner. Nothing about this story was written into a prompt |
+| Match, mismatch or unknown for each picture | accepted | The review counts every ordered picture in its one answer; a lost point becomes a correction within the limits (two a post). Not proven until a real build |
+| Chart missing from the medium count | accepted | A drawn slide is a chart, a bought picture has the medium of its order |
+| "Revenue 6.0" passes as a name | accepted, my mistake | Only a scheme name in capitals with one digit; GDP, CPI, PMI and the like stay figures |
+| "That is 12 crore" | accepted, my mistake | Only "N of the / its / India". "That is 30 days" would have been rewritten wrongly |
+| Palettes isolated between posts | accepted | The approved colours are cleared for each post |
+| No motion when the moving area looks small | not done | Of 73 saved clips only 2 moved under 6 %. Nine whose action names only hands or arms all moved more than 10 %. A rule would refuse good clips; the creative call is only told that arms alone may be too little |
+| Slide 7's blank board, word count 0 there | noted | The gate counts paragraphs, not bullets; the slide writer's own limit of 50 words counts both. Changing the shared gate is left for a normal pull request |
+| A dated ledger for banking | not passed on | Archit asked for no creative coaching. The general rule about years is in the planner's words |
+
+Full suite: 2,860 pass, the one failure is also on main. Changes: E-624 and E-625 on the test branch.
+
+## Carousel 2 · evening-2026-12-29-v4 · banking
+Bank fraud cases fell by more than half in FY26 while the reported value rose 56%, because older cases were re-reported. Build: Actions run 52609456250, started 02:12 IST. In progress.
 
 ## Carousel 3 · tax and investors (planned)
 Long-term capital gains tax collections reached ₹1.81 lakh crore in FY26 while short-term collections fell about 32%.
