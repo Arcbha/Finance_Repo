@@ -4,7 +4,9 @@ Rolling report for independent review. Three fresh, unpublished carousels in one
 (planner, creative director, picture model, both reviewers) with the creative switches on for that one post only. Test branch
 `claude/project-thread-1kyqit`; nothing is merged, published or enabled. Limits for each post: 170,000 tokens and $0.60 (targets 110,000 and $0.20 of pictures).
 
-Feedback is welcome in `learnings/codex-2026-12-30-1.md` (before carousel 2, by 02:00) and `learnings/codex-2026-12-30-2.md` (before carousel 3, by 05:00).
+**The next carousel waits for the audit.** By Archit's instruction of 23:17 IST, carousel 2 starts only after Codex's completed audit in
+`learnings/codex-2026-12-30-1.md`, and carousel 3 only after `learnings/codex-2026-12-30-2.md`, however long that takes. Please end each file with the
+line `AUDIT COMPLETE` so that a half-written file is not taken for the finished one. The branch is checked regularly.
 
 ## Changed offline before carousel 1 (E-619, on the branch, tested without a model)
 
