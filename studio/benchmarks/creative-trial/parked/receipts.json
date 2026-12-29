@@ -1,0 +1,230 @@
+{
+ "studio/carousel-usage.json": {
+  "build-20261230-022000-evening-2026-12-29-v4:1": {
+   "at": "2026-12-30T02:18:11+05:30",
+   "slug": "evening-2026-12-29",
+   "title": "Old loan frauds push bank fraud amount to ₹48,379 crore in FY26",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "failed",
+   "measurements": [
+    {
+     "model": "sol",
+     "tokens": 12042,
+     "session_pct": null,
+     "tokens_partial": false,
+     "attempt": {
+      "input": 9817,
+      "cache_read": 0,
+      "output": 2225,
+      "reasoning": 516,
+      "turns": 1,
+      "tool_calls": 0
+     },
+     "role": "editorial-coordinator"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": 1,
+     "reading": "measured",
+     "resets_at": "2026-12-30T01:27:21+00:00",
+     "observed_models": [
+      "sol"
+     ]
+    },
+    {
+     "model": "sol",
+     "tokens": 11805,
+     "session_pct": null,
+     "tokens_partial": false,
+     "attempt": {
+      "input": 8686,
+      "cache_read": 2816,
+      "output": 303,
+      "reasoning": 53,
+      "turns": 1,
+      "tool_calls": 0
+     },
+     "role": "editorial-coordinator"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": 0,
+     "reading": "measured",
+     "resets_at": "2026-12-30T01:27:21+00:00",
+     "observed_models": [
+      "sol"
+     ]
+    },
+    {
+     "model": "deepseek",
+     "tokens": 2846,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 1,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 1247,
+      "output": 1471,
+      "cache_read": 128,
+      "cache_write": 0
+     },
+     "per_stage": []
+    }
+   ],
+   "commit": "07c3835e91",
+   "engine": "44bdbde87f",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  }
+ },
+ "studio/model-usage/2026-12.json": {
+  "build-20261230-022000-evening-2026-12-29-v4:1": {
+   "at": "2026-12-30T02:18:11+05:30",
+   "slug": "evening-2026-12-29",
+   "title": "Old loan frauds push bank fraud amount to ₹48,379 crore in FY26",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "failed",
+   "measurements": [
+    {
+     "model": "sol",
+     "tokens": 12042,
+     "session_pct": null,
+     "tokens_partial": false,
+     "attempt": {
+      "input": 9817,
+      "cache_read": 0,
+      "output": 2225,
+      "reasoning": 516,
+      "turns": 1,
+      "tool_calls": 0
+     },
+     "role": "editorial-coordinator"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": 1,
+     "reading": "measured",
+     "resets_at": "2026-12-30T01:27:21+00:00",
+     "observed_models": [
+      "sol"
+     ]
+    },
+    {
+     "model": "sol",
+     "tokens": 11805,
+     "session_pct": null,
+     "tokens_partial": false,
+     "attempt": {
+      "input": 8686,
+      "cache_read": 2816,
+      "output": 303,
+      "reasoning": 53,
+      "turns": 1,
+      "tool_calls": 0
+     },
+     "role": "editorial-coordinator"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": 0,
+     "reading": "measured",
+     "resets_at": "2026-12-30T01:27:21+00:00",
+     "observed_models": [
+      "sol"
+     ]
+    },
+    {
+     "model": "deepseek",
+     "tokens": 2846,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 1,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 1247,
+      "output": 1471,
+      "cache_read": 128,
+      "cache_write": 0
+     },
+     "per_stage": []
+    }
+   ],
+   "commit": "07c3835e91",
+   "engine": "44bdbde87f",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  }
+ }
+}

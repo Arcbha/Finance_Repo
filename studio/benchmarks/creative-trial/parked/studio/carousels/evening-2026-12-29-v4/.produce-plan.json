@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "✗ house style: deep: rupeeMaths text must be printed word for word on the slide it names, with ₹",
+    "✗ house style: deep: a sector or macro post names the listed companies its facts name (up to 4, none from general knowledge; with none, `deep.group`: whom it hits) and prints the effect a fact states",
+    "FLAG regression: plan 2 calls vs median 1 of 10 comparable editions · regression: plan 1 % vs median 0.5 % of 6 comparable editions"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 71.7,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v4/facts.json": "c75e3ce1711e96d7d70c1b4230aa3dfbedc8875064680ff671e1021a18e7f89d"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v4/carousel.json": "0b5d0b4b864d2a396b0bb69c554d770bbcb993b7b736feffc493b37ebb72e8d1",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v4/notes.md": "a2da56824d126056c49611574dc7d0cdafed12c15b2daea532ba0040fd480751"
+  },
+  "at": "2026-12-29T20:48:10+00:00",
+  "req": "build-20261230-022000-evening-2026-12-29-v4",
+  "attempt": "52609456250.1"
+}
