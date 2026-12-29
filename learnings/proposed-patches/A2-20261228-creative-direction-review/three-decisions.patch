@@ -1,0 +1,14 @@
+diff --git a/engine/art_direction.py b/engine/art_direction.py
+index 6b6112b5..5e506eb6 100644
+--- a/engine/art_direction.py
++++ b/engine/art_direction.py
+@@ -47,6 +47,9 @@ chosen from it before anybody designs. A roundup takes the feeling of its lead s
+ '''
+ MANY = '''- No feeling has one look. A serious story can be a documentary photograph, an engraving, one small thing in a large calm space, a collage or an object
+   made by hand; it is not dark by default. Take the way of showing that fits THIS story, and make the two options differ in it.
++- Tone, technique and idea are three separate decisions. The tone never picks the technique, and a technique is not yet an idea. The idea is what the
++  reader did not expect and still understands at once: a metaphor that explains the fact, a surprising scale, two things that never stand together, an
++  unusual crop or viewpoint, a small scene caught halfway. It says this story's own fact. Where the plain thing is itself the surprise, show it plainly.
+ '''
+ SHAPE = '''"approach": "reference|direction|hybrid", "art": {"order": {"medium": "…", "view": "…", "shows": "<≤ 60 words>", "relations": ["…"], "visible": ["…"],
+         "never": [{"implies": "…", "so": "…"}]}, "ref": ["<one of the six paths, or empty for direction>"], "size": "1280x1600", "position": "50% 50%"},'''

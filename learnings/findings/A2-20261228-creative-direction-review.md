@@ -7,11 +7,11 @@ category: editorial
 main_commit: f0d06a051f4864013d47f0e577522dfa3616c9aa
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-29T10:29:20+00:00
-revision: 14
+updated: 2026-12-29T12:16:07+00:00
+revision: 15
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, thirteenth milestone, 29 December 2026: the feeling now comes from the existing planning call, tested with three approved Opus calls (see "Thirteenth round"); all code is on the branch claude/project-thread-1kyqit, commit f6fb5c15, behind four switches that are off. Before it: the interior-slide trial has run, two of its storyboards now have real bought pictures (one medium, and mixed media), and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, fourteenth milestone, 29 December 2026: the one approved full production trial FAILED at the slide words, before Opus, any picture or any review (see Fourteenth round). Thirteenth milestone: the feeling now comes from the existing planning call, tested with three approved Opus calls (see "Thirteenth round"); all code is on the branch claude/project-thread-1kyqit, commit f6fb5c15, behind four switches that are off. Before it: the interior-slide trial has run, two of its storyboards now have real bought pictures (one medium, and mixed media), and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -153,6 +153,20 @@ Thirteenth round (three real Opus calls on actual saved facts; the rest offline;
 - First or corrected picture: engine/art_direction.py remember, ask_choice, choose. The second look that is bought anyway sees both pictures and may keep the first. Code then puts it back, renders and audits again before the review is saved, or returns to the new one if a check fails. A picture refused as a repeat never returns. When most slides changed, the full review runs instead and the newest picture stays. Tested with a stand-in reviewer only.
 - Unrelated fallback: when the creative call orders nothing for a slide and the plan's picture is a trading screen, office, skyline or an exchange building on a story that is not about the exchange, the slide is set in type, at most three a post. 95 of 526 planned pictures in December match a wider word search for such scenes. From the fourth on the picture is still bought, with a printed warning. In the IPO rehearsal the exchange building on slide 2 is gone. The other post's picture seen there in round twelve came from the rehearsal tool, not from production.
 
+Fourteenth round (29 December 2026; one real, unpublished production build with the four switches on for that post only; actual inputs, no stand-ins):
+- Story chosen from the day's feeds: basmati export revenue seen up 18-20% on about the same tonnes (Crisil Ratings). Post evening-2026-12-29-v2, request build-20261229-180000. Run from the test branch with build-now.yml's own build step; nothing was saved to main, published or scheduled. Engine code frozen at dd9965fc plus the trial's own carrier files.
+- Result: FAILED at stage "slides". Readiness, market, selection, facts and plan passed. Opus, pictures, layout, render and Sonnet review were never reached, so there are no covers, no references sent, no corrected pictures and no certification. The creative switches are still unproven in production.
+- Sequence: 16:54 IST DeepSeek answered the first request with HTTP 500, the engine parked the request, and the same request was continued at 17:21 (a second machine). Facts and plan done. Slide words: first answer refused, second refused, third request HTTP 500, parked, continued 17:33 with the saved answers; fourth answer refused, stop at 17:34.
+- Cause of the stop: slide 5 (operating margins). The planner (Sol) wrote a second line of 18 words against its own limit of 16 a sentence, and the plan was accepted with a "reword" mark. DeepSeek then had to fit the group's name, the term explained, the size and the period into 16 words, and answered with 20, 20 and 24. The controller has no repair at this stage.
+- Offline, no call: the planner's own line without its last two words ("this fiscal") is 16 words; with the second paid answer's body it passes check_all and clear_copy. With the third answer's body clear_copy still asks for the cause. So one free cut would have let the build go on.
+- The switches did not cause the stop: slide_build's limits are those of main, and the creative call comes later. The plan's extra key "feeling" was answered correctly by the real planner for the first time: gain, second strain, "Exporters could earn more even as shipments take longer."
+- Planner's angle, judged: safe but flat. The cover question is "Why does Crisil Ratings expect basmati revenue growth?", which makes the rating firm the subject. The surprise, more money from about the same rice, stands in the planner's own caption and on slide 4.
+- Shortlist computed afterwards by the frozen code (free; NEVER sent to Opus): weak. No subject matched; "exports" is read as a deal, and rice, grain, sacks and ships are not in the subject words. Six places: 20261130-173110-shots-39, -13, -42, 20261207-172447-shots-11, 20261126-214040-shots, 20261130-173110-shots-12.
+- Money facts: all six planned figures agree with a second outlet (both report the same Crisil release, so it is one origin). Two sentences by DeepSeek were wrong: slide 3 said transit times rose "from the earlier 80-90 days" (replaced in the next answer), and slide 2 said buyers in West Asia pay more "a full year after volumes held flat" (the source names no region and says volumes are flat THIS year). No check caught slide 2; it would have gone on to the review.
+- Totals: 22,935 tokens (Sol 11,277 in one call; DeepSeek 11,658 in four answered calls), two further DeepSeek requests ended in HTTP 500, Opus 0, Sonnet 0, pictures 0, about $0.002. One request, three runs.
+- Metering gap: a request that ends in HTTP 500 is not written to the relay's usage file (deepseek_proxy writes only after an answer), so the engine's receipts show four DeepSeek requests, not six.
+- Side effect outside the post: Codex refreshed its login during the plan call. RM_SECRETS_TOKEN is not set in the repository, so the new login could not be saved (codex_auth.sh warned) and the stored one may be refused at the next Sol call. In the 40 build-now runs read before this, the login had not changed once.
+
 ## Reproduction
 Thirteenth round: on the branch, `python3 studio/benchmarks/creative-trial/feeling.py prepare WORK` makes the first brief (commit of feeling-start.txt; the code has moved on since, so its fingerprints refuse newer code). The patch feeling-from-the-plan.patch is the round's change against the twelfth round.
 Sixth round: trial-answers.json holds the three answers. Pass each through creative_director.extract, offered_ids, normalize and problems, and its strategy through inner_slides.plan.
@@ -243,6 +257,14 @@ How it is used
 What stands in the way: 19 ratings exist. Seven carry a colour verdict (six Loved, one Wrong) and none is newer than 8 December. Several Loved ones have no comment. On that base any score would be noise. It is worth building once about 30 carousels have a verdict, which needs one tap a post.
 
 Offline test before use: hide the newest third of the ratings, learn from the rest, and check that Loved covers score above Wrong ones. If they don't, it stays off.
+
+Fourteenth round, recommendations (none built, waiting for approval):
+- Plan and slide words: where a planned sentence is over by one or two words and ends in a period the headline or fact already carries ("this fiscal", "this year"), cut it by code before anything is asked; keep the cut only when every check passes. Same place as shorten().
+- Refuse nothing new, but tell the writer the free words left: "16 words, of which the group's name takes 3 and the term 5".
+- Shortlist: "exports" alone is not a deal; add rice, grain, crop, cargo and ship to the subjects.
+- Cover line: ask the planner for the surprise the story holds, not for the source's opinion; the caption had it.
+- Relay: count a request when it is sent, also when it ends in an error.
+- Set RM_SECRETS_TOKEN, or a refreshed Codex login is lost each time.
 
 ## Expected improvement
 Measured in the trial: creative tokens 2% lower, inside normal variation, and one inner picture in 18 saved, under $0.01 a post. The earlier estimate of $0.05 is withdrawn. Tokens level for the creative call, slightly lower for DeepSeek. The fourth round's 3% smaller input is an estimate from a fit, not a measured call.
