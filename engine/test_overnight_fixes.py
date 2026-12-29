@@ -381,3 +381,14 @@ def test_a_picture_beside_a_list_is_ordered_as_a_strip():
     o = {"approach": "direction", "medium": "collage", "view": "from above", "shows": "a folder", "relations": [], "visible": ["the folder"], "never": [], "at": "lower"}
     assert "low strip" in po.text(o, {}, None, None, wide="strip") and "low strip" not in po.text(o, {}, None, None, wide=True)
     assert ad.slide_list({"copy": ["x"], "bullets": ["a", "b", "c"]}) == "bullets" and ad.slide_list({"copy": ["x"]}) == ""
+
+
+# ---------------------------------------------------------------- E-629: a picture that draws what its slide never says
+
+def test_the_review_is_told_of_a_measure_drawn_and_never_printed():
+    s = {"heading": "Reported fraud involved ₹21,951 crore", "dek": "It rose from ₹19,326 crore.", "copy": ["These six months came after FY26."],
+         "pictureOrder": {"teaches": "the average reported case is bigger than a year earlier", "relations": ["the right suitcase is nearly half again as tall as the left one"]}}
+    assert "slide 2" in ad.drawn_unsaid([{}, s])[0]
+    assert not ad.drawn_unsaid([{}, {**s, "copy": ["The average case grew."]}])
+    assert not ad.drawn_unsaid([{}, {**s, "pictureOrder": {**s["pictureOrder"], "relations": ["exactly two suitcases"]}}])
+    assert not ad.drawn_unsaid([{}, {**s, "pictureOrder": {**s["pictureOrder"], "teaches": "A mule account is the one in the middle"}}])

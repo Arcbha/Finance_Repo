@@ -523,7 +523,7 @@ def review_notes(slug, spec):
                 odd.append(f"- slide {n} says that something never began, where the facts say it is not there now or was ended: “{x}”")
     slides = spec.get("slides") or []
     odd += [f"- slide {n}: {why}: “{x}”" for n, x, why in attribution.unlimited(slides, {f["id"]: f for f in facts if f.get("id")})]
-    odd += repeats_cover(slug, slides)
+    odd += repeats_cover(slug, slides) + drawn_unsaid(slides)
     if odd:
         out += ["", "## Lines code found that need a fix", *odd]
     said = ROOT / "studio/carousels" / slug / "cover-strategy.md"
@@ -531,6 +531,24 @@ def review_notes(slug, spec):
     if left:
         out += ["", "## Points the creative director left open", "Settle each against the confirmed facts and their background above: where neither holds the line on the slide, that line gets a fix.",
                 *(f"- {x}" for x in left)]
+    return out
+
+
+DERIVED = re.compile(r"(?i)\b(average|per|share|ratio|each|typical)\b")
+SIZES = re.compile(r"(?i)\bhalf again\b|\btwice\b|\btimes as\b|\bas (?:tall|wide|long|big|large|high|thick) as\b|\b(?:taller|wider|longer|bigger|larger|thicker) than\b")
+
+
+def drawn_unsaid(slides):
+    """two suitcases for the average reported case, 41 % apart, over words that give only the totals, 14 % apart: a reader takes the picture for an
+    exaggeration (evening-2026-12-29-v4 slide 6, E-629). The measure a picture draws is printed on its slide"""
+    out = []
+    for n, s in enumerate(slides, 1):
+        o = s.get("pictureOrder") or {}
+        m = DERIVED.search(str(o.get("teaches") or ""))
+        said = json.dumps([s.get(k) for k in ("heading", "dek", "copy", "bullets", "items", "rows", "caption")], ensure_ascii=False)
+        if m and not s.get("drawn") and any(SIZES.search(r) for r in o.get("relations") or []) and not re.search(rf"(?i)\b{m[1]}\b", said):
+            out.append(f"- slide {n}'s picture compares sizes for a thought no line on the slide says, so its sizes look wrong beside the printed figures: “{o['teaches']}”. "
+                       "Its body must say in at most 14 words what the two sizes stand for, without a new figure")
     return out
 
 

@@ -4205,3 +4205,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-29-v4 passed every check but "Sameness review": its reviewer found nothing resting, the engine named six elements of other posts. Their names end in "top band" or "photo band", a place on the slide, and the engine took that word for the shape "ribbon". And the group forced into a bullet ("For digital payment users, these FY26 cases involved ₹29 crore") left the reader asking whose money it was, twice.
 - Rule: an element's defining shape is read with the same places taken out as its concepts (E-336); a list line of the review never opens with the group, its own thought is printed.
 - Check: engine/test_overnight_fixes.py; the saved post's gate passes with its own answer, and its next repair prints the line with no model asked.
+
+## E-629 · 2026-12-30 · A right picture that reads as a wrong one
+- Symptom: evening-2026-12-29-v4 slide 6 shows two suitcases, the right one half again as tall. It draws the average reported case (₹5.4 crore against ₹3.8 crore, worked out from the slide's own figures); the slide prints only totals 14 % apart.
+- Rule: when an order compares sizes for an average, a share or a "per" and the slide never says that word, the review is told and may print it.
+- Check: engine/test_overnight_fixes.py. Offline only until the next build.
