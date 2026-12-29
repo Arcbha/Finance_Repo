@@ -6,7 +6,7 @@
   "use_on": "2026-12-17",
   "slot": "premarket",
   "for": "cover",
-  "status": "used",
+  "status": "released",
   "by": "choose",
   "bookmark": "20261130-173110-shots-21",
   "image": "01.jpg",
@@ -14,5 +14,7 @@
   "auto": true,
   "added": "2026-12-17T08:54:01+05:30",
   "used_by": "premarket-2026-12-17",
-  "used_at": "2026-12-17T08:54:03+05:30"
+  "used_at": "2026-12-17T08:54:03+05:30",
+  "released_by": "editor",
+  "released_at": "2026-12-29T17:52:53.840Z"
 }
