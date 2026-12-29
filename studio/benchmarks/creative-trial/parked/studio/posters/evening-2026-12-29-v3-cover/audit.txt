@@ -1,6 +1,6 @@
 ✓ Size: 2160×2700
 ✓ Type ladder: tag 28 · body 44 · heading 96 · one hero ≥ 118
-✗ Spacing: slide 1: heading→body gap 30 px < 32 — “scheduled flights” → “That is 18 of the 97 air”  → the carousel's Spacing gate on slide 1: no overlaps, tag→heading 28, heading→body 32, hero→body 28, 72 px sides
+✓ Spacing: every gap on the house scale, nothing overlaps, inside the safe area
 ✓ Type style: Inter · no squeezed type
 ✓ Leading: every wrapped line clears the one above
 ✓ Cover typography: grid-safe headline with stable strokes at 360 px

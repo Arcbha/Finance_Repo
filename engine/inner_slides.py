@@ -131,7 +131,7 @@ def scale(rest, facts, T, art):
         raise ValueError("its figures have different units")
     for label, _, number, unit in got:
         stands(facts, label, number, unit)
-    top, high = max(g[2] for g in got), {2: 250, 3: 156, 4: 100}[len(got)]
+    top, high = max(g[2] for g in got), ({2: 172, 3: 98, 4: 62} if T.get("tight") else {2: 250, 3: 156, 4: 100})[len(got)]
     if not top:
         raise ValueError("nothing to compare")
     # the bars are windows on ONE picture, so it is seen once and each bar uncovers its own part; the line at a bar's end is its measure
@@ -188,7 +188,7 @@ def chart(rest, facts, T, art=None):
     unit = got[0][3]
     note = f"{subject}{', ' + str(days[0].year) if days[0].year == days[-1].year else ''}. The scale starts at {floor:,.0f}{' ' + unit if unit else ''}. Straight lines join the dates shown."
     alt = f"{subject}: " + ", ".join(f"{g[1]} on {g[0]}" for g in got)
-    return (f'<div data-inner="chart" style="flex:0 0 auto;padding:24px 0 0"><svg viewBox="0 0 1080 760" width="1080" height="760" role="img" aria-label="{html.escape(alt)}" '
+    return (f'<div data-inner="chart" style="flex:0 0 auto;padding:24px 0 0"><svg viewBox="0 0 1080 760" width="1080" height="{620 if T.get("tight") else 760}" role="img" aria-label="{html.escape(alt)}" '
             f'style="display:block;font-family:Inter,sans-serif"><polyline fill="none" stroke="{T["accent"]}" stroke-width="7" stroke-linejoin="round" points="'
             + " ".join(f"{x:.0f},{y:.0f}" for x, y in pts) + f'"/><line x1="72" x2="1008" y1="640" y2="640" stroke="{T["ink"]}" stroke-width="2"/>{marks}'
             f'<text x="72" y="744" font-size="24" fill="{T["soft"]}">{html.escape(note)}</text></svg></div>')
@@ -210,7 +210,7 @@ def steps(rest, facts, T, art=None):
             raise ValueError(f"{x[:40]!r} is too long for a step")
         if not any(roots(x) <= h for h in held):
             raise ValueError(f"no confirmed fact says {x!r}")
-    high = {2: 300, 3: 214, 4: 164}[len(said)]
+    high = ({2: 200, 3: 150, 4: 116} if T.get("tight") else {2: 300, 3: 214, 4: 164})[len(said)]
     rows = "".join(f'<div style="display:flex;align-items:center;gap:36px;height:{high}px;border-bottom:3px solid {T["ink"]}">'
                    f'<b style="flex:0 0 132px;font-size:{min(170, high - 40)}px;line-height:1;font-weight:900;color:{T["accent"]}">{i}</b>'
                    f'<span style="font-size:46px;line-height:1.16;font-weight:700;color:{T["ink"]}">{html.escape(x[:1].upper() + x[1:])}</span></div>' for i, x in enumerate(said, 1))
@@ -255,6 +255,8 @@ def setting(n, job, rest, slides, color, facts, art, d):
         if 'class="cz-pic"' not in whole:
             raise ValueError("the cover's picture is missing")
         return whole.replace('class="cz-pic"', f'class="cz-pic" style="object-position:{at[1]}% {at[2]}%;transform-origin:{at[1]}% {at[2]}%;transform:scale({at[3] or 1})"', 1)
+    # slide 3 carries the follow line under its words, and long words need their room: 250 px bars there ran into them (evening-2026-12-29-v3)
+    T["tight"] = n == 3 or len(slide_words(s)) > 9
     drawing = {"SCALE": scale, "CHART": chart, "STEPS": steps}[job](rest, facts, T, art)
     # what the drawing already says is not listed again under it
     told = [str(x.get("value") or "") for x in s.get("rows") or [] if isinstance(x, dict)]

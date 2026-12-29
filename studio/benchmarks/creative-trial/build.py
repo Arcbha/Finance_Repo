@@ -68,7 +68,7 @@ def park(record):
     shutil.rmtree(box, ignore_errors=True)
     for name in ("studio/carousels", "news/inbox", "studio/editor-assets", "studio/posters"):
         for d in sorted((record / name).glob(SLUG + "*")):
-            shutil.copytree(d, box / name / d.name, ignore=shutil.ignore_patterns("artwork-shortlist.jpg", "taste-sheet.jpg", "__pycache__", "frames", "poster.png", "poster.jpg", "*-x2160*"))
+            shutil.copytree(d, box / name / d.name, ignore=shutil.ignore_patterns("artwork-shortlist.jpg", "taste-sheet.jpg", "__pycache__", "frames", "out", "slide-?.png"))
     for f in [*record.glob(f"studio/jobs/{SLUG}*"), *record.glob(f"studio/readiness/{SLUG}*"), *record.glob(f"studio/schedule/build/*{SLUG}.json")]:
         if f.stem != REQUEST:
             to = box / f.relative_to(record)
@@ -99,6 +99,9 @@ def resume():
     for to, at in json.loads((box / "shelf.json").read_text()).items():
         (ROOT / to).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / at, ROOT / to)
+    art = ROOT / "studio/carousels" / SLUG / ".produce-art.json"          # the pages code owns are set again with today's code; every bought picture is found on disk
+    if art.is_file():
+        art.write_text(json.dumps({**json.loads(art.read_text()), "status": "waiting"}) + "\n")
     for name, rows in json.loads((box / "receipts.json").read_text()).items():
         whole = json.loads((ROOT / name).read_text())
         whole["runs"].update(rows)

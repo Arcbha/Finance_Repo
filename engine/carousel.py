@@ -3299,7 +3299,12 @@ def main():
         BRAND["wordmark"] = F_.brand_wordmark(a.slug)   # The Rupee Magazine from 2026-11-30; posts made before keep their old wordmark
         for cj in [d / "color.json"] + [ROOT / "studio/posters" / sl["poster"] / "color.json" for sl in slides if sl.get("poster")]:
             if cj.exists():
-                POST_APPROVED.update(h.upper() for h in json.loads(cj.read_text()).get("approved", []))
+                own = json.loads(cj.read_text())
+                POST_APPROVED.update(h.upper() for h in own.get("approved", []))
+                # the grounds the colorist gave each slide are the colorist's too: color_gate.py reads them so, and a short "approved" list
+                # stopped a slide that compose.py had set again on its own ground (E-622)
+                POST_APPROVED.update(h.upper() for x in (own.get("slides") or {}).values() if isinstance(x, dict)
+                                     for h in (x.get("palette") or {}).values() if isinstance(h, str) and h.startswith("#"))
         SCALE[0] = max(1, min(3, int(spec.get("supersample", spec.get("scale", 1)))))
         T = THEMES[theme]
         out = d / "out"

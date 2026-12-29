@@ -633,6 +633,10 @@ def pages(slug, spec):
     rj = lambda p: json.loads(p.read_text()) if p.is_file() else {}  # noqa: E731
     color, facts = rj(d / "color.json"), rj(d / "facts.json").get("facts") or []
     _, cover = chosen(slug)
+    # compose.section hands back a page that is already there: the old one goes first, or a repaired word and a corrected drawing never reach it (E-622)
+    old = {n: at.read_text() for n in ours if (at := d / "build" / f"custom-{n}.html").is_file()}
+    for n in old:
+        (d / "build" / f"custom-{n}.html").unlink()
     drawn = settings(slug, spec, color, facts, cover) if any(slides[n - 1].get("drawn") for n in ours) else {}
     (d / "build").mkdir(exist_ok=True)
     out = []
@@ -643,6 +647,8 @@ def pages(slug, spec):
             at.write_text(html)
             s["chromeColors"] = compose.chrome_colors(s, n, color)
             out.append(n)
+        elif s.get("drawn") and n in old:
+            at.write_text(old[n])                          # it can no longer be drawn: what the slide showed stays, and the gates judge it
         elif not s.get("drawn"):                          # the words do not read on it: the same picture in a band, which every slide has
             at.unlink(missing_ok=True)
             s["pictureOrder"]["at"] = "lower"

@@ -18,7 +18,7 @@
 HOOK: UDAN spent ₹707.91 crore on airports without scheduled flights
 LOCK-IN (contrast): UDAN spent ₹707.91 crore on airports without scheduled flights.
 BODY 1 — slides 3 — insight: Building an airport and keeping it on an airline’s timetable are different things.
-REHOOK 1: The route closures show what happened after government support ended.
+REHOOK 1: 191 UDAN routes ended after government funding stopped
 BODY 2 — slides 4, 5, 6 — insight: Airline support ends, airport upkeep continues, and eligibility for another bid does not guarantee service.
 CLOSING: Watch which destinations get published timetables, not just which are named in bids.
 CTA: Follow The Rupee Magazine as UDAN bids progress

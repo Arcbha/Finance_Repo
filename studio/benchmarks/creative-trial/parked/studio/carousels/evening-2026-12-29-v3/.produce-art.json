@@ -1,27 +1,23 @@
 {
   "step": "art",
-  "status": "failed",
-  "problems": [
-    "· the claim moved +42 px",
-    "· the label moved +46 px",
-    "COVER RENDER FAILED: poster.py render exit 1 — see studio/posters/evening-2026-12-29-v3-cover/audit.txt"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "seedream",
-      "seconds": 13.4,
-      "rc": 1
+      "seconds": 107.9,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/carousel.json": "5613b0406b46e65768d50be6b36c29b3a35b511ad2d9af7ecf7a251e14217855",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/carousel.json": "9cf815e2a4adf8615e4ee68a95cd4cedca69f8884277844ee72e1249497e36da",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/.cover-pick": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/carousel.json": "5613b0406b46e65768d50be6b36c29b3a35b511ad2d9af7ecf7a251e14217855",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/carousel.json": "9cf815e2a4adf8615e4ee68a95cd4cedca69f8884277844ee72e1249497e36da",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/notes.md": "182b30e9bdc9638e911b8e8aba79b2f5405641001febe32d922d201211a253f9"
   },
-  "at": "2026-12-29T18:24:45+00:00",
-  "req": "build-20261229-235000-evening-2026-12-29-v3",
-  "attempt": "52583153609.1"
+  "at": "2026-12-29T18:51:01+00:00",
+  "req": "build-20261230-001500-evening-2026-12-29-v3",
+  "attempt": "52588455130.1"
 }

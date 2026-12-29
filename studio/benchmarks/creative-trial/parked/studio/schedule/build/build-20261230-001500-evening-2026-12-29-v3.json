@@ -1,0 +1,267 @@
+{
+  "slug": "evening-2026-12-29-v3",
+  "kind": "evening",
+  "note": "Editor's story link: https://www.livemint.com/industry/infrastructure/built-at-a-cost-of-rs-708-crore-18-udan-airports-do-not-have-scheduled-flights-191-routes-discontinued-government-11798519780140.html",
+  "by": "chat",
+  "controller_test": true,
+  "status": "failed",
+  "why": "TEST BUILD: one complete unpublished build with the creative switches on for this post only.",
+  "added": "2026-12-29T23:35:00+05:30",
+  "started": "2026-12-30T00:19:10+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "error": "iled ✓ preview → studio/previews/carousels/evening-2026-12-29-v3/ (8 slides) + studio/previews/index.json; · dropped older version evening-2026-12-29-v3-cover (→ evening-2026-12-29); ✗ Spacing repair failed left: layout: Spacing · slide 3: blocks overlap (-20 px) — “The Civil Aviation Minis” / “Follow The Rupee Magazin” ◌ Cover moves ✗ Spacing ◌ Sameness review",
+  "finished": "2026-12-30T00:21:49+05:30",
+  "cost_note": [
+    "Whole post, every run so far: 1 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — evening-2026-12-29-v3: DeepSeek $0.002 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "evening-2026-12-29-v3",
+    "run": "build-20261230-001500-evening-2026-12-29-v3",
+    "steps": 6,
+    "first_pass": 5,
+    "first_steps": 6,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "seedream": {
+        "calls": 5,
+        "tokens": 46080,
+        "pct": 0.0,
+        "usd": 0.092,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.092,
+    "consumption": {
+      "measured": {
+        "seedream tokens": 46080
+      },
+      "estimated": {
+        "seedream USD": 0.092
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "seedream 5 = 5"
+  },
+  "post_total": {
+    "runs": 3,
+    "test_runs": 3,
+    "finished": false,
+    "phases": {
+      "first-build": 3
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "claude-other": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1
+      },
+      "claude": {
+        "calls": 3,
+        "requests": 2,
+        "turns": 3,
+        "tokens": 38084,
+        "session_pct": 3.0
+      },
+      "opus": {
+        "calls": 2,
+        "requests": 1,
+        "turns": 2,
+        "tokens": 38084,
+        "session_pct": 3.0
+      },
+      "sol": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 11577
+      },
+      "codex": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 11577,
+        "session_pct": 1.0,
+        "not_read": 2
+      },
+      "deepseek": {
+        "requests": 4,
+        "tokens": 10680
+      },
+      "seedream": {
+        "calls": 7,
+        "tokens": 62080,
+        "usd": 0.14
+      }
+    },
+    "over_target": []
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        10,
+        13
+      ],
+      "first_pass_rate": 0.769,
+      "tokens": 60341,
+      "models": {
+        "claude-other": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "opus": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 38084,
+          "input": 4,
+          "cache_read": 649,
+          "cache_write": 24539,
+          "output": 12892
+        },
+        "sol": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 11577,
+          "input": 9197,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 2380
+        },
+        "deepseek": {
+          "calls": 4,
+          "requests": 4,
+          "tokens": 10680,
+          "input": 5440,
+          "cache_read": 2560,
+          "cache_write": 0,
+          "output": 2680
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 1854
+        },
+        "plan": {
+          "sol": 11577
+        },
+        "slides": {
+          "deepseek": 8826
+        },
+        "creative": {
+          "opus": 38084
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.1419,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 1
+    },
+    "since_fresh": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        10,
+        13
+      ],
+      "first_pass_rate": 0.769,
+      "tokens": 60341,
+      "models": {
+        "claude-other": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "opus": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 38084,
+          "input": 4,
+          "cache_read": 649,
+          "cache_write": 24539,
+          "output": 12892
+        },
+        "sol": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 11577,
+          "input": 9197,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 2380
+        },
+        "deepseek": {
+          "calls": 4,
+          "requests": 4,
+          "tokens": 10680,
+          "input": 5440,
+          "cache_read": 2560,
+          "cache_write": 0,
+          "output": 2680
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 1854
+        },
+        "plan": {
+          "sol": 11577
+        },
+        "slides": {
+          "deepseek": 8826
+        },
+        "creative": {
+          "opus": 38084
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.1419,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 1
+    }
+  }
+}

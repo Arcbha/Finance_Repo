@@ -153,3 +153,25 @@ def test_the_dek_keeps_the_gap_the_gate_measures():
     import inspect
     import cover_place
     assert 'GAP if k == "dek"' in inspect.getsource(cover_place)
+
+
+def test_a_drawn_page_is_drawn_again_and_not_handed_back(tmp_path, monkeypatch):
+    import compose
+    import inner_slides
+    monkeypatch.setattr(ad, "ROOT", tmp_path)
+    monkeypatch.setattr(ad, "on", lambda name, slug: True)
+    monkeypatch.setattr(ad, "chosen", lambda slug: ({}, None))
+    monkeypatch.setattr(compose, "chrome_colors", lambda s, n, c: {})
+    d = tmp_path / "studio/carousels/s/build"
+    d.mkdir(parents=True)
+    page = d / "custom-1.html"
+    page.write_text("old words")
+    # compose.section hands back the page it finds; without one it sets the slide's words
+    monkeypatch.setattr(ad, "settings", lambda *a: {1: {"html": page.read_text() if page.is_file() else "new words"}})
+    assert ad.pages("s", {"slides": [{"drawn": "SCALE"}]}) == [1] and page.read_text() == "new words"
+    monkeypatch.setattr(ad, "settings", lambda *a: {1: {"why": "no fact"}})
+    assert ad.pages("s", {"slides": [{"drawn": "SCALE"}]}) == [] and page.read_text() == "new words"
+    T = {"ink": "#111111", "accent": "#222222", "soft": "#333333"}
+    f = [{"id": "F1", "status": "OK", "text": "18 of the 97 aerodromes built do not have flights."}]
+    high = lambda t: int(__import__("re").search(r"height:(\d+)px;box", inner_slides.scale("aerodromes built = 97; do not have flights = 18", f, t, None))[1])  # noqa: E731
+    assert high({**T, "tight": True}) < high(T)

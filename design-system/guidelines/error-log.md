@@ -4167,3 +4167,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Also found by drawing the rest offline before paying: the bar "18 of 97" was refused (its fact says it as "18 of the 97 … do not …"); "no aircraft anywhere" and "in the top row" were dropped from the picture orders as no measure; an order with passengers ended in "No people"; a face came back magenta because the order said "colours only".
 - Rule: 32 px under a headline; the part of a whole belongs to what the sentence says of it, never the whole; absence and place are measures; people keep natural skin and hair.
 - Check: engine/test_overnight_fixes.py.
+
+## E-622 · 2026-12-30 · Overnight build 1c stopped at the render: a drawn page ran into the follow line, and no repair could reach it
+- Symptom: evening-2026-12-29-v3, run 52588455130: slide 3's two bars left no room for its paragraph, which overlapped the follow line by 20 px. Every repair came back with the same overlap.
+- Cause: art_direction.pages drew the page again through compose.section, which hands back a page already standing in build/custom-<n>.html. So a repaired word or a corrected drawing never reached any page code draws. Second: a slide set again carries its own ground as chrome colour, and a short "approved" list from the creative call stopped the render although color_gate.py approves that ground.
+- Rule: the old page goes before the new one is drawn (and comes back when it cannot be drawn); drawings on slide 3 and beside long words are lower; the grounds the colorist gave each slide are approved in the render too.
+- Check: engine/test_overnight_fixes.py; the whole render of the parked post passes offline.
