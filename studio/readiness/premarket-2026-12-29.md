@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-29 · 2026-12-29T04:24+05:30
+# Readiness · premarket-2026-12-29 · 2026-12-29T07:12+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `e54fce7` Merge claude/kick-20261229-005349 (scheduled run) (2026-12-28T19:27:53Z)
+Deployed: `cbbabbb5` build-now: running build-20261229-070250-premarket-2026-12-29 (2026-12-29T07:11:50+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -51,7 +51,7 @@ Deployed: `e54fce7` Merge claude/kick-20261229-005349 (scheduled run) (2026-12-2
 
 ## Providers
 - DeepSeek: key on · balance 6.26 USD · ok
-- Claude tokens: configured in build-now
+- Claude tokens: CLAUDE_TOKEN_B
 - Codex: {"login": true}
 
 ## Market data
