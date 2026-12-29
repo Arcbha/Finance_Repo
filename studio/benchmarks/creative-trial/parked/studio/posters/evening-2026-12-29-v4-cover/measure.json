@@ -5,9 +5,9 @@
    "text": "29 December · Evening",
    "px": 28,
    "l": 60,
-   "r": 412,
-   "t": 690,
-   "b": 724,
+   "r": 385,
+   "t": 324,
+   "b": 358,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -20,12 +20,12 @@
   },
   {
    "role": "headline",
-   "text": "Fraud amount",
-   "px": 120,
+   "text": "Bank fraud",
+   "px": 80,
    "l": 60,
-   "r": 1020,
-   "t": 756,
-   "b": 876,
+   "r": 511,
+   "t": 390,
+   "b": 470,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -38,12 +38,12 @@
   },
   {
    "role": "headline",
-   "text": "jumps 56% as",
-   "px": 120,
+   "text": "cases fall,",
+   "px": 80,
    "l": 60,
-   "r": 1020,
-   "t": 876,
-   "b": 996,
+   "r": 511,
+   "t": 470,
+   "b": 550,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -56,12 +56,30 @@
   },
   {
    "role": "headline",
-   "text": "cases drop",
-   "px": 120,
+   "text": "amount",
+   "px": 80,
    "l": 60,
-   "r": 1020,
-   "t": 996,
-   "b": 1116,
+   "r": 511,
+   "t": 550,
+   "b": 630,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "climbs 56%",
+   "px": 80,
+   "l": 60,
+   "r": 511,
+   "t": 630,
+   "b": 710,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -74,12 +92,12 @@
   },
   {
    "role": "copy",
-   "text": "Part of FY26’s rise: 315 older cases",
+   "text": "Reported in FY26,",
    "px": 44,
    "l": 60,
-   "r": 1020,
-   "t": 1148,
-   "b": 1201,
+   "r": 496,
+   "t": 744,
+   "b": 797,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -92,12 +110,12 @@
   },
   {
    "role": "copy",
-   "text": "that banks examined and reported again.",
+   "text": "versus a year earlier",
    "px": 44,
    "l": 60,
-   "r": 1020,
-   "t": 1201,
-   "b": 1254,
+   "r": 496,
+   "t": 797,
+   "b": 850,
    "cite": "",
    "bleed": false,
    "hero": false,
@@ -112,7 +130,7 @@
  "failedFonts": [],
  "imgs": [
   {
-   "src": "option-a-x2160.png",
+   "src": "option-c-x2160.png",
    "nat": [
     2160,
     2700
@@ -128,35 +146,43 @@
  "title": [
   {
    "l": 60,
-   "r": 836.8125,
-   "t": 743,
-   "b": 888,
+   "r": 466.015625,
+   "t": 381,
+   "b": 478,
    "family": "Inter",
-   "bridge": 5.73
+   "bridge": 3.73
   },
   {
    "l": 60,
-   "r": 409.015625,
-   "t": 863,
-   "b": 1008,
+   "r": 439.609375,
+   "t": 461,
+   "b": 558,
    "family": "Inter",
-   "bridge": 5.73
-  },
-  {
-   "l": 409.015625,
-   "r": 854.828125,
-   "t": 863,
-   "b": 1008,
-   "family": "Inter",
-   "bridge": 5.73
+   "bridge": 3.73
   },
   {
    "l": 60,
-   "r": 678.015625,
-   "t": 983,
-   "b": 1128,
+   "r": 349.609375,
+   "t": 541,
+   "b": 638,
    "family": "Inter",
-   "bridge": 5.73
+   "bridge": 3.73
+  },
+  {
+   "l": 60,
+   "r": 310.609375,
+   "t": 621,
+   "b": 718,
+   "family": "Inter",
+   "bridge": 3.73
+  },
+  {
+   "l": 310.609375,
+   "r": 505.015625,
+   "t": 621,
+   "b": 718,
+   "family": "Inter",
+   "bridge": null
   }
  ],
  "readerIssues": []

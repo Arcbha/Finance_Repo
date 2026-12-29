@@ -30,21 +30,18 @@
  "coverTest": {
   "mode": "own",
   "language": {
-   "medium": "grainy gouache illustration",
-   "view": "straight on at shelf height",
-   "kept": "an investigating light high on the right, its diagonal beam, and uprights at left that read like chart bars",
-   "fresh": "the bars are case files, and the surprise is the width of one old file"
+   "medium": "photograph of a surreal studio set",
+   "view": "low eye level, far back, full height",
+   "kept": "nothing from the six",
+   "fresh": "a visual play on the word case, told by scale, with the words in a side column"
   },
   "artwork": {
    "chose": null,
-   "why": "Picture 2 makes looking into a number visible, which is what this story does. Its submarine, sea and figures are left behind.",
+   "why": "None of the six shows few against large as directly as this story needs, so the story leads and nothing is sent.",
    "taste": {
-    "from": "20261130-173110-shots-25",
-    "how": [
-     "concept",
-     "composition"
-    ],
-    "took": "An instrument at upper right throws a diagonal cone of light onto bar-like uprights at left, so that a chart becomes something to investigate."
+    "from": null,
+    "how": [],
+    "took": "Nothing; the arrangement, subject and light are our own."
    },
    "offered": [
     "20261126-214040-shots",
@@ -89,14 +86,16 @@
     "20261130-173110-shots-27"
    ]
   },
-  "approach": "reference",
-  "base": "studio/posters/evening-2026-12-29-v4-cover/assets/seedream/option-a-x2160.png"
+  "approach": "direction",
+  "base": "studio/posters/evening-2026-12-29-v4-cover/assets/seedream/option-c-x2160.png"
  },
  "motion": {
   "engine": "seedance",
-  "action": "The torch tilts slowly down and up in a steady cycle, and its wide beam sweeps across the old file and the shelf and back.",
-  "still": "The files, the shelf, the mist ground and all the text stay still. The empty area at the bottom of the picture stays empty from the first second to the last: nothing rises, leans, swings or grows into it"
+  "action": "The tall trunk door swings slowly a little wider and back on its right-hand hinge in a steady cycle, and the daylight shifts across the files inside.",
+  "still": "The trunk body, the two small suitcases, the woman's feet, the orchid wall and all the text stay still. The empty area around the moving subject stays empty from the first second to the last: nothing rises, leans, swings or grows into it",
+  "review": "pass: The trunk door swings on its right hinge, partly covering the files and reopening, while the scene stays steady.",
+  "reviewed": "ef9d72977260a25a"
  },
- "seedreamAsset": "studio/posters/evening-2026-12-29-v4-cover/assets/seedream/option-a.png",
- "chosenOption": "a"
+ "chosenOption": "c",
+ "seedreamAsset": "studio/posters/evening-2026-12-29-v4-cover/assets/seedream/option-c.png"
 }

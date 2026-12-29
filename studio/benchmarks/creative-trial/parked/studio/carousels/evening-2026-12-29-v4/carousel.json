@@ -5,14 +5,14 @@
    "type": "cover",
    "component": "HOOK",
    "cite": "F01",
-   "dek": "Part of FY26’s rise: 315 older cases that banks examined and reported again.",
+   "dek": "Reported in FY26, versus a year earlier",
    "picture": {
     "subject": "a bank branch",
     "kind": "place",
     "why": "An unlettered branch exterior grounds the overview in banking."
    },
-   "title": "Fraud amount jumps 56% as cases drop",
-   "sub": "Part of FY26’s rise: 315 older cases that banks examined and reported again.",
+   "title": "Bank fraud cases fall, amount climbs 56%",
+   "sub": "Reported in FY26, versus a year earlier",
    "fact": "F01 | Banks and financial institutions reported frauds involving ₹48,379 crore in FY26, up 56% year-on-year (compare: Up from ₹31,034 crore in the previous year). | Bank customers, depositors and investors in bank stocks | S01 | — | OK · values +56% 01 1 26 56% ₹31,034 ₹48,379",
    "layout": "full-bleed-caption",
    "medium": "photo",
@@ -20,15 +20,19 @@
     "ground": "#E6C4E0",
     "accent": "#E07B39"
    },
+   "poster": "evening-2026-12-29-v4-cover",
    "chromeColors": {
     "wm": "#16202E",
     "brand": "#16202E",
-    "swipe": "#16202E",
-    "wmBg": "#E6C4E0",
+    "swipe": "#000000",
+    "wmBg": "#DCE3EA",
     "swipeBg": "#E6C4E0"
    },
-   "chromeBy": "engine-ground",
-   "poster": "evening-2026-12-29-v4-cover"
+   "swipe": false,
+   "chromeBy": "engine-pixels",
+   "clip": {
+    "src": "studio/posters/evening-2026-12-29-v4-cover/loop.mp4"
+   }
   },
   {
    "type": "clip",
@@ -54,7 +58,7 @@
    "medium": "chart",
    "whoTold": true,
    "copy": [
-    "The RBI said older frauds were re-examined and reported again."
+    "The case count moved in the opposite direction."
    ],
    "lockedCopy": {
     "heading": "Frauds reported in FY26 involved ₹48,379 crore"
@@ -68,14 +72,6 @@
     "ground": "#F8F8FB",
     "accent": "#94310A"
    },
-   "chromeColors": {
-    "wm": "#16202E",
-    "brand": "#94310A",
-    "swipe": "#46505F",
-    "wmBg": "#F8F8FB",
-    "swipeBg": "#F8F8FB"
-   },
-   "chromeBy": "engine-ground",
    "drawn": "SCALE",
    "labels": [
     "FY26",
@@ -84,7 +80,15 @@
     "₹31,034 crore"
    ],
    "src": "studio/carousels/evening-2026-12-29-v4/build/slide-2.png",
-   "frame": 0
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#94310A",
+    "swipe": "#46505F",
+    "wmBg": "#F8F8FB",
+    "swipeBg": "#F8F8FB"
+   },
+   "chromeBy": "engine-pixels"
   },
   {
    "type": "clip",
@@ -102,7 +106,7 @@
    "heading": "Reported fraud cases fell to 10,085",
    "fact": "F02 | The number of bank fraud cases reported declined to 10,085 in FY26 from 23,707 a year earlier. | Bank customers and analysts tracking bank asset quality | S01 | — | OK · values 01 02 1 10,085 2 23,707 26",
    "slot": "signature-follow",
-   "follow": "Follow The Rupee Magazine for what bank fraud counts include.",
+   "follow": "Follow The Rupee Magazine",
    "kind": "chart",
    "openLine": "Older cases can be reported again.",
    "pays": "shows how far the number of reports fell",
@@ -112,7 +116,7 @@
    "medium": "photo",
    "whoTold": true,
    "copy": [
-    "Fewer fresh cases were reported, even as the total value climbed."
+    "Fewer cases were reported in FY26, even as the total value climbed."
    ],
    "line": "Follow The Rupee Magazine",
    "lockedCopy": {
@@ -121,30 +125,22 @@
    },
    "blockFixed": true,
    "kicker": "Fraud case count",
-   "art": "Borrow only the materials, colours and light of the reference picture, not its subject, camera or layout. Photograph of a hand-built studio set, eye level, wide, side-on along the rack. A long, low wooden luggage rack runs across the picture. Two small suitcases stand at its left end; the rest of the rack is bare, with pale clean rectangles in the dust where other cases stood. The edge of the giant petrol-blue trunk rises at the far right. Exact relations: exactly two small suitcases on the rack; the bare part of the rack is three times as long as the part in use; the trunk is taller than the rack and both suitcases together. Whole, recognisable and inside the frame: both suitcases; the pale rectangles in the dust; the near edge of the trunk. Two cases remain on the rack and the large trunk still stands beside it. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: vermilion #E07B39, vermilion #94310A, blue #1F5C7A, on a plain, even very pale pink ground #F3E4F0. No people. No text, no letters, no numbers, no logos.",
+   "art": "Close view of the giant old petrol-blue trunk: It stands beside a long luggage rack that now holds only two small cases. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Borrow only the materials, colours and light of the reference picture, not its subject, camera or layout. Photograph of a hand-built studio set, eye level, wide, side-on along the rack. A long, low wooden luggage rack runs across the picture. Two small suitcases stand at its left end; the rest of the rack is bare, with pale clean rectangles in the dust where other cases stood. The edge of the giant petrol-blue trunk rises at the far right. Exact relations: exactly two small suitcases on the rack; the bare part of the rack is three times as long as the part in use; the trunk is taller than the rack and both suitcases together. Whole, recognisable and inside the frame: both suitcases; the pale rectangles in the dust; the near edge of the trunk. Two cases remain on the rack and the large trunk still stands beside it. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: vermilion #E07B39, vermilion #94310A, blue #1F5C7A, on a plain, even very pale pink ground #F3E4F0. No people. No text, no letters, no logos.",
    "motif": "Case files on a bank shelf",
    "builtBy": "slide_build",
    "palette": {
     "ground": "#F3E4F0",
     "accent": "#1F5C7A"
    },
-   "chromeColors": {
-    "wm": "#16202E",
-    "brand": "#1F5C7A",
-    "swipe": "#46505F",
-    "wmBg": "#F3E4F0",
-    "swipeBg": "#F3E4F0"
-   },
-   "chromeBy": "engine-ground",
    "coverEcho": {
-    "element": "the thick old case file",
-    "cover": "Illustration of a hand-held torch shining across a shelf onto one very thick old case file standing beside three slim ones",
-    "s3": "It stands beside a nearly empty rack, still thick while few slim files remain",
+    "element": "the giant old petrol-blue trunk",
+    "cover": "Surreal photograph of a giant worn blue trunk standing on end, its door ajar on old files, with a small woman holding a lamp at its foot and two little suitcases nearby",
+    "s3": "It stands beside a long luggage rack that now holds only two small cases",
     "context": "Reported fraud cases fell to 10,085"
    },
-   "followCarrier": "the thick old case file: It stands beside a nearly empty rack, still thick while few slim files remain",
+   "followCarrier": "the giant old petrol-blue trunk: It stands beside a long luggage rack that now holds only two small cases",
    "artRefs": [
-    "studio/carousels/evening-2026-12-29-v4/assets/cover-reference.jpg"
+    "studio/posters/evening-2026-12-29-v4-cover/assets/seedream/option-c.png"
    ],
    "artSize": "2048x1152",
    "pictureOrder": {
@@ -173,11 +169,19 @@
     "teaches": "A lower count means fewer reports arrived; it says nothing about how large the remaining ones are"
    },
    "composition": "bottom",
-   "seedreamAssets": [
-    "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s3.png"
-   ],
    "src": "studio/carousels/evening-2026-12-29-v4/build/slide-3.png",
-   "frame": 0
+   "frame": 0,
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s3-268ae9.png"
+   ],
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#1F5C7A",
+    "swipe": "#46505F",
+    "wmBg": "#F3E4F0",
+    "swipeBg": "#F3E4F0"
+   },
+   "chromeBy": "engine-pixels"
   },
   {
    "type": "clip",
@@ -217,14 +221,6 @@
     "ground": "#E4EAF0",
     "accent": "#94310A"
    },
-   "chromeColors": {
-    "wm": "#16202E",
-    "brand": "#94310A",
-    "swipe": "#46505F",
-    "wmBg": "#E4EAF0",
-    "swipeBg": "#E4EAF0"
-   },
-   "chromeBy": "engine-ground",
    "artRefs": [],
    "artSize": "2048x1152",
    "pictureOrder": {
@@ -260,14 +256,22 @@
     "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s4.png"
    ],
    "src": "studio/carousels/evening-2026-12-29-v4/build/slide-4.png",
-   "frame": 0
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#94310A",
+    "swipe": "#16202E",
+    "wmBg": "#DCE3EA",
+    "swipeBg": "#DCE3EA"
+   },
+   "chromeBy": "engine-pixels"
   },
   {
    "type": "clip",
    "component": "BODY 2",
    "cite": "F11",
    "who": "digital payment users",
-   "dek": "Banks report only payment frauds found against the bank itself.",
+   "dek": "Banks now report only payment frauds committed on the bank itself.",
    "block": "bullets",
    "picture": {
     "subject": "A shopkeeper holding a payment QR code beside a customer's phone",
@@ -275,7 +279,7 @@
     "why": "Digital payment users stand at a phone and a QR code every day.",
     "medium": "The post's medium"
    },
-   "heading": "Banks reported 293 payment fraud cases",
+   "heading": "Banks reported 293 payment fraud cases in FY26",
    "fact": "F11 | Payment-related fraud cases reported by banks stood at 293 in FY26, involving ₹29 crore, compared with 13,332 cases involving ₹516 crore a year earlier. | Card, internet and digital payment users | S01 | — | OK · values 01 1 11 13,332 26 293 ₹29 ₹516 2024",
    "kind": "answer",
    "openLine": "Next comes the broader fraud trend.",
@@ -284,30 +288,22 @@
    "layout": "timeline-rail",
    "medium": "collage",
    "lockedCopy": {
-    "heading": "Banks reported 293 payment fraud cases"
+    "heading": "Banks reported 293 payment fraud cases in FY26"
    },
    "blockFixed": true,
    "kicker": "Payment fraud count",
    "bullets": [
-    "Digital payment users faced payment fraud cases involving ₹29 crore.",
+    "For digital payment users, these FY26 cases involved ₹29 crore.",
     "A year earlier: 13,332 cases involving ₹516 crore.",
-    "July 2024 revised rules changed what banks report."
+    "July 2024 rules narrowed what banks report, helping explain the drop."
    ],
-   "art": "Cut-paper collage with photographed paper texture, directly from above. On a pale ground, a wide strip of orange paper divides the picture. At left, a petrol-blue bank folder holds one blank payment card. At right, a blank mobile phone and a second blank payment card lie outside the folder. Exact relations: exactly two payment cards, one on each side of the strip; only the left card is inside the folder; the folder is twice as wide as the phone. Whole, recognisable and inside the frame: the whole folder; the whole phone; both cards; the dividing strip. The second card and the phone stay in plain view outside the folder. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: vermilion #E07B39, vermilion #94310A, blue #1F5C7A, on a plain, even white ground #F8F8FB. No people. No text, no letters, no numbers, no logos.",
+   "art": "Cut-paper collage with photographed paper texture, directly from above. On a pale ground, a wide strip of orange paper divides the picture. At left, a petrol-blue bank folder holds one blank payment card. At right, a blank mobile phone and a second blank payment card lie outside the folder. Exact relations: exactly two payment cards, one on each side of the strip; only the left card is inside the folder; the folder is twice as wide as the phone. Whole, recognisable and inside the frame: the whole folder; the whole phone; both cards; the dividing strip. The second card and the phone stay in plain view outside the folder. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: vermilion #E07B39, vermilion #94310A, blue #1F5C7A, on a plain, even white ground #F8F8FB. No people. No text, no letters, no numbers, no logos. This replaces a picture that was refused: desk: Regenerate the picture with two payment cards split by a vertical strip: left card inside a folder twice phone-width, right card beside the phone.",
    "motif": "Phone at a payment QR stand",
    "builtBy": "slide_build",
    "palette": {
     "ground": "#F8F8FB",
     "accent": "#1F5C7A"
    },
-   "chromeColors": {
-    "wm": "#16202E",
-    "brand": "#1F5C7A",
-    "swipe": "#46505F",
-    "wmBg": "#F8F8FB",
-    "swipeBg": "#F8F8FB"
-   },
-   "chromeBy": "engine-ground",
    "artRefs": [],
    "artSize": "2048x1152",
    "pictureOrder": {
@@ -337,18 +333,26 @@
     "teaches": "The count depends on which side of the reporting line a payment fraud falls"
    },
    "composition": "bottom",
-   "seedreamAssets": [
-    "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s5.png"
-   ],
    "src": "studio/carousels/evening-2026-12-29-v4/build/slide-5.png",
-   "frame": 0
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#1F5C7A",
+    "swipe": "#46505F",
+    "wmBg": "#F8F8FB",
+    "swipeBg": "#F8F8FB"
+   },
+   "chromeBy": "engine-pixels",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s5-2c46d9.png"
+   ]
   },
   {
    "type": "clip",
    "component": "BODY 3",
    "cite": "F06",
    "who": "digital payment users",
-   "dek": "The amount rose from ₹19,326 crore a year earlier, while reports fell from 5,072 to 4,078.",
+   "dek": "This newer period’s total rose from ₹19,326 crore a year earlier. Reports fell from 5,072 to 4,078.",
    "block": "para",
    "picture": {
     "subject": "A bank's branch hall on an ordinary working day",
@@ -357,7 +361,7 @@
     "medium": "The post's medium"
    },
    "heading": "Reported fraud involved ₹21,951 crore in April–September 2026",
-   "fact": "F06 | The amount involved in reported frauds rose to ₹21,951 crore in April-September 2026 from ₹19,326 crore a year earlier, even as the number of cases fell to 4,078 from 5,072. | Bank investors and depositors tracking fraud trends | S01 | — | OK · values 01 06 1 2026 4,078 5,072 6 ₹19,326 ₹21,951",
+   "fact": "F06 | The amount involved in reported frauds rose to ₹21,951 crore in April-September 2026 from ₹19,326 crore a year earlier, even as the number of cases fell to 4,078 from 5,072. | Bank investors and depositors tracking fraud trends | S01 | — | OK · values 01 06 1 2026 4,078 5,072 6 ₹19,326 ₹21,951 · `F01` | Banks and financial institutions reported frauds involving ₹48,379 crore in FY26, up 56% year-on-year (compare: Up from ₹31,034 crore in the previous year). · values +56% 26 56% ₹31,034 ₹48,379",
    "kind": "data-art",
    "pays": "checks the amount and count in a later reporting period",
    "artFact": "a bank office: A bank interior keeps the comparison tied to reporting institutions.",
@@ -365,11 +369,11 @@
    "medium": "photo",
    "whoTold": true,
    "copy": [
-    "Fewer cases were reported over those six months."
+    "These six months came after FY26."
    ],
    "lockedCopy": {
     "heading": "Reported fraud involved ₹21,951 crore in April–September 2026",
-    "dek": "The amount rose from ₹19,326 crore a year earlier, while reports fell from 5,072 to 4,078."
+    "dek": "This newer period’s total rose from ₹19,326 crore a year earlier. Reports fell from 5,072 to 4,078."
    },
    "blockFixed": true,
    "kicker": "April–September 2026",
@@ -380,14 +384,6 @@
     "ground": "#F3E4F0",
     "accent": "#94310A"
    },
-   "chromeColors": {
-    "wm": "#16202E",
-    "brand": "#94310A",
-    "swipe": "#46505F",
-    "wmBg": "#F3E4F0",
-    "swipeBg": "#F3E4F0"
-   },
-   "chromeBy": "engine-ground",
    "artRefs": [
     "studio/carousels/evening-2026-12-29-v4/assets/cover-reference.jpg"
    ],
@@ -422,14 +418,22 @@
     "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s6.png"
    ],
    "src": "studio/carousels/evening-2026-12-29-v4/build/slide-6.png",
-   "frame": 0
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#94310A",
+    "swipe": "#46505F",
+    "wmBg": "#F3E4F0",
+    "swipeBg": "#F3E4F0"
+   },
+   "chromeBy": "engine-pixels"
   },
   {
    "type": "clip",
    "component": "CLOSING",
    "cite": "F07",
    "who": "digital payment users",
-   "dek": "As of 11 December, the rollout aimed to flag accounts used to move stolen money.",
+   "dek": "MuleHunter.ai, the RBI’s artificial intelligence tool, flags bank accounts used to move stolen money.",
    "block": "para",
    "picture": {
     "subject": "A bank's server room where fraud detection software runs",
@@ -446,11 +450,11 @@
    "medium": "photo",
    "whoTold": true,
    "copy": [
-    "MuleHunter.ai was live in 31 banks by 11 December."
+    "It had been deployed in 31 banks as of 11 December."
    ],
    "lockedCopy": {
     "heading": "RBI’s fraud detection tool reaches 31 banks",
-    "dek": "As of 11 December, the rollout aimed to flag accounts used to move stolen money."
+    "dek": "MuleHunter.ai, the RBI’s artificial intelligence tool, flags bank accounts used to move stolen money."
    },
    "blockFixed": true,
    "kicker": "Mule account tool",
@@ -461,14 +465,6 @@
     "ground": "#E4EAF0",
     "accent": "#1F5C7A"
    },
-   "chromeColors": {
-    "wm": "#16202E",
-    "brand": "#1F5C7A",
-    "swipe": "#46505F",
-    "wmBg": "#E4EAF0",
-    "swipeBg": "#E4EAF0"
-   },
-   "chromeBy": "engine-ground",
    "artRefs": [],
    "artSize": "1280x1600",
    "pictureOrder": {
@@ -501,7 +497,15 @@
     "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s7.png"
    ],
    "src": "studio/carousels/evening-2026-12-29-v4/build/slide-7.png",
-   "frame": 0
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#1F5C7A",
+    "swipe": "#46505F",
+    "wmBg": "#E4EAF0",
+    "swipeBg": "#E4EAF0"
+   },
+   "chromeBy": "engine-pixels"
   },
   {
    "type": "end",
@@ -526,16 +530,16 @@
     "ground": "#F3E4F0",
     "accent": "#94310A"
    },
+   "src": "studio/carousels/evening-2026-12-29-v4/build/slide-8.png",
+   "frame": 0,
    "chromeColors": {
     "wm": "#16202E",
     "brand": "#94310A",
-    "swipe": "#46505F",
-    "wmBg": "#F3E4F0",
-    "swipeBg": "#F3E4F0"
+    "swipe": "#16202E",
+    "wmBg": "#DCE3EA",
+    "swipeBg": "#DCE3EA"
    },
-   "chromeBy": "engine-ground",
-   "src": "studio/carousels/evening-2026-12-29-v4/build/slide-8.png",
-   "frame": 0
+   "chromeBy": "engine-pixels"
   }
  ],
  "structure": {
@@ -629,6 +633,6 @@
  "engineFields": true,
  "artShelf": {
   "bookmark": "none",
-  "why": "Picture 2 makes looking into a number visible, which is what this story does. Its submarine, sea and figures are left behind."
+  "why": "None of the six shows few against large as directly as this story needs, so the story leads and nothing is sent."
  }
 }

@@ -1,0 +1,148 @@
+{
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-29T21:51:06+00:00",
+   "req": "build-20261230-030700-evening-2026-12-29-v4",
+   "attempt": "52619226233.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-29T21:53:26+00:00",
+   "req": "build-20261230-030700-evening-2026-12-29-v4",
+   "attempt": "52619226233.1",
+   "action": "changed",
+   "why": "slides 3, 5, 6, 7 changed since the last look; 3, 6, 7 in its own words",
+   "slides": [
+    5
+   ],
+   "own": [
+    3,
+    6,
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-29T21:52:06+00:00",
+   "req": "build-20261230-030700-evening-2026-12-29-v4",
+   "attempt": "52619226233.1",
+   "action": "full",
+   "slides": [],
+   "engine": "dc877a420c0d",
+   "files": {
+    "01.mp4": "176052262216ed9a4b744be9028200a01abd97f43eedea7da7ef66710205b30e",
+    "02.png": "207a4d73b7abe6aaa6ab8fa00c27a2bae364d016d0564ccad8bbc82849afab08",
+    "03.png": "13565f4cc51dfee7ad86619742b60bbeae652c61af90a4ae498876eeec9209dd",
+    "04.png": "5beacbf92da0e90e5408f78eb187d49436aebc6a29061228b39218913f29fa2d",
+    "05.png": "2ddcb696b9539d113ce9aaadebbc976840e66b9b7970292fdbca90e5866bed08",
+    "06.png": "783aed8d7ade1fd2c56e95bfd7ffb42115a643387cf8b8114a5af892ef46bf6d",
+    "07.png": "faa8c376616681297f7c97ecaa9608b40551361c3212c50858001e4aec722142",
+    "08.png": "0819e4b4ebb0ec4247f326895cc8ae8423312ad717e0d2378985f8bffc24d376"
+   },
+   "blocking": [
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Date the count to FY26, clarify whose cases these are, and explain the rule change's effect."
+    },
+    {
+     "id": "s5-picture-desk",
+     "slide": 5,
+     "what": "desk: Regenerate the picture with two payment cards split by a vertical strip: left card inside a folder twice phone-width, right card beside the phone."
+    },
+    {
+     "id": "s7-copy-desk",
+     "slide": 7,
+     "what": "desk: Explain the tool first, then state its reach once with the date."
+    }
+   ],
+   "asked": [
+    [
+     3,
+     "Fewer fresh cases were reported, even as the total value climbed."
+    ],
+    [
+     3,
+     "Follow The Rupee Magazine for what bank fraud counts include."
+    ],
+    [
+     5,
+     "Banks report only payment frauds found against the bank itself."
+    ],
+    [
+     5,
+     "Digital payment users faced payment fraud cases involving ₹29 crore."
+    ],
+    [
+     5,
+     "July 2024 revised rules changed what banks report."
+    ],
+    [
+     6,
+     "Reported fraud involved ₹21,951 crore in April–September 2026"
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-29T21:54:02+00:00",
+   "req": "build-20261230-030700-evening-2026-12-29-v4",
+   "attempt": "52619226233.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "dc877a420c0d",
+   "files": {
+    "01.mp4": "176052262216ed9a4b744be9028200a01abd97f43eedea7da7ef66710205b30e",
+    "02.png": "207a4d73b7abe6aaa6ab8fa00c27a2bae364d016d0564ccad8bbc82849afab08",
+    "03.png": "2b65d7f8b6b841c9006f4c072ca68667d527fdcef016339ba786e58fe71f9069",
+    "04.png": "5beacbf92da0e90e5408f78eb187d49436aebc6a29061228b39218913f29fa2d",
+    "05.png": "60b7603580d22295a926751d3a94bdfce3325fee2ce05cd0efce3ee0579737ad",
+    "06.png": "fa0b3f8024920e1f3249a600bc2c4dde29ede40c1ad40188e8cb8977e314970c",
+    "07.png": "0285f4437a87e3043a0bd8098b86a542e5ec97cb5491adee985c860bc784a968",
+    "08.png": "0819e4b4ebb0ec4247f326895cc8ae8423312ad717e0d2378985f8bffc24d376"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     5,
+     "For digital payment users, these FY26 cases involved ₹29 crore."
+    ]
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2026-12-29T21:53:26+00:00",
+   "req": "build-20261230-030700-evening-2026-12-29-v4",
+   "attempt": "52619226233.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: the follow line in its plain form; copy rewritten in the review's own words",
+    "slide 5: heading, dek, bullets rewritten in the review's own words",
+    "slide 6: dek, copy rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words",
+    "slide 5: a new picture"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "176052262216ed9a4b744be9028200a01abd97f43eedea7da7ef66710205b30e",
+    "02.png": "207a4d73b7abe6aaa6ab8fa00c27a2bae364d016d0564ccad8bbc82849afab08",
+    "03.png": "2b65d7f8b6b841c9006f4c072ca68667d527fdcef016339ba786e58fe71f9069",
+    "04.png": "5beacbf92da0e90e5408f78eb187d49436aebc6a29061228b39218913f29fa2d",
+    "05.png": "60b7603580d22295a926751d3a94bdfce3325fee2ce05cd0efce3ee0579737ad",
+    "06.png": "fa0b3f8024920e1f3249a600bc2c4dde29ede40c1ad40188e8cb8977e314970c",
+    "07.png": "0285f4437a87e3043a0bd8098b86a542e5ec97cb5491adee985c860bc784a968",
+    "08.png": "0819e4b4ebb0ec4247f326895cc8ae8423312ad717e0d2378985f8bffc24d376"
+   }
+  }
+ ]
+}

@@ -20,12 +20,12 @@
 
 ## Structure
 
-HOOK: Fraud amount jumps 56% as cases drop
+HOOK: Bank fraud cases fall, amount climbs 56%
 LOCK-IN (contrast): Reported fraud involved ₹31,034 crore the previous year.
 BODY 1 — slides 3 — insight: The amount involved rose even though fewer cases were reported.
-REHOOK 1: Part of FY26’s rise: 315 older cases that banks examined and reported again.
+REHOOK 1: Fewer cases were reported in FY26, even as the total value climbed.
 BODY 2 — slides 4, 5 — insight: A court ruling brought older cases back into reporting, while a separate rule narrowed what banks report as payment fraud.
-REHOOK 2: July 2024 revised rules changed what banks report.
+REHOOK 2: July 2024 rules narrowed what banks report, helping explain the drop.
 BODY 3 — slides 6 — insight: The next April to September comparison also shows a higher amount alongside fewer reports.
 CLOSING: Watch whether cooperative banks are next to use the tool.
 CTA: Follow The Rupee Magazine for the next bank fraud breakdown.

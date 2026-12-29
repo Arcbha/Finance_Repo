@@ -1,0 +1,151 @@
+{
+  "export": "de16b4ba5298969144d05c2a568fbc9001f63f8171c2f5e1732b3983f3376a2f",
+  "reader": "sonnet",
+  "at": "2026-12-29T21:53:59+00:00",
+  "what": "Banks reported only 293 payment fraud cases involving ₹29 crore in FY26, down from 13,332 cases involving ₹516 crore a year earlier.",
+  "why": "July 2024 rules narrowed reporting so that banks now report only payment frauds committed on the bank itself, which helps explain the drop.",
+  "soWhat": "The sharp fall does not necessarily mean my digital payments are much safer, because much of it may come from a change in what banks report.",
+  "score": 3,
+  "confusions": [
+    {
+      "slide": 5,
+      "line": "For digital payment users, these FY26 cases involved ₹29 crore.",
+      "why": "The slide says banks now report only frauds committed on the bank itself, so I could not tell why these cases are described as being for digital payment users, or whether the ₹29 crore was lost by users or by banks."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked dating hardest: slide 5 omits FY26 for its 293 cases, while slide 2 dates its total.",
+    "slide3": "Two small suitcases face a large trunk across a marked rack, between readable text above and the follow footer below.",
+    "figures": [
+      {
+        "slide": 5,
+        "figure": "293 cases, FY26",
+        "fact": "F11",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "₹29 crore, FY26",
+        "fact": "F11",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "13,332 cases, a year earlier",
+        "fact": "F11",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "₹516 crore, a year earlier",
+        "fact": "F11",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "July 2024",
+        "fact": "F11",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 5,
+        "set": {
+          "body": [
+            "Digital payment users: the FY26 frauds against banks involved ₹29 crore.",
+            "A year earlier: 13,332 cases involving ₹516 crore.",
+            "July 2024 rules narrowed what banks report, helping explain the drop."
+          ]
+        }
+      }
+    ],
+    "question": {
+      "slide": 5,
+      "understood": false,
+      "missing": "Whose loss the ₹29 crore reflects, and why it concerns digital payment users.",
+      "kind": "blocking"
+    },
+    "pictures": [
+      {
+        "slide": 5,
+        "saw": "Two cards, one in folder; strip between; one phone; folder about 1.6 phones",
+        "match": "match",
+        "point": "kept"
+      }
+    ],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures and the reporting rule match F11; the one unclear line has clearer wording."
+  },
+  "freshness": {
+    "elements": [
+      "giant upright trunk with open door and stacked files, right side of cover",
+      "small figurine woman holding a lamp beside the trunk, cover",
+      "two small suitcases on the floor, cover",
+      "bold cover headline beside tall art",
+      "looping video cover over a photograph",
+      "two large magnitude bars with labels and rupee values, above the headline",
+      "headline and text over a middle photo band with follow footer",
+      "two small suitcases on a marked wooden rack facing a large trunk",
+      "photo band across the top over the headline",
+      "two hands loosening tape on a paper-topped old ledger",
+      "headline over a three-row list block on a light ground",
+      "folder, phone and card on a striped band, foot",
+      "two suitcases of unequal height with a measuring stick",
+      "magnifying glass over three threaded passbooks, lower half",
+      "follow slide with brand lockup and plain headline",
+      "open folder holding a chip card",
+      "upright dividing strip",
+      "upright phone outline",
+      "lone chip card beside the phone",
+      "headline top-left over art at the foot"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The divided payment objects show no resting element."
+  },
+  "recheck": {
+    "slides": [
+      5
+    ],
+    "own": [
+      3,
+      6,
+      7
+    ],
+    "first": "66207b0d3a31a298"
+  },
+  "files": {
+    "01.mp4": "176052262216ed9a4b744be9028200a01abd97f43eedea7da7ef66710205b30e",
+    "02.png": "207a4d73b7abe6aaa6ab8fa00c27a2bae364d016d0564ccad8bbc82849afab08",
+    "03.png": "2b65d7f8b6b841c9006f4c072ca68667d527fdcef016339ba786e58fe71f9069",
+    "04.png": "5beacbf92da0e90e5408f78eb187d49436aebc6a29061228b39218913f29fa2d",
+    "05.png": "60b7603580d22295a926751d3a94bdfce3325fee2ce05cd0efce3ee0579737ad",
+    "06.png": "fa0b3f8024920e1f3249a600bc2c4dde29ede40c1ad40188e8cb8977e314970c",
+    "07.png": "0285f4437a87e3043a0bd8098b86a542e5ec97cb5491adee985c860bc784a968",
+    "08.png": "0819e4b4ebb0ec4247f326895cc8ae8423312ad717e0d2378985f8bffc24d376"
+  },
+  "looks": {
+    "1": "879923da020d1533",
+    "2": "61ddee04b0a136ae",
+    "3": "f717263bed809c59",
+    "4": "7f81cc4e44ed2e42",
+    "5": "e6207636bbaae14b",
+    "6": "d57e568a3a0aa9df",
+    "7": "53d5038b0b53b825",
+    "8": "e1bb2ef8089fde19"
+  },
+  "facts": {
+    "F01": "bf6fc4b6858059e5",
+    "F02": "e54f032721029c3f",
+    "F03": "67602b95204da2b6",
+    "F06": "2210b406c2ced4be",
+    "F07": "d43af46b0fca0fb4",
+    "F11": "4351c6bfd5434a77"
+  },
+  "cover": "24d7e78a2d8bd387",
+  "rules": 1
+}
