@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / "studio/artwork/catalogue.json"
 BOOKMARKS = ROOT / "bookmarks"
 RESTS = 8                       # among pictures that fit alike, one shown in the last 8 shortlists waits
-LONG, TIRED, SPEAKS = 24, .3, 1.3      # with a known feeling: each time a picture was offered in the last 24 shortlists it weighs a little less
+LONG, TIRED, SPEAKS = 24, 1.0, 1.3      # with a known feeling: each time a picture was offered in the last 24 shortlists it weighs a little less
 PER_MEDIUM = 2                  # at most two of one medium in the six; a subject place may pass it
 SAME = 0.6                      # a rested picture takes a recent one's place unless it fits less than this share as well: the tags are coarse, so
                                 # a small lead is chance and a large one is a reason to bring the picture back

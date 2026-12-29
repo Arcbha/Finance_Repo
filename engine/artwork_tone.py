@@ -22,7 +22,7 @@ TONES = ("calm", "warm", "confident", "celebratory", "playful", "curious", "nost
 MOODS = {
     "triumph": ("a record, a milestone, a turnaround", ("confident", "celebratory", "warm"), ("sombre", "tense", "confrontational"), 5),
     "gain": ("steady good news", ("confident", "calm", "warm"), ("sombre", "tense", "confrontational"), 4),
-    "strain": ("a loss, a fall or a squeeze", ("sombre", "tense", "calm"), ("celebratory", "playful"), 3),
+    "strain": ("a loss, a fall or a squeeze", ("sombre", "tense", "calm"), ("celebratory", "playful", "confrontational"), 3),
     "alarm": ("people's money, jobs or access hurt or at risk", ("sombre", "tense", "investigative"), ("celebratory", "playful", "satirical"), 2),
     "inquiry": ("something hidden or not proven", ("investigative", "curious", "tense", "authoritative"), ("celebratory", "playful", "warm"), 3),
     "ruling": ("a rule, an order or a proposal from an authority", ("authoritative", "calm", "curious", "investigative"), ("celebratory", "playful", "confrontational"), 3),
