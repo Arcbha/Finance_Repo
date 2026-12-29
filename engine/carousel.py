@@ -3297,6 +3297,7 @@ def main():
         POST_CHROME.update(spec.get("chrome") or {})
         import follow as F_
         BRAND["wordmark"] = F_.brand_wordmark(a.slug)   # The Rupee Magazine from 2026-11-30; posts made before keep their old wordmark
+        POST_APPROVED.clear()                          # one post's colours never approve another's
         for cj in [d / "color.json"] + [ROOT / "studio/posters" / sl["poster"] / "color.json" for sl in slides if sl.get("poster")]:
             if cj.exists():
                 own = json.loads(cj.read_text())

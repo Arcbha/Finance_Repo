@@ -137,7 +137,9 @@ before you choose the angle: which two would a reader expect to move together, a
 on good news. The cover question, the insight and the first body slide then follow that pair. Its line keeps each fact's own certainty (a forecast stays
 expected, a proposal proposed) and says that both are so, never that one causes the other unless a fact does. No such pair: leave "surprise" out, never
 force one. The body then owes the reader two things more, where the facts hold them: the mechanism (what made the pair possible, as one slide) and
-the other side (a confirmed cost, delay or risk that cuts against the headline, as one slide). "visuals" = four to six plain nouns, in the singular, of things a camera could find in THIS story: its goods, its places, its tools, and for the two main ones
+the other side (a confirmed cost, delay or risk that cuts against the headline, as one slide). No slide only tells the cover's figures again: slides 2 and 3
+each add a comparison or the mechanism. Keep every word that limits a fact: scheduled, currently, reported, estimated. Cases reported in a year are not cases that
+happened in it, and an amount reported or involved is not a loss. "visuals" = four to six plain nouns, in the singular, of things a camera could find in THIS story: its goods, its places, its tools, and for the two main ones
 the everyday family each belongs to (basmati, food; container ship, ship).
 '''
 
@@ -373,7 +375,7 @@ def prepare(slug, spec, nums=None):
         if s.get("seedreamAssets") or nums and n not in nums:
             continue
         if g.get("html") and s.get("drawn") != g["job"]:
-            s["drawn"] = g["job"]
+            s["drawn"], s["medium"] = g["job"], "chart"
             s["labels"] = drawn_words(g["html"])          # what the drawing prints is part of the slide's script (gate "Script words only")
             done.append(f"slide {n}: {g['job']} drawn by code, no picture is bought")
         elif g.get("why"):
@@ -402,6 +404,8 @@ def prepare(slug, spec, nums=None):
         s["art"] = orders.text(o, color, ground(color, n), ("top", words_need(s)) if full else None, wide=not full)
         s["artRefs"], s["artSize"], s["pictureOrder"] = refs, orders.PLACES[o["at"]], o
         s["composition"] = {"upper": "top", "lower": "bottom"}.get(o["at"], "top")
+        if kind := medium(o):
+            s["medium"] = kind
         done.append(f"slide {n}: {o['approach']}, {o['at']}")
     done += unrelated(slug, spec, color, facts, cover, nums)
     waits = open_facts(slides, facts)
@@ -467,8 +471,8 @@ def review_notes(slug, spec):
         out.append(f"- slide {n}{' (already corrected once: it stays as it is)' if rows.count(n) > 1 else ''}: {'; '.join(orders.reviewer(o))}" + (f". It should teach: {o['teaches']}" if o.get("teaches") else ""))
     if out:
         out = ["", "## What each picture was ordered to show", "Add to \"desk\" a key \"pictures\": one row for each line below whose slide you are shown, {\"slide\": n, \"saw\": "
-               "\"<the things in the order, counted as they stand in the picture, at most 14 words>\", \"point\": \"kept or lost\"}. Count first, then judge: \"lost\" when the "
-               "difference hides or changes what the picture was there to teach. "
+               "\"<the things in the order, counted as they stand in the picture, at most 14 words>\", \"match\": \"match, mismatch or unknown\", \"point\": \"kept or lost\"}. Count first, then judge: \"lost\" when the "
+               "difference hides or changes what the picture was there to teach. Also \"lost\": a counted ratio a reader would take for a statistic that no fact gives. "
                "Compare each slide's picture with its line and count what can be counted. Differences that still tell the same fact are fine and are not "
                "named. A picture is WRONG when a missing or miscounted thing makes it tell another fact, contradicts a figure on the slide, or loses the one change it was there "
                "to show. " + ("The post has had all its corrected pictures: name no other." if again >= picture_limits.AGAIN_POST else
@@ -485,6 +489,9 @@ def review_notes(slug, spec):
                 odd.append(f"- slide {n} prints the desk's own note about who the reader is, which is no sentence for a reader: “{x}”")
             if re.search(r"\b(?:yet to (?:start|begin|open|launch)|never (?:started|began|opened|had))\b", x) and any(re.search(r"\b(?:discontinued|currently|no longer|ended|stopped)\b", f["text"]) for f in facts):
                 odd.append(f"- slide {n} says that something never began, where the facts say it is not there now or was ended: “{x}”")
+    slides = spec.get("slides") or []
+    odd += [f"- slide {n}: {why}: “{x}”" for n, x, why in attribution.unlimited(slides, {f["id"]: f for f in facts if f.get("id")})]
+    odd += repeats_cover(slug, slides)
     if odd:
         out += ["", "## Lines code found that need a fix", *odd]
     said = ROOT / "studio/carousels" / slug / "cover-strategy.md"
@@ -493,6 +500,28 @@ def review_notes(slug, spec):
         out += ["", "## Points the creative director left open", "Settle each against the confirmed facts and their background above: where neither holds the line on the slide, that line gets a fix.",
                 *(f"- {x}" for x in left)]
     return out
+
+
+def repeats_cover(slug, slides):
+    """slide 2 or 3 whose every figure the cover has told already → what the review is told. The bars of a drawn slide are a comparison"""
+    import repair
+    out, (option, _) = [], chosen(slug)
+    told = repair.numbers([(option.get(k) or {}).get("lines") or [] for k in ("claim", "dek")]) if isinstance(option, dict) else set()
+    for n, s in enumerate(slides[:3], 1):
+        now = repair.numbers([s.get(k) for k in ("heading", "dek", "copy", "bullets", "rows") if s.get(k)])
+        if n > 1 and told and now and now <= told and not s.get("drawn"):
+            out.append(f"- slide {n} prints no figure the cover has not told: its dek or body must add a comparison or the mechanism from the confirmed facts, not the same thought again")
+    return out
+
+
+def medium(o):
+    """the medium an order really asks for, in the audit's own words: a clay cutaway was counted as a photo (evening-2026-12-29-v3)"""
+    text = str(o.get("medium") or "").lower()
+    for name, words in (("collage", r"collage|cut[- ]paper"), ("engraving", r"engrav|etching|woodcut|linocut"), ("3d", r"\b3d\b|\bcgi\b|clay render|render with"),
+                        ("riso", r"riso|screen ?print"), ("photo", r"photo")):
+        if re.search(words, text):
+            return name
+    return ""
 
 
 def picture_fixes(slug, desk):

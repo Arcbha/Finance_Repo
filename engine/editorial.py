@@ -11,7 +11,7 @@ def figures(line):
         value = Decimal(raw.rstrip(",").replace(",", ""))
         if not unit and "." not in raw and (abs(value) < 100 or 1900 <= value <= 2100):
             continue
-        if not unit and re.fullmatch(r"\d{1,2}\.0", raw) and re.search(r"\b[A-Z][A-Za-z]*\s$", line[:match.start()]):
+        if not unit and re.fullmatch(r"\d\.0", raw) and re.search(r"\b(?!(?:GDP|GVA|CPI|WPI|PMI|IIP|EPS|NPA|CASA|ROE)\b)[A-Z]{3,}\s$", line[:match.start()]):
             continue                                  # "UDAN 6.0" is a name, told as often as the name is (E-623)
         yield abs(value), "" if unit.startswith("point") else unit
 

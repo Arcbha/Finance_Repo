@@ -81,6 +81,26 @@ def sentences(slide):
     return seen
 
 
+LIMITS = (
+    ("scheduled", r"\bscheduled\b", r"\b(?:without|no|lacks?|lacking) (?:any )?(?:service|flights?|air service)\b", r"\b(?:scheduled|regular|timetabled)\b",
+     "the fact says there are no scheduled flights, the line says there is no service at all"),
+    ("reported", r"\b(?:reported|reporting|re-?reported)\b", r"\b(?:frauds?|cases?)\b[^.]*\b(?:happened|occurred|took place|were committed)\b|\b(?:lost|loss|losses|stolen|stole)\b", r"\breport",
+     "the fact gives what was reported, the line says it happened or was lost"),
+)
+
+
+def unlimited(slides, facts):
+    """→ [(slide, line, why)]: a line that drops the word that limits its fact, where the fact itself never says the wider thing"""
+    out = []
+    for n, s in enumerate(slides, 1):
+        cites = s.get("cite") if isinstance(s.get("cite"), list) else re.findall(r"F\d+", str(s.get("cite") or ""))
+        held = " ".join((facts.get(c) or {}).get("text") or "" for c in cites)
+        for _, fact, wide, keeps, why in LIMITS:
+            if re.search(fact, held, re.I) and not re.search(wide, held, re.I):
+                out += [(n, x, why) for x in sentences(s) if re.search(wide, x, re.I) and not re.search(keeps, x, re.I)]
+    return out
+
+
 def check(slides, facts, article=""):
     """→ [{"slide", "line", "why"}]. facts: {id: {"text", "status"}}"""
     prose = "\n".join(x for x in (article or "").splitlines() if not re.match(r"(?:Link|Headline|Standfirst|Source|Published)\b", x))

@@ -296,7 +296,7 @@ def cover_full_name(o, found, pack):
 
 def plural(line):
     """"That is 18 of the 97 airports" under a headline about money: the reader takes "That" for the money. "These are 18 of …" can only be the airports"""
-    return re.sub(r"^(?:That is|That’s|That's|This is) (?=(?!1 )\d{1,3} (?:of (?:the|its|India)|[a-z]+s\b))", "These are ", line)
+    return re.sub(r"^(?:That is|That’s|That's|This is) (?=(?!1 )\d{1,3} of (?:the|its|India)\b)", "These are ", line)
 
 
 def cover_own_words(d, o):

@@ -240,3 +240,32 @@ def test_a_picture_the_review_calls_lost_becomes_a_fix_within_the_limits(tmp_pat
     assert ad.picture_fixes("s", kept) is kept
     monkeypatch.setattr(picture_limits, "bought", lambda root, slug: [{"slide": n} for n in (1, 2, 2, 4, 5, 5)])
     assert not ad.picture_fixes("s", {"pictures": lost, "fixes": []})["fixes"]
+
+
+def test_a_word_that_limits_a_fact_is_not_dropped():
+    import attribution
+    facts = {"F1": {"text": "18 airports do not have scheduled flights."}, "F2": {"text": "Banks reported 10,085 fraud cases worth ₹48,379 crore."}, "F3": {"text": "Banks reported a loss of ₹2 crore."}}
+    at = lambda line, f: [x[1] for x in attribution.unlimited([{"heading": line, "cite": f}], facts)]  # noqa: E731
+    assert at("UDAN spent ₹707.91 crore at airports without service", "F1") and at("Banks lost ₹48,379 crore to fraud", "F2") and at("10,085 frauds happened in FY26", "F2")
+    assert not at("18 airports are without scheduled flights", "F1") and not at("Reported frauds are not losses", "F2") and not at("The loss was ₹2 crore", "F3")
+    assert not at("Low demand closed routes", "F1") and not at("Banks reported fewer fraud cases", "F2")
+
+
+def test_slides_two_and_three_have_to_add_something(monkeypatch):
+    monkeypatch.setattr(ad, "chosen", lambda slug: ({"claim": {"lines": ["UDAN spent", "₹707.91 crore"]}, "dek": {"lines": ["These are 18 of the 97"]}}, None))
+    two = {"heading": "UDAN spent ₹707.91 crore", "copy": ["It went on 18 airports."]}
+    got = ad.repeats_cover("s", [{}, two, {"heading": "18 of 97", "drawn": "SCALE"}, two])
+    assert len(got) == 1 and "slide 2" in got[0]
+    assert not ad.repeats_cover("s", [{}, {**two, "dek": "That is ₹39 crore an airport."}, {}])
+
+
+def test_names_units_and_media_at_their_edges():
+    import editorial
+    import repair_round as rr
+    twice = lambda a: editorial.copy_issues([f"{a} is what the ministry said on Monday", f"The ministry said {a} again on Tuesday"])  # noqa: E731
+    assert not twice("UDAN 6.0") and twice("Revenue 6.0") and twice("GDP 6.0") and twice("UDAN 6.5") and twice("PMI 52.0")
+    for same in ("That is 12 crore passengers", "That is 30 days", "That is 18 points", "That is 40 paise"):
+        assert rr.plural(same) == same
+    for text, kind in (("3D cutaway render with matte clay surfaces", "3d"), ("cut-paper and photograph collage", "collage"), ("fine-line engraving with tints", "engraving"),
+                       ("studio photograph with crisp side light", "photo"), ("gouache illustration", "")):
+        assert ad.medium({"medium": text}) == kind

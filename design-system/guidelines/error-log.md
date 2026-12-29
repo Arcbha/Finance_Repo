@@ -4184,3 +4184,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-29-v3: slide 4 ordered with four empty seats of six and drawn with two of four; slide 6's runways read as tiles; the plan's own insight line printed nowhere; a clip of two moving arms bought and refused at 4.7 % of the frame.
 - Rule: the review counts each picture in its answer ("pictures": saw, point kept or lost), and code turns a lost one into a correction within the limits; the plan's insight becomes the second line of its slide when nothing is refused for it; the creative call is told that arms alone move too little.
 - Check: engine/test_overnight_fixes.py. Offline only until the next build.
+
+## E-625 · 2026-12-30 · Codex's audit of carousel 1: a dropped "scheduled", slides that repeat the cover, a chart counted as a photo
+- Symptom: "airports without service" where the fact says no scheduled flights; slides 1 to 3 tell the same two figures; the medium count read four photos and no chart; my own rule of the night before let "Revenue 6.0" pass as a name and would have written "These are 30 days".
+- Rule: the review is told of a line that drops the word limiting its fact (scheduled, reported) and of a slide 2 or 3 that adds no figure to the cover; the planner is asked for a comparison or the mechanism there; a slide's medium is its order's own, a drawn slide is a chart; one post's approved colours never reach another; only an all-capitals scheme name and a single digit make a version number.
+- Not done, with reason: no rule by moving area for cover clips. Of 73 saved clips 2 moved under 6 %, and 9 whose action names only hands or arms all moved more than 10 %: the rule would refuse good clips.
+- Check: engine/test_overnight_fixes.py; no false alarm on 45 saved posts.
