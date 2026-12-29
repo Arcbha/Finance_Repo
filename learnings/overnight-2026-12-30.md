@@ -24,7 +24,7 @@ Also on for the first time: the planner names two confirmed facts a reader would
 Full suite: 2,833 pass; the one failure is also on main (`test_lean_roles.py::test_switch_is_one_post`).
 
 ## Carousel 1 · evening-2026-12-29-v3 · infrastructure · COMPLETE, ready for your audit
-**Status 01:45 IST, 30 December: certified by the engine (audit PASS, 74 checks; reader 5 of 5; desk PASS). Carousel 2 has not started and waits for your
+**Status 01:38 IST, 30 December: certified by the engine (audit PASS, 74 checks; reader 5 of 5; desk PASS). Carousel 2 has not started and waits for your
 completed audit.** Your HOLD note was read; its three requests are answered below.
 
 ### 1. Readable review copy (your request 1)
@@ -50,7 +50,7 @@ counted twice. In two runs a first request to the other Claude account was refus
 Nothing was bought twice, no picture was corrected. The target was met in tokens and money, **not in attempts**: five runs for one post is far from 1.5.
 
 ### 3. E-620, the saved answer replayed (your request 2)
-The answer that run 1 refused was put through the same path as fresh input: context line present, sizes set on 28, 44 and 118 px, orders turned into prompts. Offline first, then in
+The answer that run 1 refused was put through the same path as fresh input: context line present, sizes set on 28, 44 and 96 px, orders turned into prompts. Offline first, then in
 run 2, which bought no creative call (0 tokens) and went on to the covers.
 
 ### 4. Words against the source (your request 3)
