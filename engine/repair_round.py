@@ -126,7 +126,8 @@ def words_owner(d, spec, n):
         return "plan"
     if n == 1:
         return "copy" if cover_of(d, spec) else "cover"
-    return "copy" if compose.composable(S[n - 1], n, len(S)) and not (Path(d) / "build" / f"custom-{n}.html").exists() else "plan"
+    own = (Path(d) / "build" / f"custom-{n}.html").exists() and not (S[n - 1].get("drawn") or S[n - 1].get("pictureOrder"))
+    return "copy" if compose.composable(S[n - 1], n, len(S)) and not own else "plan"
 
 
 def own_picture(d, spec, n):
@@ -581,7 +582,7 @@ def new_picture(slug, n, refused):
     spec = slide_build.load(slug)
     s = spec["slides"][n - 1]
     old = json.loads(json.dumps(s))
-    if n == 3 and isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("element") and s["coverEcho"].get("s3"):
+    if n == 3 and not s.get("artSize") and isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("element") and s["coverEcho"].get("s3"):
         import slide_fields
         s["art"] = slide_fields.echo_art(s["art"], s["coverEcho"])
     scene, no = other_scene(slug, s, refused)

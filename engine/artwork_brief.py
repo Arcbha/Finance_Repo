@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """engine/artwork_brief.py — what the creative call would receive with the six-picture shortlist, beside what it receives today.
 
-OFF BY DEFAULT AND NEVER SENT: nothing in the engine calls this file and this file calls no model. It takes today's brief from
+OFF BY DEFAULT: engine/art_direction.py asks for it behind switch 30_creative_approaches, and this file calls no model. It takes today's brief from
 creative_director.brief and changes four things, so everything else (rules, checks, answer shape, one repair) stays as it is:
   1. six pictures at a readable size take the place of the sheet of every saved picture, and each comes with the reason it was picked
   2. the list of offered paths goes: the six carry their own
@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 import artwork_shortlist as shortlist  # noqa: E402
+import artwork_tone  # noqa: E402
 import looks  # noqa: E402
 
 SHEET = "artwork-shortlist.jpg"
@@ -67,21 +68,22 @@ def swap(text, start, end, new):
     return text[:a] + new + text[b:]
 
 
-def six_lines(got, rows=None):
-    src = {}
+def six_lines(got, cards=None):
+    src, cards = {}, cards or {}
     for p in got["pictures"]:
         img = shortlist.rj(shortlist.BOOKMARKS / p["id"] / "bookmark.json").get("images", ["01.jpg"])[0]
         src[p["id"]] = f"studio/artwork/bm-{p['id']}/{img}"
     return [f"- {k}. {src[p['id']]} · {p['why']}: {p['match']}" + (f" · how it is arranged: {p['how']}" if p.get("how") else "")
+            + (f" · feels {' and '.join(cards[p['id']]['tone'])}" if p["id"] in cards else "")
             + (f" · {p['again']}" if p.get("again") else "") for k, p in enumerate(got["pictures"], 1)]
 
 
-def rewrite(text, got):
+def rewrite(text, got, cards=None):
     """today's brief → the new one"""
     text = swap(text, "taste-sheet.jpg, recent.jpg", ", palette-seeds.jpg", f"{SHEET}, recent.jpg")
     text = swap(text, "  taste-sheet.jpg = ", "\n", f"  {SHEET} = six of the editor's saved pictures, picked for this story; whole pictures, numbered as in the list below,")
     text = swap(text, "EDITOR ARTWORK OFFERED", "\nPALETTE SEEDS",
-                "\n".join([PRINCIPLE, "", "SIX REFERENCES (why each was picked; a picture's id is its folder name without bm-):", *six_lines(got), "",
+                "\n".join([PRINCIPLE, "", "SIX REFERENCES (why each was picked; a picture's id is its folder name without bm-):", *six_lines(got, cards), "",
                            "LAYOUTS UNUSED FOR LONGEST (a suggestion for either option): " + " · ".join(got["compositions"]), ""]))
     text = swap(text, "- Two options, exactly", "\n- The cover drives the story", OPTIONS)
     text = swap(text, '     "art": {"src"', '\n     "label"', '     "art": {"prompt": "…", "ref": ["<one of the six paths>"], "size": "1280x1600", "position": "50% 50%"},')
@@ -126,19 +128,23 @@ def unaided(text):
     return text[:a] + json.dumps(words_out(json.loads(text[a:])), ensure_ascii=False)
 
 
-def both(slug, history=(), resting=(), out=None, alone=False):
-    """→ {"old": (text, sheets), "new": (text, sheets), "shortlist": …}. Writes the sheet to out, never into the post"""
+def both(slug, history=(), resting=(), out=None, alone=False, today=None):
+    """→ {"old": (text, sheets), "new": (text, sheets), "shortlist": …}. Writes the sheet to out; without one, into the post.
+    today: the brief when the caller already has it"""
     import creative_director as cd
     d = ROOT / "studio/carousels" / slug
-    text, sheets = cd.brief(slug)
-    got = shortlist.pick(shortlist.catalogue(), slug, shortlist.rj(d / "facts.json").get("facts", []), history, resting)
+    text, sheets = today or cd.brief(slug)
+    mood, cards = artwork_tone.known(slug), artwork_tone.cards()
+    steer = mood if mood["from"] == "plan" else {"mood": ""}      # words alone read an unseen story right about half the time: a hint, never a filter
+    got = shortlist.pick(shortlist.catalogue(), slug, shortlist.rj(d / "facts.json").get("facts", []), history, resting, mood=steer, cards=cards)
     if not got["pictures"]:                                  # nothing confirmed to match: the call keeps what it has today
         return {"old": (text, sheets), "new": (text, sheets), "shortlist": got}
     look = looks.offer(shortlist.confirmed(shortlist.rj(d / "facts.json").get("facts", [])))
     sheet = Path(out or d) / SHEET
     sheet.parent.mkdir(parents=True, exist_ok=True)
     shortlist.sheet(got, sheet)
-    new = rewrite(text, got)
+    got["mood"] = mood
+    new = rewrite(text, got, cards)
     if look:
         new = swap(new, "LAYOUTS UNUSED FOR LONGEST", "\nPALETTE SEEDS", looks.line(look) + "\n" + new[new.index("LAYOUTS UNUSED FOR LONGEST"):new.index("\nPALETTE SEEDS")])
     seen = [str(sheet) if s.endswith("taste-sheet.jpg") else s for s in sheets if not (alone and s.endswith("recent.jpg"))]

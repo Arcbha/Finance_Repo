@@ -1482,6 +1482,9 @@ def save(slug, spec):
         gift_nifty.apply(slug, spec.get("slides") or [])
     except Exception as exc:  # noqa: BLE001
         print(f"gift_nifty: {exc}")
+    if any(s.get("drawn") or s.get("pictureOrder") for s in spec.get("slides") or []):
+        import art_direction
+        art_direction.pages(slug, spec)
     with tempfile.NamedTemporaryFile(mode="w", dir=target.parent, delete=False) as f:
         f.write(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     Path(f.name).replace(target)
@@ -1936,6 +1939,8 @@ def order(slug, n, s, refs):
     pictures of a whole phone (evening-2026-12-24-v2, E-488). A picture already bought 4:5 for the same words is still the one used"""
     import seedream
     at, base = folder(slug) / "assets/seedream", f"{slug}-s{n}"[:80].lower()
+    if s.get("artSize"):                              # a measured order (art_direction.prepare): its own words and size, as they stand
+        return seedream.asset_name(ROOT, at, base, {"target": "slide", "slide_number": n, "prompt": s["art"], "refs": refs, "size": s["artSize"]}), s["art"], s["artSize"]
     ask = {"target": "slide", "slide_number": n, "prompt": s["art"], "refs": refs}
     name = seedream.asset_name(ROOT, at, base, ask)
     if any((at / f"{name}{x}").exists() for x in (".png", ".tmp", ".seedream-sent.json")):
@@ -1953,11 +1958,18 @@ def art(slug, nums=None):
     made, missed, refused, bought = 0, [], [], []
     pack, allowed = facts(slug), layouts()
     open_ = [n for n, s in enumerate(spec["slides"], 1) if n < N and s.get("art") and not s.get("seedreamAssets") and compose.composable(s, n, N)]
+    import art_direction
+    directed = art_direction.on(art_direction.APPROACHES, slug) or art_direction.on(art_direction.INNER, slug)
+    if directed:                                     # which slides code draws, and the order of every other picture (off)
+        print("\n".join(f"art direction: {x}" for x in art_direction.prepare(slug, spec, nums)))
+        save(slug, spec)
     if done := put_right(slug, spec, open_, pack, allowed):          # a resumed post starts here: no picture was made while its words failed
         print("\n".join(f"put right by code: {x}" for x in done))
         save(slug, spec)
     for n, s in enumerate(spec["slides"], 1):
         if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
+            continue
+        if directed and s.get("drawn"):
             continue
         look = lambda n=n, s=s: problems(n, s, spec["slides"][n - 2] if n > 1 else None, spec["slides"][n] if n < N else None, pack, allowed)  # noqa: E731
         bad = look()

@@ -368,7 +368,7 @@ def main():
             if kind(gate) != "copy":
                 continue
             for n in slides_for(gate, line, N):
-                if compose.composable(S[n - 1], n, N) and not (d / "build" / f"custom-{n}.html").exists():
+                if compose.composable(S[n - 1], n, N) and not ((d / "build" / f"custom-{n}.html").exists() and not (S[n - 1].get("drawn") or S[n - 1].get("pictureOrder"))):
                     per_slide.setdefault(n, []).append(line[2:])
         todo = {n: ls for n, ls in per_slide.items() if last.get(n) != ls and tries.get(n, 0) < a.attempts}
         if not todo or a.no_ai or budget_note or audit_failed:

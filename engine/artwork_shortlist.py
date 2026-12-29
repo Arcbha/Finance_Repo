@@ -99,9 +99,10 @@ def subjects(texts):
 
 
 # ---------------------------------------------------------------- the six
-def pick(rows, slug, facts, history=(), resting=()):
+def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None):
     """rows = the catalogue · facts = facts.json's list · history = earlier shortlists, oldest first, each a list of ids ·
-    resting = compositions of the last covers"""
+    resting = compositions of the last covers · mood + cards = engine/artwork_tone.py: a picture whose personality is wrong for the story is
+    not offered at all, and one whose personality carries it comes first. Without them nothing here changes"""
     texts = confirmed(facts)
     if not texts:
         return {"slug": slug, "types": [], "subjects": [], "pictures": [], "compositions": compositions(resting), "note": "no confirmed fact: nothing to match"}
@@ -112,6 +113,13 @@ def pick(rows, slug, facts, history=(), resting=()):
     size = Counter(medium_of.values())
     seen_medium = Counter(medium_of.get(i, "") for ids in list(history)[-RESTS:] for i in ids)
     usable = [r for r in rows if r.get("usable", True)]
+    feel = {r["id"]: 1.0 for r in usable}
+    if mood is not None and cards:
+        import artwork_tone
+        text = " ".join(texts)
+        feel = {r["id"]: artwork_tone.fit(cards.get(r["id"]), mood, text) if r["id"] in cards else 1.0 for r in usable}     # not described yet: neither helped nor hurt
+        usable = [r for r in usable if feel[r["id"]] > 0]
+    moved = lambda score: lambda r: score(r) * feel[r["id"]]
     rare = {t: math.log(1 + len(usable) / (1 + sum(t in r.get("suits", []) for r in usable))) for t in STORY}   # a type half the library suits says little
     tired = {COMPOSITIONS.get(c) for c in resting}
     chance = lambda r: hashlib.sha1(f"{slug}:{r['id']}".encode()).hexdigest()          # steady for a post, different between posts
@@ -151,16 +159,19 @@ def pick(rows, slug, facts, history=(), resting=()):
                 row["again"] = f"shown {ago[r['id']]} shortlist{'s' if ago[r['id']] > 1 else ''} ago; no rested picture fits nearly as well"
             out.append(row); n -= 1
         return n
-    left = take("subject", [r for r in usable if subject(r)], subject, 2)
-    take("idea", [r for r in usable if idea(r)], idea, 2 + left)
+    left = take("subject", [r for r in usable if subject(r)], moved(subject), 2)
+    take("idea", [r for r in usable if idea(r)], moved(idea), 2 + left)
     for m in sorted((m for m in size if m and m != "new"), key=lambda m: (seen_medium[m] / size[m], m)):
-        if used[m] == 0 and take("medium", [r for r in usable if r.get("medium") == m], idea, 1) == 0:
+        if used[m] == 0 and take("medium", [r for r in usable if r.get("medium") == m], moved(lambda r: idea(r) + bool(mood and mood.get("mood")) * .5), 1) == 0:
             break
     fresh = [r for r in usable if r.get("medium") == "new"]                             # a picture saved today is seen soon
     if not fresh or take("unexpected", fresh, lambda r: 0, 1):
-        take("unexpected", [r for r in usable if not idea(r) and not subject(r)], lambda r: 0, 1)
-    take("spare", usable, idea, 6 - len(out))
-    return {"slug": slug, "types": types, "subjects": things, "pictures": out, "compositions": compositions(resting)}
+        take("unexpected", [r for r in usable if not idea(r) and not subject(r)], moved(lambda r: bool(mood and mood.get("mood"))), 1)
+    take("spare", usable, moved(idea), 6 - len(out))
+    got = {"slug": slug, "types": types, "subjects": things, "pictures": out, "compositions": compositions(resting)}
+    if mood is not None:
+        got["mood"] = mood
+    return got
 
 
 def compositions(resting):

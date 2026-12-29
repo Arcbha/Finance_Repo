@@ -251,6 +251,12 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
                     "reused": True}              # its receipt was written when it was bought
     if before.get("request_sha256") == digest and not paid_calls.dead(before):
         raise ImageError(f"This {name} request already left at {before.get('at')} and its outcome is unknown. Not bought again in this run.")
+    import art_direction
+    if target in ("cover", "slide") and post_kind != "poster" and art_direction.on(art_direction.APPROACHES, slug):       # off: no limit but today's
+        import picture_limits
+        w, h = map(int, size.split("x"))
+        if why := picture_limits.refuse(root, slug, target, slide_number, estimate(w * h, len(refs), model)):
+            raise ImageError(f"Not bought: {why}.")
     folder.mkdir(parents=True, exist_ok=True)
     sent.write_text(json.dumps({"request_sha256": digest, **paid_calls.stamp()}) + "\n")
     fallback, lost = False, 0
@@ -469,7 +475,7 @@ def verify_build(root, request, directory):
             editor_art = slide.get("artworkReference")
             if editor_art:
                 require_editor_art(root, editor_art, slug)
-            if rendered and (new_carousel or selecting) and requires_art and not (paths or editor_art):
+            if rendered and (new_carousel or selecting) and requires_art and not (paths or editor_art or slide.get("drawn")):
                 raise ImageError(f"Slide {index} needs its Seedream artwork sources in seedreamAssets.")
             for name in paths:
                 if not leader_photo(root, name, carousel, spec):

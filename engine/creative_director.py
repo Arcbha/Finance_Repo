@@ -240,7 +240,7 @@ def brief(slug):
     example = shape(example_color(slug)) if slim else example_color(slug)
     if short:
         example = {k: v for k, v in example.items() if k not in UNREAD_KEYS}
-    return "\n".join([
+    text = "\n".join([
         "You are the poster-artist and the colorist of The Rupee Magazine (Instagram carousels on Indian markets, 4:5, 1080×1350).",
         "Make this post's palette and its two cover options as DATA. The engine buys the pictures, sets the type and renders.",
         "",
@@ -297,7 +297,11 @@ def brief(slug):
         "",
         "EXAMPLE color.json (shape only — never these colours):",
         json.dumps(example, ensure_ascii=False)[:6000],
-    ]), sheets
+    ])
+    import art_direction
+    if art_direction.on(art_direction.APPROACHES, slug):                 # the same call, with six readable references and orders as data (off)
+        return art_direction.brief(slug, text, sheets)
+    return text, sheets
 
 
 def seed_detail(color, line, seeds_file):
@@ -467,6 +471,8 @@ CHANGE = re.compile(
 EVENT_VERB = re.compile(r"\b(?:files|filed|filing|goes public|go(?:es|ing)? public|agree[sd]?|agreeing|appoint(?:s|ed|ing)?|"
                         r"revers(?:e|es|ed|ing)|names? (?:a |its )?new|"
                         # E-573: "RBI weighs relief for gold loan lenders" and "IIFL Finance suspends gold auctions" were no event
+                        # "EU pledges steadier access for Indian service firms": a promise made is an event; pledged shares are a standing state
+                        r"(?<!promoter )(?<!share )(?<!stock )(?<!loan )(?<!gold )pledges (?!(?:by|on|of|from|and|are|remain|stay|keep|worry)\b)(?=\w)|"
                         r"weigh(?:s|ed)?(?! on\b)|consider(?:s|ed)|explor(?:es|ed)|asks?(?! about\b)|asked|seeks?|sought|urge[sd]?|propos(?:es|ed)|"
                         r"plans to|relax(?:es|ed)?|stops?|stopped|suspend(?:s|ed)?|allow(?:s|ed)|reject(?:s|ed)?|refuse[sd]?)\b", re.I)   # E-423: verb forms only, so "keeps a file" tells no event
 NUMBER = re.compile(r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|first|second|third|fourth|fifth|half|twice|"
@@ -874,8 +880,10 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
             seen.append(issues)
             continue
         import cover_build
+        import art_direction
+        ordered = art_direction.answer(got, slug) if art_direction.on(art_direction.APPROACHES, slug) else []       # orders → prompts, by code
         offered_ids(got, slug)
-        fixed = normalize(got) + edition_plan.cover_label(slug, got) \
+        fixed = ordered + normalize(got) + edition_plan.cover_label(slug, got) \
             + [f"{i}: “since listing” told as this year, as its fact does" for i in cover_build.right_spans(got.get("cover_spec"), slug)] \
             + [f"{i}: a second line too long for one breath is two sentences" for i in cover_build.two_breaths(got.get("cover_spec"))]
         if fixed and log_rows:
@@ -924,6 +932,12 @@ def save(slug, reply):
         target.write_text(json.dumps(color, indent=1, ensure_ascii=False) + "\n")
     (cd / "cover-spec.json").write_text(json.dumps(reply["cover_spec"], indent=1, ensure_ascii=False) + "\n")
     (d / "cover-strategy.md").write_text(reply["strategy"].strip() + "\n")
+    import art_direction
+    if art_direction.on(art_direction.APPROACHES, slug):
+        art_direction.keep(slug, reply)
+    if art_direction.on(art_direction.ATTRIBUTION, slug):                  # who asked and who decided: advisory, before a picture is bought
+        import attribution
+        print("\n".join(attribution.lines(attribution.post(slug))))
     try:                                    # the slides take the colorist's per-slide palette + chrome now (P1, O25)
         import slide_fields
         slide_fields.fill(slug, d=d)

@@ -715,6 +715,28 @@ def set_height(lines, size):
     return math.ceil(size * (lines - 1 + 1.215))
 
 
+def calm_places(slug):
+    """switch 32_cover_placement (off): the words go to the calmest ground before a box is drawn behind them"""
+    import art_direction
+    return bool(slug) and art_direction.on(art_direction.PLACE, post_slug(slug))
+
+
+def set_down(o, picture, color, slug):
+    """settle() on the option's picture, or cover_place's answer behind its switch → notes"""
+    where = (o.get("art") or {}).get("position", "50% 50%")
+    if calm_places(slug):
+        import art_direction
+        return art_direction.settle(o, picture, color, where)
+    return settle(o, placed(picture, where), color)
+
+
+def show(slug):
+    if calm_places(slug):
+        import cover_place
+        return cover_place.page
+    return page
+
+
 def preflight(spec, color, slug=None, fit=False):
     """the options' type as the browser sets it (real fonts, real widths), before any picture is bought: a line wider than its
     block, a block outside the safe frame, two blocks overlapping. The editor's picture is used when the option names one
@@ -738,8 +760,8 @@ def preflight(spec, color, slug=None, fit=False):
             src = (o.get("art") or {}).get("src")
             src = src if src and (ROOT / src).is_file() else stand_in
             if src != stand_in:
-                settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
-            (tmp / f"{o.get('id', 'x')}.html").write_text(page(o, color, src, "preflight"))
+                set_down(o, ROOT / src, color, slug)
+            (tmp / f"{o.get('id', 'x')}.html").write_text(show(slug)(o, color, src, "preflight"))
             pages[o.get("id", "x")] = tmp / f"{o.get('id', 'x')}.html"
         port = serve()
         with sync_playwright() as p:
@@ -1281,8 +1303,8 @@ def options(slug):
     concepts, notes = [], []
     for o in spec["options"]:
         src = picture(slug, o)
-        notes += settle(o, placed(ROOT / src, (o.get("art") or {}).get("position", "50% 50%")), color)
-        (cd / f"{o['id']}.html").write_text(page(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
+        notes += set_down(o, ROOT / src, color, slug)
+        (cd / f"{o['id']}.html").write_text(show(slug)(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
         concepts.append({"id": o["id"], "kind": o["kind"], "from": "art" if o["kind"] == "same-art" else "story",
                          "title": o.get("title", ""), "idea": o.get("idea", ""), "beats": o.get("beats", ""),
                          "html": f"{o['id']}.html", **provenance(slug, src), "builtBy": "cover_build"})
@@ -1345,8 +1367,8 @@ def finish(slug, pick=None):
         o["art"] = {**(o.get("art") or {}), "shift": down}
     elif filmed_as_is(d, shown):
         o["art"] = {**(o.get("art") or {}), "stays": True}
-    notes = settle(o, placed(ROOT / shown, (o.get("art") or {}).get("position", "50% 50%")), color)
-    (d / "poster.html").write_text(page(o, color, shown, " ".join(o["claim"]["lines"]).replace("*", "")))
+    notes = set_down(o, ROOT / shown, color, slug)
+    (d / "poster.html").write_text(show(slug)(o, color, shown, " ".join(o["claim"]["lines"]).replace("*", "")))
     pj = d / "poster.json"
     p = json.loads(pj.read_text()) if pj.exists() else {}
     if o.get("coverTest"):
@@ -1421,7 +1443,7 @@ def can_lower(slug, pick):
     m = re.search(r'<img[^>]*id="art"[^>]*src="/([^"]+)"', (d / "poster.html").read_text())
     if not o or not m or not (ROOT / m[1]).is_file() or filmed_as_is(d, m[1]) or standing(d, m[1]):
         return False
-    return any("under the wordmark" in x for x in settle(o, placed(ROOT / m[1], (o.get("art") or {}).get("position", "50% 50%")), color))
+    return any("under the wordmark" in x for x in set_down(o, ROOT / m[1], color, slug))
 
 
 def main():
