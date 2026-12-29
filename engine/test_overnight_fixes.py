@@ -206,3 +206,37 @@ def test_a_figure_told_twice_goes_from_the_slide_that_does_not_draw_it(tmp_path,
     assert at() == [2]
     spec["slides"][2].pop("drawn")
     assert at() == [3]
+
+
+def test_the_plans_own_insight_is_printed_once_and_never_forced(monkeypatch):
+    monkeypatch.setattr(ad, "on", lambda name, slug: slug == "on")
+    line = "Building an airport and keeping it on an airline’s timetable are different things."
+    who = "Indian retail investors tracking aviation and infrastructure"
+    post = lambda **k: {"insight": {"line": line, "slide": 3}, "slides": [{}, {"heading": "UDAN spent ₹707.91 crore", "dek": "The count is wide."},  # noqa: E731
+                        {"heading": "18 of 97 airports lack flights", "dek": f"{who} can’t count every airport.", "who": who, "lockedCopy": {"dek": "x"}, **k}, {}]}
+    p = post()
+    assert ad.insight_dek("on", p, [2, 3], lambda n: []) and p["slides"][2]["dek"] == line == p["slides"][2]["lockedCopy"]["dek"] and p["slides"][2]["whoTold"]
+    for slug, spec, todo, wrong in (("off", post(), [3], lambda n: []), ("on", post(), [2], lambda n: []), ("on", post(dek="It fell 4%."), [3], lambda n: [])):
+        was = json.dumps(spec)
+        assert ad.insight_dek(slug, spec, todo, wrong) == [] and json.dumps(spec) == was
+    p = post()
+    was = json.dumps(p)
+    assert ad.insight_dek("on", p, [3], lambda n: ["refused"] if p["slides"][2]["dek"] == line else []) == [] and json.loads(was) == p
+
+
+def test_a_picture_the_review_calls_lost_becomes_a_fix_within_the_limits(tmp_path, monkeypatch):
+    import picture_limits
+    monkeypatch.setattr(ad, "ROOT", tmp_path)
+    monkeypatch.setattr(ad, "on", lambda name, slug: True)
+    monkeypatch.setattr(picture_limits, "bought", lambda root, slug: [{"slide": n} for n in (1, 2, 4, 5)])
+    d = tmp_path / "studio/carousels/s"
+    d.mkdir(parents=True)
+    order = {"approach": "direction", "medium": "photo", "view": "side", "shows": "a cabin", "relations": ["six seats, four empty"], "visible": ["the seats"], "never": []}
+    (d / "carousel.json").write_text(json.dumps({"slides": [{}, {"pictureOrder": order}, {}, {"pictureOrder": order}, {"pictureOrder": order}]}))
+    lost = [{"slide": n, "saw": "four seats, two empty", "point": "lost"} for n in (1, 2, 3, 4, 5)]
+    got = ad.picture_fixes("s", {"pictures": lost, "fixes": [], "verdict": "PASS"})
+    assert [f["slide"] for f in got["fixes"]] == [2, 4] and got["verdict"] == "FIX" and "six seats, four empty" in got["fixes"][0]["change"]
+    kept = {"pictures": [{"slide": 2, "point": "kept"}], "fixes": [], "verdict": "PASS"}
+    assert ad.picture_fixes("s", kept) is kept
+    monkeypatch.setattr(picture_limits, "bought", lambda root, slug: [{"slide": n} for n in (1, 2, 2, 4, 5, 5)])
+    assert not ad.picture_fixes("s", {"pictures": lost, "fixes": []})["fixes"]

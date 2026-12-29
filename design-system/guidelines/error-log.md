@@ -4179,3 +4179,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Causes: (1) bars of 97 and 18 were told to drop the 18 their own heading may not lose; (2) "UDAN 6.0" counted as a figure told twice; (3) the review repeats the desk's long note about the reader because it is asked to, one word over the limit; (4) "That is 18 of …" under a headline about money points at the money; (5) after a repair the drawn slide was set from its old page; (6) the review asked for the cover's character on slide 3, a rule the editor retired for this trial.
 - Rule: the telling that is not a drawing goes; a version number is part of a name; the desk's note about the reader is never a sentence on a slide; things counted take "These are"; every repair path draws code-owned pages again before they are set.
 - Check: engine/test_overnight_fixes.py; the saved post repaired offline with the review's own answer, no model asked, every gate but the pending review passes.
+
+## E-624 · 2026-12-30 · Carousel 1 was certified, and its editor saw what the review had been told to look for and left unsaid
+- Symptom: evening-2026-12-29-v3: slide 4 ordered with four empty seats of six and drawn with two of four; slide 6's runways read as tiles; the plan's own insight line printed nowhere; a clip of two moving arms bought and refused at 4.7 % of the frame.
+- Rule: the review counts each picture in its answer ("pictures": saw, point kept or lost), and code turns a lost one into a correction within the limits; the plan's insight becomes the second line of its slide when nothing is refused for it; the creative call is told that arms alone move too little.
+- Check: engine/test_overnight_fixes.py. Offline only until the next build.

@@ -89,6 +89,8 @@ def brief(slug, text, sheets, out=None):
         # chosen, refused, and its repair refused too
         new = re.sub(r'"headline" \(no dek,.*?unless the claim says so\) · ', "", new, count=1, flags=re.S)
         new = new.replace("""- "approach" of each option""", MANY + """- "approach" of each option""", 1)
+        new = new.replace("<the cover loop: one sentence naming what physically moves in THIS picture", "<the cover loop: one sentence naming what physically moves, a fifth of the picture or more "
+                          "(arms alone are too little), in THIS picture", 1)
         a, b = new.index("   `SLIDE n: PICTURE |"), new.index("   `SLIDE n: SCALE |")      # pictures are orders; PAGE, a crop of the cover, is refused by a gate
         new = new[:a] + new[b:]
         new = ab.swap(new, "Then one line for each slide 2 to 8, in one of these forms", ", each figure", "Then, only for a slide that needs NO new picture, one line in one of these forms")
@@ -138,6 +140,37 @@ force one. The body then owes the reader two things more, where the facts hold t
 the other side (a confirmed cost, delay or risk that cuts against the headline, as one slide). "visuals" = four to six plain nouns, in the singular, of things a camera could find in THIS story: its goods, its places, its tools, and for the two main ones
 the everyday family each belongs to (basmati, food; container ship, ship).
 '''
+
+
+def insight_dek(slug, spec, todo, wrong):
+    """the plan's own best line is asked for, checked for being there and printed nowhere: "Building an airport and keeping it on an airline's timetable are
+    different things." stood in the file while slide 3 said "Indian retail investors … can't count every completed airport" (evening-2026-12-29-v3, E-624).
+    It becomes that slide's second line, unless it carries a figure, says what another line says, or anything is refused that was not before"""
+    got, slides = spec.get("insight") if isinstance(spec.get("insight"), dict) else {}, spec.get("slides") or []
+    n, line = got.get("slide"), " ".join(str(got.get("line") or "").split())
+    if not on(ANGLE, slug) or n not in todo or n not in (2, 3) or n >= len(slides) or not 5 <= len(line.split()) <= 16 or re.search(r"\d", line):
+        return []
+    s = slides[n - 1]
+    was = str(s.get("dek") or "")
+    key = lambda x: {w for w in re.findall(r"[a-z]{5,}", str(x).lower())}  # noqa: E731
+    others = [x.get(k) for i, x in enumerate(slides, 1) for k in ("heading", "dek") if x.get(k) and (i, k) != (n, "dek")]
+    if not was or was == line or re.search(r"\d", was) or any(len(key(line) & key(x)) > .6 * len(key(line)) for x in others):
+        return []
+    before, old = set(map(str, wrong(n) or [])), (s.get("dek"), dict(s.get("lockedCopy") or {}), s.get("whoTold"))
+    s["dek"] = line if line[-1] in ".?!" else line + "."
+    if "dek" in old[1]:
+        s["lockedCopy"]["dek"] = s["dek"]
+    if len(str(s.get("who") or "").split()) > 4:
+        s["whoTold"] = True                          # the desk's own long note about the reader is no line for a slide (E-623)
+    if set(map(str, wrong(n) or [])) - before:
+        s["dek"], s["lockedCopy"] = old[0], old[1]
+        s.pop("whoTold", None)
+        if old[2] is not None:
+            s["whoTold"] = old[2]
+        if not old[1]:
+            s.pop("lockedCopy")
+        return []
+    return [f"slide {n}: its second line is the plan's own insight: “{s['dek']}”"]
 
 
 def ask_angle(slug):
@@ -433,7 +466,10 @@ def review_notes(slug, spec):
             continue
         out.append(f"- slide {n}{' (already corrected once: it stays as it is)' if rows.count(n) > 1 else ''}: {'; '.join(orders.reviewer(o))}" + (f". It should teach: {o['teaches']}" if o.get("teaches") else ""))
     if out:
-        out = ["", "## What each picture was ordered to show", "Compare each slide's picture with its line and count what can be counted. Differences that still tell the same fact are fine and are not "
+        out = ["", "## What each picture was ordered to show", "Add to \"desk\" a key \"pictures\": one row for each line below whose slide you are shown, {\"slide\": n, \"saw\": "
+               "\"<the things in the order, counted as they stand in the picture, at most 14 words>\", \"point\": \"kept or lost\"}. Count first, then judge: \"lost\" when the "
+               "difference hides or changes what the picture was there to teach. "
+               "Compare each slide's picture with its line and count what can be counted. Differences that still tell the same fact are fine and are not "
                "named. A picture is WRONG when a missing or miscounted thing makes it tell another fact, contradicts a figure on the slide, or loses the one change it was there "
                "to show. " + ("The post has had all its corrected pictures: name no other." if again >= picture_limits.AGAIN_POST else
                f"Name at most {picture_limits.AGAIN_POST - again}, the worst first, among your fixes, as {{\"slide\": n, \"change\": \"Regenerate the picture with <what has to stand in it, counted, and where>\"}}. "
@@ -457,6 +493,26 @@ def review_notes(slug, spec):
         out += ["", "## Points the creative director left open", "Settle each against the confirmed facts and their background above: where neither holds the line on the slide, that line gets a fix.",
                 *(f"- {x}" for x in left)]
     return out
+
+
+def picture_fixes(slug, desk):
+    """a picture the review itself counted and called lost, and then left out of its fixes, becomes one, within what may still be bought → the desk's answer"""
+    if not isinstance(desk, dict) or not isinstance(desk.get("pictures"), list) or not on(APPROACHES, slug):
+        return desk
+    import picture_limits
+    spec = json.loads((ROOT / "studio/carousels" / slug / "carousel.json").read_text())
+    rows = [r["slide"] for r in picture_limits.bought(ROOT, slug)]
+    again = len([n for n in rows if n != 1]) - len({n for n in rows if n != 1})
+    fixes = [f for f in desk.get("fixes") or [] if isinstance(f, dict)]
+    room = min(3 - len(fixes), picture_limits.AGAIN_POST - again - sum("egenerate" in str(f.get("change")) for f in fixes))
+    for r in desk["pictures"]:
+        n = r.get("slide") if isinstance(r, dict) else None
+        o = spec["slides"][n - 1].get("pictureOrder") if isinstance(n, int) and 1 < n <= len(spec["slides"]) else None
+        if room < 1 or not o or str(r.get("point")).strip().lower() != "lost" or rows.count(n) > 1 or any(f.get("slide") == n for f in fixes):
+            continue
+        fixes.append({"slide": n, "change": f"Regenerate the picture with {'; '.join(orders.reviewer(o))[:260]}. It shows: {str(r.get('saw') or '')[:120]}"})
+        room -= 1
+    return desk if len(fixes) == len(desk.get("fixes") or []) else {**desk, "fixes": fixes, "verdict": "FIX"}
 
 
 # ---------------------------------------------------------------- a cover whose subject came up under its words

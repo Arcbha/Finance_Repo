@@ -816,6 +816,9 @@ def run(slug):
         raise
     paid_calls.settle(folder(slug), [key], not both or bool(data.get("desk") and data.get("freshness")))
     standing_motion(slug, data)
+    import art_direction
+    if isinstance(data.get("desk"), dict):
+        data["desk"] = art_direction.picture_fixes(slug, data["desk"])
     rec = save(slug, data, reply.get("model", "claude"))
     bad = verdict(folder(slug), rec)
     print("\n".join(bad) if bad else f"Fresh read: PASS (score {rec.get('score')}) — {rec['what']}")

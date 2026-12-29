@@ -1808,6 +1808,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     brief = briefs(slug)
     for x in fitted_deks(slug, spec, todo, lambda n: check_all(spec, [n], pack, allowed).get(n)):
         print(f"put right by code: {x}")
+    import art_direction
+    for x in art_direction.insight_dek(slug, spec, todo, lambda n: check_all(spec, [n], pack, allowed).get(n)):
+        print(x)
     for x in bracket_jargon(spec, lambda n: check_all(spec, [n], pack, allowed).get(n, []), deks=True):       # first, so the writer's room counts it
         print(f"wording put right by code: {x}")
     for n in todo:
