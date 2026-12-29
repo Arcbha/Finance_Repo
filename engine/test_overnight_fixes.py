@@ -374,3 +374,10 @@ def test_a_list_line_never_opens_with_the_group(monkeypatch):
     assert rr.without_label(["For digital payment users, less risk."], who, "x") == []
     monkeypatch.setattr(ad, "on", lambda name, slug: False)
     assert rr.without_label(["For digital payment users, these FY26 cases involved ₹29 crore."], who, "x") == []
+
+
+def test_a_picture_beside_a_list_is_ordered_as_a_strip():
+    import picture_orders as po
+    o = {"approach": "direction", "medium": "collage", "view": "from above", "shows": "a folder", "relations": [], "visible": ["the folder"], "never": [], "at": "lower"}
+    assert "low strip" in po.text(o, {}, None, None, wide="strip") and "low strip" not in po.text(o, {}, None, None, wide=True)
+    assert ad.slide_list({"copy": ["x"], "bullets": ["a", "b", "c"]}) == "bullets" and ad.slide_list({"copy": ["x"]}) == ""

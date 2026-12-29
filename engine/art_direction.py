@@ -47,8 +47,8 @@ touches? One word of: {moods}. Judge what happened to somebody, not single words
 chosen from it before anybody designs. A roundup takes the feeling of its lead story.
 '''
 MANY = '''- No feeling has one look. A serious story can be a documentary photograph, an engraving, one small thing in a large calm space, a collage or an object
-  made by hand; it is not dark by default. Take the way of showing that fits THIS story, and make the two options differ in it.
-- Tone, technique and idea are three separate decisions. The tone never picks the technique, and a technique is not yet an idea. The idea is what the
+  made by hand; not dark by default. Take the way of showing that fits THIS story; the two options differ in it.
+- Tone, technique and idea are three separate decisions. The tone never picks the technique; a technique is no idea. The idea is what the
   reader did not expect and still understands at once: a metaphor that explains the fact, a surprising scale, two things that never stand together, an
   unusual crop or viewpoint, a small scene caught halfway. It says this story's own fact. Where the plain thing is itself the surprise, show it plainly.
 '''
@@ -428,7 +428,8 @@ def prepare(slug, spec, nums=None):
         refs = [reference_copy(slug, cover)] if cover and o["approach"] != "direction" else []
         if not refs:
             o["approach"] = "direction"
-        s["art"] = orders.text(o, color, ground(color, n), ("top", words_need(s)) if full else None, wide=not full)
+        s["art"] = orders.text(o, color, ground(color, n), ("top", words_need(s)) if full else None,
+                               wide=False if full else "strip" if len(s.get(slide_list(s)) or []) >= 3 else True)
         s["artRefs"], s["artSize"], s["pictureOrder"] = refs, orders.PLACES[o["at"]], o
         s["composition"] = {"upper": "top", "lower": "bottom"}.get(o["at"], "top")
         if kind := medium(o):
@@ -439,6 +440,10 @@ def prepare(slug, spec, nums=None):
     done += [f"slide {n}: its fact is only asked for, proposed or awaited, and its order does not say what the picture must not imply"
              for n in waits if slides[n - 1].get("pictureOrder") and not slides[n - 1]["pictureOrder"]["never"]]
     return done
+
+
+def slide_list(s):
+    return next((k for k in ("rows", "bullets", "items") if isinstance(s.get(k), list) and s[k]), "")
 
 
 GENERIC = re.compile(r"(?i)\btrading (?:screen|floor|desk|terminal|hall|room|workstation|phone)s?\b|\b(?:price|equity|share|stock)[- ](?:price )?(?:market )?(?:screen|ticker)s?\b|"

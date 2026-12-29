@@ -123,8 +123,13 @@ def uncountable(o):
     return [x for x in [*names(o.get("relations")), *names(o.get("visible"))] if MANY.search(x)]
 
 
+# beside three list lines the picture is a strip of 1080 x 270: the tops and feet of a folder, a phone and a card were cut (evening-2026-12-29-v4 slide 5, E-628)
+STRIP = ("Wide landscape picture, 16:9, that will be cut to a low strip: the whole subject is small, lies in one row and stands completely inside the middle 45 percent "
+         "of the height; everything above and below it is plain, even, empty ground.")
+
+
 def text(o, color, ground=None, empty=None, wide=False):
-    """the order in words. `o` comes from tidy()"""
+    """the order in words. `o` comes from tidy(). wide: True for a band, "strip" beside a list"""
     cap = lambda x: x[:1].upper() + x[1:]  # noqa: E731
     parts = [f"{cap(o['medium'])}, {o['view'][:1].lower() + o['view'][1:]}.", f"{cap(o['shows'])}."]
     if o["approach"] == "hybrid":
@@ -136,7 +141,7 @@ def text(o, color, ground=None, empty=None, wide=False):
     if o["visible"]:
         parts.append("Whole, recognisable and inside the frame: " + "; ".join(o["visible"]) + ".")
     parts += [cap(x["so"]) + "." for x in o["never"] if x["so"]]
-    parts.append(words_space(empty) if empty else "Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there." if wide else "")
+    parts.append(words_space(empty) if empty else STRIP if wide == "strip" else "Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there." if wide else "")
     parts.append(coloured(color, ground))
     said = " ".join(o[k] if isinstance(o[k], str) else " ".join(o[k]) for k in ("shows", "relations", "visible"))
     parts.append(("Skin and hair keep their natural Indian tones. " if PEOPLE.search(said) else "No people. ") + "No text, no letters, no numbers, no logos.")
