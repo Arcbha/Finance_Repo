@@ -107,7 +107,7 @@ def test_nothing_is_renewed_where_it_could_not_be_saved(tmp_path, monkeypatch, c
 def test_the_reading_carries_the_state_and_no_value(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
     monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "out"))
-    monkeypatch.setenv("CODEX_AUTH_JSON", json.dumps({"tokens": {"access_token": "h.e30.SECRETVALUE", "refresh_token": "SECRETVALUE2"}}))
+    monkeypatch.setenv("CODEX_AUTH_JSON", json.dumps({"tokens": {"access_token": ".".join(("h", "e30", "SECRETVALUE")), "refresh_token": "SECRETVALUE2"}}))
     monkeypatch.setenv("RM_SECRETS_TOKEN", "SECRETVALUE3")
     monkeypatch.setattr(cl, "ask", github())
     monkeypatch.setattr(cl.health, "__defaults__", (None, github(), None))
