@@ -280,7 +280,8 @@ def slide_words(s, px=44, wide=936):
     for w in said.replace("*", "").split():
         joined = f"{rows[-1]} {w}".strip()
         rows = rows[:-1] + [joined] if (compose.text_px(joined, px, 700) or len(joined) * px * .52) <= wide else rows + [w]
-    return rows
+    table = [x for k in ("copy", "rows", "items") for x in s.get(k) or [] if isinstance(x, dict) and x.get("name")]
+    return rows + ["m" * (wide // px)] * (2 * len(table))              # a row runs from edge to edge, with the space of two lines
 
 
 def plan(strategy, spec, color, facts, art=None, d=None, ours=()):

@@ -454,7 +454,9 @@ def artwork_problems(slug, slides):
             if len(str(aw.get("why", "")).split()) < 8:
                 probs.append("chose none without a reason (coverTest.artwork.why, ≥ 8 words)")
             tz = aw.get("taste") or {}
-            if not tz.get("from") or len(str(tz.get("took", "")).split()) < 5:
+            import art_direction
+            led = ct.get("approach") == "direction" and art_direction.on(art_direction.APPROACHES, slug)       # off: every cover names one, as before
+            if not led and not tz.get("from") or tz.get("from") and len(str(tz.get("took", "")).split()) < 5:
                 probs.append("our own cover must still draw on the editor's taste: coverTest.artwork.taste {from: [1–3 bookmark ids], took: what you took}")
     return probs
 

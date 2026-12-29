@@ -151,3 +151,9 @@ def test_bars_over_an_empty_picture_are_plain_colour(tmp_path):
     im.convert("RGB").resize((400, 500), 0).save(busy)
     assert "url(" not in run(tmp_path, line, art=str(quiet))[2]["html"]
     assert "url(" in run(tmp_path, line, art=str(busy))[2]["html"]
+
+
+def test_a_row_of_figures_needs_calm_ground_too():
+    """the three-IPO rehearsal of 29 December: two rows stood across the picture's room because only sentences were measured"""
+    s = {"heading": "One line", "copy": [{"name": "Issue size", "value": "₹429.07 crore"}, {"name": "Price band", "value": "₹252"}]}
+    assert len(I.slide_words(s)) == len(I.slide_words({**s, "copy": []})) + 4

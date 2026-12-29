@@ -112,7 +112,7 @@ def text(o, color, ground=None, empty=None, wide=False):
     if o["visible"]:
         parts.append("Whole, recognisable and inside the frame: " + "; ".join(o["visible"]) + ".")
     parts += [cap(x["so"]) + "." for x in o["never"] if x["so"]]
-    parts.append(words_space(empty) if empty else "Wide landscape picture, 16:9: the whole subject stands well inside the frame, with clear space above and below it." if wide else "")
+    parts.append(words_space(empty) if empty else "Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there." if wide else "")
     parts.append(coloured(color, ground))
     said = " ".join(o[k] if isinstance(o[k], str) else " ".join(o[k]) for k in ("shows", "relations", "visible"))
     parts.append(("" if PEOPLE.search(said) else "No people. ") + "No text, no letters, no numbers, no logos.")

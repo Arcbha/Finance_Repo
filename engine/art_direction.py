@@ -5,7 +5,7 @@ Four switches in studio/model-routing.json economics.budget.phases, all off. Off
 (engine/test_art_direction.py, engine/test_art_direction_off.py). One post at a time: name it in phase_slugs.
   30_creative_approaches   the call sees six readable references instead of every saved picture, answers with an approach for each cover and
                            each inner picture, and gives its orders as data (picture_orders.py). picture_limits.py caps the purchases
-  31_inner_settings        a scale, chart, list of steps, closer crop of the cover or type-only slide is drawn by code (inner_slides.py)
+  31_inner_settings        a scale, chart, list of steps or type-only slide is drawn by code (inner_slides.py)
                            BEFORE any picture is bought, and a full-page picture gets its page. Needs 30: it reads that answer's lines
   32_cover_placement       the words of the cover stand on calm ground, a box is the last resort (cover_place.py)
   33_attribution           prints where a line makes an authority do more than its fact says (attribution.py). Advisory
@@ -70,11 +70,18 @@ def brief(slug, text, sheets, out=None):
         hint = got["shortlist"].get("mood") or {}
         if hint.get("mood"):
             new = new.replace("- First decide how", f"- The facts' words suggest {hint['mood']}; words are often wrong about this, so judge it yourself.\n- First decide how", 1)
-        a, b = new.index("   `SLIDE n: PICTURE |"), new.index("   `SLIDE n: PAGE |")
+        a, b = new.index("   `SLIDE n: PICTURE |"), new.index("   `SLIDE n: SCALE |")      # pictures are orders; PAGE, a crop of the cover, is refused by a gate
         new = new[:a] + new[b:]
         new = ab.swap(new, "Then one line for each slide 2 to 8, in one of these forms", ", each figure", "Then, only for a slide that needs NO new picture, one line in one of these forms")
         new = ab.swap(new, 'a line `CHECK slide n: …`>"', "}", 'a line `CHECK slide n: …`>",\n' + SLIDES)
         new = new.replace("keys exactly color,\ncover_spec and strategy at the top level", "keys exactly color,\ncover_spec, strategy and orders at the top level")
+        # the trial allowed headlines from 80 px (the editor, 28 December, "subject to later validation"); today's "Type ladder" gate refuses them, so
+        # until that gate is changed a size it refuses is not offered: the answer would be sent back and paid for twice
+        for was, now in (("headline size (80 to 96, or a hero of 118 to 140 for few words)", "headline size (96, or a hero of 118 to 140 for few words)"),
+                         ("claim 80 to 96 px (96 where there is room) or ONE hero", "claim 96 px or ONE hero"), ("<80 to 96, or 118 to 140>", "<96, or 118 to 140>")):
+            if was not in new:
+                raise ValueError(f"no ‘{was[:40]}’")
+            new = new.replace(was, now)
         (Path(out or ROOT / "studio/carousels" / slug) / "artwork-shortlist.json").write_text(json.dumps(got["shortlist"], indent=1, ensure_ascii=False) + "\n")
         return new, got["new"][1]
     except (ValueError, OSError, KeyError) as e:
@@ -113,6 +120,8 @@ def answer(reply, slug):
             done.append(f"{opt.get('id')}: approach {wanted} → {approach}")
         o, notes, lacks = orders.tidy({**art["order"], "approach": approach}, inner=False)
         opt["approach"], art["order"] = approach, o
+        if isinstance(opt.get("coverTest"), dict):
+            opt["coverTest"]["approach"] = approach        # a story-led cover may say that no saved picture helped (carousel.artwork_problems)
         done += [f"{opt.get('id')}: {x}" for x in notes]
         if "shows" in lacks:
             continue                                   # no prompt: cover_build.problems names it, as it does today
@@ -179,6 +188,7 @@ def prepare(slug, spec, nums=None):
             continue
         if g.get("html") and s.get("drawn") != g["job"]:
             s["drawn"] = g["job"]
+            s["labels"] = drawn_words(g["html"])          # what the drawing prints is part of the slide's script (gate "Script words only")
             done.append(f"slide {n}: {g['job']} drawn by code, no picture is bought")
         elif g.get("why"):
             done.append(f"slide {n}: {g['job']} not drawn, the planned picture stays: {g['why']}")
@@ -234,8 +244,16 @@ def settings(slug, spec, color, facts, cover):
     if not said.is_file():
         return {}
     ours = [n for n, s in enumerate(spec["slides"], 1) if s.get("drawn")]
-    got = inner_slides.plan(said.read_text(), {**spec, "slug": slug}, color, facts, cover, d, ours=ours)
+    # never the cover's own picture: the gate "One picture, one slide" refuses a crop of it (the editor, 14 December), found by the rehearsal of 29 December
+    got = inner_slides.plan(said.read_text(), {**spec, "slug": slug}, color, facts, None, d, ours=ours)
     return {n: g for n, g in got.items() if g["job"] not in ("PICTURE", "CLOSE")}
+
+
+def drawn_words(html):
+    """the words a scale, a chart or steps print beside the slide's own, one entry for each block"""
+    import html as h
+    part = re.search(r"<div data-inner=.*?(?=<div class=\"cz-text\")", html, re.S)
+    return [" ".join(h.unescape(x).split()) for x in re.findall(r">([^<>]+)<", part[0]) if x.strip()] if part else []
 
 
 def pages(slug, spec):
@@ -277,27 +295,6 @@ def settle(o, picture, color, where="50% 50%"):
     o.clear()
     o.update(got)
     return notes
-
-
-def ours(d, spec, n):
-    """slide n's own page was made here from the slide's words, so those words can still be repaired"""
-    s = spec["slides"][n - 1]
-    return bool(s.get("drawn") or (s.get("pictureOrder") or {}).get("at") == "full page")
-
-
-# ---------------------------------------------------------------- the cover
-def settle(o, picture, color):
-    """cover_build.settle() → the least change that keeps the words on calm ground → notes; `o` is changed in place, as settle() does"""
-    import cover_place
-    new, notes = cover_place.settled(o, picture, color)
-    o.clear()
-    o.update(new)
-    return notes
-
-
-def page(o, color, src, title):
-    import cover_place
-    return cover_place.page(o, color, src, title)
 
 
 def main(argv):
