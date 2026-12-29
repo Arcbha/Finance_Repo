@@ -31,6 +31,19 @@ MOODS = {
     "wait": ("on hold, pending or about to open", ("calm", "curious", "tense"), ("celebratory", "confrontational"), 4),
     "explain": ("how something works, or how figures compare", ("curious", "calm", "authoritative", "nostalgic"), ("confrontational", "sombre"), 4),
 }
+# what a picture for this feeling must never suggest: a treatment, not an object, and no more than a line
+NEVER = {
+    "triumph": "nothing that promises the record will be repeated, and no guaranteed return",
+    "gain": "no jackpot, rocket or money rain: a good quarter is not a promise of the next one",
+    "strain": "no glamorous wealth, no party colours, and no ruin or collapse the facts do not state",
+    "alarm": "no joke at the expense of the people hurt, no celebration, and no villain nobody has named",
+    "inquiry": "no celebration, and no guilt: nothing proven, no handcuffs, no verdict",
+    "ruling": "a proposal is not yet a rule: nothing already sealed, enforced or punished unless the facts say so",
+    "contest": "no winner before there is one, and no violence",
+    "accord": "no finished deal while approvals are open, and no handshake cliché",
+    "wait": "not the outcome: nothing already open, arrived or paid",
+    "explain": "no alarm and no verdict: a comparison is not a warning",
+}
 # what somebody lost or gained. Each is (pattern, mood, weight)
 SIGNS = [
     (r"record high|all-time high|post-debut high|crossed [\d.]+ (?:crore|lakh|trillion)|milestone|first(?:-| )ever|turn(?:ed|s|ing)? (?:a )?profit\w*|net profit of .{0,60}loss|net profit .{0,70}a loss|never skipped", "triumph", 3),
@@ -95,10 +108,20 @@ def mood(facts):
 
 
 def known(slug):
-    """the post's mood: the plan's own word when it gave one, else what the words show when they show it clearly"""
+    """the post's mood: the plan's own word when it gave one (art_direction.keep_feeling), else what the words show when they show it clearly"""
     post = ROOT / "studio/carousels" / slug
-    m, said = mood(rj(post / "facts.json").get("facts", [])), rj(post / "plan.json").get("mood", "")
-    return {**m, "mood": said, "second": m["mood"] if m["mood"] != said else m["second"], "from": "plan"} if said in MOODS else {**m, "from": "words"}
+    m, said = mood(rj(post / "facts.json").get("facts", [])), sound(rj(post / "carousel.json").get("feeling"))
+    return {**m, **said, "from": "plan"} if said else {**m, "from": "words"}
+
+
+def sound(said):
+    """the plan's {"mood", "second", "because"} when its mood is one of ours, else {}"""
+    said = said if isinstance(said, dict) else {}
+    word = lambda k: re.sub(r"[^a-z]", "", str(said.get(k) or "").lower())  # noqa: E731
+    if word("mood") not in MOODS:
+        return {}
+    return {"mood": word("mood"), "second": word("second") if word("second") in MOODS and word("second") != word("mood") else "",
+            "because": " ".join(str(said.get("because") or "").split())[:120]}
 
 
 def cards(path=None):

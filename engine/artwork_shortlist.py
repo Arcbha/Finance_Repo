@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / "studio/artwork/catalogue.json"
 BOOKMARKS = ROOT / "bookmarks"
 RESTS = 8                       # among pictures that fit alike, one shown in the last 8 shortlists waits
+LONG, TIRED, SPEAKS = 24, .3, 1.3      # with a known feeling: each time a picture was offered in the last 24 shortlists it weighs a little less
 PER_MEDIUM = 2                  # at most two of one medium in the six; a subject place may pass it
 SAME = 0.6                      # a rested picture takes a recent one's place unless it fits less than this share as well: the tags are coarse, so
                                 # a small lead is chance and a large one is a reason to bring the picture back
@@ -119,7 +120,9 @@ def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None):
         text = " ".join(texts)
         feel = {r["id"]: artwork_tone.fit(cards.get(r["id"]), mood, text) if r["id"] in cards else 1.0 for r in usable}     # not described yet: neither helped nor hurt
         usable = [r for r in usable if feel[r["id"]] > 0]
-    moved = lambda score: lambda r: score(r) * feel[r["id"]]
+    known = bool(mood and mood.get("mood") and cards)             # the feeling is known: what follows keeps a serious story from always looking the same
+    often = Counter(i for ids in list(history)[-LONG:] for i in ids)
+    moved = lambda score: lambda r: score(r) * feel[r["id"]] / (1 + TIRED * often[r["id"]] if known else 1)
     rare = {t: math.log(1 + len(usable) / (1 + sum(t in r.get("suits", []) for r in usable))) for t in STORY}   # a type half the library suits says little
     tired = {COMPOSITIONS.get(c) for c in resting}
     chance = lambda r: hashlib.sha1(f"{slug}:{r['id']}".encode()).hexdigest()          # steady for a post, different between posts
@@ -161,12 +164,15 @@ def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None):
         return n
     left = take("subject", [r for r in usable if subject(r)], moved(subject), 2)
     take("idea", [r for r in usable if idea(r)], moved(idea), 2 + left)
+    suited = [r for r in usable if feel[r["id"]] >= SPEAKS] if known else usable               # a rare medium is no excuse for a picture that says nothing here
     for m in sorted((m for m in size if m and m != "new"), key=lambda m: (seen_medium[m] / size[m], m)):
-        if used[m] == 0 and take("medium", [r for r in usable if r.get("medium") == m], moved(lambda r: idea(r) + bool(mood and mood.get("mood")) * .5), 1) == 0:
+        if used[m] == 0 and take("medium", [r for r in suited if r.get("medium") == m], moved(lambda r: idea(r) + bool(mood and mood.get("mood")) * .5), 1) == 0:
             break
     fresh = [r for r in usable if r.get("medium") == "new"]                             # a picture saved today is seen soon
     if not fresh or take("unexpected", fresh, lambda r: 0, 1):
-        take("unexpected", [r for r in usable if not idea(r) and not subject(r)], moved(lambda r: bool(mood and mood.get("mood"))), 1)
+        shapes = {x["composition"] for x in out}
+        new = [r for r in suited if r.get("composition") not in shapes and not subject(r)] if known else []       # an arrangement none of the others has
+        take("unexpected", new or [r for r in usable if not idea(r) and not subject(r)], moved(lambda r: bool(mood and mood.get("mood"))), 1)
     take("spare", usable, moved(idea), 6 - len(out))
     got = {"slug": slug, "types": types, "subjects": things, "pictures": out, "compositions": compositions(resting)}
     if mood is not None:

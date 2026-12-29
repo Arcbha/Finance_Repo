@@ -599,6 +599,8 @@ def new_picture(slug, n, refused):
     spec = slide_build.load(slug)
     got = spec["slides"][n - 1].get("seedreamAssets")
     if got and got != old.get("seedreamAssets"):
+        import art_direction
+        art_direction.remember(slug, n, old, refused)          # nothing while its switch is off
         return ""
     spec["slides"][n - 1] = old
     slide_build.save(slug, spec)

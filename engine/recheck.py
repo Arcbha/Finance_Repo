@@ -218,6 +218,12 @@ def parts(slug, job, attached):
                              rest="; ".join(sameness.name(L, e) for e in sameness.resting(slug)) or "(none)")
         more.append(("Recent posts", recent))
         keys.append("freshness")
+    import art_direction
+    choice, first_pictures = art_direction.ask_choice(slug, job["pictures"], attached)          # nothing while its switch is off
+    if choice:
+        rest += choice
+        more += first_pictures
+        keys.append("picture_choice")
     pack = cold_read.desk_pack(slug)
     rest += reviewer_words.desk(DESK, slug).format(these=these, changes=since(slug, job) + own_words(job), asked=asked_before(job["old"], n, printed_now(d, n)),
                         pack=": the pack is at the end of this message" if attached else f": now Read {rel(pack)}")
@@ -367,6 +373,10 @@ def run(slug, job):
     paid_calls.settle(d, [key], bool(new.get("desk") or job.get("clip")))
     for x in [] if job.get("clip") else answered_beside(job["old"], new, job["changed"]):
         print(x)
+    if new.get("picture_choice"):                        # before the review is saved: it speaks of the slides as they are printed
+        import art_direction
+        for x in art_direction.choose(slug, new["picture_choice"], job["pictures"]):
+            print(x)
     data, reader = with_clip(job["old"], new) if job.get("clip") else merged(job["old"], new, job), reply.get("model", "claude")
     cold_read.standing_motion(slug, data)
     bad = judge(slug, data, reader, cold_read.save(slug, data, reader))

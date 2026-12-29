@@ -129,6 +129,11 @@ def format_note(slug):
 
 
 def rules(slug):
+    import art_direction
+    return story_rules(slug) + art_direction.ask_feeling(slug)          # nothing while its switch is off
+
+
+def story_rules(slug):
     if closing(slug):
         return CLOSE_RULES.format(key=flow().KEY, room=room())
     if not asks(slug):
@@ -356,6 +361,8 @@ def plain_who(slides, companies):
 
 
 def apply(slug, plan, spec):
+    import art_direction
+    art_direction.keep_feeling(slug, plan, spec)
     f = flow()
     slides = spec["slides"]
     if closing(slug):

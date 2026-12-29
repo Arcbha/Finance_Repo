@@ -407,7 +407,8 @@ def merge(results):
     for k in ("freshness", "desk", "motion"):
         data.pop(k, None)
     second = (mend(results[1]) or {}) if len(results) > 1 else {}
-    return {**data, **{k: second[k] for k in ("freshness", "desk", "motion") if isinstance(second.get(k), dict)}}
+    kept = second.get("picture_choice")                      # asked only after a corrected picture (art_direction.ask_choice)
+    return {**data, **{k: second[k] for k in ("freshness", "desk", "motion") if isinstance(second.get(k), dict)}, **({"picture_choice": kept} if isinstance(kept, list) else {})}
 
 
 def ask_inline(slug, both):
