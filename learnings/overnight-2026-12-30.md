@@ -159,7 +159,8 @@ Also, 315 older cases make ₹30,364 crore of ₹48,379 crore, almost two thirds
 
 ### 6. My own verdict, apart from the engine's
 The strongest of the three so far, and the first cover here that is funny, exact and readable at grid size at once. **Close to publishable; I would fix four things by hand first:**
-1. **Slide 6 exaggerates.** The right suitcase was ordered "nearly half again as tall" for a rise of 14 % (₹19,326 to ₹21,951 crore). The review confirmed the picture matches its order; nobody checked the order against the figures.
+1. **Slide 6 doesn't say what it draws.** The suitcases are the average reported case: ₹5.4 crore against ₹3.8 crore a year earlier, 41 % more, so "nearly half again as tall" is right (the director's own note on the
+   order says so). The slide prints only the totals, which rose 14 %, so a reader will take the picture for an exaggeration. I did too at first.
 2. Slide 5's picture is cut at top and bottom: beside three list lines it becomes a low strip.
 3. The two missing thoughts of section 4, and the two-thirds share on slide 4.
 4. Slide 7 leaves the story of re-reported loans for a payment tool, and slide 8 follows without an ending.
@@ -172,7 +173,7 @@ The strongest of the three so far, and the first cover here that is funny, exact
 
 ### 8. What I would like you to judge
 Whether this cover is really distinct at grid size from carousel 1 and recent posts; whether the inside carries it; whether the 80 px exception is sound; and what must change before the tax carousel. My own plan
-before it starts: orders with a size relation are checked against the fact's own two figures (slide 6's fault).
+before it starts: when a picture carries a thought its slide never prints, the review is told and may print it (slide 6's fault).
 
 ## Carousel 3 · tax and investors (planned)
 Long-term capital gains tax collections reached ₹1.81 lakh crore in FY26 while short-term collections fell about 32%.
