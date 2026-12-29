@@ -84,6 +84,16 @@ def stems(text):
     return {w[:-1] if w.endswith("s") else w for w in re.findall(r"[a-z]{3,}", text.lower().replace("'s", "").replace("’s", "")) if w not in SMALL}
 
 
+def part_of(text, label, number, found):
+    """ "18 of the 97 aerodromes built under the scheme do not have flights": the 18, never the 97, is what the end of the sentence tells of. The bar of
+    evening-2026-12-29-v3's whole story was refused for it"""
+    if len(found) != 2 or found[0][2] != number:
+        return False
+    between = text[found[0][1]:found[1][0]]
+    rest = re.split(r"(?<=[a-z0-9])[.;](?:\s|$)", text[found[1][1]:])[0]
+    return bool(re.fullmatch(r"\s*(?:out )?of (?:the )?(?:[a-z]+ )?", between)) and label.lower() in rest.lower() and rest.lower().index(label.lower()) > 1
+
+
 def stands(facts, label, number, unit, when=None):
     """the id of the confirmed fact that ties this figure to this label (or, on a chart, subject and date). ValueError says why not"""
     why = "no confirmed fact holds it"
@@ -100,7 +110,7 @@ def stands(facts, label, number, unit, when=None):
             continue
         # two figures, or two dates, in one sentence: only "26,373 on 5 January 2026" says which belongs to which
         if (len({x[2] for x in found}) > 1 or when and len(DATED.findall(text)) > 1) and not any(
-                x[2] == number and re.match(rf"(?:\s?{re.escape(unit.split(' ', 1)[-1] if unit[:1] in '₹$€£' else unit)})?" + r"(?:[a-z ]{0,24}\b(?:on|in|by|at|is) (?:the )?| )" + re.escape(when or label) + r"(?!\w)", text[x[1]:], 0 if when else re.I) for x in found):
+                x[2] == number and re.match(rf"(?:\s?{re.escape(unit.split(' ', 1)[-1] if unit[:1] in '₹$€£' else unit)})?" + r"(?:[a-z ]{0,24}\b(?:on|in|by|at|is) (?:the )?| )" + re.escape(when or label) + r"(?!\w)", text[x[1]:], 0 if when else re.I) for x in found) and not (not when and part_of(text, label, number, found)):
             why = "its fact holds several figures or dates and does not tie this one to it"
             continue
         return f.get("id") or text[:30]

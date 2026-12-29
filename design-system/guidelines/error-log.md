@@ -4161,3 +4161,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Also seen in the same answers: "told Parliament on 29 December" where the article of the 29th says "on Monday"; orchid ordered as "crimson" and lime as "yellow"; both covers ordered on option a's ground; the desk's own reader note printed as a sentence.
 - Rule: a form is offered only when the gate takes it; label, dek and claim are set on the nearest step the type gate takes; a kept answer goes through the same code as a paid one; a day is the day it was said (engine/said_on.py); the review is told of lines code can see are wrong.
 - Check: engine/test_overnight_fixes.py.
+
+## E-621 · 2026-12-30 · Overnight build 1b stopped at the cover's render: 30 px under a headline where the gate asks 32
+- Symptom: evening-2026-12-29-v3, run 52583153609: both covers bought and clear of any box, the line under the headline set 30 px below it; gate Spacing refused it.
+- Also found by drawing the rest offline before paying: the bar "18 of 97" was refused (its fact says it as "18 of the 97 … do not …"); "no aircraft anywhere" and "in the top row" were dropped from the picture orders as no measure; an order with passengers ended in "No people"; a face came back magenta because the order said "colours only".
+- Rule: 32 px under a headline; the part of a whole belongs to what the sentence says of it, never the whole; absence and place are measures; people keep natural skin and hair.
+- Check: engine/test_overnight_fixes.py.

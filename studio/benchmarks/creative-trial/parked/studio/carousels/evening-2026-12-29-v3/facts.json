@@ -1,159 +1,159 @@
 {
- "slug": "evening-2026-12-29-v3",
- "at": "2026-12-29T23:21:58",
- "facts": [
-  {
-   "id": "F01",
-   "text": "18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the Civil Aviation Ministry told Parliament on 29 December 2026.",
-   "who": "Indian retail investors tracking aviation and infrastructure",
-   "sources": [
-    "S01"
-   ],
-   "compare": "97 aerodromes built in total under UDAN",
-   "figures": [
-    "18",
-    "97"
-   ],
-   "verified_in": [
-    "S01"
-   ],
-   "cited": [
-    "S01"
-   ],
-   "status": "OK",
-   "reason": "article"
-  },
-  {
-   "id": "F02",
-   "text": "Total expenditure incurred under UDAN for the 18 airports without scheduled flights is ₹707.91 crore, the Civil Aviation Ministry said on 29 December 2026.",
-   "who": "Indian retail investors tracking government infrastructure spending",
-   "sources": [
-    "S01"
-   ],
-   "figures": [
-    "18",
-    "707.91cr"
-   ],
-   "verified_in": [
-    "S01"
-   ],
-   "cited": [
-    "S01"
-   ],
-   "status": "OK",
-   "reason": "article"
-  },
-  {
-   "id": "F03",
-   "text": "191 UDAN routes have been discontinued after completion of the three-year viability gap funding provided by the government, the Civil Aviation Ministry said on 29 December 2026.",
-   "who": "Indian retail investors tracking regional aviation",
-   "sources": [
-    "S01"
-   ],
-   "why": "Aircraft grounding, airline closures, rising ATF prices and low passenger demand",
-   "background": "UDAN routes get government viability gap funding for three years",
-   "figures": [
-    "191"
-   ],
-   "verified_in": [
-    "S01"
-   ],
-   "cited": [
-    "S01"
-   ],
-   "status": "OK",
-   "reason": "article"
-  },
-  {
-   "id": "F04",
-   "text": "For AAI-owned and operated airports in Uttar Pradesh, operation and maintenance expenditure was around ₹299.31 crore during FY 2025-26, the Civil Aviation Ministry said on 29 December 2026.",
-   "who": "Indian retail investors tracking Airports Authority of India spending",
-   "sources": [
-    "S01"
-   ],
-   "background": "AAI owns and operates most civil airports in India",
-   "figures": [
-    "299.31cr"
-   ],
-   "verified_in": [],
-   "cited": [
-    "S01"
-   ],
-   "status": "DROPPED",
-   "reason": "no_match"
-  },
-  {
-   "id": "F05",
-   "text": "Kushinagar International Airport incurred approximately ₹12.92 crore towards annual operation and maintenance during FY 2025-26, the Civil Aviation Ministry said on 29 December 2026.",
-   "who": "Indian retail investors tracking Uttar Pradesh aviation assets",
-   "sources": [
-    "S01"
-   ],
-   "why": "No scheduled flights currently operate from the airport",
-   "background": "Kushinagar is an operational AAI airport in Uttar Pradesh under UDAN",
-   "figures": [
-    "12.92cr"
-   ],
-   "verified_in": [
-    "S01"
-   ],
-   "cited": [
-    "S01"
-   ],
-   "status": "OK",
-   "reason": "article"
-  },
-  {
-   "id": "F06",
-   "text": "The next phase of UDAN aims to connect 120 new destinations and facilitate air travel for approximately four crore passengers over the next ten years, with a total scheme outlay of ₹28,840 crore.",
-   "who": "Indian retail investors tracking aviation policy",
-   "sources": [
-    "S01"
-   ],
-   "background": "UDAN 6.0 bidding is ongoing for unserved and underserved airports",
-   "figures": [
-    "120",
-    "28840cr"
-   ],
-   "verified_in": [
-    "S01"
-   ],
-   "cited": [
-    "S01"
-   ],
-   "status": "OK",
-   "reason": "article"
-  },
-  {
-   "text": "Regarding commencement of flight operations from these 18 airports, Mohol said they qualify as “unserved & underserved airports” and are eligible for consideration in the ongoing bidding round under UDAN 6.0.",
-   "sources": [
-    "S01"
-   ],
-   "own_sentence": true,
-   "id": "F07",
-   "figures": [
-    "18",
-    "6.0"
-   ],
-   "verified_in": [
-    "S01"
-   ],
-   "cited": [
-    "S01"
-   ],
-   "status": "OK",
-   "reason": "article"
+  "slug": "evening-2026-12-29-v3",
+  "at": "2026-12-29T23:21:58",
+  "facts": [
+    {
+      "id": "F01",
+      "text": "18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the Civil Aviation Ministry told Parliament on 28 December 2026.",
+      "who": "Indian retail investors tracking aviation and infrastructure",
+      "sources": [
+        "S01"
+      ],
+      "compare": "97 aerodromes built in total under UDAN",
+      "figures": [
+        "18",
+        "97"
+      ],
+      "verified_in": [
+        "S01"
+      ],
+      "cited": [
+        "S01"
+      ],
+      "status": "OK",
+      "reason": "article"
+    },
+    {
+      "id": "F02",
+      "text": "Total expenditure incurred under UDAN for the 18 airports without scheduled flights is ₹707.91 crore, the Civil Aviation Ministry said on 28 December 2026.",
+      "who": "Indian retail investors tracking government infrastructure spending",
+      "sources": [
+        "S01"
+      ],
+      "figures": [
+        "18",
+        "707.91cr"
+      ],
+      "verified_in": [
+        "S01"
+      ],
+      "cited": [
+        "S01"
+      ],
+      "status": "OK",
+      "reason": "article"
+    },
+    {
+      "id": "F03",
+      "text": "191 UDAN routes have been discontinued after completion of the three-year viability gap funding provided by the government, the Civil Aviation Ministry said on 28 December 2026.",
+      "who": "Indian retail investors tracking regional aviation",
+      "sources": [
+        "S01"
+      ],
+      "why": "Aircraft grounding, airline closures, rising ATF prices and low passenger demand",
+      "background": "UDAN routes get government viability gap funding for three years",
+      "figures": [
+        "191"
+      ],
+      "verified_in": [
+        "S01"
+      ],
+      "cited": [
+        "S01"
+      ],
+      "status": "OK",
+      "reason": "article"
+    },
+    {
+      "id": "F04",
+      "text": "For AAI-owned and operated airports in Uttar Pradesh, operation and maintenance expenditure was around ₹299.31 crore during FY 2025-26, the Civil Aviation Ministry said on 28 December 2026.",
+      "who": "Indian retail investors tracking Airports Authority of India spending",
+      "sources": [
+        "S01"
+      ],
+      "background": "AAI owns and operates most civil airports in India",
+      "figures": [
+        "299.31cr"
+      ],
+      "verified_in": [],
+      "cited": [
+        "S01"
+      ],
+      "status": "DROPPED",
+      "reason": "no_match"
+    },
+    {
+      "id": "F05",
+      "text": "Kushinagar International Airport incurred approximately ₹12.92 crore towards annual operation and maintenance during FY 2025-26, the Civil Aviation Ministry said on 28 December 2026.",
+      "who": "Indian retail investors tracking Uttar Pradesh aviation assets",
+      "sources": [
+        "S01"
+      ],
+      "why": "No scheduled flights currently operate from the airport",
+      "background": "Kushinagar is an operational AAI airport in Uttar Pradesh under UDAN",
+      "figures": [
+        "12.92cr"
+      ],
+      "verified_in": [
+        "S01"
+      ],
+      "cited": [
+        "S01"
+      ],
+      "status": "OK",
+      "reason": "article"
+    },
+    {
+      "id": "F06",
+      "text": "The next phase of UDAN aims to connect 120 new destinations and facilitate air travel for approximately four crore passengers over the next ten years, with a total scheme outlay of ₹28,840 crore.",
+      "who": "Indian retail investors tracking aviation policy",
+      "sources": [
+        "S01"
+      ],
+      "background": "UDAN 6.0 bidding is ongoing for unserved and underserved airports",
+      "figures": [
+        "120",
+        "28840cr"
+      ],
+      "verified_in": [
+        "S01"
+      ],
+      "cited": [
+        "S01"
+      ],
+      "status": "OK",
+      "reason": "article"
+    },
+    {
+      "text": "Regarding commencement of flight operations from these 18 airports, Mohol said they qualify as “unserved & underserved airports” and are eligible for consideration in the ongoing bidding round under UDAN 6.0.",
+      "sources": [
+        "S01"
+      ],
+      "own_sentence": true,
+      "id": "F07",
+      "figures": [
+        "18",
+        "6.0"
+      ],
+      "verified_in": [
+        "S01"
+      ],
+      "cited": [
+        "S01"
+      ],
+      "status": "OK",
+      "reason": "article"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1144,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 582,
+    "service_tier": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 0,
+      "safety_tokens": 0
+    }
   }
- ],
- "usage": {
-  "input_tokens": 1144,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 128,
-  "output_tokens": 582,
-  "service_tier": "standard",
-  "output_tokens_details": {
-   "thinking_tokens": 0,
-   "safety_tokens": 0
-  }
- }
 }

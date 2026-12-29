@@ -260,7 +260,7 @@ def arrange(o, ground, inks, ys, claims, deks, xs):
                 low = np.full(total.shape, np.inf)
                 for r, y in enumerate(ys):
                     room = y - high - ys
-                    ok = room >= GAP - 2
+                    ok = room >= (GAP if k == "dek" else GAP - 2)              # the carousel's spacing gate asks 32 under a headline: 30 stopped evening-2026-12-29-v3
                     if not ok.any() or not np.isfinite(total[r]).any():
                         continue
                     apart = np.minimum(np.abs(room[ok] - GAP), np.abs(room[ok] - max(GAP, was)))       # together, or as far apart as planned

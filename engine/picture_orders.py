@@ -21,9 +21,10 @@ PLACES = {"upper": "2048x1152", "lower": "2048x1152", "full page": "1280x1600"}
 LONGEST = 5000                # characters; the provider takes 6,000 and a refused picture's reason is added later
 NUMBERS = r"\d+|one|two|three|four|five|six|seven|eight|nine|ten|twice|half|halves|third|thirds|quarter|quarters|fifth|fifths|sixth|eighth|tenth|double|both|single"
 MEASURED = re.compile(rf"(?i)\b(?:{NUMBERS})\b|%|\bequal(?:ly)?\b|\bsame (?:size|height|width|length|number|distance)\b|\bas (?:tall|long|wide|high|big|large) as\b"
-                      r"|\bnone\b|\bno \w+ (?:touch|reach|cross)|\bnot touching\b|\bcompletely (?:dry|empty|closed)\b|\bonly\b")
+                      r"|\bnone\b|\bno \w+|\bwithout\b|\b(?:top|bottom|upper|lower|left|right|outer|middle|centre|center|first|last) (?:row|half|third|quarter|fifths?|tenth|part|side|corner|edge|of)\b|\bnot touching\b|\bcompletely (?:dry|empty|closed)\b|\bonly\b")
 FAR = re.compile(r"(?i)\b(?:from (?:high |directly |far |straight )?above|overhead|aerial|bird'?s[- ]eye|top[- ]down|map[- ]like|drone|from (?:a )?(?:far|distance|great distance)|far away|distant)\b")
-PEOPLE = re.compile(r"(?i)\b(?:people|person|man|men|woman|women|hands?|face|faces|portrait|figure|worker|customer|crowd|child|farmer|jeweller)\b")
+PEOPLE = re.compile(r"(?i)\b(?:people|person|man|men|woman|women|hands?|face|faces|portrait|figure|worker|customer|crowd|child|farmer|jeweller|passengers?|drivers?|marshallers?|crew|pilots?|guards?|officers?|clerks?|traders?|shopkeepers?|weavers?|sellers?|buyers?|"
+                    r"borrowers?|bankers?|engineers?|boys?|girls?|workers|farmers|customers|jewellers|children|famil(?:y|ies)|someone|fingers?|arms?)\b")
 LIST = ("relations", "visible")
 say = lambda x: " ".join(str(x or "").split()).strip(" .;,")  # noqa: E731
 
@@ -138,7 +139,7 @@ def text(o, color, ground=None, empty=None, wide=False):
     parts.append(words_space(empty) if empty else "Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there." if wide else "")
     parts.append(coloured(color, ground))
     said = " ".join(o[k] if isinstance(o[k], str) else " ".join(o[k]) for k in ("shows", "relations", "visible"))
-    parts.append(("" if PEOPLE.search(said) else "No people. ") + "No text, no letters, no numbers, no logos.")
+    parts.append(("Skin and hair keep their natural Indian tones. " if PEOPLE.search(said) else "No people. ") + "No text, no letters, no numbers, no logos.")
     whole = " ".join(p for p in parts if p)
     return whole if len(whole) <= LONGEST else whole[:LONGEST].rsplit(". ", 1)[0] + ". No text, no letters, no numbers, no logos."
 

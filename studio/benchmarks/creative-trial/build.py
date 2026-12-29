@@ -11,6 +11,7 @@
 
 The story is the editor's-link kind of request the test builds of 27 December used; no angle, tone, object or reference is given.
 """
+import hashlib
 import json
 import os
 import re
@@ -67,12 +68,22 @@ def park(record):
     shutil.rmtree(box, ignore_errors=True)
     for name in ("studio/carousels", "news/inbox", "studio/editor-assets", "studio/posters"):
         for d in sorted((record / name).glob(SLUG + "*")):
-            shutil.copytree(d, box / name / d.name, ignore=shutil.ignore_patterns("artwork-shortlist.jpg", "taste-sheet.jpg", "__pycache__", "frames"))
+            shutil.copytree(d, box / name / d.name, ignore=shutil.ignore_patterns("artwork-shortlist.jpg", "taste-sheet.jpg", "__pycache__", "frames", "poster.png", "poster.jpg", "*-x2160*"))
     for f in [*record.glob(f"studio/jobs/{SLUG}*"), *record.glob(f"studio/readiness/{SLUG}*"), *record.glob(f"studio/schedule/build/*{SLUG}.json")]:
         if f.stem != REQUEST:
             to = box / f.relative_to(record)
             to.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, to)
+    ours = {hashlib.sha256(f.read_bytes()).hexdigest(): f.relative_to(ROOT).as_posix() for f in (ROOT / "bookmarks").rglob("*.*g")}
+    back = {}
+    for f in [x for x in box.rglob("*") if x.is_file()]:             # a saved artwork is named, never copied: the build puts it back from the shelf
+        if at := ours.get(hashlib.sha256(f.read_bytes()).hexdigest()):
+            back[f.relative_to(box).as_posix()] = at
+            f.unlink()
+        elif f.name == "recent.jpg":
+            f.unlink()
+    (box / "shelf.json").write_text(json.dumps(back, indent=1) + "\n")
+    print("from the shelf:", back)
     rows = {name: {k: r for k, r in json.loads((record / name).read_text())["runs"].items() if SLUG in k} for name in RECEIPTS}
     (box / "receipts.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
     print({k: list(v) for k, v in rows.items()})
@@ -81,10 +92,13 @@ def park(record):
 def resume():
     box = HERE / "parked"
     for f in box.rglob("*"):
-        if f.is_file() and f.name != "receipts.json":
+        if f.is_file() and f.name not in ("receipts.json", "shelf.json"):
             to = ROOT / f.relative_to(box)
             to.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, to)
+    for to, at in json.loads((box / "shelf.json").read_text()).items():
+        (ROOT / to).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / at, ROOT / to)
     for name, rows in json.loads((box / "receipts.json").read_text()).items():
         whole = json.loads((ROOT / name).read_text())
         whole["runs"].update(rows)

@@ -5,17 +5,30 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F01",
-      "dek": "Under the regional air travel scheme, building a runway and keeping routes open are separate jobs.",
+      "dek": "That is 18 of the 97 airports built under India’s regional air travel scheme.",
       "picture": {
         "subject": "A regional airport runway and terminal",
         "kind": "place",
         "why": "Shows the infrastructure at the centre of the story, with no readable signs."
       },
-      "title": "Why aren’t all UDAN airports getting scheduled flights?",
-      "sub": "Under the regional air travel scheme, building a runway and keeping routes open are separate jobs.",
-      "fact": "F01 | 18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the Civil Aviation Ministry told Parliament on 29 December 2026. | Indian retail investors tracking aviation and infrastructure | S01 | — | OK · values 01 1 18 2026 29 97",
+      "title": "UDAN spent ₹707.91 crore on airports without scheduled flights",
+      "sub": "That is 18 of the 97 airports built under India’s regional air travel scheme.",
+      "fact": "F01 | 18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the Civil Aviation Ministry told Parliament on 28 December 2026. | Indian retail investors tracking aviation and infrastructure | S01 | — | OK · values 01 1 18 2026 29 97 · F02 | Total expenditure incurred under UDAN for the 18 airports without scheduled flights is ₹707.91 crore, the Civil Aviation Ministry said on 28 December 2026. | Indian retail investors tracking government infrastructure spending | S01 | — | OK · values 01 02 1 18 2 2026 28 ₹707.91",
       "layout": "full-bleed-caption",
-      "medium": "photo"
+      "medium": "photo",
+      "palette": {
+        "ground": "#F1C6DD",
+        "accent": "#D6E24A"
+      },
+      "chromeColors": {
+        "wm": "#1B1F3B",
+        "brand": "#1B1F3B",
+        "swipe": "#1B1F3B",
+        "wmBg": "#F1C6DD",
+        "swipeBg": "#F1C6DD"
+      },
+      "chromeBy": "engine-ground",
+      "poster": "evening-2026-12-29-v3-cover"
     },
     {
       "type": "clip",
@@ -35,7 +48,7 @@
         "medium": "cinematic photograph"
       },
       "heading": "UDAN spent ₹707.91 crore at airports without service",
-      "fact": "F02 | Total expenditure incurred under UDAN for the 18 airports without scheduled flights is ₹707.91 crore, the Civil Aviation Ministry said on 29 December 2026. | Indian retail investors tracking government infrastructure spending | S01 | — | OK · values 01 02 1 18 2 2026 29 ₹707.91",
+      "fact": "F02 | Total expenditure incurred under UDAN for the 18 airports without scheduled flights is ₹707.91 crore, the Civil Aviation Ministry said on 28 December 2026. | Indian retail investors tracking government infrastructure spending | S01 | — | OK · values 01 02 1 18 2 2026 29 ₹707.91",
       "slot": "data",
       "kind": "number",
       "openLine": "The airport count shows how widespread the gap is.",
@@ -51,7 +64,19 @@
       "kicker": "Spend without flights",
       "art": "Empty regional airport apron at dusk, small glass terminal building behind it, no aircraft on the tarmac, low warm sun raking across the concrete, wide horizontal view, natural light, grounded on real tarmac. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "airport apron",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAF9FC",
+        "accent": "#1D3FA6"
+      },
+      "chromeColors": {
+        "wm": "#1B1F3B",
+        "brand": "#1D3FA6",
+        "swipe": "#1B1F3B",
+        "wmBg": "#FFFFFF",
+        "swipeBg": "#FFFFFF"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -61,7 +86,7 @@
       "dek": "Indian retail investors tracking aviation and infrastructure can’t count every completed airport.",
       "block": "para",
       "copy": [
-        "The Civil Aviation Ministry told Parliament on 29 December 2026 that 18 of the 97 aerodromes built under the scheme have no scheduled flights now."
+        "The Civil Aviation Ministry told Parliament on 28 December 2026 that 18 of the 97 aerodromes built under the scheme have no scheduled flights now."
       ],
       "picture": {
         "subject": "A small UDAN-style regional airstrip with a lone control tower and empty runway",
@@ -70,7 +95,7 @@
         "medium": "documentary photograph"
       },
       "heading": "18 of 97 UDAN airports lack scheduled flights",
-      "fact": "F01 | 18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the Civil Aviation Ministry told Parliament on 29 December 2026. | Indian retail investors tracking aviation and infrastructure | S01 | — | OK · values 01 1 18 2026 29 97",
+      "fact": "F01 | 18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the Civil Aviation Ministry told Parliament on 28 December 2026. | Indian retail investors tracking aviation and infrastructure | S01 | — | OK · values 01 1 18 2026 29 97",
       "slot": "signature-follow",
       "follow": "Follow The Rupee Magazine for how UDAN routes stay open",
       "line": "Follow The Rupee Magazine",
@@ -87,9 +112,31 @@
       },
       "blockFixed": true,
       "kicker": "Built, then idle",
-      "art": "Small regional airstrip in open farmland, single runway, tiny control tower and low terminal, no aeroplane, morning haze, high wide angle, soft natural light, grounded on the field. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "art": "Close view of the empty runway: Its painted surface is cut into two bars comparing 97 airports built with 18 lacking scheduled flights. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Small regional airstrip in open farmland, single runway, tiny control tower and low terminal, no aeroplane, morning haze, high wide angle, soft natural light, grounded on the field. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
       "motif": "regional airstrip",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBE6F0",
+        "accent": "#1D3FA6"
+      },
+      "chromeColors": {
+        "wm": "#1B1F3B",
+        "brand": "#1D3FA6",
+        "swipe": "#1B1F3B",
+        "wmBg": "#FFFFFF",
+        "swipeBg": "#FFFFFF"
+      },
+      "chromeBy": "engine-ground",
+      "coverEcho": {
+        "element": "the empty runway",
+        "cover": "Illustration of an airport marshaller in a lime vest raising two batons on an empty runway under a pink sky, looking back over the shoulder",
+        "s3": "Its painted surface is cut into two bars comparing 97 airports built with 18 lacking scheduled flights",
+        "context": "18 of 97 UDAN airports lack scheduled flights"
+      },
+      "followCarrier": "the empty runway: Its painted surface is cut into two bars comparing 97 airports built with 18 lacking scheduled flights",
+      "artRefs": [
+        "studio/posters/evening-2026-12-29-v3-cover/assets/seedream/option-a.png"
+      ]
     },
     {
       "type": "clip",
@@ -109,7 +156,7 @@
         "medium": "photograph"
       },
       "heading": "191 UDAN routes ended after government funding stopped",
-      "fact": "F03 | 191 UDAN routes have been discontinued after completion of the three-year viability gap funding provided by the government, the Civil Aviation Ministry said on 29 December 2026. | Indian retail investors tracking regional aviation | S01 | — | OK · values 01 03 1 191 2026 29 3",
+      "fact": "F03 | 191 UDAN routes have been discontinued after completion of the three-year viability gap funding provided by the government, the Civil Aviation Ministry said on 28 December 2026. | Indian retail investors tracking regional aviation | S01 | — | OK · values 01 03 1 191 2026 29 3",
       "kind": "steps",
       "openLine": "Even without regular flights, an airport can still cost money to run.",
       "pays": "It shows what the temporary funding covered and what happened to routes after it ended.",
@@ -124,7 +171,19 @@
       "kicker": "When funding stops",
       "art": "Small turboprop regional airliner parked at a remote gate at a provincial airport, steps down, empty stands, overcast afternoon light, ground on real asphalt on the fuselage. No readable text, no numbers, no names, no logos.",
       "motif": "turboprop at gate",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E6E9FA",
+        "accent": "#7B2A5E"
+      },
+      "chromeColors": {
+        "wm": "#1B1F3B",
+        "brand": "#1B1F3B",
+        "swipe": "#1B1F3B",
+        "wmBg": "#FFFFFF",
+        "swipeBg": "#FFFFFF"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -144,7 +203,7 @@
         "medium": "photograph"
       },
       "heading": "Kushinagar International Airport spent about ₹12.92 crore",
-      "fact": "F05 | Kushinagar International Airport incurred approximately ₹12.92 crore towards annual operation and maintenance during FY 2025-26, the Civil Aviation Ministry said on 29 December 2026. | Indian retail investors tracking Uttar Pradesh aviation assets | S01 | — | OK · values -26 01 05 1 2025 2026 26 29 5 ₹12.92 −26",
+      "fact": "F05 | Kushinagar International Airport incurred approximately ₹12.92 crore towards annual operation and maintenance during FY 2025-26, the Civil Aviation Ministry said on 28 December 2026. | Indian retail investors tracking Uttar Pradesh aviation assets | S01 | — | OK · values -26 01 05 1 2025 2026 26 29 5 ₹12.92 −26",
       "kind": "photo",
       "openLine": "An airport without regular flights can still be considered in the next bidding round.",
       "pays": "It gives a real airport’s running and maintenance costs despite the lack of scheduled service.",
@@ -159,7 +218,19 @@
       "kicker": "Kushinagar bills",
       "art": "Modern small international airport terminal in rural Uttar Pradesh, glass and brick facade, empty forecourt, late afternoon sun, vertical composition, grounded on real ground, no readable signage. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "Kushinagar terminal",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAF9FC",
+        "accent": "#1D3FA6"
+      },
+      "chromeColors": {
+        "wm": "#1B1F3B",
+        "brand": "#1D3FA6",
+        "swipe": "#1B1F3B",
+        "wmBg": "#FFFFFF",
+        "swipeBg": "#FFFFFF"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -193,7 +264,19 @@
       "kicker": "Bids can include them",
       "art": "Aircraft airside seen through a bright terminal window, a few plain papers and a pen on the windowsill in soft focus, cool daytime light, grounded on real glass and steel. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "airside window",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FBE6F0",
+        "accent": "#7B2A5E"
+      },
+      "chromeColors": {
+        "wm": "#1B1F3B",
+        "brand": "#1B1F3B",
+        "swipe": "#1B1F3B",
+        "wmBg": "#FFFFFF",
+        "swipeBg": "#FFFFFF"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "clip",
@@ -228,7 +311,19 @@
       "kicker": "Next phase targets",
       "art": "Small regional aircraft climbing over green fields and a small town at golden hour, seen from the ground, wide sky, natural light, grounded on real landscape. No readable text, no numbers, no names, no logos.",
       "motif": "climbing regional aircraft",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E6E9FA",
+        "accent": "#1D3FA6"
+      },
+      "chromeColors": {
+        "wm": "#1B1F3B",
+        "brand": "#1D3FA6",
+        "swipe": "#1B1F3B",
+        "wmBg": "#FFFFFF",
+        "swipeBg": "#FFFFFF"
+      },
+      "chromeBy": "engine-ground"
     },
     {
       "type": "end",
@@ -248,7 +343,19 @@
       "follow": true,
       "cta": "You’ll see whether eligible airports get scheduled routes.",
       "layout": "centered-poster",
-      "medium": "collage"
+      "medium": "collage",
+      "palette": {
+        "ground": "#FBE6F0",
+        "accent": "#1D3FA6"
+      },
+      "chromeColors": {
+        "wm": "#1B1F3B",
+        "brand": "#1D3FA6",
+        "swipe": "#1B1F3B",
+        "wmBg": "#FFFFFF",
+        "swipeBg": "#FFFFFF"
+      },
+      "chromeBy": "engine-ground"
     }
   ],
   "structure": {

@@ -1,0 +1,141 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No market move here. An open question about public works: still, clear early light, neither gloomy nor festive.",
+  "news": "Civil Aviation Ministry, 29 December 2026: 18 of 97 UDAN aerodromes have no scheduled flights; ₹707.91 crore was spent on those 18.",
+  "brand": "Dry printed grain and open landscape from shortlist picture 2, moved out of its orange and tan into orchid pink and cobalt.",
+  "sector": "Hi-vis lime belongs to airport ground crew and equipment, as object paint only, never as text.",
+  "moment": "Evening edition shown as a pale orchid sky, not a dark dusk.",
+  "hook_word": "'without' and 'lack' in cobalt on orchid or mauve, about 6:1; the rest of the claim in ink, about 10:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0003",
+   "p0467"
+  ],
+  "how": "p0003: its pink is greyed to orchid F1C6DD for cover a and its lilac lightened to mauve D9CDEB for cover c. p0467: its navy is pushed towards violet for the ink 1B1F3B. Cobalt and hi-vis lime are added from the airport itself."
+ },
+ "theme": "orchid-runway-hivis",
+ "accent": "#D6E24A",
+ "accent_text": "#1D3FA6",
+ "accent_hi": "#3558D0",
+ "counter": "#7B2A5E",
+ "counter_text": "#7B2A5E",
+ "counter_hi": "#9A3A78",
+ "gain": "#0F6B52",
+ "loss": "#A8283C",
+ "ground": [
+  "#FAF9FC",
+  "#FBE6F0",
+  "#E6E9FA"
+ ],
+ "base": "#FAF9FC",
+ "type": "#1B1F3B",
+ "type_soft": "#4A4F6E",
+ "scrim": "rgba(250,249,252,0.92)",
+ "hairline": "rgba(27,31,59,0.16)",
+ "roles": {
+  "orchid": {
+   "hex": "#F1C6DD",
+   "role": "cover a field: sky and pale pavement under the words"
+  },
+  "mauve": {
+   "hex": "#D9CDEB",
+   "role": "cover c field: hazy early sky under the words"
+  },
+  "hivis": {
+   "hex": "#D6E24A",
+   "role": "OBJECT paint only: ground crew vest, stair rails, equipment; never text"
+  },
+  "cobalt": {
+   "hex": "#1D3FA6",
+   "role": "the tension word and key figures as text"
+  },
+  "plum": {
+   "hex": "#7B2A5E",
+   "role": "second voice for labels and the smaller bar"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1B1F3B",
+  "wordmark": "#1B1F3B",
+  "date": "#1B1F3B",
+  "note": "Ink chrome on every slide, no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FAF9FC",
+   "#E6E9FA"
+  ],
+  "type": "#1B1F3B",
+  "type_soft": "#4A4F6E",
+  "accent_role": "1D3FA6 for key figures",
+  "counter_role": "7B2A5E for the contrasting label",
+  "hairline": "rgba(27,31,59,0.16)"
+ },
+ "seedream": "hand-painted gouache illustration with dry-brush and screenprint grain, flat simplified shapes, orchid pink sky and pale pink pavement, deep violet-navy shadows, cobalt accents, one hi-vis lime vest, clear early light, no text, no letters, no logos",
+ "seedream_c": "real documentary photograph, full-bleed, natural hazy early light, mauve sky, pale concrete, one set of boarding stairs with hi-vis lime handrails, fine film grain, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#F1C6DD",
+    "accent": "#D6E24A"
+   },
+   "note": "cover a: orchid field, ink type, cobalt tension word. cover c: mauve sky D9CDEB with the same inks."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAF9FC",
+    "accent": "#1D3FA6"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FBE6F0",
+    "accent": "#1D3FA6"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E6E9FA",
+    "accent": "#7B2A5E"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAF9FC",
+    "accent": "#1D3FA6"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FBE6F0",
+    "accent": "#7B2A5E"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E6E9FA",
+    "accent": "#1D3FA6"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FBE6F0",
+    "accent": "#1D3FA6"
+   }
+  }
+ },
+ "rhythm": "1 orchid · 2 paper · 3 blush · 4 periwinkle · 5 paper · 6 blush · 7 periwinkle · 8 blush",
+ "rejected": "Lime green, coral, teal, marigold and sky-blue cover grounds rest after the last five posts. The orange and tan of picture 2 are left out as earth tones. Black grounds are too grim for an open question.",
+ "approved": [
+  "#1B1F3B",
+  "#4A4F6E",
+  "#F1C6DD",
+  "#D9CDEB",
+  "#1D3FA6"
+ ],
+ "madeBy": "creative-director"
+}

@@ -130,3 +130,26 @@ def test_the_review_is_told_of_the_desks_own_words(tmp_path, monkeypatch):
     (d / "facts.json").write_text(json.dumps({"facts": [{"status": "OK", "who": "Indian retail investors tracking regional aviation", "text": "18 airports do not currently have flights"}]}))
     told = "\n".join(ad.review_notes("s", {"slides": [{"dek": "Indian retail investors tracking regional aviation can count."}, {"copy": ["Airlines have yet to start flights."]}, {"copy": ["None has flights now."]}]}))
     assert "slide 1 prints" in told and "slide 2 says" in told and "slide 3" not in told
+
+
+def test_a_part_of_a_whole_can_be_drawn_and_never_swapped():
+    import inner_slides
+    f = [{"id": "F01", "status": "OK", "text": "18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the ministry told Parliament on 28 December 2026."}]
+    assert inner_slides.stands(f, "do not currently have scheduled flight operations", 18.0, "") == "F01"
+    assert inner_slides.stands(f, "aerodromes built under the UDAN scheme", 97.0, "") == "F01"
+    for label, n in (("do not currently have scheduled flight operations", 97.0), ("aerodromes built under the UDAN scheme", 18.0)):
+        with pytest.raises(ValueError):
+            inner_slides.stands(f, label, n, "")
+
+
+def test_nothing_there_and_where_it_stands_are_measures():
+    o, notes, _ = orders.tidy({"medium": "photo", "view": "side", "shows": "a cabin with two passengers", "relations": ["no aircraft anywhere on the model", "the turning flap is in the top row", "a hopeful mood"], "visible": ["x"], "approach": "direction"})
+    assert o["relations"] == ["no aircraft anywhere on the model", "the turning flap is in the top row"] and "hopeful" in notes[0]
+    said = orders.text(o, {"accent": "#D6E24A"})
+    assert "No people" not in said and "natural Indian tones" in said
+
+
+def test_the_dek_keeps_the_gap_the_gate_measures():
+    import inspect
+    import cover_place
+    assert 'GAP if k == "dek"' in inspect.getsource(cover_place)

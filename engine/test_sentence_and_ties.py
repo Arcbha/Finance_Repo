@@ -13,7 +13,7 @@ import short_sentences as ss
 import slide_build
 
 HERE = Path(__file__).resolve().parent.parent
-PARKED = HERE / "studio/benchmarks/creative-trial/parked/studio/carousels/evening-2026-12-29-v2"
+PARKED = HERE / "engine/fixtures/basmati"
 
 
 @pytest.mark.parametrize("was,head,printed,now", [

@@ -1,0 +1,332 @@
+{
+  "slug": "evening-2026-12-29-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "dek": "The credit rating firm’s forecast is about money from overseas sales, not just tonnes shipped.",
+      "picture": {
+        "subject": "Long-grain basmati beside an unmarked export sack",
+        "kind": "product",
+        "why": "Shows the rice behind the export forecast."
+      },
+      "title": "Why does Crisil Ratings expect basmati revenue growth?",
+      "sub": "The credit rating firm’s forecast is about money from overseas sales, not just tonnes shipped.",
+      "fact": "F01 | India's basmati rice export revenues are projected to rise 18% to 20% this fiscal, supported by higher realisations and steady demand from key overseas markets. | Basmati rice exporters and their investors | S01 | — | OK · values 01 1 18% 20%",
+      "layout": "full-bleed-caption",
+      "medium": "photo"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F01",
+      "who": "Basmati rice exporters",
+      "whoTold": true,
+      "dek": "Revenue could rise 18% to 20% this fiscal versus the previous fiscal. Higher selling prices and steady overseas demand support the forecast.",
+      "block": "para",
+      "copy": [
+        "Crisil Ratings ties the gain to buyers in West Asia paying more per tonne, a full year after volumes held flat."
+      ],
+      "picture": {
+        "subject": "A warehouse loading bay stacked with white basmati rice sacks and forklifts working",
+        "kind": "place",
+        "why": "Shows the export product being packed, the physical trade behind the revenue forecast.",
+        "medium": "photographic, warm warehouse light"
+      },
+      "heading": "Crisil Ratings sees basmati export sales rising",
+      "fact": "F01 | India's basmati rice export revenues are projected to rise 18% to 20% this fiscal, supported by higher realisations and steady demand from key overseas markets. | Basmati rice exporters and their investors | S01 | — | OK · values 01 1 18% 20%",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The forecast comes as shipping through West Asia faces delays.",
+      "pays": "Gives the size of the forecast rise and the reasons behind it.",
+      "artFact": "Unmarked basmati sacks being loaded into a shipping container: Connects export sales with the goods being sold.",
+      "layout": "magazine-columns",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Crisil Ratings sees basmati export sales rising",
+        "dek": "Revenue could rise 18% to 20% this fiscal versus the previous fiscal. Higher selling prices and steady overseas demand support the forecast."
+      },
+      "blockFixed": true,
+      "kicker": "Basmati export forecast",
+      "art": "A large export warehouse at golden hour, tall stacks of plain white rice sacks on pallets, two forklifts moving them toward an open loading bay door, pallets of export cartons, warm side light through the door, concrete floor, shallow dust in the air, cinematic realistic photo. No readable text, no numbers, no names, no logos.",
+      "motif": "rice sack stacked on a pallet",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F07",
+      "who": "Basmati rice exporters",
+      "whoTold": true,
+      "dek": "Disruption near the Strait of Hormuz, the sea route for Gulf oil, forced longer routes. Too few ships and crowded ports added delays.",
+      "block": "para",
+      "copy": [
+        "The next clue is how much rice India expects to ship."
+      ],
+      "picture": {
+        "subject": "Container ships queuing outside a crowded Gulf port seen from above",
+        "kind": "place",
+        "why": "The actual route and port congestion that stretched transit times.",
+        "medium": "photographic, aerial view"
+      },
+      "heading": "Basmati shipments now take 80–90 days",
+      "fact": "F07 | Longer shipping routes, vessel shortages and congested destination ports have extended basmati transit times by nearly 50% to 80-90 days. | Basmati rice exporters and importers | S01 | — | OK · values -90 01 07 1 50% 7 80 90 −90",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for basmati shipping and sales.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "map",
+      "openLine": "The next clue is how much rice India expects to ship.",
+      "pays": "Explains what is slowing shipments.",
+      "artFact": "The Strait of Hormuz coastline and shipping lanes, without labels: Locates the disruption without relying on text.",
+      "textOn": "plate",
+      "layout": "map-callouts",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Basmati shipments now take 80–90 days",
+        "dek": "Disruption near the Strait of Hormuz, the sea route for Gulf oil, forced longer routes. Too few ships and crowded ports added delays."
+      },
+      "blockFixed": true,
+      "kicker": "Shipping detours",
+      "art": "Aerial view of several container ships queued in a line beyond a crowded port in the Gulf, cranes and stacked containers along the quay, calm sea with long wakes, hazy late afternoon sun, muted blue and rust palette, documentary photo, no maps with labels. No readable text, no numbers, no names, no logos.",
+      "motif": "ship wake across open water",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F02",
+      "who": "Basmati rice exporters",
+      "whoTold": true,
+      "dek": "This fiscal’s estimate is close to last fiscal’s 6.52 million tonnes. Getting more per tonne can lift sales without shipping more.",
+      "block": "para",
+      "copy": [
+        "Nearly two-thirds of India’s basmati sales by volume go overseas."
+      ],
+      "picture": {
+        "subject": "Export containers of basmati rice being loaded onto a cargo ship at an Indian port",
+        "kind": "place",
+        "why": "The tonnage leaving India, the flat volume the forecast rests on.",
+        "medium": "photographic, early morning light"
+      },
+      "heading": "Basmati shipments may reach 6.5 million to 6.55 million tonnes",
+      "fact": "F02 | Basmati export volumes are expected to remain largely unchanged at 6.5 million to 6.55 million tonnes this fiscal, against 6.52 million tonnes in the previous year. | Basmati rice exporters and traders | S01 | — | OK · values 01 02 1 2 6.5 6.52 6.55",
+      "kind": "chart",
+      "openLine": "Higher sales alone don’t tell you whether exporters keep more as profit.",
+      "pays": "Shows that the revenue rise does not depend on shipping more rice.",
+      "artFact": "Basmati sacks on a warehouse platform scale with no visible readout: Makes the difference between weight and sales clear.",
+      "layout": "split-horizontal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Basmati shipments may reach 6.5 million to 6.55 million tonnes",
+        "dek": "This fiscal’s estimate is close to last fiscal’s 6.52 million tonnes. Getting more per tonne can lift sales without shipping more."
+      },
+      "blockFixed": true,
+      "kicker": "Flat shipment volumes",
+      "art": "An Indian seaport at early morning, a cargo ship alongside the quay, gantry cranes lowering plain shipping containers, one container door ajar showing white rice sacks inside, mist over the water, steady cool dawn light, realistic documentary photo. No readable text, no numbers, no names, no logos.",
+      "motif": "stacked shipping containers",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "reword": {
+        "dek": [
+          "a dek sentence of 18 words (≤ 16: a child reads it in one breath)"
+        ]
+      },
+      "component": "BODY 2",
+      "cite": "F05",
+      "who": "Basmati rice exporters",
+      "dek": "Crisil Ratings expects basmati rice exporters to keep a bigger share of sales as operating profit this fiscal.",
+      "block": "para",
+      "copy": [
+        "Passing on higher freight costs helps, but last fiscal shows why selling prices matter."
+      ],
+      "picture": {
+        "subject": "Unmarked rice sacks beside a freight loading ramp",
+        "kind": "literal",
+        "why": "Shows the shipping step where the extra expense arises."
+      },
+      "heading": "Basmati exporters could earn 8.5% to 8.75% operating profit margins",
+      "fact": "F05 | Operating profit margins of basmati rice exporters are projected to improve by 0.5-0.75 percentage points to 8.5% to 8.75% this fiscal. | Basmati rice exporters and their investors | S01 | — | OK · values -0.75 0.5 0.75 01 05 1 5 8.5% 8.75% −0.75",
+      "kind": "steps",
+      "openLine": "Passing on higher freight costs helps, but last fiscal shows why selling prices matter.",
+      "pays": "Shows why higher revenue could translate into a bigger profit share despite freight costs.",
+      "artFact": "Unmarked rice sacks beside a freight loading ramp: Shows the shipping step where the extra expense arises.",
+      "layout": "split-vertical",
+      "medium": "archive",
+      "lockedCopy": {
+        "heading": "Basmati exporters could earn 8.5% to 8.75% operating profit margins"
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F03",
+      "who": "Basmati rice exporters",
+      "whoTold": true,
+      "dek": "Exporters got less for the rice they sold overseas last fiscal.",
+      "block": "para",
+      "picture": {
+        "subject": "Bags of basmati rice on a wholesale market floor awaiting overseas dispatch",
+        "kind": "product",
+        "why": "The actual rice that earned last year’s export revenue.",
+        "medium": "photographic, market daylight"
+      },
+      "heading": "Basmati export sales slipped to ₹50,138 crore",
+      "fact": "F03 | The basmati rice industry recorded export sales of ₹50,138 crore in the previous fiscal, marginally lower than ₹50,312 crore in FY25, as weaker realisations weighed on revenues. | Basmati rice exporters and their investors | S01 | — | OK · values 01 03 1 25 3 ₹50,138 ₹50,312",
+      "kind": "data-art",
+      "pays": "Shows that weaker selling prices pulled export revenue down last fiscal.",
+      "artFact": "Basmati rice coming off a packing line: Keeps the sales comparison tied to the same product.",
+      "layout": "annotated-object",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "Basmati export sales slipped to ₹50,138 crore",
+        "dek": "Exporters got less for the rice they sold overseas last fiscal."
+      },
+      "blockFixed": true,
+      "kicker": "Last year's export sales",
+      "copy": [
+        "That is marginally lower than ₹50,312 crore in FY25, as weaker realisations weighed on revenues."
+      ],
+      "art": "A wholesale grain market floor, neat rows of large jute and white sacks of long-grain rice, a trader weighing a scoopful in front of the bags, daylight from a high open shed, earthy warm tones, documentary photo. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "scoop of rice grains",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F09",
+      "who": "Basmati rice exporters",
+      "whoTold": true,
+      "dek": "Revenue could rise 5% to 7% next fiscal versus this fiscal, even as shipments grow faster.",
+      "block": "para",
+      "copy": [
+        "Prices stabilise and volume growth picks up, the ratings firm expects."
+      ],
+      "picture": {
+        "subject": "A cargo ship carrying rice containers leaving an Indian port at sunset",
+        "kind": "place",
+        "why": "The export flow whose revenue growth is expected to cool.",
+        "medium": "photographic, sunset silhouette"
+      },
+      "heading": "Crisil Ratings sees slower basmati export growth",
+      "fact": "F09 | For the next fiscal, basmati export revenue growth is expected to moderate to 5% to 7% as prices stabilise and volume growth picks up (compare: Down from the 18% to 20% projected this fiscal). | Basmati rice exporters and their investors | S01 | — | OK · values 01 09 1 18% 20% 5% 7% 9 18 -20%",
+      "kind": "sentence",
+      "pays": "Shows why the current pace may not carry into next fiscal.",
+      "artFact": "A container crane loading rice cargo at an export terminal: Shows the shipments that matter to next fiscal’s forecast.",
+      "layout": "corner-stack",
+      "medium": "engraving",
+      "lockedCopy": {
+        "heading": "Crisil Ratings sees slower basmati export growth",
+        "dek": "Revenue could rise 5% to 7% next fiscal versus this fiscal, even as shipments grow faster."
+      },
+      "blockFixed": true,
+      "kicker": "Next year's outlook",
+      "art": "A container ship steaming out of an Indian port at sunset, stacked plain containers in silhouette, a tugboat beside it, golden light breaking over the sea, warm haze, cinematic realistic photo. No readable text, no numbers, no names, no logos.",
+      "motif": "container ship heading out to sea",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for basmati export prices and shipments.",
+      "component": "CTA",
+      "cite": "F09",
+      "who": "Basmati rice exporters",
+      "whoTold": true,
+      "dek": "You’ll see what changes when prices and shipments move differently.",
+      "copy": [
+        "Follow The Rupee Magazine for basmati export prices and shipments."
+      ],
+      "picture": {
+        "subject": "Basmati grains spilling from a plain export sack",
+        "kind": "product",
+        "why": "Ends with the product behind the story."
+      },
+      "heading": "Crisil Ratings tracks basmati exports",
+      "fact": "F09 | For the next fiscal, basmati export revenue growth is expected to moderate to 5% to 7% as prices stabilise and volume growth picks up (compare: Down from the 18% to 20% projected this fiscal). | Basmati rice exporters and their investors | S01 | — | OK · values 01 09 1 18% 20% 5% 7% 9",
+      "follow": true,
+      "cta": "You’ll see what changes when prices and shipments move differently.",
+      "layout": "centered-poster",
+      "medium": "collage"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "feeling": {
+    "mood": "gain",
+    "second": "strain",
+    "because": "Exporters could earn more even as shipments take longer."
+  },
+  "postDate": "2026-12-29",
+  "edition": "explained",
+  "lens": "sector",
+  "shape": "zoom",
+  "shapeWhy": "Start with the export revenue forecast, then isolate shipping delays, tonnes sold, profit and the next fiscal.",
+  "insight": {
+    "slide": 2,
+    "line": "Higher selling prices and steady overseas demand support the forecast."
+  },
+  "screenshot": {
+    "slide": 4,
+    "why": "The two volume figures and the price explanation show why sales can grow even when shipments barely change."
+  },
+  "dinnerNumber": {
+    "slide": 2,
+    "text": "Revenue could rise 18% to 20% this fiscal versus the previous fiscal.",
+    "cite": "F01"
+  },
+  "rupeeMaths": {
+    "slide": 6,
+    "text": "Basmati export sales slipped to ₹50,138 crore",
+    "cite": "F03"
+  },
+  "practical": {
+    "companies": [
+      "Crisil Ratings"
+    ],
+    "effectSlide": 5
+  },
+  "caption": "Basmati can bring in more money without India shipping much more rice.",
+  "picks": [
+    {
+      "key": "F01",
+      "why": "The revenue forecast shows how much higher selling prices could lift export sales."
+    },
+    {
+      "key": "F07",
+      "why": "Longer shipping times show where exporters are facing delays."
+    },
+    {
+      "key": "F02",
+      "why": "Flat shipments separate revenue growth from growth in tonnes sold."
+    },
+    {
+      "key": "F05",
+      "why": "The margin forecast shows whether higher costs could eat into profit."
+    },
+    {
+      "key": "F03",
+      "why": "Last fiscal’s sales show what happened when exporters earned less per tonne."
+    },
+    {
+      "key": "F09",
+      "why": "Next fiscal’s forecast tests whether the current pace can last."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}
