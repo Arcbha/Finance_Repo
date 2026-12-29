@@ -1,0 +1,163 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "29 December · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 412,
+   "t": 690,
+   "b": 724,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Fraud amount",
+   "px": 120,
+   "l": 60,
+   "r": 1020,
+   "t": 756,
+   "b": 876,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "jumps 56% as",
+   "px": 120,
+   "l": 60,
+   "r": 1020,
+   "t": 876,
+   "b": 996,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "cases drop",
+   "px": 120,
+   "l": 60,
+   "r": 1020,
+   "t": 996,
+   "b": 1116,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Part of FY26’s rise: 315 older cases",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 1148,
+   "b": 1201,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "that banks examined and reported again.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 1201,
+   "b": 1254,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 836.8125,
+   "t": 743,
+   "b": 888,
+   "family": "Inter",
+   "bridge": 5.73
+  },
+  {
+   "l": 60,
+   "r": 409.015625,
+   "t": 863,
+   "b": 1008,
+   "family": "Inter",
+   "bridge": 5.73
+  },
+  {
+   "l": 409.015625,
+   "r": 854.828125,
+   "t": 863,
+   "b": 1008,
+   "family": "Inter",
+   "bridge": 5.73
+  },
+  {
+   "l": 60,
+   "r": 678.015625,
+   "t": 983,
+   "b": 1128,
+   "family": "Inter",
+   "bridge": 5.73
+  }
+ ],
+ "readerIssues": []
+}

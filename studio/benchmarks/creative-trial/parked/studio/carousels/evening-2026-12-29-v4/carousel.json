@@ -1,294 +1,634 @@
 {
-  "slug": "evening-2026-12-29-v4",
-  "slides": [
-    {
-      "type": "cover",
-      "component": "HOOK",
-      "cite": "F01",
-      "dek": "Less can be reported by case count even as more money is involved.",
-      "picture": {
-        "subject": "a bank branch",
-        "kind": "place",
-        "why": "An unlettered branch exterior grounds the overview in banking."
-      },
-      "title": "Why did Reserve Bank of India fraud figures diverge?",
-      "sub": "Less can be reported by case count even as more money is involved.",
-      "fact": "F01 | Banks and financial institutions reported frauds involving ₹48,379 crore in FY26, up 56% year-on-year (compare: Up from ₹31,034 crore in the previous year). | Bank customers, depositors and investors in bank stocks | S01 | — | OK · values +56% 01 1 26 56% ₹31,034 ₹48,379",
-      "layout": "full-bleed-caption",
-      "medium": "photo"
-    },
-    {
-      "type": "statement",
-      "text": "",
-      "reword": {
-        "dek": [
-          "the dek repeats its headline (crore, involved, reported) — say what it means for the reader instead"
-        ]
-      },
-      "component": "LOCK-IN",
-      "cite": "F01",
-      "who": "digital payment users",
-      "whoTold": true,
-      "dek": "Reported fraud involved ₹31,034 crore the previous year.",
-      "block": "para",
-      "copy": [
-        "The case count moved in the opposite direction."
-      ],
-      "picture": {
-        "subject": "a bank cash counter",
-        "kind": "literal",
-        "why": "Shows the money side of the comparison without depicting a loss."
-      },
-      "heading": "Frauds reported in FY26 involved ₹48,379 crore",
-      "fact": "F01 | Banks and financial institutions reported frauds involving ₹48,379 crore in FY26, up 56% year-on-year (compare: Up from ₹31,034 crore in the previous year). | Bank customers, depositors and investors in bank stocks | S01 | — | OK · values +56% 01 1 26 56% ₹31,034 ₹48,379",
-      "slot": "data",
-      "kind": "number",
-      "openLine": "The case count moved in the opposite direction.",
-      "pays": "gives the amount and its year-earlier comparison",
-      "artFact": "a bank cash counter: Shows the money side of the comparison without depicting a loss.",
-      "layout": "stack-bottom",
-      "medium": "photo"
-    },
-    {
-      "type": "statement",
-      "text": "",
-      "component": "BODY 1",
-      "cite": "F02",
-      "who": "digital payment users",
-      "whoTold": true,
-      "dek": "Banks and financial institutions had reported 23,707 a year earlier.",
-      "block": "para",
-      "copy": [
-        "Older cases can be reported again."
-      ],
-      "picture": {
-        "subject": "a bank filing cabinet",
-        "kind": "literal",
-        "why": "Closed drawers suggest case records without showing readable documents."
-      },
-      "heading": "Reported fraud cases fell to 10,085",
-      "fact": "F02 | The number of bank fraud cases reported declined to 10,085 in FY26 from 23,707 a year earlier. | Bank customers and analysts tracking bank asset quality | S01 | — | OK · values 01 02 1 10,085 2 23,707 26",
-      "slot": "signature-follow",
-      "follow": "Follow The Rupee Magazine for what bank fraud counts include.",
-      "line": "Follow The Rupee Magazine",
-      "kind": "chart",
-      "openLine": "Older cases can be reported again.",
-      "pays": "shows how far the number of reports fell",
-      "artFact": "a bank filing cabinet: Closed drawers suggest case records without showing readable documents.",
-      "textOn": "plate",
-      "layout": "split-vertical",
-      "medium": "photo"
-    },
-    {
-      "type": "statement",
-      "text": "",
-      "component": "BODY 2",
-      "cite": "F03",
-      "who": "digital payment users",
-      "whoTold": true,
-      "dek": "A March 2023 Supreme Court judgement required banks to review the cases and report them afresh.",
-      "block": "para",
-      "copy": [
-        "A separate rule narrowed what banks report as payment fraud."
-      ],
-      "picture": {
-        "subject": "the Supreme Court building",
-        "kind": "place",
-        "why": "Shows where the ruling came from, with signage out of frame."
-      },
-      "heading": "Banks reported 315 older fraud cases again",
-      "fact": "F03 | The rise in FY26 fraud value was partly driven by 315 older cases involving ₹30,364 crore re-examined and reported afresh to comply with a March 2023 Supreme Court judgement. | Bank compliance teams and retail investors in bank stocks | S01 | — | OK · values 01 03 1 2023 26 3 315 ₹30,364",
-      "kind": "steps",
-      "openLine": "A separate rule narrowed what banks report as payment fraud.",
-      "pays": "explains why banks reported older cases again",
-      "artFact": "the Supreme Court building: Shows where the ruling came from, with signage out of frame.",
-      "layout": "full-bleed-caption",
-      "medium": "photo"
-    },
-    {
-      "type": "statement",
-      "text": "",
-      "reword": {
-        "dek": [
-          "a dek sentence of 19 words (≤ 16: a child reads it in one breath)"
-        ]
-      },
-      "component": "BODY 2",
-      "cite": "F11",
-      "who": "digital payment users",
-      "dek": "Digital payment users now see a narrower count: banks report only transactions found to be frauds against the bank.",
-      "block": "bullets",
-      "picture": {
-        "subject": "a card reader",
-        "kind": "product",
-        "why": "Shows a payment device with its display off."
-      },
-      "heading": "Banks reported 293 payment fraud cases",
-      "fact": "F11 | Payment-related fraud cases reported by banks stood at 293 in FY26, involving ₹29 crore, compared with 13,332 cases involving ₹516 crore a year earlier. | Card, internet and digital payment users | S01 | — | OK · values 01 1 11 13,332 26 293 ₹29 ₹516",
-      "kind": "answer",
-      "openLine": "Next comes the broader fraud trend.",
-      "pays": "shows which payment frauds banks now include",
-      "artFact": "a card reader: Shows a payment device with its display off.",
-      "layout": "annotated-object",
-      "medium": "archive"
-    },
-    {
-      "type": "statement",
-      "text": "",
-      "component": "BODY 3",
-      "cite": "F06",
-      "who": "digital payment users",
-      "whoTold": true,
-      "dek": "The amount rose from ₹19,326 crore a year earlier, while reports fell from 5,072 to 4,078.",
-      "block": "para",
-      "copy": [
-        "The amount involved does not tell you how much bank profits took a hit."
-      ],
-      "picture": {
-        "subject": "a bank office",
-        "kind": "place",
-        "why": "A bank interior keeps the comparison tied to reporting institutions."
-      },
-      "heading": "Reported fraud involved ₹21,951 crore in April–September 2026",
-      "fact": "F06 | The amount involved in reported frauds rose to ₹21,951 crore in April-September 2026 from ₹19,326 crore a year earlier, even as the number of cases fell to 4,078 from 5,072. | Bank investors and depositors tracking fraud trends | S01 | — | OK · values 01 06 1 2026 4,078 5,072 6 ₹19,326 ₹21,951",
-      "kind": "data-art",
-      "pays": "checks the amount and count in a later reporting period",
-      "artFact": "a bank office: A bank interior keeps the comparison tied to reporting institutions.",
-      "layout": "stack-bottom",
-      "medium": "3d"
-    },
-    {
-      "type": "statement",
-      "text": "",
-      "component": "CLOSING",
-      "cite": "F07",
-      "who": "digital payment users",
-      "whoTold": true,
-      "dek": "As of 11 December, the rollout aimed to flag accounts used to move stolen money.",
-      "block": "para",
-      "copy": [
-        "Watch whether cooperative banks are next to use the tool."
-      ],
-      "picture": {
-        "subject": "a bank monitoring terminal",
-        "kind": "product",
-        "why": "Shows the equipment used to monitor transactions, with no legible screen text."
-      },
-      "heading": "RBI’s fraud detection tool reaches 31 banks",
-      "fact": "F07 | The RBI's MuleHunter.ai tool for identifying mule accounts had been deployed in 31 banks as of 11 December. | Bank customers and digital payment users | S01 | — | OK · values 01 07 1 11 31 7",
-      "kind": "photo",
-      "pays": "looks ahead to where banks may expand fraud detection",
-      "artFact": "a bank monitoring terminal: Shows the equipment used to monitor transactions, with no legible screen text.",
-      "layout": "annotated-object",
-      "medium": "engraving"
-    },
-    {
-      "type": "end",
-      "line": "Follow The Rupee Magazine for the next bank fraud breakdown.",
-      "component": "CTA",
-      "cite": "F03",
-      "who": "digital payment users",
-      "whoTold": true,
-      "dek": "You’ll see how banks report fraud when the rules change.",
-      "picture": {
-        "subject": "a bank branch entrance",
-        "kind": "place",
-        "why": "Returns to the institution filing the reports, without readable signage."
-      },
-      "heading": "Follow The Rupee Magazine for the next bank fraud breakdown.",
-      "fact": "F03 | The rise in FY26 fraud value was partly driven by 315 older cases involving ₹30,364 crore re-examined and reported afresh to comply with a March 2023 Supreme Court judgement. | Bank compliance teams and retail investors in bank stocks | S01 | — | OK · values 01 03 1 2023 26 3 315 ₹30,364",
-      "follow": true,
-      "cta": "You’ll see how banks report fraud when the rules change.",
-      "layout": "centered-poster",
-      "medium": "collage"
-    }
-  ],
-  "structure": {
-    "HOOK": 1,
-    "LOCK-IN": 2,
-    "BODY 1": [
-      3
-    ],
-    "REHOOK 1": null,
-    "BODY 2": [
-      4,
-      5
-    ],
-    "BODY 3": [
-      6
-    ],
-    "CLOSING": 7,
-    "CTA": 8
+ "slug": "evening-2026-12-29-v4",
+ "slides": [
+  {
+   "type": "cover",
+   "component": "HOOK",
+   "cite": "F01",
+   "dek": "Part of FY26’s rise: 315 older cases that banks examined and reported again.",
+   "picture": {
+    "subject": "a bank branch",
+    "kind": "place",
+    "why": "An unlettered branch exterior grounds the overview in banking."
+   },
+   "title": "Fraud amount jumps 56% as cases drop",
+   "sub": "Part of FY26’s rise: 315 older cases that banks examined and reported again.",
+   "fact": "F01 | Banks and financial institutions reported frauds involving ₹48,379 crore in FY26, up 56% year-on-year (compare: Up from ₹31,034 crore in the previous year). | Bank customers, depositors and investors in bank stocks | S01 | — | OK · values +56% 01 1 26 56% ₹31,034 ₹48,379",
+   "layout": "full-bleed-caption",
+   "medium": "photo",
+   "palette": {
+    "ground": "#E6C4E0",
+    "accent": "#E07B39"
+   },
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#16202E",
+    "swipe": "#16202E",
+    "wmBg": "#E6C4E0",
+    "swipeBg": "#E6C4E0"
+   },
+   "chromeBy": "engine-ground",
+   "poster": "evening-2026-12-29-v4-cover"
   },
-  "feeling": {
-    "mood": "inquiry",
-    "second": "explain",
-    "because": "Older cases change what the headline number tells you."
+  {
+   "type": "clip",
+   "component": "LOCK-IN",
+   "cite": "F01",
+   "who": "digital payment users",
+   "dek": "That is up 56% from the previous year. The RBI said older frauds were re-reported.",
+   "block": "para",
+   "picture": {
+    "subject": "A bank branch counter where a fraud complaint is filed",
+    "kind": "place",
+    "why": "Fraud reports start at the bank where the customer and the account sit.",
+    "medium": "The post's medium"
+   },
+   "heading": "Frauds reported in FY26 involved ₹48,379 crore",
+   "fact": "F01 | Banks and financial institutions reported frauds involving ₹48,379 crore in FY26, up 56% year-on-year (compare: Up from ₹31,034 crore in the previous year). | Bank customers, depositors and investors in bank stocks | S01 | — | OK · values +56% 01 1 26 56% ₹31,034 ₹48,379",
+   "slot": "data",
+   "kind": "number",
+   "openLine": "The case count moved in the opposite direction.",
+   "pays": "gives the amount and its year-earlier comparison",
+   "artFact": "a bank cash counter: Shows the money side of the comparison without depicting a loss.",
+   "layout": "statement",
+   "medium": "chart",
+   "whoTold": true,
+   "copy": [
+    "The RBI said older frauds were re-examined and reported again."
+   ],
+   "lockedCopy": {
+    "heading": "Frauds reported in FY26 involved ₹48,379 crore"
+   },
+   "blockFixed": true,
+   "kicker": "FY26 fraud value",
+   "art": "Inside a bank branch in a big Indian city, a customer at the counter filing a complaint, bank staff behind a glass screen, warm evening light, wide shot, shallow depth of field. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+   "motif": "Bank counter and a complaint form",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#F8F8FB",
+    "accent": "#94310A"
+   },
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#94310A",
+    "swipe": "#46505F",
+    "wmBg": "#F8F8FB",
+    "swipeBg": "#F8F8FB"
+   },
+   "chromeBy": "engine-ground",
+   "drawn": "SCALE",
+   "labels": [
+    "FY26",
+    "₹48,379 crore",
+    "Previous year",
+    "₹31,034 crore"
+   ],
+   "src": "studio/carousels/evening-2026-12-29-v4/build/slide-2.png",
+   "frame": 0
   },
-  "visuals": [
-    "bank branch",
-    "building",
-    "cash counter",
-    "furniture",
-    "card reader",
-    "terminal"
-  ],
-  "surprise": {
-    "facts": [
-      "F01",
-      "F02"
+  {
+   "type": "clip",
+   "component": "BODY 1",
+   "cite": "F02",
+   "who": "digital payment users",
+   "dek": "Banks and financial institutions had reported 23,707 a year earlier.",
+   "block": "para",
+   "picture": {
+    "subject": "A row of bank ledgers and case files on a shelf behind a counter",
+    "kind": "document",
+    "why": "Case counts come from banks' records of each fraud reported during the year.",
+    "medium": "The post's medium"
+   },
+   "heading": "Reported fraud cases fell to 10,085",
+   "fact": "F02 | The number of bank fraud cases reported declined to 10,085 in FY26 from 23,707 a year earlier. | Bank customers and analysts tracking bank asset quality | S01 | — | OK · values 01 02 1 10,085 2 23,707 26",
+   "slot": "signature-follow",
+   "follow": "Follow The Rupee Magazine for what bank fraud counts include.",
+   "kind": "chart",
+   "openLine": "Older cases can be reported again.",
+   "pays": "shows how far the number of reports fell",
+   "artFact": "a bank filing cabinet: Closed drawers suggest case records without showing readable documents.",
+   "textOn": "plate",
+   "layout": "numeral-bleed",
+   "medium": "photo",
+   "whoTold": true,
+   "copy": [
+    "Fewer fresh cases were reported, even as the total value climbed."
+   ],
+   "line": "Follow The Rupee Magazine",
+   "lockedCopy": {
+    "heading": "Reported fraud cases fell to 10,085",
+    "dek": "Banks and financial institutions had reported 23,707 a year earlier."
+   },
+   "blockFixed": true,
+   "kicker": "Fraud case count",
+   "art": "Borrow only the materials, colours and light of the reference picture, not its subject, camera or layout. Photograph of a hand-built studio set, eye level, wide, side-on along the rack. A long, low wooden luggage rack runs across the picture. Two small suitcases stand at its left end; the rest of the rack is bare, with pale clean rectangles in the dust where other cases stood. The edge of the giant petrol-blue trunk rises at the far right. Exact relations: exactly two small suitcases on the rack; the bare part of the rack is three times as long as the part in use; the trunk is taller than the rack and both suitcases together. Whole, recognisable and inside the frame: both suitcases; the pale rectangles in the dust; the near edge of the trunk. Two cases remain on the rack and the large trunk still stands beside it. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: vermilion #E07B39, vermilion #94310A, blue #1F5C7A, on a plain, even very pale pink ground #F3E4F0. No people. No text, no letters, no numbers, no logos.",
+   "motif": "Case files on a bank shelf",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#F3E4F0",
+    "accent": "#1F5C7A"
+   },
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#1F5C7A",
+    "swipe": "#46505F",
+    "wmBg": "#F3E4F0",
+    "swipeBg": "#F3E4F0"
+   },
+   "chromeBy": "engine-ground",
+   "coverEcho": {
+    "element": "the thick old case file",
+    "cover": "Illustration of a hand-held torch shining across a shelf onto one very thick old case file standing beside three slim ones",
+    "s3": "It stands beside a nearly empty rack, still thick while few slim files remain",
+    "context": "Reported fraud cases fell to 10,085"
+   },
+   "followCarrier": "the thick old case file: It stands beside a nearly empty rack, still thick while few slim files remain",
+   "artRefs": [
+    "studio/carousels/evening-2026-12-29-v4/assets/cover-reference.jpg"
+   ],
+   "artSize": "2048x1152",
+   "pictureOrder": {
+    "slide": 3,
+    "approach": "hybrid",
+    "at": "lower",
+    "medium": "photograph of a hand-built studio set",
+    "view": "eye level, wide, side-on along the rack",
+    "shows": "A long, low wooden luggage rack runs across the picture. Two small suitcases stand at its left end; the rest of the rack is bare, with pale clean rectangles in the dust where other cases stood. The edge of the giant petrol-blue trunk rises at the far right",
+    "relations": [
+     "exactly two small suitcases on the rack",
+     "the bare part of the rack is three times as long as the part in use",
+     "the trunk is taller than the rack and both suitcases together"
     ],
-    "line": "The reported fraud amount rose even as the number of cases reported fell."
+    "visible": [
+     "both suitcases",
+     "the pale rectangles in the dust",
+     "the near edge of the trunk"
+    ],
+    "never": [
+     {
+      "implies": "fraud has ended",
+      "so": "two cases remain on the rack and the large trunk still stands beside it"
+     }
+    ],
+    "teaches": "A lower count means fewer reports arrived; it says nothing about how large the remaining ones are"
+   },
+   "composition": "bottom",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s3.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-29-v4/build/slide-3.png",
+   "frame": 0
   },
-  "postDate": "2026-12-29",
-  "edition": "explained",
-  "lens": "sector",
-  "shape": "zoom",
-  "shapeWhy": "Start with the gap between the amount and case count, then zoom into what banks report and why.",
-  "insight": {
-    "line": "The case count moved in the opposite direction.",
-    "slide": 2
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F03",
+   "who": "digital payment users",
+   "dek": "A March 2023 Supreme Court judgement required banks to review the cases and report them afresh.",
+   "block": "para",
+   "picture": {
+    "subject": "A bank's fraud review desk with older case files spread out",
+    "kind": "place",
+    "why": "A re-examination of old cases happens at a bank's review desk.",
+    "medium": "The post's medium"
+   },
+   "heading": "Banks reported 315 older fraud cases again",
+   "fact": "F03 | The rise in FY26 fraud value was partly driven by 315 older cases involving ₹30,364 crore re-examined and reported afresh to comply with a March 2023 Supreme Court judgement. | Bank compliance teams and retail investors in bank stocks | S01 | — | OK · values 01 03 1 2023 26 3 315 ₹30,364",
+   "kind": "steps",
+   "openLine": "A separate rule narrowed what banks report as payment fraud.",
+   "pays": "explains why banks reported older cases again",
+   "artFact": "the Supreme Court building: Shows where the ruling came from, with signage out of frame.",
+   "layout": "cards-grid",
+   "medium": "photo",
+   "whoTold": true,
+   "copy": [
+    "Those cases involved ₹30,364 crore, the RBI said."
+   ],
+   "lockedCopy": {
+    "heading": "Banks reported 315 older fraud cases again",
+    "dek": "A March 2023 Supreme Court judgement required banks to review the cases and report them afresh."
+   },
+   "blockFixed": true,
+   "kicker": "Re-examined old frauds",
+   "art": "Close documentary-style photograph, very close, slightly above the hands. Two hands loosen the orange cotton tape of a thick, faded petrol-blue case file with yellowed pages. One crisp, blank white sheet lies on top of the old pages, ready to be tied in. Soft daylight falls on a plain pale grey table. Exact relations: one white sheet lies on top of the yellowed pages; exactly two hands. Whole, recognisable and inside the frame: the orange tape being loosened; the yellowed page edges; the fresh white sheet. The pages are yellowed and the cover is worn, and only the top sheet is new. No gavel, judge, uniform or handcuffs appear, only paper and hands. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: vermilion #E07B39, vermilion #94310A, blue #1F5C7A, on a plain, even very pale blue ground #E4EAF0. Skin and hair keep their natural Indian tones. No text, no letters, no numbers, no logos.",
+   "motif": "Magnifying glass over old bank files",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#E4EAF0",
+    "accent": "#94310A"
+   },
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#94310A",
+    "swipe": "#46505F",
+    "wmBg": "#E4EAF0",
+    "swipeBg": "#E4EAF0"
+   },
+   "chromeBy": "engine-ground",
+   "artRefs": [],
+   "artSize": "2048x1152",
+   "pictureOrder": {
+    "slide": 4,
+    "approach": "direction",
+    "at": "upper",
+    "medium": "close documentary-style photograph",
+    "view": "very close, slightly above the hands",
+    "shows": "Two hands loosen the orange cotton tape of a thick, faded petrol-blue case file with yellowed pages. One crisp, blank white sheet lies on top of the old pages, ready to be tied in. Soft daylight falls on a plain pale grey table",
+    "relations": [
+     "one white sheet lies on top of the yellowed pages",
+     "exactly two hands"
+    ],
+    "visible": [
+     "the orange tape being loosened",
+     "the yellowed page edges",
+     "the fresh white sheet"
+    ],
+    "never": [
+     {
+      "implies": "these are newly committed frauds",
+      "so": "the pages are yellowed and the cover is worn, and only the top sheet is new"
+     },
+     {
+      "implies": "a court has found someone guilty",
+      "so": "no gavel, judge, uniform or handcuffs appear, only paper and hands"
+     }
+    ],
+    "teaches": "An old case can enter a new year's total when a fresh report is filed on it"
+   },
+   "composition": "top",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s4.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-29-v4/build/slide-4.png",
+   "frame": 0
   },
-  "screenshot": {
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F11",
+   "who": "digital payment users",
+   "dek": "Banks report only payment frauds found against the bank itself.",
+   "block": "bullets",
+   "picture": {
+    "subject": "A shopkeeper holding a payment QR code beside a customer's phone",
+    "kind": "product",
+    "why": "Digital payment users stand at a phone and a QR code every day.",
+    "medium": "The post's medium"
+   },
+   "heading": "Banks reported 293 payment fraud cases",
+   "fact": "F11 | Payment-related fraud cases reported by banks stood at 293 in FY26, involving ₹29 crore, compared with 13,332 cases involving ₹516 crore a year earlier. | Card, internet and digital payment users | S01 | — | OK · values 01 1 11 13,332 26 293 ₹29 ₹516 2024",
+   "kind": "answer",
+   "openLine": "Next comes the broader fraud trend.",
+   "pays": "shows which payment frauds banks now include",
+   "artFact": "a card reader: Shows a payment device with its display off.",
+   "layout": "timeline-rail",
+   "medium": "collage",
+   "lockedCopy": {
+    "heading": "Banks reported 293 payment fraud cases"
+   },
+   "blockFixed": true,
+   "kicker": "Payment fraud count",
+   "bullets": [
+    "Digital payment users faced payment fraud cases involving ₹29 crore.",
+    "A year earlier: 13,332 cases involving ₹516 crore.",
+    "July 2024 revised rules changed what banks report."
+   ],
+   "art": "Cut-paper collage with photographed paper texture, directly from above. On a pale ground, a wide strip of orange paper divides the picture. At left, a petrol-blue bank folder holds one blank payment card. At right, a blank mobile phone and a second blank payment card lie outside the folder. Exact relations: exactly two payment cards, one on each side of the strip; only the left card is inside the folder; the folder is twice as wide as the phone. Whole, recognisable and inside the frame: the whole folder; the whole phone; both cards; the dividing strip. The second card and the phone stay in plain view outside the folder. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: vermilion #E07B39, vermilion #94310A, blue #1F5C7A, on a plain, even white ground #F8F8FB. No people. No text, no letters, no numbers, no logos.",
+   "motif": "Phone at a payment QR stand",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#F8F8FB",
+    "accent": "#1F5C7A"
+   },
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#1F5C7A",
+    "swipe": "#46505F",
+    "wmBg": "#F8F8FB",
+    "swipeBg": "#F8F8FB"
+   },
+   "chromeBy": "engine-ground",
+   "artRefs": [],
+   "artSize": "2048x1152",
+   "pictureOrder": {
+    "slide": 5,
+    "approach": "direction",
+    "at": "lower",
+    "medium": "cut-paper collage with photographed paper texture",
+    "view": "directly from above",
+    "shows": "On a pale ground, a wide strip of orange paper divides the picture. At left, a petrol-blue bank folder holds one blank payment card. At right, a blank mobile phone and a second blank payment card lie outside the folder",
+    "relations": [
+     "exactly two payment cards, one on each side of the strip",
+     "only the left card is inside the folder",
+     "the folder is twice as wide as the phone"
+    ],
+    "visible": [
+     "the whole folder",
+     "the whole phone",
+     "both cards",
+     "the dividing strip"
+    ],
+    "never": [
+     {
+      "implies": "payment fraud on customers has disappeared",
+      "so": "the second card and the phone stay in plain view outside the folder"
+     }
+    ],
+    "teaches": "The count depends on which side of the reporting line a payment fraud falls"
+   },
+   "composition": "bottom",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s5.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-29-v4/build/slide-5.png",
+   "frame": 0
+  },
+  {
+   "type": "clip",
+   "component": "BODY 3",
+   "cite": "F06",
+   "who": "digital payment users",
+   "dek": "The amount rose from ₹19,326 crore a year earlier, while reports fell from 5,072 to 4,078.",
+   "block": "para",
+   "picture": {
+    "subject": "A bank's branch hall on an ordinary working day",
+    "kind": "place",
+    "why": "Reporting of fraud values runs through bank branches and their staff every half year.",
+    "medium": "The post's medium"
+   },
+   "heading": "Reported fraud involved ₹21,951 crore in April–September 2026",
+   "fact": "F06 | The amount involved in reported frauds rose to ₹21,951 crore in April-September 2026 from ₹19,326 crore a year earlier, even as the number of cases fell to 4,078 from 5,072. | Bank investors and depositors tracking fraud trends | S01 | — | OK · values 01 06 1 2026 4,078 5,072 6 ₹19,326 ₹21,951",
+   "kind": "data-art",
+   "pays": "checks the amount and count in a later reporting period",
+   "artFact": "a bank office: A bank interior keeps the comparison tied to reporting institutions.",
+   "layout": "magazine-columns",
+   "medium": "photo",
+   "whoTold": true,
+   "copy": [
+    "Fewer cases were reported over those six months."
+   ],
+   "lockedCopy": {
+    "heading": "Reported fraud involved ₹21,951 crore in April–September 2026",
+    "dek": "The amount rose from ₹19,326 crore a year earlier, while reports fell from 5,072 to 4,078."
+   },
+   "blockFixed": true,
+   "kicker": "April–September 2026",
+   "art": "Borrow only the materials, colours and light of the reference picture, not its subject, camera or layout. Photograph of a hand-built studio set, eye level, medium distance, straight on. Two closed leather suitcases stand side by side on an orchid floor. The left one is smaller and pale grey; the right one is petrol blue with orange straps and visibly larger. A plain wooden measuring stick without markings leans between them. Exact relations: exactly two suitcases; the right suitcase is nearly half again as tall as the left one; the stick reaches above both suitcases. Whole, recognisable and inside the frame: both suitcases in full; the difference in their height; the wooden stick. Both are shut and strapped, and no money appears. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: vermilion #E07B39, vermilion #94310A, blue #1F5C7A, on a plain, even very pale pink ground #F3E4F0. No people. No text, no letters, no numbers, no logos.",
+   "motif": "Branch hall with a queue",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#F3E4F0",
+    "accent": "#94310A"
+   },
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#94310A",
+    "swipe": "#46505F",
+    "wmBg": "#F3E4F0",
+    "swipeBg": "#F3E4F0"
+   },
+   "chromeBy": "engine-ground",
+   "artRefs": [
+    "studio/carousels/evening-2026-12-29-v4/assets/cover-reference.jpg"
+   ],
+   "artSize": "2048x1152",
+   "pictureOrder": {
     "slide": 6,
-    "why": "It gives the reporting period, both year-earlier comparisons and the limit of what the amount says about profits."
+    "approach": "hybrid",
+    "at": "upper",
+    "medium": "photograph of a hand-built studio set",
+    "view": "eye level, medium distance, straight on",
+    "shows": "Two closed leather suitcases stand side by side on an orchid floor. The left one is smaller and pale grey; the right one is petrol blue with orange straps and visibly larger. A plain wooden measuring stick without markings leans between them",
+    "relations": [
+     "exactly two suitcases",
+     "the right suitcase is nearly half again as tall as the left one",
+     "the stick reaches above both suitcases"
+    ],
+    "visible": [
+     "both suitcases in full",
+     "the difference in their height",
+     "the wooden stick"
+    ],
+    "never": [
+     {
+      "implies": "the suitcases hold seized cash",
+      "so": "both are shut and strapped, and no money appears"
+     }
+    ],
+    "teaches": "With fewer reports and a larger total, the average reported case is bigger than a year earlier"
+   },
+   "composition": "top",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s6.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-29-v4/build/slide-6.png",
+   "frame": 0
   },
-  "dinnerNumber": {
-    "text": "₹48,379 crore",
-    "slide": 2,
-    "cite": "F01"
+  {
+   "type": "clip",
+   "component": "CLOSING",
+   "cite": "F07",
+   "who": "digital payment users",
+   "dek": "As of 11 December, the rollout aimed to flag accounts used to move stolen money.",
+   "block": "para",
+   "picture": {
+    "subject": "A bank's server room where fraud detection software runs",
+    "kind": "place",
+    "why": "The tool runs inside banks' systems, where mule accounts are flagged.",
+    "medium": "The post's medium"
+   },
+   "heading": "RBI’s fraud detection tool reaches 31 banks",
+   "fact": "F07 | The RBI's MuleHunter.ai tool for identifying mule accounts had been deployed in 31 banks as of 11 December. | Bank customers and digital payment users | S01 | — | OK · values 01 07 1 11 31 7",
+   "kind": "photo",
+   "pays": "looks ahead to where banks may expand fraud detection",
+   "artFact": "a bank monitoring terminal: Shows the equipment used to monitor transactions, with no legible screen text.",
+   "layout": "full-bleed-caption",
+   "medium": "photo",
+   "whoTold": true,
+   "copy": [
+    "MuleHunter.ai was live in 31 banks by 11 December."
+   ],
+   "lockedCopy": {
+    "heading": "RBI’s fraud detection tool reaches 31 banks",
+    "dek": "As of 11 December, the rollout aimed to flag accounts used to move stolen money."
+   },
+   "blockFixed": true,
+   "kicker": "Mule account tool",
+   "art": "Photographed paper-craft model, three-quarter view from above, medium distance. Three blank bank passbooks lie in a diagonal line on a mist-grey ground, joined by one continuous orange thread. A large round magnifying glass on a stand is over the middle passbook, and a soft ring of light falls on it. The upper part of the ground is empty. Exact relations: exactly three passbooks; one thread passes through all three; the magnifying glass is over the middle passbook only. Whole, recognisable and inside the frame: all three passbooks; the unbroken thread; the whole magnifying glass. The thread stays unbroken through all three passbooks and no person appears. The upper 49 percent of the tall 4:5 frame is smooth, empty and even, with nothing in it. The whole scene stands in the lower 51 percent, with a small margin at every edge. Colours only: vermilion #E07B39, vermilion #94310A, blue #1F5C7A, on a plain, even very pale blue ground #E4EAF0. No people. No text, no letters, no numbers, no logos.",
+   "motif": "Server racks with status lights",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#E4EAF0",
+    "accent": "#1F5C7A"
+   },
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#1F5C7A",
+    "swipe": "#46505F",
+    "wmBg": "#E4EAF0",
+    "swipeBg": "#E4EAF0"
+   },
+   "chromeBy": "engine-ground",
+   "artRefs": [],
+   "artSize": "1280x1600",
+   "pictureOrder": {
+    "slide": 7,
+    "approach": "direction",
+    "at": "full page",
+    "medium": "photographed paper-craft model",
+    "view": "three-quarter view from above, medium distance",
+    "shows": "Three blank bank passbooks lie in a diagonal line on a mist-grey ground, joined by one continuous orange thread. A large round magnifying glass on a stand is over the middle passbook, and a soft ring of light falls on it. The upper part of the ground is empty",
+    "relations": [
+     "exactly three passbooks",
+     "one thread passes through all three",
+     "the magnifying glass is over the middle passbook only"
+    ],
+    "visible": [
+     "all three passbooks",
+     "the unbroken thread",
+     "the whole magnifying glass"
+    ],
+    "never": [
+     {
+      "implies": "the tool has stopped the money or caught someone",
+      "so": "the thread stays unbroken through all three passbooks and no person appears"
+     }
+    ],
+    "teaches": "A mule account is the one in the middle, which money passes through on its way elsewhere"
+   },
+   "composition": "top",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-29-v4/assets/seedream/evening-2026-12-29-v4-s7.png"
+   ],
+   "src": "studio/carousels/evening-2026-12-29-v4/build/slide-7.png",
+   "frame": 0
   },
-  "practical": {
-    "companies": [],
-    "effectSlide": 6
-  },
-  "caption": "Fewer bank fraud reports can still involve more money when older cases get reported again.",
-  "picks": [
-    {
-      "key": "F01",
-      "why": "Sets the scale of reported fraud without mistaking it for a bank loss."
-    },
-    {
-      "key": "F02",
-      "why": "Shows why the amount and the case count need to be read separately."
-    },
-    {
-      "key": "F03",
-      "why": "Explains how older cases contributed to the rise in reported value."
-    },
-    {
-      "key": "F11",
-      "why": "Shows how a narrower reporting rule changes what payment fraud figures include."
-    },
-    {
-      "key": "F06",
-      "why": "Tests whether the amount and case count also diverged in the next reporting period."
-    },
-    {
-      "key": "F07",
-      "why": "Identifies where the rollout of a tool for detecting stolen-money transfers could go next."
-    }
+  {
+   "type": "end",
+   "line": "Follow The Rupee Magazine for the next bank fraud breakdown.",
+   "component": "CTA",
+   "cite": "F03",
+   "who": "digital payment users",
+   "dek": "You’ll see how banks report fraud when the rules change.",
+   "picture": {
+    "subject": "a bank branch entrance",
+    "kind": "place",
+    "why": "Returns to the institution filing the reports, without readable signage."
+   },
+   "heading": "Follow The Rupee Magazine for the next bank fraud breakdown.",
+   "fact": "F03 | The rise in FY26 fraud value was partly driven by 315 older cases involving ₹30,364 crore re-examined and reported afresh to comply with a March 2023 Supreme Court judgement. | Bank compliance teams and retail investors in bank stocks | S01 | — | OK · values 01 03 1 2023 26 3 315 ₹30,364",
+   "follow": true,
+   "cta": "You’ll see how banks report fraud when the rules change.",
+   "layout": "centered-poster",
+   "medium": "collage",
+   "whoTold": true,
+   "palette": {
+    "ground": "#F3E4F0",
+    "accent": "#94310A"
+   },
+   "chromeColors": {
+    "wm": "#16202E",
+    "brand": "#94310A",
+    "swipe": "#46505F",
+    "wmBg": "#F3E4F0",
+    "swipeBg": "#F3E4F0"
+   },
+   "chromeBy": "engine-ground",
+   "src": "studio/carousels/evening-2026-12-29-v4/build/slide-8.png",
+   "frame": 0
+  }
+ ],
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3
   ],
-  "plannedBy": "editorial-coordinator",
-  "engineFields": true
+  "REHOOK 1": null,
+  "BODY 2": [
+   4,
+   5
+  ],
+  "BODY 3": [
+   6
+  ],
+  "CLOSING": 7,
+  "CTA": 8,
+  "REHOOK 2": null
+ },
+ "feeling": {
+  "mood": "inquiry",
+  "second": "explain",
+  "because": "Older cases change what the headline number tells you."
+ },
+ "visuals": [
+  "bank branch",
+  "building",
+  "cash counter",
+  "furniture",
+  "card reader",
+  "terminal"
+ ],
+ "surprise": {
+  "facts": [
+   "F01",
+   "F02"
+  ],
+  "line": "The reported fraud amount rose even as the number of cases reported fell."
+ },
+ "postDate": "2026-12-29",
+ "edition": "explained",
+ "lens": "sector",
+ "shape": "zoom",
+ "shapeWhy": "Start with the gap between the amount and case count, then zoom into what banks report and why.",
+ "insight": {
+  "line": "The case count moved in the opposite direction.",
+  "slide": 2
+ },
+ "screenshot": {
+  "slide": 6,
+  "why": "It gives the reporting period, both year-earlier comparisons and the limit of what the amount says about profits."
+ },
+ "dinnerNumber": {
+  "text": "₹48,379 crore",
+  "slide": 2,
+  "cite": "F01"
+ },
+ "practical": {
+  "companies": [],
+  "effectSlide": 6
+ },
+ "caption": "Fewer bank fraud reports can still involve more money when older cases get reported again.",
+ "picks": [
+  {
+   "key": "F01",
+   "why": "Sets the scale of reported fraud without mistaking it for a bank loss."
+  },
+  {
+   "key": "F02",
+   "why": "Shows why the amount and the case count need to be read separately."
+  },
+  {
+   "key": "F03",
+   "why": "Explains how older cases contributed to the rise in reported value."
+  },
+  {
+   "key": "F11",
+   "why": "Shows how a narrower reporting rule changes what payment fraud figures include."
+  },
+  {
+   "key": "F06",
+   "why": "Tests whether the amount and case count also diverged in the next reporting period."
+  },
+  {
+   "key": "F07",
+   "why": "Identifies where the rollout of a tool for detecting stolen-money transfers could go next."
+  }
+ ],
+ "plannedBy": "editorial-coordinator",
+ "engineFields": true,
+ "artShelf": {
+  "bookmark": "none",
+  "why": "Picture 2 makes looking into a number visible, which is what this story does. Its submarine, sea and figures are left behind."
+ }
 }

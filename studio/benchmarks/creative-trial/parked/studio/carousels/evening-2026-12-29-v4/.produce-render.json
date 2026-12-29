@@ -1,0 +1,25 @@
+{
+  "step": "render",
+  "status": "failed",
+  "problems": [
+    "likeness to recent posts 0.76: no move of a picture settles it",
+    "✗ preflight (financial): slide 1: numbers outside fact ['315'] — fix the copy or the facts; nothing was rendered",
+    "no audit.txt"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 11.2,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v4/carousel.json": "7502361e74323da313be8ca773b252237994f80313d6e082ff3e3cafd1f2273c"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v4/audit.txt": null
+  },
+  "at": "2026-12-29T21:15:53+00:00",
+  "req": "build-20261230-023000-evening-2026-12-29-v4",
+  "attempt": "52612912758.1"
+}

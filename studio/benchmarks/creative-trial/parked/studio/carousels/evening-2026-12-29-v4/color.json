@@ -1,0 +1,143 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Reported fraud amount rose 56% in FY26 while reported cases fell to 10,085 from 23,707: two directions, so two opposed colours, petrol and rust.",
+  "news": "Evening 29 Dec 2026: ₹48,379 crore reported in FY26, partly driven by 315 older cases reported afresh.",
+  "brand": "Shortlist picture 2 (investigating light across a deep blue field) lends option a its beam; option c is led by the story.",
+  "sector": "Petrol blue stands for bank records and old cases, as object paint and never as a verdict.",
+  "moment": "Evening edition without darkness: soft, even daylight on an orchid wall.",
+  "hook_word": "The tension word sits in rust on orchid at about 4.9:1; ink on orchid is far above 4.5:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0467",
+   "p0474"
+  ],
+  "how": "p0467: orchid DDAED3 lightened to E6C4E0 for the cover wall, and its blues shifted to petrol 1F5C7A for the trunk. p0474: orange FF9B51 deepened to E07B39 for straps and to 94310A for text; its greys cooled into mist DCE3EA."
+ },
+ "theme": "orchid-petrol-old-case",
+ "accent": "#E07B39",
+ "accent_text": "#94310A",
+ "accent_hi": "#E07B39",
+ "counter": "#1F5C7A",
+ "counter_text": "#1F5C7A",
+ "counter_hi": "#3F86A8",
+ "gain": "#1F6B52",
+ "loss": "#94310A",
+ "ground": [
+  "#F8F8FB",
+  "#F3E4F0",
+  "#E4EAF0"
+ ],
+ "base": "#F8F8FB",
+ "type": "#16202E",
+ "type_soft": "#46505F",
+ "scrim": "rgba(248,248,251,0.92)",
+ "hairline": "rgba(22,32,46,0.16)",
+ "roles": {
+  "orchid": {
+   "hex": "#E6C4E0",
+   "role": "cover c FIELD: the seamless wall and floor behind the words"
+  },
+  "mist": {
+   "hex": "#DCE3EA",
+   "role": "cover a FIELD: the calm ground under the picture, behind the words"
+  },
+  "petrol": {
+   "hex": "#1F5C7A",
+   "role": "OBJECT paint: the old trunk, the old file and bank records; also counter text"
+  },
+  "rust": {
+   "hex": "#94310A",
+   "role": "TEXT only: the tension word and key figures"
+  },
+  "strap_orange": {
+   "hex": "#E07B39",
+   "role": "OBJECT paint only: straps, tape and thread that lead the eye; never small text"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#16202E",
+  "wordmark": "#16202E",
+  "date": "#16202E",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F8F8FB",
+   "#E4EAF0"
+  ],
+  "type": "#16202E",
+  "type_soft": "#46505F",
+  "accent_role": "94310A for the rise in reported amount and for tension words",
+  "counter_role": "1F5C7A for case counts and bank records",
+  "hairline": "rgba(22,32,46,0.16)"
+ },
+ "seedream": "Grainy hand-painted gouache illustration, broad flat shapes, soft dry-brush edges, petrol blue shadows, one pale warm cone of light, small touches of strap orange, calm mist-grey ground, no text, no letters, no logos",
+ "seedream_c": "Real photograph of a surreal hand-built studio set, seamless orchid wall and floor, soft even daylight from the left, worn petrol-blue leather and strap-orange webbing, true material texture, gentle shadows, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#E6C4E0",
+    "accent": "#E07B39"
+   },
+   "note": "cover c: orchid wall, petrol trunk, orange straps, ink type. cover a: mist ground DCE3EA under a petrol picture."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8F8FB",
+    "accent": "#94310A"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#F3E4F0",
+    "accent": "#1F5C7A"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E4EAF0",
+    "accent": "#94310A"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F8F8FB",
+    "accent": "#1F5C7A"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#F3E4F0",
+    "accent": "#94310A"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E4EAF0",
+    "accent": "#1F5C7A"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F3E4F0",
+    "accent": "#94310A"
+   }
+  }
+ },
+ "rhythm": "1 orchid · 2 paper · 3 pale orchid · 4 mist · 5 paper · 6 pale orchid · 7 mist · 8 pale orchid",
+ "rejected": "Green, coral, teal, yellow and sky-blue cover fields rest after the last five posts; the black grounds of pictures 3 and 4 would read as guilt; the electric blue of picture 2 is not copied.",
+ "approved": [
+  "#16202E",
+  "#46505F",
+  "#E6C4E0",
+  "#DCE3EA",
+  "#1F5C7A",
+  "#94310A",
+  "#E07B39"
+ ],
+ "madeBy": "creative-director"
+}
