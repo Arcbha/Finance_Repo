@@ -19,7 +19,7 @@ on:
     - cron: '34 18 * * *'  # 00:04 IST: just after the dashboard's day ends (it draws IST days) — spend_audit.py reconciles on it
 concurrency:
   group: usage
-  cancel-in-progress: true
+  cancel-in-progress: false      # a refresh pressed twice cancelled a job that may hold a login it has just renewed and not saved yet (E-617)
 permissions:
   contents: write
 jobs:
@@ -126,7 +126,7 @@ jobs:
         id: codex-snapshot
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
-          CAN_SAVE: ${{ secrets.RM_SECRETS_TOKEN != '' }}
+          CAN_SAVE: ${{ secrets.RM_SECRETS_TOKEN != '' || (secrets.RM_APP_ID != '' && secrets.RM_APP_KEY != '') }}
         run: |
           umask 077
           export CODEX_HOME
@@ -137,6 +137,9 @@ jobs:
             trap 'codex_auth_keep "$CODEX_HOME"; rm -rf -- "$CODEX_HOME"' EXIT
             codex_auth_write "$CODEX_HOME"
             printf '%s\n' 'cli_auth_credentials_store = "file"' > "$CODEX_HOME/config.toml"
+            unset CODEX_AUTH_JSON
+            # renewed here, days before it ends, so a build never has to (E-617)
+            RM_CAN_SAVE=true python3 engine/codex_login.py renew || true
             python3 engine/provider_usage.py codex "$RUNNER_TEMP/codex-usage.json"
           else
             trap 'rm -rf -- "$CODEX_HOME"' EXIT
@@ -151,9 +154,21 @@ jobs:
         continue-on-error: true
         env:
           RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+          RM_APP_ID: ${{ secrets.RM_APP_ID }}
+          RM_APP_KEY: ${{ secrets.RM_APP_KEY }}
         run: bash engine/codex_auth.sh save
+      - name: Is the login alive, and can a renewed one be saved (states and dates only)
+        id: login
+        if: always()
+        continue-on-error: true
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+          RM_APP_ID: ${{ secrets.RM_APP_ID }}
+          RM_APP_KEY: ${{ secrets.RM_APP_KEY }}
+        run: python3 engine/codex_login.py health "$RUNNER_TEMP/codex-usage.json"
       - name: Publish Codex plan usage
-        if: steps.codex-snapshot.outputs.available == 'true'
+        if: always() && (steps.codex-snapshot.outputs.available == 'true' || steps.login.outputs.available == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash engine/usage_push.sh "$RUNNER_TEMP/codex-usage.json" usage-codex

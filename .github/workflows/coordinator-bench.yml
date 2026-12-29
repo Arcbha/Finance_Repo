@@ -127,6 +127,8 @@ jobs:
         continue-on-error: true
         env:
           RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+          RM_APP_ID: ${{ secrets.RM_APP_ID }}
+          RM_APP_KEY: ${{ secrets.RM_APP_KEY }}
         run: bash engine/codex_auth.sh save
       - name: Save the results to the coordinator-bench branch
         if: always()

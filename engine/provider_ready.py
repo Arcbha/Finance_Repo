@@ -135,6 +135,9 @@ def status() -> dict:
         toks.append("configured in build-now")
     out["claude"] = {"tokens": toks, "ok": bool(toks) or None}
     out["codex"] = {"login": os.environ.get("RM_CODEX_CONFIGURED") == "true" or bool(os.environ.get("CODEX_AUTH_JSON")) or (Path.home() / ".codex/auth.json").exists()}
+    if state := os.environ.get("RM_CODEX_LOGIN"):                  # ok | due | missing | invalid | expired (engine/codex_login.py)
+        out["codex"]["state"] = state
+        out["codex"]["login"] = state in ("ok", "due")
     for name, f in (("sol_reset", "/tmp/codex_studio_reset"), ("planner_parked", "/tmp/planner_parked")):
         if Path(f).exists():
             out["codex"][name] = Path(f).read_text().strip()[:40]

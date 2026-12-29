@@ -49,6 +49,14 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - name: Is the Codex login alive (its state alone goes on, never the login)
+        continue-on-error: true
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          RM_CAN_SAVE: ${{ secrets.RM_SECRETS_TOKEN != '' || (secrets.RM_APP_ID != '' && secrets.RM_APP_KEY != '') }}
+        run: |
+          echo "RM_CODEX_LOGIN=$(python3 engine/codex_login.py state)" >> "$GITHUB_ENV"
+          python3 engine/codex_login.py check
       - name: Readiness report (no model calls)
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}

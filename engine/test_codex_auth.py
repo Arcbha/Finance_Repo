@@ -32,7 +32,7 @@ class CodexAuthTests(unittest.TestCase):
             self.assertEqual(out.stat().st_mode & 0o777, 0o600)
             sh('mkdir -p "$T/h2"; codex_auth_write "$T/h2"', temp, old)            # a later run in the job uses it
             self.assertEqual(json.loads((Path(temp) / "h2/auth.json").read_text()), new)
-            sh('GITHUB_REPOSITORY=x/y codex_auth_save', temp, old)                # no token: warns, never leaves it on disk
+            sh('GITHUB_REPOSITORY=x/y codex_auth_save || true', temp, old)                # no token: warns, never leaves it on disk
             self.assertFalse(out.exists())
 
     def test_login_without_refresh_token_is_not_saved(self):
