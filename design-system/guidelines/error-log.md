@@ -4190,3 +4190,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the review is told of a line that drops the word limiting its fact (scheduled, reported) and of a slide 2 or 3 that adds no figure to the cover; the planner is asked for a comparison or the mechanism there; a slide's medium is its order's own, a drawn slide is a chart; one post's approved colours never reach another; only an all-capitals scheme name and a single digit make a version number.
 - Not done, with reason: no rule by moving area for cover clips. Of 73 saved clips 2 moved under 6 %, and 9 whose action names only hands or arms all moved more than 10 %: the rule would refuse good clips.
 - Check: engine/test_overnight_fixes.py; no false alarm on 45 saved posts.
+
+## E-626 · 2026-12-30 · A second plan call for a line the first plan already had, then a refusal for a body code itself had taken out
+- Symptom: evening-2026-12-29-v4 stopped at its plan after two Sol calls. The first left out REHOOK 2 beside a BODY 3; the second gave slide 5's own closing line, and was refused for "bullets with 0 items" on that slide, whose body code had handed to the slide words call a moment before.
+- Rule: a BODY 3 without REHOOK 2 takes the line the slide before it ends on (none: the planner is asked as before); a body handed to the slide words call stays handed over when the next answer is judged; the plan's form says REHOOK 2 is required with BODY 3.
+- Check: engine/test_overnight_fixes.py; the saved first answer now passes with no second call.

@@ -62,7 +62,7 @@ Plan the whole post in ONE JSON object (no markdown, nothing else):
  "structure": {"HOOK": "<the cover line, word for word>", "LOCK-IN": {"type": "<{{LOCKIN}}>",
    "text": "<sentence, word for word on slide 2>"}, "BODY 1": {"slides": [n], "insight": "<the non-obvious frame>"},
    "REHOOK 1": "<a sentence printed word for word on a slide before the halfway point>", "BODY 2": {"slides": [n], "insight": "…"},
-   "REHOOK 2": "<optional, only with BODY 3>", "BODY 3": {"slides": [n], "insight": "…"}, "CLOSING": "<sentence>", "CTA": "<follow line>"},
+   "REHOOK 2": "<required with BODY 3, else left out>", "BODY 3": {"slides": [n], "insight": "…"}, "CLOSING": "<sentence>", "CTA": "<follow line>"},
  "slides": [{"n": 1, "component": "HOOK", "cite": "<a verified fact ID>", "who": "<the affected group, plain words>",
    "heading": "<cover ≤9 words / slide ≤12 words: who did what, a name or a number>", "dek": "<1-2 sentences, ≤26 words>",
    "block": "<rows|numbered|bullets|para>", "rows": [{"name": "…", "value": "…", "note": "<≤ 4 words, or leave out>"}], "items": ["…"], "copy": ["…"],
@@ -1450,6 +1450,29 @@ def put_right(plan, slug, notes, quiet=False):
             say(f"· put right by code: slide {x.get('n')}: {why}")
     if len(plan.get("slides") or []) > 2 and all(isinstance(x, dict) for x in plan["slides"]):
         edition_plan.effect_stands(plan)
+    if line := bridge(plan):
+        say(f"· REHOOK 2 was left out: the line slide {plan['structure']['BODY 3']['slides'][0] - 1} already ends on takes its place: {line}")
+
+
+def bridge(plan):
+    """a plan with a BODY 3 and no REHOOK 2 bought a second Sol call that answered with the closing line slide 5 already had (12,000 tokens,
+    evening-2026-12-29-v4, E-626). That line is the rehook; a slide that ends on none still goes back to the planner"""
+    st = plan.get("structure") if isinstance(plan.get("structure"), dict) else {}
+    third = st.get("BODY 3") if isinstance(st.get("BODY 3"), dict) else {}
+    first = next((k for k in third.get("slides") or [] if isinstance(k, int)), 0)
+    if str(st.get("REHOOK 2") or "").strip() or first < 3:
+        return ""
+    line = next((str(s.get("openLine") or "").strip() for s in plan.get("slides") or [] if isinstance(s, dict) and s.get("n") == first - 1), "")
+    if line:
+        st["REHOOK 2"] = line
+    return line
+
+
+def handed_over(plan, problems, bodies):
+    """a body already left to the slide words call is no fault of the next answer, which never saw it: the second plan of
+    evening-2026-12-29-v4 was refused for the empty body code itself had taken out of the first (E-626)"""
+    empty = {s.get("n") for s in plan.get("slides") or [] if s.get("n") in bodies and not any(s.get(f) for f in BODY)}
+    return [p for p in problems if not ((m := re.match(r"slide (\d+): \w+ with 0 items", p)) and int(m[1]) in empty)]
 
 
 def plan_post(slug, *, write=True, context="production", replies=None):
@@ -1468,7 +1491,7 @@ def plan_post(slug, *, write=True, context="production", replies=None):
     guard = call_limits.Guard(slug, "plan", cfg["max_calls"])   # PR 4: the cap lives in code; config may only lower it
     if replies is not None:                        # a replay asks nobody: every recorded reply is read, also from the 3-call days
         guard.max_calls = max(guard.max_calls, len(replies))
-    calls, saved = 0, None
+    calls, saved, bodies = 0, None, set()
     while calls < guard.max_calls:
         text = prompt_for(slug, problems, previous)
         if saved is None:
@@ -1535,8 +1558,11 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         plan = patch_plan(previous, got) if previous and len(got.get("slides") or []) < n else got
         put_right(plan, slug, notes)
         problems = validate(plan, n, notes, slug, spec.get("slides"))
+        problems = handed_over(plan, problems, bodies)
         plan, problems = local_repairs(plan, problems, n, notes, slug, spec.get("slides"))
+        written = {x["n"] for x in plan["slides"] if any(x.get(f) for f in BODY)}
         plan, problems = body_to_words(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug)
+        bodies |= written - {x["n"] for x in plan["slides"] if any(x.get(f) for f in BODY)}
         plan, problems, moved = own_facts(plan, problems, n, lambda p: validate(p, n, notes, slug, spec.get("slides")), slug, notes)
         previous = plan
         if problems and all(x.startswith("clarity: ") for x in problems):     # a repeated line rides along with a repair the plan

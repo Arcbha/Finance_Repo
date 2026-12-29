@@ -269,3 +269,36 @@ def test_names_units_and_media_at_their_edges():
     for text, kind in (("3D cutaway render with matte clay surfaces", "3d"), ("cut-paper and photograph collage", "collage"), ("fine-line engraving with tints", "engraving"),
                        ("studio photograph with crisp side light", "photo"), ("gouache illustration", "")):
         assert ad.medium({"medium": text}) == kind
+
+
+# ---------------------------------------------------------------- E-626: the second plan call of evening-2026-12-29-v4
+
+def _three_bodies(**st):
+    return {"structure": {"BODY 2": {"slides": [4, 5]}, "BODY 3": {"slides": [6]}, **st},
+            "slides": [{"n": k, "openLine": f"Line {k}."} for k in range(1, 9)]}
+
+
+def test_a_missing_second_rehook_is_the_line_the_slide_before_ends_on():
+    import editorial_coordinator as ec
+    plan = _three_bodies()
+    assert ec.bridge(plan) == "Line 5." and plan["structure"]["REHOOK 2"] == "Line 5."
+    kept = _three_bodies(**{"REHOOK 2": "Its own."})
+    assert ec.bridge(kept) == "" and kept["structure"]["REHOOK 2"] == "Its own."
+
+
+def test_no_rehook_is_made_up():
+    import editorial_coordinator as ec
+    plan = _three_bodies()
+    plan["slides"][4].pop("openLine")
+    assert ec.bridge(plan) == "" and "REHOOK 2" not in plan["structure"]
+    two = {"structure": {"BODY 2": {"slides": [4]}}, "slides": []}
+    assert ec.bridge(two) == "" and "REHOOK 2" not in two["structure"]
+
+
+def test_a_body_code_took_out_is_no_fault_of_the_next_answer():
+    import editorial_coordinator as ec
+    plan = {"slides": [{"n": 4, "block": "bullets"}, {"n": 5, "block": "bullets"}]}
+    found = ["slide 4: bullets with 0 items — 3-5 items on a story slide", "slide 5: bullets with 0 items — 3-5 items on a story slide", "slide 5: x"]
+    assert ec.handed_over(plan, found, {5}) == [found[0], "slide 5: x"]
+    plan["slides"][1]["items"] = ["one"]
+    assert ec.handed_over(plan, [found[1]], {5}) == [found[1]]
