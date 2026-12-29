@@ -1,0 +1,11 @@
+| key | fact (as it goes on screen) | who | source 1 | source 2 | status |
+|---|---|---|---|---|---|
+| F01 | 18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the Civil Aviation Ministry told Parliament on 29 December 2026. | Indian retail investors tracking aviation and infrastructure | S01 | — | OK |
+| F02 | Total expenditure incurred under UDAN for the 18 airports without scheduled flights is ₹707.91 crore, the Civil Aviation Ministry said on 29 December 2026. | Indian retail investors tracking government infrastructure spending | S01 | — | OK |
+| F03 | 191 UDAN routes have been discontinued after completion of the three-year viability gap funding provided by the government, the Civil Aviation Ministry said on 29 December 2026. | Indian retail investors tracking regional aviation | S01 | — | OK |
+| F04 | For AAI-owned and operated airports in Uttar Pradesh, operation and maintenance expenditure was around ₹299.31 crore during FY 2025-26, the Civil Aviation Ministry said on 29 December 2026. | Indian retail investors tracking Airports Authority of India spending | S01 | — | DROPPED |
+| F05 | Kushinagar International Airport incurred approximately ₹12.92 crore towards annual operation and maintenance during FY 2025-26, the Civil Aviation Ministry said on 29 December 2026. | Indian retail investors tracking Uttar Pradesh aviation assets | S01 | — | OK |
+| F06 | The next phase of UDAN aims to connect 120 new destinations and facilitate air travel for approximately four crore passengers over the next ten years, with a total scheme outlay of ₹28,840 crore. | Indian retail investors tracking aviation policy | S01 | — | OK |
+| F07 | Regarding commencement of flight operations from these 18 airports, Mohol said they qualify as “unserved & underserved airports” and are eligible for consideration in the ongoing bidding round under UDAN 6.0. |  | S01 | — | OK |
+
+- S01 — https://www.livemint.com/industry/infrastructure/built-at-a-cost-of-rs-708-crore-18-udan-airports-do-not-have-scheduled-flights-191-routes-discontinued-government-11798519780140.html

@@ -1,26 +1,78 @@
 {
  "studio/carousel-usage.json": {
-  "build-20261229-180000-evening-2026-12-29-v2:2": {
-   "at": "2026-12-29T17:23:26+05:30",
+  "build-20261229-233500-evening-2026-12-29-v3:1": {
+   "at": "2026-12-29T23:26:08+05:30",
    "slug": "evening-2026-12-29",
-   "title": "Basmati export revenue seen rising 18-20% despite West Asia disruptions",
+   "title": "Built at a cost of ₹708 crore, 18 UDAN airports do not have scheduled flights, 191 routes discontinued: Government",
    "kind": "carousel",
    "process": "evening",
-   "action": "chat-continuation",
+   "action": "chat-first-build",
    "source": "chat",
-   "phase": "continuation",
-   "status": "limited",
+   "phase": "first-build",
+   "status": "failed",
    "measurements": [
     {
+     "model": "claude-other",
+     "session_pct": 0.0,
+     "tokens": null,
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 0.0,
+      "account": "main",
+      "outcome": "limited"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 26092,
+     "session_pct": 2.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 0,
+      "cache_write": 13959,
+      "output": 12131
+     },
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 1.8,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 11992,
+     "session_pct": 1.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 649,
+      "cache_write": 10580,
+      "output": 761
+     },
+     "attempt": {
+      "turns": 1,
+      "minutes": 0.1,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
      "model": "sol",
-     "tokens": 11277,
+     "tokens": 11577,
      "session_pct": null,
      "tokens_partial": false,
      "attempt": {
-      "input": 6444,
-      "cache_read": 2816,
-      "output": 2017,
-      "reasoning": 215,
+      "input": 9197,
+      "cache_read": 0,
+      "output": 2380,
+      "reasoning": 198,
       "turns": 1,
       "tool_calls": 0
      },
@@ -28,34 +80,34 @@
     },
     {
      "model": "codex-account",
-     "session_pct": 0,
+     "session_pct": 1,
      "reading": "measured",
-     "resets_at": "2026-12-29T12:14:53+00:00",
+     "resets_at": "2026-12-29T19:36:34+00:00",
      "observed_models": [
       "sol"
      ]
     },
     {
      "model": "deepseek",
-     "tokens": 9712,
+     "tokens": 10680,
      "spend": 0.0,
      "currency": "USD",
      "role": "flash-workers",
-     "requests": 3,
+     "requests": 4,
      "stages": 0,
      "refused": 0,
      "budget_tier": "normal",
      "detail": {
-      "input": 4670,
-      "output": 2994,
-      "cache_read": 2048,
+      "input": 5440,
+      "output": 2680,
+      "cache_read": 2560,
       "cache_write": 0
      },
      "per_stage": []
     }
    ],
-   "commit": "9c2d867dd7",
-   "engine": "acf86bfb90",
+   "commit": "6bb7a24ca1",
+   "engine": "58420ba6e2",
    "phases": [
     "0_budget",
     "10_lean_roles",
@@ -78,72 +130,9 @@
     "31_inner_settings",
     "32_cover_placement",
     "33_attribution",
-    "3_fact_pack",
-    "4_cover_build",
-    "7_blind_review",
-    "9_flow_facts",
-    "article_figures"
-   ]
-  },
-  "build-20261229-180000-evening-2026-12-29-v2:3": {
-   "at": "2026-12-29T17:34:09+05:30",
-   "slug": "evening-2026-12-29",
-   "title": "Basmati export revenue seen rising 18-20% despite West Asia disruptions",
-   "kind": "carousel",
-   "process": "evening",
-   "action": "chat-continuation",
-   "source": "chat",
-   "phase": "continuation",
-   "status": "failed",
-   "measurements": [
-    {
-     "model": "codex-account",
-     "session_pct": null,
-     "reading": "unavailable"
-    },
-    {
-     "model": "deepseek",
-     "tokens": 1946,
-     "spend": 0.0,
-     "currency": "USD",
-     "role": "flash-workers",
-     "requests": 1,
-     "stages": 0,
-     "refused": 0,
-     "budget_tier": "normal",
-     "detail": {
-      "input": 187,
-      "output": 95,
-      "cache_read": 1664,
-      "cache_write": 0
-     },
-     "per_stage": []
-    }
-   ],
-   "commit": "9c2d867dd7",
-   "engine": "acf86bfb90",
-   "phases": [
-    "0_budget",
-    "10_lean_roles",
-    "11_inline_review",
-    "13_lean_creative",
-    "14_fast_cover_upscale",
-    "15_clear_copy",
-    "16_flow_build",
-    "17_early_checks",
-    "18_free_motion",
-    "19_short_clip",
-    "1_repair_engine",
-    "20_reviewer_words",
-    "21_lean_plan",
-    "21_small_review",
-    "22_lean_opus",
-    "23_low_effort_opus",
-    "2_slide_build",
-    "30_creative_approaches",
-    "31_inner_settings",
-    "32_cover_placement",
-    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
     "3_fact_pack",
     "4_cover_build",
     "7_blind_review",
@@ -153,27 +142,79 @@
   }
  },
  "studio/model-usage/2026-12.json": {
-  "build-20261229-180000-evening-2026-12-29-v2:2": {
-   "at": "2026-12-29T17:23:26+05:30",
+  "build-20261229-233500-evening-2026-12-29-v3:1": {
+   "at": "2026-12-29T23:26:08+05:30",
    "slug": "evening-2026-12-29",
-   "title": "Basmati export revenue seen rising 18-20% despite West Asia disruptions",
+   "title": "Built at a cost of ₹708 crore, 18 UDAN airports do not have scheduled flights, 191 routes discontinued: Government",
    "kind": "carousel",
    "process": "evening",
-   "action": "chat-continuation",
+   "action": "chat-first-build",
    "source": "chat",
-   "phase": "continuation",
-   "status": "limited",
+   "phase": "first-build",
+   "status": "failed",
    "measurements": [
     {
+     "model": "claude-other",
+     "session_pct": 0.0,
+     "tokens": null,
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 0.0,
+      "account": "main",
+      "outcome": "limited"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 26092,
+     "session_pct": 2.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 0,
+      "cache_write": 13959,
+      "output": 12131
+     },
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 1.8,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 11992,
+     "session_pct": 1.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 649,
+      "cache_write": 10580,
+      "output": 761
+     },
+     "attempt": {
+      "turns": 1,
+      "minutes": 0.1,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
      "model": "sol",
-     "tokens": 11277,
+     "tokens": 11577,
      "session_pct": null,
      "tokens_partial": false,
      "attempt": {
-      "input": 6444,
-      "cache_read": 2816,
-      "output": 2017,
-      "reasoning": 215,
+      "input": 9197,
+      "cache_read": 0,
+      "output": 2380,
+      "reasoning": 198,
       "turns": 1,
       "tool_calls": 0
      },
@@ -181,34 +222,34 @@
     },
     {
      "model": "codex-account",
-     "session_pct": 0,
+     "session_pct": 1,
      "reading": "measured",
-     "resets_at": "2026-12-29T12:14:53+00:00",
+     "resets_at": "2026-12-29T19:36:34+00:00",
      "observed_models": [
       "sol"
      ]
     },
     {
      "model": "deepseek",
-     "tokens": 9712,
+     "tokens": 10680,
      "spend": 0.0,
      "currency": "USD",
      "role": "flash-workers",
-     "requests": 3,
+     "requests": 4,
      "stages": 0,
      "refused": 0,
      "budget_tier": "normal",
      "detail": {
-      "input": 4670,
-      "output": 2994,
-      "cache_read": 2048,
+      "input": 5440,
+      "output": 2680,
+      "cache_read": 2560,
       "cache_write": 0
      },
      "per_stage": []
     }
    ],
-   "commit": "9c2d867dd7",
-   "engine": "acf86bfb90",
+   "commit": "6bb7a24ca1",
+   "engine": "58420ba6e2",
    "phases": [
     "0_budget",
     "10_lean_roles",
@@ -231,72 +272,9 @@
     "31_inner_settings",
     "32_cover_placement",
     "33_attribution",
-    "3_fact_pack",
-    "4_cover_build",
-    "7_blind_review",
-    "9_flow_facts",
-    "article_figures"
-   ]
-  },
-  "build-20261229-180000-evening-2026-12-29-v2:3": {
-   "at": "2026-12-29T17:34:09+05:30",
-   "slug": "evening-2026-12-29",
-   "title": "Basmati export revenue seen rising 18-20% despite West Asia disruptions",
-   "kind": "carousel",
-   "process": "evening",
-   "action": "chat-continuation",
-   "source": "chat",
-   "phase": "continuation",
-   "status": "failed",
-   "measurements": [
-    {
-     "model": "codex-account",
-     "session_pct": null,
-     "reading": "unavailable"
-    },
-    {
-     "model": "deepseek",
-     "tokens": 1946,
-     "spend": 0.0,
-     "currency": "USD",
-     "role": "flash-workers",
-     "requests": 1,
-     "stages": 0,
-     "refused": 0,
-     "budget_tier": "normal",
-     "detail": {
-      "input": 187,
-      "output": 95,
-      "cache_read": 1664,
-      "cache_write": 0
-     },
-     "per_stage": []
-    }
-   ],
-   "commit": "9c2d867dd7",
-   "engine": "acf86bfb90",
-   "phases": [
-    "0_budget",
-    "10_lean_roles",
-    "11_inline_review",
-    "13_lean_creative",
-    "14_fast_cover_upscale",
-    "15_clear_copy",
-    "16_flow_build",
-    "17_early_checks",
-    "18_free_motion",
-    "19_short_clip",
-    "1_repair_engine",
-    "20_reviewer_words",
-    "21_lean_plan",
-    "21_small_review",
-    "22_lean_opus",
-    "23_low_effort_opus",
-    "2_slide_build",
-    "30_creative_approaches",
-    "31_inner_settings",
-    "32_cover_placement",
-    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
     "3_fact_pack",
     "4_cover_build",
     "7_blind_review",

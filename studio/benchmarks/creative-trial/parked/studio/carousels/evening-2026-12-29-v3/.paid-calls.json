@@ -1,0 +1,303 @@
+{
+ "facts-b4444866e8b4cc3cc004": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-29T17:51:56+00:00",
+  "req": "build-20261229-233500-evening-2026-12-29-v3",
+  "attempt": "52578244496.1",
+  "reply": {
+   "id": "6ae5d77b-276b-4403-984e-88fd7a9d2952",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\":[{\"id\":\"F01\",\"text\":\"18 of the 97 aerodromes built under the UDAN scheme do not currently have scheduled flight operations, the Civil Aviation Ministry told Parliament on 29 December 2026.\",\"who\":\"Indian retail investors tracking aviation and infrastructure\",\"sources\":[\"S01\"],\"why\":\"Route discontinuation and airline closures left these airports without scheduled services\",\"background\":\"UDAN is the government's regional connectivity scheme, Ude Desh ka Aam Nagrik\",\"compare\":\"97 aerodromes built in total under UDAN\"},{\"id\":\"F02\",\"text\":\"Total expenditure incurred under UDAN for the 18 airports without scheduled flights is ₹707.91 crore, the Civil Aviation Ministry said on 29 December 2026.\",\"who\":\"Indian retail investors tracking government infrastructure spending\",\"sources\":[\"S01\"],\"why\":\"\",\"background\":\"UDAN funds regional airports and routes through viability gap funding\",\"compare\":\"\"},{\"id\":\"F03\",\"text\":\"191 UDAN routes have been discontinued after completion of the three-year viability gap funding provided by the government, the Civil Aviation Ministry said on 29 December 2026.\",\"who\":\"Indian retail investors tracking regional aviation\",\"sources\":[\"S01\"],\"why\":\"Aircraft grounding, airline closures, rising ATF prices and low passenger demand\",\"background\":\"UDAN routes get government viability gap funding for three years\",\"compare\":\"\"},{\"id\":\"F04\",\"text\":\"For AAI-owned and operated airports in Uttar Pradesh, operation and maintenance expenditure was around ₹299.31 crore during FY 2025-26, the Civil Aviation Ministry said on 29 December 2026.\",\"who\":\"Indian retail investors tracking Airports Authority of India spending\",\"sources\":[\"S01\"],\"why\":\"\",\"background\":\"AAI owns and operates most civil airports in India\",\"compare\":\"\"},{\"id\":\"F05\",\"text\":\"Kushinagar International Airport incurred approximately ₹12.92 crore towards annual operation and maintenance during FY 2025-26, the Civil Aviation Ministry said on 29 December 2026.\",\"who\":\"Indian retail investors tracking Uttar Pradesh aviation assets\",\"sources\":[\"S01\"],\"why\":\"No scheduled flights currently operate from the airport\",\"background\":\"Kushinagar is an operational AAI airport in Uttar Pradesh under UDAN\",\"compare\":\"\"},{\"id\":\"F06\",\"text\":\"The next phase of UDAN aims to connect 120 new destinations and facilitate air travel for approximately four crore passengers over the next ten years, with a total scheme outlay of ₹28,840 crore.\",\"who\":\"Indian retail investors tracking aviation policy\",\"sources\":[\"S01\"],\"why\":\"\",\"background\":\"UDAN 6.0 bidding is ongoing for unserved and underserved airports\",\"compare\":\"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1144,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 582,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-2e0449b312553b239523": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-29T17:51:59+00:00",
+  "req": "build-20261229-233500-evening-2026-12-29-v3",
+  "attempt": "52578244496.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F02\", \"why\": \"Shows how much public money went into airports without scheduled service.\"},\n    {\"key\": \"F01\", \"why\": \"Shows how widespread the gap is across airports built under UDAN.\"},\n    {\"key\": \"F03\", \"why\": \"Shows why route launches alone don’t tell you whether flights will last.\"},\n    {\"key\": \"F05\", \"why\": \"Shows that an airport can still cost money to run without scheduled flights.\"},\n    {\"key\": \"F07\", \"why\": \"Separates eligibility for new bids from a confirmed return of flights.\"},\n    {\"key\": \"F06\", \"why\": \"Gives you the next phase’s target to measure against actual service.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"Why aren’t all UDAN airports getting scheduled flights?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"UDAN spent ₹707.91 crore on airports without scheduled flights.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"Building an airport and keeping it on an airline’s timetable are different things.\"\n    },\n    \"REHOOK 1\": \"The route closures show what happened after government support ended.\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"Airline support ends, airport upkeep continues, and eligibility for another bid does not guarantee service.\"\n    },\n    \"CLOSING\": \"Watch which destinations get published timetables, not just which are named in bids.\",\n    \"CTA\": \"Follow The Rupee Magazine as UDAN bids progress\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Why aren’t all UDAN airports getting scheduled flights?\",\n      \"dek\": \"Under the regional air travel scheme, building a runway and keeping routes open are separate jobs.\",\n      \"block\": \"para\",\n      \"copy\": [\"You can look at the spending, the routes and the bids separately.\"],\n      \"picture\": {\n        \"subject\": \"A regional airport runway and terminal\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the infrastructure at the centre of the story, with no readable signs.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"UDAN spent ₹707.91 crore at airports without service\",\n      \"dek\": \"The airport count shows how widespread the gap is.\",\n      \"block\": \"para\",\n      \"copy\": [\"UDAN spent ₹707.91 crore on airports without scheduled flights.\"],\n      \"picture\": {\n        \"subject\": \"A regional airport apron beside a terminal\",\n        \"kind\": \"place\",\n        \"why\": \"Shows what the expenditure went towards without putting text in the image.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The airport count shows how widespread the gap is.\",\n      \"pays\": \"It puts a rupee figure on the airports in the cover question.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian retail investors tracking aviation and infrastructure\",\n      \"heading\": \"18 of 97 UDAN airports lack scheduled flights\",\n      \"dek\": \"Indian retail investors tracking aviation and infrastructure can’t count every completed airport as a place with regular service.\",\n      \"block\": \"para\",\n      \"copy\": [\"The route closures show what happened after government support ended.\"],\n      \"picture\": {\n        \"subject\": \"An airport runway with an empty aircraft stand\",\n        \"kind\": \"place\",\n        \"why\": \"Makes the difference between completed facilities and regular service visible without labels.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The route closures show what happened after government support ended.\",\n      \"pays\": \"It puts the airports without regular service in context against all those built under the scheme.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"\",\n      \"heading\": \"191 UDAN routes ended after government funding stopped\",\n      \"dek\": \"The government helped cover route costs for three years. Low demand and pricier fuel were among the reasons routes closed.\",\n      \"block\": \"para\",\n      \"copy\": [\"Even without regular flights, an airport can still cost money to run.\"],\n      \"picture\": {\n        \"subject\": \"A regional passenger aircraft on an apron\",\n        \"kind\": \"product\",\n        \"why\": \"Shows the aircraft that flies a regional route, without readable markings.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Even without regular flights, an airport can still cost money to run.\",\n      \"pays\": \"It shows what the temporary funding covered and what happened to routes after it ended.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"\",\n      \"heading\": \"Kushinagar International Airport spent about ₹12.92 crore\",\n      \"dek\": \"Running and maintaining the Uttar Pradesh site cost money in FY 2025-26. No scheduled flights currently serve the operational airport.\",\n      \"block\": \"para\",\n      \"copy\": [\"An airport without regular flights can still be considered in the next bidding round.\"],\n      \"picture\": {\n        \"subject\": \"Kushinagar International Airport terminal\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the specific airport that incurred the cost, with signage out of frame.\"\n      },\n      \"kind\": \"photo\",\n      \"openLine\": \"An airport without regular flights can still be considered in the next bidding round.\",\n      \"pays\": \"It gives a real airport’s running and maintenance costs despite the lack of scheduled service.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F07\",\n      \"who\": \"\",\n      \"heading\": \"UDAN 6.0 can consider airports without scheduled flights\",\n      \"dek\": \"The ongoing bidding round can consider airports with no service or limited service.\",\n      \"block\": \"para\",\n      \"copy\": [\"Qualifying for consideration does not put a flight on the timetable.\"],\n      \"picture\": {\n        \"subject\": \"A boarding gate at a regional airport\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the real facility a successful bid could bring back into scheduled use, without displaying signs.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"\",\n      \"pays\": \"It explains the exception: airports without current service are eligible, but service is not confirmed.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F06\",\n      \"who\": \"\",\n      \"heading\": \"UDAN’s next phase targets 120 new destinations\",\n      \"dek\": \"Watch which destinations get published timetables, not just which are named in bids.\",\n      \"block\": \"bullets\",\n      \"items\": [\"The target spans the next decade\", \"A timetable shows service you can plan around\"],\n      \"picture\": {\n        \"subject\": \"A passenger aircraft approaching a regional runway\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the actual service the target is meant to deliver, with no readable markings.\"\n      },\n      \"kind\": \"answer\",\n      \"openLine\": \"\",\n      \"pays\": \"It gives the next phase’s target and shows how to distinguish plans from scheduled service.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F07\",\n      \"who\": \"\",\n      \"heading\": \"Follow The Rupee Magazine as UDAN bids progress\",\n      \"dek\": \"You’ll see whether eligible airports get scheduled routes.\",\n      \"picture\": {\n        \"subject\": \"An aircraft stand at a regional airport\",\n        \"kind\": \"place\",\n        \"why\": \"Keeps the focus on whether passenger flights return, without readable signs.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for how UDAN routes stay open\",\n    \"last\": \"Follow The Rupee Magazine as UDAN bids progress\"\n  },\n  \"caption\": \"A new airport doesn’t always mean you’ll find a flight from it.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"Start with the gap across UDAN, then zoom into route funding, one airport’s upkeep and the next bidding round.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"Running and maintaining the Uttar Pradesh site cost money in FY 2025-26.\"\n    },\n    \"insight\": {\n      \"line\": \"Building an airport and keeping it on an airline’s timetable are different things.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹707.91 crore\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"UDAN spent ₹707.91 crore on airports without scheduled flights.\",\n      \"slide\": 2\n    },\n    \"screenshot\": {\n      \"slide\": 5,\n      \"why\": \"It names the airport, gives the upkeep cost and period, and explains that no scheduled flights serve it.\"\n    }\n  },\n  \"feeling\": {\n    \"mood\": \"inquiry\",\n    \"second\": \"strain\",\n    \"because\": \"Airport upkeep continues even where scheduled flights don’t.\"\n  },\n  \"surprise\": {\n    \"facts\": [\"F02\", \"F01\"],\n    \"line\": \"UDAN paid to build airports, yet some have no scheduled flights.\"\n  },\n  \"visuals\": [\"airport\", \"facility\", \"aircraft\", \"vehicle\", \"runway\", \"terminal\"]\n}"
+ },
+ "slides-10d2931bbbcf3a02a279": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-29T17:53:00+00:00",
+  "req": "build-20261229-233500-evening-2026-12-29-v3",
+  "attempt": "52578244496.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "statement",
+     "kicker": "Spend without flights",
+     "heading": "UDAN spent ₹707.91 crore at airports without service",
+     "dek": "The airport count shows how widespread the gap is.",
+     "block": "para",
+     "copy": [
+      "That is the total UDAN spending on the 18 airports with no scheduled flights, the Civil Aviation Ministry told Parliament on 29 December 2026. Government support built them; airlines have not yet chosen to fly there."
+     ],
+     "picture": {
+      "subject": "An empty regional airport apron with a small terminal building, no aircraft parked",
+      "kind": "place",
+      "why": "The empty apron is the airport the money was spent on.",
+      "medium": "cinematic photograph"
+     },
+     "art": "Empty regional airport apron at dusk, small glass terminal building behind it, no aircraft on the tarmac, low warm sun raking across the concrete, wide horizontal view, natural light, grounded on real tarmac",
+     "motif": "airport apron",
+     "answers": {
+      "what": "₹707.91 crore was spent under UDAN on 18 airports without scheduled flights",
+      "why": null,
+      "care": "Public scheme money sits in airports that airlines have not chosen to serve yet",
+      "compared_with": null,
+      "fact": "F02"
+     }
+    },
+    "3": {
+     "layout": "stack-bottom",
+     "kicker": "Built, then idle",
+     "heading": "18 of 97 UDAN airports lack scheduled flights",
+     "dek": "Indian retail investors tracking aviation and infrastructure can’t count every completed airport.",
+     "block": "para",
+     "copy": [
+      "The Civil Aviation Ministry told Parliament on 29 December 2026 that 18 of the 97 aerodromes built under the scheme have no scheduled flights now."
+     ],
+     "picture": {
+      "subject": "A small UDAN-style regional airstrip with a lone control tower and empty runway",
+      "kind": "place",
+      "why": "The idle airstrip shows an airport built but without flights.",
+      "medium": "documentary photograph"
+     },
+     "art": "Small regional airstrip in open farmland, single runway, tiny control tower and low terminal, no aeroplane, morning haze, high wide angle, soft natural light, grounded on the field",
+     "motif": "regional airstrip",
+     "answers": {
+      "what": "18 of 97 aerodromes built under UDAN have no scheduled flights",
+      "why": null,
+      "care": "A completed airport on UDAN does not mean flights have started there",
+      "compared_with": "97 aerodromes built in total under UDAN",
+      "fact": "F01"
+     }
+    },
+    "4": {
+     "layout": "full-bleed-caption",
+     "kicker": "When funding stops",
+     "heading": "191 UDAN routes ended after government funding stopped",
+     "dek": "The government helped cover route costs for three years. Low demand and pricier fuel were among the reasons routes closed.",
+     "block": "para",
+     "copy": [
+      "Airlines flew UDAN routes with government viability gap funding for three years. When that support ended on 191 routes, grounding of aircraft, airline closures, costlier jet fuel and weak passenger demand pushed the operators to stop."
+     ],
+     "picture": {
+      "subject": "A parked regional turboprop aircraft at a gate with no boarding activity",
+      "kind": "product",
+      "why": "The small regional plane is what flew the discontinued routes.",
+      "medium": "photograph"
+     },
+     "art": "Small turboprop regional airliner parked at a remote gate at a provincial airport, steps down, empty stands, overcast afternoon light, ground on real asphalt, no text on the fuselage",
+     "motif": "turboprop at gate",
+     "answers": {
+      "what": "191 UDAN routes were discontinued after the three-year viability gap funding ended",
+      "why": "Aircraft grounding, airline closures, rising ATF prices and low passenger demand",
+      "care": "A UDAN route can end once the three-year government support ends",
+      "compared_with": "the three years of government viability gap funding each UDAN route gets",
+      "fact": "F03"
+     }
+    },
+    "5": {
+     "layout": "split-vertical",
+     "kicker": "Kushinagar bills",
+     "heading": "Kushinagar International Airport spent about ₹12.92 crore",
+     "dek": "Running and maintaining the Uttar Pradesh site cost money in FY 2025-26. No scheduled flights currently serve the operational airport.",
+     "block": "para",
+     "copy": [
+      "That was the airport’s annual operation and maintenance cost in FY 2025-26, the Civil Aviation Ministry told Parliament on 29 December 2026, because scheduled flights currently do not operate from the Uttar Pradesh site."
+     ],
+     "picture": {
+      "subject": "Kushinagar International Airport terminal building and forecourt in Uttar Pradesh",
+      "kind": "place",
+      "why": "The real airport is what the cost is about.",
+      "medium": "photograph"
+     },
+     "art": "Modern small international airport terminal in rural Uttar Pradesh, glass and brick facade, empty forecourt, late afternoon sun, vertical composition, grounded on real ground, no readable signage",
+     "motif": "Kushinagar terminal",
+     "answers": {
+      "what": "Kushinagar International Airport spent about ₹12.92 crore on annual operation and maintenance in FY 2025-26",
+      "why": "No scheduled flights currently operate from the airport",
+      "care": "An operational airport keeps costing money even with no scheduled flights",
+      "compared_with": "annual operation and maintenance during FY 2025-26",
+      "fact": "F05"
+     }
+    },
+    "6": {
+     "layout": "inset-zoom",
+     "kicker": "Bids can include them",
+     "heading": "UDAN 6.0 can consider airports without scheduled flights",
+     "dek": "The ongoing bidding round can consider airports with no service or limited service.",
+     "block": "para",
+     "copy": [
+      "The Civil Aviation Ministry said on 29 December 2026 that these 18 airports qualify as unserved and underserved airports, so they are eligible for consideration in the ongoing UDAN 6.0 bidding round."
+     ],
+     "picture": {
+      "subject": "Bid documents for the UDAN 6.0 round on a table beside an airport airside window",
+      "kind": "document",
+      "why": "The bidding round paperwork is the eligibility being discussed.",
+      "medium": "photograph"
+     },
+     "art": "Aircraft airside seen through a bright terminal window, a few plain papers and a pen on the windowsill in soft focus, cool daytime light, grounded on real glass and steel, no readable text",
+     "motif": "airside window",
+     "answers": {
+      "what": "The 18 airports without scheduled flights qualify as unserved and underserved airports and are eligible for consideration in the ongoing bidding round under UDAN 6.0",
+      "why": null,
+      "care": "Airlines bidding in UDAN 6.0 can propose these 18 airports",
+      "compared_with": null,
+      "fact": "F07"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Next phase targets",
+     "heading": "UDAN’s next phase targets 120 new destinations",
+     "dek": "Watch which destinations get published timetables, not just which are named in bids.",
+     "block": "bullets",
+     "bullets": [
+      "Target: 120 new destinations.",
+      "Passengers aimed at: about four crore over ten years.",
+      "Scheme outlay: ₹28,840 crore."
+     ],
+     "picture": {
+      "subject": "A regional aircraft climbing over fields toward a small town",
+      "kind": "place",
+      "why": "The climbing plane shows the next phase reaching new places.",
+      "medium": "photograph"
+     },
+     "art": "Small regional aircraft climbing over green fields and a small town at golden hour, seen from the ground, wide sky, natural light, grounded on real landscape, no text or logos",
+     "motif": "climbing regional aircraft",
+     "answers": {
+      "what": "UDAN’s next phase aims to connect 120 new destinations and carry about four crore passengers over ten years with a ₹28,840 crore outlay",
+      "why": null,
+      "care": "The next phase’s scale is the one to check against flights that actually start",
+      "compared_with": null,
+      "fact": "F06"
+     }
+    }
+   },
+   {
+    "input_tokens": 2081,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1974,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-69e5802ad8919ae33ec6": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-29T17:53:33+00:00",
+  "req": "build-20261229-233500-evening-2026-12-29-v3",
+  "attempt": "52578244496.1",
+  "reply": [
+   {
+    "2": {
+     "copy": [
+      "UDAN — the regional airport scheme — spent this on 18 airports. Airlines have yet to start scheduled flights there."
+     ]
+    },
+    "5": {
+     "copy": [
+      "The airport’s yearly operation and maintenance cost was this much in FY 2025-26."
+     ]
+    },
+    "6": {
+     "copy": [
+      "The ministry said these 18 airports qualify as unserved and underserved, so the ongoing bidding round can consider them."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1634,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 92,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-9aa0d6cd4dc4c42edb06": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-29T17:53:46+00:00",
+  "req": "build-20261229-233500-evening-2026-12-29-v3",
+  "attempt": "52578244496.1",
+  "reply": [
+   {
+    "2": {
+     "copy": [
+      "The regional airport scheme spent the sum on 18 airports where airlines have yet to start scheduled flights."
+     ]
+    }
+   },
+   {
+    "input_tokens": 581,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 32,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-9a4f7d2ccb2a0a41db31": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "rejected",
+  "at": "2026-12-29T17:54:02+00:00",
+  "req": "build-20261229-233500-evening-2026-12-29-v3",
+  "attempt": "52578244496.1",
+  "refused_reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No market move here. An open question about public works: still, clear early light, neither gloomy nor festive.\",\"news\":\"Civil Aviation Ministry, 29 December 2026: 18 of 97 UDAN aerodromes have no scheduled flights; ₹707.91 crore was spent on those 18.\",\"brand\":\"Dry printed grain and open landscape from shortlist picture 2, moved out of its orange and tan into orchid pink and cobalt.\",\"sector\":\"Hi-vis lime belongs to airport ground crew and equipment, as object paint only, never as text.\",\"moment\":\"Evening edition shown as a pale orchid sky, not a dark dusk.\",\"hook_word\":\"'without' and 'lack' in cobalt on orchid or mauve, about 6:1; the rest of the claim in ink, about 10:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0003\",\"p0467\"],\"how\":\"p0003: its pink is greyed to orchid F1C6DD for cover a and its lilac lightened to mauve D9CDEB for cover c. p0467: its navy is pushed towards violet for the ink 1B1F3B. Cobalt and hi-vis lime are added from the airport itself.\"},\"theme\":\"orchid-runway-hivis\",\"accent\":\"#D6E24A\",\"accent_text\":\"#1D3FA6\",\"accent_hi\":\"#3558D0\",\"counter\":\"#7B2A5E\",\"counter_text\":\"#7B2A5E\",\"counter_hi\":\"#9A3A78\",\"gain\":\"#0F6B52\",\"loss\":\"#A8283C\",\"ground\":[\"#FAF9FC\",\"#FBE6F0\",\"#E6E9FA\"],\"base\":\"#FAF9FC\",\"type\":\"#1B1F3B\",\"type_soft\":\"#4A4F6E\",\"scrim\":\"rgba(250,249,252,0.92)\",\"hairline\":\"rgba(27,31,59,0.16)\",\"roles\":{\"orchid\":{\"hex\":\"#F1C6DD\",\"role\":\"cover a field: sky and pale pavement under the words\"},\"mauve\":{\"hex\":\"#D9CDEB\",\"role\":\"cover c field: hazy early sky under the words\"},\"hivis\":{\"hex\":\"#D6E24A\",\"role\":\"OBJECT paint only: ground crew vest, stair rails, equipment; never text\"},\"cobalt\":{\"hex\":\"#1D3FA6\",\"role\":\"the tension word and key figures as text\"},\"plum\":{\"hex\":\"#7B2A5E\",\"role\":\"second voice for labels and the smaller bar\"}},\"chromeColors\":{\"swipe\":\"#1B1F3B\",\"wordmark\":\"#1B1F3B\",\"date\":\"#1B1F3B\",\"note\":\"Ink chrome on every slide, no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#FAF9FC\",\"#E6E9FA\"],\"type\":\"#1B1F3B\",\"type_soft\":\"#4A4F6E\",\"accent_role\":\"1D3FA6 for key figures\",\"counter_role\":\"7B2A5E for the contrasting label\",\"hairline\":\"rgba(27,31,59,0.16)\"},\"seedream\":\"hand-painted gouache illustration with dry-brush and screenprint grain, flat simplified shapes, orchid pink sky and pale pink pavement, deep violet-navy shadows, cobalt accents, one hi-vis lime vest, clear early light, no text, no letters, no logos\",\"seedream_c\":\"real documentary photograph, full-bleed, natural hazy early light, mauve sky, pale concrete, one set of boarding stairs with hi-vis lime handrails, fine film grain, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#F1C6DD\",\"accent\":\"#D6E24A\"},\"note\":\"cover a: orchid field, ink type, cobalt tension word. cover c: mauve sky D9CDEB with the same inks.\"},\"2\":{\"palette\":{\"ground\":\"#FAF9FC\",\"accent\":\"#1D3FA6\"}},\"3\":{\"palette\":{\"ground\":\"#FBE6F0\",\"accent\":\"#1D3FA6\"}},\"4\":{\"palette\":{\"ground\":\"#E6E9FA\",\"accent\":\"#7B2A5E\"}},\"5\":{\"palette\":{\"ground\":\"#FAF9FC\",\"accent\":\"#1D3FA6\"}},\"6\":{\"palette\":{\"ground\":\"#FBE6F0\",\"accent\":\"#7B2A5E\"}},\"7\":{\"palette\":{\"ground\":\"#E6E9FA\",\"accent\":\"#1D3FA6\"}},\"8\":{\"palette\":{\"ground\":\"#FBE6F0\",\"accent\":\"#1D3FA6\"}}},\"rhythm\":\"1 orchid · 2 paper · 3 blush · 4 periwinkle · 5 paper · 6 blush · 7 periwinkle · 8 blush\",\"rejected\":\"Lime green, coral, teal, marigold and sky-blue cover grounds rest after the last five posts. The orange and tan of picture 2 are left out as earth tones. Black grounds are too grim for an open question.\",\"approved\":[\"#1B1F3B\",\"#4A4F6E\",\"#F1C6DD\",\"#D9CDEB\",\"#1D3FA6\"]},\"cover_spec\":{\"mood\":\"inquiry\",\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The marshaller with nothing to guide\",\"idea\":\"An aircraft marshaller signals with both batons on a finished runway, but no aircraft is there. The airport is ready and the scheduled flight is the missing part.\",\"beats\":\"The raised batons catch the eye, then the empty runway and sky, then the spending figure on the pavement.\",\"alt\":\"Illustration of an airport marshaller in a lime vest raising two batons on an empty runway under a pink sky, looking back over the shoulder.\",\"approach\":\"reference\",\"art\":{\"order\":{\"medium\":\"gouache illustration with dry-brush and screenprint grain\",\"view\":\"eye level, wide, low horizon in the upper half\",\"shows\":\"An Indian airport marshaller in a lime vest stands right of centre in the upper half, seen from behind, head turned back over one shoulder, both arms raised with a baton in each hand. A finished runway runs to the horizon. Wild grass edges both sides. Smooth pale pavement fills the lower half.\",\"relations\":[\"one person, two batons, no aircraft\",\"the marshaller's raised arms span about a third of the picture width\",\"the pale pavement fills the lower half of the picture\",\"the grass stays in the outer tenth of the width on each side\"],\"visible\":[\"the whole marshaller from boots to baton tips\",\"both batons\",\"the empty runway reaching the horizon\"],\"never\":[{\"implies\":\"a flight arriving or service already started\",\"so\":\"the sky and the whole runway are clear of aircraft\"},{\"implies\":\"a derelict or badly built airport\",\"so\":\"the pavement is smooth and whole, with crisp edge markings\"}]},\"ref\":[\"studio/artwork/bm-20261128-191440-shots-38/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"29 December · Evening\",\"x\":60,\"y\":620,\"size\":28},\"claim\":{\"lines\":[\"UDAN spent\",\"₹707.91 crore\",\"on airports *without*\",\"scheduled flights\"],\"x\":60,\"y\":690,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"form\":\"explain\",\"dek\":{\"lines\":[\"That is 18 of the 97 airports built under\",\"India’s regional air travel scheme.\"],\"x\":60,\"y\":1112,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"grained gouache illustration\",\"view\":\"eye level across an open plain\",\"kept\":\"one figure turned to look back over its shoulder in a wide landscape, grass at the edges, dry printed grain\",\"fresh\":\"an airport marshaller on an empty runway, orchid and cobalt colour, words on the pavement below the scene\"},\"artwork\":{\"chose\":null,\"why\":\"Picture 2 holds a calm, watchful pause: a figure looks back across open land as if something should be there. That suits an unanswered question without blaming anyone.\",\"taste\":{\"from\":\"2\",\"how\":[\"composition\",\"technique\"],\"took\":\"The backward glance across an open landscape, the grass framing and the dry-brush grain; not the animal, the trees or the colours.\"}}},\"motion\":{\"action\":\"The marshaller slowly raises both arms and lowers them to shoulder height in a steady repeating signal, the batons never crossing.\",\"still\":\"The text fields, pavement, runway, horizon and sky stay still.\"},\"echo\":{\"element\":\"the empty runway\",\"s3\":\"Its painted surface is cut into two bars comparing 97 airports built with 18 lacking scheduled flights.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Stairs to no plane\",\"idea\":\"Boarding stairs stand ready on an empty apron, and their top step opens onto plain sky. The way up exists, but there is no aircraft at the end of it.\",\"beats\":\"The large count reads first, then the stairs climbing to nothing, then the empty apron around them.\",\"alt\":\"Photograph of wheeled boarding stairs standing alone on an empty airport apron, the top platform opening onto a pale mauve sky.\",\"approach\":\"direction\",\"art\":{\"order\":{\"medium\":\"full-bleed documentary photograph\",\"view\":\"low eye level, from far across the apron, stairs in side profile\",\"shows\":\"One set of wheeled aircraft boarding stairs with lime handrails stands in the lower right of a wide, clean concrete apron. The steps climb from left to right and the top platform opens onto empty sky. A thin line of green grass marks the far horizon. Hazy mauve early light, long soft shadow on the concrete.\",\"relations\":[\"one set of stairs and no aircraft\",\"the stairs stand entirely in the lower two fifths of the picture\",\"the stairs take up about half the picture width, right of centre\",\"open concrete to the left of the stairs is as wide as the stairs\"],\"visible\":[\"the whole staircase from wheels to top platform\",\"the open platform with sky beyond it\",\"the grass horizon\"],\"never\":[{\"implies\":\"a flight that has just left or is about to land\",\"so\":\"the sky and apron hold no aircraft, luggage or people\"},{\"implies\":\"an abandoned site\",\"so\":\"the concrete is clean and the stairs are well kept\"}]},\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"29 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"18 of 97\",\"UDAN airports\",\"*lack* scheduled\",\"flights\"],\"x\":60,\"y\":218,\"w\":960,\"size\":124,\"ink\":\"type\",\"emph\":\"accent_text\"},\"form\":\"headline\",\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"documentary photograph\",\"view\":\"low and far across an open apron\",\"kept\":\"nothing from the six; the story leads\",\"fresh\":\"boarding stairs that end in open sky, set off-centre in a full-bleed place\"},\"artwork\":{\"chose\":null,\"why\":\"None of the six shows a ready place with its main part missing, so this option makes its own picture.\",\"taste\":{\"from\":\"none\",\"how\":[\"concept\"],\"took\":\"Nothing was taken; the idea comes from the airports without scheduled flights.\"}}},\"motion\":{\"action\":\"A broad soft band of sunlight travels slowly across the apron and over the stairs, fades, and returns in a steady cycle.\",\"still\":\"The text fields, sky, stairs and horizon stay still.\"},\"echo\":{\"element\":\"the empty apron\",\"s3\":\"Its concrete surface is cut into two bars comparing 97 airports built with 18 lacking scheduled flights.\"}}],\"chosen\":\"a\",\"why\":\"The marshaller shows the gap at a glance: the airport side is ready and the scheduled flight is absent. A human gesture gives it curiosity without blame, and the raised arms give the loop one large, simple movement. Option c is the plainer alternative, led by the count.\"},\"strategy\":\"A marshaller signalling on an empty runway shows the news directly: the airport was built and paid for, but scheduled flights are a separate thing that has not come.\\nSERIES: Slides 2 to 7 follow one question, what an airport has and what it still needs, moving from the built place to the count, the seats, the upkeep, the bid and the timetable. Orchid, cobalt and hi-vis lime hold them together, while medium, distance and viewpoint change each time.\\nSLIDE 3: SCALE | aerodromes built under the UDAN scheme = 97; do not currently have scheduled flight operations = 18\\nSLIDE 8: CLOSE | the runway is still open, and the question left is which eligible airports get scheduled routes\\nCHECK slide 4: low demand and pricier fuel as reasons for closures are not in F03 or any other verified fact; source them or cut them.\\nCHECK slide 5: F05 gives only the upkeep cost; that Kushinagar is operational and has no scheduled flights needs its own source.\",\"orders\":[{\"slide\":2,\"approach\":\"direction\",\"at\":\"lower\",\"medium\":\"handmade papercraft model, photographed in soft daylight\",\"view\":\"from high above at an angle\",\"shows\":\"A complete small airport built from cut paper: one long runway, one terminal, one control tower, one fire station and an empty parking apron, joined by paper taxiways. Orchid ground sheet, white buildings, cobalt roofs, lime grass strips.\",\"relations\":[\"one runway, one terminal, one tower, one fire station\",\"the runway is about five times as long as the terminal\",\"no aircraft anywhere on the model\"],\"visible\":[\"the full runway\",\"the terminal\",\"the control tower\",\"the empty apron\"],\"never\":[{\"implies\":\"a real, named airport\",\"so\":\"every part is plainly folded paper with visible cut edges\"},{\"implies\":\"an itemised bill\",\"so\":\"no coins, notes or price tags stand on the model\"}],\"teaches\":\"An airport is a whole set of connected facilities, all of which can stand complete without a flight.\"},{\"slide\":4,\"approach\":\"direction\",\"at\":\"upper\",\"medium\":\"3D cutaway render with matte clay surfaces\",\"view\":\"side on, close, looking into the opened cabin\",\"shows\":\"A short cutaway section of a small propeller plane's cabin with six cobalt seats in one row, side on. Two seats hold passengers and four are empty. Pale orchid cabin walls, round-cornered windows, plain periwinkle backdrop.\",\"relations\":[\"six seats, two occupied and four empty\",\"the four empty seats sit side by side\",\"all six seats are the same size and colour\"],\"visible\":[\"all six seats\",\"both passengers\",\"the cut edge of the cabin\"],\"never\":[{\"implies\":\"a crash or damaged aircraft\",\"so\":\"the cut edge is clean and smooth, like a museum model\"},{\"implies\":\"a measured share of seats sold\",\"so\":\"the cabin is plainly a short model section, not a whole aircraft\"}],\"teaches\":\"Why a route may need support: the plane makes the same trip whether its seats are filled or empty.\"},{\"slide\":5,\"approach\":\"direction\",\"at\":\"lower\",\"medium\":\"fine-line engraving with two flat colour tints\",\"view\":\"eye level, from the runway edge\",\"shows\":\"A maintenance worker drives a small tractor mower along the grass beside a clean, empty runway. Mown stripes lie behind the tractor and tall grass stands ahead. Low runway edge lights line the pavement. Violet-navy lines, orchid sky, lime grass.\",\"relations\":[\"one worker on one tractor\",\"grass ahead of the tractor is about three times as tall as the grass behind it\",\"four edge lights stand along the runway\"],\"visible\":[\"the tractor and driver\",\"the line between mown and tall grass\",\"the empty runway\"],\"never\":[{\"implies\":\"a photographic record of Kushinagar\",\"so\":\"the whole scene is made of visible engraved lines\"},{\"implies\":\"flights in operation\",\"so\":\"runway and sky are clear of aircraft\"}],\"teaches\":\"What upkeep means in practice: routine work such as mowing continues whether or not a plane lands.\"},{\"slide\":6,\"approach\":\"direction\",\"at\":\"upper\",\"medium\":\"cut-paper and photograph collage\",\"view\":\"close, from slightly above a table\",\"shows\":\"A photographed hand holds one small white model plane above a cut-paper landscape of orchid and periwinkle fields. Three short cobalt paper runways lie apart on the fields, all empty. The plane casts a soft shadow between two of them.\",\"relations\":[\"one hand, one plane, three empty runways\",\"the gap between plane and paper is about as tall as the plane is long\",\"the plane's shadow touches none of the runways\"],\"visible\":[\"the whole model plane\",\"all three runways\",\"the gap beneath the plane\"],\"never\":[{\"implies\":\"a route already awarded\",\"so\":\"the plane stays in the hand, clear of every runway\"},{\"implies\":\"a chosen real location\",\"so\":\"the fields are plain paper shapes with no map outline\"}],\"teaches\":\"Being eligible means an airport can be picked, not that it has been picked.\"},{\"slide\":7,\"approach\":\"direction\",\"at\":\"lower\",\"medium\":\"studio photograph with crisp side light\",\"view\":\"very close, slightly from the left\",\"shows\":\"Part of a mechanical split-flap departures board with four rows of blank violet-navy flaps. In the top row one flap is caught halfway through its turn, showing a lime edge. Every other flap is closed and blank.\",\"relations\":[\"four rows of flaps\",\"one flap is half turned and all the others are flat\",\"the turning flap is in the top row\"],\"visible\":[\"the half-turned flap\",\"the blank rows beneath it\",\"the metal frame of the board\"],\"never\":[{\"implies\":\"flights already scheduled\",\"so\":\"every flap is blank\"},{\"implies\":\"cancelled flights\",\"so\":\"no warning lights or red flaps appear on the board\"}],\"teaches\":\"The sign to watch for is a filled departure row, because a destination named in a plan is not yet a flight.\"}]}"
+ },
+ "creative-00c3bcfdcca64302648c": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "rejected",
+  "at": "2026-12-29T17:55:53+00:00",
+  "req": "build-20261229-233500-evening-2026-12-29-v3",
+  "attempt": "52578244496.1",
+  "refused_reply": "{\"cover_spec\":{\"options\":[{\"id\":\"c\",\"claim\":{\"size\":100},\"dek\":{\"lines\":[\"₹707.91 crore was spent on these 18 under\",\"India’s regional air travel scheme.\"],\"x\":60,\"y\":648,\"w\":960,\"size\":40,\"ink\":\"type\"}}]}}"
+ }
+}

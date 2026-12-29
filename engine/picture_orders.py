@@ -74,9 +74,20 @@ def hue(hexed):
     h, l, s = colorsys.rgb_to_hls(r, g, b)
     if s < .12 or l > .97 or l < .04:
         return "white" if l > .9 else "black" if l < .12 else "grey"
-    name = next(n for top, n in ((12, "red"), (24, "vermilion"), (40, "orange"), (52, "marigold yellow"), (68, "yellow"), (95, "lime green"), (150, "green"),
-                                 (172, "sea green"), (198, "teal"), (222, "blue"), (255, "deep blue"), (285, "violet"), (320, "magenta"), (346, "crimson"), (361, "red")) if h * 360 < top)
+    name = next(n for top, n in ((12, "red"), (24, "vermilion"), (40, "orange"), (52, "marigold yellow"), (62, "yellow"), (95, "lime"), (150, "green"),
+                                 (172, "sea green"), (198, "teal"), (222, "blue"), (255, "deep blue"), (285, "violet"), (334, "magenta"), (346, "crimson"), (361, "red")) if h * 360 < top)
+    if 285 <= h * 360 < 346 and l > .6:                 # orchid #F1C6DD went out as "very pale crimson", lime #D6E24A as "yellow" (evening-2026-12-29-v3)
+        name = "pink"
     return ("very pale " if l > .86 else "pale " if l > .74 else "dark " if l < .3 else "") + name
+
+
+def own_ground(color, oid):
+    """the field the artist gave this one cover ("mauve": "cover c field …"), or None: both covers were ordered on option a's ground"""
+    for name, r in (color.get("roles") or {}).items():
+        if isinstance(r, dict) and re.search(rf"(?i)\bcover {re.escape(str(oid))}\b[^.;]*\b(?:field|ground|sky|background)", str(r.get("role") or "")) and \
+                re.fullmatch(r"#[0-9A-Fa-f]{6}", str(r.get("hex") or "")):
+            return r["hex"]
+    return None
 
 
 def coloured(color, ground=None):

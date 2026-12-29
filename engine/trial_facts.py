@@ -61,6 +61,9 @@ def run(slug: str, fresh: bool = False, urls: list | None = None, brief: str = "
                 f"facts stage of at most {LOOKUPS} calls that fills the gap from those articles and writes notes.md; then use the "
                 "article's figure or a reserve story, never a longer search.")
     (d / "notes.md").write_text(notes_table(slug, ok, article))
+    if post_budget.phase_on("33_attribution", slug):
+        import said_on
+        print("\n".join(f"facts: {x}" for x in said_on.settle(slug)) or "facts: every day is the day it was said")
     return (f"FACTS DONE by the one-call fact pack: notes.md holds {len(ok)} rows {rule} (sources in sources.json; the other "
             "candidates are the reserve stories). Do not commission a Flash facts or research stage; go straight to the editorial "
             "coordinator. A figure the plan needs that is not in notes.md is left out or its story swapped for a reserve one. "

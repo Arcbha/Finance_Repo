@@ -1,0 +1,27 @@
+{
+  "step": "creative",
+  "status": "failed",
+  "problems": [
+    "✗ c: no `dek` — the headline needs its one–two sentence context line (SLIDE-GRAMMAR §2)",
+    "creative repair rejected: 5 new problem(s) — c: Type ladder — 100px '18 of 97 UDAN airports *'; c: Type ladder — 40px '₹707.91 crore was spent '; c: Type ladder — dek 40 px: the ladder says 44",
+    "FLAG regression: creative 2 calls vs median 1 of 10 comparable editions · regression: creative 3.0 % vs median 1 % of 10 comparable editions"
+  ],
+  "calls": [
+    {
+      "model": "claude-opus",
+      "seconds": 125.9,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/carousel.json": "8e9f4c2e08585afa5ba77e5b326d5c0958326f691b9d23a390bf012d01a34841",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/notes.md": "547ac143f6966e94bd82a54fff4d004fec9b43eb39a32414c59b58dc945a2d74"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-29-v3-cover/cover-spec.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v3/color.json": null
+  },
+  "at": "2026-12-29T17:56:05+00:00",
+  "req": "build-20261229-233500-evening-2026-12-29-v3",
+  "attempt": "52578244496.1"
+}

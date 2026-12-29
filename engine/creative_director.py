@@ -789,6 +789,7 @@ def refused_yet_fine(slug):
     midday-2026-12-26-v5 (22,756 tokens) was refused for one dek line a few px too wide, which code now sets again (E-530). An answer
     older than the newest plan or slide words belongs to another telling; a creative redo asks afresh → (reply, key) or (None, None)"""
     import os
+    import art_direction
     import cover_build
     import paid_calls
     d = ROOT / "studio/carousels" / slug
@@ -812,6 +813,8 @@ def refused_yet_fine(slug):
                 got = extract(base)
                 normalize(got), edition_plan.cover_label(slug, got), cover_build.right_spans(got.get("cover_spec"), slug)
                 got = patched(got, read_patch(r["refused_reply"]))
+            if art_direction.on(art_direction.APPROACHES, slug):
+                art_direction.answer(got, slug), offered_ids(got, slug)       # both ran on the paid path only, so a kept answer always failed here
             normalize(got), edition_plan.cover_label(slug, got), cover_build.right_spans(got.get("cover_spec"), slug), cover_build.two_breaths(got.get("cover_spec"))
             if len((got.get("cover_spec") or {}).get("options") or []) == 2 and got.get("color") and not problems(got, slug):
                 return got, key

@@ -85,6 +85,9 @@ def brief(slug, text, sheets, out=None):
             new = new.replace("- First decide how", feeling_line(hint) + "- First decide how", 1)
         if line := surprise(slug):
             new = new.replace("- First decide how", line + "- First decide how", 1)
+        # a cover without a second line is the editor's wish (28 December) but no gate takes it yet, so it is not offered: offered on the 29th, it was
+        # chosen, refused, and its repair refused too
+        new = re.sub(r'"headline" \(no dek,.*?unless the claim says so\) · ', "", new, count=1, flags=re.S)
         new = new.replace("""- "approach" of each option""", MANY + """- "approach" of each option""", 1)
         a, b = new.index("   `SLIDE n: PICTURE |"), new.index("   `SLIDE n: SCALE |")      # pictures are orders; PAGE, a crop of the cover, is refused by a gate
         new = new[:a] + new[b:]
@@ -131,8 +134,8 @@ Also add "surprise": {{"facts": ["F..", "F.."], "line": "<at most 16 words>"}} a
 before you choose the angle: which two would a reader expect to move together, and don't? Sales up with tonnes flat, profit up with costs up, a price falling
 on good news. The cover question, the insight and the first body slide then follow that pair. Its line keeps each fact's own certainty (a forecast stays
 expected, a proposal proposed) and says that both are so, never that one causes the other unless a fact does. No such pair: leave "surprise" out, never
-force one. The reader is owed the other side too: when a confirmed fact names a cost, a delay or a risk that cuts against the headline, one
-body slide tells it. "visuals" = four to six plain nouns, in the singular, of things a camera could find in THIS story: its goods, its places, its tools, and for the two main ones
+force one. The body then owes the reader two things more, where the facts hold them: the mechanism (what made the pair possible, as one slide) and
+the other side (a confirmed cost, delay or risk that cuts against the headline, as one slide). "visuals" = four to six plain nouns, in the singular, of things a camera could find in THIS story: its goods, its places, its tools, and for the two main ones
 the everyday family each belongs to (basmati, food; container ship, ship).
 '''
 
@@ -217,6 +220,19 @@ def empty_side(o):
     return ("both", top, foot) if 100 - top - foot >= MIDDLE else None
 
 
+def on_ladder(opt):
+    """the cover's sizes on the gate's own steps (label 28, dek 44, claim 96 or a hero from 118): a repair that wrote the missing line at 40 px and
+    set the claim to 100 was refused whole, and with it a good answer of 38,084 tokens (evening-2026-12-29-v3)"""
+    out = []
+    for k, want in (("label", lambda px: 28), ("dek", lambda px: 44), ("claim", lambda px: px if px >= 118 else 118 if px > 112 else 96)):
+        b = opt.get(k)
+        px = b.get("size") if isinstance(b, dict) else None
+        if isinstance(px, (int, float)) and px != want(px) and (k != "claim" or px > 80):
+            b["size"] = want(px)
+            out.append(f"{opt.get('id')}: {k} {px} px is set at {b['size']}, the nearest step the type gate takes")
+    return out
+
+
 def answer(reply, slug):
     """before the answer is checked: each cover order becomes the prompt the engine buys with. → [what was settled]; nothing here fails an answer
     that today's checks would take, except an order that says nothing"""
@@ -228,7 +244,10 @@ def answer(reply, slug):
     if row["creative"] and not row["agree"]:
         done.append(f"the plan's feeling was {row['plan'] or row['words'] or 'not given'}, the creative call's is {row['creative']}")
     for opt in (reply.get("cover_spec") or {}).get("options") or []:
-        if not isinstance(opt, dict) or not isinstance((opt.get("art") or {}).get("order"), dict):
+        if not isinstance(opt, dict):
+            continue
+        done += on_ladder(opt)
+        if not isinstance((opt.get("art") or {}).get("order"), dict):
             continue
         art, may = opt["art"], WORDS.get(opt.get("id"), orders.APPROACHES)
         wanted = opt.get("approach")
@@ -255,7 +274,7 @@ def answer(reply, slug):
         space = empty_side(opt)
         if not space:
             done.append(f"{opt.get('id')}: its words leave no clear room for the picture: they may cover the subject")
-        art["prompt"] = orders.text(o, color, ground(color, 1), space)
+        art["prompt"] = orders.text(o, color, orders.own_ground(color, opt.get("id")) or ground(color, 1), space)
     return done
 
 
@@ -398,6 +417,7 @@ def review_notes(slug, spec):
     anyway, so this costs its input tokens and no call. [] while the switch is off"""
     if not on(APPROACHES, slug):
         return []
+    import attribution
     import picture_limits
     rows = [r["slide"] for r in picture_limits.bought(ROOT, slug)]
     again, out = len([n for n in rows if n != 1]) - len({n for n in rows if n != 1}), []
@@ -412,6 +432,17 @@ def review_notes(slug, spec):
                "to show. " + ("The post has had all its corrected pictures: name no other." if again >= picture_limits.AGAIN_POST else
                f"Name at most {picture_limits.AGAIN_POST - again}, the worst first, among your fixes, as {{\"slide\": n, \"change\": \"Regenerate the picture with <what has to stand in it, counted, and where>\"}}. "
                "A wrong word or figure comes before a wrong picture."), *out]
+    facts = ROOT / "studio/carousels" / slug / "facts.json"
+    facts = [f for f in (json.loads(facts.read_text()).get("facts") or [] if facts.is_file() else []) if f.get("status") == "OK"]
+    odd = []
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        for x in attribution.sentences(s):
+            if any(len((w := str(f.get("who") or "")).split()) > 4 and w.lower() in x.lower() for f in facts):
+                odd.append(f"- slide {n} prints the desk's own note about who the reader is, which is no sentence for a reader: “{x}”")
+            if re.search(r"\b(?:yet to (?:start|begin|open|launch)|never (?:started|began|opened|had))\b", x) and any(re.search(r"\b(?:discontinued|currently|no longer|ended|stopped)\b", f["text"]) for f in facts):
+                odd.append(f"- slide {n} says that something never began, where the facts say it is not there now or was ended: “{x}”")
+    if odd:
+        out += ["", "## Lines code found that need a fix", *odd]
     said = ROOT / "studio/carousels" / slug / "cover-strategy.md"
     left = [x.strip() for x in said.read_text().splitlines() if re.match(r"CHECK\b", x.strip())] if said.is_file() else []
     if left:

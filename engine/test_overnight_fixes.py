@@ -88,3 +88,45 @@ def test_no_film_under_a_box(tmp_path):
     assert still_cover.boxed(tmp_path) == ""
     (tmp_path / "carousel.json").write_text(json.dumps({"slides": [{}], "editorOverrides": {"stillCover": still_cover.UNFILMED}}))
     assert "box over its picture" in still_cover.issue(tmp_path)
+
+
+# ---------------------------------------------------------------- E-620: the first overnight build
+def test_the_day_it_was_said(tmp_path):
+    import said_on
+    art = "# T\n2026-12-29T10:31:38+05:30\n\nThe minister informed the Rajya Sabha on Monday that ₹700 crore was spent.\n"
+    printed, spoke = said_on.day_said(art)
+    assert (printed.day, spoke.day) == (29, 28)
+    assert said_on.right("The ministry told Parliament on 29 December 2026. Bids close on 29 December.", printed, spoke) == "The ministry told Parliament on 28 December 2026. Bids close on 29 December."
+    assert said_on.day_said(art.replace("Monday", "Tuesday")) is None                   # the same day: nothing to put right
+    assert said_on.day_said(art + "He said on Sunday that more is coming.\n") is None     # two days: a guess
+    d = tmp_path / "studio/carousels/s"
+    (d / "sources").mkdir(parents=True)
+    (d / "sources/S01.md").write_text(art)
+    (d / "facts.json").write_text(json.dumps({"facts": [{"text": "The ministry said on 29 December 2026 that 18 stand idle."}]}))
+    import hashlib
+    (d / ".produce-plan.json").write_text(hashlib.sha256((d / "facts.json").read_bytes()).hexdigest())
+    assert said_on.settle("s", root=tmp_path) and "28 December" in (d / "facts.json").read_text()
+    assert (d / ".produce-plan.json").read_text() == hashlib.sha256((d / "facts.json").read_bytes()).hexdigest()
+
+
+def test_a_repair_on_the_wrong_step_is_set_on_the_right_one():
+    o = {"id": "c", "claim": {"size": 100}, "dek": {"size": 40}, "label": {"size": 28}}
+    assert len(ad.on_ladder(o)) == 2 and (o["claim"]["size"], o["dek"]["size"]) == (96, 44)
+    o = {"id": "a", "claim": {"size": 124}}
+    assert ad.on_ladder(o) == [] and o["claim"]["size"] == 124
+
+
+def test_colours_go_out_under_their_own_names():
+    assert orders.hue("#F1C6DD") == "very pale pink" and orders.hue("#D6E24A") == "lime" and orders.hue("#8C1546").endswith("crimson")
+    color = {"roles": {"orchid": {"hex": "#F1C6DD", "role": "cover a field: sky"}, "mauve": {"hex": "#D9CDEB", "role": "cover c field: hazy sky"}}}
+    assert orders.own_ground(color, "c") == "#D9CDEB" and orders.own_ground(color, "b") is None
+
+
+def test_the_review_is_told_of_the_desks_own_words(tmp_path, monkeypatch):
+    monkeypatch.setattr(ad, "ROOT", tmp_path)
+    monkeypatch.setattr(ad, "on", lambda name, slug: True)
+    d = tmp_path / "studio/carousels/s"
+    d.mkdir(parents=True)
+    (d / "facts.json").write_text(json.dumps({"facts": [{"status": "OK", "who": "Indian retail investors tracking regional aviation", "text": "18 airports do not currently have flights"}]}))
+    told = "\n".join(ad.review_notes("s", {"slides": [{"dek": "Indian retail investors tracking regional aviation can count."}, {"copy": ["Airlines have yet to start flights."]}, {"copy": ["None has flights now."]}]}))
+    assert "slide 1 prints" in told and "slide 2 says" in told and "slide 3" not in told

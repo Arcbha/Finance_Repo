@@ -90,6 +90,8 @@ def resume():
         whole["runs"].update(rows)
         (ROOT / name).write_text(json.dumps(whole, indent=1, ensure_ascii=False) + "\n")
     setup()
+    import said_on
+    print("days put right in facts made before that rule:", said_on.settle(SLUG))
     print("so far:", spent())
 
 
