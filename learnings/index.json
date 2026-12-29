@@ -6991,9 +6991,9 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-28T07:29:50+00:00",
-   "updated_at": "2026-12-28T18:42:24+00:00",
-   "revision": 12,
-   "key": "8b4f1478b09b6cd7",
+   "updated_at": "2026-12-29T08:25:27+00:00",
+   "revision": 13,
+   "key": "1fcb439d68ad2960",
    "files": {
     "patches": [
      "proposed-patches/A2-20261228-creative-direction-review/artwork-shortlist.patch",
@@ -7008,16 +7008,19 @@
      "benchmarks/A2-20261228-creative-direction-review/cover-and-slide-labels.csv",
      "benchmarks/A2-20261228-creative-direction-review/cover-checks.json",
      "benchmarks/A2-20261228-creative-direction-review/covers.json",
+     "benchmarks/A2-20261228-creative-direction-review/fifteen-purchases.csv",
      "benchmarks/A2-20261228-creative-direction-review/gold-pictures.json",
      "benchmarks/A2-20261228-creative-direction-review/interior-answers.json",
      "benchmarks/A2-20261228-creative-direction-review/interior-trial-plan.md",
      "benchmarks/A2-20261228-creative-direction-review/ipo-pictures.json",
+     "benchmarks/A2-20261228-creative-direction-review/manual-steps.csv",
      "benchmarks/A2-20261228-creative-direction-review/pages-round-three.json",
      "benchmarks/A2-20261228-creative-direction-review/sample-palettes.json",
      "benchmarks/A2-20261228-creative-direction-review/sample_pages.py",
      "benchmarks/A2-20261228-creative-direction-review/saved-covers.json",
      "benchmarks/A2-20261228-creative-direction-review/slide-lines.json",
      "benchmarks/A2-20261228-creative-direction-review/stories.json",
+     "benchmarks/A2-20261228-creative-direction-review/story-audit.csv",
      "benchmarks/A2-20261228-creative-direction-review/trial-answers.json",
      "benchmarks/A2-20261228-creative-direction-review/unseen-covers.json"
     ]

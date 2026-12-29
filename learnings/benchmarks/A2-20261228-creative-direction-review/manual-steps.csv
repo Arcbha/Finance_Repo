@@ -1,0 +1,21 @@
+Step done by hand in rounds 10 and 11,Used on,Can the prepared engine repeat it?,How,What is still missing
+Write the final picture orders from Opus's lines (colours by name and hex; exact sizes; what must be visible),all 15 pictures,Yes,The creative answer gives the order as data; engine/picture_orders.py writes the prompt,Opus has never been asked for orders in this form: the orders in the rehearsal were written by me
+Turn "must not imply" into something that stands in the picture,IPO 3 and 4; gold 3 and 5,Partly,Each order carries implies and so; only "so" reaches the image model,Whether the picture obeyed is seen by the reviewer and not by code
+Drop the reference for views from above or far away,IPO 4; gold 7,Yes,picture_orders.tidy,-
+Look at each picture and decide whether to buy it again,5 corrections,Partly,The existing Sonnet review can refuse a picture; picture_limits.py allows one correction a slide and two a post,My eye refused pictures that the review has never been tested on
+Choose between a first and a second picture of the same slide,IPO 3 and 4; gold 3 5 and 7,No,The newest picture is used,IPO 4 was better the first time: the engine would have used the second
+Use a slide's picture as the cover,gold,No,-,It was a choice after buying. The rehearsal was simply given that picture as the cover
+Move the cover picture down to free the words,IPO 70 px; gold 55 px,Yes,cover_place.py and the existing wordmark shift,-
+Extend or pad a picture's edges,IPO 5; gold 3 4 5 and 7,Not needed,Orders ask for the shape of the place: wide band or full page,No wide version of four of these pictures was ever bought: the rehearsal pads them
+Crop a picture to use it lower on the page,IPO 4,Yes,A picture that leaves no calm ground for its words goes into a band,-
+Set a picture on the right beside a paragraph,IPO 5; gold 5,No,The page builder moves it to the top,Needs a change in compose.py which redraws every saved post
+Full-page picture behind the words,IPO 4; gold 3 and 7,Yes,inner_slides.full_page with a contrast and calm-ground check,-
+Correct the label Close to Evening,both covers,Yes,The engine already does this when the answer is read,-
+Scale drawn as a 3D scene,IPO 6; gold 6,Partly,Flat bars to the same scale,3D scale scenes are still made by hand
+Dates as steps,IPO 7,Yes,inner_slides.steps from the fact's words,-
+Close view of the cover on slide 2,IPO 2,No,-,The house rule "every slide its own picture" forbids it so it is switched off
+Remove colours and grounds left over from the old version,both,Yes,Colours come from the one answer,-
+Leave out rows that the drawing already says,IPO 6 and 7,Yes,inner_slides.setting,-
+Closing page,both,Yes,The engine's own closing page,-
+Check who asked and who decided,gold 3 and 4,Yes (advice only),attribution.py prints the line before a picture is bought,Nobody is made to correct it
+Check that Transline's offer is only existing shares,IPO 4,No,Opus wrote a CHECK line; the engine prints it,A person still has to read it

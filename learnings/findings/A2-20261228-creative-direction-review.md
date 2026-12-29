@@ -4,14 +4,14 @@ title: CREATIVE-DIRECTION-REVIEW
 area: engine/creative_director.py
 severity: P1
 category: editorial
-main_commit: e8af66742d0912951cf29e6281580ea0b78269c0
+main_commit: 02e831b689d2d0505f2330a9770cb9c534b27f77
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-28T18:42:24+00:00
-revision: 12
+updated: 2026-12-29T08:25:27+00:00
+revision: 13
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, eleventh milestone, 29 December 2026: the interior-slide trial has run, two of its storyboards now have real bought pictures (one medium, and mixed media), and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, twelfth milestone, 29 December 2026: the integration is ready for review on the branch claude/project-thread-1kyqit, behind four switches that are off (see "Twelfth round"). Before it: the interior-slide trial has run, two of its storyboards now have real bought pictures (one medium, and mixed media), and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -127,6 +127,16 @@ Eleventh round (gold loan storyboard, evening-2026-12-26-v2, mixed media; saved 
 - The scale on slide 6 is drawn with a very long lens so that lengths compare: measured 557 to 835 pixels, 0.667 against 67/101 = 0.663.
 - Free work: plain edges extended on five pictures, the wrong "Close" label set to "Evening". Pages were set with trial scripts; production's gates, spacing check and audit were not run.
 
+Twelfth round (actual saved facts, posts, answers and bought pictures; offline; synthetic parts are named):
+- Branch claude/project-thread-1kyqit on main 02e831b6. Four switches, all off: 30_creative_approaches, 31_inner_settings, 32_cover_placement, 33_attribution. New files: art_direction.py (the only entrance), picture_orders.py, picture_limits.py, attribution.py, artwork_tone.py, studio/artwork/tone.json. Hooks in creative_director, slide_build, cover_build, repair_round, repair, seedream, carousel.artwork_problems. compose.py and grammar.css untouched.
+- Off: 1,431 of 1,431 outputs equal main (95 creative briefs, 503 picture orders, 753 repair owners, 80 cover pages), every December post.
+- On: midday-2026-12-26-v5 and evening-2026-12-26-v2 went through every production stage in a scratch copy to the certificate, 73 of 73 audit lines passed each. Synthetic: the creative answers were written by hand in the new form from saved Opus ideas; picture review, reader and cover clip were stand-ins. IPO slide 2 had no bought picture and shows another post's.
+- Artwork selection audited on 25 stories (the newest three for each feeling, two for alarm and inquiry). 150 places: suitable 47, neutral 59, wrong 44; with the feeling known 69, 76, 5. Distinct pictures fell from 84 to 61. One reader made the cards, the feelings and the verdicts, and gave the feeling by hand, so it is the best case. That shortlist never ran in production.
+- Feeling read by code from the facts: 36 of 42 on the posts it was written from, 7 of 22 and 6 of 24 on unseen news. It is only a hint; the creative call names the feeling.
+- Influence: of 35 published covers that name a taste reference and no base, 9 show it in the design (5 of them one picture), 5 took only an object, 21 show nothing. Cause: gate "Artwork 60/40" refuses a cover that names none.
+- Attribution over 50 posts: two flagged lines, both true hits, evening-2026-12-26-v2 slides 3 and 4 (lenders' proposals told as RBI weighing them; the fact pack dropped that RBI has committed to nothing).
+- The 15 test pictures: about $0.284, 10 first and 5 corrections, no failures or automatic retries, 10 used. The limits (3 cover pictures, 1 correction a slide, 2 a post, $0.20 a post) would have refused one.
+
 ## Reproduction
 Sixth round: trial-answers.json holds the three answers. Pass each through creative_director.extract, offered_ids, normalize and problems, and its strategy through inner_slides.plan.
 
@@ -221,9 +231,11 @@ Offline test before use: hide the newest third of the ratings, learn from the re
 Measured in the trial: creative tokens 2% lower, inside normal variation, and one inner picture in 18 saved, under $0.01 a post. The earlier estimate of $0.05 is withdrawn. Tokens level for the creative call, slightly lower for DeepSeek. The fourth round's 3% smaller input is an estimate from a fit, not a measured call.
 
 ## Risks
+Twelfth round: a story-led cover may name no saved picture when switch 30 is on, which loosens gate "Artwork 60/40" for that case; only correct tone cards help; variety falls; about 850 more input tokens in the creative call. Opus has never been asked in the new form.
 New templates may cause more layout repairs at first. Data-led posts can become a habit of their own and are cooler than the illustrated covers. Labels are one reader's judgement. Sample photos need licence and credit confirmed before any published use.
 
 ## Tests
+Twelfth round: On the final code 2,758 tests pass and one fails, test_lean_roles.py::test_switch_is_one_post, which fails on main too. carousel_replay.py cases 327 of 327, faults 17 of 17, sessions 10 pass and 1 fails (postmarket-2026-12-21-v2 slide 6), word for word as on main. rules_check passes.
 Ninth round: 137 tests of the brief, shortlist, looks, concept check, placement, forms, layouts, inner slides, totals and false refusals pass, two of them new for the drawings. All five patches apply together on main. The full suite was not run.
 Sixth round: 90 tests of the brief, the shortlist, the layouts and the inner slides pass after the corrections, two of them new. Fifth round: 92 new tests pass (39 for the shortlist and totals, 8 for the brief, 45 for the layouts and inner slides), and the existing cover_build tests with them. The earlier modules are also checked for having no caller and that no call is made. The full suite was not run: only new files were added. The samples of the first two rounds were rendered offline and checked by eye. Proposed: replay ten saved stories with all switches off (output must be identical), then one switch at a time on saved answers, then five stories old and new, which is paid (about $1.10) and needs Archit's approval.
 
