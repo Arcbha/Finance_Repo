@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "FAIL coordinator premarket-2026-12-29: 2 call(s), 2 problem(s) left — fix these lines only:",
+    "✗ Edition copy: slide 1: explain the Fed at first use",
+    "✗ Script rulebook: rulebook: BODY 3 needs a `REHOOK 2:` before it (§1)"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 73.8,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-29/facts.json": "7fd02a7fa74e2de02f2dcf323c63236a5b9422f7b9035418545a0434fab0db9a"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-29/carousel.json": "1843f629894fe7c2f824aeba30b22faa3a47c34a406e00d0d5736a200b11850c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-29/notes.md": "62c5697d06808f35a9faeb4ec8fedb400f6341ab406e5d545f49fd72230a2b08"
+  },
+  "at": "2026-12-29T01:44:35+00:00",
+  "req": "build-20261229-070250-premarket-2026-12-29",
+  "attempt": "52426562008.1"
+}
