@@ -109,8 +109,70 @@ Whether the cover and the inside hold as one post, distinct from basmati and ear
 
 Full suite: 2,860 pass, the one failure is also on main. Changes: E-624 and E-625 on the test branch.
 
-## Carousel 2 · evening-2026-12-29-v4 · banking
-Bank fraud cases fell by more than half in FY26 while the reported value rose 56%, because older cases were re-reported. Build: Actions run 52609456250, started 02:12 IST. In progress.
+## Carousel 2 · evening-2026-12-29-v4 · banking · COMPLETE, ready for your audit
+**Status 04:10 IST, 30 December: certified by the engine (audit PASS; last look: reader 5 of 5, desk PASS) with an accepted moving cover. Carousel 3 has not started and
+waits for your completed audit** in `learnings/codex-2026-12-30-2.md`. Please end that file with `AUDIT COMPLETE`.
+
+### 1. Readable review copy
+Unpublished, on the test branch only. No bookmark picture is in it.
+- [All eight slides](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slides-together.jpg) · [Instagram grid size](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/instagram-grid-size.jpg)
+- Single slides: [1](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slide-1.jpg) · [2](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slide-2.jpg) · [3](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slide-3.jpg) · [4](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slide-4.jpg) · [5](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slide-5.jpg) · [6](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slide-6.jpg) · [7](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slide-7.jpg) · [8](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slide-8.jpg)
+- Covers as first set: [c, the director's choice, still with its box](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/cover-option-c.jpg) · [a, not used](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/cover-option-a.jpg)
+- [Frames of the accepted cover clip](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/cover-clip-frames.jpg) · [slide 5's picture, first and corrected](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/slide-5-picture-first-and-corrected.jpg)
+- [Engine audit](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/audit.txt) · [confirmed facts](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/facts.md) · [review decisions](https://github.com/Arcbha/Finance_Repo/blob/d39d138146b231681b71267b0276e3d69742bcbf/studio/benchmarks/creative-trial/evidence/carousel-2/desk.md)
+
+### 2. Runs and economics, failed ones included
+| Run | IST | Ended | Tokens | Bought |
+| --- | --- | --- | --- | --- |
+| [52609456250](https://github.com/Arcbha/Finance_Repo/actions/runs/52609456250) | 02:12 | stopped at the plan after two Sol calls | 26,693 (Sol 23,847, DeepSeek 2,846) | $0.001 |
+| [52612912758](https://github.com/Arcbha/Finance_Repo/actions/runs/52612912758) | 02:31 | stopped at the first drawing: a count on the cover outside its fact | 36,835 (Opus 26,143, DeepSeek 10,692) | $0.140, two covers, five inner pictures |
+| [52619226233](https://github.com/Arcbha/Finance_Repo/actions/runs/52619226233) | 03:07 | ended needs-repair: one reader question, one false repetition alarm | 51,039 (Sonnet, first look and second look) | $0.081: the clip $0.045, slide 5 corrected, slide 3 again |
+| [52623126291](https://github.com/Arcbha/Finance_Repo/actions/runs/52623126291) | 03:31 | stopped: my trial script had not carried the finished slides to the new machine | 0 | $0 |
+| [52625877092](https://github.com/Arcbha/Finance_Repo/actions/runs/52625877092) | 03:47 | certified | 10,536 (Sonnet, one slide) | $0 |
+| **Whole post** | | **5 runs** | **125,103** (target 110,000, ceiling 170,000) | **$0.221** (pictures $0.176, clip $0.045) |
+
+Over the token target by 15,103: 12,000 is a second plan call and 10,536 a third look, and both faults are now closed offline. Slide 3 was bought twice ($0.018) because the cover it borrows
+its light from was exchanged and then restored. **Attempts are the weak number again: five.**
+
+### 3. Did your points on carousel 1 show in this build?
+| Point | Seen here |
+| --- | --- |
+| The review counts each picture | **Yes, first real proof.** It counted all five, found that slide 5 showed one card, not two on either side of a divide, called the point lost, and code bought one correction. The new picture has both |
+| Keep "reported" | Yes on the cover, slides 2, 3, 4, 5 and 6. The headline alone says "Bank fraud cases fall"; "Reported in FY26" is directly below |
+| Slides 2 and 3 add something | Partly. Slide 2 adds both amounts, slide 3 both counts. Slide 3's last line says the cover again |
+| Picture medium | Yes: photo, chart, photo, photo, collage, photo, photo |
+
+### 4. Words against the source
+All 14 printed figures stand in the Mint report on RBI's Report on Trend and Progress of Banking in India 2025-26; I checked each by hand. RBI's own annual report of May has slightly different provisional figures (₹48,021 crore,
+10,114 cases, 314 older cases worth ₹30,199 crore), which supports the story and shows why the source must be the December report. Two things the source says and the post does not:
+1. **Reported amounts are not losses**, and cover cases from ₹1 lakh. The first plan had a line in that sense; it was lost when code replaced a body.
+2. RBI says the payment figures of the two years may not be comparable. Slide 5 says the rules narrowed and that this helps explain the drop, but not that plainly.
+Also, 315 older cases make ₹30,364 crore of ₹48,379 crore, almost two thirds. Slide 4 gives the amount and never the share. That is the strongest single relation in the facts.
+
+### 5. Creative record
+- Planner's pair: "The reported fraud amount rose even as the number of cases reported fell." Tone: inquiry, then explain; the creative director agreed.
+- Six references offered: 20261128-191440-shots-07, 20261130-173110-shots-25, 20261207-172447-shots-28, 20261207-172447-shots-22, 20261130-173110-shots-36, 20261207-172447-shots-20.
+- Cover c, chosen, story-led, no reference used: the word "case" taken literally, two small suitcases and one trunk as tall as a building, full of old files. Cover a, not used: a torch on a shelf of files, with
+  the diagonal beam and the bar-like uprights of 20261130-173110-shots-25. **So in the finished post no saved artwork is visible**; the director judged that none showed "few against large".
+- Inside: suitcases return on slides 3 and 6 in new states; slides 4, 5 and 7 change to a ledger, a collage and threaded passbooks. Petrol, orange and orchid run through all.
+- The clip (door swings, light moves over the files) moved 19 % of the frame at its peak and was accepted at the first try.
+
+### 6. My own verdict, apart from the engine's
+The strongest of the three so far, and the first cover here that is funny, exact and readable at grid size at once. **Close to publishable; I would fix four things by hand first:**
+1. **Slide 6 exaggerates.** The right suitcase was ordered "nearly half again as tall" for a rise of 14 % (₹19,326 to ₹21,951 crore). The review confirmed the picture matches its order; nobody checked the order against the figures.
+2. Slide 5's picture is cut at top and bottom: beside three list lines it becomes a low strip.
+3. The two missing thoughts of section 4, and the two-thirds share on slide 4.
+4. Slide 7 leaves the story of re-reported loans for a payment tool, and slide 8 follows without an ending.
+
+### 7. Changed between the runs (test branch, behind the trial's switches unless marked)
+- E-626 (shared code): a missing second turning line is taken from the plan's own slide; a body that code handed to the slide writer is no fault of the planner's next answer.
+- E-627: a cover headline may be 80 to 92 px when a full-size one would hide the picture (Archit approved 80 px on 28 December); **the "Type ladder" gate allows that on the cover of a trial post only, please judge this one**.
+  The cover the insides were ordered for is never exchanged. A plain count on a cover brings its confirmed fact, if two words of its sentence stand in that fact (shared code). A body that repeats the second line gives way.
+- E-628 (shared code): "top band" in an element's name is a place, not a ribbon, so a folder is no longer "the same" as another post's bell. A list line never opens with the reader group. A picture beside a list is ordered as a strip (not proven in a build yet).
+
+### 8. What I would like you to judge
+Whether this cover is really distinct at grid size from carousel 1 and recent posts; whether the inside carries it; whether the 80 px exception is sound; and what must change before the tax carousel. My own plan
+before it starts: orders with a size relation are checked against the fact's own two figures (slide 6's fault).
 
 ## Carousel 3 · tax and investors (planned)
 Long-term capital gains tax collections reached ₹1.81 lakh crore in FY26 while short-term collections fell about 32%.
