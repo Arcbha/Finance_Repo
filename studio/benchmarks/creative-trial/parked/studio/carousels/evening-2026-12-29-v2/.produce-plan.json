@@ -1,0 +1,22 @@
+{
+  "step": "plan",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 53.0,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v2/facts.json": "6892ac7053fd50620ff7adcecb04dd1d6c41f587204212f9642413169b6e77ab"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v2/carousel.json": "bce5e3c021906cb0294e6f14ffdb8900b539bf26e047ec7dc35657f50ad6bf8f",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-29-v2/notes.md": "6e9295ce2bf36724086e61d6a6f4ce807dfecf65ddeb7363d1ae8d11d0aa64d0"
+  },
+  "at": "2026-12-29T11:52:46+00:00",
+  "req": "build-20261229-180000-evening-2026-12-29-v2",
+  "attempt": "52513737247.1"
+}

@@ -350,7 +350,7 @@ stages = [json.loads(l) for l in Path("/tmp/flash-stages.jsonl").read_text().spl
     if Path("/tmp/flash-stages.jsonl").is_file() else []
 row = {**deepseek_measurement(read("before.json"), read("after.json"),
                               sum(int(u.get(k) or 0) for k in ("input", "output", "cache_read", "cache_write")) or None),
-       "role": "flash-workers", "requests": u.get("requests"), "stages": len(stages),
+       "role": "flash-workers", "requests": u.get("requests"), **({"failed": u["failed"]} if u.get("failed") else {}), "stages": len(stages),
        "refused": u.get("refused", 0), "budget_tier": u.get("budget_tier"),
        "detail": {k: u.get(k) for k in ("input", "output", "cache_read", "cache_write")},
        # one compact row per stage (2026-12-10: only run totals were kept, so nobody could see which stage burned the tokens)
@@ -363,7 +363,7 @@ sys.path.insert(0, "engine")
 import edition_budget
 post = edition_budget.cost(u)
 print(f"Flash this run: ${post:.3f} (target ${edition_budget.target():.2f} a post — a yardstick, not a stop)")
-print(f"Flash workers: {len(stages)} stages · {row['requests']} calls · {row['tokens']} tokens · spend {row['spend']} {row['currency'] or ''}")
+print(f"Flash workers: {len(stages)} stages · {row['requests']} calls{f" ({sum(u['failed'].values())} ended in an error)" if u.get('failed') else ''} · {row['tokens']} tokens · spend {row['spend']} {row['currency'] or ''}")
 # visibility only, never a stop (E-106): long stages and Flash spend no stage row accounts for
 for s in stages:
     if (s.get("turns") or 0) > 120 or (s.get("est_usd") or 0) > 0.15:

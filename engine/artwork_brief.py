@@ -136,7 +136,8 @@ def both(slug, history=(), resting=(), out=None, alone=False, today=None):
     text, sheets = today or cd.brief(slug)
     mood, cards = artwork_tone.known(slug), artwork_tone.cards()
     steer = mood if mood["from"] == "plan" else {"mood": ""}      # words alone read an unseen story right about half the time: a hint, never a filter
-    got = shortlist.pick(shortlist.catalogue(), slug, shortlist.rj(d / "facts.json").get("facts", []), history, resting, mood=steer, cards=cards)
+    got = shortlist.pick(shortlist.catalogue(), slug, shortlist.rj(d / "facts.json").get("facts", []), history, resting, mood=steer, cards=cards,
+                         seen=shortlist.planned(shortlist.rj(d / "carousel.json")))
     if not got["pictures"]:                                  # nothing confirmed to match: the call keeps what it has today
         return {"old": (text, sheets), "new": (text, sheets), "shortlist": got}
     look = looks.offer(shortlist.confirmed(shortlist.rj(d / "facts.json").get("facts", [])))

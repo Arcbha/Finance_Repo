@@ -62,8 +62,11 @@ def tokens_of(receipt):
         d = m.get("detail") or att
         if m.get("tokens") is None and m.get("requests") == 0:      # the workers' row of a build that asked them nothing
             continue
+        lost = sum((m.get("failed") or {}).values())                # sent, never answered: a request, not a billed call (E-616)
+        if m.get("tokens") is None and lost and lost >= int(m.get("requests") or 0):
+            continue
         row = book.setdefault(model, dict.fromkeys(("calls", "requests", "tokens", *KINDS), 0))
-        row["calls"] += int(m.get("requests") or 1) if model == "deepseek" else 1
+        row["calls"] += int(m.get("requests") or 1) - lost if model == "deepseek" else 1
         row["requests"] += int(m.get("requests") or att.get("requests") or att.get("turns") or 1)
         if m.get("tokens") is None:
             unknown.append(f"{model} call without a token reading")
@@ -74,6 +77,16 @@ def tokens_of(receipt):
         if m.get("tokens_partial"):
             unknown.append(f"{model} reading is partial")
     return book, unknown
+
+
+def failed_of(receipt):
+    """{model: {status: count}} of the requests a provider answered with an error or not at all"""
+    out = {}
+    for m in receipt.get("measurements") or []:
+        for why, n in (m.get("failed") or {}).items():
+            by = out.setdefault(str(m.get("model") or "?"), {})
+            by[why] = by.get(why, 0) + int(n)
+    return out
 
 
 def repairs(rows):
@@ -100,7 +113,7 @@ def attempt(key, receipt, root):
            "path": "controller" if rows else "planner" if book else "none", "test": post_cost.is_test(key), "phase": receipt.get("phase") or "not recorded",
            "engine": receipt.get("engine"), "commit": receipt.get("commit"), "phases": receipt.get("phases"),
            "models": book, "tokens": sum(r["tokens"] for r in book.values()), "stages": {}, "repair_tokens": repairs(mine), "reviews": reviews(mine), "commands": None,
-           "usd": {}, "stopped": "", "began": "", "minutes": None, "reused": [], "unknown": unknown}
+           "usd": {}, "stopped": "", "began": "", "minutes": None, "reused": [], "unknown": unknown, **({"failed": bad} if (bad := failed_of(receipt)) else {})}
     try:
         full = run_report.report(key, root)
         got = run_report.measure(key, root, full)
@@ -158,7 +171,12 @@ def sums(rows):
     fp = [sum((a.get("first_pass") or [0, 0])[i] for a in rows) for i in (0, 1)]
     kinds = {k: sum(a.get("kind") == k for a in rows) for k in ("fresh", "rework", "continuation")}
     kinds["wait"] = sum(bool(a.get("waited")) for a in rows)
-    return {"attempts": len(rows), "requests": kinds["fresh"] + kinds["rework"] + sum(a.get("kind") is None for a in rows), "kinds": kinds,
+    lost = {}
+    for a in rows:
+        for m, by in (a.get("failed") or {}).items():
+            for why, n in by.items():
+                lost.setdefault(m, {})[why] = lost.setdefault(m, {}).get(why, 0) + n
+    return {**({"failed": lost} if lost else {}), "attempts": len(rows), "requests": kinds["fresh"] + kinds["rework"] + sum(a.get("kind") is None for a in rows), "kinds": kinds,
             "first_pass": fp, "first_pass_rate": round(fp[0] / fp[1], 3) if fp[1] else None,
             "tokens": sum(a["tokens"] for a in rows), "models": models, "stages": stages,
             "repair_tokens": sum(a["repair_tokens"] for a in rows), "reviews": [sum(a["reviews"][i] for a in rows) for i in (0, 1)], "usd": round(sum(usd), 4),
@@ -295,6 +313,8 @@ def table(t, title):
         out.append(f"| {m} | {r['tokens']:,}{' ✗' if r['tokens'] > goal else ''} | {goal:,} | {r['input']:,} | {r['cache_write']:,} | "
                    f"{r['cache_read']:,} | {r['output']:,} | {r['requests']} |")
     out.append(f"| **all** | {t['tokens']:,}{' ✗' if t['tokens'] > TARGET['total'] else ''} | {TARGET['total']:,} | | | | | |")
+    if t.get("failed"):
+        out.append("Failed requests, nothing billed: " + " · ".join(f"{m} {why} × {n}" for m, by in t["failed"].items() for why, n in by.items()))
     big = sorted(((n, s, m) for s, by in t["stages"].items() for m, n in by.items()), reverse=True)[:5]
     out += ["", "Most tokens: " + " · ".join(f"{s} ({m}) {n:,}" for n, s, m in big)] if big else []
     out.append(f"Repairs: {t['repair_tokens']:,} of them · whole reviews: {t['reviews'][0]} · rechecks: {t['reviews'][1]} · shell commands by a model: "

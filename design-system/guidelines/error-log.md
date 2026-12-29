@@ -4130,3 +4130,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: both readings, of the page and of its lower half, took the two rows for a part of the photo.
 - Rule: the foot of the slide is read once more alone, as one block of text, before the line is called missing.
 - Check: engine/test_second_round.py.
+
+## E-616 · 2026-12-29 · A post stopped on two words, and a place nobody had tied to the news passed
+- Symptom: evening-2026-12-29-v2 ended at its slide words. Slide 5's planned second line had 18 words where 16 fit; three paid rewrites had 20, 20 and 24. Slide 2 said buyers in West Asia pay more, "a full year after volumes held flat": no fact says who pays more, and flat volumes are this year's forecast. Two HTTP 500 answers were in no receipt.
+- Cause: the free cuts drop clauses or whole periods, or do nothing. Every word check reads words, not what a line ties together. The relay wrote its count only when tokens came back.
+- Rule: code shortens the planner's own line first and keeps every figure, period, hedge, direction, basis and source (switch 34_spare_words). A body line may tie a place, or a finished past, only to what one fact says of it; the plan's own line takes its place when that one is sound (35_fact_ties). A failed request is counted beside the billed ones. The planner names two facts a reader would not expect together and the story's own things (36_story_surprise). All three switches are off.
+- Check: engine/test_sentence_and_ties.py.

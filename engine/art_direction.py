@@ -113,6 +113,38 @@ def feeling_line(hint):
             f"- For {hint['mood']}: {artwork_tone.NEVER[hint['mood']]}.\n")
 
 
+ANGLE = "36_story_surprise"
+SURPRISE = '''
+Also add "surprise": {{"facts": ["F..", "F.."], "line": "<at most 16 words>"}} and "visuals": ["…"]. For the surprise, lay the confirmed facts side by side
+before you choose the angle: which two would a reader expect to move together, and don't? Sales up with tonnes flat, profit up with costs up, a price falling
+on good news. The cover question, the insight and the first body slide then follow that pair. Its line keeps each fact's own certainty (a forecast stays
+expected, a proposal proposed) and says that both are so, never that one causes the other unless a fact does. No such pair: leave "surprise" out, never
+force one. "visuals" = four to six plain nouns, in the singular, of things a camera could find in THIS story: its goods, its places, its tools, and for the two main ones
+the everyday family each belongs to (basmati, food; container ship, ship).
+'''
+
+
+def ask_angle(slug):
+    """two more keys in the answer the planner gives anyway"""
+    return SURPRISE.replace("{{", "{").replace("}}", "}") if on(ANGLE, slug) else ""
+
+
+def keep_angle(slug, plan, spec):
+    """a pair stands on two confirmed facts, and its line is no surer than they are; anything else is dropped, never a reason to ask again"""
+    if not on(ANGLE, slug):
+        return
+    spec["visuals"] = [str(v).strip().lower()[:30] for v in plan.get("visuals") or [] if isinstance(v, str) and v.strip()][:6]
+    got = plan.get("surprise") if isinstance(plan.get("surprise"), dict) else {}
+    path = ROOT / "studio/carousels" / slug / "facts.json"
+    pack = {f.get("id"): f for f in (json.loads(path.read_text()).get("facts") or [] if path.is_file() else []) if f.get("status") == "OK"}
+    ids, line = list(dict.fromkeys(got.get("facts") or [])), " ".join(str(got.get("line") or "").split())
+    if len(ids) == 2 and all(i in pack for i in ids) and line:
+        import claims
+        ahead = any(claims.FORECAST.search(str(pack[i].get("text"))) for i in ids)
+        if not ahead or claims.HEDGE.search(line):
+            spec["surprise"] = {"facts": ids, "line": line}
+
+
 def ask_feeling(slug):
     """one more key in the answer the planner gives anyway: no call of its own, and never a reason to ask the planner again"""
     if not on(APPROACHES, slug):

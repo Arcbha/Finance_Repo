@@ -524,6 +524,10 @@ def own_checks(spec, nums, pack, allowed):
         articles = list(fact_pack.source_texts(spec["slug"]).values())
         for n in nums:
             bad.setdefault(n, []).extend(claims.stronger(sl[n - 1], articles))
+        import fact_ties
+        if post_budget.phase_on(fact_ties.SWITCH, spec["slug"]):
+            for n in nums:
+                bad.setdefault(n, []).extend(fact_ties.slide(sl[n - 1], facts_file(spec["slug"]), articles))
         bad = {n: p for n, p in bad.items() if p}
     return bad
 
@@ -990,6 +994,47 @@ def tight(x):
     for pat, new in TIGHT:
         x = pat.sub(new, x)
     return x[:1].upper() + x[1:]
+
+
+def ties(slug, spec, n, articles):
+    import fact_ties
+    if post_budget.phase_on(fact_ties.SWITCH, slug) and fact_ties.own_line(spec["slides"][n - 1], facts_file(slug), articles):
+        return ["the body tied what no fact ties, the plan's own line takes its place"]
+    return []
+
+
+def facts_file(slug):
+    """the confirmed facts with what stands beside them (background, why, compare)"""
+    try:
+        return [f for f in json.loads((folder(slug) / "facts.json").read_text()).get("facts") or [] if f.get("status") == "OK"]
+    except (OSError, ValueError):
+        return []
+
+
+def fitted_deks(slug, spec, nums, check):
+    """a planned dek left to the writer for its length alone keeps the planner's words, shorter, with nothing it says lost
+    (engine/short_sentences.py) → what changed. The writer then writes the body only, and answers already paid for are judged under it"""
+    import grammar
+    import short_sentences
+    done = []
+    for n in nums if post_budget.phase_on(short_sentences.SWITCH, slug) else ():
+        s = spec["slides"][n - 1]
+        ask = (s.get("reword") or {}).get("dek") or []
+        was = str(s.get("dek") or "")
+        if not was or not ask or not all("a dek sentence of" in str(x) for x in ask) or not s.get("lockedCopy"):
+            continue
+        new = short_sentences.fit_dek(was, grammar.DEK_SENT_WORDS, s.get("heading") or "", short_sentences.printed(spec["slides"], (n, "dek")))
+        if not new or new == was:
+            continue
+        before = check(n) or []
+        s["dek"] = new
+        if [x for x in check(n) or [] if x not in before and "in a sentence of the body" not in x]:      # a group the body has yet to name is the writer's
+            s["dek"] = was
+            continue
+        s["lockedCopy"]["dek"] = new
+        s["reword"] = {k: v for k, v in s["reword"].items() if k != "dek"}
+        done.append(f"slide {n}: the planner's dek fits in fewer words, nothing it says lost: {new}")
+    return done
 
 
 def shorter_rows(n, s, check):
@@ -1530,7 +1575,7 @@ def put_right(slug, spec, nums, pack, allowed):
     attempt(lambda: plain_terms(slug, spec, pack, allowed))
     for n in sorted(bad):
         told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
-        for step in (lambda n=n: free_place(spec, n), lambda n=n: claims.set_right(spec["slides"][n - 1], pack), lambda n=n, t=told: claims.settle(spec["slides"][n - 1], articles, t),
+        for step in (lambda n=n: ties(slug, spec, n, articles), lambda n=n: free_place(spec, n), lambda n=n: claims.set_right(spec["slides"][n - 1], pack), lambda n=n, t=told: claims.settle(spec["slides"][n - 1], articles, t),
                      lambda n=n: heading_echo(spec["slides"][n - 1]),
                      lambda n=n: settle_words.polish(spec, [n], lambda k: look().get(k, []), lambda k: look().get(k, []))):
             if n in bad:
@@ -1706,6 +1751,22 @@ def size_from_fact(spec, n, pack, faults):
     return False
 
 
+def written_before(slug, todo, pack, allowed, ask_fn=None):
+    """what a whole-post run does once its own slides are finished → the stage's exit code"""
+    # a whole-post run checks the slides it did not write too, as the copy stage will: a rule that reads two slides (the closing
+    # headline's figure, E-219) can refuse a slide finished earlier, and the copy stage then stopped the build (test 33, E-224)
+    spec = load(slug)
+    done = [n for n in open_slides(spec, None, overwrite=True) if n not in todo and spec["slides"][n - 1].get("builtBy") == "slide_build"]
+    if mended := put_right(slug, spec, done, pack, allowed):
+        print("\n".join(f"put right by code: {x}" for x in mended))
+        save(slug, spec)
+    stale = sorted(check_all(spec, done, pack, allowed))
+    if stale:
+        print(f"slide(s) {', '.join(map(str, stale))} written before are refused now: written again")
+        return plan(slug, nums=stale, ask_fn=ask_fn)
+    return 0
+
+
 def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     spec = load(slug)
     coordinated = prepared(spec)
@@ -1745,6 +1806,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         print("no open slides (every composable slide has its heading and passes; --overwrite to redo)")
         return 0
     brief = briefs(slug)
+    for x in fitted_deks(slug, spec, todo, lambda n: check_all(spec, [n], pack, allowed).get(n)):
+        print(f"put right by code: {x}")
     for x in bracket_jargon(spec, lambda n: check_all(spec, [n], pack, allowed).get(n, []), deks=True):       # first, so the writer's room counts it
         print(f"wording put right by code: {x}")
     for n in todo:
@@ -1830,7 +1893,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
             save(slug, spec)
             log_row(slug, "slide-build", 0, used, "ok", f"{len(start)} slide(s) from earlier answers")
             print("0 DeepSeek call(s) → carousel.json")
-            return 0
+            return 0 if nums else written_before(slug, sorted(start), pack, allowed, ask_fn)
         for n in todo:
             if n in long and open_dek(spec["slides"][n - 1], long[n]):
                 print(f"slide {n}: an earlier attempt's bodies were too long under this dek, so the dek is asked for again, shorter")
@@ -1915,17 +1978,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     print(f"{calls} DeepSeek call(s), {used['input']} in / {used['output']} out → carousel.json"
           + (f"\nSTILL FAILING (repair.py / a fix stage takes these): {notes}" if fails else ""))
     if not fails and not nums:
-        # a whole-post run checks the slides it did not write too, as the copy stage will: a rule that reads two slides (the closing
-        # headline's figure, E-219) can refuse a slide finished earlier, and the copy stage then stopped the build (test 33, E-224)
-        spec = load(slug)
-        done = [n for n in open_slides(spec, None, overwrite=True) if n not in todo and spec["slides"][n - 1].get("builtBy") == "slide_build"]
-        if mended := put_right(slug, spec, done, pack, allowed):
-            print("\n".join(f"put right by code: {x}" for x in mended))
-            save(slug, spec)
-        stale = sorted(check_all(spec, done, pack, allowed))
-        if stale:
-            print(f"slide(s) {', '.join(map(str, stale))} written before are refused now: written again")
-            return plan(slug, nums=stale, ask_fn=ask_fn)
+        return written_before(slug, todo, pack, allowed, ask_fn)
     return 0 if not fails else 3
 
 

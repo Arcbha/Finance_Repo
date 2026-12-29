@@ -41,6 +41,7 @@ import event_words  # noqa: E402
 import fig_meaning  # noqa: E402
 import paid_calls  # noqa: E402
 import post_budget  # noqa: E402
+import short_sentences  # noqa: E402
 import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
 import edition_plan  # noqa: E402  (what a deep dive or post-market plan carries beyond this one; nothing for other editions)
 
@@ -339,9 +340,10 @@ LEAD = re.compile(r"^(?:After|Before|By|On|In|At|With|During|Since) [^,\d]{3,40}
 REASON = re.compile(r"(?<!such)(?<!much)(?<!many)(?<!same)(?<!known) (?:as|because|while|after) [^,.;\d]{12,}(?=[.]?$)")
 
 
-def short_deks(plan, problems, again):
+def short_deks(plan, problems, again, slug=""):
     """a dek sentence past its 16 words loses its last side clause, or becomes two sentences where it joins two. Test 45's plan was refused
     after two Sol calls with a 19-word sentence as one of two problems (E-264). again(plan) → the problems; kept only when nothing new opens"""
+    import grammar
     import slide_build
     for n in [int(m[1]) for m in map(LONG_DEK.match, problems) if m]:
         x = next((s for s in plan["slides"] if s.get("n") == n), None)
@@ -355,6 +357,10 @@ def short_deks(plan, problems, again):
                 tries.append(t[lead.end()].upper() + t[lead.end() + 1:])
             if len(cut := REASON.sub("", t).split()) >= 6:
                 tries.append(" ".join(cut))
+        if post_budget.phase_on(short_sentences.SWITCH, slug):                  # nothing it says lost comes before a clause cut off (E-616)
+            fit = short_sentences.fit_dek(sents[i], grammar.DEK_SENT_WORDS, x.get("heading") or "", short_sentences.printed(plan["slides"], (plan["slides"].index(x) + 1, "dek")),
+                                          3 - len(sents))
+            tries = [t for t in (fit,) if t] + tries
         for m in JOINT.finditer(one) if len(sents) == 1 else ():
             tries.append(one[:m.start()] + ". " + one[m.end()].upper() + one[m.end() + 1:])
         for t in tries:
@@ -601,7 +607,7 @@ def local_repairs(plan, problems, n, notes, slug, skeleton):
                 plan, problems = trial, now
                 break
     if any(map(LONG_DEK.match, problems)):
-        plan, problems = short_deks(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
+        plan, problems = short_deks(plan, problems, lambda p: validate(p, n, notes, slug, skeleton), slug)
     plan, problems = cover_dek(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
     plan, problems = legal_once(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
     if any("slide 3's follow line repeats the last slide's head" in p for p in problems):      # "… order updates" beside "… earnings updates" (E-464)

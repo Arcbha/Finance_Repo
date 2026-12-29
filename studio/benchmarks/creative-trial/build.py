@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""One complete, unpublished production build with the four creative switches on for that post only (Archit, 29 December 2026).
+"""One complete, unpublished production build with the creative switches on for that post only (Archit, 29 December 2026).
 
-    build.py setup              on the build machine only: declares the post in every usual switch and in the four creative ones, and
+    build.py setup              on the build machine only: declares the post in every usual switch and in the creative ones, and
                                 writes its one build request. Nothing of this is ever committed.
-    build.py resume             the same, then the parked request and its records of 16:54 IST are put back (DeepSeek answered HTTP 500 to the
-                                first request, before any model had answered; production parks such a request and continues it)
+    build.py park <record>      here, from the last build's record: what a continuation needs goes to parked/ (the post, its paid answers, its
+                                receipts, so that every earlier token and cent still counts)
+    build.py resume             setup, then parked/ is put back; the finished stages are skipped by their own fingerprints
     build.py loop               engine/studio_run.sh, and again each time the provider parks the request, at the time the engine names
     build.py collect <dir>      copies everything the build changed, finished or not, and its receipts; no login file ever
 
@@ -24,10 +25,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "engine"))
 SLUG = "evening-2026-12-29-v2"
-REQUEST = "build-20261229-180000-" + SLUG
+REQUEST = "build-20261229-213000-" + SLUG          # a new request is an ask to try again, as production's Retry is; the first was -180000-
+CAPS = {"tokens": 170_000, "usd": 0.60}              # Archit, 29 December 21:03 IST, for this post alone; the targets stay 110,000 and $0.20
 LINK = ("https://economictimes.indiatimes.com/news/economy/agriculture/india-basmati-rice-export-revenue-seen-rising-18-20-despite-"
         "west-asia-disruptions/articleshow/137134866.cms")
-SWITCHES = ("30_creative_approaches", "31_inner_settings", "32_cover_placement", "33_attribution")
+SWITCHES = ("30_creative_approaches", "31_inner_settings", "32_cover_placement", "33_attribution", "34_spare_words", "35_fact_ties")
 ROUTING = ROOT / "studio/model-routing.json"
 QUEUE = ROOT / "studio/schedule/build"
 SECRET = re.compile(rb"sk-ant-|\"?(?:access|refresh|id)_token\"?\s*[:=]\s*\"|github_pat_|ghs_[A-Za-z0-9]{20}")
@@ -56,14 +58,45 @@ def setup():
     print("ready:", REQUEST)
 
 
-def resume():
-    setup()
-    for f in (HERE / "parked").rglob("*"):
-        if f.is_file():
-            to = ROOT / f.relative_to(HERE / "parked")
+RECEIPTS = ("studio/carousel-usage.json", "studio/model-usage/2026-12.json")
+
+
+def park(record):
+    record, box = Path(record) / "repo", HERE / "parked"
+    shutil.rmtree(box, ignore_errors=True)
+    for name in ("studio/carousels", "news/inbox", "studio/editor-assets", "studio/posters"):
+        for d in sorted((record / name).glob(SLUG + "*")):
+            shutil.copytree(d, box / name / d.name, ignore=shutil.ignore_patterns("artwork-shortlist.jpg", "taste-sheet.jpg", "__pycache__", "frames"))
+    for f in [*record.glob(f"studio/jobs/{SLUG}*"), *record.glob(f"studio/readiness/{SLUG}*"), *record.glob(f"studio/schedule/build/*{SLUG}.json")]:
+        if f.stem != REQUEST:
+            to = box / f.relative_to(record)
             to.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, to)
-    print("parked request put back:", json.loads((QUEUE / f"{REQUEST}.json").read_text())["status"])
+    rows = {name: {k: r for k, r in json.loads((record / name).read_text())["runs"].items() if SLUG in k} for name in RECEIPTS}
+    (box / "receipts.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
+    print({k: list(v) for k, v in rows.items()})
+
+
+def resume():
+    box = HERE / "parked"
+    for f in box.rglob("*"):
+        if f.is_file() and f.name != "receipts.json":
+            to = ROOT / f.relative_to(box)
+            to.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, to)
+    for name, rows in json.loads((box / "receipts.json").read_text()).items():
+        whole = json.loads((ROOT / name).read_text())
+        whole["runs"].update(rows)
+        (ROOT / name).write_text(json.dumps(whole, indent=1, ensure_ascii=False) + "\n")
+    setup()
+    print("so far:", spent())
+
+
+def spent():
+    """every run of this post, failed ones too"""
+    import token_ledger
+    life = token_ledger.post(SLUG)["lifetime"]
+    return {"tokens": life["tokens"], "usd": round(life["usd"], 4), "attempts": life["attempts"]}
 
 
 def run_files():
@@ -105,7 +138,12 @@ def loop(hours=1.9, runs=6):
             f.unlink()
         r = json.loads(request.read_text())
         print(f"run {n}: exit {rc}, {r['status']}", flush=True)
+        now = spent()
+        print("whole post:", now, flush=True)
         if r["status"] != "limited":
+            return
+        if any(now[k] >= v for k, v in CAPS.items()):
+            print("the ceiling Archit set for this post is reached:", CAPS)
             return
 
 
@@ -131,4 +169,4 @@ def collect(out):
 
 
 if __name__ == "__main__":
-    {"setup": setup, "resume": resume, "loop": loop, "collect": collect}[sys.argv[1]](*sys.argv[2:])
+    {"setup": setup, "park": park, "resume": resume, "loop": loop, "collect": collect}[sys.argv[1]](*sys.argv[2:])

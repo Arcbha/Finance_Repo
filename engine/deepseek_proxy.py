@@ -5,7 +5,8 @@ build and keep Claude only for words").
 Claude Code runs as the coordinator with ANTHROPIC_BASE_URL=http://127.0.0.1:<port>; this relay forwards to DeepSeek's
 Anthropic-compatible API (studio/model-routing.json `primary.base_url`) and adds the key itself, so the coordinator, its Bash and
 anything a news article could talk it into never see DEEPSEEK_API_KEY (the same reason the role server holds the other keys).
-It also adds up the tokens of every reply (streamed or not) into <usage.json>: {requests, input, output, cache_read, cache_write}.
+It also adds up the tokens of every reply (streamed or not) into <usage.json>: {requests, input, output, cache_read, cache_write,
+failed: {status: count}}. requests = every one sent; failed = those among them that came back as an error or not at all (E-616).
 The post budget (editor 2026-12-18, engine/post_budget.py): when enforcement is enabled and SLUG set, every request is checked before it is sent: the post's
 spend in earlier runs (billed) + this run's (calibrated) + a reservation for every request in flight + this request's conservative
 estimate. Past the ceiling, or an optional request (header x-rm-essential: 0) past the essential mark, the relay answers HTTP 402
@@ -49,6 +50,14 @@ def add(usage):
         USAGE["cache_read"] += int(usage.get("cache_read_input_tokens") or 0)
         USAGE["cache_write"] += int(usage.get("cache_creation_input_tokens") or 0)
         USAGE["est_usd"] = round(spent(), 4)
+        OUT.write_text(json.dumps(USAGE) + "\n")
+
+
+def failed(why):
+    """a request the provider answered with an error, or not at all: counted beside the billed tokens, never as one of them"""
+    with LOCK:
+        USAGE.setdefault("failed", {})
+        USAGE["failed"][str(why)] = USAGE["failed"].get(str(why), 0) + 1
         OUT.write_text(json.dumps(USAGE) + "\n")
 
 
@@ -112,9 +121,13 @@ class Relay(BaseHTTPRequestHandler):
                     OUT.write_text(json.dumps(USAGE) + "\n")
                     return self._refuse(why)
             with LOCK:
-                USAGE["requests"] += 1
+                USAGE["requests"] += 1               # written when it leaves: one that ends in a server error was never in the receipts
+                OUT.write_text(json.dumps(USAGE) + "\n")
         try:
             self._forward(body)
+        except OSError as e:                          # no answer at all: a cut line or a time-out
+            failed(type(e).__name__)
+            raise
         finally:
             if hold:
                 with LOCK:
@@ -126,6 +139,8 @@ class Relay(BaseHTTPRequestHandler):
         conn = HTTPSConnection(TARGET.hostname, TARGET.port or 443, timeout=600)
         conn.request(self.command, TARGET.path.rstrip("/") + self.path, body=body, headers=headers)
         r = conn.getresponse()
+        if r.status >= 400:
+            failed(r.status)
         self.send_response(r.status)
         stream = "text/event-stream" in (r.getheader("content-type") or "")
         for k, v in r.getheaders():

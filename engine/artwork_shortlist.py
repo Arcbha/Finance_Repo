@@ -44,7 +44,7 @@ STORY = {
     "rise": r"r[io]se\w*|risen|gain\w*|jump\w*|record high|surg\w+|climb\w*|rebound\w*|grew|added|accelerat\w+|doubled|up \d\S*",
     "money": r"ipo|dividends?|payouts?|buyback|refunds?|loans?|reserves|raise\w* (?:up to )?(?:rs|₹|\$)|budget|allocation|deficit",
     "risk": r"probe\w*|fraud|resign\w*|default\w*|war|penalt\w+|breach\w*|broke \w+ rules|scrutiny|volatil\w+|shock\w*",
-    "deal": r"truce|merger|acqui\w+|agree\w*|pact|tariffs?|exports?|treaty|stake sale|joint venture",
+    "deal": r"truce|merger|acqui\w+|agree\w*|pact|tariffs?|treaty|stake sale|joint venture",
     "policy": r"rbi|sebi|fed|federal reserve|government|parliament|ministry|tax\w*|rules?|repo|regulator|legislation|bill",
     "people": r"chairman|managing director|ceo|founder|family|daughter|son|secretary|director",
     "compare": r"versus|more than|compared|surpass\w*|instead of|while|against",
@@ -54,7 +54,7 @@ STORY = {
 # computer sense as well (cloud, key, chart, card, field) are left out
 SUBJECT = {
     "gold": r"gold|bullion", "car": r"cars?|suvs?|passenger vehicles?", "bus": r"bus(?:es)?", "train": r"trains?|railways?|rail", "motorcycle": r"motorcycles?|two-wheelers?",
-    "robot": r"robots?|robotics", "medicine": r"medicines?|pharma\w*|drugmakers?", "food": r"foods?|restaurants?|snacks?", "farmer": r"farmers?|crops?|harvests?",
+    "robot": r"robots?|robotics", "medicine": r"medicines?|pharma\w*|drugmakers?", "food": r"foods?|restaurants?|snacks?|rice|basmati|wheat|flour|sugar|tea|coffee|spices?|edible oils?|grains?", "farmer": r"farmers?|crops?|harvests?|paddy|farms?",
     "flower": r"flowers?|florists?", "cricket": r"cricket\w*|ipl", "sport": r"sports?|sportswear", "parliament": r"parliament|congress|senate", "election": r"elections?|polls|voters?",
     "family": r"family|daughter|brothers?|heirs?", "stamp": r"stamps?|postal|india post", "game": r"gaming|video games?", "toy": r"toys?", "musician": r"concerts?|music", "theatre": r"cinemas?|multiplex\w*|theatres?",
     "circus": r"circus", "war": r"war|army|defence orders?", "bridge": r"bridges?", "crowd": r"crowds?", "drink": r"beverages?|soft drinks?|beer|liquor", "takeaway": r"food delivery|takeaways?",
@@ -89,25 +89,41 @@ def story_types(texts):
     return [k for k, v in sorted(n.items(), key=lambda kv: -kv[1]) if v][:4]
 
 
-def subjects(texts):
-    """things the story is about: named in the first fact or in two facts. One passing mention is not a subject"""
+def planned(spec):
+    """what the planner said a picture of this story would show: its own nouns (switch 36_story_surprise), then the subject it gave each slide"""
+    return [*(spec.get("visuals") or []), *(str((s.get("picture") or {}).get("subject") or "") for s in spec.get("slides") or [] if isinstance(s.get("picture"), dict))]
+
+
+GENERIC = {"line", "table", "hand", "circle", "number", "people", "form", "plant", "sign", "room", "box", "chart", "product", "letter", "night", "face"}      # a factory is a plant
+
+
+def shown_in(seen, tags):
+    """the library's own tags that the planner's pictures name: no dictionary stands between them. Named twice, or among the plain nouns, it counts"""
+    n = Counter(t for x in seen for t in tags if t not in GENERIC and re.search(rf"\b(?:{SUBJECT.get(t, re.escape(t))}|{re.escape(t)}(?:s|es)?)\b", x.lower()))
+    return [t for t, k in n.most_common() if k > 1 or any(t == x.strip() for x in seen)]
+
+
+def subjects(texts, seen=(), tags=()):
+    """things the story is about: named in the first fact or in two facts, or in the pictures the planner asked for. One passing mention is
+    not a subject"""
     out = []
     for thing, p in SUBJECT.items():
         hits = [i for i, t in enumerate(texts) if re.search(rf"\b(?:{p})\b", t.lower())]
         if hits and (hits[0] == 0 or len(hits) > 1):
             out.append((len(hits) + (hits[0] == 0), thing))
-    return [t for _, t in sorted(out, key=lambda x: -x[0])]
+    out = [t for _, t in sorted(out, key=lambda x: -x[0])]
+    return out + [t for t in shown_in(seen, tags) if t not in out]
 
 
 # ---------------------------------------------------------------- the six
-def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None):
+def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None, seen=()):
     """rows = the catalogue · facts = facts.json's list · history = earlier shortlists, oldest first, each a list of ids ·
     resting = compositions of the last covers · mood + cards = engine/artwork_tone.py: a picture whose personality is wrong for the story is
     not offered at all, and one whose personality carries it comes first. Without them nothing here changes"""
     texts = confirmed(facts)
     if not texts:
         return {"slug": slug, "types": [], "subjects": [], "pictures": [], "compositions": compositions(resting), "note": "no confirmed fact: nothing to match"}
-    types, things = story_types(texts), subjects(texts)
+    types, things = story_types(texts), subjects(texts, seen, sorted({t for r in rows for t in r.get("shows", [])}))
     shown = Counter(i for ids in history for i in ids)
     ago = {i: n for n, ids in reversed(list(enumerate(reversed(list(history)[-RESTS:]), 1))) for i in ids}      # shortlists since it was last shown
     medium_of = {r["id"]: r.get("medium", "") for r in rows}

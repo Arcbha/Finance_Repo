@@ -1,0 +1,308 @@
+{
+ "studio/carousel-usage.json": {
+  "build-20261229-180000-evening-2026-12-29-v2:2": {
+   "at": "2026-12-29T17:23:26+05:30",
+   "slug": "evening-2026-12-29",
+   "title": "Basmati export revenue seen rising 18-20% despite West Asia disruptions",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-continuation",
+   "source": "chat",
+   "phase": "continuation",
+   "status": "limited",
+   "measurements": [
+    {
+     "model": "sol",
+     "tokens": 11277,
+     "session_pct": null,
+     "tokens_partial": false,
+     "attempt": {
+      "input": 6444,
+      "cache_read": 2816,
+      "output": 2017,
+      "reasoning": 215,
+      "turns": 1,
+      "tool_calls": 0
+     },
+     "role": "editorial-coordinator"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": 0,
+     "reading": "measured",
+     "resets_at": "2026-12-29T12:14:53+00:00",
+     "observed_models": [
+      "sol"
+     ]
+    },
+    {
+     "model": "deepseek",
+     "tokens": 9712,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 3,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 4670,
+      "output": 2994,
+      "cache_read": 2048,
+      "cache_write": 0
+     },
+     "per_stage": []
+    }
+   ],
+   "commit": "9c2d867dd7",
+   "engine": "acf86bfb90",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  },
+  "build-20261229-180000-evening-2026-12-29-v2:3": {
+   "at": "2026-12-29T17:34:09+05:30",
+   "slug": "evening-2026-12-29",
+   "title": "Basmati export revenue seen rising 18-20% despite West Asia disruptions",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-continuation",
+   "source": "chat",
+   "phase": "continuation",
+   "status": "failed",
+   "measurements": [
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "unavailable"
+    },
+    {
+     "model": "deepseek",
+     "tokens": 1946,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 1,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 187,
+      "output": 95,
+      "cache_read": 1664,
+      "cache_write": 0
+     },
+     "per_stage": []
+    }
+   ],
+   "commit": "9c2d867dd7",
+   "engine": "acf86bfb90",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  }
+ },
+ "studio/model-usage/2026-12.json": {
+  "build-20261229-180000-evening-2026-12-29-v2:2": {
+   "at": "2026-12-29T17:23:26+05:30",
+   "slug": "evening-2026-12-29",
+   "title": "Basmati export revenue seen rising 18-20% despite West Asia disruptions",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-continuation",
+   "source": "chat",
+   "phase": "continuation",
+   "status": "limited",
+   "measurements": [
+    {
+     "model": "sol",
+     "tokens": 11277,
+     "session_pct": null,
+     "tokens_partial": false,
+     "attempt": {
+      "input": 6444,
+      "cache_read": 2816,
+      "output": 2017,
+      "reasoning": 215,
+      "turns": 1,
+      "tool_calls": 0
+     },
+     "role": "editorial-coordinator"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": 0,
+     "reading": "measured",
+     "resets_at": "2026-12-29T12:14:53+00:00",
+     "observed_models": [
+      "sol"
+     ]
+    },
+    {
+     "model": "deepseek",
+     "tokens": 9712,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 3,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 4670,
+      "output": 2994,
+      "cache_read": 2048,
+      "cache_write": 0
+     },
+     "per_stage": []
+    }
+   ],
+   "commit": "9c2d867dd7",
+   "engine": "acf86bfb90",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  },
+  "build-20261229-180000-evening-2026-12-29-v2:3": {
+   "at": "2026-12-29T17:34:09+05:30",
+   "slug": "evening-2026-12-29",
+   "title": "Basmati export revenue seen rising 18-20% despite West Asia disruptions",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-continuation",
+   "source": "chat",
+   "phase": "continuation",
+   "status": "failed",
+   "measurements": [
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "unavailable"
+    },
+    {
+     "model": "deepseek",
+     "tokens": 1946,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 1,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 187,
+      "output": 95,
+      "cache_read": 1664,
+      "cache_write": 0
+     },
+     "per_stage": []
+    }
+   ],
+   "commit": "9c2d867dd7",
+   "engine": "acf86bfb90",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  }
+ }
+}
