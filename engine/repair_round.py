@@ -1796,6 +1796,18 @@ def without_note(dek, who, slug):
     return dek[m.end()].upper() + dek[m.end() + 1:]
 
 
+def without_label(lines_, who, slug):
+    """"For digital payment users, these FY26 cases involved ₹29 crore." under a rule about frauds on banks: the reader could not tell whose money it was,
+    and the review's next line put the same group in front as a label (evening-2026-12-29-v4, E-628). A list line never opens with the group: its own
+    thought is the line → the lines, or [] when there is nothing to do"""
+    import art_direction
+    if not who or not isinstance(lines_, list) or not art_direction.on(art_direction.APPROACHES, slug):
+        return []
+    pat = re.compile(rf"(?:For (?:the )?{re.escape(who)}[,:]|{re.escape(who)}:)\s+(?=\S)", re.I)
+    out = [x[m.end()].upper() + x[m.end() + 1:] if isinstance(x, str) and (m := pat.match(x)) else x for x in lines_]
+    return out if out != lines_ and all(len(str(x).split()) > 3 for x in out) else []
+
+
 def group_inside(dek, who, spec=None, n=0):
     """the review's own "For Indian pharma investors: Lupin Ltd keeps serving Brazil …" with the group inside the sentence, as the who
     rule wants it. The line was right and was refused for its opening alone, twice, so the reader's question stood through three looks
@@ -1908,6 +1920,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
             patch = {**patch, "dek": f"For {who}, {rest[0].lower() + rest[1:] if small else rest}"}
         if theirs and isinstance(patch.get("dek"), str) and (rest := without_note(patch["dek"], who, spec.get("slug") or "")):
             patch, s["whoTold"] = {**patch, "dek": rest}, True
+        if theirs and (rest := without_label(patch.get(body), who, spec.get("slug") or "")):
+            patch, s["whoTold"] = {**patch, body: rest}, True
         if theirs and isinstance(patch.get("dek"), str):
             patch = {**patch, "dek": group_inside(patch["dek"], who, spec, n)}
             if s.get("type") == "end":

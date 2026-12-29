@@ -352,3 +352,25 @@ def test_a_body_that_repeats_the_second_line_gives_way(monkeypatch):
     spec = {"slides": [{}, slide(), {}]}
     assert not ad.fresh_copy("x", spec, lambda n: seen.append(1) or (["refused"] if len(seen) > 1 else []))
     assert "re-examined" in spec["slides"][1]["copy"][0]
+
+
+# ---------------------------------------------------------------- E-628: the last look at evening-2026-12-29-v4
+
+def test_a_place_on_the_slide_is_no_shape_of_the_picture():
+    import sameness as s
+    assert s.anchor("hanging brass bell rung by two hands amid applauding staff, top band, slide 5") is None
+    assert s.anchor("parked airliner at an airport, photo band") is None
+    assert s.anchor("speed streaks across the ground") == "streak" == s.anchor("folder, phone and card on a striped band, foot")
+
+
+def test_a_list_line_never_opens_with_the_group(monkeypatch):
+    import repair_round as rr
+    who = "digital payment users"
+    monkeypatch.setattr(ad, "on", lambda name, slug: True)
+    assert rr.without_label(["Digital payment users: the FY26 frauds against banks involved ₹29 crore.", "A year earlier: 13,332 cases."], who, "x") == \
+        ["The FY26 frauds against banks involved ₹29 crore.", "A year earlier: 13,332 cases."]
+    assert rr.without_label(["For digital payment users, these FY26 cases involved ₹29 crore."], who, "x") == ["These FY26 cases involved ₹29 crore."]
+    assert rr.without_label(["Digital payment users lost ₹29 crore."], who, "x") == [] and rr.without_label("a para", who, "x") == []
+    assert rr.without_label(["For digital payment users, less risk."], who, "x") == []
+    monkeypatch.setattr(ad, "on", lambda name, slug: False)
+    assert rr.without_label(["For digital payment users, these FY26 cases involved ₹29 crore."], who, "x") == []

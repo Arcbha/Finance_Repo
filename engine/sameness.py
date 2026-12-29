@@ -112,7 +112,7 @@ HOUR = re.compile(r"\b(?:at|by|before|against|under|in) (?:an? |the )?(?:early |
 
 def anchor(phrase):
     """an element's defining concept: the first specific shape word in its name (sun, coin, dial, glow, skyline, portrait…)"""
-    for w in re.findall(r"[a-z][a-z\-]*", HOUR.sub(" ", phrase.lower())):
+    for w in re.findall(r"[a-z][a-z\-]*", ZONE.sub(r"\1zone", HOUR.sub(" ", phrase.lower()))):      # "…, top band" is a place, as concepts() reads it (E-628)
         c = W2C.get(w) or W2C.get(stem(w))
         if c and c not in GENERIC and c not in SOFT:
             return c
