@@ -7,11 +7,11 @@ category: editorial
 main_commit: f0d06a051f4864013d47f0e577522dfa3616c9aa
 status: open
 created: 2026-12-28T07:29:50+00:00
-updated: 2026-12-29T12:16:07+00:00
-revision: 15
+updated: 2026-12-29T16:39:02+00:00
+revision: 16
 ---
 ## Problem
-The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, fourteenth milestone, 29 December 2026: the one approved full production trial FAILED at the slide words, before Opus, any picture or any review (see Fourteenth round). Thirteenth milestone: the feeling now comes from the existing planning call, tested with three approved Opus calls (see "Thirteenth round"); all code is on the branch claude/project-thread-1kyqit, commit f6fb5c15, behind four switches that are off. Before it: the interior-slide trial has run, two of its storyboards now have real bought pictures (one medium, and mixed media), and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
+The last 30 carousels look alike, and their inner slides are mostly generic market scenes. Research and design only: nothing in the engine changed, nothing was bought. This is the shared creative direction review for Codex, fifteenth milestone, 29 December 2026: the same post was continued from its saved plan and FINISHED, a complete automated carousel, certified by the engine; my own reading would not publish it yet (see Fifteenth round). Fourteenth milestone: the first two runs of it failed at the slide words. Thirteenth milestone: the feeling now comes from the existing planning call, tested with three approved Opus calls (see "Thirteenth round"); all code is on the branch claude/project-thread-1kyqit, commit f6fb5c15, behind four switches that are off. Before it: the interior-slide trial has run, two of its storyboards now have real bought pictures (one medium, and mixed media), and the cover placement has been tested on covers it had never seen. The five patches here replace the earlier ones and are for review; production integration waits.
 
 Affected posts: the 30 newest carousels up to 27 December (numbered in cover-and-slide-labels.csv, 1 is the newest). Modules: engine/creative_director.py, engine/slide_build.py, engine/slide_fields.py, engine/compose.py, engine/grammar.py, engine/palette_seeds.py, engine/sameness.py, engine/library.py.
 
@@ -153,6 +153,18 @@ Thirteenth round (three real Opus calls on actual saved facts; the rest offline;
 - First or corrected picture: engine/art_direction.py remember, ask_choice, choose. The second look that is bought anyway sees both pictures and may keep the first. Code then puts it back, renders and audits again before the review is saved, or returns to the new one if a check fails. A picture refused as a repeat never returns. When most slides changed, the full review runs instead and the newest picture stays. Tested with a stand-in reviewer only.
 - Unrelated fallback: when the creative call orders nothing for a slide and the plan's picture is a trading screen, office, skyline or an exchange building on a story that is not about the exchange, the slide is set in type, at most three a post. 95 of 526 planned pictures in December match a wider word search for such scenes. From the fourth on the picture is still bought, with a printed warning. In the IPO rehearsal the exchange building on slide 2 is gone. The other post's picture seen there in round twelve came from the rehearsal tool, not from production.
 
+Fifteenth round (29 December 2026; the same real, unpublished production post, evening-2026-12-29-v2, six switches on for it alone; actual inputs, no stand-ins, nobody touched the output; file round-15-answers-and-costs.json):
+- Result: every blocking audit check, the fresh reader (5 of 5) and the desk review pass after three review rounds. The scorecard says needs-repair only because the cover is still.
+- Lifetime cost: 92,751 model tokens (DeepSeek 11,658, Sol 11,277, Opus 25,761, Sonnet 44,055) in 9 answered calls; 8 pictures $0.158; 1 cover film $0.0446, refused; $0.2046 in all. Three runs. Not billed: two DeepSeek HTTP 500, one Claude request refused by a limited account. Avoidable: 17,830 tokens on two rechecks of slide 5, and the film. Picture prices are estimates.
+- References: one of six lent something (20261128-191440-shots-18: two-handed grip, tilt, hard sun, one saturated cloth, on cover a). Opus chose cover c, a price tag as a sail, and said none of the six helped it.
+- Fault 1, cover: the headline box hides the tag's eyelet, string and clipped corners. art_direction.empty_side() returned None when words stand above and below, so the order asked for no empty room; 27 of 80 saved cover options do that. The film failed for the same overlap (type_over_motion 0.431). Fixed in E-618: 13 of the 27 now reserve both ends, 14 leave too little room and the build says so.
+- Fault 2, slide 6: the bar comparison was refused, because inner_slides.stands() took "in previous fiscal" but not "in the previous fiscal". Fixed in E-618. A refused drawing still falls back on the slide writer's own picture line: an ordinary warehouse.
+- Fault 3, not fixed: nothing compares a bought picture with its order. Slide 3 has no channel, slide 5 shows eleven bowls for twelve, slide 7's sail is not shortened. picture_orders.reviewer() already writes the checklist; no reviewer is given it.
+- Fault 4, not fixed: Opus's CHECK lines (slide 3: Hormuz is not in the fact list) reach nobody. The article does support that line.
+- Accuracy: all printed figures, periods and attributions agree with the article; six figures also with a second outlet carrying the same release. Two confirmed risks were left out: paddy prices up 15% to 18%, working capital up 15% to 20% on late payments.
+- E-616 (sentences-ties-surprise.patch): 14 of 76 historical long lines fixed by code with period, hedge, basis and source kept; a false West Asia line on slide 2 replaced by the plan's own; 3 flags on 46 saved posts, 1 right and 2 arguable. The planner's surprise and visual subjects (switch 36) are unproven: off here, so that the saved plan was not bought again.
+- E-617 (login-looks-after-itself.patch, rm-inbox-login-state.patch): the usage job renews the Codex login early and only when it can save it; saved with three tries and read back; health states apart from limits and outages. Offline tests and the real CLI against a mock server. NOT SEEN in production: no renewal was due in this run ("Codex login unchanged"). OpenAI's guidance advises against such a login for public repositories.
+
 Fourteenth round (29 December 2026; one real, unpublished production build with the four switches on for that post only; actual inputs, no stand-ins):
 - Story chosen from the day's feeds: basmati export revenue seen up 18-20% on about the same tonnes (Crisil Ratings). Post evening-2026-12-29-v2, request build-20261229-180000. Run from the test branch with build-now.yml's own build step; nothing was saved to main, published or scheduled. Engine code frozen at dd9965fc plus the trial's own carrier files.
 - Result: FAILED at stage "slides". Readiness, market, selection, facts and plan passed. Opus, pictures, layout, render and Sonnet review were never reached, so there are no covers, no references sent, no corrected pictures and no certification. The creative switches are still unproven in production.
@@ -258,7 +270,13 @@ What stands in the way: 19 ratings exist. Seven carry a colour verdict (six Love
 
 Offline test before use: hide the newest third of the ratings, learn from the rest, and check that Loved covers score above Wrong ones. If they don't, it stays off.
 
-Fourteenth round, recommendations (none built, waiting for approval):
+Fifteenth round, recommendations (none built, waiting for approval):
+- Give the one existing slide review each picture's short checklist (picture_orders.reviewer) and the cover's "visible" list. No extra call; a wrong count or a hidden detail then uses the correction already allowed.
+- Don't buy a cover film while a box stands over the moving object. One boxed case only, so measure first.
+- Keep at least one confirmed counterweight when the report holds one. Put the caption's surprise on the cover.
+- Then one new story, as the next proof.
+
+Fourteenth round, recommendations (the first four are now built in E-616):
 - Plan and slide words: where a planned sentence is over by one or two words and ends in a period the headline or fact already carries ("this fiscal", "this year"), cut it by code before anything is asked; keep the cut only when every check passes. Same place as shorten().
 - Refuse nothing new, but tell the writer the free words left: "16 words, of which the group's name takes 3 and the term 5".
 - Shortlist: "exports" alone is not a deal; add rice, grain, crop, cargo and ship to the subjects.
@@ -275,6 +293,7 @@ Twelfth round: a story-led cover may name no saved picture when switch 30 is on,
 New templates may cause more layout repairs at first. Data-led posts can become a habit of their own and are cooler than the illustrated covers. Labels are one reader's judgement. Sample photos need licence and credit confirmed before any published use.
 
 ## Tests
+Fifteenth round: full suite 2,834 pass, 1 fails (test_lean_roles.py::test_switch_is_one_post, on main too), code of the branch's last commit. New: test_sentence_and_ties.py, test_codex_login.py, test_cover_room.py.
 Thirteenth round: 26 new tests in engine/test_plan_feeling.py. Full suite 2,784 pass, 1 fails (test_lean_roles.py::test_switch_is_one_post, on main too); rules_check passes. Both carousels pass every stage in engine/rehearse.py with the switches on, 73 of 73 audit rows each (hand-written creative answers, stand-in review, no purchase). Switches off: 1,431 of 1,431 outputs over the December posts equal main's.
 Twelfth round: On the final code 2,758 tests pass and one fails, test_lean_roles.py::test_switch_is_one_post, which fails on main too. carousel_replay.py cases 327 of 327, faults 17 of 17, sessions 10 pass and 1 fails (postmarket-2026-12-21-v2 slide 6), word for word as on main. rules_check passes.
 Ninth round: 137 tests of the brief, shortlist, looks, concept check, placement, forms, layouts, inner slides, totals and false refusals pass, two of them new for the drawings. All five patches apply together on main. The full suite was not run.

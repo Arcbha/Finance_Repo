@@ -1,0 +1,710 @@
+{
+ "what": "round 15, evening-2026-12-29-v2: actual production answers, printed words, orders and costs",
+ "plan": "{\n  \"picks\": [\n    {\"key\":\"F01\",\"why\":\"The revenue forecast shows how much higher selling prices could lift export sales.\"},\n    {\"key\":\"F07\",\"why\":\"Longer shipping times show where exporters are facing delays.\"},\n    {\"key\":\"F02\",\"why\":\"Flat shipments separate revenue growth from growth in tonnes sold.\"},\n    {\"key\":\"F05\",\"why\":\"The margin forecast shows whether higher costs could eat into profit.\"},\n    {\"key\":\"F03\",\"why\":\"Last fiscal’s sales show what happened when exporters earned less per tonne.\"},\n    {\"key\":\"F09\",\"why\":\"Next fiscal’s forecast tests whether the current pace can last.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"Why does Crisil Ratings expect basmati revenue growth?\",\n    \"LOCK-IN\":{\"type\":\"contrast\",\"text\":\"Higher selling prices and steady overseas demand support the forecast.\"},\n    \"BODY 1\":{\"slides\":[4],\"insight\":\"Exporters can earn more without shipping more if they get more for each tonne.\"},\n    \"REHOOK 1\":\"The next clue is how much rice India expects to ship.\",\n    \"BODY 2\":{\"slides\":[5,6],\"insight\":\"Higher selling prices can help exporters cover extra freight costs, but last fiscal shows what happens when prices weaken.\"},\n    \"CLOSING\":\"Watch whether faster growth in shipments can make up for steadier prices next fiscal.\",\n    \"CTA\":\"Follow The Rupee Magazine for basmati export prices and shipments.\"\n  },\n  \"slides\":[\n    {\n      \"n\":1,\"component\":\"HOOK\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"Why does Crisil Ratings expect basmati revenue growth?\",\n      \"dek\":\"The credit rating firm’s forecast is about money from overseas sales, not just tonnes shipped.\",\n      \"block\":\"para\",\"copy\":[\"Start with what exporters earn from each sale.\"],\n      \"picture\":{\"subject\":\"Long-grain basmati beside an unmarked export sack\",\"kind\":\"product\",\"why\":\"Shows the rice behind the export forecast.\"}\n    },\n    {\n      \"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F01\",\"who\":\"\",\"kind\":\"number\",\n      \"heading\":\"Crisil Ratings sees basmati export sales rising\",\n      \"dek\":\"Revenue could rise 18% to 20% this fiscal versus the previous fiscal. Higher selling prices and steady overseas demand support the forecast.\",\n      \"block\":\"para\",\"copy\":[\"The forecast comes as shipping through West Asia faces delays.\"],\n      \"openLine\":\"The forecast comes as shipping through West Asia faces delays.\",\n      \"pays\":\"Gives the size of the forecast rise and the reasons behind it.\",\n      \"picture\":{\"subject\":\"Unmarked basmati sacks being loaded into a shipping container\",\"kind\":\"literal\",\"why\":\"Connects export sales with the goods being sold.\"}\n    },\n    {\n      \"n\":3,\"component\":\"REHOOK 1\",\"cite\":\"F07\",\"who\":\"\",\"kind\":\"map\",\n      \"heading\":\"Basmati shipments now take 80–90 days\",\n      \"dek\":\"Disruption near the Strait of Hormuz, the sea route for Gulf oil, forced longer routes. Too few ships and crowded ports added delays.\",\n      \"block\":\"para\",\"copy\":[\"The next clue is how much rice India expects to ship.\"],\n      \"openLine\":\"The next clue is how much rice India expects to ship.\",\n      \"pays\":\"Explains what is slowing shipments.\",\n      \"picture\":{\"subject\":\"The Strait of Hormuz coastline and shipping lanes, without labels\",\"kind\":\"place\",\"why\":\"Locates the disruption without relying on text.\"}\n    },\n    {\n      \"n\":4,\"component\":\"BODY 1\",\"cite\":\"F02\",\"who\":\"\",\"kind\":\"chart\",\n      \"heading\":\"Basmati shipments may reach 6.5–6.55 million tonnes\",\n      \"dek\":\"This fiscal’s estimate is close to last fiscal’s 6.52 million tonnes. Getting more per tonne can lift sales without shipping more.\",\n      \"block\":\"para\",\"copy\":[\"Higher sales alone don’t tell you whether exporters keep more as profit.\"],\n      \"openLine\":\"Higher sales alone don’t tell you whether exporters keep more as profit.\",\n      \"pays\":\"Shows that the revenue rise does not depend on shipping more rice.\",\n      \"picture\":{\"subject\":\"Basmati sacks on a warehouse platform scale with no visible readout\",\"kind\":\"literal\",\"why\":\"Makes the difference between weight and sales clear.\"}\n    },\n    {\n      \"n\":5,\"component\":\"BODY 2\",\"cite\":\"F05\",\"who\":\"Basmati rice exporters\",\"kind\":\"steps\",\n      \"heading\":\"Basmati exporters could earn 8.5% to 8.75% operating margins\",\n      \"dek\":\"Crisil Ratings expects basmati rice exporters to keep a bigger share of sales as operating profit this fiscal.\",\n      \"block\":\"para\",\"copy\":[\"Passing on higher freight costs helps, but last fiscal shows why selling prices matter.\"],\n      \"openLine\":\"Passing on higher freight costs helps, but last fiscal shows why selling prices matter.\",\n      \"pays\":\"Shows why higher revenue could translate into a bigger profit share despite freight costs.\",\n      \"picture\":{\"subject\":\"Unmarked rice sacks beside a freight loading ramp\",\"kind\":\"literal\",\"why\":\"Shows the shipping step where the extra expense arises.\"}\n    },\n    {\n      \"n\":6,\"component\":\"BODY 2\",\"cite\":\"F03\",\"who\":\"\",\"kind\":\"data-art\",\n      \"heading\":\"Basmati export sales slipped to ₹50,138 crore\",\n      \"dek\":\"Exporters got less for the rice they sold overseas last fiscal.\",\n      \"block\":\"rows\",\"rows\":[\n        {\"name\":\"FY25 export sales\",\"value\":\"₹50,312 crore\"},\n        {\"name\":\"Previous fiscal\",\"value\":\"Lower selling prices\"}\n      ],\n      \"pays\":\"Shows that weaker selling prices pulled export revenue down last fiscal.\",\n      \"picture\":{\"subject\":\"Basmati rice coming off a packing line\",\"kind\":\"product\",\"why\":\"Keeps the sales comparison tied to the same product.\"}\n    },\n    {\n      \"n\":7,\"component\":\"CLOSING\",\"cite\":\"F09\",\"who\":\"\",\"kind\":\"sentence\",\n      \"heading\":\"Crisil Ratings sees slower basmati export growth\",\n      \"dek\":\"Revenue could rise 5% to 7% next fiscal versus this fiscal, even as shipments grow faster.\",\n      \"block\":\"para\",\"copy\":[\"Watch whether faster growth in shipments can make up for steadier prices next fiscal.\"],\n      \"pays\":\"Shows why the current pace may not carry into next fiscal.\",\n      \"picture\":{\"subject\":\"A container crane loading rice cargo at an export terminal\",\"kind\":\"place\",\"why\":\"Shows the shipments that matter to next fiscal’s forecast.\"}\n    },\n    {\n      \"n\":8,\"component\":\"CTA\",\"cite\":\"F09\",\"who\":\"\",\n      \"heading\":\"Crisil Ratings tracks basmati exports\",\n      \"dek\":\"You’ll see what changes when prices and shipments move differently.\",\n      \"copy\":[\"Follow The Rupee Magazine for basmati export prices and shipments.\"],\n      \"picture\":{\"subject\":\"Basmati grains spilling from a plain export sack\",\"kind\":\"product\",\"why\":\"Ends with the product behind the story.\"}\n    }\n  ],\n  \"follow\":{\n    \"slide3\":\"Follow The Rupee Magazine for basmati shipping and sales.\",\n    \"last\":\"Follow The Rupee Magazine for basmati export prices and shipments.\"\n  },\n  \"caption\":\"Basmati can bring in more money without India shipping much more rice.\",\n  \"deep\":{\n    \"lens\":\"sector\",\n    \"shape\":\"zoom\",\n    \"shapeWhy\":\"Start with the export revenue forecast, then isolate shipping delays, tonnes sold, profit and the next fiscal.\",\n    \"companies\":[\"Crisil Ratings\"],\n    \"effect\":{\"slide\":5,\"text\":\"Crisil Ratings expects basmati rice exporters to keep a bigger share of sales as operating profit this fiscal.\"},\n    \"insight\":{\"slide\":2,\"line\":\"Higher selling prices and steady overseas demand support the forecast.\"},\n    \"dinnerNumber\":{\"slide\":2,\"text\":\"Revenue could rise 18% to 20% this fiscal versus the previous fiscal.\"},\n    \"rupeeMaths\":{\"slide\":6,\"text\":\"Basmati export sales slipped to ₹50,138 crore\"},\n    \"screenshot\":{\"slide\":4,\"why\":\"The two volume figures and the price explanation show why sales can grow even when shipments barely change.\"}\n  },\n  \"feeling\":{\"mood\":\"gain\",\"second\":\"strain\",\"because\":\"Exporters could earn more even as shipments take longer.\"}\n}",
+ "creative": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A forecast rise in basmati export revenue, led by price while tonnage stays almost flat: warm and bright, but measured\",\"news\":\"Crisil Ratings projects basmati export revenue up 18% to 20% this fiscal, on volumes of 6.5 million to 6.55 million tonnes against 6.52 million\",\"brand\":\"Bookmark 20261128-191440-shots-18 lends hard sun and one saturated cloth behind a held object; its red and gold are left out\",\"sector\":\"Rice stays pearl white, so the coloured things around it carry the meaning: cobalt is price, jade is the growing crop\",\"moment\":\"Evening edition without dusk: clear rose daylight\",\"hook_word\":\"'growth' and 'rise' in cobalt on rose, about 5.4:1; the rest of the claim in ink, about 10:1\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0459\",\"p0003\"],\"how\":\"p0459: its pink is softened and greyed into the rose cover field, and its bright blue is deepened to a cobalt that can carry text. p0003: its pale pinks are thinned into the blush and rose inside grounds. The yellow, sky blue and lilac are dropped because the last posts used them.\"},\"theme\":\"rose-daylight-cobalt-price\",\"accent\":\"#2F55D4\",\"accent_text\":\"#1F3FA8\",\"accent_hi\":\"#4C74EE\",\"counter\":\"#07594A\",\"counter_text\":\"#07594A\",\"counter_hi\":\"#0E7A65\",\"gain\":\"#07594A\",\"loss\":\"#98203A\",\"ground\":[\"#FBFAFC\",\"#FBE1EB\",\"#F4CADA\"],\"base\":\"#FBFAFC\",\"type\":\"#17193A\",\"type_soft\":\"#4A4C6E\",\"scrim\":\"rgba(251,250,252,0.92)\",\"hairline\":\"rgba(23,25,58,0.16)\",\"roles\":{\"rose\":{\"hex\":\"#F6B8CE\",\"role\":\"Cover FIELD: the paper sky in c, the cotton kurta in a; ink about 10:1\"},\"cobalt\":{\"hex\":\"#2F55D4\",\"role\":\"OBJECT paint for price only: the price-tag sail, the ring box, the tags inside\"},\"cobalt_text\":{\"hex\":\"#1F3FA8\",\"role\":\"The tension word on the cover and key figures inside\"},\"jade\":{\"hex\":\"#07594A\",\"role\":\"Rises as text, and small crop details\"},\"garnet\":{\"hex\":\"#98203A\",\"role\":\"Falls as text only: the slip in last fiscal's export sales\"},\"pearl\":{\"hex\":\"#FBFAFC\",\"role\":\"Rice, sacks and paper ground\"}},\"chromeColors\":{\"swipe\":\"#17193A\",\"wordmark\":\"#17193A\",\"date\":\"#17193A\",\"note\":\"Ink chrome on every slide, no box behind Swipe. Both covers keep the wordmark band plain rose.\"},\"explainer\":{\"ground\":[\"#FBFAFC\",\"#FBE1EB\"],\"type\":\"#17193A\",\"type_soft\":\"#4A4C6E\",\"accent_role\":\"1F3FA8 for price and key figures\",\"counter_role\":\"07594A for rises\",\"hairline\":\"rgba(20,25,58,0.16)\"},\"seedream\":\"Close editorial photograph in hard afternoon sun, crisp shadows, rich natural skin texture, smooth rose-pink cotton, deep cobalt velvet, pearl-white rice, confident and warm, no text, no letters, no logos\",\"seedream_c\":\"Handmade layered cut-paper diorama photographed in soft daylight, visible paper fibre and clean cut edges, small real shadows between layers, rose-pink sky, pale blush waves, one cobalt paper element, pearl-white sacks, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#F6B8CE\",\"accent\":\"#2F55D4\"},\"note\":\"cover a: rose cotton, cobalt velvet box, pearl grain. cover c: rose paper sky, cobalt price-tag sail, blush sea.\"},\"2\":{\"palette\":{\"ground\":\"#FBFAFC\",\"accent\":\"#1F3FA8\"}},\"3\":{\"palette\":{\"ground\":\"#FBE1EB\",\"accent\":\"#1F3FA8\"}},\"4\":{\"palette\":{\"ground\":\"#F4CADA\",\"accent\":\"#1F3FA8\"}},\"5\":{\"palette\":{\"ground\":\"#FBFAFC\",\"accent\":\"#07594A\"}},\"6\":{\"palette\":{\"ground\":\"#FBE1EB\",\"accent\":\"#98203A\"}},\"7\":{\"palette\":{\"ground\":\"#F4CADA\",\"accent\":\"#1F3FA8\"}},\"8\":{\"palette\":{\"ground\":\"#FBFAFC\",\"accent\":\"#1F3FA8\"}}},\"rhythm\":\"1 rose · 2 paper · 3 blush · 4 rose tint · 5 paper · 6 blush · 7 rose tint · 8 paper\",\"rejected\":\"Green, coral, teal, marigold and light blue covers rest after the last five posts; rice-sack tan and cream are earth grounds; the red and gold of the tin belong to its own brand\",\"approved\":[\"#17193A\",\"#4A4C6E\",\"#F6B8CE\",\"#FBFAFC\",\"#FBE1EB\",\"#F4CADA\",\"#2F55D4\",\"#1F3FA8\",\"#07594A\",\"#98203A\"]},\"cover_spec\":{\"mood\":\"gain\",\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"A grain in a ring box\",\"idea\":\"One grain of basmati sits where a ring should be. The forecast rests on each tonne earning more, so the rice itself is presented as the precious thing.\",\"beats\":\"First the hands and the open ring box, then the surprise that it holds rice, then the question, then the answer in the dek.\",\"alt\":\"Two hands hold open a tilted cobalt velvet ring box with a single long grain of basmati rice in place of a ring, against a rose cotton kurta.\",\"approach\":\"reference\",\"art\":{\"order\":{\"medium\":\"Close editorial photograph in hard afternoon sunlight\",\"view\":\"Very close, straight on, with the box tilted toward the camera\",\"shows\":\"Two Indian hands enter from left and right in the upper half, holding an open cobalt velvet ring box, tilted. One oversized pearl-white grain of basmati rice stands in its cushion slot. Behind, the holder's smooth rose-pink cotton kurta fills the frame, plain and unwrinkled across the lower half.\",\"relations\":[\"exactly one grain of rice in the box\",\"the grain is about as long as the thumb beside it\",\"the open box is about half as wide as the frame\",\"hands and box stay in the upper half of the frame\"],\"visible\":[\"the whole open ring box with its lid\",\"the whole slender grain of rice\",\"both hands gripping the box\"],\"never\":[{\"implies\":\"a jackpot or sudden riches\",\"so\":\"the box holds only the plain grain, and the hands wear no jewellery\"},{\"implies\":\"a larger quantity of rice being shipped\",\"so\":\"there is one single grain and no heap, sack or bowl anywhere\"}]},\"ref\":[\"studio/artwork/bm-20261128-191440-shots-18/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"29 December · Evening\",\"x\":60,\"y\":660,\"size\":28},\"claim\":{\"lines\":[\"Why does\",\"Crisil Ratings\",\"expect basmati\",\"revenue *growth*?\"],\"x\":60,\"y\":728,\"w\":972,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"form\":\"explain\",\"dek\":{\"lines\":[\"Higher prices could lift overseas sales,\",\"even with shipments barely changed.\"],\"x\":60,\"y\":1146,\"w\":972,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Close sunlit photograph\",\"view\":\"Very close, hands gripping a tilted container\",\"kept\":\"The two-handed grip, the tilt, the hard sun and the single saturated cloth behind\",\"fresh\":\"A ring box holding a grain of rice, with the words below the picture on calm cotton\"},\"artwork\":{\"chose\":null,\"why\":\"The held tin makes everyday food look proud and valuable, which suits a forecast built on higher prices for the same rice.\",\"taste\":{\"from\":\"20261128-191440-shots-18\",\"how\":[\"composition\",\"technique\"],\"took\":\"Two hands presenting a tilted container close to the lens, in hard sunlight against one saturated textile\"}}},\"motion\":{\"action\":\"The two hands slowly tilt the open ring box a few degrees toward the light and back, so the sheen travels across the velvet and the grain in a steady cycle.\",\"still\":\"The rose cotton in the lower half, the label, the claim and the dek stay still.\"},\"echo\":{\"element\":\"the single grain of basmati\",\"s3\":\"None: slide 3 is about the sea route, so the grain rests.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The price tag is the sail\",\"idea\":\"A small boat carries an ordinary load of rice, and its sail is a huge blank price tag. Price, not extra cargo, is what moves the revenue forecast.\",\"beats\":\"First the big cobalt tag full of wind, then the modest load of sacks under it, then the figure in the claim, then whose forecast it is at the foot.\",\"alt\":\"A cut-paper boat with a low load of white rice sacks crosses a blush sea, driven by a giant blank cobalt price tag used as its sail.\",\"approach\":\"direction\",\"art\":{\"order\":{\"medium\":\"Handmade layered cut-paper diorama, photographed in soft daylight\",\"view\":\"Side view from sea level, at a middle distance\",\"shows\":\"Right of centre, in the middle band, a small wooden-brown paper boat holds a low pile of six white rice sacks, one open and showing long grains. Its sail is a giant blank cobalt price tag with clipped top corners, a punched eyelet and a loop of string. Rolling blush paper waves; plain rose sky above.\",\"relations\":[\"one boat and one sail\",\"the tag sail is about three times as tall as the pile of sacks\",\"exactly six sacks in the boat\",\"the boat with its sail takes up about half the frame's width\"],\"visible\":[\"the whole price tag with clipped corners, eyelet and string\",\"the whole boat\",\"the open sack with long white grains\"],\"never\":[{\"implies\":\"far more rice being shipped\",\"so\":\"the six sacks form one low pile with empty deck on both sides\"},{\"implies\":\"the revenue already earned\",\"so\":\"the boat is still on open water with no harbour or coast in sight\"},{\"implies\":\"a jackpot\",\"so\":\"the boat carries only rice sacks, and the tag is blank\"}]},\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"29 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Basmati export\",\"revenue may\",\"*rise* 18% to 20%\"],\"x\":60,\"y\":216,\"w\":972,\"size\":118,\"ink\":\"type\",\"emph\":\"accent_text\"},\"form\":\"context\",\"dek\":{\"lines\":[\"Crisil Ratings' forecast for this fiscal\"],\"x\":60,\"y\":1190,\"w\":972,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Layered cut-paper diorama\",\"view\":\"Sea level, side on, middle distance\",\"kept\":\"Nothing from the six; the story leads\",\"fresh\":\"A price tag working as a sail, with the claim in the sky and the dek on the sea\"},\"artwork\":{\"chose\":null,\"why\":\"None of the six shows a journey or a price at work, so this picture is built from the story alone.\",\"taste\":{\"from\":\"none\",\"how\":[\"concept\"],\"took\":\"Nothing; the idea comes from flat volumes and higher prices\"}}},\"motion\":{\"action\":\"The giant price-tag sail swells with wind and eases back while the boat rocks gently in place on the paper waves, in a steady cycle.\",\"still\":\"The rose sky behind the claim, the calm foreground water behind the dek, and all text stay still.\"},\"echo\":{\"element\":\"the paper boat with the price-tag sail\",\"s3\":\"Seen from above, it takes the long way around a headland to a crowded port.\"}}],\"chosen\":\"c\",\"why\":\"The price-tag sail explains the forecast at a glance: the load is ordinary and the price does the pulling. It also shows an overseas trade and gives the feature a boat that can develop on later slides. Option a is a strong single surprise, but it says value without saying export.\"},\"strategy\":\"A boat with an ordinary load of rice, pulled by a giant price tag, shows why revenue could rise while tonnage barely changes.\\nSERIES: One rice trade followed from the table to the sea and into the accounts. Cobalt always means price and pearl white always means rice. Cut paper carries the route, the price and the outlook (3, 4, 7); photographs carry the people and the margin (2, 5); a scale carries last fiscal's sales (6).\\nSLIDE 6: SCALE | FY25 = ₹50,312 crore; previous fiscal = ₹50,138 crore\\nSLIDE 8: CLOSE | The feature ends on its question: how much comes from price, and how much from tonnes shipped\\nCHECK slide 3: the verified facts give longer routes, vessel shortages and congested destination ports, but do not name the Strait of Hormuz or a disruption there; source that line or cut it.\\nCHECK slide 5: one bowl in twelve is about 8.3%, a rounded picture of the 8.5% to 8.75% margin, so do not caption it as exact.\",\"orders\":[{\"slide\":2,\"approach\":\"direction\",\"at\":\"lower\",\"medium\":\"Natural-light documentary photograph\",\"view\":\"From directly above\",\"shows\":\"A family meal in a Gulf home: one wide steel platter of steaming long-grain white basmati on a plain rose cloth, with several adult hands reaching in from different sides and small cobalt side bowls around it.\",\"relations\":[\"one shared platter, about half as wide as the frame\",\"four hands reach in from at least three sides\",\"the rice covers most of the platter\"],\"visible\":[\"the whole platter\",\"separate long grains of basmati\",\"the reaching hands\"],\"never\":[{\"implies\":\"a shortage of rice\",\"so\":\"the platter is still well filled while everyone eats\"},{\"implies\":\"a luxury banquet\",\"so\":\"the cloth, bowls and platter are plain household ones\"}],\"teaches\":\"Overseas demand is everyday eating in homes abroad, which helps explain why it can stay steady.\"},{\"slide\":3,\"approach\":\"direction\",\"at\":\"upper\",\"medium\":\"Handmade layered cut-paper diorama, photographed in soft daylight\",\"view\":\"From high above, like a relief map\",\"shows\":\"An invented coastline of pale paper layers on a blush sea. A small boat with a cobalt price-tag sail follows a long curved white wake around a broad headland. A short narrow channel cuts through the land. At the far end, five plain paper ships wait outside a small harbour.\",\"relations\":[\"the curved wake is about twice as long as the short channel\",\"one boat has a cobalt sail\",\"five ships wait outside the harbour\"],\"visible\":[\"the boat with its cobalt sail\",\"the whole curved wake\",\"the waiting ships and the harbour\"],\"never\":[{\"implies\":\"the short channel is fully shut\",\"so\":\"open water runs through the channel from end to end\"},{\"implies\":\"a real mapped coastline\",\"so\":\"the land is a simple invented shape with no borders\"}],\"teaches\":\"Time is lost twice: on the longer way around, and again in the queue outside the port.\"},{\"slide\":4,\"approach\":\"hybrid\",\"at\":\"lower\",\"medium\":\"Handmade layered cut-paper diorama, photographed in soft daylight\",\"view\":\"Eye level, straight on\",\"shows\":\"Two identical stacks of white paper rice sacks stand side by side on a pale paper quay. The left stack wears a small blank cobalt price tag on a string; the right stack wears a much larger blank cobalt price tag. Plain rose paper behind.\",\"relations\":[\"six sacks in each stack\",\"both stacks are the same height\",\"the right tag is about twice as tall as the left tag\"],\"visible\":[\"both whole stacks\",\"both whole price tags with eyelets and strings\"],\"never\":[{\"implies\":\"more rice in the second stack\",\"so\":\"the two stacks match sack for sack and end at the same height\"},{\"implies\":\"prices have doubled\",\"so\":\"the tags are blank and hang loosely, as symbols without a scale\"}],\"teaches\":\"Sales are quantity times price, so the same stack can bring in more money.\"},{\"slide\":5,\"approach\":\"direction\",\"at\":\"upper\",\"medium\":\"Still-life photograph in clear side daylight\",\"view\":\"Low three-quarter view, close\",\"shows\":\"Twelve identical small white bowls of uncooked basmati on a smooth rose tabletop. Eleven stand together in a tight group at the left. One stands apart at the right on a small cobalt cloth.\",\"relations\":[\"exactly twelve bowls\",\"eleven bowls together and one apart\",\"all bowls are filled to the same level\",\"the gap is about two bowls wide\"],\"visible\":[\"all twelve bowls\",\"the single bowl on the cobalt cloth\"],\"never\":[{\"implies\":\"exporters keep most of what they sell\",\"so\":\"only one bowl of the twelve stands on the cobalt cloth\"},{\"implies\":\"rice being wasted\",\"so\":\"every bowl is upright and the tabletop is clean\"}],\"teaches\":\"An operating margin near this level means keeping roughly one part in twelve of sales; the rest goes on running costs.\"},{\"slide\":7,\"approach\":\"reference\",\"at\":\"lower\",\"medium\":\"Handmade layered cut-paper diorama, photographed in soft daylight\",\"view\":\"Side view from sea level, at a middle distance\",\"shows\":\"The same paper boat on the same blush sea, now carrying nine white rice sacks. Its cobalt price-tag sail is partly rolled down, so it stands shorter and catches less wind. A small white wake still trails behind the boat.\",\"relations\":[\"nine sacks in the boat\",\"the open part of the tag sail is about half its cover height\",\"one boat with one short wake\"],\"visible\":[\"the whole boat\",\"the partly rolled price-tag sail with its eyelet\",\"the nine sacks\",\"the wake\"],\"never\":[{\"implies\":\"revenue falling\",\"so\":\"the boat stays level and leaves a wake as it moves forward\"},{\"implies\":\"prices collapsing\",\"so\":\"the sail is neatly rolled, untorn and still catching wind\"}],\"teaches\":\"The source of growth shifts: price pulls less and the load does more, so sales still grow but more slowly.\"}]}",
+ "reviews": [
+  {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Crisil Ratings forecasts that India's basmati rice export revenue may rise 18% to 20% this fiscal, after slipping slightly to ₹50,138 crore last fiscal, with growth slowing to 5% to 7% next fiscal.\",\n\"why\": \"Higher selling prices and steady overseas demand drive this year's rise while shipment volume stays about flat, and next year prices are expected to stabilise, so growth slows even though shipments pick up.\",\n\"soWhat\": \"Basmati exporters may earn more and keep better operating margins this fiscal despite shipping delays, but I shouldn't expect the same pace of revenue growth next fiscal.\",\n\"confusions\": [\n{\"slide\": 3, \"line\": \"The next clue is how much rice India expects to ship.\", \"why\": \"No question or puzzle was set up, so I had to guess what this is a clue to.\"},\n{\"slide\": 5, \"line\": \"keeping a bigger share of sales as operating profit this fiscal\", \"why\": \"No earlier margin is given, so I can't tell what 8.5% to 8.75% is bigger than or by how much.\"},\n{\"slide\": 6, \"line\": \"That is marginally lower than ₹50,312 crore in FY25, as weaker realisations weighed on revenues.\", \"why\": \"'Realisations' is never explained, and I had to work out that 'last fiscal' means the year after FY25.\"}\n],\n\"repeats\": [\n{\"slides\": [5, 5], \"figure\": \"bigger share of sales as profit / more profit on each sale\", \"why\": \"The grey line and the black line say the same thing about higher margins; only the reason in the second line is new.\"}\n],\n\"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"folded-paper boat loaded with rice sacks on layered paper waves, cover and slide 7\",\"boxed headline plate over full-bleed paper-cut art, with a second caption plate at the foot\",\"overhead hands sharing a steel platter of rice, foot band, slide 2\",\"paper-cut coastline with route line and clustered toy boats, top band, slide 3\",\"stacked rice sacks with two hanging price tags, foot band, slide 4\",\"group of rice bowls with one set apart on a cloth, foot band, slide 5\",\"rice warehouse trader weighing on a balance scale, slide 6\",\"photo band across the top over the headline, slide 6\",\"headline and body stacked top-left over a picture foot band, slides 2, 4, 5 and 7\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The paper-cut boat and rice imagery is new, and the shared layouts are not on the resting list.\"},\"desk\":{\"figures\":[],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"body\":[\"Next, see how much basmati India may ship this fiscal.\"]}},{\"slide\":5,\"set\":{\"dek\":\"Crisil Ratings sees margins rising by 0.5 to 0.75 percentage points this fiscal.\",\"body\":[\"Basmati rice exporters could keep more from each sale. Higher selling prices and passing on logistics costs help.\"]}},{\"slide\":6,\"set\":{\"dek\":\"Exporters got less for the rice they sold overseas last fiscal.\",\"body\":[\"That is marginally lower than ₹50,312 crore a year earlier, in FY25. Weaker selling prices, called realisations, weighed on revenues.\"]}}],\"slide3\":\"A paper-cut coastline shows one boat taking a long route while others cluster, above fully readable words and the follow footer.\",\"rule\":\"I checked figures hardest; slides 1 to 7 match confirmed facts in value, unit and fiscal period.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Facts and periods hold, the cover is paid off, and the remaining confusions only need clearer wording.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 3975,
+        "cache_read": 0,
+        "cache_write": 22246,
+        "total": 26225
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.5,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  },
+  null,
+  {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Crisil Ratings forecasts that basmati export revenue will rise 18% to 20% this fiscal and that exporters' operating profit margins will improve to 8.5% to 8.75%, with revenue growth slowing to 5% to 7% next fiscal.\", \"why\": \"Selling prices are higher and overseas demand is steady, and exporters can pass higher logistics costs, linked to shipping disruption in West Asia, on to buyers.\", \"soWhat\": \"Basmati exporters could have a stronger year for both sales and margins, but I shouldn't expect the same pace of revenue growth next fiscal.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"8.5%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":5,\"figure\":\"8.75%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":5,\"figure\":\"0.5\",\"fact\":\"F05\",\"ok\":true},{\"slide\":5,\"figure\":\"0.75 percentage points\",\"fact\":\"F05\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 5 matches F05, and the rewritten body clearly settles the last review's unclear line.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1195,
+        "cache_read": 0,
+        "cache_write": 7141,
+        "total": 8340
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.1,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ ],
+ "slides": [
+  {
+   "n": null,
+   "heading": null,
+   "dek": "Crisil Ratings' forecast for this fiscal",
+   "copy": null,
+   "fact": "F01 | India's basmati rice export revenues are projected to rise 18% to 20% this fiscal, supported by higher realisations and steady demand from key overseas markets. | Basmati rice exporters and their investors | S01 | — | OK · values 01 1 18% 20%",
+   "art": null,
+   "kind": null
+  },
+  {
+   "n": null,
+   "heading": "Crisil Ratings sees basmati export sales rising",
+   "dek": "Revenue could rise 18% to 20% this fiscal versus the previous fiscal. Higher selling prices and steady overseas demand support the forecast.",
+   "copy": [
+    "The forecast comes as shipping through West Asia faces delays."
+   ],
+   "fact": "F01 | India's basmati rice export revenues are projected to rise 18% to 20% this fiscal, supported by higher realisations and steady demand from key overseas markets. | Basmati rice exporters and their investors | S01 | — | OK · values 01 1 18% 20%",
+   "art": "Natural-light documentary photograph, from directly above. A family meal in a Gulf home: one wide steel platter of steaming long-grain white basmati on a plain rose cloth, with several adult hands reaching in from different sides and small cobalt side bowls around it. Exact relations: one shared platter, about half as wide as the frame; four hands reach in from at least three sides. Whole, recognisable and inside the frame: the whole platter; separate long grains of basmati; the reaching hands. The platter is still well filled while everyone eats. The cloth, bowls and platter are plain household ones. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: deep blue #2F55D4, deep blue #1F3FA8, dark sea green #07594A, on a plain, even white ground #FBFAFC. No text, no letters, no numbers, no logos.",
+   "kind": "number"
+  },
+  {
+   "n": null,
+   "heading": "Basmati shipments now take 80–90 days",
+   "dek": "Disruption near the Strait of Hormuz, the sea route for Gulf oil, forced longer routes. Too few ships and crowded ports added delays.",
+   "copy": [
+    "Next, see how much basmati India may ship this fiscal."
+   ],
+   "fact": "F07 | Longer shipping routes, vessel shortages and congested destination ports have extended basmati transit times by nearly 50% to 80-90 days. | Basmati rice exporters and importers | S01 | — | OK · values -90 01 07 1 50% 7 80 90 −90",
+   "art": "Handmade layered cut-paper diorama, photographed in soft daylight, from high above, like a relief map. An invented coastline of pale paper layers on a blush sea. A small boat with a cobalt price-tag sail follows a long curved white wake around a broad headland. A short narrow channel cuts through the land. At the far end, five plain paper ships wait outside a small harbour. Exact relations: the curved wake is about twice as long as the short channel; one boat has a cobalt sail; five ships wait outside the harbour. Whole, recognisable and inside the frame: the boat with its cobalt sail; the whole curved wake; the waiting ships and the harbour. Open water runs through the channel from end to end. The land is a simple invented shape with no borders. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: deep blue #2F55D4, deep blue #1F3FA8, dark sea green #07594A, on a plain, even very pale crimson ground #FBE1EB. No people. No text, no letters, no numbers, no logos.",
+   "kind": "map"
+  },
+  {
+   "n": null,
+   "heading": "Basmati shipments may reach 6.5 million to 6.55 million tonnes",
+   "dek": "This fiscal’s estimate is close to last fiscal’s 6.52 million tonnes. Getting more per tonne can lift sales without shipping more.",
+   "copy": [
+    "Nearly two-thirds of India’s basmati sales by volume go overseas."
+   ],
+   "fact": "F02 | Basmati export volumes are expected to remain largely unchanged at 6.5 million to 6.55 million tonnes this fiscal, against 6.52 million tonnes in the previous year. | Basmati rice exporters and traders | S01 | — | OK · values 01 02 1 2 6.5 6.52 6.55",
+   "art": "Borrow only the materials, colours and light of the reference picture, not its subject, camera or layout. Handmade layered cut-paper diorama, photographed in soft daylight, eye level, straight on. Two identical stacks of white paper rice sacks stand side by side on a pale paper quay. The left stack wears a small blank cobalt price tag on a string; the right stack wears a much larger blank cobalt price tag. Plain rose paper behind. Exact relations: six sacks in each stack; both stacks are the same height; the right tag is about twice as tall as the left tag. Whole, recognisable and inside the frame: both whole stacks; both whole price tags with eyelets and strings. The two stacks match sack for sack and end at the same height. The tags are blank and hang loosely, as symbols without a scale. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: deep blue #2F55D4, deep blue #1F3FA8, dark sea green #07594A, on a plain, even very pale crimson ground #F4CADA. No people. No text, no letters, no numbers, no logos.",
+   "kind": "chart"
+  },
+  {
+   "n": null,
+   "heading": "Basmati exporters could earn 8.5% to 8.75% operating profit margins",
+   "dek": "Crisil Ratings sees profit margins rising by 0.5 to 0.75 percentage points this fiscal.",
+   "copy": [
+    "Basmati rice exporters could keep more from each sale. Higher selling prices help, and exporters can pass higher logistics costs on to buyers."
+   ],
+   "fact": "F05 | Operating profit margins of basmati rice exporters are projected to improve by 0.5-0.75 percentage points to 8.5% to 8.75% this fiscal. | Basmati rice exporters and their investors | S01 | — | OK · values -0.75 0.5 0.75 01 05 1 5 8.5% 8.75% −0.75",
+   "art": "Still-life photograph in clear side daylight, low three-quarter view, close. Twelve identical small white bowls of uncooked basmati on a smooth rose tabletop. Eleven stand together in a tight group at the left. One stands apart at the right on a small cobalt cloth. Exact relations: eleven bowls together and one apart; the gap is about two bowls wide. Whole, recognisable and inside the frame: all twelve bowls; the single bowl on the cobalt cloth. Only one bowl of the twelve stands on the cobalt cloth. Every bowl is upright and the tabletop is clean. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: deep blue #2F55D4, deep blue #1F3FA8, dark sea green #07594A, on a plain, even white ground #FBFAFC. No people. No text, no letters, no numbers, no logos.",
+   "kind": "steps"
+  },
+  {
+   "n": null,
+   "heading": "Basmati export sales slipped to ₹50,138 crore",
+   "dek": "Exporters got less for the rice they sold overseas last fiscal.",
+   "copy": [
+    "That is marginally lower than ₹50,312 crore a year earlier, in FY25. Weaker selling prices, called realisations, weighed on revenues."
+   ],
+   "fact": "F03 | The basmati rice industry recorded export sales of ₹50,138 crore in the previous fiscal, marginally lower than ₹50,312 crore in FY25, as weaker realisations weighed on revenues. | Basmati rice exporters and their investors | S01 | — | OK · values 01 03 1 25 3 ₹50,138 ₹50,312",
+   "art": "A wholesale grain market floor, neat rows of large jute and white sacks of long-grain rice, a trader weighing a scoopful in front of the bags, daylight from a high open shed, earthy warm tones, documentary photo. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+   "kind": "data-art"
+  },
+  {
+   "n": null,
+   "heading": "Crisil Ratings sees slower basmati export growth",
+   "dek": "Revenue could rise 5% to 7% next fiscal versus this fiscal, even as shipments grow faster.",
+   "copy": [
+    "Prices stabilise and volume growth picks up, the ratings firm expects."
+   ],
+   "fact": "F09 | For the next fiscal, basmati export revenue growth is expected to moderate to 5% to 7% as prices stabilise and volume growth picks up (compare: Down from the 18% to 20% projected this fiscal). | Basmati rice exporters and their investors | S01 | — | OK · values 01 09 1 18% 20% 5% 7% 9 18 -20%",
+   "art": "Take the arrangement, the crop and the way of making from the reference picture, never its subject, words or people. Handmade layered cut-paper diorama, photographed in soft daylight, side view from sea level, at a middle distance. The same paper boat on the same blush sea, now carrying nine white rice sacks. Its cobalt price-tag sail is partly rolled down, so it stands shorter and catches less wind. A small white wake still trails behind the boat. Exact relations: nine sacks in the boat; the open part of the tag sail is about half its cover height; one boat with one short wake. Whole, recognisable and inside the frame: the whole boat; the partly rolled price-tag sail with its eyelet; the nine sacks; the wake. The boat stays level and leaves a wake as it moves forward. The sail is neatly rolled, untorn and still catching wind. Wide landscape picture, 16:9: the whole subject stands well inside the frame, with at least a tenth of the height empty above it and below it, because the band may be cut there. Colours only: deep blue #2F55D4, deep blue #1F3FA8, dark sea green #07594A, on a plain, even very pale crimson ground #F4CADA. No people. No text, no letters, no numbers, no logos.",
+   "kind": "sentence"
+  },
+  {
+   "n": null,
+   "heading": "Crisil Ratings tracks basmati exports",
+   "dek": "You’ll see what changes when prices and shipments move differently.",
+   "copy": [
+    "Follow The Rupee Magazine for basmati export prices and shipments."
+   ],
+   "fact": "F09 | For the next fiscal, basmati export revenue growth is expected to moderate to 5% to 7% as prices stabilise and volume growth picks up (compare: Down from the 18% to 20% projected this fiscal). | Basmati rice exporters and their investors | S01 | — | OK · values 01 09 1 18% 20% 5% 7% 9",
+   "art": null,
+   "kind": null
+  }
+ ],
+ "steps": [
+  {
+   "step": "controller:readiness",
+   "status": "done",
+   "at": "2026-12-29T11:24:25Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:market",
+   "status": "done",
+   "at": "2026-12-29T11:24:25Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:selection",
+   "status": "done",
+   "at": "2026-12-29T11:24:25Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:readiness",
+   "status": "done",
+   "at": "2026-12-29T11:51:47Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:market",
+   "status": "done",
+   "at": "2026-12-29T11:51:47Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "facts",
+   "status": "done",
+   "at": "2026-12-29T11:51:53Z",
+   "problems": [],
+   "calls": [
+    {
+     "provider": "deepseek",
+     "model": "",
+     "role": "facts",
+     "purpose": "production",
+     "rc": 0,
+     "tokens": 2202,
+     "requests": 1,
+     "detail": {
+      "input": 1070,
+      "cache_read": 128,
+      "cache_write": 0,
+      "output": 1004
+     }
+    }
+   ]
+  },
+  {
+   "step": "controller:facts",
+   "status": "done",
+   "at": "2026-12-29T11:51:53Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "plan",
+   "status": "done",
+   "at": "2026-12-29T11:52:46Z",
+   "problems": [],
+   "calls": [
+    {
+     "provider": "codex",
+     "model": "sol",
+     "role": "coordinator",
+     "purpose": "production",
+     "rc": 0,
+     "tokens": 11277,
+     "session_pct": 0,
+     "seconds": 50,
+     "turns": 1,
+     "detail": {
+      "input": 6444,
+      "cache_read": 2816,
+      "output": 2017
+     }
+    }
+   ]
+  },
+  {
+   "step": "controller:plan",
+   "status": "done",
+   "at": "2026-12-29T11:52:46Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "slides",
+   "status": "done",
+   "at": "2026-12-29T11:52:55Z",
+   "problems": [],
+   "calls": [
+    {
+     "provider": "deepseek",
+     "model": "",
+     "role": "slides",
+     "purpose": "production",
+     "rc": 0,
+     "tokens": 5464,
+     "requests": 1,
+     "detail": {
+      "input": 2301,
+      "cache_read": 1280,
+      "cache_write": 0,
+      "output": 1883
+     }
+    }
+   ]
+  },
+  {
+   "step": "slides-again",
+   "status": "done",
+   "at": "2026-12-29T11:53:05Z",
+   "problems": [],
+   "calls": [
+    {
+     "provider": "deepseek",
+     "model": "",
+     "role": "slides-again",
+     "purpose": "production",
+     "rc": 0,
+     "tokens": 2046,
+     "requests": 1,
+     "detail": {
+      "input": 1299,
+      "cache_read": 640,
+      "cache_write": 0,
+      "output": 107
+     }
+    }
+   ]
+  },
+  {
+   "step": "controller:readiness",
+   "status": "done",
+   "at": "2026-12-29T12:03:25Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:market",
+   "status": "done",
+   "at": "2026-12-29T12:03:25Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "slides-again",
+   "status": "done",
+   "at": "2026-12-29T12:03:50Z",
+   "problems": [],
+   "calls": [
+    {
+     "provider": "deepseek",
+     "model": "",
+     "role": "slides-again",
+     "purpose": "production",
+     "rc": 0,
+     "tokens": 1946,
+     "requests": 1,
+     "detail": {
+      "input": 187,
+      "cache_read": 1664,
+      "cache_write": 0,
+      "output": 95
+     }
+    }
+   ]
+  },
+  {
+   "step": "controller:slides",
+   "status": "failed",
+   "at": "2026-12-29T12:04:07Z",
+   "problems": [
+    "STILL FAILING (repair.py / a fix stage takes these): slide 5: dek 1 sentence(s) / 24 words (≤ 2 / ≤ 26, ≤ 16 a sentence) · 54 words on the slide (≤ 50) · a dek sentence of 24 words (≤ 16: a child reads it in one breath)",
+    "slides: the deepseek reply saved at 2026-12-29T11:52:47+00:00 is reused, no call",
+    "slides: the deepseek reply saved at 2026-12-29T11:53:04+00:00 is reused, no call"
+   ],
+   "calls": []
+  },
+  {
+   "step": "controller:readiness",
+   "status": "done",
+   "at": "2026-12-29T15:59:16Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:market",
+   "status": "done",
+   "at": "2026-12-29T15:59:16Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:slides",
+   "status": "done",
+   "at": "2026-12-29T15:59:21Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:copy",
+   "status": "done",
+   "at": "2026-12-29T15:59:22Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "creative",
+   "status": "done",
+   "at": "2026-12-29T16:01:13Z",
+   "problems": [],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "claude-opus",
+     "role": "creative-director",
+     "purpose": "production",
+     "rc": 0,
+     "tokens": 25761,
+     "session_pct": 1.0,
+     "seconds": 105,
+     "turns": 2,
+     "requests": 2,
+     "detail": {
+      "input": 2,
+      "cache_write": 14057,
+      "output": 11702
+     }
+    }
+   ]
+  },
+  {
+   "step": "controller:creative",
+   "status": "done",
+   "at": "2026-12-29T16:01:13Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:layout",
+   "status": "done",
+   "at": "2026-12-29T16:01:14Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:dry",
+   "status": "done",
+   "at": "2026-12-29T16:03:22Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "cover-options",
+   "status": "done",
+   "at": "2026-12-29T16:04:43Z",
+   "problems": [],
+   "calls": [
+    {
+     "provider": "seedream",
+     "model": "dola-seedream-5-5-261028",
+     "role": "cover option a",
+     "purpose": "production",
+     "rc": 0,
+     "usd": 0.028
+    },
+    {
+     "provider": "seedream",
+     "model": "dola-seedream-5-5-261028",
+     "role": "cover option c",
+     "purpose": "production",
+     "rc": 0,
+     "usd": 0.02
+    }
+   ]
+  },
+  {
+   "step": "controller:options",
+   "status": "done",
+   "at": "2026-12-29T16:04:43Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:pick",
+   "status": "done",
+   "at": "2026-12-29T16:04:43Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "cover",
+   "status": "done",
+   "at": "2026-12-29T16:05:12Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "slide-art",
+   "status": "done",
+   "at": "2026-12-29T16:07:02Z",
+   "problems": [],
+   "calls": [
+    {
+     "provider": "seedream",
+     "model": "dola-seedream-5-5-261028",
+     "role": "slide 2",
+     "purpose": "production",
+     "rc": 0
+    },
+    {
+     "provider": "seedream",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide 3",
+     "purpose": "production",
+     "rc": 0
+    },
+    {
+     "provider": "seedream",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide 4",
+     "purpose": "production",
+     "rc": 0
+    },
+    {
+     "provider": "seedream",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide 5",
+     "purpose": "production",
+     "rc": 0
+    },
+    {
+     "provider": "seedream",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide 6",
+     "purpose": "production",
+     "rc": 0
+    },
+    {
+     "provider": "seedream",
+     "model": "dola-seedream-5-0-flash-260915",
+     "role": "slide 7",
+     "purpose": "production",
+     "rc": 0
+    }
+   ]
+  },
+  {
+   "step": "controller:art",
+   "status": "done",
+   "at": "2026-12-29T16:07:06Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:render",
+   "status": "done",
+   "at": "2026-12-29T16:08:14Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:loop",
+   "status": "failed",
+   "at": "2026-12-29T16:09:08Z",
+   "problems": [
+    "✗ type sits clear of the motion · 43% of the motion is under words or their boxes · want ≤ 15% — move the text boxes off the moving object, or move the action away from them (E-091)"
+   ],
+   "calls": []
+  },
+  {
+   "step": "review",
+   "status": "failed",
+   "at": "2026-12-29T16:10:39Z",
+   "problems": [
+    "slide 3: ‘The next clue is how much rice India expects to ship.’ — No question or puzzle was set up, so I had to guess what this is a clue to.",
+    "slide 5: ‘keeping a bigger share of sales as operating profit this fis’ — No earlier margin is given, so I can't tell what 8.5% to 8.75% is bigger than or by how mu",
+    "slide 6: ‘That is marginally lower than ₹50,312 crore in FY25, as weak’ — 'Realisations' is never explained, and I had to work out that 'last fiscal' means the year",
+    "slides [5, 5]: bigger share of sales as profit / more profit on each sale told twice",
+    "reader score 3 < 4"
+   ],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "sonnet",
+     "role": "cold-reader+freshness",
+     "purpose": "production",
+     "rc": 0,
+     "tokens": 26225,
+     "session_pct": 1.0,
+     "turns": 2,
+     "requests": 2,
+     "detail": {
+      "input": 4,
+      "cache_write": 22246,
+      "output": 3975
+     }
+    }
+   ]
+  },
+  {
+   "step": "controller:review",
+   "status": "failed",
+   "at": "2026-12-29T16:10:40Z",
+   "problems": [
+    "  slide 5 · reader: “keeping a bigger share of sales as operating profit this fiscal”: No earlier margin is given, so I can't tell what 8.5% to 8.75% is bigger than or by how much.",
+    "  slide 5 · repeat: bigger share of sales as profit / more profit on each sale told on slides [5, 5]: The grey line and the black line say the same thing about higher margins; only the reason in the second line is new.",
+    "  slide 6 · reader: “That is marginally lower than ₹50,312 crore in FY25, as weaker realisations weighed on revenues.”: 'Realisations' is never explained, and I had to work out that 'last fiscal' means the year after FY25."
+   ],
+   "calls": []
+  },
+  {
+   "step": "review",
+   "status": "failed",
+   "at": "2026-12-29T16:11:57Z",
+   "problems": [
+    "slide 5: ‘Higher selling prices and passing on logistics costs help.’ — It does not say who the logistics costs are passed on to, so I had to guess that overseas "
+   ],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "sonnet",
+     "role": "cold-reader+recheck",
+     "purpose": "production",
+     "rc": 0,
+     "tokens": 9490,
+     "session_pct": 0.0,
+     "turns": 2,
+     "requests": 2,
+     "detail": {
+      "input": 4,
+      "cache_write": 7318,
+      "output": 2168
+     }
+    }
+   ]
+  },
+  {
+   "step": "controller:review",
+   "status": "failed",
+   "at": "2026-12-29T16:11:58Z",
+   "problems": [
+    "1 finding(s), by slide → studio/carousels/evening-2026-12-29-v2/review.json",
+    "  slide 5 · reader: “Higher selling prices and passing on logistics costs help.”: It does not say who the logistics costs are passed on to, so I had to guess that overseas buyers are paying the extra shipping costs.",
+    "slide 5: ‘Higher selling prices and passing on logistics costs help.’ — It does not say who the logistics costs are passed on to, so I had to guess that overseas"
+   ],
+   "calls": []
+  },
+  {
+   "step": "review",
+   "status": "done",
+   "at": "2026-12-29T16:13:07Z",
+   "problems": [],
+   "calls": [
+    {
+     "provider": "claude",
+     "model": "sonnet",
+     "role": "cold-reader+recheck",
+     "purpose": "production",
+     "rc": 0,
+     "tokens": 8340,
+     "session_pct": 1.0,
+     "turns": 2,
+     "requests": 2,
+     "detail": {
+      "input": 4,
+      "cache_write": 7141,
+      "output": 1195
+     }
+    }
+   ]
+  },
+  {
+   "step": "controller:review",
+   "status": "done",
+   "at": "2026-12-29T16:13:07Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:certify",
+   "status": "done",
+   "at": "2026-12-29T16:13:49Z",
+   "problems": [],
+   "calls": []
+  },
+  {
+   "step": "controller:done",
+   "status": "done",
+   "at": "2026-12-29T16:13:52Z",
+   "problems": [],
+   "calls": []
+  }
+ ],
+ "loop": {
+  "engine": "seedance",
+  "model": "seedance-1-0-pro-fast-251015",
+  "action": "The giant price-tag sail swells with wind and eases back while the boat rocks gently in place on the paper waves, in a steady cycle.",
+  "peak": 0.155,
+  "mean": 0.092,
+  "frames": 40,
+  "seconds": 2.0,
+  "retrace_ratio": 0.168,
+  "rect_window": 0.561,
+  "band_slide": {
+   "score": 0.0,
+   "band": "",
+   "dx": 0,
+   "dy": 0
+  },
+  "clip_delta0": 5.4,
+  "loop": "pingpong",
+  "seam": 0.44,
+  "alive": 0.85,
+  "type_over_motion": 0.431,
+  "ghost": 0.0,
+  "cross": 0.423,
+  "line": 0.468,
+  "crossed": false,
+  "cut": "to its turn and back",
+  "cuts_left": [],
+  "unit_seconds": 1.6,
+  "stray": false,
+  "invents": [],
+  "ok": false
+ },
+ "cost": {
+  "tokens": 92751,
+  "usd": 0.2046,
+  "pictures_usd": 0.158,
+  "film_usd": 0.0446,
+  "failed_requests": {
+   "deepseek http 500": 2,
+   "claude first account limited": 1
+  }
+ },
+ "my_picture_check": {
+  "3": "no open channel, land in the colour kept for price",
+  "5": "11 bowls, 12 ordered",
+  "6": "generic warehouse, bar comparison refused",
+  "7": "sail not shortened, about 6 sacks for 9",
+  "cover": "headline box hides eyelet, string and clipped corners"
+ }
+}

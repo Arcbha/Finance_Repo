@@ -1,0 +1,19 @@
+diff --git a/app.js b/app.js
+index e5cfa37..02c0a56 100644
+--- a/app.js
++++ b/app.js
+@@ -786,6 +786,14 @@ async function loadExternalUsage() {
+     }
+     // usage.json reason "login" = the stored Codex login is dead (Finance_Repo engine/provider_usage.py, 2026-12-18)
+     if (provider === 'Codex' && usage?.reason === 'login') bars = '<div class="hint"><b>Codex login expired.</b> Run <code>codex login</code> on a computer and paste <code>~/.codex/auth.json</code> into the CODEX_AUTH_JSON secret of Finance_Repo. Sol builds wait until then.</div>';
++    // usage.login (Finance_Repo engine/codex_login.py): the login's and the saving token's state and dates, never a value
++    if (provider === 'Codex' && usage?.login) {
++      const day = value => value && Number.isFinite(Date.parse(value)) ? ist(value) : '';
++      const until = [day(usage.login.login?.ends) && `sign-in good until ${day(usage.login.login.ends)}, renews by itself`, day(usage.login.saving?.ends) && `saving token ends ${day(usage.login.saving.ends)}`].filter(Boolean).join(' · ');
++      if (usage.login.level === 'ok' && until) bars += `<div class="hint">${esc(until)}</div>`;
++      if (usage.login.level === 'warn') bars += `<div class="hint"><b>Needs attention.</b> ${esc(usage.login.note)}</div>`;
++      if (usage.login.level === 'stop' && usage.login.note) bars = `<div class="hint"><b>Codex can’t sign in.</b> ${esc(usage.login.note)}</div>`;
++    }
+     const reported = provider === 'Codex' && (stale || usage?.windows?.some(window => Date.parse(window.resets_at) <= Date.now()));
+     const time = checked ? `<div class="hint">${reported ? checked.replace('checked', 'last reported') : checked + stale}</div>` : '';
+     return `<div class="ua"><div class="h"><span>${provider}</span><span class="plinks">${providerLinks(provider)}</span></div>${bars || `<div class="hint">${unavailable}</div>`}${time}</div>`;

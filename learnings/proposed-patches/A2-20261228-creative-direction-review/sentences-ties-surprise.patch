@@ -1,0 +1,1074 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 02f7bc00..19ac0740 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -4130,3 +4130,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Cause: both readings, of the page and of its lower half, took the two rows for a part of the photo.
+ - Rule: the foot of the slide is read once more alone, as one block of text, before the line is called missing.
+ - Check: engine/test_second_round.py.
++
++## E-616 · 2026-12-29 · A post stopped on two words, and a place nobody had tied to the news passed
++- Symptom: evening-2026-12-29-v2 ended at its slide words. Slide 5's planned second line had 18 words where 16 fit; three paid rewrites had 20, 20 and 24. Slide 2 said buyers in West Asia pay more, "a full year after volumes held flat": no fact says who pays more, and flat volumes are this year's forecast. Two HTTP 500 answers were in no receipt.
++- Cause: the free cuts drop clauses or whole periods, or do nothing. Every word check reads words, not what a line ties together. The relay wrote its count only when tokens came back.
++- Rule: code shortens the planner's own line first and keeps every figure, period, hedge, direction, basis and source (switch 34_spare_words). A body line may tie a place, or a finished past, only to what one fact says of it; the plan's own line takes its place when that one is sound (35_fact_ties). A failed request is counted beside the billed ones. The planner names two facts a reader would not expect together and the story's own things (36_story_surprise). All three switches are off.
++- Check: engine/test_sentence_and_ties.py.
+diff --git a/engine/art_direction.py b/engine/art_direction.py
+index 5e506eb6..f2f470ec 100644
+--- a/engine/art_direction.py
++++ b/engine/art_direction.py
+@@ -113,6 +113,38 @@ def feeling_line(hint):
+             f"- For {hint['mood']}: {artwork_tone.NEVER[hint['mood']]}.\n")
+ 
+ 
++ANGLE = "36_story_surprise"
++SURPRISE = '''
++Also add "surprise": {{"facts": ["F..", "F.."], "line": "<at most 16 words>"}} and "visuals": ["…"]. For the surprise, lay the confirmed facts side by side
++before you choose the angle: which two would a reader expect to move together, and don't? Sales up with tonnes flat, profit up with costs up, a price falling
++on good news. The cover question, the insight and the first body slide then follow that pair. Its line keeps each fact's own certainty (a forecast stays
++expected, a proposal proposed) and says that both are so, never that one causes the other unless a fact does. No such pair: leave "surprise" out, never
++force one. "visuals" = four to six plain nouns, in the singular, of things a camera could find in THIS story: its goods, its places, its tools, and for the two main ones
++the everyday family each belongs to (basmati, food; container ship, ship).
++'''
++
++
++def ask_angle(slug):
++    """two more keys in the answer the planner gives anyway"""
++    return SURPRISE.replace("{{", "{").replace("}}", "}") if on(ANGLE, slug) else ""
++
++
++def keep_angle(slug, plan, spec):
++    """a pair stands on two confirmed facts, and its line is no surer than they are; anything else is dropped, never a reason to ask again"""
++    if not on(ANGLE, slug):
++        return
++    spec["visuals"] = [str(v).strip().lower()[:30] for v in plan.get("visuals") or [] if isinstance(v, str) and v.strip()][:6]
++    got = plan.get("surprise") if isinstance(plan.get("surprise"), dict) else {}
++    path = ROOT / "studio/carousels" / slug / "facts.json"
++    pack = {f.get("id"): f for f in (json.loads(path.read_text()).get("facts") or [] if path.is_file() else []) if f.get("status") == "OK"}
++    ids, line = list(dict.fromkeys(got.get("facts") or [])), " ".join(str(got.get("line") or "").split())
++    if len(ids) == 2 and all(i in pack for i in ids) and line:
++        import claims
++        ahead = any(claims.FORECAST.search(str(pack[i].get("text"))) for i in ids)
++        if not ahead or claims.HEDGE.search(line):
++            spec["surprise"] = {"facts": ids, "line": line}
++
++
+ def ask_feeling(slug):
+     """one more key in the answer the planner gives anyway: no call of its own, and never a reason to ask the planner again"""
+     if not on(APPROACHES, slug):
+diff --git a/engine/artwork_brief.py b/engine/artwork_brief.py
+index a8922929..09a2d4e9 100644
+--- a/engine/artwork_brief.py
++++ b/engine/artwork_brief.py
+@@ -136,7 +136,8 @@ def both(slug, history=(), resting=(), out=None, alone=False, today=None):
+     text, sheets = today or cd.brief(slug)
+     mood, cards = artwork_tone.known(slug), artwork_tone.cards()
+     steer = mood if mood["from"] == "plan" else {"mood": ""}      # words alone read an unseen story right about half the time: a hint, never a filter
+-    got = shortlist.pick(shortlist.catalogue(), slug, shortlist.rj(d / "facts.json").get("facts", []), history, resting, mood=steer, cards=cards)
++    got = shortlist.pick(shortlist.catalogue(), slug, shortlist.rj(d / "facts.json").get("facts", []), history, resting, mood=steer, cards=cards,
++                         seen=shortlist.planned(shortlist.rj(d / "carousel.json")))
+     if not got["pictures"]:                                  # nothing confirmed to match: the call keeps what it has today
+         return {"old": (text, sheets), "new": (text, sheets), "shortlist": got}
+     look = looks.offer(shortlist.confirmed(shortlist.rj(d / "facts.json").get("facts", [])))
+diff --git a/engine/artwork_shortlist.py b/engine/artwork_shortlist.py
+index dd8a0ee5..556d4272 100644
+--- a/engine/artwork_shortlist.py
++++ b/engine/artwork_shortlist.py
+@@ -44,7 +44,7 @@ STORY = {
+     "rise": r"r[io]se\w*|risen|gain\w*|jump\w*|record high|surg\w+|climb\w*|rebound\w*|grew|added|accelerat\w+|doubled|up \d\S*",
+     "money": r"ipo|dividends?|payouts?|buyback|refunds?|loans?|reserves|raise\w* (?:up to )?(?:rs|₹|\$)|budget|allocation|deficit",
+     "risk": r"probe\w*|fraud|resign\w*|default\w*|war|penalt\w+|breach\w*|broke \w+ rules|scrutiny|volatil\w+|shock\w*",
+-    "deal": r"truce|merger|acqui\w+|agree\w*|pact|tariffs?|exports?|treaty|stake sale|joint venture",
++    "deal": r"truce|merger|acqui\w+|agree\w*|pact|tariffs?|treaty|stake sale|joint venture",
+     "policy": r"rbi|sebi|fed|federal reserve|government|parliament|ministry|tax\w*|rules?|repo|regulator|legislation|bill",
+     "people": r"chairman|managing director|ceo|founder|family|daughter|son|secretary|director",
+     "compare": r"versus|more than|compared|surpass\w*|instead of|while|against",
+@@ -54,7 +54,7 @@ STORY = {
+ # computer sense as well (cloud, key, chart, card, field) are left out
+ SUBJECT = {
+     "gold": r"gold|bullion", "car": r"cars?|suvs?|passenger vehicles?", "bus": r"bus(?:es)?", "train": r"trains?|railways?|rail", "motorcycle": r"motorcycles?|two-wheelers?",
+-    "robot": r"robots?|robotics", "medicine": r"medicines?|pharma\w*|drugmakers?", "food": r"foods?|restaurants?|snacks?", "farmer": r"farmers?|crops?|harvests?",
++    "robot": r"robots?|robotics", "medicine": r"medicines?|pharma\w*|drugmakers?", "food": r"foods?|restaurants?|snacks?|rice|basmati|wheat|flour|sugar|tea|coffee|spices?|edible oils?|grains?", "farmer": r"farmers?|crops?|harvests?|paddy|farms?",
+     "flower": r"flowers?|florists?", "cricket": r"cricket\w*|ipl", "sport": r"sports?|sportswear", "parliament": r"parliament|congress|senate", "election": r"elections?|polls|voters?",
+     "family": r"family|daughter|brothers?|heirs?", "stamp": r"stamps?|postal|india post", "game": r"gaming|video games?", "toy": r"toys?", "musician": r"concerts?|music", "theatre": r"cinemas?|multiplex\w*|theatres?",
+     "circus": r"circus", "war": r"war|army|defence orders?", "bridge": r"bridges?", "crowd": r"crowds?", "drink": r"beverages?|soft drinks?|beer|liquor", "takeaway": r"food delivery|takeaways?",
+@@ -89,25 +89,41 @@ def story_types(texts):
+     return [k for k, v in sorted(n.items(), key=lambda kv: -kv[1]) if v][:4]
+ 
+ 
+-def subjects(texts):
+-    """things the story is about: named in the first fact or in two facts. One passing mention is not a subject"""
++def planned(spec):
++    """what the planner said a picture of this story would show: its own nouns (switch 36_story_surprise), then the subject it gave each slide"""
++    return [*(spec.get("visuals") or []), *(str((s.get("picture") or {}).get("subject") or "") for s in spec.get("slides") or [] if isinstance(s.get("picture"), dict))]
++
++
++GENERIC = {"line", "table", "hand", "circle", "number", "people", "form", "plant", "sign", "room", "box", "chart", "product", "letter", "night", "face"}      # a factory is a plant
++
++
++def shown_in(seen, tags):
++    """the library's own tags that the planner's pictures name: no dictionary stands between them. Named twice, or among the plain nouns, it counts"""
++    n = Counter(t for x in seen for t in tags if t not in GENERIC and re.search(rf"\b(?:{SUBJECT.get(t, re.escape(t))}|{re.escape(t)}(?:s|es)?)\b", x.lower()))
++    return [t for t, k in n.most_common() if k > 1 or any(t == x.strip() for x in seen)]
++
++
++def subjects(texts, seen=(), tags=()):
++    """things the story is about: named in the first fact or in two facts, or in the pictures the planner asked for. One passing mention is
++    not a subject"""
+     out = []
+     for thing, p in SUBJECT.items():
+         hits = [i for i, t in enumerate(texts) if re.search(rf"\b(?:{p})\b", t.lower())]
+         if hits and (hits[0] == 0 or len(hits) > 1):
+             out.append((len(hits) + (hits[0] == 0), thing))
+-    return [t for _, t in sorted(out, key=lambda x: -x[0])]
++    out = [t for _, t in sorted(out, key=lambda x: -x[0])]
++    return out + [t for t in shown_in(seen, tags) if t not in out]
+ 
+ 
+ # ---------------------------------------------------------------- the six
+-def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None):
++def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None, seen=()):
+     """rows = the catalogue · facts = facts.json's list · history = earlier shortlists, oldest first, each a list of ids ·
+     resting = compositions of the last covers · mood + cards = engine/artwork_tone.py: a picture whose personality is wrong for the story is
+     not offered at all, and one whose personality carries it comes first. Without them nothing here changes"""
+     texts = confirmed(facts)
+     if not texts:
+         return {"slug": slug, "types": [], "subjects": [], "pictures": [], "compositions": compositions(resting), "note": "no confirmed fact: nothing to match"}
+-    types, things = story_types(texts), subjects(texts)
++    types, things = story_types(texts), subjects(texts, seen, sorted({t for r in rows for t in r.get("shows", [])}))
+     shown = Counter(i for ids in history for i in ids)
+     ago = {i: n for n, ids in reversed(list(enumerate(reversed(list(history)[-RESTS:]), 1))) for i in ids}      # shortlists since it was last shown
+     medium_of = {r["id"]: r.get("medium", "") for r in rows}
+diff --git a/engine/codex_login.py b/engine/codex_login.py
+new file mode 100644
+index 00000000..21e481e7
+--- /dev/null
++++ b/engine/codex_login.py
+@@ -0,0 +1,166 @@
++#!/usr/bin/env python3
++"""engine/codex_login.py — is the Codex login alive, when does it end, and can a renewed one be saved? (E-617)
++
++On 14 and on 29 December 2026 a build's own Codex renewed the login, the renewed one could not be saved, and the stored one was spent. Both
++times the first sign was a dead login. Everything here is arithmetic on dates and one free GitHub request: no model is asked, and no value
++of a login or a token is ever printed, returned or written; only its state and its dates.
++
++  check             before a build: exit 0 = go, 3 = Codex can't sign in (what to do is printed), warnings never stop anything
++  health <file>     the same as a small JSON, for the usage page (RM Inbox shows its note)
++  due               exit 0 when the login should be renewed now, by the small usage job, days before a build would have to
++  classify          reads an error text on stdin → login | limit | outage | other
++
++Reads CODEX_AUTH_JSON (or CODEX_HOME/auth.json), RM_SECRETS_TOKEN or RM_CAN_SAVE=true, GITHUB_REPOSITORY."""
++from __future__ import annotations
++
++import base64
++import json
++import os
++import re
++import sys
++import urllib.error
++import urllib.request
++from datetime import datetime, timedelta, timezone
++from pathlib import Path
++
++RENEW_DAYS = 4            # the usage job renews when the access has this many days left; it runs several times a day
++OLD_DAYS = 6              # or when the login was last renewed this long ago (Codex itself renews at about eight)
++WARN_DAYS = 21            # the saving token's own end is announced this early
++SECRET = "CODEX_AUTH_JSON"
++HOW = {
++    "missing": "no Codex login is stored: run `codex login` on your computer and paste ~/.codex/auth.json into the repository secret CODEX_AUTH_JSON",
++    "invalid": "the stored Codex login can't be read: run `codex login` on your computer and paste the whole ~/.codex/auth.json into the secret CODEX_AUTH_JSON",
++    "expired": "the stored Codex login has ended and can't renew itself: run `codex login` on your computer and paste ~/.codex/auth.json into the secret CODEX_AUTH_JSON",
++    "refused": "OpenAI refused the stored Codex login (it was renewed elsewhere, or signed out): run `codex login` on your computer and paste ~/.codex/auth.json into the secret CODEX_AUTH_JSON",
++    "no-token": "a renewed Codex login can't be saved: add a fine-grained token (this repository, Secrets: read and write) as the secret RM_SECRETS_TOKEN",
++    "token-refused": "GitHub refuses RM_SECRETS_TOKEN, so a renewed Codex login can't be saved: make a new fine-grained token (this repository, Secrets: read and write)",
++    "token-ends": "RM_SECRETS_TOKEN ends soon: make a new fine-grained token (this repository, Secrets: read and write) before then",
++}
++
++
++def when(value):
++    try:
++        t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
++        return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
++    except ValueError:
++        return None
++
++
++def ends(jwt):
++    """the end date written inside an access token, None when it says none"""
++    try:
++        body = jwt.split(".")[1]
++        exp = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))).get("exp")
++        return datetime.fromtimestamp(int(exp), timezone.utc)
++    except (IndexError, ValueError, TypeError, AttributeError, OSError):
++        return None
++
++
++def stored():
++    text = os.environ.get(SECRET, "")
++    home = os.environ.get("CODEX_HOME")
++    if not text and home and (Path(home) / "auth.json").is_file():
++        text = (Path(home) / "auth.json").read_text()
++    return text
++
++
++def login(text, now=None):
++    """{state, ends, renewed}: state is ok | due | missing | invalid | expired"""
++    now = now or datetime.now(timezone.utc)
++    if not text.strip():
++        return {"state": "missing"}
++    try:
++        auth = json.loads(text)
++        tokens = auth.get("tokens") or {}
++    except (ValueError, AttributeError):
++        return {"state": "invalid"}
++    if not isinstance(tokens, dict) or not (tokens.get("access_token") or tokens.get("refresh_token")):
++        return {"state": "invalid"}
++    end, last = ends(tokens.get("access_token") or ""), when(auth.get("last_refresh"))
++    out = {k: v.isoformat(timespec="minutes") for k, v in (("ends", end), ("renewed", last)) if v}
++    if not tokens.get("refresh_token"):
++        return {**out, "state": "ok" if end and end > now else "expired"}
++    due = (end and end - now < timedelta(days=RENEW_DAYS)) or (last and now - last > timedelta(days=OLD_DAYS))
++    return {**out, "state": "due" if due else "ok"}
++
++
++def ask(path, token, opener=urllib.request.urlopen):
++    """one GET at GitHub → (status, headers, body)"""
++    req = urllib.request.Request("https://api.github.com" + path, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "studio-login-check"})
++    try:
++        with opener(req, timeout=20) as r:
++            return r.status, r.headers, json.load(r)
++    except urllib.error.HTTPError as e:
++        return e.code, e.headers or {}, {}
++    except (OSError, ValueError):
++        return 0, {}, {}
++
++
++def saver(token, repo, now=None, get=ask):
++    """can a renewed login be saved? {state, ends, stored}: state is ok | ends-soon | no-token | token-refused | unknown.
++    stored = when the secret was last written, which a save compares before it writes"""
++    now = now or datetime.now(timezone.utc)
++    if not token:
++        return {"state": "no-token"}
++    code, head, body = get(f"/repos/{repo}/actions/secrets/{SECRET}", token)
++    if code in (401, 403, 404):
++        return {"state": "token-refused", "http": code}
++    if code != 200:
++        return {"state": "unknown", "http": code}
++    out = {"state": "ok", **({"stored": body["updated_at"]} if body.get("updated_at") else {})}
++    raw = str(head.get("github-authentication-token-expiration") or "").strip()
++    m = re.match(r"(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) ?(UTC|[+-]\d{4})?", raw)
++    if m:
++        end = datetime.fromisoformat(f"{m[1]}T{m[2]}+00:00") if m[3] in (None, "UTC") else datetime.strptime(f"{m[1]} {m[2]} {m[3]}", "%Y-%m-%d %H:%M:%S %z")
++        out["ends"] = end.isoformat(timespec="minutes")
++        if end - now < timedelta(days=WARN_DAYS):
++            out["state"] = "ends-soon"
++    return out
++
++
++LOGIN = re.compile(r"(?i)\b401\b|unauthori[sz]ed|not logged in|login needs renewal|could not authenticate|refresh token (?:was|has|is)|token (?:has )?(?:expired|revoked)|invalid_grant|refresh_token_reused|please (?:log|sign) in|authentication (?:failed|required)")
++LIMIT = re.compile(r"(?i)usage limit|rate.?limit|\b429\b|quota|limit (?:until|reached)|too many requests|insufficient balance|\b402\b")
++OUTAGE = re.compile(r"(?i)\b5\d\d\b(?! words)|timed? ?out|could not be reached|connection (?:refused|reset|aborted)|stream disconnected|service unavailable|overloaded|bad gateway|temporarily")
++
++
++def classify(text):
++    """login beats limit beats outage: a 401 inside a retry storm is still a login"""
++    for name, pat in (("login", LOGIN), ("limit", LIMIT), ("outage", OUTAGE)):
++        if pat.search(text or ""):
++            return name
++    return "other"
++
++
++def health(text, token, repo, now=None, get=ask, can_save=None):
++    one = login(text, now)
++    two = saver(token, repo, now, get) if token or can_save is None else {"state": "ok" if can_save else "no-token"}
++    notes = [HOW[one["state"]]] if one["state"] in HOW else []
++    notes += [HOW[k] for k, s in (("no-token", "no-token"), ("token-refused", "token-refused"), ("token-ends", "ends-soon")) if two["state"] == s]
++    level = "stop" if one["state"] in ("missing", "invalid", "expired") else "warn" if notes else "ok"
++    return {"level": level, "login": one, "saving": two, **({"note": " · ".join(notes)} if notes else {})}
++
++
++def main(argv):
++    cmd = argv[0] if argv else ""
++    if cmd == "classify":
++        print(classify(sys.stdin.read()))
++        return 0
++    if cmd == "due":
++        return 0 if login(stored())["state"] == "due" else 1
++    if cmd not in ("check", "health"):
++        print(__doc__)
++        return 2
++    can = {"true": True, "false": False}.get(os.environ.get("RM_CAN_SAVE", ""))
++    got = health(stored(), os.environ.get("RM_SECRETS_TOKEN", "").strip(), os.environ.get("GITHUB_REPOSITORY", ""), can_save=can)
++    if cmd == "health":
++        Path(argv[1]).write_text(json.dumps(got) + "\n")
++    a, b = got["login"], got["saving"]
++    print(f"Codex login: {a['state']}" + (f", access until {a['ends']}" if a.get("ends") else "") + (f", last renewed {a['renewed']}" if a.get("renewed") else ""))
++    print(f"Saving a renewed login: {b['state']}" + (f", its token until {b['ends']}" if b.get("ends") else ""))
++    if got.get("note"):
++        print(("::error::" if got["level"] == "stop" else "::warning::") + got["note"])
++    return 3 if got["level"] == "stop" else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/engine/deepseek_proxy.py b/engine/deepseek_proxy.py
+index 27d4aa2b..1698326a 100644
+--- a/engine/deepseek_proxy.py
++++ b/engine/deepseek_proxy.py
+@@ -5,7 +5,8 @@ build and keep Claude only for words").
+ Claude Code runs as the coordinator with ANTHROPIC_BASE_URL=http://127.0.0.1:<port>; this relay forwards to DeepSeek's
+ Anthropic-compatible API (studio/model-routing.json `primary.base_url`) and adds the key itself, so the coordinator, its Bash and
+ anything a news article could talk it into never see DEEPSEEK_API_KEY (the same reason the role server holds the other keys).
+-It also adds up the tokens of every reply (streamed or not) into <usage.json>: {requests, input, output, cache_read, cache_write}.
++It also adds up the tokens of every reply (streamed or not) into <usage.json>: {requests, input, output, cache_read, cache_write,
++failed: {status: count}}. requests = every one sent; failed = those among them that came back as an error or not at all (E-616).
+ The post budget (editor 2026-12-18, engine/post_budget.py): when enforcement is enabled and SLUG set, every request is checked before it is sent: the post's
+ spend in earlier runs (billed) + this run's (calibrated) + a reservation for every request in flight + this request's conservative
+ estimate. Past the ceiling, or an optional request (header x-rm-essential: 0) past the essential mark, the relay answers HTTP 402
+@@ -52,6 +53,14 @@ def add(usage):
+         OUT.write_text(json.dumps(USAGE) + "\n")
+ 
+ 
++def failed(why):
++    """a request the provider answered with an error, or not at all: counted beside the billed tokens, never as one of them"""
++    with LOCK:
++        USAGE.setdefault("failed", {})
++        USAGE["failed"][str(why)] = USAGE["failed"].get(str(why), 0) + 1
++        OUT.write_text(json.dumps(USAGE) + "\n")
++
++
+ def scan(event):
+     """usage sits in message_start.message.usage (input side) and message_delta.usage (output side), or a plain reply's usage"""
+     if not isinstance(event, dict):
+@@ -112,9 +121,13 @@ class Relay(BaseHTTPRequestHandler):
+                     OUT.write_text(json.dumps(USAGE) + "\n")
+                     return self._refuse(why)
+             with LOCK:
+-                USAGE["requests"] += 1
++                USAGE["requests"] += 1               # written when it leaves: one that ends in a server error was never in the receipts
++                OUT.write_text(json.dumps(USAGE) + "\n")
+         try:
+             self._forward(body)
++        except OSError as e:                          # no answer at all: a cut line or a time-out
++            failed(type(e).__name__)
++            raise
+         finally:
+             if hold:
+                 with LOCK:
+@@ -126,6 +139,8 @@ class Relay(BaseHTTPRequestHandler):
+         conn = HTTPSConnection(TARGET.hostname, TARGET.port or 443, timeout=600)
+         conn.request(self.command, TARGET.path.rstrip("/") + self.path, body=body, headers=headers)
+         r = conn.getresponse()
++        if r.status >= 400:
++            failed(r.status)
+         self.send_response(r.status)
+         stream = "text/event-stream" in (r.getheader("content-type") or "")
+         for k, v in r.getheaders():
+diff --git a/engine/edition_plan.py b/engine/edition_plan.py
+index 37c682d8..7996db94 100644
+--- a/engine/edition_plan.py
++++ b/engine/edition_plan.py
+@@ -130,7 +130,7 @@ def format_note(slug):
+ 
+ def rules(slug):
+     import art_direction
+-    return story_rules(slug) + art_direction.ask_feeling(slug)          # nothing while its switch is off
++    return story_rules(slug) + art_direction.ask_feeling(slug) + art_direction.ask_angle(slug)          # nothing while its switch is off
+ 
+ 
+ def story_rules(slug):
+@@ -363,6 +363,7 @@ def plain_who(slides, companies):
+ def apply(slug, plan, spec):
+     import art_direction
+     art_direction.keep_feeling(slug, plan, spec)
++    art_direction.keep_angle(slug, plan, spec)
+     f = flow()
+     slides = spec["slides"]
+     if closing(slug):
+diff --git a/engine/editorial_coordinator.py b/engine/editorial_coordinator.py
+index 92af03df..42a3bf72 100644
+--- a/engine/editorial_coordinator.py
++++ b/engine/editorial_coordinator.py
+@@ -41,6 +41,7 @@ import event_words  # noqa: E402
+ import fig_meaning  # noqa: E402
+ import paid_calls  # noqa: E402
+ import post_budget  # noqa: E402
++import short_sentences  # noqa: E402
+ import call_limits  # noqa: E402  (PR 4: the plan step's call cap and fallback rule)
+ import edition_plan  # noqa: E402  (what a deep dive or post-market plan carries beyond this one; nothing for other editions)
+ 
+@@ -339,9 +340,10 @@ LEAD = re.compile(r"^(?:After|Before|By|On|In|At|With|During|Since) [^,\d]{3,40}
+ REASON = re.compile(r"(?<!such)(?<!much)(?<!many)(?<!same)(?<!known) (?:as|because|while|after) [^,.;\d]{12,}(?=[.]?$)")
+ 
+ 
+-def short_deks(plan, problems, again):
++def short_deks(plan, problems, again, slug=""):
+     """a dek sentence past its 16 words loses its last side clause, or becomes two sentences where it joins two. Test 45's plan was refused
+     after two Sol calls with a 19-word sentence as one of two problems (E-264). again(plan) → the problems; kept only when nothing new opens"""
++    import grammar
+     import slide_build
+     for n in [int(m[1]) for m in map(LONG_DEK.match, problems) if m]:
+         x = next((s for s in plan["slides"] if s.get("n") == n), None)
+@@ -355,6 +357,10 @@ def short_deks(plan, problems, again):
+                 tries.append(t[lead.end()].upper() + t[lead.end() + 1:])
+             if len(cut := REASON.sub("", t).split()) >= 6:
+                 tries.append(" ".join(cut))
++        if post_budget.phase_on(short_sentences.SWITCH, slug):                  # nothing it says lost comes before a clause cut off (E-616)
++            fit = short_sentences.fit_dek(sents[i], grammar.DEK_SENT_WORDS, x.get("heading") or "", short_sentences.printed(plan["slides"], (plan["slides"].index(x) + 1, "dek")),
++                                          3 - len(sents))
++            tries = [t for t in (fit,) if t] + tries
+         for m in JOINT.finditer(one) if len(sents) == 1 else ():
+             tries.append(one[:m.start()] + ". " + one[m.end()].upper() + one[m.end() + 1:])
+         for t in tries:
+@@ -601,7 +607,7 @@ def local_repairs(plan, problems, n, notes, slug, skeleton):
+                 plan, problems = trial, now
+                 break
+     if any(map(LONG_DEK.match, problems)):
+-        plan, problems = short_deks(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
++        plan, problems = short_deks(plan, problems, lambda p: validate(p, n, notes, slug, skeleton), slug)
+     plan, problems = cover_dek(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
+     plan, problems = legal_once(plan, problems, lambda p: validate(p, n, notes, slug, skeleton))
+     if any("slide 3's follow line repeats the last slide's head" in p for p in problems):      # "… order updates" beside "… earnings updates" (E-464)
+diff --git a/engine/fact_ties.py b/engine/fact_ties.py
+new file mode 100644
+index 00000000..e03a1777
+--- /dev/null
++++ b/engine/fact_ties.py
+@@ -0,0 +1,94 @@
++#!/usr/bin/env python3
++"""engine/fact_ties.py — a line may not tie together what no confirmed fact ties (E-616).
++
++"Crisil Ratings ties the gain to buyers in West Asia paying more per tonne, a full year after volumes held flat" passed every word check of
++evening-2026-12-29-v2: each word stands somewhere in the facts, the tie does not. No fact says who pays more, and flat volumes are this
++year's forecast, not last year's record. Two things code can see:
++
++  place      a line that gives a place the cause, the price or the move must have one fact that speaks of that place and of that matter
++  turned     "a year after volumes held flat", "since demand fell": a clause that tells as done what the facts only forecast
++
++check(slide lines, facts, articles) → what the writer is told, inside the correction it gets anyway. No model is asked. An article's own
++sentence clears a line too: the facts are a summary of it. Switch 35_fact_ties (off)."""
++from __future__ import annotations
++
++import re
++
++import claims
++
++SWITCH = "35_fact_ties"
++PLACE = re.compile(r"\b(?:West Asia|Middle East|the Gulf|Gulf|Europe(?:an Union)?|the EU|EU|the US|US|United States|America|China|Japan|Iran|Iraq|Saudi Arabia|UAE|Russia|Ukraine|Britain|the UK|UK|Germany|France|Brazil|"
++                   r"Pakistan|Bangladesh|Sri Lanka|Nepal|Africa|Latin America|South-?East Asia|Singapore|Hong Kong|South Korea|Taiwan|Australia|Canada|Mexico|Israel|Egypt|Turkey|Vietnam|Indonesia|Malaysia|"
++                   r"Maharashtra|Gujarat|Karnataka|Tamil Nadu|Kerala|Punjab|Haryana|Uttar Pradesh|Bihar|Rajasthan|Telangana|Andhra Pradesh|West Bengal|Odisha|Delhi|Mumbai|Bengaluru|Chennai|Hyderabad|Kolkata|Pune)\b")
++ALIKE = {"middle east": "west asia", "gulf": "west asia", "european union": "europe", "eu": "europe", "united states": "us", "america": "us", "britain": "uk"}
++MATTER = re.compile(r"(?i)\b(?:pa(?:y|ys|id|ying)|pric\w+|earn\w*|demand\w*|bu(?:y|ys|ying|yers?)|bought|s(?:ell|ells|elling|old|ales?)|revenue\w*|profit\w*|margin\w*|cost\w*|tax\w*|tariff\w*|dut(?:y|ies)|invest\w*|"
++                    r"lend\w*|borrow\w*|orders?|supply|supplies|ship\w*|export\w*|import\w*|delay\w*|rout\w*|deal|growth)\b")
++KIN = (("pay", "pays", "paying", "paid", "price", "pricing", "priced", "prices", "realisation", "realisations", "cost", "costs", "costlier", "dearer"), ("demand", "buy", "buyers", "buying", "bought", "purchase", "purchases"), ("sell", "sold", "sales", "revenue", "revenues", "selling"),
++       ("ship", "shipping", "shipments", "vessel", "vessels", "route", "routes", "transit"), ("tax", "tariff", "tariffs", "duty", "duties"), ("profit", "profits", "margin", "margins", "earn", "earned", "earnings"), ("delay", "delays", "delayed", "longer"))
++KIND = {w: i for i, k in enumerate(KIN) for w in k}
++MORE = re.compile(r"(?i)\b(?:more|less|higher|lower|ris\w+|rose|fell|fall\w*|gain\w*|lift\w*|because|due to|thanks to|ties?|tied|helped by|driven by|led by|as)\b")
++TURNED = re.compile(r"(?i)\b(?:after|since|once) ((?:[\w’'-]+ ){1,5}?(?:held|stayed|remained|fell|rose|dropped|grew|slowed|jumped|climbed|slipped|flattened|shrank)\b[^,.;]*)")
++AHEAD = re.compile(r"(?i)\b(?:expected|projected|forecast\w*|seen|likely|estimated|expects?|projects?|may|could|will)\b")
++FIRM = re.compile(r"(?i)\b(?:rose|fell|recorded|was|were|had|has|have|stood|grew|dropped|slipped|contributed?s?|reported)\b")
++SENT = re.compile(r"(?<=[.!?])\s+|\n")
++
++
++def places(x):
++    return {ALIKE.get(p, p) for p in (re.sub(r"^the ", "", m[0].lower()) for m in PLACE.finditer(x))}
++
++
++def matters(x):
++    """the matters a line speaks of, price and pay being one matter"""
++    return {KIND.get(m[0].lower(), m[0].lower()[:5]) for m in MATTER.finditer(x)} | {KIND[w] for w in re.findall(r"[a-z]+", x.lower()) if w in KIND}
++
++
++def told(facts, articles):
++    out = [" ".join(str(f.get(k) or "") for k in ("text", "why", "background")) for f in facts]        # one fact, whatever part of it names the place
++    for a in articles:
++        out += [s for s in SENT.split(a) if s]
++    return out
++
++
++def marks(x):
++    return claims.stems(x) | ({"level"} if re.search(r"(?i)\b(?:flat|steady|unchanged|same level)\b", x) else set()) - {"held", "stay", "remain"}
++
++
++def check(line, facts, articles=()):
++    """what is wrong with one printed line, [] when nothing is"""
++    out, source = [], told(facts, articles)
++    for s in SENT.split(line):
++        here = places(s)
++        want = matters(s)
++        if here and want and MORE.search(s):
++            for p in sorted(here):
++                near = PLACE.search(s) and matters(" ".join(re.findall(r"[^,;]+", next((c for c in re.split(r"[,;]| while | but ", s) if p in places(c)), s))))
++                known = [matters(t) for t in source if p in places(t)]
++                if near and not any(near <= k for k in known):
++                    out.append(f"no fact ties {p.title() if len(p) > 2 else p.upper()} to what this line says of it (“{s.strip()}”): name the place only for what a fact says of it, or leave the place out")
++                    break
++        m = TURNED.search(s)
++        if m:
++            c = marks(m[1])
++            best = sorted(((len(c & marks(t)), t) for t in source), key=lambda x: -x[0])[:3]
++            top = [t for k, t in best if k and k == best[0][0]] if best else []
++            if top and all(AHEAD.search(t) and not FIRM.search(t) for t in top):
++                out.append(f"“{m[0].strip()}” tells as done what the facts only expect: say that it is expected, or leave it out")
++    return out
++
++
++def own_line(s, facts, articles=()):
++    """the plan's own sentence for this slide takes the place of a body that ties too much, when it ties nothing itself → True when it did"""
++    line = str(s.get("openLine") or "")
++    if s.get("block") != "para" or not line or s.get("copy") == [line] or not slide(s, facts, articles) or check(line, facts, articles):
++        return False
++    s["copy"] = [line]
++    return True
++
++
++def slide(s, facts, articles=()):
++    """the body lines of one slide: the plan's heading and dek are the plan's"""
++    lines = []
++    for k in ("copy", "items", "bullets"):
++        lines += [x for x in s.get(k) or [] if isinstance(x, str)]
++        lines += [str(x.get("text")) for x in s.get(k) or [] if isinstance(x, dict) and x.get("text")]
++    return list(dict.fromkeys(p for x in lines for p in check(x, facts, articles)))
+diff --git a/engine/planner_studio_run.sh b/engine/planner_studio_run.sh
+index 14d4a2c5..22419fbf 100644
+--- a/engine/planner_studio_run.sh
++++ b/engine/planner_studio_run.sh
+@@ -350,7 +350,7 @@ stages = [json.loads(l) for l in Path("/tmp/flash-stages.jsonl").read_text().spl
+     if Path("/tmp/flash-stages.jsonl").is_file() else []
+ row = {**deepseek_measurement(read("before.json"), read("after.json"),
+                               sum(int(u.get(k) or 0) for k in ("input", "output", "cache_read", "cache_write")) or None),
+-       "role": "flash-workers", "requests": u.get("requests"), "stages": len(stages),
++       "role": "flash-workers", "requests": u.get("requests"), **({"failed": u["failed"]} if u.get("failed") else {}), "stages": len(stages),
+        "refused": u.get("refused", 0), "budget_tier": u.get("budget_tier"),
+        "detail": {k: u.get(k) for k in ("input", "output", "cache_read", "cache_write")},
+        # one compact row per stage (2026-12-10: only run totals were kept, so nobody could see which stage burned the tokens)
+@@ -363,7 +363,7 @@ sys.path.insert(0, "engine")
+ import edition_budget
+ post = edition_budget.cost(u)
+ print(f"Flash this run: ${post:.3f} (target ${edition_budget.target():.2f} a post — a yardstick, not a stop)")
+-print(f"Flash workers: {len(stages)} stages · {row['requests']} calls · {row['tokens']} tokens · spend {row['spend']} {row['currency'] or ''}")
++print(f"Flash workers: {len(stages)} stages · {row['requests']} calls{f" ({sum(u['failed'].values())} ended in an error)" if u.get('failed') else ''} · {row['tokens']} tokens · spend {row['spend']} {row['currency'] or ''}")
+ # visibility only, never a stop (E-106): long stages and Flash spend no stage row accounts for
+ for s in stages:
+     if (s.get("turns") or 0) > 120 or (s.get("est_usd") or 0) > 0.15:
+diff --git a/engine/short_sentences.py b/engine/short_sentences.py
+new file mode 100644
+index 00000000..77312652
+--- /dev/null
++++ b/engine/short_sentences.py
+@@ -0,0 +1,157 @@
++#!/usr/bin/env python3
++"""engine/short_sentences.py — a sentence a few words too long, made short by code, with nothing it says lost (E-616).
++
++Why: evening-2026-12-29-v2 stopped on one second line of 18 words where 16 fit. Three paid rewrites came back longer. Cutting its last two
++words, "this fiscal", would have passed every check and left a forecast with no period. So only wording goes here, never a meaning:
++
++  cuts    people who own X shares → X shareholders · the Ltd after a name · a long name's own initials, once the post has
++          printed the long name · a middle word of a noun the slide's headline already names without it ("basmati rice exporters" under
++          "Basmati exporters") · "expects X to keep" as "sees X keeping", the way the house headlines a forecast
++  keep    same() compares before and after: every figure, period, hedge, direction, negation, basis and name. One of them gone, or
++          one more than there was, and the cut is thrown away
++
++fit(sentence, limit, headline=, printed=) → the sentence, short enough, or None. It buys nothing and asks no model.
++Switch 34_spare_words (off) decides whether the plan step and the slide words use it; the length limit itself never moves."""
++from __future__ import annotations
++
++import re
++from collections import Counter
++
++SWITCH = "34_spare_words"
++
++NAME = r"(?-i:[A-Z][\w&.'’-]*(?: (?:and |of )?[A-Z][\w&.'’-]*)*)"
++WORDING = [(re.compile(a, re.I), b) for a, b in (
++    (rf"\b(?:people who own|people holding|owners of|holders of) ({NAME}) shares\b", r"\1 shareholders"),
++    (r"\bpeople who own ([a-z]+) shares\b", r"\1 shareholders"),
++    (r"^shareholders should note (?:that )?", ""),
++    (r"\bneed to know\b", "must know"), (r"\bhas yet to approve\b", "hasn’t approved"), (r"\bcould not\b", "couldn’t"), (r"\bcannot\b", "can’t"),
++    (r"\bin the (first|second) half of (FY ?\d\d)\b", r"in \2’s \1 half"), (r"\bin the (first|second|third|fourth) quarter of (FY ?\d\d)\b", r"in \2’s \1 quarter"),
++    (r"\bstart on the first day of\b", "start on day one of"), (r"\bseparately from any\b", "apart from any"),
++    (r"\bin order to\b", "to"), (r"\bdue to the fact that\b", "because"), (r"\ba total of (?=[₹$€£\d])", ""), (r"\bas well as\b", "and"),
++    (r"\bin the (?:previous|last) fiscal year\b", "last fiscal"), (r"\bthis fiscal year\b", "this fiscal"))]
++
++FIRM = re.compile(r"(?<=[a-z&A-Z]) (?:Limited|Ltd\.?|Private Limited|Pvt\.? Ltd\.?|Inc\.?|Corp\.?)(?=['’\s,.;]|$)")
++LONG_NAME = re.compile(r"\b[A-Z][a-z]+(?: (?:and |of |the )?[A-Z][a-z]+){2,}\b")
++
++FIGURE = re.compile(r"[₹$€£]?\d[\d,.]*\d|[₹$€£]?\d")
++PERIOD = re.compile(r"(?i)\b(?:this|next|last|previous|earlier|current|coming|first|second|third|fourth|calendar|fiscal|financial|FY ?\d+|quarter|half|year|month|week|day|today|yesterday|tomorrow|"
++                    r"monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may(?= \d)|june|july|august|september|october|november|december)s?\b")
++HEDGE = re.compile(r"(?i)\b(?:could|may(?! \d)|might|can|should|would|expects?|expected|forecasts?|estimated?|estimates|estimating|projected|likely|about|around|nearly|almost|over|at least|up to|roughly|proposed|proposes?|"
++                   r"plans?|planned|draft|provisional|largely|mostly|usually|not necessarily|if|unless|only|just)\b")
++AGAINST = re.compile(r"(?i)\b(?:no|not|never|without|n[o']t|neither|nor|yet)\b|n[’']t\b")
++WAY = re.compile(r"(?i)\b(?:more|less|fewer|higher|lower|bigger|smaller|larger|above|below|up|down|ris(?:e|es|ing|en)|rose|fell|falls?|falling|gain(?:s|ed)?|lost|los(?:s|es)|wider|widest|narrower|dearer|cheaper|costlier|faster|slower|stronger|weaker|longer|shorter|than|against|versus|vs)\b")
++BASIS = re.compile(r"(?i)\b(?:net|gross|operating|adjusted|reported|consolidated|standalone|total|average|per|share of|before|after|yearly|annual|quarterly|monthly|weekly|daily|unpaid|rated|listed|unlisted|private|public|state|"
++                   r"foreign|domestic|retail|institutional|promoters?|eligible|fully|partly|real|nominal|core|headline|crude|export|import|overseas|government|central)\b")
++
++
++def words(x):
++    return len(x.split())
++
++
++def ing(verb):
++    if verb in ("cut", "get", "run", "hit", "slip", "drop", "set", "put", "win", "let", "stop", "trim", "plan"):
++        return verb + verb[-1] + "ing"
++    return (verb[:-1] if verb.endswith("e") and not verb.endswith(("ee", "oe", "ye")) and verb != "be" else verb) + "ing"
++
++
++FORESEES = re.compile(r"\bexpects ((?:(?!to\b)[\w’'&.-]+ ){1,6})to (?!not\b)([a-z]+)\b")
++
++
++def said(x):
++    """what a sentence says that a cut may not touch"""
++    x = re.sub(r"\b[Ss]ees (?=[\w’'&. -]{2,60}ing\b)", "expects ", x.replace("’", "'"))          # "sees exports rising" is a forecast too
++    out = {k: Counter(m[0].lower() for m in p.finditer(x)) for k, p in (("figure", FIGURE), ("period", PERIOD), ("hedge", HEDGE), ("way", WAY), ("basis", BASIS))}
++    out["against"] = len(AGAINST.findall(x))
++    return out
++
++
++def same(a, b):
++    """does b say everything a says: every figure, period, hedge, direction, basis and denial, no more and no fewer"""
++    return said(a) == said(b)
++
++
++SMALL = {"of", "and", "or", "to", "in", "for", "by", "the", "a", "an", "is", "are", "was", "were", "with", "from", "on", "at", "as", "but", "that", "which", "who", "its", "their"}
++
++
++def initials(name):
++    return "".join(w[0] for w in name.split() if w[0].isupper())
++
++
++def cuts(x, headline="", printed=""):
++    """the sentences one cut shorter than x, the most harmless first"""
++    for pat, new in WORDING:
++        if (t := pat.sub(new, x)) != x:
++            yield t
++    for m in FIRM.finditer(x):
++        name = re.search(r"((?:[A-Z][\w&.-]*(?: and| of)? ?)+)$", x[:m.start()])
++        if name and (x[:m.end()][name.start():] in printed):                 # the whole name stands elsewhere in the post
++            yield x[:m.start()] + x[m.end():]
++    for m in LONG_NAME.finditer(x):
++        short = initials(m[0])
++        if len(short) >= 3 and re.search(rf"\b{short}\b", printed) and m[0] in printed:
++            yield x[:m.start()] + short + x[m.end():]
++    if m := FORESEES.search(x):
++        yield f"{x[:m.start()]}sees {m[1]}{ing(m[2])}{x[m.end():]}"
++    head = [w.lower() for w in re.findall(r"[\w-]+", headline)]
++    pairs = set(zip(head, head[1:]))
++    toks = list(re.finditer(r"[\w-]+", x))
++    for a, mid, b in zip(toks, toks[1:], toks[2:]):
++        if x[a.end():b.start()] != f" {mid[0]} " or not mid[0].isalpha() or not mid[0].islower() or BASIS.search(mid[0]):
++            continue
++        if (a[0].lower(), b[0].lower()) in pairs and not {a[0].lower(), mid[0], b[0].lower()} & SMALL \
++                and mid[0] not in head and not re.search(r"(?:er|ed|ing|est|ly)$", mid[0]):
++            yield x[:mid.start()] + x[b.start():]
++
++
++def fit(x, limit, headline="", printed=""):
++    """x in at most `limit` words with nothing it says lost, or None. printed = the post's other lines"""
++    now = x
++    for _ in range(8):
++        if words(now) <= limit:
++            return now[:1].upper() + now[1:]
++        now = next((t for t in cuts(now, headline, printed) if words(t) < words(now) and same(x, t)), None)
++        if now is None:
++            return None
++    return None
++
++
++JOINT = re.compile(r"(?:, (?P<w>but|and|while|so) |; )(?=(?:the|a|an|their|its|his|her|they|it|people|investors|shareholders|traders|buyers|[A-Z])\b)")
++
++
++def halves(x, limit):
++    """x as two sentences where it joins two, the joining word kept when it carries meaning (but, so), or None"""
++    for m in JOINT.finditer(x):
++        lead = {"but": "But ", "so": "So "}.get(m["w"] or "", "")
++        rest = x[m.end():]
++        two = [x[:m.start()] + ".", lead + (rest if lead else rest[:1].upper() + rest[1:])]
++        if all(4 <= words(t) <= limit for t in two):
++            return two
++    return None
++
++
++def fit_dek(dek, limit, headline="", printed="", sentences=2):
++    """a second line: each sentence over the limit made to fit, or split where it joins two while the line has room for another. None when
++    one can't be"""
++    out = []
++    sents = re.split(r"(?<=[.!?])(?!\s+[a-z])\s+", dek)
++    for i, s in enumerate(sents):
++        if words(s) > limit:
++            t = fit(s, limit, headline, printed)
++            two = halves(s, limit) if t is None and len(sents) + len(out) - i < sentences else None
++            if t is None and two is None:
++                return None
++            out += two or [t]
++        else:
++            out.append(s)
++    return " ".join(out)
++
++
++def printed(slides, but=None):
++    """every line of the post except the one being cut"""
++    out = []
++    for n, s in enumerate(slides, 1):
++        for k in ("heading", "title", "dek", "copy", "rows", "items", "openLine"):
++            v = s.get(k)
++            if v and (n, k) != but:
++                out.append(v if isinstance(v, str) else " ".join(x if isinstance(x, str) else " ".join(map(str, x.values())) for x in v))
++    return "\n".join(out)
+diff --git a/engine/slide_build.py b/engine/slide_build.py
+index 9a904638..bb78544b 100644
+--- a/engine/slide_build.py
++++ b/engine/slide_build.py
+@@ -524,6 +524,10 @@ def own_checks(spec, nums, pack, allowed):
+         articles = list(fact_pack.source_texts(spec["slug"]).values())
+         for n in nums:
+             bad.setdefault(n, []).extend(claims.stronger(sl[n - 1], articles))
++        import fact_ties
++        if post_budget.phase_on(fact_ties.SWITCH, spec["slug"]):
++            for n in nums:
++                bad.setdefault(n, []).extend(fact_ties.slide(sl[n - 1], facts_file(spec["slug"]), articles))
+         bad = {n: p for n, p in bad.items() if p}
+     return bad
+ 
+@@ -992,6 +996,47 @@ def tight(x):
+     return x[:1].upper() + x[1:]
+ 
+ 
++def ties(slug, spec, n, articles):
++    import fact_ties
++    if post_budget.phase_on(fact_ties.SWITCH, slug) and fact_ties.own_line(spec["slides"][n - 1], facts_file(slug), articles):
++        return ["the body tied what no fact ties, the plan's own line takes its place"]
++    return []
++
++
++def facts_file(slug):
++    """the confirmed facts with what stands beside them (background, why, compare)"""
++    try:
++        return [f for f in json.loads((folder(slug) / "facts.json").read_text()).get("facts") or [] if f.get("status") == "OK"]
++    except (OSError, ValueError):
++        return []
++
++
++def fitted_deks(slug, spec, nums, check):
++    """a planned dek left to the writer for its length alone keeps the planner's words, shorter, with nothing it says lost
++    (engine/short_sentences.py) → what changed. The writer then writes the body only, and answers already paid for are judged under it"""
++    import grammar
++    import short_sentences
++    done = []
++    for n in nums if post_budget.phase_on(short_sentences.SWITCH, slug) else ():
++        s = spec["slides"][n - 1]
++        ask = (s.get("reword") or {}).get("dek") or []
++        was = str(s.get("dek") or "")
++        if not was or not ask or not all("a dek sentence of" in str(x) for x in ask) or not s.get("lockedCopy"):
++            continue
++        new = short_sentences.fit_dek(was, grammar.DEK_SENT_WORDS, s.get("heading") or "", short_sentences.printed(spec["slides"], (n, "dek")))
++        if not new or new == was:
++            continue
++        before = check(n) or []
++        s["dek"] = new
++        if [x for x in check(n) or [] if x not in before and "in a sentence of the body" not in x]:      # a group the body has yet to name is the writer's
++            s["dek"] = was
++            continue
++        s["lockedCopy"]["dek"] = new
++        s["reword"] = {k: v for k, v in s["reword"].items() if k != "dek"}
++        done.append(f"slide {n}: the planner's dek fits in fewer words, nothing it says lost: {new}")
++    return done
++
++
+ def shorter_rows(n, s, check):
+     """a table over its room: brackets and side clauses go, then the last row that holds no figure and no limit, two rows at least stay"""
+     had = s["rows"]
+@@ -1530,7 +1575,7 @@ def put_right(slug, spec, nums, pack, allowed):
+     attempt(lambda: plain_terms(slug, spec, pack, allowed))
+     for n in sorted(bad):
+         told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
+-        for step in (lambda n=n: free_place(spec, n), lambda n=n: claims.set_right(spec["slides"][n - 1], pack), lambda n=n, t=told: claims.settle(spec["slides"][n - 1], articles, t),
++        for step in (lambda n=n: ties(slug, spec, n, articles), lambda n=n: free_place(spec, n), lambda n=n: claims.set_right(spec["slides"][n - 1], pack), lambda n=n, t=told: claims.settle(spec["slides"][n - 1], articles, t),
+                      lambda n=n: heading_echo(spec["slides"][n - 1]),
+                      lambda n=n: settle_words.polish(spec, [n], lambda k: look().get(k, []), lambda k: look().get(k, []))):
+             if n in bad:
+@@ -1706,6 +1751,22 @@ def size_from_fact(spec, n, pack, faults):
+     return False
+ 
+ 
++def written_before(slug, todo, pack, allowed, ask_fn=None):
++    """what a whole-post run does once its own slides are finished → the stage's exit code"""
++    # a whole-post run checks the slides it did not write too, as the copy stage will: a rule that reads two slides (the closing
++    # headline's figure, E-219) can refuse a slide finished earlier, and the copy stage then stopped the build (test 33, E-224)
++    spec = load(slug)
++    done = [n for n in open_slides(spec, None, overwrite=True) if n not in todo and spec["slides"][n - 1].get("builtBy") == "slide_build"]
++    if mended := put_right(slug, spec, done, pack, allowed):
++        print("\n".join(f"put right by code: {x}" for x in mended))
++        save(slug, spec)
++    stale = sorted(check_all(spec, done, pack, allowed))
++    if stale:
++        print(f"slide(s) {', '.join(map(str, stale))} written before are refused now: written again")
++        return plan(slug, nums=stale, ask_fn=ask_fn)
++    return 0
++
++
+ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+     spec = load(slug)
+     coordinated = prepared(spec)
+@@ -1745,6 +1806,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+         print("no open slides (every composable slide has its heading and passes; --overwrite to redo)")
+         return 0
+     brief = briefs(slug)
++    for x in fitted_deks(slug, spec, todo, lambda n: check_all(spec, [n], pack, allowed).get(n)):
++        print(f"put right by code: {x}")
+     for x in bracket_jargon(spec, lambda n: check_all(spec, [n], pack, allowed).get(n, []), deks=True):       # first, so the writer's room counts it
+         print(f"wording put right by code: {x}")
+     for n in todo:
+@@ -1830,7 +1893,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+             save(slug, spec)
+             log_row(slug, "slide-build", 0, used, "ok", f"{len(start)} slide(s) from earlier answers")
+             print("0 DeepSeek call(s) → carousel.json")
+-            return 0
++            return 0 if nums else written_before(slug, sorted(start), pack, allowed, ask_fn)
+         for n in todo:
+             if n in long and open_dek(spec["slides"][n - 1], long[n]):
+                 print(f"slide {n}: an earlier attempt's bodies were too long under this dek, so the dek is asked for again, shorter")
+@@ -1915,17 +1978,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
+     print(f"{calls} DeepSeek call(s), {used['input']} in / {used['output']} out → carousel.json"
+           + (f"\nSTILL FAILING (repair.py / a fix stage takes these): {notes}" if fails else ""))
+     if not fails and not nums:
+-        # a whole-post run checks the slides it did not write too, as the copy stage will: a rule that reads two slides (the closing
+-        # headline's figure, E-219) can refuse a slide finished earlier, and the copy stage then stopped the build (test 33, E-224)
+-        spec = load(slug)
+-        done = [n for n in open_slides(spec, None, overwrite=True) if n not in todo and spec["slides"][n - 1].get("builtBy") == "slide_build"]
+-        if mended := put_right(slug, spec, done, pack, allowed):
+-            print("\n".join(f"put right by code: {x}" for x in mended))
+-            save(slug, spec)
+-        stale = sorted(check_all(spec, done, pack, allowed))
+-        if stale:
+-            print(f"slide(s) {', '.join(map(str, stale))} written before are refused now: written again")
+-            return plan(slug, nums=stale, ask_fn=ask_fn)
++        return written_before(slug, todo, pack, allowed, ask_fn)
+     return 0 if not fails else 3
+ 
+ 
+diff --git a/engine/test_sentence_and_ties.py b/engine/test_sentence_and_ties.py
+new file mode 100644
+index 00000000..c659f908
+--- /dev/null
++++ b/engine/test_sentence_and_ties.py
+@@ -0,0 +1,155 @@
++"""E-616: a second line made short without losing what it says; a body line that ties what no fact ties; failed requests counted;
++the planner's own pictures reach the shortlist. Lines are real ones from saved posts unless said."""
++import json
++import sys
++from pathlib import Path
++import pytest
++sys.path.insert(0, str(Path(__file__).parent))
++import art_direction
++import artwork_shortlist
++import fact_ties
++import post_budget
++import short_sentences as ss
++import slide_build
++
++HERE = Path(__file__).resolve().parent.parent
++PARKED = HERE / "studio/benchmarks/creative-trial/parked/studio/carousels/evening-2026-12-29-v2"
++
++
++@pytest.mark.parametrize("was,head,printed,now", [
++    ("Crisil Ratings expects basmati rice exporters to keep a bigger share of sales as operating profit this fiscal.", "Basmati exporters could earn 8.5%", "",
++     "Crisil Ratings sees basmati exporters keeping a bigger share of sales as operating profit this fiscal."),
++    ("In the second half of FY27, gold-loan lenders could face higher costs than in the first half.", "", "", "In FY27’s second half, gold-loan lenders could face higher costs than in the first half."),
++    ("The market value fell for owners of Rail Vikas Nigam Limited shares, separately from any cash payout.", "", "",
++     "The market value fell for Rail Vikas Nigam Limited shareholders, separately from any cash payout."),
++    ("More trading can lift fee revenue, but people tracking exchange earnings also need to know what gets traded.", "", "",
++     "More trading can lift fee revenue. But people tracking exchange earnings also need to know what gets traded."),
++])
++def test_long_lines_fit_with_nothing_lost(was, head, printed, now):
++    assert ss.fit_dek(was, 16, head, printed) == now
++
++
++@pytest.mark.parametrize("a,b", [
++    ("Exporters could earn more this fiscal.", "Exporters could earn more."), ("Margins may rise.", "Margins rise."), ("Net profit rose 5%.", "Profit rose 5%."),
++    ("As dearer oil fed inflation, prices fell.", "As oil fed inflation, prices fell."), ("The board has not approved it.", "The board approved it."), ("It fell about 3%.", "It fell 3%.")])
++def test_a_cut_that_loses_a_meaning_is_never_the_same(a, b):
++    assert not ss.same(a, b)
++
++
++def test_no_period_hedge_or_basis_leaves_any_old_line():
++    old = "Shareholders should note AE Group's estimated margin is above Belrise Industries' manufacturing margin for April to June."
++    got = ss.fit_dek(old, 16)
++    assert got is None or ss.same(old, got)
++    assert ss.fit_dek("Operating margins (profit as a share of sales) are expected to improve by 0.5 to 0.75 percentage points this fiscal.", 16) is None
++
++
++FACTS = [{"text": "Exports rose 18% on higher prices.", "background": "Europe is the largest market."},
++         {"text": "Export volumes are expected to remain largely unchanged at 6.5 million tonnes this fiscal."},
++         {"text": "Longer routes have delayed cargo.", "background": "West Asia tensions have disrupted shipping routes."}]
++
++
++def test_a_place_needs_a_fact_that_speaks_of_it():
++    assert fact_ties.check("Buyers in Iran paying more per tonne lifted sales.", FACTS)
++    assert not fact_ties.check("The forecast comes as shipping through West Asia faces delays.", FACTS)
++    assert not fact_ties.check("Iran is far away.", FACTS)
++
++
++def test_a_forecast_is_not_told_as_done():
++    assert fact_ties.check("Prices rose a year after volumes held flat.", FACTS)
++    assert not fact_ties.check("Prices rose a year after volumes held flat.", [*FACTS, {"text": "Volumes were unchanged last year, a flat year."}])
++
++
++@pytest.fixture
++def post(tmp_path, monkeypatch):
++    slug = "evening-2026-12-29-v2"
++    on = {ss.SWITCH, fact_ties.SWITCH}
++    keep = post_budget.phase_on
++    monkeypatch.setattr(post_budget, "phase_on", lambda n, s=None: n in on or keep(n, s))
++    return slug, on
++
++
++def test_the_saved_basmati_plan_line_is_kept_and_unlocked_only_for_length(post):
++    slug, on = post
++    spec = json.loads((PARKED / "carousel.json").read_text())
++    s = spec["slides"][4]
++    assert slide_build.fitted_deks(slug, spec, [5], lambda n: []) and "this fiscal" in s["dek"] and len(s["dek"].split()) == 16
++    assert s["lockedCopy"]["dek"] == s["dek"] and not s["reword"]
++    spec = json.loads((PARKED / "carousel.json").read_text())
++    assert not slide_build.fitted_deks(slug, spec, [5], lambda n: ["'X' alone"] if "sees" in spec["slides"][4]["dek"] else [])
++    assert "expects" in spec["slides"][4]["dek"]
++    on.clear()
++    assert not slide_build.fitted_deks(slug, spec, [5], lambda n: [])
++
++
++def test_the_plans_own_line_replaces_a_false_tie():
++    facts = json.loads((PARKED / "facts.json").read_text())["facts"]
++    s = json.loads((PARKED / "carousel.json").read_text())["slides"][1]
++    assert "West Asia paying more" in s["copy"][0]
++    assert fact_ties.own_line(s, facts) and s["copy"] == [s["openLine"]] and not fact_ties.own_line(s, facts)
++
++
++def test_the_planners_pictures_name_the_storys_things():
++    spec = {"visuals": ["tiger"], "slides": [{"picture": {"subject": "A long goods train in the rain"}}, {"picture": {"subject": "Train tracks at night"}}, {"picture": {"subject": "Night sky"}}]}
++    seen = artwork_shortlist.planned(spec)
++    assert set(artwork_shortlist.shown_in(seen, {"train", "tiger", "night", "bus"})) == {"train", "tiger"}
++    assert "deal" not in artwork_shortlist.story_types(["Basmati exports are projected to rise 18%."])
++    assert artwork_shortlist.subjects(["Basmati rice exports rose."]) == ["food"]
++
++
++def test_the_surprise_stands_on_two_facts_and_stays_a_forecast(tmp_path, monkeypatch):
++    monkeypatch.setattr(art_direction, "ROOT", tmp_path)
++    d = tmp_path / "studio/carousels/x"
++    d.mkdir(parents=True)
++    (d / "facts.json").write_text(json.dumps({"facts": [{"id": "F01", "text": "Revenue is expected to rise 18%.", "status": "OK"}, {"id": "F02", "text": "Volumes are expected to stay flat.", "status": "OK"},
++                                                        {"id": "F03", "text": "A rumour.", "status": "UNSURE"}]}))
++    monkeypatch.setattr(art_direction, "on", lambda n, s: n == art_direction.ANGLE)
++    keep = lambda ids, line: (spec := {}, art_direction.keep_angle("x", {"surprise": {"facts": ids, "line": line}, "visuals": ["Rice"]}, spec), spec)[2]  # noqa: E731
++    assert keep(["F01", "F02"], "Sales could rise while tonnes stay flat")["surprise"]["facts"] == ["F01", "F02"]
++    assert "surprise" not in keep(["F01", "F02"], "Sales rise while tonnes stay flat")
++    assert "surprise" not in keep(["F01", "F03"], "Sales could rise") and keep([], "")["visuals"] == ["rice"]
++    assert "surprise" in art_direction.ask_angle("x") and "{{" not in art_direction.ask_angle("x")
++    monkeypatch.setattr(art_direction, "on", lambda n, s: False)
++    assert art_direction.ask_angle("x") == ""
++
++
++def test_failed_requests_are_counted_beside_the_billed_tokens(tmp_path, monkeypatch):
++    monkeypatch.setenv("DEEPSEEK_API_KEY", "x")
++    monkeypatch.setenv("SLUG", "")
++    import threading
++    import urllib.error
++    import urllib.request
++    import deepseek_proxy as dp
++
++    class Answer:
++        status = 500
++        def getheader(self, k): return "application/json"
++        def getheaders(self): return []
++        def read(self): return b'{"type":"error"}'
++
++    class Line:
++        def __init__(self, *a, **k): pass
++        def request(self, *a, **k): pass
++        def getresponse(self): return Answer()
++        def close(self): pass
++    monkeypatch.setattr(dp, "HTTPSConnection", Line)
++    monkeypatch.setattr(dp, "OUT", tmp_path / "u.json", raising=False)
++    monkeypatch.setattr(dp, "SLUG", "")
++    monkeypatch.setattr(dp, "USAGE", {"requests": 0, "input": 0, "output": 0, "cache_read": 0, "cache_write": 0})
++    srv = dp.ThreadingHTTPServer(("127.0.0.1", 0), dp.Relay)
++    threading.Thread(target=srv.serve_forever, daemon=True).start()
++    try:
++        with pytest.raises(urllib.error.HTTPError):
++            urllib.request.build_opener(urllib.request.ProxyHandler({})).open(urllib.request.Request(f"http://127.0.0.1:{srv.server_port}/v1/messages", data=b"{}", method="POST"), timeout=5)
++    finally:
++        srv.shutdown()
++    got = json.loads((tmp_path / "u.json").read_text())
++    assert got["requests"] == 1 and got["failed"] == {"500": 1} and got["input"] == got["output"] == 0
++
++
++def test_the_ledger_tells_failed_requests_apart_from_answers():
++    import token_ledger as tl
++    r = {"measurements": [{"model": "deepseek", "tokens": 500, "requests": 3, "failed": {"500": 2}, "detail": {"input": 400, "output": 100}}]}
++    book, unknown = tl.tokens_of(r)
++    assert book["deepseek"]["calls"] == 1 and book["deepseek"]["requests"] == 3 and book["deepseek"]["tokens"] == 500 and not unknown
++    assert tl.failed_of(r) == {"deepseek": {"500": 2}}
++    assert tl.tokens_of({"measurements": [{"model": "deepseek", "tokens": None, "requests": 1, "failed": {"500": 1}}]}) == ({}, [])
+diff --git a/engine/token_ledger.py b/engine/token_ledger.py
+index ba934a02..27caf93a 100644
+--- a/engine/token_ledger.py
++++ b/engine/token_ledger.py
+@@ -62,8 +62,11 @@ def tokens_of(receipt):
+         d = m.get("detail") or att
+         if m.get("tokens") is None and m.get("requests") == 0:      # the workers' row of a build that asked them nothing
+             continue
++        lost = sum((m.get("failed") or {}).values())                # sent, never answered: a request, not a billed call (E-616)
++        if m.get("tokens") is None and lost and lost >= int(m.get("requests") or 0):
++            continue
+         row = book.setdefault(model, dict.fromkeys(("calls", "requests", "tokens", *KINDS), 0))
+-        row["calls"] += int(m.get("requests") or 1) if model == "deepseek" else 1
++        row["calls"] += int(m.get("requests") or 1) - lost if model == "deepseek" else 1
+         row["requests"] += int(m.get("requests") or att.get("requests") or att.get("turns") or 1)
+         if m.get("tokens") is None:
+             unknown.append(f"{model} call without a token reading")
+@@ -76,6 +79,16 @@ def tokens_of(receipt):
+     return book, unknown
+ 
+ 
++def failed_of(receipt):
++    """{model: {status: count}} of the requests a provider answered with an error or not at all"""
++    out = {}
++    for m in receipt.get("measurements") or []:
++        for why, n in (m.get("failed") or {}).items():
++            by = out.setdefault(str(m.get("model") or "?"), {})
++            by[why] = by.get(why, 0) + int(n)
++    return out
++
++
+ def repairs(rows):
+     """tokens of the calls a repair made, off the post's own step rows"""
+     return sum(int(c.get("tokens") or 0) for r in rows for c in r.get("calls") or []
+@@ -100,7 +113,7 @@ def attempt(key, receipt, root):
+            "path": "controller" if rows else "planner" if book else "none", "test": post_cost.is_test(key), "phase": receipt.get("phase") or "not recorded",
+            "engine": receipt.get("engine"), "commit": receipt.get("commit"), "phases": receipt.get("phases"),
+            "models": book, "tokens": sum(r["tokens"] for r in book.values()), "stages": {}, "repair_tokens": repairs(mine), "reviews": reviews(mine), "commands": None,
+-           "usd": {}, "stopped": "", "began": "", "minutes": None, "reused": [], "unknown": unknown}
++           "usd": {}, "stopped": "", "began": "", "minutes": None, "reused": [], "unknown": unknown, **({"failed": bad} if (bad := failed_of(receipt)) else {})}
+     try:
+         full = run_report.report(key, root)
+         got = run_report.measure(key, root, full)
+@@ -158,7 +171,12 @@ def sums(rows):
+     fp = [sum((a.get("first_pass") or [0, 0])[i] for a in rows) for i in (0, 1)]
+     kinds = {k: sum(a.get("kind") == k for a in rows) for k in ("fresh", "rework", "continuation")}
+     kinds["wait"] = sum(bool(a.get("waited")) for a in rows)
+-    return {"attempts": len(rows), "requests": kinds["fresh"] + kinds["rework"] + sum(a.get("kind") is None for a in rows), "kinds": kinds,
++    lost = {}
++    for a in rows:
++        for m, by in (a.get("failed") or {}).items():
++            for why, n in by.items():
++                lost.setdefault(m, {})[why] = lost.setdefault(m, {}).get(why, 0) + n
++    return {**({"failed": lost} if lost else {}), "attempts": len(rows), "requests": kinds["fresh"] + kinds["rework"] + sum(a.get("kind") is None for a in rows), "kinds": kinds,
+             "first_pass": fp, "first_pass_rate": round(fp[0] / fp[1], 3) if fp[1] else None,
+             "tokens": sum(a["tokens"] for a in rows), "models": models, "stages": stages,
+             "repair_tokens": sum(a["repair_tokens"] for a in rows), "reviews": [sum(a["reviews"][i] for a in rows) for i in (0, 1)], "usd": round(sum(usd), 4),
+@@ -295,6 +313,8 @@ def table(t, title):
+         out.append(f"| {m} | {r['tokens']:,}{' ✗' if r['tokens'] > goal else ''} | {goal:,} | {r['input']:,} | {r['cache_write']:,} | "
+                    f"{r['cache_read']:,} | {r['output']:,} | {r['requests']} |")
+     out.append(f"| **all** | {t['tokens']:,}{' ✗' if t['tokens'] > TARGET['total'] else ''} | {TARGET['total']:,} | | | | | |")
++    if t.get("failed"):
++        out.append("Failed requests, nothing billed: " + " · ".join(f"{m} {why} × {n}" for m, by in t["failed"].items() for why, n in by.items()))
+     big = sorted(((n, s, m) for s, by in t["stages"].items() for m, n in by.items()), reverse=True)[:5]
+     out += ["", "Most tokens: " + " · ".join(f"{s} ({m}) {n:,}" for n, s, m in big)] if big else []
+     out.append(f"Repairs: {t['repair_tokens']:,} of them · whole reviews: {t['reviews'][0]} · rechecks: {t['reviews'][1]} · shell commands by a model: "

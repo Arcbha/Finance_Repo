@@ -1,0 +1,142 @@
+diff --git a/design-system/guidelines/error-log.md b/design-system/guidelines/error-log.md
+index 5f7c3825..ea3c3094 100644
+--- a/design-system/guidelines/error-log.md
++++ b/design-system/guidelines/error-log.md
+@@ -4142,3 +4142,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
+ - Cause: Codex renews only when the access has ended or is refused, so it was always a long build that did it, never the small usage job. The missing token was a warning inside a green step. The usage workflow cancelled its own running job on a second Refresh, which could lose a login just renewed. A save was not read back, not retried, and would have covered a login a person had stored meanwhile. The saving token has an end date nobody watched.
+ - Rule: the usage job renews the login four days before it ends, only when it can be saved; a save is tried three times and read back, never over a newer login; states and dates (never values) go to the usage page and the readiness report, the saving token's own end three weeks early. RM_APP_ID and RM_APP_KEY (a GitHub App with Secrets: read and write on this repository alone) take the place of a token that ends.
+ - Check: engine/test_codex_login.py, engine/test_codex_auth.py.
++
++## E-618 · 2026-12-29 · The first complete creative-trial post: the headline's box hid the idea of the cover
++- Symptom: evening-2026-12-29-v2 passed every gate, but its headline box covered the eyelet and clipped corners of the giant price tag that is the cover's whole idea; the cover clip bought for it ($0.0446) failed for the same overlap. Slide 6 lost its bar comparison and got an ordinary warehouse picture.
++- Cause: the cover order asked for empty room only when all words stand on one side; with a headline above and one line below it asked for none (27 of 80 saved cover options). Slide 6: "₹50,138 crore in the previous fiscal" was refused for the label "previous fiscal", because only "in previous fiscal" was understood.
++- Rule: words at both ends reserve both ends and give the picture the middle; where that leaves under 34 % the build says so. "in the <period>" ties a figure as "in <period>" does; swapped years stay refused.
++- Not fixed, known: nobody counts what a bought picture shows (eleven bowls for twelve ordered, a sail not shortened); a refused drawing falls back on the slide writer's own picture line.
++- Check: engine/test_cover_room.py.
+diff --git a/engine/art_direction.py b/engine/art_direction.py
+index f2f470ec..51bfeabd 100644
+--- a/engine/art_direction.py
++++ b/engine/art_direction.py
+@@ -181,15 +181,27 @@ def felt(slug, reply):
+     return {**row, "agree": False, "left_out": sorted(wrong.values())}, wrong
+ 
+ 
++MIDDLE = 34                    # % of the cover left for the picture between the words above and the words below
++
++
+ def empty_side(o):
+-    """("top"|"bottom", %) of the cover its words need, from the boxes the answer itself placed; None when they stand on both sides"""
++    """("top"|"bottom", %) of the cover its words need, from the boxes the answer itself placed; ("both", top %, foot %) when they stand at both
++    ends; None when they leave the picture less than MIDDLE % (E-618: a headline above and one line below used to ask for no space at all)"""
+     import cover_build as cb
+     rows = [cb.box(o[k], k) for k in ("label", "claim", "dek") if isinstance(o.get(k), dict) and (o[k].get("lines") or o[k].get("text"))]
+     if not rows:
+         return None
+     low, high = max(y + h for _, y, _, h in rows), min(y for _, y, _, _ in rows)
+     top, foot = round(100 * (low + 40) / cb.H), round(100 * (cb.H - high + 40) / cb.H)
+-    return ("top", top) if top <= 66 and top <= foot else ("bottom", foot) if foot <= 66 else None
++    if min(top, foot) <= 66:
++        return ("top", top) if top <= foot else ("bottom", foot)
++    rows.sort(key=lambda r: r[1])
++    gaps = [(rows[i + 1][1] - max(y + h for _, y, _, h in rows[:i + 1]), i) for i in range(len(rows) - 1)]
++    gap, i = max(gaps, default=(0, 0))
++    if gap <= 0:
++        return None
++    top, foot = round(100 * (max(y + h for _, y, _, h in rows[:i + 1]) + 40) / cb.H), round(100 * (cb.H - rows[i + 1][1] + 40) / cb.H)
++    return ("both", top, foot) if 100 - top - foot >= MIDDLE else None
+ 
+ 
+ def answer(reply, slug):
+@@ -227,7 +239,10 @@ def answer(reply, slug):
+             continue                                   # no prompt: cover_build.problems names it, as it does today
+         if lacks:
+             done.append(f"{opt.get('id')}: the order has no {', '.join(lacks)}")
+-        art["prompt"] = orders.text(o, color, ground(color, 1), empty_side(opt))
++        space = empty_side(opt)
++        if not space:
++            done.append(f"{opt.get('id')}: its words leave no clear room for the picture: they may cover the subject")
++        art["prompt"] = orders.text(o, color, ground(color, 1), space)
+     return done
+ 
+ 
+diff --git a/engine/inner_slides.py b/engine/inner_slides.py
+index dbbd27e0..61e3eb80 100644
+--- a/engine/inner_slides.py
++++ b/engine/inner_slides.py
+@@ -100,7 +100,7 @@ def stands(facts, label, number, unit, when=None):
+             continue
+         # two figures, or two dates, in one sentence: only "26,373 on 5 January 2026" says which belongs to which
+         if (len({x[2] for x in found}) > 1 or when and len(DATED.findall(text)) > 1) and not any(
+-                x[2] == number and re.match(rf"(?:\s?{re.escape(unit.split(' ', 1)[-1] if unit[:1] in '₹$€£' else unit)})?" + r"(?:[a-z ]{0,24}\b(?:on|in|by|at|is) | )" + re.escape(when or label) + r"(?!\w)", text[x[1]:], 0 if when else re.I) for x in found):
++                x[2] == number and re.match(rf"(?:\s?{re.escape(unit.split(' ', 1)[-1] if unit[:1] in '₹$€£' else unit)})?" + r"(?:[a-z ]{0,24}\b(?:on|in|by|at|is) (?:the )?| )" + re.escape(when or label) + r"(?!\w)", text[x[1]:], 0 if when else re.I) for x in found):
+             why = "its fact holds several figures or dates and does not tie this one to it"
+             continue
+         return f.get("id") or text[:30]
+diff --git a/engine/picture_orders.py b/engine/picture_orders.py
+index 831bd27a..5f843010 100644
+--- a/engine/picture_orders.py
++++ b/engine/picture_orders.py
+@@ -91,9 +91,13 @@ def coloured(color, ground=None):
+ 
+ 
+ def words_space(empty):
+-    """empty: ("top"|"bottom", % of the frame) → the sentence that keeps the words' ground calm"""
++    """empty: ("top"|"bottom", % of the frame) or ("both", top %, foot %) → the sentence that keeps the words' ground calm"""
+     if not empty:
+         return ""
++    if empty[0] == "both":
++        _, top, foot = empty
++        return (f"The upper {top} percent of the tall 4:5 frame is smooth, empty and even, with nothing in it, and so is the lowest {foot} percent. "
++                f"The whole scene, its tallest part included, stands in the {100 - top - foot} percent between them.")
+     side, share = empty
+     a, b = ("upper", "lower") if side == "top" else ("lower", "upper")
+     return f"The {a} {share} percent of the tall 4:5 frame is smooth, empty and even, with nothing in it. The whole scene stands in the {b} {100 - share} percent, with a small margin at every edge."
+diff --git a/engine/test_cover_room.py b/engine/test_cover_room.py
+new file mode 100644
+index 00000000..a35d7e52
+--- /dev/null
++++ b/engine/test_cover_room.py
+@@ -0,0 +1,43 @@
++"""E-618: a cover whose words stand above and below its picture says so when the picture is ordered; a figure "in the previous fiscal" is tied to it"""
++import pytest
++
++import art_direction as ad
++import inner_slides
++import picture_orders as orders
++
++
++def cover(claim_y=216, dek_y=1190, claim=("Basmati export", "revenue may", "*rise* 18% to 20%")):
++    return {"id": "c", "label": {"text": "29 December · Evening", "x": 60, "y": 150, "size": 28},
++            "claim": {"lines": list(claim), "x": 60, "y": claim_y, "w": 972, "size": 118},
++            "dek": {"lines": ["Crisil Ratings' forecast for this fiscal"], "x": 60, "y": dek_y, "w": 972, "size": 44}}
++
++
++def test_words_at_both_ends_reserve_both():
++    side, top, foot = ad.empty_side(cover())
++    assert side == "both" and 40 <= top <= 48 and 10 <= foot <= 18
++    said = orders.words_space((side, top, foot))
++    assert f"upper {top} percent" in said and f"lowest {foot} percent" in said and f"{100 - top - foot} percent between" in said
++
++
++def test_words_on_one_side_are_as_before():
++    assert ad.empty_side(cover(dek_y=640))[0] == "top"
++    low = cover(claim_y=800, dek_y=1190)
++    low["label"]["y"] = 740
++    assert ad.empty_side(low)[0] == "bottom"
++
++
++def test_no_room_is_said_not_hidden():
++    crowded = cover(claim_y=216, dek_y=900, claim=("One", "two", "three", "four"))
++    assert ad.empty_side(crowded) is None and orders.words_space(None) == ""
++
++
++FACT = [{"id": "F03", "status": "OK", "text": "The basmati rice industry recorded export sales of ₹50,138 crore in the previous fiscal, marginally lower than "
++         "₹50,312 crore in FY25, as weaker realisations weighed on revenues."}]
++
++
++def test_the_previous_fiscal():
++    assert inner_slides.stands(FACT, "previous fiscal", 50138.0, "₹ crore") == "F03"
++    assert inner_slides.stands(FACT, "FY25", 50312.0, "₹ crore") == "F03"
++    for label, number in (("FY25", 50138.0), ("previous fiscal", 50312.0)):       # swapped years are still refused
++        with pytest.raises(ValueError):
++            inner_slides.stands(FACT, label, number, "₹ crore")
