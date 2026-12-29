@@ -902,6 +902,18 @@ def hold_facts(s1, slug):
         if not same.search(held):
             cited.update({m[0]: k for k, line in list(ec.fact_index(notes).items())[::-1]
                           if status.get(k, "confirmed") == "confirmed" and same.search(line)})
+    # nor a plain count: "315 older cases that banks reported again" is another confirmed fact than the cover's own 56%, and stopped
+    # evening-2026-12-29-v4 after seven pictures (E-627). The fact must tell of the same thing: two words of the sentence stand in it
+    words = lambda x: {w for w in re.findall(r"[a-z]{4,}", x.lower())}  # noqa: E731
+    said = f"{s1.get('title') or ''}. {s1.get('dek') or ''}".replace("*", "")
+    for sent in re.split(r"(?<=[.!?])\s+", said):
+        for m in re.finditer(r"(?<![\d.,₹$€+−-])\d[\d,]*(?![\d,]*[.\d%]|\s?%)(?= [a-z])", sent):
+            count = re.compile(rf"(?<![\d.,₹$€]){re.escape(m[0])}(?![\d,]|\.\d|\s?%)")
+            if count.search(held):
+                continue
+            near = {k: len(words(sent) & words(line)) for k, line in ec.fact_index(notes).items() if status.get(k, "confirmed") == "confirmed" and count.search(line)}
+            if near and max(near.values()) >= 2:
+                cited[m[0]] = max(near, key=near.get)
     for fid in dict.fromkeys(cited.values()):
         line = ec.fact_line(d, fid)
         if line and line not in held:

@@ -1260,9 +1260,10 @@ def cover_ladder(spec, m):
     """the carousel audit's slide-1 type ladder on a carousel cover's measured text (None: the check does not apply)"""
     if spec.get("for") != "carousel-cover" or str(spec.get("created") or "") < COVER_LADDER_SINCE:
         return None
+    import art_direction
     import carousel
     return carousel.ladder_problems([{"text": x.get("text", ""), "px": x.get("px", 0)}
-                                     for x in ((m or {}).get("texts") or []) if x.get("text") and x.get("px")])
+                                     for x in ((m or {}).get("texts") or []) if x.get("text") and x.get("px")], art_direction.least_headline(spec.get("carousel")))
 
 
 def audit(slug, d, spec, m, png):

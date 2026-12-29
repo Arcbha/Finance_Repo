@@ -1345,13 +1345,14 @@ def shot_text(slides):
     return out
 
 
-def ladder_problems(items):
+def ladder_problems(items, least=None):
+    """least: the smallest headline a cover may carry besides the ladder's own (art_direction.least_headline)"""
     bad, heroes = [], set()
     for x in items:
         px = round(x["px"])
         if px >= 118:
             heroes.add(px); continue
-        if not any(abs(px - v) <= (3 if v >= 90 else 2) for v in TYPE_TIERS.values()):
+        if not any(abs(px - v) <= (3 if v >= 90 else 2) for v in TYPE_TIERS.values()) and not (least and least <= px < TYPE_TIERS["heading"]):
             bad.append(f"{px}px '{x['text'][:24]}'")
     if len(heroes) > 1:
         bad.append("heroes at " + "/".join(f"{h}px" for h in sorted(heroes)) + " (one hero size a slide)")
@@ -2283,7 +2284,8 @@ def audit(slug, d, spec, slides, theme, meas):
         if s["type"] == "meme":
             continue
         items = [{"text": x["text"], "px": x["size"]} for x in m if x["text"] not in ("Swipe →",)] + SHOT_TXT.get(i - 1, [])
-        b = ladder_problems(items)
+        import art_direction
+        b = ladder_problems(items, art_direction.least_headline(slug) if s["type"] == "cover" else None)
         if b:
             tl_bad.append(f"slide {i}: " + ", ".join(b[:4]))
     check("Type ladder", not tl_bad, "; ".join(tl_bad) or "every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero)",

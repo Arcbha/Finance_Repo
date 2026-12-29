@@ -144,6 +144,33 @@ the everyday family each belongs to (basmati, food; container ship, ship).
 '''
 
 
+def fresh_copy(slug, spec, wrong):
+    """a slide whose only body line says its own second line again: "The RBI said older frauds were re-reported." above "The RBI said older frauds were
+    re-examined and reported again." (evening-2026-12-29-v4 slide 2, E-627). The closing line the plan wrote for that slide takes its place, when it
+    has no figure, stands nowhere else and nothing is refused for it → notes"""
+    if not on(ANGLE, slug):
+        return []
+    key = lambda x: {w[:6] for w in re.findall(r"[a-z]{4,}", re.sub(r"\bre-", "", str(x).lower()))}  # noqa: E731
+    slides, out = spec.get("slides") or [], []
+    for n, s in enumerate(slides[1:-1], 2):
+        copy_, line = s.get("copy"), " ".join(str(s.get("openLine") or "").split())
+        if not isinstance(copy_, list) or len(copy_) != 1 or not 4 <= len(line.split()) <= 16 or re.search(r"\d", line):
+            continue
+        said = key(copy_[0])
+        if not said or max((len(said & key(x)) / len(said) for x in re.split(r"(?<=[.?!])\s+", str(s.get("dek") or ""))), default=0) < .7:
+            continue
+        printed = " ".join(str(v) for x in slides for k in ("heading", "title", "dek", "copy", "items", "rows") if (v := x.get(k)))
+        if line.rstrip(".") in printed:
+            continue
+        before = set(map(str, wrong(n) or []))
+        s["copy"] = [line]
+        if set(map(str, wrong(n) or [])) - before:
+            s["copy"] = copy_
+            continue
+        out.append(f"slide {n}: its body repeated its second line, the plan's own closing line stands there: {line}")
+    return out
+
+
 def insight_dek(slug, spec, todo, wrong):
     """the plan's own best line is asked for, checked for being there and printed nowhere: "Building an airport and keeping it on an airline's timetable are
     different things." stood in the file while slide 3 said "Indian retail investors … can't count every completed airport" (evening-2026-12-29-v3, E-624).
@@ -765,11 +792,15 @@ def pages_now(slug, nums=None):
     return out
 
 
+def least_headline(slug):
+    """Archit, 28 December 2026: cover headlines from 80 px. Only on a post of switch 32, and only the cover; every other size keeps the ladder"""
+    return 80 if slug and on(PLACE, slug) else None
+
+
 def settle(o, picture, color, where="50% 50%"):
-    """cover_place.settled, written into the option as cover_build.settle does. Its odd sizes (80 to 92 px) are left out: today's "Type ladder"
-    gate refuses them, and a gate is not this switch's to move → notes"""
+    """cover_place.settled, written into the option as cover_build.settle does. Sizes from 80 px only where nothing else saves the picture → notes"""
     import cover_place
-    got, notes = cover_place.settled(o, picture, color, where, between_sizes=False)
+    got, notes = cover_place.settled(o, picture, color, where)
     o.clear()
     o.update(got)
     return notes

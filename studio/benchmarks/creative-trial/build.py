@@ -102,6 +102,10 @@ def resume():
     art = ROOT / "studio/carousels" / SLUG / ".produce-art.json"          # the pages code owns are set again with today's code; every bought picture is found on disk
     if art.is_file() and TRIAL.get("draw_again"):
         art.write_text(json.dumps({**json.loads(art.read_text()), "status": "waiting"}) + "\n")
+    for step in TRIAL.get("again", []):                                    # a free step whose rule changed is done again; nothing bought before is bought twice
+        f = ROOT / "studio/carousels" / SLUG / f".produce-{step}.json"
+        if f.is_file():
+            f.write_text(json.dumps({**json.loads(f.read_text()), "status": "waiting"}) + "\n")
     for name, rows in json.loads((box / "receipts.json").read_text()).items():
         whole = json.loads((ROOT / name).read_text())
         whole["runs"].update(rows)

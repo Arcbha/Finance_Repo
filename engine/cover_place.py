@@ -505,7 +505,7 @@ def settled(option, picture, color, position=None, between_sizes=True):
         for between in (False, True)[:1 + between_sizes]:
             o, new = place(option, picture, color, position, between)
             if o:
-                return o, new + ([f"{o['claim']['size']} px is between the house's headline sizes: today's type gate would refuse it"] if between else [])
+                return o, new + ([f"{o['claim']['size']} px is between the house's headline sizes: allowed on a cover from 80 px, only where a full-size headline would hide the picture"] if between else [])
     shift = int((was.get("art") or {}).get("shift") or 0)
     g = Ground(cb.lowered(im, shift) if shift else im)
     for k in lost:                                    # the words read where they are: only the colour comes back, or nothing changes

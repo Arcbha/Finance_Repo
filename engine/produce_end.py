@@ -198,10 +198,14 @@ def takes(slug, req):
     return r.get("kind") != "revise" or bool(wanted_pick(req)) or any(str(k).startswith("controller_") for k in r)
 
 
-def clear_choice(cover, first):
+def clear_choice(cover, first, series=False):
     """the studio's own pick, once both covers are painted: the painter sets a subject higher than asked, its words then need a box laid over
     it, and the clip moves under that box. Of 18 saved posts, 3 of 4 whose chosen cover needed a box had their clips refused, 1 of 14
-    without (midday-2026-12-19-v3, E-439). A cover whose words stand clear comes first; the editor's tap is never changed"""
+    without (midday-2026-12-19-v3, E-439). A cover whose words stand clear comes first; the editor's tap is never changed. series: the insides
+    are ordered in the world of the cover the director chose, so another cover would open a post about something else: suitcases followed a
+    shelf of files (evening-2026-12-29-v4, E-627)"""
+    if series:
+        return first
     try:
         options = json.loads((cover / "cover-settled.json").read_text()).get("options") or []
     except (OSError, ValueError):
@@ -223,7 +227,8 @@ def pick(slug):
         print(f"cover: option {want} (the editor's pick)")
         return 0
     if os.environ.get("RM_CONTROLLER_TEST") == "1" or os.environ.get("RM_COVER_AUTO") == "1":
-        mine = clear_choice(spec_p.parent, spec.get("chosen"))
+        import art_direction
+        mine = clear_choice(spec_p.parent, spec.get("chosen"), art_direction.on(art_direction.APPROACHES, slug))
         if mine != spec.get("chosen"):
             print(f"cover: the words of option {spec.get('chosen')} need a box over its picture, option {mine}'s stand clear")
         out.write_text(str(mine) + "\n")

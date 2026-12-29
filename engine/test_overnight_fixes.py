@@ -302,3 +302,53 @@ def test_a_body_code_took_out_is_no_fault_of_the_next_answer():
     assert ec.handed_over(plan, found, {5}) == [found[0], "slide 5: x"]
     plan["slides"][1]["items"] = ["one"]
     assert ec.handed_over(plan, [found[1]], {5}) == [found[1]]
+
+
+# ---------------------------------------------------------------- E-627: the covers of evening-2026-12-29-v4
+
+def test_a_count_on_the_cover_brings_its_own_fact(tmp_path, monkeypatch):
+    import cover_build
+    d = tmp_path / "studio/carousels/evening-2099-01-05"
+    d.mkdir(parents=True)
+    (d / "notes.md").write_text("| key | fact | who | source 1 | source 2 | status |\n|---|---|---|---|---|---|\n"
+                                "| F01 | Banks reported frauds of ₹48,379 crore in FY26, up 56% on the year. | depositors | S01 | — | OK |\n"
+                                "| F02 | A fund bought 315 lamps for its new office in Pune. | nobody | S01 | — | OK |\n"
+                                "| F03 | The rise was partly driven by 315 older cases that banks examined and reported afresh. | depositors | S01 | — | OK |\n")
+    monkeypatch.setattr(cover_build, "ROOT", tmp_path)
+    s = {"title": "Fraud amount jumps 56%", "dek": "Part of the rise: 315 older cases that banks reported again.", "fact": "F01 | up 56%"}
+    assert "F03" in cover_build.hold_facts(s, "evening-2099-01-05") and "315 older" in s["fact"] and "lamps" not in s["fact"]
+    other = {"title": "Fraud amount jumps 56%", "dek": "A story in 315 words.", "fact": "F01 | up 56%"}
+    cover_build.hold_facts(other, "evening-2099-01-05")
+    assert "315" not in other["fact"]                      # the number alone proves nothing: the financial check still stops it
+
+
+def test_small_cover_headlines_only_with_the_switch(monkeypatch):
+    import carousel
+    assert carousel.ladder_problems([{"px": 82, "text": "x"}]) and not carousel.ladder_problems([{"px": 82, "text": "x"}], 80)
+    assert carousel.ladder_problems([{"px": 78, "text": "x"}], 80) and carousel.ladder_problems([{"px": 102, "text": "x"}], 80)
+    monkeypatch.setattr(ad, "on", lambda name, slug: False)
+    assert ad.least_headline("evening-2099-01-05") is None
+    monkeypatch.setattr(ad, "on", lambda name, slug: name == ad.PLACE)
+    assert ad.least_headline("evening-2099-01-05") == 80 and ad.least_headline("") is None
+
+
+def test_the_cover_the_insides_were_ordered_for_stays(tmp_path):
+    import json
+    import produce_end
+    (tmp_path / "cover-settled.json").write_text(json.dumps({"options": [{"id": "a", "claim": {}}, {"id": "c", "claim": {"plate": "near"}}]}))
+    assert produce_end.clear_choice(tmp_path, "c", series=True) == "c" and produce_end.clear_choice(tmp_path, "c") == "a"
+
+
+def test_a_body_that_repeats_the_second_line_gives_way(monkeypatch):
+    monkeypatch.setattr(ad, "on", lambda name, slug: True)
+    slide = lambda **k: {"heading": "Frauds involved ₹48,379 crore", "dek": "That is up 56%. The RBI said older frauds were re-reported.",  # noqa: E731
+                         "copy": ["The RBI said older frauds were re-examined and reported again."], "openLine": "The case count moved the other way.", **k}
+    spec = {"slides": [{}, slide(), {}]}
+    assert ad.fresh_copy("x", spec, lambda n: []) and spec["slides"][1]["copy"] == ["The case count moved the other way."]
+    for kept in (slide(copy=["Those cases involved ₹30,364 crore."]), slide(openLine="Next: 315 cases came back again."), slide(openLine="")):
+        spec = {"slides": [{}, dict(kept), {}]}
+        assert not ad.fresh_copy("x", spec, lambda n: []) and spec["slides"][1]["copy"] == kept["copy"]
+    seen = []
+    spec = {"slides": [{}, slide(), {}]}
+    assert not ad.fresh_copy("x", spec, lambda n: seen.append(1) or (["refused"] if len(seen) > 1 else []))
+    assert "re-examined" in spec["slides"][1]["copy"][0]

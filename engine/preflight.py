@@ -207,6 +207,8 @@ def fix(slug):
         # words written before engine/claims.py was there reach the render as they are: what code can put right never stops it (E-291)
         import claims
         done += claims.saved(spec, pack, lambda n: not slide_build.check_all(spec, [n], pack, slide_build.layouts()))
+        import art_direction
+        done += art_direction.fresh_copy(slug, spec, lambda n: slide_build.check_all(spec, [n], pack, slide_build.layouts()))
     extra = spec.get("acronyms", ())
 
     def recap(text, extra):
@@ -260,6 +262,7 @@ def visual(slug):
     """the free visual preflight (Phase 7 P1): measure the slide and cover pages already written — with or without their art
     (a missing picture renders as an empty box, i.e. a placeholder) — for text outside the safe area, overlaps, gaps and the
     type ladder, before any Seedream image is bought. Slides the engine lays out itself are measured at the render."""
+    import art_direction
     import carousel
     import spacing
     res = spacing.measure(slug)
@@ -269,7 +272,7 @@ def visual(slug):
         if "/posters/" not in str(r.get("source", "")):      # grammar slides have their own ladder (engine/grammar.py) at render
             continue
         items = [{"text": b["text"], "px": b["fs"]} for b in r["blocks"] if not b.get("svg") and not b.get("bleed")]
-        bad = carousel.ladder_problems(items) if items else []
+        bad = carousel.ladder_problems(items, art_direction.least_headline(slug)) if items else []
         if bad:
             ladder.append(f"slide {r['slide']}: " + ", ".join(bad[:4]))
     return {k: v for k, v in {"Spacing": sp, "Type ladder": ladder}.items() if v}
