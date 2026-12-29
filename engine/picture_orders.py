@@ -103,6 +103,14 @@ def words_space(empty):
     return f"The {a} {share} percent of the tall 4:5 frame is smooth, empty and even, with nothing in it. The whole scene stands in the {b} {100 - share} percent, with a small margin at every edge."
 
 
+MANY = re.compile(r"(?i)\b(?:exactly |only |all )?(seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|twenty|thirty|[7-9]|[1-9]\d+)\b(?! ?(?:%|percent|times|degree|o'clock|crore|lakh))")
+
+
+def uncountable(o):
+    """the counts of this order an image model gets wrong: eleven bowls came back for "exactly twelve" (evening-2026-12-29-v2). Up to six came right"""
+    return [x for x in [*names(o.get("relations")), *names(o.get("visible"))] if MANY.search(x)]
+
+
 def text(o, color, ground=None, empty=None, wide=False):
     """the order in words. `o` comes from tidy()"""
     cap = lambda x: x[:1].upper() + x[1:]  # noqa: E731

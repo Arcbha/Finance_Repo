@@ -1303,7 +1303,13 @@ def options(slug):
     concepts, notes = [], []
     for o in spec["options"]:
         src = picture(slug, o)
-        notes += set_down(o, ROOT / src, color, slug)
+        asked = json.loads(json.dumps(o))
+        said = set_down(o, ROOT / src, color, slug)
+        if o["id"] == spec["chosen"] and calm_places(slug):       # nothing while switch 32 is off
+            import art_direction
+            if got := art_direction.clear_cover(slug, asked, o, src, color, picture, set_down):
+                src, said = got
+        notes += said
         (cd / f"{o['id']}.html").write_text(show(slug)(o, color, src, " ".join(o["claim"]["lines"]).replace("*", "")))
         concepts.append({"id": o["id"], "kind": o["kind"], "from": "art" if o["kind"] == "same-art" else "story",
                          "title": o.get("title", ""), "idea": o.get("idea", ""), "beats": o.get("beats", ""),

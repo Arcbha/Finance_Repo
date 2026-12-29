@@ -4149,3 +4149,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: words at both ends reserve both ends and give the picture the middle; where that leaves under 34 % the build says so. "in the <period>" ties a figure as "in <period>" does; swapped years stay refused.
 - Not fixed, known: nobody counts what a bought picture shows (eleven bowls for twelve ordered, a sail not shortened); a refused drawing falls back on the slide writer's own picture line.
 - Check: engine/test_cover_room.py.
+
+## E-619 · 2026-12-29 · Before the overnight trial: nobody checked a bought picture against its order, and a cover's box was final
+- Symptom: evening-2026-12-29-v2 kept a picture with eleven bowls for twelve ordered and one whose sail was not shortened; the creative call's own CHECK lines reached nobody; a clip was bought for a cover whose words stood in a box; a refused drawing became a warehouse photo; two confirmed risks were left out.
+- Cause: the picture's checklist existed (picture_orders.reviewer) and no review read it; the box fallback was accepted without asking for the picture once more; `drawn` slides that were refused went back to the slide writer's art line.
+- Rule (each behind the post's own switch): the existing slide review reads each picture's checklist and the CHECK lines, and may order at most two corrected pictures; a chosen cover whose headline needs a box over drawn detail is bought once more, told where the words are, and the better one is kept; no clip is bought under a box; a refused drawing is a type page unless the creative call ordered a picture; no order counts above six, and no share is shown by a number of things.
+- Check: engine/test_overnight_fixes.py.

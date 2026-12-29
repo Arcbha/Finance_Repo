@@ -275,6 +275,16 @@ def loop(slug):
         bad = failing(slug, since=render.started) + crashed(slug, rc)
         print("\n".join(tail + bad) if bad else "still cover on slide 1: both clips were refused; open: the review's gates only")
         return 1 if bad else 0
+    import cover_build
+    if cover_build.calm_places(slug) and (words := still_cover.boxed(ROOT / "studio/posters" / cs)):       # nothing while switch 32 is off
+        spec = still_cover.clear(json.loads(cj.read_text()))
+        spec["slides"][0].pop("clip", None)
+        spec["editorOverrides"] = {**(spec.get("editorOverrides") or {}), "stillCover": f"{still_cover.UNFILMED} · {words}"}
+        cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+        rc, tail = render(slug)
+        bad = failing(slug, since=render.started) + crashed(slug, rc)
+        print("\n".join(tail + bad) if bad else f"no clip bought: the cover's {words} needs a box over the picture, and the subject would move under it")
+        return 1 if bad else 0
     still_cover.free_first(ROOT / "studio/posters" / cs)
     (ROOT / "studio/posters" / cs / "loop.json").unlink(missing_ok=True)      # a refused take of an earlier run says nothing about this one
     r = subprocess.run([sys.executable, str(ROOT / "engine/poster.py"), "loop", cs], cwd=ROOT, capture_output=True, text=True)

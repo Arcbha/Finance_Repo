@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One complete, unpublished production build with the creative switches on for that post only (Archit, 29 December 2026).
+"""One complete, unpublished production build with the creative switches on for that post only (Archit, 29 December 2026). The story is in trial.json.
 
     build.py setup              on the build machine only: declares the post in every usual switch and in the creative ones, and
                                 writes its one build request. Nothing of this is ever committed.
@@ -24,12 +24,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "engine"))
-SLUG = "evening-2026-12-29-v2"
-REQUEST = "build-20261229-213000-" + SLUG          # a new request is an ask to try again, as production's Retry is; the first was -180000-
-CAPS = {"tokens": 170_000, "usd": 0.60}              # Archit, 29 December 21:03 IST, for this post alone; the targets stay 110,000 and $0.20
-LINK = ("https://economictimes.indiatimes.com/news/economy/agriculture/india-basmati-rice-export-revenue-seen-rising-18-20-despite-"
-        "west-asia-disruptions/articleshow/137134866.cms")
-SWITCHES = ("30_creative_approaches", "31_inner_settings", "32_cover_placement", "33_attribution", "34_spare_words", "35_fact_ties")
+TRIAL = json.loads((HERE / "trial.json").read_text())      # {"slug", "stamp", "link", "about"}: one story at a time
+SLUG = TRIAL["slug"]
+KIND = SLUG.split("-")[0]
+REQUEST = f"build-{TRIAL['stamp']}-{SLUG}"           # a new stamp is an ask to try again, as production's Retry is
+CAPS = {"tokens": 170_000, "usd": 0.60}              # Archit, 29 December 23:07 IST, for each of three overnight posts; the targets stay 110,000 and $0.20
+LINK = TRIAL["link"]
+SWITCHES = ("30_creative_approaches", "31_inner_settings", "32_cover_placement", "33_attribution", "34_spare_words", "35_fact_ties", "36_story_surprise")
 ROUTING = ROOT / "studio/model-routing.json"
 QUEUE = ROOT / "studio/schedule/build"
 SECRET = re.compile(rb"sk-ant-|\"?(?:access|refresh|id)_token\"?\s*[:=]\s*\"|github_pat_|ghs_[A-Za-z0-9]{20}")
@@ -51,9 +52,9 @@ def setup():
         p.unlink()
         print("set aside here:", p.stem)
     (QUEUE / f"{REQUEST}.json").write_text(json.dumps({
-        "slug": SLUG, "kind": "evening", "note": f"Editor's story link: {LINK}", "by": "chat", "controller_test": True, "status": "pending",
+        "slug": SLUG, "kind": KIND, "note": f"Editor's story link: {LINK}", "by": "chat", "controller_test": True, "status": "pending",
         "why": "TEST BUILD: one complete unpublished build with the creative switches on for this post only.",
-        "added": "2026-12-29T18:00:00+05:30"}, indent=2) + "\n")
+        "added": TRIAL["added"]}, indent=2) + "\n")
     assert [p.stem for p in build_now.waiting()] == [REQUEST], build_now.waiting()
     print("ready:", REQUEST)
 
@@ -128,7 +129,7 @@ def loop(hours=1.9, runs=6):
             print("held back by the queue's own rule", flush=True)
             time.sleep(120)
         r = json.loads(request.read_text())
-        env = {**os.environ, "REQ": REQUEST, "SLUG": SLUG, "KIND": "evening", "ITEM": "", "NOTE": r["note"], "GITHUB_RUN_ATTEMPT": str(n)}
+        env = {**os.environ, "REQ": REQUEST, "SLUG": SLUG, "KIND": KIND, "ITEM": "", "NOTE": r["note"], "GITHUB_RUN_ATTEMPT": str(n)}
         rc = subprocess.run(["bash", "engine/studio_run.sh"], cwd=ROOT, env=env).returncode
         subprocess.run([sys.executable, "engine/build_now.py", "finish", REQUEST, "failure" if rc else "success"], cwd=ROOT, env={**plain, "CLAUDE_LOG": "/tmp/claude.txt"})
         box = Path(os.environ["RUNNER_TEMP"]) / f"round-{n}"

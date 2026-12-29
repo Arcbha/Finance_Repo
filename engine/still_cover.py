@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 RULE = "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23)"
+UNFILMED = "the cover's words stand in a box over its picture, so no clip was bought: still cover, needs-repair"
 
 
 def save(d, spec):
@@ -32,7 +33,7 @@ def save(d, spec):
 def clear(spec):
     """this rule's own waiver off the post; one the editor gave stays"""
     over = spec.get("editorOverrides")
-    if isinstance(over, dict) and str(over.get("stillCover") or "").startswith(RULE):
+    if isinstance(over, dict) and str(over.get("stillCover") or "").startswith((RULE, UNFILMED)):
         over.pop("stillCover")
         if not over:
             spec.pop("editorOverrides")
@@ -145,6 +146,22 @@ def waive(spec, why):
     return True
 
 
+def boxed(pdir):
+    """the finished cover needs a box behind its headline or its line, and no clip of it was ever bought. The subject then stands under the words and
+    moves there: of 5 saved posts whose cover needed a box, 4 had the clip refused (E-439, E-618).
+    → which words, or an empty string"""
+    pdir = Path(pdir)
+    if (pdir / "assets/seedance/loop.mp4").is_file():
+        return ""
+    try:
+        page = (pdir / "poster.html").read_text()
+    except OSError:
+        return ""
+    import re
+    return " and ".join(name for cls, name in (("hl", "headline"), ("dk", "line under it"))
+                        if re.search(rf'<div class="{cls}"[^>]*style="[^"]*background:(?!none)', page))
+
+
 def settle(spec, pdir, why=""):
     """the second refusal: noted on the cover, and the still takes the clip's place (the caller saves the spec and renders)"""
     import paid_calls
@@ -164,7 +181,7 @@ def issue(d):
         still = not spec["slides"][0].get("clip")
     except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
         return ""
-    return "the cover does not move: " + said if still and said.startswith(RULE) else ""
+    return "the cover does not move: " + said if still and said.startswith((RULE, UNFILMED)) else ""
 
 
 def finish(slug, d):

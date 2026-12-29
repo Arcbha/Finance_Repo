@@ -39,6 +39,7 @@ CHOICE = '''- First decide how this news should FEEL to the person it touches, b
   "visible": what must be whole and recognisable. "never": what the picture must not imply, with "so": what stands in the picture to rule it out
   ({"implies": "money already arriving", "so": "a wide band of dry floor lies between every closed door and its basin"}). An order about something
   only asked for, proposed or awaited has at least one. Code adds the space for the words, the colours and "no text".
+- Never more than six of one thing (image models miscount), nor a percentage shown by a number of things. The telling detail stands far from the claim.
 '''
 FEELING = '''
 Also add one top-level key: "feeling": {{"mood": "…", "second": "… or empty", "because": "<at most 10 words>"}}. How should this news feel to the person it
@@ -58,6 +59,7 @@ SLIDES = ''' "orders": [{"slide": n, "approach": "…", "at": "upper|lower|full 
    one for each slide 2 to 7 that needs a new picture. Its approach: "reference" sends the finished cover for the same world and nearly the same view;
    "hybrid" sends it for materials and light only, from another view at eye level or close; "direction" sends nothing: name the subject, its materials and
    its setting in full. A new medium, or a view from above or far away, is always "direction".
+   Each has its own composition, never the cover's; "at" varies. No warehouse, market, port or office as a stand-in: show the one thing the fact changes.
 '''
 
 
@@ -81,6 +83,8 @@ def brief(slug, text, sheets, out=None):
         hint = got["shortlist"].get("mood") or {}
         if hint.get("mood"):
             new = new.replace("- First decide how", feeling_line(hint) + "- First decide how", 1)
+        if line := surprise(slug):
+            new = new.replace("- First decide how", line + "- First decide how", 1)
         new = new.replace("""- "approach" of each option""", MANY + """- "approach" of each option""", 1)
         a, b = new.index("   `SLIDE n: PICTURE |"), new.index("   `SLIDE n: SCALE |")      # pictures are orders; PAGE, a crop of the cover, is refused by a gate
         new = new[:a] + new[b:]
@@ -101,6 +105,14 @@ def brief(slug, text, sheets, out=None):
         return text, sheets
 
 
+def surprise(slug):
+    """the plan's surprise for the creative call, in its own words. "" while its switch is off or the plan found none"""
+    at = ROOT / "studio/carousels" / slug / "carousel.json"
+    got = json.loads(at.read_text()).get("surprise") if on(ANGLE, slug) and at.is_file() else None
+    return (f"- What a reader would not expect here, checked against the facts: \"{got['line']}\" One cover option may be built on it, in its picture and its claim. "
+            f"Keep its certainty.\n") if got else ""
+
+
 def feeling_line(hint):
     """what the six references were chosen for, and what a picture for it must not suggest"""
     import artwork_tone
@@ -119,7 +131,8 @@ Also add "surprise": {{"facts": ["F..", "F.."], "line": "<at most 16 words>"}} a
 before you choose the angle: which two would a reader expect to move together, and don't? Sales up with tonnes flat, profit up with costs up, a price falling
 on good news. The cover question, the insight and the first body slide then follow that pair. Its line keeps each fact's own certainty (a forecast stays
 expected, a proposal proposed) and says that both are so, never that one causes the other unless a fact does. No such pair: leave "surprise" out, never
-force one. "visuals" = four to six plain nouns, in the singular, of things a camera could find in THIS story: its goods, its places, its tools, and for the two main ones
+force one. The reader is owed the other side too: when a confirmed fact names a cost, a delay or a risk that cuts against the headline, one
+body slide tells it. "visuals" = four to six plain nouns, in the singular, of things a camera could find in THIS story: its goods, its places, its tools, and for the two main ones
 the everyday family each belongs to (basmati, food; container ship, ship).
 '''
 
@@ -306,7 +319,8 @@ def prepare(slug, spec, nums=None):
             s["labels"] = drawn_words(g["html"])          # what the drawing prints is part of the slide's script (gate "Script words only")
             done.append(f"slide {n}: {g['job']} drawn by code, no picture is bought")
         elif g.get("why"):
-            done.append(f"slide {n}: {g['job']} not drawn, the planned picture stays: {g['why']}")
+            s["undrawn"] = g["job"]                       # the slide writer's own picture line is no answer to a drawing (evening-2026-12-29-v2, slide 6)
+            done.append(f"slide {n}: {g['job']} not drawn: {g['why']}")
     if not on(APPROACHES, slug):
         return done
     for o in rj(d / "picture-orders.json").get("orders") or []:
@@ -317,7 +331,7 @@ def prepare(slug, spec, nums=None):
         if s.get("drawn") or s.get("seedreamAssets") or s.get("pictureOrder"):
             continue
         o, notes, lacks = orders.tidy(o)
-        done += [f"slide {n}: {x}" for x in notes]
+        done += [f"slide {n}: {x}" for x in notes] + [f"slide {n}: more than an image model counts right, the review looks: {x}" for x in orders.uncountable(o)]
         if lacks:
             done.append(f"slide {n}: its order has no {', '.join(lacks)}: the planned picture is bought instead")
             continue
@@ -340,7 +354,8 @@ def prepare(slug, spec, nums=None):
 
 GENERIC = re.compile(r"(?i)\btrading (?:screen|floor|desk|terminal|hall|room|workstation|phone)s?\b|\b(?:price|equity|share|stock)[- ](?:price )?(?:market )?(?:screen|ticker)s?\b|"
                      r"\b(?:dealing|broker(?:'s|’s)?) desks?\b|\bskyline\b|\bticker boards?\b|\boffice (?:building|exterior|tower|district|block|entrance)s?\b|"
-                     r"\b(?:staff|employees|worker|workers|team)\b[^:]{0,40}\b(?:office|desk|screens?|meeting)\b|\bmeeting (?:table|room)\b")
+                     r"\b(?:staff|employees|worker|workers|team)\b[^:]{0,40}\b(?:office|desk|screens?|meeting)\b|\bmeeting (?:table|room)\b|"
+                     r"\b(?:warehouses?|godowns?|loading (?:bay|dock)s?|(?:market|factory|shop|mill) (?:floor|interior|hall)s?|(?:container|cargo) (?:port|yard|terminal)s?|gantry cranes?)\b")
 HOUSE = re.compile(r"(?i)\b(?:stock exchange|exchange(?:'s|’s)?|bse(?:'s|’s)?|nse(?:'s|’s)?) (?:building|facade|headquarters|exterior|entrance|tower)")
 
 
@@ -360,7 +375,7 @@ def unrelated(slug, spec, color, facts, cover, nums=None):
     for n, s in enumerate(slides, 1):
         if not 2 <= n < len(slides) or nums and n not in nums or s.get("type") == "end" or not s.get("art") or s.get("drawn") or s.get("seedreamAssets") or s.get("pictureOrder"):
             continue
-        scene = stock_scene(s)
+        scene = stock_scene(s) or (f"a {s['undrawn'].lower()} that could not be drawn" if s.get("undrawn") else "")
         if not scene:
             continue
         got, why = {}, "the drawn pages are switched off"
@@ -375,6 +390,80 @@ def unrelated(slug, spec, color, facts, cover, nums=None):
             s.pop("drawn", None); s.pop("unrelated", None)
             out.append(f"slide {n}: LOOK AT THIS: “{scene[:60]}” could stand on any market story and is bought all the same: {why}")
     return out
+
+
+# ---------------------------------------------------------------- what the one existing review is told about the pictures
+def review_notes(slug, spec):
+    """lines for the desk pack: what every bought picture had to show, and the points the creative call left open. The review looks at the slides
+    anyway, so this costs its input tokens and no call. [] while the switch is off"""
+    if not on(APPROACHES, slug):
+        return []
+    import picture_limits
+    rows = [r["slide"] for r in picture_limits.bought(ROOT, slug)]
+    again, out = len([n for n in rows if n != 1]) - len({n for n in rows if n != 1}), []
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        o = s.get("pictureOrder")
+        if not o or s.get("drawn"):
+            continue
+        out.append(f"- slide {n}{' (already corrected once: it stays as it is)' if rows.count(n) > 1 else ''}: {'; '.join(orders.reviewer(o))}" + (f". It should teach: {o['teaches']}" if o.get("teaches") else ""))
+    if out:
+        out = ["", "## What each picture was ordered to show", "Compare each slide's picture with its line and count what can be counted. Differences that still tell the same fact are fine and are not "
+               "named. A picture is WRONG when a missing or miscounted thing makes it tell another fact, contradicts a figure on the slide, or loses the one change it was there "
+               "to show. " + ("The post has had all its corrected pictures: name no other." if again >= picture_limits.AGAIN_POST else
+               f"Name at most {picture_limits.AGAIN_POST - again}, the worst first, among your fixes, as {{\"slide\": n, \"change\": \"Regenerate the picture with <what has to stand in it, counted, and where>\"}}. "
+               "A wrong word or figure comes before a wrong picture."), *out]
+    said = ROOT / "studio/carousels" / slug / "cover-strategy.md"
+    left = [x.strip() for x in said.read_text().splitlines() if re.match(r"CHECK\b", x.strip())] if said.is_file() else []
+    if left:
+        out += ["", "## Points the creative director left open", "Settle each against the confirmed facts and their background above: where neither holds the line on the slide, that line gets a fix.",
+                *(f"- {x}" for x in left)]
+    return out
+
+
+# ---------------------------------------------------------------- a cover whose subject came up under its words
+def under_words(o, picture, color=None):
+    """how much of the picture's drawing lies under the headline: the share of edges in its box, as the page shows the picture"""
+    import cover_build as cb
+    import cover_place
+    x, y, w, h = cb.box(o["claim"], "claim")
+    g = cover_place.Ground(cb.placed(picture, (o.get("art") or {}).get("position", "50% 50%")))
+    return float(g.edge[max(0, y):y + h, max(0, x):x + w].mean())
+
+
+def clear_cover(slug, asked, settled, src, color, picture, set_down):
+    """the chosen cover needs a box, so its subject stands under the words: one more picture of the same order, told first where the words are.
+    It counts among the three cover pictures a post may buy, and is kept only when it is better. → (picture, notes) with `settled` rewritten, or None"""
+    boxed = lambda o: [k for k in ("claim", "dek") if (o.get(k) or {}).get("plate")]  # noqa: E731
+    art = asked.get("art") or {}
+    space = empty_side(asked)
+    if not boxed(settled) or "claim" not in boxed(settled) or not space or not art.get("prompt") or art.get("src") or any((asked.get(k) or {}).get("plate") for k in ("claim", "dek")):
+        return None
+    was = under_words(settled, ROOT / src)
+    if was < .02:                                         # even ground under the box: nothing of the idea is hidden
+        return None
+    top, foot = {"top": (space[1], 0), "bottom": (0, space[1])}.get(space[0]) or space[1:]
+    where = " and ".join(x for x in (f"the upper {top} percent" if top else "", f"the lowest {foot} percent" if foot else "") if x)
+    new = copy.deepcopy(asked)
+    new["id"] = f"{asked['id']}2"
+    new["art"]["prompt"] = (f"MOST IMPORTANT: large words will be printed over {where} of this picture, so that part is one plain, even, empty surface. Draw the whole subject small enough "
+                            f"to stand completely inside the remaining {100 - top - foot} percent of the height, its highest point included. {art['prompt']}")[:orders.LONGEST]
+    try:
+        second = picture(slug, new)
+        new["id"] = asked["id"]
+        notes = set_down(new, ROOT / second, color, slug)
+    except (SystemExit, OSError, ValueError) as e:
+        print(f"cover: no second picture, the box stays: {str(e)[:200]}")
+        return None
+    now = under_words(new, ROOT / second)
+    better = "claim" not in boxed(new) or now < was * .5
+    print(f"cover {asked['id']}: drawing under the headline {was:.1%} in the first picture, {now:.1%} in the second: the {'second' if better else 'first'} is kept")
+    if not better:
+        return None
+    prompt = asked["art"]["prompt"]
+    settled.clear()
+    settled.update(copy.deepcopy(new))
+    settled["art"]["prompt"] = prompt                     # the artist's order stays the record; the picture's receipt holds the one it was bought with
+    return second, notes
 
 
 # ---------------------------------------------------------------- the first picture or the corrected one

@@ -225,6 +225,8 @@ def desk_pack(slug):
         cite = sl.get("cite") or sl.get("fact") or ""
         room = f"  [{slide_build.visible_words(sl)} of at most {slide_build.slide_word_limit(sl)} words]" if 1 < i < len(spec["slides"]) else ""
         lines.append(f"{i}. " + " | ".join([w[:240] for w in words] + more) + (f"  [cites {cite}]" if cite else "") + room)
+    import art_direction
+    lines += art_direction.review_notes(slug, spec)          # what each picture had to show (nothing while its switch is off)
     f = d / "desk-pack.md"
     f.write_text("\n".join(lines) + "\n")
     return f
