@@ -1,0 +1,68 @@
+{
+  "id": "flow-2026-12-29",
+  "started": "2026-12-29T05:44:58Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-29T05:44:58Z",
+      "note": "/flowviz 2026-12-29"
+    },
+    {
+      "stage": "facts",
+      "at": "2026-12-29T05:44:58Z"
+    },
+    {
+      "stage": "chart",
+      "at": "2026-12-29T05:45:01Z"
+    },
+    {
+      "stage": "desk",
+      "at": "2026-12-29T05:45:12Z"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-29T05:50:36Z"
+    }
+  ],
+  "command": "/flowviz 2026-12-29",
+  "pipeline": "reel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-29T05:50:36Z",
+  "branch": "main",
+  "where": "github",
+  "agent": "desk-editor",
+  "progress": "3/4",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": null,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 613,
+      "cache_read": 0,
+      "cache_write": 3870,
+      "total": 4485
+    },
+    "minutes": 0.1,
+    "failovers": 1,
+    "finished": "2026-12-29T05:45:12+00:00",
+    "kind": "flowviz"
+  }
+}

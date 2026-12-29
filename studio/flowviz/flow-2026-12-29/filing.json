@@ -1,0 +1,97 @@
+{
+ "by": "flow-build",
+ "name": "Swiggy",
+ "symbol": "SWIGGY",
+ "pack": {
+  "symbol": "SWIGGY",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · SWIGGY · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/SWIGGY/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 7571.0,
+    "expenses": 8343.0,
+    "expense_lines": {
+     "Material Cost": 3443.0,
+     "Employee Cost": 676.0,
+     "Other Expenses": 4224.0
+    },
+    "operating_profit": -772.0,
+    "other_income": 212.0,
+    "interest": 54.0,
+    "depreciation": 308.0,
+    "pbt": -922.0,
+    "net_profit": -922.0,
+    "per_100": {
+     "expenses": 110.2,
+     "Material Cost": 45.5,
+     "Employee Cost": 8.9,
+     "Other Expenses": 55.8,
+     "operating_profit": -10.2,
+     "net_profit": -12.2
+    }
+   },
+   "Sep 2025": {
+    "revenue": 5561.0,
+    "expenses": 6360.0,
+    "expense_lines": {
+     "Material Cost": 2342.0,
+     "Employee Cost": 690.0,
+     "Other Expenses": 3328.0
+    },
+    "operating_profit": -799.0,
+    "other_income": 59.0,
+    "interest": 48.0,
+    "depreciation": 304.0,
+    "pbt": -1092.0,
+    "net_profit": -1092.0,
+    "per_100": {
+     "expenses": 114.4,
+     "Material Cost": 42.1,
+     "Employee Cost": 12.4,
+     "Other Expenses": 59.8,
+     "operating_profit": -14.4,
+     "net_profit": -19.6
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "crore",
+  "page": 5,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 7571.0,
+    "staff": 676.0,
+    "depreciation": 308.0,
+    "pbt": -922.0,
+    "net_profit": -922.0,
+    "finance": 54.0,
+    "total_expenses": 8703.0,
+    "other_income": 212.0,
+    "exceptional": null,
+    "materials": 3443.0
+   },
+   "Sep 2025": {
+    "revenue": 5561.0,
+    "staff": 690.0,
+    "depreciation": 304.0,
+    "pbt": -1092.0,
+    "net_profit": -1092.0,
+    "finance": 48.0,
+    "total_expenses": 6711.0,
+    "other_income": 59.0,
+    "exceptional": null,
+    "materials": null
+   }
+  },
+  "url": "https://nsearchives.nseindia.com/corporate/SWIGGY_22102026154451_SE_intimation_Financials_Signed.pdf",
+  "read": "text"
+ },
+ "tried": []
+}

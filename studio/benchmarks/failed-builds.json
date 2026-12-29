@@ -2020,6 +2020,16 @@
    "cause": "if sorted(o.get(\"kind\") for o in opts) != sorted(KINDS):; ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; TypeError: '<' not supported between instances of 'NoneType' and 'NoneType'",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261228-070300-premarket-2026-12-28",
+   "slug": "premarket-2026-12-28",
+   "at": "2026-12-28T07:18:29+05:30",
+   "stage": "plan",
+   "commit": "ea1afdd4a97822559d35c32d5cefd6270494dd5b",
+   "cause": "FAIL coordinator premarket-2026-12-28: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ Edition copy: slide 6: explain bond at first use; ✗ Edition copy: slide 4: says more than its fact: headi. Finished stages are saved; Retry goes on from here.",
+   "outage": false,
+   "testable": true
   }
  ]
 }

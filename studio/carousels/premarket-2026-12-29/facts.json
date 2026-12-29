@@ -1,0 +1,313 @@
+{
+ "slug": "premarket-2026-12-29",
+ "at": "2026-12-29T07:13:19",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The Sensex closed at 82,519.08 on Monday, 28 December 2026, up 339.88 points or 0.41% from its previous close of 82,179.20.",
+   "who": "Indian retail investors tracking the Sensex",
+   "sources": [
+    "S01"
+   ],
+   "background": "The Sensex is the BSE's 30-stock benchmark index of large Indian companies; buying in private banking, IT and realty stocks lifted the index",
+   "figures": [
+    "0.41%",
+    "339.88pts",
+    "82179.20",
+    "82519.08"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "The Nifty 50 closed at 25,390.65 on Monday, 28 December 2026, up 110.25 points or 0.44% from the previous session's close of 25,280.40.",
+   "who": "Indian retail investors tracking the Nifty 50",
+   "sources": [
+    "S01"
+   ],
+   "why": "select heavyweight buying helped the index reverse early losses",
+   "background": "The Nifty 50 is the NSE's benchmark index of 50 large Indian companies.",
+   "figures": [
+    "0.44%",
+    "110.25pts",
+    "25280.40",
+    "25390.65"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "The Dow Jones closed at 50,481.92 on Monday, 28 December 2026, declining 0.11%.",
+   "who": "Indian investors watching US market cues",
+   "sources": [
+    "S01"
+   ],
+   "why": "the article says rising geopolitical tensions and a technology sell-off pressured US stocks",
+   "compare": "declined 0.11% from the prior close",
+   "figures": [
+    "0.11%",
+    "50481.92"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "market_mismatch: Dow Jones 28 Dec — 0.11% (close: -0.11%)"
+  },
+  {
+   "id": "F04",
+   "text": "The S&P 500 closed at 7,418.97 on Monday, 28 December 2026, falling 0.16%.",
+   "who": "Indian investors watching US market cues",
+   "sources": [
+    "S01"
+   ],
+   "why": "the article says rising geopolitical tensions and a technology sell-off pressured US stocks",
+   "figures": [
+    "0.16%",
+    "7418.97"
+   ],
+   "verified_in": [
+    "M02"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F05",
+   "text": "The Nasdaq Composite closed at 25,090.63 on Monday, 28 December 2026, declining 0.38%.",
+   "who": "Indian investors watching US technology cues",
+   "sources": [
+    "S01"
+   ],
+   "why": "the article says rising geopolitical tensions and a technology sell-off pressured US stocks",
+   "figures": [
+    "0.38%",
+    "25090.63"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "market_mismatch: Nasdaq 28 Dec — 0.38% (close: -0.38%)"
+  },
+  {
+   "id": "F06",
+   "text": "Spot silver fell 1.8% to $41.70 per ounce on Monday, 28 December 2026.",
+   "who": "Indian retail investors in precious metals",
+   "sources": [
+    "S02"
+   ],
+   "why": "a stronger US dollar and bets on Fed rate hikes weighed on precious metals",
+   "background": "Spot silver is the international benchmark price for an ounce of silver.",
+   "figures": [
+    "1.8%",
+    "41.70"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Traders priced in an 83% probability of a US rate hike in January, according to CME's FedWatch Tool, as reported on 29 December 2026.",
+   "who": "Indian investors watching US interest-rate cues",
+   "sources": [
+    "S02",
+    "S03"
+   ],
+   "why": "traders expect the US Federal Reserve to tighten policy further",
+   "figures": [
+    "83%"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S02",
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "Spot gold rose 0.3% to $3,601.08 per ounce by 0014 GMT on Tuesday, 29 December 2026.",
+   "who": "Indian retail investors in gold",
+   "sources": [
+    "S03"
+   ],
+   "why": "investors awaited Fed meeting minutes for rate clues after Monday's fall",
+   "background": "Spot gold is the international benchmark price for an ounce of gold.",
+   "figures": [
+    "0.3%",
+    "0014",
+    "3601.08"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "Gold was on track for its biggest annual decline since 2013, having lost over 16% so far this year, as reported on 29 December 2026.",
+   "who": "Indian retail investors holding gold",
+   "sources": [
+    "S03"
+   ],
+   "why": "central banks worldwide raised interest rates to combat inflation fuelled by the Middle East war",
+   "figures": [
+    "16%"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "The US Federal Reserve last raised its policy rate earlier in December 2026 to a range of 4.00%-4.25% and signalled more increases next year.",
+   "who": "Indian investors watching US interest rates",
+   "sources": [
+    "S03"
+   ],
+   "background": "The Fed sets US interest rates; higher rates dim the appeal of non-yielding gold.",
+   "figures": [
+    "4.00%",
+    "4.25%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S03"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F11",
+   "text": "Vedanta Aluminium Metal will buy back up to 8 crore equity shares, representing 2.05% of its total paid-up equity share capital as of September 30, 2026, at a buyback price of ₹425 per share, with 29 December 2026 as the record date.",
+   "who": "Vedanta Aluminium Metal shareholders",
+   "sources": [
+    "S04"
+   ],
+   "background": "A buyback is a corporate action where a company purchases its own shares from existing shareholders.",
+   "figures": [
+    "2.05%",
+    "425",
+    "8cr"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S04"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F12",
+   "text": "Vedanta Aluminium Metal's profit more than doubled year-on-year to ₹6,187 crore in the second quarter of FY2027.",
+   "who": "Vedanta Aluminium Metal investors",
+   "sources": [
+    "S04"
+   ],
+   "background": "Vedanta Aluminium Metal is one of five companies created after the demerger of Vedanta Limited.",
+   "figures": [
+    "6187cr"
+   ],
+   "verified_in": [
+    "S04"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "Vedanta Aluminium Metal's revenue grew by 41% to ₹22,066 crore in the second quarter of FY2027.",
+   "who": "Vedanta Aluminium Metal investors",
+   "sources": [
+    "S04"
+   ],
+   "background": "Vedanta Aluminium Metal is one of five companies created after the demerger of Vedanta Limited.",
+   "figures": [
+    "22066cr",
+    "41%"
+   ],
+   "verified_in": [
+    "S04"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F14",
+   "text": "Indian Oil Corporation has fixed December 30, 2026 as the record date for its ₹3 (30%) interim dividend per equity share of ₹10 face value for FY27.",
+   "who": "Indian Oil Corporation shareholders",
+   "sources": [
+    "S07"
+   ],
+   "background": "Indian Oil Corporation is a state-owned oil marketing company; the record date decides dividend eligibility; the company announced the interim dividend earlier this month",
+   "figures": [
+    "10",
+    "3",
+    "30%"
+   ],
+   "verified_in": [
+    "S07"
+   ],
+   "cited": [
+    "S07"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 4698,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1827,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

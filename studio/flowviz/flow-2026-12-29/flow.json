@@ -1,0 +1,338 @@
+{
+ "id": "flow-2026-12-29",
+ "about": "For every ₹100 that comes in, Swiggy takes in ₹97.30 from sales and ₹2.70 from other income. Materials and goods take ₹44.25, other running costs take ₹54.26, staff takes ₹8.69, and depreciation and interest take ₹4.65. The loss is ₹11.85 per ₹100 that comes in.",
+ "theme": "times",
+ "grammar": "breakdown",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 11.5,
+ "scale": 4.828,
+ "palette": {
+  "bg": "#f8f1ea",
+  "ink": "#1d1b19",
+  "hub": "#41413e",
+  "marker": "#f6d35a",
+  "green": {
+   "bar": "#2a9871",
+   "band": "#b7d8cc",
+   "dash": "#5e9d8a"
+  },
+  "red": {
+   "bar": "#d3473a",
+   "band": "#efbfbb",
+   "dash": "#ba6c70",
+   "text": "#c8302b"
+  },
+  "blue": {
+   "bar": "#3c72d1",
+   "band": "#cad2ec",
+   "dash": "#7a8ec2"
+  },
+  "yellow": {
+   "bar": "#efc23d",
+   "band": "#f2dca5",
+   "dash": "#cfb45c"
+  }
+ },
+ "title": {
+  "text": "Swiggy loses ₹11.85\nfor every ₹100 it brings in",
+  "x": 44,
+  "y": 204,
+  "o": {
+   "s": 40.3
+  }
+ },
+ "subtitle": {
+  "text": "Where every ₹100 went · Swiggy, consolidated, Sep 2026 quarter",
+  "x": 44,
+  "y": 293
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 74,
+   "thick": 9,
+   "align": "center",
+   "center": 653.5,
+   "gap": 23,
+   "labelSide": "right",
+   "labelGapX": 10
+  },
+  {
+   "id": "M",
+   "pos": 274,
+   "thick": 8,
+   "align": "center",
+   "center": 653.5
+  },
+  {
+   "id": "R",
+   "pos": 463,
+   "thick": 8,
+   "align": "center",
+   "center": 633.5,
+   "gap": 9,
+   "labelMin": 38,
+   "labelSide": "right",
+   "labelGapX": 10
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sales",
+   "col": "L",
+   "value": 97.3,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹97.30",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Sales",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹7,571 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "other",
+   "col": "L",
+   "value": 2.7,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹2.70",
+      "s": "value"
+     },
+     {
+      "t": "Other income",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "loss",
+   "col": "L",
+   "value": 11.85,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹11.85",
+      "s": "value"
+     },
+     {
+      "t": "Loss",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 111.85,
+   "hub": true,
+   "labelSide": "above",
+   "labelGap": 7,
+   "label": [
+    [
+     {
+      "t": "₹111.85",
+      "s": "hub"
+     }
+    ],
+    [
+     {
+      "t": "spent for every ₹100 in",
+      "s": "hubNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "goods",
+   "col": "R",
+   "value": 44.25,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹44.25",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Materials &amp; goods",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹3,443 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "running",
+   "col": "R",
+   "value": 54.26,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹54.26",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹4,222 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "staff",
+   "col": "R",
+   "value": 8.69,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹8.69",
+      "s": "value"
+     },
+     {
+      "t": "Staff",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "wear",
+   "col": "R",
+   "value": 4.65,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹4.65",
+      "s": "value"
+     },
+     {
+      "t": "Depreciation, interest, etc.",
+      "s": "name"
+     }
+    ]
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "sales",
+   "to": "hub",
+   "value": 97.3
+  },
+  {
+   "from": "other",
+   "to": "hub",
+   "value": 2.7
+  },
+  {
+   "from": "loss",
+   "to": "hub",
+   "value": 11.85
+  },
+  {
+   "from": "hub",
+   "to": "goods",
+   "value": 44.25
+  },
+  {
+   "from": "hub",
+   "to": "running",
+   "value": 54.26
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 8.69
+  },
+  {
+   "from": "hub",
+   "to": "wear",
+   "value": 4.65
+  }
+ ],
+ "particles": {
+  "speed": 32,
+  "len": 11,
+  "thick": 2.5,
+  "density": 1.8
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Loss: ₹11.85 for every ₹100 in, down from ₹19.43 a year ago",
+  "source": "Source: Swiggy consolidated results, Sep 2026 quarter · Screener.in · per ₹100, rounded",
+  "x": 44,
+  "y": 1028
+ },
+ "brand": {
+  "x": 580,
+  "y": 1034,
+  "r": 16,
+  "letter": "R",
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ]
+ },
+ "look": "A",
+ "topic": {
+  "subject": "Swiggy",
+  "side": "company"
+ },
+ "by": "flow-build",
+ "sources": [
+  {
+   "name": "Swiggy · consolidated financial results, Sep 2026 quarter (company filing, page 5)",
+   "url": "https://nsearchives.nseindia.com/corporate/SWIGGY_22102026154451_SE_intimation_Financials_Signed.pdf",
+   "figures": "₹ crore. Sep 2026: revenue 7,571.00, staff 676.00, depreciation 308.00, pbt -922.00, net profit -922.00, finance 54.00, total expenses 8,703.00, other income 212.00, materials 3,443.00 | Sep 2025: revenue 5,561.00, staff 690.00, depreciation 304.00, pbt -1,092.00, net profit -1,092.00, finance 48.00, total expenses 6,711.00, other income 59.00"
+  },
+  {
+   "name": "Screener.in · SWIGGY · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/SWIGGY/consolidated/#quarters",
+   "figures": "₹ crore. Sep 2026: revenue 7,571, expenses 8,343, operating profit -772, other income 212, interest 54, depreciation 308, pbt -922, net profit -922, Material Cost 3,443, Employee Cost 676, Other Expenses 4,224 | Sep 2025: revenue 5,561, expenses 6,360, operating profit -799, other income 59, interest 48, depreciation 304, pbt -1,092, net profit -1,092, Material Cost 2,342, Employee Cost 690, Other Expenses 3,328"
+  }
+ ]
+}
