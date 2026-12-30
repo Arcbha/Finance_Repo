@@ -771,6 +771,13 @@ def medium(o):
     return ""
 
 
+def redraw(o, r):
+    """the order's own relations first, since a lost point is nearly always one of them; one sentence, or its end is taken for a fix of the words (E-655)"""
+    low = lambda x: (lambda y: y[:1].lower() + y[1:])(str(x).strip(" .").replace(". ", ", "))
+    must = [low(x) for k in ("relations", "visible") for x in o.get(k) or []] + [f"nothing that suggests {low(x['implies'])}" for x in o.get("never") or [] if x.get("implies")]
+    return f"Regenerate the picture with {'; '.join(must)[:300]}; the last one showed {low(r.get('saw') or 'something else')[:120]}"
+
+
 def picture_fixes(slug, desk):
     """a picture the review itself counted and called lost, and then left out of its fixes, becomes one, within what may still be bought → the desk's answer. A fix of its
     words is another matter: slide 3 of evening-2026-12-30-v2 lost its one gap, and three word fixes, one of them its own, kept it from being drawn again (E-655)"""
@@ -788,7 +795,7 @@ def picture_fixes(slug, desk):
         o = spec["slides"][n - 1].get("pictureOrder") if isinstance(n, int) and 1 < n <= len(spec["slides"]) else None
         if room < 1 or not o or str(r.get("point")).strip().lower() != "lost" or rows.count(n) > 1 or n in redrawn:
             continue
-        fixes.append({"slide": n, "change": f"Regenerate the picture with {'; '.join(orders.reviewer(o))[:260]}. It shows: {str(r.get('saw') or '')[:120]}"})
+        fixes.append({"slide": n, "change": redraw(o, r)})
         redrawn.append(n)
         room -= 1
     return desk if len(fixes) == len(desk.get("fixes") or []) else {**desk, "fixes": fixes, "verdict": "FIX"}

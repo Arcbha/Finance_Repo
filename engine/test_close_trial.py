@@ -115,3 +115,17 @@ def test_a_lost_picture_stays_open_when_only_words_were_looked_at_again():
     job = {"changed": [1], "own": [3], "pictures": [1]}
     assert recheck.merged(old, new, job)["desk"]["pictures"] == [lost, {"slide": 1, "point": "kept"}]
     assert lost not in recheck.merged(old, new, {**job, "pictures": [1, 3]})["desk"]["pictures"]
+
+
+def test_what_an_eye_can_settle_is_kept_in_an_order():
+    import picture_orders as orders
+    o = {"medium": "Photograph", "view": "level", "shows": "two posts under a rule", "visible": ["a gap"], "never": [],
+         "relations": ["The left post touches the rule", "The right post is slightly shorter and does not touch it", "The window is open", "The sill is empty", "The mood feels heavier"]}
+    assert orders.tidy(o)[0]["relations"] == o["relations"][:4]
+
+
+def test_a_picture_to_draw_again_is_one_order():
+    import art_direction as ad
+    import repair_round
+    said = ad.redraw({"relations": ["The left post touches the rule", "The rule is level."], "visible": ["Two posts"], "never": [{"implies": "The deal closed", "so": "x"}]}, {"saw": "Two posts. One bar."})
+    assert len(repair_round.ORDER.split(said)) == 1 and "the left post touches the rule; the rule is level; two posts" in said

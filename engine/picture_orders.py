@@ -21,7 +21,10 @@ PLACES = {"upper": "2048x1152", "lower": "2048x1152", "full page": "1280x1600"}
 LONGEST = 5000                # characters; the provider takes 6,000 and a refused picture's reason is added later
 NUMBERS = r"\d+|one|two|three|four|five|six|seven|eight|nine|ten|twice|half|halves|third|thirds|quarter|quarters|fifth|fifths|sixth|eighth|tenth|double|both|single"
 MEASURED = re.compile(rf"(?i)\b(?:{NUMBERS})\b|%|\bequal(?:ly)?\b|\bsame (?:size|height|width|length|number|distance)\b|\bas (?:tall|long|wide|high|big|large) as\b"
-                      r"|\bnone\b|\bno \w+|\bwithout\b|\b(?:top|bottom|upper|lower|left|right|outer|middle|centre|center|first|last) (?:row|half|third|quarter|fifths?|tenth|part|side|corner|edge|of)\b|\bnot touching\b|\bcompletely (?:dry|empty|closed)\b|\bonly\b")
+                      r"|\bnone\b|\bno \w+|\bwithout\b|\b(?:top|bottom|upper|lower|left|right|outer|middle|centre|center|first|last) (?:row|half|third|quarter|fifths?|tenth|part|side|corner|edge|of)\b|\bnot touching\b|\bcompletely (?:dry|empty|closed)\b|\bonly\b"
+                      # what an eye can settle without counting: "the right post does not touch the rule" was left out as no measure, and with it the point (E-657)
+                      r"|\btouch(?:es|ing)?\b|\b(?:do|does|is|are) not\b|\bgap\b|\b(?:shorter|taller|longer|wider|narrower|higher|lower|thicker|thinner|nearer) than\b"
+                      r"|\b(?:is|are|stands?|lies?|stays?) (?:still |half[- ]?)?(?:open|shut|closed|empty|bare|level|upright|untied|whole|above|below|under|inside|outside|behind|on)\b")
 FAR = re.compile(r"(?i)\b(?:from (?:high |directly |far |straight )?above|overhead|aerial|bird'?s[- ]eye|top[- ]down|map[- ]like|drone|from (?:a )?(?:far|distance|great distance)|far away|distant)\b")
 PEOPLE = re.compile(r"(?i)\b(?:people|person|man|men|woman|women|hands?|face|faces|portrait|figure|worker|customer|crowd|child|farmer|jeweller|passengers?|drivers?|marshallers?|(?:\w+-)?keepers?|crew|pilots?|guards?|officers?|clerks?|traders?|shopkeepers?|weavers?|sellers?|buyers?|"
                     r"borrowers?|bankers?|engineers?|boys?|girls?|workers|farmers|customers|jewellers|children|famil(?:y|ies)|someone|fingers?|arms?)\b")

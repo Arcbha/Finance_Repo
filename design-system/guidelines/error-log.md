@@ -4353,3 +4353,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the desk replaced "but the market had its own price" on slide 2; the new line repeated the headline's 62%, was left out silently, and the old line stood.
 - Rule: a quoted part of four words or more marks the whole line as asked about, so leaving it there never settles it.
 - Check: engine/test_close_trial.py.
+
+## E-657 · 2026-12-30 · The one relation a picture was about was left out of its order
+- Symptom: Opus ordered slide 3 of evening-2026-12-30-v2 with "The right post is slightly shorter and does not touch it". Code kept only counted relations and left it out as "not a measure", so the picture model was never told, and both posts touch. This is the cause behind E-655.
+- Rule (switch 30): a relation the eye can settle (touching or not, a gap, taller than, open, empty, above, below) stays in the order and is what the review holds the picture to.
+- Check: engine/test_close_trial.py.
