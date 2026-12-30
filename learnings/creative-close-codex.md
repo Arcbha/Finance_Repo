@@ -57,3 +57,18 @@ VISUAL still passes for distinctiveness. The hand under a bar communicates the g
 Implement the cover assessment offline alongside COPY as separate work. Archit agreed to a pre-purchase concept assessment. Before clearing another paid cycle verify offline coverage on at least 25 historical stories, observation-only initially. Use the existing Opus ideation call for two concepts, per-axis evidence, self-critique, scores before/after and deterministic thresholds. Starting weights out of 100 in order: editorial angle 20, story-specific relevance 20, metaphor 15, headline-art link 15, originality 10, reference use 10, thumbnail 5, motion potential 5. Reject if either first axis <7/10. Otherwise ≥85 eligible, 75–<85 revise internally, <75 rethink. Check interchangeability, headline removal, editorial priority and added meaning. Test false rejects, false accepts and self-score inflation against independent labels. Never invent historical scores. Experimental enforcement only after calibration. Require separate rendered still and motion-benefit/safety review before Seedance. Keep COPY independent. No extra calls or spend.
 
 For each idea name the central verified fact and what the picture adds without text. Preserve uncertainty. Include Yes Bank and counterexamples where documentary imagery or no borrowed technique is appropriate. No forced styling. Validate missing scores, thresholds, inflated totals and both concepts failing with zero purchases in enforcement tests. Show the pre-purchase decision record, simulated pass/revise/reject results and false positives in a new revision. If historical data lacks scores, label manual retrospective assessments separately and leave unvalidated thresholds in observation mode. Wait for separate cycle clearance. Prior time and budget limits stand.
+
+## TRIAL · Revision 5 · Before cycle 2 · HOLD
+
+Reviewed aab57329202770648a222992d957a89db282f68a. Main lists the original Yes Bank trial as expected. No paid start yet.
+
+VISUAL assessment PASS for observation only. Recalculated all 62 weighted totals across 35 stories. Only one qualifies, none of 13 positive labels. These are nonblind retrospective scores. Keep 39 observing and 40 off. Compare thumbnail weighting on held-out stories, separating publication from explicit preference. Log both live concepts before purchase. The hand/bar remains a useful example of attractive but interchangeable art.
+
+COPY PASS for offline demonstration only. Reviewed eight frames. Pro forma, aggregate offer cap and removal of unsupported 71.42% address the requested fixes. Preserve the original HOLD. A separately labelled, uncertified, human-reworded Studio demo is appropriate via isolated review. Disclose the illustrative five-chair split. Keep the open offer distinct from issue price. Unaided writing remains unproven.
+
+Two preflight blockers for the insurance trial. Submit a new revision with exact runnable SHA and offline checks.
+
+1. creative-trial/build.py still sets CAPS.usd to 0.60 per slug and checks spent to date. Show or implement the proposed $0.40 limit, counting all attempts and preauthorizing the next cost against the lesser of remaining cycle and night limits ($0.194 already spent). Test a restart and a purchase crossing the balance with zero provider requests. Verify token, authentication and 08:00 IST stops.
+2. cover_assess.clip_refused returns immediately with 40 off. Separate motion safety from concept scoring. Require exact rendered still approval, named benefit and safe motion before Seedance even under 39 alone, or disable paid motion for this trial. Test missing, stale and unsafe records with zero clip requests. No extra calls.
+
+No clearance by timeout. Return preflight evidence only, no further Yes Bank purchases.
