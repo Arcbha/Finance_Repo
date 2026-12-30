@@ -2,6 +2,71 @@
  "version": 1,
  "trials": [
   {
+   "slug": "demo-2026-12-31",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: Yes Bank with words rewritten by hand",
+   "subject": "Banking",
+   "when": "Drawn 31 December 2026",
+   "finished": "2026-12-31T03:50+05:30",
+   "certified": false,
+   "certification": "Not certified. A demonstration: the words were rewritten by hand, not by the engine. It never went through the reader, desk or freshness review. Pictures, layout and colours are those of the Yes Bank trial of 30 December, which stays as it was built.",
+   "editorial": "What changed: the cover and slide 2 now say the deal still needs approvals, slide 4 calls the new net worth pro forma, and slide 5 says the 26% is one cap for the whole open offer, whose price is separate from the ₹22.1 issue price. Slide 6 shows three violet chairs of five: that split is only an illustration, since the source says no more than a majority of the directors. Every figure rests on one article. Whether the engine can write this well by itself is not shown.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "A woman reaches for a bar and stops just short. Same picture as the trial, with the line under the headline rewritten",
+     "src": "demo-2026-12-31/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "As in the Yes Bank trial. No new picture was made or bought.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2026-12-31/grid.jpg"
+  },
+  {
    "slug": "evening-2026-12-30-v2",
    "kind": "Fresh trial",
    "title": "Yes Bank stock closes below deal price",
