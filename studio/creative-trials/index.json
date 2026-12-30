@@ -2,6 +2,148 @@
  "version": 1,
  "trials": [
   {
+   "slug": "evening-2026-12-30-v2",
+   "kind": "Fresh trial",
+   "title": "Yes Bank stock closes below deal price",
+   "subject": "Banking",
+   "when": "Built 30 December 2026",
+   "finished": "2026-12-30T22:56+05:30",
+   "certified": false,
+   "certification": "Not certified. The engine checks and the freshness review passed and the blind reader understood 4 of 5 with no question left, but the desk still asks for new words on slides 3 and 4. Building stopped there to stay inside the token limit.",
+   "editorial": "The strongest looking trial so far, but not ready to publish. No slide says that the deal still needs regulatory and shareholder approvals, the cover says SMBC will buy as if it were settled, slide 6 says one thing twice, and slides 2 and 4 give the same money in rupees and in dollars.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "A woman reaches for a bar and stops just short: the stock closed just under the deal price",
+     "src": "evening-2026-12-30-v2/cover-a.jpg"
+    },
+    {
+     "id": "c",
+     "chosen": false,
+     "idea": "Violet silk covers most of a cash box, its ends still untied: majority ownership is approved, not finished",
+     "src": "evening-2026-12-30-v2/cover-c.jpg"
+    }
+   ],
+   "corrections": [
+    {
+     "slide": 3,
+     "why": "The first picture had both posts touching the bar. The point is that one stops short, so one new picture was bought.",
+     "src": "evening-2026-12-30-v2/fix-3.jpg"
+    }
+   ],
+   "influence": "Clear on both covers and on slide 4, which borrows banknote engraving. The chosen one takes one black figure on a single strong colour with a large dotted shape behind it, and tells its own story with it.",
+   "references": [
+    {
+     "id": "20261128-191440-shots-20",
+     "src": "bookmarks/20261128-191440-shots-20/01.jpg",
+     "verdict": "Seen on the chosen cover",
+     "what": "one solid black figure on a single colour, large dotted shape behind"
+    },
+    {
+     "id": "20261128-191440-shots-49",
+     "src": "bookmarks/20261128-191440-shots-49/01.jpg",
+     "verdict": "Only on the unused cover",
+     "what": "light falling across plain cloth"
+    },
+    {
+     "id": "20261128-191440-shots-30",
+     "src": "bookmarks/20261128-191440-shots-30/01.jpg",
+     "verdict": "Seen on slide 4",
+     "what": "an object drawn only in banknote lines"
+    },
+    {
+     "id": "20261130-173110-shots-07",
+     "src": "bookmarks/20261130-173110-shots-07/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-39",
+     "src": "bookmarks/20261130-173110-shots-39/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261128-191440-shots-17",
+     "src": "bookmarks/20261128-191440-shots-17/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 159487,
+    "target_tokens": 110000,
+    "usd": 0.194,
+    "target_usd": 0.2,
+    "runs": 5,
+    "attempts": [
+     {
+      "at": "30 Dec 21:10",
+      "ended": "all slides made, stopped by a check that miscounted earlier trials",
+      "tokens": 68508,
+      "usd": 0.131
+     },
+     {
+      "at": "21:48",
+      "ended": "needed repair after the review; the moving cover was refused",
+      "tokens": 47366,
+      "usd": 0.045
+     },
+     {
+      "at": "22:16",
+      "ended": "the repair was undone by one refused line",
+      "tokens": 894,
+      "usd": 0.018
+     },
+     {
+      "at": "22:38",
+      "ended": "reader passed it, desk asked for clearer lines",
+      "tokens": 26101,
+      "usd": 0
+     },
+     {
+      "at": "22:56",
+      "ended": "desk asked for new words again, stopped at the limit",
+      "tokens": 16618,
+      "usd": 0
+     }
+    ]
+   },
+   "grid": "evening-2026-12-30-v2/grid.jpg"
+  },
+  {
    "slug": "demo-2026-12-30-v4",
    "kind": "Offline demonstration",
    "title": "Demonstration: basmati export revenue may rise",
