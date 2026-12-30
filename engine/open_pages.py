@@ -76,6 +76,34 @@ def inks(color, T, field):
     return {**T, "ink": ink, "soft": ink, "accent": accent, "follow": compose.ink_for(field, [T["follow"], accent, ink], pool, 4.5), "rule": f"rgba({r},{g},{b},0.32)"}
 
 
+def tall_of(s):
+    """px from the first line of a slide's words to the last, at the sizes compose.py and grammar.css print them. A guess of 60 px a line laid a veil
+    184 px too deep and washed out the two colours of chairs the picture was about (evening-2026-12-30-v2, slide 6: E-652)"""
+    head, kind = s.get("heading") or s.get("line") or "", s.get("block")
+    size = 72 if len(head) > 34 else 88
+    out = 36 + len(lines(head, size, 936, 700)) * size * 1.02
+    if s.get("dek"):
+        out += 22 + len(lines(s["dek"], 30, 880, 450)) * 30 * 1.36
+    got = [x for x in body_words(s) if x]
+    if got:
+        out += 36 + sum(len(lines(x, 30, 880 if kind == "para" else 850, 450)) * 42 + (0 if kind == "para" else 48) for x in got)
+    return round(out)
+
+
+def erased(im, tone, share, where, end):
+    """how much of what is drawn in the picture a gradient takes away: 0 nothing, 1 all of it. Drawn is what leaves the picture's own even ground"""
+    import numpy as np
+    small = lambda x: np.asarray(x.convert("RGB").resize((216, 270)), dtype=float)  # noqa: E731
+    a, b = small(im), small(veiled(im, tone, share, where, end))
+    ground = np.median(a.reshape(-1, 3), axis=0)
+    drawn = np.abs(a - ground).sum(axis=2) > 90
+    if drawn.mean() < .01:
+        return 0.
+    edge = lambda x: np.hypot(*np.gradient(x.mean(axis=2))) + sum(np.hypot(*np.gradient(x[..., c])) for c in range(3)) / 3  # noqa: E731
+    was, now = edge(a), edge(b)
+    return float(1 - np.minimum(now, was)[drawn].sum() / max(was[drawn].sum(), 1e-6))
+
+
 def bleed(n, s, slides, T, color, src, d):
     """the words at the head or the foot, whichever is calm on the picture as the page shows it. ValueError when neither is"""
     import cover_build as cb
@@ -85,8 +113,9 @@ def bleed(n, s, slides, T, color, src, d):
         raise ValueError("a table needs an even ground")
     im = cb.placed(ROOT / src if not Path(src).is_absolute() else Path(src))
     ground, rows = cover_place.Ground(im), inner_slides.slide_words(s)
-    tall = sum(60 for _ in rows) + 60
-    head, foot = compose.BAND + 20, compose.H - compose.FOOT - (150 if n == 3 else 0) - tall
+    tall = tall_of(s) - 20                                     # counted from the header band; its first 36 px are empty
+    rows = (rows * 3)[:max(1, round(tall / 53))]                 # as many lines of the measuring size as the words are deep
+    head, foot = compose.BAND + 20, compose.H - compose.FOOT - (150 if n == 3 else 0) - tall - 20
     for where, y in (("head", head), ("foot", max(head, foot))):
         part = im.crop((60, y, 1020, min(compose.H - 20, y + tall))).convert("RGB").resize((1, 1))
         field = "#%02X%02X%02X" % part.getpixel((0, 0))
@@ -105,6 +134,8 @@ def bleed(n, s, slides, T, color, src, d):
             end = y + tall + 40 if where == "head" else y - 40
             if where == "head" and end > compose.H * .72 or where == "foot" and end < compose.H * .28:
                 continue
+            if erased(im, tone, share, where, end) > LOST:      # the words would read, over a picture that no longer shows what it was ordered for
+                continue
             if cover_place.reads(cover_place.Ground(veiled(im, tone, share, where, end)), {"lines": rows, "x": 72, "y": y, "size": 44}, "dek", t["ink"], calm=True):
                 r, g, b = compose.rgb(tone)
                 fade = f"linear-gradient({180 if where == 'head' else 0}deg,rgba({r},{g},{b},{share}) 0,rgba({r},{g},{b},{share}) {end if where == 'head' else compose.H - end}px,rgba({r},{g},{b},0) {(end if where == 'head' else compose.H - end) + FADE}px)"
@@ -117,6 +148,7 @@ def bleed(n, s, slides, T, color, src, d):
 
 
 WHOLE, FADE = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover", 260
+LOST = .3                                                                              # the most a gradient may take of what is drawn
 
 
 def veiled(im, tone, share, where, end):

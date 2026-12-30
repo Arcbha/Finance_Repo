@@ -4318,3 +4318,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: run 52773669547 ended at `build.py setup` with "No module named 'PIL'": laying out the earlier trials (E-638) opens their slides, and that step stood before the installation. Nothing was bought. It was noticed 27 minutes later, at the next planned look.
 - Rule: a trial starts from studio/benchmarks/creative-trial/start-workflow.yml, where the tools come first; the first look at a started run comes within five minutes.
 - Check: engine/test_trial_workflow.py.
+
+## E-650 · 2026-12-30 · A finished trial was refused because earlier trials counted as published posts
+- Symptom: evening-2026-12-30-v2, eight slides rendered, stopped at "Artwork 60/40": 40 % of the last ten posts. Four trials laid out for the comparison (E-638) had pushed four feed posts out of the window; without them the share is 80 %.
+- Rule: a trial laid out for comparison carries its own finished test request, so every count of the feed leaves it out and every comparison still sees it.
+- Check: engine/test_close_trial.py.
+
+## E-651 · 2026-12-30 · "From 24.9% to 62%" could not be drawn
+- Symptom: slide 2 was ordered as an exact scale of the stake now and under the proposal. The proof refused it because one sentence holds both figures, and the slide fell back to one giant figure.
+- Rule: "<thing> from A to B" ties A to the label that names the thing and B to the label that says proposed, new, planned or later. The wrong end is refused.
+- Check: engine/test_close_trial.py.
+
+## E-652 · 2026-12-30 · A gradient under the words washed out what the picture was about
+- Symptom: slide 6's three violet and two aqua chairs, the whole point of its order, were veiled to pale yellow. The words' depth was guessed at 60 px a line and came out 184 px too deep.
+- Rule (switch 37): the depth is counted at the sizes the page prints; a gradient that takes more than 30 % of what is drawn is not used, and the slide takes another page.
+- Check: engine/test_close_trial.py.

@@ -97,6 +97,10 @@ def restore(slug="", history=None, root=None):
         if keep["cover"].get("order"):
             c = keep["cover"]
             wj(root / "studio/posters" / f"{name}-cover/cover-spec.json", {"chosen": c["id"], "options": [{"id": c["id"], "approach": c["approach"], "art": {"order": c["order"]}}]})
+        # marked for what it is, as its own request once was: counted as posts of the feed, four trials took the share of the editor's artwork from 80 % to 40 %
+        # and a finished carousel was refused for it (evening-2026-12-30-v2, E-650)
+        wj(root / "studio/schedule/build" / f"build-trial-{name}.json", {"slug": name, "kind": name.split("-")[0], "by": "chat", "controller_test": True, "status": "done",
+                                                                          "why": "TEST BUILD: an earlier unpublished trial, laid out for comparison only."})
         reg.pop(name, None)
         reg[name] = keep["palette"]
         wj(reg_at, reg)
@@ -109,6 +113,8 @@ def restore(slug="", history=None, root=None):
 
 def restored(path):
     """a file `restore` made on this machine, which is not part of the build's own record"""
+    if re.match(r"studio/schedule/build/build-trial-", str(path)):
+        return True
     m = re.match(r"studio/(?:carousels|posters)/([^/]+?)(?:-cover)?/", str(path))
     return bool(m and (HISTORY / m[1]).is_dir())
 

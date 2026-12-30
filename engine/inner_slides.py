@@ -94,6 +94,23 @@ def part_of(text, label, number, found):
     return bool(re.fullmatch(r"\s*(?:out )?of (?:the )?(?:[a-z]+ )?", between)) and label.lower() in rest.lower() and rest.lower().index(label.lower()) > 1
 
 
+LATER = re.compile(r"(?i)\b(?:proposed|proposal|planned?|after(?:wards)?|new|now|target(?:ed)?|would|will|later|next|once|if approved|to come|latest|then)\b")
+SAME = re.compile(r"(?i)\bfrom (?:about |nearly |over )?$")
+
+
+def moved(text, label, number, found):
+    """"raise its stake from 24.9% to 62%": one thing at two times, the most common sentence of a deal. The first figure stands for the label that
+    names the thing as it is, the second for the one that says it is proposed, new or later; a label on the wrong end is refused (E-651)"""
+    if len(found) != 2 or found[0][2] == found[1][2] or not SAME.search(text[:found[0][0]].rstrip("₹$€£ ") + " "):
+        return False
+    if not re.fullmatch(r"(?:\s?%| per ?cent| crore| lakh crore| lakh| million| billion| trillion| [a-z]{3,12})?\s+to\s+(?:about |nearly |over )?[₹$€£]?\s?", text[found[0][1]:found[1][0]]):
+        return False
+    thing = stems(re.split(r"[.;]", text[:found[0][0]])[-1][-60:])                # what moved stands just before "from"
+    if not stems(LATER.sub(" ", label)) & thing:
+        return False
+    return number == found[1 if LATER.search(label) else 0][2]
+
+
 def stands(facts, label, number, unit, when=None):
     """the id of the confirmed fact that ties this figure to this label (or, on a chart, subject and date). ValueError says why not"""
     why = "no confirmed fact holds it"
@@ -102,7 +119,8 @@ def stands(facts, label, number, unit, when=None):
         found = figures(text, unit)
         if f.get("status") != "OK" or number not in [x[2] for x in found]:
             continue
-        if (lost := stems(label) - stems(text)):
+        two_times = not when and moved(text, label, number, found)
+        if (lost := stems(LATER.sub(" ", label) if two_times else label) - {"under"} - stems(text)):
             why = f"the fact that holds it does not say {label!r}"
             continue
         if when and when not in text:
@@ -110,7 +128,7 @@ def stands(facts, label, number, unit, when=None):
             continue
         # two figures, or two dates, in one sentence: only "26,373 on 5 January 2026" says which belongs to which
         if (len({x[2] for x in found}) > 1 or when and len(DATED.findall(text)) > 1) and not any(
-                x[2] == number and re.match(rf"(?:\s?{re.escape(unit.split(' ', 1)[-1] if unit[:1] in '₹$€£' else unit)})?" + r"(?:[a-z ]{0,24}\b(?:on|in|by|at|is) (?:the )?| )" + re.escape(when or label) + r"(?!\w)", text[x[1]:], 0 if when else re.I) for x in found) and not (not when and part_of(text, label, number, found)):
+                x[2] == number and re.match(rf"(?:\s?{re.escape(unit.split(' ', 1)[-1] if unit[:1] in '₹$€£' else unit)})?" + r"(?:[a-z ]{0,24}\b(?:on|in|by|at|is) (?:the )?| )" + re.escape(when or label) + r"(?!\w)", text[x[1]:], 0 if when else re.I) for x in found) and not (not when and (two_times or part_of(text, label, number, found))):
             why = "its fact holds several figures or dates and does not tie this one to it"
             continue
         return f.get("id") or text[:30]
