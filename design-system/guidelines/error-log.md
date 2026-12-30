@@ -4358,3 +4358,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: Opus ordered slide 3 of evening-2026-12-30-v2 with "The right post is slightly shorter and does not touch it". Code kept only counted relations and left it out as "not a measure", so the picture model was never told, and both posts touch. This is the cause behind E-655.
 - Rule (switch 30): a relation the eye can settle (touching or not, a gap, taller than, open, empty, above, below) stays in the order and is what the review holds the picture to.
 - Check: engine/test_close_trial.py.
+
+## E-658 · 2026-12-30 · One refused cover line took two good repairs with it
+- Symptom: run 52793895604 wrote a clearer slide 5, bought slide 3's new picture (right this time) and wrote "SMBC will pay ₹22.1 a share" on the cover. The render's fact check refused that line before drawing anything, the round read only "no audit.txt" and put everything back.
+- Rule: a cover line is held to its facts when it is written, so the writer is told why and answers again; a refused cover goes back alone; the reason of a refused render is passed on; the desk's advice for an unclear line reaches the writer.
+- Check: engine/test_close_trial.py.

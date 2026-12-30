@@ -1295,7 +1295,7 @@ def copy_fixes(d, spec, per_slide, cover=None):
             if not todo:
                 again = left
                 break
-        message = request(spec, todo, pack, cover, again)
+        message = request(spec, hinted(d, todo), pack, cover, again)
         try:
             (answer, usage), key, reused = paid_calls.ask(d, name, "deepseek", [SYSTEM, message], lambda: send(message))
         except Exception:  # noqa: BLE001 — a second try that never came leaves the first one's result
@@ -1345,6 +1345,17 @@ def copy_fixes(d, spec, per_slide, cover=None):
             break
     done = {**parts, **{n: f"{parts[n]}; {w}" if n in parts else w for n, w in done.items()}}
     return done, {n: why for n, (_, why) in again.items()}
+
+
+def hinted(d, per_slide):
+    """the desk's own advice for a line the reader could not follow goes to the writer beside that line. "Introduce SMBC in the dek as a Japanese
+    bank" was saved and never passed on, and the writer called it "A buyer, SMBC" (evening-2026-12-30-v2, E-658)"""
+    desk = read(Path(d) / "cold-read.json").get("desk")
+    said_ = {}
+    for x in (desk.get("clearer") or [] if isinstance(desk, dict) else []):
+        if isinstance(x, dict) and x.get("change") and not x.get("set"):
+            said_[x.get("slide")] = " ".join(str(x["change"]).split())[:300]
+    return {n: [*fs[:-1], {**fs[-1], "what": f"{fs[-1]['what']} [advice, only as far as the facts carry it: {said_[n]}]"}] if fs and n in said_ else fs for n, fs in per_slide.items()}
 
 
 REPLACE = re.compile(r"\b(?:replace|rewrite|reword|change|shorten)\s+(?:slide \d+'s |the )?(headline|heading|dek|body)\b", re.I)
@@ -1893,6 +1904,17 @@ def rows_kept(s, patch):
     return left if same and all(str(r.get("name") or "?").lower() in dek for r in gone) else []
 
 
+def cover_against(s, now, clean, pack):
+    """the render refuses a cover line its fact does not carry before anything is drawn: asked here, the writer is told why and answers again.
+    "SMBC will pay ₹22.1 a share" came out only at the render, and slide 3's new picture and slide 5's line went back with it (E-658)"""
+    import claims
+    import slide_build
+    rows = [pack[c] for c in slide_build.cites(s) if c in pack]
+    dek = lambda x: claims.slide({**s, "dek": said(x.get("dek") or [])}, rows, pack)  # noqa: E731
+    stood = dek(now)
+    return "; ".join(x for x in dek({**now, **clean}) if x not in stood) if "dek" in clean else ""
+
+
 def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     """one slide's answer, checked and put on the slide → (what changed, why it was refused). theirs: the review's own words, written with
     every confirmed fact beside it. Its "closed at ₹349.80 on 18 December" was refused because slide 6 cites another fact, and the
@@ -1907,6 +1929,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
         clean, why = cover_patch(s, cover["option"], patch, [x for x in fact_rows(s, pack) + [s.get("fact")] if x],
                                  (spec.get("practical") or {}).get("companies") or [], spec["slides"][1:-1])
         if why:
+            return "", why
+        if why := cover_against(s, now, clean, pack):
             return "", why
         if dated := [x for x in periods(s, spec["slides"][1:-1]) if x in said(clean.get("dek") or [])]:
             s["fact"] = with_values(s.get("fact"), dated)
@@ -2041,8 +2065,11 @@ def render(slug):
     import preflight
     import produce_end
     preflight.structure_lines(slug)
-    rc, _ = produce_end.render(slug)
-    return produce_end.failing(slug, since=produce_end.render.started) + produce_end.crashed(slug, rc)
+    rc, tail = produce_end.render(slug)
+    rows = produce_end.failing(slug, since=produce_end.render.started)
+    if rows == ["no audit.txt"]:                # refused before anything was drawn: its own reason, not the missing file (E-658)
+        rows = [x for x in tail if x.startswith("✗ ")] or rows
+    return rows + produce_end.crashed(slug, rc)
 
 
 def retire_review(d):
@@ -2333,6 +2360,17 @@ def after_failure(slug, stage, d=None):
                     renewed = [n for n in renewed if n not in blamed]
                     fixed = [x for x in fixed if not any(x.startswith(f"slide {n}: ") for n in blamed)]
                     left += [{**f, "what": f"{f['what']} [repair taken back, it opened: {why}]"} for f in found if f["slide"] in blamed]
+        if new and recover and not clip and changed:   # the cover alone goes back first: the other slides' repairs stand on their own (E-658)
+            old, spec = json.loads(before), json.loads(cj.read_text())
+            spec["slides"][0] = old["slides"][0]
+            saved.back()
+            cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+            why, now = "; ".join(new)[:200], render(slug)
+            if not (again_new := [r for r in now if r.lstrip("✗ ").strip() not in name]):
+                fixed = [x for x in fixed if not x.startswith("slide 1: ")]
+                left += [{**f, "what": f"{f['what']} [cover put back, it opened: {why}]"} for f in found if f["slide"] == 1]
+                recover = False
+            new = again_new
         if new:                                 # worse than before: the saved words and layout come back
             cj.write_text(before)
             saved.back()

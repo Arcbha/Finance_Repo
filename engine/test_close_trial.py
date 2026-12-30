@@ -129,3 +129,32 @@ def test_a_picture_to_draw_again_is_one_order():
     import repair_round
     said = ad.redraw({"relations": ["The left post touches the rule", "The rule is level."], "visible": ["Two posts"], "never": [{"implies": "The deal closed", "so": "x"}]}, {"saw": "Two posts. One bar."})
     assert len(repair_round.ORDER.split(said)) == 1 and "the left post touches the rule; the rule is level; two posts" in said
+
+
+def test_a_cover_line_is_held_to_its_fact_when_it_is_written():
+    import repair_round as rr
+    pack = {"F04": {"id": "F04", "text": "Yes Bank's stock on BSE gained 2.41% on Wednesday, closing at ₹21.71 apiece, lower than the transaction price of ₹22.1 per share."},
+            "F02": {"id": "F02", "text": "SMBC will invest up to $5.7 billion in Yes Bank."}}
+    s = {"cite": "F04", "fact": "F04 | " + pack["F04"]["text"]}
+    now = {"claim": ["Yes Bank stock closes below deal price"], "dek": ["The stock rose 2.41% to ₹21.71."]}
+    assert "another name" in rr.cover_against(s, now, {"dek": ["A buyer, SMBC, will pay ₹22.1 a share.", "The stock rose 2.41% to ₹21.71."]}, pack)
+    assert not rr.cover_against(s, now, {"dek": ["The deal price is ₹22.1 a share.", "The stock rose 2.41% to ₹21.71."]}, pack)
+
+
+def test_the_desk_s_advice_goes_to_the_writer(tmp_path):
+    import json
+    import repair_round as rr
+    (tmp_path / "cold-read.json").write_text(json.dumps({"desk": {"clearer": [{"slide": 1, "change": "Introduce SMBC"}, {"slide": 5, "change": "x", "set": {"dek": "y"}}]}}))
+    got = rr.hinted(tmp_path, {1: [{"what": "reader: unclear"}], 5: [{"what": "reader: unclear"}]})
+    assert "Introduce SMBC" in got[1][0]["what"] and got[5][0]["what"] == "reader: unclear"
+
+
+def test_a_refused_render_gives_its_own_reason(monkeypatch):
+    import preflight
+    import produce_end
+    import repair_round as rr
+    monkeypatch.setattr(preflight, "structure_lines", lambda slug: None)
+    monkeypatch.setattr(produce_end, "render", type("R", (), {"started": 0, "__call__": lambda self, slug: (1, ["✗ preflight (financial): slide 1: says more"])})())
+    monkeypatch.setattr(produce_end, "failing", lambda slug, since=None: ["no audit.txt"])
+    monkeypatch.setattr(produce_end, "crashed", lambda slug, rc: [])
+    assert rr.render("x") == ["✗ preflight (financial): slide 1: says more"]
