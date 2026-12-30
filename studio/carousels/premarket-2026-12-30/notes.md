@@ -19,7 +19,7 @@
 | F19 | Nvidia shares traded largely flat at $141.3 per share on Tuesday, December 29, 2026, and were down 24% in 2026 (compare: Record closing high of $239.24 on October 6). | Indian investors in global tech and AI funds | S11 | — | OK |
 | F20 | The dollar index rose 0.36% to 106.76 and is on track for an annual gain of 8.6%, the best year since 2015. | Indian investors tracking dollar strength and the rupee | S12 | — | OK |
 | F21 | BSE shares closed up 60% year-to-date on December 29, 2026, making it the biggest gainer among Nifty 100 constituents. | Indian retail investors holding exchange stocks | S13 | — | OK |
-| F90 | GIFT Nifty was at 25,458.00 at 30-Dec-2026 07:17 IST, +0.10% vs previous close of 25,432.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
+| F90 | GIFT Nifty was at 25,462.00 at 30-Dec-2026 08:31 IST, +0.12% vs previous close of 25,432.00 (NSE IX contract, from Groww market data) | traders before the open | Groww market data | — | OK |
 
 - S01 — https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-equities-decline-treasuries-hold-losses/articleshow/137155261.cms
 - S04 — https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-jio-financial-indigo-lic-irfc-shares-in-focus-on-wednesday-dec-30-full-list-here-11798593817075.html
@@ -33,10 +33,10 @@
 
 ## Structure
 
-HOOK: Dollar index rises before India opens
+HOOK: Dollar index heads for best year since 2015
 LOCK-IN (proof): The dollar index rose to 106.76.
 BODY 1 — slides 3 — insight: Show how a weaker rupee changes the cost of paying a bill in dollars.
-REHOOK 1: A break-in at Google put stolen AI code in focus.
+REHOOK 1: A stronger dollar and higher crude oil prices weighed on the rupee.
 BODY 2 — slides 5, 6 — insight: Show what approval lets an insurer do and what a softer dollar did for gold.
 CLOSING: BSE shareholders can see after the open whether fresh trading narrows the lead.
 CTA: Follow The Rupee Magazine for how exchange shares trade.

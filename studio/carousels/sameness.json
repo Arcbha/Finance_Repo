@@ -159,7 +159,8 @@
     "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover",
     "woman tipping a pot with one coin beside rail tracks",
     "giant blue lattice crane holding a rope swing with a coin bowl, filling the cover",
-    "steel bowl of coins on a roped wooden swing seat, cover and slide 3"
+    "steel bowl of coins on a roped wooden swing seat, cover and slide 3",
+    "stacked gold bars and coins on a shop counter"
    ],
    "concepts": [
     "coin",
@@ -606,7 +607,9 @@
     "painted ribbon-holding pair over a container port photo, top band above headline and follow line",
     "server aisle without people, photo band across the top over the headline",
     "top-left headline and text block over a photo foot band",
-    "headline and body above a picture band, with a follow line beneath"
+    "headline and body above a picture band, with a follow line beneath",
+    "headline, dek and body over a picture band at the foot above the slide counter",
+    "picture band across the top over the headline and body"
    ],
    "concepts": [
     "block",
@@ -2245,7 +2248,8 @@
     "small centred portrait with a name kicker under it (slide 5)",
     "centred cut-out portrait above a named kicker",
     "small centred portrait block above a name kicker",
-    "centred rectangular portrait photo above a name caption and headline"
+    "centred rectangular portrait photo above a name caption and headline",
+    "centred portrait rectangle above a name label and headline"
    ],
    "concepts": [
     "brimm",
@@ -4798,7 +4802,8 @@
     "kicker date line above a three-line headline, upper left",
     "date kicker above a three-line headline in the upper left",
     "date kicker line above the cover headline",
-    "boxed date kicker above a three-line headline, lower left"
+    "boxed date kicker above a three-line headline, lower left",
+    "date tab stepped above a pale headline plate on the cover"
    ],
    "concepts": [
     "above",
@@ -13319,6 +13324,82 @@
     "tall",
     "worker"
    ]
+  },
+  "E1312": {
+   "name": "folded paper boat with a banknote-patterned sail on layered paper waves",
+   "aliases": [],
+   "concepts": [
+    "banknote-pattern",
+    "boat",
+    "document",
+    "fold",
+    "layer",
+    "sail",
+    "wav"
+   ]
+  },
+  "E1313": {
+   "name": "two small paper sailboats in the distance on the left of the cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "distance",
+    "document",
+    "sailboat"
+   ]
+  },
+  "E1314": {
+   "name": "dim trading desk with chart monitors and stacked banknotes",
+   "aliases": [],
+   "concepts": [
+    "banknot",
+    "chart",
+    "desk",
+    "dim",
+    "monitor",
+    "stack",
+    "trad"
+   ]
+  },
+  "E1315": {
+   "name": "paper boat on a water patch on a desk with banknote stacks and a calculator",
+   "aliases": [],
+   "concepts": [
+    "banknote",
+    "boat",
+    "calculator",
+    "desk",
+    "document",
+    "patch",
+    "stack",
+    "water"
+   ]
+  },
+  "E1316": {
+   "name": "dark control room wall of screens with three seated silhouettes",
+   "aliases": [],
+   "concepts": [
+    "control",
+    "dark",
+    "room",
+    "screen",
+    "seat",
+    "silhouett",
+    "wall"
+   ]
+  },
+  "E1317": {
+   "name": "glass office block front with wide steps and walking figures",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "figure",
+    "glas",
+    "office",
+    "step",
+    "walk",
+    "wide"
+   ]
   }
  },
  "posts": {
@@ -16262,6 +16343,44 @@
     "two label-and-value rows between thin rules below a photo",
     "worker checking a tall stack of laminate sheets in a factory",
     "blank desk calendar with a circled date beside a pen"
+   ]
+  },
+  "premarket-2026-12-30": {
+   "elements": [
+    "E1025",
+    "E1312",
+    "E1313",
+    "E573",
+    "E039",
+    "E1314",
+    "E1315",
+    "E1316",
+    "E249",
+    "E637",
+    "E638",
+    "E639",
+    "E640",
+    "E750",
+    "E006",
+    "E1317",
+    "E632",
+    "E001"
+   ],
+   "phrases": [
+    "cover headline and dek stacked above a single large object on a plain ground",
+    "folded paper boat with a banknote-patterned sail on layered paper waves",
+    "two small paper sailboats in the distance on the left of the cover",
+    "date tab stepped above a pale headline plate on the cover",
+    "headline, dek and body over a picture band at the foot above the slide counter",
+    "picture band across the top over the headline and body",
+    "dim trading desk with chart monitors and stacked banknotes",
+    "paper boat on a water patch on a desk with banknote stacks and a calculator",
+    "dark control room wall of screens with three seated silhouettes",
+    "centred portrait rectangle above a name label and headline",
+    "stacked gold bars and coins on a shop counter",
+    "glass office block front with wide steps and walking figures",
+    "closing slide headline over follow badge",
+    "radial glow blob in a corner"
    ]
   }
  }

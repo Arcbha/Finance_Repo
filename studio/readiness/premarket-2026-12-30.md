@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-30 · 2026-12-30T07:22+05:30
+# Readiness · premarket-2026-12-30 · 2026-12-30T08:35+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `ce28b2f5` job premarket-2026-12-30: start — /premarket 2026-12-30 (2026-12-30T07:22:57+05:30)
+Deployed: `9a9df9ec` build-now: running build-20261230-083130-premarket-2026-12-30 (2026-12-30T08:34:20+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -55,7 +55,7 @@ Deployed: `ce28b2f5` job premarket-2026-12-30: start — /premarket 2026-12-30 (
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-29 · mode observe · in: Nifty 50 25274.85 (-0.46%), Sensex 81906.22 (-0.74%)
+- session 2026-12-29 · mode observe · in: Nifty 50 25274.85 (-0.46%), Sensex 82181.98 (-0.41%)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns

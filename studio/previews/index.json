@@ -950,18 +950,53 @@
   {
    "slug": "premarket-2026-12-30",
    "kind": "carousel",
-   "title": "premarket-2026-12-30",
+   "title": "Dollar index heads for best year since 2015",
    "theme": "",
-   "audit": "CHOOSE",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "image",
-     "src": "studio/posters/premarket-2026-12-30-cover/concepts/c.jpg",
-     "full": "studio/posters/premarket-2026-12-30-cover/concepts/c.jpg"
+     "src": "studio/previews/carousels/premarket-2026-12-30/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/08.png"
     }
    ],
    "caption": "The dollar moved before India’s market opened, and you can see what that means in a bill paid from here.",
-   "rendered": "2026-12-30T02:00:31Z",
+   "rendered": "2026-12-30T03:14:07Z",
    "created": "2026-12-30T01:52:57Z",
    "coverOptions": {
     "poster": "premarket-2026-12-30-cover",
@@ -990,8 +1025,8 @@
     ]
    },
    "cost": {
-    "session_pct": 2.0,
-    "weekly_pct": 0.0,
+    "session_pct": 1.0,
+    "weekly_pct": 1.0,
     "account": "B",
     "accounts": [
      "main",
@@ -1004,23 +1039,32 @@
       "minutes": 0.0
      },
      "B": {
-      "session_pct": 2.0,
-      "weekly_pct": 0.0,
-      "minutes": 1.6
+      "session_pct": 1.0,
+      "weekly_pct": 1.0,
+      "minutes": 0.9
      }
     },
     "tokens": {
-     "input": 2,
-     "output": 11246,
-     "cache_read": 0,
-     "cache_write": 16065,
-     "total": 27313
+     "input": 12,
+     "output": 8216,
+     "cache_read": 22272,
+     "cache_write": 39797,
+     "total": 70297
     },
-    "minutes": 1.6,
+    "minutes": 0.9,
     "failovers": 1,
-    "finished": "2026-12-30T01:57:26+00:00",
-    "kind": "premarket"
-   }
+    "finished": "2026-12-30T03:14:28+00:00",
+    "kind": "revise",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 2: ‘GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12’ — It sits under a dollar index headline with nothing linking the two, so I could not tell wh",
+    "reader score 3 < 4",
+    "desk: slide 6: Rewrite the dek to say that the US dollar is what softened, because 'a slight dip' can be read as a fall in gold."
+   ]
   },
   {
    "slug": "evening-2026-12-27-v3",

@@ -1,0 +1,175 @@
+{
+  "export": "f0baec5034c61a40f01dfd5d80a6ee250a994d3a9d8fe093ecd87d9ea055f2dc",
+  "reader": "sonnet",
+  "at": "2026-12-30T03:14:31+00:00",
+  "what": "The dollar index is heading for its best year since 2015, and MCX February gold futures hit a day's high of ₹1,25,689 per 10 grams on 29 December.",
+  "why": "The slides give no reason for the dollar's strong year, and they say gold was helped by a slight dip, apparently in the dollar.",
+  "soWhat": "As an Indian investor, I should expect gold to be pricier and keep an eye on the dollar, while GIFT Nifty was only slightly up before the market opened.",
+  "score": 3,
+  "confusions": [
+    {
+      "slide": 8,
+      "line": "Follow The Rupee Magazine for how exchange shares trade.",
+      "why": "'Exchange shares' is not explained. I had to guess it means shares of stock exchange companies such as BSE."
+    },
+    {
+      "slide": 8,
+      "line": "See how you can read a BSE share move alongside other stocks.",
+      "why": "I could not tell where I am meant to see this or what reading the move alongside other stocks involves. No slide shows how."
+    },
+    {
+      "slide": 6,
+      "line": "Despite the dollar's strong year, a slight dip helped Indian gold traders' February contract.",
+      "why": "It does not say what dipped, so I had to guess it was the dollar, even though slide 1 says the index rose 0.36%. \"Helped Indian gold traders' February contract\" also does not clearly say that the contract's price went up."
+    },
+    {
+      "slide": 2,
+      "line": "GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12% vs previous close of 25,432.00 for these futures.",
+      "why": "It sits under a dollar index headline with nothing linking the two, so I could not tell why it was there or whether the dollar had affected it."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked hardest that each figure carries its true meaning, and slide 6 broke it by presenting the intraday high of ₹1,25,689 as simply where gold futures rose to.",
+    "slide3": "Slide 3 shows the cover's banknote-sail paper boat on a desk beside dollar notes and a calculator, tying the cover to the rupee-dollar story, and every line reads in full.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "2015",
+        "fact": "F20",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "8.6%",
+        "fact": "F20",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "25,462.00",
+        "fact": "F90",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "+0.12%",
+        "fact": "F90",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "25,432.00",
+        "fact": "F90",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹1,25,689 per ten grams",
+        "fact": "F11",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "29 December",
+        "fact": "F11",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹1,098 per 10 grams",
+        "fact": "F11",
+        "ok": true
+      }
+    ],
+    "fixes": [
+      {
+        "slide": 6,
+        "change": "Rewrite the dek to say that the US dollar is what softened, because 'a slight dip' can be read as a fall in gold.",
+        "set": {
+          "dek": "A slightly softer US dollar supported gold, despite the dollar's strong year. Indian gold traders saw February futures benefit."
+        }
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 8,
+        "set": {
+          "headline": "Follow The Rupee Magazine for how BSE shares trade.",
+          "dek": "You can see that BSE, a stock exchange company, led Nifty 100 gainers this year."
+        }
+      },
+      {
+        "slide": 2,
+        "set": {
+          "dek": "Currency traders see the dollar index on track for an 8.6% yearly gain. Separately, here is the early signal for Indian shares."
+        }
+      }
+    ],
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "The figures and dates match the pack, but slide 6 does not say that the dollar is what dipped."
+  },
+  "freshness": {
+    "elements": [
+      "cover headline and dek stacked above a single large object on a plain ground",
+      "folded paper boat with a banknote-patterned sail on layered paper waves",
+      "two small paper sailboats in the distance on the left of the cover",
+      "date tab stepped above a pale headline plate on the cover",
+      "headline, dek and body over a picture band at the foot above the slide counter",
+      "picture band across the top over the headline and body",
+      "dim trading desk with chart monitors and stacked banknotes",
+      "paper boat on a water patch on a desk with banknote stacks and a calculator",
+      "dark control room wall of screens with three seated silhouettes",
+      "centred portrait rectangle above a name label and headline",
+      "stacked gold bars and coins on a shop counter",
+      "glass office block front with wide steps and walking figures",
+      "closing slide headline over follow badge",
+      "radial glow blob in a corner"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "Slide 7 shares the text-over-picture-band layout with the 24 December post, but the paper-boat world and the pictures make this a different post, and nothing is resting."
+  },
+  "recheck": {
+    "slides": [
+      2,
+      6
+    ],
+    "first": "37c3c6893f0e3568"
+  },
+  "files": {
+    "01.png": "1ccd988ed1237aede6e55cbccb35fe64b7fd8acb555a6cd04442f4ba9c027de2",
+    "02.png": "de6d8b55eb9a57562289434bf7053a5bce312b2295dcc05be593f7794dade795",
+    "03.png": "552b4f7d5ec9f437f2e723b5488eef6325419b493d43191fcf6134cecd2c3a34",
+    "04.png": "9c230912c5a8a6b0019d841a97f33d1f03a187fe35d158ad0d65486297f3aa4e",
+    "05.png": "104b609698e1ebb71884844f54505bfa520f6fea9f5ed02b84821188648941a8",
+    "06.png": "ea0a58c716497b8a60a653776e98b03c5568d63afe1b533c4dff201e445a6c5a",
+    "07.png": "84bd607757bfb1e502cc6c75591c0b168aab192b04dcf33377a35ab4641cbd9d",
+    "08.png": "fc6c8c6c6a3dbd1c8ec817115d140a19022e46194468954e3e642243409b079b"
+  },
+  "looks": {
+    "1": "879923da020d1533",
+    "2": "3c4f34ab34be0998",
+    "3": "3c91e52271216a28",
+    "4": "afceec255d05b374",
+    "5": "e3f58de959673374",
+    "6": "534b93ef10f09b5a",
+    "7": "2331325fb955644e",
+    "8": "46b071f01762d93c"
+  },
+  "facts": {
+    "F08": "6a913a588d4966b1",
+    "F09": "756a651e3f31cffd",
+    "F10": "dbed5bd1e103ba02",
+    "F11": "91260852d8bf391e",
+    "F12": "31ca629275f5158a",
+    "F15": "11264d328cf381bf",
+    "F16": "0ab9eff98187457b",
+    "F20": "78821c6534d6a130",
+    "F21": "e3a104ac04950b4d",
+    "F90": "78ffee8905c86078"
+  },
+  "cover": "3891ce5dd6825ded",
+  "rules": 1
+}

@@ -1,0 +1,168 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-30T03:11:01+00:00",
+   "req": "build-20261230-083130-premarket-2026-12-30",
+   "attempt": "52667533835.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the words sit over the moving part [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "1ccd988ed1237aede6e55cbccb35fe64b7fd8acb555a6cd04442f4ba9c027de2",
+    "02.png": "0b920f13b18d5812a963fad11091e1756a4338080ef2a54a8c5b84f56edf2f8b",
+    "03.png": "552b4f7d5ec9f437f2e723b5488eef6325419b493d43191fcf6134cecd2c3a34",
+    "04.png": "9c230912c5a8a6b0019d841a97f33d1f03a187fe35d158ad0d65486297f3aa4e",
+    "05.png": "104b609698e1ebb71884844f54505bfa520f6fea9f5ed02b84821188648941a8",
+    "06.png": "e9b99bb6c895a85425f1f2020649b37f09f66f09784a20407d3918d8e0b8f0f3",
+    "07.png": "84bd607757bfb1e502cc6c75591c0b168aab192b04dcf33377a35ab4641cbd9d",
+    "08.png": "fc6c8c6c6a3dbd1c8ec817115d140a19022e46194468954e3e642243409b079b"
+   }
+  },
+  {
+   "at": "2026-12-30T03:14:07+00:00",
+   "req": "build-20261230-083130-premarket-2026-12-30",
+   "attempt": "52667533835.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 6: heading, dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "1ccd988ed1237aede6e55cbccb35fe64b7fd8acb555a6cd04442f4ba9c027de2",
+    "02.png": "de6d8b55eb9a57562289434bf7053a5bce312b2295dcc05be593f7794dade795",
+    "03.png": "552b4f7d5ec9f437f2e723b5488eef6325419b493d43191fcf6134cecd2c3a34",
+    "04.png": "9c230912c5a8a6b0019d841a97f33d1f03a187fe35d158ad0d65486297f3aa4e",
+    "05.png": "104b609698e1ebb71884844f54505bfa520f6fea9f5ed02b84821188648941a8",
+    "06.png": "ea0a58c716497b8a60a653776e98b03c5568d63afe1b533c4dff201e445a6c5a",
+    "07.png": "84bd607757bfb1e502cc6c75591c0b168aab192b04dcf33377a35ab4641cbd9d",
+    "08.png": "fc6c8c6c6a3dbd1c8ec817115d140a19022e46194468954e3e642243409b079b"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2026-12-30T03:11:44+00:00",
+   "req": "build-20261230-083130-premarket-2026-12-30",
+   "attempt": "52667533835.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-30T03:14:08+00:00",
+   "req": "build-20261230-083130-premarket-2026-12-30",
+   "attempt": "52667533835.1",
+   "action": "changed",
+   "why": "slides 2, 6 changed since the last look",
+   "slides": [
+    2,
+    6
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-30T03:12:34+00:00",
+   "req": "build-20261230-083130-premarket-2026-12-30",
+   "attempt": "52667533835.1",
+   "action": "full",
+   "slides": [],
+   "engine": "2164b73b3c0f",
+   "files": {
+    "01.png": "1ccd988ed1237aede6e55cbccb35fe64b7fd8acb555a6cd04442f4ba9c027de2",
+    "02.png": "0b920f13b18d5812a963fad11091e1756a4338080ef2a54a8c5b84f56edf2f8b",
+    "03.png": "552b4f7d5ec9f437f2e723b5488eef6325419b493d43191fcf6134cecd2c3a34",
+    "04.png": "9c230912c5a8a6b0019d841a97f33d1f03a187fe35d158ad0d65486297f3aa4e",
+    "05.png": "104b609698e1ebb71884844f54505bfa520f6fea9f5ed02b84821188648941a8",
+    "06.png": "e9b99bb6c895a85425f1f2020649b37f09f66f09784a20407d3918d8e0b8f0f3",
+    "07.png": "84bd607757bfb1e502cc6c75591c0b168aab192b04dcf33377a35ab4641cbd9d",
+    "08.png": "fc6c8c6c6a3dbd1c8ec817115d140a19022e46194468954e3e642243409b079b"
+   },
+   "blocking": [
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: ₹1,25,689 was Tuesday's intraday high, so say so in the headline and body, and set the softer dollar against its strong year."
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Name the reading and give the yearly gain, which pays off the cover's best-year claim."
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "Before India opens, currency traders can compare the latest reading with the year's gains."
+    ],
+    [
+     2,
+     "GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12% vs previous close of 25,432.00 for these futures."
+    ],
+    [
+     6,
+     "a softer US dollar supported gold"
+    ],
+    [
+     8,
+     "Follow The Rupee Magazine for how exchange shares trade."
+    ],
+    [
+     8,
+     "See how you can read a BSE share move alongside other stocks."
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-30T03:14:33+00:00",
+   "req": "build-20261230-083130-premarket-2026-12-30",
+   "attempt": "52667533835.1",
+   "action": "changed",
+   "slides": [
+    2,
+    6
+   ],
+   "engine": "2164b73b3c0f",
+   "files": {
+    "01.png": "1ccd988ed1237aede6e55cbccb35fe64b7fd8acb555a6cd04442f4ba9c027de2",
+    "02.png": "de6d8b55eb9a57562289434bf7053a5bce312b2295dcc05be593f7794dade795",
+    "03.png": "552b4f7d5ec9f437f2e723b5488eef6325419b493d43191fcf6134cecd2c3a34",
+    "04.png": "9c230912c5a8a6b0019d841a97f33d1f03a187fe35d158ad0d65486297f3aa4e",
+    "05.png": "104b609698e1ebb71884844f54505bfa520f6fea9f5ed02b84821188648941a8",
+    "06.png": "ea0a58c716497b8a60a653776e98b03c5568d63afe1b533c4dff201e445a6c5a",
+    "07.png": "84bd607757bfb1e502cc6c75591c0b168aab192b04dcf33377a35ab4641cbd9d",
+    "08.png": "fc6c8c6c6a3dbd1c8ec817115d140a19022e46194468954e3e642243409b079b"
+   },
+   "blocking": [
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Rewrite the dek to say that the US dollar is what softened, because 'a slight dip' can be read as a fall in gold."
+    }
+   ],
+   "asked": [
+    [
+     6,
+     "Despite the dollar's strong year, a slight dip helped Indian gold traders' February contract."
+    ],
+    [
+     2,
+     "GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12% vs previous close of 25,432.00 for these futures."
+    ]
+   ]
+  }
+ ]
+}
