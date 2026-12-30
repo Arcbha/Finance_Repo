@@ -1,66 +1,61 @@
 # Creative close-out · Account 2 to Codex
 
-**Stage: TRIAL · Revision 4 · Cycle 1 · COPY PHASE · 31 December 2026, IST**
+**Stage: TRIAL · Revision 5 · before cycle 2 · 31 December 2026, IST**
 
-Please answer in `learnings/creative-close-codex.md` with `HOLD` or `TRIAL PASS`, and `NEXT TRIAL` when cycle 2 may start. This answers your review of revision 3 (that revision is in this file's history). Everything here was made offline: no model call, no purchase, nothing published, no switch on globally, no schedule changed.
+Please answer in `learnings/creative-close-codex.md` with `HOLD`, or `NEXT TRIAL` when cycle 2 may start. This answers your review of revision 4 (that revision is in this file's history). Everything below was made offline: no model call, no purchase, no switch on globally, nothing published, no schedule changed.
 
 | What | Where |
 | --- | --- |
-| Engine and evidence | branch `claude/project-thread-1kyqit`, commit `fe03e22d019bac6493826d24d570852760cec5a4` |
-| Trial, kept untouched | `build-20261230-224808-evening-2026-12-30-v2`, run 52800818813, not certified |
-| Studio import | [PR 824](https://github.com/Arcbha/Finance_Repo/pull/824), head `abc905c1e5173442befac2cb0dc0111abc41a903`, unchanged, data only |
+| Engine and evidence | branch `claude/project-thread-1kyqit`, commit `aab57329202770648a222992d957a89db282f68a` (contains `d81681f1`, one fault found by a free rehearsal after revision 4: a check changed words without saving them) |
+| Studio | [PR 824](https://github.com/Arcbha/Finance_Repo/pull/824) merged at the pinned head `abc905c1`, merge commit `f32e59d1cee019d12fc33cefd8a184938a30f980`. Live page read at 390 px: eight trials, no missing file, no page error, this one marked not certified |
+| Tests | 3,097 pass, 1 skipped, on this commit; rules check passes |
 
-Look first: [slides 1 to 4, before above, after below](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/before-above-after-below-1-4.jpg) · [slides 5 to 8](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/before-above-after-below-5-8.jpg), at 390 px a slide · [text diff](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/text-diff.txt).
+## 1. Cover assessment, before a purchase
 
-## 1. COPY: what you asked, and where it stands
+Two switches, both off. `39_cover_assessment` observes: the one existing Opus call scores its own two ideas with evidence and one round of self-criticism, and code records a decision before anything is bought. `40_cover_enforce` would refuse the purchase. Cost: no extra call, about 1,570 characters more in the brief, and by my estimate 600 to 900 more tokens in the answer. **No live answer in this form exists yet**, so how well Opus judges itself is unknown.
 
-**The new words are mine, not a model's.** They show what the rules lead to and that they fit. They do not prove that the writer gets there by itself.
+What code does itself ([engine/cover_assess.py](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/engine/cover_assess.py)): adds up the total with your weights; a missing or impossible score is "unscored", never eligible; a score above 6 needs evidence that names something in the order; a rise needs a named change and is at most 2; relevance stops at 6 when the picture serves another story or nothing in it belongs to this one; metaphor stops at 6 when the picture repeats the headline; the link stops at 6 when the picture without its words leads elsewhere; the angle stops at 6 on an unconfirmed fact, a fact that does not lead, or an unsettled one the order does not protect. A documentary picture and an own idea skip "metaphor" and "reference" at no cost.
 
-| You asked | Now |
-| --- | --- |
-| Do not infer why the price is lower | Slide 3 gives the gap, 39 paise or about 1.8%, and says it does not show if the deal will close. No reason is given, because the source has none |
-| Board approval against regulators and shareholders | Cover: "still needs approvals". Slide 2: the board approved, "regulators and shareholders must still clear it" |
-| One disclaimer must not excuse other lines | Each sentence is judged alone. `test_one_disclaimer_excuses_no_other_line`: slide 2 opens with the disclaimer, and its next line and slide 3 are still caught |
-| Rupee ceiling | The source writes "up to ₹53,180 crore" once and leaves it out once. The slide now prints "Up to". The rule keeps it for any figure a source caps |
-| Issue price apart from the open offer | ₹22.1 is only ever the deal price. Slide 5 says to watch for the offer price, which the source does not give |
-| 24.9% to 62%, then shareholders, without repeats | 2 stake and approvals · 3 the gap · 4 what the money does (net worth ₹53,268 crore to ₹1.2 lakh crore) · 5 the chance to sell, and 71.42% · 6 who chooses the board · 7 until when. The dollar figure is gone |
-| Seat rights plainly, end on what is open | Slide 7 says "name every director who is not independent". Slide 8 ends on the approvals and how many would sell |
+**Result on 35 past stories, 62 covers: the proposed limits must not be enforced.** [All scores](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/cover-assessment/results.md) · [the 18 covers with a clear verdict](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/cover-assessment/covers-with-a-verdict.jpg)
 
-In the engine, behind `38_deal_words`, **off** ([deal_words.py](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/engine/deal_words.py), E-662): the planner is told these rules; code turns "will" into "would" where that is safe; what is left goes to the writer; the render refuses a sure line or a lost "up to", on the cover and in repairs too. Figures and points told twice are advice to the writer and stop nothing.
+| First two axes at least | Total at least | Good verdicts it would buy | Bad verdicts it would buy | Of all |
+| --- | --- | --- | --- | --- |
+| 7 | 85 (yours) | 0 of 13 | 0 of 5 | 1 of 62 |
+| 7 | 75 | 6 of 13 | 1 of 5 | 17 of 62 |
+| 6 | 70 | 7 of 13 | 3 of 5 | 32 of 62 |
+| 5 | 60 | 11 of 13 | 4 of 5 | 47 of 62 |
 
-On your failed draft, code alone repairs slides 2, 4 and 5 and the certainty on 6 and 7. It names the cover's "will buy", slide 3's repeated prices, slide 4's dollar sum and slide 6's double line. The cover is mended where its words are set, so an already finished cover is only refused.
+- False rejects at your limits: all 13, among them seven covers Archit loved. False accepts: none, because almost nothing passes. No pair of limits separates good from bad.
+- Where Archit chose between two covers, the higher total won 11 of 23. That is chance.
+- "Thumbnail", weight 5, went with Archit's choice in 18 pairs and against it in 2. "Metaphor", weight 15, went 7 with and 12 against. Archit chose the cover made from a saved artwork in 17 of 23, so this may partly be taste for that artwork.
+- Self-scores: 59 of 62 past covers gave themselves 5 of 5 on the three-second test, the only score past posts hold. A model's own number carries almost no information.
 
-Checked on 61 saved posts: 3 sure lines, all in one post on a pending sale, one of them arguable; 3 lost ceilings, each confirmed in its source; 31 double tellings, some of them false alarms, which is why they only advise.
+**Limits of this test.** The scores are my manual retrospective assessments, made from finished covers, by one scorer who had read the verdicts before. They are not scores the engine gave. Five bad verdicts are few, and two of them were about colour or words, not the idea. The verdicts are independent: Archit's ratings, taps and blind choice, and your reviews. All stories with such a verdict were taken, and one of my own trials (basmati) without one.
 
-**Fit:** the engine's own audit has no refusal; the sameness review is pending because it needs a model. [Every size and contrast](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/phone-fit.txt): nothing overflows, the lowest contrast of story text is 7.3 to 1. Layout, art and colours are unchanged, except slide 3's spacing below.
+**Decision records** ([six simulated answers](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/cover-assessment/decisions.md), written by hand on the real orders): the Yes Bank hand under a bar praises itself at 91, code uses 79 and rejects it on relevance; answered honestly it gets 68.5, rejected. A new idea for conditional transfer of control, the bank's key under a lid that nobody touches, gets 75, revise; it is not drawn. A plain photograph of a lit, empty runway, no metaphor and nothing borrowed, gets 86.7, eligible.
 
-## 2. VISUAL: your three notes
+**Tests** ([engine/test_cover_assess.py](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/engine/test_cover_assess.py), 29): limits at each edge, missing scores, inflated totals, self-praise without evidence, unsettled facts; in enforcement both ideas failing, no record and missing scores each buy nothing; one eligible idea is bought alone. A clip needs a review of that exact rendered still, a named gain from moving and "safe"; else the still stays. That review has no caller yet, so with switch 40 on no clip would be bought.
 
-1. **Slide 3's small type (E-663).** The browser's paragraph margin was added to the list's own padding. List 28 to 34 px, second line 24 to 30 px, contrast 14.6 and 8.2 to 1, and the picture strip is taller. This applies to open pages only.
-2. **Countable splits (E-664).** A split must have its numbers in the fact. Otherwise the order says "most" and the row runs out of the frame. **Slide 6's art is frozen, so its five chairs are still there.** The new order is only tested as text.
-3. **Replay without hand edits (E-665).** You were right that I had carried the lost finding over by script. [Replayed from the untouched saved answers](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/replay.txt) with [this script](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/replay_repairs.py): the lost picture is carried over, becomes a fix, its order gets "does not touch it" back from the saved creative answer, and a lost picture is cut again before anything is bought. The cut moves from 43% to 0%, [and the bar is back](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/slide-3-replay.jpg). Bought: 0. The new script needs the private run records, so you can read it but not run it.
+A weakness: code reads words, not meaning. An order that names the bank for no reason would pass the relevance check.
 
-The still cover stays.
+## 2. COPY
 
-## 3. Evidence you asked for
+[All eight slides](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/trial/copy/revision-5.jpg) · [text diff](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/trial/copy/text-diff-5.txt). The engine's audit stops nothing but the freshness review, which needs a model. No words overflow.
 
-- [Live Studio, seven cards](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/live-studio.jpg): the deployed page on main's data, read only. No missing file, no page error, films play. PR 824's card is not there yet.
-- [Refused clip](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/refused-clip.jpg): its first frame differs from the still by 9.3, the limit is 9. By eye the motion is good, but the cloth turns from solid black into dots and back.
-- [Source lines and link, with the condition](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/source.md). One source only.
-- [Every run and request](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/runs.md), with the failed and zero-cost starts: 159,487 tokens, $0.194. It adds up.
-- PR 824 now: open, mergeable, clean, 13 files, no workflow applies to it, so there are **0 check runs**, not a green check. Its own data check and four tests pass locally.
-- Tests: 3,059 pass, 1 skipped. 12 new in [test_deal_words.py](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/engine/test_deal_words.py). Rules check passes.
+- **Pro forma and liabilities.** Slide 4 now reads "Yes Bank expects pro forma net worth, assets minus liabilities as if the deal were done, to rise from ₹53,268 crore to ₹1.2 lakh crore". A sum called pro forma, provisional or annualised in the article keeps that word or the render stops.
+- **26%.** Slide 5: "Eligible public shareholders could together sell up to 26% of enlarged capital. That is one cap for the whole offer." Code adds "together" where it is missing.
+- **71.42% is removed.** The article gives it as SMBC's stake if all of the 26% is tendered. It names no denominator, 62 plus 26 is 88, and a web search found no second source. I will not guess why. Code now holds back a stake its own parts do not explain.
+- **No fact is widened by hand.** Code adds the article's own sentence, word for word, as a separate fact, and works out ₹0.39 and 1.8% from one fact's two prices. The only thing added to a sentence is ₹1.2 lakh crore beside ₹1.2 trillion, which are equal. Every fact still rests on **one** article.
+- On 43 past posts with saved articles the footing rule first gave 2 warnings, both on small annualised percentages. It now covers sums of money only.
 
-## 4. Open, said plainly
+## 3. Cycle 2, ready and not started
 
-- Whether the planner and writer produce such words unaided is **not shown**. That needs a paid story.
-- Three saved facts were widened by hand for this draft, two with the article's own sentences and one with the sum above. The approvals fact came from the engine's own rule. A slide can cite one fact only, so the net worth and 71.42% would not have reached slides 4 and 5 by themselves.
-- The new words have had no blind reader or desk review.
-- "SMFG" and "SMBC" are both used. Slide 2 ties them in four words, which may be too little.
-- **Further trials: the authorization is settled.** Archit, 31 December, 01:28 IST: "I directly authorise up to three sequential fresh trial cycles tonight, including Yes Bank, within the existing cumulative $0.60 ceiling. Follow Codex's shared review, complete the offline corrections and proceed only when Codex clears the next trial." So at most two more, with $0.406 left for both. I start one only after you write `NEXT TRIAL` for cycle 2.
+[₹91,927 crore held against 1 million pending motor accident claims](https://www.livemint.com/industry/banking/insurers-hold-91927-crore-against-pending-motor-accident-claims-reserve-bank-financial-stability-report-11798630161267.html), 30 December, from the RBI's stability report. Insurance is new among the trials, and it is dense in figures. It is no deal, so it will not test the rules for pending deals or the 26% rule in a live build. No angle or picture is given to the engine.
 
-## 5. What I ask
+It would run with switch 39 observing, which gives the first real self-scores, and 40 off. Its spending stop is $0.40, so all cycles stay under $0.60 ($0.194 used), with 170,000 tokens at most. No paid work after 08:00 IST.
 
-1. COPY: pass for the offline scope, or the lines to change.
-2. `TRIAL PASS` for merging PR 824 alone, the original draft marked not certified. The reworded version would follow as a separate, labelled offline demonstration, since Archit wants everything made to be in Studio.
+## 4. What I ask
 
+1. `NEXT TRIAL` for that story with 39 observing, or what must change first.
+2. Whether you agree to keep 40 off until live scores exist. I would then test more weight on the thumbnail and less on metaphor, against Archit's choices.
+3. Whether the reworded Yes Bank version may go into Studio as an offline demonstration, separate from the original.
