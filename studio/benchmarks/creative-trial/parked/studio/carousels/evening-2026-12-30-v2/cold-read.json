@@ -1,0 +1,158 @@
+{
+  "export": "1747c8b96b28b9eab164f0fdfe480b03bbff7152baf7c96aa24d2955f0578bdd",
+  "reader": "sonnet",
+  "at": "2026-12-30T16:17:56+00:00",
+  "what": "Yes Bank's board approved a proposal for Japan's Sumitomo group, through its banking arm SMBC, to take majority ownership, and the stock closed at ₹21.71, just below the ₹22.1 deal price.",
+  "why": "SMBC plans to put fresh capital into Yes Bank in return for new shares and to offer to buy shares from eligible public shareholders, though the slides do not say why the market price stayed below the deal price.",
+  "soWhat": "If I am an eligible Yes Bank shareholder, I may get a chance to sell to SMBC, and SMBC appointees are set to hold most board seats.",
+  "score": 3,
+  "confusions": [
+    {
+      "slide": 1,
+      "line": "SMBC will buy shares from Yes Bank at ₹22.1 each.",
+      "why": "The cover does not say who SMBC is, so a newcomer has to guess it is the buyer behind the deal until later slides explain it."
+    },
+    {
+      "slide": 5,
+      "line": "The offer covers up to 26% of Yes Bank’s share capital after it expands.",
+      "why": "It is unclear what 'it expands' means. I had to guess that the share capital grows because new shares are issued to SMBC."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked confirmed wording hardest; slide 7's 'most board seats' misstated F08, and slide 2 overstated approval.",
+    "slide3": "Two near-equal blocks meet a level bar below the three-line list, and every line reads in full.",
+    "figures": [
+      {
+        "slide": 1,
+        "figure": "₹22.1",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "2.41%",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "₹21.71",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "26%",
+        "fact": "F03",
+        "ok": true
+      }
+    ],
+    "fixes": [
+      {
+        "slide": 3,
+        "change": "Regenerate the picture with the left post touches the rule; the right post is slightly shorter and does not touch it; the rule is level; two posts of nearly equal height; a thin gap above the marigold post; nothing that suggests the stock fell sharply; nothing that suggests an exact measured difference; the last one showed two near-equal posts, one bar, marigold top almost touching it"
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 1,
+        "change": "Introduce SMBC in the dek as a Japanese bank, keeping both prices and the 2.41% rise."
+      },
+      {
+        "slide": 5,
+        "set": {
+          "body": [
+            "The offer covers up to 26% of Yes Bank’s capital, including newly issued shares."
+          ]
+        }
+      }
+    ],
+    "pictures": [
+      {
+        "slide": 3,
+        "saw": "two near-equal posts, one bar, marigold top almost touching it",
+        "match": "mismatch",
+        "point": "lost"
+      },
+      {
+        "slide": 1,
+        "saw": "One woman reaching up, one level bar, small clear gap, dotted hill",
+        "match": "match",
+        "point": "kept",
+        "borrowed": "clear"
+      },
+      {
+        "slide": 5,
+        "saw": "One woman holding one paper, open window, empty sill",
+        "match": "match",
+        "point": "kept"
+      }
+    ],
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Figures, date and names on slides 1 and 5 match the pack, and both pictures keep their point."
+  },
+  "freshness": {
+    "elements": [
+      "black silhouette woman reaching up to a level bar, lower half of cover",
+      "halftone dotted hill behind the figure, cover",
+      "cover headline stack over art split by a heavy rule",
+      "two-row data list with labels, large values and thin rules, slide 2",
+      "two stepped magnitude blocks with large percentages, foot of slide 2",
+      "headline over a three-row list block on a light ground, slide 3",
+      "two upright blocks under a level bar, low picture band, slide 3",
+      "picture band low on the slide under headline and text, slide 3 pair",
+      "engraved hand press with coins and a printed sheet, middle band, slide 4",
+      "woman reading a folded paper beside an open window, photo band, slide 5",
+      "miniature chairs along a tabletop, lower half, slide 6",
+      "inset dark panel of three side-ruled statements, slide 7"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "No resting element returns; the closing follow slide is fixed chrome, and the pictures are new."
+  },
+  "recheck": {
+    "slides": [
+      1,
+      5
+    ],
+    "own": [
+      2,
+      3,
+      4,
+      7
+    ],
+    "first": "7b9af5ac0a14e07b"
+  },
+  "files": {
+    "01.png": "ecf30a9d9d9e8a43aff673babfab15440670db44a420ac27089fe1e96339b840",
+    "02.png": "c3688d828435809f01c84caec658d0f67861e8cf6cdc82b450ac02d5be674c23",
+    "03.png": "7aeddb82c118ef0d1908554d9d642e0621284a02346e23b2b7b237f78911bfb9",
+    "04.png": "1bf8d1967a1c16b37c8bcaa2fbcc88d0a7409aa4d816ad7dd1e1803156cbbacf",
+    "05.png": "4b826cffb8ea94179718fbce590a0cee29e45458a7f03441519a01c16abb8f89",
+    "06.png": "635928eb581acdaec16760b6aabc0c9a8edc964a7b45c6ec035f6df1d53f9319",
+    "07.png": "6f0c0d36234f42bd2f3017441690e9d0fc9658c812dde05f565e6a5982200011",
+    "08.png": "f3a9f3181e6a550daab86e63a974d1b2212362e3520da7b910c563d10624c079"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "ab4b3d4fa71b1aa0",
+    "3": "1629f73e02e420bf",
+    "4": "ecbe7fd58235e040",
+    "5": "f1599aab22ea01d7",
+    "6": "76556ccea2f3a964",
+    "7": "5d5c5e93e7a0dc1a",
+    "8": "c1ba3f6ec4682d47"
+  },
+  "facts": {
+    "F01": "678be2a77864cd05",
+    "F02": "afba46734cc824fb",
+    "F03": "fa15adf93a5fce22",
+    "F04": "85b5c134324d1164",
+    "F07": "1f4c60c2343a7cdb",
+    "F08": "9e32942044f69ba3"
+  },
+  "cover": "c44dc2aad3321f41",
+  "rules": 1
+}

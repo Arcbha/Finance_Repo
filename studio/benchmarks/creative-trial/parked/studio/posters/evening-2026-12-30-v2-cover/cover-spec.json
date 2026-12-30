@@ -63,8 +63,8 @@
       },
       "claim": {
         "lines": [
-          "Yes Bank shares",
-          "close *below*",
+          "Yes Bank stock",
+          "closes *below*",
           "deal price"
         ],
         "x": 60,
@@ -77,8 +77,8 @@
       "form": "explain",
       "dek": {
         "lines": [
-          "The stock rose 2.41% to ₹21.71.",
-          "The transaction price is ₹22.1 a share."
+          "SMBC will buy shares from Yes Bank at",
+          "₹22.1 each. The stock rose 2.41% to ₹21.71."
         ],
         "x": 60,
         "y": 618,

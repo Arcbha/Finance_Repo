@@ -1,0 +1,27 @@
+{
+  "step": "review",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 25.4,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-30-v2/audit.txt": "803fa563e775162acbf6026300cbd049cbc23bbe523a32abad5e9040e88b7dfe"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-30-v2/desk.md": "a972b7b3cd8a4b35a3ba47726ad690353ab1429d44382cb66a4e5b2729ab5ca7",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-30-v2/cold-read.json": "8b3c47bf5d9e3e67f8e2d196f465c2f98ba1d45f2074e4ed1f7cff152a07b606"
+  },
+  "at": "2026-12-30T16:17:58+00:00",
+  "req": "build-20261230-213529-evening-2026-12-30-v2",
+  "attempt": "52787637675.1",
+  "needs_repair": [
+    "slide 1: ‘SMBC will buy shares from Yes Bank at ₹22.1 each.’ — The cover does not say who SMBC is, so a newcomer has to guess it is the buyer behind the ",
+    "slide 5: ‘The offer covers up to 26% of Yes Bank’s share capital after’ — It is unclear what 'it expands' means. I had to guess that the share capital grows because",
+    "reader score 3 < 4"
+  ]
+}

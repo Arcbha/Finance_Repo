@@ -15,7 +15,7 @@
 
 ## Structure
 
-HOOK: Yes Bank shares close below deal price
+HOOK: Yes Bank stock closes below deal price
 LOCK-IN (contrast): The board approved majority ownership, but the market had its own price.
 BODY 1 — slides 3 — insight: A rising share price can still end below the price agreed for the transaction.
 REHOOK 1: Wednesday's rise left the close still below that price.

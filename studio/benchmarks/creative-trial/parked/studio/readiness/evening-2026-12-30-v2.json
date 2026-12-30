@@ -1,12 +1,12 @@
 {
  "slug": "evening-2026-12-30-v2",
  "kind": "evening",
- "at": "2026-12-30T20:56+05:30",
+ "at": "2026-12-30T21:42+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "201005b0",
-  "subject": "job evening-2026-12-30-v2: start — /evening 2026-12-30",
-  "date": "2026-12-30T20:56:45+05:30"
+  "sha": "e0bee7b8",
+  "subject": "Close-out trial: continue the same post (3, test branch only)",
+  "date": "2026-12-30T16:05:30Z"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,

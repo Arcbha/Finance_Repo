@@ -5,14 +5,14 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F04",
-      "dek": "The stock rose 2.41% to ₹21.71. The transaction price is ₹22.1 a share.",
+      "dek": "SMBC will buy shares from Yes Bank at ₹22.1 each. The stock rose 2.41% to ₹21.71.",
       "picture": {
         "subject": "Yes Bank branch exterior",
         "kind": "place",
         "why": "Shows the lender behind the share price, with signage out of frame."
       },
-      "title": "Yes Bank shares close below deal price",
-      "sub": "The stock rose 2.41% to ₹21.71. The transaction price is ₹22.1 a share.",
+      "title": "Yes Bank stock closes below deal price",
+      "sub": "SMBC will buy shares from Yes Bank at ₹22.1 each. The stock rose 2.41% to ₹21.71.",
       "fact": "F04 | Yes Bank's stock on BSE gained 2.41% on Wednesday, closing at ₹21.71 apiece, lower than the transaction price of ₹22.1 per share. | Yes Bank shareholders | S01 | — | OK · values +2.41% 01 04 1 2.41% 4 ₹21.71 ₹22.1",
       "layout": "centered-poster",
       "medium": "photo",
@@ -45,8 +45,8 @@
           "value": "₹53,180 crore"
         },
         {
-          "name": "Buyer",
-          "value": "SMBC branch merger"
+          "name": "Investor",
+          "value": "SMBC, its banking arm"
         }
       ],
       "picture": {
@@ -77,14 +77,19 @@
         "ground": "#3B1763",
         "accent": "#FFC83D"
       },
-      "drawn": "NUMERAL",
-      "labels": [],
+      "drawn": "SCALE",
+      "labels": [
+        "SMFG stake",
+        "24.9%",
+        "SMFG stake under the proposal",
+        "62%"
+      ],
       "src": "studio/carousels/evening-2026-12-30-v2/build/slide-2.png",
       "frame": 0,
       "chromeColors": {
-        "wm": "#FFC02E",
+        "wm": "#FFFFFF",
         "brand": "#FFC83D",
-        "swipe": "#FFC02E",
+        "swipe": "#E3D6F5",
         "wmBg": "#3B1763",
         "swipeBg": "#3B1763"
       },
@@ -96,7 +101,7 @@
       "cite": "F04",
       "who": "Eligible public shareholders of Yes Bank",
       "whoTold": true,
-      "dek": "On Wednesday, the stock gained 2.41% vs previous close.",
+      "dek": "The transaction price belongs to Sumitomo Mitsui Financial Group’s stake proposal, which Yes Bank’s board approved.",
       "block": "bullets",
       "picture": {
         "subject": "BSE stock display board showing Yes Bank price",
@@ -105,7 +110,7 @@
         "medium": "photographic"
       },
       "bullets": [
-        "Stock closed at ₹21.71 on Wednesday.",
+        "Stock closed at ₹21.71 on Wednesday, up 2.41%.",
         "Deal price set at ₹22.1 per share.",
         "Wednesday's rise left the close still below that price."
       ],
@@ -123,11 +128,11 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Yes Bank closes below the transaction price",
-        "dek": "On Wednesday, the stock gained 2.41% vs previous close."
+        "dek": "The transaction price belongs to Sumitomo Mitsui Financial Group’s stake proposal, which Yes Bank’s board approved."
       },
       "blockFixed": true,
       "kicker": "Wednesday close",
-      "art": "Macro studio photograph, exactly level with the tops of the posts, very close. A straight unmarked steel rule lies level across the frame. The violet post on the left touches its underside. The marigold post on the right stands almost as tall and stops just short, with a thin sliver of light above it. Framing: Only the upper ends of two steel posts are seen; the rule runs out of the left and right sides. The scene fills the frame to every edge: A seamless pale aqua backdrop filling the frame to every edge. Light: Clean light from behind, so the thin gap glows. Surface: Brushed steel with fine machining lines. Must be recognised at once: two posts of nearly equal height; a thin gap above the marigold post. The marigold post stands upright and nearly reaches the rule. The rule carries no marks or numbers. Wide picture that will be cut to a low strip: what matters lies in the middle 45 percent of the height. Colour: Backdrop pale aqua CDEFF2, left post violet 5A2A9C, right post marigold FFC02E, rule in dark steel. No people. No text, no letters, no numbers, no logos.",
+      "art": "Macro studio photograph, exactly level with the tops of the posts, very close. A straight unmarked steel rule lies level across the frame. The violet post on the left touches its underside. The marigold post on the right stands almost as tall and stops just short, with a thin sliver of light above it. Framing: Only the upper ends of two steel posts are seen; the rule runs out of the left and right sides. The scene fills the frame to every edge: A seamless pale aqua backdrop filling the frame to every edge. Light: Clean light from behind, so the thin gap glows. Surface: Brushed steel with fine machining lines. Exactly: The left post touches the rule; The right post is slightly shorter and does not touch it; The rule is level. Must be recognised at once: two posts of nearly equal height; a thin gap above the marigold post. The marigold post stands upright and nearly reaches the rule. The rule carries no marks or numbers. Wide picture that will be cut to a low strip: what matters lies in the middle 45 percent of the height. Colour: Backdrop pale aqua CDEFF2, left post violet 5A2A9C, right post marigold FFC02E, rule in dark steel. No people. No text, no letters, no numbers, no logos.",
       "motif": "ticker board",
       "builtBy": "slide_build",
       "palette": {
@@ -142,6 +147,18 @@
       },
       "followCarrier": "the level bar: It returns as a steel rule on two posts, with a sliver of light above the shorter one",
       "artRefs": [],
+      "artSize": "2048x1152",
+      "composition": "bottom",
+      "src": "studio/carousels/evening-2026-12-30-v2/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#1C1233",
+        "brand": "#7A1277",
+        "swipe": "#4A3B66",
+        "wmBg": "#CDEFF2",
+        "swipeBg": "#CDEFF2"
+      },
+      "chromeBy": "engine-pixels",
       "pictureOrder": {
         "slide": 3,
         "page": "",
@@ -155,7 +172,11 @@
         "colour": "Backdrop pale aqua CDEFF2, left post violet 5A2A9C, right post marigold FFC02E, rule in dark steel",
         "calm": "The even aqua backdrop above the rule",
         "shows": "A straight unmarked steel rule lies level across the frame. The violet post on the left touches its underside. The marigold post on the right stands almost as tall and stops just short, with a thin sliver of light above it",
-        "relations": [],
+        "relations": [
+          "The left post touches the rule",
+          "The right post is slightly shorter and does not touch it",
+          "The rule is level"
+        ],
         "visible": [
           "two posts of nearly equal height",
           "a thin gap above the marigold post"
@@ -176,21 +197,9 @@
         "teaches": "The close was under the transaction price by a narrow margin, not a wide one",
         "at": "lower"
       },
-      "artSize": "2048x1152",
-      "composition": "bottom",
       "seedreamAssets": [
         "studio/carousels/evening-2026-12-30-v2/assets/seedream/evening-2026-12-30-v2-s3.png"
-      ],
-      "src": "studio/carousels/evening-2026-12-30-v2/build/slide-3.png",
-      "frame": 0,
-      "chromeColors": {
-        "wm": "#1C1233",
-        "brand": "#7A1277",
-        "swipe": "#1C1233",
-        "wmBg": "#CDEFF2",
-        "swipeBg": "#CDEFF2"
-      },
-      "chromeBy": "engine-pixels"
+      ]
     },
     {
       "type": "clip",
@@ -201,7 +210,7 @@
       "dek": "Sumitomo Mitsui Banking, the Japanese group’s banking arm, will put in money in return for shares.",
       "block": "para",
       "copy": [
-        "SMBC plans up to $5.7 billion in fresh equity.",
+        "SMBC plans up to $5.7 billion of fresh equity: this infusion in dollars.",
         "It will merge its four Indian branches into Yes Bank."
       ],
       "picture": {
@@ -287,8 +296,8 @@
       "frame": 0,
       "chromeColors": {
         "wm": "#1C1233",
-        "brand": "#1C1233",
-        "swipe": "#1C1233",
+        "brand": "#4A1A7D",
+        "swipe": "#3A2C55",
         "wmBg": "#7FD6DE",
         "swipeBg": "#7FD6DE"
       },
@@ -299,10 +308,10 @@
       "component": "BODY 2",
       "cite": "F03",
       "who": "Eligible public shareholders of Yes Bank",
-      "dek": "Sumitomo Mitsui Banking Corp. will offer to buy from eligible public holders at a set price.",
+      "dek": "Sumitomo Mitsui Banking Corp. will offer to buy shares from eligible public shareholders of Yes Bank.",
       "block": "para",
       "copy": [
-        "Sumitomo Mitsui Banking Corp. has proposed to buy up to 26% of Yes Bank’s expanded share capital."
+        "The offer covers up to 26% of Yes Bank’s share capital after it expands."
       ],
       "picture": {
         "subject": "Busy BSE trading hall with people placing orders",
@@ -320,7 +329,7 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Yes Bank shareholders get a chance to sell",
-        "dek": "Sumitomo Mitsui Banking Corp. will offer to buy from eligible public holders at a set price."
+        "dek": "Sumitomo Mitsui Banking Corp. will offer to buy shares from eligible public shareholders of Yes Bank."
       },
       "blockFixed": true,
       "kicker": "Open offer",
@@ -375,11 +384,11 @@
       "src": "studio/carousels/evening-2026-12-30-v2/build/slide-5.png",
       "frame": 0,
       "chromeColors": {
-        "wm": "#FFC02E",
+        "wm": "#FFFFFF",
         "brand": "#FFC83D",
-        "swipe": "#FFC02E",
-        "wmBg": "#3B1763",
-        "swipeBg": "#3B1763"
+        "swipe": "#EADFFA",
+        "wmBg": "#5A2A9C",
+        "swipeBg": "#5A2A9C"
       },
       "chromeBy": "engine-pixels"
     },
@@ -472,7 +481,7 @@
         "wm": "#1C1233",
         "brand": "#7A1277",
         "swipe": "#1C1233",
-        "wmBg": "#FFC83D",
+        "wmBg": "#FFC02E",
         "swipeBg": "#FFC02E"
       },
       "chromeBy": "engine-pixels"
@@ -483,7 +492,7 @@
       "cite": "F08",
       "who": "Eligible public shareholders of Yes Bank",
       "whoTold": true,
-      "dek": "If SMBC crosses 50%, most board seats go to it.",
+      "dek": "While SMBC owns over 50%, it gets all non-independent board seats, with one exception.",
       "block": "bullets",
       "picture": {
         "subject": "Yes Bank branch counter with an employee serving a customer",
@@ -504,8 +513,8 @@
       "blockFixed": true,
       "kicker": "Ownership threshold",
       "bullets": [
-        "Other shareholders' nominee directors sit separately.",
-        "The list covers non-independent board seats."
+        "The exception is directors nominated by other existing shareholders.",
+        "Independent directors are outside this rule."
       ],
       "art": "Yes Bank branch counter with an employee serving a customer, glass partitions, daylight from the street, medium shot. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
       "motif": "counter",
@@ -521,9 +530,9 @@
       "chromeColors": {
         "wm": "#1C1233",
         "brand": "#7A1277",
-        "swipe": "#FFC02E",
+        "swipe": "#4A3B66",
         "wmBg": "#FFFFFF",
-        "swipeBg": "#1C1233"
+        "swipeBg": "#FFFFFF"
       },
       "chromeBy": "engine-pixels"
     },
@@ -553,9 +562,9 @@
       "src": "studio/carousels/evening-2026-12-30-v2/build/slide-8.png",
       "frame": 0,
       "chromeColors": {
-        "wm": "#FFC02E",
+        "wm": "#FFFFFF",
         "brand": "#FFC83D",
-        "swipe": "#FFC02E",
+        "swipe": "#E3D6F5",
         "wmBg": "#3B1763",
         "swipeBg": "#3B1763"
       },
@@ -664,5 +673,8 @@
   "artShelf": {
     "bookmark": "none",
     "why": "Picture 1 makes a poised, unfinished gesture readable in one black shape, which suits a price that rose and stopped short."
+  },
+  "editorOverrides": {
+    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the picture was reframed or restyled"
   }
 }

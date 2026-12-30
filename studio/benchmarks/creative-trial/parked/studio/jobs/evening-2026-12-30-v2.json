@@ -6,17 +6,22 @@
       "stage": "start",
       "at": "2026-12-30T15:26:44Z",
       "note": "/evening 2026-12-30"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-30T16:18:24Z",
+      "note": "controller"
     }
   ],
   "command": "/evening 2026-12-30",
   "pipeline": "carousel",
-  "status": "open",
-  "stage": "start",
-  "updated": "2026-12-30T15:26:44Z",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-30T16:18:24Z",
   "branch": "claude/project-thread-1kyqit",
   "where": "github",
   "cost": {
-    "session_pct": 2.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "B",
     "accounts": [
@@ -30,21 +35,29 @@
         "minutes": 0.0
       },
       "B": {
-        "session_pct": 2.0,
+        "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 2.1
+        "minutes": 1.2
       }
     },
     "tokens": {
-      "input": 4,
-      "output": 14653,
-      "cache_read": 649,
-      "cache_write": 28396,
-      "total": 43702
+      "input": 8,
+      "output": 10693,
+      "cache_read": 0,
+      "cache_write": 33946,
+      "total": 44647
     },
-    "minutes": 2.1,
+    "minutes": 1.2,
     "failovers": 1,
-    "finished": "2026-12-30T15:31:16+00:00",
+    "finished": "2026-12-30T16:17:56+00:00",
     "kind": "evening"
-  }
+  },
+  "publish": "needs-repair",
+  "issues": [
+    "fresh reader: slide 1: ‘SMBC will buy shares from Yes Bank at ₹22.1 each.’ — The cover does not say who SMBC is, so a newcomer has to guess it is the buyer behind the ",
+    "fresh reader: slide 5: ‘The offer covers up to 26% of Yes Bank’s share capital after’ — It is unclear what 'it expands' means. I had to guess that the share capital grows because",
+    "fresh reader: reader score 3 < 4",
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the picture was reframed or restyled"
+  ],
+  "reader_question": ""
 }

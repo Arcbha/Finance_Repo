@@ -218,6 +218,142 @@
     "9_flow_facts",
     "article_figures"
    ]
+  },
+  "build-20261230-213529-evening-2026-12-30-v2:1": {
+   "at": "2026-12-30T21:48:29+05:30",
+   "slug": "evening-2026-12-30",
+   "title": "Yes Bank stock closes below deal price",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "done",
+   "measurements": [
+    {
+     "model": "claude-other",
+     "session_pct": 0.0,
+     "tokens": null,
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 0.0,
+      "account": "main",
+      "outcome": "limited"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "sonnet",
+     "tokens": 31272,
+     "session_pct": 1.0,
+     "allocated": false,
+     "detail": {
+      "input": 4,
+      "cache_read": 0,
+      "cache_write": 23424,
+      "output": 7844
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.9,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "sonnet",
+     "tokens": 13375,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 4,
+      "cache_read": 0,
+      "cache_write": 10522,
+      "output": 2849
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.3,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "unavailable"
+    },
+    {
+     "model": "deepseek",
+     "tokens": 2719,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 2,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 1642,
+      "output": 309,
+      "cache_read": 768,
+      "cache_write": 0
+     },
+     "per_stage": []
+    },
+    {
+     "model": "seedance",
+     "provider_model": "seedance-1-0-pro-fast-251015",
+     "role": "cover-motion",
+     "tokens": 44590,
+     "tokens_partial": false,
+     "videos": 1,
+     "seconds": 2.0,
+     "spend": 0.0446,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:43:49.786580+05:30"
+    }
+   ],
+   "commit": "386313a006",
+   "engine": "c67af2173e",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "37_open_direction",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
   }
  },
  "studio/model-usage/2026-12.json": {
@@ -407,6 +543,142 @@
    ],
    "commit": "201005b0d4",
    "engine": "35877b8fc0",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "37_open_direction",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  },
+  "build-20261230-213529-evening-2026-12-30-v2:1": {
+   "at": "2026-12-30T21:48:29+05:30",
+   "slug": "evening-2026-12-30",
+   "title": "Yes Bank stock closes below deal price",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "done",
+   "measurements": [
+    {
+     "model": "claude-other",
+     "session_pct": 0.0,
+     "tokens": null,
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 0.0,
+      "account": "main",
+      "outcome": "limited"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "sonnet",
+     "tokens": 31272,
+     "session_pct": 1.0,
+     "allocated": false,
+     "detail": {
+      "input": 4,
+      "cache_read": 0,
+      "cache_write": 23424,
+      "output": 7844
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.9,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "sonnet",
+     "tokens": 13375,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 4,
+      "cache_read": 0,
+      "cache_write": 10522,
+      "output": 2849
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.3,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "unavailable"
+    },
+    {
+     "model": "deepseek",
+     "tokens": 2719,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 2,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 1642,
+      "output": 309,
+      "cache_read": 768,
+      "cache_write": 0
+     },
+     "per_stage": []
+    },
+    {
+     "model": "seedance",
+     "provider_model": "seedance-1-0-pro-fast-251015",
+     "role": "cover-motion",
+     "tokens": 44590,
+     "tokens_partial": false,
+     "videos": 1,
+     "seconds": 2.0,
+     "spend": 0.0446,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:43:49.786580+05:30"
+    }
+   ],
+   "commit": "386313a006",
+   "engine": "c67af2173e",
    "phases": [
     "0_budget",
     "10_lean_roles",
