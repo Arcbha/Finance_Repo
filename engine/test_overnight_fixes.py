@@ -462,3 +462,18 @@ def test_a_named_arm_of_the_state_is_a_name():                                  
     import editorial
     assert not editorial.headline_issues([(7, "Union government receives requests to cut gains tax"), (6, "Finance ministry weighs a cut")], [])
     assert editorial.headline_issues([(7, "Government receives requests for lower tax rates"), (1, "Heat leaves the chip")], [])
+
+
+def test_three_lines_failed_in_two_looks_are_not_worn(tmp_path):                    # E-635
+    import repair_round as rr
+    row = lambda *x: json.dumps({"step": "review", "problems": [f"slide 3: ‘{t}’ — why" for t in x]})  # noqa: E731
+    at = tmp_path / "steps.jsonl"
+    at.write_text(row("Gains tax brought in", "A tax began") + "\n" + row("The total counts returns"))
+    assert len(rr.worn(tmp_path)[3]) < rr.WORN
+    at.write_text(at.read_text() + "\n" + row("Its count stopped"))
+    assert len(rr.worn(tmp_path)[3]) >= rr.WORN
+
+
+def test_a_lock_keeper_is_a_person():
+    import picture_orders
+    assert picture_orders.PEOPLE.search("A lock-keeper stands on the bank") and not picture_orders.PEOPLE.search("a keepsake box")

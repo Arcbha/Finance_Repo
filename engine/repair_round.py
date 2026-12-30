@@ -1460,14 +1460,16 @@ def worn(d):
         rows = [json.loads(x) for x in (Path(d) / "steps.jsonl").read_text().splitlines() if x.strip()]
     except (OSError, ValueError):
         return {}
-    seen = {}
-    for r in rows:
+    seen, looks = {}, {}
+    for i, r in enumerate(rows):
         for p in (r.get("problems") or []) if r.get("step") == "review" else []:
             if m := re.match(r"slide (\d+): ‘([^’]+)", str(p)):
                 lines = seen.setdefault(int(m[1]), [])
+                looks.setdefault(int(m[1]), set()).add(i)
                 if m[2].strip() not in lines:
                     lines.append(m[2].strip())
-    return {n: lines for n, lines in seen.items() if n > 1}
+    # three lines failed in two looks are no three versions: the review's own clear body was thrown away for it (midday-2026-12-30-v2, E-635)
+    return {n: lines if len(looks[n]) >= WORN else lines[-(WORN - 1):] for n, lines in seen.items() if n > 1}
 
 
 def versions(line, lines):

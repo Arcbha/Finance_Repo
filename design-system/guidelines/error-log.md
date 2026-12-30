@@ -4235,3 +4235,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-30-v2 slide 7, "Union government receives requests to cut gains tax", refused by the planner's check and three slide-word answers: a name counts only when a capital stands mid-sentence somewhere in the post.
 - Rule: a named arm of the state (Union government, a named ministry, Supreme Court, Parliament, the Centre) is a name. A bare "Government" is not.
 - Check: engine/test_overnight_fixes.py.
+
+## E-635 · 2026-12-30 · Three lines failed in two looks were taken for three versions of one line
+- Symptom: midday-2026-12-30-v2 slide 3: the review wrote a clear dek and body, only the dek would have been printed; the body was held back as "3 versions of this line failed".
+- Rule: a line is worn after three looks, not after three failed lines. Also: a keeper is a person, so an order with a lock-keeper no longer says "No people".
+- Check: engine/test_overnight_fixes.py.
