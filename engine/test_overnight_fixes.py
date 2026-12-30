@@ -431,3 +431,14 @@ def test_the_80_px_exception_is_the_headlines_alone():
     assert carousel.ladder_problems(x(79, 44, 28), 80)
     assert carousel.ladder_problems(x(96, 80, 28), 80) and carousel.ladder_problems(x(130, 80), 80)
     assert carousel.ladder_problems(x(80, 44, 28))
+
+
+def test_a_link_past_the_cutoff_says_so(tmp_path, monkeypatch):                     # E-632
+    import edition_flow
+    import fact_pack
+    d = tmp_path / "x"
+    d.mkdir()
+    monkeypatch.setattr(edition_flow, "folder", lambda slug: d)
+    monkeypatch.setattr(edition_flow, "parse", lambda slug: ("midday", "2026-12-30"))
+    monkeypatch.setattr(fact_pack, "sources", lambda slug, urls: (d / "sources.json").write_text('[{"ok": false, "why": "published after this post\'s cutoff"}]'))
+    assert "cutoff" in edition_flow.thin("s", {"subject": "", "urls": ["u"]})

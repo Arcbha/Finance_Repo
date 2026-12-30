@@ -395,7 +395,8 @@ def thin(slug, sub):
         first = next((r for r in read(d / "sources.json") or [] if r.get("ok")), {})
         sub["subject"] = first.get("headline") or ""
         if not sub["subject"]:
-            return "the editor's link could not be read"
+            why = next((r["why"] for r in read(d / "sources.json") or [] if r.get("why")), "")         # "after this post's cutoff" was told as unreadable (E-632)
+            return f"the editor's link could not be used: {why}" if why else "the editor's link could not be read"
     urls = sub["urls"] + related(sub, day, sub["urls"])
     note = trial_facts.run(slug, fresh=True, urls=urls, brief=brief(sub), need=MIN_FACTS)
     if not note.startswith("FACTS DONE"):

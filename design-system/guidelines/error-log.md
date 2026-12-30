@@ -4220,3 +4220,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: an 80 px context line beside a 96 px headline passed the ladder on a post of switch 32.
 - Rule: the exception holds only while the largest text of the cover is itself under the ladder's heading size. Also: a thing cut off by its frame counts as missing in the picture review.
 - Check: engine/test_overnight_fixes.py.
+
+## E-632 · 2026-12-30 · "Could not be read" for an article published after the edition's cutoff
+- Symptom: the tax story (published 29 Dec 22:25) asked for as the 29 December evening edition stopped before any purchase with "the editor's link could not be read". The cutoff was right, the edition name was mine and wrong.
+- Rule: the stop gives the source's own reason. A late story belongs to the next edition.
+- Check: engine/test_overnight_fixes.py.
