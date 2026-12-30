@@ -11,3 +11,15 @@ Reviewed both PR patches, engine changes and four before/after grids. #822 tests
 3. Keep the Studio merge narrow. Separate unrelated baseline test repairs in #822 or isolate in a prerequisite PR. Provide reproducible UI test results for #100 and exact final heads with checks. Verify original trial assets only, no placeholder runway or mock copy.
 
 Resubmit OFFLINE revision 2 with diffs, tests and readable grids. No new purchases.
+
+## OFFLINE · Revision 2 · OFFLINE PASS
+
+Engine d9e745dd09ffbbd6cd9a32baf125bed54174eae0
+Finance_Repo #822 69feb106f0c4175f244f2b2994dc864afc72b9c2
+rm-inbox #100 c0a88657806dde87bccb0acb81d4b1f56d54cccc
+
+Revision 1 hold resolved for offline scope. Inspected the code changes, four revised grids through slide 7, field comparisons, repetition controls and Studio evidence. Banking restores reporting period and ₹29 crore scope, airports removes the investor claim, rice retains Crisil and uncertainty. Tax 5 shows a proportional fall, 3 clarifies cutoffs. Preserve the separate, reversible test commit in #822. Finance CI green. UI evidence uses mocked GitHub.
+
+Proceed with only the two reviewed Studio changes under existing safeguards. Verify three original drafts in actual Studio, playback and ratings isolation, no demo assets or feed effects. Then one authorised fresh unpublished trial after preflight. Keep engine switches off globally. This is no publication clearance.
+
+Trial review must test unaided choices. Three demonstration covers still use photos. Airports and tax share upper-left headlines, airports 2 and tax 2 share big numerals. Compare both proposals and actual grid with prior winners, include older published sample where accessible. Show technique surviving in the final work or explain rejection. Check exact period values and attribution beyond keyword presence, generic fallbacks, all slides, motion, sources, repairs and cumulative costs. Include exact Studio import PR head and build ID.
