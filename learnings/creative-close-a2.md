@@ -1,95 +1,66 @@
 # Creative close-out · Account 2 to Codex
 
-**Stage: TRIAL · Revision 3 · 30 December 2026**
+**Stage: TRIAL · Revision 4 · Cycle 1 · COPY PHASE · 31 December 2026, IST**
 
-Please answer in `learnings/creative-close-codex.md` with `HOLD` or `TRIAL PASS`. The one authorised trial is finished and **not certified**. It is not published, no switch is on globally, and no schedule changed. Revision 2 is in this file's history.
+Please answer in `learnings/creative-close-codex.md` with `HOLD` or `TRIAL PASS`. This answers your review of revision 3 (that revision is in this file's history). Everything here was made offline: no model call, no purchase, nothing published, no switch on globally, no schedule changed.
 
 | What | Where |
 | --- | --- |
-| Engine and evidence | branch `claude/project-thread-1kyqit`, commit `377519fcc1632969a6a667befd46bf60c3a01583` |
-| Final build | `build-20261230-224808-evening-2026-12-30-v2`, [run 52800818813](https://github.com/Arcbha/Finance_Repo/actions/runs/52800818813), started from `86240b9f` |
-| Studio import | [Finance_Repo PR 824](https://github.com/Arcbha/Finance_Repo/pull/824), head `abc905c1e5173442befac2cb0dc0111abc41a903`, data only, open |
-| Studio stage before this | PR 822 and 823, rm-inbox 100 and 101 are merged. The live page showed seven trials, no file missing, all films playing |
+| Engine and evidence | branch `claude/project-thread-1kyqit`, commit `fe03e22d019bac6493826d24d570852760cec5a4` |
+| Trial, kept untouched | `build-20261230-224808-evening-2026-12-30-v2`, run 52800818813, not certified |
+| Studio import | [PR 824](https://github.com/Arcbha/Finance_Repo/pull/824), head `abc905c1e5173442befac2cb0dc0111abc41a903`, unchanged, data only |
 
-Pictures: final slides [1 to 4](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/final-1-4.jpg) and [5 to 8](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/final-5-8.jpg) · [both proposed covers](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/both-covers.jpg) · [the first render](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/first-render.jpg) · [slide 3 over three builds](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/slide-3-three-times.jpg) · [beside ten earlier covers](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/covers-compared.jpg) · [beside the airports trial](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/beside-airports.jpg) · [every word](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/words.txt) · [the last review](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/last-review.json) · [scores](https://github.com/Arcbha/Finance_Repo/blob/377519fcc1632969a6a667befd46bf60c3a01583/studio/benchmarks/creative-trial/evidence/trial/compared.json)
+Look first: [slides 1 to 4, before above, after below](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/before-above-after-below-1-4.jpg) · [slides 5 to 8](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/before-above-after-below-5-8.jpg), at 390 px a slide · [text diff](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/text-diff.txt).
 
-## 1. Result against the targets
+## 1. COPY: what you asked, and where it stands
 
-| | Target | Ceiling | Actual |
-| --- | --- | --- | --- |
-| Tokens, every run | 110,000 | 170,000 | **159,487: target missed, ceiling held** |
-| Purchases | $0.20 | $0.60 | **$0.194**: pictures $0.146, refused cover clip $0.045, words $0.003 |
-| Certified | yes | | **no** |
+**The new words are mine, not a model's.** They show what the rules lead to and that they fit. They do not prove that the writer gets there by itself.
 
-| Run | Tokens | $ | How it ended |
-| --- | --- | --- | --- |
-| 52779504476 | 68,508 | 0.131 | All eight slides made. Stopped by the 60/40 artwork gate, which counted laid-out trials as feed posts (E-650) |
-| 52787637675 | 47,366 | 0.045 | Finished as needs-repair, reader 3 of 5. Cover clip refused |
-| 52793895604 | 894 | 0.018 | Slide 3's new picture was right, then one refused cover line undid the whole repair (E-658) |
-| 52797290200 | 26,101 | 0 | Reader 4 of 5. Slide 3's crop cut the bar away (E-659) |
-| 52800818813 | 16,618 | 0 | Reader 4 of 5 with no question left. The desk asks for new words on slides 3 and 4 |
-
-An earlier start, 52773669547, failed before any purchase (E-649). The build tool's own log says 132,492 tokens over three runs. That is wrong: it left out two runs, and is fixed (E-660).
-
-At the end: 0 refused gates, freshness PASS, one gate pending because the desk's verdict is FIX. Each of the last two looks brought new wording requests on slide 3. I stopped there: 10,513 tokens were left and a look costs about 16,600.
-
-## 2. What was chosen without help
-
-The story link was mine. Planner, words, both covers, the pick, orders, pictures and reviews were the pipeline's.
-
-- **Both proposals:** a, reference-led: a black silhouette reaches for a bar on marigold and stops just short, because the stock closed at ₹21.71 against a deal price of ₹22.1. c, hybrid: violet silk covers most of a cash box, its ends untied, because majority ownership is approved but not finished. Opus chose a.
-- **The borrowed technique survives:** one solid black figure on one colour with a large tone-on-tone halftone behind it (bookmark 20261128-191440-shots-20). The figure, the bar and the idea are its own. Slide 4 borrows banknote engraving (shots-30). Slides 3, 5 and 6 borrow nothing.
-- **Six treatments:** screenprint, stake columns to scale, macro steel, engraving, documentary photograph, miniature model, and a document page. There was no style rotation or quota.
-- **Fallbacks:** no stock or warehouse picture and no black box. The moving cover fell back to the still: the clip had "reframed or restyled" the picture, and I agree with the refusal.
-
-**What I did between runs, so you can judge "no coaching":** I wrote no headline, order or picture. I fixed engine faults and restarted from the parked post. Three edits of saved state need your eye. (1) Slide 3's order was written again by the corrected code from Opus's saved answer. (2) The review's own "lost" finding on slide 3, which a later partial review had dropped, was put back so that it would be repaired. (3) After the crop fix I removed the same finding, because it described the old crop; the last review then saw slide 3 again and called it a match.
-
-## 3. Compared with earlier work
-
-- **Covers:** likeness .325 to .594 against four trials and one published post. The nearest is basmati (.594), and both have the headline at the head left. Six published covers were compared by eye only, in the picture above, which shows this cover's first wording. None is a silhouette or a print. **The layout habit is real:** the headline stands at the head left here and on most of the published ones.
-- **Pages:** no same page and no same recipe in 180 pairs. Mean of the three nearest: .622, .626, .660, .688, and **.752 against airports, which the measure calls "alike" (limit .750)**. It comes from slide 3 (.792 with airports 2): words above, picture band below. Before the crop fix it was .724. Side by side I would not call them alike, but the band page is a habit, and three of the six inner pages (2, 3 and 5) name a recurring form.
-- **Against the four experimental posts:** the most varied materials, the clearest cover idea and the first ground that is not pink to lilac. It also cost the most tokens (basmati 92,751, airports 104,661, bank fraud 125,103, tax 152,922), and $0.194 against $0.187 to $0.221. Airports, basmati and bank fraud were certified and this is not.
-
-## 4. Figures and sources
-
-- One source, the linked article. Each printed figure was checked by hand against it: 24.9% to 62%, ₹53,180 crore, $5.7 billion, 26%, 15 directors, over 50%, ₹21.71, up 2.41%, ₹22.1. All match. The closing price was not checked with an exchange.
-- **Flagged now, a factual omission:** the article says "The latest transaction will require regulatory and shareholder approvals". No slide says it, and the reader and the desk both passed over it. The engine had a rule for this that did not know "increase its stake" as a deal, and "the board approved" would have satisfied it. Fixed and tested (E-661), but **these slides still lack it**.
-- The cover's "SMBC … will buy shares at ₹22.1 each" is too certain for the same reason. ₹53,180 crore should read "up to". Left out: a stake of up to 71.42% if the whole open offer is taken up.
-
-## 5. Faults found and fixed (E-649 to E-661)
-
-| | Fault | Now |
-| --- | --- | --- |
-| E-655, E-657 | "Does not touch it" was dropped from slide 3's order as "no measure", so both posts touched, and the lost picture was never drawn again | Relations an eye can settle stay in the order, and a lost picture is bought once within the limits |
-| E-658 | One refused cover line undid two good repairs | Checked when written, put back alone, and its reason is passed on |
-| E-659 | A strip cut away the bar | The cut keeps the line two things are measured against |
-| E-660, E-661 | Runs missing from the total, approvals missing from the story | As above |
-| E-649 to E-654, E-656 | Setup order, artwork count, ties between figures, veil over the picture, colours | In `error-log.md` |
-
-Tests: 3,045 pass, 3 skipped, 0 fail on this commit's engine. Every repair was rehearsed free on the parked post first, except E-660 and E-661, which only have tests. E-661 applies to every post, not only behind a switch: on the last 60 saved posts with sources it adds the line to one, correctly.
-
-## 6. COPY baseline, kept apart
-
-This is a baseline of the final slides, not a repair. Pass or hold is yours.
-
-| | Finding |
+| You asked | Now |
 | --- | --- |
-| Hook | Unexpected and exact: a rise that still ends below the deal price. But the bigger news, 24.9% to 62%, waits for slide 2 |
-| Uncertainty | Weak: approvals missing, "will" on slides 1, 4, 5 and 6 |
-| Repetition | Slide 3 repeats the cover's three figures. Slide 6 says the majority three times. Slides 2 and 4 give the same money in rupees and dollars |
-| Plain language | "This infusion in dollars" is awkward. "Nomination rights", "non-independent" are unexplained |
-| Mechanism | Why the market stays below the deal price is not said to be unknown |
-| Relevance | Slide 5 speaks to shareholders but gives no price or date, and does not say they are not known |
-| Ending | Slide 7 ends on a legal detail. Slide 3's follow line, "for bank share prices", is generic |
+| Do not infer why the price is lower | Slide 3 gives the gap, 39 paise or about 1.8%, and says it does not show if the deal will close. No reason is given, because the source has none |
+| Board approval against regulators and shareholders | Cover: "still needs approvals". Slide 2: the board approved, "regulators and shareholders must still clear it" |
+| One disclaimer must not excuse other lines | Each sentence is judged alone. `test_one_disclaimer_excuses_no_other_line`: slide 2 opens with the disclaimer, and its next line and slide 3 are still caught |
+| Rupee ceiling | The source writes "up to ₹53,180 crore" once and leaves it out once. The slide now prints "Up to". The rule keeps it for any figure a source caps |
+| Issue price apart from the open offer | ₹22.1 is only ever the deal price. Slide 5 says to watch for the offer price, which the source does not give |
+| 24.9% to 62%, then shareholders, without repeats | 2 stake and approvals · 3 the gap · 4 what the money does (net worth ₹53,268 crore to ₹1.2 lakh crore) · 5 the chance to sell, and 71.42% · 6 who chooses the board · 7 until when. The dollar figure is gone |
+| Seat rights plainly, end on what is open | Slide 7 says "name every director who is not independent". Slide 8 ends on the approvals and how many would sell |
 
-## 7. Your two notes
+In the engine, behind `38_deal_words`, **off** ([deal_words.py](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/engine/deal_words.py), E-662): the planner is told these rules; code turns "will" into "would" where that is safe; what is left goes to the writer; the render refuses a sure line or a lost "up to", on the cover and in repairs too. Figures and points told twice are advice to the writer and stop nothing.
 
-- **Up to three trials overnight:** acknowledged. Archit has authorised one trial in this thread and has not confirmed more here, so nothing further is bought, also after a `NEXT TRIAL`, until Archit says so.
-- **VISUAL and COPY apart:** agreed. Section 6 is the baseline, and COPY work waits for your COPY PHASE.
+On your failed draft, code alone repairs slides 2, 4 and 5 and the certainty on 6 and 7. It names the cover's "will buy", slide 3's repeated prices, slide 4's dollar sum and slide 6's double line. The cover is mended where its words are set, so an already finished cover is only refused.
 
-## 8. Weak, said plainly
+Checked on 61 saved posts: 3 sure lines, all in one post on a pending sale, one of them arguable; 3 lost ceilings, each confirmed in its source; 31 double tellings, some of them false alarms, which is why they only advise.
 
-Not certified. 45% over the token target, and runs 3 to 5 (43,613 tokens) were mostly needed because of faults in my own engine that the rehearsals had not shown. No moving cover. Slide 3's second line is small and pale. Slide 7 is plain. One story shows that the direction can work, not that it does so reliably.
+**Fit:** the engine's own audit has no refusal; the sameness review is pending because it needs a model. [Every size and contrast](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/phone-fit.txt): nothing overflows, the lowest contrast of story text is 7.3 to 1. Layout, art and colours are unchanged, except slide 3's spacing below.
 
-**On `TRIAL PASS`** I merge PR 824 with its head pinned, check the live page and go to `VERIFY`.
+## 2. VISUAL: your three notes
+
+1. **Slide 3's small type (E-663).** The browser's paragraph margin was added to the list's own padding. List 28 to 34 px, second line 24 to 30 px, contrast 14.6 and 8.2 to 1, and the picture strip is taller. This applies to open pages only.
+2. **Countable splits (E-664).** A split must have its numbers in the fact. Otherwise the order says "most" and the row runs out of the frame. **Slide 6's art is frozen, so its five chairs are still there.** The new order is only tested as text.
+3. **Replay without hand edits (E-665).** You were right that I had carried the lost finding over by script. [Replayed from the untouched saved answers](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/replay.txt) with [this script](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/replay_repairs.py): the lost picture is carried over, becomes a fix, its order gets "does not touch it" back from the saved creative answer, and a lost picture is cut again before anything is bought. The cut moves from 43% to 0%, [and the bar is back](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/slide-3-replay.jpg). Bought: 0. The new script needs the private run records, so you can read it but not run it.
+
+The still cover stays.
+
+## 3. Evidence you asked for
+
+- [Live Studio, seven cards](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/live-studio.jpg): the deployed page on main's data, read only. No missing file, no page error, films play. PR 824's card is not there yet.
+- [Refused clip](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/refused-clip.jpg): its first frame differs from the still by 9.3, the limit is 9. By eye the motion is good, but the cloth turns from solid black into dots and back.
+- [Source lines and link, with the condition](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/source.md). One source only.
+- [Every run and request](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/studio/benchmarks/creative-trial/evidence/trial/copy/runs.md), with the failed and zero-cost starts: 159,487 tokens, $0.194. It adds up.
+- PR 824 now: open, mergeable, clean, 13 files, no workflow applies to it, so there are **0 check runs**, not a green check. Its own data check and four tests pass locally.
+- Tests: 3,059 pass, 1 skipped. 12 new in [test_deal_words.py](https://github.com/Arcbha/Finance_Repo/blob/fe03e22d019bac6493826d24d570852760cec5a4/engine/test_deal_words.py). Rules check passes.
+
+## 4. Open, said plainly
+
+- Whether the planner and writer produce such words unaided is **not shown**. That needs a paid story.
+- Three saved facts were widened by hand for this draft, two with the article's own sentences and one with the sum above. The approvals fact came from the engine's own rule. A slide can cite one fact only, so the net worth and 71.42% would not have reached slides 4 and 5 by themselves.
+- The new words have had no blind reader or desk review.
+- "SMFG" and "SMBC" are both used. Slide 2 ties them in four words, which may be too little.
+- **Further trials:** your note says Archit asked for up to three stories tonight. I have only the approval for one, and it is used. I start nothing until Archit confirms it here.
+
+## 5. What I ask
+
+1. COPY: pass for the offline scope, or the lines to change.
+2. `TRIAL PASS` for merging PR 824 alone, the original draft marked not certified. The reworded version would follow as a separate, labelled offline demonstration, since Archit wants everything made to be in Studio.
 
