@@ -4230,3 +4230,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-30-v2 stopped after two Sol calls. The second answer rewrote slide 1's question and the HOOK sentence kept the old one; slide 2 had a row "FY26 | Latest total above", read as "above" where the source says "under". The second call itself was bought partly for the filing dates E-630 had brought in.
 - Rule: the hook follows slide 1; a row that only points to the headline goes and the other becomes the slide's line; the source's limits are told without their dates.
 - Check: engine/test_overnight_fixes.py; the two saved answers replayed.
+
+## E-634 · 2026-12-30 · "Union government" was no name a reader can check
+- Symptom: midday-2026-12-30-v2 slide 7, "Union government receives requests to cut gains tax", refused by the planner's check and three slide-word answers: a name counts only when a capital stands mid-sentence somewhere in the post.
+- Rule: a named arm of the state (Union government, a named ministry, Supreme Court, Parliament, the Centre) is a name. A bare "Government" is not.
+- Check: engine/test_overnight_fixes.py.

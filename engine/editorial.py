@@ -158,10 +158,13 @@ def proper_nouns(lines):
     return names
 
 
+STATE = re.compile(r"\b(?:Union|[Cc]entral|[Ss]tate|Indian) government\b|\b(?:[Ff]inance|[Cc]ommerce|[Pp]ower|[Cc]oal|[Ss]teel|[Rr]ailway|[Aa]viation|[Hh]ome|[Ll]abour|[Hh]ealth) ministry\b|\bSupreme Court\b|\bParliament\b|\bLok Sabha\b|\bRajya Sabha\b|\bthe Centre\b")
+
+
 def has_anchor(headline, names, companies=()):
     """a headline holds a fact a reader can check: a figure, a named company/index/place, or an acronym (US, RBI, GDP)"""
     h = " ".join(str(headline).replace("*", "").split())
-    if re.search(r"\d", h):
+    if re.search(r"\d", h) or STATE.search(h):            # "Union government receives requests …" names who; three paid answers were refused for it (E-634)
         return True
     if any(c.split()[0].lower() in h.lower() for c in companies if c.strip()):
         return True

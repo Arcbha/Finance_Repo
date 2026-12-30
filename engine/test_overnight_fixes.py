@@ -456,3 +456,9 @@ def test_the_hook_follows_a_rewritten_first_slide_and_a_pointer_is_no_row():
     assert not ec.hook_follows(plan)
     assert ec.pointer_rows(plan) and plan["slides"][1]["copy"] == ["The figure for FY25 was ₹1.76 trillion."] and "rows" not in plan["slides"][1]
     assert len(plan["slides"][2]["rows"]) == 2
+
+
+def test_a_named_arm_of_the_state_is_a_name():                                     # E-634
+    import editorial
+    assert not editorial.headline_issues([(7, "Union government receives requests to cut gains tax"), (6, "Finance ministry weighs a cut")], [])
+    assert editorial.headline_issues([(7, "Government receives requests for lower tax rates"), (1, "Heat leaves the chip")], [])
