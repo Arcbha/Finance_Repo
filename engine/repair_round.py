@@ -1692,6 +1692,11 @@ def print_reviewer_words(d, spec, per_slide):
                 whole.add(n)
     given = finished_words(d, spec)
     short = {n: body for n, found in per_slide.items() if n > 1 for body in [without_worn(spec["slides"][n - 1], found)] if body}
+    import art_direction
+    for n in [n for n, patch in given.items() if n in short and art_direction.tells_limit(Path(d).name, patch.get(BODY.get(spec["slides"][n - 1].get("block"), "copy")))]:
+        short.pop(n)                           # what the source says against its own figure is never worn away: the review's words for it are printed (E-636)
+        for f in per_slide.get(n, []):
+            f.pop("worn", None)
     for n, patch in sorted({**{n: {} for n in short}, **given}.items()):
         s = spec["slides"][n - 1]
         late = [k for k in FOLLOW if s.get("type") == "end" and s.get(FOLLOW[k]) and patch.get(k) == s.get(k) != s[FOLLOW[k]]]

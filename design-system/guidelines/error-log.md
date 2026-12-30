@@ -4240,3 +4240,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-30-v2 slide 3: the review wrote a clear dek and body, only the dek would have been printed; the body was held back as "3 versions of this line failed".
 - Rule: a line is worn after three looks, not after three failed lines. Also: a keeper is a person, so an order with a lock-keeper no longer says "No people".
 - Check: engine/test_overnight_fixes.py.
+
+## E-636 · 2026-12-30 · A limit of the source would have been dropped to satisfy the reader
+- Symptom: midday-2026-12-30-v2 slide 3: the line on the filing cutoff failed the reader three times, so the repair would have printed the slide without it, although the review had written it clearly.
+- Rule: a body in which the review restates a limit the source puts on its own figures is printed, never given up as worn.
+- Check: engine/test_overnight_fixes.py.

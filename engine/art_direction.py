@@ -506,6 +506,15 @@ def unrelated(slug, spec, color, facts, cover, nums=None):
 
 
 # ---------------------------------------------------------------- what the one existing review is told about the pictures
+def tells_limit(slug, lines):
+    """do these words carry one of the limits the source puts on its own figures? Three shared words, on a post of switch 30 only"""
+    if not lines or not on(APPROACHES, slug):
+        return False
+    key = lambda x: {w[:6] for w in re.findall(r"[a-z]{5,}", str(x).lower())}  # noqa: E731
+    said = [key(x) for x in limits_said(slug)]
+    return any(len(key(x) & k) >= 3 for x in (lines if isinstance(lines, list) else [lines]) for k in said)
+
+
 def review_notes(slug, spec):
     """lines for the desk pack: what every bought picture had to show, and the points the creative call left open. The review looks at the slides
     anyway, so this costs its input tokens and no call. [] while the switch is off"""

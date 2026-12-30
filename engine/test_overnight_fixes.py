@@ -477,3 +477,13 @@ def test_three_lines_failed_in_two_looks_are_not_worn(tmp_path):                
 def test_a_lock_keeper_is_a_person():
     import picture_orders
     assert picture_orders.PEOPLE.search("A lock-keeper stands on the bank") and not picture_orders.PEOPLE.search("a keepsake box")
+
+
+def test_a_source_limit_is_not_worn_away(tmp_path, monkeypatch):                    # E-636
+    monkeypatch.setattr(ad, "ROOT", tmp_path)
+    monkeypatch.setattr(ad, "on", lambda name, slug: slug == "p")
+    d = tmp_path / "studio/carousels/p/sources"
+    d.mkdir(parents=True)
+    (d / "S01.md").write_text("Note: The government based the figures on ITRs filed up to November 30, 2026, and up to May 31, 2021, for earlier assessment years.")
+    assert ad.tells_limit("p", ["It counts returns filed by a cutoff years earlier than recent years', so compare carefully."])
+    assert not ad.tells_limit("p", ["This FY17 total covers all asset types together."]) and not ad.tells_limit("q", ["filed years earlier"])
