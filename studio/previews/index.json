@@ -988,6 +988,38 @@
       "slides": []
      }
     ]
+   },
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+     "main",
+     "B"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": null,
+      "minutes": 0.0
+     },
+     "B": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.6
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 11246,
+     "cache_read": 0,
+     "cache_write": 16065,
+     "total": 27313
+    },
+    "minutes": 1.6,
+    "failovers": 1,
+    "finished": "2026-12-30T01:57:26+00:00",
+    "kind": "premarket"
    }
   },
   {
