@@ -215,12 +215,22 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
     elif before and not paid_calls.dead(before):
         raise ImageError(f"This clip was already asked for at {before.get('at')} and no task id came back. Not bought again in this run.")
     if task is None:
-        sent.write_text(json.dumps({**ask, **paid_calls.stamp()}) + "\n")
+        import cover_assess
+        import spend_guard
+        if why := cover_assess.clip_refused(slug, folder / "poster.png"):
+            raise ImageError(why)
         while True:
+            try:
+                held = spend_guard.hold("seedance", estimate(model), minutes=20, root=root)
+            except spend_guard.Stop as exc:
+                sent.unlink(missing_ok=True)
+                raise ImageError(f"{exc}. {cover_assess.KEPT}") from None
+            sent.write_text(json.dumps({**ask, **paid_calls.stamp()}) + "\n")
             try:
                 created = _call(key, TASKS, payload(model, prompt, uri, SHORT if short else FRAMES))
                 break
             except ModelNotOpen:
+                spend_guard.settle(held, 0, root=root)
                 if spec.get("strict_model") or not FALLBACK.get(model):
                     sent.unlink(missing_ok=True)
                     raise
@@ -228,6 +238,7 @@ def generate(root, directory, key, slug, spec, *, sleep=time.sleep):
             except OutcomeUnknown:
                 raise
             except ImageError:                        # a refusal: no task was made
+                spend_guard.settle(held, 0, root=root)
                 sent.unlink(missing_ok=True)
                 raise
         task_id = created.get("id")

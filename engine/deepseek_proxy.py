@@ -18,6 +18,7 @@ import sys
 import threading
 import edition_budget
 import post_budget
+import spend_guard
 import urllib.parse
 from http.client import HTTPSConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -41,9 +42,13 @@ def spent():
     return edition_budget.cost(USAGE)
 
 
+ONE = threading.local()                                  # what the request on this thread was billed for (engine/spend_guard.py)
+
+
 def add(usage):
     if not isinstance(usage, dict):
         return
+    ONE.got = [*getattr(ONE, "got", []), usage]
     with LOCK:
         USAGE["input"] += int(usage.get("input_tokens") or 0)
         USAGE["output"] += int(usage.get("output_tokens") or 0)
@@ -91,7 +96,7 @@ class Relay(BaseHTTPRequestHandler):
 
     def _relay(self):
         body = self.rfile.read(int(self.headers.get("content-length") or 0))
-        hold = 0.0
+        hold, held, ONE.got, ONE.status = 0.0, None, [], None
         if self.command == "POST" and self.path.split("?")[0].endswith("/messages"):
             max_tokens = 0
             try:                                   # every model alias Claude Code sends becomes the routed Flash model
@@ -120,6 +125,12 @@ class Relay(BaseHTTPRequestHandler):
                     USAGE["refused"] = USAGE.get("refused", 0) + 1
                     OUT.write_text(json.dumps(USAGE) + "\n")
                     return self._refuse(why)
+            try:                                   # a guarded trial: this request's whole price is approved first
+                held = spend_guard.hold("deepseek", post_budget.request_estimate(len(body), max_tokens), int(len(body) / 3.5) + max_tokens, 10)
+            except spend_guard.Stop as exc:
+                with LOCK:
+                    RESERVED[0] = max(0.0, RESERVED[0] - hold)
+                return self._refuse(str(exc))
             with LOCK:
                 USAGE["requests"] += 1               # written when it leaves: one that ends in a server error was never in the receipts
                 OUT.write_text(json.dumps(USAGE) + "\n")
@@ -129,6 +140,10 @@ class Relay(BaseHTTPRequestHandler):
             failed(type(e).__name__)
             raise
         finally:
+            if held and (ONE.got or (ONE.status or 0) >= 400):          # no answer: it stays in the book at its full price
+                mine = {k: sum(int(u.get(n) or 0) for u in ONE.got) for k, n in (("input", "input_tokens"), ("output", "output_tokens"),
+                        ("cache_read", "cache_read_input_tokens"), ("cache_write", "cache_creation_input_tokens"))}
+                spend_guard.settle(held, post_budget.calibrated(mine), sum(mine.values()))
             if hold:
                 with LOCK:
                     RESERVED[0] = max(0.0, RESERVED[0] - hold)
@@ -139,6 +154,7 @@ class Relay(BaseHTTPRequestHandler):
         conn = HTTPSConnection(TARGET.hostname, TARGET.port or 443, timeout=600)
         conn.request(self.command, TARGET.path.rstrip("/") + self.path, body=body, headers=headers)
         r = conn.getresponse()
+        ONE.status = r.status
         if r.status >= 400:
             failed(r.status)
         self.send_response(r.status)

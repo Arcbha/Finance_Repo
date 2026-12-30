@@ -2,6 +2,9 @@
 # Run the studio queue prompt: Sol coordinates; Opus (poster-artist, colorist) and DeepSeek roles go through the role server.
 set -euo pipefail
 : "${RUNNER_TEMP:?GitHub runner temporary directory is missing}"
+if [ -f studio/spend-guard.json ] || [ -n "${RM_SPEND_GUARD:-}" ]; then      # one open-ended agent run can't be priced before it leaves (engine/spend_guard.py)
+  echo "The old Sol coordinator is not started in a guarded trial." | tee /tmp/claude.txt; exit 1
+fi
 if [ "${RUNNER_ENVIRONMENT:-}" = self-hosted ]; then
   auth_home="$HOME/.rm-inbox-codex"
   mkdir -p "$auth_home"

@@ -689,6 +689,9 @@ def seedance_clip(d, slug, m, plate_rel, model=None, name="loop"):
     """the Seedance take of the plate, through the Studio role server (build-now) or a local key; reused when unchanged.
     Returns (path, model, takes_last_frame). Seedance 1.0 Pro Fast only (editor 2026-12-08)."""
     import os
+    import cover_assess
+    if why := cover_assess.clip_refused(slug.split("-cover")[0], d / "poster.png"):         # every caller, before anything is asked (switch 39, E-670)
+        raise SpecError(why)
     request = {"poster": slug, "name": name, "plate": plate_rel, "action": m.get("action"), "still": m.get("still") or "",
                "exact": bool(m.get("exact")), "short": short_clip(slug), **({"avoid": m["avoid"]} if m.get("avoid") else {})}
     if model:
@@ -1110,9 +1113,6 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
                 clip, used, seconds = free[0], "soft-motion", free[1]["seconds"]
                 m.update(action=free[1]["action"], loop="whole")
             else:
-                import cover_assess
-                if why := cover_assess.clip_refused(slug.removesuffix("-cover"), d / "poster.png"):         # nothing unless switch 40 is on for this post
-                    raise SpecError(why)
                 clip, used, last_frame = seedance_clip(d, slug, m, sd_plate.relative_to(ROOT).as_posix())
                 if short_clip(slug):
                     seconds = min(seconds, float(round(clip_seconds(clip)) or seconds))

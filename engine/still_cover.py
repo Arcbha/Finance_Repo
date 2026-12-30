@@ -24,6 +24,8 @@ sys.path.insert(0, str(ROOT / "engine"))
 RULE = "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23)"
 UNFILMED = "the cover's words stand in a box over its picture, so no clip was bought: still cover, needs-repair"
 
+UNAPPROVED = "the finished still was not approved for motion, so no clip was bought: still cover, needs-repair"
+
 
 def save(d, spec):
     import paid_calls
@@ -33,7 +35,7 @@ def save(d, spec):
 def clear(spec):
     """this rule's own waiver off the post; one the editor gave stays"""
     over = spec.get("editorOverrides")
-    if isinstance(over, dict) and str(over.get("stillCover") or "").startswith((RULE, UNFILMED)):
+    if isinstance(over, dict) and str(over.get("stillCover") or "").startswith((RULE, UNFILMED, UNAPPROVED)):
         over.pop("stillCover")
         if not over:
             spec.pop("editorOverrides")
@@ -181,7 +183,7 @@ def issue(d):
         still = not spec["slides"][0].get("clip")
     except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError):
         return ""
-    return "the cover does not move: " + said if still and said.startswith((RULE, UNFILMED)) else ""
+    return "the cover does not move: " + said if still and said.startswith((RULE, UNFILMED, UNAPPROVED)) else ""
 
 
 def finish(slug, d):

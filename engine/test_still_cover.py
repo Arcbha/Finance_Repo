@@ -188,3 +188,36 @@ def test_no_free_loop_is_promised_that_code_cannot_make(cover, monkeypatch):
     assert not still_cover.free_left(cover.p) and still_cover.spent(cover.p)
     monkeypatch.setattr(soft_motion, "make", lambda plate, action, out: {"action": "ribbon"})
     assert still_cover.free_left(cover.p) and not still_cover.spent(cover.p)   # one that can be made still comes first
+
+
+def test_a_still_nobody_approved_for_motion_ends_as_a_still_cover(tmp_path, monkeypatch):
+    """E-670: the refusal comes before anything is asked, and the post goes on instead of stopping there"""
+    import json
+    import types
+    import cover_assess
+    import cover_build
+    import produce_end
+    import still_cover
+    d = tmp_path / "studio/carousels/p"
+    (tmp_path / "studio/posters/p-cover").mkdir(parents=True)
+    d.mkdir(parents=True)
+    (d / "carousel.json").write_text(json.dumps({"slides": [{"clip": {"src": "old"}}]}))
+    monkeypatch.setattr(produce_end, "ROOT", tmp_path)
+    monkeypatch.setattr(produce_end, "folder", lambda s: d)
+    monkeypatch.setattr(produce_end, "still_for_spent_clips", lambda s: False)
+    monkeypatch.setattr(cover_build, "calm_places", lambda s: False)
+    monkeypatch.setattr(still_cover, "free_first", lambda p: False)
+    said = types.SimpleNamespace(returncode=2, stdout="", stderr=f"the rendered still has not been reviewed: {cover_assess.KEPT}")
+    monkeypatch.setattr(produce_end.subprocess, "run", lambda *a, **k: said)
+
+    def render(slug, *a):
+        return 0, []
+    render.started = 0
+    monkeypatch.setattr(produce_end, "render", render)
+    monkeypatch.setattr(produce_end, "failing", lambda *a, **k: [])
+    monkeypatch.setattr(produce_end, "crashed", lambda *a: [])
+    assert produce_end.loop("p") == 0
+    spec = json.loads((d / "carousel.json").read_text())
+    assert "clip" not in spec["slides"][0] and spec["editorOverrides"]["stillCover"] == still_cover.UNAPPROVED and "does not move" in still_cover.issue(d)
+    said.stderr = "Seedance: no answer"                                      # anything else stops the post as before
+    assert produce_end.loop("p") == 1

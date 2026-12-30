@@ -20,6 +20,7 @@ def build(tmp_path, monkeypatch):
     monkeypatch.setattr(build_now, "slot_near", lambda t: None)
     monkeypatch.setattr(b, "HERE", tmp_path)
     monkeypatch.setattr(b, "ROOT", tmp_path)
+    monkeypatch.setitem(b.LIMITS, "stop", "2099-01-05T20:00:00+05:30")
 
     def ask(slug="evening-2099-01-05-v2", stamp="20990105-145500", added="2099-01-05T14:55:00+05:30"):
         monkeypatch.setattr(b, "TRIAL", {"slug": slug, "stamp": stamp, "added": added, "link": "x"})
@@ -46,6 +47,11 @@ def test_a_request_that_finished_later_or_lost_its_post_is_told(build, tmp_path)
     (q / "build-20990105-140000-evening-2099-01-05-v2.json").write_text(json.dumps({"finished": "2099-01-05T14:58:00+05:30"}))
     why = build.ask()
     assert "same request" in why[0] and "without its parked post" in why[1]
+
+
+def test_a_start_after_the_last_paid_hour_is_told(build, monkeypatch):
+    monkeypatch.setitem(build.LIMITS, "stop", "2099-01-05T15:00:00+05:30")
+    assert "paid work ended" in build.ask()[0]
 
 
 def test_a_scheduled_edition_close_by_holds_it(build, monkeypatch):

@@ -30,7 +30,9 @@ TRIAL = json.loads((HERE / "trial.json").read_text())      # {"slug", "stamp", "
 SLUG = TRIAL["slug"]
 KIND = SLUG.split("-")[0]
 REQUEST = f"build-{TRIAL['stamp']}-{SLUG}"           # a new stamp is an ask to try again, as production's Retry is
-CAPS = {"tokens": 170_000, "usd": 0.60}              # Archit, 29 December 23:07 IST, for each of three overnight posts; the targets stay 110,000 and $0.20
+# Archit, 31 December 01:28 IST: up to three trials in one night, $0.60 together, 170,000 tokens a post, nothing paid after 08:00 IST. The night's first
+# trial (Yes Bank) cost $0.194. engine/spend_guard.py approves every paid request against these before it leaves; the targets stay 110,000 and $0.20
+LIMITS = {"usd": 0.40, "night_usd": 0.60, "night_before": 0.194, "tokens": 170_000, "stop": "2026-12-31T08:00:00+05:30", "clips": False}
 LINK = TRIAL["link"]
 SWITCHES = ("30_creative_approaches", "31_inner_settings", "32_cover_placement", "33_attribution", "34_spare_words", "35_fact_ties", "36_story_surprise", "37_open_direction", "38_deal_words", "39_cover_assessment")
 ROUTING = ROOT / "studio/model-routing.json"
@@ -63,6 +65,8 @@ def unfit(at=None):
             out.append(f"{f.stem} finished after this was added: it would be taken for the same request")
     if mine and not (box / "studio/carousels" / SLUG / "carousel.json").is_file():
         out.append("a continuation without its parked post: nothing bought before would be found")
+    if at >= datetime.fromisoformat(LIMITS["stop"]):
+        out.append(f"paid work ended at {LIMITS['stop']}")
     if near := build_now.slot_near(at):
         out.append(f"held back for {near}: start after it")
     return out
@@ -70,6 +74,7 @@ def unfit(at=None):
 
 def setup():
     import build_now
+    import spend_guard
     import validation_gate
     text = validation_gate.add(SLUG, ROUTING.read_text())
     for name in SWITCHES:
@@ -90,6 +95,7 @@ def setup():
     assert [p.stem for p in build_now.waiting()] == [REQUEST], build_now.waiting()
     import memory
     print("earlier trials laid out for the comparison:", memory.restore(SLUG))
+    (ROOT / spend_guard.FILE).write_text(json.dumps({"slug": SLUG, **LIMITS}, indent=1) + "\n")
     print("ready:", REQUEST)
 
 
@@ -163,9 +169,31 @@ def run_files():
             if f.is_file() and "auth" not in f.name]
 
 
+def signed_in():
+    """the workflow's login step passed on this machine, and a Claude login and the two paid keys are there. Nothing is asked of a provider"""
+    said = Path(os.environ["RUNNER_TEMP"]) / "login.txt"
+    return bool(said.is_file() and re.search(r"renewed login: (ok|ends-soon)", said.read_text())
+                and any(os.environ.get(k) for k in ("CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B", "OAUTH_SECRET", "KEY_SECRET"))
+                and all(os.environ.get(k) for k in ("CODEX_AUTH_JSON", "DEEPSEEK_API_KEY", "SEEDANCE_API_KEYS")))
+
+
+def no_more():
+    """why no further run may start, or "": the finished receipts go into the book first, so a new machine starts from what the post really cost"""
+    import spend_guard
+    os.environ["RM_SPEND_GUARD"] = "1"               # from here a lost limits file is a refusal, in every process this one starts
+    try:
+        now = spent()
+        spend_guard.receipts(now["usd"], now["tokens"])
+        return spend_guard.stopped()
+    except spend_guard.Stop as exc:
+        return str(exc)
+
+
 def loop(hours=1.9, runs=6):
     """production starts a new run on a fresh machine for each continuation; here the same machine waits, with its run files cleared"""
-    end = time.time() + float(hours) * 3600
+    if not signed_in():
+        sys.exit("NOT STARTED: a login or a key is missing or did not pass its check")
+    end = min(time.time() + float(hours) * 3600, datetime.fromisoformat(LIMITS["stop"]).timestamp())
     keys = ("CODEX_AUTH_JSON", "OAUTH_SECRET", "KEY_SECRET", "CLAUDE_TOKEN_A", "CLAUDE_TOKEN_B", "DEEPSEEK_API_KEY", "SEEDANCE_API_KEYS")
     plain = {k: v for k, v in os.environ.items() if k not in keys}
     request = QUEUE / f"{REQUEST}.json"
@@ -183,6 +211,9 @@ def loop(hours=1.9, runs=6):
                 break
             print("held back by the queue's own rule", flush=True)
             time.sleep(120)
+        if why := no_more():
+            print("NO FURTHER RUN:", why, flush=True)
+            return
         r = json.loads(request.read_text())
         env = {**os.environ, "REQ": REQUEST, "SLUG": SLUG, "KIND": KIND, "ITEM": "", "NOTE": r["note"], "GITHUB_RUN_ATTEMPT": str(n)}
         rc = subprocess.run(["bash", "engine/studio_run.sh"], cwd=ROOT, env=env).returncode
@@ -204,9 +235,6 @@ def loop(hours=1.9, runs=6):
         except Exception as e:  # noqa: BLE001: a report, never a stop, but never silent either
             print("NOT ASSESSED against other posts:", type(e).__name__, str(e)[:200], flush=True)
         if r["status"] != "limited":
-            return
-        if any(now[k] >= v for k, v in CAPS.items()):
-            print("the ceiling Archit set for this post is reached:", CAPS)
             return
 
 

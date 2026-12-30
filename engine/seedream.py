@@ -257,22 +257,38 @@ def _generate(root, directory, key, slug, spec, *, post_kind):
         w, h = map(int, size.split("x"))
         if why := picture_limits.refuse(root, slug, target, slide_number, estimate(w * h, len(refs), model)):
             raise ImageError(f"Not bought: {why}.")
+
+    def buy(body):                          # each request is approved against what is left of a guarded trial (engine/spend_guard.py), and only then sent
+        import spend_guard
+        w, h = map(int, size.split("x"))
+        try:
+            held = spend_guard.hold("seedream", estimate(w * h, len(refs), body["model"]), minutes=4, root=root)
+        except spend_guard.Stop as exc:
+            raise ImageError(str(exc)) from None
+        try:
+            return request_image(key, body)
+        except (AnswerLost, OutcomeUnknown):
+            raise                           # it may have been billed: it stays in the book at its full price
+        except ImageError:
+            spend_guard.settle(held, 0, root=root)
+            raise
+
     folder.mkdir(parents=True, exist_ok=True)
     sent.write_text(json.dumps({"request_sha256": digest, **paid_calls.stamp()}) + "\n")
     fallback, lost = False, 0
     try:
         try:
             try:
-                result = request_image(key, payload)
+                result = buy(payload)
             except AnswerLost as exc:           # known lost, unlike a timeout: the next run would buy it again anyway, so once more now
                 print(f"{name}: {exc} Asked once more.", file=sys.stderr)
                 lost = 1
-                result = request_image(key, payload)
+                result = buy(payload)
         except ModelNotOpen:
             if model != FLASH:
                 raise
             model, fallback = MODEL, True
-            result = request_image(key, {**payload, "model": model})
+            result = buy({**payload, "model": model})
     except AnswerLost:                          # answered (so probably billed) but unreadable: counted in the spend
         w, h = map(int, size.split("x"))
         with (directory / LOG).open("a", encoding="utf-8") as stream:

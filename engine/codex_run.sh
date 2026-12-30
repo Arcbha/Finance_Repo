@@ -26,6 +26,11 @@ work=$(mktemp -d "${RUNNER_TEMP:-/tmp}/codex-run.XXXXXX")
 rm -f /tmp/codex_studio_reset
 env -u GH_TOKEN python3 engine/provider_usage.py codex "$work/codex-before.json" >/dev/null 2>&1 || true
 rc=0
+# a guarded trial (engine/spend_guard.py): approved before it leaves, again for the second try
+approve() { held=-; { [ -f studio/spend-guard.json ] || [ -n "${RM_SPEND_GUARD:-}" ]; } || return 0
+            held="$(python3 engine/spend_guard.py before sol 2> "$work/guard.txt")" || { tee -a "$log" < "$work/guard.txt" >&2; exit 1; }; }
+settled() { [ "$held" = - ] || python3 engine/spend_guard.py after "$held" "$work/codex-studio-events.jsonl" || true; }
+approve
 if [ "${CODEX_RUN_BARE:-}" = 1 ]; then
   # Phase 7 P1 (the editorial coordinator): one structured answer from an empty folder — no AGENTS.md, no web, no writes
   bare=$(mktemp -d "${RUNNER_TEMP:-/tmp}/codex-bare.XXXXXX")
@@ -39,6 +44,7 @@ if [ "${CODEX_RUN_BARE:-}" = 1 ]; then
       "$work/codex-studio-events.jsonl" "$work/err.txt"; then
     echo "lean Sol call failed (exit $rc); once more without the lean settings" >&2
     rc=0
+    settled; approve
     env -u GH_TOKEN codex -a never exec --model "$model" -c "model_reasoning_effort=\"$effort\"" --sandbox read-only \
       --skip-git-repo-check -C "$bare" -c 'web_search="disabled"' -c 'agents.enabled=false' \
       --json --output-last-message "$log" - < "$prompt" > "$work/codex-studio-events.jsonl" 2> "$work/err.txt" || rc=$?
@@ -48,6 +54,7 @@ else
     -c 'sandbox_workspace_write.network_access=true' -c 'web_search="live"' -c 'agents.enabled=false' \
     --json --output-last-message "$log" - < "$prompt" > "$work/codex-studio-events.jsonl" 2> "$work/err.txt" || rc=$?
 fi
+settled
 env -u GH_TOKEN python3 engine/provider_usage.py codex "$work/codex-studio-usage.json" >/dev/null 2>&1 || true
 if [ -s "$work/codex-studio-usage.json" ] && [ -n "${GH_TOKEN:-}" ]; then
   python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(not (d.get("windows") or d.get("reason") == "login"))' "$work/codex-studio-usage.json" &&

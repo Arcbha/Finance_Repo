@@ -21,6 +21,7 @@ OBSERVE, ENFORCE = "39_cover_assessment", "40_cover_enforce"
 WEIGHTS = {"angle": 20, "relevance": 20, "metaphor": 15, "link": 15, "originality": 10, "reference": 10, "thumbnail": 5, "motion": 5}
 MAY_SKIP = ("metaphor", "reference")          # a documentary picture has no metaphor, an own idea borrows no technique: the axis leaves the sum
 FIRST, BUY, REVISE, CAP, RISE = ("angle", "relevance"), 85, 75, 6, 2
+KEPT = "no clip is bought, the still cover is kept"
 LIKE = .5                                     # share of the picture's words an earlier cover already used
 
 ASK = """
@@ -243,16 +244,18 @@ def plain(d, option, color):
 
 def clip_refused(slug, still):
     """why no clip may be bought for this still, or "". The still is judged by itself, then what moving would add and whether it is safe"""
-    if not on(slug, ENFORCE):
+    if not on(slug):                              # a safety check of its own: it does not wait for the scores to be enforced (E-670)
         return ""
+    if not Path(still).is_file():
+        return f"there is no finished still to approve: {KEPT}"
     rec = json.loads(file(slug).read_text()) if file(slug).is_file() else {}
     got, want = rec.get("still") or {}, digest(still)
     if got.get("sha256") != want:
-        return "the rendered still has not been reviewed: the still cover is kept"
+        return f"the rendered still has not been reviewed: {KEPT}"
     if got.get("verdict") != "pass":
-        return "the rendered still did not pass: the still cover is kept"
+        return f"the rendered still did not pass: {KEPT}"
     m = got.get("motion") or {}
-    return "" if m.get("safe") is True and len(str(m.get("adds") or "").split()) >= 4 else "moving adds nothing named, or is not safe: the still cover is kept"
+    return "" if m.get("safe") is True and len(str(m.get("adds") or "").split()) >= 4 else f"moving adds nothing named, or is not safe: {KEPT}"
 
 
 def review_still(slug, still, verdict, adds, safe):

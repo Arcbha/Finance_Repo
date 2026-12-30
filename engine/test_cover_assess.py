@@ -147,7 +147,7 @@ def test_observing_records_and_stops_nothing(post):
     switches[A.ENFORCE] = False
     A.keep("p", {"cover_spec": spec, "assessed": {"a": said(3), "c": said(3)}})
     assert cover_build.options("p") == 0 and bought == ["a", "c"]
-    assert A.clip_refused("p", "nothing") == ""
+    assert "no finished still" in A.clip_refused("p", "nothing")                      # safety is not a score: it holds while the scores only observe (E-670)
 
 
 def test_a_direct_purchase_is_refused_too(post, monkeypatch):

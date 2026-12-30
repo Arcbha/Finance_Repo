@@ -4413,3 +4413,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: three facts of the reworded Yes Bank post had sentences added by a script of mine; one of them, a stake of 71.42%, does not follow from 62% and 26% and no second source was found.
 - Rule (switch 38): code adds the article's own sentence as a fact of its own, or a difference worked out from one fact; a stake its parts do not explain is held back.
 - Check: engine/test_deal_words.py.
+
+## E-669 · 2026-12-31 · A trial's ceiling was read after the money had gone
+- Symptom: creative-trial/build.py compared finished receipts with $0.60 a post after a whole run. A run could cross it, an unanswered request was not counted, and the night's earlier trial was unknown to it.
+- Rule: on a trial machine (studio/spend-guard.json, never committed) every picture, clip, DeepSeek, Claude and Sol request is approved at its full price before it leaves, against the lesser of the trial's and the night's money, the post's tokens and the last paid hour. What nobody answered stays at its full price. The book travels with the post to the next machine. A lost limits file is a refusal.
+- Check: engine/test_spend_guard.py.
+
+## E-670 · 2026-12-31 · The clip's safety check slept with the score's switch
+- Symptom: cover_assess.clip_refused did nothing unless switch 40 (refusing by score, off) was on, so a clip could be bought for a still nobody had approved.
+- Rule (switch 39): no clip is asked for unless this very still passed, moving adds something named and is safe. Both callers and the purchase itself ask. The post then goes on with its still cover, told as such. Only code's free movement stays possible.
+- Check: engine/test_spend_guard.py; engine/test_cover_assess.py.
