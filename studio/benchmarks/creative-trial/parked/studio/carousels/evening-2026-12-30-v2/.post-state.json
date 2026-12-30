@@ -1,0 +1,23 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-30T15:40:03+00:00",
+   "req": "build-20261230-205034-evening-2026-12-30-v2",
+   "attempt": "52779504476.1",
+   "stage": "render",
+   "fixed": [],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "c7baa14577bb90ad60bdeb2e70a7fd8709da1c14bc5ae6986cb92784f2b325c0",
+    "02.png": "35bd51138e2dbd04b986356f60e2bf818953dc6a3ca943f08e73deada214bcb8",
+    "03.png": "eced7bc33da45034c0385de83796fd1ffae286d7abad75bff8b347b18feb543a",
+    "04.png": "ad0b20d7763b62ffcc82bb43592348db2c50dff8d551f05d42c14699a3bca172",
+    "05.png": "fa10229021992c0d549a938119876ea084082fb80e19c1fc869150ef2f1140f7",
+    "06.png": "6b35bafdddb9b9727a75f807ceafa765d81e89fbdb0023b31337d58d965892b9",
+    "07.png": "609ba5077fc32185d3088f5aa1dd654781af9d47f36f2dedacb0da48cda063d1",
+    "08.png": "70d48d20c6547b27c14591906ed06c1203b9a26d0e6fffc7a69198bda5a98416"
+   }
+  }
+ ]
+}

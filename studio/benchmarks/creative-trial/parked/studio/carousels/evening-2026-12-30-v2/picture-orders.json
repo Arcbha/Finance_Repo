@@ -1,0 +1,169 @@
+{
+ "orders": [
+  {
+   "slide": 3,
+   "page": "below",
+   "approach": "direction",
+   "medium": "Macro studio photograph",
+   "view": "Exactly level with the tops of the posts, very close",
+   "crop": "Only the upper ends of two steel posts are seen; the rule runs out of the left and right sides",
+   "setting": "A seamless pale aqua backdrop filling the frame to every edge",
+   "light": "Clean light from behind, so the thin gap glows",
+   "surface": "Brushed steel with fine machining lines",
+   "colour": "Backdrop pale aqua CDEFF2, left post violet 5A2A9C, right post marigold FFC02E, rule in dark steel",
+   "calm": "The even aqua backdrop above the rule",
+   "shows": "A straight unmarked steel rule lies level across the frame. The violet post on the left touches its underside. The marigold post on the right stands almost as tall and stops just short, with a thin sliver of light above it.",
+   "relations": [
+    "The left post touches the rule",
+    "The right post is slightly shorter and does not touch it",
+    "The rule is level"
+   ],
+   "visible": [
+    "two posts of nearly equal height",
+    "a thin gap above the marigold post"
+   ],
+   "never": [
+    {
+     "implies": "the stock fell sharply",
+     "so": "the marigold post stands upright and nearly reaches the rule"
+    },
+    {
+     "implies": "an exact measured difference",
+     "so": "the rule carries no marks or numbers"
+    }
+   ],
+   "ref": [],
+   "size": "1280x1600",
+   "position": "50% 50%",
+   "teaches": "The close was under the transaction price by a narrow margin, not a wide one."
+  },
+  {
+   "slide": 4,
+   "page": "between",
+   "approach": "direction",
+   "medium": "Fine-line engraving in the manner of security printing",
+   "view": "Three-quarter view from slightly above, at arm's length",
+   "crop": "The hand press is whole; the hand with coins enters from the left edge and is cut at the wrist",
+   "setting": "Plain full aqua ground, so the machine stands alone",
+   "light": "Built from line density, brighter at the upper left",
+   "surface": "Swelling engraved lines, cross-hatching, slight ink relief",
+   "colour": "Violet 3B1763 line on aqua 7FD6DE, coins and sheet border in marigold FFC02E",
+   "calm": "The open aqua around the press",
+   "shows": "An old iron hand press stands in the centre. From the left, an open hand holds four coins above an empty tray on the press. On the right, one fresh ornamental share sheet, blank in the middle, is halfway out of the press.",
+   "relations": [
+    "The coins are still in the hand, above the tray",
+    "The tray is empty",
+    "The share sheet is only halfway out"
+   ],
+   "visible": [
+    "a hand press",
+    "coins about to go in",
+    "a new sheet coming out"
+   ],
+   "never": [
+    {
+     "implies": "the money has already been paid",
+     "so": "the coins remain in the hand and the tray is empty"
+    },
+    {
+     "implies": "the bank prints currency",
+     "so": "the sheet is large and bordered like a certificate, with no portrait or value"
+    }
+   ],
+   "borrow": {
+    "from": "studio/artwork/bm-20261128-191440-shots-30/01.jpg",
+    "technique": "Models a solid form only with swelling banknote-style engraved lines in one ink",
+    "seen": "The iron body of the press and the hand are shaded entirely by violet engraved lines"
+   },
+   "ref": [
+    "studio/artwork/bm-20261128-191440-shots-30/01.jpg"
+   ],
+   "size": "1280x1600",
+   "position": "50% 50%",
+   "teaches": "Fresh equity capital means new shares are created and the money goes into the bank itself."
+  },
+  {
+   "slide": 5,
+   "page": "above",
+   "approach": "direction",
+   "medium": "Documentary-style colour photograph",
+   "view": "Over her shoulder at eye level, close",
+   "crop": "Her head is cut above the ear; her shoulder, forearm and the lower half of an open window are seen",
+   "setting": "A violet-painted wall with one open wooden window, filling the frame to every edge",
+   "light": "Soft daylight coming through the window from the right",
+   "surface": "Chalky wall paint, paper fibre, cotton weave",
+   "colour": "Wall violet 5A2A9C, her cotton sleeve aqua 7FD6DE, paper white, skin true to life",
+   "calm": "The shaded violet wall on the left",
+   "shows": "An older Indian woman stands on the near side of an open window. She holds one folded blank paper close to her chest with both hands. The window sill in front of her is empty.",
+   "relations": [
+    "The window is open",
+    "The paper is on her side of the sill",
+    "The sill is empty"
+   ],
+   "visible": [
+    "a shareholder with one paper",
+    "an open window",
+    "an empty sill"
+   ],
+   "never": [
+    {
+     "implies": "she has to sell or has already sold",
+     "so": "she holds the paper on her own side and nobody reaches for it"
+    },
+    {
+     "implies": "distress over savings",
+     "so": "her shoulders are relaxed and the light is gentle"
+    }
+   ],
+   "ref": [],
+   "size": "1280x1600",
+   "position": "50% 50%",
+   "teaches": "The open offer gives eligible public holders a choice; it does not take their shares."
+  },
+  {
+   "slide": 6,
+   "page": "bleed",
+   "approach": "direction",
+   "medium": "Handmade miniature model, photographed",
+   "view": "Directly from above",
+   "crop": "The table runs out of the right and bottom edges, so the full number of seats is not shown; five chairs are whole",
+   "setting": "A marigold floor filling the frame to every edge",
+   "light": "Low side light from the left with long soft shadows",
+   "surface": "Painted card, felt seats, small tool marks",
+   "colour": "Floor marigold FFC02E, table white, three chairs violet 5A2A9C, two chairs aqua 7FD6DE",
+   "calm": "The upper half is plain marigold floor",
+   "shows": "In the lower half, a long white boardroom table is seen from above, cut by the right and bottom edges. Five empty chairs line its upper side. Three are violet and stand together; two are aqua. The table top is bare.",
+   "relations": [
+    "Three of the five visible chairs are violet",
+    "Two of the five visible chairs are aqua",
+    "All five chairs are empty"
+   ],
+   "visible": [
+    "a boardroom table",
+    "more violet chairs than aqua ones",
+    "empty seats"
+   ],
+   "never": [
+    {
+     "implies": "the new directors have already taken their seats",
+     "so": "every chair is empty and the table is bare"
+    },
+    {
+     "implies": "the board has five seats",
+     "so": "the table continues past the edge of the frame"
+    }
+   ],
+   "ref": [],
+   "size": "1280x1600",
+   "position": "50% 50%",
+   "teaches": "Control of a bank is exercised at the board table, where the owner's nominees would outnumber the rest."
+  }
+ ],
+ "feeling": {
+  "plan": "accord",
+  "words": "",
+  "creative": "wait",
+  "agree": false,
+  "left_out": []
+ }
+}

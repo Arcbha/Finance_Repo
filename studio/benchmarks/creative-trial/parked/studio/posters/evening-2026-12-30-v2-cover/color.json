@@ -1,0 +1,161 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Yes Bank rose 2.41% to ₹21.71 but closed under the ₹22.1 transaction price: a bright, upward colour with a firm dark line across it, not a red alarm.",
+  "news": "The board approved a proposal for Sumitomo Mitsui Financial Group to go from 24.9% to 62%. Approved, not completed, so the mood is patient and open.",
+  "brand": "Editor bookmark 20261128-191440-shots-20: one black shape on a single saturated field with tone-on-tone halftone. The red is left behind because it would read as a loss.",
+  "sector": "Violet stands for the incoming owner, marigold for the bank and its price, aqua for the public shareholder's side.",
+  "moment": "Evening edition without dusk: a flat, warm marigold field, then deep violet pages with light type.",
+  "hook_word": "'below' in plum on marigold, about 5.9:1; 'approves' in light marigold on deep violet."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0008",
+   "p0461"
+  ],
+  "how": "p0008: the amber FFB703 is lightened to FFC02E for the cover field and its sky blue is turned to a clear aqua. p0461: the purple 982598 is deepened to plum 7A1277 for text and its midnight navy is pushed to violet 3B1763. The orange, teal and pink of the seeds are left out."
+ },
+ "theme": "marigold-violet-under-the-bar",
+ "accent": "#5A2A9C",
+ "accent_text": "#7A1277",
+ "accent_hi": "#FFC83D",
+ "counter": "#7FD6DE",
+ "counter_text": "#0B5563",
+ "counter_hi": "#B5EEF2",
+ "gain": "#0B6B4F",
+ "loss": "#A3162F",
+ "ground": [
+  "#FFC02E",
+  "#3B1763",
+  "#CDEFF2"
+ ],
+ "base": "#FFFFFF",
+ "type": "#1C1233",
+ "type_soft": "#4A3B66",
+ "scrim": "rgba(255,255,255,0.92)",
+ "hairline": "rgba(28,18,51,0.18)",
+ "roles": {
+  "marigold": {
+   "hex": "#FFC02E",
+   "role": "Cover a FIELD and slide 6 ground; also object paint for the bank and its existing seats. Dark ink only on it."
+  },
+  "deep_violet": {
+   "hex": "#3B1763",
+   "role": "Cover c silk, slides 2 and 8 ground. White or light marigold type only."
+  },
+  "violet": {
+   "hex": "#5A2A9C",
+   "role": "The incoming owner as object paint, and slide 5 ground with white type."
+  },
+  "aqua": {
+   "hex": "#7FD6DE",
+   "role": "Slide 4 ground and object paint for the shareholder's side; dark ink on it."
+  },
+  "plum": {
+   "hex": "#7A1277",
+   "role": "The tension word and accents on marigold, aqua and white."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1C1233",
+  "wordmark": "#1C1233",
+  "date": "#1C1233",
+  "note": "Ink chrome on marigold, aqua and white. White chrome on cover c and on slides 2, 5 and 8. No box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#CDEFF2",
+   "#FFFFFF"
+  ],
+  "type": "#1C1233",
+  "type_soft": "#4A3B66",
+  "accent_role": "7A1277 for the tension word and key terms",
+  "counter_role": "0B6B4F for rises, A3162F for falls",
+  "hairline": "rgba(28,18,51,0.18)"
+ },
+ "seedream": "Hand-pulled two-colour screenprint, one solid black silhouette on a flat marigold field, coarse tone-on-tone halftone dots, crisp cut edges, slight ink grain, no text, no letters, no logos",
+ "seedream_c": "Natural-light still-life photograph from directly above, deep violet silk filling the frame, enamelled steel cash box, soft window light, real fabric weave, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FFC02E",
+    "accent": "#7A1277",
+    "type": "#1C1233",
+    "type_soft": "#4A3B66"
+   },
+   "note": "cover a: marigold field, black silhouette, ink type. cover c: deep violet silk, white type, light marigold tension word."
+  },
+  "2": {
+   "palette": {
+    "ground": "#3B1763",
+    "accent": "#FFC83D"
+   },
+   "type": "#FFFFFF",
+   "type_soft": "#E3D6F5"
+  },
+  "3": {
+   "palette": {
+    "ground": "#CDEFF2",
+    "accent": "#7A1277"
+   },
+   "type": "#1C1233",
+   "type_soft": "#4A3B66"
+  },
+  "4": {
+   "palette": {
+    "ground": "#7FD6DE",
+    "accent": "#4A1A7D"
+   },
+   "type": "#1C1233",
+   "type_soft": "#3A2C55"
+  },
+  "5": {
+   "palette": {
+    "ground": "#5A2A9C",
+    "accent": "#FFC83D"
+   },
+   "type": "#FFFFFF",
+   "type_soft": "#EADFFA"
+  },
+  "6": {
+   "palette": {
+    "ground": "#FFC02E",
+    "accent": "#7A1277"
+   },
+   "type": "#1C1233",
+   "type_soft": "#4A3B66"
+  },
+  "7": {
+   "palette": {
+    "ground": "#FFFFFF",
+    "accent": "#7A1277"
+   },
+   "type": "#1C1233",
+   "type_soft": "#4A3B66"
+  },
+  "8": {
+   "palette": {
+    "ground": "#3B1763",
+    "accent": "#FFC83D"
+   },
+   "type": "#FFFFFF",
+   "type_soft": "#E3D6F5"
+  }
+ },
+ "rhythm": "1 marigold · 2 deep violet · 3 pale aqua · 4 full aqua · 5 violet · 6 marigold · 7 white · 8 deep violet",
+ "rejected": "The pinks of the last four covers, petrol with tangerine, brick bars, cobalt with lime, and the bookmark's red, which would read as a loss on a day the stock rose.",
+ "approved": [
+  "#FFC02E",
+  "#3B1763",
+  "#5A2A9C",
+  "#7FD6DE",
+  "#CDEFF2",
+  "#7A1277",
+  "#FFC83D",
+  "#1C1233",
+  "#FFFFFF"
+ ],
+ "madeBy": "creative-director"
+}

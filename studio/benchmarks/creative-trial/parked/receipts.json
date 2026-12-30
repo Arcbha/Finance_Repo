@@ -1,0 +1,444 @@
+{
+ "studio/carousel-usage.json": {
+  "build-20261230-205034-evening-2026-12-30-v2:1": {
+   "at": "2026-12-30T21:10:06+05:30",
+   "slug": "evening-2026-12-30",
+   "title": "Yes Bank shares close below deal price",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "failed",
+   "measurements": [
+    {
+     "model": "claude-other",
+     "session_pct": 0.0,
+     "tokens": null,
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 0.0,
+      "account": "main",
+      "outcome": "limited"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 29809,
+     "session_pct": 2.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 0,
+      "cache_write": 15699,
+      "output": 14108
+     },
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 2.0,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 13893,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 649,
+      "cache_write": 12697,
+      "output": 545
+     },
+     "attempt": {
+      "turns": 1,
+      "minutes": 0.1,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "sol",
+     "tokens": 11655,
+     "session_pct": null,
+     "tokens_partial": false,
+     "attempt": {
+      "input": 6480,
+      "cache_read": 2816,
+      "output": 2359,
+      "reasoning": 136,
+      "turns": 1,
+      "tool_calls": 0
+     },
+     "role": "editorial-coordinator"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "window-reset"
+    },
+    {
+     "model": "deepseek",
+     "tokens": 13151,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 4,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 7347,
+      "output": 3116,
+      "cache_read": 2688,
+      "cache_write": 0
+     },
+     "per_stage": []
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "cover",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.028,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:06:48.618549+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "cover",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.028,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:07:12.818669+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:08:08.788698+05:30",
+     "slide_number": 3
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:08:24.657850+05:30",
+     "slide_number": 4
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:08:43.067962+05:30",
+     "slide_number": 5
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:09:02.353350+05:30",
+     "slide_number": 6
+    }
+   ],
+   "commit": "201005b0d4",
+   "engine": "35877b8fc0",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "37_open_direction",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  }
+ },
+ "studio/model-usage/2026-12.json": {
+  "build-20261230-205034-evening-2026-12-30-v2:1": {
+   "at": "2026-12-30T21:10:06+05:30",
+   "slug": "evening-2026-12-30",
+   "title": "Yes Bank shares close below deal price",
+   "kind": "carousel",
+   "process": "evening",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "failed",
+   "measurements": [
+    {
+     "model": "claude-other",
+     "session_pct": 0.0,
+     "tokens": null,
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 0.0,
+      "account": "main",
+      "outcome": "limited"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 29809,
+     "session_pct": 2.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 0,
+      "cache_write": 15699,
+      "output": 14108
+     },
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 2.0,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 13893,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 649,
+      "cache_write": 12697,
+      "output": 545
+     },
+     "attempt": {
+      "turns": 1,
+      "minutes": 0.1,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "sol",
+     "tokens": 11655,
+     "session_pct": null,
+     "tokens_partial": false,
+     "attempt": {
+      "input": 6480,
+      "cache_read": 2816,
+      "output": 2359,
+      "reasoning": 136,
+      "turns": 1,
+      "tool_calls": 0
+     },
+     "role": "editorial-coordinator"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "window-reset"
+    },
+    {
+     "model": "deepseek",
+     "tokens": 13151,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 4,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 7347,
+      "output": 3116,
+      "cache_read": 2688,
+      "cache_write": 0
+     },
+     "per_stage": []
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "cover",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.028,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:06:48.618549+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "cover",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.028,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:07:12.818669+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:08:08.788698+05:30",
+     "slide_number": 3
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:08:24.657850+05:30",
+     "slide_number": 4
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:08:43.067962+05:30",
+     "slide_number": 5
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T21:09:02.353350+05:30",
+     "slide_number": 6
+    }
+   ],
+   "commit": "201005b0d4",
+   "engine": "35877b8fc0",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "37_open_direction",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  }
+ }
+}

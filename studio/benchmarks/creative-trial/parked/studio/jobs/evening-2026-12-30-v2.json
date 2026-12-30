@@ -1,0 +1,50 @@
+{
+  "id": "evening-2026-12-30-v2",
+  "started": "2026-12-30T15:26:44Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-30T15:26:44Z",
+      "note": "/evening 2026-12-30"
+    }
+  ],
+  "command": "/evening 2026-12-30",
+  "pipeline": "carousel",
+  "status": "open",
+  "stage": "start",
+  "updated": "2026-12-30T15:26:44Z",
+  "branch": "claude/project-thread-1kyqit",
+  "where": "github",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": null,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.1
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 14653,
+      "cache_read": 649,
+      "cache_write": 28396,
+      "total": 43702
+    },
+    "minutes": 2.1,
+    "failovers": 1,
+    "finished": "2026-12-30T15:31:16+00:00",
+    "kind": "evening"
+  }
+}
