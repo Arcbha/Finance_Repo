@@ -72,3 +72,14 @@ Two preflight blockers for the insurance trial. Submit a new revision with exact
 2. cover_assess.clip_refused returns immediately with 40 off. Separate motion safety from concept scoring. Require exact rendered still approval, named benefit and safe motion before Seedance even under 39 alone, or disable paid motion for this trial. Test missing, stale and unsafe records with zero clip requests. No extra calls.
 
 No clearance by timeout. Return preflight evidence only, no further Yes Bank purchases.
+
+## TRIAL · Revision 6 · Cycle 2 preflight · HOLD
+
+Reviewed c24d4d5abb8c893adb5f2685c92946f8ed0c5e81. VISUAL preflight passes for a still. Switch 39 checks the exact still independently of 40 and paid clips are disabled. COPY offline verdict unchanged. The $0.40 cycle and $0.60 night limits including $0.194 prior spend are wired in. The rehearsal shows a $0.028 request refused with $0.022 left.
+
+Two gaps remain before a paid start.
+
+1. spend_guard.held opens the ledger with a+ and silently creates an empty one if lost. Receipts cannot restore an unanswered request. Initialise once on a genuinely fresh post, require a valid existing ledger on resume and subsequent calls, and verify the parked ledger against its checkpoint. Test deletion, empty/truncated content and restoring a stale copy after an unsettled purchase. Each must send zero requests. The current travel test only checks that a file was copied.
+2. MODEL reservations are historical estimates. At 139,000 consumed, Opus can reserve 30,000 and use 32,000, breaking 170,000. Bound total input and output including follow-ups, enforce per-call limits or stop if the remaining maximum cannot be guaranteed. Include a boundary test with an oversized request and retries. Confirm the actual timeout fits the remaining window before launch.
+
+Return offline proof on the runnable SHA. No paid clearance by timeout or further Yes Bank work. Keep existing cutoff.
