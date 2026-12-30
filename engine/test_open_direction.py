@@ -229,3 +229,18 @@ def test_time_runs_from_left_to_right():
     names = lambda *x: [g[0] for g in P.earliest_first([(n, "1", 1.0, "") for n in x])]  # noqa: E731
     assert names("FY26", "a year earlier") == ["a year earlier", "FY26"] and names("previous year", "FY26") == ["previous year", "FY26"]
     assert names("FY26", "FY17", "FY25") == ["FY17", "FY25", "FY26"] and names("airports built", "no flights") == ["airports built", "no flights"]
+
+
+def test_a_drawn_slide_3_says_what_stands_behind_its_words(monkeypatch, tmp_path):
+    """the rehearsals of tax and banking both stopped before the render: gate "Follow on slide 3" asks for `art`, and a page of figures orders none (E-642)"""
+    d = tmp_path / "studio/carousels/x"
+    d.mkdir(parents=True)
+    monkeypatch.setattr(D, "ROOT", tmp_path)
+    monkeypatch.setattr(D, "on", lambda name, slug: name == D.INNER)
+    monkeypatch.setattr(D, "chosen", lambda slug: ({}, None))
+    monkeypatch.setattr(D, "settings", lambda *a: {3: {"job": "SCALE", "html": "<p>1</p>", "labels": ["1"]}})
+    for open_, want in ((True, "No picture: code draws the slide's own figures as the page"), (False, None)):
+        monkeypatch.setattr(D, "is_open", lambda slug: open_)
+        spec = {"slides": [{}, {}, {"heading": "x"}, {}]}
+        D.prepare("x", spec)
+        assert spec["slides"][2].get("art") == want

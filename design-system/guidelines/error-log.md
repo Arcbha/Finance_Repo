@@ -4277,3 +4277,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule (switch 33): rupees of one post stand in one measure (₹1 trillion = ₹1 lakh crore), only when its confirmed facts mix them, with the source's words kept in `as_written`; a sentence in which the source limits its figures by a date is a fact of its own;
   a holding period of one year names the shares or funds it covers. A chart of periods runs from the earliest on the left (switch 37). A cover whose picture fills the page is not measured against the palette's first ground, only against its picture.
 - Check: engine/test_source_notes.py, engine/test_open_direction.py.
+
+## E-642 · 2026-12-30 · A page of figures on slide 3 stopped the build before the render
+- Symptom: the offline rehearsals of the tax and banking posts both ended at "slide 3 has no `art`": the gate asks what stands behind slide 3's words, and a page code draws orders no picture.
+- Rule: with switch 37 a drawn slide 3 records that code draws its own figures or words as the page.
+- Check: engine/test_open_direction.py; found by engine/rehearse.py before any purchase.

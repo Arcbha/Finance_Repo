@@ -516,6 +516,8 @@ def prepare(slug, spec, nums=None):
             continue
         if g.get("html") and s.get("drawn") != g["job"]:
             s["drawn"], s["medium"] = g["job"], "chart"
+            if n == 3 and not s.get("art") and is_open(slug):          # gate "Follow on slide 3" asks what stands behind its words; no picture is ordered for this page
+                s["art"] = f"No picture: code draws the slide's own {'figures' if g['job'] in ('SCALE', 'CHART', 'NUMERAL') else 'words'} as the page"
             s["labels"] = g["labels"] if "labels" in g else drawn_words(g["html"])          # what the drawing prints is part of the slide's script (gate "Script words only")
             done.append(f"slide {n}: {g['job']} drawn by code, no picture is bought")
         elif g.get("why"):
