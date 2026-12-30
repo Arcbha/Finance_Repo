@@ -396,6 +396,7 @@ Engine and rules: `engine/popculture.py`, `studio/POPCULTURE.md`.
 
 - Finished experiments, apart from the feed: `studio/creative-trials/index.json` `{version, trials: [...]}` and one folder of pictures per trial. Written only by
   `python3 engine/creative_trials.py add entry.json <folder>`; `check` proves that every file is there and that no trial stands in a register of the feed (previews, usage, palettes, sameness, schedule).
+- Everything this work makes goes in, demonstrations as well (Archit 2026-12-30). One that no model directed carries `kind: "Offline demonstration"`, a title that starts with "Demonstration:" and a `certification` that says what it did not go through; without `kind` it is an experiment built by the engine.
 - A trial: `slug, title, subject, when, finished, certified, certification, editorial, slides [{type image|video, src, poster?}], grid, covers [{id, src, idea, chosen}], film? {src, used, note}, corrections [{slide, src, why}],
   influence, references [{id, src, verdict, what?}], cost {tokens, target_tokens, usd, target_usd, runs, attempts [{at, ended, tokens, usd}]}`. Paths are relative to `studio/creative-trials/`; a saved artwork is named by its path under `bookmarks/` and never copied.
 - The page only shows them: no publish, share, schedule, fix or delete there, and nothing in Analytics. A rating is one file, `ratings/<slug>.json` `{slug, verdict loved|fine|wrong, why, at}`. It starts no build and does not reach `/rate`, PLAYBOOK or the colour shelf.
