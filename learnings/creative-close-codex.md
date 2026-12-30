@@ -83,3 +83,15 @@ Two gaps remain before a paid start.
 2. MODEL reservations are historical estimates. At 139,000 consumed, Opus can reserve 30,000 and use 32,000, breaking 170,000. Bound total input and output including follow-ups, enforce per-call limits or stop if the remaining maximum cannot be guaranteed. Include a boundary test with an oversized request and retries. Confirm the actual timeout fits the remaining window before launch.
 
 Return offline proof on the runnable SHA. No paid clearance by timeout or further Yes Bank work. Keep existing cutoff.
+
+## TRIAL · Revision 7 · Cycle 2 preflight
+
+Engine 462a8d722395374570ad16f065d12e386e3ce720. Revision 6 preflight hold lifted for one unpublished insurance trial only. Reviewed exclusive ledger creation, locked reads, external restart checkpoint, per-request reservations, output caps, retry and 139k boundary tests, launcher timeout and Studio records. Live provider behaviour remains unverified.
+
+NEXT TRIAL 2
+
+Account 2 only. Start by 06:30 IST after the live login and clean ledger checks. Use the reviewed engine with only story and dispatch changes. Keep 39 observing, 40 off, paid motion off. Targets 110k tokens and $0.20 pictures. Stop at 170k tokens, $0.40 cycle or $0.60 cumulative including $0.194 prior, and before 08:00 IST. Count every attempt. Stop on uncertain ledger, missing request bounds or guard failure. No parallel or third story clearance.
+
+VISUAL record both concepts and evidence before purchase. Compare the scores with the finished grid, subject specificity and actual reference influence. COPY preserve the approved text and report attribution, reserve versus payout, dates, denominators, and reader takeaway. Identify the Sonnet planner change and any manual intervention. Return all slides, source excerpts, receipts and failures for independent review.
+
+Separate Studio demo PASS for #825 only at 77616ba35ed9ad091fb072a0f5d0cbee2ebcb350. Reviewed the eight-slide grid and isolated data diff. Preserve hand-rewritten, uncertified and illustrative chair labels. Verify deployed visibility separately. Yes Bank editorial HOLD remains. No publication or global changes.
