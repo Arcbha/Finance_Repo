@@ -457,11 +457,16 @@ def described_once(spec, todo=None):
 
 
 # ------------------------------------------------------------------ what a deal still needs
-DEAL = re.compile(r"(?i)\b(?:sell(?:s|ing)?\b[^.;]{0,60}?\b(?:subsidiary|arm|unit|division|stake)|agree[ds]? (?:on \d{1,2} \w+(?: \d{4})? )?to (?:buy|acquire|sell|merge|take)|to (?:buy|acquire|merge)|acquisition|acquir\w+|merger|share purchase agreement|stake sale|takeover|demerger)\b")
+DEAL = re.compile(r"(?i)\b(?:sell(?:s|ing)?\b[^.;]{0,60}?\b(?:subsidiary|arm|unit|division|stake)|agree[ds]? (?:on \d{1,2} \w+(?: \d{4})? )?to (?:buy|acquire|sell|merge|take)|to (?:buy|acquire|merge)|acquisition|acquir\w+|merger|share purchase agreement|stake sale|takeover|demerger|amalgamat\w+|open offer|"
+                  # Yes Bank and SMBC, "increase its stake from 24.9% to 62%" and "to own 62% stake": no deal by the words above, and no slide said it still needs approvals (E-661)
+                  r"(?:raise|raising|increase|increasing|lift|lifting) (?:its|their) (?:stake|holding|shareholding)|to own (?:an? )?\d[\d.]*% (?:stake|of))\b")
 NEEDS = re.compile(r"(?i)\b(?:subject to|conditional (?:on|upon)|pending|awaits?|awaiting|needs?|requires?)\b[^.;]{0,120}?\b(?:approvals?|clearances?|closing conditions|conditions precedent|authori[sz]ations?|"
                    r"consents?|nod)\b")
 SAID = re.compile(r"(?i)\b(?:approv\w+|clearances?|conditions?|authori[sz]\w+|consents?|regulators?|nod|subject to)\b")
 QUOTED = re.compile(r"^(?:the company (?:further |also )?said that |it (?:further |also )?said that |what .*?\? )", re.I)
+
+
+OWN_BOARD = re.compile(r"(?i)\bboard\b[^.;]{0,40}?\bapprov\w+|\bboard-approved\b|\bapprov\w+ by (?:the|its) board\b")          # the seller's own yes is not the approval that is missing
 
 
 def condition_sentences(texts):
@@ -507,7 +512,7 @@ def condition(slides, pack):
     """a post that tells a deal says once what it still needs"""
     need = next((r for r in pack.values() if r.get("status", "OK") == "OK" and r.get("needs")), None)
     lines = [str(x) for s in slides[:-1] for k in ("title", "heading", "dek", "copy", "bullets", "items", "rows") for x in (s.get(k) if isinstance(s.get(k), list) else [s.get(k)]) if x]
-    if not need or not any(DEAL.search(x) for x in lines) or any(SAID.search(x) for x in lines):
+    if not need or not any(DEAL.search(x) for x in lines) or any(SAID.search(OWN_BOARD.sub("", x)) for x in lines):
         return ""
     return f"the deal still needs something and no slide says so: fact {need['id']} (“{need['needs'][:140]}”)"
 
@@ -520,6 +525,8 @@ SHORT = re.compile(r"\b((?i:subject to|conditional (?:on|upon)|pending|awaiting)
 def short_condition(line):
     """the source's words in one short sentence: "The deal is still subject to regulatory and contractual approvals." """
     m = SHORT.search(line or "")
+    if not m and (n := re.search(r"\b(?:requires?|needs?)\s+((?:(?!\b(?:its|their|the)\b)[\w'’-]+\s+){0,5}?(?:approvals?|clearances?|consents?))\b", line or "")):
+        return f"The deal still needs {n[1]}."
     return f"The deal is still {m[1].lower()} {m[2]}{' and ' + m[3] if m[3] else (m[4] or '').rstrip()}.".replace("still pending", "still waiting for").replace("still awaiting", "still waiting for") if m else ""
 
 

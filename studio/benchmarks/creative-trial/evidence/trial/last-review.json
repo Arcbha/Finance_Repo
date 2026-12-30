@@ -1,0 +1,146 @@
+{
+ "at": "2026-12-30T17:26:23+00:00",
+ "score": 4,
+ "what": "Japan's Sumitomo Mitsui group, which owns 24.9% of Yes Bank, has a board-approved proposal to take its stake to 62%, and Yes Bank shares closed at ₹21.71, just below the ₹22.1 deal price.",
+ "why": "The Japanese group wants majority ownership, with its banking arm SMBC putting fresh money into Yes Bank and becoming its promoter, or controlling owner.",
+ "soWhat": "As an investor, I see that Yes Bank may get a foreign controlling owner and a large capital infusion, and that the market price is slightly under the ₹22.1 deal price.",
+ "confusions": [],
+ "repeats": [
+  {
+   "slides": [
+    2,
+    4
+   ],
+   "figure": "₹53,180 crore / $5.7 billion",
+   "why": "The same fresh money from SMBC is told on slide 2 in rupees and again on slide 4 in dollars, with little new beyond the currency and 'up to'."
+  }
+ ],
+ "desk": {
+  "rule": "I checked confirmed wording hardest; slide 7's 'most board seats' misstated F08, and slide 2 overstated approval.",
+  "figures": [
+   {
+    "slide": 1,
+    "figure": "30 December",
+    "fact": "none",
+    "ok": true
+   },
+   {
+    "slide": 1,
+    "figure": "₹22.1",
+    "fact": "F04",
+    "ok": true
+   },
+   {
+    "slide": 1,
+    "figure": "2.41%",
+    "fact": "F04",
+    "ok": true
+   },
+   {
+    "slide": 1,
+    "figure": "₹21.71",
+    "fact": "F04",
+    "ok": true
+   },
+   {
+    "slide": 5,
+    "figure": "26%",
+    "fact": "F03",
+    "ok": true
+   },
+   {
+    "slide": 2,
+    "figure": "62%",
+    "fact": "F01",
+    "ok": true
+   },
+   {
+    "slide": 2,
+    "figure": "24.9%",
+    "fact": "F01",
+    "ok": true
+   },
+   {
+    "slide": 2,
+    "figure": "₹53,180 crore",
+    "fact": "F01",
+    "ok": true
+   },
+   {
+    "slide": 3,
+    "figure": "₹21.71",
+    "fact": "F04",
+    "ok": true
+   },
+   {
+    "slide": 3,
+    "figure": "2.41%",
+    "fact": "F04",
+    "ok": true
+   },
+   {
+    "slide": 3,
+    "figure": "₹22.1",
+    "fact": "F04",
+    "ok": true
+   }
+  ],
+  "fixes": [
+   {
+    "slide": 3,
+    "change": "Replace the dek with the earlier rescue as comparison, and tie the deal price to the stake plan.",
+    "set": {
+     "dek": "Yes Bank once nearly collapsed and was rescued by a State Bank of India-led group.",
+     "body": [
+      "Stock closed at ₹21.71 on Wednesday, up 2.41%.",
+      "The stake plan's deal price is ₹22.1 a share.",
+      "Japan's SMBC would become Yes Bank's promoter, or controlling owner."
+     ]
+    }
+   }
+  ],
+  "clearer": [
+   {
+    "slide": 4,
+    "set": {
+     "body": [
+      "In dollars, SMBC's planned fresh equity is up to $5.7 billion.",
+      "It will also merge its four Indian branches into Yes Bank."
+     ]
+    }
+   }
+  ],
+  "slide3": "Purple post touches a level ruler, shorter marigold post leaves a thin glowing gap, and all text reads fully.",
+  "pictures": [
+   {
+    "slide": 3,
+    "saw": "One level ruler, two posts: purple touching, marigold slightly short",
+    "match": "match",
+    "point": "kept"
+   }
+  ],
+  "voice": "PASS",
+  "verdict": "FIX",
+  "why": "Figures and dates check out, but slide 3 adds no new comparison or mechanism beyond the cover."
+ },
+ "freshness": {
+  "elements": [
+   "black silhouette woman reaching up to a level bar, lower half of cover",
+   "halftone dotted hill behind the figure, cover",
+   "cover headline stack over art split by a heavy rule",
+   "two-row data list with labels, large values and thin rules, slide 2",
+   "two stepped magnitude blocks with large percentages, foot of slide 2",
+   "headline over a three-row list block on a light ground, slide 3",
+   "two upright blocks under a level bar, low picture band, slide 3",
+   "picture band low on the slide under headline and text, slide 3 pair",
+   "engraved hand press with coins and a printed sheet, middle band, slide 4",
+   "woman reading a folded paper beside an open window, photo band, slide 5",
+   "miniature chairs along a tabletop, lower half, slide 6",
+   "inset dark panel of three side-ruled statements, slide 7",
+   "two upright bevelled posts side by side, middle picture band"
+  ],
+  "resting_hits": [],
+  "verdict": "PASS",
+  "why": "The paired posts show no resting element and do not repeat anything on the recent sheet."
+ }
+}

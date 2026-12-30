@@ -4368,3 +4368,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: slide 3's new picture showed the gap exactly as ordered, but the low strip was cut at the quiet middle: two posts under nothing, and the review called the point lost.
 - Rule (orders of switch 30 only): when an order speaks of a touch, a gap or a height against a line, the cut keeps the picture's one full-width line inside, a quarter to seven tenths down the box.
 - Check: engine/test_close_trial.py.
+
+## E-660 · 2026-12-30 · A trial's running total left out the runs that were parked straight after they ended
+- Symptom: evening-2026-12-30-v2 used 159,487 tokens over five runs; the tool said 132,492 over three. The total counts runs that have a request file, and `build.py park` skipped the newest one.
+- Rule: every request of the post is parked, so the limit is checked against all of its runs.
+- Check: engine/test_trial_workflow.py.
+
+## E-661 · 2026-12-30 · A deal told without the approvals it still needs
+- Symptom: Yes Bank's article says "The latest transaction will require regulatory and shareholder approvals". No slide of evening-2026-12-30-v2 says it, and the reader and the desk passed over it. The rule for this exists, but "increase its stake" and "to own 62% stake" were no deal to it, and "the board approved" would have counted as the missing approval.
+- Rule (every post): a raised stake, an amalgamation and an open offer are deals; a board's own approval does not answer what is still needed; the short line reads "The deal still needs regulatory and shareholder approvals."
+- Check: engine/test_close_trial.py.

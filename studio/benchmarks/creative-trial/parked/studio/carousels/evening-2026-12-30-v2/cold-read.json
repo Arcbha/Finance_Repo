@@ -1,34 +1,20 @@
 {
-  "export": "4502220794f95bcdb237539d2b90b2466be9c248fb621261811a461bba8b2af8",
+  "export": "0e441f23dc6f39cf54c88d45507c12d8e8043c642f12bd761d7f7d3a4299fc39",
   "reader": "sonnet",
-  "at": "2026-12-30T17:08:14+00:00",
-  "what": "Yes Bank's stock rose 2.41% to ₹21.71 on Wednesday but still closed below the ₹22.1 a share set in the Japanese group SMBC's deal to buy into the bank.",
-  "why": "The slides show the close is below because ₹21.71 is less than ₹22.1, and give no reason why the market priced it lower; the deal itself brings Yes Bank fresh money and gives SMBC a larger stake.",
-  "soWhat": "As an investor, I see that the market price is still slightly under the deal price, and that eligible public shareholders will get an offer to sell shares to SMBC.",
+  "at": "2026-12-30T17:26:23+00:00",
+  "what": "Japan's Sumitomo Mitsui group, which owns 24.9% of Yes Bank, has a board-approved proposal to take its stake to 62%, and Yes Bank shares closed at ₹21.71, just below the ₹22.1 deal price.",
+  "why": "The Japanese group wants majority ownership, with its banking arm SMBC putting fresh money into Yes Bank and becoming its promoter, or controlling owner.",
+  "soWhat": "As an investor, I see that Yes Bank may get a foreign controlling owner and a large capital infusion, and that the market price is slightly under the ₹22.1 deal price.",
   "score": 4,
-  "confusions": [
-    {
-      "slide": 3,
-      "line": "The transaction price belongs to Sumitomo Mitsui Financial Group’s stake proposal",
-      "why": "\"Transaction price belongs to\" a \"stake proposal\" is stiff wording, and I had to work out that it just means the ₹22.1 deal price named on the cover."
-    }
-  ],
+  "confusions": [],
   "repeats": [
     {
       "slides": [
         2,
-        3
+        4
       ],
-      "figure": "Board approval of the stake proposal",
-      "why": "Slide 2 already says the board backed and approved the proposed stake, and slide 3 says it again with nothing new."
-    },
-    {
-      "slides": [
-        3,
-        3
-      ],
-      "figure": "Close below ₹22.1",
-      "why": "The third bullet only restates the slide 3 headline, and the first two bullets already show it."
+      "figure": "₹53,180 crore / $5.7 billion",
+      "why": "The same fresh money from SMBC is told on slide 2 in rupees and again on slide 4 in dollars, with little new beyond the currency and 'up to'."
     }
   ],
   "desk": {
@@ -59,6 +45,30 @@
         "ok": true
       },
       {
+        "slide": 5,
+        "figure": "26%",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "62%",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "24.9%",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "₹53,180 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
         "slide": 3,
         "figure": "₹21.71",
         "fact": "F04",
@@ -75,55 +85,45 @@
         "figure": "₹22.1",
         "fact": "F04",
         "ok": true
-      },
-      {
-        "slide": 5,
-        "figure": "26%",
-        "fact": "F03",
-        "ok": true
       }
     ],
     "fixes": [
       {
         "slide": 3,
-        "change": "Replace the repeated approval and below-price lines with what the deal does to SMBC's role.",
+        "change": "Replace the dek with the earlier rescue as comparison, and tie the deal price to the stake plan.",
         "set": {
-          "dek": "The deal price comes from Sumitomo Mitsui Financial Group’s plan to raise its stake.",
+          "dek": "Yes Bank once nearly collapsed and was rescued by a State Bank of India-led group.",
           "body": [
             "Stock closed at ₹21.71 on Wednesday, up 2.41%.",
-            "Deal price set at ₹22.1 per share.",
-            "SMBC, its banking arm, would become Yes Bank’s promoter, or controlling owner."
+            "The stake plan's deal price is ₹22.1 a share.",
+            "Japan's SMBC would become Yes Bank's promoter, or controlling owner."
           ]
-        }
-      },
-      {
-        "slide": 2,
-        "change": "Say the board approved a proposal, since the stake has yet to be raised.",
-        "set": {
-          "dek": "Japan’s Sumitomo Mitsui Financial Group owns 24.9%. The board approved a proposal for majority ownership."
         }
       }
     ],
-    "clearer": [],
-    "question": {
-      "slide": 3,
-      "understood": true,
-      "missing": "none",
-      "kind": "minor"
-    },
-    "slide3": "Purple and marigold posts, cropped with no rule visible, sit between fully readable bullets and follow line.",
+    "clearer": [
+      {
+        "slide": 4,
+        "set": {
+          "body": [
+            "In dollars, SMBC's planned fresh equity is up to $5.7 billion.",
+            "It will also merge its four Indian branches into Yes Bank."
+          ]
+        }
+      }
+    ],
+    "slide3": "Purple post touches a level ruler, shorter marigold post leaves a thin glowing gap, and all text reads fully.",
     "pictures": [
       {
-        "slide": 1,
-        "saw": "One woman reaching up, one level bar, clear small gap above fingertips",
+        "slide": 3,
+        "saw": "One level ruler, two posts: purple touching, marigold slightly short",
         "match": "match",
-        "point": "kept",
-        "borrowed": "clear"
+        "point": "kept"
       }
     ],
     "voice": "PASS",
     "verdict": "FIX",
-    "why": "Slide 3 repeats the cover without adding anything, and slide 2 overstates what the board approved."
+    "why": "Figures and dates check out, but slide 3 adds no new comparison or mechanism beyond the cover."
   },
   "freshness": {
     "elements": [
@@ -147,18 +147,15 @@
   },
   "recheck": {
     "slides": [
-      1,
+      2,
       3
     ],
-    "own": [
-      5
-    ],
-    "first": "1747c8b96b28b9ea"
+    "first": "4502220794f95bcd"
   },
   "files": {
     "01.png": "7bd2a4191dd56423164a325c690ce77593cff187b8123350ebd912f1c36aae9f",
-    "02.png": "c3688d828435809f01c84caec658d0f67861e8cf6cdc82b450ac02d5be674c23",
-    "03.png": "9663d2df0654f26577fa127e3b5fe95f09ebc0a6ba5321d5a696f9d83413c639",
+    "02.png": "f3df2fbb30f62ac65302969703f0a32d9b1ae3941b48b14bdd8817a0a96887dd",
+    "03.png": "84128cb5ac698c63de61df383d177a41046821d2d0b312e98badacdf6205a9d8",
     "04.png": "1bf8d1967a1c16b37c8bcaa2fbcc88d0a7409aa4d816ad7dd1e1803156cbbacf",
     "05.png": "d8bb9f46b46830a88209ecc6d750aac096026de9d28eb699f5eb7c1aa0ef9543",
     "06.png": "635928eb581acdaec16760b6aabc0c9a8edc964a7b45c6ec035f6df1d53f9319",

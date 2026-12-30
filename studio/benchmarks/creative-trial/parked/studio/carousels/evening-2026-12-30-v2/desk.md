@@ -36,3 +36,15 @@ Why: Slide 3 repeats the cover without adding anything, and slide 2 overstates w
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 3 fixes
+
+## Final · combined review (2026-12-30T17:26:25+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 0e441f23dc6f39cf
+
+- Fix slide 3: Replace the dek with the earlier rescue as comparison, and tie the deal price to the stake plan.
+
+Why: Figures and dates check out, but slide 3 adds no new comparison or mechanism beyond the cover.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

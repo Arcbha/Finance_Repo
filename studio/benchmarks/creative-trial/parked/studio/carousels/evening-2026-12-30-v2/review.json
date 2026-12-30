@@ -1,31 +1,16 @@
 {
  "slug": "evening-2026-12-30-v2",
- "export": "4502220794f95bcd",
+ "export": "0e441f23dc6f39cf",
  "defects": [
   {
-   "slide": 2,
-   "area": "desk",
-   "what": "Say the board approved a proposal, since the stake has yet to be raised."
-  },
-  {
-   "slide": 3,
-   "area": "reader",
-   "what": "“The transaction price belongs to Sumitomo Mitsui Financial Group’s stake proposal”: \"Transaction price belongs to\" a \"stake proposal\" is stiff wording, and I had to work out that it just means the ₹22.1 deal price named on the cover."
-  },
-  {
-   "slide": 3,
-   "area": "repeat",
-   "what": "Board approval of the stake proposal told on slides [2, 3]: Slide 2 already says the board backed and approved the proposed stake, and slide 3 says it again with nothing new."
-  },
-  {
-   "slide": 3,
-   "area": "repeat",
-   "what": "Close below ₹22.1 told on slides [3, 3]: The third bullet only restates the slide 3 headline, and the first two bullets already show it."
-  },
-  {
    "slide": 3,
    "area": "desk",
-   "what": "Replace the repeated approval and below-price lines with what the deal does to SMBC's role."
+   "what": "Replace the dek with the earlier rescue as comparison, and tie the deal price to the stake plan."
+  },
+  {
+   "slide": 4,
+   "area": "repeat",
+   "what": "₹53,180 crore / $5.7 billion told on slides [2, 4]: The same fresh money from SMBC is told on slide 2 in rupees and again on slide 4 in dollars, with little new beyond the currency and 'up to'."
   }
  ]
 }

@@ -15,10 +15,11 @@ Elements:
 - woman reading a folded paper beside an open window, photo band, slide 5
 - miniature chairs along a tabletop, lower half, slide 6
 - inset dark panel of three side-ruled statements, slide 7
+- two upright bevelled posts side by side, middle picture band
 
 Resting hits:
 - none
 
-Why: No resting element returns; the closing follow slide is fixed chrome, and the pictures are new.
+Why: The paired posts show no resting element and do not repeat anything on the recent sheet.
 
 Verdict: PASS

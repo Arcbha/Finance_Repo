@@ -1,0 +1,491 @@
+{
+ "post": "evening-2026-12-30-v2",
+ "compared_with": [
+  "evening-2026-12-27-v3",
+  "evening-2026-12-29-v2",
+  "evening-2026-12-29-v3",
+  "evening-2026-12-29-v4",
+  "midday-2026-12-30-v2"
+ ],
+ "trials_among_them": [
+  "evening-2026-12-29-v2",
+  "evening-2026-12-29-v3",
+  "evening-2026-12-29-v4",
+  "midday-2026-12-30-v2"
+ ],
+ "not_assessed": {},
+ "slides": [
+  {
+   "post": "evening-2026-12-27-v3",
+   "mean_of_three": 0.622,
+   "nearest": [
+    3,
+    3,
+    0.719
+   ],
+   "alike": false
+  },
+  {
+   "post": "evening-2026-12-29-v2",
+   "mean_of_three": 0.688,
+   "nearest": [
+    3,
+    7,
+    0.779
+   ],
+   "alike": false
+  },
+  {
+   "post": "evening-2026-12-29-v3",
+   "mean_of_three": 0.752,
+   "nearest": [
+    3,
+    2,
+    0.792
+   ],
+   "alike": true
+  },
+  {
+   "post": "evening-2026-12-29-v4",
+   "mean_of_three": 0.626,
+   "nearest": [
+    3,
+    3,
+    0.669
+   ],
+   "alike": false
+  },
+  {
+   "post": "midday-2026-12-30-v2",
+   "mean_of_three": 0.66,
+   "nearest": [
+    3,
+    4,
+    0.752
+   ],
+   "alike": false
+  }
+ ],
+ "cover": [
+  {
+   "post": "evening-2026-12-27-v3",
+   "likeness": 0.325,
+   "grounds": [
+    "#FFC02E",
+    "#CDE6A0"
+   ],
+   "colour_distance": 54
+  },
+  {
+   "post": "evening-2026-12-29-v2",
+   "likeness": 0.594,
+   "grounds": [
+    "#FFC02E",
+    "#F6B8CE"
+   ],
+   "colour_distance": 79
+  },
+  {
+   "post": "evening-2026-12-29-v3",
+   "likeness": 0.362,
+   "grounds": [
+    "#FFC02E",
+    "#F1C6DD"
+   ],
+   "colour_distance": 81
+  },
+  {
+   "post": "evening-2026-12-29-v4",
+   "likeness": 0.466,
+   "grounds": [
+    "#FFC02E",
+    "#E6C4E0"
+   ],
+   "colour_distance": 85
+  },
+  {
+   "post": "midday-2026-12-30-v2",
+   "likeness": 0.427,
+   "grounds": [
+    "#FFC02E",
+    "#F3D0DF"
+   ],
+   "colour_distance": 78
+  }
+ ],
+ "covers_in_words": [
+  "midday-2026-12-30-v2",
+  "evening-2026-12-29-v4",
+  "evening-2026-12-29-v3",
+  "evening-2026-12-29-v2"
+ ],
+ "covers_without_an_order": [
+  "evening-2026-12-27-v3"
+ ],
+ "design": [
+  {
+   "post": "evening-2026-12-27-v3",
+   "cover_moments": 4,
+   "cover": {
+    "shape": 0.393,
+    "place": -0.03,
+    "ground": 52,
+    "medium": null,
+    "view": null,
+    "form": true,
+    "same": "",
+    "recurs": []
+   },
+   "same": [],
+   "recurring": [
+    {
+     "mine": 4,
+     "theirs": 3,
+     "shape": 0.554,
+     "place": 0.908,
+     "recurs": [
+      "busy and calm parts alike (0.91)"
+     ]
+    },
+    {
+     "mine": 7,
+     "theirs": 3,
+     "shape": 0.513,
+     "place": 0.906,
+     "recurs": [
+      "busy and calm parts alike (0.91)"
+     ]
+    },
+    {
+     "mine": 5,
+     "theirs": 6,
+     "shape": 0.519,
+     "place": 0.83,
+     "recurs": [
+      "busy and calm parts alike (0.83)"
+     ]
+    }
+   ],
+   "unknown": 2,
+   "compared": 36
+  },
+  {
+   "post": "evening-2026-12-29-v2",
+   "cover_moments": 1,
+   "cover": {
+    "shape": 0.617,
+    "place": 0.448,
+    "ground": 92,
+    "medium": false,
+    "view": false,
+    "form": true,
+    "same": "",
+    "recurs": [
+     "words at the head left"
+    ]
+   },
+   "same": [],
+   "recurring": [
+    {
+     "mine": 5,
+     "theirs": 6,
+     "shape": 0.574,
+     "place": 0.804,
+     "recurs": [
+      "busy and calm parts alike (0.80)"
+     ]
+    },
+    {
+     "mine": 4,
+     "theirs": 6,
+     "shape": 0.5,
+     "place": 0.803,
+     "recurs": [
+      "busy and calm parts alike (0.80)"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 2,
+     "shape": 0.612,
+     "place": 0.711,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 7,
+     "shape": 0.782,
+     "place": 0.705,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 4,
+     "shape": 0.565,
+     "place": 0.668,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 5,
+     "theirs": 3,
+     "shape": 0.31,
+     "place": 0.602,
+     "recurs": [
+      "page form band top"
+     ]
+    }
+   ],
+   "unknown": 0,
+   "compared": 36
+  },
+  {
+   "post": "evening-2026-12-29-v3",
+   "cover_moments": 1,
+   "cover": {
+    "shape": 0.406,
+    "place": 0.153,
+    "ground": 71,
+    "medium": true,
+    "view": false,
+    "form": true,
+    "same": "",
+    "recurs": []
+   },
+   "same": [],
+   "recurring": [
+    {
+     "mine": 4,
+     "theirs": 4,
+     "shape": 0.495,
+     "place": 0.828,
+     "recurs": [
+      "busy and calm parts alike (0.83)"
+     ]
+    },
+    {
+     "mine": 7,
+     "theirs": 4,
+     "shape": 0.419,
+     "place": 0.815,
+     "recurs": [
+      "busy and calm parts alike (0.81)"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 5,
+     "shape": 0.746,
+     "place": 0.789,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 5,
+     "theirs": 6,
+     "shape": 0.393,
+     "place": 0.764,
+     "recurs": [
+      "page form band top"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 2,
+     "shape": 0.794,
+     "place": 0.714,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 7,
+     "shape": 0.715,
+     "place": 0.708,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 5,
+     "theirs": 4,
+     "shape": 0.369,
+     "place": 0.526,
+     "recurs": [
+      "page form band top"
+     ]
+    },
+    {
+     "mine": 2,
+     "theirs": 3,
+     "shape": 0.432,
+     "place": 0.221,
+     "recurs": [
+      "page form SCALE"
+     ]
+    }
+   ],
+   "unknown": 0,
+   "compared": 36
+  },
+  {
+   "post": "evening-2026-12-29-v4",
+   "cover_moments": 1,
+   "cover": {
+    "shape": 0.49,
+    "place": 0.152,
+    "ground": 64,
+    "medium": false,
+    "view": false,
+    "form": true,
+    "same": "",
+    "recurs": []
+   },
+   "same": [],
+   "recurring": [
+    {
+     "mine": 4,
+     "theirs": 3,
+     "shape": 0.556,
+     "place": 0.807,
+     "recurs": [
+      "busy and calm parts alike (0.81)"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 5,
+     "shape": 0.58,
+     "place": 0.779,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 3,
+     "shape": 0.669,
+     "place": 0.757,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 5,
+     "theirs": 4,
+     "shape": 0.338,
+     "place": 0.715,
+     "recurs": [
+      "page form band top"
+     ]
+    },
+    {
+     "mine": 5,
+     "theirs": 6,
+     "shape": 0.397,
+     "place": 0.704,
+     "recurs": [
+      "page form band top"
+     ]
+    },
+    {
+     "mine": 2,
+     "theirs": 2,
+     "shape": 0.422,
+     "place": 0.207,
+     "recurs": [
+      "page form SCALE"
+     ]
+    }
+   ],
+   "unknown": 0,
+   "compared": 36
+  },
+  {
+   "post": "midday-2026-12-30-v2",
+   "cover_moments": 1,
+   "cover": {
+    "shape": 0.474,
+    "place": 0.131,
+    "ground": 72,
+    "medium": true,
+    "view": false,
+    "form": true,
+    "same": "",
+    "recurs": []
+   },
+   "same": [],
+   "recurring": [
+    {
+     "mine": 4,
+     "theirs": 7,
+     "shape": 0.525,
+     "place": 0.836,
+     "recurs": [
+      "busy and calm parts alike (0.84)"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 2,
+     "shape": 0.605,
+     "place": 0.764,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 5,
+     "theirs": 7,
+     "shape": 0.337,
+     "place": 0.689,
+     "recurs": [
+      "page form band top"
+     ]
+    },
+    {
+     "mine": 3,
+     "theirs": 6,
+     "shape": 0.57,
+     "place": 0.633,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 5,
+     "theirs": 3,
+     "shape": 0.402,
+     "place": 0.489,
+     "recurs": [
+      "page form band top"
+     ]
+    },
+    {
+     "mine": 2,
+     "theirs": 5,
+     "shape": 0.43,
+     "place": 0.173,
+     "recurs": [
+      "page form SCALE"
+     ]
+    }
+   ],
+   "unknown": 0,
+   "compared": 36
+  }
+ ],
+ "offered_again": {
+  "evening-2026-12-29-v2": [],
+  "evening-2026-12-29-v3": [],
+  "evening-2026-12-29-v4": [],
+  "midday-2026-12-30-v2": []
+ }
+}

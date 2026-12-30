@@ -175,3 +175,16 @@ def test_a_strip_keeps_the_line_two_things_meet(tmp_path):
     top = at / 100 * (900 - box)
     assert tall and top + .2 * box < 210 < top + .75 * box
     assert compose.MEETS.search("a thin gap above the marigold post") and not compose.MEETS.search("Three of the five visible chairs are violet")
+
+
+def test_a_raised_stake_is_a_deal_that_still_needs_its_approvals():
+    import claims
+    text = ("Yes Bank clears Sumitomo investment; Japanese lender to own 62% stake\nYes Bank said its board had approved a proposal that would see the group increase its stake from 24.9% to 62%. "
+            "The latest transaction will require regulatory and shareholder approvals.")
+    rows = [{"id": "F01", "text": "Yes Bank's board approved a proposal for SMFG to raise its stake from 24.9% to 62%.", "status": "OK", "verified_in": ["S01"]}]
+    pack = {r["id"]: r for r in claims.keep_condition(rows, {"S01": text})}
+    assert "F02" in pack and claims.short_condition(pack["F02"]["needs"]) == "The deal still needs regulatory and shareholder approvals."
+    slides = [{"dek": "The board approved a proposal to raise its stake."}, {}]
+    assert "still needs" in claims.condition(slides, pack)
+    slides[0]["copy"] = ["The deal still needs regulatory and shareholder approvals."]
+    assert not claims.condition(slides, pack)

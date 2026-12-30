@@ -18,7 +18,7 @@
 HOOK: Yes Bank stock closes below deal price
 LOCK-IN (contrast): The board approved majority ownership, but the market had its own price.
 BODY 1 — slides 3 — insight: A rising share price can still end below the price agreed for the transaction.
-REHOOK 1: Wednesday's rise left the close still below that price.
+REHOOK 1: Yes Bank stock closes below deal price
 BODY 2 — slides 4, 5, 6 — insight: Fresh capital goes into the bank, the open offer lets eligible holders sell, and board seats determine who runs it.
 CLOSING: After Wednesday’s approval, watch whether the stake stays above the threshold that governs board nominations.
 CTA: Follow The Rupee Magazine for more on bank ownership.

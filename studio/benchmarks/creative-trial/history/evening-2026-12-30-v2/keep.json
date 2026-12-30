@@ -1,0 +1,124 @@
+{
+ "at": "2026-12-30",
+ "urls": [
+  "https://www.livemint.com/companies/news/yes-bank-smfg-smbc-sumitomo-investment-deal-majority-stake-open-offer-india-11798548416883.html"
+ ],
+ "palette": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#FFC02E",
+   "accent": "#7A1277"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#3B1763",
+   "accent": "#FFC83D"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#CDEFF2",
+   "accent": "#7A1277"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#7FD6DE",
+   "accent": "#4A1A7D"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#5A2A9C",
+   "accent": "#FFC83D"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#FFC02E",
+   "accent": "#7A1277"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#FFFFFF",
+   "accent": "#7A1277"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#3B1763",
+   "accent": "#FFC83D"
+  }
+ ],
+ "elements": [
+  "black silhouette woman reaching up to a level bar, lower half of cover",
+  "halftone dotted hill behind the figure, cover",
+  "cover headline stack over art split by a heavy rule",
+  "two-row data list with labels, large values and thin rules, slide 2",
+  "two stepped magnitude blocks with large percentages, foot of slide 2",
+  "headline over a three-row list block on a light ground, slide 3",
+  "two upright blocks under a level bar, low picture band, slide 3",
+  "picture band low on the slide under headline and text, slide 3 pair",
+  "engraved hand press with coins and a printed sheet, middle band, slide 4",
+  "woman reading a folded paper beside an open window, photo band, slide 5",
+  "miniature chairs along a tabletop, lower half, slide 6",
+  "inset dark panel of three side-ruled statements, slide 7",
+  "two upright bevelled posts side by side, middle picture band"
+ ],
+ "cover": {
+  "id": "a",
+  "approach": "reference",
+  "order": {
+   "medium": "Two-colour hand-pulled screenprint: one solid black silhouette with coarse tone-on-tone halftone",
+   "view": "Slightly below her, close, looking up at her reach",
+   "shows": "A thin level black bar crosses the full width at about 60 percent of the height. Below it, right of centre, a large black silhouette of an Indian woman in profile stretches one arm straight up. Her wide dupatta streams left across the lower left of the frame"
+  }
+ },
+ "shortlist": [
+  "20261128-191440-shots-20",
+  "20261128-191440-shots-49",
+  "20261130-173110-shots-07",
+  "20261128-191440-shots-30",
+  "20261130-173110-shots-39",
+  "20261128-191440-shots-17"
+ ],
+ "cover_composition": null,
+ "ways": {
+  "1": {
+   "medium": "Two-colour hand-pulled screenprint: one solid black silhouette with coarse tone-on-tone halftone",
+   "view": "Slightly below her, close, looking up at her reach",
+   "form": "cover",
+   "words": "head left"
+  },
+  "2": {
+   "form": "SCALE"
+  },
+  "3": {
+   "medium": "Macro studio photograph",
+   "view": "Exactly level with the tops of the posts, very close",
+   "form": "band bottom"
+  },
+  "4": {
+   "medium": "Fine-line engraving in the manner of security printing",
+   "view": "Three-quarter view from slightly above, at arm's length",
+   "form": "between"
+  },
+  "5": {
+   "medium": "Documentary-style colour photograph",
+   "view": "Over her shoulder at eye level, close",
+   "form": "band top"
+  },
+  "6": {
+   "medium": "Handmade miniature model, photographed",
+   "view": "Directly from above",
+   "form": "bleed"
+  },
+  "7": {
+   "form": "DOCUMENT"
+  },
+  "8": {}
+ }
+}

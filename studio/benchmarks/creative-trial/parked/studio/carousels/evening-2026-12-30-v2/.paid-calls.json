@@ -528,11 +528,11 @@
  "recheck-495a0de77a0b4a87acff": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-30T17:07:25+00:00",
   "req": "build-20261230-222856-evening-2026-12-30-v2",
   "attempt": "52797290200.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Yes Bank's stock rose 2.41% to ₹21.71 on Wednesday but still closed below the ₹22.1 a share set in the Japanese group SMBC's deal to buy into the bank.\", \"why\": \"The slides show the close is below because ₹21.71 is less than ₹22.1, and give no reason why the market priced it lower; the deal itself brings Yes Bank fresh money and gives SMBC a larger stake.\", \"soWhat\": \"As an investor, I see that the market price is still slightly under the deal price, and that eligible public shareholders will get an offer to sell shares to SMBC.\", \"confusions\": [{\"slide\": 3, \"line\": \"The transaction price belongs to Sumitomo Mitsui Financial Group’s stake proposal\", \"why\": \"\\\"Transaction price belongs to\\\" a \\\"stake proposal\\\" is stiff wording, and I had to work out that it just means the ₹22.1 deal price named on the cover.\"}], \"repeats\": [{\"slides\": [2, 3], \"figure\": \"Board approval of the stake proposal\", \"why\": \"Slide 2 already says the board backed and approved the proposed stake, and slide 3 says it again with nothing new.\"}, {\"slides\": [3, 3], \"figure\": \"Close below ₹22.1\", \"why\": \"The third bullet only restates the slide 3 headline, and the first two bullets already show it.\"}], \"score\": 4}",
@@ -561,6 +561,51 @@
        "requests": 2,
        "session_pct": 1.0,
        "minutes": 0.7,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-b3ae153a805f591095c2": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-30T17:25:42+00:00",
+  "req": "build-20261230-224808-evening-2026-12-30-v2",
+  "attempt": "52800818813.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Japan's Sumitomo Mitsui group, which owns 24.9% of Yes Bank, has a board-approved proposal to take its stake to 62%, and Yes Bank shares closed at ₹21.71, just below the ₹22.1 deal price.\", \"why\": \"The Japanese group wants majority ownership, with its banking arm SMBC putting fresh money into Yes Bank and becoming its promoter, or controlling owner.\", \"soWhat\": \"As an investor, I see that Yes Bank may get a foreign controlling owner and a large capital infusion, and that the market price is slightly under the ₹22.1 deal price.\", \"confusions\": [], \"repeats\": [{\"slides\": [2, 4], \"figure\": \"₹53,180 crore / $5.7 billion\", \"why\": \"The same fresh money from SMBC is told on slide 2 in rupees and again on slide 4 in dollars, with little new beyond the currency and 'up to'.\"}], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"62%\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"24.9%\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"₹53,180 crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"₹21.71\",\"fact\":\"F04\",\"ok\":true},{\"slide\":3,\"figure\":\"2.41%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":3,\"figure\":\"₹22.1\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[{\"slide\":3,\"change\":\"Replace the dek with the earlier rescue as comparison, and tie the deal price to the stake plan.\",\"set\":{\"dek\":\"Yes Bank once nearly collapsed and was rescued by a State Bank of India-led group.\",\"body\":[\"Stock closed at ₹21.71 on Wednesday, up 2.41%.\",\"The stake plan's deal price is ₹22.1 a share.\",\"Japan's SMBC would become Yes Bank's promoter, or controlling owner.\"]}}],\"clearer\":[{\"slide\":4,\"set\":{\"body\":[\"In dollars, SMBC's planned fresh equity is up to $5.7 billion.\",\"It will also merge its four Indian branches into Yes Bank.\"]}}],\"slide3\":\"Purple post touches a level ruler, shorter marigold post leaves a thin glowing gap, and all text reads fully.\",\"pictures\":[{\"slide\":3,\"saw\":\"One level ruler, two posts: purple touching, marigold slightly short\",\"match\":\"match\",\"point\":\"kept\"}],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures and dates check out, but slide 3 adds no new comparison or mechanism beyond the cover.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.0,
+       "account": "main",
+       "outcome": "limited"
+      },
+      {
+       "tokens": {
+        "input": 4,
+        "output": 5436,
+        "cache_read": 0,
+        "cache_write": 11178,
+        "total": 16618
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.6,
        "account": "B",
        "outcome": "ok"
       }

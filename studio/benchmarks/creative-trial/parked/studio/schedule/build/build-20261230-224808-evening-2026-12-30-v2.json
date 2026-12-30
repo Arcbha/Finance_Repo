@@ -1,0 +1,345 @@
+{
+  "slug": "evening-2026-12-30-v2",
+  "kind": "evening",
+  "note": "Editor's story link: https://www.livemint.com/companies/news/yes-bank-smfg-smbc-sumitomo-investment-deal-majority-stake-open-offer-india-11798548416883.html",
+  "by": "chat",
+  "controller_test": true,
+  "status": "failed",
+  "why": "TEST BUILD: one complete unpublished build with the creative switches on for this post only.",
+  "added": "2026-12-30T22:48:08+05:30",
+  "started": "2026-12-30T22:55:01+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "error": "itsui Financial Group’s stake proposal” — \"Transaction price belongs to\" a \"stake proposal\" is stiff wording, and I had to work out that it just mea repair done review failed slide 4 · repeat: ₹53,180 crore / $5.7 billion told on slides [2, 4]: The same fresh money from SMBC is told on slide 2 in rupees and again on slide 4 in dollars, with little new beyond the currency",
+  "finished": "2026-12-30T22:56:29+05:30",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": null,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.6
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 5436,
+      "cache_read": 0,
+      "cache_write": 11178,
+      "total": 16618
+    },
+    "minutes": 0.6,
+    "failovers": 1,
+    "finished": "2026-12-30T17:26:23+00:00",
+    "kind": "evening"
+  },
+  "cost_note": [
+    "Whole post, every run so far: 5 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — evening-2026-12-30-v2: DeepSeek $0.003 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "evening-2026-12-30-v2",
+    "run": "build-20261230-224808-evening-2026-12-30-v2",
+    "steps": 4,
+    "first_pass": 2,
+    "first_steps": 4,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "claude": {
+        "calls": 2,
+        "tokens": 16618,
+        "pct": 1.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": 4,
+    "desk": "FIX",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "claude tokens": 16618,
+        "claude session %": 1.0
+      },
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "claude-other 1 metered, 0 in stage records ✗ · sonnet 1 = 1"
+  },
+  "post_total": {
+    "runs": 3,
+    "test_runs": 3,
+    "finished": false,
+    "phases": {
+      "first-build": 3
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "claude-other": {
+        "calls": 3,
+        "requests": 3,
+        "turns": 3
+      },
+      "claude": {
+        "calls": 8,
+        "requests": 10,
+        "turns": 11,
+        "tokens": 104967,
+        "session_pct": 4.0
+      },
+      "opus": {
+        "calls": 2,
+        "requests": 1,
+        "turns": 2,
+        "tokens": 43702,
+        "session_pct": 2.0
+      },
+      "sol": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 11655
+      },
+      "codex": {
+        "calls": 1,
+        "turns": 1,
+        "tokens": 11655,
+        "not_read": 3
+      },
+      "deepseek": {
+        "requests": 6,
+        "tokens": 15870
+      },
+      "seedream": {
+        "calls": 6,
+        "tokens": 51648,
+        "usd": 0.128
+      },
+      "sonnet": {
+        "calls": 3,
+        "requests": 6,
+        "turns": 6,
+        "tokens": 61265,
+        "session_pct": 2.0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "usd": 0.0446
+      }
+    },
+    "over_target": [
+      "DeepSeek requests",
+      "Sonnet review calls"
+    ]
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        14,
+        18
+      ],
+      "first_pass_rate": 0.778,
+      "tokens": 132492,
+      "models": {
+        "claude-other": {
+          "calls": 3,
+          "requests": 3,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "opus": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 43702,
+          "input": 4,
+          "cache_read": 649,
+          "cache_write": 28396,
+          "output": 14653
+        },
+        "sol": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 11655,
+          "input": 6480,
+          "cache_read": 2816,
+          "cache_write": 0,
+          "output": 2359
+        },
+        "deepseek": {
+          "calls": 6,
+          "requests": 6,
+          "tokens": 15870,
+          "input": 8989,
+          "cache_read": 3456,
+          "cache_write": 0,
+          "output": 3425
+        },
+        "sonnet": {
+          "calls": 3,
+          "requests": 6,
+          "tokens": 61265,
+          "input": 12,
+          "cache_read": 0,
+          "cache_write": 45124,
+          "output": 16129
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 2555
+        },
+        "plan": {
+          "sol": 11655
+        },
+        "slides": {
+          "deepseek": 10596
+        },
+        "creative": {
+          "opus": 43702
+        },
+        "review": {
+          "sonnet": 61265
+        },
+        "repair": {
+          "deepseek": 2719
+        }
+      },
+      "repair_tokens": 2719,
+      "reviews": [
+        1,
+        2
+      ],
+      "usd": 0.1755,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 3
+    },
+    "since_fresh": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        14,
+        18
+      ],
+      "first_pass_rate": 0.778,
+      "tokens": 132492,
+      "models": {
+        "claude-other": {
+          "calls": 3,
+          "requests": 3,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "opus": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 43702,
+          "input": 4,
+          "cache_read": 649,
+          "cache_write": 28396,
+          "output": 14653
+        },
+        "sol": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 11655,
+          "input": 6480,
+          "cache_read": 2816,
+          "cache_write": 0,
+          "output": 2359
+        },
+        "deepseek": {
+          "calls": 6,
+          "requests": 6,
+          "tokens": 15870,
+          "input": 8989,
+          "cache_read": 3456,
+          "cache_write": 0,
+          "output": 3425
+        },
+        "sonnet": {
+          "calls": 3,
+          "requests": 6,
+          "tokens": 61265,
+          "input": 12,
+          "cache_read": 0,
+          "cache_write": 45124,
+          "output": 16129
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 2555
+        },
+        "plan": {
+          "sol": 11655
+        },
+        "slides": {
+          "deepseek": 10596
+        },
+        "creative": {
+          "opus": 43702
+        },
+        "review": {
+          "sonnet": 61265
+        },
+        "repair": {
+          "deepseek": 2719
+        }
+      },
+      "repair_tokens": 2719,
+      "reviews": [
+        1,
+        2
+      ],
+      "usd": 0.1755,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 3
+    }
+  }
+}

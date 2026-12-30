@@ -93,11 +93,33 @@
     "07.png": "6f0c0d36234f42bd2f3017441690e9d0fc9658c812dde05f565e6a5982200011",
     "08.png": "f3a9f3181e6a550daab86e63a974d1b2212362e3520da7b910c563d10624c079"
    }
+  },
+  {
+   "at": "2026-12-30T17:25:41+00:00",
+   "req": "build-20261230-224808-evening-2026-12-30-v2",
+   "attempt": "52800818813.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 3: dek, bullets rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "7bd2a4191dd56423164a325c690ce77593cff187b8123350ebd912f1c36aae9f",
+    "02.png": "f3df2fbb30f62ac65302969703f0a32d9b1ae3941b48b14bdd8817a0a96887dd",
+    "03.png": "84128cb5ac698c63de61df383d177a41046821d2d0b312e98badacdf6205a9d8",
+    "04.png": "1bf8d1967a1c16b37c8bcaa2fbcc88d0a7409aa4d816ad7dd1e1803156cbbacf",
+    "05.png": "d8bb9f46b46830a88209ecc6d750aac096026de9d28eb699f5eb7c1aa0ef9543",
+    "06.png": "635928eb581acdaec16760b6aabc0c9a8edc964a7b45c6ec035f6df1d53f9319",
+    "07.png": "6f0c0d36234f42bd2f3017441690e9d0fc9658c812dde05f565e6a5982200011",
+    "08.png": "f3a9f3181e6a550daab86e63a974d1b2212362e3520da7b910c563d10624c079"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 2
+  "changed": 3
  },
  "decisions": [
   {
@@ -137,6 +159,17 @@
    ],
    "own": [
     5
+   ]
+  },
+  {
+   "at": "2026-12-30T17:25:41+00:00",
+   "req": "build-20261230-224808-evening-2026-12-30-v2",
+   "attempt": "52800818813.1",
+   "action": "changed",
+   "why": "slides 2, 3 changed since the last look",
+   "slides": [
+    2,
+    3
    ]
   }
  ],
@@ -300,6 +333,40 @@
      "The transaction price belongs to Sumitomo Mitsui Financial Group’s stake proposal"
     ]
    ]
+  },
+  {
+   "at": "2026-12-30T17:26:25+00:00",
+   "req": "build-20261230-224808-evening-2026-12-30-v2",
+   "attempt": "52800818813.1",
+   "action": "changed",
+   "slides": [
+    2,
+    3
+   ],
+   "engine": "afaaf2ed28c0",
+   "files": {
+    "01.png": "7bd2a4191dd56423164a325c690ce77593cff187b8123350ebd912f1c36aae9f",
+    "02.png": "f3df2fbb30f62ac65302969703f0a32d9b1ae3941b48b14bdd8817a0a96887dd",
+    "03.png": "84128cb5ac698c63de61df383d177a41046821d2d0b312e98badacdf6205a9d8",
+    "04.png": "1bf8d1967a1c16b37c8bcaa2fbcc88d0a7409aa4d816ad7dd1e1803156cbbacf",
+    "05.png": "d8bb9f46b46830a88209ecc6d750aac096026de9d28eb699f5eb7c1aa0ef9543",
+    "06.png": "635928eb581acdaec16760b6aabc0c9a8edc964a7b45c6ec035f6df1d53f9319",
+    "07.png": "6f0c0d36234f42bd2f3017441690e9d0fc9658c812dde05f565e6a5982200011",
+    "08.png": "f3a9f3181e6a550daab86e63a974d1b2212362e3520da7b910c563d10624c079"
+   },
+   "blocking": [
+    {
+     "id": "s0-plan-repeat",
+     "slide": null,
+     "what": "₹53,180 crore / $5.7 billion is told twice (slides [2, 4]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Replace the dek with the earlier rescue as comparison, and tie the deal price to the stake plan."
+    }
+   ],
+   "asked": []
   }
  ]
 }

@@ -103,10 +103,9 @@ def park(record):
         for d in sorted((record / name).glob(SLUG + "*")):
             shutil.copytree(d, box / name / d.name, ignore=shutil.ignore_patterns("artwork-shortlist.jpg", "taste-sheet.jpg", "__pycache__", "frames"))
     for f in [*record.glob(f"studio/jobs/{SLUG}*"), *record.glob(f"studio/readiness/{SLUG}*"), *record.glob(f"studio/schedule/build/*{SLUG}.json")]:
-        if f.stem != REQUEST:
-            to = box / f.relative_to(record)
-            to.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(f, to)
+        to = box / f.relative_to(record)                             # the run that just ended too: without its request the post's total left it out (E-660)
+        to.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, to)
     ours = {hashlib.sha256(f.read_bytes()).hexdigest(): f.relative_to(ROOT).as_posix() for f in (ROOT / "bookmarks").rglob("*.*g")}
     back = {}
     for f in [x for x in box.rglob("*") if x.is_file()]:             # a saved artwork is named, never copied: the build puts it back from the shelf

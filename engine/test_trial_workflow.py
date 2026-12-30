@@ -14,3 +14,10 @@ def test_the_login_is_checked_before_anything_is_bought():
 
 def test_it_never_runs_on_main_and_cannot_write():
     assert "branches: ['claude/project-thread-1kyqit']" in TEXT and "contents: read" in TEXT and "contents: write" not in TEXT
+
+
+def test_the_run_that_just_ended_is_parked_with_the_rest():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[1] / "studio/benchmarks/creative-trial/build.py").read_text()
+    park = text[text.index("def park("):text.index("def resume(")]
+    assert "REQUEST" not in park
