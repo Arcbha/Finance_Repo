@@ -1,0 +1,24 @@
+{
+ "words-6d60bc2b8594a4c4c812": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-30T05:42:41+00:00",
+  "req": "build-20261230-110306-flow-2026-12-30",
+  "attempt": "52688182051.1",
+  "reply": [
+   "{\"title\": [\"Hero MotoCorp spends\", \"₹71.2 of each ₹100\", \"on materials and goods\"], \"about\": \"Hero MotoCorp takes in ₹100 of sales. It spends ₹71.2 of that on materials and goods. Its operating profit is ₹13.3 for every ₹100.\"}",
+   {
+    "input_tokens": 333,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 70,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}
