@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 7 as written: {\"kicker\": \"Budget requests\", \"heading\": \"Union government receives requests to cut gains tax\", \"dek\": \"Totals show what came in, not how much came from each asset type.\", \"copy\": [\"Representations ask for lower capital gains tax and rates under securities transaction tax.\"]}",
-    "3 DeepSeek call(s), 4849 in / 2295 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 7: the headline names nothing a reader can check — say who did what, with the name or the number (‘Union government receives requests to cut gains tax’)"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 45.4,
-      "rc": 3
+      "seconds": 3.9,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/facts.json": "fe3e559131b662f60f2c22dfb4b8209cac0d3a5098288345dcdd6443f7500fce",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/carousel.json": "4e5cbe314f314bf3f29b40aafac132c48c93e47fe2e2669911f7902b020d6c70"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/carousel.json": "f80a719a6eb7341db10b32c48a6cea76d7399cd01b9f0844bf7c4f08d675fecb"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/carousel.json": "4e5cbe314f314bf3f29b40aafac132c48c93e47fe2e2669911f7902b020d6c70"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/carousel.json": "f80a719a6eb7341db10b32c48a6cea76d7399cd01b9f0844bf7c4f08d675fecb"
   },
-  "at": "2026-12-30T00:46:18+00:00",
-  "req": "build-20261230-060800-midday-2026-12-30-v2",
-  "attempt": "52647659006.1"
+  "at": "2026-12-30T00:52:41+00:00",
+  "req": "build-20261230-061800-midday-2026-12-30-v2",
+  "attempt": "52649018465.1"
 }

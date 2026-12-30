@@ -19,12 +19,12 @@
 
 ## Structure
 
-HOOK: Did India collect more from both gains taxes?
+HOOK: Long-term gains tax hits ₹1.81 trillion as short-term falls
 LOCK-IN (contrast): Long-term collections rose, but short-term collections fell.
 BODY 1 — slides 4 — insight: The rate and the tax-free limit rose together, so the rate alone doesn't tell you your bill.
-REHOOK 1: The tax rules changed along the way.
+REHOOK 1: It covers listed equity and equity mutual funds.
 BODY 2 — slides 5 — insight: Short-term collections went the other way, so the long-term rise doesn't describe all gains taxes.
-REHOOK 2: The long-term rise was already underway before the rate change.
+REHOOK 2: Short-term gains tax is charged on sales held one year or less.
 BODY 3 — slides 6 — insight: The earlier jump shows why the latest rate change can't explain the whole climb.
 CLOSING: Watch the annual Budget for a decision on rates.
 CTA: Follow The Rupee Magazine for gains tax updates.

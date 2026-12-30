@@ -1,0 +1,27 @@
+{
+  "step": "review",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 38.6,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/audit.txt": "8cc8c2f1edd928b82e82d48a1d582d29948dc431377492cdbf1b5d27a1dba680"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/desk.md": "ccbc023e23f65ba0e7029415df8e29d6f6ce36e7ac65e73e8512712d5c7f246c",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/cold-read.json": "92011c9659e7eec9618ba6c4650291c4e7c2689c2ae550fdec1fc6117245dd2e"
+  },
+  "at": "2026-12-30T01:05:00+00:00",
+  "req": "build-20261230-061800-midday-2026-12-30-v2",
+  "attempt": "52649018465.1",
+  "needs_repair": [
+    "slide 3: ‘A tax on eligible listed share gains above a limit began in ’ — The headline gives a long-term gains tax figure for FY17, before this April 2018 start. Th",
+    "slide 3: ‘This FY17 total counts returns filed by an earlier cutoff da’ — Any FY17 date would be earlier than a recent year's date, so I had to guess that it means ",
+    "reader score 3 < 4"
+  ]
+}

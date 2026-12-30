@@ -180,6 +180,290 @@
     "9_flow_facts",
     "article_figures"
    ]
+  },
+  "build-20261230-061800-midday-2026-12-30-v2:1": {
+   "at": "2026-12-30T06:35:35+05:30",
+   "slug": "midday-2026-12-30",
+   "title": "Long-term gains tax hits ₹1.81 trillion as short-term falls",
+   "kind": "carousel",
+   "process": "midday",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "done",
+   "measurements": [
+    {
+     "model": "claude-other",
+     "session_pct": 0.0,
+     "tokens": null,
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 0.0,
+      "account": "main",
+      "outcome": "limited"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 25597,
+     "session_pct": 1.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 0,
+      "cache_write": 13839,
+      "output": 11756
+     },
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 1.8,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 11244,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 649,
+      "cache_write": 10303,
+      "output": 290
+     },
+     "attempt": {
+      "turns": 1,
+      "minutes": 0.1,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "sonnet",
+     "tokens": 31913,
+     "session_pct": 1.0,
+     "allocated": false,
+     "detail": {
+      "input": 4,
+      "cache_read": 0,
+      "cache_write": 24218,
+      "output": 7691
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.9,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "sonnet",
+     "tokens": 21886,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 4,
+      "cache_read": 0,
+      "cache_write": 17106,
+      "output": 4776
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.6,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "unavailable"
+    },
+    {
+     "model": "deepseek",
+     "tokens": null,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 0,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": null,
+     "detail": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+     },
+     "per_stage": []
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "cover",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.028,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:26:28.956138+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "cover",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.02,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:28:02.481906+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.02,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:28:40.685792+05:30",
+     "slide_number": 2
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:29:00.172323+05:30",
+     "slide_number": 3
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:29:18.085068+05:30",
+     "slide_number": 4
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:29:37.943998+05:30",
+     "slide_number": 6
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:29:54.168255+05:30",
+     "slide_number": 7
+    },
+    {
+     "model": "seedance",
+     "provider_model": "seedance-1-0-pro-fast-251015",
+     "role": "cover-motion",
+     "tokens": 44590,
+     "tokens_partial": false,
+     "videos": 1,
+     "seconds": 2.0,
+     "spend": 0.0446,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:31:15.722785+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:33:39.682908+05:30",
+     "slide_number": 3
+    }
+   ],
+   "commit": "0246f41d13",
+   "engine": "9980a3cfd3",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
   }
  },
  "studio/model-usage/2026-12.json": {
@@ -332,6 +616,290 @@
    ],
    "commit": "339a92479f",
    "engine": "283876a9cc",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  },
+  "build-20261230-061800-midday-2026-12-30-v2:1": {
+   "at": "2026-12-30T06:35:35+05:30",
+   "slug": "midday-2026-12-30",
+   "title": "Long-term gains tax hits ₹1.81 trillion as short-term falls",
+   "kind": "carousel",
+   "process": "midday",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "done",
+   "measurements": [
+    {
+     "model": "claude-other",
+     "session_pct": 0.0,
+     "tokens": null,
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 0.0,
+      "account": "main",
+      "outcome": "limited"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 25597,
+     "session_pct": 1.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 0,
+      "cache_write": 13839,
+      "output": 11756
+     },
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 1.8,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "opus",
+     "tokens": 11244,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 649,
+      "cache_write": 10303,
+      "output": 290
+     },
+     "attempt": {
+      "turns": 1,
+      "minutes": 0.1,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "creative-director"
+    },
+    {
+     "model": "sonnet",
+     "tokens": 31913,
+     "session_pct": 1.0,
+     "allocated": false,
+     "detail": {
+      "input": 4,
+      "cache_read": 0,
+      "cache_write": 24218,
+      "output": 7691
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.9,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "sonnet",
+     "tokens": 21886,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 4,
+      "cache_read": 0,
+      "cache_write": 17106,
+      "output": 4776
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.6,
+      "account": "B",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "unavailable"
+    },
+    {
+     "model": "deepseek",
+     "tokens": null,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 0,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": null,
+     "detail": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+     },
+     "per_stage": []
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "cover",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.028,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:26:28.956138+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "cover",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.02,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:28:02.481906+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-5-261028",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.02,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:28:40.685792+05:30",
+     "slide_number": 2
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:29:00.172323+05:30",
+     "slide_number": 3
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 8000,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:29:18.085068+05:30",
+     "slide_number": 4
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:29:37.943998+05:30",
+     "slide_number": 6
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 0,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:29:54.168255+05:30",
+     "slide_number": 7
+    },
+    {
+     "model": "seedance",
+     "provider_model": "seedance-1-0-pro-fast-251015",
+     "role": "cover-motion",
+     "tokens": 44590,
+     "tokens_partial": false,
+     "videos": 1,
+     "seconds": 2.0,
+     "spend": 0.0446,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:31:15.722785+05:30"
+    },
+    {
+     "model": "seedream",
+     "provider_model": "dola-seedream-5-0-flash-260915",
+     "role": "slide",
+     "tokens": 9216,
+     "tokens_partial": false,
+     "images": 1,
+     "input_images": 1,
+     "spend": 0.018,
+     "currency": "USD",
+     "spend_estimated": true,
+     "at": "2026-12-30T06:33:39.682908+05:30",
+     "slide_number": 3
+    }
+   ],
+   "commit": "0246f41d13",
+   "engine": "9980a3cfd3",
    "phases": [
     "0_budget",
     "10_lean_roles",

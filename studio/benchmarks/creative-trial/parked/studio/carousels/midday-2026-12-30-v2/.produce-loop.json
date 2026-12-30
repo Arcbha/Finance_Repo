@@ -1,0 +1,26 @@
+{
+  "step": "loop",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "seedance",
+      "seconds": 59.9,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/carousel.json": "943c9b74f984f5fce75251de9efe7ed46da9a005b219715747c975819bebc355"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/midday-2026-12-30-v2-cover/loop.mp4": "4a6f4316fccbd48285c924a2ce0ad4332b8faba7c4c70414b09b5a104cd840cf",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/audit.txt": "7205dc3fd09401d8a56a702f6da66f435c5e2bdbd6a8c0af2168e161ad9cb930",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/carousel.json": "943c9b74f984f5fce75251de9efe7ed46da9a005b219715747c975819bebc355"
+  },
+  "at": "2026-12-30T01:01:45+00:00",
+  "req": "build-20261230-061800-midday-2026-12-30-v2",
+  "attempt": "52649018465.1",
+  "needs_repair": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the action stopped for part of the clip; the action was too small to see on a phone"
+  ]
+}

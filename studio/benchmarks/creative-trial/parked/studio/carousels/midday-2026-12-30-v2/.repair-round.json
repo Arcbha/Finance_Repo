@@ -1,0 +1,73 @@
+{
+ "at": "2026-12-30T01:04:22+00:00",
+ "req": "build-20261230-061800-midday-2026-12-30-v2",
+ "attempt": "52649018465.1",
+ "asked": false,
+ "stages": {
+  "loop": {
+   "status": "done",
+   "blocked": [
+    1
+   ],
+   "fixed": [],
+   "left": [
+    {
+     "owner": "animation",
+     "slide": 1,
+     "what": "the action stopped for part of the clip; the action was too small to see on a phone [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": false,
+   "seen": {
+    "01.png": "fda695ebf0496d9c891854273f98875289abd908b5fe0db02957c41e63628dff",
+    "02.png": "10795eb1bffd1c6b8cc9dd110e2ee1db87ea7ea43d8a7b9ddb2cd2e436fb8a36",
+    "03.png": "0523e4f57bf6427af7e314403d2ba21fd84d0c166b27285240e1a70d7def5287",
+    "04.png": "df4e4399f816efe6b43408829273b402921f00b94261adb50a9b810fe9a32c08",
+    "05.png": "ecc32ce2c3b67361e68e3b17145f8ae0dffd76913c91947e25672cb440833b7a",
+    "06.png": "aa827e9dd01640c698922310b9fb3090fd057ab547548671dba7dd09b4968634",
+    "07.png": "b597b5b7800e3d41984597e85d28526fa8b881834c8e363f0abe092c71ebea40",
+    "08.png": "773e434263baf3b82fda5d83b7f28c48b56d77a70dc22e999c70c5c9f1b4a032"
+   },
+   "pictures": [],
+   "clips_refused": "the action stopped for part of the clip; the action was too small to see on a phone"
+  },
+  "review": {
+   "status": "done",
+   "blocked": [
+    2,
+    3,
+    4,
+    7
+   ],
+   "fixed": [
+    "slide 3: the follow line in its plain form; heading, dek, copy rewritten in the review's own words",
+    "slide 2: dek, copy rewritten in the review's own words",
+    "slide 4: heading, dek rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words",
+    "slide 3: a new picture"
+   ],
+   "left": [],
+   "asked": false,
+   "retry": true,
+   "seen": {
+    "01.png": "fda695ebf0496d9c891854273f98875289abd908b5fe0db02957c41e63628dff",
+    "02.png": "10795eb1bffd1c6b8cc9dd110e2ee1db87ea7ea43d8a7b9ddb2cd2e436fb8a36",
+    "03.png": "0523e4f57bf6427af7e314403d2ba21fd84d0c166b27285240e1a70d7def5287",
+    "04.png": "df4e4399f816efe6b43408829273b402921f00b94261adb50a9b810fe9a32c08",
+    "05.png": "ecc32ce2c3b67361e68e3b17145f8ae0dffd76913c91947e25672cb440833b7a",
+    "06.png": "aa827e9dd01640c698922310b9fb3090fd057ab547548671dba7dd09b4968634",
+    "07.png": "b597b5b7800e3d41984597e85d28526fa8b881834c8e363f0abe092c71ebea40",
+    "08.png": "773e434263baf3b82fda5d83b7f28c48b56d77a70dc22e999c70c5c9f1b4a032"
+   },
+   "pictures": [
+    3
+   ]
+  }
+ },
+ "bought": [
+  "clip",
+  "picture-3"
+ ]
+}

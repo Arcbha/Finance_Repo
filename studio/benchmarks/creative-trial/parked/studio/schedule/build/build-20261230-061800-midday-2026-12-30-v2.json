@@ -1,0 +1,362 @@
+{
+  "slug": "midday-2026-12-30-v2",
+  "kind": "midday",
+  "note": "Editor's story link: https://www.livemint.com/economy/ltcg-tax-collections-jump-nearly-10-fold-to-rs-1-81-trillion-in-fy26-government-data-11798561642524.html",
+  "by": "chat",
+  "controller_test": true,
+  "status": "done",
+  "why": "TEST BUILD: one complete unpublished build with the creative switches on for this post only.",
+  "added": "2026-12-30T05:58:00+05:30",
+  "started": "2026-12-30T06:22:34+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "verdict": "PASS",
+  "preview": "studio/carousels/midday-2026-12-30-v2/contact.jpg",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner controller directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-30T06:35:35+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": null,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 3.4
+      }
+    },
+    "tokens": {
+      "input": 12,
+      "output": 24513,
+      "cache_read": 649,
+      "cache_write": 65466,
+      "total": 90640
+    },
+    "minutes": 3.4,
+    "failovers": 1,
+    "finished": "2026-12-30T01:04:58+00:00",
+    "kind": "midday"
+  },
+  "cost_note": [
+    "Whole post, every run so far: 2 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — midday-2026-12-30-v2: DeepSeek $0.002 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "midday-2026-12-30-v2",
+    "run": "build-20261230-061800-midday-2026-12-30-v2",
+    "steps": 23,
+    "first_pass": 17,
+    "first_steps": 20,
+    "retries": 3,
+    "fallbacks": 0,
+    "flags": [
+      "regression: creative 2 calls vs median 1 of 10 comparable editions"
+    ],
+    "providers": {
+      "claude": {
+        "calls": 5,
+        "tokens": 90640,
+        "pct": 2.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 70080,
+        "pct": 0.0,
+        "usd": 0.158,
+        "unread": 0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "pct": 0.0,
+        "usd": 0.0446,
+        "unread": 0
+      }
+    },
+    "call_seconds": 117,
+    "audit": "PASS",
+    "cold_read": 3,
+    "desk": "FIX",
+    "usd": 0.203,
+    "consumption": {
+      "measured": {
+        "claude tokens": 90640,
+        "claude session %": 2.0,
+        "seedream tokens": 70080,
+        "seedance tokens": 44590
+      },
+      "estimated": {
+        "seedream USD": 0.158,
+        "seedance USD": 0.0446
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "claude-other 1 metered, 0 in stage records ✗ · opus 2 = 2 · seedance 1 metered · seedream 8 = 8 · sonnet 2 = 2"
+  },
+  "post_total": {
+    "runs": 3,
+    "test_runs": 3,
+    "finished": false,
+    "phases": {
+      "first-build": 3
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sol": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 21962
+      },
+      "codex": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 21962,
+        "not_read": 2
+      },
+      "deepseek": {
+        "requests": 4,
+        "tokens": 12469
+      },
+      "claude-other": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1
+      },
+      "claude": {
+        "calls": 5,
+        "requests": 6,
+        "turns": 7,
+        "tokens": 90640,
+        "session_pct": 2.0
+      },
+      "opus": {
+        "calls": 2,
+        "requests": 1,
+        "turns": 2,
+        "tokens": 36841,
+        "session_pct": 1.0
+      },
+      "sonnet": {
+        "calls": 2,
+        "requests": 4,
+        "turns": 4,
+        "tokens": 53799,
+        "session_pct": 1.0
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 70080,
+        "usd": 0.158
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "usd": 0.0446
+      }
+    },
+    "over_target": [
+      "Sonnet review calls"
+    ]
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        13,
+        17
+      ],
+      "first_pass_rate": 0.765,
+      "tokens": 125071,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 21962,
+          "input": 13138,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3192
+        },
+        "deepseek": {
+          "calls": 4,
+          "requests": 4,
+          "tokens": 12469,
+          "input": 6222,
+          "cache_read": 2688,
+          "cache_write": 0,
+          "output": 3559
+        },
+        "claude-other": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "opus": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 36841,
+          "input": 4,
+          "cache_read": 649,
+          "cache_write": 24142,
+          "output": 12046
+        },
+        "sonnet": {
+          "calls": 2,
+          "requests": 4,
+          "tokens": 53799,
+          "input": 8,
+          "cache_read": 0,
+          "cache_write": 41324,
+          "output": 12467
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 2765
+        },
+        "plan": {
+          "sol": 21962
+        },
+        "slides": {
+          "deepseek": 9704
+        },
+        "creative": {
+          "opus": 36841
+        },
+        "review": {
+          "sonnet": 53799
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        1,
+        1
+      ],
+      "usd": 0.205,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 1
+    },
+    "since_fresh": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        13,
+        17
+      ],
+      "first_pass_rate": 0.765,
+      "tokens": 125071,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 21962,
+          "input": 13138,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3192
+        },
+        "deepseek": {
+          "calls": 4,
+          "requests": 4,
+          "tokens": 12469,
+          "input": 6222,
+          "cache_read": 2688,
+          "cache_write": 0,
+          "output": 3559
+        },
+        "claude-other": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "opus": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 36841,
+          "input": 4,
+          "cache_read": 649,
+          "cache_write": 24142,
+          "output": 12046
+        },
+        "sonnet": {
+          "calls": 2,
+          "requests": 4,
+          "tokens": 53799,
+          "input": 8,
+          "cache_read": 0,
+          "cache_write": 41324,
+          "output": 12467
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 2765
+        },
+        "plan": {
+          "sol": 21962
+        },
+        "slides": {
+          "deepseek": 9704
+        },
+        "creative": {
+          "opus": 36841
+        },
+        "review": {
+          "sonnet": 53799
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        1,
+        1
+      ],
+      "usd": 0.205,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 1
+    }
+  }
+}

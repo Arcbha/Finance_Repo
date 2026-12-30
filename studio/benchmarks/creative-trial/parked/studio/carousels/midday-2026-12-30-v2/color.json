@@ -1,0 +1,147 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Two totals part ways: long-term gains tax collections edge up, short-term collections drop. Calm comparison, no alarm red field.",
+  "news": "FY26: long-term ₹1.81 trillion, up from ₹1.76 trillion; short-term ₹23,541 crore, down nearly 32% from ₹34,519 crore.",
+  "brand": "Reference 1 lends folded paper under raking light on a gridded mat; its hot pink is softened to an orchid field.",
+  "sector": "Petrol blue is the water and the paper trees. Tangerine is object paint only: boats and baskets.",
+  "moment": "Midday: clear, even daylight, short soft shadows, no dusk.",
+  "hook_word": "'falls' in deep petrol on orchid, about 5:1, so a fall in collections does not read as a warning."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0467",
+   "p0474"
+  ],
+  "how": "p0467: orchid DDAED3 lifted and warmed to F3D0DF for the cover field, steel blue 6594B1 deepened to 4588AA for water, navy 213C51 darkened to 182B3D for ink. p0474: orange FF9B51 muted to F08A4B for boats only."
+ },
+ "theme": "orchid-lock-petrol-water",
+ "accent": "#F08A4B",
+ "accent_text": "#1F5A86",
+ "accent_hi": "#4588AA",
+ "counter": "#4588AA",
+ "counter_text": "#1F5A86",
+ "counter_hi": "#4588AA",
+ "gain": "#1E6650",
+ "loss": "#9C3B2E",
+ "ground": [
+  "#FAFAFC",
+  "#F6E8F0",
+  "#E4EDF3"
+ ],
+ "base": "#FAFAFC",
+ "type": "#182B3D",
+ "type_soft": "#475A6B",
+ "scrim": "rgba(250,250,252,0.92)",
+ "hairline": "rgba(24,43,61,0.16)",
+ "roles": {
+  "orchid": {
+   "hex": "#F3D0DF",
+   "role": "Cover FIELD for both options: the plain lock wall in c, the cutting mat in a. Ink on it is about 10:1."
+  },
+  "petrol": {
+   "hex": "#4588AA",
+   "role": "OBJECT paint: water, paper trees, scale bars. Never small text."
+  },
+  "deep_petrol": {
+   "hex": "#1F5A86",
+   "role": "Tension word and text accents on every ground."
+  },
+  "tangerine": {
+   "hex": "#F08A4B",
+   "role": "OBJECT paint only: boats and baskets. Never text."
+  },
+  "brick": {
+   "hex": "#9C3B2E",
+   "role": "Text for a stated fall inside the carousel, slide 5 only."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#182B3D",
+  "wordmark": "#182B3D",
+  "date": "#182B3D",
+  "note": "Ink chrome on every slide, no box behind it."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFAFC",
+   "#E4EDF3"
+  ],
+  "type": "#182B3D",
+  "type_soft": "#475A6B",
+  "accent_role": "9C3B2E for falls",
+  "counter_role": "1E6650 for rises",
+  "hairline": "rgba(24,43,61,0.16)"
+ },
+ "seedream": "Handmade folded-paper model photographed close under low raking daylight, crisp creases, visible paper fibre, petrol blue and tangerine paper on an orchid pink cutting mat with faint grid lines, calm and precise, no text, no letters, no logos",
+ "seedream_c": "Hand-tinted copperplate engraving, fine parallel hatching, flat washes of petrol blue water, tangerine boats and pale orchid stone, clear midday light, large calm areas, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#F3D0DF",
+    "accent": "#F08A4B"
+   },
+   "note": "Both covers sit on orchid with navy ink; the tension word is deep petrol."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFAFC",
+    "accent": "#1F5A86"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#E4EDF3",
+    "accent": "#1F5A86"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#F6E8F0",
+    "accent": "#1F5A86"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFAFC",
+    "accent": "#9C3B2E"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E4EDF3",
+    "accent": "#1E6650"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F6E8F0",
+    "accent": "#1F5A86"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#F3D0DF",
+    "accent": "#1F5A86"
+   }
+  }
+ },
+ "rhythm": "1 orchid · 2 paper · 3 mist · 4 blush · 5 paper · 6 mist · 7 blush · 8 orchid",
+ "rejected": "Green, coral, teal, yellow and sky-blue cover fields, and magenta, purple and wine accents: all on the recent sheet. Cream and tan seeds: house rule.",
+ "approved": [
+  "#182B3D",
+  "#475A6B",
+  "#F3D0DF",
+  "#4588AA",
+  "#1F5A86",
+  "#F08A4B",
+  "#9C3B2E",
+  "#1E6650",
+  "#FAFAFC",
+  "#F6E8F0",
+  "#E4EDF3"
+ ],
+ "madeBy": "creative-director"
+}

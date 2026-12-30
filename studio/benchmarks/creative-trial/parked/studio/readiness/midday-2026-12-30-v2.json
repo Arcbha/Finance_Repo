@@ -1,12 +1,12 @@
 {
  "slug": "midday-2026-12-30-v2",
  "kind": "midday",
- "at": "2026-12-30T06:15+05:30",
+ "at": "2026-12-30T06:22+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "339a9247",
-  "subject": "Overnight trial: start build 3c (test branch only)",
-  "date": "2026-12-30T00:39:00Z"
+  "sha": "c0c7a8f7",
+  "subject": "Overnight trial: start build 3d (test branch only)",
+  "date": "2026-12-30T00:48:08Z"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,

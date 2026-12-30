@@ -1,0 +1,297 @@
+{
+ "mood": "explain",
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Two paper trees",
+   "idea": "Time held becomes size: a grown paper tree and a young paper sapling each have a collecting basket. The grown tree's basket is heaped; the sapling's is not full.",
+   "beats": "Read the fall, see the two trees and their baskets, then learn that long-term collections rose.",
+   "alt": "A large folded-paper tree beside a heaped basket and a small paper sapling beside a partly filled basket, on a pink cutting mat.",
+   "approach": "reference",
+   "art": {
+    "order": {
+     "medium": "Photograph of a handmade folded-paper model, crisp creases, visible paper fibre",
+     "view": "Close, slightly raised three-quarter view, low raking daylight from the left",
+     "shows": "On an orchid pink cutting mat with faint grid lines: a large petrol blue folded-paper tree at centre left with a tangerine paper basket at its foot, and a small petrol blue paper sapling at right with a matching basket. Upper third and bottom strip are bare mat",
+     "relations": [
+      "The left tree is three times as tall as the right sapling",
+      "The two baskets are the same size"
+     ],
+     "visible": [
+      "The whole large tree",
+      "The whole sapling",
+      "Both baskets with their rims"
+     ],
+     "never": [
+      {
+       "implies": "short-term investing is dying",
+       "so": "the sapling stands upright with fresh, open leaves"
+      },
+      {
+       "implies": "tax money was lost or spilled",
+       "so": "the mat around both baskets is clean and bare"
+      }
+     ],
+     "approach": "reference",
+     "teaches": ""
+    },
+    "ref": [
+     "studio/editor-assets/midday-2026-12-30-v2/taste-20261128-191440-shots-25-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 50%",
+    "prompt": "Take the arrangement, the crop and the way of making from the reference picture, never its subject, words or people. Photograph of a handmade folded-paper model, crisp creases, visible paper fibre, close, slightly raised three-quarter view, low raking daylight from the left. On an orchid pink cutting mat with faint grid lines: a large petrol blue folded-paper tree at centre left with a tangerine paper basket at its foot, and a small petrol blue paper sapling at right with a matching basket. Upper third and bottom strip are bare mat. Exact relations: The left tree is three times as tall as the right sapling; The two baskets are the same size. Whole, recognisable and inside the frame: The whole large tree; The whole sapling; Both baskets with their rims. The sapling stands upright with fresh, open leaves. The mat around both baskets is clean and bare. The upper 40 percent of the tall 4:5 frame is smooth, empty and even, with nothing in it, and so is the lowest 15 percent. The whole scene, its tallest part included, stands in the 45 percent between them. Colours only: vermilion, blue, blue, on a plain, even very pale pink ground. No people. No text, no letters, no numbers, no logos.",
+    "shift": 204
+   },
+   "label": {
+    "text": "30 December · Midday",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 317,
+    "ink": "type"
+   },
+   "claim": {
+    "lines": [
+     "Short-term gains tax",
+     "take *falls* nearly 32%"
+    ],
+    "x": 60,
+    "y": 198,
+    "w": 811,
+    "size": 82,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "form": "context",
+   "dek": {
+    "lines": [
+     "FY26 long-term collections still rose."
+    ],
+    "x": 60,
+    "y": 396,
+    "w": 781,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Folded-paper model, photographed",
+     "view": "Close, raking light",
+     "kept": "Creased paper forms on a gridded mat, seen close with long soft shadows",
+     "fresh": "Two trees of different age with equal baskets; the words split above and below the scene"
+    },
+    "artwork": {
+     "chose": null,
+     "why": "Its patient handmade paper suits an explanation, and paper also belongs to tax. Its mask-like form is left out.",
+     "taste": {
+      "from": "20261128-191440-shots-25",
+      "how": [
+       "composition",
+       "technique"
+      ],
+      "took": "The raking close-up, the folded-paper construction and the gridded cutting mat as ground"
+     },
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ]
+    },
+    "approach": "reference"
+   },
+   "motion": {
+    "action": "The large paper tree's whole crown sways slowly left and right on its trunk and returns, in a steady repeating cycle.",
+    "still": "The text fields, the mat, both baskets and their leaves stay still."
+   },
+   "echo": {
+    "element": "The large folded-paper tree",
+    "s3": "Stands as a much younger tree, with one closed paper envelope outside its basket."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Long boat up, short boat down",
+   "idea": "The two taxes are two chambers of one canal lock, cut open. The long boat floats just above a shared mark; the short boat floats well below it.",
+   "beats": "See one boat high and one low, read which tax each one is, then learn how far short-term collections fell in FY26.",
+   "alt": "Engraved cutaway of two canal lock chambers: a long boat floats high in the left one, a short boat floats low in the right one.",
+   "approach": "direction",
+   "art": {
+    "order": {
+     "medium": "Hand-tinted copperplate engraving with fine hatching and flat colour washes",
+     "view": "Straight-on cutaway at water level, like a technical plate",
+     "shows": "Upper half: two open canal lock chambers side by side, split by one stone wall. The wide left chamber holds high petrol blue water and a long tangerine boat; the narrow right chamber holds low water and a short tangerine boat. Lower half: one smooth, unbroken pale orchid stone wall",
+     "relations": [
+      "The left boat is three times as long as the right boat",
+      "One dark band crosses the back wall of both chambers at the same height"
+     ],
+     "visible": [
+      "Both whole boats",
+      "Both water surfaces",
+      "The dividing wall and the dark band"
+     ],
+     "never": [
+      {
+       "implies": "the short boat is sinking or in danger",
+       "so": "it floats level and dry on calm water"
+      },
+      {
+       "implies": "water runs from one tax into the other",
+       "so": "the dividing wall is solid, with no gate, pipe or crack"
+      }
+     ],
+     "approach": "direction",
+     "teaches": ""
+    },
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%",
+    "prompt": "Hand-tinted copperplate engraving with fine hatching and flat colour washes, straight-on cutaway at water level, like a technical plate. Upper half: two open canal lock chambers side by side, split by one stone wall. The wide left chamber holds high petrol blue water and a long tangerine boat; the narrow right chamber holds low water and a short tangerine boat. Lower half: one smooth, unbroken pale orchid stone wall. Exact relations: The left boat is three times as long as the right boat; One dark band crosses the back wall of both chambers at the same height. Whole, recognisable and inside the frame: Both whole boats; Both water surfaces; The dividing wall and the dark band. It floats level and dry on calm water. The dividing wall is solid, with no gate, pipe or crack. The lower 47 percent of the tall 4:5 frame is smooth, empty and even, with nothing in it. The whole scene stands in the upper 53 percent, with a small margin at every edge. Colours only: vermilion, blue, blue, on a plain, even very pale pink ground. No people. No text, no letters, no numbers, no logos."
+   },
+   "label": {
+    "text": "30 December · Midday",
+    "x": 60,
+    "y": 754,
+    "size": 28,
+    "w": 336,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "Long-term gains tax",
+     "hits ₹1.81 trillion",
+     "as short-term *falls*"
+    ],
+    "x": 60,
+    "y": 820,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "form": "explain",
+   "dek": {
+    "lines": [
+     "Short-term collections fell nearly 32%",
+     "to ₹23,541 crore in FY26."
+    ],
+    "x": 60,
+    "y": 1140,
+    "w": 960,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Hand-tinted engraving",
+     "view": "Straight-on cutaway at water level",
+     "kept": "Nothing from the six",
+     "fresh": "Two water levels against one shared mark; all words stand below the picture on the lock wall"
+    },
+    "artwork": {
+     "chose": null,
+     "why": "The story leads here: long and short, up and down, need a side-by-side cutaway that none of the six offers.",
+     "taste": {
+      "from": "none",
+      "how": [],
+      "took": "Nothing; the words carry the whole order"
+     },
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-22",
+      "20261130-173110-shots-24",
+      "20261130-173110-shots-25",
+      "20261130-173110-shots-26",
+      "20261130-173110-shots-27"
+     ]
+    },
+    "approach": "direction"
+   },
+   "motion": {
+    "action": "The water in both chambers swells gently and settles, and each boat rises and dips with it in place, in a steady repeating cycle.",
+    "still": "The text fields, the stone walls, the dark band and the sky stay still."
+   },
+   "echo": {
+    "element": "The long tangerine boat",
+    "s3": "Waits inside a closed lock gate while one small boat remains outside, uncounted."
+   }
+  }
+ ],
+ "chosen": "c",
+ "why": "Long boat up and short boat down gives the unexpected split at a glance, and the shared mark keeps it fair: a small rise on one side, a larger fall on the other. The paper trees show time well but show the direction of change less clearly."
+}
