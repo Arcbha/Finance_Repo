@@ -981,6 +981,9 @@ def picture(slug, o):
     have = d / "assets/seedream" / f"{name}.png"
     if have.exists():
         return have.relative_to(ROOT).as_posix()
+    import cover_assess
+    if why := cover_assess.refused(post_slug(d.name), o["id"]):         # nothing unless switch 40 is on for this post
+        raise SystemExit(why)
     import cover_trial
     if cover_trial.active(slug):
         # The marker survives restarts. The provider may have billed a request even on timeout.
@@ -1310,11 +1313,18 @@ def options(slug):
         if len(missing) > 1:
             print("Trial needs an approved existing image for one option before any purchase.")
             return 3
+    import cover_assess
+    not_bought = {o["id"]: why for o in spec["options"] if (why := cover_assess.refused(post_slug(d.name), o["id"]))}      # {} unless switch 40 is on for this post
+    if not_bought and len(not_bought) == len(spec["options"]):
+        print("NOTHING BOUGHT, no idea is good enough:\n  " + "\n  ".join(not_bought.values()))
+        return 3
+    if spec.get("chosen") in not_bought:
+        spec["chosen"] = next(o["id"] for o in spec["options"] if o["id"] not in not_bought)
     cd = d / "concepts"
     cd.mkdir(exist_ok=True)
-    concepts, notes = [], []
+    concepts, notes = [], list(not_bought.values())
     for o in spec["options"]:
-        src = picture(slug, o)
+        src = cover_assess.plain(d, o["id"], color) if o["id"] in not_bought else picture(slug, o)
         asked = json.loads(json.dumps(o))
         said = set_down(o, ROOT / src, color, slug)
         if o["id"] == spec["chosen"] and calm_places(slug):       # nothing while switch 32 is off

@@ -1110,6 +1110,9 @@ def cmd_loop(slug, seconds=4.0, fps=25, free_ok=True):
                 clip, used, seconds = free[0], "soft-motion", free[1]["seconds"]
                 m.update(action=free[1]["action"], loop="whole")
             else:
+                import cover_assess
+                if why := cover_assess.clip_refused(slug.removesuffix("-cover"), d / "poster.png"):         # nothing unless switch 40 is on for this post
+                    raise SpecError(why)
                 clip, used, last_frame = seedance_clip(d, slug, m, sd_plate.relative_to(ROOT).as_posix())
                 if short_clip(slug):
                     seconds = min(seconds, float(round(clip_seconds(clip)) or seconds))

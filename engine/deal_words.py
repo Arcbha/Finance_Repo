@@ -32,6 +32,8 @@ PLAN = """
 - Each slide adds one thing no earlier slide said. The cover's figures are not told again by themselves: say how far apart they are, what they were before or what
   they lead to. One sum appears in one currency. A heading, dek and body are three different points, never one point in three wordings.
 - Keep prices apart: the price of a deal's new shares is not the price an open offer pays, unless a fact says it is. A gap with no stated reason is told without one.
+- A figure keeps the word it stands on (pro forma, provisional), with what that means in a few words. Net worth is assets minus liabilities, not minus debts. An offer for "up to 26%"
+  limits the whole offer, never what one holder may sell.
 - A right or a rule is told by what it lets somebody do ("choose most of the board"), not by its legal name. The last story slide says what is still undecided.
 """
 
@@ -164,6 +166,92 @@ def ceilings(spec, sources, change=False):
     return out
 
 
+# ------------------------------------------------------------------ what a figure stands on (E-667)
+BASIS = re.compile(r"(?i)\b(pro[- ]forma|provisional|annualised|annualized|unaudited)\b")
+DEBTS = re.compile(r"(?i)(\bnet worth\b[^.;]{0,30}\b(?:minus|less|after)\s+(?:its |all |their )?)debts?\b")
+EACH = re.compile(r"(?i)\b((?:share)?holders|investors)\b(?P<mid>[^.;]{0,25}?)\b(could|can|may|might|would)\s+(sell|tender|offer)\s+(up to \d[\d.]*\s?%)")
+ALL = re.compile(r"(?i)\b(?:together|in total|in all|combined|between them|altogether|as a group)\b")
+
+
+def based(sources):
+    """{a figure: the word that says what it stands on}: "pro forma net worth from ₹53,268 crore" → {"₹53,268crore": "pro forma"}"""
+    out = {}
+    for t in sources:
+        for s in SENT.split(t):
+            if m := BASIS.search(s):
+                out.update({flat(f[0]): m[1].lower().replace("-", " ") for f in re.finditer(FIG, s[m.end():]) if re.search(r"[₹$€£]|crore|lakh|illion", f[0])})      # "1%" belongs to too many things
+    return out
+
+
+def footing(spec, sources, change=False):
+    """→ [(slide, what is wrong)]: a figure printed without the word it stands on; net worth as assets minus debts (a debt is one kind of liability); a ceiling on
+    a whole offer told as what each holder may sell. change: the last two are put right"""
+    base, out = based(sources), []
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        whole = " ".join(t for *_, t in texts(s))
+        for f in dict.fromkeys(flat(m[0]) for m in re.finditer(FIG, whole)):
+            if f in base and not BASIS.search(whole):
+                out.append((n, f"{f} is a {base[f]} figure in the article: say {base[f]}, and in a few words what that means"))
+        for k, i, text in texts(s):
+            new = DEBTS.sub(r"\1liabilities", text)
+            new = " ".join(EACH.sub(lambda m: f"{m[1]}{m['mid']}{m[3]} together {m[4]} {m[5]}", x) if not ALL.search(x) else x for x in SENT.split(new)) if EACH.search(new) else new
+            if new == text:
+                continue
+            if change:
+                put(s, k, i, new)
+                if isinstance(s.get("lockedCopy"), dict) and k in s["lockedCopy"]:
+                    s["lockedCopy"][k] = s[k]
+            else:
+                out.append((n, "net worth is assets minus liabilities, and debts are only part of them" if DEBTS.search(text) else "the share is the limit of the whole offer, not of what each holder may sell"))
+    return out
+
+
+# ------------------------------------------------------------------ facts a deal's article gives and the pack left out (E-668)
+PRICES = re.compile(r"₹\s?(\d[\d,]*(?:\.\d+)?)(?!\s?(?:crore|lakh|trillion|billion|million|\d))")
+AFTER = re.compile(r"(?i)\bstake\b[^.]{0,40}?\b(?:rise|go|increase)\w* to (\d[\d.]*)\s?% if [^.]{0,40}?(\d[\d.]*)\s?%")
+
+
+def supported(rows, texts, most=3):
+    """adds the article's own sentences on the pending deal whose figures no fact holds, word for word (`quote`), each a row of its own; and the distance between two prices of
+    one fact, worked out here. No fact is widened, no line is written by hand. A stake that its own parts do not explain (62 % and 26 % are not 71.42 %) is HELD"""
+    ok = {r["id"]: r for r in rows if r.get("status") == "OK"}
+    need = pending(ok)
+    if not need:
+        return rows
+    import fact_pack
+    figs = lambda x: {"".join(f) for f in fact_pack.norm_figs(x)}  # noqa: E731
+    known, top, added = set().union(*(figs(r["text"]) for r in ok.values())), max(int(re.sub(r"\D", "", str(r["id"])) or 0) for r in rows), 0
+
+    def row(text, sid, **k):
+        nonlocal top
+        top += 1
+        rows.append({"id": f"F{top:02d}", "who": need.get("who") or "", "text": text, "figures": sorted(figs(text)), "verified_in": [sid], "cited": [sid], "sources": [sid], "status": "OK", **k})
+    for sid in need.get("sources") or []:
+        for s in re.split(r"(?<=[.!?”])\s*(?=[A-Z“])", texts.get(sid) or ""):
+            s = " ".join(s.split())
+            new = {f for f in figs(s) - known if re.search(r"%|cr|lakh|illion", f)}
+            if not new or not 8 <= len(s.split()) <= 45 or not re.search(r"(?i)\b(?:transaction|deal|open offer|stake)\b", s) or not re.search(r"(?i)\b(?:will|would|could|expected to)\b", s):
+                continue
+            if m := AFTER.search(s):
+                base = [float(x) for r in ok.values() for x in re.findall(r"to (\d[\d.]*)\s?%", r["text"])]
+                if not any(abs(b + float(m[2]) - float(m[1])) < .1 for b in base):
+                    row(s, sid, status="HELD", reason="unexplained_stake")
+                    continue
+            if added < most:
+                # a rupee trillion is a lakh crore exactly: both are kept, so a slide can stay in the unit of the figure beside it
+                row(re.sub(r"(₹\s?)(\d[\d.]*) trillion", r"\1\2 trillion (\1\2 lakh crore)", s), sid, reason="deal_term", quote=s)
+                known |= new
+                added += 1
+    for r in list(ok.values()):
+        two = [float(x.replace(",", "")) for x in PRICES.findall(r["text"])]
+        if len(two) == 2 and re.search(r"(?i)\b(?:lower|below|under|less|higher|above) (?:than )?", r["text"]) and 0 < abs(two[0] - two[1]) < two[1]:
+            gap = round(abs(two[0] - two[1]), 2)
+            row(f"The difference between ₹{two[0]:g} and ₹{two[1]:g} is ₹{gap:g}" + (f" ({round(gap * 100)} paise)" if gap < 1 else "") + f", or {100 * gap / two[1]:.1f}% of ₹{two[1]:g}.", (r.get("sources") or [""])[0],
+                reason="worked_out", worked_from=r["id"])
+            break
+    return rows
+
+
 # ------------------------------------------------------------------ told twice
 SAME = (("most", "majority"), ("nominees", "nominated", "nominee", "appointees", "appointed"), ("seats", "directors", "board"), ("roles", "positions", "posts"), ("hold", "have", "get", "set"))
 LITTLE = set("the a an of to and or in on for its it is are be was were will would that this with by from as at up".split())
@@ -260,13 +348,14 @@ def mend(slug, spec, pack, nums=None, wrong=lambda n: []):
     before = {n: set(map(str, wrong(n) or [])) for n in range(1, len(was) + 1)}
     sure(spec, pack, change=True)
     ceilings(spec, articles(slug), change=True)
+    footing(spec, articles(slug), change=True)
     for n, (a, b) in enumerate(zip(was, spec["slides"]), 1):
         if a == b:
             continue
         if n == 1 or nums is not None and n not in nums or set(map(str, wrong(n) or [])) - before[n]:
             spec["slides"][n - 1] = a
             continue
-        out.append(f"slide {n}: told as the article tells it: not settled yet, and a ceiling as a ceiling")
+        out.append(f"slide {n}: told as the article tells it: what is not settled, a ceiling, what a figure stands on")
     return out
 
 
@@ -299,6 +388,8 @@ def problems(slug, spec, pack, nums=None):
         out.setdefault(n, []).append(f"“{x[:80]}” tells the deal as settled, and it still needs approval: say would, could or plans to")
     for n, x in ceilings(spec, articles(slug)):
         out.setdefault(n, []).append(f"{x.strip()} is a ceiling in the article: print “up to” with it")
+    for n, x in footing(spec, articles(slug)):
+        out.setdefault(n, []).append(x)
     return {n: p for n, p in out.items() if nums is None or n in nums}
 
 
@@ -315,7 +406,8 @@ def stops(slug, spec, pack):
     if not on(slug):
         return []
     return [f"slide {n}: says more than its fact: “{x[:80]}” tells the deal as settled, and it still needs approval" for n, x in sure(spec, pack)] \
-        + [f"slide {n}: says more than its fact: {x.strip()} is “up to” in the article" for n, x in ceilings(spec, articles(slug))]
+        + [f"slide {n}: says more than its fact: {x.strip()} is “up to” in the article" for n, x in ceilings(spec, articles(slug))] \
+        + [f"slide {n}: says more than its fact: {x}" for n, x in footing(spec, articles(slug))]
 
 
 def main(slugs):

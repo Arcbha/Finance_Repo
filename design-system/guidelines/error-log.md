@@ -4398,3 +4398,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: after E-655 and E-659 the lost finding and the new crop were put into the saved state by a script of mine, not by the engine.
 - Rule: a picture bought again is ordered from the saved creative answer as today's code reads it; a lost picture is cut again first, and only bought when the cut does not move; the second look carries the first look's lost pictures. Played again from the untouched saved answers by studio/benchmarks/creative-trial/replay_repairs.py.
 - Check: engine/test_deal_words.py.
+
+## E-666 · 2026-12-31 · A cover's idea was bought before anybody asked whether it belongs to this story
+- Symptom: the Yes Bank cover (a hand just under a bar) is true and strong, and would serve every near miss. 59 of 62 past covers gave themselves 5 of 5 on the three-second test, two of them rated wrong or sent back.
+- Rule (switch 39, off, observing only): the creative call scores its own two ideas with evidence and one round of self-criticism; code adds the scores up, lowers those without evidence and records the decision before a purchase. Switch 40 (off) would refuse a purchase: NOT to be used, at the proposed limits it refuses all 13 covers with a good verdict.
+- Check: engine/test_cover_assess.py; studio/benchmarks/creative-trial/cover_scores.py (35 past stories).
+
+## E-667 · 2026-12-31 · A figure lost the word it stands on
+- Symptom: "net worth, assets minus debts, to rise" for a pro forma net worth; "shareholders could sell up to 26%" for a limit on the whole offer.
+- Rule (switch 38): pro forma, provisional or annualised stays with its sum; net worth is after all liabilities; an offer's ceiling is told as everybody's together.
+- Check: engine/test_deal_words.py.
+
+## E-668 · 2026-12-31 · Saved facts were widened by hand for a draft
+- Symptom: three facts of the reworded Yes Bank post had sentences added by a script of mine; one of them, a stake of 71.42%, does not follow from 62% and 26% and no second source was found.
+- Rule (switch 38): code adds the article's own sentence as a fact of its own, or a difference worked out from one fact; a stake its parts do not explain is held back.
+- Check: engine/test_deal_words.py.

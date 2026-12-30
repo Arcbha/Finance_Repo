@@ -1,0 +1,15 @@
+Revision 5 against revision 4: slides 4 and 5 only. Words only, offline, written by hand; layout and art unchanged.
+
+## Slide 4
+- copy: Yes Bank expects net worth, assets minus debts, to rise from ₹53,268 crore to ₹1.2 lakh crore.
+- copy: SMBC’s four Indian branches would merge in.
++ copy: Yes Bank expects pro forma net worth, assets minus liabilities as if the deal were done, to rise from ₹53,268 crore to ₹1.2 lakh crore.
+  source: “The transaction is expected to increase Yes Bank’s pro forma net worth from ₹53,268 crore to ₹1.2 trillion” (now a fact of its own, taken word for word by code)
+
+## Slide 5
+- copy: Eligible public shareholders could sell up to 26% of enlarged capital. If all is sold, SMBC could own 71.42%.
++ copy: Eligible public shareholders could together sell up to 26% of enlarged capital. That is one cap for the whole offer.
+  71.42% is out: the article gives it as SMBC's stake and names no denominator, it is not 62% plus 26% (88%), and no second source was found. Code now holds such a stake back.
+
+## Slide 3, words unchanged
+  source: ₹0.39 and 1.8% are now a fact worked out by code from the two prices of F04, no longer a fact widened by hand

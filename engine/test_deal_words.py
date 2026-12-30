@@ -172,3 +172,46 @@ def test_mending_leaves_the_cover_to_its_own_lines(pack, on):
     spec["slides"][0]["dek"] = "Zen Bank will buy new Acme Bank shares."
     assert len(W.mend("x", spec, pack)) == 1
     assert spec["slides"][0]["dek"] == "Zen Bank will buy new Acme Bank shares." and spec["slides"][1]["rows"][0]["value"] == "Up to ₹53,180 crore"
+
+
+# ------------------------------------------------------------------ what a figure stands on, and where a fact comes from (E-667, E-668)
+MORE = (TEXT + " “The transaction is expected to increase Acme Bank’s pro forma net worth from ₹53,268 crore to ₹1.2 trillion,” Acme Bank said. However, Zen Bank’s stake could rise to 71.42% if the entire "
+        "26% of the shares are tendered in the open offer. Acme Bank's deposits rose 9% last year.")
+
+
+def test_a_fact_is_added_word_for_word_and_a_stake_nobody_explains_is_held(pack):
+    rows = list(pack.values())
+    was = json.dumps(rows)
+    new = W.supported(rows, {"S01": MORE})[len(json.loads(was)):]
+    assert json.dumps(rows[:len(json.loads(was))]) == was                             # no saved fact is widened
+    got = {r["reason"]: r for r in new}
+    assert set(got) == {"deal_term", "unexplained_stake", "worked_out"}               # last year's deposits are no term of the deal
+    assert got["deal_term"]["quote"] in MORE and "₹1.2 trillion (₹1.2 lakh crore)" in got["deal_term"]["text"]
+    assert got["unexplained_stake"]["status"] == "HELD" and "71.42%" in got["unexplained_stake"]["text"]
+    assert "₹0.39 (39 paise), or 1.8%" in got["worked_out"]["text"] and got["worked_out"]["worked_from"] == "F05"
+    assert W.supported(rows, {"S01": MORE.replace("71.42%", "88%")})[-1]["status"] == "OK"        # 62 and 26 are 88
+
+
+def test_nothing_is_added_to_a_settled_deal():
+    rows = json.loads(json.dumps(ROWS))
+    assert W.supported(rows, {"S01": MORE}) == ROWS
+
+
+def test_pro_forma_stays_and_net_worth_is_after_all_liabilities(on, pack, monkeypatch):
+    monkeypatch.setattr(W, "articles", lambda slug: [MORE])
+    spec = post({"block": "para", "heading": "New money", "copy": ["Net worth, assets minus debts, would rise from ₹53,268 crore to ₹1.2 lakh crore."]})
+    assert [n for n, _ in W.footing(spec, [MORE])] == [2, 2]
+    W.mend("x", spec, pack)
+    assert "assets minus liabilities" in spec["slides"][1]["copy"][0]
+    assert "pro forma" in " ".join(W.problems("x", spec, pack)[2]) and any("pro forma" in x for x in W.stops("x", spec, pack))
+    spec["slides"][1]["copy"] = ["Pro forma net worth would rise from ₹53,268 crore, as if the deal were done."]
+    assert not W.footing(spec, [MORE])
+
+
+@pytest.mark.parametrize("line,right", [("Shareholders could sell up to 26% of the bank.", "Shareholders could together sell up to 26% of the bank."),
+                                        ("Shareholders could together sell up to 26% of the bank.", None), ("The offer covers up to 26% of the bank.", None), ("Holders may sell their shares.", None)])
+def test_the_offer_is_capped_and_not_each_holder(line, right):
+    spec = post({"block": "para", "heading": "An open offer", "copy": [line]})
+    assert bool(W.footing(spec, [MORE])) == bool(right)
+    W.footing(spec, [MORE], change=True)
+    assert spec["slides"][1]["copy"][0] == (right or line)

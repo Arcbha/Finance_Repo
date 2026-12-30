@@ -113,6 +113,9 @@ def brief(slug, text, sheets, out=None):
         if is_open(slug):
             import open_direction
             new = open_direction.brief(new, slug)
+        import cover_assess
+        if line := cover_assess.ask(slug):                # the two ideas are judged in the same answer (switch 39)
+            new = new.replace("EXAMPLE color.json", line + "\nEXAMPLE color.json", 1)
         (Path(out or ROOT / "studio/carousels" / slug) / "artwork-shortlist.json").write_text(json.dumps(got["shortlist"], indent=1, ensure_ascii=False) + "\n")
         return new, got["new"][1]
     except (ValueError, OSError, KeyError) as e:
@@ -385,6 +388,9 @@ def answer(reply, slug):
     that today's checks would take, except an order that says nothing"""
     color, done = reply.get("color") if isinstance(reply.get("color"), dict) else {}, []
     used = set()
+    import cover_assess
+    if cover_assess.on(slug):
+        cover_assess.take(reply)
     row, wrong = felt(slug, reply)
     if row["creative"]:
         reply["feeling"] = row
@@ -502,6 +508,11 @@ def keep(slug, reply):
     d = ROOT / "studio/carousels" / slug
     for line in like_a_recent_cover(slug, (reply.get("cover_spec") or {}).get("options")):
         print("cover like a recent one:", line)
+    import cover_assess
+    try:
+        cover_assess.keep(slug, reply)
+    except (ValueError, KeyError, TypeError, AttributeError, OSError) as e:      # observing never costs a post its cover
+        print(f"cover assessment not written ({type(e).__name__}: {e})", file=sys.stderr)
     got = [o for o in reply.get("orders") or [] if isinstance(o, dict)]
     (d / "picture-orders.json").write_text(json.dumps({"orders": got, **({"feeling": reply["feeling"]} if reply.get("feeling") else {})}, indent=1, ensure_ascii=False) + "\n")
 
