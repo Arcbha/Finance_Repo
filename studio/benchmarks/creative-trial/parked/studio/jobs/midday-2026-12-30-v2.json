@@ -1,0 +1,18 @@
+{
+ "id": "midday-2026-12-30-v2",
+ "started": "2026-12-30T00:35:22Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2026-12-30T00:35:22Z",
+   "note": "/midday 2026-12-30"
+  }
+ ],
+ "command": "/midday 2026-12-30",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "updated": "2026-12-30T00:35:22Z",
+ "branch": "claude/project-thread-1kyqit",
+ "where": "github"
+}

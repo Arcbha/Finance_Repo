@@ -1,11 +1,11 @@
 {
  "studio/carousel-usage.json": {
-  "build-20261230-022000-evening-2026-12-29-v4:1": {
-   "at": "2026-12-30T02:18:11+05:30",
-   "slug": "evening-2026-12-29",
-   "title": "Old loan frauds push bank fraud amount to ₹48,379 crore in FY26",
+  "build-20261230-055800-midday-2026-12-30-v2:1": {
+   "at": "2026-12-30T06:06:46+05:30",
+   "slug": "midday-2026-12-30",
+   "title": "LTCG tax collections jump nearly 10-fold to ₹1.81 trillion in FY26: Government data",
    "kind": "carousel",
-   "process": "evening",
+   "process": "midday",
    "action": "chat-first-build",
    "source": "chat",
    "phase": "first-build",
@@ -13,14 +13,14 @@
    "measurements": [
     {
      "model": "sol",
-     "tokens": 12042,
+     "tokens": 11968,
      "session_pct": null,
      "tokens_partial": false,
      "attempt": {
-      "input": 9817,
-      "cache_read": 0,
-      "output": 2225,
-      "reasoning": 516,
+      "input": 6981,
+      "cache_read": 2816,
+      "output": 2171,
+      "reasoning": 102,
       "turns": 1,
       "tool_calls": 0
      },
@@ -28,7 +28,7 @@
     },
     {
      "model": "codex-account",
-     "session_pct": 1,
+     "session_pct": 0,
      "reading": "measured",
      "resets_at": "2026-12-30T01:27:21+00:00",
      "observed_models": [
@@ -37,14 +37,14 @@
     },
     {
      "model": "sol",
-     "tokens": 11805,
+     "tokens": 9994,
      "session_pct": null,
      "tokens_partial": false,
      "attempt": {
-      "input": 8686,
+      "input": 6157,
       "cache_read": 2816,
-      "output": 303,
-      "reasoning": 53,
+      "output": 1021,
+      "reasoning": 108,
       "turns": 1,
       "tool_calls": 0
      },
@@ -61,7 +61,7 @@
     },
     {
      "model": "deepseek",
-     "tokens": 2846,
+     "tokens": 2765,
      "spend": 0.0,
      "currency": "USD",
      "role": "flash-workers",
@@ -70,377 +70,16 @@
      "refused": 0,
      "budget_tier": "normal",
      "detail": {
-      "input": 1247,
-      "output": 1471,
+      "input": 1373,
+      "output": 1264,
       "cache_read": 128,
       "cache_write": 0
      },
      "per_stage": []
     }
    ],
-   "commit": "07c3835e91",
-   "engine": "44bdbde87f",
-   "phases": [
-    "0_budget",
-    "10_lean_roles",
-    "11_inline_review",
-    "13_lean_creative",
-    "14_fast_cover_upscale",
-    "15_clear_copy",
-    "16_flow_build",
-    "17_early_checks",
-    "18_free_motion",
-    "19_short_clip",
-    "1_repair_engine",
-    "20_reviewer_words",
-    "21_lean_plan",
-    "21_small_review",
-    "22_lean_opus",
-    "23_low_effort_opus",
-    "2_slide_build",
-    "30_creative_approaches",
-    "31_inner_settings",
-    "32_cover_placement",
-    "33_attribution",
-    "34_spare_words",
-    "35_fact_ties",
-    "36_story_surprise",
-    "3_fact_pack",
-    "4_cover_build",
-    "7_blind_review",
-    "9_flow_facts",
-    "article_figures"
-   ]
-  },
-  "build-20261230-023000-evening-2026-12-29-v4:1": {
-   "at": "2026-12-30T02:45:56+05:30",
-   "slug": "evening-2026-12-29",
-   "title": "Old loan frauds push bank fraud amount to ₹48,379 crore in FY26",
-   "kind": "carousel",
-   "process": "evening",
-   "action": "chat-first-build",
-   "source": "chat",
-   "phase": "first-build",
-   "status": "failed",
-   "measurements": [
-    {
-     "model": "claude-other",
-     "session_pct": 0.0,
-     "tokens": null,
-     "attempt": {
-      "turns": 1,
-      "requests": 1,
-      "minutes": 0.0,
-      "account": "main",
-      "outcome": "limited"
-     },
-     "role": "creative-director"
-    },
-    {
-     "model": "opus",
-     "tokens": 26143,
-     "session_pct": 1.0,
-     "allocated": false,
-     "detail": {
-      "input": 2,
-      "cache_read": 0,
-      "cache_write": 14195,
-      "output": 11946
-     },
-     "attempt": {
-      "turns": 1,
-      "requests": 1,
-      "minutes": 1.8,
-      "account": "B",
-      "outcome": "ok"
-     },
-     "role": "creative-director"
-    },
-    {
-     "model": "codex-account",
-     "session_pct": null,
-     "reading": "unavailable"
-    },
-    {
-     "model": "deepseek",
-     "tokens": 10692,
-     "spend": 0.0,
-     "currency": "USD",
-     "role": "flash-workers",
-     "requests": 3,
-     "stages": 0,
-     "refused": 0,
-     "budget_tier": "normal",
-     "detail": {
-      "input": 5716,
-      "output": 2416,
-      "cache_read": 2560,
-      "cache_write": 0
-     },
-     "per_stage": []
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-5-261028",
-     "role": "cover",
-     "tokens": 8000,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 1,
-     "spend": 0.028,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:43:03.746090+05:30"
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-5-261028",
-     "role": "cover",
-     "tokens": 8000,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.02,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:43:23.805761+05:30"
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 1,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:44:29.653052+05:30",
-     "slide_number": 3
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:44:46.976285+05:30",
-     "slide_number": 4
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:45:03.899951+05:30",
-     "slide_number": 5
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 1,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:45:18.317240+05:30",
-     "slide_number": 6
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 8000,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:45:34.125563+05:30",
-     "slide_number": 7
-    }
-   ],
-   "commit": "1bf323f636",
-   "engine": "a6848676ae",
-   "phases": [
-    "0_budget",
-    "10_lean_roles",
-    "11_inline_review",
-    "13_lean_creative",
-    "14_fast_cover_upscale",
-    "15_clear_copy",
-    "16_flow_build",
-    "17_early_checks",
-    "18_free_motion",
-    "19_short_clip",
-    "1_repair_engine",
-    "20_reviewer_words",
-    "21_lean_plan",
-    "21_small_review",
-    "22_lean_opus",
-    "23_low_effort_opus",
-    "2_slide_build",
-    "30_creative_approaches",
-    "31_inner_settings",
-    "32_cover_placement",
-    "33_attribution",
-    "34_spare_words",
-    "35_fact_ties",
-    "36_story_surprise",
-    "3_fact_pack",
-    "4_cover_build",
-    "7_blind_review",
-    "9_flow_facts",
-    "article_figures"
-   ]
-  },
-  "build-20261230-030700-evening-2026-12-29-v4:1": {
-   "at": "2026-12-30T03:24:46+05:30",
-   "slug": "evening-2026-12-29",
-   "title": "Bank fraud cases fall, amount climbs 56%",
-   "kind": "carousel",
-   "process": "evening",
-   "action": "chat-first-build",
-   "source": "chat",
-   "phase": "first-build",
-   "status": "failed",
-   "measurements": [
-    {
-     "model": "claude-other",
-     "session_pct": 0.0,
-     "tokens": null,
-     "attempt": {
-      "turns": 1,
-      "requests": 1,
-      "minutes": 0.0,
-      "account": "main",
-      "outcome": "limited"
-     },
-     "role": "editorial-review"
-    },
-    {
-     "model": "sonnet",
-     "tokens": 31401,
-     "session_pct": 1.0,
-     "allocated": false,
-     "detail": {
-      "input": 4,
-      "cache_read": 0,
-      "cache_write": 25144,
-      "output": 6253
-     },
-     "attempt": {
-      "turns": 2,
-      "requests": 2,
-      "minutes": 0.7,
-      "account": "B",
-      "outcome": "ok"
-     },
-     "role": "editorial-review"
-    },
-    {
-     "model": "sonnet",
-     "tokens": 19638,
-     "session_pct": 1.0,
-     "allocated": false,
-     "detail": {
-      "input": 4,
-      "cache_read": 0,
-      "cache_write": 15845,
-      "output": 3789
-     },
-     "attempt": {
-      "turns": 2,
-      "requests": 2,
-      "minutes": 0.5,
-      "account": "B",
-      "outcome": "ok"
-     },
-     "role": "editorial-review"
-    },
-    {
-     "model": "codex-account",
-     "session_pct": null,
-     "reading": "unavailable"
-    },
-    {
-     "model": "deepseek",
-     "tokens": null,
-     "spend": 0.0,
-     "currency": "USD",
-     "role": "flash-workers",
-     "requests": 0,
-     "stages": 0,
-     "refused": 0,
-     "budget_tier": null,
-     "detail": {
-      "input": 0,
-      "output": 0,
-      "cache_read": 0,
-      "cache_write": 0
-     },
-     "per_stage": []
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 1,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T03:17:30.180175+05:30",
-     "slide_number": 3
-    },
-    {
-     "model": "seedance",
-     "provider_model": "seedance-1-0-pro-fast-251015",
-     "role": "cover-motion",
-     "tokens": 44590,
-     "tokens_partial": false,
-     "videos": 1,
-     "seconds": 2.0,
-     "spend": 0.0446,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T03:19:11.368465+05:30"
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T03:22:24.407842+05:30",
-     "slide_number": 5
-    }
-   ],
-   "commit": "334cb91b36",
-   "engine": "dc877a420c",
+   "commit": "eb5c819e77",
+   "engine": "bca4d1175e",
    "phases": [
     "0_budget",
     "10_lean_roles",
@@ -475,12 +114,12 @@
   }
  },
  "studio/model-usage/2026-12.json": {
-  "build-20261230-022000-evening-2026-12-29-v4:1": {
-   "at": "2026-12-30T02:18:11+05:30",
-   "slug": "evening-2026-12-29",
-   "title": "Old loan frauds push bank fraud amount to ₹48,379 crore in FY26",
+  "build-20261230-055800-midday-2026-12-30-v2:1": {
+   "at": "2026-12-30T06:06:46+05:30",
+   "slug": "midday-2026-12-30",
+   "title": "LTCG tax collections jump nearly 10-fold to ₹1.81 trillion in FY26: Government data",
    "kind": "carousel",
-   "process": "evening",
+   "process": "midday",
    "action": "chat-first-build",
    "source": "chat",
    "phase": "first-build",
@@ -488,14 +127,14 @@
    "measurements": [
     {
      "model": "sol",
-     "tokens": 12042,
+     "tokens": 11968,
      "session_pct": null,
      "tokens_partial": false,
      "attempt": {
-      "input": 9817,
-      "cache_read": 0,
-      "output": 2225,
-      "reasoning": 516,
+      "input": 6981,
+      "cache_read": 2816,
+      "output": 2171,
+      "reasoning": 102,
       "turns": 1,
       "tool_calls": 0
      },
@@ -503,7 +142,7 @@
     },
     {
      "model": "codex-account",
-     "session_pct": 1,
+     "session_pct": 0,
      "reading": "measured",
      "resets_at": "2026-12-30T01:27:21+00:00",
      "observed_models": [
@@ -512,14 +151,14 @@
     },
     {
      "model": "sol",
-     "tokens": 11805,
+     "tokens": 9994,
      "session_pct": null,
      "tokens_partial": false,
      "attempt": {
-      "input": 8686,
+      "input": 6157,
       "cache_read": 2816,
-      "output": 303,
-      "reasoning": 53,
+      "output": 1021,
+      "reasoning": 108,
       "turns": 1,
       "tool_calls": 0
      },
@@ -536,7 +175,7 @@
     },
     {
      "model": "deepseek",
-     "tokens": 2846,
+     "tokens": 2765,
      "spend": 0.0,
      "currency": "USD",
      "role": "flash-workers",
@@ -545,377 +184,16 @@
      "refused": 0,
      "budget_tier": "normal",
      "detail": {
-      "input": 1247,
-      "output": 1471,
+      "input": 1373,
+      "output": 1264,
       "cache_read": 128,
       "cache_write": 0
      },
      "per_stage": []
     }
    ],
-   "commit": "07c3835e91",
-   "engine": "44bdbde87f",
-   "phases": [
-    "0_budget",
-    "10_lean_roles",
-    "11_inline_review",
-    "13_lean_creative",
-    "14_fast_cover_upscale",
-    "15_clear_copy",
-    "16_flow_build",
-    "17_early_checks",
-    "18_free_motion",
-    "19_short_clip",
-    "1_repair_engine",
-    "20_reviewer_words",
-    "21_lean_plan",
-    "21_small_review",
-    "22_lean_opus",
-    "23_low_effort_opus",
-    "2_slide_build",
-    "30_creative_approaches",
-    "31_inner_settings",
-    "32_cover_placement",
-    "33_attribution",
-    "34_spare_words",
-    "35_fact_ties",
-    "36_story_surprise",
-    "3_fact_pack",
-    "4_cover_build",
-    "7_blind_review",
-    "9_flow_facts",
-    "article_figures"
-   ]
-  },
-  "build-20261230-023000-evening-2026-12-29-v4:1": {
-   "at": "2026-12-30T02:45:56+05:30",
-   "slug": "evening-2026-12-29",
-   "title": "Old loan frauds push bank fraud amount to ₹48,379 crore in FY26",
-   "kind": "carousel",
-   "process": "evening",
-   "action": "chat-first-build",
-   "source": "chat",
-   "phase": "first-build",
-   "status": "failed",
-   "measurements": [
-    {
-     "model": "claude-other",
-     "session_pct": 0.0,
-     "tokens": null,
-     "attempt": {
-      "turns": 1,
-      "requests": 1,
-      "minutes": 0.0,
-      "account": "main",
-      "outcome": "limited"
-     },
-     "role": "creative-director"
-    },
-    {
-     "model": "opus",
-     "tokens": 26143,
-     "session_pct": 1.0,
-     "allocated": false,
-     "detail": {
-      "input": 2,
-      "cache_read": 0,
-      "cache_write": 14195,
-      "output": 11946
-     },
-     "attempt": {
-      "turns": 1,
-      "requests": 1,
-      "minutes": 1.8,
-      "account": "B",
-      "outcome": "ok"
-     },
-     "role": "creative-director"
-    },
-    {
-     "model": "codex-account",
-     "session_pct": null,
-     "reading": "unavailable"
-    },
-    {
-     "model": "deepseek",
-     "tokens": 10692,
-     "spend": 0.0,
-     "currency": "USD",
-     "role": "flash-workers",
-     "requests": 3,
-     "stages": 0,
-     "refused": 0,
-     "budget_tier": "normal",
-     "detail": {
-      "input": 5716,
-      "output": 2416,
-      "cache_read": 2560,
-      "cache_write": 0
-     },
-     "per_stage": []
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-5-261028",
-     "role": "cover",
-     "tokens": 8000,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 1,
-     "spend": 0.028,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:43:03.746090+05:30"
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-5-261028",
-     "role": "cover",
-     "tokens": 8000,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.02,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:43:23.805761+05:30"
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 1,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:44:29.653052+05:30",
-     "slide_number": 3
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:44:46.976285+05:30",
-     "slide_number": 4
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:45:03.899951+05:30",
-     "slide_number": 5
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 1,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:45:18.317240+05:30",
-     "slide_number": 6
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 8000,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T02:45:34.125563+05:30",
-     "slide_number": 7
-    }
-   ],
-   "commit": "1bf323f636",
-   "engine": "a6848676ae",
-   "phases": [
-    "0_budget",
-    "10_lean_roles",
-    "11_inline_review",
-    "13_lean_creative",
-    "14_fast_cover_upscale",
-    "15_clear_copy",
-    "16_flow_build",
-    "17_early_checks",
-    "18_free_motion",
-    "19_short_clip",
-    "1_repair_engine",
-    "20_reviewer_words",
-    "21_lean_plan",
-    "21_small_review",
-    "22_lean_opus",
-    "23_low_effort_opus",
-    "2_slide_build",
-    "30_creative_approaches",
-    "31_inner_settings",
-    "32_cover_placement",
-    "33_attribution",
-    "34_spare_words",
-    "35_fact_ties",
-    "36_story_surprise",
-    "3_fact_pack",
-    "4_cover_build",
-    "7_blind_review",
-    "9_flow_facts",
-    "article_figures"
-   ]
-  },
-  "build-20261230-030700-evening-2026-12-29-v4:1": {
-   "at": "2026-12-30T03:24:46+05:30",
-   "slug": "evening-2026-12-29",
-   "title": "Bank fraud cases fall, amount climbs 56%",
-   "kind": "carousel",
-   "process": "evening",
-   "action": "chat-first-build",
-   "source": "chat",
-   "phase": "first-build",
-   "status": "failed",
-   "measurements": [
-    {
-     "model": "claude-other",
-     "session_pct": 0.0,
-     "tokens": null,
-     "attempt": {
-      "turns": 1,
-      "requests": 1,
-      "minutes": 0.0,
-      "account": "main",
-      "outcome": "limited"
-     },
-     "role": "editorial-review"
-    },
-    {
-     "model": "sonnet",
-     "tokens": 31401,
-     "session_pct": 1.0,
-     "allocated": false,
-     "detail": {
-      "input": 4,
-      "cache_read": 0,
-      "cache_write": 25144,
-      "output": 6253
-     },
-     "attempt": {
-      "turns": 2,
-      "requests": 2,
-      "minutes": 0.7,
-      "account": "B",
-      "outcome": "ok"
-     },
-     "role": "editorial-review"
-    },
-    {
-     "model": "sonnet",
-     "tokens": 19638,
-     "session_pct": 1.0,
-     "allocated": false,
-     "detail": {
-      "input": 4,
-      "cache_read": 0,
-      "cache_write": 15845,
-      "output": 3789
-     },
-     "attempt": {
-      "turns": 2,
-      "requests": 2,
-      "minutes": 0.5,
-      "account": "B",
-      "outcome": "ok"
-     },
-     "role": "editorial-review"
-    },
-    {
-     "model": "codex-account",
-     "session_pct": null,
-     "reading": "unavailable"
-    },
-    {
-     "model": "deepseek",
-     "tokens": null,
-     "spend": 0.0,
-     "currency": "USD",
-     "role": "flash-workers",
-     "requests": 0,
-     "stages": 0,
-     "refused": 0,
-     "budget_tier": null,
-     "detail": {
-      "input": 0,
-      "output": 0,
-      "cache_read": 0,
-      "cache_write": 0
-     },
-     "per_stage": []
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 1,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T03:17:30.180175+05:30",
-     "slide_number": 3
-    },
-    {
-     "model": "seedance",
-     "provider_model": "seedance-1-0-pro-fast-251015",
-     "role": "cover-motion",
-     "tokens": 44590,
-     "tokens_partial": false,
-     "videos": 1,
-     "seconds": 2.0,
-     "spend": 0.0446,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T03:19:11.368465+05:30"
-    },
-    {
-     "model": "seedream",
-     "provider_model": "dola-seedream-5-0-flash-260915",
-     "role": "slide",
-     "tokens": 9216,
-     "tokens_partial": false,
-     "images": 1,
-     "input_images": 0,
-     "spend": 0.018,
-     "currency": "USD",
-     "spend_estimated": true,
-     "at": "2026-12-30T03:22:24.407842+05:30",
-     "slide_number": 5
-    }
-   ],
-   "commit": "334cb91b36",
-   "engine": "dc877a420c",
+   "commit": "eb5c819e77",
+   "engine": "bca4d1175e",
    "phases": [
     "0_budget",
     "10_lean_roles",

@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "✗ Edition copy: slide 2: says more than its fact: rows: “above” where its source says “under”",
+    "✗ Script rulebook: rulebook: the `HOOK` sentence isn't in the narration word for word: “Did both gains taxes bring in more?”",
+    "FLAG regression: plan 2 calls vs median 1 of 10 comparable editions"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 78.1,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/facts.json": "fe3e559131b662f60f2c22dfb4b8209cac0d3a5098288345dcdd6443f7500fce"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/carousel.json": "ff3fe33a3f8e338a686c0b4032fb13007eebc54a119b8d16a29beab40d30e4f9",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/notes.md": "336d9b1c4400b9920032cccd0be65681673ad5c10536ddd6eebcdc32b7df9aaa"
+  },
+  "at": "2026-12-30T00:36:44+00:00",
+  "req": "build-20261230-055800-midday-2026-12-30-v2",
+  "attempt": "52646151627.1"
+}

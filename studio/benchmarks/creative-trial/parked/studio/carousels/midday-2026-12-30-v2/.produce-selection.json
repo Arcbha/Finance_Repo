@@ -1,0 +1,19 @@
+{
+  "step": "selection",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.0,
+      "rc": 0
+    }
+  ],
+  "inputs": {},
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/subject.json": "3a06b9806a6c33343ac0876243985ba9dc50e98096c24df639ac7dfe51a8cc57"
+  },
+  "at": "2026-12-30T00:35:23+00:00",
+  "req": "build-20261230-055800-midday-2026-12-30-v2",
+  "attempt": "52646151627.1"
+}

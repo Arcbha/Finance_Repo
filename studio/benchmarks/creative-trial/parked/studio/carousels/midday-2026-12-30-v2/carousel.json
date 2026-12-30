@@ -1,0 +1,310 @@
+{
+  "slug": "midday-2026-12-30-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F04",
+      "dek": "The answer depends on whether profits were from short-term or long-term investments.",
+      "picture": {
+        "subject": "Trading screens on a brokerage desk",
+        "kind": "market",
+        "why": "Shows where the investments are traded, with the screens blurred."
+      },
+      "title": "Did India collect more from both gains taxes?",
+      "sub": "The answer depends on whether profits were from short-term or long-term investments.",
+      "fact": "F04 | LTCG tax collections increased to ₹1.76 trillion in FY25 and reached ₹1.81 trillion in FY26. | Indian retail investors and taxpayers | S01 | — | OK · values 01 04 1 25 26 4 ₹1.76 ₹1.81",
+      "layout": "full-bleed-caption",
+      "medium": "chart"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "LOCK-IN",
+      "cite": "F04",
+      "who": "Indian retail investors",
+      "whoTold": true,
+      "dek": "Long-term collections rose, but short-term collections fell. The jump looks different against the older baseline.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "FY25",
+          "value": "₹1.76 trillion"
+        },
+        {
+          "name": "FY26",
+          "value": "Latest total above"
+        }
+      ],
+      "picture": {
+        "subject": "Tax return filing on a laptop",
+        "kind": "literal",
+        "why": "Shows how collections were reported, with the screen out of focus."
+      },
+      "heading": "Long-term gains tax reaches ₹1.81 trillion",
+      "fact": "F04 | LTCG tax collections increased to ₹1.76 trillion in FY25 and reached ₹1.81 trillion in FY26. | Indian retail investors and taxpayers | S01 | — | OK · values 01 04 1 25 26 4 ₹1.76 ₹1.81",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The jump looks different against the older baseline.",
+      "pays": "Gives the latest long-term total and the direction of both taxes",
+      "artFact": "Tax return filing on a laptop: Shows how collections were reported, with the screen out of focus.",
+      "layout": "stack-bottom",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "REHOOK 1",
+      "cite": "F02",
+      "who": "Indian retail investors",
+      "whoTold": true,
+      "dek": "The older total uses returns filed by an earlier cutoff. The tax rules changed along the way.",
+      "block": "para",
+      "picture": {
+        "subject": "A calculator beside stacked coins",
+        "kind": "metaphor",
+        "why": "Makes the earlier collection scale tangible without readable markings."
+      },
+      "heading": "Gains tax brought in ₹18,561 crore in FY17",
+      "fact": "F02 | LTCG tax collections were ₹18,561 crore in FY17. | Indian retail investors and taxpayers | S01 | — | OK · values 01 02 1 17 2 ₹18,561",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for the long-term gains tax timeline.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "data-art",
+      "openLine": "The tax rules changed along the way.",
+      "pays": "Sets the latest total against the earlier collection figure",
+      "artFact": "A calculator beside stacked coins: Makes the earlier collection scale tangible without readable markings.",
+      "textOn": "plate",
+      "layout": "centered-poster",
+      "medium": "3d"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "BODY 1",
+      "cite": "F06",
+      "who": "Indian retail investors",
+      "dek": "Indian retail investors keep more eligible long-term gains tax-free. The change took effect on July 23, 2024.",
+      "block": "bullets",
+      "picture": {
+        "subject": "An investor using a calculator at home",
+        "kind": "literal",
+        "why": "Shows the calculation happening, with the display turned away."
+      },
+      "bullets": [
+        "Example: ₹1.25 lakh in eligible annual gains.",
+        "At that limit, no tax applies.",
+        "Short-term gains follow different rules."
+      ],
+      "heading": "India raises the gains tax rate to 12.5%",
+      "fact": "F06 | The government raised the LTCG tax rate on specified listed equity investments from 10% to 12.5% and the annual exemption limit from ₹1 lakh to ₹1.25 lakh, effective July 23, 2024. | Indian retail investors and taxpayers | S01 | — | OK · values 01 06 1 10% 12.5% 2024 23 6 ₹1 ₹1.25",
+      "kind": "steps",
+      "openLine": "Short-term gains follow different rules.",
+      "pays": "Shows how a higher rate can coexist with a higher tax-free limit",
+      "artFact": "An investor using a calculator at home: Shows the calculation happening, with the display turned away.",
+      "layout": "stack-bottom",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "BODY 2",
+      "cite": "F07",
+      "who": "Indian retail investors",
+      "whoTold": true,
+      "dek": "The latest year brought in less than the previous year's ₹34,519 crore.",
+      "block": "para",
+      "copy": [
+        "The long-term rise was already underway before the rate change."
+      ],
+      "picture": {
+        "subject": "Share trading terminal",
+        "kind": "market",
+        "why": "Shows the market behind the gains, without readable screen text."
+      },
+      "heading": "Short-term gains tax falls to ₹23,541 crore",
+      "fact": "F07 | Short-term capital gains tax collections declined nearly 32% to ₹23,541 crore in FY26 from ₹34,519 crore in FY25. | Indian retail investors and taxpayers | S01 | — | OK · values -32% 01 07 1 25 26 32% 7 ₹23,541 ₹34,519 −32%",
+      "kind": "number",
+      "openLine": "The long-term rise was already underway before the rate change.",
+      "pays": "Shows that short-term tax collections moved in the opposite direction",
+      "artFact": "Share trading terminal: Shows the market behind the gains, without readable screen text.",
+      "layout": "split-horizontal",
+      "medium": "chart"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "BODY 3",
+      "cite": "F03",
+      "who": "Indian retail investors",
+      "whoTold": true,
+      "dek": "More retail participation and the post-pandemic share rally helped. Figures only count returns filed by the reporting cutoff.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "FY21",
+          "value": "₹38,711 crore"
+        },
+        {
+          "name": "Following year",
+          "value": "₹85,880 crore"
+        }
+      ],
+      "picture": {
+        "subject": "Stock market chart on a monitor",
+        "kind": "market",
+        "why": "Connects the earlier jump to the share rally, with no readable labels."
+      },
+      "heading": "Long-term gains tax more than doubled in FY22",
+      "fact": "F03 | LTCG tax collections rose to ₹85,880 crore in FY22, more than doubling from ₹38,711 crore in FY21. | Indian retail investors and taxpayers | S01 | — | OK · values 01 03 1 21 22 3 ₹38,711 ₹85,880",
+      "kind": "chart",
+      "pays": "Dates an earlier jump and gives the two totals behind it",
+      "artFact": "Stock market chart on a monitor: Connects the earlier jump to the share rally, with no readable labels.",
+      "layout": "diagonal",
+      "medium": "chart"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "reword": {
+        "heading": [
+          "the headline names nothing a reader can check — say who did what, with the name or the number (‘Union government receives requests to cut gains tax’)"
+        ]
+      },
+      "component": "CLOSING",
+      "cite": "F11",
+      "who": "Indian retail investors",
+      "whoTold": true,
+      "dek": "Totals show what came in, not how much came from each asset type.",
+      "block": "para",
+      "copy": [
+        "Watch the annual Budget for a decision on rates."
+      ],
+      "picture": {
+        "subject": "Parliament building",
+        "kind": "place",
+        "why": "Shows where Budget decisions are presented, without readable signage."
+      },
+      "heading": "Union government receives requests to cut gains tax",
+      "fact": "F11 | The government has received representations seeking reductions in capital gains tax and STT rates, with decisions considered as part of the annual Budget exercise. | Indian retail investors and taxpayers | S01 | — | OK · values 01 1 11",
+      "kind": "sentence",
+      "pays": "Separates what the collection totals show from what the Budget may change",
+      "artFact": "Parliament building: Shows where Budget decisions are presented, without readable signage.",
+      "layout": "full-bleed-caption",
+      "medium": "photo"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for gains tax updates.",
+      "component": "CTA",
+      "cite": "F11",
+      "who": "Indian retail investors",
+      "whoTold": true,
+      "dek": "See which tax requests turn into Budget decisions.",
+      "picture": {
+        "subject": "Parliament chamber",
+        "kind": "place",
+        "why": "Keeps the follow slide tied to Budget decisions without readable words."
+      },
+      "heading": "Follow The Rupee Magazine for gains tax updates.",
+      "fact": "F11 | The government has received representations seeking reductions in capital gains tax and STT rates, with decisions considered as part of the annual Budget exercise. | Indian retail investors and taxpayers | S01 | — | OK · values 01 1 11",
+      "follow": true,
+      "cta": "See which tax requests turn into Budget decisions.",
+      "layout": "centered-poster",
+      "medium": "photo"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5
+    ],
+    "REHOOK 2": null,
+    "BODY 3": [
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "feeling": {
+    "mood": "explain",
+    "second": "",
+    "because": "Higher collections don’t tell you what you owe."
+  },
+  "visuals": [
+    "share",
+    "investment",
+    "tax return",
+    "form",
+    "calculator",
+    "laptop"
+  ],
+  "surprise": {
+    "facts": [
+      "F04",
+      "F07"
+    ],
+    "line": "Long-term gains tax collections rose while short-term gains tax collections fell."
+  },
+  "postDate": "2026-12-30",
+  "edition": "explained",
+  "lens": "macro",
+  "shape": "zoom",
+  "shapeWhy": "The cover compares both trends, then the slides zoom in on the baseline, rule change and earlier jump.",
+  "insight": {
+    "slide": 2,
+    "line": "Long-term collections rose, but short-term collections fell."
+  },
+  "screenshot": {
+    "slide": 4,
+    "why": "It gives the rate, effective date and a rupee example showing when the tax doesn't apply."
+  },
+  "dinnerNumber": {
+    "slide": 2,
+    "text": "₹1.81 trillion",
+    "cite": "F04"
+  },
+  "rupeeMaths": {
+    "slide": 4,
+    "text": "Example: ₹1.25 lakh in eligible annual gains.",
+    "cite": "F06"
+  },
+  "practical": {
+    "companies": [],
+    "effectSlide": 7
+  },
+  "caption": "India collected more tax on long-term gains, even as short-term gains tax brought in less.",
+  "picks": [
+    {
+      "key": "F04",
+      "why": "Shows how much long-term gains tax collections rose in the latest year."
+    },
+    {
+      "key": "F02",
+      "why": "Gives you the starting point for the long-run comparison."
+    },
+    {
+      "key": "F06",
+      "why": "Explains why a higher tax rate need not mean a bigger bill on every gain."
+    },
+    {
+      "key": "F07",
+      "why": "Shows why the long-term rise doesn't describe all gains taxes."
+    },
+    {
+      "key": "F03",
+      "why": "Shows that collections were already rising before the latest rate change."
+    },
+    {
+      "key": "F11",
+      "why": "Separates requests for lower rates from decisions taken at the Budget."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}
