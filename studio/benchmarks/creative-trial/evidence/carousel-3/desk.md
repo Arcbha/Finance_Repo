@@ -23,3 +23,14 @@ Why: Figures match the facts; the already-corrected picture stays, and the wordi
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-30T01:44:47+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 3cb00ffd43807db6
+
+
+Why: Figures and dates match the facts; the cutoff line is correct and only needs optional plainer wording.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
