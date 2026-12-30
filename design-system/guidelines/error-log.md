@@ -4423,3 +4423,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: cover_assess.clip_refused did nothing unless switch 40 (refusing by score, off) was on, so a clip could be bought for a still nobody had approved.
 - Rule (switch 39): no clip is asked for unless this very still passed, moving adds something named and is safe. Both callers and the purchase itself ask. The post then goes on with its still cover, told as such. Only code's free movement stays possible.
 - Check: engine/test_spend_guard.py; engine/test_cover_assess.py.
+
+## E-671 · 2026-12-31 · The spending book of a trial could be begun again
+- Symptom (Codex, before cycle 2): the book was opened with a+, so a lost one came back empty. Receipts know nothing of a request nobody answered, so its price was gone.
+- Rule: a book is begun once, for a post without receipts, folder or parked copy. Its rows are chained and its end is kept beside it and printed in the run's public log; a book that is deleted, empty, cut short, changed or an older copy sends nothing. build.py park asks for that printed line, and resume checks the parked copy again.
+- Check: engine/test_spend_guard.py (ten kinds of damage, at the picture purchase, at the Claude launcher, at park and at resume).
+
+## E-672 · 2026-12-31 · A model call was approved at what such calls used to cost
+- Symptom (Codex): at 139,000 used, 30,000 set aside for Opus and 32,000 used breaks 170,000. Seen with the program itself: Claude Code asks up to four times when an answer is cut at its length, 32,000 each, inside one launch.
+- Rule: on a trial machine Claude Code's requests go through engine/claude_gate.py on the same machine. Each one is approved at an upper bound (bytes of text, pictures by size, max_tokens lowered to what is left) or not sent. DeepSeek counts bytes too. Codex can't be bounded on its login, so it is asked nothing: the plan goes to Sonnet by the allowed fallback. A Claude run is cut at 15 minutes and does not start with fewer than 17 left.
+- Check: engine/test_spend_guard.py (Codex's case at 139,000, side by side, repeats, broken answers, and the real program against a stand-in provider).

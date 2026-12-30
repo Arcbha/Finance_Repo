@@ -227,19 +227,12 @@ def role_prompt(slug, role, brief):
     )
 
 
-def approved(model):
-    """a guarded trial (engine/spend_guard.py): the call's whole price is approved before it leaves"""
-    try:
-        return spend_guard.before(model)
-    except spend_guard.Stop as exc:
-        raise RoleFailure(str(exc)) from None
-
-
 def run_astra(directory, slug, role, model, brief, env):
     # Separate CLI turn gives the fallback its own model and usage record.
     with tempfile.TemporaryDirectory(dir=directory, prefix="astra-") as work:
         result = Path(work) / "result.md"
-        held = approved("astra")
+        if spend_guard.limits():
+            raise RoleFailure("Not sent, astra: an open-ended run can't be priced beforehand (engine/spend_guard.py).")
         proc = subprocess.run([
             "codex", "-a", "never", "exec", "--model", model,
             "--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=true",
@@ -248,7 +241,6 @@ def run_astra(directory, slug, role, model, brief, env):
         ], input=role_prompt(slug, role,
                             "Continue from any saved Opus work for this stage.\n" + brief), cwd=ROOT, env=env,
            text=True, capture_output=True, timeout=1950)
-        spend_guard.settle(held, tokens=cli_codex_turn(proc.stdout, model).get("tokens"))
         record_codex_turn(directory, proc.stdout, model, role["name"])
         if proc.returncode and CODEX_LIMIT.search(proc.stdout + proc.stderr):
             raise RoleFailure("Claude Opus and Codex Astra reached their limits.",
@@ -399,18 +391,18 @@ class RoleServer(socketserver.UnixStreamServer):
             import codex_lean            # Archit's plan of 2026-12-24, step 5: a JSON-only call without Codex's own prompt and tools
             lean = codex_lean.args() if job.get("lean") else []
             try:
+                if spend_guard.limits():
+                    return {"error": "Not sent, sol: the length of its answer can't be limited beforehand (engine/spend_guard.py)."}
                 for extra in ([lean, []] if lean else [[]]):
-                    held = approved("sol")
                     proc = subprocess.run([
                         "codex", "-a", "never", "exec", "--model", model, "-c", 'model_reasoning_effort="low"',
                         "--sandbox", "read-only", "--skip-git-repo-check", "-C", str(bare), "-c", 'web_search="disabled"',
                         "-c", "agents.enabled=false", *extra, "--json", "--output-last-message", str(result), "-",
                     ], input=text, cwd=ROOT, env=env, text=True, capture_output=True, timeout=1500)
-                    spend_guard.settle(held, tokens=cli_codex_turn(proc.stdout, model).get("tokens"))
                     if not extra or not proc.returncode or CODEX_LIMIT.search(proc.stdout + proc.stderr):
                         break                   # a lean call that failed for another reason is made once more as before
                     record_codex_turn(self.directory, proc.stdout, model, "editorial-coordinator")
-            except RoleFailure as exc:
+            except spend_guard.Stop as exc:
                 return {"error": str(exc)}
             except (OSError, subprocess.SubprocessError) as exc:
                 return {"error": f"Sol coordinator call could not run ({type(exc).__name__})."}

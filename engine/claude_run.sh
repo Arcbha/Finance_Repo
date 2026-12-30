@@ -63,7 +63,9 @@ python3 engine/claude_cost.py init
 if [ ${#have[@]} -eq 0 ]; then echo "::error::no Claude token secret (CLAUDE_TOKEN_A / CLAUDE_TOKEN_B / CLAUDE_CODE_OAUTH_TOKEN / ANTHROPIC_API_KEY)"; echo failed > $RT/claude_status; exit 1; fi
 : > "$LOG"; cp "$PROMPT" $RT/claude_prompt.md
 limited=""; badtok=""; fail_retries=0
+guarded() { [ -f studio/spend-guard.json ] || [ "${RM_SPEND_GUARD:-}" = 1 ]; }
 BUDGET="${CLAUDE_RUN_BUDGET_S:-0}"            # whole-run seconds (0 = no per-attempt timeout)
+if guarded && { [ "$BUDGET" -eq 0 ] || [ "$BUDGET" -gt 900 ]; }; then BUDGET=900; fi      # the 15 minutes the guard counts with
 MIN_RETRY="${CLAUDE_RUN_MIN_RETRY_S:-900}"    # a failure retry needs at least this much budget left
 continue_note() {   # $1 = why the earlier attempt stopped
   { cat "$PROMPT"; printf '\n\nNOTE: an earlier attempt of this exact task stopped (%s) on another Claude account. Everything it wrote is on disk (see studio/jobs/ for the last stage). Continue from there; do not redo finished stages. Never start or repeat a paid step (ElevenLabs voice/SFX, OpenRouter) on this retry (Seedream images via engine/seedream.py stay allowed; a finished Seedream asset is reused, never regenerated): if one is still needed, `python3 engine/jobs.py block <slug> "<what>"` and stop.\n' "$1"; } > $RT/claude_prompt.md
@@ -78,8 +80,13 @@ try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none c
     if [[ "$T" == sk-ant-oat* ]]; then export CLAUDE_CODE_OAUTH_TOKEN="$T"; unset ANTHROPIC_API_KEY; else export ANTHROPIC_API_KEY="$T"; unset CLAUDE_CODE_OAUTH_TOKEN; fi
     RM_USAGE_TOKEN="$T" python3 engine/claude_cost.py snap "$L" > $RT/claude_usage_before.json 2>/dev/null || echo '{}' > $RT/claude_usage_before.json
     tmo=(); if [ "$BUDGET" -gt 0 ]; then left=$((BUDGET - SECONDS)); [ "$left" -lt 60 ] && left=60; tmo=(timeout --kill-after=30 "$left"); fi
-    held=-; if [ -f studio/spend-guard.json ] || [ -n "${RM_SPEND_GUARD:-}" ]; then       # a guarded trial: approved before it leaves
-      held="$(python3 engine/spend_guard.py before "${CLAUDE_MODEL:-opus}" 2> $RT/claude_guard.txt)" || { cat $RT/claude_guard.txt | tee -a "$LOG"; return 1; }
+    gate=
+    if guarded; then       # a guarded trial (engine/spend_guard.py): it must end in time, and each request it makes is approved by itself (engine/claude_gate.py)
+      python3 engine/spend_guard.py launch 17 2> $RT/claude_guard.txt || { tee -a "$LOG" < $RT/claude_guard.txt; return 1; }
+      rm -f $RT/claude_gate.port; python3 engine/claude_gate.py $RT/claude_gate.port 2>> $RT/claude_guard.txt & gate=$!
+      for _ in $(seq 100); do [ -s $RT/claude_gate.port ] && break; sleep 0.1; done
+      [ -s $RT/claude_gate.port ] || { echo "Not started: the check on each request did not come up" | tee -a "$LOG"; kill "$gate" 2>/dev/null; return 1; }
+      export ANTHROPIC_BASE_URL="http://127.0.0.1:$(cat $RT/claude_gate.port)" CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 NO_PROXY="127.0.0.1,localhost${NO_PROXY:+,$NO_PROXY}"
     fi
     t0=$SECONDS
     if [ -n "${CLAUDE_RUN_TEXT:-}" ]; then
@@ -93,7 +100,7 @@ try_accounts() {   # one pass, best account first: 0 ok · 1 failed · 75 none c
       rc=$?; python3 engine/claude_cost.py text $RT/claude_out.json $RT/claude_err.txt > $RT/claude_attempt.txt
     fi
     secs=$((SECONDS - t0))
-    [ "$held" = - ] || python3 engine/spend_guard.py after "$held" $RT/claude_out.json || true
+    if [ -n "$gate" ]; then kill "$gate" 2>/dev/null; wait "$gate" 2>/dev/null; gate=; unset ANTHROPIC_BASE_URL; tee -a "$LOG" < $RT/claude_guard.txt; fi
     cat $RT/claude_attempt.txt; cat $RT/claude_attempt.txt >> "$LOG"
     RM_USAGE_TOKEN="$T" python3 engine/claude_cost.py snap "$L" > $RT/claude_usage_after.json 2>/dev/null || echo '{}' > $RT/claude_usage_after.json
     cost() { python3 engine/claude_cost.py attempt "$L" $RT/claude_usage_before.json $RT/claude_usage_after.json "$rc" "$1" "$secs" $RT/claude_out.json || true; }

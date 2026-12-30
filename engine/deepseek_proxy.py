@@ -125,8 +125,9 @@ class Relay(BaseHTTPRequestHandler):
                     USAGE["refused"] = USAGE.get("refused", 0) + 1
                     OUT.write_text(json.dumps(USAGE) + "\n")
                     return self._refuse(why)
-            try:                                   # a guarded trial: this request's whole price is approved first
-                held = spend_guard.hold("deepseek", post_budget.request_estimate(len(body), max_tokens), int(len(body) / 3.5) + max_tokens, 10)
+            try:                                   # a guarded trial: this request's whole price is approved first; a token is at least one byte
+                most = len(body) + spend_guard.EXTRA
+                held = spend_guard.hold("deepseek", post_budget.request_estimate(3.5 * most, max_tokens), most + max_tokens, 11)
             except spend_guard.Stop as exc:
                 with LOCK:
                     RESERVED[0] = max(0.0, RESERVED[0] - hold)

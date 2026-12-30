@@ -4,8 +4,10 @@
     build.py check              here, before a start: would this request be refused, held back or doubled? Four of the 18 overnight starts were lost to that
     build.py setup              on the build machine only: declares the post in every usual switch and in the creative ones, and
                                 writes its one build request. Nothing of this is ever committed.
-    build.py park <record>      here, from the last build's record: what a continuation needs goes to parked/ (the post, its paid answers, its
-                                receipts, so that every earlier token and cent still counts)
+    build.py park <record> <n> <hash>
+                                here, from the last build's record: what a continuation needs goes to parked/ (the post, its paid answers, its
+                                receipts, so that every earlier token and cent still counts). n and hash are the last "SPENDING BOOK" line of that
+                                build's public log: a record whose book is another copy is not taken (E-671)
     build.py resume             setup, then parked/ is put back; the finished stages are skipped by their own fingerprints
     build.py loop               engine/studio_run.sh, and again each time the provider parks the request, at the time the engine names
     build.py collect <dir>      copies everything the build changed, finished or not, and its receipts; no login file ever
@@ -72,7 +74,13 @@ def unfit(at=None):
     return out
 
 
-def setup():
+def fresh():
+    """a post nobody has started: nothing parked, no post, no receipt of it anywhere"""
+    runs = [k for name in RECEIPTS for k in json.loads((ROOT / name).read_text())["runs"] if SLUG in k]
+    return not runs and not (HERE / "parked").exists() and not (ROOT / "studio/carousels" / SLUG).exists()
+
+
+def setup(head=None):
     import build_now
     import spend_guard
     import validation_gate
@@ -96,14 +104,27 @@ def setup():
     import memory
     print("earlier trials laid out for the comparison:", memory.restore(SLUG))
     (ROOT / spend_guard.FILE).write_text(json.dumps({"slug": SLUG, **LIMITS}, indent=1) + "\n")
+    if head:
+        spend_guard.carry_on(head)
+    elif fresh():
+        spend_guard.start()
+    else:
+        sys.exit("NOT SET UP: this post was started before, so its spending book must come along (build.py park, then resume)")
     print("ready:", REQUEST)
 
 
 RECEIPTS = ("studio/carousel-usage.json", "studio/model-usage/2026-12.json")
 
 
-def park(record):
-    record, box = Path(record) / "repo", HERE / "parked"
+def park(record, n, last):
+    import spend_guard
+    record, box, head = Path(record) / "repo", HERE / "parked", {"n": int(n), "h": last}
+    try:
+        got = spend_guard.head_of(spend_guard.read((record / f"studio/jobs/{SLUG}.spend.jsonl").read_text(), SLUG))
+    except (OSError, spend_guard.Stop) as exc:
+        sys.exit(f"NOT PARKED: this record's spending book can't be used ({exc})")
+    if got != head:
+        sys.exit(f"NOT PARKED: this record's spending book ends at {got['n']} {got['h']}, the build's log at {n} {last}")
     shutil.rmtree(box, ignore_errors=True)
     for name in ("studio/carousels", "news/inbox", "studio/editor-assets", "studio/posters"):
         for d in sorted((record / name).glob(SLUG + "*")):
@@ -124,13 +145,16 @@ def park(record):
     print("from the shelf:", back)
     rows = {name: {k: r for k, r in json.loads((record / name).read_text())["runs"].items() if SLUG in k} for name in RECEIPTS}
     (box / "receipts.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
+    (box / "ledger.json").write_text(json.dumps(head) + "\n")
     print({k: list(v) for k, v in rows.items()})
 
 
 def resume():
     box = HERE / "parked"
+    if not (box / "ledger.json").is_file():
+        sys.exit("NOT RESUMED: the parked post says nothing about its spending book")
     for f in box.rglob("*"):
-        if f.is_file() and f.name not in ("receipts.json", "shelf.json"):
+        if f.is_file() and f.name not in ("receipts.json", "shelf.json", "ledger.json"):
             to = ROOT / f.relative_to(box)
             to.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, to)
@@ -148,7 +172,7 @@ def resume():
         whole = json.loads((ROOT / name).read_text())
         whole["runs"].update(rows)
         (ROOT / name).write_text(json.dumps(whole, indent=1, ensure_ascii=False) + "\n")
-    setup()
+    setup(json.loads((box / "ledger.json").read_text()))
     import said_on
     print("days put right in facts made before that rule:", said_on.settle(SLUG))
     print("so far:", spent())
@@ -190,6 +214,19 @@ def no_more():
 
 
 def loop(hours=1.9, runs=6):
+    """the runs, and as the last words the end of the spending book: build.py park asks for it, from the public log and not from the record"""
+    import spend_guard
+    try:
+        runs_of(hours, runs)
+    finally:
+        try:
+            with spend_guard.held(None, spend_guard.limits()) as (rows, _):
+                print("SPENDING BOOK", *spend_guard.head_of(rows).values(), json.dumps(spend_guard.used(rows)), flush=True)
+        except (spend_guard.Stop, TypeError, AttributeError) as exc:
+            print("SPENDING BOOK not usable, so this post can't go on:", exc, flush=True)
+
+
+def runs_of(hours, runs):
     """production starts a new run on a fresh machine for each continuation; here the same machine waits, with its run files cleared"""
     if not signed_in():
         sys.exit("NOT STARTED: a login or a key is missing or did not pass its check")

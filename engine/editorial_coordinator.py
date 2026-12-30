@@ -1528,6 +1528,12 @@ def plan_post(slug, *, write=True, context="production", replies=None):
     calls, saved, bodies = 0, None, set()
     while calls < guard.max_calls:
         text = prompt_for(slug, problems, previous)
+        if replies is None and providers[0] == "sol" and "claude-sonnet" in providers[1:]:
+            import spend_guard
+            if spend_guard.limits():                      # a guarded trial only: nothing can bound Sol's answer beforehand, Sonnet's can be (E-672)
+                guard.fallback("sol", "claude-sonnet", "Sol is unavailable here: the length of its answer can't be limited beforehand")
+                guard.calls += 1                          # Sol was never asked, so there is no call to give back
+                providers = ["claude-sonnet"]
         if saved is None:
             saved = refused_yet_fine(slug, d, n, notes, spec.get("slides")) if (
                 replies is None and write and context == "production") else []

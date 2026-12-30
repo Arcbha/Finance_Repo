@@ -1,4 +1,4 @@
-"""engine/spend_guard.py (E-669): in a guarded trial nothing paid leaves before its whole price is approved. Every provider here is a stand-in that counts"""
+"""engine/spend_guard.py (E-669, E-671, E-672): in a guarded trial nothing paid leaves before its whole price is approved. Every provider here is a stand-in that counts"""
 import importlib.util
 import json
 import os
@@ -35,6 +35,7 @@ def box(tmp_path, monkeypatch):
     def limit(**more):
         (tmp_path / G.FILE).write_text(json.dumps({**LIM, **more}))
     limit()
+    G.start()
     G.limit = limit
     yield tmp_path
     del G.limit
@@ -64,9 +65,6 @@ def test_a_lost_or_broken_limits_file_is_a_refusal(box, monkeypatch):
             G.hold("seedream", .01)
     G.limit()
     G.hold("seedream", .01)
-    (box / f"studio/jobs/{SLUG}.spend.jsonl").write_text("not a book\n")
-    with pytest.raises(G.Stop, match="book"):
-        G.hold("seedream", .01)
 
 
 def test_the_lesser_of_the_trial_and_the_night_decides(box):
@@ -118,7 +116,7 @@ def test_side_by_side_purchases_never_share_the_same_money(box):
 def test_tokens_and_the_hour(box, monkeypatch):
     G.hold("sol", tokens=150_000)
     with pytest.raises(G.Stop, match="20,000 are left"):
-        G.before("claude-opus-x")
+        G.hold("claude", tokens=20_001)
     monkeypatch.setattr(G, "now", lambda: datetime(2099, 1, 5, 2, 20, tzinfo=timezone.utc))      # 07:50 IST
     with pytest.raises(G.Stop, match="08:00"):
         G.hold("sol", tokens=1, minutes=11)
@@ -310,7 +308,7 @@ def machine(box):
     """the two launchers as they are, with a stand-in for the program each starts and for the parts that read a login"""
     e = box / "engine"
     e.mkdir()
-    for n in ("claude_run.sh", "codex_run.sh", "codex_studio_run.sh", "spend_guard.py", "claude_cost.py"):
+    for n in ("claude_run.sh", "codex_run.sh", "codex_studio_run.sh", "spend_guard.py", "claude_gate.py", "claude_cost.py"):
         shutil.copy2(ROOT / "engine" / n, e / n)
     (e / "accounts.py").write_text("import sys\nif sys.argv[1] == 'order': print(*sys.argv[2:])\nsys.exit(1 if sys.argv[1].startswith('is_') else 0)\n")
     for n in ("claude_usage.py", "provider_usage.py", "codex_lean.py"):
@@ -335,15 +333,15 @@ def machine(box):
     return box, run
 
 
-def test_no_claude_or_sol_call_starts_past_the_tokens(machine):
+def test_no_call_starts_past_the_tokens_and_codex_is_never_asked(machine):
     root, run = machine
     assert run("claude_run.sh")[0] == 0 and run.asked("claude") == 1
-    assert run("codex_run.sh", CODEX_RUN_BARE="1")[0] == 0 and run.asked("codex") == 1
-    assert G.used(rows(root))["tokens"] == 1000 + 750
-    G.receipts(0, 160_000)
-    for name, who in (("claude_run.sh", "claude"), ("codex_run.sh", "codex")):
-        code, log = run(name, CODEX_RUN_BARE="1")
-        assert code == 1 and "Not sent" in log and run.asked(who) == 1
+    G.receipts(0, 170_000)
+    code, log = run("claude_run.sh")
+    assert code == 1 and "Not started" in log and run.asked("claude") == 1
+    for more in ({}, {"CODEX_RUN_BARE": "1"}, {"CODEX_RUN_BARE": "1", "CODEX_RUN_LEAN": "1"}):
+        code, log = run("codex_run.sh", **more)
+        assert code == 1 and "Not sent" in log and run.asked("codex") == 0
 
 
 def test_no_call_starts_after_the_hour_or_without_its_limits(machine):
@@ -358,13 +356,6 @@ def test_no_call_starts_after_the_hour_or_without_its_limits(machine):
     assert run("claude_run.sh")[0] == 0 and run.asked("claude") == 1                            # production: no file, no question
 
 
-def test_a_second_try_is_approved_again(machine):
-    root, run = machine
-    G.limit(tokens=25_700)                                                                      # room for one Sol call, not for one and its repeat
-    code, log = run("codex_run.sh", CODEX_RUN_BARE="1", CODEX_RUN_LEAN="1", FAKE_RC="1")
-    assert code == 1 and run.asked("codex") == 1 and "Not sent" in log
-
-
 def test_the_old_open_ended_coordinator_never_starts(machine):
     root, run = machine
     code, said = run("codex_studio_run.sh")
@@ -375,7 +366,6 @@ def test_the_role_servers_sol_call_is_approved_too(box, monkeypatch, tmp_path):
     import studio_role
     monkeypatch.setattr(studio_role, "codex_login", lambda env: {"tokens": {}})
     monkeypatch.setattr(studio_role.subprocess, "run", lambda *a, **k: pytest.fail("asked"))
-    G.receipts(0, 160_000)
     s = studio_role.RoleServer.__new__(studio_role.RoleServer)
     s.env, s.directory = {}, tmp_path
     assert "Not sent" in s.run_coordinator_call(json.dumps({"provider": "sol", "prompt": "x"}))["error"]
@@ -426,13 +416,277 @@ def test_no_run_starts_without_every_login(trial, box, monkeypatch):
             trial.loop()
 
 
-def test_the_book_travels_with_the_post(trial, tmp_path_factory, monkeypatch):
-    rec, here = tmp_path_factory.mktemp("rec"), tmp_path_factory.mktemp("here")
-    (rec / "repo/studio/jobs").mkdir(parents=True)
-    (rec / f"repo/studio/jobs/{SLUG}.spend.jsonl").write_text("{}\n")
-    for n in trial.RECEIPTS:
-        (rec / "repo" / n).parent.mkdir(parents=True, exist_ok=True)
-        (rec / "repo" / n).write_text('{"runs": {}}')
+# ---- the book itself (E-671): once begun, never begun again
+
+def bookfile(root):
+    return root / f"studio/jobs/{SLUG}.spend.jsonl"
+
+
+def lose(root, how, old=None):
+    f = bookfile(root)
+    lines = f.read_text().splitlines(True)
+    if how == "deleted":
+        f.unlink()
+    elif how == "head deleted":
+        (root / G.HEAD).unlink()
+    else:
+        f.write_text({"empty": "", "cut to its first line": lines[0], "last row gone": "".join(lines[:-1]), "half a row": "".join(lines)[:-20], "no line end": "".join(lines)[:-1],
+                      "a row taken out": "".join(lines[:1] + lines[2:]), "older copy": old, "changed": "".join(lines).replace('"usd": 0.05', '"usd": 0.01')}[how])
+
+
+LOST = ("deleted", "head deleted", "empty", "cut to its first line", "last row gone", "half a row", "no line end", "a row taken out", "older copy", "changed")
+
+
+@pytest.mark.parametrize("how", LOST)
+def test_no_picture_is_asked_for_when_the_book_is_not_whole(shop, how):
+    root, sent = shop
+    G.settle(G.hold("seedream", .05), .02)
+    old = bookfile(root).read_text()
+    G.hold("seedream", .05), G.hold("seedream", .01)                                            # two purchases nobody answered: no receipt will ever show them
+    lose(root, how, old)
+    left = bookfile(root).read_text() if bookfile(root).exists() else None
+    with pytest.raises(seedream.ImageError, match="spending book"):
+        buy(root)
+    with pytest.raises(G.Stop, match="spending book"):
+        G.receipts(.02, 0)                                                                      # receipts can't make a new one either
+    with pytest.raises(G.Stop):
+        G.start()
+    assert sent == [] and (bookfile(root).read_text() if bookfile(root).exists() else None) == left
+
+
+@pytest.mark.parametrize("how", LOST)
+def test_no_model_is_asked_when_the_book_is_not_whole(machine, how):
+    root, run = machine
+    G.settle(G.hold("seedream", .05), .02)
+    old = bookfile(root).read_text()
+    G.hold("claude", .05, 9_000), G.hold("claude", 0, 9_000)
+    lose(root, how, old)
+    code, log = run("claude_run.sh")
+    assert code == 1 and "spending book" in log and run.asked("claude") == 0
+
+
+def test_a_machine_that_died_between_the_row_and_its_head_still_counts_the_row(box):
+    G.hold("seedream", .05)
+    head = (box / G.HEAD).read_text()
+    G.hold("seedream", .06)
+    (box / G.HEAD).write_text(head)
+    G.hold("seedream", .07)
+    assert G.used(rows(box))["usd"] == pytest.approx(.18)
+
+
+@pytest.fixture
+def kept(trial, box, tmp_path_factory, monkeypatch):
+    """a record of a machine whose last purchase was never answered, and that machine's last printed line"""
+    rec, here, root = tmp_path_factory.mktemp("rec"), tmp_path_factory.mktemp("here"), tmp_path_factory.mktemp("next")
+    G.settle(G.hold("seedream", .05), .02)
+    old = bookfile(box).read_text()
+    G.hold("seedream", .3)
+    shutil.copytree(box / "studio", rec / "repo/studio")
+    for base in (rec / "repo", root):
+        for n in trial.RECEIPTS:
+            (base / n).parent.mkdir(parents=True, exist_ok=True)
+            (base / n).write_text('{"runs": {}}')
+    (root / "bookmarks").mkdir()
     monkeypatch.setattr(trial, "HERE", here)
-    trial.park(rec)
-    assert (here / f"parked/studio/jobs/{SLUG}.spend.jsonl").is_file()
+    monkeypatch.setattr(trial, "ROOT", root)
+    monkeypatch.setattr(trial, "setup", lambda head=None: ((root / G.FILE).write_text(json.dumps(LIM)), G.carry_on(head) if head else G.start()))
+    monkeypatch.setattr(trial, "spent", lambda: {"tokens": 0, "usd": .02, "attempts": 1})
+    monkeypatch.setattr(G, "ROOT", root)
+    head = json.loads((rec / "repo" / G.HEAD).read_text())
+    return trial, rec, here, root, old, head
+
+
+def test_the_book_travels_with_the_post_and_an_unanswered_purchase_with_it(kept):
+    trial, rec, here, root, old, head = kept
+    trial.park(rec, str(head["n"]), head["h"])
+    trial.resume()
+    G.receipts(.02, 0)
+    assert G.used(rows(root))["usd"] == pytest.approx(.32)
+    with pytest.raises(G.Stop, match="of this trial"):
+        G.hold("seedream", .09)
+
+
+@pytest.mark.parametrize("how", [x for x in LOST if x != "head deleted"])
+def test_an_older_or_broken_book_is_neither_parked_nor_resumed(kept, how):
+    trial, rec, here, root, old, head = kept
+    good = bookfile(rec / "repo").read_text()
+    lose(rec / "repo", how, old)
+    with pytest.raises(SystemExit, match="NOT PARKED"):
+        trial.park(rec, str(head["n"]), head["h"])
+    bookfile(rec / "repo").write_text(good)
+    trial.park(rec, str(head["n"]), head["h"])
+    lose(here / "parked", how, old)                                                             # changed after it was parked
+    with pytest.raises(G.Stop, match="spending book"):
+        trial.resume()
+    with pytest.raises(G.Stop):
+        G.hold("seedream", .01)
+
+
+def test_a_started_post_never_gets_a_new_book(trial, box, tmp_path, monkeypatch):
+    monkeypatch.setattr(trial, "ROOT", box)
+    monkeypatch.setattr(trial, "HERE", tmp_path / "trial-folder")
+    for n in trial.RECEIPTS:
+        (box / n).parent.mkdir(parents=True, exist_ok=True)
+        (box / n).write_text('{"runs": {}}')
+    assert trial.fresh()
+    (box / trial.RECEIPTS[0]).write_text(json.dumps({"runs": {f"1-{SLUG}": {}}}))
+    assert not trial.fresh()
+    (box / trial.RECEIPTS[0]).write_text('{"runs": {}}')
+    (tmp_path / "trial-folder/parked").mkdir(parents=True)
+    assert not trial.fresh()
+
+
+def test_the_runs_last_words_are_the_end_of_the_book(trial, box, monkeypatch, capsys):
+    monkeypatch.setattr(trial, "runs_of", lambda *a: G.hold("seedream", .05))
+    trial.loop()
+    head = json.loads((box / G.HEAD).read_text())
+    assert f"SPENDING BOOK {head['n']} {head['h']} " in capsys.readouterr().out and head["n"] == 1
+
+
+# ---- every request of a Claude run (E-672)
+
+@pytest.fixture
+def provider(box, monkeypatch):
+    """a stand-in for Anthropic behind the real relay. Each answer: (reason it stopped, input tokens, output tokens or None = as long as allowed)"""
+    from http.client import HTTPConnection
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    import claude_gate as C
+    got, plan = [], []
+
+    class Up(BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+
+        def do_POST(self):
+            raw = self.rfile.read(int(self.headers["content-length"]))
+            body = json.loads(raw)
+            got.append({**body, "login": self.headers.get("authorization")})
+            stop, inn, out = plan.pop(0) if plan else ("end_turn", 100, 5)
+            if isinstance(stop, int):
+                self.send_response(stop)
+                self.end_headers()
+                self.wfile.write(b'{"type":"error","error":{"type":"overloaded_error","message":"busy"}}')
+                return
+            ev = [("message_start", {"message": {"id": f"m{len(got)}", "type": "message", "role": "assistant", "model": body["model"], "content": [], "stop_reason": None,
+                                                 "stop_sequence": None, "usage": {"input_tokens": inn, "output_tokens": 1}}}),
+                  ("content_block_start", {"index": 0, "content_block": {"type": "text", "text": ""}}),
+                  ("content_block_delta", {"index": 0, "delta": {"type": "text_delta", "text": '{"ok":1}'}}), ("content_block_stop", {"index": 0})]
+            if stop != "cut":
+                ev += [("message_delta", {"delta": {"stop_reason": stop, "stop_sequence": None}, "usage": {"output_tokens": out or body["max_tokens"]}}), ("message_stop", {})]
+            self.send_response(200)
+            self.send_header("content-type", "text/event-stream")
+            self.end_headers()
+            for n, d in ev:
+                self.wfile.write(f"event: {n}\ndata: {json.dumps({'type': n, **d})}\n\n".encode())
+    up = ThreadingHTTPServer(("127.0.0.1", 0), Up)
+    gate = ThreadingHTTPServer(("127.0.0.1", 0), C.Gate)
+    monkeypatch.setattr(C, "upstream", lambda: HTTPConnection(*up.server_address, timeout=20))
+    for s in (up, gate):
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+
+    def ask(chars=1000, most=32_000, path="/v1/messages", **more):
+        c = HTTPConnection(*gate.server_address, timeout=20)
+        c.request("POST", path, json.dumps({"model": "claude-opus-5-6", "max_tokens": most, "stream": True, "messages": [{"role": "user", "content": "x" * chars}], **more}),
+                  {"authorization": "Bearer not-a-login"})
+        r = c.getresponse()
+        try:
+            return r.status, r.read().decode()
+        except Exception:  # noqa: BLE001: an answer that broke off
+            return r.status, "broke off"
+    yield type("P", (), {"got": got, "plan": plan, "ask": staticmethod(ask), "port": gate.server_port, "gate": gate})
+    up.shutdown(), gate.shutdown()
+
+
+def test_at_139000_used_an_oversized_answer_can_not_break_the_170000(box, provider):
+    """Codex's case: 30,000 set aside, 32,000 used. Now the answer itself is limited to what is left, and the next request is not sent"""
+    G.receipts(0, 139_000)
+    provider.plan[:] = [("max_tokens", 2_900, None)] * 4
+    code, _ = provider.ask(20_000)
+    assert code == 200 and len(provider.got) == 1
+    assert provider.got[0]["max_tokens"] < 170_000 - 139_000 - 20_000 and G.used(rows(box))["tokens"] <= 170_000
+    for _ in range(4):                                                                          # it goes on where it was cut off, or simply tries again
+        provider.ask(29_000)
+    assert len(provider.got) == 1 and G.used(rows(box))["tokens"] <= 170_000
+
+
+def test_a_request_too_large_for_what_is_left_is_never_sent(box, provider):
+    G.receipts(0, 139_000)
+    code, said = provider.ask(30_000)
+    assert code == 400 and "Not sent" in said and provider.got == [] and rows(box)[-1]["do"] == "refuse"
+
+
+def test_side_by_side_requests_and_repeats_stay_under_the_limit(box, provider):
+    provider.plan[:] = [("end_turn", 1_000, None)] * 40
+    ts = [threading.Thread(target=lambda: [provider.ask(1_000) for _ in range(3)]) for _ in range(6)]
+    [x.start() for x in ts], [x.join() for x in ts]
+    spent = sum(1_000 + g["max_tokens"] for g in provider.got)
+    assert spent <= G.used(rows(box))["tokens"] <= 170_000 and len(provider.got) >= 4
+
+
+def test_what_an_answer_cost_and_what_a_broken_one_may_have(box, provider):
+    provider.plan[:] = [("end_turn", 700, 50), (529, 0, 0), ("cut", 700, 0), (500, 0, 0)]
+    provider.ask()
+    assert G.used(rows(box))["tokens"] == 750 and provider.got[0]["login"] == "Bearer not-a-login"
+    assert "not-a-login" not in bookfile(box).read_text()
+    provider.ask()
+    assert G.used(rows(box))["tokens"] == 750                                                   # full: refused before it began
+    provider.ask(), provider.ask()
+    assert G.used(rows(box))["tokens"] > 750 + 2 * 32_000                                       # broke off, or a fault nobody can explain: full price
+
+
+def test_what_can_not_be_measured_or_is_not_a_message_is_not_sent(box, provider):
+    doc = [{"role": "user", "content": [{"type": "document", "source": {"type": "url", "url": "x"}}]}]
+    assert provider.ask(messages=doc)[0] == 400 and provider.ask(tools=[{"type": "web_search_20250305", "name": "web_search"}])[0] == 400
+    assert provider.ask(path="/v1/complete")[0] == 404 and provider.got == []
+
+
+def test_pictures_count_by_size(box):
+    import base64
+
+    import claude_gate as C
+    src = {"type": "base64", "media_type": "image/png", "data": base64.b64encode(picture()).decode()}
+    body = {"messages": [{"role": "user", "content": [{"type": "image", "source": src}]}]}
+    assert 55 * 69 < C.most_in(body) - G.EXTRA < 55 * 69 + 200                                 # 1536 x 1920
+    src["data"] = "bm90IGEgcGljdHVyZQ=="
+    assert C.most_in(body) - G.EXTRA > 4_784
+
+
+@pytest.mark.skipif(not shutil.which("claude"), reason="Claude Code is not on this machine")
+@pytest.mark.parametrize("used", (0, 139_000))
+def test_the_real_claude_code_asks_again_and_stays_inside(box, provider, tmp_path, used):
+    """the program itself: an answer cut at its length makes it ask up to three times more, a refusal makes it stop"""
+    G.receipts(0, used)
+    provider.plan[:] = [("max_tokens", 2_000, None)] * 12
+    subprocess.run(["claude", "-p", "Say ok.", "--model", "opus", "--tools", "", "--output-format", "json", "--setting-sources", "", "--system-prompt", "You answer in JSON."],
+                   cwd=tmp_path, capture_output=True, timeout=110, stdin=subprocess.DEVNULL,
+                   env={"PATH": os.environ["PATH"], "HOME": str(tmp_path), "ANTHROPIC_BASE_URL": f"http://127.0.0.1:{provider.port}", "CLAUDE_CODE_OAUTH_TOKEN": "sk-ant-oat-stand-in",
+                        "NO_PROXY": "127.0.0.1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"})
+    print(len(provider.got), [g["max_tokens"] for g in provider.got])
+    assert provider.got and all(g["max_tokens"] <= 32_000 for g in provider.got)
+    assert used + sum(2_000 + g["max_tokens"] for g in provider.got) <= G.used(rows(box))["tokens"] <= 170_000
+
+
+def test_the_launcher_sends_every_request_through_the_relay_and_waits_for_nothing_longer_than_the_night(machine):
+    root, run = machine
+    (root / "bin/claude").write_text(f"#!/bin/bash\necho x >> {root}/asked-claude\necho \"$ANTHROPIC_BASE_URL\" > {root}/where\ncurl -s -o {root}/said \"$ANTHROPIC_BASE_URL/v1/models\"\n"
+                                     "echo '{\"type\":\"result\",\"result\":\"done\",\"usage\":{}}'\n")
+    (root / "bin/timeout").write_text(f"#!/bin/bash\necho \"$2\" > {root}/longest\nshift 2; exec \"$@\"\n")
+    (root / "bin/timeout").chmod(0o755)
+    assert run("claude_run.sh")[0] == 0
+    assert (root / "where").read_text().startswith("http://127.0.0.1:") and "only messages" in (root / "said").read_text()
+    assert 850 < int((root / "longest").read_text()) <= 900 == G.RUN * 60
+    soon = datetime.now(timezone.utc).timestamp() + 16 * 60                                     # the run could still be going when the night ends
+    G.limit(stop=datetime.fromtimestamp(soon, timezone.utc).isoformat())
+    assert run("claude_run.sh")[0] == 1 and run.asked("claude") == 1
+
+
+def test_the_plan_goes_to_sonnet_and_sol_is_not_asked(box, monkeypatch):
+    import editorial_coordinator as E
+    asked = []
+    monkeypatch.setattr(E, "call", lambda text, provider, cfg, rows: asked.append(provider) or (_ for _ in ()).throw(RuntimeError("stop here")))
+    monkeypatch.setattr(E, "prompt_for", lambda *a: "plan")
+    monkeypatch.setattr(E, "config", lambda: {"order": ["sol", "claude-sonnet"], "max_calls": 2, "claude_model": "sonnet"})
+    monkeypatch.setattr(E, "slide_count", lambda *a: 8)
+    with pytest.raises(RuntimeError):
+        E.plan_post(SLUG, write=False, context="test")
+    assert asked == ["claude-sonnet"]
