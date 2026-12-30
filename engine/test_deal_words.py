@@ -157,3 +157,18 @@ def test_short_list_lines_take_the_room_before_the_dek_shrinks():
             assert g.evaluate(size, ".g-dek") >= 28 or not opened
             assert (g.evaluate(size, ".g-bul>p") >= least) and (opened or g.evaluate(size, ".g-bul>p") <= 28)
         b.close()
+
+
+def test_asking_what_is_wrong_changes_nothing(pack, on):
+    """own_checks once mended while it judged: preflight then saw no change and saved none (rehearsal of 31 December)"""
+    import slide_build
+    spec = post({"heading": "Zen Bank will choose most Acme Bank directors", "dek": "x", "cite": "F04"})
+    was = json.dumps(spec)
+    assert any("settled" in x for x in slide_build.own_checks(spec, [2], pack, slide_build.layouts())[2]) and json.dumps(spec) == was
+
+
+def test_mending_leaves_the_cover_to_its_own_lines(pack, on):
+    spec = post({"heading": "Zen Bank will choose most Acme Bank directors", "rows": [{"name": "New money", "value": "₹53,180 crore"}]})
+    spec["slides"][0]["dek"] = "Zen Bank will buy new Acme Bank shares."
+    assert len(W.mend("x", spec, pack)) == 1
+    assert spec["slides"][0]["dek"] == "Zen Bank will buy new Acme Bank shares." and spec["slides"][1]["rows"][0]["value"] == "Up to ₹53,180 crore"

@@ -1934,6 +1934,10 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
                                  (spec.get("practical") or {}).get("companies") or [], spec["slides"][1:-1])
         if why:
             return "", why
+        import deal_words
+        told = {"id": "a", **{k: {"lines": list(v)} for k, v in clean.items() if isinstance(v, list)}}
+        if deal_words.cover(spec.get("slug"), told, pack):
+            clean = {k: told[k]["lines"] if k in told else v for k, v in clean.items()}
         if why := cover_against(s, now, clean, pack, spec.get("slug")):
             return "", why
         if dated := [x for x in periods(s, spec["slides"][1:-1]) if x in said(clean.get("dek") or [])]:
@@ -2009,6 +2013,8 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
     before, old = {**complaints(spec, n, pack), **writing(spec, n)}, json.loads(json.dumps(s))
     new = repair.numbers(clean) - repair.numbers(printed(s)) - repair.numbers(sources)
     repair.apply(s, clean)
+    import deal_words
+    deal_words.mend(spec.get("slug"), spec, pack, [n])          # the review's own "will" of a pending deal is no reason to lose its line (E-662)
     if theirs and who and group_told(spec, n, who):
         s["whoTold"] = True                    # read by edition.copy_errors
     follow_fields(s, clean)

@@ -477,7 +477,6 @@ def own_checks(spec, nums, pack, allowed):
     sl = spec["slides"]
     bad = {}
     import deal_words
-    deal_words.mend(spec.get("slug"), spec, pack, nums)             # what code says safely is no writer's work (switch 38)
     for n in nums:
         p = problems(n, sl[n - 1], sl[n - 2] if n > 1 else None, sl[n] if n < len(sl) else None, pack, allowed)
         p = [*p, *(list_count(sl[n - 1]) if 1 < n <= len(sl) - 2 else [])]          # the closing pair is not counted (grammar.py §3)
@@ -1837,6 +1836,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         for n in todo:
             context_figures(spec["slides"][n - 1], pack)
         pack = clear_copy.told_once(spec["slides"], pack)
+    import deal_words
     import repair_round
 
     def free_repairs(ask_nums):
@@ -1844,6 +1844,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         for x in [*claims.onlookers(spec, None if not drawn else todo).values(), *claims.described_once(spec, None if not drawn else todo), *([] if drawn else claims.short_cells(spec))]:
             print(f"put right by code: {x}")
         for n in ask_nums:
+            for x in deal_words.mend(slug, spec, pack, [n]):                 # a pending deal, a ceiling (switch 38, E-662)
+                print(f"put right by code: {x}")
             for x in claims.set_right(spec["slides"][n - 1], pack):         # the writer's own lines too (E-320)
                 print(f"slide {n}: put right by code: {x}")
             told = next((pack[c]["text"] for c in cites(spec["slides"][n - 1]) if c in pack), "")
