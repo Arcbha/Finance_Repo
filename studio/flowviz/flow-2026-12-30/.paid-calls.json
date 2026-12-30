@@ -20,5 +20,49 @@
     }
    }
   ]
+ },
+ "desk-d9490ec91314016ef9bc": {
+  "step": "desk",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-30T05:42:46+00:00",
+  "req": "build-20261230-110306-flow-2026-12-30",
+  "attempt": "52688182051.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"verdict\": \"PASS\", \"figures_wrong\": [], \"problems\": [], \"why\": \"All figures match the verified set, the period and consolidated basis are stated, the chart explains that ₹100 means ₹100 of sales, and every word is readable with no advice, hype or unsupported cause.\"}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.0,
+       "account": "main",
+       "outcome": "limited"
+      },
+      {
+       "tokens": {
+        "input": 2,
+        "output": 406,
+        "cache_read": 0,
+        "cache_write": 3777,
+        "total": 4185
+       },
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.1,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 1
+    }
+   ]
+  }
  }
 }
