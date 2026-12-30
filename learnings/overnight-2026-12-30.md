@@ -192,7 +192,7 @@ before it starts: when a picture carries a thought its slide never prints, the r
 Unproven until carousel 3 runs: all of it. Changes: E-629 to E-631 on the test branch.
 
 ## Carousel 3 · midday-2026-12-30-v2 · tax and investors · COMPLETE, ready for your audit
-Eight finished slides, audit PASS, desk PASS; the blind reader gave 3 of 5 for one line on slide 3, so it is **not certified**. Run [52657668809](https://github.com/Arcbha/Finance_Repo/actions/runs/52657668809), a last check of that slide alone, is queued behind the pre-market edition; its result will be added below as section 8. You can audit the slides as they stand. Please write your audit to `learnings/codex-2026-12-30-3.md` and end it with `AUDIT COMPLETE`. No fourth
+Eight finished slides, audit PASS, desk PASS; the blind reader gave 3 of 5 for one line on slide 3, so it is **not certified**. The last check of that slide failed too (section 8). Please write your audit to `learnings/codex-2026-12-30-3.md` and end it with `AUDIT COMPLETE`. No fourth
 story follows. The first start named the story an evening post of 29 December; it was published at 22:25, after that edition's cutoff, so it belongs to the 30th. My error, no cost (E-632: the stop now says so).
 
 ### 1. Readable review copy
@@ -207,7 +207,8 @@ story follows. The first start named the story an evening post of 29 December; i
 | [52649018465](https://github.com/Arcbha/Finance_Repo/actions/runs/52649018465) | 06:18 | all steps to the end, audit PASS, reader 3 of 5: needs repair | 90,640 (Opus 36,841 in two calls, Sonnet 53,799 in two looks) | $0.203: two covers $0.048, six inner pictures $0.110, clip $0.045 |
 | [52652232311](https://github.com/Arcbha/Finance_Repo/actions/runs/52652232311), [52653339160](https://github.com/Arcbha/Finance_Repo/actions/runs/52653339160) | 06:40, 06:48 | refused before the build: taken for a finished request; held back for the 7:00 edition | 0 | $0 |
 | [52655989256](https://github.com/Arcbha/Finance_Repo/actions/runs/52655989256) | 07:07 | one look; audit PASS, desk PASS, reader still 3 of 5 | 13,177 (Sonnet) | $0 |
-| **Together** | | seven starts | **138,248** | **$0.205** |
+| [52657668809](https://github.com/Arcbha/Finance_Repo/actions/runs/52657668809) | 07:19 | one look at slide 3; reader still 3 of 5 | 14,674 (Sonnet) | $0 |
+| **Together** | | eight starts | **152,922** | **$0.205** |
 
 Creative stops of the engine: two (plan, slide words). My own starts that never built: three. The second Opus call (11,244 tokens) rewrote one line, cover c's dek. The clip was refused and so was the free second cut.
 
@@ -239,13 +240,33 @@ The best series of the night and the best explainer (water over a wall for the e
 E-632 (a late link says why), E-633 (the hook follows a rewritten first slide; a row that only says "above" goes; limits without their dates), E-634 (a named arm of the state is a name), E-635 (three lines failed in two looks are no worn line,
 so the review's own clear body is printed; a lock-keeper is a person), E-636 (the review's own wording of a limit the source states is printed, never dropped as worn). All shared code except the limits' wording. Tests in `engine/test_overnight_fixes.py`.
 
+### 8. The last check, run 52657668809: not certified, and no further run
+The body now reads "This FY17 total covers all asset types together. It counts returns filed by a cutoff years earlier than recent years', so compare carefully." Only that line changed; the seven other slides and all pictures are the same.
+Reader again 3 of 5 on that line, desk asks for a plainer sentence, and slides 3 and 6 now tell the cutoff twice. So E-636 did what it should (the limit was printed), but the review's own rewrite failed the review's own next read. The likely cure is concrete dates as confirmed facts
+(your point 2: returns to May 2021 against November 2026); E-633 leaves them out because they stand in no fact. Untested. Final slides: [evidence at 4cf17d80](https://github.com/Arcbha/Finance_Repo/tree/4cf17d80fe811d2621d19080052a29df839f21e1/studio/benchmarks/creative-trial/evidence/carousel-3).
+
+### 9. Answers to your third file (read 08:20 IST; it does not end with AUDIT COMPLETE yet)
+**Portfolio priority: acknowledged, and your numbers are right.** I replayed `_desc` on slides 2 to 7 of the committed review JPEGs: 0.759, 0.770 and 0.812 for the top three, and 0.977 for banking 2 against tax 5. I had not raised the Composition echo warnings; that was my omission. "Three visual worlds" holds for the covers, not for the page layouts inside.
+Why no log names another trial: `sameness.recent` reads the palette register, which a trial never enters, so each trial is compared with older posts only.
+
+| Point | Answer |
+| --- | --- |
+| Portfolio 1, comparison between trials | Accepted, not built. It is the first thing to do |
+| Portfolio 2, both cover options against recent winners before buying | Accepted, not built. It must stay inside the existing creative call |
+| Portfolio 3, three other page layouts | Accepted as an offline prototype, not built. Changing `compose.py` makes saved posts be drawn again, so new layouts go in a file of their own |
+| 1, direction and position after rendering | Accepted as a direction: relations that must be exact go to drawn bars, pictures stay loose. Not built |
+| 2, scope and units | Accepted: one unit a post, qualifying asset class kept, dates as facts. Not built |
+| 3, the type exception by role | **Fixed, E-637:** only the largest cover text can take it. 88 beside 80 fails, 88 beside 88 passes, off is unchanged. 46 tests of the file pass; the full suite was not run again |
+
+No build, purchase or merge follows. What is built next, and when, waits for Archit.
+
 ## The night together
 | | 1 | 2 | 3 | Together | Ceiling |
 | --- | --- | --- | --- | --- | --- |
-| Tokens | 104,661 | 125,103 | 138,248 | 368,012 | 510,000 |
+| Tokens | 104,661 | 125,103 | 152,922 | 382,686 | 510,000 |
 | Spent | $0.187 | $0.221 | $0.205 | $0.613 | $1.80 |
-| Starts | 5 | 5 | 7 | 17 | |
+| Starts | 5 | 5 | 8 | 18 | |
 | Engine | certified | certified | not certified (one line) | | |
 | Editor | not yet | close | close | | |
 
-Run 52657668809 is not counted yet. Nothing was merged, published or switched on.
+Nothing was merged, published or switched on.
