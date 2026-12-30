@@ -1,0 +1,312 @@
+{
+ "facts-d59d1d58e43b7bf37fe4": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-30T01:53:09+00:00",
+  "req": "build-20261230-070256-premarket-2026-12-30",
+  "attempt": "52656077750.1",
+  "reply": {
+   "id": "1d5820dc-4779-4fbc-81fa-998585edce37",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"S&P 500 closed at 7393.40 on Tuesday 29 December 2026.\",\n      \"who\": \"Indian retail investors tracking US markets\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"S&P 500 is the benchmark index of 500 large US-listed companies.\",\n      \"compare\": \"prior session's close\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"Nasdaq closed at 24936.33 on Tuesday 29 December 2026.\",\n      \"who\": \"Indian retail investors tracking US tech stocks\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"Nasdaq Composite tracks US-listed technology-heavy companies.\",\n      \"compare\": \"prior session's close\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"Dow Jones closed at 50455.94 on Tuesday 29 December 2026.\",\n      \"who\": \"Indian retail investors tracking US markets\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"Dow Jones Industrial Average tracks 30 large US blue-chip companies.\",\n      \"compare\": \"prior session's close\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"BSE Sensex closed at 82,181.98 on Tuesday 29 December 2026, down 337.10 points or 0.41%.\",\n      \"who\": \"Indian equity investors\",\n      \"sources\": [\"S03\", \"S04\"],\n      \"why\": \"Rising crude oil prices and elevated US Treasury yields weighed on sentiment.\",\n      \"background\": \"Sensex is the 30-share benchmark index of the BSE.\",\n      \"compare\": \"previous close\"\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"NSE Nifty 50 closed at 25,274.85 on Tuesday 29 December 2026, down 115.80 points or 0.46%.\",\n      \"who\": \"Indian equity investors\",\n      \"sources\": [\"S03\", \"S04\", \"S08\"],\n      \"why\": \"Sell-off on monthly expiry day amid broad-based selling and cautious sentiment.\",\n      \"background\": \"Nifty 50 is the 50-share benchmark index of the NSE.\",\n      \"compare\": \"previous close\"\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"RBL Bank said the Maharashtra tax department withdrew the entire GST demand of ₹173.08 crore, including interest and penalties, pertaining to FY23.\",\n      \"who\": \"RBL Bank shareholders\",\n      \"sources\": [\"S04\"],\n      \"why\": \"Maharashtra tax department withdrew the entire GST demand.\",\n      \"background\": \"RBL Bank is a private sector Indian bank; GST demand related to FY23.\",\n      \"compare\": \"the earlier demand of ₹173.08 crore\"\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"IRFC said its GST liability was reduced to ₹50,000 from an earlier demand of ₹396.91 crore after the State Tax Commissioner dropped most of the claim.\",\n      \"who\": \"IRFC shareholders\",\n      \"sources\": [\"S04\"],\n      \"why\": \"State Tax Commissioner dropped most of the claim.\",\n      \"background\": \"IRFC is a government-owned railway finance company.\",\n      \"compare\": \"the earlier demand of ₹396.91 crore\"\n    },\n    {\n      \"id\": \"F08\",\n      \"text\": \"Jio Allianz General Insurance, the 50:50 joint venture between Jio Financial Services and Allianz Europe, secured IRDAI approval to begin general insurance operations.\",\n      \"who\": \"Jio Financial Services shareholders\",\n      \"sources\": [\"S04\"],\n      \"why\": \"IRDAI approved the joint venture to begin general insurance operations.\",\n      \"background\": \"IRDAI is India's insurance regulator; the JV is 50:50 between the two firms.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F09\",\n      \"text\": \"IndiGo will launch international flight services from Navi Mumbai International Airport from 15 February 2027, operating daily flights to Kathmandu, Fujairah and Ras Al Khaimah.\",\n      \"who\": \"IndiGo (InterGlobe Aviation) shareholders and travellers\",\n      \"sources\": [\"S04\"],\n      \"why\": \"IndiGo is expanding international connectivity from Navi Mumbai airport.\",\n      \"background\": \"IndiGo is India's largest airline by market share.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F10\",\n      \"text\": \"Alphabet Inc. fell 1.6% on Tuesday 29 December 2026 after a hacker breached Google's system, stealing copies of its Gemini models' AI code.\",\n      \"who\": \"investors in US megacap technology stocks\",\n      \"sources\": [\"S01\"],\n      \"why\": \"A hacker breached Google's system, stealing copies of Gemini AI model code.\",\n      \"background\": \"Alphabet is Google's parent company; Gemini is its AI model family.\",\n      \"compare\": \"previous session\"\n    },\n    {\n      \"id\": \"F11\",\n      \"text\": \"MCX gold futures for February delivery rose ₹1,098 per 10 grams to hit the day's high of ₹1,25,689 on Tuesday 29 December 2026.\",\n      \"who\": \"Indian gold buyers and MCX traders\",\n      \"sources\": [\"S05\"],\n      \"why\": \"A slight retreat in the US dollar supported dollar-denominated commodities.\",\n      \"background\": \"MCX is India's commodity derivatives exchange; gold is traded in 10-gram units.\",\n      \"compare\": \"the previous close\"\n    },\n    {\n      \"id\": \"F12\",\n      \"text\": \"MCX silver futures for March delivery gained ₹3,376 per kg to reach an intraday high of ₹1,51,990 on Tuesday 29 December 2026.\",\n      \"who\": \"Indian silver buyers and MCX traders\",\n      \"sources\": [\"S05\"],\n      \"why\": \"A slight retreat in the US dollar supported dollar-denominated commodities.\",\n      \"background\": \"MCX is India's commodity derivatives exchange; silver is traded per kilogram.\",\n      \"compare\": \"the previous close\"\n    },\n    {\n      \"id\": \"F13\",\n      \"text\": \"Markets are pricing an 83% chance of a January rate increase, per CME's FedWatch Tool, after the US Federal Reserve raised rates by 25 basis points in December 2026.\",\n      \"who\": \"Indian investors tracking US interest rates and gold\",\n      \"sources\": [\"S05\"],\n      \"why\": \"The Federal Reserve raised rates by 25 basis points and hinted at further tightening next year.\",\n      \"background\": \"FedWatch Tool estimates interest-rate probabilities from futures pricing.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F14\",\n      \"text\": \"The wholesale Digital Rupee pilot has 16 participants, including banks and non-banking entities, per RBI FAQs updated on 1 October 2026.\",\n      \"who\": \"Indian businesses and investors tracking CBDCs\",\n      \"sources\": [\"S07\"],\n      \"why\": \"The RBI expanded the wholesale Digital Rupee pilot's use cases beyond government securities.\",\n      \"background\": \"The RBI issues the Digital Rupee (CBDC); the wholesale pilot launched on 1 November 2022.\",\n      \"compare\": \"\"\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 4066,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1633,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "facts-reserve-2872a2dd2fde747d899e": {
+  "step": "facts-reserve",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-30T01:53:19+00:00",
+  "req": "build-20261230-070256-premarket-2026-12-30",
+  "attempt": "52656077750.1",
+  "reply": {
+   "id": "9f9dbd30-33dc-445b-bfde-81eea8090e80",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\":[{\"id\":\"F01\",\"text\":\"The rupee settled at 93.60 (provisional) against the US dollar on Tuesday, down 2 paise from its previous close.\",\"who\":\"Indian investors holding dollar-linked assets and importers\",\"sources\":[\"S09\"],\"why\":\"A stronger greenback and a sharp rise in global crude oil prices amid Middle East tensions\",\"background\":\"The rupee's value versus the US dollar, set in the interbank foreign exchange market.\",\"compare\":\"Previous close of 93.58 on Monday\"},{\"id\":\"F02\",\"text\":\"The rupee depreciated 57 paise to close at a nearly six-week low of 93.58 against the US dollar on Monday.\",\"who\":\"Indian investors tracking currency risk\",\"sources\":[\"S09\"],\"why\":\"\",\"background\":\"The rupee's value versus the US dollar, set in the interbank foreign exchange market.\",\"compare\":\"Previous close before Monday\"},{\"id\":\"F03\",\"text\":\"LTCG tax collections reached ₹1.81 trillion in FY26, up from ₹18,561 crore in FY17, according to data presented in the Lok Sabha.\",\"who\":\"Indian equity and mutual fund investors\",\"sources\":[\"S10\"],\"why\":\"A wider tax base, more retail investors, a post-pandemic rally and rate changes\",\"background\":\"Long-term capital gains tax applies to gains on specified listed shares and equity mutual funds.\",\"compare\":\"₹18,561 crore in FY17\"},{\"id\":\"F04\",\"text\":\"The government raised the LTCG tax rate on specified listed equity investments to 12.5% and the annual exemption limit to ₹1.25 lakh, effective from July 23, 2024.\",\"who\":\"Indian equity and mutual fund investors\",\"sources\":[\"S10\"],\"why\":\"\",\"background\":\"The July 2024 Budget revised capital gains tax rates; the earlier rate was 10% with a ₹1 lakh exemption.\",\"compare\":\"Earlier 10% rate and ₹1 lakh exemption\"},{\"id\":\"F05\",\"text\":\"Nvidia shares traded largely flat at $141.3 per share on Tuesday, December 29, 2026, and were down 24% in 2026.\",\"who\":\"Indian investors in global tech and AI funds\",\"sources\":[\"S11\"],\"why\":\"Rising US Treasury yields, regulatory uncertainty and doubts over the AI trade\",\"background\":\"Nvidia is a US chipmaker dominant in AI processors; the stock hit a record closing high of $239.24 on October 6.\",\"compare\":\"Record closing high of $239.24 on October 6\"},{\"id\":\"F06\",\"text\":\"The dollar index rose 0.36% to 106.76 and is on track for an annual gain of 8.6%, the best year since 2015.\",\"who\":\"Indian investors tracking dollar strength and the rupee\",\"sources\":[\"S12\"],\"why\":\"Expectations of a more hawkish Fed, AI-related capital inflows and safe-haven demand\",\"background\":\"The dollar index measures the greenback against a basket of currencies including the yen and the euro.\",\"compare\":\"Best annual gain since 2015\"},{\"id\":\"F07\",\"text\":\"BSE shares closed up 60% year-to-date on December 29, 2026, making it the biggest gainer among Nifty 100 constituents.\",\"who\":\"Indian retail investors holding exchange stocks\",\"sources\":[\"S13\"],\"why\":\"Rising market share in equity derivatives, higher volumes and Nifty 50 inclusion\",\"background\":\"BSE is India's stock exchange operator; the Nifty 100 index tracks the 100 largest listed companies.\",\"compare\":\"₹2,640.90 opening price on January 1, 2026\"},{\"id\":\"F08\",\"text\":\"IRCTC's board approved an interim dividend of ₹6 per equity share, the highest of the three railway PSUs, with a record date of Friday, January 1.\",\"who\":\"Shareholders of IRCTC\",\"sources\":[\"S14\"],\"why\":\"\",\"background\":\"IRCTC is the railway PSU handling catering, tourism and ticket booking; the record date sets payout eligibility.\",\"compare\":\"IRCON's ₹2 per share and RVNL's Re 1 per share\"},{\"id\":\"F09\",\"text\":\"IRCON and RVNL fixed Thursday, December 31 as the record date for their dividend payouts, making Wednesday, December 30 the last day to qualify.\",\"who\":\"Shareholders of IRCON and RVNL\",\"sources\":[\"S14\"],\"why\":\"\",\"background\":\"Record dates determine which shareholders are eligible for a declared dividend payout.\",\"compare\":\"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 3786,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 983,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-796270abf12576d5f77c": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-30T01:53:29+00:00",
+  "req": "build-20261230-070256-premarket-2026-12-30",
+  "attempt": "52656077750.1",
+  "reply": "{\n  \"picks\": [\n    {\n      \"key\": \"F20\",\n      \"why\": \"A stronger dollar matters to anyone tracking what the rupee buys.\"\n    },\n    {\n      \"key\": \"F15\",\n      \"why\": \"The rupee’s last close sets the starting point for pricing dollar bills.\"\n    },\n    {\n      \"key\": \"F10\",\n      \"why\": \"The Alphabet drop gives tech investors a specific company event to weigh.\"\n    },\n    {\n      \"key\": \"F08\",\n      \"why\": \"Regulatory approval lets the joint venture start selling general insurance.\"\n    },\n    {\n      \"key\": \"F21\",\n      \"why\": \"BSE’s year-to-date lead gives exchange stock holders a benchmark for the next session.\"\n    }\n  ],\n  \"structure\": {\n    \"HOOK\": \"What does a stronger dollar mean for you?\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"The dollar index rose to 106.76.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"Translate the rupee’s closing level into the cost of paying a bill in dollars.\"\n    },\n    \"REHOOK 1\": \"A break-in at Google put stolen AI code in focus.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"Show what approval lets an insurer do and what a softer dollar did for gold.\"\n    },\n    \"CLOSING\": \"BSE shareholders can see after the open whether fresh trading narrows the lead.\",\n    \"CTA\": \"Follow The Rupee Magazine for how exchange shares trade.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F20\",\n      \"who\": \"you\",\n      \"heading\": \"What does a stronger dollar mean for you?\",\n      \"dek\": \"The US currency gained against a group of currencies that includes the yen and euro.\",\n      \"picture\": {\n        \"subject\": \"US dollar, Japanese yen and euro banknotes\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows cropped banknote designs with all lettering and denominations out of frame.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F20\",\n      \"who\": \"currency traders\",\n      \"heading\": \"US dollar rises against a group of currencies\",\n      \"dek\": \"Before India opens, currency traders can use the index to gauge how broad the move was.\",\n      \"block\": \"para\",\n      \"copy\": [\"The dollar index rose to 106.76.\"],\n      \"picture\": {\n        \"subject\": \"US dollar banknotes at a currency dealing desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the currency being traded, with note lettering out of frame and screens blurred.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F15\",\n      \"who\": \"Indian importers\",\n      \"heading\": \"Rupee slips to 93.60 per US dollar\",\n      \"dek\": \"A weaker rupee means Indian importers need more local currency to pay the same dollar bill.\",\n      \"block\": \"para\",\n      \"copy\": [\"Higher crude oil prices and a stronger dollar weighed on the rupee.\"],\n      \"picture\": {\n        \"subject\": \"Indian rupee coins beside a miniature shipping container\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Connects the cost in rupees to imported goods using an unmarked container and coin edges.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F10\",\n      \"who\": \"US tech investors\",\n      \"heading\": \"Alphabet shares fall 1.6% vs previous close\",\n      \"dek\": \"US tech investors had a security breach to weigh on Tuesday, 29 December.\",\n      \"block\": \"para\",\n      \"copy\": [\"A break-in at Google put stolen AI code in focus.\"],\n      \"picture\": {\n        \"subject\": \"Google’s office campus in Mountain View\",\n        \"kind\": \"place\",\n        \"why\": \"Shows a real Google location from an angle with no visible signage.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F08\",\n      \"who\": \"Jio Financial Services shareholders\",\n      \"heading\": \"Jio Allianz gets approval to start general insurance\",\n      \"dek\": \"Jio Financial Services shareholders own part of the venture through the company.\",\n      \"block\": \"para\",\n      \"copy\": [\"India’s insurance regulator cleared the joint venture to begin operations.\"],\n      \"picture\": {\n        \"subject\": \"Jio Allianz’s joint venture launch venue\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the actual venue with signs, screens and lettering cropped out.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F11\",\n      \"who\": \"Indian gold traders\",\n      \"heading\": \"MCX gold futures rise to ₹1,25,689 per ten grams\",\n      \"dek\": \"Indian gold traders paid more for February delivery as a softer US dollar supported gold.\",\n      \"block\": \"para\",\n      \"copy\": [\"Futures fix a price now for delivery later.\"],\n      \"picture\": {\n        \"subject\": \"Physical gold bars\",\n        \"kind\": \"product\",\n        \"why\": \"Shows the metal behind the contracts with every stamped mark out of frame.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F21\",\n      \"who\": \"BSE shareholders\",\n      \"heading\": \"BSE shares lead the Nifty 100 this year\",\n      \"dek\": \"The exchange stock topped the group for gains at the close on Tuesday, 29 December.\",\n      \"block\": \"para\",\n      \"copy\": [\"BSE shareholders can see after the open whether fresh trading narrows the lead.\"],\n      \"picture\": {\n        \"subject\": \"The BSE building on Dalal Street\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the exchange behind the listed shares with signs and ticker displays out of frame.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F21\",\n      \"who\": \"you\",\n      \"heading\": \"BSE shares lead their index for yearly gains\",\n      \"dek\": \"See how you can read a BSE share move alongside other stocks.\",\n      \"picture\": {\n        \"subject\": \"The entrance to the BSE building\",\n        \"kind\": \"place\",\n        \"why\": \"Keeps the exchange in view through an architectural detail with no readable signs.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for what moves the rupee.\",\n    \"last\": \"Follow The Rupee Magazine for how exchange shares trade.\"\n  },\n  \"caption\": \"The dollar moved before India’s market opened, and you can see what that means in a bill paid from here.\"\n}"
+ },
+ "plan-4dfd55e50949dcd51491": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2026-12-30T01:54:16+00:00",
+  "req": "build-20261230-070256-premarket-2026-12-30",
+  "attempt": "52656077750.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F20\",\n      \"who\": \"you\",\n      \"heading\": \"Dollar index rises before India opens\",\n      \"dek\": \"The yen and euro are among the currencies you can compare with the US dollar.\",\n      \"picture\": {\n        \"subject\": \"US dollar, Japanese yen and euro banknotes\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows cropped banknote designs with all lettering and denominations out of frame.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F20\",\n      \"who\": \"currency traders\",\n      \"heading\": \"Dollar index nears its best year since 2015\",\n      \"dek\": \"Before India opens, currency traders can compare the latest reading with the year's gains.\",\n      \"block\": \"para\",\n      \"copy\": [\"The dollar index rose to 106.76.\"],\n      \"picture\": {\n        \"subject\": \"US dollar banknotes at a currency dealing desk\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the currency being traded, with note lettering out of frame and screens blurred.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F15\",\n      \"who\": \"Indian importers\",\n      \"heading\": \"Rupee closes lower against the US dollar\",\n      \"dek\": \"Indian importers need more rupees to pay the same bill in dollars.\",\n      \"block\": \"para\",\n      \"copy\": [\"Higher crude oil prices and a stronger dollar weighed on the rupee.\"],\n      \"picture\": {\n        \"subject\": \"Indian rupee coins beside a miniature shipping container\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Connects the cost in rupees to imported goods using an unmarked container and coin edges.\"\n      }\n    }\n  ],\n  \"structure\": {\n    \"HOOK\": \"Dollar index rises before India opens\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"The dollar index rose to 106.76.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"Show how a weaker rupee changes the cost of paying a bill in dollars.\"\n    },\n    \"REHOOK 1\": \"A break-in at Google put stolen AI code in focus.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"Show what approval lets an insurer do and what a softer dollar did for gold.\"\n    },\n    \"CLOSING\": \"BSE shareholders can see after the open whether fresh trading narrows the lead.\",\n    \"CTA\": \"Follow The Rupee Magazine for how exchange shares trade.\"\n  }\n}"
+ },
+ "slides-b8201dc7a3f1079dccf4": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-30T01:54:44+00:00",
+  "req": "build-20261230-070256-premarket-2026-12-30",
+  "attempt": "52656077750.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "timeline-rail",
+     "kicker": "Dollar index",
+     "heading": "Dollar index nears its best year since 2015",
+     "dek": "Before India opens, currency traders can compare the latest reading with the year's gains.",
+     "block": "para",
+     "copy": [
+      "The dollar index is on track to win 8.6% in 2026, its best year since 2015."
+     ],
+     "answers": {
+      "what": "The dollar index rose 0.36% to 106.76 and is set for an 8.6% annual gain, the best year since 2015.",
+      "why": null,
+      "care": "Indian currency traders can compare this year's dollar gain before India opens.",
+      "compared_with": "Since 2015, the best annual gain; latest reading 106.76.",
+      "fact": "F20"
+     },
+     "picture": {
+      "subject": "a currency trading desk screen showing a dollar index line chart",
+      "kind": "market",
+      "why": "Currency traders watch the dollar index before India opens.",
+      "medium": "photo"
+     },
+     "art": "A dim currency trading desk before dawn, a glowing monitor showing a simple rising line chart, international banknote stacks out of focus, cool blue light, dark desk surface, no letters, no numbers, no logos.",
+     "motif": "dawn trading screens"
+    },
+    "3": {
+     "layout": "split-horizontal",
+     "kicker": "Rupee close",
+     "heading": "Rupee closes lower against the US dollar",
+     "dek": "Indian importers need more rupees to pay the same bill in dollars.",
+     "block": "para",
+     "copy": [
+      "The rupee settled at 93.60, down 2 paise from Monday's close of 93.58.",
+      "A stronger dollar and higher crude oil prices weighed on the rupee."
+     ],
+     "answers": {
+      "what": "The rupee settled at 93.60 per US dollar on Tuesday, down 2 paise from its previous close.",
+      "why": "A stronger dollar and a sharp rise in global crude oil prices amid Middle East tensions.",
+      "care": "Indian importers need more rupees for the same dollar bill.",
+      "compared_with": "Previous close of 93.58 on Monday.",
+      "fact": "F15"
+     },
+     "picture": {
+      "subject": "an Indian importer's office desk with a dollar invoice and a rupee cash bundle",
+      "kind": "place",
+      "why": "Importers convert rupees into dollars, so a lower rupee raises their bill.",
+      "medium": "photo"
+     },
+     "art": "Midday light on an Indian trading office desk: a stack of US dollar notes beside Indian rupee notes, a calculator and a shipping invoice blurred in the background, natural window light, warm wood, no readable words, no numbers, no logos.",
+     "motif": "dawn trading screens"
+    },
+    "4": {
+     "layout": "stack-bottom",
+     "kicker": "Alphabet breach",
+     "heading": "Alphabet shares fall 1.6% vs previous close",
+     "dek": "US tech investors had a security breach to weigh on Tuesday, 29 December.",
+     "block": "para",
+     "copy": [
+      "A hacker breached Google's system, stealing copies of Gemini's AI code."
+     ],
+     "answers": {
+      "what": "Alphabet fell 1.6% on Tuesday after a hacker breached Google's system and stole copies of Gemini AI code.",
+      "why": "The hacker stole copies of Gemini models' AI code after a breach of Google's system.",
+      "care": "US tech investors weighed the theft of Gemini AI code as a security risk.",
+      "compared_with": "The previous close.",
+      "fact": "F10"
+     },
+     "picture": {
+      "subject": "a security operations centre with screens showing code and alerts",
+      "kind": "place",
+      "why": "The breach happened on Google's systems, where AI code was copied.",
+      "medium": "photo"
+     },
+     "art": "A dark security operations room with analysts seen from behind, multiple monitors glowing with abstract code patterns and red alert highlights, cool blue-green light, no readable text, no numbers, no logos.",
+     "motif": "dawn trading screens"
+    },
+    "5": {
+     "layout": "full-bleed-caption",
+     "kicker": "Jio Allianz insurance",
+     "heading": "Jio Allianz gets approval to start general insurance",
+     "dek": "Jio Financial Services shareholders own part of the venture through the company.",
+     "block": "para",
+     "copy": [
+      "IRDAI, India's insurance regulator, approved the 50:50 joint venture between Jio Financial Services and Allianz Europe to begin general insurance operations."
+     ],
+     "answers": {
+      "what": "Jio Allianz General Insurance, a 50:50 joint venture, got IRDAI approval to begin general insurance operations.",
+      "why": "IRDAI, India's insurance regulator, gave the approval.",
+      "care": "Jio Financial Services shareholders own part of the venture through the company.",
+      "compared_with": null,
+      "fact": "F08"
+     },
+     "picture": {
+      "subject": "an Indian general insurance branch counter with a customer and an agent",
+      "kind": "place",
+      "why": "The approval lets the joint venture begin selling general insurance in India.",
+      "medium": "photo"
+     },
+     "art": "Bright Indian general insurance office counter: an agent across a clean desk from a customer, a glass partition, natural daylight, neutral colours, no readable words, no numbers, no logos.",
+     "motif": "dawn trading screens"
+    },
+    "6": {
+     "layout": "stack-bottom",
+     "kicker": "Gold futures",
+     "heading": "MCX gold futures rise to ₹1,25,689 per ten grams",
+     "dek": "Indian gold traders paid more for February delivery as a softer US dollar supported gold.",
+     "block": "para",
+     "copy": [
+      "February gold futures rose ₹1,098 per 10 grams from the previous close on Tuesday, 29 December."
+     ],
+     "answers": {
+      "what": "MCX gold futures for February delivery rose ₹1,098 per 10 grams to a day's high of ₹1,25,689 on Tuesday.",
+      "why": "A slight retreat in the US dollar supported dollar-denominated commodities.",
+      "care": "Indian gold traders paid more for February delivery gold.",
+      "compared_with": "The previous close.",
+      "fact": "F11"
+     },
+     "picture": {
+      "subject": "gold bars and coins on a jeweller's counter in India",
+      "kind": "product",
+      "why": "The story is about the price of gold sold on MCX.",
+      "medium": "photo"
+     },
+     "art": "Warm close-up of stacked gold bars and coins on a dark jeweller's counter, soft window light glinting on metal, shallow depth of field, no readable words, no numbers, no logos.",
+     "motif": "dawn trading screens"
+    },
+    "7": {
+     "layout": "annotated-object",
+     "kicker": "BSE shares",
+     "heading": "BSE shares lead the Nifty 100 this year",
+     "dek": "The exchange stock topped the group for gains at the close on Tuesday, 29 December.",
+     "block": "para",
+     "copy": [
+      "BSE shares closed up 60% year-to-date, the biggest gainer among Nifty 100 constituents."
+     ],
+     "answers": {
+      "what": "BSE shares closed up 60% year-to-date on Tuesday, 29 December 2026, the biggest gainer among Nifty 100 constituents.",
+      "why": null,
+      "care": "BSE shareholders saw their stock beat the rest of the Nifty 100 this year.",
+      "compared_with": "Year-to-date among Nifty 100 constituents.",
+      "fact": "F21"
+     },
+     "picture": {
+      "subject": "the BSE stock exchange building in Mumbai",
+      "kind": "place",
+      "why": "The company in the news is the BSE exchange itself.",
+      "medium": "photo"
+     },
+     "art": "Exterior of a large stock exchange building in Mumbai at golden hour, wide steps and glass facade, people walking past, warm light, no readable signs, no letters, no numbers, no logos.",
+     "motif": "dawn trading screens"
+    }
+   },
+   {
+    "input_tokens": 2250,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1918,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-77b268dc224d1407a00f": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-30T01:55:12+00:00",
+  "req": "build-20261230-070256-premarket-2026-12-30",
+  "attempt": "52656077750.1",
+  "reply": [
+   {
+    "2": {
+     "copy": [
+      "The dollar index rose 0.36% to 106.76, on track for an 8.6% gain this year, the best since 2015."
+     ]
+    },
+    "5": {
+     "copy": [
+      "India's insurance regulator approved the 50:50 joint venture of Jio Financial Services and Allianz Europe to start general insurance."
+     ]
+    },
+    "6": {
+     "copy": [
+      "February gold futures rose ₹1,098 per 10 grams from the previous close on Tuesday, 29 December."
+     ]
+    },
+    "7": {
+     "copy": [
+      "BSE shareholders saw the stock close up 60% so far this year."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2033,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 132,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-5ac68a792c4fbffa0cad": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-30T01:55:45+00:00",
+  "req": "build-20261230-070256-premarket-2026-12-30",
+  "attempt": "52656077750.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"The dollar index rose 0.36% to 106.76 and is on track for an 8.6% annual gain. A clear, steady push forward, so the colour is brisk and airy, not alarmed.\",\"news\":\"Premarket 30 Dec: dollar index near its best year since 2015; rupee provisionally at 93.60, down 2 paise; Alphabet -1.6%; MCX gold day's high ₹1,25,689; GIFT Nifty 25,458.00, +0.10%.\",\"brand\":\"Editor bookmark 20261128-191440-shots-42 (dancer with coloured ribbons on a pale ground) lends the clean field with a few bright, separate object colours.\",\"sector\":\"Banknote green = the dollar, always. Marigold = the rupee, object paint only. The two never swap.\",\"moment\":\"Open: clear early-morning aqua air and water, bright and flat, no dusk and no gradient glow.\",\"hook_word\":\"Claim in deep-sea ink on aqua (about 11:1); the marked word in banknote green (about 5.7:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0470\",\"p0015\",\"p0008\"],\"how\":\"p0470: aqua 6FD1D7 lifted to a pale field BFE8EA and its navy deepened to the ink 0B2A3C. p0015: leaf greens cooled into banknote green 3E8E5A and text green 17603A, its lime thinned to the EDF5D6 ground. p0008: amber FFB703 softened to marigold FFC233 for the rupee object. Raspberry A81E55 is added for falls, because brick and crimson are resting.\"},\"theme\":\"aqua-morning-banknote-green\",\"accent\":\"#3E8E5A\",\"accent_text\":\"#17603A\",\"accent_hi\":\"#3E8E5A\",\"counter\":\"#A81E55\",\"counter_text\":\"#A81E55\",\"counter_hi\":\"#C93A70\",\"gain\":\"#17603A\",\"loss\":\"#A81E55\",\"ground\":[\"#F7FBFB\",\"#D8F1F2\",\"#EDF5D6\"],\"base\":\"#F7FBFB\",\"type\":\"#0B2A3C\",\"type_soft\":\"#3D5A6B\",\"scrim\":\"rgba(247,251,251,0.92)\",\"hairline\":\"rgba(11,42,60,0.16)\",\"roles\":{\"aqua\":{\"hex\":\"#BFE8EA\",\"role\":\"cover FIELD: the morning air and water behind the type; ink about 11:1\"},\"banknote\":{\"hex\":\"#3E8E5A\",\"role\":\"OBJECT paint: the dollar's sail or ribbon; never small text\"},\"green_text\":{\"hex\":\"#17603A\",\"role\":\"the marked claim word and every rise as text (dollar index, gold, BSE)\"},\"marigold\":{\"hex\":\"#FFC233\",\"role\":\"OBJECT paint only: the rupee's small boat or ribbon; never text\"},\"raspberry\":{\"hex\":\"#A81E55\",\"role\":\"every fall as text (rupee down 2 paise, Alphabet -1.6%)\"}},\"chromeColors\":{\"swipe\":\"#0B2A3C\",\"wordmark\":\"#0B2A3C\",\"date\":\"#0B2A3C\",\"note\":\"Ink chrome on every slide, no box behind Swipe. The cover pictures stay pale at the top band and the lower right corner so the ink reads.\"},\"explainer\":{\"ground\":[\"#F7FBFB\",\"#D8F1F2\"],\"type\":\"#0B2A3C\",\"type_soft\":\"#3D5A6B\",\"accent_role\":\"17603A for rises\",\"counter_role\":\"A81E55 for falls\",\"hairline\":\"rgba(11,42,60,0.16)\"},\"seedream\":\"Flat contemporary editorial illustration, smooth simplified shapes, fine print grain, crisp edges, plain pale aqua ground #BFE8EA, banknote green #3E8E5A as the leading colour, small touches of marigold #FFC233 and raspberry, deep navy details, bright even morning light, generous empty space, no text, no letters, no logos\",\"seedream_c\":\"Real studio photograph of a handmade paper-craft set, tactile cut and folded paper with visible fibres, plain seamless pale aqua backdrop #BFE8EA, banknote green #3E8E5A paper as the leading colour, small marigold #FFC233 paper accent, soft bright morning light from the left, gentle short shadows, generous empty space, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.02,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#BFE8EA\",\"accent\":\"#3E8E5A\"},\"note\":\"Both covers: aqua field, green dollar object, ink type, green marked word.\"},\"2\":{\"palette\":{\"ground\":\"#F7FBFB\",\"accent\":\"#17603A\"}},\"3\":{\"palette\":{\"ground\":\"#D8F1F2\",\"accent\":\"#A81E55\"},\"note\":\"Echo slide: green sail and marigold boat; the fall in raspberry.\"},\"4\":{\"palette\":{\"ground\":\"#F7FBFB\",\"accent\":\"#A81E55\"}},\"5\":{\"palette\":{\"ground\":\"#EDF5D6\",\"accent\":\"#17603A\"},\"note\":\"Real leader photo, natural colour or a light green duotone.\"},\"6\":{\"palette\":{\"ground\":\"#D8F1F2\",\"accent\":\"#17603A\"}},\"7\":{\"palette\":{\"ground\":\"#F7FBFB\",\"accent\":\"#17603A\"}},\"8\":{\"palette\":{\"ground\":\"#EDF5D6\",\"accent\":\"#17603A\"}}},\"rhythm\":\"1 aqua field · 2 paper · 3 pale aqua · 4 paper · 5 pale lime · 6 pale aqua · 7 paper · 8 pale lime\",\"rejected\":\"Lilac and orange (24 Dec), stamp purple and rust (17 Dec), cobalt with pink and peach (16 Dec), straw yellow and crimson (11 Dec) all rest. Dark navy grounds rejected: an opening edition should feel like morning.\",\"approved\":[\"#0B2A3C\",\"#3D5A6B\",\"#BFE8EA\",\"#F7FBFB\",\"#D8F1F2\",\"#EDF5D6\",\"#3E8E5A\",\"#17603A\",\"#FFC233\",\"#A81E55\",\"#C93A70\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The green ribbon leads\",\"idea\":\"A dancer in a star-banded top hat sweeps one huge banknote-green ribbon high while shorter coloured ribbons lie slack on the floor: the dollar has the lift, the other currencies wait.\",\"beats\":\"Read the figure first, then see the green ribbon in the air, then notice the limp ribbons below it.\",\"alt\":\"Illustration of a dancer in a star-banded top hat waving a large green ribbon patterned like a banknote, with slack yellow, pink and blue ribbons on the floor.\",\"art\":{\"prompt\":\"Flat contemporary editorial illustration with smooth simplified shapes and fine print grain. One large dancer in a deep navy bodysuit and a navy top hat with a band of plain white stars, in a wide low lunge, filling the lower 42 percent of the frame. One raised hand holds a short stick with one enormous broad banknote-green ribbon that sweeps sideways in a single generous S-curve, its surface covered in fine engraved wavy line patterns like banknote paper. On the floor lie three short slack ribbons, marigold, raspberry and pale blue. The entire upper 56 percent of the frame is completely empty, plain flat pale aqua #BFE8EA; no ribbon, hat or hand enters it. The lower right corner stays pale and quiet. Bright even morning light. Invented faceless character, no text, no letters, no numbers, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"30 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Dollar index\",\"*climbs* 0.36%\",\"to 106.76\"],\"x\":60,\"y\":222,\"w\":900,\"size\":120,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"It is on track to gain 8.6% this year,\",\"its best year since 2015.\"],\"x\":60,\"y\":618,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"flat grainy editorial illustration\",\"kept\":\"the pale open ground, the single dancing figure and the sweeping coloured ribbons as the only strong colour\",\"fresh\":\"a new character, a low lunge, one dominant banknote-green ribbon against three slack ones, and a clear field for type\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-04\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-37\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-15\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"Shots-42 is the closest in spirit, but its figure and ribbons spread across the frame and leave no quiet field for the claim, and nothing in it says dollar. The other offers either carry their own lettering or tell a different story.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"the dancer with ribbons, the pale ground and the few bright, separate colours\"}}},\"motion\":{\"action\":\"The broad green ribbon waves slowly from the dancer's raised hand and settles back into its S-curve, in one steady repeating movement.\",\"still\":\"The dancer, the slack ribbons on the floor, the aqua ground and all the text fields stay still.\"},\"echo\":{\"element\":\"the dancer with the green ribbon\",\"s3\":\"Seen from behind, the dancer pulls the green ribbon taut while the short marigold ribbon slips from the other hand.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The dollar sails ahead\",\"idea\":\"A paper boat with a towering banknote-green sail runs ahead of two smaller paper boats: the dollar has the wind this year and the other currencies follow.\",\"beats\":\"The huge green sail reads as money at once, the full belly of the sail says strength, and the small boats behind say compared with whom.\",\"alt\":\"Studio photograph of a paper boat with a tall green sail patterned like a banknote, ahead of two small paper boats on pale aqua paper waves.\",\"art\":{\"prompt\":\"Real studio photograph of a handmade paper-craft scene. One large folded white paper sailing boat stands in the right half of the frame, carrying one towering full-bellied sail made of banknote-green paper, covered in fine engraved wavy guilloche line patterns and one blank oval medallion, like the back of a banknote with every word and number removed. The sail starts 42 percent down the frame, stays right of the centre line and swells towards the right. Far behind at lower left, two much smaller paper boats with plain raspberry and pale blue sails sit low in the water, below 68 percent of the frame height. Layered cut-paper waves in pale aqua run across the bottom 18 percent, light and quiet in the lower right corner. The whole top 40 percent, and the left half down to 64 percent, is empty seamless pale aqua #BFE8EA backdrop. Soft bright morning light from the left, visible paper fibres, short gentle shadows, eye-level view. No text, no letters, no numbers, no currency symbols, no logos, no people.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"30 December · Open\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Dollar index heads\",\"for *best* year\",\"since 2015\"],\"x\":60,\"y\":222,\"w\":930,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The index rose\",\"0.36% to 106.76.\",\"It compares the\",\"dollar with the\",\"yen, euro and more.\"],\"x\":60,\"y\":550,\"w\":430,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"studio photograph of a paper-craft set\",\"kept\":\"one bold object on a plain coloured field, the directness of the taste sheet's single-subject posters\",\"fresh\":\"a banknote as a working sail, with the scale gap between boats telling the comparison\"},\"artwork\":{\"offered\":[\"20261128-191440-shots-42\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-15\"],\"chose\":null,\"why\":\"The wild option needs one object that says dollar and strength together; no offered picture shows money or a currency race.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"a single oversized object on a flat, clean colour field\"}}},\"motion\":{\"action\":\"The tall green paper sail swells gently from its mast and settles back, in one slow, steady repeating breath.\",\"still\":\"The hulls, the small boats, the paper waves, the aqua backdrop and all the text fields stay still.\"},\"echo\":{\"element\":\"the paper boat with the banknote-green sail\",\"s3\":\"Seen from the stern, it pulls away, leaning hard, while a small marigold rupee boat dips in its wake.\"}}],\"chosen\":\"c\",\"why\":\"The banknote sail says dollar and strength in one glance at phone size, and the small boats show what an index does: compare. The sail is large, sits clear of the words and has one simple movement. Option a is livelier, but it needs a second look before the ribbon reads as the dollar.\"},\"strategy\":\"## Idea\\nThe dollar has the wind. One boat with a banknote sail runs ahead of smaller boats, on the morning the dollar index is on track for its best year since 2015.\\n\\n## Why this picture tells the news\\n- The green engraved sail is the dollar; its full belly is the 8.6% annual gain in progress.\\n- The smaller boats are the currencies it is compared with. They show the comparison, not measured moves for the yen or euro.\\n- The claim and dek use only F20.\\n\\n## Palette story\\nClear aqua morning, banknote green for the dollar and for rises, raspberry for falls, marigold only for the rupee object. Lilac, orange, purple, cobalt, straw and crimson rest.\\n\\n## Leader face\\nMukesh Ambani (Chairman, Reliance Industries), real photo, on slide 5 with the Jio Allianz approval. One face is enough, as this is not a succession story. He stays off the cover because the cover news is the dollar.\\n\\n## The series\\n- 2: no boat; 106.76, +0.36% and 8.6% large, in green on paper.\\n- 3: the echo. The green-sailed boat from the stern, the marigold rupee boat dipping in its wake; 93.60 (provisional), down 2 paise.\\n- 4: paper-craft cracked padlock, no brand mark; -1.6% in raspberry.\\n- 5: Ambani photo on pale lime; the 50:50 venture and the IRDAI approval.\\n- 6: folded gold-paper bars on pale aqua; ₹1,25,689 as the day's high.\\n- 7: one tall green paper column above shorter ones; BSE up 60% year-to-date.\\n- 8: quiet pale lime close, follow line, no new picture.\\n\\n## Check before publishing\\n- Slide 6 says a softer US dollar supported gold. No supplied fact backs that, and it clashes with slide 1. Suggest: \\\"Indian gold traders paid more for February delivery on Tuesday.\\\"\\n- Slides 7 and 8 repeat the BSE point; slide 8 works better as the close.\\n- Check the rendered sail for stray letters or numerals.\"}"
+ }
+}

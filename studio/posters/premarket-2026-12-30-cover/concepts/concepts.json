@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The green ribbon leads",
+   "idea": "A dancer in a star-banded top hat sweeps one huge banknote-green ribbon high while shorter coloured ribbons lie slack on the floor: the dollar has the lift, the other currencies wait.",
+   "beats": "Read the figure first, then see the green ribbon in the air, then notice the limp ribbons below it.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-30-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/premarket-2026-12-30-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The dollar sails ahead",
+   "idea": "A paper boat with a towering banknote-green sail runs ahead of two smaller paper boats: the dollar has the wind this year and the other currencies follow.",
+   "beats": "The huge green sail reads as money at once, the full belly of the sail says strength, and the small boats behind say compared with whom.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/premarket-2026-12-30-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/premarket-2026-12-30-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "c",
+ "why": "The banknote sail says dollar and strength in one glance at phone size, and the small boats show what an index does: compare. The sail is large, sits clear of the words and has one simple movement. Option a is livelier, but it needs a second look before the ribbon reads as the dollar."
+}

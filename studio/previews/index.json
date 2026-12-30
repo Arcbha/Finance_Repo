@@ -948,6 +948,49 @@
  ],
  "carousels": [
   {
+   "slug": "premarket-2026-12-30",
+   "kind": "carousel",
+   "title": "premarket-2026-12-30",
+   "theme": "",
+   "audit": "CHOOSE",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/posters/premarket-2026-12-30-cover/concepts/c.jpg",
+     "full": "studio/posters/premarket-2026-12-30-cover/concepts/c.jpg"
+    }
+   ],
+   "caption": "The dollar moved before India’s market opened, and you can see what that means in a bill paid from here.",
+   "rendered": "2026-12-30T02:00:31Z",
+   "created": "2026-12-30T01:52:57Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-30-cover",
+    "chosen": "c",
+    "why": "The banknote sail says dollar and strength in one glance at phone size, and the small boats show what an index does: compare. The sail is large, sits clear of the words and has one simple movement. Option a is livelier, but it needs a second look before the ribbon reads as the dollar.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The green ribbon leads",
+      "idea": "A dancer in a star-banded top hat sweeps one huge banknote-green ribbon high while shorter coloured ribbons lie slack on the floor: the dollar has the lift, the other currencies wait.",
+      "beats": "Read the figure first, then see the green ribbon in the air, then notice the limp ribbons below it.",
+      "src": "studio/posters/premarket-2026-12-30-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The dollar sails ahead",
+      "idea": "A paper boat with a towering banknote-green sail runs ahead of two smaller paper boats: the dollar has the wind this year and the other currencies follow.",
+      "beats": "The huge green sail reads as money at once, the full belly of the sail says strength, and the small boats behind say compared with whom.",
+      "src": "studio/posters/premarket-2026-12-30-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   }
+  },
+  {
    "slug": "evening-2026-12-27-v3",
    "kind": "carousel",
    "title": "Stylam Industries will split each share into five",

@@ -1,0 +1,23 @@
+{
+  "step": "creative",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "claude-opus",
+      "seconds": 110.5,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-30/carousel.json": "fbc107def77cf5bf3700a705f9d5e89ce9c0088fdf0e79e7e5a3da5f0a2f9ef5",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-30/notes.md": "7d595c6ecceb4b8f757794e2cae89ce49faae2a426cfdb7c95a727e2285c4c30"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-30-cover/cover-spec.json": "29e48d8f8f44e7143e12fae58654e300d9586a1c1ea689596d5f0e206fc0da5a",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-30/color.json": "67c3f92e2b1d7f0c8e38ad4c1a87a02471cc296ed2460ee518ed5b16fb3467d2"
+  },
+  "at": "2026-12-30T01:57:32+00:00",
+  "req": "build-20261230-070256-premarket-2026-12-30",
+  "attempt": "52656077750.1"
+}
