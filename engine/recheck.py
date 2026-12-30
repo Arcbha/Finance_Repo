@@ -284,6 +284,10 @@ def merged(old, new, job):
                    **({"clearer": kept(was.get("clearer")) + list(now.get("clearer") or [])} if now.get("clearer") or was.get("clearer") else {})} if now else {}
     if out["desk"] and "question" not in out["desk"] and kept([was.get("question")]):          # the first look's word on a question that still stands (E-503)
         out["desk"]["question"] = was["question"]
+    # a picture called lost and not drawn again is still lost when only the words beside it were changed (E-655)
+    first = [r for r in (old.get("desk") or {}).get("pictures") or [] if isinstance(r, dict) and r.get("slide") not in job["pictures"] and str(r.get("point")).lower() == "lost"] if isinstance(old.get("desk"), dict) else []
+    if out["desk"] and first:
+        out["desk"]["pictures"] = first + [r for r in out["desk"].get("pictures") or [] if r not in first]
     was = old.get("freshness") if isinstance(old.get("freshness"), dict) else {}
     if job["pictures"]:
         now = new.get("freshness") if isinstance(new.get("freshness"), dict) else {}
@@ -379,6 +383,9 @@ def run(slug, job):
             print(x)
     data, reader = with_clip(job["old"], new) if job.get("clip") else merged(job["old"], new, job), reply.get("model", "claude")
     cold_read.standing_motion(slug, data)
+    if isinstance(data.get("desk"), dict):
+        import art_direction
+        data["desk"] = art_direction.picture_fixes(slug, data["desk"])
     bad = judge(slug, data, reader, cold_read.save(slug, data, reader))
     note(slug, "failed" if bad else "done", reply, reused, problems=bad, outputs=[f"studio/carousels/{slug}/cold-read.json"])
     return 1 if bad else 0

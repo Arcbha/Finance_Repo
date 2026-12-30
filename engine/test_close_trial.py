@@ -82,3 +82,36 @@ def test_a_slide_s_own_type_colours_are_the_colorist_s_too():
 def test_the_quieter_bar_is_never_a_brown_made_by_mixing():
     assert P.step({"ground": "#3B1763", "accent": "#FFC83D", "ink": "#FFFFFF"}) == P.mix("#3B1763", "#FFFFFF", .38)
     assert P.step({"ground": "#F8F8FB", "accent": "#1F5C7A", "ink": "#16202E"}) == P.mix("#F8F8FB", "#1F5C7A", .5)
+
+
+def test_a_lost_picture_is_drawn_again_beside_word_fixes_and_within_the_limit(tmp_path, monkeypatch):
+    import art_direction as ad
+    import picture_limits
+    monkeypatch.setattr(ad, "ROOT", tmp_path)
+    monkeypatch.setattr(ad, "on", lambda name, slug: True)
+    monkeypatch.setattr(picture_limits, "bought", lambda root, slug: [{"slide": n} for n in (1, 1, 3, 4, 5, 6)])
+    d = tmp_path / "studio/carousels/s"
+    d.mkdir(parents=True)
+    order = {"approach": "direction", "medium": "photo", "view": "level", "shows": "two posts under a rule", "relations": ["The right post does not touch the rule"], "visible": ["a gap"], "never": []}
+    (d / "carousel.json").write_text(json.dumps({"slides": [{}, {}, *[{"pictureOrder": order}] * 4]}))
+    words = [{"slide": n, "change": "Say it plainly.", "set": {"dek": "x"}} for n in (7, 2, 3)]
+    got = ad.picture_fixes("s", {"pictures": [{"slide": 3, "saw": "both touch", "point": "lost"}], "fixes": words, "verdict": "FIX"})["fixes"]
+    assert len(got) == 4 and got[3]["slide"] == 3 and "does not touch" in got[3]["change"]
+    assert len(ad.picture_fixes("s", {"pictures": [{"slide": n, "point": "lost"} for n in (3, 4, 5, 6)], "fixes": words})["fixes"]) == 3 + picture_limits.AGAIN_POST
+
+
+def test_a_line_the_reader_quotes_in_part_is_asked_about():
+    import repair_round as R
+    s = {"dek": "The board approved majority ownership, but the market had its own price."}
+    assert R.asked_about(s, "dek", [{"what": "reader: “but the market had its own price”: a figure of speech I had to decode"}])
+    assert not R.asked_about(s, "dek", [{"what": "reader: “Buyer SMBC branch merger”: a branch merger is not a buyer"}])
+
+
+def test_a_lost_picture_stays_open_when_only_words_were_looked_at_again():
+    import recheck
+    lost = {"slide": 3, "saw": "both touch", "point": "lost"}
+    old = {"export": "x", "desk": {"pictures": [lost, {"slide": 6, "point": "kept"}], "fixes": [], "figures": []}}
+    new = {"score": 4, "desk": {"verdict": "PASS", "pictures": [{"slide": 1, "point": "kept"}]}}
+    job = {"changed": [1], "own": [3], "pictures": [1]}
+    assert recheck.merged(old, new, job)["desk"]["pictures"] == [lost, {"slide": 1, "point": "kept"}]
+    assert lost not in recheck.merged(old, new, {**job, "pictures": [1, 3]})["desk"]["pictures"]

@@ -772,7 +772,8 @@ def medium(o):
 
 
 def picture_fixes(slug, desk):
-    """a picture the review itself counted and called lost, and then left out of its fixes, becomes one, within what may still be bought → the desk's answer"""
+    """a picture the review itself counted and called lost, and then left out of its fixes, becomes one, within what may still be bought → the desk's answer. A fix of its
+    words is another matter: slide 3 of evening-2026-12-30-v2 lost its one gap, and three word fixes, one of them its own, kept it from being drawn again (E-655)"""
     if not isinstance(desk, dict) or not isinstance(desk.get("pictures"), list) or not on(APPROACHES, slug):
         return desk
     import picture_limits
@@ -780,13 +781,15 @@ def picture_fixes(slug, desk):
     rows = [r["slide"] for r in picture_limits.bought(ROOT, slug)]
     again = len([n for n in rows if n != 1]) - len({n for n in rows if n != 1})
     fixes = [f for f in desk.get("fixes") or [] if isinstance(f, dict)]
-    room = min(3 - len(fixes), picture_limits.AGAIN_POST - again - sum("egenerate" in str(f.get("change")) for f in fixes))
+    redrawn = [f.get("slide") for f in fixes if "egenerate" in str(f.get("change"))]
+    room = picture_limits.AGAIN_POST - again - len(redrawn)
     for r in desk["pictures"]:
         n = r.get("slide") if isinstance(r, dict) else None
         o = spec["slides"][n - 1].get("pictureOrder") if isinstance(n, int) and 1 < n <= len(spec["slides"]) else None
-        if room < 1 or not o or str(r.get("point")).strip().lower() != "lost" or rows.count(n) > 1 or any(f.get("slide") == n for f in fixes):
+        if room < 1 or not o or str(r.get("point")).strip().lower() != "lost" or rows.count(n) > 1 or n in redrawn:
             continue
         fixes.append({"slide": n, "change": f"Regenerate the picture with {'; '.join(orders.reviewer(o))[:260]}. It shows: {str(r.get('saw') or '')[:120]}"})
+        redrawn.append(n)
         room -= 1
     return desk if len(fixes) == len(desk.get("fixes") or []) else {**desk, "fixes": fixes, "verdict": "FIX"}
 

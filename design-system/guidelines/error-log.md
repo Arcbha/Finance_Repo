@@ -4343,3 +4343,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the scale of evening-2026-12-30-v2 showed today's stake as a muddy brown block, a colour nobody chose and the editor removed on 1 December.
 - Rule (switch 37): where accent over ground mixes to a brown, the quieter bar takes the slide's ink over the ground.
 - Check: engine/test_close_trial.py.
+
+## E-655 · 2026-12-30 · The review saw that a picture had lost its point, and nothing drew it again
+- Symptom: slide 3 of evening-2026-12-30-v2 was ordered with one post touching a rule and one just short of it. Both touch. The review wrote "mismatch, lost", but its three places for fixes held words, one of them for the same slide, so the picture stayed.
+- Rule (switch 30): a lost picture becomes a fix beside the word fixes, within one corrected picture a slide and two a post.
+- Check: engine/test_close_trial.py.
+
+## E-656 · 2026-12-30 · A line the reader could not follow stayed because it was quoted in part
+- Symptom: the desk replaced "but the market had its own price" on slide 2; the new line repeated the headline's 62%, was left out silently, and the old line stood.
+- Rule: a quoted part of four words or more marks the whole line as asked about, so leaving it there never settles it.
+- Check: engine/test_close_trial.py.

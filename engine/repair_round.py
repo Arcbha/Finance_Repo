@@ -1749,9 +1749,11 @@ def print_reviewer_words(d, spec, per_slide):
 
 
 def asked_about(s, field, found):
-    """the line that stands in this field is the very one the reader could not follow: it is not settled by leaving it there (E-582)"""
+    """the line that stands in this field is the very one the reader could not follow: it is not settled by leaving it there (E-582). The
+    reader may quote a part of it: “but the market had its own price” stayed on slide 2 of evening-2026-12-30-v2 after the desk had replaced it (E-656)"""
     lines = [repair.flat(x) for x in (s.get(field) if isinstance(s.get(field), list) else [s.get(field)]) if isinstance(x, str) and x.strip()]
-    return any(x in repair.flat(f["what"]) for f in found for x in lines)
+    said = [repair.flat(q) for f in found for q in re.findall(r"[“\"]([^”\"]+)[”\"]", f["what"]) if len(q.split()) >= 4]
+    return any(x in repair.flat(f["what"]) for f in found for x in lines) or any(q.strip(" .") in x for q in said for x in lines)
 
 
 def only_told_above(why, s):
@@ -2425,7 +2427,9 @@ def take_up(d):
     # findings and the same engine: gold loans' clearer cover was written, taken back by a fault fixed since, and nothing asked again (E-344)
     found = review_findings(d, read(d / "carousel.json")) or [] if same_exports(d, last) else []
     found = [f for f in found if not told_as_sure(f, read(d / "carousel.json"))]
-    if not found or any(f["owner"] != "copy" for f in found):
+    import art_direction
+    may = {"copy", "picture"} if art_direction.on(art_direction.APPROACHES, d.name) else {"copy"}      # a lost picture has its own limit (picture_limits.py)
+    if not found or any(f["owner"] not in may for f in found):
         return []
     import hashlib
     basis = hashlib.sha256(json.dumps([sorted(f["what"] for f in found), *((ROOT / "engine" / n).read_text() for n in REWRITES)]).encode()).hexdigest()
