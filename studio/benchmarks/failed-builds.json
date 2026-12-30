@@ -2040,6 +2040,16 @@
    "cause": "FAIL coordinator premarket-2026-12-29: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ Edition copy: slide 1: explain the Fed at first use; ✗ Script rulebook: rulebook: BODY 3 needs a `REHOOK . Finished stages are saved; Retry goes on from here.",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261230-083130-premarket-2026-12-30",
+   "slug": "premarket-2026-12-30",
+   "at": "2026-12-30T08:44:44+05:30",
+   "stage": "review",
+   "commit": "e9523e4bea264ae293065240f284ceded7a6814a",
+   "cause": "slide 2: ‘GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12’ — It sits under a dollar index headline with nothing linking the two, so I could not tell wh; reader score 3 < 4; desk: slide 6:. Finished stages are saved; Retry goes on from here.",
+   "outage": false,
+   "testable": true
   }
  ]
 }
