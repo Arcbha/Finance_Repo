@@ -26,7 +26,7 @@ def test_the_closing_never_prints_an_earlier_slides_figure():
 
 def test_only_test_posts_are_on():
     live = json.loads((ROOT / "studio/model-routing.json").read_text())["primary"]["economics"]["budget"]["phase_slugs"][ck.PHASE]
-    assert SLUG in live and "premarket-2026-12-30" not in live
+    assert SLUG in live and "premarket-2099-12-30" not in live
 
 
 def test_a_name_that_opens_the_headline_counts_and_a_nameless_line_still_fails():
@@ -45,7 +45,7 @@ def test_a_percent_shares_the_verb_of_its_points_and_never_flips():
 def test_the_reader_is_told_the_house_design_on_test_posts_only():
     import cold_read
     assert ck.HOUSE in ck.reader(cold_read.BRIEF, SLUG)
-    assert ck.reader(cold_read.BRIEF, "premarket-2026-12-30") == cold_read.BRIEF
+    assert ck.reader(cold_read.BRIEF, "premarket-2099-12-30") == cold_read.BRIEF
     assert cold_read.inline_messages.__doc__                    # both briefs go through reader(): the inline one is swapped after it
     text = (ROOT / "engine/cold_read.py").read_text()
     assert len(re.findall(r"early_checks\.reader\(BRIEF, slug\)", text)) == 2
