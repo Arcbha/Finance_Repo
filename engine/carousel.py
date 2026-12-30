@@ -1350,11 +1350,12 @@ def ladder_problems(items, least=None):
     bad, heroes = [], set()
     if least and max((round(x["px"]) for x in items), default=0) >= TYPE_TIERS["heading"] - 3:
         least = None                        # the headline stands on the ladder: nothing smaller beside it takes the exception (E-631)
+    top = max((round(x["px"]) for x in items), default=0)      # the exception is the headline's alone, never its context line's (E-637)
     for x in items:
         px = round(x["px"])
         if px >= 118:
             heroes.add(px); continue
-        if not any(abs(px - v) <= (3 if v >= 90 else 2) for v in TYPE_TIERS.values()) and not (least and least <= px < TYPE_TIERS["heading"]):
+        if not any(abs(px - v) <= (3 if v >= 90 else 2) for v in TYPE_TIERS.values()) and not (least and least <= px < TYPE_TIERS["heading"] and px >= top - 1):
             bad.append(f"{px}px '{x['text'][:24]}'")
     if len(heroes) > 1:
         bad.append("heroes at " + "/".join(f"{h}px" for h in sorted(heroes)) + " (one hero size a slide)")

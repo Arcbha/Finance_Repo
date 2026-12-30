@@ -34,3 +34,15 @@ Why: Figures and dates match the facts; the cutoff line is correct and only need
 Cold read: FAIL — 2 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-30T02:06:15+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 79bc0f258221bce6
+
+- Fix slide 3: Rewrite the tangled cutoff sentence in plain words, keeping the asset-type line.
+
+Why: Slide 3's figures hold, but its filing cutoff sentence is still hard to follow.
+Cold read: FAIL — 4 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes

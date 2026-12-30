@@ -4245,3 +4245,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: midday-2026-12-30-v2 slide 3: the line on the filing cutoff failed the reader three times, so the repair would have printed the slide without it, although the review had written it clearly.
 - Rule: a body in which the review restates a limit the source puts on its own figures is printed, never given up as worn.
 - Check: engine/test_overnight_fixes.py.
+
+## E-637 · 2026-12-30 · An 80 px context line took the headline's exception
+- Symptom: found by the third review: with the headline at 88 px, a context line at 80 px beside it still passed (E-631 looked only at the largest size).
+- Rule: the exception from the type ladder belongs to the largest cover text alone. Switched off, nothing changes.
+- Check: engine/test_overnight_fixes.py.

@@ -431,6 +431,7 @@ def test_the_80_px_exception_is_the_headlines_alone():
     assert carousel.ladder_problems(x(79, 44, 28), 80)
     assert carousel.ladder_problems(x(96, 80, 28), 80) and carousel.ladder_problems(x(130, 80), 80)
     assert carousel.ladder_problems(x(80, 44, 28))
+    assert carousel.ladder_problems(x(88, 80, 28), 80) and not carousel.ladder_problems(x(88, 88, 28), 80)      # the headline alone, not its context line (E-637)
 
 
 def test_a_link_past_the_cutoff_says_so(tmp_path, monkeypatch):                     # E-632
