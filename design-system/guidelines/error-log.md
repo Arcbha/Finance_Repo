@@ -4282,3 +4282,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the offline rehearsals of the tax and banking posts both ended at "slide 3 has no `art`": the gate asks what stands behind slide 3's words, and a page code draws orders no picture.
 - Rule: with switch 37 a drawn slide 3 records that code draws its own figures or words as the page.
 - Check: engine/test_open_direction.py; found by engine/rehearse.py before any purchase.
+
+## E-643 · 2026-12-30 · A deep palette made the closing slide unreadable and one ground was refused after the purchases
+- Symptom: rehearsal of evening-2026-12-29-v4 with deep grounds: slide 8's follow line stood at 1.0:1, and slide 2's oxblood ground was refused by "No earth / noir" at the render.
+- Cause: carousel.py drew the closing slide on the cover's ground in the post's ink, which read only while every palette was pale; slide_fields.safe_ground swapped a refused ground only for one as dark.
+- Rule (switch 37): the closing slide takes the ground and an ink that reads from its own plan; a refused ground takes the nearest approved one that passes, before any picture is bought.
+- Check: engine/test_open_direction.py; found by engine/rehearse.py, nothing was bought.

@@ -244,3 +244,30 @@ def test_a_drawn_slide_3_says_what_stands_behind_its_words(monkeypatch, tmp_path
         spec = {"slides": [{}, {}, {"heading": "x"}, {}]}
         D.prepare("x", spec)
         assert spec["slides"][2].get("art") == want
+
+
+def test_the_closing_slide_reads_on_its_own_ground(tmp_path):
+    import carousel
+    import compose
+    color = {"ground": ["#1F0D06", "#0E4A37"], "type": "#1A0C12", "type_soft": "#4B3A42", "accent": "#F2C14A", "approved": ["#F1F7F3"],
+             "slides": {"8": {"palette": {"ground": "#0E4A37", "accent": "#F2C14A"}, "type": "#F1F7F3"}}}
+    (tmp_path / "color.json").write_text(json.dumps(color))
+    before, after = carousel.post_theme(tmp_path), carousel.end_theme(tmp_path, {"palette": {"ground": "#0E4A37", "accent": "#F2C14A"}}, 8)
+    assert compose.contrast(before["ink"], before["canvas"][0]) < 1.2                     # what the rehearsal showed
+    assert set(after["canvas"]) == {"#0E4A37"} and compose.contrast(after["ink"], "#0E4A37") > 7
+
+
+def test_a_ground_the_gate_refuses_gets_the_nearest_that_passes(monkeypatch):
+    import carousel
+    import slide_fields
+    c = {"ground": ["#6F0E1F"], "approved": ["#6F0E1F", "#8E1226", "#F1F7F3"]}
+    assert carousel.ground_family("#6F0E1F")["earth"] and not carousel.ground_family("#8E1226")["earth"]
+    monkeypatch.setattr(carousel, "created_of", lambda *a: "2026-12-30T00:00:00Z")
+    for open_, want in ((True, "#8E1226"), (False, "#6F0E1F")):
+        monkeypatch.setattr(D, "is_open", lambda slug: open_)
+        assert slide_fields.safe_ground("x", c, "#6F0E1F") == want
+
+
+def test_lakh_crore_is_one_unit_on_a_numeral_page():
+    page, _ = P.make("numeral", 2, [{}, {**SLIDES[1], "heading": "Long-term gains tax reaches ₹1.81 lakh crore"}, {}], COLOR, ROOT)
+    assert ">₹1.81<" in page and ">lakh crore<" in page

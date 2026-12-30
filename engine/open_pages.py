@@ -30,7 +30,7 @@ NONE = ("document", "numeral")
 PAGES = (*PICTURE, *NONE, "data")
 AS = {"document": ("slips",), "numeral": ("field",), "columns": ("laid",)}                 # another setting of the same page, for one that would stand as a recent post's does (art_direction.turn_scales)
 COLUMN = 540                                                                           # px of words beside a rail
-FIGURE = re.compile(r"(?:about |nearly |over )?(?:[₹$€£]\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|per cent|percent|trillion|billion|million|crore|lakh))?(?!\w)")
+FIGURE = re.compile(r"(?:about |nearly |over )?(?:[₹$€£]\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|per cent|percent|trillion|billion|million|lakh crore|crore|lakh))?(?!\w)")
 wide = lambda text, px, weight: compose.text_px(text, px, weight) or len(text) * px * .56  # noqa: E731
 
 

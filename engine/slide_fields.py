@@ -213,9 +213,12 @@ def safe_ground(slug, c, g):
     fam = carousel.ground_family(g)
     if not (fam["earth"] or fam["noir"]):
         return g
-    ok = [x for x in light_grounds(c) + sorted(c.get("approved") or []) if isinstance(x, str) and x.startswith("#")
-          and not (carousel.ground_family(x)["earth"] or carousel.ground_family(x)["noir"])
-          and carousel.ground_family(x)["dark"] == fam["dark"]]
+    fine = [x for x in light_grounds(c) + sorted(c.get("approved") or []) if isinstance(x, str) and x.startswith("#")
+            and not (carousel.ground_family(x)["earth"] or carousel.ground_family(x)["noir"])]
+    ok = [x for x in fine if carousel.ground_family(x)["dark"] == fam["dark"]]
+    import art_direction
+    if not ok and art_direction.is_open(slug):        # no approved ground as deep passes: the nearest that does, before the pictures are bought; the slide's inks are chosen for it (E-643)
+        ok = fine
     return min(ok, key=lambda x: carousel.delta_e(x, g)) if ok else g
 
 

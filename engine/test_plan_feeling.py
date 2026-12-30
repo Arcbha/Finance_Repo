@@ -20,6 +20,7 @@ def desk(tmp_path, monkeypatch):
     for m in (D, T):
         monkeypatch.setattr(m, "ROOT", tmp_path)
     monkeypatch.setattr(D, "on", lambda name, slug: True)
+    monkeypatch.setattr(D, "is_open", lambda slug: False)              # switch 37 has its own tests: a refused chart gets a page there (test_open_direction.py)
     d = tmp_path / "studio/carousels/x"
     d.mkdir(parents=True)
     (d / "facts.json").write_text(json.dumps({"facts": FACTS}))

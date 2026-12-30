@@ -168,11 +168,22 @@ GRANDFATHERED_1130 = {"apl-apollo-tata-steel", "balrampur-chini-pla-plant", "eve
                       "trump-tariff-exporters", "us-stocks-3-risks"}
 
 
-def post_theme(d, slide_number=None):
+def end_theme(d, s, n):
+    """switch 37: the closing slide in the colours its own plan gives it. It took the cover's ground and the post's ink, which read on each other only as long as
+    every cover was pale: on a deep one the follow line was 1.0:1 (rehearsal of evening-2026-12-29-v4, E-643)"""
+    import compose
+    cj = d / "color.json"
+    color = json.loads(cj.read_text()) if cj.exists() else {}
+    t = compose.tokens(color, s, n)
+    whole = {**color, "ground": t["ground"], "type": t["ink"], "type_soft": t["soft"], "accent": t["accent"], "plate": t["ground"], "tint": t["ground"]}
+    return post_theme(d, color=whole)
+
+
+def post_theme(d, slide_number=None, color=None):
     """the engine-drawn parts of a post (chrome, engine slides, end card) take the colorist's own tokens from color.json — no theme
     name. A neutral structure fills only non-colour switches; every colour comes from color.json (iron gate)."""
     cj = d / "color.json"
-    c = json.loads(cj.read_text()) if cj.exists() else {}
+    c = color or (json.loads(cj.read_text()) if cj.exists() else {})
     plan = (c.get("slides") or {}).get(str(slide_number), {})
     if plan.get("palette"):
         c = {**c, **plan["palette"], "type": plan.get("ink") or c.get("type")}
@@ -620,6 +631,9 @@ def load(slug):
     else:                                                     # editor 2026-11-30: no more noir/ember/paper tags — the colorist's tokens are the theme
         THEMES["post"] = post_theme(d)
         theme = "post"
+        import art_direction
+        if art_direction.is_open(slug) and slides and slides[-1].get("type") == "end":
+            slides[-1]["_news_theme"] = end_theme(d, slides[-1], len(slides))
     for i, s in enumerate(slides, 1):
         t = s.get("type")
         if t not in TYPES:
