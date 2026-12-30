@@ -717,6 +717,9 @@ def read(slides, pack=None, nums=None, slug=""):
     import clause_check                             # the cover's own move is told with its base on a later slide (E-523)
     for p in clause_check.cover_base([lines(s) for s in slides[:-1]], [str(pack[c].get(k) or "") for c in cited(slides[0]) if c in pack for k in ("text", *CONTEXT)]) if last > 2 else ():
         out.setdefault(2, []).append(p)
+    import deal_words                              # figures, sums and points told twice (switch 38): the writer hears of it, nothing stops (E-662)
+    for n, p in deal_words.unclear(slug, slides).items() if slug else ():
+        out.setdefault(n, []).extend(p)
     labelled = any(s.get("kicker") for s in slides[1:-1])
     for n in range(2, last):
         if labelled and not slides[n - 1].get("kicker"):

@@ -1005,6 +1005,8 @@ def against(slug, spec):
     pack = slide_build.facts(slug)
     out = [f"slide {n}: {NOT_AS_FACT}: {x}" for n, s in enumerate(spec["slides"][:-1], 1) for x in slide(s, [pack[c] for c in slide_build.cites(s) if c in pack], pack)]
     need = condition(spec["slides"], pack)
+    import deal_words
+    out += deal_words.stops(slug, spec, pack)
     return out + [need] if need else out
 
 

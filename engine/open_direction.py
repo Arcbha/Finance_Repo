@@ -36,7 +36,8 @@ CHOICE = '''- A picture is ordered as data. Decide each of these for THIS pictur
 - "shows": the things and where each stands. "relations": only what has to be right for the fact, as something a person can count or measure ("three of the
   four gates are shut"), up to 4, or none. "visible": what a reader must recognise. "never": what the picture must not imply, with "so": what in the
   picture rules it out. An order about something only asked for, proposed or awaited has at least one. Never more than six of one thing, nor a
-  percentage shown by a number of things: exact proportions belong to a drawn page. Code adds "no text".
+  percentage shown by a number of things: exact proportions belong to a drawn page. "Most" is not three of five: when the fact gives no numbers, let the row run out of the
+  frame so that nobody can count a share. Code adds "no text".
 - Words on a cover may be "white" or "black" as well as a token: on a deep picture they are white. Each of
   color.slides["n"] may carry its own "type" and "type_soft" beside its palette, so a deep slide has light words.
 - "borrow", on any picture of the post that one of the six truly helps, cover or inside: {"from": "<its path>", "technique": "<what it does: how it cuts, lights,

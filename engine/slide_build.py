@@ -476,6 +476,8 @@ def own_checks(spec, nums, pack, allowed):
     """the rules this file and the audit's text gates hold; copy_contract.slide_lines reads them with all the others"""
     sl = spec["slides"]
     bad = {}
+    import deal_words
+    deal_words.mend(spec.get("slug"), spec, pack, nums)             # what code says safely is no writer's work (switch 38)
     for n in nums:
         p = problems(n, sl[n - 1], sl[n - 2] if n > 1 else None, sl[n] if n < len(sl) else None, pack, allowed)
         p = [*p, *(list_count(sl[n - 1]) if 1 < n <= len(sl) - 2 else [])]          # the closing pair is not counted (grammar.py §3)
@@ -529,6 +531,8 @@ def own_checks(spec, nums, pack, allowed):
             for n in nums:
                 bad.setdefault(n, []).extend(fact_ties.slide(sl[n - 1], facts_file(spec["slug"]), articles))
         bad = {n: p for n, p in bad.items() if p}
+    for n, p in deal_words.problems(spec.get("slug"), spec, pack, nums).items():
+        bad.setdefault(n, []).extend(p)
     return bad
 
 

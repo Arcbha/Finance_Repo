@@ -4378,3 +4378,23 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: Yes Bank's article says "The latest transaction will require regulatory and shareholder approvals". No slide of evening-2026-12-30-v2 says it, and the reader and the desk passed over it. The rule for this exists, but "increase its stake" and "to own 62% stake" were no deal to it, and "the board approved" would have counted as the missing approval.
 - Rule (every post): a raised stake, an amalgamation and an open offer are deals; a board's own approval does not answer what is still needed; the short line reads "The deal still needs regulatory and shareholder approvals."
 - Check: engine/test_close_trial.py.
+
+## E-662 · 2026-12-30 · One line on approvals would have excused seven sure ones
+- Symptom: evening-2026-12-30-v2 said "SMBC will buy", "is set to receive" and "will have a nominee majority" of a deal that regulators and shareholders had still to clear. E-661 asks for one sentence about that; with it added, every sure line would have passed. "₹53,180 crore" stood without the article's "up to", one sum was told in rupees and again in dollars, and the cover's two prices were told again on slide 3.
+- Rule (switch 38_deal_words, off, needs 36): each sentence about a pending deal is read by itself, on the cover too; code turns "will" into "would" where that is safe, else the writer is told; a figure the article caps keeps "up to"; figures, sums and points told twice go back to the writer and stop nothing. A repair is held to the same.
+- Check: engine/test_deal_words.py.
+
+## E-663 · 2026-12-30 · A list's empty air was kept and its words shrank
+- Symptom: slide 3's second line stood at 24 px and its list at 28 px while each list line had 112 px of air: the browser's own paragraph margin was added to the house padding.
+- Rule (open pages, switch 37): that margin goes, the padding gives way before the type, the second line never goes under 28 px, and short list lines grow into free room up to 34 px while the picture keeps 250 px.
+- Check: engine/test_deal_words.py.
+
+## E-664 · 2026-12-30 · Three of five chairs said 60 %
+- Symptom: the fact says nominees are "the majority". The order asked for three violet chairs of five, and that is a number nobody gave.
+- Rule (switch 38): a split that can be counted needs its numbers in the fact; else the order says "most", and the row runs out of the frame.
+- Check: engine/test_deal_words.py.
+
+## E-665 · 2026-12-30 · Two repairs were carried over by hand between trial runs
+- Symptom: after E-655 and E-659 the lost finding and the new crop were put into the saved state by a script of mine, not by the engine.
+- Rule: a picture bought again is ordered from the saved creative answer as today's code reads it; a lost picture is cut again first, and only bought when the cut does not move; the second look carries the first look's lost pictures. Played again from the untouched saved answers by studio/benchmarks/creative-trial/replay_repairs.py.
+- Check: engine/test_deal_words.py.

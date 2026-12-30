@@ -1,0 +1,16 @@
+
+== finding: saved state as the run left it {'.paid-calls.json': '52fa838f8e61', 'cold-read.json': '8b3c47bf5d9e', 'carousel.json': '504d8b352003'}
+pictures bought: [1, 1, 3, 4, 5, 6]
+first look called lost: [3]
+the run's own saved answer after the second look: [(1, 'kept'), (5, 'kept')]
+the same two answers, merged by today's code: [(3, 'lost'), (1, 'kept'), (5, 'kept')]
+verdict: FIX
+fix, slide 3 : Regenerate the picture with two posts of nearly equal height; a thin gap above the marigold post; nothing that suggests the stock fell sharply; nothing that suggests an exact measured difference; the last one showed two near-equal posts, one bar, marigold top almost touching it
+saved order says: []
+ordered again from the saved creative answer: ['The left post touches the rule', 'The right post is slightly shorter and does not touch it', 'The rule is level']
+bought in this replay: 0
+
+== crop: saved state as the run left it {'.paid-calls.json': '6176b4e4fded', 'cold-read.json': 'bef6bf8189e0', 'carousel.json': 'eb1cbdc7e51f'}
+the run's saved answer: [(1, 'kept'), (3, 'lost')]
+cut before: (50, 43) after: (50, 0) slides cut again: [3]
+bought in this replay: 0

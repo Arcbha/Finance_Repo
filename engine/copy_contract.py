@@ -46,7 +46,7 @@ RULES = (
     ("session-close", r"session has not closed", None, "the last session that has closed", False),
     ("next-market-day", r"says tomorrow, when", None, "the next market day by name", True),
     ("event-wording", r"record date|not a cost; write|declared, not paid|issue price or price band|the fact compares with|"
-                      r"approved or planned|proposed, not in force", None, "what the fact says happened", False),
+                      r"approved or planned|proposed, not in force|tells the deal as settled|is a ceiling in the article", None, "what the fact says happened", False),
     ("advice", r"advice or certainty", None, "no advice, no certainty", False),
     ("outlet", r"names a news outlet", None, "no news outlet", False),
     ("who", r"affected group|own move|as a label|never as an opening .For", None, "the people it concerns, inside a sentence", False),

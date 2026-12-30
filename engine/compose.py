@@ -357,11 +357,14 @@ CSS = """
   .g-foot .swipe{color:var(--g-soft)}
 """ % {"band": BAND, "foot": FOOT + 44}
 
-FIT_JS = """() => document.querySelectorAll('.cz').forEach(p => {   // shrink copy one step at a time until the text zone fits
+FIT_JS = """(open) => document.querySelectorAll('.cz').forEach(p => {   // shrink copy one step at a time until the text zone fits
   const col = p.querySelector('.cz-col'); if (!col) return;
   const over = () => col.scrollHeight > col.clientHeight + 1 ||
     [...p.querySelectorAll('.cz-text')].some(t => { const pl = t.querySelector('.g-plate'); return pl && pl.offsetHeight > t.clientHeight + 1; });
-  const steps = [['.g-title', 4, 62], ['.g-dek', 1, 24], ['.g-body span, .g-body p, .g-para', 1, 22]];
+  const items = open ? [...p.querySelectorAll('.g-bul>p')] : [];       // the air between list lines goes first: the second line stood at 24 px over wide gaps (E-663)
+  items.forEach(e => { e.style.marginTop = e.style.marginBottom = '0'; });       // the browser's own paragraph margin doubled that air
+  for (let v = 17; v >= 9 && items.length && over(); v--) items.forEach(e => { e.style.paddingTop = v + 'px'; e.style.paddingBottom = v + 'px'; });
+  const steps = [['.g-title', 4, 62], ['.g-dek', 1, open ? 28 : 24], ['.g-body span, .g-body p, .g-para', 1, 22]];
   for (let k = 0; k < 80 && over(); k++) {
     const pic = p.querySelector('.cz-col > .cz-picbox:not(.full)');
     if (pic && pic.getBoundingClientRect().height > 250) { pic.style.flex = `0 0 ${pic.getBoundingClientRect().height - 40}px`; continue; }
@@ -373,6 +376,11 @@ FIT_JS = """() => document.querySelectorAll('.cz').forEach(p => {   // shrink co
     }
     if (!moved && pic) { pic.style.minHeight = '0px'; const h = pic.getBoundingClientRect().height;   // last resort: a smaller picture
       if (h <= 100) break; pic.style.flex = `0 0 ${h - 40}px`; }
+  }
+  const box = p.querySelector('.cz-picbox:not(.full)'), tall = () => box ? box.getBoundingClientRect().height : 0, was = tall();      // short list lines take the room that is left, up to 34 px
+  for (let fs = items.length ? parseFloat(getComputedStyle(items[0]).fontSize) : 99; fs < 34; fs++) {
+    items.forEach(e => e.style.fontSize = (fs + 1) + 'px');
+    if (over() || box && tall() < Math.min(was, 250)) { items.forEach(e => e.style.fontSize = fs + 'px'); break; }
   }
 })"""
 
@@ -490,7 +498,8 @@ def render(d, nums, spec=None):
         pg.goto((d / "build/slides.html").resolve().as_uri())
         pg.wait_for_load_state("networkidle")
         pg.evaluate("document.fonts.ready")
-        pg.evaluate(FIT_JS)
+        import art_direction
+        pg.evaluate(FIT_JS, art_direction.is_open(d.name))
         if spec:
             aim(pg, d, spec)
         # bake the fitted sizes into the page: engine/spacing.py and the audit open build/slides.html themselves

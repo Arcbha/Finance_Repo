@@ -260,8 +260,9 @@ def ask_angle(slug):
     """two more keys in the answer the planner gives anyway"""
     if not on(ANGLE, slug):
         return ""
+    import deal_words
     said = limits_said(slug)
-    return SURPRISE.replace("{{", "{").replace("}}", "}") + ("The source limits its own figures. The slide whose figure one of these touches says so in its dek or body, in a few words and " + (f"with the date that {' or '.join(dated(slug))} gives" if dated(slug) else "without the limit's own dates or figures") + ", and the slide "
+    return deal_words.ask(slug) + SURPRISE.replace("{{", "{").replace("}}", "}") + ("The source limits its own figures. The slide whose figure one of these touches says so in its dek or body, in a few words and " + (f"with the date that {' or '.join(dated(slug))} gives" if dated(slug) else "without the limit's own dates or figures") + ", and the slide "
                                                              "before the last answers what the reader may and may not conclude:\n" + "".join(f"- {x}\n" for x in said) if said else "")
 
 
@@ -441,9 +442,12 @@ def keeps_scope(slug, opt):
     at = ROOT / "studio/carousels" / slug / "carousel.json"
     planned = (json.loads(at.read_text()).get("slides") or [{}])[0] if at.is_file() else {}
     opt.pop("leavesOut", None)
+    import deal_words
+    import slide_build
+    mended = deal_words.cover(slug, opt, slide_build.facts(slug)) if deal_words.on(slug) else []
     lost, line, claim = word_parity.scope(planned, opt), " ".join(str(planned.get("dek") or "").split()), opt.get("claim")
     if not lost or not isinstance(claim, dict):
-        return []
+        return mended
     rows = [""]
     for w in line.split():
         rows = rows[:-1] + [f"{rows[-1]} {w}".strip()] if len(rows[-1]) + len(w) < 40 else rows + [w]
@@ -457,7 +461,7 @@ def keeps_scope(slug, opt):
         left = lost
     if left:
         opt["leavesOut"] = left
-    return [f"{opt.get('id')}: its words left out {', '.join(lost)}" + (f": the plan's second line stands there: “{line}”" if opt.get("dek") == new["dek"] else "")]
+    return mended + [f"{opt.get('id')}: its words left out {', '.join(lost)}" + (f": the plan's second line stands there: “{line}”" if opt.get("dek") == new["dek"] else "")]
 
 
 def open_order(slug, opt, color):
@@ -578,6 +582,9 @@ def prepare(slug, spec, nums=None):
         if lacks:
             done.append(f"slide {n}: its order has no {', '.join(lacks)}: the planned picture is bought instead")
             continue
+        import deal_words
+        if deal_words.on(slug) and (note := deal_words.counted(o, str(s.get("fact") or ""))):
+            done.append(f"slide {n}: {note}")
         if o["at"] == "full page" and not on(INNER, slug):
             o["at"] = "upper"
         full = o["at"] == "full page"
@@ -769,6 +776,25 @@ def medium(o):
         if re.search(words, text):
             return name
     return ""
+
+
+def order_again(slug, spec, n):
+    """a picture that is bought once more is ordered from the creative call's own saved answer, read by today's code: what an older rule left out of the order
+    comes back without anybody writing it in (slide 3 of evening-2026-12-30-v2, E-657) → True when the order changed"""
+    s, at = spec["slides"][n - 1], ROOT / "studio/carousels" / slug / "picture-orders.json"
+    if not on(APPROACHES, slug) or not s.get("pictureOrder") or not at.is_file():
+        return False
+    was = json.loads(json.dumps(s))
+    for k in ("pictureOrder", "seedreamAssets"):
+        s.pop(k, None)
+    prepare(slug, spec, [n])
+    if not s.get("pictureOrder"):
+        s.clear()
+        s.update(was)
+        return False
+    if was.get("seedreamAssets"):
+        s["seedreamAssets"] = was["seedreamAssets"]
+    return s["pictureOrder"] != was["pictureOrder"]
 
 
 def redraw(o, r):

@@ -595,6 +595,8 @@ def new_picture(slug, n, refused):
     if n == 3 and not s.get("artSize") and isinstance(s.get("coverEcho"), dict) and s["coverEcho"].get("element") and s["coverEcho"].get("s3"):
         import slide_fields
         s["art"] = slide_fields.echo_art(s["art"], s["coverEcho"])
+    import art_direction
+    art_direction.order_again(slug, spec, n)                # the creative answer as today's code reads it (E-657)
     scene, no = other_scene(slug, s, refused)
     if no:
         return no
@@ -1904,7 +1906,7 @@ def rows_kept(s, patch):
     return left if same and all(str(r.get("name") or "?").lower() in dek for r in gone) else []
 
 
-def cover_against(s, now, clean, pack):
+def cover_against(s, now, clean, pack, slug=None):
     """the render refuses a cover line its fact does not carry before anything is drawn: asked here, the writer is told why and answers again.
     "SMBC will pay ₹22.1 a share" came out only at the render, and slide 3's new picture and slide 5's line went back with it (E-658)"""
     import claims
@@ -1912,7 +1914,9 @@ def cover_against(s, now, clean, pack):
     rows = [pack[c] for c in slide_build.cites(s) if c in pack]
     dek = lambda x: claims.slide({**s, "dek": said(x.get("dek") or [])}, rows, pack)  # noqa: E731
     stood = dek(now)
-    return "; ".join(x for x in dek({**now, **clean}) if x not in stood) if "dek" in clean else ""
+    import deal_words
+    deal = deal_words.stops(slug, {"slides": [{"dek": " ".join(str(x) for x in clean["dek"])}]}, pack) if "dek" in clean and slug and deal_words.on(slug) else []
+    return "; ".join([x for x in dek({**now, **clean}) if x not in stood] + deal) if "dek" in clean else ""
 
 
 def one_answer(spec, n, found, patch, pack, cover, theirs=False):
@@ -1930,7 +1934,7 @@ def one_answer(spec, n, found, patch, pack, cover, theirs=False):
                                  (spec.get("practical") or {}).get("companies") or [], spec["slides"][1:-1])
         if why:
             return "", why
-        if why := cover_against(s, now, clean, pack):
+        if why := cover_against(s, now, clean, pack, spec.get("slug")):
             return "", why
         if dated := [x for x in periods(s, spec["slides"][1:-1]) if x in said(clean.get("dek") or [])]:
             s["fact"] = with_values(s.get("fact"), dated)
@@ -2274,6 +2278,10 @@ def after_failure(slug, stage, d=None):
         cj.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")          # this was the second clip: the still, no third
         fixed.append("slide 1: a still cover, no loop of it passed")
         clip = []
+    cut = recut(d, slug, pictures)
+    changed |= set(cut)
+    fixed += [f"slide {n}: its picture is cut again, nothing is bought" for n in cut]
+    pictures = {n: f for n, f in pictures.items() if n not in cut}
     if second:
         # nothing is bought here; what the review wrote no line for still gets the request's one words call, when it has not been used
         left += [f for fs in (*pictures.values(), clip) for f in fs]
@@ -2515,6 +2523,25 @@ def blocking(left):
     """what is left and still stops the post. The fresh reader's own confusions do not (Archit 2026-12-23, engine/reader_accept.py):
     counted here, one refused rewrite stopped the new clip and the second look at everything that had been fixed (E-146)"""
     return [f for f in left if not str(f.get("what", "")).startswith("reader: ")]
+
+
+def cut_of(d, n):
+    """how far down (or along) slide n's picture is cut on the saved page, or None"""
+    page = Path(d) / "build/slides.html"
+    m = re.search(rf'id="s{n}"(?:(?!<section).)*?object-position: ?(\d+)% (\d+)%', page.read_text(), re.S) if page.is_file() else None
+    return (int(m[1]), int(m[2])) if m else None
+
+
+def recut(d, slug, pictures):
+    """a picture that shows what was ordered and lost it to its cut is cut again before anything is bought: slide 3 of evening-2026-12-30-v2 held the bar and the
+    gap, and its strip showed neither (E-659) → the slides whose cut moved. Only for measured orders: a page set again by the same code moves nothing"""
+    out = []
+    for n in pictures:
+        s = (read(Path(d) / "carousel.json").get("slides") or [{}] * n)[n - 1]
+        was = cut_of(d, n) if s.get("pictureOrder") else None
+        if was and not compose_slides(slug, {n}) and (now := cut_of(d, n)) and max(abs(a - b) for a, b in zip(was, now)) >= 5:
+            out.append(n)
+    return out
 
 
 def pictures_again(d, slug, stage, pictures, clip_spent, left):

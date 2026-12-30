@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""engine/deal_words.py: what a post on an unfinished deal may say as certain, and what it tells twice (switch 38_deal_words, needs 36).
+
+OFF BY DEFAULT. No model is called here. The Yes Bank trial (evening-2026-12-30-v2) said "SMBC will buy", "Yes Bank is set to receive" and "will have a nominee
+majority" of a deal that regulators and shareholders had still to clear, and one added sentence would have passed the older check. Codex's review, 31 December 2026:
+
+  sure      every sentence about the deal is read by itself: "will", "is set to", "gets" → "would", "could get". One disclaimer excuses no other line
+  ceilings  a figure the article calls "up to" keeps that word wherever it is printed
+  twice     a slide whose figures the cover printed already, one sum told in two currencies, one point told in two lines of a slide
+  counted   a picture nobody can count a split in, unless a fact gives the split (three of five chairs for "a majority")
+
+  python3 engine/deal_words.py <slug> [...]     what the rules say about a saved post, nothing is changed
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+SWITCH = "38_deal_words"
+FIELDS = ("title", "heading", "dek", "rows", "items", "bullets", "copy", "cta", "line")
+SENT = re.compile(r"(?<!\bCorp\.)(?<!\bLtd\.)(?<!\bInc\.)(?<!\bCo\.)(?<!\bvs\.)(?<=[.!?])\s+")
+MAYBE = re.compile(r"(?i)\b(?:would|could|may|might|if|plans?|planned|propos\w+|subject to|seeks?|aims?|wants?|once|unless|whether|expect\w*)\b|\?")
+SURE = re.compile(r"(?i)\b(?:will|shall|(?:is|are) (?:set|due|poised|going) to|gets?|wins?|gains? control|takes? (?:over|control)|becomes?)\b")
+APPROVED = re.compile(r"(?i)\b(?:board|directors)\b[^.;]{0,40}?\bapprov\w+|\bapprov\w+ (?:a|the) (?:proposal|plan)\b")
+
+PLAN = """
+- A deal that still needs an approval: the first slide after the cover says who has said yes and who still must. After that EVERY sentence about what the deal does
+  says would, could or plans to, headlines and the cover too; one sentence about approvals excuses no other line. A board's yes is not the regulator's.
+- A figure the article calls "up to" is a ceiling: print "up to" with it each time.
+- Each slide adds one thing no earlier slide said. The cover's figures are not told again by themselves: say how far apart they are, what they were before or what
+  they lead to. One sum appears in one currency. A heading, dek and body are three different points, never one point in three wordings.
+- Keep prices apart: the price of a deal's new shares is not the price an open offer pays, unless a fact says it is. A gap with no stated reason is told without one.
+- A right or a rule is told by what it lets somebody do ("choose most of the board"), not by its legal name. The last story slide says what is still undecided.
+"""
+
+
+def on(slug):
+    import art_direction
+    return art_direction.on(SWITCH, slug) and art_direction.on(art_direction.ANGLE, slug)
+
+
+def ask(slug):
+    return PLAN if on(slug) else ""
+
+
+def texts(s):
+    """[(field, index or None, text)] of what a slide prints as words"""
+    out = []
+    for k in FIELDS:
+        v = s.get(k)
+        if isinstance(v, str):
+            out.append((k, None, v))
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                if isinstance(x, str):
+                    out.append((k, i, x))
+                elif isinstance(x, dict):
+                    out += [(k, (i, c), str(x[c])) for c in ("name", "value", "text") if x.get(c)]
+    return out
+
+
+def put(s, k, i, text):
+    if i is None:
+        s[k] = text
+    elif isinstance(i, tuple):
+        s[k][i[0]][i[1]] = text
+    else:
+        s[k][i] = text
+
+
+def pending(pack):
+    """the fact that says what the deal still needs, or None"""
+    return next((r for r in pack.values() if r.get("status", "OK") == "OK" and r.get("needs")), None)
+
+
+def terms(pack):
+    """the facts that are terms of that deal: from its article, and told there as to come"""
+    need = pending(pack)
+    if not need:
+        return []
+    src = set(need.get("sources") or need.get("cited") or [])
+    return [r for r in pack.values() if r is not need and (not src or src & set(r.get("sources") or r.get("cited") or src))
+            and re.search(r"(?i)\b(?:will|to raise|to increase|to own|to acquire|proposal|as long as|can have)\b", str(r.get("text") or ""))]
+
+
+def about(line, facts):
+    """a sentence is about the deal when it shares two words of substance with one of its terms"""
+    import claims
+    mine = claims.stems(line)
+    return any(len(mine & claims.stems(r["text"])) >= 2 for r in facts)
+
+
+def soften(sentence):
+    """"SMBC will offer" → "SMBC would offer". A verb that has no safe other form is left for the writer"""
+    t = re.sub(r"\b([Ww])ill\b", lambda m: ("W" if m[1] == "W" else "w") + "ould", sentence)
+    t = re.sub(r"\b(?:is|are) (?:set|due|poised|going) to\b", "would", t)
+    if not MAYBE.search(t):
+        t = re.sub(r"\bget a chance to\b", "could get a chance to", t)
+        t = re.sub(r"\b((?:it|they|[A-Z]\w+)) gets?\b(?= (?:all|an?|the|most|more|control)\b)", r"\1 would get", t)
+    return t
+
+
+def sure(spec, pack, change=False):
+    """the sentences that tell the pending deal as settled → [(slide, sentence)]; change: those a safe word mends are mended first"""
+    facts, out = terms(pack), []
+    if not facts:
+        return out
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        for k, i, text in texts(s):
+            if s.get("type") == "end" and k == "line":
+                continue
+            done = []
+            for x in SENT.split(text):
+                if SURE.search(x) and not MAYBE.search(x) and not re.match(r"(?i)\W*you\b", x) and about(x, facts):
+                    new = soften(x) if change else x
+                    if new == x or SURE.search(new) and not MAYBE.search(new):
+                        out.append((n, x))
+                    x = new
+                done.append(x)
+            if change and " ".join(done) != text:
+                put(s, k, i, " ".join(done))
+                if isinstance(s.get("lockedCopy"), dict) and k in s["lockedCopy"]:
+                    s["lockedCopy"][k] = s[k]
+    return out
+
+
+# ------------------------------------------------------------------ ceilings
+CAP = r"(?:up to|as much as|at most|a maximum of|not more than|no more than)"
+FIG = r"[₹$€£]?\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|lakh crore|crore|lakh|trillion|billion|million)|\b)"
+
+
+def flat(x):
+    return re.sub(r"[\s,]", "", x).lower()
+
+
+def capped(sources):
+    """the figures with a unit that an article calls a ceiling"""
+    got = {flat(m[1]) for t in sources for m in re.finditer(rf"(?i)\b{CAP} ({FIG})", t)}
+    # a bare share ("4%") that the articles print without the words as well belongs to more than one thing
+    free = {x for x in got if x.endswith("%") and any(re.search(rf"(?<![\d.]){re.escape(x)}", re.sub(rf"(?i)\b{CAP} {FIG}", "", t)) for t in sources)}
+    return {x for x in got if re.search(r"[₹$€£%]|crore|lakh|illion", x)} - free
+
+
+def ceilings(spec, sources, change=False):
+    """→ [(slide, figure)] printed without "up to"; change: the words are put in"""
+    caps, out = capped(sources), []
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        for k, i, text in texts(s):
+            def cap(m):
+                if flat(m[0]) not in caps or re.search(rf"(?i)\b{CAP}\s*$", text[:m.start()]):
+                    return m[0]
+                if not change:
+                    out.append((n, m[0]))
+                    return m[0]
+                lead = "Up to " if not text[:m.start()].strip() else "up to "
+                return lead + m[0].lstrip()
+            new = re.sub(FIG, cap, text)
+            if new != text:
+                put(s, k, i, new)
+                if isinstance(s.get("lockedCopy"), dict) and k in s["lockedCopy"]:
+                    s["lockedCopy"][k] = s[k]
+    return out
+
+
+# ------------------------------------------------------------------ told twice
+SAME = (("most", "majority"), ("nominees", "nominated", "nominee", "appointees", "appointed"), ("seats", "directors", "board"), ("roles", "positions", "posts"), ("hold", "have", "get", "set"))
+LITTLE = set("the a an of to and or in on for its it is are be was were will would that this with by from as at up".split())
+
+
+def point(x):
+    """the words of substance, one word for each family of the same meaning"""
+    fam = {w: g[0] for g in SAME for w in g}
+    return {fam.get(w, w[:6]) for w in re.findall(r"[a-z]{3,}", x.lower()) if w not in LITTLE and w not in SAME[4]}
+
+
+def money(text):
+    """[(currency, amount in units)] of the sums in rupees and dollars"""
+    size = {"lakh crore": 1e12, "crore": 1e7, "lakh": 1e5, "trillion": 1e12, "billion": 1e9, "million": 1e6}
+    return [(c, float(v.replace(",", "")) * size[u.lower()]) for c, v, u in re.findall(r"([₹$])\s?(\d[\d,]*(?:\.\d+)?)\s?(lakh crore|crore|lakh|trillion|billion|million)", text)]
+
+
+def twice(spec):
+    """→ [(slide, why)]"""
+    slides, out = spec.get("slides") or [], []
+    figs = lambda s: {flat(m[0]) for _, _, t in texts(s) for m in re.finditer(FIG, t) if re.search(r"[₹$%]|crore|illion|\.", m[0])}  # noqa: E731
+    cover, sums = figs(slides[0]) if slides else set(), []
+    for n, s in enumerate(slides[1:-1], 2):
+        mine = figs(s)
+        if len(mine) >= 2 and mine <= cover:
+            out.append((n, "prints only figures the cover has printed: say how far apart they are, what they were before or what they lead to"))
+        for c, v in money(" ".join(t for *_, t in texts(s))):
+            for m, c2, v2 in sums:
+                if m != n and c != c2 and 75 <= (v / v2 if c == "₹" else v2 / v) <= 110:
+                    out.append((n, f"tells slide {m}'s sum again in another currency"))
+            sums.append((n, c, v))
+        said = []
+        for k, _, t in texts(s) if s.get("type") != "end" else ():
+            body = {"para": "copy", "bullets": "bullets", "numbered": "items"}.get(s.get("block"))         # what the slide prints; a saved post may hold an unused field as well
+            if k in ("heading" if s.get("heading") else "title", "dek") or k == body or not s.get("block") and k in ("copy", "bullets", "items"):
+                for x in SENT.split(t):
+                    p, nums = point(x), set(re.findall(r"\d[\d.,]*\d|\d", x))
+                    # two lines of one build with other figures ("food rose 9.04 %", "rural rose 6.74 %") are two points
+                    if len(p) >= 4 and any(p != q and len(q) >= 4 and len(p & q) >= .7 * min(len(p), len(q)) and nums <= was for q, was in said):
+                        out.append((n, f"says one point in two lines (“{x[:60]}”)"))
+                    said.append((p, nums))
+    return list(dict.fromkeys(out))
+
+
+# ------------------------------------------------------------------ a split nobody gave
+NUM = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+N = "(?:" + "|".join([*list(NUM)[1:], r"\d{1,2}"]) + ")"
+SPLIT = re.compile(rf"(?i)\b({N}) of (?:the |its )?({N})\b(?: (?:visible|small|empty|equal))*(?: ([a-z]+))?")
+val = lambda x: NUM.get(x.lower(), None) if not x.isdigit() else int(x)  # noqa: E731
+
+
+def counted(o, fact):
+    """an order whose picture shows a split that can be counted, and whose fact gives no such numbers, shows "most" that cannot be counted: the row runs out of the
+    frame. Five chairs, three of them violet, said 60 % of a board whose fact says "the majority" → what was changed"""
+    said = {int(x) for x in re.findall(r"\b\d{1,3}\b", fact)} | {v for w, v in NUM.items() if re.search(rf"(?i)\b{w}\b", fact)}
+    pairs = [(val(m[1]), val(m[2]), m[3]) for r in o.get("relations") or [] for m in SPLIT.finditer(r)]
+    pairs = [(k, m, w) for k, m, w in pairs if m and k and not (m in said and {k, m - k} & said)]
+    if not pairs:
+        return ""
+    total, noun = pairs[0][1], next((w for *_, w in pairs if w), "")
+    word = {v: w for w, v in NUM.items()}
+
+    def loose(t):
+        first = t
+        t = SPLIT.sub(lambda m: ("most of the " if val(m[1]) * 2 > val(m[2]) else "a few of the ") + (m[3] or "row"), t)
+        t = re.sub(rf"(?i)\b(?:all )?(?:{word.get(total, total)}|{total})\b(?= (?:[a-z-]+ ){{0,4}}{re.escape(noun[:-1] or noun)})" if noun else r"(?!x)x", "a long row of", t)
+        for k, *_ in pairs:
+            t = re.sub(rf"(?i)\b(?:{word.get(k, k)}|{k})\b(?= (?:[a-z-]+ ){{0,3}}{re.escape(noun[:-1] or noun)})", "most" if k * 2 > total else "a few", t) if noun else t
+        for k, *_ in pairs:
+            t = re.sub(rf"(?i)\b(?:{word.get(k, k)}|{k})\b(?= (?:are|is|stand|lie|sit)\b)", "most" if k * 2 > total else "a few", t)
+        if t == first:
+            return t
+        return re.sub(r"(?i)(?<=[.!?] )(most|a few|a long)", lambda m: m[0][0].upper() + m[0][1:], t[:1].upper() + t[1:] if t else t)
+    for k in ("shows", "crop", "setting", "colour"):
+        if isinstance(o.get(k), str):
+            o[k] = loose(o[k])
+    for k in ("relations", "visible"):
+        o[k] = list(dict.fromkeys(loose(x) for x in o.get(k) or []))
+    o["relations"] = [*o["relations"], f"The {noun or 'row'} run{'' if noun.endswith('s') else 's'} out of the frame on one side, so nobody can count {'them' if noun.endswith('s') else 'it'}"][-4:]
+    return f"a split of {pairs[0][0]} in {total} is in no fact: shown as most, not to be counted"
+
+
+# ------------------------------------------------------------------ where the engine asks
+def articles(slug):
+    import fact_pack
+    return list(fact_pack.source_texts(slug).values())
+
+
+def mend(slug, spec, pack, nums=None, wrong=lambda n: []):
+    """what code can put right without a writer, taken back where it opens another fault → notes. The cover is mended where its lines are set (cover)"""
+    if not on(slug):
+        return []
+    out, was = [], json.loads(json.dumps(spec["slides"]))
+    before = {n: set(map(str, wrong(n) or [])) for n in range(1, len(was) + 1)}
+    sure(spec, pack, change=True)
+    ceilings(spec, articles(slug), change=True)
+    for n, (a, b) in enumerate(zip(was, spec["slides"]), 1):
+        if a == b:
+            continue
+        if n == 1 or nums is not None and n not in nums or set(map(str, wrong(n) or [])) - before[n]:
+            spec["slides"][n - 1] = a
+            continue
+        out.append(f"slide {n}: told as the article tells it: not settled yet, and a ceiling as a ceiling")
+    return out
+
+
+def cover(slug, opt, pack):
+    """a cover option's own lines, mended where they stand → notes"""
+    out = []
+    if not on(slug):
+        return out
+    for k in ("claim", "dek"):
+        box = opt.get(k)
+        lines = box.get("lines") if isinstance(box, dict) else None
+        if not isinstance(lines, list) or not all(isinstance(x, str) for x in lines):
+            continue
+        if sure({"slides": [{"dek": " ".join(lines).replace("*", "")}]}, pack):
+            box["lines"] = [x if MAYBE.search(x) else soften(x) for x in lines]
+        one = {"slides": [{"bullets": list(box["lines"])}]}
+        ceilings(one, articles(slug), change=True)
+        box["lines"] = one["slides"][0]["bullets"]
+        if box["lines"] != lines:
+            out.append(f"{opt.get('id')}: its {k} told as the article tells it: {' '.join(box['lines'])}")
+    return out
+
+
+def problems(slug, spec, pack, nums=None):
+    """{slide: [line]} for the writer"""
+    out = {}
+    if not on(slug):
+        return out
+    for n, x in sure(spec, pack):
+        out.setdefault(n, []).append(f"“{x[:80]}” tells the deal as settled, and it still needs approval: say would, could or plans to")
+    for n, x in ceilings(spec, articles(slug)):
+        out.setdefault(n, []).append(f"{x.strip()} is a ceiling in the article: print “up to” with it")
+    return {n: p for n, p in out.items() if nums is None or n in nums}
+
+
+def unclear(slug, slides):
+    """{slide: [line]} the writer is told together with what else could be clearer; it stops nothing"""
+    out = {}
+    for n, x in twice({"slides": slides}) if on(slug) else ():
+        out.setdefault(n, []).append(x)
+    return out
+
+
+def stops(slug, spec, pack):
+    """the lines no render may print, a cover's too; what is only told twice stops nothing"""
+    if not on(slug):
+        return []
+    return [f"slide {n}: says more than its fact: “{x[:80]}” tells the deal as settled, and it still needs approval" for n, x in sure(spec, pack)] \
+        + [f"slide {n}: says more than its fact: {x.strip()} is “up to” in the article" for n, x in ceilings(spec, articles(slug))]
+
+
+def main(slugs):
+    import slide_build
+    for slug in slugs:
+        spec, pack = slide_build.load(slug), slide_build.facts(slug)
+        rows = [f"slide {n}: as settled: {x}" for n, x in sure(spec, pack)] + [f"slide {n}: a ceiling: {x}" for n, x in ceilings(spec, articles(slug))] + [f"slide {n}: {x}" for n, x in twice(spec)]
+        print("\n".join(f"{slug}: {x}" for x in rows or ["PASS"]))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:]) if len(sys.argv) > 1 else sys.exit(__doc__)
