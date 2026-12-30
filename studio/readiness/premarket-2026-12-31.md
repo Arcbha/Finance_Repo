@@ -1,8 +1,8 @@
-# Readiness · premarket-2026-12-31 · 2026-12-30T13:23+05:30
+# Readiness · premarket-2026-12-31 · 2026-12-31T01:21+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `ab8fd07` build-now: flowviz flow-2026-12-30 (2026-12-30T11:16:39+05:30)
+Deployed: `f5b7c49` Merge claude/kick-20261231-005353 (scheduled run) (2026-12-30T19:28:08Z)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -55,7 +55,7 @@ Deployed: `ab8fd07` build-now: flowviz flow-2026-12-30 (2026-12-30T11:16:39+05:3
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-30 · mode observe · in: Nifty 50 25103.15 (-0.68%), Sensex 81802.66 (-0.46%)
+- session 2026-12-30 · mode observe · in: Nifty 50 25078.65 (-0.78%), Sensex 81642.69 (-0.66%)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns
