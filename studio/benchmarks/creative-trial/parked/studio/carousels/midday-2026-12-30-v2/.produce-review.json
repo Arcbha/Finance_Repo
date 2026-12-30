@@ -5,23 +5,22 @@
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 38.6,
+      "seconds": 29.3,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/audit.txt": "8cc8c2f1edd928b82e82d48a1d582d29948dc431377492cdbf1b5d27a1dba680"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/audit.txt": "5f6f775dbd6e916e02a01dd6cb138bc529a31ca8149042bb1feee984cbb433fc"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/desk.md": "ccbc023e23f65ba0e7029415df8e29d6f6ce36e7ac65e73e8512712d5c7f246c",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/cold-read.json": "92011c9659e7eec9618ba6c4650291c4e7c2689c2ae550fdec1fc6117245dd2e"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/desk.md": "631d5b56630d9603e1758624faffe14de7d936ba460e6664c0d3236072d4e579",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2026-12-30-v2/cold-read.json": "5036adfdf4f1c00b6afe481b03357c686200104840ef64b56f0d4429b63499df"
   },
-  "at": "2026-12-30T01:05:00+00:00",
-  "req": "build-20261230-061800-midday-2026-12-30-v2",
-  "attempt": "52649018465.1",
+  "at": "2026-12-30T01:44:48+00:00",
+  "req": "build-20261230-070500-midday-2026-12-30-v2",
+  "attempt": "52655989256.1",
   "needs_repair": [
-    "slide 3: ‘A tax on eligible listed share gains above a limit began in ’ — The headline gives a long-term gains tax figure for FY17, before this April 2018 start. Th",
-    "slide 3: ‘This FY17 total counts returns filed by an earlier cutoff da’ — Any FY17 date would be earlier than a recent year's date, so I had to guess that it means ",
+    "slide 3: ‘Its count of returns stopped years before recent years' coun’ — I had to guess that this means FY17 data only includes returns filed up to a cutoff date s",
     "reader score 3 < 4"
   ]
 }

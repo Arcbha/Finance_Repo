@@ -11,25 +11,29 @@
       "stage": "done",
       "at": "2026-12-30T01:05:31Z",
       "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-30T01:45:15Z",
+      "note": "controller"
     }
   ],
   "command": "/midday 2026-12-30",
   "pipeline": "carousel",
   "status": "done",
   "stage": "done",
-  "updated": "2026-12-30T01:05:31Z",
+  "updated": "2026-12-30T01:45:15Z",
   "branch": "claude/project-thread-1kyqit",
   "where": "github",
   "publish": "needs-repair",
   "issues": [
-    "fresh reader: slide 3: ‘A tax on eligible listed share gains above a limit began in ’ — The headline gives a long-term gains tax figure for FY17, before this April 2018 start. Th",
-    "fresh reader: slide 3: ‘This FY17 total counts returns filed by an earlier cutoff da’ — Any FY17 date would be earlier than a recent year's date, so I had to guess that it means ",
+    "fresh reader: slide 3: ‘Its count of returns stopped years before recent years' coun’ — I had to guess that this means FY17 data only includes returns filed up to a cutoff date s",
     "fresh reader: reader score 3 < 4",
     "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the action stopped for part of the clip; the action was too small to see on a phone"
   ],
   "reader_question": "",
   "cost": {
-    "session_pct": 2.0,
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
     "account": "B",
     "accounts": [
@@ -43,21 +47,21 @@
         "minutes": 0.0
       },
       "B": {
-        "session_pct": 2.0,
+        "session_pct": 0.0,
         "weekly_pct": 0.0,
-        "minutes": 3.4
+        "minutes": 0.4
       }
     },
     "tokens": {
-      "input": 12,
-      "output": 24513,
-      "cache_read": 649,
-      "cache_write": 65466,
-      "total": 90640
+      "input": 4,
+      "output": 3047,
+      "cache_read": 0,
+      "cache_write": 10126,
+      "total": 13177
     },
-    "minutes": 3.4,
+    "minutes": 0.4,
     "failovers": 1,
-    "finished": "2026-12-30T01:04:58+00:00",
+    "finished": "2026-12-30T01:44:45+00:00",
     "kind": "midday"
   }
 }

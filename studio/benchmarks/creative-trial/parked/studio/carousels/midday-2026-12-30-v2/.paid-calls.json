@@ -377,11 +377,11 @@
  "recheck-498e1d1f3d9664c15401": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-30T01:04:23+00:00",
   "req": "build-20261230-061800-midday-2026-12-30-v2",
   "attempt": "52649018465.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"Long-term capital gains tax collections rose to ₹1.81 trillion in FY26 from ₹1.76 trillion in FY25, while short-term collections fell nearly 32% to ₹23,541 crore.\",\"why\":\"The slides say long-term collections rose because more people reported long-term gains, but they give no reason for the short-term fall.\",\"soWhat\":\"As an investor, I pay 12.5% on long-term listed equity gains above ₹1.25 lakh a year, and requests to cut gains taxes are only something the government may consider in the Budget.\",\"confusions\":[{\"slide\":3,\"line\":\"A tax on eligible listed share gains above a limit began in April 2018.\",\"why\":\"The headline gives a long-term gains tax figure for FY17, before this April 2018 start. The slide does not say what was being taxed in FY17, so I had to guess it came from other assets or other kinds of sales.\"},{\"slide\":3,\"line\":\"This FY17 total counts returns filed by an earlier cutoff date than recent years.\",\"why\":\"Any FY17 date would be earlier than a recent year's date, so I had to guess that it means a shorter filing window that may leave out more returns.\"}],\"repeats\":[],\"score\":3}",
@@ -402,6 +402,51 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.6,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-3fd624316a0880d6d1be": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-30T01:44:19+00:00",
+  "req": "build-20261230-070500-midday-2026-12-30-v2",
+  "attempt": "52655989256.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Long-term capital gains tax collections rose to ₹1.81 trillion in FY26 from ₹1.76 trillion in FY25, while short-term collections fell nearly 32% to ₹23,541 crore.\", \"why\": \"The slides say long-term collections rose because more people reported long-term gains, but give no reason for the short-term fall.\", \"soWhat\": \"I pay 12.5% on long-term gains from listed shares and equity funds above ₹1.25 lakh a year, and there are requests to cut gains tax and securities transaction tax that the government considers in the annual Budget.\", \"confusions\": [{\"slide\": 3, \"line\": \"Its count of returns stopped years before recent years' counts, so compare carefully.\", \"why\": \"I had to guess that this means FY17 data only includes returns filed up to a cutoff date set years earlier than the cutoffs for recent years. 'Count of returns stopped' does not say that clearly, or how it would affect the comparison.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"₹18,561 crore\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"FY17\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"April 2018\",\"fact\":\"F05\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":3,\"set\":{\"body\":[\"This FY17 total covers all asset types together.\",\"It counts returns filed by a cutoff years earlier than recent years', so compare carefully.\"]}}],\"question\":{\"slide\":3,\"understood\":true,\"missing\":\"none\",\"kind\":\"minor\"},\"slide3\":\"Above the words, a keeper with a ledger watches two boats by closed gates; all lines read fully.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates match the facts; the cutoff line is correct and only needs optional plainer wording.\",\"pictures\":[{\"slide\":3,\"saw\":\"Closed gate, two similar-sized boats on same side, keeper with ledger\",\"match\":\"mismatch\",\"point\":\"lost\"}]}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.0,
+       "account": "main",
+       "outcome": "limited"
+      },
+      {
+       "tokens": {
+        "input": 4,
+        "output": 3047,
+        "cache_read": 0,
+        "cache_write": 10126,
+        "total": 13177
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.4,
        "account": "B",
        "outcome": "ok"
       }

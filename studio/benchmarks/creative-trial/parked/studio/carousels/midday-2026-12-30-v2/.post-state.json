@@ -49,11 +49,32 @@
     "07.png": "1aba6e5a1439376a3816cd59945b7de0e12cbc06ccd20e5aa9e600e3b00f34b4",
     "08.png": "773e434263baf3b82fda5d83b7f28c48b56d77a70dc22e999c70c5c9f1b4a032"
    }
+  },
+  {
+   "at": "2026-12-30T01:44:18+00:00",
+   "req": "build-20261230-070500-midday-2026-12-30-v2",
+   "attempt": "52655989256.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: dek, copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "fda695ebf0496d9c891854273f98875289abd908b5fe0db02957c41e63628dff",
+    "02.png": "c06abad6626f2847d924a99f1e514e53ad9c72655d09d45e89e26d870b0db580",
+    "03.png": "31c8d0e5b5fa81e0d9d496776a12488819f2219f96eafe08447db29a58f07762",
+    "04.png": "5c4b04d2ba3e8073279bf47f8cbbf5026f76878626d12d20db4e9a2ba508c5c3",
+    "05.png": "ecc32ce2c3b67361e68e3b17145f8ae0dffd76913c91947e25672cb440833b7a",
+    "06.png": "aa827e9dd01640c698922310b9fb3090fd057ab547548671dba7dd09b4968634",
+    "07.png": "1aba6e5a1439376a3816cd59945b7de0e12cbc06ccd20e5aa9e600e3b00f34b4",
+    "08.png": "773e434263baf3b82fda5d83b7f28c48b56d77a70dc22e999c70c5c9f1b4a032"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 1
+  "changed": 2
  },
  "decisions": [
   {
@@ -77,6 +98,16 @@
     2,
     4,
     7
+   ]
+  },
+  {
+   "at": "2026-12-30T01:44:19+00:00",
+   "req": "build-20261230-070500-midday-2026-12-30-v2",
+   "attempt": "52655989256.1",
+   "action": "changed",
+   "why": "slides 3 changed since the last look",
+   "slides": [
+    3
    ]
   }
  ],
@@ -182,6 +213,33 @@
     [
      3,
      "This FY17 total counts returns filed by an earlier cutoff date than recent years."
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-30T01:44:48+00:00",
+   "req": "build-20261230-070500-midday-2026-12-30-v2",
+   "attempt": "52655989256.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "f19eb63b6352",
+   "files": {
+    "01.png": "fda695ebf0496d9c891854273f98875289abd908b5fe0db02957c41e63628dff",
+    "02.png": "c06abad6626f2847d924a99f1e514e53ad9c72655d09d45e89e26d870b0db580",
+    "03.png": "31c8d0e5b5fa81e0d9d496776a12488819f2219f96eafe08447db29a58f07762",
+    "04.png": "5c4b04d2ba3e8073279bf47f8cbbf5026f76878626d12d20db4e9a2ba508c5c3",
+    "05.png": "ecc32ce2c3b67361e68e3b17145f8ae0dffd76913c91947e25672cb440833b7a",
+    "06.png": "aa827e9dd01640c698922310b9fb3090fd057ab547548671dba7dd09b4968634",
+    "07.png": "1aba6e5a1439376a3816cd59945b7de0e12cbc06ccd20e5aa9e600e3b00f34b4",
+    "08.png": "773e434263baf3b82fda5d83b7f28c48b56d77a70dc22e999c70c5c9f1b4a032"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     3,
+     "Its count of returns stopped years before recent years' counts, so compare carefully."
     ]
    ]
   }

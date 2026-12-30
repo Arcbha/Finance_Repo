@@ -16,10 +16,14 @@ Elements:
 - five people rowing one long boat
 - tray of envelopes, tied folder and pen above the headline
 - follow slide with brand lockup and plain headline
+- closed timber canal lock gate
+- two small cabin boats in a lock chamber
+- hatted keeper holding papers on the lock wall
+- stone lock walls with mooring rope
 
 Resting hits:
 - none
 
-Why: The lock, basin and rowing pictures are new, and the shared layouts are not resting.
+Why: The canal lock scene uses no resting element and repeats nothing in the recent posts.
 
 Verdict: PASS
