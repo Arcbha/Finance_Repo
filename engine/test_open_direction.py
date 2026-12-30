@@ -228,6 +228,7 @@ def test_the_brief_tells_how_the_last_posts_were_built(monkeypatch):
 def test_time_runs_from_left_to_right():
     names = lambda *x: [g[0] for g in P.earliest_first([(n, "1", 1.0, "") for n in x])]  # noqa: E731
     assert names("FY26", "a year earlier") == ["a year earlier", "FY26"] and names("previous year", "FY26") == ["previous year", "FY26"]
+    assert names("FY25", "previous fiscal") == ["FY25", "previous fiscal"] and names("this year", "last year") == ["last year", "this year"]
     assert names("FY26", "FY17", "FY25") == ["FY17", "FY25", "FY26"] and names("airports built", "no flights") == ["airports built", "no flights"]
 
 

@@ -309,6 +309,9 @@ def earliest_first(got):
     if all(years):
         key = [int(y[1]) % 2000 if len(y[1]) == 4 else int(y[1]) for y in years]
         return [g for _, g in sorted(zip(key, got), key=lambda x: x[0])]
+    # "previous fiscal" beside "FY25" can be the later of the two, counted from today (basmati: FY26): the order the line gives stays
+    if any(years) and any(re.search(r"(?i)\b(?:previous|last)\b", g[0]) for g in got):
+        return got
     past = [bool(BEFORE.search(g[0])) for g in got]
     return got[::-1] if len(got) == 2 and past == [False, True] else got
 

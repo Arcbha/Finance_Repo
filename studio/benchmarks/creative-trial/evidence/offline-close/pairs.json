@@ -1,0 +1,23 @@
+{
+ "set": "before",
+ "pairs": 216,
+ "mean_shape": 0.516,
+ "mean_place": 0.53,
+ "same_page": [
+  "airports 7 / basmati 5",
+  "banking 2 / tax 5"
+ ],
+ "same_recipe": [],
+ "not_known": 0
+}
+{
+ "set": "after",
+ "pairs": 216,
+ "mean_shape": 0.431,
+ "mean_place": 0.414,
+ "same_page": [],
+ "same_recipe": [
+  "banking 4 / tax 7"
+ ],
+ "not_known": 0
+}

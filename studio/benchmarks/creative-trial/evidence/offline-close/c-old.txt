@@ -1,0 +1,108 @@
+['evening-2026-12-29-v2', 'evening-2026-12-29-v3', 'evening-2026-12-29-v4']
+{
+"not_assessed": {},
+"design": [
+{
+"post": "evening-2026-12-17",
+"cover_moments": 4,
+"cover": {
+"shape": 0.746,
+"place": 0.347,
+"ground": 7,
+"medium": null,
+"view": null,
+"form": null,
+"same": ""
+},
+"same": [],
+"unknown": 0,
+"compared": 36
+},
+{
+"post": "premarket-2026-12-24",
+"cover_moments": 4,
+"cover": {
+"shape": 0.548,
+"place": 0.206,
+"ground": 29,
+"medium": null,
+"view": null,
+"form": true,
+"same": ""
+},
+"same": [],
+"unknown": 0,
+"compared": 36
+},
+{
+"post": "evening-2026-12-29-v2",
+"cover_moments": 4,
+"cover": {
+"shape": 0.556,
+"place": 0.502,
+"ground": 68,
+"medium": false,
+"view": false,
+"form": true,
+"same": ""
+},
+"same": [],
+"unknown": 0,
+"compared": 36
+},
+{
+"post": "evening-2026-12-29-v3",
+"cover_moments": 4,
+"cover": {
+"shape": 0.694,
+"place": 0.403,
+"ground": 3,
+"medium": true,
+"view": false,
+"form": true,
+"same": ""
+},
+"same": [],
+"unknown": 0,
+"compared": 36
+},
+{
+"post": "evening-2026-12-29-v4",
+"cover_moments": 4,
+"cover": {
+"shape": 0.551,
+"place": 0.062,
+"ground": 23,
+"medium": false,
+"view": true,
+"form": true,
+"same": ""
+},
+"same": [
+{
+"mine": 5,
+"theirs": 2,
+"shape": 0.977,
+"place": 0.939,
+"ground": 1,
+"medium": null,
+"view": null,
+"form": false,
+"same": "same page"
+}
+],
+"unknown": 0,
+"compared": 36
+}
+],
+"offered_again": {
+"evening-2026-12-29-v2": [],
+"evening-2026-12-29-v3": [
+"20261207-172447-shots-20"
+],
+"evening-2026-12-29-v4": [
+"20261207-172447-shots-20"
+]
+}
+}
+26
