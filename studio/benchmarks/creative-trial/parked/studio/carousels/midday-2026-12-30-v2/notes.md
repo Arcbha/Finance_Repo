@@ -19,7 +19,7 @@
 
 ## Structure
 
-HOOK: Did both gains taxes bring in more?
+HOOK: Did India collect more from both gains taxes?
 LOCK-IN (contrast): Long-term collections rose, but short-term collections fell.
 BODY 1 — slides 4 — insight: The rate and the tax-free limit rose together, so the rate alone doesn't tell you your bill.
 REHOOK 1: The tax rules changed along the way.

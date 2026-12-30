@@ -1,0 +1,56 @@
+{
+ "slug": "midday-2026-12-30-v2",
+ "answers": {
+  "2": {
+   "what": "Long-term capital gains tax collections rose to ₹1.81 trillion in FY26 after ₹1.76 trillion in FY25.",
+   "why": "A higher 12.5% rate on specified listed equity from the July 2024 Budget.",
+   "care": "Investors selling listed shares or equity funds after a year pay this tax on gains above ₹1.25 lakh a year.",
+   "compared_with": "₹1.76 trillion in FY25.",
+   "fact": "F04"
+  },
+  "3": {
+   "what": "Long-term capital gains tax collections were ₹18,561 crore in FY17.",
+   "why": null,
+   "care": "Shows how old the starting point is when comparing later collections.",
+   "compared_with": null,
+   "fact": "F02"
+  },
+  "4": {
+   "what": "The government raised the long-term capital gains tax rate on specified listed equity to 12.5% from 10% and the annual exemption to ₹1.25 lakh from ₹1 lakh, effective July 23, 2024.",
+   "why": "Higher capital gains tax rates announced in the July 2024 Budget.",
+   "care": "Retail investors who sell listed shares or equity funds after a year pay 12.5% on gains above ₹1.25 lakh a year.",
+   "compared_with": "The earlier 10% rate and ₹1 lakh exemption.",
+   "fact": "F06"
+  },
+  "5": {
+   "what": "Short-term capital gains tax collections declined nearly 32% to ₹23,541 crore in FY26 from ₹34,519 crore in FY25.",
+   "why": null,
+   "care": "Short-term gains tax applies to sales held a year or less, so active traders feel it.",
+   "compared_with": "₹34,519 crore in FY25.",
+   "fact": "F07"
+  },
+  "6": {
+   "what": "Long-term capital gains tax collections rose to ₹85,880 crore in FY22 from ₹38,711 crore in FY21.",
+   "why": "Increased retail participation and a post-pandemic rally in equities.",
+   "care": "Shows how much the tax base grew as more people invested in shares and equity funds.",
+   "compared_with": "₹38,711 crore in FY21.",
+   "fact": "F03"
+  },
+  "7": {
+   "what": "The government has received representations seeking reductions in capital gains tax and securities transaction tax rates.",
+   "why": "Decisions are considered as part of the annual Budget exercise.",
+   "care": "Any change starts in the annual Budget, so investors watch that date.",
+   "compared_with": null,
+   "fact": "F11"
+  }
+ },
+ "left": {
+  "4": [
+   "“The rate rose from 10% to 12.5%.” prints 12.5% a second time on this slide: say what it means instead"
+  ],
+  "6": [
+   "“FY21 long-term gains tax collections ₹38,711 crore” repeats this slide's own heading or dek: use the line for the why or the comparison",
+   "“FY22 long-term gains tax collections ₹85,880 crore” repeats this slide's own heading or dek: use the line for the why or the comparison"
+  ]
+ }
+}
