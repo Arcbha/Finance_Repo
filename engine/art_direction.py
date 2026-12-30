@@ -207,7 +207,7 @@ def ask_angle(slug):
     if not on(ANGLE, slug):
         return ""
     said = limits_said(slug)
-    return SURPRISE.replace("{{", "{").replace("}}", "}") + ("The source limits its own figures. The slide whose figure one of these touches says so in its dek or body, in a few words, and the slide "
+    return SURPRISE.replace("{{", "{").replace("}}", "}") + ("The source limits its own figures. The slide whose figure one of these touches says so in its dek or body, in a few words and without the limit's own dates or figures, and the slide "
                                                              "before the last answers what the reader may and may not conclude:\n" + "".join(f"- {x}\n" for x in said) if said else "")
 
 

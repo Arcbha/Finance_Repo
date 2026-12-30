@@ -442,3 +442,17 @@ def test_a_link_past_the_cutoff_says_so(tmp_path, monkeypatch):                 
     monkeypatch.setattr(edition_flow, "parse", lambda slug: ("midday", "2026-12-30"))
     monkeypatch.setattr(fact_pack, "sources", lambda slug, urls: (d / "sources.json").write_text('[{"ok": false, "why": "published after this post\'s cutoff"}]'))
     assert "cutoff" in edition_flow.thin("s", {"subject": "", "urls": ["u"]})
+
+
+# ---------------------------------------------------------------- E-633: the plan of midday-2026-12-30-v2
+
+def test_the_hook_follows_a_rewritten_first_slide_and_a_pointer_is_no_row():
+    import editorial_coordinator as ec
+    plan = {"structure": {"HOOK": "Did both gains taxes bring in more?"}, "slides": [
+        {"n": 1, "heading": "Did India collect more from both gains taxes?"},
+        {"n": 2, "block": "rows", "rows": [{"name": "FY25", "value": "₹1.76 trillion"}, {"name": "FY26", "value": "Latest total above"}]},
+        {"n": 3, "block": "rows", "rows": [{"name": "FY21", "value": "₹38,711 crore"}, {"name": "FY22", "value": "₹85,880 crore"}]}]}
+    assert ec.hook_follows(plan) and plan["structure"]["HOOK"].startswith("Did India")
+    assert not ec.hook_follows(plan)
+    assert ec.pointer_rows(plan) and plan["slides"][1]["copy"] == ["The figure for FY25 was ₹1.76 trillion."] and "rows" not in plan["slides"][1]
+    assert len(plan["slides"][2]["rows"]) == 2

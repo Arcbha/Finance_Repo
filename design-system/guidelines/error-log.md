@@ -4225,3 +4225,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the tax story (published 29 Dec 22:25) asked for as the 29 December evening edition stopped before any purchase with "the editor's link could not be read". The cutoff was right, the edition name was mine and wrong.
 - Rule: the stop gives the source's own reason. A late story belongs to the next edition.
 - Check: engine/test_overnight_fixes.py.
+
+## E-633 · 2026-12-30 · A plan refused for its own old question and for a row that said "above"
+- Symptom: midday-2026-12-30-v2 stopped after two Sol calls. The second answer rewrote slide 1's question and the HOOK sentence kept the old one; slide 2 had a row "FY26 | Latest total above", read as "above" where the source says "under". The second call itself was bought partly for the filing dates E-630 had brought in.
+- Rule: the hook follows slide 1; a row that only points to the headline goes and the other becomes the slide's line; the source's limits are told without their dates.
+- Check: engine/test_overnight_fixes.py; the two saved answers replayed.

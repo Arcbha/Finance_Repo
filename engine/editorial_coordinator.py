@@ -1450,8 +1450,42 @@ def put_right(plan, slug, notes, quiet=False):
             say(f"· put right by code: slide {x.get('n')}: {why}")
     if len(plan.get("slides") or []) > 2 and all(isinstance(x, dict) for x in plan["slides"]):
         edition_plan.effect_stands(plan)
+    for x in hook_follows(plan) + pointer_rows(plan):
+        say(f"· put right by code: {x}")
     if line := bridge(plan):
         say(f"· REHOOK 2 was left out: the line slide {plan['structure']['BODY 3']['slides'][0] - 1} already ends on takes its place: {line}")
+
+
+def hook_follows(plan):
+    """a second answer that only rewrites slide 1's question leaves the HOOK sentence of the first answer behind, and the plan was refused for the
+    old wording (midday-2026-12-30-v2, E-633): the hook is what slide 1 now asks"""
+    st, slides = plan.get("structure"), plan.get("slides") or []
+    first = next((s for s in slides if isinstance(s, dict) and s.get("n") == 1), {})
+    head = " ".join(str(first.get("heading") or "").split())
+    old = " ".join(str((st or {}).get("HOOK") or "").split()) if isinstance(st, dict) else ""
+    if not head or not old or old.rstrip(".?!") in " ".join(str(first.get(k) or "") for k in ("heading", "dek")):
+        return []
+    st["HOOK"] = head
+    return [f"the hook follows slide 1's new question: {head}"]
+
+
+POINTER = re.compile(r"(?i)^[^\d₹%]*\b(?:above|below|(?:see|in) (?:the )?(?:headline|title))$")
+
+
+def pointer_rows(plan):
+    """two rows of which one says "Latest total above" is no table: the row that has a value becomes the slide's one line (E-633)"""
+    out = []
+    for s in plan.get("slides") or []:
+        rows = s.get("rows") if isinstance(s, dict) else None
+        if not isinstance(rows, list) or len(rows) != 2 or not all(isinstance(r, dict) for r in rows):
+            continue
+        kept = [r for r in rows if not POINTER.match(str(r.get("value") or "").strip())]
+        if len(kept) != 1 or not re.search(r"\d", str(kept[0].get("value"))) or s.get("copy"):
+            continue
+        s.pop("rows")
+        s["block"], s["copy"] = "para", [f"The figure for {kept[0].get('name')} was {kept[0].get('value')}."]
+        out.append(f"slide {s.get('n')}: a row that only pointed to the headline is gone: {s['copy'][0]}")
+    return out
 
 
 def bridge(plan):
