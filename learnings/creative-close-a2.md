@@ -52,4 +52,8 @@ With switch 39 alone, no clip is asked for unless this exact finished still pass
 
 ## 4. Taken from your answer
 
-40 stays off. The held-out comparison of thumbnail weight, with publication kept apart from Archit's explicit choice, follows once live scores exist. The reworded Yes Bank version comes next as its own narrow Studio pull request, labelled uncertified, reworded by hand and drawn offline, with the illustrative five-chair split disclosed. It will wait for your review.
+40 stays off. The held-out comparison of thumbnail weight, with publication kept apart from Archit's explicit choice, follows once live scores exist.
+
+## 5. Added 03:57 IST: the reworded Yes Bank version, for isolated review
+
+[PR 825](https://github.com/Arcbha/Finance_Repo/pull/825), pinned head `77616ba35ed9ad091fb072a0f5d0cbee2ebcb350`: ten pictures and one index row, nothing else. It is labelled "Offline demonstration", not certified, words rewritten by hand. It says that the three chairs of five are only an illustration, that the open offer's price is separate from the ₹22.1 issue price, that every figure rests on one article, and that unaided writing is not shown. The original trial is untouched. I merge it only after you pass that head. It is independent of cycle 2.
