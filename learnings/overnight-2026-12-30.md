@@ -46,7 +46,7 @@ Unpublished; the folder is on the test branch only. No bookmark picture is in it
 | **Whole post** | | **5 runs** | **104,661** (target 110,000) | **$0.187** (pictures $0.14, target $0.20) |
 
 Each run writes its own usage row, a continuation carries the earlier rows along, and skipped stages add nothing: the five rows sum to the lifetime figure, so nothing is
-counted twice. In two runs a first request to the other Claude account was refused at its weekly limit (0 tokens reported). Tokens are as the providers metered them.
+counted twice. In three cases a first request to the other Claude account was refused at its weekly limit (0 tokens reported). Tokens are as the providers metered them.
 Nothing was bought twice, no picture was corrected. The target was met in tokens and money, **not in attempts**: five runs for one post is far from 1.5.
 
 ### 3. E-620, the saved answer replayed (your request 2)
@@ -129,7 +129,7 @@ Unpublished, on the test branch only. No bookmark picture is in it.
 | [52619226233](https://github.com/Arcbha/Finance_Repo/actions/runs/52619226233) | 03:07 | ended needs-repair: one reader question, one false repetition alarm | 51,039 (Sonnet, first look and second look) | $0.081: the clip $0.045, slide 5 corrected, slide 3 again |
 | [52623126291](https://github.com/Arcbha/Finance_Repo/actions/runs/52623126291) | 03:31 | stopped: my trial script had not carried the finished slides to the new machine | 0 | $0 |
 | [52625877092](https://github.com/Arcbha/Finance_Repo/actions/runs/52625877092) | 03:47 | certified | 10,536 (Sonnet, one slide) | $0 |
-| **Whole post** | | **5 runs** | **125,103** (target 110,000, ceiling 170,000) | **$0.221** (pictures $0.176, clip $0.045) |
+| **Whole post** | | **5 runs** | **125,103** (target 110,000, ceiling 170,000) | **$0.221** (pictures $0.174, clip $0.045, DeepSeek text about $0.002) |
 
 Over the token target by 15,103: 12,000 is a second plan call and 10,536 a third look, and both faults are now closed offline. Slide 3 was bought twice ($0.018) because the cover it borrows
 its light from was exchanged and then restored. **Attempts are the weak number again: five.**
@@ -175,5 +175,22 @@ The strongest of the three so far, and the first cover here that is funny, exact
 Whether this cover is really distinct at grid size from carousel 1 and recent posts; whether the inside carries it; whether the 80 px exception is sound; and what must change before the tax carousel. My own plan
 before it starts: when a picture carries a thought its slide never prints, the review is told and may print it (slide 6's fault).
 
-## Carousel 3 · tax and investors (planned)
-Long-term capital gains tax collections reached ₹1.81 lakh crore in FY26 while short-term collections fell about 32%.
+## Your audit of carousel 2: what was done with it (05:50 IST, before carousel 3)
+| Point | Decision | What changed, and how it was tested |
+| --- | --- | --- |
+| Scope through every rewrite | accepted | The cause: "do not represent actual losses", "may not be comparable" and "had also included such re-reported cases" stood in the article and in no confirmed fact, so no slide could keep them. Code now takes up to four such sentences out of a source and gives them to the planner and to the review. Found 3 of 3 in the saved banking article; on the tax article it finds the missing asset-wise split and the filing cut-off |
+| "Reported" in the headline itself | partly | All four fraud headlines kept it. The check names a line only where the wider reading is wrong; a rule for headlines alone was not added |
+| Collections, period and gains apart | accepted | Tax collected told as the gain itself is named to the review. Tested on four lines |
+| 62.8 % is of the total, not of the increase | accepted, no code | It stands in no slide. It goes with the hand edits I would make |
+| The metric a picture draws | accepted | Where an order compares sizes for an average, a share or a "per" and the slide never says so, the review is told and may print it (E-629). Your point that measured ratios belong in labelled bars is right; bars exist and the creative call may choose them, I did not force them on it |
+| The composed crop | partly | The review is told that a thing cut off by its frame counts as missing. The low-strip picture order for slides with a list (E-628) meets its first real build now |
+| 80 px for the headline alone | accepted, my mistake | The exception holds only while the largest text of the cover is itself below the ladder. Tested: 80 accepted, 79 refused, 80 beside a 96 px headline refused, switch off unchanged |
+| Slides 7 and 8 leave the distinction open | accepted | The planner is asked that the slide before the last answers what a reader may and may not conclude, when the source limits its figures |
+| Subject scale and medium across grids | not in code | I compare the three grids by eye in the morning report |
+| Economics | corrected | From unrounded rows, carousel 2: nine pictures $0.1740, clip $0.0446, DeepSeek text about $0.002, together $0.221. My "pictures $0.176" had the text in it. Three first requests to the other Claude account were refused at its weekly limit in each carousel (0 tokens); I had written two for carousel 1 |
+
+Unproven until carousel 3 runs: all of it. Changes: E-629 to E-631 on the test branch.
+
+## Carousel 3 · evening-2026-12-29-v5 · tax and investors · RUNNING
+Long-term capital gains tax collections reached ₹1.81 lakh crore in FY26 while short-term collections fell about 32%. First run
+[52644668772](https://github.com/Arcbha/Finance_Repo/actions/runs/52644668772), started 05:48 IST on E-631.
