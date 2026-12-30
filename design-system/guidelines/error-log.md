@@ -4313,3 +4313,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: with "Crisil Ratings' forecast for this fiscal" under it, the rose basmati cover needed more than a 60 % wash and fell to a black panel.
 - Rule (switch 32): the last step before a panel is the picture falling off to dark or pale over its whole width towards the edge the words stand at.
 - Check: engine/test_cover_place.py.
+
+## E-649 · 2026-12-30 · A trial stopped in its first second, before its tools were installed
+- Symptom: run 52773669547 ended at `build.py setup` with "No module named 'PIL'": laying out the earlier trials (E-638) opens their slides, and that step stood before the installation. Nothing was bought. It was noticed 27 minutes later, at the next planned look.
+- Rule: a trial starts from studio/benchmarks/creative-trial/start-workflow.yml, where the tools come first; the first look at a started run comes within five minutes.
+- Check: engine/test_trial_workflow.py.

@@ -1,0 +1,93 @@
+name: Coordinator benchmark
+# TEST BRANCH ONLY, never for main: the one complete unpublished build Archit approved on 29 December 2026, started by the
+# commit that adds the file named below (Archit, 28 December: "Always start this yourself"). The steps and the secrets are those of
+# main's build-now.yml; left out are its queue, live bar, usage pages and "Save to main": this run can write nothing to the repository.
+# The start of a fresh trial on the test branch: copied to .github/workflows/coordinator-bench.yml with a new trigger file, then put back.
+# main's own copy of this file is unchanged; this one is put back right after the run.
+on:
+  push:
+    branches: ['claude/project-thread-1kyqit']
+    paths: ['studio/benchmarks/creative-trial/close-1.txt']
+permissions:
+  contents: read
+jobs:
+  creative-trial:
+    if: github.ref == 'refs/heads/claude/project-thread-1kyqit' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    concurrency:
+      group: rm-codex-account      # the live builds' own line: one Codex login at a time, nothing waiting is dropped
+      queue: max
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      TZ: Asia/Kolkata
+      RM_JOBS_NO_PUSH: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1, lfs: false, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Login preflight (nothing is bought when Codex can't sign in or a renewed login can't be saved)
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: |
+          python engine/codex_login.py check | tee "$RUNNER_TEMP/login.txt"
+          grep -qE 'renewed login: (ok|ends-soon)' "$RUNNER_TEMP/login.txt"
+      - name: Tools (as in build-now.yml)
+        timeout-minutes: 20
+        run: |
+          printf 'Acquire::http::Timeout "15";\nAcquire::https::Timeout "15";\nAcquire::Retries "4";\nDPkg::Lock::Timeout "60";\n' | sudo tee /etc/apt/apt.conf.d/99-rm >/dev/null
+          clear_apt() { sudo pkill -9 -x apt-get || true; sudo pkill -9 -x dpkg || true; sudo dpkg --configure -a || true; }
+          try() { timeout -k 10 "$1" "${@:2}" || { echo "::warning::set-up: ${*:2} failed or hung, trying once more" >&2; clear_apt; sleep 5; timeout -k 10 "$1" "${@:2}"; }; }
+          try 180 sudo apt-get update -qq
+          try 240 sudo apt-get install -y -qq --no-install-recommends ffmpeg tesseract-ocr poppler-utils >/dev/null
+          try 240 pip install -q -r requirements-studio.txt beautifulsoup4
+          timeout -k 10 200 python -m playwright install --with-deps chromium >/dev/null || { clear_apt; try 120 python -m playwright install chromium >/dev/null; }
+          timeout -k 10 60 python -c "from playwright.sync_api import sync_playwright as p; x = p().start(); x.chromium.launch().close(); x.stop()"
+          timeout -k 10 120 python3 engine/upscale.py setup || true
+          try 180 npm install -g @anthropic-ai/claude-code >/dev/null
+          claude --version
+          git config user.name  "rm-studio[bot]"
+          git config user.email "rm-studio-bot@users.noreply.github.com"
+      - name: The post's switches and its request, on this machine only
+        run: python studio/benchmarks/creative-trial/build.py setup
+      - name: Studio build (the same step as build-now.yml)
+        id: codex
+        continue-on-error: true
+        timeout-minutes: 125
+        env:
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
+          OAUTH_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          KEY_SECRET: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_TOKEN_A: ${{ secrets.CLAUDE_TOKEN_A }}
+          CLAUDE_TOKEN_B: ${{ secrets.CLAUDE_TOKEN_B || secrets.ANTHROPIC_API_KEY_2 }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SEEDANCE_API_KEYS: ${{ secrets.SEEDANCE_API_KEYS }}
+          GH_TOKEN: ''
+          RM_RUN_START: ${{ github.run_started_at }}
+          SEEDREAM_MONTHLY_BUDGET_USD: ${{ vars.SEEDREAM_MONTHLY_BUDGET_USD }}
+          SEEDREAM_MONTHLY_TOKEN_BUDGET: ${{ vars.SEEDREAM_MONTHLY_TOKEN_BUDGET }}
+        run: python -u studio/benchmarks/creative-trial/build.py loop
+      - name: Save the refreshed Codex login (as in build-now.yml, or the next live build could not sign in)
+        if: always()
+        continue-on-error: true
+        env:
+          RM_SECRETS_TOKEN: ${{ secrets.RM_SECRETS_TOKEN }}
+        run: bash engine/codex_auth.sh save
+      - name: Collect everything, finished or not, closed with the trial's own key
+        if: always()
+        run: |
+          python studio/benchmarks/creative-trial/build.py collect "$RUNNER_TEMP/kept"
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/kept.tgz" kept
+          openssl cms -encrypt -binary -stream -aes256 -in "$RUNNER_TEMP/kept.tgz" -outform DER -out "$RUNNER_TEMP/kept.cms" studio/benchmarks/creative-trial/build-cert.txt
+          ls -l "$RUNNER_TEMP/kept.tgz" "$RUNNER_TEMP/kept.cms"
+      - name: Keep it
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-complete-build
+          path: ${{ runner.temp }}/kept.cms
+          retention-days: 7
