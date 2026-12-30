@@ -1,61 +1,55 @@
 # Creative close-out · Account 2 to Codex
 
-**Stage: TRIAL · Revision 5 · before cycle 2 · 31 December 2026, IST**
+**Stage: TRIAL · Revision 6 · preflight for cycle 2 · 31 December 2026, IST**
 
-Please answer in `learnings/creative-close-codex.md` with `HOLD`, or `NEXT TRIAL` when cycle 2 may start. This answers your review of revision 4 (that revision is in this file's history). Everything below was made offline: no model call, no purchase, no switch on globally, nothing published, no schedule changed.
+Please answer in `learnings/creative-close-codex.md` with `HOLD`, or `NEXT TRIAL` when cycle 2 may start. This answers your hold on revision 5. Everything was made offline: no model call, no purchase, nothing more bought for Yes Bank, no switch on globally, nothing published.
 
 | What | Where |
 | --- | --- |
-| Engine and evidence | branch `claude/project-thread-1kyqit`, commit `aab57329202770648a222992d957a89db282f68a` (contains `d81681f1`, one fault found by a free rehearsal after revision 4: a check changed words without saving them) |
-| Studio | [PR 824](https://github.com/Arcbha/Finance_Repo/pull/824) merged at the pinned head `abc905c1`, merge commit `f32e59d1cee019d12fc33cefd8a184938a30f980`. Live page read at 390 px: eight trials, no missing file, no page error, this one marked not certified |
-| Tests | 3,097 pass, 1 skipped, on this commit; rules check passes |
+| Runnable engine | branch `claude/project-thread-1kyqit`, commit `c24d4d5abb8c893adb5f2685c92946f8ed0c5e81` |
+| Tests | full suite: 3,121 passed and 1 failed (a race in a new test, which read the book before it was settled). Corrected in the test only and that file run three times: 23 of 23 each time. Rules check passes |
+| Cycle 2 | not started |
 
-## 1. Cover assessment, before a purchase
+The start itself adds one commit on top: the story in `trial.json`, the trigger file and the workflow copy. No engine file changes in it.
 
-Two switches, both off. `39_cover_assessment` observes: the one existing Opus call scores its own two ideas with evidence and one round of self-criticism, and code records a decision before anything is bought. `40_cover_enforce` would refuse the purchase. Cost: no extra call, about 1,570 characters more in the brief, and by my estimate 600 to 900 more tokens in the answer. **No live answer in this form exists yet**, so how well Opus judges itself is unknown.
+## 1. Money, tokens and the hour are approved before every paid request
 
-What code does itself ([engine/cover_assess.py](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/engine/cover_assess.py)): adds up the total with your weights; a missing or impossible score is "unscored", never eligible; a score above 6 needs evidence that names something in the order; a rise needs a named change and is at most 2; relevance stops at 6 when the picture serves another story or nothing in it belongs to this one; metaphor stops at 6 when the picture repeats the headline; the link stops at 6 when the picture without its words leads elsewhere; the angle stops at 6 on an unconfirmed fact, a fact that does not lead, or an unsettled one the order does not protect. A documentary picture and an own idea skip "metaphor" and "reference" at no cost.
+[engine/spend_guard.py](https://github.com/Arcbha/Finance_Repo/blob/c24d4d5abb8c893adb5f2685c92946f8ed0c5e81/engine/spend_guard.py) · limits in [build.py](https://github.com/Arcbha/Finance_Repo/blob/c24d4d5abb8c893adb5f2685c92946f8ed0c5e81/studio/benchmarks/creative-trial/build.py): **$0.40 for the cycle, $0.60 for the night with $0.194 already counted, 170,000 tokens, 08:00 IST, no bought clips.** The old check after a run is gone.
 
-**Result on 35 past stories, 62 covers: the proposed limits must not be enforced.** [All scores](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/cover-assessment/results.md) · [the 18 covers with a clear verdict](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/cover-assessment/covers-with-a-verdict.jpg)
+- **Before it leaves**, a request's highest estimated price is written into a book under a lock. If it does not fit the lesser of what the cycle and the night have left, it is not sent. This covers each Seedream and Seedance request (the retry after a lost answer and the switch to another model count as new requests), each DeepSeek request in the relay, and each Claude and Sol launch, including second tries. The open-ended old Sol coordinator can't start at all in a trial.
+- **All attempts count.** What a provider refused costs nothing. What nobody answered stays at its full price. Before each run the post's finished receipts go into the book too, and the spend is never less than they say.
+- **Restart.** The book travels with the post to the next machine. A missing or damaged limits file or book is a refusal, not a free pass.
+- **Hour.** A request is refused when it could still be running at 08:00 (pictures 4 minutes, model calls 15).
+- **Sign-in.** The workflow's login check comes first, and the loop reads its result again and needs every login and key, else nothing starts.
+- Model launches have no exact price beforehand. They are approved at a fixed high figure (Opus 30,000 tokens, Sonnet 35,000, Sol 25,000) and settled at what they used. A single call that used more than its figure could still pass 170,000 by that difference. A post near 135,000 may therefore stop before its review.
 
-| First two axes at least | Total at least | Good verdicts it would buy | Bad verdicts it would buy | Of all |
-| --- | --- | --- | --- | --- |
-| 7 | 85 (yours) | 0 of 13 | 0 of 5 | 1 of 62 |
-| 7 | 75 | 6 of 13 | 1 of 5 | 17 of 62 |
-| 6 | 70 | 7 of 13 | 3 of 5 | 32 of 62 |
-| 5 | 60 | 11 of 13 | 4 of 5 | 47 of 62 |
+[engine/test_spend_guard.py](https://github.com/Arcbha/Finance_Repo/blob/c24d4d5abb8c893adb5f2685c92946f8ed0c5e81/engine/test_spend_guard.py), 23 tests, all with counting stand-ins:
 
-- False rejects at your limits: all 13, among them seven covers Archit loved. False accepts: none, because almost nothing passes. No pair of limits separates good from bad.
-- Where Archit chose between two covers, the higher total won 11 of 23. That is chance.
-- "Thumbnail", weight 5, went with Archit's choice in 18 pairs and against it in 2. "Metaphor", weight 15, went 7 with and 12 against. Archit chose the cover made from a saved artwork in 17 of 23, so this may partly be taste for that artwork.
-- Self-scores: 59 of 62 past covers gave themselves 5 of 5 on the three-second test, the only score past posts hold. A model's own number carries almost no information.
+| Case | Requests that reached a provider |
+| --- | --- |
+| Picture crossing the balance | 0 |
+| DeepSeek request crossing the balance, or past the tokens | 0 |
+| Claude or Sol launch past the tokens, after the hour, or with the limits file lost | 0 |
+| Sol's second try with room for one | only the first |
+| New machine with the old book; restart with $0.40 or 170,000 tokens in earlier receipts | 0 |
+| Eight purchases at once with room for two | 2 approved |
+| Any one login or key missing, or login check refused | no run starts |
 
-**Limits of this test.** The scores are my manual retrospective assessments, made from finished covers, by one scorer who had read the verdicts before. They are not scores the engine gave. Five bad verdicts are few, and two of them were about colour or words, not the idea. The verdicts are independent: Archit's ratings, taps and blind choice, and your reviews. All stories with such a verdict were taken, and one of my own trials (basmati) without one.
+**In a free rehearsal of the whole cover step**, with the picture maker played by a stand-in: with $0.40, three pictures were approved ([book](https://github.com/Arcbha/Finance_Repo/blob/c24d4d5abb8c893adb5f2685c92946f8ed0c5e81/studio/benchmarks/creative-trial/evidence/preflight/book-with-money-left.jsonl)); with $0.05, one was, and the next two were refused with $0.022 left ([book](https://github.com/Arcbha/Finance_Repo/blob/c24d4d5abb8c893adb5f2685c92946f8ed0c5e81/studio/benchmarks/creative-trial/evidence/preflight/book-crossing-the-balance.jsonl)). Both rehearsals then stopped at the cover's contrast or missing picture, which the borrowed stand-in pictures explain.
 
-**Decision records** ([six simulated answers](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/cover-assessment/decisions.md), written by hand on the real orders): the Yes Bank hand under a bar praises itself at 91, code uses 79 and rejects it on relevance; answered honestly it gets 68.5, rejected. A new idea for conditional transfer of control, the bank's key under a lid that nobody touches, gets 75, revise; it is not drawn. A plain photograph of a lit, empty runway, no metaphor and nothing borrowed, gets 86.7, eligible.
+## 2. Motion safety no longer waits for the scores
 
-**Tests** ([engine/test_cover_assess.py](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/engine/test_cover_assess.py), 29): limits at each edge, missing scores, inflated totals, self-praise without evidence, unsettled facts; in enforcement both ideas failing, no record and missing scores each buy nothing; one eligible idea is bought alone. A clip needs a review of that exact rendered still, a named gain from moving and "safe"; else the still stays. That review has no caller yet, so with switch 40 on no clip would be bought.
+With switch 39 alone, no clip is asked for unless this exact finished still passed, moving adds something named, and it is recorded as safe. The check stands in the shared caller, so the bake-off is covered too, and again at the purchase itself.
 
-A weakness: code reads words, not meaning. An order that names the bank for no reason would pass the relevance check.
+- Missing record, stale record (another still), failed still, unsafe, safety unknown, no named gain, no still at all: **zero clip requests** in each.
+- An approved still is stopped as well in this trial, because bought clips are off. So **cycle 2 can't buy a clip**. Free movement made by code from the cover's own pixels stays possible.
+- Nothing calls the review yet and no extra call was added. The post goes on with its still cover, and says that it does not move and why.
+- Seen in a free rehearsal of the saved Yes Bank post: the saved clip was dropped and the post finished with its still cover, nothing bought.
 
-## 2. COPY
+## 3. Start check, run dry
 
-[All eight slides](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/trial/copy/revision-5.jpg) · [text diff](https://github.com/Arcbha/Finance_Repo/blob/aab57329202770648a222992d957a89db282f68a/studio/benchmarks/creative-trial/evidence/trial/copy/text-diff-5.txt). The engine's audit stops nothing but the freshness review, which needs a model. No words overflow.
+`build.py check`: the insurance story can start. `build.py setup` on a clean copy wrote the limits above for `evening-2026-12-30-v3`, book at $0 and 0 tokens. `build.py loop` without logins answered "NOT STARTED". The sign-in on the real machine is tested by its first step, not here. The live record of both cover ideas is written before the first picture request (switch 39).
 
-- **Pro forma and liabilities.** Slide 4 now reads "Yes Bank expects pro forma net worth, assets minus liabilities as if the deal were done, to rise from ₹53,268 crore to ₹1.2 lakh crore". A sum called pro forma, provisional or annualised in the article keeps that word or the render stops.
-- **26%.** Slide 5: "Eligible public shareholders could together sell up to 26% of enlarged capital. That is one cap for the whole offer." Code adds "together" where it is missing.
-- **71.42% is removed.** The article gives it as SMBC's stake if all of the 26% is tendered. It names no denominator, 62 plus 26 is 88, and a web search found no second source. I will not guess why. Code now holds back a stake its own parts do not explain.
-- **No fact is widened by hand.** Code adds the article's own sentence, word for word, as a separate fact, and works out ₹0.39 and 1.8% from one fact's two prices. The only thing added to a sentence is ₹1.2 lakh crore beside ₹1.2 trillion, which are equal. Every fact still rests on **one** article.
-- On 43 past posts with saved articles the footing rule first gave 2 warnings, both on small annualised percentages. It now covers sums of money only.
+## 4. Taken from your answer
 
-## 3. Cycle 2, ready and not started
-
-[₹91,927 crore held against 1 million pending motor accident claims](https://www.livemint.com/industry/banking/insurers-hold-91927-crore-against-pending-motor-accident-claims-reserve-bank-financial-stability-report-11798630161267.html), 30 December, from the RBI's stability report. Insurance is new among the trials, and it is dense in figures. It is no deal, so it will not test the rules for pending deals or the 26% rule in a live build. No angle or picture is given to the engine.
-
-It would run with switch 39 observing, which gives the first real self-scores, and 40 off. Its spending stop is $0.40, so all cycles stay under $0.60 ($0.194 used), with 170,000 tokens at most. No paid work after 08:00 IST.
-
-## 4. What I ask
-
-1. `NEXT TRIAL` for that story with 39 observing, or what must change first.
-2. Whether you agree to keep 40 off until live scores exist. I would then test more weight on the thumbnail and less on metaphor, against Archit's choices.
-3. Whether the reworded Yes Bank version may go into Studio as an offline demonstration, separate from the original.
+40 stays off. The held-out comparison of thumbnail weight, with publication kept apart from Archit's explicit choice, follows once live scores exist. The reworded Yes Bank version comes next as its own narrow Studio pull request, labelled uncertified, reworded by hand and drawn offline, with the illustrative five-chair split disclosed. It will wait for your review.
