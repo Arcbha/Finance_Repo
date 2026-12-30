@@ -4333,3 +4333,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: slide 6's three violet and two aqua chairs, the whole point of its order, were veiled to pale yellow. The words' depth was guessed at 60 px a line and came out 184 px too deep.
 - Rule (switch 37): the depth is counted at the sizes the page prints; a gradient that takes more than 30 % of what is drawn is not used, and the slide takes another page.
 - Check: engine/test_close_trial.py.
+
+## E-653 · 2026-12-30 · A slide's own soft type colour counted as unapproved
+- Symptom: the free rehearsal of evening-2026-12-30-v2's continuation stopped at render: slide 2, set again as a scale, took the colorist's `type_soft` #E3D6F5 for its footer, and carousel.py read only `ground` and `accent` of a slide's colours (E-622).
+- Rule: ground, accent and type colours the colorist wrote for a slide are approved, as color_gate.py already reads them.
+- Check: engine/test_close_trial.py; found by engine/rehearse.py, nothing was bought.
+
+## E-654 · 2026-12-30 · Half marigold over violet printed a brown bar
+- Symptom: the scale of evening-2026-12-30-v2 showed today's stake as a muddy brown block, a colour nobody chose and the editor removed on 1 December.
+- Rule (switch 37): where accent over ground mixes to a brown, the quieter bar takes the slide's ink over the ground.
+- Check: engine/test_close_trial.py.

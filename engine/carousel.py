@@ -821,6 +821,13 @@ def st(v):
     return f'style="{v}"'
 
 
+def slide_colours(color):
+    """every colour the colorist gave a slide: its ground and accent, and the type colours beside them. Only the first two were read, so a page
+    set again in its own soft type stopped a finished post (E-653)"""
+    return {x[k].upper() for s in (color.get("slides") or {}).values() if isinstance(s, dict) for x in (s, s.get("palette") or {}) for k in x
+            if k in ("ground", "accent", "accent_text", "type", "type_soft", "counter") and isinstance(x[k], str) and x[k].startswith("#")}
+
+
 POST_APPROVED = set()   # every hex the colorist approved for this post (color.json + its poster cover), for chromeColors
 
 
@@ -3323,8 +3330,7 @@ def main():
                 POST_APPROVED.update(h.upper() for h in own.get("approved", []))
                 # the grounds the colorist gave each slide are the colorist's too: color_gate.py reads them so, and a short "approved" list
                 # stopped a slide that compose.py had set again on its own ground (E-622)
-                POST_APPROVED.update(h.upper() for x in (own.get("slides") or {}).values() if isinstance(x, dict)
-                                     for h in (x.get("palette") or {}).values() if isinstance(h, str) and h.startswith("#"))
+                POST_APPROVED.update(slide_colours(own))
         SCALE[0] = max(1, min(3, int(spec.get("supersample", spec.get("scale", 1)))))
         T = THEMES[theme]
         out = d / "out"

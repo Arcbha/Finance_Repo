@@ -72,3 +72,13 @@ def test_a_trial_laid_out_for_comparison_is_no_post_of_the_feed(tmp_path, monkey
     assert carousel.unpublished_tests() == {"evening-2026-12-29-v3"}
     carousel.TESTS_READ.clear()
     assert M.restored("studio/schedule/build/build-trial-evening-2026-12-29-v3.json")
+
+
+def test_a_slide_s_own_type_colours_are_the_colorist_s_too():
+    c = {"slides": {"2": {"palette": {"ground": "#3B1763", "accent": "#FFC83D"}, "type": "#FFFFFF", "type_soft": "#E3D6F5", "note": "never #123456"}}}
+    assert carousel.slide_colours(c) == {"#3B1763", "#FFC83D", "#FFFFFF", "#E3D6F5"}
+
+
+def test_the_quieter_bar_is_never_a_brown_made_by_mixing():
+    assert P.step({"ground": "#3B1763", "accent": "#FFC83D", "ink": "#FFFFFF"}) == P.mix("#3B1763", "#FFFFFF", .38)
+    assert P.step({"ground": "#F8F8FB", "accent": "#1F5C7A", "ink": "#16202E"}) == P.mix("#F8F8FB", "#1F5C7A", .5)

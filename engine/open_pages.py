@@ -302,7 +302,7 @@ def data(rest, facts, n, s, slides, T, color):
             full = number == top
             fill = T["accent"] if full else solid(T["ground"], T["accent"], .5)
             tint = compose.ink_for(fill, [T["ground"], ink, "#FFFFFF", "#000000"], compose.approved(color), 4.5) if sits == "in" else ink
-            band += (f'<div style="height:{tall:.0f}px;position:relative;margin:0 0 {12 if number is not got[-1][2] else 0}px"><div data-bar="{number:g}" style="position:absolute;left:0;top:0;bottom:0;width:{long:.1f}px;min-width:4px;background:{T["accent"] if full else mix(T["ground"], T["accent"], .5)}"></div>'
+            band += (f'<div style="height:{tall:.0f}px;position:relative;margin:0 0 {12 if number is not got[-1][2] else 0}px"><div data-bar="{number:g}" style="position:absolute;left:0;top:0;bottom:0;width:{long:.1f}px;min-width:4px;background:{T["accent"] if full else step(T)}"></div>'
                      f'<div style="position:absolute;top:50%;transform:translateY(-50%);{"left:72px" if sits == "in" else f"left:{long + 28:.0f}px"};width:{room:.0f}px;color:{tint}">{say}</div></div>')
         block = f'<div data-inner="laid" style="flex:0 0 auto;margin:0 0 40px">{band}</div>'
     else:
@@ -315,7 +315,7 @@ def data(rest, facts, n, s, slides, T, color):
         cols = "".join(f'<div style="flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;height:100%">'
                        f'<div style="flex:none;padding:0 {24 if i < k - 1 else 72}px 20px {72 if not i else 24}px;color:{ink}"><b style="display:block;font-size:{px}px;line-height:1.04;font-weight:800;white-space:nowrap">{html.escape(f)}</b>'
                        f'<span style="display:block;margin-top:{26 if px > 60 else 32}px;font-size:28px;line-height:1.28">{cap(label)}</span></div>'
-                       f'<div data-bar="{number:g}" style="height:calc((100% - {head}px) * {number / top:.5f});min-height:4px;background:{T["accent"] if number == top else mix(T["ground"], T["accent"], .5)}"></div></div>' for i, (label, f, number, _) in enumerate(got))
+                       f'<div data-bar="{number:g}" style="height:calc((100% - {head}px) * {number / top:.5f});min-height:4px;background:{T["accent"] if number == top else step(T)}"></div></div>' for i, (label, f, number, _) in enumerate(got))
         block = f'<div data-inner="columns" style="flex:1 0 {high - 120}px;display:flex;margin:0">{cols}</div>'
     text = f'<div class="cz-text"><div style="padding:32px 0 28px">{words}</div></div>'
     page, labels = frame(n, len(slides), T, "data", text + block if not whole else block + text, s), [str(x) for g in got for x in (g[0], g[1])]
@@ -365,6 +365,14 @@ def part_whole(got, facts):
 def mix(a, b, k):
     """k of the approved colour b laid over the ground a: a lighter step of it, and no new colour"""
     return "rgba(%d,%d,%d,%.2f)" % (*compose.rgb(b), k)
+
+
+def step(T):
+    """the quieter bar's tone: half the accent over the ground, or, where those two make a brown (marigold on violet did), the ink over it: the
+    editor took earthy grounds out on 1 December, and a mixed one is still one (E-654)"""
+    import colorsys
+    h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in compose.rgb(solid(T["ground"], T["accent"], .5))))
+    return mix(T["ground"], T["ink"], .38) if 8 <= h * 360 <= 50 and s > .15 and v < .75 else mix(T["ground"], T["accent"], .5)
 
 
 def solid(a, b, k):
