@@ -381,7 +381,18 @@ BOXES_JS = """() => [...document.querySelectorAll('.cz-pic:not(.face)')].map(i =
   return {n: +i.closest('.cz').id.slice(1), w: b.width, h: b.height}; })"""
 
 
-def crop_at(path, ratio, accent=None):
+MEETS = re.compile(r"(?i)\btouch|\bgap\b|\bstops? (?:just )?short\b|\b(?:shorter|taller|higher|lower) than\b|\b(?:above|below|under) the (?:bar|rule|line|beam|shelf|rail)\b")
+
+
+def level_line(px):
+    """the row where one straight edge runs across nearly the whole picture (a rule, a shelf), or None: the biggest jump from row to row that 85 % of the columns share"""
+    import numpy as np
+    jump = np.abs(np.diff(px, axis=0)).mean(axis=2)
+    wide = np.where((jump > 30).mean(axis=1) >= .85, jump.mean(axis=1), 0)
+    return int(wide.argmax()) + 1 if wide.size and wide.max() else None
+
+
+def crop_at(path, ratio, accent=None, meets=False):
     """where to cut a picture that is taller (or wider) than its box, in % along that side. Every cut was at the middle: slide 3 of
     premarket-2026-12-24 bought the mitt twice, whole and right, and both times the box showed a sliver of it (E-202). The cut goes
     through quiet rows, near the middle when nothing speaks against it, and keeps the accent-coloured object whole when there is one"""
@@ -406,6 +417,10 @@ def crop_at(path, ratio, accent=None):
         near = np.minimum(np.abs(hsv[..., 0] - hue), 255 - np.abs(hsv[..., 0] - hue)) < 9
         keep = (near & (hsv[..., 1] > 150) & (hsv[..., 2] > 200)).mean(axis=1)
         keep = keep / keep.sum() if keep.mean() > 0.02 else np.zeros(im.height)
+    # what two things do at a line is the picture's point: the strip cut the rule away and left two posts under nothing (E-659)
+    line = level_line(px) if meets and tall else None
+    if line is not None and (first := max(0, line - round(.7 * box))) <= (last := min(room, line - round(.25 * box))):
+        return tall, round(100 * min(range(first, last + 1), key=lambda y: abs(line - y - .4 * box)) / room)
     cost = [noise[y] * (y > 0) + noise[y + box - 1] * (y < room) + 0.6 * abs(2 * y / room - 1) - 6 * keep[y:y + box].sum()
             # with no object to follow, a picture was composed around its middle: a small shift only
             + (9 if not keep.any() and abs(y / room - 0.5) > 0.2 else 0) for y in range(room + 1)]
@@ -430,7 +445,7 @@ def aim(pg, d, spec):
         if not pic or b["h"] < 1 or b["w"] < 1:
             continue
         accent = color.get("accent") if b["n"] == 3 and s.get("coverEcho") else None
-        tall, at = crop_at(d / "build" / pic, b["w"] / b["h"], accent)
+        tall, at = crop_at(d / "build" / pic, b["w"] / b["h"], accent, bool(MEETS.search(" ".join(map(str, [*((s.get("pictureOrder") or {}).get("relations") or []), *((s.get("pictureOrder") or {}).get("visible") or [])])))))
         at = s["cutAt"] if isinstance(s.get("cutAt"), int) else at          # set by hand on a slide whose cut still shows half an object
         at = nudged(d / "build" / pic, b["w"] / b["h"], at, s["cutNudge"]) if tall and isinstance(s.get("cutNudge"), int) else at
         pg.evaluate("([n, at]) => { document.querySelector(`#s${n} .cz-pic`).style.objectPosition = at; }", [b["n"], f"50% {at}%" if tall else f"{at}% 50%"])

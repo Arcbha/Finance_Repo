@@ -4363,3 +4363,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: run 52793895604 wrote a clearer slide 5, bought slide 3's new picture (right this time) and wrote "SMBC will pay ₹22.1 a share" on the cover. The render's fact check refused that line before drawing anything, the round read only "no audit.txt" and put everything back.
 - Rule: a cover line is held to its facts when it is written, so the writer is told why and answers again; a refused cover goes back alone; the reason of a refused render is passed on; the desk's advice for an unclear line reaches the writer.
 - Check: engine/test_close_trial.py.
+
+## E-659 · 2026-12-30 · The strip cut away the bar two posts were measured against
+- Symptom: slide 3's new picture showed the gap exactly as ordered, but the low strip was cut at the quiet middle: two posts under nothing, and the review called the point lost.
+- Rule (orders of switch 30 only): when an order speaks of a touch, a gap or a height against a line, the cut keeps the picture's one full-width line inside, a quarter to seven tenths down the box.
+- Check: engine/test_close_trial.py.

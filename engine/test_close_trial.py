@@ -158,3 +158,20 @@ def test_a_refused_render_gives_its_own_reason(monkeypatch):
     monkeypatch.setattr(produce_end, "failing", lambda slug, since=None: ["no audit.txt"])
     monkeypatch.setattr(produce_end, "crashed", lambda slug, rc: [])
     assert rr.render("x") == ["✗ preflight (financial): slide 1: says more"]
+
+
+def test_a_strip_keeps_the_line_two_things_meet(tmp_path):
+    import compose
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (1600, 900), "#CDEFF2")
+    dr = ImageDraw.Draw(im)
+    dr.rectangle((0, 0, 1600, 210), fill="#2a2a2a")
+    dr.rectangle((380, 211, 740, 900), fill="#5A2A9C")
+    dr.rectangle((870, 235, 1230, 900), fill="#FFC02E")
+    im.save(tmp_path / "p.png")
+    ratio = 1080 / 240
+    tall, at = compose.crop_at(tmp_path / "p.png", ratio, None, True)
+    box = 1600 / ratio
+    top = at / 100 * (900 - box)
+    assert tall and top + .2 * box < 210 < top + .75 * box
+    assert compose.MEETS.search("a thin gap above the marigold post") and not compose.MEETS.search("Three of the five visible chairs are violet")
