@@ -86,6 +86,8 @@ LIMITS = (
      "the fact says there are no scheduled flights, the line says there is no service at all"),
     ("reported", r"\b(?:reported|reporting|re-?reported)\b", r"\b(?:frauds?|cases?)\b[^.]*\b(?:happened|occurred|took place|were committed)\b|\b(?:lost|loss|losses|stolen|stole)\b", r"\breport",
      "the fact gives what was reported, the line says it happened or was lost"),
+    ("tax collected", r"\btax(?:es)? (?:collect\w*|mop-?up|receipts?|revenues?|paid)\b|\bcollections? (?:of|from|under)\b|\bcollect(?:ed|ions?)\b[^.]*\btax", r"\b(?:gains?|profits?|earnings)\b[^.]{0,40}(?:₹|\bcrore)|₹[^.]{0,30}\b(?:in|of|as) (?:long-term |short-term |capital )*(?:gains?|profits?)\b|\b(?:investors?|taxpayers?|people) (?:earned|made|gained)\b",
+     r"\btax\b|\bcollect", "the fact gives the tax collected, the line gives it as the gain itself"),
 )
 
 
@@ -95,8 +97,9 @@ def unlimited(slides, facts):
     for n, s in enumerate(slides, 1):
         cites = s.get("cite") if isinstance(s.get("cite"), list) else re.findall(r"F\d+", str(s.get("cite") or ""))
         held = " ".join((facts.get(c) or {}).get("text") or "" for c in cites)
-        for _, fact, wide, keeps, why in LIMITS:
-            if re.search(fact, held, re.I) and not re.search(wide, held, re.I):
+        for name, fact, wide, keeps, why in LIMITS:
+            loose = [x for x in re.split(r"(?<=[.!?])\s+", held) if re.search(wide, x, re.I) and not (name == "tax collected" and re.search(keeps, x, re.I))]
+            if re.search(fact, held, re.I) and not loose:
                 out += [(n, x, why) for x in sentences(s) if re.search(wide, x, re.I) and not re.search(keeps, x, re.I)]
     return out
 

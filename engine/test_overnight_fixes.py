@@ -392,3 +392,42 @@ def test_the_review_is_told_of_a_measure_drawn_and_never_printed():
     assert not ad.drawn_unsaid([{}, {**s, "copy": ["The average case grew."]}])
     assert not ad.drawn_unsaid([{}, {**s, "pictureOrder": {**s["pictureOrder"], "relations": ["exactly two suitcases"]}}])
     assert not ad.drawn_unsaid([{}, {**s, "pictureOrder": {**s["pictureOrder"], "teaches": "A mule account is the one in the middle"}}])
+
+
+# ---------------------------------------------------------------- E-630, E-631: Codex's second audit
+
+BANKS = ("The increase was partly driven by 315 older cases. The previous year's figure had also included such re-reported cases. The fraud figures cover cases involving ₹1 lakh and above and do not represent actual losses, "
+         "which can be lower as banks recover money. The RBI also said that data on card, internet and digital payment frauds may not be comparable with earlier years because of a change in the reporting framework. "
+         "Loans accounted for the largest share.")
+
+
+def test_what_the_source_says_against_its_own_figures_reaches_plan_and_review(tmp_path, monkeypatch):
+    monkeypatch.setattr(ad, "ROOT", tmp_path)
+    monkeypatch.setattr(ad, "on", lambda name, slug: slug == "p")
+    d = tmp_path / "studio/carousels/p/sources"
+    d.mkdir(parents=True)
+    (d / "S01.md").write_text("# t\n" + BANKS)
+    said = ad.limits_said("p")
+    assert len(said) == 3 and any("actual losses" in x for x in said) and any("not be comparable" in x for x in said)
+    assert "actual losses" in ad.ask_angle("p") and ad.ask_angle("q") == ""
+    (d / "S01.md").write_text("Tax rose. However, the government's response did not provide an asset-wise breakup of collections.\n\nNote: The government based the figures on ITRs filed up to November 30, 2026.")
+    assert len(ad.limits_said("p")) == 2
+    (d / "S01.md").write_text("Sales rose 5%. The company does not expect a delay.")
+    assert not ad.limits_said("p") and "limits its own" not in ad.ask_angle("p")
+
+
+def test_tax_collected_is_never_told_as_the_gain():
+    import attribution
+    facts = {"F01": {"text": "Long-term capital gains tax collections rose to ₹1.81 lakh crore in FY26 from ₹18,561 crore in FY17."}}
+    wrong = lambda x: attribution.unlimited([{"heading": x, "cite": "F01"}], facts)  # noqa: E731
+    assert wrong("Investors made ₹1.81 lakh crore in FY26") and wrong("Long-term gains hit ₹1.81 lakh crore")
+    assert not wrong("Tax on long-term gains reached ₹1.81 lakh crore") and not wrong("LTCG collections hit ₹1.81 lakh crore")
+
+
+def test_the_80_px_exception_is_the_headlines_alone():
+    import carousel
+    x = lambda *px: [{"px": p, "text": "t"} for p in px]  # noqa: E731
+    assert not carousel.ladder_problems(x(80, 44, 28), 80)
+    assert carousel.ladder_problems(x(79, 44, 28), 80)
+    assert carousel.ladder_problems(x(96, 80, 28), 80) and carousel.ladder_problems(x(130, 80), 80)
+    assert carousel.ladder_problems(x(80, 44, 28))

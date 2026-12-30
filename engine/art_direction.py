@@ -204,7 +204,26 @@ def insight_dek(slug, spec, todo, wrong):
 
 def ask_angle(slug):
     """two more keys in the answer the planner gives anyway"""
-    return SURPRISE.replace("{{", "{").replace("}}", "}") if on(ANGLE, slug) else ""
+    if not on(ANGLE, slug):
+        return ""
+    said = limits_said(slug)
+    return SURPRISE.replace("{{", "{").replace("}}", "}") + ("The source limits its own figures. The slide whose figure one of these touches says so in its dek or body, in a few words, and the slide "
+                                                             "before the last answers what the reader may and may not conclude:\n" + "".join(f"- {x}\n" for x in said) if said else "")
+
+
+LIMIT_SAID = re.compile(r"(?i)\b(?:not|never) (?:be )?(?:directly |strictly |fully )?comparable\b|\bdo(?:es)? not (?:represent|include|reflect|mean|account for|cover)\b|\b(?:figures?|data|numbers?) (?:cover|exclude|include|are provisional)\b|"
+                        r"\bdid not (?:provide|give|disclose|share|specify)\b[^.]*\b(?:break-?(?:up|down)|split)\b|\bbased (?:the|its|these) (?:figures?|data|numbers?) on\b|\bhad also included\b|\bprovisional (?:figures?|data|estimates?)\b|\bchange in (?:the )?(?:reporting|accounting|definition|methodology|base year)\b|\bsubject to (?:revision|audit)\b")
+
+
+def limits_said(slug):
+    """the sentences in which the sources limit their own figures, at most four. "Do not represent actual losses" and "may not be comparable" both stood in the
+    article of evening-2026-12-29-v4 and reached no fact, so no slide could keep them (E-630)"""
+    out = []
+    for f in sorted((ROOT / "studio/carousels" / slug / "sources").glob("S*.md")):
+        for x in re.split(r"(?<=[.!?])\s+", " ".join(f.read_text().split())):
+            if LIMIT_SAID.search(x) and x not in out:
+                out.append(x if len(x) <= 260 else x[:257].rsplit(" ", 1)[0] + "…")
+    return out[:4]
 
 
 def keep_angle(slug, plan, spec):
@@ -506,7 +525,7 @@ def review_notes(slug, spec):
                "\"<the things in the order, counted as they stand in the picture, at most 14 words>\", \"match\": \"match, mismatch or unknown\", \"point\": \"kept or lost\"}. Count first, then judge: \"lost\" when the "
                "difference hides or changes what the picture was there to teach. Also \"lost\": a counted ratio a reader would take for a statistic that no fact gives. "
                "Compare each slide's picture with its line and count what can be counted. Differences that still tell the same fact are fine and are not "
-               "named. A picture is WRONG when a missing or miscounted thing makes it tell another fact, contradicts a figure on the slide, or loses the one change it was there "
+               "named. A thing cut off by the edge of its frame, so that it can no longer be told, counts as missing. A picture is WRONG when a missing or miscounted thing makes it tell another fact, contradicts a figure on the slide, or loses the one change it was there "
                "to show. " + ("The post has had all its corrected pictures: name no other." if again >= picture_limits.AGAIN_POST else
                f"Name at most {picture_limits.AGAIN_POST - again}, the worst first, among your fixes, as {{\"slide\": n, \"change\": \"Regenerate the picture with <what has to stand in it, counted, and where>\"}}. "
                "A wrong word or figure comes before a wrong picture."), *out]
@@ -526,6 +545,9 @@ def review_notes(slug, spec):
     odd += repeats_cover(slug, slides) + drawn_unsaid(slides)
     if odd:
         out += ["", "## Lines code found that need a fix", *odd]
+    if said := limits_said(slug):
+        out += ["", "## What the source says its own figures do not show", "Where a slide prints a figure that one of these limits, and no slide says so, that is a fix: its body line takes the limit in at most "
+                "14 plain words, in place of its weakest line.", *(f"- {x}" for x in said)]
     said = ROOT / "studio/carousels" / slug / "cover-strategy.md"
     left = [x.strip() for x in said.read_text().splitlines() if re.match(r"CHECK\b", x.strip())] if said.is_file() else []
     if left:

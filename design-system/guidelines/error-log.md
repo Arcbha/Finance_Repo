@@ -4210,3 +4210,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-29-v4 slide 6 shows two suitcases, the right one half again as tall. It draws the average reported case (₹5.4 crore against ₹3.8 crore, worked out from the slide's own figures); the slide prints only totals 14 % apart.
 - Rule: when an order compares sizes for an average, a share or a "per" and the slide never says that word, the review is told and may print it.
 - Check: engine/test_overnight_fixes.py. Offline only until the next build.
+
+## E-630 · 2026-12-30 · The source's own limits never reached a slide
+- Symptom: "do not represent actual losses" and "may not be comparable with earlier years" stood in the article of evening-2026-12-29-v4 and in no fact, so slides 2 and 5 could not carry them (Codex's second audit, point 1).
+- Rule: code takes the sentences in which a source limits its own figures (at most four) to the planner and the review; tax collected is never told as the gain. Posts of switch 36 (plan) and 30 (review) only.
+- Check: engine/test_overnight_fixes.py. Unproven until the next build.
+
+## E-631 · 2026-12-30 · The 80 px exception covered every text on the cover
+- Symptom: an 80 px context line beside a 96 px headline passed the ladder on a post of switch 32.
+- Rule: the exception holds only while the largest text of the cover is itself under the ladder's heading size. Also: a thing cut off by its frame counts as missing in the picture review.
+- Check: engine/test_overnight_fixes.py.

@@ -1348,6 +1348,8 @@ def shot_text(slides):
 def ladder_problems(items, least=None):
     """least: the smallest headline a cover may carry besides the ladder's own (art_direction.least_headline)"""
     bad, heroes = [], set()
+    if least and max((round(x["px"]) for x in items), default=0) >= TYPE_TIERS["heading"] - 3:
+        least = None                        # the headline stands on the ladder: nothing smaller beside it takes the exception (E-631)
     for x in items:
         px = round(x["px"])
         if px >= 118:
