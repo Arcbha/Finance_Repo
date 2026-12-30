@@ -4271,3 +4271,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: the veil's colour was the nearest approved token by role, and the coloured word was checked before the panel was final.
 - Rule: a veil takes the picture's own hue (black and white allowed), a panel stays an approved token and never plain black or white, and the coloured word is measured again on the final ground.
 - Check: engine/test_cover_place.py.
+
+## E-641 · 2026-12-30 · Trillion beside crore, a cutoff without its date, a one-year rule without its shares
+- Symptom: midday-2026-12-30-v2 set ₹1.81 trillion beside ₹18,561 crore (a tenfold rise nobody can see), said "stopped years before recent years' counts" where the source gives 31 May 2021 and 30 November 2026, and told a rule for listed shares as a rule for every sale.
+- Rule (switch 33): rupees of one post stand in one measure (₹1 trillion = ₹1 lakh crore), only when its confirmed facts mix them, with the source's words kept in `as_written`; a sentence in which the source limits its figures by a date is a fact of its own;
+  a holding period of one year names the shares or funds it covers. A chart of periods runs from the earliest on the left (switch 37). A cover whose picture fills the page is not measured against the palette's first ground, only against its picture.
+- Check: engine/test_source_notes.py, engine/test_open_direction.py.

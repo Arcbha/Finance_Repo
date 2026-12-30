@@ -260,7 +260,7 @@ def ask_angle(slug):
     if not on(ANGLE, slug):
         return ""
     said = limits_said(slug)
-    return SURPRISE.replace("{{", "{").replace("}}", "}") + ("The source limits its own figures. The slide whose figure one of these touches says so in its dek or body, in a few words and without the limit's own dates or figures, and the slide "
+    return SURPRISE.replace("{{", "{").replace("}}", "}") + ("The source limits its own figures. The slide whose figure one of these touches says so in its dek or body, in a few words and " + (f"with the date that {' or '.join(dated(slug))} gives" if dated(slug) else "without the limit's own dates or figures") + ", and the slide "
                                                              "before the last answers what the reader may and may not conclude:\n" + "".join(f"- {x}\n" for x in said) if said else "")
 
 
@@ -271,12 +271,23 @@ LIMIT_SAID = re.compile(r"(?i)\b(?:not|never) (?:be )?(?:directly |strictly |ful
 def limits_said(slug):
     """the sentences in which the sources limit their own figures, at most four. "Do not represent actual losses" and "may not be comparable" both stood in the
     article of evening-2026-12-29-v4 and reached no fact, so no slide could keep them (E-630)"""
+    return [x for _, x in limits_from(slug)]
+
+
+def limits_from(slug):
+    """[(source id, sentence)]"""
     out = []
     for f in sorted((ROOT / "studio/carousels" / slug / "sources").glob("S*.md")):
         for x in re.split(r"(?<=[.!?])\s+", " ".join(f.read_text().split())):
-            if LIMIT_SAID.search(x) and x not in out:
-                out.append(x if len(x) <= 260 else x[:257].rsplit(" ", 1)[0] + "…")
+            if LIMIT_SAID.search(x) and x not in [y for _, y in out]:
+                out.append((f.stem, x if len(x) <= 260 else x[:257].rsplit(" ", 1)[0] + "…"))
     return out[:4]
+
+
+def dated(slug):
+    """the keys of the limits that stand in the facts with their dates (source_notes.py): a slide that needs one names its date"""
+    at = ROOT / "studio/carousels" / slug / "facts.json"
+    return [f["id"] for f in (json.loads(at.read_text()).get("facts") or [] if at.is_file() else []) if f.get("limits") and f.get("status") == "OK"]
 
 
 def keep_angle(slug, plan, spec):
@@ -435,6 +446,7 @@ def open_order(slug, opt, color):
     art["ref"] = [ref] if ref else []
     opt["approach"] = o["approach"] = ("hybrid" if o["approach"] == "direction" else o["approach"]) if ref else "direction"
     art["order"] = o
+    opt["inkOn"] = "picture"                              # the palette's first ground stands under no word of a picture that fills the page
     if isinstance(opt.get("coverTest"), dict):
         opt["coverTest"]["approach"] = o["approach"]
     if "shows" in lacks:

@@ -128,7 +128,7 @@ def shares(page):
 def test_a_data_page_is_drawn_to_scale_from_confirmed_facts():
     T = P.compose.tokens(COLOR, SLIDES[2], 3)
     page, _, labels = P.data("FY26 = 10,085; a year earlier = 23,707", FACTS, 3, SLIDES[2], SLIDES, T, COLOR)
-    assert shares(page) == pytest.approx([10085 / 23707, 1], abs=1e-4) and "10,085" in labels
+    assert shares(page) == pytest.approx([1, 10085 / 23707], abs=1e-4) and "10,085" in labels
     with pytest.raises(ValueError):
         P.data("FY26 = 10,085; a year earlier = 33,707", FACTS, 3, SLIDES[2], SLIDES, T, COLOR)
 
@@ -204,7 +204,7 @@ def test_bars_that_lie_down_keep_their_lengths():
     s = {**SLIDES[2], "setAs": "laid"}
     page, _, labels = P.data("FY26 = 10,085; a year earlier = 23,707", FACTS, 3, s, SLIDES, P.compose.tokens(COLOR, s, 3), COLOR)
     got = [float(x) for x in re.findall(r'data-bar="[\d.]+" style="[^"]*?width:([\d.]+)px', page)]
-    assert got[0] / got[1] == pytest.approx(10085 / 23707, abs=2e-3) and got[1] == 1080 and "10,085" in labels
+    assert got[1] / got[0] == pytest.approx(10085 / 23707, abs=2e-3) and got[0] == 1080 and "10,085" in labels
 
 
 def test_refused_figures_get_a_page_and_not_a_blank(monkeypatch):
@@ -223,3 +223,9 @@ def test_the_brief_tells_how_the_last_posts_were_built(monkeypatch):
     assert "2 numeral · 3 rail (documentary photograph of a)" in O.pages_line("x")
     monkeypatch.setattr(likeness, "ways", lambda root, p: {})
     assert O.pages_line("x") == ""
+
+
+def test_time_runs_from_left_to_right():
+    names = lambda *x: [g[0] for g in P.earliest_first([(n, "1", 1.0, "") for n in x])]  # noqa: E731
+    assert names("FY26", "a year earlier") == ["a year earlier", "FY26"] and names("previous year", "FY26") == ["previous year", "FY26"]
+    assert names("FY26", "FY17", "FY25") == ["FY17", "FY25", "FY26"] and names("airports built", "no flights") == ["airports built", "no flights"]

@@ -120,7 +120,7 @@ def problems(spec, color):
             lh = b.get("lineHeight", b.get("line_height"))
             if k == "claim" and isinstance(lh, (int, float)) and lh < 1.0:
                 out.append(f"{oid}: Spacing — claim line height {lh} < 1.0: its lines overlap")
-            if ground and isinstance(size, (int, float)):
+            if ground and isinstance(size, (int, float)) and o.get("inkOn") != "picture":          # set by art_direction.open_order: its ground is the bought picture, measured there (cover_place.settled)
                 need = 3.0 if size >= 96 else 4.5
                 for name in {b.get("ink") or "type", b.get("emph")} - {None}:
                     ink = rgb(cover_build.ink(color, name)) if cover_build.ink(color, name) else None

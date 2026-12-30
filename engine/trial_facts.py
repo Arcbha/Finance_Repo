@@ -51,6 +51,9 @@ def run(slug: str, fresh: bool = False, urls: list | None = None, brief: str = "
         rows, count, enough = reserve_stories.fill(slug, rows, article)
     if more and article and sum(r.get("status") == "OK" for r in rows) <= need:      # one more than the least: five facts for six slides told two of them twice (E-384)
         rows = fact_pack.top_up(slug, rows, before, need + 1)
+    if post_budget.phase_on("33_attribution", slug):
+        import source_notes
+        rows = source_notes.settle(slug, rows)
     ok = [r for r in rows if r.get("status") == "OK"]
     rule = "printed in a fetched article (used as printed, attributed to it)" if article else "confirmed by two sources"
     if reserve and not enough:

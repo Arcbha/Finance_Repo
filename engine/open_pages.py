@@ -235,7 +235,7 @@ def data(rest, facts, n, s, slides, T, color):
     got = inner.pairs(rest)
     for label, _, number, unit in got:
         inner.stands(facts, label, number, unit)
-    got = one_measure(got)
+    got = earliest_first(one_measure(got))
     if not 2 <= len(got) <= 4 or len({g[3] for g in got}) != 1 or not max(g[2] for g in got):
         raise ValueError("a data page compares 2 to 4 figures of one unit")
     if any(len(g[0]) > 60 for g in got):
@@ -297,6 +297,20 @@ def one_measure(got):
     if len({g[3] for g in got}) > 1 and all(g[3] in CRORE for g in got):
         return [(label, figure, number * CRORE[unit], "₹ crore") for label, figure, number, unit in got]
     return got
+
+
+BEFORE = re.compile(r"(?i)\b(?:earlier|previous|last (?:year|fiscal)|year ago|before)\b")
+
+
+def earliest_first(got):
+    """time runs left to right: 10,085 standing left of the year before it, 23,707, looked like a rise on a slide that says "fell". Only where the labels
+    themselves say the order: every one a year, or two of which one is the earlier"""
+    years = [re.search(r"(?i)\b(?:FY\s?|fiscal )?((?:19|20)?\d\d)\b", g[0]) for g in got]
+    if all(years):
+        key = [int(y[1]) % 2000 if len(y[1]) == 4 else int(y[1]) for y in years]
+        return [g for _, g in sorted(zip(key, got), key=lambda x: x[0])]
+    past = [bool(BEFORE.search(g[0])) for g in got]
+    return got[::-1] if len(got) == 2 and past == [False, True] else got
 
 
 def part_whole(got, facts):

@@ -91,6 +91,12 @@ LIMITS = (
 )
 
 
+# "Short-term gains tax is charged on sales held one year or less" (midday-2026-12-30-v2 slide 5, E-641): true of listed shares, wrong of land, gold or unlisted shares
+HELD = re.compile(r"(?i)\b(?:held|hold(?:ing)?|own(?:ed|ing)?|sold|sales?|selling)\b[^.]*\b(?:within |over |than |up to |for )?(?:a|one|1|12|twelve)[- ](?:years?|months?)\b")
+COVERED = re.compile(r"(?i)\b(?:listed|equity|equities|shares?|stocks?|mutual funds?|units)\b")
+TAXED = re.compile(r"(?i)\b(?:short|long)-term\b|\bcapital gains?\b")
+
+
 def unlimited(slides, facts):
     """→ [(slide, line, why)]: a line that drops the word that limits its fact, where the fact itself never says the wider thing"""
     out = []
@@ -101,6 +107,7 @@ def unlimited(slides, facts):
             loose = [x for x in re.split(r"(?<=[.!?])\s+", held) if re.search(wide, x, re.I) and not (name == "tax collected" and re.search(keeps, x, re.I))]
             if re.search(fact, held, re.I) and not loose:
                 out += [(n, x, why) for x in sentences(s) if re.search(wide, x, re.I) and not re.search(keeps, x, re.I)]
+        out += [(n, x, "one year is the line for listed shares and equity funds, other assets have their own: name what it covers") for x in sentences(s) if TAXED.search(x) and HELD.search(x) and not COVERED.search(x)]
     return out
 
 
