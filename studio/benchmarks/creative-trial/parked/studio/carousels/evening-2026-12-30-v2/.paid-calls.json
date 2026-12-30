@@ -406,48 +406,10 @@
  "repair-round-f6827a425d3136bbc52a": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-30T16:16:39+00:00",
   "req": "build-20261230-213529-evening-2026-12-30-v2",
-  "attempt": "52787637675.1",
-  "reply": [
-   {
-    "1": {
-     "set": {
-      "claim": [
-       "Yes Bank stock",
-       "closes *below*",
-       "deal price"
-      ],
-      "dek": [
-       "SMBC will buy shares from Yes Bank at ₹22.1 each.",
-       "The stock rose 2.41% to ₹21.71."
-      ]
-     },
-     "why": "The cover now names the buyer and what is bought; the claim stays clear and within 9 words and the dek fits its line limits."
-    },
-    "5": {
-     "set": {
-      "dek": "Sumitomo Mitsui Banking Corp. will offer to buy public holders’ shares at the ₹22.1 deal price.",
-      "copy": [
-       "The offer covers up to 26% of Yes Bank’s share capital after it expands."
-      ]
-     },
-     "why": "The dek now gives the deal price and removes the unexplained 'set price'; the copy line is left as it is since it only explains the 26% figure and fits the word limits."
-    }
-   },
-   {
-    "input_tokens": 842,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 200,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "52787637675.1"
  },
  "repair-round-again-05ec273a44cd07428d74": {
   "step": "repair-round-again",
@@ -517,5 +479,37 @@
     }
    ]
   }
+ },
+ "repair-round-37608937e123aca206b9": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-30T16:45:08+00:00",
+  "req": "build-20261230-220952-evening-2026-12-30-v2",
+  "attempt": "52793895604.1",
+  "reply": [
+   {
+    "1": {
+     "set": {
+      "dek": [
+       "A buyer, SMBC, will pay ₹22.1 a share.",
+       "The stock rose 2.41% to ₹21.71."
+      ]
+     },
+     "why": "Names SMBC as the buyer in the dek so a newcomer need not wait for later slides."
+    }
+   },
+   {
+    "input_tokens": 446,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 64,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }
