@@ -37,19 +37,19 @@
       "B": {
         "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 1.2
+        "minutes": 0.7
       }
     },
     "tokens": {
-      "input": 8,
-      "output": 10693,
+      "input": 4,
+      "output": 6548,
       "cache_read": 0,
-      "cache_write": 33946,
-      "total": 44647
+      "cache_write": 18594,
+      "total": 25146
     },
-    "minutes": 1.2,
+    "minutes": 0.7,
     "failovers": 1,
-    "finished": "2026-12-30T16:17:56+00:00",
+    "finished": "2026-12-30T17:08:14+00:00",
     "kind": "evening"
   },
   "publish": "needs-repair",

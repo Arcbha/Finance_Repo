@@ -1,5 +1,5 @@
-PASS
-carousel evening-2026-12-30-v2 · 8 slides · colour marigold-violet-under-the-bar · 2026-12-30 16:18 UTC
+FAIL — 1 gate(s) · 0 refused, 1 pending review
+carousel evening-2026-12-30-v2 · 8 slides · colour marigold-violet-under-the-bar · 2026-12-30 17:07 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -22,7 +22,7 @@ carousel evening-2026-12-30-v2 · 8 slides · colour marigold-violet-under-the-b
 ◦ Palette rotation · neighbours share a ground: 3→4 · taste signal — fix it or say in notes.md why the post is better without it · no slide repeats a ground (ΔE < 25) + accent (ΔE < 20) of the last 5 posts or reels; neighbours' grounds differ (T17)
 ◦ Font rotation · no fonts.head · taste signal — fix it or say in notes.md why the post is better without it · one headline face per post, not used by the last 6 posts or 5 reels
 ✓ Type ladder · every slide on the house ladder (tag 28 · body 44 · heading 96 · one hero) · want only tag 28 / body 44 / heading 96 px + ONE hero size ≥ 118 per slide, measured inside the video slides too (engine/CAROUSEL.md)
-◦ Depth (not flat) · slide 1 flat 55% · cinema 3.34; slide 2 flat 68% · cinema 3.29; slide 3 flat 75% · cinema 1.09; slide 8 flat 85% · cinema 2.19 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
+◦ Depth (not flat) · slide 2 flat 68% · cinema 3.29; slide 3 flat 77% · cinema 1.16; slide 8 flat 85% · cinema 2.19 · taste signal — fix it or say in notes.md why the post is better without it · every slide ≤ 55 % one flat colour and cinema ≥ 1.6 (the reels' Netflix measure, studio/NETFLIX.md)
 ✓ Reader clarity · copy and market comparisons checked · want state the event, keep each figure in one place and label the comparison base
 ✓ Writing: named, one home, no gloss · every headline names a fact, each figure once, no dangling 'this', no glued definition · want every headline holds a name or a number (no mood metaphors), a figure lives on one slide, 'this/that' points at a named thing, a term is explained by what it did here, never as an '<X> is the …' sentence (editor 2026-12-16, studio/COPY-LESSONS.md, E-105)
 ✓ Header band clear in art · slide pictures leave the wordmark band to the chrome · want a slide's picture prints nothing in the top 124 px (edge ink ≤ 1.8%): the chrome draws the one wordmark (SLIDE-GRAMMAR)
@@ -86,8 +86,8 @@ carousel evening-2026-12-30-v2 · 8 slides · colour marigold-violet-under-the-b
 ✓ No SVG illustration · 8 slide source(s) scanned · no drawn figures · want pictures are pixels — the editor's art upscaled (engine/upscale.py), photos, archive prints, 3D, shaders; code draws only furniture (≤ 24 shapes, ≤ 40 canvas calls) and charts on `medium: chart` slides (editor 2026-12-01, BAD-VISUAL-VOCABULARY V-06)
 ✓ Caption · hook: Yes Bank shares rose, but they still closed below the price agreed for the transaction. · want carousel.json caption: first sentence ≤ 125 chars that makes the reader want the next line (tension, the number, you), then the story in plain lines, the save/share nudge, the one-line disclaimer; never sources, image/art credits, licence notes, paths or links (editor 2026-12-13)
 ✓ Fresh build · no slide pages · want page structure overlap ≤ 0.4 with each of the last 6 posts: write this post's slide pages from scratch, never from another post's build (E-077)
-✓ Composition echo · closest evening-2026-12-29-v3 0.721 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
-✓ Sameness review · PASS · 10 elements, none resting (3 resting) · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
+✓ Composition echo · closest evening-2026-12-29-v3 0.731 · want measured, no words: body slides' composition vs the last 5 posts — top-3 mean < 0.75, no pair ≥ 0.86 (rotate layout and medium)
+◌ Sameness review · no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record) · pending end stage — do it once every ✗ gate passes, not before · want the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back
 ✓ No sound · video slides carry a silent track only · want no music or sound in a carousel: the editor adds music in Instagram (editor 2026-11-29); video slides keep a SILENT track so the share sheet accepts them
 ✓ End hold · every video slide ends on a held last frame (≥ 2.5 s) · want Instagram loops: the full frame stays readable before the loop
 ✓ End card clean · brand only · want no third-party marks

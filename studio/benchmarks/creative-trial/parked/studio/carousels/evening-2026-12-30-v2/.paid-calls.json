@@ -446,11 +446,11 @@
  "recheck-470fa9be742b3cbc5e16": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-30T16:17:34+00:00",
   "req": "build-20261230-213529-evening-2026-12-30-v2",
   "attempt": "52787637675.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"Yes Bank's board approved a proposal for Japan's Sumitomo group, through its banking arm SMBC, to take majority ownership, and the stock closed at ₹21.71, just below the ₹22.1 deal price.\",\"why\":\"SMBC plans to put fresh capital into Yes Bank in return for new shares and to offer to buy shares from eligible public shareholders, though the slides do not say why the market price stayed below the deal price.\",\"soWhat\":\"If I am an eligible Yes Bank shareholder, I may get a chance to sell to SMBC, and SMBC appointees are set to hold most board seats.\",\"confusions\":[{\"slide\":1,\"line\":\"SMBC will buy shares from Yes Bank at ₹22.1 each.\",\"why\":\"The cover does not say who SMBC is, so a newcomer has to guess it is the buyer behind the deal until later slides explain it.\"},{\"slide\":5,\"line\":\"The offer covers up to 26% of Yes Bank’s share capital after it expands.\",\"why\":\"It is unclear what 'it expands' means. I had to guess that the share capital grows because new shares are issued to SMBC.\"}],\"repeats\":[],\"score\":3}",
@@ -483,27 +483,40 @@
  "repair-round-37608937e123aca206b9": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-30T16:45:08+00:00",
   "req": "build-20261230-220952-evening-2026-12-30-v2",
-  "attempt": "52793895604.1",
+  "attempt": "52793895604.1"
+ },
+ "repair-round-eb411046d98c07a363b4": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-30T17:06:35+00:00",
+  "req": "build-20261230-222856-evening-2026-12-30-v2",
+  "attempt": "52797290200.1",
   "reply": [
    {
     "1": {
      "set": {
+      "claim": [
+       "Yes Bank stock",
+       "closes *below*",
+       "deal price"
+      ],
       "dek": [
-       "A buyer, SMBC, will pay ₹22.1 a share.",
-       "The stock rose 2.41% to ₹21.71."
+       "SMBC, a Japanese bank, will buy shares",
+       "at ₹22.1 each. The stock rose 2.41% to ₹21.71."
       ]
      },
-     "why": "Names SMBC as the buyer in the dek so a newcomer need not wait for later slides."
+     "why": "Introduces SMBC as a Japanese bank in the dek while keeping both prices and the 2.41% rise."
     }
    },
    {
-    "input_tokens": 446,
+    "input_tokens": 483,
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 384,
-    "output_tokens": 64,
+    "output_tokens": 88,
     "service_tier": "standard",
     "output_tokens_details": {
      "thinking_tokens": 0,
@@ -511,5 +524,50 @@
     }
    }
   ]
+ },
+ "recheck-495a0de77a0b4a87acff": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-30T17:07:25+00:00",
+  "req": "build-20261230-222856-evening-2026-12-30-v2",
+  "attempt": "52797290200.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Yes Bank's stock rose 2.41% to ₹21.71 on Wednesday but still closed below the ₹22.1 a share set in the Japanese group SMBC's deal to buy into the bank.\", \"why\": \"The slides show the close is below because ₹21.71 is less than ₹22.1, and give no reason why the market priced it lower; the deal itself brings Yes Bank fresh money and gives SMBC a larger stake.\", \"soWhat\": \"As an investor, I see that the market price is still slightly under the deal price, and that eligible public shareholders will get an offer to sell shares to SMBC.\", \"confusions\": [{\"slide\": 3, \"line\": \"The transaction price belongs to Sumitomo Mitsui Financial Group’s stake proposal\", \"why\": \"\\\"Transaction price belongs to\\\" a \\\"stake proposal\\\" is stiff wording, and I had to work out that it just means the ₹22.1 deal price named on the cover.\"}], \"repeats\": [{\"slides\": [2, 3], \"figure\": \"Board approval of the stake proposal\", \"why\": \"Slide 2 already says the board backed and approved the proposed stake, and slide 3 says it again with nothing new.\"}, {\"slides\": [3, 3], \"figure\": \"Close below ₹22.1\", \"why\": \"The third bullet only restates the slide 3 headline, and the first two bullets already show it.\"}], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"30 December\",\"fact\":\"none\",\"ok\":true},{\"slide\":1,\"figure\":\"₹22.1\",\"fact\":\"F04\",\"ok\":true},{\"slide\":1,\"figure\":\"2.41%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":1,\"figure\":\"₹21.71\",\"fact\":\"F04\",\"ok\":true},{\"slide\":3,\"figure\":\"₹21.71\",\"fact\":\"F04\",\"ok\":true},{\"slide\":3,\"figure\":\"2.41%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":3,\"figure\":\"₹22.1\",\"fact\":\"F04\",\"ok\":true},{\"slide\":5,\"figure\":\"26%\",\"fact\":\"F03\",\"ok\":true}],\"fixes\":[{\"slide\":3,\"change\":\"Replace the repeated approval and below-price lines with what the deal does to SMBC's role.\",\"set\":{\"dek\":\"The deal price comes from Sumitomo Mitsui Financial Group’s plan to raise its stake.\",\"body\":[\"Stock closed at ₹21.71 on Wednesday, up 2.41%.\",\"Deal price set at ₹22.1 per share.\",\"SMBC, its banking arm, would become Yes Bank’s promoter, or controlling owner.\"]}},{\"slide\":2,\"change\":\"Say the board approved a proposal, since the stake has yet to be raised.\",\"set\":{\"dek\":\"Japan’s Sumitomo Mitsui Financial Group owns 24.9%. The board approved a proposal for majority ownership.\"}}],\"clearer\":[],\"question\":{\"slide\":3,\"understood\":true,\"missing\":\"none\",\"kind\":\"minor\"},\"slide3\":\"Purple and marigold posts, cropped with no rule visible, sit between fully readable bullets and follow line.\",\"pictures\":[{\"slide\":1,\"saw\":\"One woman reaching up, one level bar, clear small gap above fingertips\",\"match\":\"match\",\"point\":\"kept\",\"borrowed\":\"clear\"},{\"slide\":3,\"saw\":\"Two posts, left cut by frame, right slightly lower, no rule\",\"match\":\"mismatch\",\"point\":\"lost\"}],\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 3 repeats the cover without adding anything, and slide 2 overstates what the board approved.\"},\"freshness\":{\"elements\":[\"two upright bevelled posts side by side, middle picture band\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The paired posts show no resting element and do not repeat anything on the recent sheet.\"},\"picture_choice\":[{\"slide\":3,\"keep\":\"new\",\"why\":\"The first shows both posts reaching the rule, wrongly suggesting the close matched the deal price.\"}]}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.0,
+       "account": "main",
+       "outcome": "limited"
+      },
+      {
+       "tokens": {
+        "input": 4,
+        "output": 6548,
+        "cache_read": 0,
+        "cache_write": 18594,
+        "total": 25146
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.7,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

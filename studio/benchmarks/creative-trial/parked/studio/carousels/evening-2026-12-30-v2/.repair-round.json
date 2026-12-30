@@ -1,74 +1,40 @@
 {
- "at": "2026-12-30T16:17:32+00:00",
- "req": "build-20261230-213529-evening-2026-12-30-v2",
- "attempt": "52787637675.1",
+ "at": "2026-12-30T17:07:23+00:00",
+ "req": "build-20261230-222856-evening-2026-12-30-v2",
+ "attempt": "52797290200.1",
  "asked": true,
  "stages": {
-  "loop": {
-   "status": "done",
-   "blocked": [
-    1
-   ],
-   "fixed": [],
-   "left": [
-    {
-     "owner": "animation",
-     "slide": 1,
-     "what": "the picture was reframed or restyled [cover put back:   review studio/posters/evening-2026-12-30-v2-cover/loop-strip.jpg at phone size: is it the named action — \"The wide dupatta, about a quarter of the picture, billows and settles in a slow, steady wind]",
-     "drop": []
-    }
-   ],
-   "asked": false,
-   "retry": false,
-   "seen": {
-    "01.png": "c7baa14577bb90ad60bdeb2e70a7fd8709da1c14bc5ae6986cb92784f2b325c0",
-    "02.png": "b77b597f23862c3f9d168636b29d98a37450cbbc2adff08534880b2a9c0b3e47",
-    "03.png": "eced7bc33da45034c0385de83796fd1ffae286d7abad75bff8b347b18feb543a",
-    "04.png": "bd76e18a1b12fe9bcf9695fde4c81709964af1e0a2d256174e27e133bdb44ade",
-    "05.png": "02db9f8654c62cedc273ba65afba03fe23a59755a99b574efc32cb50a389aa69",
-    "06.png": "635928eb581acdaec16760b6aabc0c9a8edc964a7b45c6ec035f6df1d53f9319",
-    "07.png": "609ba5077fc32185d3088f5aa1dd654781af9d47f36f2dedacb0da48cda063d1",
-    "08.png": "f3a9f3181e6a550daab86e63a974d1b2212362e3520da7b910c563d10624c079"
-   },
-   "pictures": [],
-   "clips_refused": "the picture was reframed or restyled"
-  },
   "review": {
    "status": "done",
    "blocked": [
     1,
-    2,
     3,
-    4,
-    5,
-    7
+    5
    ],
    "fixed": [
-    "slide 2: rows rewritten in the review's own words",
-    "slide 3: dek, bullets rewritten in the review's own words",
-    "slide 4: copy rewritten in the review's own words",
     "slide 5: copy rewritten in the review's own words",
-    "slide 7: dek, bullets rewritten in the review's own words",
-    "slide 1: cover claim: “Yes Bank shares close below deal price” → “Yes Bank stock closes below deal price”; dek: “The stock rose 2.41% to ₹21.71. The transaction price is ₹22.1 a share.” → “SMBC will buy shares from Yes Bank at ₹22.1 each. The stock rose 2.41% to ₹21.71.”",
-    "slide 5: dek rewritten"
+    "slide 1: cover dek: “SMBC will buy shares from Yes Bank at ₹22.1 each. The stock rose 2.41% to ₹21.71.” → “SMBC, a Japanese bank, will buy shares at ₹22.1 each. The stock rose 2.41% to ₹21.71.”",
+    "slide 3: a new picture"
    ],
    "left": [],
    "asked": true,
    "retry": true,
    "seen": {
-    "01.png": "c7baa14577bb90ad60bdeb2e70a7fd8709da1c14bc5ae6986cb92784f2b325c0",
-    "02.png": "b77b597f23862c3f9d168636b29d98a37450cbbc2adff08534880b2a9c0b3e47",
-    "03.png": "eced7bc33da45034c0385de83796fd1ffae286d7abad75bff8b347b18feb543a",
-    "04.png": "bd76e18a1b12fe9bcf9695fde4c81709964af1e0a2d256174e27e133bdb44ade",
-    "05.png": "02db9f8654c62cedc273ba65afba03fe23a59755a99b574efc32cb50a389aa69",
+    "01.png": "ecf30a9d9d9e8a43aff673babfab15440670db44a420ac27089fe1e96339b840",
+    "02.png": "c3688d828435809f01c84caec658d0f67861e8cf6cdc82b450ac02d5be674c23",
+    "03.png": "7aeddb82c118ef0d1908554d9d642e0621284a02346e23b2b7b237f78911bfb9",
+    "04.png": "1bf8d1967a1c16b37c8bcaa2fbcc88d0a7409aa4d816ad7dd1e1803156cbbacf",
+    "05.png": "4b826cffb8ea94179718fbce590a0cee29e45458a7f03441519a01c16abb8f89",
     "06.png": "635928eb581acdaec16760b6aabc0c9a8edc964a7b45c6ec035f6df1d53f9319",
-    "07.png": "609ba5077fc32185d3088f5aa1dd654781af9d47f36f2dedacb0da48cda063d1",
+    "07.png": "6f0c0d36234f42bd2f3017441690e9d0fc9658c812dde05f565e6a5982200011",
     "08.png": "f3a9f3181e6a550daab86e63a974d1b2212362e3520da7b910c563d10624c079"
    },
-   "pictures": []
+   "pictures": [
+    3
+   ]
   }
  },
  "bought": [
-  "clip"
+  "picture-3"
  ]
 }

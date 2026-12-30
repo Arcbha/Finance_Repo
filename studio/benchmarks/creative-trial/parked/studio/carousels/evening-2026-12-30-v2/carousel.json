@@ -5,14 +5,14 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F04",
-      "dek": "SMBC will buy shares from Yes Bank at ₹22.1 each. The stock rose 2.41% to ₹21.71.",
+      "dek": "SMBC, a Japanese bank, will buy shares at ₹22.1 each. The stock rose 2.41% to ₹21.71.",
       "picture": {
         "subject": "Yes Bank branch exterior",
         "kind": "place",
         "why": "Shows the lender behind the share price, with signage out of frame."
       },
       "title": "Yes Bank stock closes below deal price",
-      "sub": "SMBC will buy shares from Yes Bank at ₹22.1 each. The stock rose 2.41% to ₹21.71.",
+      "sub": "SMBC, a Japanese bank, will buy shares at ₹22.1 each. The stock rose 2.41% to ₹21.71.",
       "fact": "F04 | Yes Bank's stock on BSE gained 2.41% on Wednesday, closing at ₹21.71 apiece, lower than the transaction price of ₹22.1 per share. | Yes Bank shareholders | S01 | — | OK · values +2.41% 01 04 1 2.41% 4 ₹21.71 ₹22.1",
       "layout": "centered-poster",
       "medium": "photo",
@@ -132,7 +132,7 @@
       },
       "blockFixed": true,
       "kicker": "Wednesday close",
-      "art": "Macro studio photograph, exactly level with the tops of the posts, very close. A straight unmarked steel rule lies level across the frame. The violet post on the left touches its underside. The marigold post on the right stands almost as tall and stops just short, with a thin sliver of light above it. Framing: Only the upper ends of two steel posts are seen; the rule runs out of the left and right sides. The scene fills the frame to every edge: A seamless pale aqua backdrop filling the frame to every edge. Light: Clean light from behind, so the thin gap glows. Surface: Brushed steel with fine machining lines. Exactly: The left post touches the rule; The right post is slightly shorter and does not touch it; The rule is level. Must be recognised at once: two posts of nearly equal height; a thin gap above the marigold post. The marigold post stands upright and nearly reaches the rule. The rule carries no marks or numbers. Wide picture that will be cut to a low strip: what matters lies in the middle 45 percent of the height. Colour: Backdrop pale aqua CDEFF2, left post violet 5A2A9C, right post marigold FFC02E, rule in dark steel. No people. No text, no letters, no numbers, no logos.",
+      "art": "Close view of the level bar: It returns as a steel rule on two posts, with a sliver of light above the shorter one. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Macro studio photograph, exactly level with the tops of the posts, very close. A straight unmarked steel rule lies level across the frame. The violet post on the left touches its underside. The marigold post on the right stands almost as tall and stops just short, with a thin sliver of light above it. Framing: Only the upper ends of two steel posts are seen; the rule runs out of the left and right sides. The scene fills the frame to every edge: A seamless pale aqua backdrop filling the frame to every edge. Light: Clean light from behind, so the thin gap glows. Surface: Brushed steel with fine machining lines. Exactly: The left post touches the rule; The right post is slightly shorter and does not touch it; The rule is level. Must be recognised at once: two posts of nearly equal height; a thin gap above the marigold post. The marigold post stands upright and nearly reaches the rule. The rule carries no marks or numbers. Wide picture that will be cut to a low strip: what matters lies in the middle 45 percent of the height. Colour: Backdrop pale aqua CDEFF2, left post violet 5A2A9C, right post marigold FFC02E, rule in dark steel. No people. No text, no letters, no logos.",
       "motif": "ticker board",
       "builtBy": "slide_build",
       "palette": {
@@ -146,7 +146,9 @@
         "context": "Yes Bank closes below the transaction price"
       },
       "followCarrier": "the level bar: It returns as a steel rule on two posts, with a sliver of light above the shorter one",
-      "artRefs": [],
+      "artRefs": [
+        "studio/posters/evening-2026-12-30-v2-cover/assets/seedream/option-a.png"
+      ],
       "artSize": "2048x1152",
       "composition": "bottom",
       "src": "studio/carousels/evening-2026-12-30-v2/build/slide-3.png",
@@ -198,7 +200,7 @@
         "at": "lower"
       },
       "seedreamAssets": [
-        "studio/carousels/evening-2026-12-30-v2/assets/seedream/evening-2026-12-30-v2-s3.png"
+        "studio/carousels/evening-2026-12-30-v2/assets/seedream/evening-2026-12-30-v2-s3-f06433.png"
       ]
     },
     {
@@ -311,7 +313,7 @@
       "dek": "Sumitomo Mitsui Banking Corp. will offer to buy shares from eligible public shareholders of Yes Bank.",
       "block": "para",
       "copy": [
-        "The offer covers up to 26% of Yes Bank’s share capital after it expands."
+        "The offer covers up to 26% of Yes Bank’s capital, including newly issued shares."
       ],
       "picture": {
         "subject": "Busy BSE trading hall with people placing orders",

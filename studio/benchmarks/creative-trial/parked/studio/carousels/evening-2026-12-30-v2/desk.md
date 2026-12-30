@@ -23,3 +23,16 @@ Why: Figures, date and names on slides 1 and 5 match the pack, and both pictures
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2026-12-30T17:08:16+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 4502220794f95bcd
+
+- Fix slide 3: Replace the repeated approval and below-price lines with what the deal does to SMBC's role.
+- Fix slide 2: Say the board approved a proposal, since the stake has yet to be raised.
+
+Why: Slide 3 repeats the cover without adding anything, and slide 2 overstates what the board approved.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes

@@ -1,0 +1,54 @@
+{
+ "3": {
+  "first": {
+   "art": "Macro studio photograph, exactly level with the tops of the posts, very close. A straight unmarked steel rule lies level across the frame. The violet post on the left touches its underside. The marigold post on the right stands almost as tall and stops just short, with a thin sliver of light above it. Framing: Only the upper ends of two steel posts are seen; the rule runs out of the left and right sides. The scene fills the frame to every edge: A seamless pale aqua backdrop filling the frame to every edge. Light: Clean light from behind, so the thin gap glows. Surface: Brushed steel with fine machining lines. Exactly: The left post touches the rule; The right post is slightly shorter and does not touch it; The rule is level. Must be recognised at once: two posts of nearly equal height; a thin gap above the marigold post. The marigold post stands upright and nearly reaches the rule. The rule carries no marks or numbers. Wide picture that will be cut to a low strip: what matters lies in the middle 45 percent of the height. Colour: Backdrop pale aqua CDEFF2, left post violet 5A2A9C, right post marigold FFC02E, rule in dark steel. No people. No text, no letters, no numbers, no logos.",
+   "seedreamAssets": [
+    "studio/carousels/evening-2026-12-30-v2/assets/seedream/evening-2026-12-30-v2-s3.png"
+   ],
+   "pictureOrder": {
+    "slide": 3,
+    "page": "",
+    "approach": "direction",
+    "medium": "Macro studio photograph",
+    "view": "Exactly level with the tops of the posts, very close",
+    "crop": "Only the upper ends of two steel posts are seen; the rule runs out of the left and right sides",
+    "setting": "A seamless pale aqua backdrop filling the frame to every edge",
+    "light": "Clean light from behind, so the thin gap glows",
+    "surface": "Brushed steel with fine machining lines",
+    "colour": "Backdrop pale aqua CDEFF2, left post violet 5A2A9C, right post marigold FFC02E, rule in dark steel",
+    "calm": "The even aqua backdrop above the rule",
+    "shows": "A straight unmarked steel rule lies level across the frame. The violet post on the left touches its underside. The marigold post on the right stands almost as tall and stops just short, with a thin sliver of light above it",
+    "relations": [
+     "The left post touches the rule",
+     "The right post is slightly shorter and does not touch it",
+     "The rule is level"
+    ],
+    "visible": [
+     "two posts of nearly equal height",
+     "a thin gap above the marigold post"
+    ],
+    "never": [
+     {
+      "implies": "the stock fell sharply",
+      "so": "the marigold post stands upright and nearly reaches the rule"
+     },
+     {
+      "implies": "an exact measured difference",
+      "so": "the rule carries no marks or numbers"
+     }
+    ],
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%",
+    "teaches": "The close was under the transaction price by a narrow margin, not a wide one",
+    "at": "lower"
+   },
+   "composition": "bottom",
+   "artRefs": [],
+   "artSize": "2048x1152"
+  },
+  "refused": "desk: Regenerate the picture with the left post touches the rule; the right post is slightly shorter and does not touch it; the rule is level; two posts of nearly equal height; a thin gap above the marigold post; nothing that suggests the stock fell sharply; nothing that suggests an exact measured difference; the last one showed two near-equal posts, one bar, marigold top almost touching it",
+  "kept": "new",
+  "why": "The first shows both posts reaching the rule, wrongly suggesting the close matched the deal price."
+ }
+}
