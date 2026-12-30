@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 import compose  # noqa: E402
+import word_parity  # noqa: E402
 
 PICTURE = {"bleed": "1280x1600", "rail": "1152x2048", "between": "2048x1152"}          # the pages that need a picture, and its size
 NONE = ("document", "numeral")
@@ -240,7 +241,7 @@ def data(rest, facts, n, s, slides, T, color):
         raise ValueError("a data page compares 2 to 4 figures of one unit")
     if any(len(g[0]) > 60 for g in got):
         raise ValueError("a label is too long to stand in the figures")
-    top = max(g[2] for g in got)
+    top, approved = max(g[2] for g in got), s
     told = [str(x.get("value") or "") for x in s.get("rows") or [] if isinstance(x, dict)]
     if s.get("block") == "rows" and told and all(any(t == g[1] for g in got) for t in told):
         s = {k: v for k, v in s.items() if k not in ("block", "rows")}
@@ -285,7 +286,10 @@ def data(rest, facts, n, s, slides, T, color):
                        f'<div data-bar="{number:g}" style="height:calc((100% - {head}px) * {number / top:.5f});min-height:4px;background:{T["accent"] if number == top else mix(T["ground"], T["accent"], .5)}"></div></div>' for i, (label, f, number, _) in enumerate(got))
         block = f'<div data-inner="columns" style="flex:1 0 {high - 120}px;display:flex;margin:0">{cols}</div>'
     text = f'<div class="cz-text"><div style="padding:32px 0 28px">{words}</div></div>'
-    return frame(n, len(slides), T, "data", text + block if not whole else block + text, s), T, [str(x) for g in got for x in (g[0], g[1])]
+    page, labels = frame(n, len(slides), T, "data", text + block if not whole else block + text, s), [str(x) for g in got for x in (g[0], g[1])]
+    if wrong := word_parity.page(approved, page, labels + [cap(g[0]) for g in got]):            # “FY21” for “FY21 long-term gains tax collections” is a loss, not a layout
+        raise ValueError("; ".join(wrong))
+    return page, T, labels
 
 
 CRORE = {"₹ crore": 1, "₹ lakh crore": 100_000, "₹ trillion": 100_000, "₹ billion": 100, "₹ million": .1, "₹ lakh": .01}
@@ -348,6 +352,8 @@ def make(kind, n, slides, color, d, src=None):
         if kind in PICTURE and not src:
             raise ValueError("its picture is missing")
         page, T = MAKE[kind](n, s, slides, compose.tokens(color, s, n), color, src, d)
+        if wrong := word_parity.page(s, page):              # a form is another setting of the same words, never an edit (E-646)
+            raise ValueError("; ".join(wrong))
         return page, None
     except ValueError as e:
         return None, str(e)

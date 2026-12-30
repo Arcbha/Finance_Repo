@@ -1,0 +1,77 @@
+NAMED EXAMPLES
+  banking 1 / basmati 1
+     before      shape 0.547  place 0.472  not the same
+     revision 1  shape 0.457  place 0.413  not the same  RETURNS: words at the foot left
+     revision 2  shape 0.338  place 0.014  not the same
+  airports 2 / tax 2
+     before      shape 0.580  place 0.622  not the same  RETURNS: page form band bottom
+     revision 1  shape 0.404  place 0.868  not the same  RETURNS: page form NUMERAL; busy and calm parts alike (0.87)
+     revision 2  shape 0.447  place 0.772  not the same  RETURNS: page form NUMERAL
+  tax 1 / tax 5
+     before      shape 0.622  place 0.612  not the same
+     revision 1  shape 0.313  place 0.472  not the same
+     revision 2  shape 0.294  place 0.255  not the same
+  airports 1 / tax 1
+     before      shape 0.694  place 0.373  not the same  RETURNS: words at the foot left
+     revision 1  shape 0.424  place 0.338  not the same  RETURNS: words at the head left
+     revision 2  shape 0.727  place 0.553  not the same  RETURNS: words at the head left
+  airports 1 / banking 1
+     before      shape 0.554  place 0.644  not the same
+     revision 1  shape 0.348  place 0.252  not the same
+     revision 2  shape 0.363  place -0.044  not the same
+  banking 1 / tax 1
+     before      shape 0.546  place 0.088  not the same
+     revision 1  shape 0.263  place 0.052  not the same
+     revision 2  shape 0.463  place -0.081  not the same
+  banking 2 / tax 5
+     before      shape 0.976  place 0.937  same page  RETURNS: page form SCALE; busy and calm parts alike (0.94)
+     revision 1  shape 0.433  place 0.556  not the same
+     revision 2  shape 0.411  place 0.110  not the same  RETURNS: page form SCALE
+  banking 4 / tax 7
+     before      shape 0.627  place 0.748  not the same  RETURNS: page form band top
+     revision 1  shape 0.226  place 0.901  same recipe  RETURNS: page form rail; busy and calm parts alike (0.90)
+     revision 2  shape 0.218  place -0.285  not the same  RETURNS: page form rail
+
+CONTROL: banking of revision 2, its six inner pages in another order and with red, green and blue exchanged and the light turned round, against itself
+  slide 2 found again as slide 5: shape 0.978  place 0.995  same page
+  slide 3 found again as slide 7: shape 0.960  place 0.991  same page
+  slide 4 found again as slide 2: shape 0.994  place 1.000  same page
+  slide 5 found again as slide 6: shape 1.000  place 1.000  same page
+  slide 6 found again as slide 3: shape 0.999  place 0.994  same page
+  slide 7 found again as slide 4: shape 0.994  place 0.999  same page
+
+ALL 216 INNER PAIRS OF DIFFERENT STORIES
+  before: mean shape 0.518, mean place 0.533; same page ['airports 7 / basmati 5', 'banking 2 / tax 5']; same recipe ['airports 6 / tax 7']; 17 pairs with busy and calm parts alike (0.80 up)
+       0.95  airports 6 / tax 7
+       0.94  banking 2 / tax 5
+       0.87  banking 5 / basmati 4
+       0.85  tax 6 / basmati 7
+       0.84  airports 6 / basmati 6
+       0.83  airports 7 / basmati 2
+       0.83  airports 7 / banking 5
+       0.83  tax 7 / basmati 6
+       0.83  airports 5 / basmati 5
+       0.83  airports 4 / tax 7
+       0.82  airports 4 / tax 4
+       0.82  banking 5 / tax 2
+       0.81  airports 7 / basmati 5
+       0.81  banking 4 / basmati 6
+       0.80  airports 4 / basmati 3
+       0.80  airports 3 / basmati 3
+       0.80  airports 5 / banking 5
+  revision 1: mean shape 0.431, mean place 0.415; same page []; same recipe ['banking 4 / tax 7']; 10 pairs with busy and calm parts alike (0.80 up)
+       0.90  banking 4 / tax 7
+       0.89  banking 7 / basmati 5
+       0.88  airports 4 / basmati 7
+       0.87  airports 2 / tax 2
+       0.84  airports 5 / tax 2
+       0.83  airports 4 / tax 7
+       0.82  banking 7 / tax 5
+       0.81  tax 7 / basmati 7
+       0.81  airports 5 / tax 4
+       0.80  banking 6 / tax 4
+  revision 2: mean shape 0.427, mean place 0.399; same page []; same recipe []; 4 pairs with busy and calm parts alike (0.80 up)
+       0.89  banking 7 / basmati 5
+       0.85  airports 5 / tax 2
+       0.81  airports 5 / tax 4
+       0.80  banking 6 / tax 4

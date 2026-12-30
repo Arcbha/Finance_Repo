@@ -4298,3 +4298,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: a wrong edition name, a request taken for one that had finished, one held back for the 07:00 edition, and finished slides not carried to the new machine.
 - Rule: `python3 studio/benchmarks/creative-trial/build.py check` says before a start whether it would be refused, doubled, held back or run without its parked post.
 - Check: engine/test_trial_preflight.py.
+
+## E-646 · 2026-12-30 · A new layout was shown with words the approved slide did not have
+- Symptom: Codex's review of the offline before/after grids found covers without "Crisil Ratings' forecast", "Reported in FY26" and the 18-of-97 line, and inner lines that differed. The covers' stand-in answers had no second line; the inner lines came from a parked copy older than the last repair.
+- Rule (switch 37): a page the engine sets is refused when a word of its slide is missing, torn or added; a cover on the planned cover's figure keeps whose forecast it is, that it was reported and its period: the plan's second line comes back, or the option is a fault. Before/after examples start from the final approved words and list each correction.
+- Check: engine/word_parity.py, engine/test_word_parity.py.
+
+## E-647 · 2026-12-30 · The same place came back under another name
+- Symptom: two photographed covers with their thing above and words at the foot left, and two giant figures at 0.83 in place, were "different" because medium, view or edges differed.
+- Rule: likeness.py names what returns (words in one part of the cover, one page form, busy and calm parts at 0.80 and up) beside its verdict, whatever the picture is called. With switch 37 a drawn page or a tall picture that returns to a recent post's place is set another way when a free one stands apart; nothing is rotated otherwise.
+- Check: engine/test_likeness.py.
+
+## E-648 · 2026-12-30 · A restored second line brought the black box back
+- Symptom: with "Crisil Ratings' forecast for this fiscal" under it, the rose basmati cover needed more than a 60 % wash and fell to a black panel.
+- Rule (switch 32): the last step before a panel is the picture falling off to dark or pale over its whole width towards the edge the words stand at.
+- Check: engine/test_cover_place.py.

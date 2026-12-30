@@ -107,6 +107,8 @@ def problems(spec, color):
     for o in (spec or {}).get("options") or []:
         oid = o.get("id", "?")
         blocks = {k: o.get(k) for k in ("label", "claim", "dek") if isinstance(o.get(k), dict)}
+        if o.get("leavesOut"):                               # set by art_direction.keeps_scope (switch 37)
+            out.append(f"{oid}: Meaning — its words leave out {', '.join(o['leavesOut'])}")
         for k in ("claim", "dek"):
             if not blocks.get(k) or not _lines(blocks[k]):
                 out.append(f"{oid}: Missing content — no {k}")

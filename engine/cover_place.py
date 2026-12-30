@@ -363,18 +363,28 @@ def near_token(ground, o, color, kinds, least=None, soft=False):
     return min(fit, key=dist) if fit else None
 
 
-def washed(im, boxes, hexed, strength):
+def washed(im, boxes, hexed, strength, blur=None):
     """the picture under a soft wash: the words' own shape, spread wide, so no edge shows. The page draws the same with a CSS blur"""
     from PIL import Image, ImageDraw, ImageFilter
     m = Image.new("L", (W // 2, H // 2), 0)
     d = ImageDraw.Draw(m)
     for x, y, w, h in boxes:
         d.rectangle((x // 2, y // 2, (x + w) // 2, (y + h) // 2), fill=round(255 * strength))
-    m = m.filter(ImageFilter.GaussianBlur(BLUR / 2)).resize((W, H))
+    m = m.filter(ImageFilter.GaussianBlur((blur or BLUR) / 2)).resize((W, H))
     return Image.composite(Image.new("RGB", (W, H), rgb(hexed)), im, m)
 
 
 BLUR, SPREAD = 26, 40
+DUSK, FALL = 0.72, 80          # the last step before a panel: the picture itself darkens or pales towards the edge the words stand at, over its whole width
+
+
+def dusk(boxes):
+    """a strong wash in the shape of the words is a box with soft edges. Where they stand at the head or the foot it is drawn as light falling off to that edge (E-648)
+    → the one box, or [] for words in the middle of the page"""
+    top, foot = min(b[1] for b in boxes), max(b[1] + b[3] for b in boxes)
+    if foot < H * .52:
+        return [(-3 * FALL, -3 * FALL, W + 6 * FALL, foot + 4 * FALL)]
+    return [(-3 * FALL, top - FALL, W + 6 * FALL, H - top + 4 * FALL)] if top > H * .48 else []
 
 
 def wash_boxes(o, kinds):
@@ -476,18 +486,21 @@ def place(option, picture, color, position=None, between_sizes=False):
     lost = [k for k in have if not reads(base, o[k], k, hexed[k])]
     token = near_token(base, o, color, lost, soft=True)
     if token:
-        for strength in WASH:
-            g = Ground(washed(im, wash_boxes(o, lost), token, strength))
+        for strength, shape, blur in [(s, list, None) for s in WASH] + [(DUSK, dusk, FALL)]:
+            if not (under := shape(wash_boxes(o, lost))):
+                continue
+            g = Ground(washed(im, under, token, strength, blur))
             got = search([g])
             if got:
                 trial = copy.deepcopy(o)
                 settle_into(trial, got[1], got[3], note := [])
-                boxes = wash_boxes(trial, lost)
-                g2 = Ground(washed(im, boxes, token, strength))
+                if not (boxes := shape(wash_boxes(trial, lost))):
+                    continue
+                g2 = Ground(washed(im, boxes, token, strength, blur))
                 inks = {k: cb.ink(color, trial[k].get("ink") or ("type_soft" if k == "label" else "type")) for k in have}
                 if all(reads(g2, trial[k], k, inks[k]) for k in have):
-                    trial["wash"] = {"color": token, "strength": strength, "boxes": boxes}
-                    return trial, note + [f"a soft wash ({strength:.0%}) behind the {' and the '.join(lost)}"] + emphasis(trial, g2, color)
+                    trial["wash"] = {"color": token, "strength": strength, "boxes": boxes, **({"blur": blur} if blur else {})}
+                    return trial, note + [f"the picture falls off ({strength:.0%}) towards the edge where the words stand" if blur else f"a soft wash ({strength:.0%}) behind the {' and the '.join(lost)}"] + emphasis(trial, g2, color)
     return None, []
 
 
@@ -571,7 +584,7 @@ def page(o, color, art_src, title):
     if w := o.get("wash"):
         rows = "".join(f'<i style="position:absolute;left:{x}px;top:{y}px;width:{a}px;height:{b}px;background:{w["color"]}"></i>' for x, y, a, b in w["boxes"])
         # the boxes are opaque inside one layer, so where two overlap the wash is not stronger
-        under = f'<div data-static style="position:absolute;inset:0;opacity:{w["strength"]};filter:blur({BLUR}px)">{rows}</div>'
+        under = f'<div data-static style="position:absolute;inset:0;opacity:{w["strength"]};filter:blur({w.get("blur") or BLUR}px)">{rows}</div>'
     if under:
         i = t.index('<div class="', t.index("<main>"))
         t = t[:i] + under + "\n  " + t[i:]

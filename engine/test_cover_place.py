@@ -107,3 +107,16 @@ def test_lines_break_with_names_whole_and_no_small_word_at_the_end():
     best = min(cp.breaks(["The deal covers a list of", "service areas in Europe"], 44, "dek", 420)[0:], key=lambda r: r[0] or 9)[1]
     assert not any(line.split()[-1].lower() in cp.WEAK for line in best[:-1])
     assert any("Karur Vysya" in line for line in rows[0])
+
+
+def test_a_strong_wash_is_the_picture_falling_off_never_a_smudge_round_the_words(tmp_path):
+    """E-648: the restored second line of a rose cover brought its black box back. The picture darkens over its whole width to the edge the words stand at"""
+    at = cp.dusk([(20, 830, 800, 380), (20, 1150, 700, 130)])
+    assert at[0][0] < 0 and at[0][0] + at[0][2] > cp.W and at[0][1] + at[0][3] > cp.H and at[0][1] < 830
+    head = cp.dusk([(20, 150, 800, 300)])
+    assert head[0][1] < 0 and 450 < head[0][1] + head[0][3] < cp.H and cp.dusk([(20, 500, 800, 350)]) == []
+    o = option()
+    o["wash"] = {"color": "#000000", "strength": cp.DUSK, "boxes": at, "blur": cp.FALL}
+    assert f"blur({cp.FALL}px)" in cp.page(o, COLOR, "art.png", "t")
+    o["wash"].pop("blur")
+    assert f"blur({cp.BLUR}px)" in cp.page(o, COLOR, "art.png", "t")

@@ -138,7 +138,8 @@ def recent_covers(slug):
         o = next((x for x in spec.get("options") or [] if x.get("id") == (poster.get("chosenOption") or spec.get("chosen"))), {})
         order = (o.get("art") or {}).get("order") or {}
         if order.get("medium"):
-            rows.append({"post": p, **{k: str(order.get(k) or "") for k in ("medium", "view", "shows")}, "ground": next((r.get("ground") for r in reg.get(p, []) if r.get("slide") == 1), "")})
+            import likeness
+            rows.append({"post": p, "words": likeness.ways(ROOT, p).get(1, {}).get("words", ""), **{k: str(order.get(k) or "") for k in ("medium", "view", "shows")}, "ground": next((r.get("ground") for r in reg.get(p, []) if r.get("slide") == 1), "")})
         else:
             unread.append(p)
     return rows, unread
@@ -152,7 +153,7 @@ def covers_line(slug):
         return ""
     cut = lambda s, n: " ".join(s.split()[:n])  # noqa: E731
     return ("- RECENT COVERS that won. Hold BOTH options against each of these, not only against each other:\n"
-            + "".join(f"  · {cut(r['medium'], 9)} | {cut(r['view'], 9)} | {cut(r['shows'], 16)}…" + (f" | ground {r['ground']}" if r["ground"] else "") + "\n" for r in rows)
+            + "".join(f"  · {cut(r['medium'], 9)} | {cut(r['view'], 9)} | {cut(r['shows'], 16)}…" + (f" | ground {r['ground']}" if r["ground"] else "") + (f" | words at the {r['words']}" if r.get("words") and is_open(slug) else "") + "\n" for r in rows)
             + "  Each option tells its story in another way than they do, and differs from each in at least two of medium, view, scale and where the picture stands. A new object in the "
               "same kind of staged scene is no difference, and a ground of the same colour family is seen as the same post. Where the story is truly best told their way, keep it and say so in that option's \"why\". "
               "Facts and readable words come first.\n")
@@ -406,6 +407,7 @@ def answer(reply, slug):
             art["ref"] = [r for r in art["ref"] if r not in wrong]
             done.append(f"{opt.get('id')}: {', '.join(wrong[r] for r in gone)} does not suit {row['creative']}: the story leads, nothing is sent")
         if is_open(slug):                                  # either option may borrow a technique, and says where it will be seen
+            done += keeps_scope(slug, opt)
             done += open_order(slug, opt, color)
             continue
         approach = next((x for x in (wanted, *may) if x in may and x not in used), may[0])
@@ -430,6 +432,32 @@ def answer(reply, slug):
             done.append(f"{opt.get('id')}: its words leave no clear room for the picture: they may cover the subject")
         art["prompt"] = orders.text(o, color, orders.own_ground(color, opt.get("id")) or ground(color, 1), space)
     return done
+
+
+def keeps_scope(slug, opt):
+    """a cover on the planned cover's figure keeps whose forecast it is, that it was reported, and the period compared. The plan's own second line, which the desk
+    has passed, comes back for one that dropped them; what even that does not give is a fault of the option (cover_quality.problems), never a silent loss (E-646)"""
+    import word_parity
+    at = ROOT / "studio/carousels" / slug / "carousel.json"
+    planned = (json.loads(at.read_text()).get("slides") or [{}])[0] if at.is_file() else {}
+    opt.pop("leavesOut", None)
+    lost, line, claim = word_parity.scope(planned, opt), " ".join(str(planned.get("dek") or "").split()), opt.get("claim")
+    if not lost or not isinstance(claim, dict):
+        return []
+    rows = [""]
+    for w in line.split():
+        rows = rows[:-1] + [f"{rows[-1]} {w}".strip()] if len(rows[-1]) + len(w) < 40 else rows + [w]
+    size, tall = claim.get("size") or 96, len(claim.get("lines") or [])
+    old = opt.get("dek") if isinstance(opt.get("dek"), dict) else {"x": claim.get("x", 60), "y": round(claim.get("y", 200) + tall * size * (claim.get("lineHeight") or 1.04) + 40), "w": claim.get("w", 960), "size": 44, "ink": claim.get("ink") or "type"}
+    new = {**opt, "dek": {**{k: v for k, v in old.items() if k != "emph"}, "lines": rows}}
+    left = word_parity.scope(planned, new)
+    if line and len(left) < len(lost):
+        opt["dek"] = new["dek"]
+    else:
+        left = lost
+    if left:
+        opt["leavesOut"] = left
+    return [f"{opt.get('id')}: its words left out {', '.join(lost)}" + (f": the plan's second line stands there: “{line}”" if opt.get("dek") == new["dek"] else "")]
 
 
 def open_order(slug, opt, color):
@@ -1027,9 +1055,10 @@ def pages_now(slug, nums=None):
     return out
 
 
-def turn_scales(slug, others):
+def turn_scales(slug, others, forms=None):
     """a page of bars that stands as a recent post's page does is set in another arrangement: upright, or under its words. Measured on the drawn page, free.
-    others: {post: [descriptor]} → what was done. Slide 5 of midday-2026-12-30-v2 stood at 0.98 beside slide 2 of evening-2026-12-29-v4 (E-638)"""
+    others: {post: [descriptor]}, forms: {post: [(page form, likeness.place)]} → what was done. With switch 37 a page of the same form whose busy and calm parts stand as
+    a recent one's is turned too, whatever its colours: light words on deep and dark words on pale read 0.40 by edges and are one page to a reader (E-647). Slide 5 of midday-2026-12-30-v2 stood at 0.98 beside slide 2 of evening-2026-12-29-v4 (E-638)"""
     d = ROOT / "studio/carousels" / slug
     at = d / "carousel.json"
     if not (on(INNER, slug) and at.is_file() and others):
@@ -1040,17 +1069,26 @@ def turn_scales(slug, others):
     import vary
     spec, done = json.loads(at.read_text()), []
     near = lambda v: max(((float(v @ b), p) for p, bs in others.items() for b in bs), default=(0, ""))  # noqa: E731
+    import likeness
+    twins = lambda n, form: max(((float(likeness.place(d / f"build/slide-{n}.png") @ at_), p) for p, bs in (forms or {}).items() for f, at_ in bs if f == form), default=(0, ""))  # noqa: E731
     keep = {f: f.read_bytes() for f in (d / "build").glob("slide*") if f.is_file()}
     try:
         for n, s in enumerate(spec["slides"], 1):
+            form = s.get("drawn") or (s.get("pictureOrder") or {}).get("page")
             ways = [("scaleAs", how) for how in inner_slides.AS] if s.get("drawn") == "SCALE" else []
             if is_open(slug):
                 import open_pages
                 ways = [("setAs", how) for how in open_pages.AS.get({"SCALE": "columns", "DOCUMENT": "document", "NUMERAL": "numeral"}.get(s.get("drawn"), ""), ())] + ways
+                if form == "rail" and not s.get("railAt"):     # the tall picture at the other side: free, the same picture, the same words
+                    ways = [("railAt", "left")]
             if not ways or s.get("scaleAs") or s.get("setAs"):
                 continue
             was, whose = near(vary.shoot(d, spec, [n])[n])
-            if was < (.8 if is_open(slug) else sameness.ECHO_PAIR):       # a page without a picture is all form: a reader sees the same page sooner than the measure does (0.85 for two giant figures)
+            twin, whom = twins(n, form) if is_open(slug) else (0, "")
+            habit = twin >= likeness.HABIT and was < .8
+            if habit:
+                was, whose = twin, whom
+            if not habit and was < (.8 if is_open(slug) else sameness.ECHO_PAIR):       # a page without a picture is all form: a reader sees the same page sooner than the measure does (0.85 for two giant figures)
                 continue
             page, tried = (d / "build" / f"custom-{n}.html").read_text(), []
             for key, how in ways:
@@ -1058,12 +1096,12 @@ def turn_scales(slug, others):
                 pages(slug, spec)
                 new = (d / "build" / f"custom-{n}.html").read_text()
                 if new != page and not vary.crowded(d, spec, n):
-                    tried.append((near(sameness._desc(d / f"build/slide-{n}.png"))[0], key, how))
+                    tried.append((max(near(sameness._desc(d / f"build/slide-{n}.png"))[0], twins(n, form)[0]) if is_open(slug) else near(sameness._desc(d / f"build/slide-{n}.png"))[0], key, how))
                 s.pop(key)
             best = min(tried, default=(1, None, None))
             if best[0] <= was - 0.05:
                 s[best[1]] = best[2]
-                done.append(f"slide {n}: its {'bars' if s['drawn'] == 'SCALE' else 'page'} stood as a page of {whose} ({was:.2f}), now {best[2]} ({best[0]:.2f})")
+                done.append(f"slide {n}: its {'bars' if s.get('drawn') == 'SCALE' else 'page'} stood as a page of {whose} ({was:.2f}), now {'its picture at the ' if best[1] == 'railAt' else ''}{best[2]} ({best[0]:.2f})")
             pages(slug, spec)
     finally:
         for f, data in keep.items():

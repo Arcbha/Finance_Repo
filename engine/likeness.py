@@ -8,6 +8,8 @@ So five things are read apart and none is added to a score:
   shape   edges and light, brand furniture painted out          place  which parts of the page are busy and which are calm
   form    how the page is built (rail, between, document, …)     medium and view, from the picture's own order, where one was kept
 A pair is "same page" by shape alone, "same recipe" when place, medium and view (or form, on a page without a picture) agree, whatever object or colour is new.
+Beside the verdict, `recurs` names what returns whatever the medium, view and picture are called: the words standing in the same part of two covers, one page form twice,
+busy and calm parts in the same places (E-647). Two covers with a photographed dial and a photographed ring box above words at the foot left are no "same recipe", and still one habit.
 What can't be read is None and said: a post that has only its pixels is never called different for it.
 
   python3 engine/likeness.py pair A.png B.png
@@ -17,7 +19,7 @@ import sys
 from pathlib import Path
 
 BRAND = 124 / 1350                 # the wordmark's own band (SLIDE-GRAMMAR): the same on every post by rule, so it says nothing
-SAME_PAGE, SAME_PLACE = 0.86, 0.90   # shape: sameness.ECHO_PAIR. place: see calibrate() in test_likeness.py
+SAME_PAGE, SAME_PLACE, HABIT = 0.86, 0.90, 0.80   # shape: sameness.ECHO_PAIR. place: see calibrate() in test_likeness.py
 FAR = 12                           # ΔE from which a reader calls two grounds two colours
 KINDS = {"photo": r"photo|documentary|shot on film|still life", "model": r"papercraft|paper (?:model|sculpt)|cut[- ]paper|miniature|diorama|scale model|clay|plasticine|3d|render|cgi",
          "print": r"engrav|etching|lithograph|woodcut|linocut|screen[- ]?print|risograph|riso|halftone|archive print", "paint": r"paint|gouache|watercolou?r|oil on|fresco|pastel|chalk|ink|pencil|illustrat|drawing|hatch",
@@ -82,7 +84,33 @@ def pair(a, b):
     x, y = a["way"].get("form"), b["way"].get("form")
     out["form"] = x == y if x and y else None
     out["same"] = verdict(out)
+    out["recurs"] = recurs(a, b, out["place"])
     return out
+
+
+def recurs(a, b, near):
+    """→ [what stands again], read from the pages alone and never from what their pictures are called"""
+    x, y, out = a["way"], b["way"], []
+    if x.get("words") and x.get("words") == y.get("words"):
+        out.append(f"words at the {x['words']}")
+    form = str(x.get("form") or "")
+    if form and form == y.get("form") and form != "cover":
+        out.append(f"page form {form}")
+    if near >= HABIT:
+        out.append(f"busy and calm parts alike ({near:.2f})")
+    return out
+
+
+def stand(o):
+    """where a cover's headline stands: head, middle or foot, and left or right (every cover is set from its left edge)"""
+    c = (o or {}).get("claim") or {}
+    if not all(isinstance(c.get(k), (int, float)) for k in ("y", "size")) or not c.get("lines"):
+        return ""
+    tall = len(c["lines"]) * c["size"] * 1.02
+    at = (c["y"] + tall / 2) / 1350
+    x = c.get("x") or 0
+    side = "right" if x >= 480 else "left"
+    return f"{'head' if at < .4 else 'foot' if at > .6 else 'middle'} {side}"
 
 
 def verdict(p):
@@ -100,8 +128,9 @@ def way(slide, cover=None):
     """how a slide was made, from its own record. cover: the winning option of cover-spec.json"""
     o = ((cover or {}).get("art") or {}).get("order") if cover else slide.get("pictureOrder")
     o = o or {}
+    words = stand(cover) if cover else ""
     form = "cover" if cover else o.get("page") or slide.get("drawn") or ("full page" if o.get("at") == "full page" else "band " + slide["composition"] if slide.get("composition") else None)
-    return {k: v for k, v in (("medium", o.get("medium")), ("view", o.get("view")), ("form", form)) if v}
+    return {k: v for k, v in (("medium", o.get("medium")), ("view", o.get("view")), ("form", form), ("words", words)) if v}
 
 
 def ways(root, slug):
@@ -138,7 +167,7 @@ def posts(mine, theirs):
     best = lambda xs, ys: max((pair(x, y) for x in xs for y in ys), key=lambda p: (p["same"] == "same page", p["same"] == "same recipe", p["shape"]))  # noqa: E731
     inner = [{"mine": n, "theirs": m, **best(a, b)} for n, a in mine.items() if n > 1 for m, b in theirs.items() if m > 1]
     out = {"cover": best(mine[1], theirs[1]) if mine.get(1) and theirs.get(1) else None, "inner": sorted(inner, key=lambda p: -p["shape"])[:5],
-           "same": [p for p in inner if p["same"]], "unknown": sum(p["same"] is None for p in inner), "compared": len(inner)}
+           "same": [p for p in inner if p["same"]], "recurring": sorted(({k: p[k] for k in ("mine", "theirs", "shape", "place", "recurs")} for p in inner if p["recurs"]), key=lambda p: -p["place"]), "unknown": sum(p["same"] is None for p in inner), "compared": len(inner)}
     return out
 
 

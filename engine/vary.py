@@ -80,6 +80,16 @@ def others_of(slug):
     return {o: [sameness._desc(f) for f in fs] for o, fs in got.items() if fs}
 
 
+def forms_of(slug):
+    """{post: [(page form, where its busy and calm parts are)]} of the last posts, for the pages code sets"""
+    import likeness
+    out = {}
+    for o in sameness.recent(slug, sameness.WINDOW):
+        ways = likeness.ways(ROOT, o)
+        out[o] = [(ways[int(f.stem)]["form"], likeness.place(f)) for f in sorted((sameness.CAR / o / "out").glob("*.png")) if f.stem.isdigit() and int(f.stem) > 1 and ways.get(int(f.stem), {}).get("form")]
+    return out
+
+
 def shoot(d, spec, nums):
     """the slides as this spec sets them → {slide: descriptor}"""
     (d / "build/slides.html").write_text(compose.page(spec, d, nums))
@@ -101,7 +111,7 @@ def turned(slug):
     import art_direction
     if not art_direction.on(art_direction.INNER, slug) or (ROOT / "studio/carousels" / slug / "cold-read.json").is_file():
         return ""
-    return "; ".join(art_direction.turn_scales(slug, others_of(slug)))
+    return "; ".join(art_direction.turn_scales(slug, others_of(slug), forms_of(slug) if art_direction.is_open(slug) else None))
 
 
 def run(slug, dry=False):
