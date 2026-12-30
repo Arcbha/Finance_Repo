@@ -4293,3 +4293,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: rehearsal of midday-2026-12-30-v2: slide 2 tells ₹1.81 lakh crore, slide 3 draws it as the second bar beside ₹18,561 crore, and "a figure has one home" stopped the render.
 - Rule: a drawn scale's own labels are left out of that count when one of its figures stands on no other slide. The slide's sentences and headline are held to the rule as before.
 - Check: engine/test_open_direction.py; found by engine/rehearse.py, nothing was bought.
+
+## E-645 · 2026-12-30 · Four of eighteen trial starts built nothing
+- Symptom: a wrong edition name, a request taken for one that had finished, one held back for the 07:00 edition, and finished slides not carried to the new machine.
+- Rule: `python3 studio/benchmarks/creative-trial/build.py check` says before a start whether it would be refused, doubled, held back or run without its parked post.
+- Check: engine/test_trial_start.py.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """One complete, unpublished production build with the creative switches on for that post only (Archit, 29 December 2026). The story is in trial.json.
 
+    build.py check              here, before a start: would this request be refused, held back or doubled? Four of the 18 overnight starts were lost to that
     build.py setup              on the build machine only: declares the post in every usual switch and in the creative ones, and
                                 writes its one build request. Nothing of this is ever committed.
     build.py park <record>      here, from the last build's record: what a continuation needs goes to parked/ (the post, its paid answers, its
@@ -35,6 +36,36 @@ SWITCHES = ("30_creative_approaches", "31_inner_settings", "32_cover_placement",
 ROUTING = ROOT / "studio/model-routing.json"
 QUEUE = ROOT / "studio/schedule/build"
 SECRET = re.compile(rb"sk-ant-|\"?(?:access|refresh|id)_token\"?\s*[:=]\s*\"|github_pat_|ghs_[A-Za-z0-9]{20}")
+
+
+def unfit(at=None):
+    """→ [why this start would come to nothing]. Free, reads only (E-645)"""
+    from zoneinfo import ZoneInfo
+
+    import build_now
+    at, out, added = at or datetime.now(ZoneInfo("Asia/Kolkata")), [], datetime.fromisoformat(TRIAL["added"])
+    m = re.fullmatch(r"(premarket|postmarket|midday|evening)-(\d{4}-\d\d-\d\d)-v\d+", SLUG)
+    if not m:
+        return [f"{SLUG}: an edition, its day and a version are needed, as in evening-2026-12-29-v2"]
+    if TRIAL["stamp"] != added.strftime("%Y%m%d-%H%M%S"):
+        out.append(f"the stamp {TRIAL['stamp']} and the time it was added {TRIAL['added']} are not one moment")
+    if not -5 <= (at - added).total_seconds() / 60 <= 60:
+        out.append(f"added {TRIAL['added']}: more than an hour old or still to come, now {at:%H:%M}")
+    box = HERE / "parked"
+    mine = [f for f in box.glob(f"studio/schedule/build/*{SLUG}.json")]
+    if (ROOT / "studio/carousels" / SLUG).exists() and not mine:
+        out.append(f"{SLUG} is already a post here: a trial takes a new version number")
+    for f in mine:
+        r = json.loads(f.read_text())
+        if f.stem == REQUEST:
+            out.append(f"{REQUEST} ran before: a new start needs a new stamp")
+        elif r.get("finished") and datetime.fromisoformat(r["finished"]) >= added:
+            out.append(f"{f.stem} finished after this was added: it would be taken for the same request")
+    if mine and not (box / "studio/carousels" / SLUG / "carousel.json").is_file():
+        out.append("a continuation without its parked post: nothing bought before would be found")
+    if near := build_now.slot_near(at):
+        out.append(f"held back for {near}: start after it")
+    return out
 
 
 def setup():
@@ -202,5 +233,11 @@ def collect(out):
     print(n, "files kept")
 
 
+def check():
+    why = unfit()
+    print("\n".join(f"NOT YET: {x}" for x in why) or f"{REQUEST} can start")
+    sys.exit(bool(why))
+
+
 if __name__ == "__main__":
-    {"setup": setup, "park": park, "resume": resume, "loop": loop, "collect": collect}[sys.argv[1]](*sys.argv[2:])
+    {"check": check, "setup": setup, "park": park, "resume": resume, "loop": loop, "collect": collect}[sys.argv[1]](*sys.argv[2:])
