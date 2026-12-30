@@ -4250,3 +4250,10 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: found by the third review: with the headline at 88 px, a context line at 80 px beside it still passed (E-631 looked only at the largest size).
 - Rule: the exception from the type ladder belongs to the largest cover text alone. Switched off, nothing changes.
 - Check: engine/test_overnight_fixes.py.
+
+## E-638 · 2026-12-30 · Three posts of one night were never compared with each other
+- Symptom: slide 2 of evening-2026-12-29-v4 and slide 5 of midday-2026-12-30-v2 stand at 0.98 (limit 0.86), all four trial covers have a pink to lilac ground, and every check passed.
+- Cause: a trial starts from main, where no earlier trial is recorded. Second cause, for the feed as well: a post with a moving cover has no 01.png, and the comparison then dropped slide 2 in its place.
+- Rule: a trial's machine gets the earlier trials laid out where the checks look (studio/benchmarks/creative-trial/memory.py); nothing of it is committed, so the feed never sees a trial. The creative call reads
+  the last winning covers in words and holds both options against them. Bars that stand as a recent page's bars do are set upright or under their words (switch 31). What could not be compared is said.
+- Check: engine/test_trial_memory.py.

@@ -85,6 +85,8 @@ def brief(slug, text, sheets, out=None):
             new = new.replace("- First decide how", feeling_line(hint) + "- First decide how", 1)
         if line := surprise(slug):
             new = new.replace("- First decide how", line + "- First decide how", 1)
+        if line := covers_line(slug):
+            new = new.replace("- A figure keeps its owner", line + "- A figure keeps its owner", 1)
         # a cover without a second line is the editor's wish (28 December) but no gate takes it yet, so it is not offered: offered on the 29th, it was
         # chosen, refused, and its repair refused too
         new = re.sub(r'"headline" \(no dek,.*?unless the claim says so\) · ', "", new, count=1, flags=re.S)
@@ -116,6 +118,49 @@ def surprise(slug):
     got = json.loads(at.read_text()).get("surprise") if on(ANGLE, slug) and at.is_file() else None
     return (f"- What a reader would not expect here, checked against the facts: \"{got['line']}\" One cover option may be built on it, in its picture and its claim. "
             f"Keep its certainty.\n") if got else ""
+
+
+def recent_covers(slug):
+    """→ ([{post, medium, view, shows, ground}] for the covers that won in the last posts, newest first, [posts whose cover has no order in words])"""
+    import sameness
+    rj = lambda p: json.loads(p.read_text()) if p.is_file() else {}  # noqa: E731
+    reg, rows, unread = rj(sameness.PALETTE_REG), [], []
+    for p in reversed(sameness.recent(slug, sameness.WINDOW)):
+        spec, poster = rj(ROOT / f"studio/posters/{p}-cover/cover-spec.json"), rj(ROOT / f"studio/posters/{p}-cover/poster.json")
+        o = next((x for x in spec.get("options") or [] if x.get("id") == (poster.get("chosenOption") or spec.get("chosen"))), {})
+        order = (o.get("art") or {}).get("order") or {}
+        if order.get("medium"):
+            rows.append({"post": p, **{k: str(order.get(k) or "") for k in ("medium", "view", "shows")}, "ground": next((r.get("ground") for r in reg.get(p, []) if r.get("slide") == 1), "")})
+        else:
+            unread.append(p)
+    return rows, unread
+
+
+def covers_line(slug):
+    """the last covers in words, so that BOTH options are held against them before a picture is bought. The two options were only ever compared with each other,
+    and all four covers of 29 and 30 December had a pink to lilac ground (E-638)"""
+    rows, _ = recent_covers(slug)
+    if not rows:
+        return ""
+    cut = lambda s, n: " ".join(s.split()[:n])  # noqa: E731
+    return ("- RECENT COVERS that won. Hold BOTH options against each of these, not only against each other:\n"
+            + "".join(f"  · {cut(r['medium'], 9)} | {cut(r['view'], 9)} | {cut(r['shows'], 16)}…" + (f" | ground {r['ground']}" if r["ground"] else "") + "\n" for r in rows)
+            + "  Each option tells its story in another way than they do, and differs from each in at least two of medium, view, scale and where the picture stands. A new object in the "
+              "same kind of staged scene is no difference, and a ground of the same colour family is seen as the same post. Where the story is truly best told their way, keep it and say so in that option's \"why\". "
+              "Facts and readable words come first.\n")
+
+
+def like_a_recent_cover(slug, options):
+    """[line] for an option whose medium AND view are those of a cover that won lately: a remark in the log, never a refusal or a second purchase"""
+    rows, out = recent_covers(slug)[0], []
+    angle = lambda o: {w for w, r in (("above", r"above|overhead|top[- ]down|bird"), ("close", r"\bclose\b|macro"), ("far", r"\bfar\b|\bwide\b|distan"), ("cut", r"cutaway|cross[- ]section"),  # noqa: E731
+                                      ("level", r"straight on|straight-on|eye level|side view|side profile")) if re.search(r, str(o.get("view") or "").lower())}
+    for o in options or []:
+        order = (o.get("art") or {}).get("order") or {}
+        for r in rows:
+            if medium(order) and medium(order) == medium(r) and angle(order) & angle(r):
+                out.append(f"option {o.get('id')}: {medium(order)}, {', '.join(sorted(angle(order) & angle(r)))}, as the cover of {r['post']}")
+    return out
 
 
 def feeling_line(hint):
@@ -376,6 +421,8 @@ def ground(color, n):
 def keep(slug, reply):
     """after a sound answer is saved: the inner orders beside it, for the art stage"""
     d = ROOT / "studio/carousels" / slug
+    for line in like_a_recent_cover(slug, (reply.get("cover_spec") or {}).get("options")):
+        print("cover like a recent one:", line)
     got = [o for o in reply.get("orders") or [] if isinstance(o, dict)]
     (d / "picture-orders.json").write_text(json.dumps({"orders": got, **({"feeling": reply["feeling"]} if reply.get("feeling") else {})}, indent=1, ensure_ascii=False) + "\n")
 
@@ -844,6 +891,49 @@ def pages_now(slug, nums=None):
                 spec["slides"][n - 1]["chromeColors"] = was[n - 1]
         at.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     return out
+
+
+def turn_scales(slug, others):
+    """a page of bars that stands as a recent post's page does is set in another arrangement: upright, or under its words. Measured on the drawn page, free.
+    others: {post: [descriptor]} → what was done. Slide 5 of midday-2026-12-30-v2 stood at 0.98 beside slide 2 of evening-2026-12-29-v4 (E-638)"""
+    d = ROOT / "studio/carousels" / slug
+    at = d / "carousel.json"
+    if not (on(INNER, slug) and at.is_file() and others):
+        return []
+    import compose
+    import inner_slides
+    import sameness
+    import vary
+    spec, done = json.loads(at.read_text()), []
+    near = lambda v: max(((float(v @ b), p) for p, bs in others.items() for b in bs), default=(0, ""))  # noqa: E731
+    keep = {f: f.read_bytes() for f in (d / "build").glob("slide*") if f.is_file()}
+    try:
+        for n, s in enumerate(spec["slides"], 1):
+            if s.get("drawn") != "SCALE" or s.get("scaleAs"):
+                continue
+            was, whose = near(vary.shoot(d, spec, [n])[n])
+            if was < sameness.ECHO_PAIR:
+                continue
+            page, tried = (d / "build" / f"custom-{n}.html").read_text(), []
+            for how in inner_slides.AS:
+                s["scaleAs"] = how
+                pages(slug, spec)
+                new = (d / "build" / f"custom-{n}.html").read_text()
+                if new != page and not vary.crowded(d, spec, n):
+                    tried.append((near(sameness._desc(d / f"build/slide-{n}.png"))[0], how))
+            best = min(tried, default=(1, None))
+            s.pop("scaleAs")
+            if best[0] <= was - 0.05:
+                s["scaleAs"] = best[1]
+                done.append(f"slide {n}: its bars stood as a page of {whose} ({was:.2f}), now {best[1]} ({best[0]:.2f})")
+            pages(slug, spec)
+    finally:
+        for f, data in keep.items():
+            f.write_bytes(data)
+    if done:
+        import paid_calls
+        paid_calls.write_json(at, spec)
+    return done
 
 
 def least_headline(slug):

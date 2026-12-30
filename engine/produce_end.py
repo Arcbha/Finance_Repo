@@ -108,7 +108,8 @@ def moved_apart(slug):
     """slides that would look like a recent post's get their picture moved (engine/vary.py) → True when some were, and are set again"""
     try:
         import vary
-        said = vary.run(slug)
+        bars = vary.turned(slug)
+        said = " · ".join(x for x in (f"picture moved: {bars}" if bars else "", vary.run(slug)) if x)      # "picture moved": the slides are set again
     except (Exception, SystemExit) as exc:  # noqa: BLE001 — a help, never a stop: the audit measures the same thing afterwards
         said = f"likeness not measured before the render: {type(exc).__name__}: {str(exc)[:160]}"
     if said:

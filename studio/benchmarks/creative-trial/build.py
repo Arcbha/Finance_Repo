@@ -24,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path.insert(0, str(ROOT / "engine"))
+sys.path[:0] = [str(ROOT / "engine"), str(HERE)]
 TRIAL = json.loads((HERE / "trial.json").read_text())      # {"slug", "stamp", "link", "about"}: one story at a time
 SLUG = TRIAL["slug"]
 KIND = SLUG.split("-")[0]
@@ -57,6 +57,8 @@ def setup():
         "why": "TEST BUILD: one complete unpublished build with the creative switches on for this post only.",
         "added": TRIAL["added"]}, indent=2) + "\n")
     assert [p.stem for p in build_now.waiting()] == [REQUEST], build_now.waiting()
+    import memory
+    print("earlier trials laid out for the comparison:", memory.restore(SLUG))
     print("ready:", REQUEST)
 
 
@@ -164,6 +166,13 @@ def loop(hours=1.9, runs=6):
         print(f"run {n}: exit {rc}, {r['status']}", flush=True)
         now = spent()
         print("whole post:", now, flush=True)
+        try:
+            import memory
+            got = memory.compare(SLUG)
+            memory.wj(ROOT / "studio/carousels" / SLUG / "compared.json", got)
+            print("compared:", json.dumps(got, ensure_ascii=False), flush=True)
+        except Exception as e:  # noqa: BLE001: a report, never a stop, but never silent either
+            print("NOT ASSESSED against other posts:", type(e).__name__, str(e)[:200], flush=True)
         if r["status"] != "limited":
             return
         if any(now[k] >= v for k, v in CAPS.items()):
@@ -177,7 +186,8 @@ def collect(out):
     names = subprocess.run(git, capture_output=True, check=True).stdout.decode().split("\0")          # ignored files too: a post's renders may be
     # engine/jobs.py commits here at every stage, so what the build made is mostly in commits of this machine
     names += subprocess.run(["git", "-C", str(ROOT), "diff", "-z", "--name-only", os.environ["GITHUB_SHA"], "HEAD"], capture_output=True, check=True).stdout.decode().split("\0")
-    keep = [n for n in dict.fromkeys(names) if n and n.split("/")[0] in ("studio", "news") and (ROOT / n).is_file()]
+    import memory
+    keep = [n for n in dict.fromkeys(names) if n and n.split("/")[0] in ("studio", "news") and (ROOT / n).is_file() and (SLUG in n or not memory.restored(n))]
     todo = [(ROOT / n, out / "repo" / n) for n in keep]
     for d in sorted(Path(os.environ["RUNNER_TEMP"]).glob("round-*")):
         todo += [(f, out / d.name / f.name) for f in d.iterdir() if f.is_file()]

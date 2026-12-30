@@ -134,6 +134,8 @@ def scale(rest, facts, T, art):
     top, high = max(g[2] for g in got), ({2: 172, 3: 98, 4: 62} if T.get("tight") else {2: 250, 3: 156, 4: 100})[len(got)]
     if not top:
         raise ValueError("nothing to compare")
+    if T.get("as") == "columns" and len(got) == 2 and all(len(g[0]) <= 24 and len(g[1]) <= 15 for g in got):
+        return columns(got, top, (high + 73) * 2, T)
     # the bars are windows on ONE picture, so it is seen once and each bar uncovers its own part; the line at a bar's end is its measure
     step = high + 73
     whole = step * len(got)
@@ -152,6 +154,19 @@ def scale(rest, facts, T, art):
                    f'<div style="height:{high}px;box-sizing:border-box;border-right:8px solid {T["ink"]};width:{max(8, 936 * number / top):.0f}px;background:{fill(i)}"></div></div>'
                    for i, (label, figure, number, _) in enumerate(got))
     return f'<div data-inner="scale" style="flex:0 0 auto;padding:28px 72px 0">{rows}</div>'
+
+
+AS = ("columns", "under")          # other arrangements of a scale, for a post whose bars would stand as a recent post's do (art_direction.turn_scales)
+
+
+def columns(got, top, whole, T):
+    """two things upright on one base line; their heights are the measure, from zero"""
+    most = whole - 60 - 56
+    rows = "".join(f'<div style="flex:0 0 420px;display:flex;flex-direction:column;justify-content:flex-end;height:{whole}px;color:{T["ink"]}">'
+                   f'<b style="height:60px;line-height:60px;font-size:46px;font-weight:800;white-space:nowrap">{html.escape(figure)}</b>'
+                   f'<div style="height:{max(8, most * number / top):.0f}px;box-sizing:border-box;border-top:8px solid {T["ink"]};background:{T["accent"]}"></div>'
+                   f'<span style="height:56px;line-height:56px;font-size:30px;white-space:nowrap">{html.escape(label[:1].upper() + label[1:])}</span></div>' for label, figure, number, _ in got)
+    return f'<div data-inner="scale" style="flex:0 0 auto;padding:28px 72px 0;display:flex;justify-content:space-between">{rows}</div>'
 
 
 def nice_floor(low, high):
@@ -257,12 +272,15 @@ def setting(n, job, rest, slides, color, facts, art, d):
         return whole.replace('class="cz-pic"', f'class="cz-pic" style="object-position:{at[1]}% {at[2]}%;transform-origin:{at[1]}% {at[2]}%;transform:scale({at[3] or 1})"', 1)
     # slide 3 carries the follow line under its words, and long words need their room: 250 px bars there ran into them (evening-2026-12-29-v3)
     T["tight"] = n == 3 or len(slide_words(s)) > 9
+    T["as"] = s.get("scaleAs") if job == "SCALE" else None
     drawing = {"SCALE": scale, "CHART": chart, "STEPS": steps}[job](rest, facts, T, art)
     # what the drawing already says is not listed again under it
     told = [str(x.get("value") or "") for x in s.get("rows") or [] if isinstance(x, dict)]
     if job == "STEPS" and s.get("block") == "numbered" or s.get("block") == "rows" and told and all(x and html.escape(x) in drawing for x in told):
         s = {k: v for k, v in s.items() if k not in ("block", "rows", "items")}
     whole = compose.section({**s, "composition": "top"}, n, len(slides), color, d)
+    if T["as"] == "under" and n != 3:                     # slide 3's follow line belongs to its words, at the foot
+        return whole.replace('</div><div class="g-foot">', drawing.replace("padding:28px 72px 0", "padding:0 72px 20px;margin-top:auto", 1) + '</div><div class="g-foot">', 1)
     return whole.replace('<div class="cz-text">', drawing + '<div class="cz-text" style="margin-top:auto">', 1)
 
 

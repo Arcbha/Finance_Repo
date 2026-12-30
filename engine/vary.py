@@ -87,6 +87,23 @@ def shoot(d, spec, nums):
     return {n: sameness._desc(d / f"build/slide-{n}.png") for n in nums}
 
 
+def crowded(d, spec, n):
+    """a slide that does not fit its page as it is set now: compose.py's own check stops it"""
+    try:
+        shoot(d, spec, [n])
+        return False
+    except (SystemExit, ValueError):
+        return True
+
+
+def turned(slug):
+    """bars that stand as a recent post's do, set another way (only a post with the drawn settings on, engine/art_direction.py) → one line, or ''"""
+    import art_direction
+    if not art_direction.on(art_direction.INNER, slug) or (ROOT / "studio/carousels" / slug / "cold-read.json").is_file():
+        return ""
+    return "; ".join(art_direction.turn_scales(slug, others_of(slug)))
+
+
 def run(slug, dry=False):
     """→ one line on what was changed, or "" """
     d = ROOT / "studio/carousels" / slug
