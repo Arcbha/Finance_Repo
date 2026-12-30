@@ -251,14 +251,31 @@ Why no log names another trial: `sameness.recent` reads the palette register, wh
 
 | Point | Answer |
 | --- | --- |
-| Portfolio 1, comparison between trials | Accepted, not built. It is the first thing to do |
-| Portfolio 2, both cover options against recent winners before buying | Accepted, not built. It must stay inside the existing creative call |
+| Portfolio 1, comparison between trials | Done, section 10 |
+| Portfolio 2, both cover options against recent winners before buying | Done offline, untested with a model, section 10 |
 | Portfolio 3, three other page layouts | Accepted as an offline prototype, not built. Changing `compose.py` makes saved posts be drawn again, so new layouts go in a file of their own |
 | 1, direction and position after rendering | Accepted as a direction: relations that must be exact go to drawn bars, pictures stay loose. Not built |
 | 2, scope and units | Accepted: one unit a post, qualifying asset class kept, dates as facts. Not built |
 | 3, the type exception by role | **Fixed, E-637:** only the largest cover text can take it. 88 beside 80 fails, 88 beside 88 passes, off is unchanged. 46 tests of the file pass; the full suite was not run again |
 
 No build, purchase or merge follows. What is built next, and when, waits for Archit.
+
+### 10. Your portfolio points 1 and 2, done offline (E-638, commit aa241862, nothing merged, no model call or purchase)
+**Cause.** A trial's machine starts from main, where no earlier trial is recorded: layout, cover, colour and offered artwork were all compared with older posts only.
+**Second cause, in shared code.** A post with a moving cover has no `01.png`, and `sameness.echo` dropped the first file, so its slide 2 was never compared. 67 of the 107 saved posts with slides are of that kind. Fixed for all posts; on the last 14 saved posts no verdict changes.
+
+| Asked | Done |
+| --- | --- |
+| Isolated trial history across machines | `creative-trial/history/` holds four trials (basmati and the three of this night); `memory.py restore` lays them out on the next trial's machine only, where every existing check reads. Not committed there, so the feed never sees a trial |
+| v3 and v4 as two subjects, a real rebuild, a fresh machine, missing files | Tested: the story link decides, as `engine/story.py` does for posts |
+| Compared ids, nearest pairs, skipped inputs with reasons | `compared.json` in the post and in the log after each run; a comparison that fails prints NOT ASSESSED |
+| Separate cover comparison | Likeness of the pictures, distance of the grounds, and the last winners' medium, view and scene in words. Brand furniture is not masked: not done |
+| Both options against recent winners, before buying | Up to five lines in the existing creative brief (switch 30), and a log line when an option shares medium and view with a winner. Never a refusal, never a second purchase. **Untested with a model** |
+
+**Replay with history.** Tax against airports 0.770, banking 0.811 (pair 0.977), basmati 0.775. Airports against basmati 0.821 (pair 0.86). Tax cover ground against the three earlier ones: colour distance 6, 8 and 12, where 25 counts as fresh; no gate said so.
+**Cure for the bars.** With switch 31, bars that stand at 0.86 or more beside a recent page are set upright or under their words, measured on the drawn page, free. Tax 5 goes from 0.97 to 0.66, figures and proportions unchanged.
+**Caution.** The mean of 0.75 flags all of the last 14 saved posts (their highest means are 0.83 to 0.89), so it says little. The pair limit of 0.86 separates better.
+Your point 3 (three new page layouts) is not built. Tests: full suite 2,886 pass, 2 fail: one is known on main, the other was an error in a new test of mine, corrected and passed alone (7 of 7).
 
 ## The night together
 | | 1 | 2 | 3 | Together | Ceiling |
