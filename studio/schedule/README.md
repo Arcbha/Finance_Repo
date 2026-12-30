@@ -392,6 +392,15 @@ The page writes straight to `studio/popculture/<id>/` in one commit (no queue, n
   (`studio/popculture/config.json`, default 14) in the future → Used <date> · back <date> · else Ready.
 Engine and rules: `engine/popculture.py`, `studio/POPCULTURE.md`.
 
+## Creative trials (RM Inbox → Studio → Trials, Archit 2026-12-30)
+
+- Finished experiments, apart from the feed: `studio/creative-trials/index.json` `{version, trials: [...]}` and one folder of pictures per trial. Written only by
+  `python3 engine/creative_trials.py add entry.json <folder>`; `check` proves that every file is there and that no trial stands in a register of the feed (previews, usage, palettes, sameness, schedule).
+- A trial: `slug, title, subject, when, finished, certified, certification, editorial, slides [{type image|video, src, poster?}], grid, covers [{id, src, idea, chosen}], film? {src, used, note}, corrections [{slide, src, why}],
+  influence, references [{id, src, verdict, what?}], cost {tokens, target_tokens, usd, target_usd, runs, attempts [{at, ended, tokens, usd}]}`. Paths are relative to `studio/creative-trials/`; a saved artwork is named by its path under `bookmarks/` and never copied.
+- The page only shows them: no publish, share, schedule, fix or delete there, and nothing in Analytics. A rating is one file, `ratings/<slug>.json` `{slug, verdict loved|fine|wrong, why, at}`. It starts no build and does not reach `/rate`, PLAYBOOK or the colour shelf.
+- No scheduled task, workflow or publishing step reads this folder (`engine/test_creative_trials.py`).
+
 ## Notes (editor, 2026-11-30)
 
 RM Inbox → More → Notes is a plain textpad (no checklist). The text lives in `notes/notes.txt` on `main` (private repo; nothing in the studio reads or processes it). The page keeps a copy in the browser (`rm.notes`, plus `rm.notes.base` = last synced text), commits ~15 s after typing stops and when the page is hidden, and pulls on open. Both sides changed → remote text, then `— from this device —`, then the local text; nothing is lost.

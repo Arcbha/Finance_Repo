@@ -1,0 +1,450 @@
+{
+ "version": 1,
+ "trials": [
+  {
+   "slug": "midday-2026-12-30-v2",
+   "title": "Long-term gains tax hits a high as short-term falls",
+   "subject": "Tax and investors",
+   "when": "Built 30 December 2026",
+   "finished": "2026-12-30T07:25+05:30",
+   "certified": false,
+   "certification": "All engine checks and the desk review passed, but the blind reader understood only 3 of 5 because of one line on slide 3. It was not certified.",
+   "editorial": "The best explainer of the three, not ready untouched. Trillion beside crore hides that collections grew almost tenfold, and the long boat on the cover should stand above the mark.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "c",
+     "chosen": true,
+     "idea": "Two chambers of one canal lock, a long boat and a short one",
+     "src": "midday-2026-12-30-v2/cover-c.jpg"
+    },
+    {
+     "id": "a",
+     "chosen": false,
+     "idea": "Two paper trees with baskets",
+     "src": "midday-2026-12-30-v2/cover-a.jpg"
+    }
+   ],
+   "film": {
+    "used": false,
+    "note": "Refused: only 2.7% of the frame moved, where 6% is asked. A free second cut failed too, so the cover stayed a still.",
+    "src": "midday-2026-12-30-v2/clip.mp4"
+   },
+   "corrections": [
+    {
+     "slide": 3,
+     "why": "One correction was bought. It repeated the fault: both boats still stand in front of the gate.",
+     "src": "midday-2026-12-30-v2/fix-3.jpg"
+    }
+   ],
+   "influence": "None is visible in the finished post. One was used on the cover that was not chosen.",
+   "references": [
+    {
+     "id": "20261128-191440-shots-25",
+     "src": "bookmarks/20261128-191440-shots-25/01.jpg",
+     "verdict": "Only on the unused cover",
+     "what": "paper craft, side light, faint grid"
+    },
+    {
+     "id": "20261130-173110-shots-41",
+     "src": "bookmarks/20261130-173110-shots-41/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261128-191440-shots-39",
+     "src": "bookmarks/20261128-191440-shots-39/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-20",
+     "src": "bookmarks/20261207-172447-shots-20/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-03",
+     "src": "bookmarks/20261130-173110-shots-03/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261128-191440-shots-03",
+     "src": "bookmarks/20261128-191440-shots-03/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 152922,
+    "target_tokens": 110000,
+    "usd": 0.205,
+    "target_usd": 0.2,
+    "runs": 8,
+    "attempts": [
+     {
+      "at": "30 Dec 05:49",
+      "ended": "wrong edition name, stopped at the facts",
+      "tokens": 0,
+      "usd": 0
+     },
+     {
+      "at": "05:59",
+      "ended": "stopped at the plan",
+      "tokens": 24727,
+      "usd": 0.001
+     },
+     {
+      "at": "06:09",
+      "ended": "stopped at the headline of slide 7",
+      "tokens": 9704,
+      "usd": 0.002
+     },
+     {
+      "at": "06:18",
+      "ended": "needed repair after the review",
+      "tokens": 90640,
+      "usd": 0.203
+     },
+     {
+      "at": "06:40",
+      "ended": "refused before the build",
+      "tokens": 0,
+      "usd": 0
+     },
+     {
+      "at": "06:48",
+      "ended": "held back for the 7:00 edition",
+      "tokens": 0,
+      "usd": 0
+     },
+     {
+      "at": "07:07",
+      "ended": "one look, still 3 of 5",
+      "tokens": 13177,
+      "usd": 0
+     },
+     {
+      "at": "07:19",
+      "ended": "last look, still 3 of 5",
+      "tokens": 14674,
+      "usd": 0
+     }
+    ]
+   },
+   "grid": "midday-2026-12-30-v2/grid.jpg"
+  },
+  {
+   "slug": "evening-2026-12-29-v4",
+   "title": "Bank fraud cases fall, the amount climbs",
+   "subject": "Banking",
+   "when": "Built 30 December 2026",
+   "finished": "2026-12-30T03:57+05:30",
+   "certified": true,
+   "certification": "All engine checks passed with a moving cover, the blind reader understood 5 of 5, and the desk review passed.",
+   "editorial": "Close to ready. Slide 6 draws the average fraud case without saying so, the picture on slide 5 is cut, and no slide says that a reported amount is not a loss.",
+   "slides": [
+    {
+     "type": "video",
+     "src": "evening-2026-12-29-v4/01.mp4",
+     "poster": "evening-2026-12-29-v4/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "c",
+     "chosen": true,
+     "idea": "One enormous old case beside two small ones, as first set, with a box behind the headline",
+     "src": "evening-2026-12-29-v4/cover-c.jpg"
+    },
+    {
+     "id": "a",
+     "chosen": false,
+     "idea": "A torch finds one swollen old file on a shelf",
+     "src": "evening-2026-12-29-v4/cover-a.jpg"
+    }
+   ],
+   "film": {
+    "used": true,
+    "note": "Accepted at the first try: the door swings and light moves over the files.",
+    "src": "evening-2026-12-29-v4/clip.mp4"
+   },
+   "corrections": [
+    {
+     "slide": 5,
+     "why": "The review found one card where two on either side of a divide were ordered, and bought one correction.",
+     "src": "evening-2026-12-29-v4/fix-5.jpg"
+    }
+   ],
+   "influence": "None is visible in the finished post. One was used on the cover that was not chosen.",
+   "references": [
+    {
+     "id": "20261130-173110-shots-25",
+     "src": "bookmarks/20261130-173110-shots-25/01.jpg",
+     "verdict": "Only on the unused cover",
+     "what": "diagonal beam of light, upright bars"
+    },
+    {
+     "id": "20261128-191440-shots-07",
+     "src": "bookmarks/20261128-191440-shots-07/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-28",
+     "src": "bookmarks/20261207-172447-shots-28/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-22",
+     "src": "bookmarks/20261207-172447-shots-22/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-36",
+     "src": "bookmarks/20261130-173110-shots-36/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-20",
+     "src": "bookmarks/20261207-172447-shots-20/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 125103,
+    "target_tokens": 110000,
+    "usd": 0.221,
+    "target_usd": 0.2,
+    "runs": 5,
+    "attempts": [
+     {
+      "at": "30 Dec 02:12",
+      "ended": "stopped at the plan",
+      "tokens": 26693,
+      "usd": 0.001
+     },
+     {
+      "at": "02:31",
+      "ended": "stopped at the first drawing",
+      "tokens": 36835,
+      "usd": 0.14
+     },
+     {
+      "at": "03:07",
+      "ended": "needed repair after the review",
+      "tokens": 51039,
+      "usd": 0.081
+     },
+     {
+      "at": "03:31",
+      "ended": "stopped: the finished slides were not carried over",
+      "tokens": 0,
+      "usd": 0
+     },
+     {
+      "at": "03:47",
+      "ended": "certified",
+      "tokens": 10536,
+      "usd": 0
+     }
+    ]
+   },
+   "grid": "evening-2026-12-29-v4/grid.jpg"
+  },
+  {
+   "slug": "evening-2026-12-29-v3",
+   "title": "Airports built under UDAN that have no scheduled flights",
+   "subject": "Infrastructure",
+   "when": "Built 29 to 30 December 2026",
+   "finished": "2026-12-30T01:31+05:30",
+   "certified": true,
+   "certification": "All engine checks passed, the blind reader understood 5 of 5, and the desk review passed.",
+   "editorial": "Not ready untouched. Slides 1 to 3 repeat the same two figures, slide 4 shows two empty seats where four were ordered, and the runways on slide 6 read as blue tiles.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "A marshaller signals on an empty runway",
+     "src": "evening-2026-12-29-v3/cover-a.jpg"
+    },
+    {
+     "id": "c",
+     "chosen": false,
+     "idea": "Boarding stairs that open onto empty sky",
+     "src": "evening-2026-12-29-v3/cover-c.jpg"
+    }
+   ],
+   "film": {
+    "used": false,
+    "note": "Refused: only 4.7% of the frame moved, where 6% is asked. The cover stayed a still.",
+    "src": "evening-2026-12-29-v3/clip.mp4"
+   },
+   "corrections": [],
+   "influence": "One of six was used. The chosen cover took its wide scene, its lone figure and its print texture from a saved artwork.",
+   "references": [
+    {
+     "id": "20261128-191440-shots-38",
+     "src": "bookmarks/20261128-191440-shots-38/01.jpg",
+     "verdict": "Clearly used",
+     "what": "wide open scene, a figure looking across it, print texture"
+    },
+    {
+     "id": "20261207-172447-shots-20",
+     "src": "bookmarks/20261207-172447-shots-20/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-21",
+     "src": "bookmarks/20261207-172447-shots-21/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-31",
+     "src": "bookmarks/20261207-172447-shots-31/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-02",
+     "src": "bookmarks/20261130-173110-shots-02/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-23",
+     "src": "bookmarks/20261130-173110-shots-23/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 104661,
+    "target_tokens": 110000,
+    "usd": 0.187,
+    "target_usd": 0.2,
+    "runs": 5,
+    "attempts": [
+     {
+      "at": "29 Dec 23:16",
+      "ended": "stopped at the check of the creative answer",
+      "tokens": 60341,
+      "usd": 0.002
+     },
+     {
+      "at": "23:43",
+      "ended": "stopped at the spacing of the cover",
+      "tokens": 0,
+      "usd": 0.048
+     },
+     {
+      "at": "30 Dec 00:12",
+      "ended": "stopped at the spacing of slide 3",
+      "tokens": 0,
+      "usd": 0.092
+     },
+     {
+      "at": "00:43",
+      "ended": "stopped after the review",
+      "tokens": 34323,
+      "usd": 0.045
+     },
+     {
+      "at": "01:24",
+      "ended": "certified",
+      "tokens": 9997,
+      "usd": 0
+     }
+    ]
+   },
+   "grid": "evening-2026-12-29-v3/grid.jpg"
+  }
+ ]
+}
