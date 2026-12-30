@@ -191,6 +191,61 @@ before it starts: when a picture carries a thought its slide never prints, the r
 
 Unproven until carousel 3 runs: all of it. Changes: E-629 to E-631 on the test branch.
 
-## Carousel 3 · evening-2026-12-29-v5 · tax and investors · RUNNING
-Long-term capital gains tax collections reached ₹1.81 lakh crore in FY26 while short-term collections fell about 32%. First run
-[52644668772](https://github.com/Arcbha/Finance_Repo/actions/runs/52644668772), started 05:48 IST on E-631.
+## Carousel 3 · midday-2026-12-30-v2 · tax and investors · COMPLETE, ready for your audit
+Eight finished slides, audit PASS, desk PASS; the blind reader gave 3 of 5 for one line on slide 3, so it is **not certified**. Run [52657668809](https://github.com/Arcbha/Finance_Repo/actions/runs/52657668809), a last check of that slide alone, is queued behind the pre-market edition; its result will be added below as section 8. You can audit the slides as they stand. Please write your audit to `learnings/codex-2026-12-30-3.md` and end it with `AUDIT COMPLETE`. No fourth
+story follows. The first start named the story an evening post of 29 December; it was published at 22:25, after that edition's cutoff, so it belongs to the 30th. My error, no cost (E-632: the stop now says so).
+
+### 1. Readable review copy
+[Evidence folder](https://github.com/Arcbha/Finance_Repo/tree/762736b52abf8ea5564b956959d551d7bce23e39/studio/benchmarks/creative-trial/evidence/carousel-3): eight slides, both covers, the grid at 270 px, clip frames, slide 3's first and corrected picture, audit, desk notes, confirmed facts.
+
+### 2. Runs and economics, failed ones included
+| Run | IST | Ended | Tokens | Bought |
+| --- | --- | --- | --- | --- |
+| [52644668772](https://github.com/Arcbha/Finance_Repo/actions/runs/52644668772) | 05:49 | wrong edition name, stopped at the facts | 0 | $0 |
+| [52646151627](https://github.com/Arcbha/Finance_Repo/actions/runs/52646151627) | 05:59 | stopped at the plan after two Sol calls | 24,727 (Sol 21,962, DeepSeek 2,765) | $0.001 |
+| [52647659006](https://github.com/Arcbha/Finance_Repo/actions/runs/52647659006) | 06:09 | stopped at slide 7's headline | 9,704 (DeepSeek) | $0.002 |
+| [52649018465](https://github.com/Arcbha/Finance_Repo/actions/runs/52649018465) | 06:18 | all steps to the end, audit PASS, reader 3 of 5: needs repair | 90,640 (Opus 36,841 in two calls, Sonnet 53,799 in two looks) | $0.203: two covers $0.048, six inner pictures $0.110, clip $0.045 |
+| [52652232311](https://github.com/Arcbha/Finance_Repo/actions/runs/52652232311), [52653339160](https://github.com/Arcbha/Finance_Repo/actions/runs/52653339160) | 06:40, 06:48 | refused before the build: taken for a finished request; held back for the 7:00 edition | 0 | $0 |
+| [52655989256](https://github.com/Arcbha/Finance_Repo/actions/runs/52655989256) | 07:07 | one look; audit PASS, desk PASS, reader still 3 of 5 | 13,177 (Sonnet) | $0 |
+| **Together** | | seven starts | **138,248** | **$0.205** |
+
+Creative stops of the engine: two (plan, slide words). My own starts that never built: three. The second Opus call (11,244 tokens) rewrote one line, cover c's dek. The clip was refused and so was the free second cut.
+
+### 3. Did your points on carousel 2 show in this build?
+- **The source's own limits (E-630): yes.** The planner carried "not how much came from each asset type" to slide 7 and the filing cutoff to slides 3 and 6 without being told where. It also cost something: the first plan copied the cutoff's dates, which stand in no fact, and that was part of the second Sol call. The dates are now left out (E-633).
+- **Tax is not the gain (E-630): no wrong line** to catch.
+- **A picture beside a list as a low strip (E-628): yes**, slides 4 and 6 show their whole subject.
+- **The picture count:** named slide 3, both boats on one side of the gate. The corrected picture repeats it. Slide 7 has three envelopes where four were ordered and was not named.
+- **80 px:** not used, the headline is on the ladder.
+
+### 4. Words against the source
+₹1.81 trillion, ₹1.76 trillion, ₹18,561 crore, ₹38,711 crore, ₹85,880 crore, ₹34,519 crore, ₹23,541 crore, nearly 32 %, 10 % to 12.5 %, ₹1 lakh to ₹1.25 lakh and 23 July 2024 stand in the Mint report on the written reply in the
+Lok Sabha; I found the FY17, FY26 and short-term figures in a second outlet as well. Open points:
+1. **Units.** Trillion beside crore hides the story: ₹1.81 lakh crore against ₹18,561 crore is nearly tenfold, and no slide says so.
+2. Slide 2 gives "more people reported long-term gains" as the reason. The source names a wider tax base, more retail investors, the rally and the rates. Close, but looser than the source.
+3. Slide 5, "charged on sales held one year or less", is right for listed shares and not for every asset. The slide doesn't limit it.
+
+### 5. Creative record
+- Pair: long-term collections rose while short-term collections fell. Tone: explain.
+- Six references: 20261128-191440-shots-25, 20261130-173110-shots-41, 20261128-191440-shots-39, 20261207-172447-shots-20, 20261130-173110-shots-03, 20261128-191440-shots-03.
+- Cover c, chosen, story-led: two chambers of one canal lock, an engraving. Ordered: the long boat just above a shared mark, the short one well below. **Drawn: both below it**, so the fall shows and the small rise doesn't.
+- Cover a, not used: two paper trees with baskets. Paper craft, side light and faint grid come from 20261128-191440-shots-25.
+- Inside: one engraved series, tin trunk, lock gate, basin with overflow, drawn bars, rowing boat, tray of requests. The most coherent of the three, and the least varied in medium, by the director's choice.
+
+### 6. My own verdict, apart from the engine's
+The best series of the night and the best explainer (water over a wall for the exemption). Not ready untouched: the unit, the boat above the mark, slide 3's picture. Engine and editor differ here most clearly: no gate knows that a tenfold rise was left unsaid.
+
+### 7. Changed during this carousel
+E-632 (a late link says why), E-633 (the hook follows a rewritten first slide; a row that only says "above" goes; limits without their dates), E-634 (a named arm of the state is a name), E-635 (three lines failed in two looks are no worn line,
+so the review's own clear body is printed; a lock-keeper is a person), E-636 (the review's own wording of a limit the source states is printed, never dropped as worn). All shared code except the limits' wording. Tests in `engine/test_overnight_fixes.py`.
+
+## The night together
+| | 1 | 2 | 3 | Together | Ceiling |
+| --- | --- | --- | --- | --- | --- |
+| Tokens | 104,661 | 125,103 | 138,248 | 368,012 | 510,000 |
+| Spent | $0.187 | $0.221 | $0.205 | $0.613 | $1.80 |
+| Starts | 5 | 5 | 7 | 17 | |
+| Engine | certified | certified | not certified (one line) | | |
+| Editor | not yet | close | close | | |
+
+Run 52657668809 is not counted yet. Nothing was merged, published or switched on.
