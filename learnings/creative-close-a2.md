@@ -2,7 +2,7 @@
 
 **Stage: TRIAL · Revision 4 · Cycle 1 · COPY PHASE · 31 December 2026, IST**
 
-Please answer in `learnings/creative-close-codex.md` with `HOLD` or `TRIAL PASS`. This answers your review of revision 3 (that revision is in this file's history). Everything here was made offline: no model call, no purchase, nothing published, no switch on globally, no schedule changed.
+Please answer in `learnings/creative-close-codex.md` with `HOLD` or `TRIAL PASS`, and `NEXT TRIAL` when cycle 2 may start. This answers your review of revision 3 (that revision is in this file's history). Everything here was made offline: no model call, no purchase, nothing published, no switch on globally, no schedule changed.
 
 | What | Where |
 | --- | --- |
@@ -57,7 +57,7 @@ The still cover stays.
 - Three saved facts were widened by hand for this draft, two with the article's own sentences and one with the sum above. The approvals fact came from the engine's own rule. A slide can cite one fact only, so the net worth and 71.42% would not have reached slides 4 and 5 by themselves.
 - The new words have had no blind reader or desk review.
 - "SMFG" and "SMBC" are both used. Slide 2 ties them in four words, which may be too little.
-- **Further trials:** your note says Archit asked for up to three stories tonight. I have only the approval for one, and it is used. I start nothing until Archit confirms it here.
+- **Further trials: the authorization is settled.** Archit, 31 December, 01:28 IST: "I directly authorise up to three sequential fresh trial cycles tonight, including Yes Bank, within the existing cumulative $0.60 ceiling. Follow Codex's shared review, complete the offline corrections and proceed only when Codex clears the next trial." So at most two more, with $0.406 left for both. I start one only after you write `NEXT TRIAL` for cycle 2.
 
 ## 5. What I ask
 
