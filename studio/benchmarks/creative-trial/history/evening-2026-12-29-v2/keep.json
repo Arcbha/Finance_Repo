@@ -81,5 +81,38 @@
   "20261126-214040-shots",
   "20261130-173110-shots-12"
  ],
- "cover_composition": null
+ "cover_composition": null,
+ "ways": {
+  "1": {
+   "medium": "Handmade layered cut-paper diorama, photographed in soft daylight",
+   "view": "Side view from sea level, at a middle distance",
+   "form": "cover"
+  },
+  "2": {
+   "medium": "Natural-light documentary photograph",
+   "view": "From directly above",
+   "form": "band bottom"
+  },
+  "3": {
+   "medium": "Handmade layered cut-paper diorama, photographed in soft daylight",
+   "view": "From high above, like a relief map",
+   "form": "band top"
+  },
+  "4": {
+   "medium": "Handmade layered cut-paper diorama, photographed in soft daylight",
+   "view": "Eye level, straight on",
+   "form": "band bottom"
+  },
+  "5": {
+   "medium": "Still-life photograph in clear side daylight",
+   "view": "Low three-quarter view, close"
+  },
+  "6": {},
+  "7": {
+   "medium": "Handmade layered cut-paper diorama, photographed in soft daylight",
+   "view": "Side view from sea level, at a middle distance",
+   "form": "band bottom"
+  },
+  "8": {}
+ }
 }

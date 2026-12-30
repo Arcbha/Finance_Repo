@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""engine/open_pages.py — more ways to set an inner slide than a picture above or below its words.
+
+OFF BY DEFAULT: engine/art_direction.py asks for it behind switch 37_open_direction. No model is called and nothing is bought here.
+19 of the 24 inner slides of the four trial posts of 29 and 30 December 2026 were one picture band and one block of words, and three were the same two
+bars, whatever they had to say (E-639). The creative call names a page for each slide because of what the slide has to do; code sets it:
+
+  bleed      the picture is the page; the words stand in its calm part, at the head or the foot, in the ink that reads there
+  rail       a tall, tightly cropped picture beside a narrow column of words: a person, a tower, one detail
+  between    heading, picture, then the explanation: the picture is the pause between the claim and its reason
+  document   the slide's lines as the clauses of a sheet of paper that runs off the page: rules, terms, what a filing says. No picture
+  numeral    the heading's own figure as large as the page allows. No picture
+  data       the figures ARE the page: a part inside its whole, or columns that stand on the page's edge. From a SCALE line, checked against the facts
+
+A page prints the slide's own words, once each, in their own order. What does not fit is refused with a reason, and the slide keeps the band every slide
+has. Nothing here counts or rotates pages: two slides may use the same one when both need it."""
+import html
+import math
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "engine"))
+import compose  # noqa: E402
+
+PICTURE = {"bleed": "1280x1600", "rail": "1152x2048", "between": "2048x1152"}          # the pages that need a picture, and its size
+NONE = ("document", "numeral")
+PAGES = (*PICTURE, *NONE, "data")
+AS = {"document": ("slips",), "numeral": ("field",), "columns": ("laid",)}                 # another setting of the same page, for one that would stand as a recent post's does (art_direction.turn_scales)
+COLUMN = 540                                                                           # px of words beside a rail
+FIGURE = re.compile(r"(?:about |nearly |over )?(?:[₹$€£]\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|per cent|percent|trillion|billion|million|crore|lakh))?(?!\w)")
+wide = lambda text, px, weight: compose.text_px(text, px, weight) or len(text) * px * .56  # noqa: E731
+
+
+def lines(text, px, width, weight=400):
+    out = [""]
+    for w in str(text).replace("*", "").split():
+        joined = f"{out[-1]} {w}".strip()
+        out = out[:-1] + [joined] if not out[-1] or wide(joined, px, weight) <= width else out + [w]
+    return out
+
+
+def body_words(s):
+    kind = s.get("block")
+    got = s.get({"para": "copy", "bullets": "bullets", "numbered": "items", "rows": "rows"}.get(kind, "")) or []
+    if kind == "para":
+        return [" ".join(str(x) for x in got if x not in (s.get("heading"), s.get("dek")))]
+    return [str(x.get("text") or "") if isinstance(x, dict) else str(x) for x in got]
+
+
+def frame(n, N, T, cls, inner, s, under="", bottom=None):
+    """the page every form shares: header band, column, slide 3's follow line, footer"""
+    follow = (s.get("follow3") or (s.get("follow") if isinstance(s.get("follow"), str) else None)) if n == 3 else None
+    style = f"--g-ground:{T['ground']};--g-ink:{T['ink']};--g-soft:{T['soft']};--g-accent:{T['accent']};--g-rule:{T['rule']}"
+    fl = f'<div class="cz-follow" style="color:{T["follow"]}">{compose.mk(follow)}</div>' if follow else ""
+    bottom = compose.FOOT + (150 if follow else 0) if bottom is None else bottom
+    return (f'<section class="g page cz {cls}" id="s{n}" data-page="{cls}" style="{style}">{under}<div class="cz-col" style="bottom:{bottom}px">{inner}</div>{fl}'
+            f'<div class="g-foot" style="background:none"><span>{n:02d} / {N:02d}</span><span class="swipe">Swipe →</span></div></section>')
+
+
+def image(src, d, style):
+    at = html.escape(os.path.relpath(ROOT / src if not Path(src).is_absolute() else src, Path(d) / "build"), quote=True)
+    return f'<img class="cz-pic" src="{at}" alt="" style="{style}">'
+
+
+# ---------------------------------------------------------------- pages with a picture
+def inks(color, T, field):
+    """the slide's colours on a picture's own ground: approved inks only, the slide's own first"""
+    pool = compose.approved(color)
+    ink = compose.ink_for(field, [T["ink"], "#FFFFFF", "#000000"], pool, 7)
+    r, g, b = compose.rgb(ink)
+    accent = compose.ink_for(field, [T["accent"], ink], pool, 4.5)
+    return {**T, "ink": ink, "soft": ink, "accent": accent, "follow": compose.ink_for(field, [T["follow"], accent, ink], pool, 4.5), "rule": f"rgba({r},{g},{b},0.32)"}
+
+
+def bleed(n, s, slides, T, color, src, d):
+    """the words at the head or the foot, whichever is calm on the picture as the page shows it. ValueError when neither is"""
+    import cover_build as cb
+    import cover_place
+    import inner_slides
+    if s.get("block") == "rows":
+        raise ValueError("a table needs an even ground")
+    im = cb.placed(ROOT / src if not Path(src).is_absolute() else Path(src))
+    ground, rows = cover_place.Ground(im), inner_slides.slide_words(s)
+    tall = sum(60 for _ in rows) + 60
+    head, foot = compose.BAND + 20, compose.H - compose.FOOT - (150 if n == 3 else 0) - tall
+    for where, y in (("head", head), ("foot", max(head, foot))):
+        part = im.crop((60, y, 1020, min(compose.H - 20, y + tall))).convert("RGB").resize((1, 1))
+        field = "#%02X%02X%02X" % part.getpixel((0, 0))
+        t = inks(color, T, field)
+        if n == 3 and where == "head":                        # slide 3's follow line stands at the foot, over the picture: only the veil below serves it
+            break
+        if cover_place.reads(ground, {"lines": rows, "x": 72, "y": y, "size": 44}, "dek", t["ink"], calm=True):
+            words = f'<div class="cz-text"{" style=margin-top:auto" if where == "foot" else ""}><div class="g-plate" style="background:none">{compose.text_zone(s, t)}</div></div>'
+            return frame(n, len(slides), {**t, "ground": field}, "bleed", words, s, image(src, d, WHOLE)), t
+    # no calm part: a soft gradient of an approved colour over the words' end (the editor's order of repairs: place, crop, colour, gradient, and a box last)
+    for share in (.7, .85, .94):
+        for where, y in (("head", head), ("foot", max(head, foot))):
+            part = "#%02X%02X%02X" % im.crop((60, y, 1020, min(compose.H - 20, y + tall))).convert("RGB").resize((1, 1)).getpixel((0, 0))
+            tone = min((c for c in compose.approved(color) if compose.contrast(c, "#FFFFFF") >= 7 or compose.contrast(c, "#000000") >= 12), key=lambda c: compose.delta_e(c, part))
+            t = inks(color, T, tone)
+            end = y + tall + 40 if where == "head" else y - 40
+            if where == "head" and end > compose.H * .72 or where == "foot" and end < compose.H * .28:
+                continue
+            if cover_place.reads(cover_place.Ground(veiled(im, tone, share, where, end)), {"lines": rows, "x": 72, "y": y, "size": 44}, "dek", t["ink"], calm=True):
+                r, g, b = compose.rgb(tone)
+                fade = f"linear-gradient({180 if where == 'head' else 0}deg,rgba({r},{g},{b},{share}) 0,rgba({r},{g},{b},{share}) {end if where == 'head' else compose.H - end}px,rgba({r},{g},{b},0) {(end if where == 'head' else compose.H - end) + FADE}px)"
+                if n == 3 and where == "head":
+                    fade += f",linear-gradient(0deg,rgba({r},{g},{b},.9) 0,rgba({r},{g},{b},.9) 250px,rgba({r},{g},{b},0) 420px)"
+                words = f'<div class="cz-text"{" style=margin-top:auto" if where == "foot" else ""}><div class="g-plate" style="background:none">{compose.text_zone(s, t)}</div></div>'
+                under = image(src, d, WHOLE) + f'<div data-veil style="position:absolute;inset:0;background:{fade}"></div>'
+                return frame(n, len(slides), {**t, "ground": tone}, "bleed", words, s, under), t
+    raise ValueError("no part of the picture is calm enough for its words")
+
+
+WHOLE, FADE = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover", 260
+
+
+def veiled(im, tone, share, where, end):
+    """the picture as the page shows it under that gradient, for measuring"""
+    import numpy as np
+    from PIL import Image
+    y = np.arange(compose.H)
+    k = np.clip((end + FADE - y) / FADE, 0, 1) if where == "head" else np.clip((y - end + FADE) / FADE, 0, 1)
+    a = np.asarray(im.convert("RGB"), dtype=float)
+    k = (k * share)[:, None, None]
+    return Image.fromarray((a * (1 - k) + np.array(compose.rgb(tone), dtype=float) * k).round().astype("uint8"))
+
+
+def rail(n, s, slides, T, color, src, d):
+    head = s.get("heading") or ""
+    px = next((p for p in (76, 68, 62) if len(lines(head, p, COLUMN, 700)) <= 6 and max(wide(w, p, 700) for w in head.split()) <= COLUMN), 0)
+    if not px:
+        raise ValueError("its heading does not fit a narrow column")
+    if s.get("block") == "rows":
+        raise ValueError("a table needs the page's width")
+    if any(len(lines(x, 28, COLUMN - 34)) > 3 for x in body_words(s)):
+        raise ValueError("a line of its words would take four lines in a narrow column")
+    side = "left" if s.get("railAt") == "left" else "right"
+    words = compose.text_zone(s, T).replace('<h1 class="g-title', f'<h1 style="font-size:{px}px;line-height:1.04;text-wrap:wrap" class="g-title', 1)
+    words = re.sub(r"<p>", '<p style="font-size:28px">', words)
+    pad = "padding:0 0 0 72px" if side == "right" else f"padding:0 72px 0 {compose.W - 72 - COLUMN}px"
+    pic = f"position:absolute;inset:auto;{side}:0;top:{compose.BAND}px;width:{compose.W - 72 - COLUMN - 44}px;height:{compose.H - compose.BAND - compose.FOOT}px;object-fit:cover"
+    inner = f'<div class="cz-text" style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;{pad};width:{COLUMN}px"><div>{words}</div></div>'
+    return frame(n, len(slides), T, "rail", inner, s, image(src, d, pic)), T
+
+
+def between(n, s, slides, T, color, src, d):
+    if not body_words(s)[0:1] or not (s.get("dek") or "").strip():
+        raise ValueError("it has no explanation to stand under the picture")
+    rest = compose.text_zone({**s, "heading": "", "line": ""}, T)
+    title = compose.text_zone({**s, "dek": "", "block": None}, T)
+    inner = (f'<div class="cz-text"><div style="padding:28px 0 36px">{title}</div></div><div class="cz-picbox">{image(src, d, "")}</div>'
+             f'<div class="cz-text"><div style="padding:14px 0 30px">{rest}</div></div>')
+    return frame(n, len(slides), T, "between", inner, s), T
+
+
+# ---------------------------------------------------------------- pages without one
+def document(n, s, slides, T, color, src, d):
+    """a sheet on the slide's ground, its clauses numbered by position, never by a printed word the script does not have"""
+    said = [x for x in ([s.get("dek")] + body_words(s)) if x]
+    if s.get("block") == "rows" or len(said) < 2:
+        raise ValueError("a sheet needs two lines or more, and no table")
+    if any(len(lines(x, 34, 760, 450)) > 4 for x in said):
+        raise ValueError("a clause is too long for the sheet")
+    px = next(p for p in (44, 40, 34) if p == 34 or sum(len(lines(x, p, 760, 450)) for x in said) * p * 1.34 <= (300 if n == 3 else 430) and all(len(lines(x, p, 760, 450)) <= 3 for x in said))
+    pool = compose.approved(color)
+    light = [c for c in [T["ground"], compose.first(color.get("base")), "#FFFFFF"] if c and compose.contrast(c, T["ground"]) >= 1.25]
+    paper = light[0] if light else compose.ink_for(T["ground"], [T["ink"]], pool, 3)
+    ink = compose.ink_for(paper, [compose.first(color.get("type")), "#111111"], pool, 7)
+    mark = compose.ink_for(paper, [T["accent"], compose.first(color.get("accent_text")), ink], pool, 3)
+    r, g, b = compose.rgb(ink)
+    rows = "".join(f'<div style="position:relative;padding:30px 0 30px 34px;border-top:2px solid rgba({r},{g},{b},.28)"><i style="position:absolute;left:0;top:30px;bottom:30px;width:8px;background:{mark}"></i>'
+                   f'<p class="{"g-dek" if x == s.get("dek") else "g-line"}" style="margin:0;max-width:none;font-size:{px}px;line-height:1.34;font-weight:{500 if x == s.get("dek") else 450};color:{ink}">{compose.mk(x)}</p></div>'
+                   for x in said)
+    title = compose.text_zone({**s, "dek": "", "block": None}, T)
+    follow = n == 3 and isinstance(s.get("follow"), str)
+    inner = (f'<div class="cz-text"><div style="padding:36px 0 44px">{title}</div></div>'
+             f'<div data-sheet style="flex:1 1 auto;margin-left:150px;background:{paper};padding:44px 72px 60px 56px;display:flex;flex-direction:column;justify-content:space-evenly">{rows}</div>')
+    if s.get("setAs") == "slips":                            # each line on a slip of its own, pulled in from the two sides in turn
+        room = compose.H - compose.BAND - compose.FOOT - (150 if n == 3 else 0) - 80 - 74 * len(lines(s.get("heading") or "", 74, 936, 700))
+        lie = 34 if len(said) > 3 else px
+        if sum(len(lines(x, lie, 744, 450)) * lie * 1.34 + 48 + 22 for x in said) > room:
+            raise ValueError("its lines do not fit as slips")
+        slips = "".join(f'<div style="width:{72 + 744 + 48}px;box-sizing:border-box;background:{paper};{"padding:24px 48px 24px 72px" if not k % 2 else "padding:24px 72px 24px 48px;margin-left:auto"};border-{"right" if not k % 2 else "left"}:10px solid {mark}">'
+                        f'<p class="{"g-dek" if x == s.get("dek") else "g-line"}" style="margin:0;max-width:none;font-size:{lie}px;line-height:1.34;font-weight:{500 if x == s.get("dek") else 450};color:{ink}">{compose.mk(x)}</p></div>' for k, x in enumerate(said))
+        return frame(n, len(slides), T, "document", f'<div class="cz-text"><div style="padding:36px 0 44px">{title}</div></div><div data-sheet style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly">{slips}</div>', s), T
+    page = frame(n, len(slides), T, "document", inner, s, bottom=None if follow else 0)
+    if not follow:                                            # the sheet runs off the foot of the page: its footer stands on it, in its ink
+        page = page.replace('class="g-foot" style="background:none"', f'class="g-foot" style="background:none;left:206px;--g-soft:{ink};color:{ink}"')
+    return page, T
+
+
+def numeral(n, s, slides, T, color, src, d):
+    """the heading in its own order, its figure as wide as the page. The words before and after it keep one size"""
+    head = (s.get("heading") or "").replace("*", "")
+    found = [m for m in FIGURE.finditer(head) if not re.fullmatch(r"(?:19|20)\d\d|\d\.0", m[0].strip()) and not re.search(r"(?i)\b(?:FY|fiscal |in |by )$", head[:m.start()] if re.fullmatch(r"\d{2,4}", m[0]) else "")]
+    if len(found) != 1:
+        raise ValueError("its heading does not turn on one figure")
+    m = found[0]
+    before, figure, after = head[:m.start()].strip(), m[0].strip(), head[m.end():].strip()
+    parts = re.match(r"^(.*?\d[\d,.]*\s?%?)\s*(\D*)$", figure)
+    number, unit = parts[1].strip(), parts[2].strip()
+    if about := re.match(r"^(about|nearly|over)\s+(.*)$", number):
+        before, number = f"{before} {about[1]}".strip(), about[2]
+    size = next((p for p in range(360, 178, -6) if wide(number, p, 800) <= 940), 0)
+    if not size:
+        raise ValueError("its figure is too long to stand alone")
+    small = lambda t: f'<span style="display:block;font-size:62px;line-height:1.08;font-weight:700;max-width:900px">{html.escape(t)}</span>' if t else ""  # noqa: E731
+    field = s.get("setAs") == "field"
+    if field:                                                 # the claim on a field of the accent, its explanation on the slide's own ground
+        T = {**T, "accent": compose.ink_for(T["accent"], [T["ground"], "#FFFFFF", "#000000"], compose.approved(color), 4.5), "was": T["accent"]}
+    title = (f'<h1 class="g-title" style="font-size:62px;text-wrap:wrap{";color:" + T["accent"] if field else ""}">{small(before)}'
+             f'<span style="display:block;font-size:{size}px;line-height:.98;font-weight:800;margin:34px 0 {26 if unit else 34}px;color:{T["accent"]};white-space:nowrap">{html.escape(number)}</span>'
+             + (f'<span style="display:block;font-size:{min(150, size // 2)}px;line-height:1;font-weight:800;margin:0 0 34px;color:{T["accent"]}">{html.escape(unit)}</span>' if unit else "") + f'{small(after)}</h1>')
+    if field:
+        T = {k: v for k, v in {**T, "accent": T["was"]}.items() if k != "was"}
+    rest = compose.text_zone({**s, "heading": "", "line": ""}, T)
+    if field:
+        inner = (f'<div style="flex:1 1 auto;background:{T["accent"]};display:flex;flex-direction:column;justify-content:center"><div class="cz-text"><div style="padding:36px 0">{title}</div></div></div>'
+                 f'<div class="cz-text"><div style="padding:44px 0 36px">{rest}</div></div>')
+        return frame(n, len(slides), T, "numeral", inner, s), T
+    inner = (f'<div class="cz-text" style="flex:1 1 auto;display:flex;flex-direction:column"><div style="padding:40px 0 0">{title}</div>'
+             f'<div style="margin-top:auto;padding:24px 0 36px">{rest}</div></div>')
+    return frame(n, len(slides), T, "numeral", inner, s), T
+
+
+# ---------------------------------------------------------------- the figures as the page
+def data(rest, facts, n, s, slides, T, color):
+    """from “label = figure; label = figure”, the same line and the same proof as a scale (inner_slides.stands). One thing inside the other when the
+    facts say it is a part of it; else columns from zero that stand on the page's edge. Areas and heights are exact"""
+    import inner_slides as inner
+    got = inner.pairs(rest)
+    for label, _, number, unit in got:
+        inner.stands(facts, label, number, unit)
+    got = one_measure(got)
+    if not 2 <= len(got) <= 4 or len({g[3] for g in got}) != 1 or not max(g[2] for g in got):
+        raise ValueError("a data page compares 2 to 4 figures of one unit")
+    if any(len(g[0]) > 60 for g in got):
+        raise ValueError("a label is too long to stand in the figures")
+    top = max(g[2] for g in got)
+    told = [str(x.get("value") or "") for x in s.get("rows") or [] if isinstance(x, dict)]
+    if s.get("block") == "rows" and told and all(any(t == g[1] for g in got) for t in told):
+        s = {k: v for k, v in s.items() if k not in ("block", "rows")}
+    ink, words = T["ink"], compose.text_zone(s, T)
+    on = compose.ink_for(T["accent"], [T["ground"], "#FFFFFF", "#000000"], compose.approved(color), 4.5)
+    cap = lambda t: html.escape(t[:1].upper() + t[1:])  # noqa: E731
+    high = 470 if n == 3 else 520 if len(inner.slide_words(s)) > 9 else 600
+    whole = part_whole(got, facts)
+    if whole:
+        big, small = whole
+        share = small[2] / big[2]
+        block = (f'<div data-inner="part" style="flex:0 0 {high}px;position:relative;margin:28px 0 0;background:{mix(T["ground"], ink, .14)}">'
+                 f'<div style="position:absolute;left:0;bottom:0;height:100%;width:{share * 1080:.1f}px;background:{T["accent"]}"></div>'
+                 f'<div style="position:absolute;right:72px;top:36px;text-align:right;color:{ink}"><b style="display:block;font-size:112px;line-height:1;font-weight:800">{html.escape(big[1])}</b><span style="display:block;margin-top:14px;font-size:30px;line-height:1.3;max-width:620px">{cap(big[0])}</span></div>'
+                 + (f'<div style="position:absolute;left:72px;bottom:36px;width:{share * 1080 - 96:.0f}px;color:{on}">' if share > .42 else f'<div style="position:absolute;left:{share * 1080 + 28:.0f}px;bottom:36px;width:{min(770, 980 - share * 1080):.0f}px;color:{ink}">')
+                 + f'<b style="display:block;font-size:112px;line-height:1;font-weight:800">{html.escape(small[1])}</b><span style="display:block;margin-top:14px;font-size:30px;line-height:1.3">{cap(small[0])}</span></div></div>')
+    elif s.get("setAs") == "laid":                            # the same lengths lying down, from the page's left edge to its right
+        tall = (high - 60) / len(got)
+        band = ""
+        for label, f, number, _ in got:
+            long = number / top * 1080
+            sits, room = ("in", long - 120) if long > 560 else ("by", 980 - long)
+            if wide(f, 72, 800) > room or len(lines(label, 28, room)) > 1:
+                raise ValueError("its figures or labels do not fit bars")
+            say = (f'<b style="display:block;font-size:72px;line-height:1.04;font-weight:800;white-space:nowrap">{html.escape(f)}</b><span style="display:block;margin-top:14px;font-size:28px;line-height:1.28">{cap(label)}</span>')
+            full = number == top
+            fill = T["accent"] if full else solid(T["ground"], T["accent"], .5)
+            tint = compose.ink_for(fill, [T["ground"], ink, "#FFFFFF", "#000000"], compose.approved(color), 4.5) if sits == "in" else ink
+            band += (f'<div style="height:{tall:.0f}px;position:relative;margin:0 0 {12 if number is not got[-1][2] else 0}px"><div data-bar="{number:g}" style="position:absolute;left:0;top:0;bottom:0;width:{long:.1f}px;min-width:4px;background:{T["accent"] if full else mix(T["ground"], T["accent"], .5)}"></div>'
+                     f'<div style="position:absolute;top:50%;transform:translateY(-50%);{"left:72px" if sits == "in" else f"left:{long + 28:.0f}px"};width:{room:.0f}px;color:{tint}">{say}</div></div>')
+        block = f'<div data-inner="laid" style="flex:0 0 auto;margin:0 0 40px">{band}</div>'
+    else:
+        k, gap = len(got), 0
+        col = (1080 - gap * (k - 1)) / k
+        px = next((p for p in (72, 64, 56, 48, 40, 34) if all(wide(g[1], p, 800) <= col - 96 for g in got)), 0)
+        if not px or any(len(lines(g[0], 28, col - 96)) > 2 for g in got):
+            raise ValueError("its figures or labels do not fit columns")
+        head = px + (26 if px > 60 else 32) + 2 * 36 + 30
+        cols = "".join(f'<div style="flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;height:100%">'
+                       f'<div style="flex:none;padding:0 {24 if i < k - 1 else 72}px 20px {72 if not i else 24}px;color:{ink}"><b style="display:block;font-size:{px}px;line-height:1.04;font-weight:800;white-space:nowrap">{html.escape(f)}</b>'
+                       f'<span style="display:block;margin-top:{26 if px > 60 else 32}px;font-size:28px;line-height:1.28">{cap(label)}</span></div>'
+                       f'<div data-bar="{number:g}" style="height:calc((100% - {head}px) * {number / top:.5f});min-height:4px;background:{T["accent"] if number == top else mix(T["ground"], T["accent"], .5)}"></div></div>' for i, (label, f, number, _) in enumerate(got))
+        block = f'<div data-inner="columns" style="flex:1 0 {high - 120}px;display:flex;margin:0">{cols}</div>'
+    text = f'<div class="cz-text"><div style="padding:32px 0 28px">{words}</div></div>'
+    return frame(n, len(slides), T, "data", text + block if not whole else block + text, s), T, [str(x) for g in got for x in (g[0], g[1])]
+
+
+CRORE = {"₹ crore": 1, "₹ lakh crore": 100_000, "₹ trillion": 100_000, "₹ billion": 100, "₹ million": .1, "₹ lakh": .01}
+
+
+def one_measure(got):
+    """rupees in crore, trillion or billion are one unit: the figure prints as its fact says it, and is drawn at its true size. ₹1.81 trillion beside
+    ₹18,561 crore hid a tenfold rise from the reader and from the bars (midday-2026-12-30-v2)"""
+    if len({g[3] for g in got}) > 1 and all(g[3] in CRORE for g in got):
+        return [(label, figure, number * CRORE[unit], "₹ crore") for label, figure, number, unit in got]
+    return got
+
+
+def part_whole(got, facts):
+    """(whole, part) when one confirmed fact says “18 of the 97”: two unrelated figures are never drawn one inside the other"""
+    if len(got) != 2:
+        return None
+    big, small = sorted(got, key=lambda g: -g[2])
+    say = lambda g: re.escape(g[1].split()[0])  # noqa: E731
+    ok = any(f.get("status") == "OK" and re.search(rf"{say(small)}(?:\s\w+)? (?:out )?of (?:the |all |its )?(?:\w+ )?{say(big)}\b", f.get("text") or "") for f in facts)
+    return (big, small) if ok and small[2] < big[2] else None
+
+
+def mix(a, b, k):
+    """k of the approved colour b laid over the ground a: a lighter step of it, and no new colour"""
+    return "rgba(%d,%d,%d,%.2f)" % (*compose.rgb(b), k)
+
+
+def solid(a, b, k):
+    """what mix() looks like once it lies on a, for measuring an ink over it"""
+    return "#%02X%02X%02X" % tuple(round(x + (y - x) * k) for x, y in zip(compose.rgb(a), compose.rgb(b)))
+
+
+MAKE = {"bleed": bleed, "rail": rail, "between": between, "document": document, "numeral": numeral}
+
+
+def make(kind, n, slides, color, d, src=None):
+    """→ (the slide's section, None) or (None, why it stays a band)"""
+    s = slides[n - 1]
+    try:
+        if kind not in MAKE:
+            raise ValueError(f"no page {kind!r}")
+        if kind in PICTURE and not src:
+            raise ValueError("its picture is missing")
+        page, T = MAKE[kind](n, s, slides, compose.tokens(color, s, n), color, src, d)
+        return page, None
+    except ValueError as e:
+        return None, str(e)
+
+
+def chrome(kind, s, n, color, src):
+    """the wordmark over a page whose picture runs under it: the approved ink that reads on that strip. None where the header stands on the slide's ground"""
+    if kind != "bleed":
+        return None
+    import cover_build as cb
+    im = cb.placed(ROOT / src if not Path(src).is_absolute() else Path(src))
+    at = lambda box: "#%02X%02X%02X" % im.crop(box).convert("RGB").resize((1, 1)).getpixel((0, 0))  # noqa: E731
+    head, foot = at((60, 50, 460, 110)), at((820, compose.H - 90, 1020, compose.H - 40))
+    T = compose.tokens(color, s, n)
+    top, low = inks(color, T, head), inks(color, T, foot)
+    near = lambda c: min(compose.approved(color), key=lambda k: compose.delta_e(k, c))  # noqa: E731 — only a label: the audit measures the pixels themselves
+    return {"wm": top["ink"], "brand": top["accent"], "swipe": low["ink"], "wmBg": near(head), "swipeBg": near(foot)}

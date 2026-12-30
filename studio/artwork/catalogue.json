@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 1,
  "pictures": [
   {
    "id": "20261126-173349-shots",
@@ -7,7 +7,18 @@
    "composition": "pattern",
    "suits": [],
    "shows": [],
-   "how": "stacked cards"
+   "how": "stacked cards",
+   "crop": [
+    0,
+    0.044,
+    1,
+    0.94
+   ],
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261126-180916-shots",
@@ -22,7 +33,18 @@
     "road",
     "night"
    ],
-   "how": "dark field, low subject"
+   "how": "dark field, low subject",
+   "crop": [
+    0,
+    0.092,
+    1,
+    0.701
+   ],
+   "look": {
+    "tone": "dark",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261126-205945-shots",
@@ -32,7 +54,18 @@
     "rise"
    ],
    "shows": [],
-   "how": "centred bust on white"
+   "how": "centred bust on white",
+   "crop": [
+    0,
+    0.16,
+    1,
+    0.763
+   ],
+   "look": {
+    "tone": "light",
+    "colour": "quiet",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261126-214040-shots",
@@ -45,7 +78,18 @@
    "shows": [
     "product"
    ],
-   "how": "tile grid"
+   "how": "tile grid",
+   "crop": [
+    0,
+    0.185,
+    1,
+    0.738
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261127-122411-shots",
@@ -61,7 +105,18 @@
     "tower",
     "table"
    ],
-   "how": "one centred hero under a huge headline"
+   "how": "one centred hero under a huge headline",
+   "crop": [
+    0,
+    0.191,
+    1,
+    0.769
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261128-191440-shots-01",
@@ -74,7 +129,12 @@
    "shows": [
     "billboard"
    ],
-   "how": "paired panels"
+   "how": "paired panels",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-02",
@@ -86,7 +146,12 @@
    "shows": [
     "robe"
    ],
-   "how": "tiny head, vast ground"
+   "how": "tiny head, vast ground",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-03",
@@ -98,7 +163,12 @@
    "shows": [
     "circle"
    ],
-   "how": "perfect symmetry"
+   "how": "perfect symmetry",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-04",
@@ -111,7 +181,12 @@
     "torch",
     "creature"
    ],
-   "how": "face fills frame"
+   "how": "face fills frame",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-05",
@@ -122,7 +197,12 @@
     "fair",
     "crowd"
    ],
-   "how": "wide panorama"
+   "how": "wide panorama",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-06",
@@ -132,7 +212,12 @@
     "people"
    ],
    "shows": [],
-   "how": "centred bust, dark"
+   "how": "centred bust, dark",
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-07",
@@ -144,7 +229,12 @@
    "shows": [
     "cat"
    ],
-   "how": "cropped eyes at bottom edge"
+   "how": "cropped eyes at bottom edge",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-08",
@@ -156,7 +246,12 @@
     "cat",
     "paper"
    ],
-   "how": "line-up on plain ground"
+   "how": "line-up on plain ground",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-09",
@@ -166,7 +261,12 @@
    "shows": [
     "palace"
    ],
-   "how": "low wide view"
+   "how": "low wide view",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-10",
@@ -180,7 +280,12 @@
     "farmer",
     "plant"
    ],
-   "how": "figure among plants"
+   "how": "figure among plants",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-11",
@@ -193,7 +298,12 @@
     "lion",
     "statue"
    ],
-   "how": "type across the subject"
+   "how": "type across the subject",
+   "look": {
+    "tone": "middle",
+    "colour": "quiet",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-12",
@@ -207,7 +317,12 @@
     "car",
     "street"
    ],
-   "how": "street scene, side-on"
+   "how": "street scene, side-on",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-13",
@@ -220,7 +335,12 @@
     "capsule",
     "fog"
    ],
-   "how": "off-centre object"
+   "how": "off-centre object",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-14",
@@ -233,7 +353,12 @@
     "cat",
     "crowd"
    ],
-   "how": "all-over pattern"
+   "how": "all-over pattern",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-15",
@@ -243,7 +368,12 @@
     "product"
    ],
    "shows": [],
-   "how": "centred, wide margins"
+   "how": "centred, wide margins",
+   "look": {
+    "tone": "light",
+    "colour": "quiet",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-16",
@@ -256,7 +386,12 @@
     "fisherman",
     "gull"
    ],
-   "how": "half figure, square crop"
+   "how": "half figure, square crop",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-17",
@@ -267,7 +402,12 @@
     "eye",
     "star"
    ],
-   "how": "cropped face, type at foot"
+   "how": "cropped face, type at foot",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-18",
@@ -282,7 +422,12 @@
     "tin",
     "food"
    ],
-   "how": "object fills frame, tilted"
+   "how": "object fills frame, tilted",
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-20",
@@ -295,7 +440,12 @@
     "ball",
     "sport"
    ],
-   "how": "black figure on flat ground"
+   "how": "black figure on flat ground",
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-21",
@@ -306,7 +456,12 @@
     "child",
     "crowd"
    ],
-   "how": "dense crowd scene"
+   "how": "dense crowd scene",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-22",
@@ -317,7 +472,12 @@
     "dinosaur",
     "space"
    ],
-   "how": "scattered stickers"
+   "how": "scattered stickers",
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-23",
@@ -330,7 +490,12 @@
     "glass",
     "drink"
    ],
-   "how": "single object, tone on tone"
+   "how": "single object, tone on tone",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-24",
@@ -345,7 +510,12 @@
     "capitol",
     "parliament"
    ],
-   "how": "centred dome"
+   "how": "centred dome",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-25",
@@ -359,7 +529,12 @@
     "form",
     "document"
    ],
-   "how": "raking close-up"
+   "how": "raking close-up",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-26",
@@ -372,7 +547,12 @@
     "musician",
     "horn"
    ],
-   "how": "symmetrical figure on black"
+   "how": "symmetrical figure on black",
+   "look": {
+    "tone": "dark",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-27",
@@ -384,7 +564,12 @@
     "monster",
     "sofa"
    ],
-   "how": "tight portrait"
+   "how": "tight portrait",
+   "look": {
+    "tone": "dark",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-28",
@@ -396,7 +581,12 @@
    "shows": [
     "sword"
    ],
-   "how": "face with blade across"
+   "how": "face with blade across",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-29",
@@ -409,7 +599,12 @@
     "child",
     "dragon"
    ],
-   "how": "sweeping S-curve"
+   "how": "sweeping S-curve",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-30",
@@ -423,7 +618,12 @@
     "tortoise",
     "trophy"
    ],
-   "how": "object and small repeat"
+   "how": "object and small repeat",
+   "look": {
+    "tone": "light",
+    "colour": "quiet",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-31",
@@ -435,7 +635,12 @@
    "shows": [
     "face"
    ],
-   "how": "triptych on black"
+   "how": "triptych on black",
+   "look": {
+    "tone": "dark",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-32",
@@ -448,7 +653,12 @@
     "hand",
     "face"
    ],
-   "how": "profile crop"
+   "how": "profile crop",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-33",
@@ -459,7 +669,12 @@
     "knight",
     "train"
    ],
-   "how": "seated figure, deep view"
+   "how": "seated figure, deep view",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-34",
@@ -472,7 +687,12 @@
    "shows": [
     "face"
    ],
-   "how": "tight crop on grey"
+   "how": "tight crop on grey",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-35",
@@ -486,7 +706,12 @@
     "portrait",
     "paint"
    ],
-   "how": "centred figure, burst around"
+   "how": "centred figure, burst around",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-36",
@@ -496,7 +721,12 @@
    "shows": [
     "battle"
    ],
-   "how": "diagonal crowd"
+   "how": "diagonal crowd",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-37",
@@ -504,7 +734,12 @@
    "composition": "centred",
    "suits": [],
    "shows": [],
-   "how": "silhouette, slit scan"
+   "how": "silhouette, slit scan",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-38",
@@ -517,7 +752,12 @@
     "leopard",
     "tree"
    ],
-   "how": "animal in landscape"
+   "how": "animal in landscape",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-39",
@@ -531,7 +771,12 @@
     "spectacles",
     "curtain"
    ],
-   "how": "stage curtain frame"
+   "how": "stage curtain frame",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-40",
@@ -543,7 +788,12 @@
     "star",
     "night"
    ],
-   "how": "dark field, one light"
+   "how": "dark field, one light",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-42",
@@ -556,7 +806,12 @@
     "dancer",
     "ribbon"
    ],
-   "how": "figure in motion, loops"
+   "how": "figure in motion, loops",
+   "look": {
+    "tone": "light",
+    "colour": "quiet",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-43",
@@ -570,7 +825,12 @@
     "commuter",
     "book"
    ],
-   "how": "framed window"
+   "how": "framed window",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-44",
@@ -583,7 +843,12 @@
    "shows": [
     "carpet"
    ],
-   "how": "object centred, burst"
+   "how": "object centred, burst",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-46",
@@ -598,7 +863,12 @@
     "food",
     "box"
    ],
-   "how": "product on curve"
+   "how": "product on curve",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-47",
@@ -612,7 +882,12 @@
     "shaman",
     "gold"
    ],
-   "how": "two figures, lamplight"
+   "how": "two figures, lamplight",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-48",
@@ -626,7 +901,12 @@
     "child",
     "family"
    ],
-   "how": "nested symmetrical shapes"
+   "how": "nested symmetrical shapes",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-49",
@@ -639,7 +919,12 @@
    "shows": [
     "bag"
    ],
-   "how": "cropped body"
+   "how": "cropped body",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261128-191440-shots-50",
@@ -652,7 +937,12 @@
    "shows": [
     "boxer"
    ],
-   "how": "locked figures, circle behind"
+   "how": "locked figures, circle behind",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-01",
@@ -665,7 +955,12 @@
     "card",
     "player"
    ],
-   "how": "card frame with stats"
+   "how": "card frame with stats",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261130-173110-shots-02",
@@ -678,7 +973,12 @@
     "key",
     "keyboard"
    ],
-   "how": "single object on black"
+   "how": "single object on black",
+   "look": {
+    "tone": "dark",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261130-173110-shots-03",
@@ -689,7 +989,12 @@
     "cloud",
     "field"
    ],
-   "how": "tiny object, vast field"
+   "how": "tiny object, vast field",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-04",
@@ -703,7 +1008,12 @@
     "hot-dog",
     "food"
    ],
-   "how": "type above and below object"
+   "how": "type above and below object",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-05",
@@ -716,7 +1026,12 @@
     "opera",
     "singer"
    ],
-   "how": "figure in wedge shapes"
+   "how": "figure in wedge shapes",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-06",
@@ -728,7 +1043,12 @@
    "shows": [
     "game"
    ],
-   "how": "type as image"
+   "how": "type as image",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-07",
@@ -741,7 +1061,12 @@
     "poster",
     "hand"
    ],
-   "how": "framed poster"
+   "how": "framed poster",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-08",
@@ -755,7 +1080,12 @@
     "flag",
     "number"
    ],
-   "how": "huge cropped numbers"
+   "how": "huge cropped numbers",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-09",
@@ -766,7 +1096,12 @@
     "poster",
     "festival"
    ],
-   "how": "grid of ornate frames"
+   "how": "grid of ornate frames",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261130-173110-shots-10",
@@ -779,7 +1114,12 @@
    "shows": [
     "cassette"
    ],
-   "how": "catalogue grid"
+   "how": "catalogue grid",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-11",
@@ -791,7 +1131,12 @@
    "shows": [
     "poster"
    ],
-   "how": "three panels"
+   "how": "three panels",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-12",
@@ -804,7 +1149,12 @@
     "letter",
     "grass"
    ],
-   "how": "object on texture"
+   "how": "object on texture",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-13",
@@ -819,7 +1169,12 @@
     "hand",
     "gift"
    ],
-   "how": "large hand, tiny gift"
+   "how": "large hand, tiny gift",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-14",
@@ -833,7 +1188,12 @@
     "cassette",
     "packaging"
    ],
-   "how": "tight grid"
+   "how": "tight grid",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-15",
@@ -848,7 +1208,12 @@
     "tightrope",
     "circus"
    ],
-   "how": "symmetrical figure"
+   "how": "symmetrical figure",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-16",
@@ -860,7 +1225,12 @@
    "shows": [
     "beast"
    ],
-   "how": "single creature, margins"
+   "how": "single creature, margins",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261130-173110-shots-17",
@@ -871,7 +1241,12 @@
     "bird",
     "bridge"
    ],
-   "how": "full pattern"
+   "how": "full pattern",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-18",
@@ -880,7 +1255,12 @@
    "suits": [],
    "usable": false,
    "shows": [],
-   "how": ""
+   "how": "",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-19",
@@ -893,7 +1273,12 @@
     "face",
     "hand"
    ],
-   "how": "face with hands"
+   "how": "face with hands",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-20",
@@ -905,7 +1290,12 @@
    "shows": [
     "circle"
    ],
-   "how": "diagonal shapes"
+   "how": "diagonal shapes",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "square"
+   }
   },
   {
    "id": "20261130-173110-shots-21",
@@ -918,7 +1308,12 @@
     "traffic-light",
     "road"
    ],
-   "how": "cropped signals"
+   "how": "cropped signals",
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-22",
@@ -927,7 +1322,12 @@
    "suits": [],
    "usable": false,
    "shows": [],
-   "how": "wide gradient bar"
+   "how": "wide gradient bar",
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-23",
@@ -941,7 +1341,12 @@
     "motorcycle",
     "rider"
    ],
-   "how": "bars become a slope"
+   "how": "bars become a slope",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-24",
@@ -954,7 +1359,12 @@
     "wolf",
     "paper"
    ],
-   "how": "figure breaking a page"
+   "how": "figure breaking a page",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-25",
@@ -967,7 +1377,12 @@
     "robot",
     "chart"
    ],
-   "how": "object works on a chart"
+   "how": "object works on a chart",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-26",
@@ -980,7 +1395,12 @@
     "face",
     "crowd"
    ],
-   "how": "repeating portraits"
+   "how": "repeating portraits",
+   "look": {
+    "tone": "light",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-27",
@@ -990,7 +1410,12 @@
     "compare"
    ],
    "shows": [],
-   "how": "dot matrix"
+   "how": "dot matrix",
+   "look": {
+    "tone": "light",
+    "colour": "quiet",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-28",
@@ -1003,7 +1428,12 @@
    "shows": [
     "card"
    ],
-   "how": "overlapping pieces"
+   "how": "overlapping pieces",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-29",
@@ -1016,7 +1446,12 @@
     "politician",
     "election"
    ],
-   "how": "figure with raised hands"
+   "how": "figure with raised hands",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-30",
@@ -1027,7 +1462,12 @@
     "book",
     "campfire"
    ],
-   "how": "small scene in the dark"
+   "how": "small scene in the dark",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-31",
@@ -1039,7 +1479,12 @@
    "shows": [
     "bird"
    ],
-   "how": "seated figure on flat ground"
+   "how": "seated figure on flat ground",
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-32",
@@ -1052,7 +1497,12 @@
     "deer",
     "tree"
    ],
-   "how": "centred bust"
+   "how": "centred bust",
+   "look": {
+    "tone": "middle",
+    "colour": "quiet",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-33",
@@ -1064,7 +1514,12 @@
     "crow",
     "cable"
    ],
-   "how": "gathered forms on white"
+   "how": "gathered forms on white",
+   "look": {
+    "tone": "middle",
+    "colour": "quiet",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-34",
@@ -1079,7 +1534,12 @@
     "tank",
     "war"
    ],
-   "how": "crowd with tank"
+   "how": "crowd with tank",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-35",
@@ -1091,7 +1551,12 @@
     "toy",
     "pool"
    ],
-   "how": "crowded party"
+   "how": "crowded party",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-36",
@@ -1104,7 +1569,12 @@
    "shows": [
     "room"
    ],
-   "how": "isometric box"
+   "how": "isometric box",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-37",
@@ -1118,7 +1588,12 @@
     "sport",
     "player"
    ],
-   "how": "figure in square frame"
+   "how": "figure in square frame",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-38",
@@ -1131,7 +1606,12 @@
     "pill",
     "medicine"
    ],
-   "how": "paired black panels"
+   "how": "paired black panels",
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-39",
@@ -1144,7 +1624,12 @@
    "shows": [
     "ring"
    ],
-   "how": "overlapping circles"
+   "how": "overlapping circles",
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-40",
@@ -1155,7 +1640,12 @@
    "shows": [
     "cloud"
    ],
-   "how": "clouds at foot"
+   "how": "clouds at foot",
+   "look": {
+    "tone": "dark",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-41",
@@ -1168,7 +1658,12 @@
     "statue",
     "sky"
    ],
-   "how": "small figure, large sky"
+   "how": "small figure, large sky",
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-42",
@@ -1181,7 +1676,12 @@
     "line",
     "chart"
    ],
-   "how": "thin line on black"
+   "how": "thin line on black",
+   "look": {
+    "tone": "dark",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261130-173110-shots-43",
@@ -1191,7 +1691,12 @@
     "rise"
    ],
    "shows": [],
-   "how": "type fills frame"
+   "how": "type fills frame",
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261207-172447-shots-01",
@@ -1203,7 +1708,18 @@
    "shows": [
     "beast"
    ],
-   "how": "type above, creature below"
+   "how": "type above, creature below",
+   "crop": [
+    0,
+    0.0,
+    1,
+    0.943
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-02",
@@ -1215,7 +1731,18 @@
    "shows": [
     "sage"
    ],
-   "how": "seated figure, curls"
+   "how": "seated figure, curls",
+   "crop": [
+    0,
+    0.0,
+    1,
+    0.953
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-03",
@@ -1228,7 +1755,18 @@
     "crossword",
     "people"
    ],
-   "how": "grid seen from above"
+   "how": "grid seen from above",
+   "crop": [
+    0,
+    0.136,
+    1,
+    0.779
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-04",
@@ -1239,7 +1777,18 @@
     "garden",
     "mountain"
    ],
-   "how": "landscape with text in it"
+   "how": "landscape with text in it",
+   "crop": [
+    0,
+    0.159,
+    1,
+    0.784
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-05",
@@ -1249,7 +1798,18 @@
    "shows": [
     "sign"
    ],
-   "how": "projected words"
+   "how": "projected words",
+   "crop": [
+    0,
+    0.0,
+    1,
+    0.994
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-06",
@@ -1261,7 +1821,18 @@
    "shows": [
     "poster"
    ],
-   "how": "figures and type"
+   "how": "figures and type",
+   "crop": [
+    0.13,
+    0.404,
+    0.85,
+    0.891
+   ],
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-07",
@@ -1274,7 +1845,18 @@
    "shows": [
     "dog"
    ],
-   "how": "loose drawings, big word"
+   "how": "loose drawings, big word",
+   "crop": [
+    0,
+    0.164,
+    1,
+    0.994
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-08",
@@ -1284,7 +1866,18 @@
    "shows": [
     "poster"
    ],
-   "how": "type over blur"
+   "how": "type over blur",
+   "crop": [
+    0.1,
+    0.384,
+    0.87,
+    0.898
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-09",
@@ -1298,7 +1891,18 @@
     "sage",
     "demon"
    ],
-   "how": "two figures in landscape"
+   "how": "two figures in landscape",
+   "crop": [
+    0,
+    0.198,
+    1,
+    0.799
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-10",
@@ -1306,7 +1910,18 @@
    "composition": "pattern",
    "suits": [],
    "shows": [],
-   "how": "even texture"
+   "how": "even texture",
+   "crop": [
+    0,
+    0.082,
+    1,
+    0.761
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "quiet",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-11",
@@ -1318,7 +1933,18 @@
    "shows": [
     "field"
    ],
-   "how": "cut-out in photo landscape"
+   "how": "cut-out in photo landscape",
+   "crop": [
+    0,
+    0.0,
+    1,
+    0.723
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-12",
@@ -1326,7 +1952,18 @@
    "composition": "pattern",
    "suits": [],
    "shows": [],
-   "how": "small examples on white"
+   "how": "small examples on white",
+   "crop": [
+    0,
+    0.213,
+    1,
+    0.853
+   ],
+   "look": {
+    "tone": "light",
+    "colour": "quiet",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-13",
@@ -1336,7 +1973,18 @@
     "deal"
    ],
    "shows": [],
-   "how": "small examples on white"
+   "how": "small examples on white",
+   "crop": [
+    0,
+    0.213,
+    1,
+    0.853
+   ],
+   "look": {
+    "tone": "light",
+    "colour": "quiet",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-14",
@@ -1352,7 +2000,18 @@
     "tiger",
     "stamp"
    ],
-   "how": "arched picture in a frame"
+   "how": "arched picture in a frame",
+   "crop": [
+    0,
+    0.21,
+    1,
+    0.788
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-15",
@@ -1362,7 +2021,18 @@
     "people"
    ],
    "shows": [],
-   "how": "silhouette, dark"
+   "how": "silhouette, dark",
+   "crop": [
+    0,
+    0.267,
+    0.8,
+    0.918
+   ],
+   "look": {
+    "tone": "dark",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-16",
@@ -1372,7 +2042,18 @@
     "money"
    ],
    "shows": [],
-   "how": "four tiles"
+   "how": "four tiles",
+   "crop": [
+    0,
+    0.167,
+    1,
+    0.671
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "square"
+   }
   },
   {
    "id": "20261207-172447-shots-17",
@@ -1383,7 +2064,18 @@
     "tree",
     "pencil"
    ],
-   "how": "vertical pattern"
+   "how": "vertical pattern",
+   "crop": [
+    0,
+    0.193,
+    1,
+    0.833
+   ],
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-18",
@@ -1395,7 +2087,18 @@
     "street",
     "crowd"
    ],
-   "how": "dense street scene"
+   "how": "dense street scene",
+   "crop": [
+    0,
+    0.19,
+    1,
+    0.833
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-19",
@@ -1408,7 +2111,18 @@
     "people",
     "dusk"
    ],
-   "how": "backs to viewer"
+   "how": "backs to viewer",
+   "crop": [
+    0,
+    0.193,
+    1,
+    0.833
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-20",
@@ -1421,7 +2135,18 @@
    "shows": [
     "statue"
    ],
-   "how": "bust, tools around"
+   "how": "bust, tools around",
+   "crop": [
+    0,
+    0.19,
+    1,
+    0.833
+   ],
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-21",
@@ -1433,7 +2158,18 @@
    "shows": [
     "statue"
    ],
-   "how": "wide crop"
+   "how": "wide crop",
+   "crop": [
+    0,
+    0.37,
+    1,
+    0.628
+   ],
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261207-172447-shots-22",
@@ -1446,7 +2182,18 @@
     "bus",
     "road"
    ],
-   "how": "small subject, vast grey"
+   "how": "small subject, vast grey",
+   "crop": [
+    0,
+    0.127,
+    1,
+    0.812
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "quiet",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-23",
@@ -1459,7 +2206,18 @@
     "statue",
     "people"
    ],
-   "how": "close group"
+   "how": "close group",
+   "crop": [
+    0,
+    0.171,
+    1,
+    0.805
+   ],
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-24",
@@ -1471,7 +2229,18 @@
    "shows": [
     "lamp"
    ],
-   "how": "objects in a row"
+   "how": "objects in a row",
+   "crop": [
+    0,
+    0.144,
+    1,
+    0.799
+   ],
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-25",
@@ -1484,7 +2253,18 @@
     "poster",
     "politician"
    ],
-   "how": "diagonal shouting type"
+   "how": "diagonal shouting type",
+   "crop": [
+    0,
+    0.298,
+    1,
+    0.689
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261207-172447-shots-26",
@@ -1497,7 +2277,18 @@
     "people",
     "night"
    ],
-   "how": "figures in dark"
+   "how": "figures in dark",
+   "crop": [
+    0,
+    0.254,
+    1,
+    0.632
+   ],
+   "look": {
+    "tone": "dark",
+    "colour": "strong",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261207-172447-shots-27",
@@ -1509,7 +2300,18 @@
    "shows": [
     "flower"
    ],
-   "how": "pixels sliding"
+   "how": "pixels sliding",
+   "crop": [
+    0,
+    0.24,
+    1,
+    0.634
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261207-172447-shots-28",
@@ -1521,7 +2323,18 @@
    "shows": [
     "statue"
    ],
-   "how": "figure on black"
+   "how": "figure on black",
+   "crop": [
+    0,
+    0.302,
+    1,
+    0.713
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "quiet",
+    "shape": "wide"
+   }
   },
   {
    "id": "20261207-172447-shots-29",
@@ -1534,7 +2347,18 @@
     "stamp",
     "tiger"
    ],
-   "how": "four small stamps"
+   "how": "four small stamps",
+   "crop": [
+    0,
+    0.246,
+    1,
+    0.794
+   ],
+   "look": {
+    "tone": "light",
+    "colour": "quiet",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-30",
@@ -1547,7 +2371,18 @@
     "stamp",
     "tiger"
    ],
-   "how": "four small stamps"
+   "how": "four small stamps",
+   "crop": [
+    0,
+    0.18,
+    1,
+    0.818
+   ],
+   "look": {
+    "tone": "light",
+    "colour": "medium",
+    "shape": "tall"
+   }
   },
   {
    "id": "20261207-172447-shots-31",
@@ -1560,7 +2395,18 @@
    "shows": [
     "tiger"
    ],
-   "how": "text above, painting below"
+   "how": "text above, painting below",
+   "crop": [
+    0,
+    0.369,
+    1,
+    0.625
+   ],
+   "look": {
+    "tone": "middle",
+    "colour": "medium",
+    "shape": "wide"
+   }
   }
  ]
 }

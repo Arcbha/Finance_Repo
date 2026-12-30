@@ -128,22 +128,22 @@ def unaided(text):
     return text[:a] + json.dumps(words_out(json.loads(text[a:])), ensure_ascii=False)
 
 
-def both(slug, history=(), resting=(), out=None, alone=False, today=None):
+def both(slug, history=(), resting=(), out=None, alone=False, today=None, span=False):
     """→ {"old": (text, sheets), "new": (text, sheets), "shortlist": …}. Writes the sheet to out; without one, into the post.
-    today: the brief when the caller already has it"""
+    today: the brief when the caller already has it · span: the six as six ways of showing, each cut to its artwork (switch 37)"""
     import creative_director as cd
     d = ROOT / "studio/carousels" / slug
     text, sheets = today or cd.brief(slug)
     mood, cards = artwork_tone.known(slug), artwork_tone.cards()
     steer = mood if mood["from"] == "plan" else {"mood": ""}      # words alone read an unseen story right about half the time: a hint, never a filter
     got = shortlist.pick(shortlist.catalogue(), slug, shortlist.rj(d / "facts.json").get("facts", []), history, resting, mood=steer, cards=cards,
-                         seen=shortlist.planned(shortlist.rj(d / "carousel.json")))
+                         seen=shortlist.planned(shortlist.rj(d / "carousel.json")), span=span)
     if not got["pictures"]:                                  # nothing confirmed to match: the call keeps what it has today
         return {"old": (text, sheets), "new": (text, sheets), "shortlist": got}
     look = looks.offer(shortlist.confirmed(shortlist.rj(d / "facts.json").get("facts", [])))
     sheet = Path(out or d) / SHEET
     sheet.parent.mkdir(parents=True, exist_ok=True)
-    shortlist.sheet(got, sheet)
+    shortlist.sheet(got, sheet, whole=not span)
     got["mood"] = mood
     new = rewrite(text, got, cards)
     if look:

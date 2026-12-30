@@ -4257,3 +4257,17 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a trial's machine gets the earlier trials laid out where the checks look (studio/benchmarks/creative-trial/memory.py); nothing of it is committed, so the feed never sees a trial. The creative call reads
   the last winning covers in words and holds both options against them. Bars that stand as a recent page's bars do are set upright or under their words (switch 31). What could not be compared is said.
 - Check: engine/test_trial_memory.py.
+
+## E-639 · 2026-12-30 · Four trial posts looked like one: pale ground, one object in the middle, a picture band
+- Symptom: 28 bought pictures of four trials are staged miniatures on a pastel ground, 19 of 24 inner slides are a picture band above or below one block of words, and one saved bust stood in three shortlists of six.
+- Cause: code wrote the look. picture_orders.text added "Colours only … on a plain, even <pale> ground" and "whole … inside the frame" to every order; the brief's example palettes were pale (196 of 208 inner grounds of the last 26 posts
+  have L ≥ 85); compose.py had two arrangements; 36 of 126 saved artworks went in as whole phone screenshots; the shortlist ranked by subject words alone; a saved artwork could reach only cover option a.
+- Rule: with switch 37_open_direction code adds to an order only what the order says; the six references are six ways of making a picture and are cut to the artwork; a technique is borrowed with the place where it will be seen, or not at all;
+  a slide's page is chosen for what it has to do (engine/open_pages.py); a refused chart gets a page its own words fill, never a blank. No list of styles, no quota, no rotation: what the last posts did is told as a measured fact.
+- Check: engine/test_open_direction.py, engine/test_artwork_shortlist.py. Alike is measured by engine/likeness.py (engine/test_likeness.py): a recolour or another prop in the same scene is no new design.
+
+## E-640 · 2026-12-30 · A cover's soft panel took a pale brand tint over a deep picture
+- Symptom: switch 32 put a lilac veil over a dark cover, and a coloured word lost its contrast on the panel chosen after it.
+- Cause: the veil's colour was the nearest approved token by role, and the coloured word was checked before the panel was final.
+- Rule: a veil takes the picture's own hue (black and white allowed), a panel stays an approved token and never plain black or white, and the coloured word is measured again on the final ground.
+- Check: engine/test_cover_place.py.

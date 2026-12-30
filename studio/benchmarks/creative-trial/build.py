@@ -31,7 +31,7 @@ KIND = SLUG.split("-")[0]
 REQUEST = f"build-{TRIAL['stamp']}-{SLUG}"           # a new stamp is an ask to try again, as production's Retry is
 CAPS = {"tokens": 170_000, "usd": 0.60}              # Archit, 29 December 23:07 IST, for each of three overnight posts; the targets stay 110,000 and $0.20
 LINK = TRIAL["link"]
-SWITCHES = ("30_creative_approaches", "31_inner_settings", "32_cover_placement", "33_attribution", "34_spare_words", "35_fact_ties", "36_story_surprise")
+SWITCHES = ("30_creative_approaches", "31_inner_settings", "32_cover_placement", "33_attribution", "34_spare_words", "35_fact_ties", "36_story_surprise", "37_open_direction")
 ROUTING = ROOT / "studio/model-routing.json"
 QUEUE = ROOT / "studio/schedule/build"
 SECRET = re.compile(rb"sk-ant-|\"?(?:access|refresh|id)_token\"?\s*[:=]\s*\"|github_pat_|ghs_[A-Za-z0-9]{20}")

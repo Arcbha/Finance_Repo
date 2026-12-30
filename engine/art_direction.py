@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "engine"))
 import picture_orders as orders  # noqa: E402
 
 APPROACHES, INNER, PLACE, ATTRIBUTION = "30_creative_approaches", "31_inner_settings", "32_cover_placement", "33_attribution"
+OPEN = "37_open_direction"                                                     # needs 30 and 31: engine/open_direction.py, engine/open_pages.py
 WORDS = {"a": ("reference", "hybrid"), "c": ("direction", "hybrid")}          # option a is led by a saved picture, option c by the story
 
 CHOICE = '''- First decide how this news should FEEL to the person it touches, before any object, and put one word in cover_spec "mood": triumph, gain, strain, alarm
@@ -68,13 +69,17 @@ def on(name, slug):
     return post_budget.phase_on(name, slug)
 
 
+def is_open(slug):
+    return on(OPEN, slug) and on(APPROACHES, slug) and on(INNER, slug)
+
+
 # ---------------------------------------------------------------- the creative call
 def brief(slug, text, sheets, out=None):
     """today's brief and sheets → the brief with six references, three approaches and orders as data. Anything unexpected in today's brief
     keeps today's brief, and says so: a creative call is never lost to this"""
     import artwork_brief as ab
     try:
-        got = ab.both(slug, *ab.shortlist.history(slug), out=out, today=(text, sheets))
+        got = ab.both(slug, *ab.shortlist.history(slug), out=out, today=(text, sheets), **({"span": True} if is_open(slug) else {}))
         if not got["shortlist"]["pictures"]:
             return text, sheets
         new = got["new"][0]
@@ -105,6 +110,9 @@ def brief(slug, text, sheets, out=None):
             if was not in new:
                 raise ValueError(f"no ‘{was[:40]}’")
             new = new.replace(was, now)
+        if is_open(slug):
+            import open_direction
+            new = open_direction.brief(new, slug)
         (Path(out or ROOT / "studio/carousels" / slug) / "artwork-shortlist.json").write_text(json.dumps(got["shortlist"], indent=1, ensure_ascii=False) + "\n")
         return new, got["new"][1]
     except (ValueError, OSError, KeyError) as e:
@@ -386,6 +394,9 @@ def answer(reply, slug):
         if gone := [r for r in art.get("ref") or [] if r in wrong]:
             art["ref"] = [r for r in art["ref"] if r not in wrong]
             done.append(f"{opt.get('id')}: {', '.join(wrong[r] for r in gone)} does not suit {row['creative']}: the story leads, nothing is sent")
+        if is_open(slug):                                  # either option may borrow a technique, and says where it will be seen
+            done += open_order(slug, opt, color)
+            continue
         approach = next((x for x in (wanted, *may) if x in may and x not in used), may[0])
         if not art.get("ref") and approach != "direction":
             approach = "direction"
@@ -408,6 +419,30 @@ def answer(reply, slug):
             done.append(f"{opt.get('id')}: its words leave no clear room for the picture: they may cover the subject")
         art["prompt"] = orders.text(o, color, orders.own_ground(color, opt.get("id")) or ground(color, 1), space)
     return done
+
+
+def open_order(slug, opt, color):
+    """a cover order of switch 37 → its prompt, its borrowed picture and what was settled"""
+    import cover_build as cb
+    import open_direction as od
+    art = opt["art"]
+    o, notes, lacks = od.tidy({**art["order"], "approach": opt.get("approach") if opt.get("approach") in orders.APPROACHES else "direction"}, inner=False)
+    b = o.get("borrow") or {}
+    ref = od.lend(slug, b["from"], od.six(slug)) if b else None
+    if b and not ref:
+        notes.append(f"{b['from']} is not one of the six: nothing is borrowed")
+        o.pop("borrow")
+    art["ref"] = [ref] if ref else []
+    opt["approach"] = o["approach"] = ("hybrid" if o["approach"] == "direction" else o["approach"]) if ref else "direction"
+    art["order"] = o
+    if isinstance(opt.get("coverTest"), dict):
+        opt["coverTest"]["approach"] = o["approach"]
+    if "shows" in lacks:
+        return [f"{opt.get('id')}: {x}" for x in notes]
+    ink = cb.ink(color, (opt.get("claim") or {}).get("ink") or "type")
+    dark = od.lightness(ink) > 60 if isinstance(ink, str) and re.fullmatch(r"#[0-9A-Fa-f]{6}", ink) else None
+    art["prompt"] = od.text(o, color, orders.own_ground(color, opt.get("id")) or ground(color, 1), empty_side(opt), dark=dark)
+    return [f"{opt.get('id')}: {x}" for x in notes + ([f"the order has no {', '.join(lacks)}"] if lacks else [])]
 
 
 def ground(color, n):
@@ -469,7 +504,7 @@ def prepare(slug, spec, nums=None):
             continue
         if g.get("html") and s.get("drawn") != g["job"]:
             s["drawn"], s["medium"] = g["job"], "chart"
-            s["labels"] = drawn_words(g["html"])          # what the drawing prints is part of the slide's script (gate "Script words only")
+            s["labels"] = g["labels"] if "labels" in g else drawn_words(g["html"])          # what the drawing prints is part of the slide's script (gate "Script words only")
             done.append(f"slide {n}: {g['job']} drawn by code, no picture is bought")
         elif g.get("why"):
             s["undrawn"] = g["job"]                       # the slide writer's own picture line is no answer to a drawing (evening-2026-12-29-v2, slide 6)
@@ -483,7 +518,20 @@ def prepare(slug, spec, nums=None):
         s = slides[n - 1]
         if s.get("drawn") or s.get("seedreamAssets") or s.get("pictureOrder"):
             continue
-        o, notes, lacks = orders.tidy(o)
+        opened = is_open(slug)
+        if opened:
+            import open_direction as od
+            import open_pages
+            page = str(o.get("page") or "").strip().lower()
+            o, notes, lacks = od.tidy(o)
+            o["page"] = page if page in open_pages.PICTURE else ""
+            if o["page"] and o["page"] != "bleed":          # its words are tried on the page before the picture is bought in that shape
+                _, why = open_pages.make(o["page"], n, slides, color, d, "none.png")
+                if why:
+                    notes.append(f"the {o['page']} page is not used: {why}")
+                    o["page"] = ""
+        else:
+            o, notes, lacks = orders.tidy(o)
         done += [f"slide {n}: {x}" for x in notes] + [f"slide {n}: more than an image model counts right, the review looks: {x}" for x in orders.uncountable(o)]
         if lacks:
             done.append(f"slide {n}: its order has no {', '.join(lacks)}: the planned picture is bought instead")
@@ -492,8 +540,25 @@ def prepare(slug, spec, nums=None):
             o["at"] = "upper"
         full = o["at"] == "full page"
         refs = [reference_copy(slug, cover)] if cover and o["approach"] != "direction" else []
-        if not refs:
+        if opened and o.get("borrow"):
+            lent = od.lend(slug, o["borrow"]["from"], od.six(slug))
+            if lent:
+                refs = [lent]                             # one reference at a time: two pull a picture both ways
+            else:
+                o.pop("borrow")
+        if not refs or opened and o.get("borrow"):
             o["approach"] = "direction"
+        if opened:
+            many = len(s.get(slide_list(s)) or []) >= 3
+            shape = o["page"] if o["page"] == "rail" else None if full else "strip" if many else "band"
+            s["art"] = od.text(o, color, ground(color, n), ("top", words_need(s)) if full else None, shape)
+            s["artRefs"], s["pictureOrder"] = refs, o
+            s["artSize"] = open_pages.PICTURE.get(o["page"]) or orders.PLACES[o["at"]]
+            s["composition"] = {"upper": "top", "lower": "bottom"}.get(o["at"], "top")
+            if kind := medium(o):
+                s["medium"] = kind
+            done.append(f"slide {n}: {o['page'] or o['at']}" + (", borrows: " + o["borrow"]["technique"][:60] if o.get("borrow") else ""))
+            continue
         s["art"] = orders.text(o, color, ground(color, n), ("top", words_need(s)) if full else None,
                                wide=False if full else "strip" if len(s.get(slide_list(s)) or []) >= 3 else True)
         s["artRefs"], s["artSize"], s["pictureOrder"] = refs, orders.PLACES[o["at"]], o
@@ -575,9 +640,14 @@ def review_notes(slug, spec):
         o = s.get("pictureOrder")
         if not o or s.get("drawn"):
             continue
-        out.append(f"- slide {n}{' (already corrected once: it stays as it is)' if rows.count(n) > 1 else ''}: {'; '.join(orders.reviewer(o))}" + (f". It should teach: {o['teaches']}" if o.get("teaches") else ""))
+        out.append(f"- slide {n}{' (already corrected once: it stays as it is)' if rows.count(n) > 1 else ''}: {'; '.join(told(o))}" + (f". It should teach: {o['teaches']}" if o.get("teaches") else ""))
+    lent = [n for n, s in enumerate(spec.get("slides") or [], 1) if (s.get("pictureOrder") or {}).get("borrow") and not s.get("drawn")]
+    if is_open(slug) and (cover := ((chosen(slug)[0] or {}).get("art") or {}).get("order")):
+        out.insert(0, f"- slide 1, the cover (look only: never ask for a new cover picture here): {'; '.join(told(cover))}")
+        lent = [1, *lent] if cover.get("borrow") else lent
     if out:
-        out = ["", "## What each picture was ordered to show", "Add to \"desk\" a key \"pictures\": one row for each line below whose slide you are shown, {\"slide\": n, \"saw\": "
+        out = ["", *([f"Slides {', '.join(map(str, lent))} borrow a technique from a saved picture: give their rows below one more key, \"borrowed\": \"clear\", \"faint\" or \"absent\", for "
+                      "whether a reader would see that technique in the finished picture. It is a record, never a fix."] if lent else []), "## What each picture was ordered to show", "Add to \"desk\" a key \"pictures\": one row for each line below whose slide you are shown, {\"slide\": n, \"saw\": "
                "\"<the things in the order, counted as they stand in the picture, at most 14 words>\", \"match\": \"match, mismatch or unknown\", \"point\": \"kept or lost\"}. Count first, then judge: \"lost\" when the "
                "difference hides or changes what the picture was there to teach. Also \"lost\": a counted ratio a reader would take for a statistic that no fact gives. "
                "Compare each slide's picture with its line and count what can be counted. Differences that still tell the same fact are fine and are not "
@@ -610,6 +680,13 @@ def review_notes(slug, spec):
         out += ["", "## Points the creative director left open", "Settle each against the confirmed facts and their background above: where neither holds the line on the slide, that line gets a fix.",
                 *(f"- {x}" for x in left)]
     return out
+
+
+def told(o):
+    if not o.get("borrow"):
+        return orders.reviewer(o)
+    import open_direction
+    return open_direction.reviewer(o)
 
 
 DERIVED = re.compile(r"(?i)\b(average|per|share|ratio|each|typical)\b")
@@ -831,7 +908,41 @@ def settings(slug, spec, color, facts, cover):
     # never the cover's own picture: the gate "One picture, one slide" refuses a crop of it (the editor, 14 December), found by the rehearsal of 29 December
     own = "".join(f"SLIDE {n}: TYPE ONLY\n" for n, s in enumerate(spec["slides"], 1) if s.get("unrelated"))          # the first line for a slide counts
     got = inner_slides.plan(own + said.read_text(), {**spec, "slug": slug}, color, facts, None, d, ours=ours)
-    return {n: g for n, g in got.items() if g["job"] not in ("PICTURE", "CLOSE")}
+    got = {n: g for n, g in got.items() if g["job"] not in ("PICTURE", "CLOSE")}
+    if is_open(slug):
+        open_settings(slug, spec, color, facts, got, own + said.read_text())
+    return got
+
+
+def open_settings(slug, spec, color, facts, got, said):
+    """switch 37: a scale's figures become the page, and the two pages that need no picture. Whatever can't be set keeps what `got` holds"""
+    import compose
+    import inner_slides
+    import open_direction as od
+    import open_pages
+    slides, d, lines = spec["slides"], ROOT / "studio/carousels" / slug, {}
+    for n, job, rest in inner_slides.read(said):
+        lines.setdefault(n, (job, rest))
+    for n, g in got.items():
+        s = slides[n - 1] if 1 < n < len(slides) else {}
+        if g["job"] == "SCALE" and s and not s.get("scaleAs"):
+            try:
+                g["html"], _, g["labels"] = open_pages.data(lines[n][1], facts, n, s, slides, compose.tokens(color, s, n), color)
+                g["buys"] = False
+                g.pop("why", None)
+            except ValueError:
+                pass                                      # the plain bars stand, or their reason does
+            if g.get("why") and not g.get("html"):        # refused figures left a slide of small words on an empty page: a page its own words can fill, before anything is bought
+                for kind in open_pages.NONE[::-1]:
+                    page, _ = open_pages.make(kind, n, slides, color, d)
+                    if page:
+                        got[n] = {"job": kind.upper(), "html": page, "labels": [], "buys": False, "instead": g["why"]}
+                        break
+    for n, kind in od.asked(slug).items():
+        if n in got or not 2 <= n < len(slides) or slides[n - 1].get("unrelated"):
+            continue
+        page, why = open_pages.make(kind, n, slides, color, d)
+        got[n] = {"job": kind.upper(), "buys": not page, **({"html": page, "labels": []} if page else {"why": why})}
 
 
 def drawn_words(html):
@@ -845,7 +956,7 @@ def pages(slug, spec):
     """the pages code owns, written where compose.py takes a slide's own page from (build/custom-<n>.html). Called whenever carousel.json is
     saved, so a repaired word reaches them. → the slides written"""
     slides = spec.get("slides") or []
-    ours = [n for n, s in enumerate(slides, 1) if s.get("drawn") or (s.get("pictureOrder") or {}).get("at") == "full page" and s.get("seedreamAssets")]
+    ours = [n for n, s in enumerate(slides, 1) if s.get("drawn") or ((s.get("pictureOrder") or {}).get("at") == "full page" or (s.get("pictureOrder") or {}).get("page")) and s.get("seedreamAssets")]
     if not ours or not on(INNER, slug):
         return []
     import compose
@@ -863,15 +974,24 @@ def pages(slug, spec):
     out = []
     for n in ours:
         s, at = slides[n - 1], d / "build" / f"custom-{n}.html"
-        html = (drawn.get(n) or {}).get("html") if s.get("drawn") else inner_slides.full_page(n, slides, color, s["seedreamAssets"][0], d)
+        chrome, page = None, (s.get("pictureOrder") or {}).get("page") if is_open(slug) else None
+        if s.get("drawn"):
+            html = (drawn.get(n) or {}).get("html")
+        elif page:
+            import open_pages
+            html, _ = open_pages.make(page, n, slides, color, d, s["seedreamAssets"][0])
+            chrome = open_pages.chrome(page, s, n, color, s["seedreamAssets"][0]) if html else None
+        else:
+            html = inner_slides.full_page(n, slides, color, s["seedreamAssets"][0], d)
         if html:
             at.write_text(html)
-            s["chromeColors"] = compose.chrome_colors(s, n, color)
+            s["chromeColors"] = chrome or compose.chrome_colors(s, n, color)
             out.append(n)
         elif s.get("drawn") and n in old:
             at.write_text(old[n])                          # it can no longer be drawn: what the slide showed stays, and the gates judge it
         elif not s.get("drawn"):                          # the words do not read on it: the same picture in a band, which every slide has
             at.unlink(missing_ok=True)
+            s["pictureOrder"].pop("page", None)
             s["pictureOrder"]["at"] = "lower"
             s["composition"] = "bottom"
             print(f"· slide {n}: the words would stand on busy ground: the picture goes in a band under them")
@@ -909,23 +1029,27 @@ def turn_scales(slug, others):
     keep = {f: f.read_bytes() for f in (d / "build").glob("slide*") if f.is_file()}
     try:
         for n, s in enumerate(spec["slides"], 1):
-            if s.get("drawn") != "SCALE" or s.get("scaleAs"):
+            ways = [("scaleAs", how) for how in inner_slides.AS] if s.get("drawn") == "SCALE" else []
+            if is_open(slug):
+                import open_pages
+                ways = [("setAs", how) for how in open_pages.AS.get({"SCALE": "columns", "DOCUMENT": "document", "NUMERAL": "numeral"}.get(s.get("drawn"), ""), ())] + ways
+            if not ways or s.get("scaleAs") or s.get("setAs"):
                 continue
             was, whose = near(vary.shoot(d, spec, [n])[n])
-            if was < sameness.ECHO_PAIR:
+            if was < (.8 if is_open(slug) else sameness.ECHO_PAIR):       # a page without a picture is all form: a reader sees the same page sooner than the measure does (0.85 for two giant figures)
                 continue
             page, tried = (d / "build" / f"custom-{n}.html").read_text(), []
-            for how in inner_slides.AS:
-                s["scaleAs"] = how
+            for key, how in ways:
+                s[key] = how
                 pages(slug, spec)
                 new = (d / "build" / f"custom-{n}.html").read_text()
                 if new != page and not vary.crowded(d, spec, n):
-                    tried.append((near(sameness._desc(d / f"build/slide-{n}.png"))[0], how))
-            best = min(tried, default=(1, None))
-            s.pop("scaleAs")
+                    tried.append((near(sameness._desc(d / f"build/slide-{n}.png"))[0], key, how))
+                s.pop(key)
+            best = min(tried, default=(1, None, None))
             if best[0] <= was - 0.05:
-                s["scaleAs"] = best[1]
-                done.append(f"slide {n}: its bars stood as a page of {whose} ({was:.2f}), now {best[1]} ({best[0]:.2f})")
+                s[best[1]] = best[2]
+                done.append(f"slide {n}: its {'bars' if s['drawn'] == 'SCALE' else 'page'} stood as a page of {whose} ({was:.2f}), now {best[2]} ({best[0]:.2f})")
             pages(slug, spec)
     finally:
         for f, data in keep.items():

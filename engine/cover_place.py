@@ -320,7 +320,7 @@ def emphasis(o, ground, color, strongest=1):
         far = lambda n: min(abs(hls(n)[0] - hls(e)[0]), 1 - abs(hls(n)[0] - hls(e)[0]))  # noqa: E731
         new = min(named, key=lambda n: (round(far(n), 3), n)) if named else None
         if not new and not o.get("wash"):
-            token = near_token(ground, o, color, [k], least=cb.ink(color, e))
+            token = near_token(ground, o, color, [k], least=cb.ink(color, e), soft=True)
             where = [(x - SPREAD, b["y"] + i * lh - 20, wide(word, size, k) + 2 * SPREAD, lh + 40)]
             for strength in [w for w in WASH if w <= strongest] if token else ():
                 lit = light(washed(ground.im, where, token, strength))[b["y"] + i * lh:b["y"] + (i + 1) * lh, x:min(W, x + wide(word, size, k))]
@@ -336,8 +336,9 @@ def emphasis(o, ground, color, strongest=1):
     return notes
 
 
-def near_token(ground, o, color, kinds, least=None):
-    """the approved flat colour closest to the picture around these words: what a wash or a panel is made of"""
+def near_token(ground, o, color, kinds, least=None, soft=False):
+    """the approved flat colour closest to the picture around these words: what a wash or a panel is made of.
+    soft: a wash may also be black or white, a panel never (the editor wants no white boxes)"""
     from PIL import Image
     rows = [cb.box(o[k], k) for k in kinds]
     x0, y0 = max(0, min(r[0] for r in rows) - 30), max(0, min(r[1] for r in rows) - 30)
@@ -345,14 +346,20 @@ def near_token(ground, o, color, kinds, least=None):
     lab = lambda im: np.asarray(im.convert("LAB")).astype(np.int16)  # noqa: E731
     mid = np.median(lab(ground.im.crop((x0, y0, x1, y1))).reshape(-1, 3), axis=0)
     names = {h.upper() for h in color.get("approved") or [] if isinstance(h, str) and cb.HEX.fullmatch(h)}
-    names |= {cb.ink(color, n) for n in ("base", "plate", "ground") if cb.ink(color, n)}
+    names |= {cb.ink(color, n) for n in ("base", "plate", "ground") if cb.ink(color, n)} | ({"#000000", "#FFFFFF"} if soft else set())
     inks = [float(light(rgb(least)))] if least else [float(light(rgb(cb.ink(color, o[k].get("ink") or ("type_soft" if k == "label" else "type"))))) for k in kinds]
 
     def ok(h):
         v = float(light(rgb(h)))
         return all((max(v, i) + .05) / (min(v, i) + .05) >= 5 for i in inks)
     fit = [h for h in sorted(names) if ok(h) and not .25 < sum(rgb(h)) / 765 < .8]          # a strong colour would be an object of its own
-    dist = lambda h: float(np.linalg.norm(lab(Image.new("RGB", (1, 1), rgb(h)))[0, 0] - mid))  # noqa: E731
+
+    def dist(h):
+        """a wash of another hue is a stain (grey-green on a rose shirt, E-640); black or white only deepens or pales the picture's own colour"""
+        L, a, b = lab(Image.new("RGB", (1, 1), rgb(h)))[0, 0].astype(float) - (0, 128, 128)
+        A, B, own, theirs = mid[1] - 128, mid[2] - 128, float(np.hypot(mid[1] - 128, mid[2] - 128)), float(np.hypot(a, b))
+        stain = theirs if own < 6 or theirs < 6 else theirs * (1 - (a * A + b * B) / (own * theirs))
+        return stain + .3 * abs(L - mid[0]) + (4 if h in ("#000000", "#FFFFFF") else 0)
     return min(fit, key=dist) if fit else None
 
 
@@ -467,7 +474,7 @@ def place(option, picture, color, position=None, between_sizes=False):
         return o, notes + emphasis(o, g, color)
     # no calm place anywhere: a wash as weak as will do, from the planned place; then one panel
     lost = [k for k in have if not reads(base, o[k], k, hexed[k])]
-    token = near_token(base, o, color, lost)
+    token = near_token(base, o, color, lost, soft=True)
     if token:
         for strength in WASH:
             g = Ground(washed(im, wash_boxes(o, lost), token, strength))
@@ -523,6 +530,10 @@ def settled(option, picture, color, position=None, between_sizes=True):
             for k in boxed:
                 was[k]["plate"] = "near"
                 was[k]["w"] = min(cb.box(was[k], k)[2], max(cb.set_width(was[k], k)) + 8)       # as wide as its words, not as its column
+                # the coloured word was settled on the pale box; "lack" came out black on navy (E-640)
+                ratio = lambda n: (max(x := float(light(rgb(cb.ink(color, n)))), y := float(light(rgb(h)))) + .05) / (min(x, y) + .05)  # noqa: E731
+                asked_ = (option[k] or {}).get("emph")
+                was[k]["emph"] = next((e for e in (asked_, was[k].get("emph")) if e and cb.ink(color, e) and ratio(e) >= (3.1 if size_of(was[k], k) >= 72 else 4.6)), None)
         notes = notes + ["no calmer place found: the box stays, in the palette's nearest pale or dark colour"]
     return was, notes
 

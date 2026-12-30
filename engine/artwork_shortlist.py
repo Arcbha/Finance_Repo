@@ -116,10 +116,11 @@ def subjects(texts, seen=(), tags=()):
 
 
 # ---------------------------------------------------------------- the six
-def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None, seen=()):
+def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None, seen=(), span=False):
     """rows = the catalogue · facts = facts.json's list · history = earlier shortlists, oldest first, each a list of ids ·
     resting = compositions of the last covers · mood + cards = engine/artwork_tone.py: a picture whose personality is wrong for the story is
-    not offered at all, and one whose personality carries it comes first. Without them nothing here changes"""
+    not offered at all, and one whose personality carries it comes first. Without them nothing here changes ·
+    span = the six are chosen as a set (switch 37_open_direction, `spread` below)"""
     texts = confirmed(facts)
     if not texts:
         return {"slug": slug, "types": [], "subjects": [], "pictures": [], "compositions": compositions(resting), "note": "no confirmed fact: nothing to match"}
@@ -178,6 +179,10 @@ def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None, seen=
                 row["again"] = f"shown {ago[r['id']]} shortlist{'s' if ago[r['id']] > 1 else ''} ago; no rested picture fits nearly as well"
             out.append(row); n -= 1
         return n
+    if span:
+        out = spread(usable, subject, idea, feel, history, chance, things, types, cards or {})
+        got = {"slug": slug, "types": types, "subjects": things, "pictures": out, "compositions": compositions(resting)}
+        return {**got, "mood": mood} if mood is not None else got
     left = take("subject", [r for r in usable if subject(r)], moved(subject), 2)
     take("idea", [r for r in usable if idea(r)], moved(idea), 2 + left)
     suited = [r for r in usable if feel[r["id"]] >= SPEAKS] if known else usable               # a rare medium is no excuse for a picture that says nothing here
@@ -194,6 +199,55 @@ def pick(rows, slug, facts, history=(), resting=(), mood=None, cards=None, seen=
     if mood is not None:
         got["mood"] = mood
     return got
+
+
+NEAR = {"medium": 1.0, "composition": .8, "tone": .8, "colour": .4}
+
+
+def apart(a, b, cards=None):
+    """how differently two saved pictures are made, 0 to 1: medium, arrangement, light, strength of colour, and how abstract, lively and playful they are"""
+    look = lambda r, k: r.get(k) if k in ("medium", "composition") else (r.get("look") or {}).get(k)  # noqa: E731
+    far = sum(w for k, w in NEAR.items() if look(a, k) != look(b, k))
+    ca, cb = (cards or {}).get(a["id"], {}), (cards or {}).get(b["id"], {})
+    far += sum(abs(ca.get(k, 3) - cb.get(k, 3)) / 4 for k in ("abstract", "energy", "playful")) / 3
+    return far / (sum(NEAR.values()) + 1)
+
+
+def spread(usable, subject, idea, feel, history, chance, things, types, cards):
+    """six pictures that teach six ways of showing, for a story whose feeling none of them contradicts.
+
+    `suits` holds one topic word for most pictures ("policy", "money"), and nearly every Indian market story is about policy and money: four of the
+    airports' six were there for the word policy, and one engraved statue was offered to three stories in one night. The artwork decides HOW a story is
+    shown, so a topic word is no more than a small push here. What counts: does its personality carry the feeling, is it made in another way
+    than those already in the six, and how lately was it, or a picture of the same thing (a second statue), offered. The one place that asks for the story's own
+    subject stays, when the shelf really shows it"""
+    late = Counter()
+    for age, ids in enumerate(reversed(list(history)[-LONG:])):
+        for i in ids:
+            late[i] += .97 ** age
+    tags = {r["id"]: set(r.get("shows", [])) - GENERIC for r in usable}
+    kin = Counter(t for i, w in late.items() for t in tags.get(i, ()) for _ in range(round(w)))
+    top = max((idea(r) for r in usable), default=0) or 1
+    out, six = [], []
+
+    def worth(r):
+        rest = 1 / (1 + 2 * late[r["id"]] + .5 * max((kin[t] for t in tags[r["id"]]), default=0))
+        near = min((apart(r, x, cards) for x in six), default=1)
+        twin = .3 if any(tags[r["id"]] & tags[x["id"]] for x in six) else 1
+        return feel[r["id"]] ** .5 * (1 + .25 * idea(r) / top) * rest * (.15 + near) * twin
+
+    def add(r, why, match):
+        six.append(r)
+        out.append({"id": r["id"], "why": why, "match": match, "medium": r.get("medium"), "composition": r.get("composition"), "how": r.get("how", ""),
+                    "light": (r.get("look") or {}).get("tone", ""), **({"again": "offered in an earlier post of late; nothing rested does this as well"} if late[r["id"]] else {})})
+    own = [r for r in usable if subject(r) and not late[r["id"]]]
+    if own:
+        r = max(own, key=lambda r: (round(subject(r) * feel[r["id"]], 3), chance(r)))
+        add(r, "subject", "shows " + ", ".join(t for t in things if t in r.get("shows", [])))
+    while len(out) < min(6, len(usable)):
+        r = max((r for r in usable if r not in six), key=lambda r: (round(worth(r), 4), chance(r)))
+        add(r, "way of showing", (cards.get(r["id"]) or {}).get("lesson") or "another way of making a picture")
+    return out
 
 
 def compositions(resting):
@@ -263,7 +317,17 @@ def history(slug, base=None):
     return [[x["id"] for x in s["pictures"]] for s in d], [s["cover_composition"] for s in d if s.get("cover_composition")][-4:]
 
 
-def sheet(result, out, shelf=None):
+def art_of(pid, shelf=None, rows=None):
+    """the saved artwork itself: 36 of the 126 are screenshots of a phone, and the whole screen, with the app's buttons and another post under it, went to
+    the creative call and to the image model as "the reference". `crop` in the catalogue is where the artwork stands (left, top, right, bottom, as shares)"""
+    from PIL import Image
+    d = Path(shelf or BOOKMARKS) / pid
+    im = Image.open(d / rj(d / "bookmark.json")["images"][0]).convert("RGB")
+    box = next((r.get("crop") for r in (catalogue() if rows is None else rows) if r["id"] == pid), None)
+    return im.crop([round(v * s) for v, s in zip(box, (im.width, im.height) * 2)]) if box else im
+
+
+def sheet(result, out, shelf=None, whole=True):
     """the six on one sheet of at most 1.15 million pixels: creative_director.LEAN_PIXELS, so it is never made smaller on the way"""
     from PIL import Image, ImageDraw, ImageOps
     shelf = Path(shelf or BOOKMARKS)
@@ -272,9 +336,12 @@ def sheet(result, out, shelf=None):
     dr = ImageDraw.Draw(im)
     for k, p in enumerate(result["pictures"]):
         x, y = g + k % 3 * (tw + g), g + k // 3 * (th + 30 + g)
-        d = shelf / p["id"]
-        with Image.open(d / rj(d / "bookmark.json")["images"][0]) as src:
-            a = ImageOps.contain(src.convert("RGB"), (tw, th))                         # whole picture: composition is half of what it teaches
+        if whole:
+            d = shelf / p["id"]
+            with Image.open(d / rj(d / "bookmark.json")["images"][0]) as src:
+                a = ImageOps.contain(src.convert("RGB"), (tw, th))                     # whole picture: composition is half of what it teaches
+        else:
+            a = ImageOps.contain(art_of(p["id"], shelf), (tw, th))
         im.paste(a, (x + (tw - a.width) // 2, y + (th - a.height) // 2))
         dr.text((x + 4, y + th + 5), f"{k + 1} · {p['id']} · {p['why']}", fill=(30, 30, 30), font_size=16)
     im.save(out, quality=84)

@@ -83,5 +83,41 @@
   "20261130-173110-shots-02",
   "20261130-173110-shots-23"
  ],
- "cover_composition": null
+ "cover_composition": null,
+ "ways": {
+  "1": {
+   "medium": "gouache illustration with dry-brush and screenprint grain",
+   "view": "eye level, wide, low horizon in the upper half",
+   "form": "cover"
+  },
+  "2": {
+   "medium": "handmade papercraft model, photographed in soft daylight",
+   "view": "from high above at an angle",
+   "form": "band bottom"
+  },
+  "3": {
+   "form": "SCALE"
+  },
+  "4": {
+   "medium": "3D cutaway render with matte clay surfaces",
+   "view": "side on, close, looking into the opened cabin",
+   "form": "band top"
+  },
+  "5": {
+   "medium": "fine-line engraving with two flat colour tints",
+   "view": "eye level, from the runway edge",
+   "form": "band bottom"
+  },
+  "6": {
+   "medium": "cut-paper and photograph collage",
+   "view": "close, from slightly above a table",
+   "form": "band top"
+  },
+  "7": {
+   "medium": "studio photograph with crisp side light",
+   "view": "very close, slightly from the left",
+   "form": "band bottom"
+  },
+  "8": {}
+ }
 }

@@ -38,6 +38,7 @@ def wj(p, x):
 def add(record):
     """from a build's record: only what the checks read. Bookmarks by id, never their pictures or notes"""
     from PIL import Image
+    import likeness
     record = Path(record) / "studio" if (Path(record) / "studio").is_dir() else Path(record) / "repo/studio"
     for d in sorted((record / "carousels").glob("*")):
         pages = sorted((d / "out").glob("*.png"))
@@ -60,7 +61,8 @@ def add(record):
             "palette": [{"slide": n, "look": None, **{k: s["palette"][k] for k in ("ground", "accent") if k in s["palette"]}} for n, s in enumerate(slides, 1) if s.get("palette")],
             "elements": rj(record / "carousels/sameness.json").get("posts", {}).get(d.name, {}).get("phrases", []),
             "cover": {"id": pick, "approach": o.get("approach", ""), "order": {k: order[k] for k in ("medium", "view", "shows") if k in order}},
-            "shortlist": [x["id"] for x in short.get("pictures", [])], "cover_composition": short.get("cover_composition")})
+            "shortlist": [x["id"] for x in short.get("pictures", [])], "cover_composition": short.get("cover_composition"),
+            "ways": likeness.ways(record.parent, d.name)})
         print("kept:", d.name, len(pages), "slides")
 
 
@@ -88,6 +90,8 @@ def restore(slug="", history=None, root=None):
             sheet.paste(im, (k % 4 * 440, k // 4 * 548))
         sheet.save(d / "contact.jpg", quality=85)
         wj(d / "subject.json", {"slug": name, "urls": keep["urls"]})                      # two stories of one day stay two stories (engine/story.py)
+        if keep.get("ways"):
+            wj(d / "ways.json", keep["ways"])                                              # how each slide was built (engine/likeness.py)
         if keep["shortlist"]:
             wj(d / "artwork-shortlist.json", {"at": keep["at"], "pictures": [{"id": i} for i in keep["shortlist"]], "cover_composition": keep.get("cover_composition")})
         if keep["cover"].get("order"):
@@ -136,6 +140,18 @@ def compare(slug):
         for c in out["cover"]:
             if g and (h := ground(reg.get(c["post"], []))):
                 c.update(grounds=[g, h], colour_distance=round(carousel.delta_e(g, h)))
+    # the same reading a person makes: a recolour or a new prop is no difference, every inner slide against every inner slide, a moving cover at three moments (E-639)
+    import tempfile
+    import likeness
+    with tempfile.TemporaryDirectory() as tmp:
+        def seen(p):
+            way, film = likeness.ways(ROOT, p), ROOT / f"studio/posters/{p}-cover/loop.mp4"
+            stills = ([still(p)] if still(p) else []) + (likeness.film(film, Path(tmp) / p) if film.is_file() else [])
+            inner = [f for f in pages(p) if f.stem != "01"][:-1]
+            return {1: [likeness.seen(f, way.get(1)) for f in stills], **{int(f.stem): [likeness.seen(f, way.get(int(f.stem)))] for f in inner}}
+        mine = seen(slug) if len(pages(slug)) >= 3 else {}
+        out["design"] = [{"post": p, "cover_moments": len(theirs[1]), **{k: v for k, v in likeness.posts(mine, theirs).items() if k != "inner"}}
+                         for p in out["compared_with"] if mine for theirs in [seen(p)]]
     ours = [x["id"] for x in rj(car / slug / "artwork-shortlist.json").get("pictures", [])]
     out["offered_again"] = {p: sorted(set(ours) & {x["id"] for x in rj(car / p / "artwork-shortlist.json").get("pictures", [])}) for p in posts
                             if (car / p / "artwork-shortlist.json").is_file()}

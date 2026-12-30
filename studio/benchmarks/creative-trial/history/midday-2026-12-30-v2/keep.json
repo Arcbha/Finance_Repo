@@ -89,5 +89,41 @@
   "20261130-173110-shots-03",
   "20261128-191440-shots-03"
  ],
- "cover_composition": null
+ "cover_composition": null,
+ "ways": {
+  "1": {
+   "medium": "Hand-tinted copperplate engraving with fine hatching and flat colour washes",
+   "view": "Straight-on cutaway at water level, like a technical plate",
+   "form": "cover"
+  },
+  "2": {
+   "medium": "Hand-tinted copperplate engraving, petrol blue and tangerine washes on white paper",
+   "view": "Close, eye level, across a table",
+   "form": "band bottom"
+  },
+  "3": {
+   "medium": "Hand-tinted copperplate engraving matching the cover",
+   "view": "Eye level from the towpath, three-quarter view along the canal",
+   "form": "band top"
+  },
+  "4": {
+   "medium": "Hand-tinted copperplate engraving, petrol water and pale orchid stone",
+   "view": "Straight-on close cutaway of a small garden basin",
+   "form": "full page"
+  },
+  "5": {
+   "form": "SCALE"
+  },
+  "6": {
+   "medium": "Hand-tinted copperplate engraving, petrol, tangerine and pale mist washes",
+   "view": "Side view from the water, medium distance",
+   "form": "band bottom"
+  },
+  "7": {
+   "medium": "Hand-tinted copperplate engraving, tangerine and petrol accents on pale blush",
+   "view": "Low, close view across a desk",
+   "form": "band top"
+  },
+  "8": {}
+ }
 }

@@ -92,5 +92,41 @@
   "20261130-173110-shots-36",
   "20261207-172447-shots-20"
  ],
- "cover_composition": null
+ "cover_composition": null,
+ "ways": {
+  "1": {
+   "medium": "photograph of a surreal hand-built studio set",
+   "view": "straight on, low eye level, far enough back to see the full height of the trunk",
+   "form": "cover"
+  },
+  "2": {
+   "form": "SCALE"
+  },
+  "3": {
+   "medium": "photograph of a hand-built studio set",
+   "view": "eye level, wide, side-on along the rack",
+   "form": "band bottom"
+  },
+  "4": {
+   "medium": "close documentary-style photograph",
+   "view": "very close, slightly above the hands",
+   "form": "band top"
+  },
+  "5": {
+   "medium": "cut-paper collage with photographed paper texture",
+   "view": "directly from above",
+   "form": "band bottom"
+  },
+  "6": {
+   "medium": "photograph of a hand-built studio set",
+   "view": "eye level, medium distance, straight on",
+   "form": "band top"
+  },
+  "7": {
+   "medium": "photographed paper-craft model",
+   "view": "three-quarter view from above, medium distance",
+   "form": "full page"
+  },
+  "8": {}
+ }
 }
