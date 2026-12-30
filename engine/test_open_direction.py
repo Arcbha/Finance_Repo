@@ -272,3 +272,13 @@ def test_a_ground_the_gate_refuses_gets_the_nearest_that_passes(monkeypatch):
 def test_lakh_crore_is_one_unit_on_a_numeral_page():
     page, _ = P.make("numeral", 2, [{}, {**SLIDES[1], "heading": "Long-term gains tax reaches ₹1.81 lakh crore"}, {}], COLOR, ROOT)
     assert ">₹1.81<" in page and ">lakh crore<" in page
+
+
+def test_a_comparison_may_print_the_figure_it_compares_with():
+    """rehearsal of midday-2026-12-30-v2: slide 3 draws FY17 beside FY26, and slide 2 tells FY26 (E-644)"""
+    import editorial
+    said = lambda s3: [x for x in editorial.writing_issues({"slides": [{"type": "cover"}, {"type": "clip", "heading": "Gains tax reaches ₹1.81 lakh crore"}, {"type": "clip", **s3}, {"type": "end"}]}) if "already said" in x]  # noqa: E731
+    new = {"heading": "Gains tax was ₹18,561 crore in FY17", "labels": ["₹18,561 crore", "FY17", "₹1.81 lakh crore", "FY26"]}
+    assert said({**new, "drawn": "SCALE"}) == [] and said(new)                                                         # a drawing alone earns it
+    assert said({**new, "drawn": "SCALE", "copy": ["It is ₹1.81 lakh crore now."]})                                     # its own sentence does not
+    assert said({"heading": "Gains tax again", "drawn": "SCALE", "labels": ["₹1.81 lakh crore", "FY26"]})                # nothing new in the bars

@@ -374,6 +374,19 @@ def jargon_issues(copy_by):
     return out
 
 
+def compared(body, slides):
+    """a drawn comparison prints the figure it compares with: the ₹1.81 lakh crore of slide 2 stands as the second bar beside the ₹18,561 crore of slide 3. That
+    is what the bars are for, as long as one of their figures is new: such labels are left out of the count of homes (E-644). Slides are `drawn` only with switch 31"""
+    out = []
+    keys = lambda lines: {k for t in lines for k in figures(str(t))}  # noqa: E731
+    for n, lines in body:
+        s = slides[n - 1]
+        labels = {" ".join(str(x).split()) for x in s.get("labels") or []} if s.get("drawn") == "SCALE" else set()
+        own = keys(labels) - {k for m, ls in body if m != n for k in keys(ls)}
+        out.append((n, [x for x in lines if " ".join(x.split()) not in labels] if own else lines))
+    return out
+
+
 def writing_issues(spec, slides=None, cover_texts=()):
     """every post-level writing rule on a carousel.json (E-105). Runs before any render (cheap: `editorial.py check <slug>`)
     and inside the carousel audit (gate "Writing: named, one home, no gloss")."""
@@ -392,7 +405,7 @@ def writing_issues(spec, slides=None, cover_texts=()):
     terms = glossary_terms()
     body = [(n, ws) for n, ws in per_slide if slides[n - 1].get("type") not in ("end", "meme")]
     return list(dict.fromkeys(headline_issues(heads, all_lines, comps) + referent_issues(body) + definition_issues(asked_for(body, slides), terms)
-                              + post_repeat_issues(body, skip={1})))
+                              + post_repeat_issues(compared(body, slides), skip={1})))
 
 
 if __name__ == "__main__":

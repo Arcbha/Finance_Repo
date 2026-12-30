@@ -4288,3 +4288,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: carousel.py drew the closing slide on the cover's ground in the post's ink, which read only while every palette was pale; slide_fields.safe_ground swapped a refused ground only for one as dark.
 - Rule (switch 37): the closing slide takes the ground and an ink that reads from its own plan; a refused ground takes the nearest approved one that passes, before any picture is bought.
 - Check: engine/test_open_direction.py; found by engine/rehearse.py, nothing was bought.
+
+## E-644 · 2026-12-30 · A drawn comparison was refused for printing the figure it compares with
+- Symptom: rehearsal of midday-2026-12-30-v2: slide 2 tells ₹1.81 lakh crore, slide 3 draws it as the second bar beside ₹18,561 crore, and "a figure has one home" stopped the render.
+- Rule: a drawn scale's own labels are left out of that count when one of its figures stands on no other slide. The slide's sentences and headline are held to the rule as before.
+- Check: engine/test_open_direction.py; found by engine/rehearse.py, nothing was bought.
