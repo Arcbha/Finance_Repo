@@ -4297,4 +4297,4 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-645 · 2026-12-30 · Four of eighteen trial starts built nothing
 - Symptom: a wrong edition name, a request taken for one that had finished, one held back for the 07:00 edition, and finished slides not carried to the new machine.
 - Rule: `python3 studio/benchmarks/creative-trial/build.py check` says before a start whether it would be refused, doubled, held back or run without its parked post.
-- Check: engine/test_trial_start.py.
+- Check: engine/test_trial_preflight.py.
