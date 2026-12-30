@@ -1,0 +1,13 @@
+rm-inbox at c0a88657806dde87bccb0acb81d4b1f56d54cccc, Finance_Repo checkout at 69feb106f0c4175f244f2b2994dc864afc72b9c2, headless Chromium, mocked GitHub, 390 px. Playwright 1.56.0. 30 December 2026
+== STUDIO_CHROME=… FINANCE_REPO=… python tests/trials.py
+trials: ok
+exit 0
+== STUDIO_CHROME=… FINANCE_REPO=… python tests/studio.py
+PASS: activity, archives, drafts, usage, refresh, filters and responsive widths
+exit 0
+== python3 engine/creative_trials.py check
+✓ creative trials: complete, and apart from the feed
+exit 0
+== pytest engine/test_creative_trials.py engine/test_early_checks.py engine/test_editorial_coordinator.py engine/test_lean_roles.py
+..................................................................       [100%]
+66 passed in 48.90s
