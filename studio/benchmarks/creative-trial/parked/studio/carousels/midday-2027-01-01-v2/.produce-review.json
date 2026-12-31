@@ -2,25 +2,25 @@
   "step": "review",
   "status": "failed",
   "problems": [
-    "  slide 7 · reader: “NPCI will later set out a step-by-step approach for the limit.”: It does not say what the steps are for. I had to guess whether NPCI means phasing in enforcement of the 30% cap, changing the cap itself, or moving users off the two apps.",
-    "slide 7: ‘NPCI will later set out a step-by-step approach for the limi’ — It does not say what the steps are for. I had to guess whether NPCI means phasing in enfor",
-    "slides [3]: 31 December 2027 told twice"
+    "  · follow slide with brand lockup and plain headline  (evening-2026-12-29-v4, midday-2026-12-30-v2)",
+    "  · coin river  (evening-2026-12-30-v2, midday-2026-12-30-v2)",
+    "The fresh reader could not run: Claude sonnet editorial-review did not complete. Check the Claude account pool."
   ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 39.3,
-      "rc": 1
+      "seconds": 10.8,
+      "rc": 3
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2027-01-01-v2/audit.txt": "bdcf6b4cce92e3f7a6bddebd87c6090dedbe5271d54e834359776eb8f2db77bb"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2027-01-01-v2/audit.txt": "a01acf0e2f000081f2c2f53494d6d4dcf197a6072e53ae584a8dc751f211dae3"
   },
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2027-01-01-v2/desk.md": "eabf8346626022687f684682b60faa08ee9e6b3161b040f1e91a8c11df3f9075",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2027-01-01-v2/cold-read.json": "1b5a76f8f0c4fe615db602e4b0fe90f207733c37cd3e930ed7fa0bdc28384d87"
   },
-  "at": "2026-12-31T19:50:40+00:00",
-  "req": "build-20270101-011130-midday-2027-01-01-v2",
-  "attempt": "53027213910.1"
+  "at": "2026-12-31T20:10:20+00:00",
+  "req": "build-20270101-013134-midday-2027-01-01-v2",
+  "attempt": "53029838320.1"
 }

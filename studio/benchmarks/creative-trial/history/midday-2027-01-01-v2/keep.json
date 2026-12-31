@@ -1,0 +1,112 @@
+{
+ "at": "2027-01-01",
+ "urls": [
+  "https://www.livemint.com/industry/banking/new-year-relief-phonepe-google-pay-get-another-year-to-meet-upi-market-share-cap-11798737338609.html"
+ ],
+ "palette": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#C9E9EC",
+   "accent": "#00695A"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#0A4A57",
+   "accent": "#FFE27A"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#FFF0A8",
+   "accent": "#00695A"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#F58F7C",
+   "accent": "#003D38"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#FFFFFF",
+   "accent": "#00695A"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#17305A",
+   "accent": "#FF9E8C"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#8FD3D6",
+   "accent": "#00544A"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#00594D",
+   "accent": "#FFE27A"
+  }
+ ],
+ "elements": [],
+ "cover": {
+  "id": "c",
+  "approach": "direction",
+  "order": {
+   "medium": "Hand-painted glossy enamel on sheet metal, in the craft of Indian sign painters, with smooth blended shading and firm dark contours",
+   "view": "Exactly side-on from across a wide road, about forty metres away, with the eye level with the height bar",
+   "shows": "In the upper half, two trucks stand nose to tail facing right, each stacked very high under a roped canvas cover. Ahead of them at the right stands one roadside post with a striped height-limit bar. The bar is hinged open, pointing along the verge away from the trucks, so the road ahead is clear. The lower half is bare road"
+  }
+ },
+ "shortlist": [
+  "20261128-191440-shots-37",
+  "20261207-172447-shots-10",
+  "20261126-173349-shots",
+  "20261128-191440-shots-31",
+  "20261128-191440-shots-32",
+  "20261130-173110-shots-19"
+ ],
+ "cover_composition": null,
+ "ways": {
+  "1": {
+   "medium": "Hand-painted glossy enamel on sheet metal, in the craft of Indian sign painters, with smooth blended shading and firm dark contours",
+   "view": "Exactly side-on from across a wide road, about forty metres away, with the eye level with the height bar",
+   "form": "cover",
+   "words": "foot left"
+  },
+  "2": {
+   "form": "TYPE ONLY"
+  },
+  "3": {
+   "medium": "Hand-painted glossy enamel on sheet metal, matching the cover",
+   "view": "High bird's-eye view, looking along a road from far above",
+   "form": "rail"
+  },
+  "4": {
+   "medium": "Crisp colour studio photograph of real objects",
+   "view": "Straight on, low, from about three metres away",
+   "form": "band bottom"
+  },
+  "5": {
+   "medium": "Clean matte 3D render with soft, precise edges",
+   "view": "Close, slightly from the left, at the height of the sockets",
+   "form": "band top"
+  },
+  "6": {
+   "medium": "Two-tone linocut with halftone-dot shading",
+   "view": "From low on the ground, looking steeply up under a roof",
+   "form": "between"
+  },
+  "7": {
+   "medium": "Natural-light colour photograph of a real ground layout",
+   "view": "Straight down from about six metres above",
+   "form": "band bottom"
+  },
+  "8": {}
+ }
+}

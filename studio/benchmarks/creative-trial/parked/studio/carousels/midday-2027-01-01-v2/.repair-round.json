@@ -1,25 +1,17 @@
 {
- "at": "2026-12-31T19:50:00+00:00",
- "req": "build-20270101-011130-midday-2027-01-01-v2",
- "attempt": "53027213910.1",
+ "at": "2026-12-31T20:10:09+00:00",
+ "req": "build-20270101-013134-midday-2027-01-01-v2",
+ "attempt": "53029838320.1",
  "asked": false,
  "stages": {
   "review": {
    "status": "done",
    "blocked": [
-    3,
-    4,
-    5,
-    6,
-    7
+    3
    ],
    "fixed": [
-    "slide 4: heading, dek rewritten in the review's own words",
-    "slide 5: heading, dek, copy rewritten in the review's own words",
-    "slide 6: dek rewritten in the review's own words",
-    "slide 7: dek, copy rewritten in the review's own words",
-    "slide 3: a new picture",
-    "slide 7: a new picture"
+    "slide 3: copy rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words"
    ],
    "left": [],
    "asked": false,
@@ -27,21 +19,15 @@
    "seen": {
     "01.png": "86731eab68f7d36bfc34b26d1ff7e40aa9af77b50b8c4e17f237821a7fe6b76b",
     "02.png": "2a051fd9fab4e98ad7e979190bc122a9528b75aff6e7ead1da8dfebf960f19b5",
-    "03.png": "3744b315ffa4dd7cddafe8e526ebc4c788234dc8c9aa6cfba644bffef801e7ec",
-    "04.png": "e0648993d66b5c9bf1ef1c5f6ae248a578184a01875b2bbacfc0f25e15380d8a",
-    "05.png": "1d1781a2d97c8af6c06af2fd700043dccb9076caa3c80913d674b002b0937f77",
-    "06.png": "fe3842a7891c75d724eee490102b740b3345c3008d74b18a3d3a3bfebfd06b8a",
-    "07.png": "345f5365f5e3ea6e00366e99a12b582675fe3e2432e8ccbc5909f02209e97d01",
+    "03.png": "4065c1dce870e969d4edf228785439d12029cc184801b84c0af19b7008517ef4",
+    "04.png": "404cf37f967963684b828d884a095c0f6a30742048655c661a1b70e864796b96",
+    "05.png": "258e20ded7333994dd03086690a1f8f4783a9fbb016a41cdb14a7e3ce098373f",
+    "06.png": "e88044b5747617709fb7de02e22e23c1d4c9dd470b5411363cf37c5690b228da",
+    "07.png": "23296d615b619f6212ea9394e4648899d6fc6924ee62ae98e6fefcf93adef4f9",
     "08.png": "248dd09872d15c44d6bc5a9ca6cecab3039460fe946a52e53d64da02ab1eba46"
    },
-   "pictures": [
-    3,
-    7
-   ]
+   "pictures": []
   }
  },
- "bought": [
-  "picture-3",
-  "picture-7"
- ]
+ "bought": []
 }

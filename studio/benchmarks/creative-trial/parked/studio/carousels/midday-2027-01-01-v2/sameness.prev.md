@@ -13,10 +13,14 @@ Elements:
 - row of wall sockets with one plug, top band, slide 5
 - two massive pillars under a wide roof, middle band, slide 6
 - pegs and string lines on empty ground behind a foot headline, slide 7
+- two trucks side by side at a road's start
+- winding road through weather-banded fields
+- upright striped post at the road's far end
+- string-and-peg outline on empty textured ground
 
 Resting hits:
 - none
 
-Why: The objects are new beside recent posts, and the shared top-band layout is not resting.
+Why: Neither new picture shows a resting element.
 
 Verdict: PASS

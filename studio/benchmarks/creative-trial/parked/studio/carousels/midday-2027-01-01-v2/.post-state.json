@@ -44,11 +44,34 @@
     "07.png": "f25e6fe0612ded6f4998197e1452e16a012a46379fccaebeeb52211c47222142",
     "08.png": "248dd09872d15c44d6bc5a9ca6cecab3039460fe946a52e53d64da02ab1eba46"
    }
+  },
+  {
+   "at": "2026-12-31T20:10:09+00:00",
+   "req": "build-20270101-013134-midday-2027-01-01-v2",
+   "attempt": "53029838320.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: copy rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "86731eab68f7d36bfc34b26d1ff7e40aa9af77b50b8c4e17f237821a7fe6b76b",
+    "02.png": "2a051fd9fab4e98ad7e979190bc122a9528b75aff6e7ead1da8dfebf960f19b5",
+    "03.png": "510a64a6222818149f0b992f817d2e19a0b912c093a6bf243bf855d938612e8d",
+    "04.png": "404cf37f967963684b828d884a095c0f6a30742048655c661a1b70e864796b96",
+    "05.png": "258e20ded7333994dd03086690a1f8f4783a9fbb016a41cdb14a7e3ce098373f",
+    "06.png": "e88044b5747617709fb7de02e22e23c1d4c9dd470b5411363cf37c5690b228da",
+    "07.png": "3383e9bcca8205e06a0313f68595d9d919a89c327280205f27fd9fc421e7cb2f",
+    "08.png": "248dd09872d15c44d6bc5a9ca6cecab3039460fe946a52e53d64da02ab1eba46"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 1
+  "changed": 2,
+  "repair": 1
  },
  "decisions": [
   {
@@ -73,6 +96,29 @@
     4,
     5,
     6
+   ]
+  },
+  {
+   "at": "2026-12-31T20:09:26+00:00",
+   "req": "build-20270101-013134-midday-2027-01-01-v2",
+   "attempt": "53029838320.1",
+   "action": "repair",
+   "why": "slides 7 changed, but 1 finding(s) of the last look are still open",
+   "slides": [
+    7
+   ]
+  },
+  {
+   "at": "2026-12-31T20:10:09+00:00",
+   "req": "build-20270101-013134-midday-2027-01-01-v2",
+   "attempt": "53029838320.1",
+   "action": "changed",
+   "why": "slides 3, 7 changed since the last look; 7 in its own words",
+   "slides": [
+    3
+   ],
+   "own": [
+    7
    ]
   }
  ],

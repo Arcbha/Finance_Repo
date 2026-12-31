@@ -123,7 +123,7 @@
       "medium": "photo",
       "whoTold": true,
       "copy": [
-        "The deadline now sits a full year ahead."
+        "The limit is a ceiling on each app's share of UPI payments."
       ],
       "line": "Follow The Rupee Magazine",
       "lockedCopy": {
@@ -132,7 +132,7 @@
       },
       "blockFixed": true,
       "kicker": "Deadline extended",
-      "art": "Hand-painted glossy enamel on sheet metal, matching the cover, high bird's-eye view, looking along a road from far above. Two small trucks with tall coral and lemon loads are at the start of the road, just above the calm field. The road winds through four stretches of weather. A small striped height bar stands beside the road at the far end. Framing: The road enters at the foot and climbs to the far end near the top; fields run out of every edge. The scene fills the frame to every edge: One continuous plain whose weather changes along the road from dry heat to monsoon, green harvest and cool winter mist. Light: Changes with each stretch: hard sun, rain light, warm afternoon, pale winter morning. Surface: Glossy enamel, visible brush ends, wet sheen on the monsoon stretch. Exactly: Four different stretches of weather lie between the trucks and the bar; Both trucks are at the beginning of the road. Must be recognised at once: two trucks at the start; a road through changing seasons; a height bar at the far end. They are at the start of the road and their loads are still tall. Words will be printed over the upper 52 percent of the frame: that part is The broad pale lemon dry field filling the lower 45 percent, one even tone, soft and low in detail, continuous with the rest and never a separate panel. The faces, hands and main action stand outside it. Colour: Lemon dry fields, deep teal rain, emerald crops, pale aqua mist; one coral load and one lemon load. No people. No text, no letters, no numbers, no logos. This replaces a picture that was refused: desk: Regenerate the picture with two trucks at the road's start, four distinct weather stretches, and one clear striped height bar spanning the far end.",
+      "art": "Close view of The two trucks with tall coral and lemon loads: They travel a road through a full year of weather, with the height bar waiting at its far end. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Hand-painted glossy enamel on sheet metal, matching the cover, high bird's-eye view, looking along a road from far above. Two small trucks with tall coral and lemon loads are at the start of the road, just above the calm field. The road winds through four stretches of weather. A small striped height bar stands beside the road at the far end. Framing: The road enters at the foot and climbs to the far end near the top; fields run out of every edge. The scene fills the frame to every edge: One continuous plain whose weather changes along the road from dry heat to monsoon, green harvest and cool winter mist. Light: Changes with each stretch: hard sun, rain light, warm afternoon, pale winter morning. Surface: Glossy enamel, visible brush ends, wet sheen on the monsoon stretch. Exactly: Four different stretches of weather lie between the trucks and the bar; Both trucks are at the beginning of the road. Must be recognised at once: two trucks at the start; a road through changing seasons; a height bar at the far end. They are at the start of the road and their loads are still tall. Words will be printed over the upper 52 percent of the frame: that part is The broad pale lemon dry field filling the lower 45 percent, one even tone, soft and low in detail, continuous with the rest and never a separate panel. The faces, hands and main action stand outside it. Colour: Lemon dry fields, deep teal rain, emerald crops, pale aqua mist; one coral load and one lemon load. No people. No text, no letters, no logos.",
       "motif": "UPI payment systems",
       "builtBy": "slide_build",
       "palette": {
@@ -146,7 +146,9 @@
         "context": "NPCI gives PhonePe and Google Pay until 31 December 2027"
       },
       "followCarrier": "The two trucks with tall coral and lemon loads: They travel a road through a full year of weather, with the height bar waiting at its far end",
-      "artRefs": [],
+      "artRefs": [
+        "studio/posters/midday-2027-01-01-v2-cover/assets/seedream/option-c.png"
+      ],
       "artSize": "1280x1600",
       "composition": "top",
       "src": "studio/carousels/midday-2027-01-01-v2/build/slide-3.png",
@@ -467,7 +469,7 @@
       "component": "CLOSING",
       "cite": "F07",
       "who": "PhonePe and Google Pay",
-      "dek": "NPCI will later set out a step-by-step approach for the limit.",
+      "dek": "NPCI will later share a staged plan for its UPI market share cap.",
       "block": "para",
       "picture": {
         "subject": "A phone on a desk showing a UPI app screen, a cup of tea beside it, someone scrolling",
@@ -500,7 +502,7 @@
       },
       "artRefs": [],
       "artSize": "1280x1600",
-      "composition": "top",
+      "composition": "bottom",
       "src": "studio/carousels/midday-2027-01-01-v2/build/slide-7.png",
       "frame": 0,
       "chromeColors": {
@@ -513,7 +515,6 @@
       "chromeBy": "engine-pixels",
       "pictureOrder": {
         "slide": 7,
-        "page": "rail",
         "approach": "direction",
         "medium": "Natural-light colour photograph of a real ground layout",
         "view": "Straight down from about six metres above",
@@ -544,7 +545,8 @@
           }
         ],
         "teaches": "A phased approach means stages, and those stages have not yet been set out in full",
-        "at": "full page"
+        "at": "lower",
+        "cutBy": "things"
       },
       "seedreamAssets": [
         "studio/carousels/midday-2027-01-01-v2/assets/seedream/midday-2027-01-01-v2-s7-7feae1.png"

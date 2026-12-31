@@ -18,7 +18,7 @@
  "slides": [
   {
    "post": "evening-2026-12-29-v3",
-   "mean_of_three": 0.707,
+   "mean_of_three": 0.735,
    "nearest": [
     5,
     4,
@@ -28,7 +28,7 @@
   },
   {
    "post": "evening-2026-12-29-v4",
-   "mean_of_three": 0.667,
+   "mean_of_three": 0.69,
    "nearest": [
     5,
     6,
@@ -38,17 +38,17 @@
   },
   {
    "post": "evening-2026-12-30-v2",
-   "mean_of_three": 0.553,
+   "mean_of_three": 0.591,
    "nearest": [
-    3,
-    6,
-    0.574
+    7,
+    2,
+    0.615
    ],
    "alike": false
   },
   {
    "post": "evening-2026-12-30-v3",
-   "mean_of_three": 0.711,
+   "mean_of_three": 0.728,
    "nearest": [
     5,
     3,
@@ -58,7 +58,7 @@
   },
   {
    "post": "midday-2026-12-30-v2",
-   "mean_of_three": 0.727,
+   "mean_of_three": 0.696,
    "nearest": [
     5,
     7,
@@ -151,12 +151,40 @@
      ]
     },
     {
+     "mine": 7,
+     "theirs": 5,
+     "shape": 0.724,
+     "place": 0.867,
+     "recurs": [
+      "page form band bottom",
+      "busy and calm parts alike (0.87)"
+     ]
+    },
+    {
      "mine": 5,
      "theirs": 4,
      "shape": 0.78,
      "place": 0.789,
      "recurs": [
       "page form band top"
+     ]
+    },
+    {
+     "mine": 7,
+     "theirs": 2,
+     "shape": 0.505,
+     "place": 0.72,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 7,
+     "theirs": 7,
+     "shape": 0.553,
+     "place": 0.691,
+     "recurs": [
+      "page form band bottom"
      ]
     },
     {
@@ -206,6 +234,15 @@
    "same": [],
    "recurring": [
     {
+     "mine": 7,
+     "theirs": 5,
+     "shape": 0.676,
+     "place": 0.784,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
      "mine": 5,
      "theirs": 6,
      "shape": 0.73,
@@ -221,6 +258,15 @@
      "place": 0.713,
      "recurs": [
       "page form band top"
+     ]
+    },
+    {
+     "mine": 7,
+     "theirs": 3,
+     "shape": 0.471,
+     "place": 0.675,
+     "recurs": [
+      "page form band bottom"
      ]
     },
     {
@@ -280,6 +326,15 @@
      ]
     },
     {
+     "mine": 7,
+     "theirs": 3,
+     "shape": 0.501,
+     "place": 0.672,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
      "mine": 4,
      "theirs": 3,
      "shape": 0.434,
@@ -335,6 +390,15 @@
      ]
     },
     {
+     "mine": 7,
+     "theirs": 5,
+     "shape": 0.719,
+     "place": 0.645,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
      "mine": 5,
      "theirs": 7,
      "shape": 0.449,
@@ -384,12 +448,30 @@
      ]
     },
     {
+     "mine": 7,
+     "theirs": 6,
+     "shape": 0.602,
+     "place": 0.749,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
      "mine": 5,
      "theirs": 3,
      "shape": 0.676,
      "place": 0.726,
      "recurs": [
       "page form band top"
+     ]
+    },
+    {
+     "mine": 7,
+     "theirs": 2,
+     "shape": 0.555,
+     "place": 0.71,
+     "recurs": [
+      "page form band bottom"
      ]
     },
     {

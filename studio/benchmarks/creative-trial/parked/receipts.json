@@ -365,6 +365,98 @@
     "9_flow_facts",
     "article_figures"
    ]
+  },
+  "build-20270101-013134-midday-2027-01-01-v2:1": {
+   "at": "2027-01-01T01:40:22+05:30",
+   "slug": "midday-2027-01-01",
+   "title": "PhonePe and Google Pay get one more year",
+   "kind": "carousel",
+   "process": "midday",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "failed",
+   "measurements": [
+    {
+     "model": "sonnet",
+     "tokens": 3235,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 0,
+      "cache_write": 2621,
+      "output": 612
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.1,
+      "account": "B",
+      "outcome": "failed"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "unavailable"
+    },
+    {
+     "model": "deepseek",
+     "tokens": null,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 0,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": null,
+     "detail": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+     },
+     "per_stage": []
+    }
+   ],
+   "commit": "e26004e69a",
+   "engine": "9528039a99",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "37_open_direction",
+    "38_deal_words",
+    "39_cover_assessment",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
   }
  },
  "studio/model-usage/2027-01.json": {
@@ -699,6 +791,98 @@
    ],
    "commit": "69b3244fdf",
    "engine": "58883b6c3c",
+   "phases": [
+    "0_budget",
+    "10_lean_roles",
+    "11_inline_review",
+    "13_lean_creative",
+    "14_fast_cover_upscale",
+    "15_clear_copy",
+    "16_flow_build",
+    "17_early_checks",
+    "18_free_motion",
+    "19_short_clip",
+    "1_repair_engine",
+    "20_reviewer_words",
+    "21_lean_plan",
+    "21_small_review",
+    "22_lean_opus",
+    "23_low_effort_opus",
+    "2_slide_build",
+    "30_creative_approaches",
+    "31_inner_settings",
+    "32_cover_placement",
+    "33_attribution",
+    "34_spare_words",
+    "35_fact_ties",
+    "36_story_surprise",
+    "37_open_direction",
+    "38_deal_words",
+    "39_cover_assessment",
+    "3_fact_pack",
+    "4_cover_build",
+    "7_blind_review",
+    "9_flow_facts",
+    "article_figures"
+   ]
+  },
+  "build-20270101-013134-midday-2027-01-01-v2:1": {
+   "at": "2027-01-01T01:40:22+05:30",
+   "slug": "midday-2027-01-01",
+   "title": "PhonePe and Google Pay get one more year",
+   "kind": "carousel",
+   "process": "midday",
+   "action": "chat-first-build",
+   "source": "chat",
+   "phase": "first-build",
+   "status": "failed",
+   "measurements": [
+    {
+     "model": "sonnet",
+     "tokens": 3235,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 0,
+      "cache_write": 2621,
+      "output": 612
+     },
+     "attempt": {
+      "turns": 2,
+      "requests": 2,
+      "minutes": 0.1,
+      "account": "B",
+      "outcome": "failed"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "codex-account",
+     "session_pct": null,
+     "reading": "unavailable"
+    },
+    {
+     "model": "deepseek",
+     "tokens": null,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 0,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": null,
+     "detail": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+     },
+     "per_stage": []
+    }
+   ],
+   "commit": "e26004e69a",
+   "engine": "9528039a99",
    "phases": [
     "0_budget",
     "10_lean_roles",
