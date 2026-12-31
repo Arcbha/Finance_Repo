@@ -181,3 +181,12 @@ COPY progress. Split comparisons now trigger checks. S6 removes repetition while
 2. story_line.joined accepts fy(whole) for the ratio. A reserve year or unrelated row can supply it. Bind the period to the ratio or a demonstrably shared label. Test verbal comparisons with a year only on reserves, an unrelated dated row, two distinct periods and a valid common period across headline and rows.
 
 Return offline results with both frozen sets, year-complete controls and a fresh cross-domain repeated-amount pair if available. No new paid work, rollout or publication. No need to redo unchanged visual evidence.
+
+## COPY PHASE · Revision 15 · HOLD
+
+Engine fead4a6ab4066ae619d0405f60ed97fc11ed7729. Reviewed diff, frozen runs, ratio cases and simulated retry/fallback. VISUAL offline and Studio passes retained. No render changes submitted. COPY passes the original balance-only rejection and 14 period examples. Third set caught 8/9 on first implementation, 9/9 after tuning. Two prior control holds clear with years. Live performance remains unknown.
+
+1. The positive control in trace2.py adds only “Reliance cleared the ₹8,800 crore of debt on 5 October.” The accepted line adds “with the Jio IPO money” from a forecast. This is an unsupported funding claim. Validate the funding or causal clause against completed evidence for that same action. Split the control into repayment alone, planned funding plus confirmed repayment, conflicting funding and explicitly confirmed funding. Require the middle two to hold the IPO assertion through retry and fallback. Keep the unqualified repayment eligible.
+2. Bind period and direction to the same entity and measure. proven() accepts any shared time token, so Q1 FY26 can match Q2 FY26. joined() pools ratios by year using max(of), so one group above 100% can mask another below. Test conflicting quarters and years, and a verbal FY26 claim that private insurers exceeded premium against ~74% private and 110.3% state-run. Reverse source order and retain correct controls.
+
+Return focused offline traces and regression counts, including an unrelated paired example. No new artwork, paid work, release or publication. Prior trial editorial holds remain.
