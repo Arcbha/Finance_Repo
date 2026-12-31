@@ -1233,8 +1233,35 @@ def cleaned(v):
         return [x for x in map(cleaned, v) if x not in (None, "", [], {})]
     if isinstance(v, str):
         import fig_meaning
-        return None if v.strip().lower() in ("none", "null", "n/a", "-", "—") else fig_meaning.ranges(fig_meaning.rupees(v))
+        v = untagged(v)
+        return None if v.strip().lower() in ("none", "null", "n/a", "-", "—", "") else fig_meaning.ranges(fig_meaning.rupees(v))
     return v
+
+
+TAG = re.compile(r"\s*</?(?:br|p|b|i|u|em|strong|span|div|sup|sub|small|mark|li|ul|ol|td|tr|h\d)\b[^<>]{0,80}>\s*", re.I)
+
+
+def untagged(v):
+    """a slide's words hold no markup: “44.9%</br>” was printed as it stands (midday-2027-01-01-v2, slide 2, E-707). “< 5%” is no tag"""
+    return re.sub(r"\s+([,.;:!?%])", r"\1", TAG.sub(" ", v)).strip() if isinstance(v, str) and TAG.search(v) else v
+
+
+def no_tags(spec):
+    """the same for words saved before that rule, the plan's own table included → what changed"""
+    import grammar
+    done = []
+
+    def walk(x, n, public=False):
+        for k, v in list(x.items() if isinstance(x, dict) else enumerate(x)):
+            shown = public or isinstance(k, str) and k in grammar.PUBLIC
+            if isinstance(v, str) and shown and untagged(v) != v:
+                x[k] = untagged(v)
+                done.append(f"slide {n}: '{v[:30]}' → '{x[k][:30]}'")
+            elif isinstance(v, (dict, list)):
+                walk(v, n, shown)
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        walk(s, n)
+    return done
 
 
 UNIT_AFTER = r"(?:\s*(?:%|(?:per cent|points?|lakh crore|crore|lakh|bps|billion|million|trillion|bn|mn|cr)\b))?(?:\s+(?:rupees|dollars|euros)\b)?(?:\s+(?:per|a|an)\s+(?:ounce|barrel|share|dollar|unit|tonne|kg|gram))?"

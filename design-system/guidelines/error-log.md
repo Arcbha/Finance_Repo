@@ -4574,3 +4574,23 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: found before a start, nothing lost: build.py parked and searched only studio/model-usage/2026-12.json.
 - Cause: the month was written into the code; production writes one receipt book a month.
 - Rule: every receipt book there is read, parked and put back. Check: studio/benchmarks/creative-trial/build.py books, engine/test_spend_guard.py.
+
+## E-707 · 2027-01-01 · A slide printed "44.9%</br>"
+- Symptom: midday-2027-01-01-v2, slide 2: a tag from the planner's table stood in the value.
+- Cause: nothing between the planner and the page took markup out of a slide's words.
+- Rule: words that come in or are already saved lose HTML tags; "< 5%" stays. Check: slide_build.untagged and no_tags (preflight.fix), engine/test_first_paid_test.py.
+
+## E-708 · 2027-01-01 · The last line of three slides only said the second line again
+- Symptom: slides 4, 6 and 7 of the same post; slide 6 left out that the deadline had been moved twice before, although its fact says so, and slide 4 never explained its tea and refrigerator.
+- Cause: the writer had its two tries, then the repeat was reported and printed; the fact's two Decembers could not be printed either, because the year check wants one year for one month.
+- Rule: code puts in the fact's untold part, else what the picture shows, else the second line's own last sentence; every word rule must let it stand. A month with two years in one fact keeps the year that follows the same words there. Check: deal_words.once, story_line.months_told, engine/test_first_paid_test.py.
+
+## E-709 · 2027-01-01 · A tall picture was cut where the grass was busiest, and the follow line ran over it
+- Symptom: slide 3: the two lorries were cut off; "Follow The Rupee Magazine…" crossed from the words onto the picture.
+- Cause: the crop looked for drawn detail, which brushwork has everywhere; the follow line knew nothing of the words' column.
+- Rule: where detail is everywhere, the crop looks for what stands out from its own row; the follow line keeps to the column. Check: open_pages.across and rail, engine/test_first_paid_test.py.
+
+## E-710 · 2027-01-01 · A picture that fills the slide had pegs and string under the magazine's name
+- Symptom: slide 7 stopped the build at "Header band clear in art" (3.0% against 1.8%), after every picture was paid for.
+- Cause: the page was set without measuring what the picture has in the top 124 px.
+- Rule: such a picture starts under the header, on the approved colour nearest its own top; a calm one still fills the slide. Check: open_pages.head_ink and bleed, engine/test_first_paid_test.py.

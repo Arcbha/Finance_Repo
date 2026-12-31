@@ -90,6 +90,17 @@ def tall_of(s):
     return round(out)
 
 
+HEAD_INK = 1.5                                                                         # % of edges in the header band; the audit's own gate stops at 1.8
+
+
+def head_ink(im):
+    """what is drawn in the top band of a picture as the page shows it, measured as the audit does (carousel.header_band_ink)"""
+    import numpy as np
+    from PIL import ImageFilter
+    band = im.convert("L").crop((0, 0, im.width, round(compose.BAND * im.height / compose.H)))
+    return float((np.asarray(band.filter(ImageFilter.FIND_EDGES))[1:-1, 1:-1] > 60).mean() * 100)          # the filter leaves the outermost row as it was
+
+
 def erased(im, tone, share, where, end):
     """how much of what is drawn in the picture a gradient takes away: 0 nothing, 1 all of it. Drawn is what leaves the picture's own even ground"""
     import numpy as np
@@ -109,9 +120,17 @@ def bleed(n, s, slides, T, color, src, d):
     import cover_build as cb
     import cover_place
     import inner_slides
+    from PIL import Image
     if s.get("block") == "rows":
         raise ValueError("a table needs an even ground")
     im = cb.placed(ROOT / src if not Path(src).is_absolute() else Path(src))
+    place, band = WHOLE, ""
+    if head_ink(im) > HEAD_INK:                                 # the magazine's name stands on what is drawn there: the picture starts under it, its calm foot goes (E-710)
+        tone = min(compose.approved(color), key=lambda c: compose.delta_e(c, "#%02X%02X%02X" % im.crop((0, 0, compose.W, compose.BAND)).convert("RGB").resize((1, 1)).getpixel((0, 0))))
+        low = Image.new("RGB", im.size, tone)
+        low.paste(im.convert("RGB"), (0, compose.BAND))
+        im, place = low, WHOLE.replace("inset:0", f"left:0;top:{compose.BAND}px")
+        band = f'<div data-head style="position:absolute;left:0;right:0;top:0;height:{compose.BAND}px;background:{tone}"></div>'
     ground, rows = cover_place.Ground(im), inner_slides.slide_words(s)
     tall = tall_of(s) - 20                                     # counted from the header band; its first 36 px are empty
     rows = (rows * 3)[:max(1, round(tall / 53))]                 # as many lines of the measuring size as the words are deep
@@ -124,7 +143,7 @@ def bleed(n, s, slides, T, color, src, d):
             break
         if cover_place.reads(ground, {"lines": rows, "x": 72, "y": y, "size": 44}, "dek", t["ink"], calm=True):
             words = f'<div class="cz-text"{" style=margin-top:auto" if where == "foot" else ""}><div class="g-plate" style="background:none">{compose.text_zone(s, t)}</div></div>'
-            return frame(n, len(slides), {**t, "ground": field}, "bleed", words, s, image(src, d, WHOLE)), t
+            return frame(n, len(slides), {**t, "ground": field}, "bleed", words, s, image(src, d, place) + band), t
     # no calm part: a soft gradient of an approved colour over the words' end (the editor's order of repairs: place, crop, colour, gradient, and a box last)
     for share in (.7, .85, .94):
         for where, y in (("head", head), ("foot", max(head, foot))):
@@ -142,7 +161,7 @@ def bleed(n, s, slides, T, color, src, d):
                 if n == 3 and where == "head":
                     fade += f",linear-gradient(0deg,rgba({r},{g},{b},.9) 0,rgba({r},{g},{b},.9) 250px,rgba({r},{g},{b},0) 420px)"
                 words = f'<div class="cz-text"{" style=margin-top:auto" if where == "foot" else ""}><div class="g-plate" style="background:none">{compose.text_zone(s, t)}</div></div>'
-                under = image(src, d, WHOLE) + f'<div data-veil style="position:absolute;inset:0;background:{fade}"></div>'
+                under = image(src, d, place) + band + f'<div data-veil style="position:absolute;inset:0;background:{fade}"></div>'
                 return frame(n, len(slides), {**t, "ground": tone}, "bleed", words, s, under), t
     raise ValueError("no part of the picture is calm enough for its words")
 
@@ -165,17 +184,21 @@ def veiled(im, tone, share, where, end):
 def across(src, ratio):
     """where a picture wider than the rail is cut, in % from the left: the part with the most drawn in it stays"""
     import numpy as np
-    from PIL import Image
+    from PIL import Image, ImageFilter
     at = ROOT / src if not Path(src).is_absolute() else Path(src)
     if not at.is_file():
         return 50
-    im = Image.open(at).convert("L").resize((160, 200))
-    with Image.open(at) as full:
-        box = 160 * ratio * full.height / full.width
+    im = Image.open(at)
+    box = 160 * ratio * im.height / im.width
     if box >= 158:
         return 50
-    a = np.asarray(im, dtype=float)
+    a = np.asarray(im.convert("L").resize((160, 200)), dtype=float)
     cols = (np.abs(np.diff(a, axis=0)) > 14).sum(axis=0).astype(float)
+    # a thing stands out from what lies left and right of it; grass, water and brushwork are drawn all over and are no reason to cut two lorries off (E-709)
+    soft = np.asarray(im.convert("RGB").resize((160, 200)).filter(ImageFilter.GaussianBlur(1.2)), dtype=float)
+    things = (np.abs(soft - np.median(soft, axis=1, keepdims=True)).sum(axis=2) > 200).sum(axis=0).astype(float)
+    if things.sum() >= .01 * 160 * 200 and (cols > .1 * 200).mean() > .8:
+        cols = things
     room, box = 160 - round(box), round(box)
     cut = lambda x: (cols[max(0, x - 1):x + 2].mean() * (x > 0) + cols[x + box - 2:x + box + 1].mean() * (x < room)) * box  # noqa: E731 — an edge through a thing costs more than a little of the ground
     score = [cols[x:x + box].sum() - cut(x) - .001 * abs(x - room / 2) for x in range(room + 1)]
@@ -201,7 +224,9 @@ def rail(n, s, slides, T, color, src, d):
     at = across(src, (compose.W - 72 - COLUMN - 44) / (compose.H - compose.BAND - compose.FOOT)) if src else 50
     pic = f"object-position:{at}% 50%;position:absolute;inset:auto;{side}:0;top:{compose.BAND}px;width:{compose.W - 72 - COLUMN - 44}px;height:{compose.H - compose.BAND - compose.FOOT}px;object-fit:cover"
     inner = f'<div class="cz-text" style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;{pad};width:{COLUMN}px"><div>{words}</div></div>'
-    return frame(n, len(slides), T, "rail", inner, s, image(src, d, pic).replace("<img ", "<img data-cut ", 1)), T
+    page = frame(n, len(slides), T, "rail", inner, s, image(src, d, pic).replace("<img ", "<img data-cut ", 1))
+    # slide 3's follow line stays in the words' column: it ran on over the picture (E-709)
+    return page.replace('<div class="cz-follow" style="', f'<div class="cz-follow" style="max-width:{COLUMN}px;' + ("" if side == "right" else f"left:{compose.W - 72 - COLUMN}px;"), 1), T
 
 
 def between(n, s, slides, T, color, src, d):

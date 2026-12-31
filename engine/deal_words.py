@@ -306,6 +306,58 @@ def twice(spec):
     return list(dict.fromkeys(out))
 
 
+def told_above(s):
+    """the sentence of the second line that a paragraph of one line only says again, "" for none; twice() asks for more, because it stops a slide"""
+    copy = s.get("copy")
+    if s.get("block") != "para" or not isinstance(s.get("dek"), str) or not isinstance(copy, list) or len(copy) != 1 or not isinstance(copy[0], str):
+        return ""
+    line, nums = copy[0], lambda x: set(re.findall(r"\d[\d.,]*\d|\d", x))  # noqa: E731
+    if nums(line) - nums(s["dek"]):
+        return ""
+    mine, first = point(line), " ".join(line.lower().split()[:3])
+    for x in SENT.split(s["dek"]):
+        both = len(mine & point(x))
+        if len(mine) >= 3 and (both >= .6 * len(mine) or both >= 2 and x.lower().startswith(first + " ")):
+            return x
+    return ""
+
+
+def once(slug, spec, pack, bad):
+    """a paragraph whose last line only repeats the line above it. The writer had its two tries and the repeat was printed on three slides
+    (midday-2027-01-01-v2, E-708). In its place, free, the first of these that every word rule lets stand: the part of the slide's own fact no slide tells
+    yet; the sentence that says what its picture shows; either of them with the repeated sentence gone from the second line; the second line's own last
+    sentence. bad(n) → what is wrong with slide n as it is. → what changed"""
+    if not on(slug):
+        return []
+    slides, done = spec.get("slides") or [], []
+    at = ROOT / "studio/carousels" / slug / "picture-orders.json"
+    try:
+        teaches = {o.get("slide"): str(o.get("teaches") or "").strip() for o in json.loads(at.read_text()).get("orders") or []}
+    except (OSError, ValueError, AttributeError):
+        teaches = {}
+    nums = lambda x: set(re.findall(r"\d[\d.,]*\d|\d", x))  # noqa: E731
+    big = lambda x: x[:1].upper() + x[1:].rstrip(". ") + "."  # noqa: E731
+    for n, s in enumerate(slides[1:-1], 2):
+        if not (x := told_above(s)):
+            continue
+        shown = " ".join(t for y in slides for *_, t in texts(y))
+        fact = str((pack.get(str(s.get("cite") or "").split(",")[0].strip()) or {}).get("text") or "")
+        parts = [big(y) for y in re.split(r";\s+|,\s+(?:and|but|while)\s+(?=(?:the|its?|their|they|this|both)\s)|(?<=[.!?])\s+", fact)]
+        new = [y for y in parts if len(parts) > 1 and nums(y) - nums(shown)] + [y for y in [teaches.get(n, "")] if y and ":" not in y and not nums(y) and len(SENT.split(y)) == 1]
+        whole = SENT.split(s["dek"]) if len(SENT.split(s["dek"])) > 1 else [big(y) for y in s["dek"].split("; ")]
+        less = " ".join(y for y in SENT.split(s["dek"]) if y != x)
+        ways = [(s["dek"], y) for y in new] + [(less, y) for y in new if less] + ([(" ".join(whole[:-1]), whole[-1])] if len(whole) > 1 else [])
+        dek, copy, was = s["dek"], s["copy"], set(bad(n) or [])
+        for a, b in ways:
+            s["dek"], s["copy"] = a, [b]
+            if not told_above(s) and not any(k == n and "one point in two lines" in why for k, why in twice(spec)) and not set(bad(n) or []) - was:
+                done.append(f"slide {n}: “{copy[0][:50]}” only repeated the line above it: now “{b}”")
+                break
+        else:
+            s["dek"], s["copy"] = dek, copy
+    return done
+
+
 # ------------------------------------------------------------------ a split nobody gave
 NUM = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
 N = "(?:" + "|".join([*list(NUM)[1:], r"\d{1,2}"]) + ")"

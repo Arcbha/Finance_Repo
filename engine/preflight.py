@@ -209,7 +209,9 @@ def fix(slug):
         done += claims.saved(spec, pack, lambda n: not slide_build.check_all(spec, [n], pack, slide_build.layouts()))
         import art_direction
         done += art_direction.fresh_copy(slug, spec, lambda n: slide_build.check_all(spec, [n], pack, slide_build.layouts()))
+        done += slide_build.no_tags(spec)
         import deal_words
+        done += deal_words.once(slug, spec, pack, lambda n: slide_build.check_all(spec, [n], pack, slide_build.layouts()).get(n))
         done += deal_words.mend(slug, spec, pack, None, lambda n: slide_build.check_all(spec, [n], pack, slide_build.layouts()).get(n))                       # saved words too: a lost “up to” stopped the render of a post code could mend (E-662)
     extra = spec.get("acronyms", ())
 

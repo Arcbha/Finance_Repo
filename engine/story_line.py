@@ -309,6 +309,10 @@ def months_told(spec, sources, pack=None, by=None):
                 about += [] if any(f[1] == m[1] and f[2] for y in here for f in MONTH.finditer(y)) else [(y, d) for y, d in said if (y, d) not in about and re.search(rf"\b{m[1]}\b", y) and any(supports(f.replace(m[1], ""), y, 3) for f in near)]
                 year, how = year_of(m[1], about, here)
                 if not year and m[2]:
+                    led = " ".join(x[:m.start()].split()[-4:] + [m[0]])                                # one fact, two Decembers: each year stands with the words that led to it there (E-708)
+                    if len(led.split()) >= 6 and any(re.search(rf"(?<!\w){re.escape(led)}(?!\w)", f) for f in here):
+                        year, how = int(m[2]), "printed"
+                if not year and m[2]:
                     if m[1] == "March" and re.search(rf"FY ?{m[2][2:]}\b[^.;,]{{0,20}}\b(?:end|ends|ended|closed)\b|\b(?:year|FY ?{m[2][2:]}) (?:to|ended|ending|that ended in)\b", x):
                         year, how = int(m[2]), "inferred"                                              # FY21 ends in March 2021
                     elif re.search(rf"(?i)(?:{'|'.join(MONTHS)}) ?(?:–|-|to) ?{m[0]}|{m[0]} (?:half-year|quarter)", x) and any(m[0] in y and re.search(r"(?i)half-year|first half|six months|quarter", y) for y, _ in said):
