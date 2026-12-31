@@ -52,3 +52,11 @@ The first version held one true line on a saved post ("the previous year's"); it
 (`slides18-1-first.txt`); 15 of 15 and none now (`slides18-now.txt`). The first version also raised about fifteen alarms on true lines of saved posts ("Owners get more shares"); it was corrected on those, so the
 54 saved posts are not unseen. `trace-18.txt`: ten scripted runs with the full final slide, its locked fields, fact and source. `draw18.sh` draws five of them on the trial's saved pictures:
 `../cycle-2/final-slides-18.jpg`. `../cycle-2/combined-18.jpg`: the accident-claims post drawn again under these rules, its words unchanged.
+
+## Revision 19: who confirmed a payment against who got it
+
+Correction: `slides18.py` had one wrong label. "Its bankers have confirmed the payment" does not say that the banks got the money; the slide is unsupported. With the label put right alone, revision 18 held 15 of 16
+unsupported slides and wrongly held none of 12. The old outputs keep the old label; `slides18-now.txt` has the new one: 16 of 16 and none.
+`slides19.py`, 30 whole slides, frozen before the rule: 2 of 17 unsupported ones held before (`slides19-0-before.txt`), 17 with the first version (`slides19-1-first.txt`) and now (`slides19-now.txt`); none of 13
+supported ones wrongly held at any time. The first version held three true lines on saved posts and one of the fourth set in between; both were corrected. `trace-19.txt`: seven scripted runs; `draw19.sh` and
+`../cycle-2/final-slides-19.jpg`: five of them drawn.

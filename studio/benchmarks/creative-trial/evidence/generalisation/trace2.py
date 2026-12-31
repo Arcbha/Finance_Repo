@@ -25,12 +25,12 @@ def run(name,art,answers,own="Its debt had come down to that level in the Septem
     print('result',rc,'| slide 5:',s.get('copy'),'| fact',s.get('cite'))
     print('FINAL SLIDE',{0:'accepted',3:'HELD, not printed'}.get(rc,rc),'after',n[0],'scripted answer(s), moved from place 6 to 5')
     for k in ('kicker','heading','dek','copy','who'): print(f'   {k}{" (locked)" if k in (s.get("lockedCopy") or {}) else ""}:',s.get(k))
-    print('   fact:',next(x['text'] for x in json.loads((D/'facts.json').read_text())['facts'] if x['id']=='F06'),'| source:',' … '.join(dict.fromkeys(y for y in re.split(r'(?<=[.!?])\s+',' '.join(fact_pack.unglued(re.sub(r'^#.*|^2026.*','',art,flags=re.M)).split())) if re.search(r'500 crore|8,800 crore|bank|makes cloth|Institution',y) and 'Disclaimer' not in y))[:600])
+    print('   fact:',next(x['text'] for x in json.loads((D/'facts.json').read_text())['facts'] if x['id']=='F06'),'| source:',' … '.join(dict.fromkeys(y for y in re.split(r'(?<=[.!?])\s+',' '.join(fact_pack.unglued(re.sub(r'^#.*|^2026.*','',art,flags=re.M)).split())) if re.search(r'500 crore|8,800 crore|bank|makes cloth|Institution|allotted',y) and 'Disclaimer' not in y))[:600])
     print('held at the end:',[x for x in W.stops(S,sp,sb.facts(S)) if 'slide 5' in x] or 'nothing')
     if rc==0 and SHOTS is not None: SHOTS[name]={**{k:s.get(k) for k in ('kicker','heading','dek','copy','who')},'_fact':fact,'_art':art}
 bad=["Reliance cleared ₹8,800 crore of debt with the Jio IPO money.","It has repaid ₹8,800 crore.","Reliance paid off ₹8,800 crore of loans."]
 bad=["Reliance cleared ₹8,800 crore of debt with the Jio IPO money.","Reliance used the Jio IPO to clear ₹8,800 crore of debt.","Jio IPO money paid off ₹8,800 crore of loans."]
-if __name__=="__main__" and not {"quick","r17","r18"} & set(sys.argv):
+if __name__=="__main__" and not {"quick","r17","r18","r19"} & set(sys.argv):
     alone="Reliance cleared ₹8,800 crore of debt."
     PAID="Reliance cleared the ₹8,800 crore of debt on 5 October."
     for turn in (0,1):
@@ -44,7 +44,7 @@ if __name__=="__main__" and not {"quick","r17","r18"} & set(sys.argv):
     run('5 the plan\'s own line claims the IPO as well: nothing is let through',ART+"\n\n"+PAID,bad,own=bad[0])
 
 
-if not {"r17","r18"} & set(sys.argv):
+if not {"r17","r18","r19"} & set(sys.argv):
     U=re.sub(r'<!--.*?-->','',Path('/home/user/trial/news/inbox/urban-company-jump-8-record/article.md').read_text(),flags=re.S)
     u=dict(own="Large investors bought the new shares.",fact="Urban Company raised ₹2,500 crore through a qualified institutional placement.",head="Urban Company has new money",dek="Its shares hit a record.",who="Urban Company",kick="Urban Company")
     run('unrelated story: Urban Company, the money from the IPO',U,["Urban Company raised ₹2,500 crore through its IPO.","Urban Company used its IPO to raise ₹2,500 crore.","Thanks to its IPO, Urban Company raised ₹2,500 crore."],**u)
@@ -70,6 +70,25 @@ if "r17" in sys.argv:
     u=dict(own="The plant is in Rajasthan.",head="Tata Power adds a solar plant",dek="The plant is in Rajasthan.",who="Tata Power",kick="Tata Power",fact="Tata Power bought a ₹3,200 crore solar plant in Q2 FY27.")
     art="# Tata Power buys a plant\n2026-12-01T18:38:54+05:30\n\nTata Power bought a ₹3,200 crore solar plant in the second quarter this fiscal year. The cash came from bank loans, not its QIP. The plant is in Rajasthan.\n"
     run('unrelated control: Tata Power, wrong money, wrong quarter, then right',art,["Tata Power bought a ₹3,200 crore solar plant with its QIP money.","Tata Power bought a ₹3,200 crore solar plant in Q3 FY27.","Tata Power bought a ₹3,200 crore solar plant in Q2 FY27."],**u)
+
+if "r19" in sys.argv:
+    SHOTS={}
+    head="# Alpha Mills cuts its debt\n2026-12-01T18:38:54+05:30\n\nAlpha Mills makes cloth in Surat. "
+    rep="Alpha Mills repaid ₹500 crore in Q1 this financial year."
+    ok="That leaves the cloth maker with less to repay."
+    q=dict(own="The money went to its banks.",head="Alpha Mills owes less now",dek="It repaid ₹500 crore in Q1 FY27.",who="Alpha Mills",kick="Alpha Mills",fact="Alpha Mills repaid ₹500 crore in Q1 FY27.")
+    bad=["The money went to its banks.","Alpha Mills repaid its banks in the first quarter.","Its banks received the money."]
+    conf=" Its bankers have confirmed the payment."
+    run('B1 bankers only confirmed the payment; the plan\'s own line names them too',head+rep+conf+"\n",bad,**q)
+    run('B2 the same article, the plan\'s own line leaves the receiver out',head+rep+conf+"\n",bad,**{**q,"own":ok})
+    run('B3 bankers confirmed the payment to bondholders: banks refused, bondholders accepted',head+rep+" Its bankers confirmed the payment to bondholders.\n",[bad[0],"The money went to its bondholders."],**{**q,"own":ok})
+    run('B4 the payment was processed by its banks',head+rep+" The payment was processed by its banks.\n",bad,**{**q,"own":ok})
+    run('B5 the article names the banks as the receivers',head+rep+" The money went to its banks.\n",[bad[0]],**q)
+    run('B6 a paraphrase that does tell receipt',head+rep+" Its bankers have been paid in full.\n",[bad[0]],**q)
+    u=dict(own="Its shares hit a record.",fact="Urban Company raised ₹2,500 crore through a qualified institutional placement.",head="Urban Company has new money",dek="It sold new shares through a QIP.",who="Urban Company",kick="Urban Company")
+    U=re.sub(r'<!--.*?-->','',Path('/home/user/trial/news/inbox/urban-company-jump-8-record/article.md').read_text(),flags=re.S)
+    run('U3 unrelated saved story: who got the money, who got the shares',U,["The money went to institutional investors.","The shares went to its founders.","The new shares went to institutional investors."],**u)
+    Path('/tmp/w/gen/shots.json').write_text(json.dumps(SHOTS,ensure_ascii=False,indent=1))
 
 if "r18" in sys.argv:
     SHOTS={}

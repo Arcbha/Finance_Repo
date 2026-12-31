@@ -4559,3 +4559,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: "The money went to its banks." was accepted after three refusals, although the article only tells the repayment; "Reliance may clear its debt" stood over "Reliance cleared ₹8,800 crore of debt".
 - Cause: the word checks read acts, sums and periods, never who got the money; a line about the future was never held against what the article tells as done; the finished slide was not read once more before it was called done.
 - Rule: who got the money stands in the article beside that act (a bank is a creditor, a creditor need not be a bank). A headline may not expect what the article tells as done. A faulty locked headline stops before a writer is asked; the finished slide is read whole after every retry, new order and fallback, and held for review if it says more. Check: engine/status_words.py of_receivers, of_overtaken; engine/deal_words.py plan_faults, unproven; engine/slide_build.py plan; engine/test_status_words.py, engine/test_slide_build.py.
+
+## E-704 · 2026-12-31 · Who confirmed a payment was taken for who got it
+- Symptom: "The money went to its banks." passed because the article said "Its bankers have confirmed the payment".
+- Cause: any mention of the role beside the act counted as proof, and the test pair carried the same wrong label.
+- Rule: the article must link the receiver to that same payment: paid to, repaid, loans of, received, received by. Confirming, processing, arranging or advising is no receipt, nor is a payment still to come or another sum. Money and shares are read apart. Check: engine/status_words.py receivers, of_receivers; engine/test_status_words.py.

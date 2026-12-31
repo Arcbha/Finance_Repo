@@ -1,0 +1,131 @@
+
+== B1 bankers only confirmed the payment; the plan's own line names them too
+held before anything is asked: ['slide 5: says more than its fact: “The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it']
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it"']
+  answer 2: Alpha Mills repaid its banks in the first quarter.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“Alpha Mills repaid its banks in the first quarter.”: the article does not say that it went to “its banks”: leave out who got it"']
+  answer 3: Its banks received the money.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5 as written: {"kicker": "Alpha Mills", "heading": "Alpha Mills owes less now", "dek": "It repaid ₹500 crore in Q1 FY27.", "copy": ["Its banks received the money."]}
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+STILL FAILING (repair.py / a fix stage takes these): slide 5: “Its banks received the money.”: the article does not say that it went to “Its banks”: leave out who got it
+result 3 | slide 5: ['The money went to its banks.'] | fact F06
+FINAL SLIDE HELD, not printed after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['The money went to its banks.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year. … Its bankers have confirmed the payment.
+held at the end: ['slide 5: says more than its fact: “The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it']
+
+== B2 the same article, the plan's own line leaves the receiver out
+held before anything is asked: nothing
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it"']
+  answer 2: Alpha Mills repaid its banks in the first quarter.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“Alpha Mills repaid its banks in the first quarter.”: the article does not say that it went to “its banks”: leave out who got it"']
+  answer 3: Its banks received the money.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['That leaves the cloth maker with less to repay.'] | fact F06
+FINAL SLIDE accepted after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['That leaves the cloth maker with less to repay.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year. … Its bankers have confirmed the payment.
+held at the end: nothing
+
+== B3 bankers confirmed the payment to bondholders: banks refused, bondholders accepted
+held before anything is asked: nothing
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it"']
+  answer 2: The money went to its bondholders.
+round 2: 1 slide(s) asked, 1/1 valid
+2 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['The money went to its bondholders.'] | fact F06
+FINAL SLIDE accepted after 2 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['The money went to its bondholders.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year. … Its bankers confirmed the payment to bondholders.
+held at the end: nothing
+
+== B4 the payment was processed by its banks
+held before anything is asked: nothing
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it"']
+  answer 2: Alpha Mills repaid its banks in the first quarter.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“Alpha Mills repaid its banks in the first quarter.”: the article does not say that it went to “its banks”: leave out who got it"']
+  answer 3: Its banks received the money.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['That leaves the cloth maker with less to repay.'] | fact F06
+FINAL SLIDE accepted after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['That leaves the cloth maker with less to repay.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year. … The payment was processed by its banks.
+held at the end: nothing
+
+== B5 the article names the banks as the receivers
+held before anything is asked: nothing
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 1/1 valid
+1 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['The money went to its banks.'] | fact F06
+FINAL SLIDE accepted after 1 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['The money went to its banks.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year. … The money went to its banks.
+held at the end: nothing
+
+== B6 a paraphrase that does tell receipt
+held before anything is asked: nothing
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 1/1 valid
+1 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['The money went to its banks.'] | fact F06
+FINAL SLIDE accepted after 1 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['The money went to its banks.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year. … Its bankers have been paid in full.
+held at the end: nothing
+
+== U3 unrelated saved story: who got the money, who got the shares
+held before anything is asked: nothing
+  answer 1: The money went to institutional investors.
+slide 5: put right by code: it told no size, so its fact's own sentence is printed
+round 1: 1 slide(s) asked, 1/1 valid
+1 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Urban Company raised ₹2,500 crore through a qualified institutional placement.'] | fact F06
+FINAL SLIDE accepted after 1 scripted answer(s), moved from place 6 to 5
+   kicker: Urban Company
+   heading (locked): Urban Company has new money
+   dek (locked): It sold new shares through a QIP.
+   copy: ['Urban Company raised ₹2,500 crore through a qualified institutional placement.']
+   who: Urban Company
+   fact: Urban Company raised ₹2,500 crore through a qualified institutional placement. | source: The company recently raised ₹2,500 crore through a QIP, while its September-quarter net loss widened to ₹182.48 crore. … Urban Company raises ₹2,500 crore through QIP. … On November 19, 2026, Urban Company successfully raised ₹2,500 crore through a Qualified Institutions Placement (QIP) of equity shares. … Urban Company received bids from more than 60 investors, with shares ultimately allotted to 33 investors.
+held at the end: nothing

@@ -346,13 +346,17 @@ def of_acts(x, top, said):
 
 
 STANDS = re.compile(r"(?i)\b(?:clear|repay|prepay|settle|retire|pay (?:off|back|down)|cut|reduce) (?:its|their|the)(?: [a-z-]+){0,2} \W{0,2}(?:Rs\.? ?)?$")
-# who can get money, and the article's words that say so: a bank is a lender and a creditor, a creditor need not be a bank (E-703)
-ROLES = {r"banks?|bankers?": r"\bbank(?:s|ers?)?\b", r"lenders?|creditors?": r"\b(?:lenders?|creditors?|banks?|bankers?|NBFCs?|loans?|debts?|borrowings?|bondholders?)\b", r"bondholders?|debenture holders?": r"\b(?:bond|debenture|note)",
-         r"shareholders?|stockholders?": r"\b(?:share|stock)holders?\b|\bdividends?\b|\bbuybacks?\b", r"investors?": r"\b(?:invest\w*|(?:share|stock|unit)holders?|funds?|FPIs?|FIIs?|institution\w*|promoters?|IPO|QIP|bonds?)\b",
-         r"suppliers?|vendors?": r"\b(?:suppliers?|vendors?)\b", r"employees?|workers?|staff": r"\b(?:employees?|workers?|staff|workforce|wages?|salar\w+)\b", r"customers?|buyers?|consumers?|users?|clients?": r"\b(?:customers?|buyers?|consumers?|users?|clients?|subscribers?)\b",
-         r"founders?|promoters?": r"\b(?:founders?|promoters?)\b", r"farmers?": r"\bfarm\w*", r"government|centre|exchequer|treasury|taxman": r"(?i:\b(?:government|exchequer|treasury|taxman|ministry|tax\w*)\b)|\bCentre\b",
-         r"owners?|holders?|sellers?": r"\b(?:own\w*|(?:share|stock|unit)?holders?|sell\w*|sale|promoters?|founders?|investors?)\b",
-         r"insurers?": r"\binsur\w+", r"victims?|families|claimants?": r"\b(?:victims?|famil\w+|claimants?|kin)\b", r"partners?|contractors?|landlords?|dealers?|brokers?|exporters?|importers?|states?": None}
+# who can get money: {who a line names: (whom the article must name as the receiver, what of the act itself says so, the same for shares)}. A bank is a lender and a creditor, a creditor need not be a bank (E-703)
+HOLD = r"dividends?|buybacks?|offers? for sale|OFS|selling|sellers?|(?:share|stake) sales?"
+ROLES = {r"banks?|bankers?": (r"banks?|bankers?", "", ""), r"lenders?|creditors?": (r"lenders?|creditors?|banks?|bankers?|NBFCs?|bondholders?", r"loans?|debts?|borrowings?|dues", ""),
+         r"bondholders?|debenture holders?": (r"bondholders?|debenture holders?", r"bonds?|debentures?", ""), r"shareholders?|stockholders?": (r"(?:share|stock)holders?", HOLD, "bonus|rights"),
+         r"institutions?|(?:mutual )?funds": (r"institution\w*|(?:mutual |foreign )?funds|FPIs?|FIIs?", "", r"QIP|placements?|institution\w*"),
+         r"investors?": (r"investors?|(?:share|stock|unit|bond)holders?|funds?|FPIs?|FIIs?|institutions?|promoters?", HOLD, r"QIP|IPO|placements?|public issue|bonus|rights"),
+         r"suppliers?|vendors?": (r"suppliers?|vendors?", "", ""), r"employees?|workers?|staff": (r"employees?|workers?|staff|workforce", r"wages?|salar\w+", "ESOPs?"),
+         r"customers?|buyers?|consumers?|users?|clients?": (r"customers?|buyers?|consumers?|users?|clients?|subscribers?", r"refunds?", ""), r"founders?|promoters?": (r"founders?|promoters?", "", ""),
+         r"owners?|holders?|sellers?": (r"owners?|(?:share|stock|unit)?holders?|sellers?|promoters?|founders?|investors?", HOLD, "bonus|rights|split"), r"farmers?": (r"farmers?|growers?", "", ""),
+         r"government|centre|exchequer|treasury|taxman": (r"government|centre|exchequer|treasury|taxman|ministry|department", r"tax\w*|disinvestment", ""), r"compan(?:y|ies)|firms?|issuers?": (r"compan(?:y|ies)|firms?|issuers?", r"fresh issues?|new shares|proceeds|raised?", ""), r"insurers?": (r"insurers?|insurance compan\w+", "premiums?", ""),
+         r"victims?|families|claimants?": (r"victims?|famil\w+|claimants?|kin", r"compensation", ""), r"partners?|contractors?|landlords?|dealers?|brokers?|exporters?|importers?|states?": (None, "", "")}
 ROLE = "|".join(ROLES)
 STOPS = r"(?=[.,;:!?]|$| \W?\d| (?:in|on|at|for|after|before|by|as|and|with|that|who|when|from|over|while|but|because|first|instead|too)\b)"
 TO = re.compile(rf"(?i)\b(?:went|goes|flow(?:ed|s)|(?:was|were|been|is|are) (?:paid|handed|given|returned|sent|transferred|sold|issued|allotted|lent))(?: out| back| straight| mostly| mainly| all| largely)* to (?P<to>[^.,;:]{{3,60}}?){STOPS}")
@@ -373,21 +377,61 @@ def evidence(s, x, said, who):
     return [said[j] for j in near if j in at or ours(said[j]) or re.match(r"(?:The|It|Its|They|Their|This|That)\b", said[j])]
 
 
+OVER_TO = re.compile(r"(?i)\b(?:paid|repaid|handed|given|gave|went|goes?|flow\w*|returned|sent|transferred|sold|issued|allotted|allocated|distributed|disbursed|credited|made|payments?|repayments?|payouts?|transfers?|sale|dividends?)\b"
+                     r"(?P<mid>(?:(?!\b(?:by|from|via|through|confirm\w*|process\w*|said|says)\b)[^;,]|,(?=\d)){0,70}?) (?:to|among(?:st)?) (?P<to>[^.;,]{2,60})")
+OWED = re.compile(r"(?i)\b(?:repaid|paid(?: off| back)?|compensated|reimbursed|refunded|cleared|settled|retired) (?P<to>[^\d₹$;,.]{3,40})")
+OF_WHAT = re.compile(r"(?i)\b(?:repaid|paid(?: off| back)?|cleared|settled|retired|repayments?)\b[^.;,]{0,30}?(?:[\d.,]+)? ?(?:crore|lakh|million|billion)? (?:of|in|on) (?P<to>[^.;,]{3,50})")
+CAME_IN = re.compile(r"(?i)(?P<to>[^.;,]{2,60}?) (?:has |have |had |already |also |now )*(?:(?:were|was|been) (?:paid|repaid|reimbursed|compensated)\b|(?:received|got|gets?|pocketed|collected)\b(?! (?:confirmation|notice|word|instructions?|orders?|approval|requests?))"
+                     r"(?=(?:(?!\b(?:and|but|while|as)\b)[^.;]){0,40}(?:₹|Rs\b|\bmoney\b|\bcash\b|\bpayments?\b(?! (?:orders?|instructions?|requests?|advice))|\bproceeds\b|\bfunds\b|\bamount\b|\bsum\b|\bshares\b|\bdues\b)))")
+TAKEN_BY = re.compile(r"(?i)\b(?:received|collected|pocketed) by (?P<to>[^.;,]{2,50})")
+OTHER_SUM = re.compile(r"(?i)\b(?:separate|separately|another|other|different|fees?|charges?|interest)\b")
+GOODS = r"(?i)\b(?:shares?|stakes?|stock|units?|bonds?|debentures?)\b"
+
+
+MONEY = r"(?i)₹|\bRs\b|\b(?:money|cash|funds?|payments?|repayments?|payouts?|proceeds|amount|sum|dues|dividends?|refunds?|crore|lakh|it|paid|repaid)\b"
+
+
+def receivers(y, shares=False, past=True):
+    """the words of the article's sentence y that name who got the money, or the shares: "paid to X", "repaid X", "₹500 crore of X loans", "X received the money", "received by X". Who confirmed, processed
+    or arranged a payment is none of them, nor one who will get it only later (E-704)"""
+    out = []
+    for k in (OVER_TO, OWED, OF_WHAT, CAME_IN, TAKEN_BY):
+        for m in k.finditer(y):
+            lead = y[max(0, m.start() - 40):m.start()]
+            if re.search("(?i)" + NOT + r"\W*(?:\w+\W+){0,3}$", lead) or re.search("(?i)" + NOT, m[0].split(m["to"])[0]) or past and (AHEAD.search(lead) or re.search(r"(?i)\b(?:to|be)\W*$", lead)):
+                continue
+            if k is OVER_TO and (not re.search(MONEY + "|" + GOODS[4:], y[:m.start("to")]) or re.search(r"(?i)\b(?:notice|letters?|cop(?:y|ies)|documents?|reports?|details|questions?)\b", m["mid"])):
+                continue          # "gave notice to its banks"
+            if bool(re.search(GOODS, m[0] + lead)) != shares and (shares or k is OVER_TO and re.search(r"(?i)^(?:sold|issued|allotted|allocated|sale)", m[0])):
+                continue
+            who = m["to"] if k is not CAME_IN else re.split(r"(?i)\b(?:said|says?|confirmed|that|whose|which|and|while|as)\b", m["to"])[-1]
+            who = re.split(r"(?i)\b(?:by|from|via|through|after|before|when|while|as|for|in|on|at|and(?! (?:(?:its|the|other|some|their) )*(?:" + ROLE + r")\b)|instead|rather|not)\b", who)[0]
+            if who.strip() and not re.search(r"(?i)\b(?:fees?|charges?|guarantees?|accounts?)\b", who):
+                out.append(who.strip())
+    return out
+
+
 def of_receivers(s, x, top, said):
-    """who a line says got the money, and the article does not: "The money went to its banks" where it only tells that ₹500 crore was repaid (E-703) → [why]"""
+    """who a line says got the money, and the article does not: "The money went to its banks" where it only tells that ₹500 crore was repaid, or that its bankers confirmed it (E-703, E-704) → [why]"""
     if "?" in x or re.search(r"(?i)\b(?:not|may|might|could|would|will|if)\b", x):
         return []
     out, whole = [], " ".join(said)
+    mine = {f for y in [x, *(z for _, _, z in texts(s))] for f, _ in figures(y)}
     for m in [*TO.finditer(x), *PAID_WHOM.finditer(x), *GOT.finditer(x)]:
         phrase = m["to"].strip()
         if re.match(r"(?i)(?:about |around |a |just )?[\W\d]*\d", phrase) or re.match(r"(?i)(?:zero|work|market|court|waste|plan|sleep)\b", phrase):
             continue
-        home = [re.sub(rf"(?i)\bnot (?:to )?(?:its |the |a |any )?(?:{ROLE})\b", "", y) for y in evidence(s, x, said, names(x, whole) | names(top, whole))]
-        near, role = " ".join(home), next((k for k in ROLES if re.search(rf"(?i)\b(?:{k})$", phrase)), None)
+        if m.re is TO and not re.search(r"(?i)\b(?:money|cash|funds?|payments?|repayments?|proceeds|amount|sum|dividends?|refunds?|crore|lakh|half|rest|most|all|it|this|that|paid)\b|₹|" + GOODS[4:], x[:m.start("to")]):
+            continue          # "The confidential filing went to the market regulator" is no money
+        shares, past = bool(re.search(GOODS, x[:m.end()])), not re.search(r"(?i)\b(?:goes|gets?|is|are|pays?)\b", m[0])
+        home = evidence(s, x, said, names(x, whole) | names(top, whole))
+        same = [y for y in home if not (OTHER_SUM.search(y) and not OTHER_SUM.search(x) and not mine & {f for f, _ in figures(y)})]          # "It also paid a separate fee of ₹2 crore to its banks"
+        near, got = " ".join(home), " · ".join(w for y in same for w in receivers(y, shares, past))
+        role = next((k for k in ROLES if re.search(rf"(?i)\b(?:{k})$", phrase)), None)
+        who, act, goods = ROLES[role] if role else (None, "", "")
         rest = [w for w in re.findall(r"[A-Za-z][\w-]+", re.sub(rf"(?i)\b(?:{role})$", "", phrase) if role else phrase) if w.lower() not in VAGUE]
-        lost = bool(role) and not re.search(ROLES[role] or rf"\b{re.escape(phrase.split()[-1].rstrip('s'))}", near, re.I if ROLES[role] is None or "?i" not in ROLES[role] else 0)
-        lost = lost or any(not claims.stems(w) <= claims.stems(near) for w in rest)
-        if lost:
+        said_so = bool(role) and (role.startswith("compan") and bool(re.search(r"(?i)\b(?:fresh issue|new shares)\b", x)) or bool(re.search(rf"(?i)\b(?:{who or re.escape(phrase.split()[-1].rstrip('s')) + 's?'})\b", got)) or any(k and re.search(rf"(?i)\b(?:{k})\b", near) for k in (act, goods if shares else "")))
+        if not (said_so and all(claims.stems(w) <= claims.stems(near) for w in rest) if role else claims.stems(" ".join(rest)) <= claims.stems(got)):
             out.append(f"“{x[:70]}”: the article does not say that it went to “{phrase[:40]}”: leave out who got it")
     return out
 

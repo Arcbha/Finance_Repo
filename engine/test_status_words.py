@@ -19,6 +19,7 @@ import cases4  # noqa: E402
 import fact_pack  # noqa: E402
 import pairs17  # noqa: E402
 import slides18  # noqa: E402
+import slides19  # noqa: E402
 import status_words as Z  # noqa: E402
 import story_line as L  # noqa: E402
 
@@ -200,7 +201,7 @@ def test_the_ratio_carries_its_own_year(ok, s):
 
 
 # ------------------------------------------------------------------ the finished slide, headline and second line included (E-703)
-@pytest.mark.parametrize("ok,s,article", slides18.CASES)
+@pytest.mark.parametrize("ok,s,article", [*slides18.CASES, *slides19.CASES])
 def test_who_got_it_and_what_is_long_done(ok, s, article):
     if not article.startswith("#") and not (ROOT / "news/inbox" / article / "article.md").is_file():
         pytest.skip("article not here")
@@ -224,3 +225,17 @@ def test_a_plans_own_headline_is_held_before_a_word_is_asked_for(monkeypatch):
     assert W.unproven("s", spec, {}, [2]) and not W.unproven("s", spec, {}, [1])
     monkeypatch.setattr(W, "on", lambda slug: False)
     assert W.plan_faults("s", spec, {}, [2]) == [] == W.unproven("s", spec, {}, [2])
+
+
+@pytest.mark.parametrize("ok,line,article", [
+    (0, "banks", "The payment, confirmed by its banks, went to bondholders."), (0, "banks", "Its bankers, who confirmed the payment, declined to comment."), (0, "banks", "The payment to bondholders was confirmed by bankers."),
+    (1, "bondholders", "The payment to bondholders was confirmed by bankers."), (0, "banks", "Its banks handled the transfer to bondholders."), (0, "banks", "It asked its banks to transfer the money to bondholders."),
+    (0, "banks", "It paid its bondholders and thanked its banks."), (1, "banks", "It paid its bondholders and its banks."), (0, "banks", "The company gave notice of the payment to its banks."),
+    (0, "banks", "Its banks collected the documents and the money went to bondholders."), (1, "banks", "The payment, which went to its banks, was made on time."), (1, "banks", "Its banks got the whole amount."),
+])
+def test_a_receiver_is_linked_to_the_payment_itself(ok, line, article):
+    assert bool(slides19.held(slides19.A(f"The money went to its {line}."), f"{slides19.DAY}{slides19.REPAID} {article}")) != ok          # E-704
+
+
+def test_a_filing_is_no_money():
+    assert not Z.of_events({"slides": [{"heading": "H", "dek": "The confidential filing went to the market regulator."}]}, ["Zepto filed confidentially with Sebi."])

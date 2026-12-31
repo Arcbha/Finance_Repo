@@ -30,7 +30,7 @@ CASES = [
     (True, A("Alpha Mills makes cloth in Surat."), DAY + REPAID),
     (False, A(BANKS), DAY + REPAID),
     (True, A(BANKS), DAY + REPAID + " The money went to its banks."),
-    (True, A(BANKS), DAY + REPAID + " Its bankers have confirmed the payment."),
+    (False, A(BANKS), DAY + REPAID + " Its bankers have confirmed the payment."),          # labelled True until revision 19: who confirms a payment need not have got it (Codex)
     (True, A("Its lenders got the money."), DAY + REPAID.replace("₹500 crore", "₹500 crore of loans")),
     (False, A(BANKS), DAY + REPAID.replace("₹500 crore", "₹500 crore of loans")),
     (False, A(BANKS), DAY + REPAID + " The payment went to creditors, whom it did not name."),
