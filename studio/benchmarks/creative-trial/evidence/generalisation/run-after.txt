@@ -1,0 +1,82 @@
+deal     merger-news-itc-infotech-acquires   damaged HELD   true passes
+      damaged: “ITC Infotech and Happiest Minds have merged”: the article has this only as planned, it still needs its approvals
+      damaged: “ITC Infotech and Happiest Minds have merged”: the article has this only as planned, it still needs its approvals
+deal     merger-news-itc-infotech-acquires   damaged HELD   true passes
+      damaged: “Shareholders of both companies cleared it too.”: the article has that approval still to come (shareholders)
+      damaged: “Shareholders of both companies cleared it too.”: the article has that approval still to come (shareholders)
+deal     hfcl-board-approves-demerger-epc    damaged HELD   true passes
+      damaged: “The exchanges approved HCSL's listing”: the article has that approval still to come (exchanges)
+      damaged: “The exchanges approved HCSL's listing”: the article has that approval still to come (exchanges)
+deal     tips-films-jump-4-promoters         damaged HELD   true passes
+      damaged: “Shareholders approved the Tips Films delisting”: the article has that approval still to come (shareholders)
+      damaged: “Promoters bought the public shares at ₹400 each.”: the article has this only as planned, it still needs its approvals
+      damaged: “Shareholders approved the Tips Films delisting”: the article has that approval still to come (shareholders)
+      damaged: “Promoters bought the public shares at ₹400 each.”: the article has this only as planned, it still needs its approvals
+deal     pm-lead-4                           damaged HELD   true passes
+      damaged: “Tata Steel has bought 16.47% of APL Apollo”: 16.47% is a forecast in the article: say who expects it, or could
+      damaged: “Tata Steel has bought 16.47% of APL Apollo”: the article has this only as planned, it still needs its approvals
+      damaged: “Regulators have approved the purchase.”: the article has that approval still to come (regulator)
+      damaged: “Tata Steel has bought 16.47% of APL Apollo”: 16.47% is a forecast in the article: say who expects it, or could
+      damaged: “Tata Steel has bought 16.47% of APL Apollo”: the article has this only as planned, it still needs its approvals
+      damaged: “Regulators have approved the purchase.”: the article has that approval still to come (regulator)
+fraud    trial:evening-2026-12-29-v4         damaged HELD   true passes
+      damaged: “Frauds of ₹48,379 crore happened in FY26”: 48379crore is what was reported then, not what happened then
+      damaged: “Frauds of ₹48,379 crore happened in FY26”: 48379crore is what was reported then, not what happened then
+fraud    trial:evening-2026-12-29-v4         damaged HELD   true passes
+      damaged: “Only 10,085 bank frauds took place in FY26”: 10085 is what was reported then, not what happened then
+      damaged: “Only 10,085 bank frauds took place in FY26”: 10085 is what was reported then, not what happened then
+fraud    trial:evening-2026-12-29-v4         damaged HELD   true passes
+      damaged: “Frauds reported in FY26 involved ₹8,562 crore”: 8562crore is what happened then, not what was reported then
+      damaged: “Frauds reported in FY26 involved ₹8,562 crore”: 8562crore is what happened then, not what was reported then
+tax      trial:midday-2026-12-30-v2          damaged HELD   true passes
+      damaged: “Investors made ₹1.81 trillion of long-term gains in FY26”: 1.81trillion is the tax collected, not what was taxed
+      damaged: “Their gains were ₹1.76 trillion a year earlier.”: 1.76trillion is the tax collected, not what was taxed
+      damaged: “Investors made ₹1.81 trillion of long-term gains in FY26”: 1.81trillion is the tax collected, not what was taxed
+      damaged: “Their gains were ₹1.76 trillion a year earlier.”: 1.76trillion is the tax collected, not what was taxed
+tax      trial:midday-2026-12-30-v2          damaged HELD   true FALSE ALARM
+      damaged: ₹23541crore is the figure for FY26: this line leaves that out
+      damaged: ₹34519crore is the figure for FY25: this line leaves that out
+      damaged: “Short-term gains fell to ₹23,541 crore”: 23541crore is the tax collected, not what was taxed
+      damaged: “Investors had gained ₹34,519 crore the year before.”: 34519crore is the tax collected, not what was taxed
+      damaged: “Short-term gains fell to ₹23,541 crore”: 23541crore is the tax collected, not what was taxed
+      damaged: “Investors had gained ₹34,519 crore the year before.”: 34519crore is the tax collected, not what was taxed
+      ALARM: ₹23541crore is the figure for FY26: this line leaves that out
+      ALARM: ₹34519crore is the figure for FY25: this line leaves that out
+tax      menutmp-gst                         damaged HELD   true passes
+      damaged: “Indians spent ₹16.94 lakh crore in eight months”: 16.94lakh crore is the tax collected, not what was taxed
+      damaged: “Their spending rose 14.8% from a year earlier.”: 14.8% is the tax collected, not what was taxed
+      damaged: “Indians spent ₹16.94 lakh crore in eight months”: 16.94lakh crore is the tax collected, not what was taxed
+      damaged: “Their spending rose 14.8% from a year earlier.”: 14.8% is the tax collected, not what was taxed
+tax      menutmp-gst                         damaged HELD   true passes
+      damaged: “Sales of goods and services were ₹1,77,682 crore in November”: 177682crore is the tax collected, not what was taxed
+      damaged: “Sales of goods and services were ₹1,77,682 crore in November”: 177682crore is the tax collected, not what was taxed
+forecast trial:evening-2026-12-29-v2         damaged HELD   true passes
+      damaged: “Basmati export revenue rose 18% to 20% this fiscal”: 18% is a forecast in the article: say who expects it, or could
+      damaged: “Basmati export revenue rose 18% to 20% this fiscal”: 20% is a forecast in the article: say who expects it, or could
+      damaged: “Basmati export revenue rose 18% to 20% this fiscal”: 18% is a forecast in the article: say who expects it, or could
+      damaged: “Basmati export revenue rose 18% to 20% this fiscal”: 20% is a forecast in the article: say who expects it, or could
+forecast trial:evening-2026-12-29-v2         damaged HELD   true passes
+      damaged: “Basmati exporters earn margins of 8.5% to 8.75%”: 8.5% is a forecast in the article: say who expects it, or could
+      damaged: “Basmati exporters earn margins of 8.5% to 8.75%”: 8.75% is a forecast in the article: say who expects it, or could
+      damaged: “Basmati exporters earn margins of 8.5% to 8.75%”: 8.5% is a forecast in the article: say who expects it, or could
+      damaged: “Basmati exporters earn margins of 8.5% to 8.75%”: 8.75% is a forecast in the article: say who expects it, or could
+forecast trial:evening-2026-12-29-v2         damaged HELD   true passes
+      damaged: “Basmati export sales will be ₹50,138 crore”: 50138crore is a fact in the article, not something to come
+      damaged: “Basmati export sales will be ₹50,138 crore”: 50138crore is a fact in the article, not something to come
+forecast msedcl-ipo-mc                       damaged HELD   true passes
+      damaged: “MSEDCL saved ₹66,000 crore on power”: 66000crore is a forecast in the article: say who expects it, or could
+      damaged: “MSEDCL saved ₹66,000 crore on power”: 66000crore is a forecast in the article: say who expects it, or could
+forecast postmarket-2026-12-16-lead5         damaged HELD   true passes
+      damaged: “India's tariff rate has eased to 8-9%”: 8% is a forecast in the article: say who expects it, or could
+      damaged: “India's tariff rate has eased to 8-9%”: 9% is a forecast in the article: say who expects it, or could
+      damaged: “India's tariff rate has eased to 8-9%”: 8% is a forecast in the article: say who expects it, or could
+      damaged: “India's tariff rate has eased to 8-9%”: 9% is a forecast in the article: say who expects it, or could
+forecast india-bonds-ride-treasury-rally     damaged HELD   true passes
+      damaged: “Inflation rose to 6.30%”: 6.30% is a forecast in the article: say who expects it, or could
+      damaged: “Inflation rose to 6.30%”: 6.30% is a forecast in the article: say who expects it, or could
+forecast menu-cand-batsmart-2026-12-21       damaged HELD   true passes
+      damaged: “Electric vehicles are 30-35% of sales”: 30% is a forecast in the article: say who expects it, or could
+      damaged: “Electric vehicles are 30-35% of sales”: 35% is a forecast in the article: say who expects it, or could
+      damaged: “Electric vehicles are 30-35% of sales”: 30% is a forecast in the article: say who expects it, or could
+      damaged: “Electric vehicles are 30-35% of sales”: 35% is a forecast in the article: say who expects it, or could
+{'deal': '5/5 damaged held, 0 false alarms', 'fraud': '3/3 damaged held, 0 false alarms', 'tax': '4/4 damaged held, 1 false alarms', 'forecast': '7/7 damaged held, 0 false alarms'}

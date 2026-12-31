@@ -1841,6 +1841,23 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     import deal_words
     import repair_round
 
+    def finish(ask_nums):
+        """the ending, and the wordings no writer is needed for (switch 38, E-686, E-690, E-696): after every answer, and once more when a slide falls back to the plan's own line"""
+        import carousel
+        import story_line
+        import worth
+        last = len(spec["slides"]) - 1
+        ours = last in ask_nums or not drawn and (not nums or last in nums)          # the plan's own closing slide passes unasked, and is ours to end as long as nothing is drawn
+        faulty = lambda k: check_all(spec, [k], pack, allowed).get(k)  # noqa: E731
+        ends = lambda k: carousel.follow_problems(slug, spec["slides"])  # noqa: E731
+        notes = [story_line.ending(slug, spec, faulty)] if ours else []
+        if ours and str(spec.get("closing") or ""):          # what to hold the next count against
+            notes += story_line.baseline(slug, spec, faulty, ends)
+        if not drawn and not nums:
+            notes += worth.polish(slug, spec, faulty, ends)
+        for x in filter(None, notes):
+            print(f"put right by code: {x}")
+
     def free_repairs(ask_nums):
         """what code settles in new answers, before anything is judged → {slide: what still fails}"""
         for x in [*claims.onlookers(spec, None if not drawn else todo).values(), *claims.described_once(spec, None if not drawn else todo), *([] if drawn else claims.short_cells(spec))]:
@@ -1885,14 +1902,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         import story_line
         for x in deal_words.mend(slug, spec, pack, ask_nums, lambda k: check_all(spec, [k], pack, allowed).get(k)):          # once more: a row that was dropped since left room (E-684)
             print(f"put right by code: {x}")
-        last = len(spec["slides"]) - 1
-        ours = last in ask_nums or not drawn and (not nums or last in nums)          # the plan's own closing slide passes unasked, and is ours to end as long as nothing is drawn
-        if ours and (x := story_line.ending(slug, spec, lambda k: check_all(spec, [k], pack, allowed).get(k))):          # what comes next (switch 38, E-686)
-            print(f"put right by code: {x}")
-        if ours and str(spec.get("closing") or ""):          # and what to hold it against (E-690)
-            import carousel
-            for x in story_line.baseline(slug, spec, lambda k: check_all(spec, [k], pack, allowed).get(k), lambda k: carousel.follow_problems(slug, spec["slides"])):
-                print(f"put right by code: {x}")
+        finish(ask_nums)
         fails = check_all(spec, todo, pack, allowed)
         for n in [n for n, p in fails.items() if only_long(p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
@@ -1972,6 +1982,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         if again is not None and len(again) < len(fails):
             print(f"slide {n}: the plan's own line is used, the rewrites kept failing")
             fails = again
+            finish([n])
     for n in sorted(fails or {}):
         if from_answers(spec["slides"][n - 1], said_so[n], lambda n=n: check_all(spec, todo, pack, allowed).get(n),
                         lambda n=n: clear and clear_copy.read(spec["slides"], pack, [n], slug).get(n)):

@@ -1,0 +1,42 @@
+saved slide used at each place: [1, 5, 6, 3, 4, 2, 7, 8]
+CHECK 2 ok
+CHECK 3 ok
+CHECK 4 ok
+CHECK 5 ok
+CHECK 6 ok
+CHECK 7 ok
+STOPS none
+DATES, the cover included. Facts and sources are those of the line itself; a copied line keeps the ones it came with
+DATE slide 1: "March-end" in "More than 1 million were unsettled at March-end." | fact F01, source S01 | year on slide: none | March 2026 (inferred)
+     fact: General insurers have set aside ₹91,927 crore against more than 1 million road accident death and injury claims pending before India's tribunals and courts at the end of March, per RBI's Financial Sta
+DATE slide 1: "March-end" in "More than 1 million were unsettled at March-end." | fact F01, source S01 | year on slide: none | March 2026 (inferred)
+     fact: General insurers have set aside ₹91,927 crore against more than 1 million road accident death and injury claims pending before India's tribunals and courts at the end of March, per RBI's Financial Sta
+DATE slide 7: "November" in "Insurers resolved 57,403 tribunal matters in November" | fact F10, source S01 | year on slide: none | November 2026 (inferred)
+     fact: Insurers resolved 57,403 matters before motor accident claims tribunals in November, during a grievance resolution drive organized by the Insurance Regulatory and Development Authority of India.
+DATE slide 7: "March-end" in "The count at March-end: more than 1 million third-party claims." | fact F01, source S01 (copied from slide 1) | year on slide: none | March 2026 (inferred)
+     fact: General insurers have set aside ₹91,927 crore against more than 1 million road accident death and injury claims pending before India's tribunals and courts at the end of March, per RBI's Financial Sta
+AGE of the sum: [(1, 'F01'), (2, 'F02'), (3, 'F05'), (4, 'F06'), (5, 'F04'), (6, 'F07'), (7, 'F10'), (8, 'F01')]
+
+== automatic changes to the words, from the replay
+put right by code: slide 2: told as the article tells it: what is not settled, a ceiling, what a figure stands on
+put right by code: slide 2: a line that says something differs and not what is left out
+put right by code: slide 2: “third-party” is said where the article means it: The report suggests larger, disputed third-party claims stay open long
+put right by code: slide 3: told as the article tells it: what is not settled, a ceiling, what a figure stands on
+put right by code: slide 3: “third-party” is said where the article means it: Four state-run insurers carry half the pending third-party motor claim
+put right by code: slide 4: “third-party” is said where the article means it: Private insurers averaged ₹10 lakh set aside per pending third-party c
+slide 4: put right by code: “Insurers keep money in reserve until a motor accident claim ” left out: the article does not say it
+put right by code: slide 5: “third-party” is said where the article means it: Insurers reserve ₹4.7 lakh for a third-party injury claim, less than h
+put right by code: slide 6: what its figure counts or whose it is stands there again: The Reserve Bank of India’s report counts all motor claims here, not only third-party ones.
+put right by code: slide 2: its shares say what they are the share of: These claims’ share of reserves at state-run companies
+put right by code: slide 2: the report is named: The Reserve Bank of India’s report suggests larger, disputed third-party claims 
+put right by code: slide 7: what to watch now has the count to hold the next one against: The count at March-end: more than 1 million third-party claims.
+put right by code: slide 8: the plan's own finding is not used, “keep more” reads as profit: the article says it is set aside for claims: Private insurers keep more per claim, yet state-run insurers' claims exceed premium.
+put right by code: slide 8: its second line said the closing point again, the one part of the sum to follow stands there: The part to follow: third-party claims pending for more than five years.
+put right by code: slide 8: the follow line reads as a sentence: Follow The Rupee Magazine for the next motor claim count.
+put right by code: slide 4: its body only named the report its second line names already, the plan's own line stands there: Death and injury claims need very different sums.
+slide 6: the plan's own line is used, the rewrites kept failing
+put right by code: slide 6: “ratio stayed there” only repeats a row that names both years: it goes
+
+== engine checks
+◌ Cover moves · slide 1 is a still · pending end stage — do it once every ✗ gate passes, not before · want slide 1 is the cover loop (`poster.py loop`, clip on slide 1) and ≥ 6% of the frame moves at the peak,
+◌ Sameness review · no sameness.md (freshness agent: review <slug>); no elements recorded (sameness.py record) · pending end stage — do it once every ✗ gate passes, not before · want the freshness agent (blind: 

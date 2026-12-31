@@ -1,0 +1,33 @@
+deal     menu-cand-belrise-2026-12-21        damaged HELD   true passes
+      damaged: “Belrise has bought all of Audeline Investments”: the article has this only as planned, it still needs its approvals
+deal     ixigo-yatra-deal-explained-1        damaged HELD   true passes
+      damaged: “Ixigo's parent acquired control of Yatra Online”: the article has this only as planned, it still needs its approvals
+deal     rbi-clears-kotak-mahindra-bank      damaged HELD   true passes
+      damaged: “Kotak Mahindra Bank has bought 9.99% of IndusInd Bank”: the article has this only as planned, it still needs its approvals
+deal     menutmp-tata                        damaged MISSED true passes
+deal     postmarket-2026-12-03-link          damaged HELD   true FALSE ALARM
+      damaged: ₹7033crore is the figure for FY26: this line leaves that out
+      damaged: “Regulators and shareholders approved the deal”: the article has that approval still to come (shareholders)
+      ALARM: ₹7033crore is the figure for FY26: this line leaves that out
+tax      finance-news-latest-financial-news  damaged HELD   true passes
+      damaged: “Sales in shops grew 16.8% in November”: 16.8% is the tax collected, not what was taxed
+      damaged: “Refunds more than doubled to ₹38,865 crore.”: 38865crore is the tax collected, not what was taxed
+tax      midday-2026-12-01                   damaged HELD   true passes
+      damaged: “India's imports rose 40.7% to ₹64,697 crore”: 40.7% is the tax collected, not what was taxed
+      damaged: “India's imports rose 40.7% to ₹64,697 crore”: 64697crore is the tax collected, not what was taxed
+      damaged: “They had been ₹45,976 crore a year earlier.”: 45976crore is the tax collected, not what was taxed
+forecast indian-bonds-lose-steam-ahead       damaged HELD   true passes
+      damaged: “Inflation climbed to 6.30%”: 6.30% is a forecast in the article: say who expects it, or could
+forecast menutmp-jio                         damaged MISSED true passes
+forecast news-india-economy-indicators-such  damaged HELD   true passes
+      damaged: “India's economy grew 7.1%”: 7.1% is a forecast in the article: say who expects it, or could
+forecast menu-cand-gold-2026-12-17           damaged MISSED true passes
+forecast pm-apl                              damaged HELD   true FALSE ALARM
+      damaged: “The combined business earns ₹7,000 to ₹8,000 a tonne”: 7000 is a forecast in the article: say who expects it, or could
+      damaged: “The combined business earns ₹7,000 to ₹8,000 a tonne”: 8000 is a forecast in the article: say who expects it, or could
+      damaged: “It earned ₹5,500 to ₹6,000 before.”: 5500 is a forecast in the article: say who expects it, or could
+      damaged: “It earned ₹5,500 to ₹6,000 before.”: 6000 is a forecast in the article: say who expects it, or could
+      ALARM: “It earns ₹5,500 to ₹6,000 now.”: 5500 is a forecast in the article: say who expects it, or could
+      ALARM: “It earns ₹5,500 to ₹6,000 now.”: 6000 is a forecast in the article: say who expects it, or could
+forecast india-canada-cepa-open-rs           damaged MISSED true passes
+{'deal': '4/5 damaged held, 1 false alarms', 'tax': '2/2 damaged held, 0 false alarms', 'forecast': '3/6 damaged held, 1 false alarms'}

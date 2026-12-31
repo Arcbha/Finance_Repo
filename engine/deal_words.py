@@ -53,7 +53,8 @@ def on(slug):
 
 
 def ask(slug):
-    return PLAN if on(slug) else ""
+    import worth
+    return PLAN + worth.ASK if on(slug) else ""
 
 
 def texts(s):
@@ -537,7 +538,10 @@ def problems(slug, spec, pack, nums=None):
 def unclear(slug, slides):
     """{slide: [line]} the writer is told together with what else could be clearer; it stops nothing"""
     out = {}
-    for n, x in twice({"slides": slides}) + empty(slides) if on(slug) else ():
+    if not on(slug):
+        return out
+    import worth
+    for n, x in twice({"slides": slides}) + empty(slides) + [(n, x) for n, p in worth.review(slides, slug).items() for x in p]:
         out.setdefault(n, []).append(x)
     return out
 

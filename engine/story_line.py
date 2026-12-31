@@ -143,6 +143,7 @@ def whole_of(spec, sources):
 # ------------------------------------------------------------------ a figure keeps its year and its measure (E-688)
 YEAR = r"FY ?\d\d(?!\d)"
 STAYED = re.compile(r"(?i)\b(?:remained|stayed|held|unchanged|steady)\b")
+AGO = re.compile(r"(?i)\b(?:a|the) year (?:earlier|before|ago)\b|\b(?:previous|prior|last|preceding) (?:financial |fiscal )?(?:year|fiscal)\b")
 BOTH = re.compile(rf"(?i)\b(?:both|these|those|all) years\b|\b(?:throughout|since)\b|{YEAR}")
 OF = re.compile(r"^\s*(?:%\s*)?of (?:the |their |its |all )?((?:[a-z-]+ ){0,2}?[a-z-]+)")
 SAME_THING = (("reserves", "reserve", "set aside", "money", "reserved"), ("premium", "premiums"), ("deposits", "deposit"), ("loans", "loan", "credit", "lending"), ("revenue", "revenues", "sales"))
@@ -190,6 +191,8 @@ def undated(spec, sources, pack=None, by=None):
                 home = max(homes, key=lambda y: len(whole & stems(y)), default="")
                 want = periods(home).get(f)
                 if not want:
+                    continue
+                if len(want) == 1 and years and AGO.search(x) and int(min(want)[2:]) + 1 in {int(y[2:]) for y in years}:          # "₹1.76 trillion a year earlier", beside FY26
                     continue
                 if not (BOTH.search(x) and (len(fy(x)) == 0 or fy(x) >= want) if len(want) > 1 else want <= fy(x) or years == want):          # the slide's one year may stand in another line
                     out.append((n, where, f, sorted(want), f"{f} is the figure for {' and '.join(sorted(want))}: this line leaves that out"))
@@ -274,9 +277,12 @@ def year_of(month, about, facts=()):
 
 
 def carried(s, line):
-    """the slide itself, or for a line code brought from another slide the fact that line stood on there"""
-    got = next((c for c in s.get("carried") or [] if isinstance(c, dict) and c.get("text") == line), None)
-    return {"cite": got["cite"], "fact": got.get("fact")} if got else s
+    """the slide itself, or for a line code brought from another slide the fact that line stood on there. A line reworded since keeps it as long as most of its words of substance stand"""
+    got = [c for c in s.get("carried") or [] if isinstance(c, dict)]
+    mine = claims.stems(line)
+    like = lambda c: 1 if c.get("text") == line else len(mine & claims.stems(str(c.get("text") or ""))) / max(1, len(mine | claims.stems(str(c.get("text") or ""))))  # noqa: E731
+    best = max(got, key=like, default=None)
+    return {"cite": best["cite"], "fact": best.get("fact")} if best and like(best) >= .6 else s
 
 
 def months_told(spec, sources, pack=None, by=None):
@@ -295,7 +301,7 @@ def months_told(spec, sources, pack=None, by=None):
                 num = re.search(rf"(\d{{1,2}}) {m[1]}|{m[1]} (\d{{1,2}})(?!\d)", x)
                 num = num and (num[1] or num[2])
                 same = lambda y: bool(num and re.search(rf"\b{num} {m[1]}\b|\b{m[1]} {num}\b", y))  # noqa: E731,B023 — the same day of the same month
-                about = [(y, d) for y, d in said if re.search(rf"\b{m[1]}\b", y) and (same(y) or supports(x.replace(m[0], ""), y, 3))]
+                about = [(y, d) for y, d in said if re.search(rf"\b{m[1]}\b", y) and (same(y) or supports(x.replace(m[0], ""), y, 2 if m[2] and m[0] in y else 3))]
                 here = [f for f in facts if re.search(rf"\b{m[1]}\b", f) and (same(f) or supports(x.replace(m[0], ""), f, 1))]          # its own fact, where it speaks of the same matter
                 if len({f[2] for y in here for f in MONTH.finditer(y) if f[1] == m[1]}) > 1:                  # one with a year and one without are two matters as well
                     here = [y for y in here if same(y) or supports(x.replace(m[0], ""), y, 3)]
@@ -390,21 +396,37 @@ ASIDE = re.compile(r"(?i)\b(?:set aside|sets aside|setting aside|reserves?(?! Ba
 WIDE = re.compile(r"(?i)\bpremiums?\b|\bratio\b")
 
 
-def joined(spec, sources, extra=None):
+TURNS = re.compile(r"(?i)^\W*(?:yet|but|while|whereas|however|still|though|although|even so|in contrast|meanwhile)\b|\b(?:yet|but|while|whereas|however|though|although)\b")
+EACH_ONE = re.compile(r"(?i)\b(?:per|each|every) (?:[a-z-]+ )?(?:claim|case)\b")
+
+
+def joined(spec, sources, extra=None, pack=None, by=None):
     """→ [(slide, why)]: "Private insurers keep more per claim, yet state-run insurers' claims exceed premium." sets money put aside for third-party claims beside a ratio of all motor
-    claims, with neither named and no year, and "keep more" reads as profit. extra: a line not on any slide yet, judged alone as slide 0"""
-    got, out = scope(sources), []
-    aside = any(ASIDE.search(x) for x in sentences(sources))
-    lines = [(0, extra)] if extra is not None else [(n, x) for n, s in enumerate(spec.get("slides") or [], 1) for _, x in [*[(k, str(s.get(k) or "")) for k in ("heading", "title", "dek")], *units(s)[1:], *[(k, s[k]) for k in ("line", "cta") if isinstance(s.get(k), str)]]]
-    for n, x in lines:
-        parts = SENT.split(x)
-        for y in parts:
+    claims, with neither named and no year, and "keep more" reads as profit. The comparison is read over the whole slide, also when its halves stand in the headline and the second line, in
+    two sentences or in two rows (E-694); two statements that nothing sets against each other stay free. extra: a line not on any slide yet, judged alone as slide 0"""
+    from deal_words import own_articles
+    out = []
+    for n, s in [(0, {"dek": extra})] if extra is not None else enumerate(spec.get("slides") or [], 1):
+        own = own_articles(s, sources, pack, by)
+        got = scope(own)
+        aside = any(ASIDE.search(x) for x in sentences(own))
+        rows = [" ".join(str(r.get(c) or "") for c in ("name", "value", "change")) for r in s.get("rows") or [] if isinstance(r, dict)]
+        said = list(dict.fromkeys(y for k, _, x in texts(s) if k != "rows" for y in SENT.split(x) if y.strip()))
+        whole = " ".join([*said, *rows])
+        for y in [*said, *rows]:
             if aside and (m := KEEPS.search(y)) and re.search(r"(?i)\bclaims?\b|\bcases?\b", y) and not ASIDE.search(y):
                 out.append((n, f"“{m[0]}” reads as profit: the article says it is set aside for claims"))
-            if got and WIDE.search(y) and (POOL.search(y) or re.search(r"(?i)\b(?:per|each|every) (?:[a-z-]+ )?(?:claim|case)\b", y)):
-                want = [w for w, ok in ((f"“{got[0]}” for the money set aside", got[0] in y.lower()), ("that the ratio is of all of them", WIDER.search(y)), ("the ratio's year", fy(y) or re.search(r"\b20\d\d\b", y))) if not ok]
-                if want:
-                    out.append((n, f"“{y[:60]}” joins two figures that count different things: say {', '.join(want)}, or tell one of them"))
+        if not got:
+            continue
+        part, all_of = [y for y in [*said, *rows] if POOL.search(y) or EACH_ONE.search(y)], [y for y in [*said, *rows] if WIDE.search(y)]
+        pairs = [(a, b) for a in part for b in all_of if a == b or TURNS.search(a) or TURNS.search(b) or a in rows and b in rows
+                 or any(len(groups(a, p)) == len(groups(b, p)) == 1 and groups(a, p) != groups(b, p) for p in PAIRS)]
+        if pairs:
+            want = [w for w, ok in ((f"“{got[0]}” for the money set aside", got[0] in whole.lower()), ("that the ratio is of all of them", WIDER.search(whole)),
+                                    ("the ratio's year", any(fy(b) or re.search(r"\b20\d\d\b", b) for _, b in pairs) or fy(whole))) if not ok]
+            if want:
+                a, b = pairs[0]
+                out.append((n, f"“{a[:60]}”{'' if a == b else f' and “{b[:60]}”'} set{'s' if a == b else ''} two figures against each other that count different things: say {', '.join(want)}, or tell one of them"))
     return list(dict.fromkeys(out))
 
 
@@ -417,8 +439,8 @@ def oldest(spec, sources):
     for _, s in body(spec):
         if m := OLDEST.search(str(s.get("heading") or "")):
             what = m[1].split()[-1]
-            return f"The part to follow: {got[0] + ' ' if got and got[1] == what else ''}{what} {m[2]} for more than {m[3]}."
-    return ""
+            return f"The part to follow: {got[0] + ' ' if got and got[1] == what else ''}{what} {m[2]} for more than {m[3]}.", s
+    return "", {}
 
 
 # ------------------------------------------------------------------ the order (E-686)
@@ -568,8 +590,10 @@ def baseline(slug, spec, wrong, end_wrong):
         if point and (why := joined(spec, src, point)):
             notes.append(f"slide {n + 1}: the plan's own finding is not used, {why[0][1]}: {point}")
             point = ""
-        for x, what in ((point, "the post's own finding"), (oldest(spec, src), "the one part of the sum to follow")):
-            if x and not re.search(r"\d", x) and attempt(spec, n + 1, end_wrong, lambda s, x=x: s.update(dek=x, cta=x)):
+        told_at = next((s for s in slides[1:n] if point and len(claims.stems(point) & claims.stems(told(s))) >= .6 * len(claims.stems(point))), {})
+        for x, of, what in ((point, told_at, "the post's own finding"), (*oldest(spec, src), "the one part of the sum to follow")):
+            c = [{"text": x, "cite": of["cite"], "fact": of.get("fact"), "slide": slides.index(of) + 1}] if of.get("cite") else []
+            if x and not re.search(r"\d", x) and attempt(spec, n + 1, end_wrong, lambda s, x=x, c=c: s.update({"dek": x, "cta": x, **({"carried": c} if c else {})})):
                 notes.append(f"slide {n + 1}: its second line said the closing point again, {what} stands there: {x}")
                 break
     return notes
@@ -579,8 +603,9 @@ def baseline(slug, spec, wrong, end_wrong):
 def faults(spec, sources, pack=None, by=None):
     """[(slide, what is wrong)]: lines no render may print. What a figure loses (its year, its measure, whose it is, what it counts) holds the post like a wrong figure does:
     the writer is told, and what is still open after its tries stays open (E-688)"""
+    import status_words
     return [(n, x) for n, _, x in scoped(spec, sources)] + dated(spec, sources, pack, by) + [(n, f"“{x[:70]}”: the article says how many were resolved, not that fewer are left") for n, x in fell(spec, sources)] \
-        + [(n, x) for n, *_, x in undated(spec, sources, pack, by)] + unmeasured(spec, sources, pack, by) + swapped(spec, sources, pack, by) + unnamed(spec, sources) + whole_of(spec, sources) + joined(spec, sources)
+        + [(n, x) for n, *_, x in undated(spec, sources, pack, by)] + unmeasured(spec, sources, pack, by) + swapped(spec, sources, pack, by) + unnamed(spec, sources) + whole_of(spec, sources) + joined(spec, sources, None, pack, by) + status_words.faults(spec, sources, pack, by)
 
 
 def attempt(spec, n, wrong, change):

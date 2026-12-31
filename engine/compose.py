@@ -502,6 +502,25 @@ def crop_at(path, ratio, accent=None, meets=False):
     return tall, round(100 * int(np.argmin(cost)) / room)
 
 
+CARRIED = re.compile(r"(?i)\b(?:load|carriers?|carry(?:ing)?|carried|lifting|holding up|on (?:their|his|her|its) (?:heads?|shoulders?))\b")
+
+
+def high_end(path, ratio):
+    """the cut, in %, that keeps the top of what stands before a plain ground, with a little air over it; None when the ground is not plain. "Four people under one half of a load"
+    were cut at the middle: heads and shirts stayed, the load they carry was a sliver (E-697)"""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    im = im.resize((160, max(8, round(160 * im.height / im.width))), Image.Resampling.BOX)
+    px, box = np.asarray(im, dtype=float), round(160 / ratio)
+    room, ground = im.height - box, np.median(px[0], axis=0)
+    off = (np.abs(px - ground).mean(axis=2) > 24).mean(axis=1)
+    rows = np.where(off >= .3)[0]
+    if room < 2 or off[0] > .05 or not len(rows):
+        return None
+    return max(0, min(100, round(100 * (rows[0] - .06 * box) / room)))
+
+
 def nudged(path, ratio, at, by):
     """the cut moved by `by` % of the box's height, on the side that is cut: a review said the edge takes something off the subject (E-486)"""
     from PIL import Image
@@ -524,6 +543,9 @@ def aim(pg, d, spec):
         colour, ends = must_show(s.get("pictureOrder") or {})
         if tall and colour and (low := low_end(d / "build" / pic, b["w"] / b["h"], colour, None if ends else at)) is not None:
             at = max(at, low)
+        order = s.get("pictureOrder") or {}
+        if tall and CARRIED.search(" ".join(map(str, [*(order.get("relations") or []), *(order.get("visible") or [])]))) and (high := high_end(d / "build" / pic, b["w"] / b["h"])) is not None:
+            at = min(at, high)
         at = s["cutAt"] if isinstance(s.get("cutAt"), int) else at          # set by hand on a slide whose cut still shows half an object
         at = nudged(d / "build" / pic, b["w"] / b["h"], at, s["cutNudge"]) if tall and isinstance(s.get("cutNudge"), int) else at
         pg.evaluate("([n, at]) => { document.querySelector(`#s${n} .cz-pic`).style.objectPosition = at; }", [b["n"], f"50% {at}%" if tall else f"{at}% 50%"])

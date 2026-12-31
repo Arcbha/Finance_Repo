@@ -4517,3 +4517,19 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-693 · 2026-12-31 · The last slide joined two figures that count different things
 - Symptom: "Private insurers keep more per claim, yet state-run insurers' claims exceed premium." set money put aside for third-party claims beside a ratio of all motor claims, with no year; "keep more" reads as profit.
 - Rule: a line that joins them names both groups of claims and the year, on every slide and on the end card, or tells one of them. The plan's finding is checked before it is put back; if it fails, the oldest part of the sum stands there. Check: engine/test_story_line.py.
+
+## E-694 · 2026-12-31 · A right figure told as another kind of truth
+- Symptom: tried on saved stories nobody had tuned for, 17 of 19 damaged lines passed: a planned merger told as done, a regulator's approval nobody gave, frauds reported in a year told as frauds that happened in it, tax collected told as gains made, a forecast told as fact.
+- Cause: the checks compared figures, years and groups, never what the article says the figure or the act IS.
+- Rule: every line is held against the sentences of its own articles that print the same figure or tell the same act. Check: engine/status_words.py, engine/test_status_words.py, with two frozen sets of pairs in studio/benchmarks/creative-trial/evidence/generalisation.
+
+## E-695 · 2026-12-31 · A comparison split over headline and second line passed
+- Cause: the check of E-693 read one sentence at a time, and looked for the reserve language in every article of the post.
+- Rule: the comparison is read over the whole slide (headline, second line, sentences, rows) against that slide's own articles. Two statements that nothing sets against each other stay free. A copied line keeps its fact through a new wording; the end card's takeaway carries one too. Check: engine/test_status_words.py.
+
+## E-696 · 2026-12-31 · Right, and not worth reading
+- Symptom: "to check later motor claim counts", "ratio stayed there"; about four in ten saved single-story posts end on a line that says nothing of what to look for next.
+- Rule: accuracy holds a post, worth never does. The planner settles question, surprise, explanation and counterpoint; the writer is told once of a slide that adds nothing and an ending without a signal; code puts right the two wordings, also after a fallback. No set form is asked for. Check: engine/worth.py, engine/test_worth.py.
+
+## E-697 · 2026-12-31 · The cut took away what the men were carrying
+- Rule: where the picture's order says that something is carried and the ground is plain, the cut keeps its top edge. Check: engine/compose.py high_end, engine/test_picture_crop.py.

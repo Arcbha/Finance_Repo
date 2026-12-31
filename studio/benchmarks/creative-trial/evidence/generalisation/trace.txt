@@ -1,0 +1,31 @@
+
+== wrong, then right on the retry
+new order, slide:fact 1:F01 2:F01 3:F02 4:F03 5:F06 6:F11 7:F07 8:F03
+held before anything is asked: nothing
+slide 5 as the plan left it: ['These six months came after FY26.']
+  answer 1: ['Bank frauds worth ₹19,326 crore happened a year earlier.']
+round 1: 1 slide(s) asked, 0/1 valid
+  told before answer 2: "Bank frauds worth ₹19,326 crore happened a year earlier." "“Bank frauds worth ₹19,326 crore happened a year earlier.”: 19326crore is what was reported then, not what happened then", "19326 crore appears in both ‘This newer period’s total rose from ₹19,326 ’ and ‘Bank frauds worth ₹19,326 crore happened a y’",
+  answer 2: ['These six months came after FY26, and this is what banks reported in them.']
+round 2: 1 slide(s) asked, 1/1 valid
+2 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['These six months came after FY26, and this is what banks reported in them.'] | fact F06 | facts of all slides 1:F01 2:F01 3:F02 4:F03 5:F06 6:F11 7:F07 8:F03
+held at the end: nothing
+
+== wrong every time: the plan's own line comes back
+new order, slide:fact 1:F01 2:F01 3:F02 4:F03 5:F06 6:F11 7:F07 8:F03
+held before anything is asked: nothing
+slide 5 as the plan left it: ['These six months came after FY26.']
+  answer 1: ['Bank frauds worth ₹19,326 crore happened a year earlier.']
+round 1: 1 slide(s) asked, 0/1 valid
+  told before answer 2: "Bank frauds worth ₹19,326 crore happened a year earlier." "“Bank frauds worth ₹19,326 crore happened a year earlier.”: 19326crore is what was reported then, not what happened then", "19326 crore appears in both ‘This newer period’s total rose from ₹19,326 ’ and ‘Bank frauds worth ₹19,326 crore happened a y’",
+  answer 2: ['Customers lost ₹21,951 crore to these frauds in six months.']
+round 2: 1 slide(s) asked, 0/1 valid
+  told before answer 3: "“Customers lost ₹21,951 crore to these frauds in six months.”: 21951crore is what was reported then, not what happened then",
+  answer 3: ['Bank frauds worth ₹19,326 crore happened a year earlier.']
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+· slide 5 could be clearer (not blocking): “Bank frauds worth ₹19,326 crore happened a year earlier.” prints 19326 a second time on this slide: say what it means instead
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['These six months came after FY26.'] | fact F06 | facts of all slides 1:F01 2:F01 3:F02 4:F03 5:F06 6:F11 7:F07 8:F03
+held at the end: nothing

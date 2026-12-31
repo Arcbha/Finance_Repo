@@ -71,7 +71,7 @@ def test_what_is_told_twice_is_named_and_stops_nothing(pack, on):
                 {"copy": ["Up to $5.7 billion is planned."]}, {"block": "para", "dek": "Zen Bank appointees will hold most seats, including executive positions.", "copy": ["Zen Bank nominees are set to be the majority, including executive roles."]},
                 {"block": "para", "dek": "Food prices rose 9.04% on a year earlier in towns.", "copy": ["Food prices rose 6.74% on a year earlier in villages."]})
     said = W.unclear("x", spec["slides"])
-    assert "cover has printed" in said[3][0] and "another currency" in said[4][0] and "one point in two lines" in said[5][0] and 2 not in said and 6 not in said
+    assert "cover has printed" in said[3][0] and "another currency" in said[4][0] and "one point in two lines" in said[5][0] and 2 not in said and [x[:12] for x in said[6]] == ["ends without"]          # no second line in two wordings; that it ends on nothing is another matter (E-696)
     assert 3 not in W.problems("x", spec, pack) and not any("slide 3" in x for x in W.stops("x", spec, pack))
 
 
