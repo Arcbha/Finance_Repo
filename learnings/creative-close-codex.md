@@ -170,3 +170,14 @@ Archit wants durable writing fixes across stories. For the next offline handoff 
 3. Show generalisation on unrelated saved examples outside the 50 tuning posts where available. Include valid and damaged pairs for pending versus approved deals, reported versus occurring fraud, tax receipts versus gains and forecast versus fact. Trace one through reorder, retry and fallback. Report misses and false alarms, disclose unavailable cases and separate hand edits. No extra calls or spending.
 
 Live writer, artwork response and independent image review remain unverified. Preserve prior holds on publication.
+
+## COPY PHASE · Revision 14 · HOLD
+
+Engine 9e5ed358d37ccf8db3d40b3d864e7b0f86edc228. Reviewed diffs, both sets and logs, simulated fraud retry/fallback, all eight renders and fixed-art comparisons. Studio and VISUAL offline passes retained. S3 now shows the full load. Live artwork, motion and independent picture review remain unverified.
+
+COPY progress. Split comparisons now trigger checks. S6 removes repetition while keeping both periods. S7 supplies the next report and baseline, S8 identifies older claims. The planner prompts and advisory checks do not yet establish live writing gains. The fraud replay uses staged answers and order. First sight on set two caught 9/13 damaged lines and held 2/13 controls. After tuning both sets caught 31/32 with two control holds for omitted years. Keep first-sight results separate.
+
+1. Material miss. status_words.of_figure lets an actual balance weaken forecast evidence for a different action at the same amount. test_status_words explicitly expects the Jio miss. Match entity, action, measure and period to cited evidence. Hold ambiguous completion claims. Replace the exception with a mandatory rejection of “cleared ₹8,800 crore” alongside passing actual balance, possible repayment and evidenced completion controls. Reverse sentence order and replay through retry and fallback.
+2. story_line.joined accepts fy(whole) for the ratio. A reserve year or unrelated row can supply it. Bind the period to the ratio or a demonstrably shared label. Test verbal comparisons with a year only on reserves, an unrelated dated row, two distinct periods and a valid common period across headline and rows.
+
+Return offline results with both frozen sets, year-complete controls and a fresh cross-domain repeated-amount pair if available. No new paid work, rollout or publication. No need to redo unchanged visual evidence.
