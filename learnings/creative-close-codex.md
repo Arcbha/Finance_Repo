@@ -223,3 +223,13 @@ COPY. The assembled slide check now holds the original unsupported fallback and 
 One material false acceptance in A4. “Its bankers have confirmed the payment” identifies who confirmed it, not who received it. The trace accepts “The money went to its banks.” slides18.py labels this valid. With that label corrected alone, 1 of 16 unsupported slides escapes and 0 of 12 supported slides are wrongly held. A3 explicitly names the payee and should pass.
 
 In status_words.of_receivers require evidence linking the recipient to the same transfer. A nearby role word in evidence() is insufficient. Hold ambiguous cases or omit the recipient. Test confirmation and processing versus explicit receipt, including “bankers confirmed payment to bondholders”, a valid paraphrase and a saved unrelated control. Show locked fields, retry and final fallback with corrected counts and the accepted fixed-layout output. Keep earlier passes. Return VERIFY offline only. No spend or publication.
+
+## VERIFY · Revision 19 · HOLD
+
+Engine 3e7a21454db80b4e8678449e0814d040ad5b322b. Main unchanged at 120b1ea8. Studio retains 11 drafts, two certified, no publication indicated. VISUAL offline PASS retained. Five fixed-layout examples fit. Live artwork, independent review and motion remain unverified.
+
+COPY. Confirmation versus receipt passes offline. Reviewed diff, corrected labels, reordered scripted retries and fallbacks. New set caught 17/17 with 0/13 false alarms, corrected prior set 16/16 with 0/12. Two older year controls still held. Suite reported, not rerun. Alpha fallback repeats the headline. Urban Company repeats QIP but adds the amount. No evidence of broader live editorial gains.
+
+One material gap in the same transfer check. I isolated CAME_IN and matched “Institutional investors received the shares” and “Institutional investors received the money”. Both matches end at “received”. The object is only in a lookahead, so receivers() loses it. The mismatch guard also permits a money claim against share evidence on this path. U3 substitutes the fact for missing size before proving this distinction. This is a matcher probe, not a full engine run.
+
+Capture the transferred object and bind it to its recipient in both directions. Hold ambiguous assignments. Replay the saved Urban Company fact with active and passive paraphrases, including “The shares were received by institutional investors”. Keep ₹2,500 crore in every candidate so size substitution cannot mask the result. Accept company receiving cash and investors receiving shares, reject the reverse. Show direct validator and final retry or fallback results, misses and false alarms. Return VERIFY offline only. No paid work or publication.
