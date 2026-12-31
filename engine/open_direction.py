@@ -72,6 +72,8 @@ def brief(text, slug):
     text = text[:a] + NO_PICTURE + text[a:]
     text = text.replace("- The six are for learning", "- The six were chosen to show six different ways of making a picture, not for their subjects.\n- The six are for learning", 1)
     text = text.replace("Its own composition, never the cover's; \"at\" varies.", "")
+    if line := scenes_line(slug):
+        text = text.replace("- Freshness: nothing", line + "- Freshness: nothing", 1)
     if line := pages_line(slug):
         text = text.replace("- Freshness: nothing", line + "- Freshness: nothing", 1)
     if line := pale_line(slug):
@@ -115,6 +117,21 @@ def pages_line(slug, last=5):
         if told:
             rows.append("  · " + " · ".join(told) + "\n")
     return ("- HOW THE LAST POSTS' SLIDES WERE BUILT, slide by slide. Know it, then choose what this story needs; a slide that has to be built as one of these is, shows its thing another way:\n" + "".join(rows)) if rows else ""
+
+
+PAGE = re.compile(r"(?i)\b(?:headline|text|rows?|list|bars?|follow|dateline|cover|loop\w*|brand|dividing|numerals?|figures? (?:at|over)|band across)\b")
+
+
+def scenes_line(slug, last=5, most=4):
+    """what the last posts' inner pictures showed, in the freshness review's own words. Only covers were held against earlier ones: the insurance trial's hands over tied papers had
+    stood on slide 4 of the bank-fraud trial (E-681). Told before the ideas, so nothing is bought twice; no picture is refused for it"""
+    import sameness
+    kept, rows = (json.loads(sameness.LEDGER.read_text()) if sameness.LEDGER.is_file() else {}).get("posts", {}), []
+    for p in reversed(sameness.recent(slug, last)):
+        told = [x for x in kept.get(p, {}).get("phrases", []) if not PAGE.search(x)][:most]
+        if told:
+            rows.append("  · " + " · ".join(" ".join(x.split()[:11]) for x in told) + "\n")
+    return ("- WHAT THE LAST POSTS' INNER PICTURES SHOWED. The same gesture on another object reads as the same picture: where one of yours comes close, find what only this story has:\n" + "".join(rows)) if rows else ""
 
 
 # ---------------------------------------------------------------- an order

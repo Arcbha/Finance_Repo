@@ -4457,3 +4457,24 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-677 · 2026-12-31 · The cut took away what the picture's order said must stay visible
 - Symptom (slide 2): the strip that runs past the sheet lost its end, which was the point.
 - Rule: the coloured thing an order says must be visible stays in the box, and its end does when the order says it ends or runs past something. Check: engine/test_compose.py.
+
+## E-678 · 2026-12-31 · Text that fits by a hair wraps on another machine
+- Rule: while a page is set, every body text is measured in a box 2 % narrower, on the machine that renders it; past three lines its type gets smaller (24 px at least), then the figures beside it. Eight font and resolution pairs are tested.
+- Check: engine/test_insurance_trial.py.
+
+## E-679 · 2026-12-31 · A tall picture lost half of what it showed in a band; an exact count no fact gave came back wrong
+- Rule: a page-filling picture whose words do not read goes beside its words (the rail) before it is cut to a band. The rail keeps the part with the most drawn in it. The cut follows the largest thing in the ordered colour, never a second one. A count of five or more that is in no fact is ordered as "several".
+- Not covered: code can't see a wrong count or a comparison the wrong way round in a photograph. Each relation goes to the review word for word.
+- Check: engine/test_insurance_trial.py.
+
+## E-680 · 2026-12-31 · "Paid" for a claims ratio, a share without its condition, a reserve told as money not yet received
+- Rule: these three stop a render and go to the writer with the reason (switch 38). The third was in a line written by hand for the demonstration.
+- Check: engine/test_insurance_trial.py.
+
+## E-681 · 2026-12-31 · Hands over tied papers came again two trials later
+- Cause: the creative brief told only of earlier covers. Rule: it also tells what earlier inner pictures showed. No picture is refused for it.
+- Check: engine/test_insurance_trial.py.
+
+## E-682 · 2026-12-31 · The slot kept for a scheduled post was only checked by whoever started a trial
+- Rule: build.py asks on the build machine as well: before setup, before a resume, at the start of the loop and before every further run. In a slot it ends before anything is written or asked of a provider.
+- Check: engine/test_spend_guard.py.

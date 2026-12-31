@@ -36,6 +36,9 @@ PLAN = """
   limits the whole offer, never what one holder may sell.
 - Keep the source's own doubt: what a report only suggests is told as "suggests". A row's value is its figure, never a phrase; a share says of what it is a share. Never announce that
   two things differ without saying how.
+- Claims against premium are a ratio, never what an insurer "paid". Money set aside says nothing of who has been paid. A share keeps its condition in its own line
+  ("a third of the loans are overdue by a year", never "share of loans: a third"). Cases resolved in a month are not a fall in the cases that are left.
+- When every figure comes from one report, the first slide after the cover says whose report it is. A month from another year than the article's is printed with its year.
 - A right or a rule is told by what it lets somebody do ("choose most of the board"), not by its legal name. The last story slide says what is still undecided.
 """
 
@@ -390,6 +393,44 @@ def empty(slides):
     return out
 
 
+# ------------------------------------------------------------------ a ratio is no payment, a share keeps its condition, a reserve says nothing of who was paid (E-680)
+RATIO = re.compile(r"(?i)\bclaims?\b[^.;]{0,60}?\b(\d[\d.]*\s?%) of (?:the |their |its )?(?:[a-z]+ )?premiums?\b")
+PAID = re.compile(r"(?i)\b(?:paid|pays?|paying|spent)\b[^.;]{0,40}?\b(?:premiums?|earn(?:ed|t)?|(?:claims?))\b|\bclaims? paid\b")
+MAKE = re.compile(r"(?i)^(?P<who>[A-Z][^,.;]{8,90}?) (?:make|makes|made|account|accounts|accounted) (?:up|for) (?P<n>\d[\d.]*\s?%) of ")
+UNPAID = re.compile(r"(?i)\b(?:have|has|had) (?:not|never|yet to) (?:yet )?(?:received?|been paid|got|get)\b|\b(?:have|has)n[’']t (?:received|been paid|got)\b|\bnot (?:yet )?(?:been )?paid\b|\bnobody (?:has been|was) paid\b")
+BACK = re.compile(r"(?i)\b(?:these|those|such|that old|the oldest|of them)\b")
+COMMON = set("claims claim pending reserves reserve money".split())
+
+
+def stretched(spec, sources, change=False):
+    """→ [(slide, what is wrong)]: "paid more than premium" where the article compares claims with the premium earned; a share printed without the condition it
+    is the share of; people said to be unpaid where the article only gives a reserve"""
+    said = [" ".join(x.split()) for t in sources for x in SENT.split(t)]
+    ratios = {flat(m[1]) for x in said for m in RATIO.finditer(x) if not re.search(r"(?i)\bpaid\b", x)}
+    parts = {}
+    for x in said:
+        if (m := MAKE.search(x)) and (own := [w for w in re.findall(r"[a-z]{4,}", m["who"].lower()) if w not in COMMON | {"than", "more", "less", "that", "with", "from"}]):
+            parts.update({flat(f[0]): (m["who"], own) for f in re.finditer(r"\d[\d.]*\s?%", x)})
+    out, unpaid = [], any(UNPAID.search(x) for x in said)
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        if s.get("type") == "end":
+            continue
+        rows, whole = texts(s), " ".join(t for *_, t in texts(s))
+        if any(flat(f[0]) in ratios for f in re.finditer(r"\d[\d.]*\s?%", whole)):
+            out += [(n, f"“{t[:60]}”: the article compares claims with the premium earned and says nothing of what was paid out") for *_, t in rows if PAID.search(t)]
+        for k, i, t in rows:
+            if k == "rows" and i[1] != "value":
+                continue
+            line = " ".join(str(s[k][i[0]].get(c) or "") for c in ("name", "value", "change")) if k == "rows" else t
+            for f in re.finditer(r"\d[\d.]*\s?%", line):
+                who, own = parts.get(flat(f[0]), ("", []))
+                if own and not any(w in line.lower() for w in own) and not BACK.search(line):
+                    out.append((n, f"{f[0]} is the share held by “{who}”: this line leaves that condition out"))
+        if not unpaid:
+            out += [(n, f"“{x[:60]}”: the article gives what is set aside, not who has been paid") for *_, t in rows for x in SENT.split(t) if UNPAID.search(x)]
+    return list(dict.fromkeys(out))
+
+
 # ------------------------------------------------------------------ where the engine asks
 def articles(slug):
     import fact_pack
@@ -449,6 +490,8 @@ def problems(slug, spec, pack, nums=None):
         out.setdefault(n, []).append(f"{x.strip()} is a ceiling in the article: print “up to” with it")
     for n, x in footing(spec, articles(slug)):
         out.setdefault(n, []).append(x)
+    for n, x in stretched(spec, articles(slug)):
+        out.setdefault(n, []).append(x)
     for n, x in surer(spec, articles(slug)):
         out.setdefault(n, []).append(f"“{x[:80]}”: in the article this is only suggested: say suggests")
     return {n: p for n, p in out.items() if nums is None or n in nums}
@@ -469,6 +512,7 @@ def stops(slug, spec, pack):
     return [f"slide {n}: says more than its fact: “{x[:80]}” tells the deal as settled, and it still needs approval" for n, x in sure(spec, pack)] \
         + [f"slide {n}: says more than its fact: {x.strip()} is “up to” in the article" for n, x in ceilings(spec, articles(slug))] \
         + [f"slide {n}: says more than its fact: {x}" for n, x in footing(spec, articles(slug))] \
+        + [f"slide {n}: says more than its fact: {x}" for n, x in stretched(spec, articles(slug))] \
         + [f"slide {n}: says more than its fact: “{x[:80]}” is only suggested in the article" for n, x in surer(spec, articles(slug)) if n > 1]
 
 

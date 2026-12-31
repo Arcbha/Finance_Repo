@@ -74,6 +74,16 @@ def unfit(at=None):
     return out
 
 
+def slot_free(at=None):
+    """ends the program when a scheduled post is due: on the build machine before anything is written, and again before every run. `check` is asked by whoever
+    starts a trial, so a workflow started directly never met it (Codex, revision 9)"""
+    from zoneinfo import ZoneInfo
+
+    import build_now
+    if near := build_now.slot_near(at or datetime.now(ZoneInfo("Asia/Kolkata"))):
+        sys.exit(f"NOT STARTED: held back for {near}, nothing was asked of a provider. Start after it")
+
+
 def fresh():
     """a post nobody has started: nothing parked, no post, no receipt of it anywhere"""
     runs = [k for name in RECEIPTS for k in json.loads((ROOT / name).read_text())["runs"] if SLUG in k]
@@ -81,6 +91,7 @@ def fresh():
 
 
 def setup(head=None):
+    slot_free()
     import build_now
     import spend_guard
     import validation_gate
@@ -150,6 +161,7 @@ def park(record, n, last):
 
 
 def resume():
+    slot_free()
     box = HERE / "parked"
     if not (box / "ledger.json").is_file():
         sys.exit("NOT RESUMED: the parked post says nothing about its spending book")
@@ -228,6 +240,7 @@ def loop(hours=1.9, runs=6):
 
 def runs_of(hours, runs):
     """production starts a new run on a fresh machine for each continuation; here the same machine waits, with its run files cleared"""
+    slot_free()
     if not signed_in():
         sys.exit("NOT STARTED: a login or a key is missing or did not pass its check")
     end = min(time.time() + float(hours) * 3600, datetime.fromisoformat(LIMITS["stop"]).timestamp())
@@ -248,6 +261,7 @@ def runs_of(hours, runs):
                 break
             print("held back by the queue's own rule", flush=True)
             time.sleep(120)
+        slot_free()                                  # a wait for a login's allowance can end inside a slot
         if why := no_more():
             print("NO FURTHER RUN:", why, flush=True)
             return

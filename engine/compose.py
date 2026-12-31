@@ -377,6 +377,14 @@ FIT_JS = """(open) => document.querySelectorAll('.cz').forEach(p => {   // shrin
     if (!moved && pic) { pic.style.minHeight = '0px'; const h = pic.getBoundingClientRect().height;   // last resort: a smaller picture
       if (h <= 100) break; pic.style.flex = `0 0 ${h - 40}px`; }
   }
+  // a line that fits by a hair here wraps on another machine: every text is measured in a box 2 % narrower, and one past three lines gets smaller type (E-678)
+  const rows = e => { const w = e.style.width, had = e.getBoundingClientRect().width; e.style.width = had * .98 + 'px';
+    const g = document.createRange(); g.selectNodeContents(e); const n = Math.round(g.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); e.style.width = w; return n; };
+  p.querySelectorAll('.g-rows span, .g-bul>p, .g-num p, .g-para p, .g-dek').forEach(e => {
+    for (let fs = parseFloat(getComputedStyle(e).fontSize); open && fs > 24 && rows(e) > 3; fs--) e.style.fontSize = (fs - 1) + 'px'; });
+  p.querySelectorAll('.g-rows').forEach(g => {              // still too long: the figures beside the names give them room
+    const names = [...g.querySelectorAll('span:first-child')], v = [...g.querySelectorAll('.v')];
+    for (let fs = v.length ? parseFloat(getComputedStyle(v[0]).fontSize) : 0; open && fs > 28 && names.some(e => rows(e) > 3); fs--) v.forEach(e => e.style.fontSize = (fs - 1) + 'px'); });
   const box = p.querySelector('.cz-picbox:not(.full)'), tall = () => box ? box.getBoundingClientRect().height : 0, was = tall();      // short list lines take the room that is left, up to 34 px
   for (let fs = items.length ? parseFloat(getComputedStyle(items[0]).fontSize) : 99; fs < 34; fs++) {
     items.forEach(e => e.style.fontSize = (fs + 1) + 'px');
@@ -385,7 +393,7 @@ FIT_JS = """(open) => document.querySelectorAll('.cz').forEach(p => {   // shrin
 })"""
 
 
-BOXES_JS = """() => [...document.querySelectorAll('.cz-pic:not(.face)')].map(i => { const b = i.getBoundingClientRect();
+BOXES_JS = """() => [...document.querySelectorAll('.cz-pic:not(.face):not([data-cut])')].map(i => { const b = i.getBoundingClientRect();
   return {n: +i.closest('.cz').id.slice(1), w: b.width, h: b.height}; })"""
 
 
@@ -416,6 +424,28 @@ def delta_chroma(h):
     return max(rgb(h)) - min(rgb(h))
 
 
+def biggest(mask):
+    """the largest connected part of a mask: a red tag at the picture's foot is not the red strip the order means"""
+    import numpy as np
+    left, best = mask.copy(), []
+    while left.sum() > len(best):
+        y, x = np.argwhere(left)[0]
+        todo, part = [(int(y), int(x))], []
+        left[y, x] = False
+        while todo:
+            y, x = todo.pop()
+            part.append((y, x))
+            for a, b in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= a < left.shape[0] and 0 <= b < left.shape[1] and left[a, b]:
+                    left[a, b] = False
+                    todo.append((a, b))
+        best = max(best, part, key=len)
+    out = np.zeros_like(mask)
+    for y, x in best:
+        out[y, x] = True
+    return out
+
+
 def low_end(path, ratio, colour, at=None):
     """the cut, in %, that keeps the lowest end of the one thing in that colour inside the box with air under it; None when it can't be told. at: None as well when
     a cut there already shows two thirds of the thing (slide 5's cut left its helmet out)"""
@@ -426,9 +456,11 @@ def low_end(path, ratio, colour, at=None):
     box, hsv = round(160 / ratio), np.asarray(im.convert("HSV"), dtype=float)
     hue = np.asarray(Image.new("RGB", (1, 1), colour).convert("HSV"), dtype=float)[0, 0, 0]
     off = np.abs(hsv[..., 0] - hue)
-    rows = np.where(((np.minimum(off, 255 - off) < 12) & (hsv[..., 1] > 130) & (hsv[..., 2] > 70)).sum(axis=1) >= 3)[0]
-    room = im.height - box
-    if room < 2 or not len(rows) or len(rows) > .98 * im.height:
+    thing = biggest((np.minimum(off, 255 - off) < 12) & (hsv[..., 1] > 130) & (hsv[..., 2] > 70))
+    rows, room = np.where(thing.sum(axis=1) >= 3)[0], im.height - box
+    if room < 2 or not len(rows) or thing.mean() > .4:
+        return None
+    if at is None and rows.max() >= im.height - 2:       # it runs out at the foot: its end is not there, so the picture shows it another way than ordered. No guess
         return None
     if at is not None and np.mean((rows >= at / 100 * room) & (rows < at / 100 * room + box)) >= .66:
         return None

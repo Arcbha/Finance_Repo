@@ -126,6 +126,29 @@ def uncountable(o):
     return [x for x in [*names(o.get("relations")), *names(o.get("visible"))] if MANY.search(x)]
 
 
+WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+COUNT = re.compile(r"(?i)\b(?:exactly |precisely )?(" + "|".join([*list(WORDS)[5:], r"\d{1,2}"]) + r") (?=(?:[a-z]+(?:-[a-z]+)? ){0,3}[a-z]{3,}s\b)(?!percent|per cent|years?\b|metres?\b|months?\b|times\b)")
+
+
+def loosen(o, fact):
+    """a count of five or more that no fact gives is not ordered: eight pencil marks came back for "exactly six", and the reader was to take them for years (insurance trial,
+    slide 5). "several" can't come back wrong (E-679) → [what was changed]"""
+    known, done = {int(x) for x in re.findall(r"\b\d{1,3}\b", fact)} | {v for w, v in WORDS.items() if re.search(rf"(?i)\b{w}\b", fact)}, []
+
+    def one(m):
+        n = WORDS.get(m[1].lower(), None) if not m[1].isdigit() else int(m[1])
+        if n < 5 or n in known:
+            return m[0]
+        done.append(m[0].strip())
+        return ("Several " if m[0][0].isupper() else "several ")
+    for k in ("shows", "crop", "setting"):
+        if isinstance(o.get(k), str):
+            o[k] = COUNT.sub(one, o[k])
+    for k in ("relations", "visible"):
+        o[k] = [COUNT.sub(one, x) if isinstance(x, str) else x for x in o.get(k) or []]
+    return list(dict.fromkeys(done))
+
+
 # beside three list lines the picture is a strip of 1080 x 270: the tops and feet of a folder, a phone and a card were cut (evening-2026-12-29-v4 slide 5, E-628)
 STRIP = ("Wide landscape picture, 16:9, that will be cut to a low strip: the whole subject is small, lies in one row and stands completely inside the middle 45 percent "
          "of the height; everything above and below it is plain, even, empty ground.")

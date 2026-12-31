@@ -162,6 +162,26 @@ def veiled(im, tone, share, where, end):
     return Image.fromarray((a * (1 - k) + np.array(compose.rgb(tone), dtype=float) * k).round().astype("uint8"))
 
 
+def across(src, ratio):
+    """where a picture wider than the rail is cut, in % from the left: the part with the most drawn in it stays"""
+    import numpy as np
+    from PIL import Image
+    at = ROOT / src if not Path(src).is_absolute() else Path(src)
+    if not at.is_file():
+        return 50
+    im = Image.open(at).convert("L").resize((160, 200))
+    with Image.open(at) as full:
+        box = 160 * ratio * full.height / full.width
+    if box >= 158:
+        return 50
+    a = np.asarray(im, dtype=float)
+    cols = (np.abs(np.diff(a, axis=0)) > 14).sum(axis=0).astype(float)
+    room, box = 160 - round(box), round(box)
+    cut = lambda x: (cols[max(0, x - 1):x + 2].mean() * (x > 0) + cols[x + box - 2:x + box + 1].mean() * (x < room)) * box  # noqa: E731 — an edge through a thing costs more than a little of the ground
+    score = [cols[x:x + box].sum() - cut(x) - .001 * abs(x - room / 2) for x in range(room + 1)]
+    return round(100 * int(np.argmax(score)) / room)
+
+
 def rail(n, s, slides, T, color, src, d):
     head = s.get("heading") or ""
     px = next((p for p in (76, 68, 62) if len(lines(head, p, COLUMN, 700)) <= 6 and max(wide(w, p, 700) for w in head.split()) <= COLUMN), 0)
@@ -175,9 +195,10 @@ def rail(n, s, slides, T, color, src, d):
     words = compose.text_zone(s, T).replace('<h1 class="g-title', f'<h1 style="font-size:{px}px;line-height:1.04;text-wrap:wrap" class="g-title', 1)
     words = re.sub(r"<p>", '<p style="font-size:28px">', words)
     pad = "padding:0 0 0 72px" if side == "right" else f"padding:0 72px 0 {compose.W - 72 - COLUMN}px"
-    pic = f"position:absolute;inset:auto;{side}:0;top:{compose.BAND}px;width:{compose.W - 72 - COLUMN - 44}px;height:{compose.H - compose.BAND - compose.FOOT}px;object-fit:cover"
+    at = across(src, (compose.W - 72 - COLUMN - 44) / (compose.H - compose.BAND - compose.FOOT)) if src else 50
+    pic = f"object-position:{at}% 50%;position:absolute;inset:auto;{side}:0;top:{compose.BAND}px;width:{compose.W - 72 - COLUMN - 44}px;height:{compose.H - compose.BAND - compose.FOOT}px;object-fit:cover"
     inner = f'<div class="cz-text" style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;{pad};width:{COLUMN}px"><div>{words}</div></div>'
-    return frame(n, len(slides), T, "rail", inner, s, image(src, d, pic)), T
+    return frame(n, len(slides), T, "rail", inner, s, image(src, d, pic).replace("<img ", "<img data-cut ", 1)), T
 
 
 def between(n, s, slides, T, color, src, d):

@@ -599,6 +599,8 @@ def prepare(slug, spec, nums=None):
         import deal_words
         if deal_words.on(slug) and (note := deal_words.counted(o, str(s.get("fact") or ""))):
             done.append(f"slide {n}: {note}")
+        if deal_words.on(slug):
+            done += [f"slide {n}: “{x}” is in no fact: several, not a count" for x in orders.loosen(o, str(s.get("fact") or ""))]
         if o["at"] == "full page" and not on(INNER, slug):
             o["at"] = "upper"
         full = o["at"] == "full page"
@@ -1072,6 +1074,10 @@ def pages(slug, spec):
         elif page:
             import open_pages
             html, _ = open_pages.make(page, n, slides, color, d, s["seedreamAssets"][0])
+            if not html and page == "bleed":                   # a tall picture keeps all it shows beside the words; a band under them would cut half of it away (E-679)
+                html, _ = open_pages.make("rail", n, slides, color, d, s["seedreamAssets"][0])
+                if html:
+                    page = s["pictureOrder"]["page"] = "rail"
             chrome = open_pages.chrome(page, s, n, color, s["seedreamAssets"][0]) if html else None
         else:
             html = inner_slides.full_page(n, slides, color, s["seedreamAssets"][0], d)

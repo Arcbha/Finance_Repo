@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 import pytest
 from PIL import Image
 
+import build_now as _b
 import cover_assess
 import seedance
 import seedream
@@ -386,6 +387,7 @@ def trial(box, monkeypatch):
         monkeypatch.setenv(k, "x")
     (box / "login.txt").write_text("renewed login: ok\n")
     monkeypatch.setattr(b.subprocess, "run", lambda *a, **k: pytest.fail("a run started"))
+    monkeypatch.setattr(_b, "slot_near", lambda t: None)
     return b
 
 
@@ -690,3 +692,63 @@ def test_the_plan_goes_to_sonnet_and_sol_is_not_asked(box, monkeypatch):
     with pytest.raises(RuntimeError):
         E.plan_post(SLUG, write=False, context="test")
     assert asked == ["claude-sonnet"]
+
+
+SLOT = _b.slot_near          # the real one: the fixture `trial` keeps it out of the other tests, which would fail at 06:45
+
+
+# ---- a slot kept for a scheduled post (Codex, revision 9): the build machine asks for itself, whoever started it
+def at(clock, day="2027-01-05"):
+    import build_now
+    return build_now.datetime.fromisoformat(f"{day}T{clock}:00+05:30")
+
+
+def clock(trial, monkeypatch, *times):
+    """the machine's own clock; the schedule, its times and its switches are the real ones"""
+    import build_now
+    real, left = SLOT, list(times)
+    monkeypatch.setattr(build_now, "slot_near", lambda t: real(left.pop(0) if len(left) > 1 else left[0]))
+
+
+@pytest.fixture
+def silent(trial, monkeypatch):
+    """every way out of the machine is counted: a program, a request, a row in the spending book"""
+    import urllib.request
+    out = []
+    monkeypatch.setattr(trial.subprocess, "run", lambda *a, **k: out.append(a) or type("R", (), {"stdout": "", "returncode": 0})())
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: out.append(a))
+    for name in ("start", "carry_on", "hold"):
+        monkeypatch.setattr(G, name, lambda *a, **k: out.append(name))
+    monkeypatch.setattr(trial, "signed_in", lambda: True)
+    return out
+
+
+@pytest.mark.parametrize("when", ["06:41", "06:59", "07:00", "07:09"])
+@pytest.mark.parametrize("how", ["setup", "resume", "loop"])
+def test_a_direct_start_in_a_reserved_slot_ends_before_any_request(trial, silent, monkeypatch, how, when):
+    clock(trial, monkeypatch, at(when))
+    before = trial.ROUTING.read_bytes(), sorted(trial.QUEUE.glob("*"))
+    with pytest.raises(SystemExit, match="NOT STARTED: held back for .*premarket"):
+        getattr(trial, how)()
+    assert silent == [] and before == (trial.ROUTING.read_bytes(), sorted(trial.QUEUE.glob("*")))
+    clock(trial, monkeypatch, at("06:30"))
+    trial.slot_free()                                                              # half an hour before, and again after it, a start is free
+    clock(trial, monkeypatch, at("07:15"))
+    trial.slot_free()
+
+
+def test_a_wait_that_ends_inside_a_slot_starts_no_second_run(trial, silent, tmp_path, monkeypatch):
+    monkeypatch.setattr(trial, "QUEUE", tmp_path)
+    monkeypatch.setattr(trial, "LIMITS", {**trial.LIMITS, "stop": "2099-01-01T00:00:00+05:30"})
+    (tmp_path / f"{trial.REQUEST}.json").write_text(json.dumps({"status": "pending", "note": ""}))
+    clock(trial, monkeypatch, at("06:30"), at("06:50"))                            # free at the start, taken before the run
+    with pytest.raises(SystemExit, match="held back"):
+        trial.runs_of(1, 1)
+    assert not any("studio_run.sh" in str(x) for x in silent) and "hold" not in silent
+
+
+def test_the_workflow_reaches_no_provider_before_the_slot_is_asked():
+    steps = (Path(__file__).resolve().parents[1] / "studio/benchmarks/creative-trial/start-workflow.yml").read_text().split("- name:")
+    first = next(i for i, s in enumerate(steps) if "build.py" in s)
+    assert "build.py setup" in steps[first] and "continue-on-error" not in steps[first]
+    assert not any(k in s for s in steps[:first] for k in ("DEEPSEEK_API_KEY", "SEEDANCE_API_KEYS", "CLAUDE_TOKEN", "OAUTH_SECRET"))
