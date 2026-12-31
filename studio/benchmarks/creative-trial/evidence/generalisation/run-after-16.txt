@@ -1,0 +1,22 @@
+deal     merger-news-itc-infotech-acquires   damaged HELD   true passes
+deal     merger-news-itc-infotech-acquires   damaged HELD   true passes
+deal     hfcl-board-approves-demerger-epc    damaged HELD   true passes
+deal     tips-films-jump-4-promoters         damaged HELD   true passes
+deal     pm-lead-4                           damaged HELD   true passes
+fraud    trial:evening-2026-12-29-v4         damaged HELD   true passes
+fraud    trial:evening-2026-12-29-v4         damaged HELD   true passes
+fraud    trial:evening-2026-12-29-v4         damaged HELD   true passes
+tax      trial:midday-2026-12-30-v2          damaged HELD   true passes
+tax      trial:midday-2026-12-30-v2          damaged HELD   true FALSE ALARM
+      ALARM: ₹23541crore is the figure for FY26: this line leaves that out
+      ALARM: ₹34519crore is the figure for FY25: this line leaves that out
+tax      menutmp-gst                         damaged HELD   true passes
+tax      menutmp-gst                         damaged HELD   true passes
+forecast trial:evening-2026-12-29-v2         damaged HELD   true passes
+forecast trial:evening-2026-12-29-v2         damaged HELD   true passes
+forecast trial:evening-2026-12-29-v2         damaged HELD   true passes
+forecast msedcl-ipo-mc                       damaged HELD   true passes
+forecast postmarket-2026-12-16-lead5         damaged HELD   true passes
+forecast india-bonds-ride-treasury-rally     damaged HELD   true passes
+forecast menu-cand-batsmart-2026-12-21       damaged HELD   true passes
+{'deal': '5/5 damaged held, 0 false alarms', 'fraud': '3/3 damaged held, 0 false alarms', 'tax': '4/4 damaged held, 1 false alarms', 'forecast': '7/7 damaged held, 0 false alarms'}

@@ -15,6 +15,7 @@ sys.path.append(str(SETS))
 import cases  # noqa: E402
 import cases2  # noqa: E402
 import cases3  # noqa: E402
+import cases4  # noqa: E402
 import fact_pack  # noqa: E402
 import status_words as Z  # noqa: E402
 import story_line as L  # noqa: E402
@@ -28,7 +29,7 @@ def held(line, src):
     return [x for _, x in L.faults({"slides": [{"type": "cover", "title": "x"}, s, {"type": "end", "line": "Follow"}]}, [src])]
 
 
-HERE = [c for c in [*cases.CASES, *cases2.CASES, *cases3.CASES] if not c[1].startswith("trial:")]
+HERE = [c for c in [*cases.CASES, *cases2.CASES, *cases3.CASES, *cases4.CASES] if not c[1].startswith("trial:")]
 
 
 def test_the_sets_are_the_frozen_ones():
@@ -118,12 +119,41 @@ def test_a_balance_never_proves_a_repayment_in_any_order(article):
 
 
 def test_only_the_same_act_by_the_same_company_of_the_same_thing_proves_it():
-    for x in CLAIMS:
+    for x in CLAIMS[1:]:
         assert not moves(x, *JIO, PAID) and not moves(x, PAID, *JIO), x
         assert moves(x, *JIO, "Adani Power cleared ₹8,800 crore of debt on 5 October."), x
         assert moves(x, *JIO, "Reliance raised ₹8,800 crore on 5 October."), x
     assert moves("Reliance cleared ₹8,800 crore of debt.", *JIO, "Reliance paid ₹8,800 crore of dividends.")
     assert moves("Reliance cleared ₹8,800 crore of debt in FY26.", *JIO, "Reliance cleared ₹8,800 crore of debt in FY21.")
+
+
+# ------------------------------------------------------------------ the money it was done with (E-700)
+FROM_IPO = [CLAIMS[0], "Reliance used the Jio IPO to clear ₹8,800 crore of debt.", "Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt.", "Jio IPO money cleared ₹8,800 crore of Reliance debt.",
+            "Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it."]
+
+
+@pytest.mark.parametrize("ok,article", [
+    (0, [PAID]), (0, ["The Jio IPO is planned to fund the repayment.", PAID]), (0, [PAID, "The Jio IPO is expected to pay for it."]), (0, [PAID[:-1] + " with a loan from State Bank."]),
+    (0, [PAID[:-1] + ", before the Jio IPO."]), (0, ["Reliance, which plans the Jio IPO, cleared the ₹8,800 crore of debt on 5 October."]), (0, [PAID[:-1] + " with bank loans and not with the Jio IPO."]),
+    (1, [PAID[:-1] + " with the proceeds of the Jio IPO."]), (1, ["Proceeds of the Jio IPO repaid the ₹8,800 crore of Reliance debt."]), (1, ["Reliance used the Jio IPO proceeds to repay the ₹8,800 crore of debt."]),
+])
+def test_where_the_money_came_from_needs_the_same_finished_act(ok, article):
+    for whole in ([*JIO, *article], [*article, *JIO], [*article, *JIO[::-1]]):
+        assert not moves("Reliance cleared ₹8,800 crore of debt.", *whole)          # the repayment alone stays tellable in all of them
+        for x in FROM_IPO:
+            assert bool(moves(x, *whole)) != bool(ok), (x, whole)
+
+
+def test_the_writer_is_shown_the_words_as_written():
+    assert "used the Jio IPO to clear" in moves(FROM_IPO[1], *JIO, PAID)[0][1]
+
+
+@pytest.mark.parametrize("ok,when", [(1, "Q1 FY26"), (1, "FY26"), (1, "the first quarter of FY26"), (0, "Q2 FY26"), (0, "Q1 FY25"), (0, "FY25"), (0, "Q1 FY27")])
+def test_a_period_is_the_acts_own_and_exact(ok, when):
+    a, b = "Alpha Mills repaid ₹500 crore of debt in Q1 FY26.", "Alpha Mills repaid ₹900 crore of debt in Q2 FY26."
+    one = "Alpha Mills repaid ₹500 crore of debt in Q1 FY26 and ₹900 crore of debt in Q2 FY26."
+    for src in ([a, b], [b, a], [one]):
+        assert bool(moves(f"Alpha Mills repaid ₹500 crore of debt in {when}.", "2026-12-01\n\nAlpha Mills makes cloth.", *src)) != bool(ok), (when, src)
 
 
 def test_the_sum_beside_a_finished_one_is_not_finished():
@@ -152,4 +182,5 @@ A, B = "Private insurers set aside more per third-party claim", "Yet across all 
 ], ids=["year on the reserves", "the same in one sentence", "an unrelated row", "an unrelated sentence", "a label with two years", "a row's own year", "a year not in the article", "a year below 100%", "year on the ratio",
         "each its own", "common, in front", "common, below", "common, over rows"])
 def test_the_ratio_carries_its_own_year(ok, s):
-    assert (not L.joined({"slides": [{"type": "cover", "title": "x"}, s]}, [RBI])) == bool(ok)
+    spec = {"slides": [{"type": "cover", "title": "x"}, s]}
+    assert (not L.joined(spec, [RBI]) and not L.misread(spec, [RBI])) == bool(ok)

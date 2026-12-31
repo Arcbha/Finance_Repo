@@ -1,0 +1,28 @@
+in order {(0, 'FY26'): 110.3, (0, 'FY22'): 93.2, (1, 'FY26'): 74.0, (1, 'FY22'): 74.0}
+OK  held   Private insurers' claims exceeded premium in FY26. | ceeded premium in FY26.”: the article has 74% for private ones in FY26: say whose claims and which year, or leave it out
+OK  held   Private insurers' claims exceeded premium in FY22. | ceeded premium in FY22.”: the article has 74% for private ones in FY22: say whose claims and which year, or leave it out
+OK  passes State-run insurers' claims exceeded premium in FY26. | 
+OK  held   State-run insurers' claims exceeded premium in FY22. | ed premium in FY22.”: the article has 93.2% for state-run ones in FY22: say whose claims and which year, or leave it out
+OK  held   Insurers' motor claims exceeded premium in FY26. | le has 110.3% for state-run ones in FY26, 74% for private ones in FY26: say whose claims and which year, or leave it out
+OK  passes Private insurers' claims stayed below premium in FY26. | 
+OK  held   State-run insurers' claims stayed below premium in FY26. | w premium in FY26.”: the article has 110.3% for state-run ones in FY26: say whose claims and which year, or leave it out
+OK  passes State-run insurers' claims exceeded premium in FY26, while private insurers stayed below premium in FY26. | 
+OK  held   State-run insurers' claims stayed below premium in FY26, while private insurers exceeded premium in FY26. | ow premium in FY26”: the article has 110.3% for state-run ones in FY26: say whose claims and which year, or leave it out
+OK  held   Private insurers' claims exceeded premium. | article has 74% for private ones in FY22, 74% for private ones in FY26: say whose claims and which year, or leave it out
+OK  held   State-run insurers' claims ratio fell between FY22 and FY26. | “State-run insurers' claims ratio fell between FY22 and FY26.”: the article has 93.2% and then 110.3% for state-run ones
+OK  passes State-run insurers' claims ratio rose between FY22 and FY26. | 
+OK  held   Private insurers' claims ratio rose between FY22 and FY26. | “Private insurers' claims ratio rose between FY22 and FY26.”: the article has 74% and then 74% for private ones
+reversed {(0, 'FY26'): 110.3, (0, 'FY22'): 93.2, (1, 'FY26'): 74.0, (1, 'FY22'): 74.0}
+OK  held   Private insurers' claims exceeded premium in FY26. | ceeded premium in FY26.”: the article has 74% for private ones in FY26: say whose claims and which year, or leave it out
+OK  held   Private insurers' claims exceeded premium in FY22. | ceeded premium in FY22.”: the article has 74% for private ones in FY22: say whose claims and which year, or leave it out
+OK  passes State-run insurers' claims exceeded premium in FY26. | 
+OK  held   State-run insurers' claims exceeded premium in FY22. | ed premium in FY22.”: the article has 93.2% for state-run ones in FY22: say whose claims and which year, or leave it out
+OK  held   Insurers' motor claims exceeded premium in FY26. | le has 110.3% for state-run ones in FY26, 74% for private ones in FY26: say whose claims and which year, or leave it out
+OK  passes Private insurers' claims stayed below premium in FY26. | 
+OK  held   State-run insurers' claims stayed below premium in FY26. | w premium in FY26.”: the article has 110.3% for state-run ones in FY26: say whose claims and which year, or leave it out
+OK  passes State-run insurers' claims exceeded premium in FY26, while private insurers stayed below premium in FY26. | 
+OK  held   State-run insurers' claims stayed below premium in FY26, while private insurers exceeded premium in FY26. | ow premium in FY26”: the article has 110.3% for state-run ones in FY26: say whose claims and which year, or leave it out
+OK  held   Private insurers' claims exceeded premium. | article has 74% for private ones in FY22, 74% for private ones in FY26: say whose claims and which year, or leave it out
+OK  held   State-run insurers' claims ratio fell between FY22 and FY26. | “State-run insurers' claims ratio fell between FY22 and FY26.”: the article has 93.2% and then 110.3% for state-run ones
+OK  passes State-run insurers' claims ratio rose between FY22 and FY26. | 
+OK  held   Private insurers' claims ratio rose between FY22 and FY26. | “Private insurers' claims ratio rose between FY22 and FY26.”: the article has 74% and then 74% for private ones

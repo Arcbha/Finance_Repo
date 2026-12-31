@@ -381,3 +381,31 @@ def test_a_gesture_seen_again_and_a_post_without_a_record_are_both_named(monkeyp
     (tmp_path / "s.json").write_text(json.dumps({"posts": {k: {"phrases": [x]} for k, x in (("p", "two hands loosening tape on a ledger"), ("q", "hand holding a model plane"), ("r", "overhead hands sharing rice"))}}))
     line = D.scenes_line("x")
     assert "hand (3 of 3)" in line and "No record of what blank showed" in line and "ledger (" not in line
+
+
+# ------------------------------------------------------------------ a ratio belongs to its group and its year (E-701)
+@pytest.mark.parametrize("ok,x", [
+    (0, "Private insurers' claims exceeded premium in FY26."), (0, "Private insurers' claims exceeded premium in FY22."), (0, "Private insurers' claims exceeded premium."),
+    (1, "State-run insurers' claims exceeded premium in FY26."), (0, "State-run insurers' claims exceeded premium in FY22."), (0, "Insurers' motor claims exceeded premium in FY26."),
+    (1, "Private insurers' claims stayed below premium in FY26."), (0, "State-run insurers' claims stayed below premium in FY26."),
+    (1, "State-run insurers' claims exceeded premium in FY26, while private insurers stayed below premium in FY26."),
+    (0, "State-run insurers' claims stayed below premium in FY26, while private insurers exceeded premium in FY26."),
+    (1, "State-run insurers' claims ratio rose between FY22 and FY26."), (0, "State-run insurers' claims ratio fell between FY22 and FY26."), (0, "Private insurers' claims ratio rose between FY22 and FY26."),
+])
+def test_one_groups_ratio_never_hides_the_others(ok, x):
+    head, body = RATIO.split("\n\n")[0], RATIO.split("\n\n")[-1]
+    turned = body.split(". ")
+    for src in (RATIO, head + "\n\n" + ". ".join(y.rstrip(".") for y in reversed(turned)) + ".", RATIO.replace("Their motor claims", "Private insurers are smaller. State-run insurers' motor claims")):
+        got = L.misread({"slides": [{"type": "cover", "title": "x"}, {"heading": "H", "dek": x}]}, [src])
+        assert bool(got) != bool(ok), (x, L.by_group(L.sentences([src]), L.PAIRS[0]))
+
+
+def test_two_groups_in_another_trade_are_read_the_same_way():
+    src = "2026-12-01\n\nAt public sector insurers health claims were 104% of premium in FY26. At private insurers health claims were 88% of premium in FY26."
+    say = lambda x: L.misread({"slides": [{"type": "cover", "title": "x"}, {"heading": "H", "dek": x}]}, [src])  # noqa: E731
+    assert say("Private insurers' health claims exceeded premium in FY26.") and not say("Public sector insurers' health claims exceeded premium in FY26.") and not say("Private insurers' health claims stayed below premium in FY26.")
+
+
+def test_a_rows_last_cell_has_a_year_of_its_own():
+    row = lambda name, v, c: L.misread({"slides": [{"type": "cover", "title": "x"}, {"heading": "H", "rows": [{"name": name, "value": v, "change": c}]}]}, [RATIO])  # noqa: E731
+    assert not row("State-run insurers, FY26", "Claims exceeded premium", "93.2% in FY22") and row("Private insurers, FY26", "Claims exceeded premium", "93.2% in FY22") and row("State-run insurers", "Claims exceeded premium", "FY22")

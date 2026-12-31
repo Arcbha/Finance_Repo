@@ -1,0 +1,27 @@
+means    urban-company-jump-8-record         damaged HELD   true passes
+      damaged: “Urban Company raised ₹2,500 crore through its IPO”: the article says that 2500crore was raised, and not that it was done with or through “its IPO”
+      damaged: “Urban Company raised ₹2,500 crore through its IPO”: the article says that 2500crore was raised, and not that it was done with or through “its IPO”
+means    govt-sees-1-5-trillion              damaged HELD   true passes
+      damaged: “The government mobilised ₹45,306 crore in FY26 through higher taxes”: the article says that 45306crore was mobilised, and not that it was done with or through “higher ta
+      damaged: “The government mobilised ₹45,306 crore in FY26 through higher taxes”: the article says that 45306crore was mobilised, and not that it was done with or through “higher ta
+means    govt-eyes-1-5-trn                   damaged HELD   true passes
+      damaged: “The government has received ₹7,912 crore from oil companies”: the article says that 7912crore was received, and not that it was done with or through “oil companies”
+      damaged: “The government has received ₹7,912 crore from oil companies”: the article says that 7912crore was received, and not that it was done with or through “oil companies”
+means    premarket-2026-12-17                damaged HELD   true passes
+      damaged: “Promoters sold Sansera shares worth ₹1,660 crore through a rights issu”: the article says that 1660crore was sold, and not that it was done with or through “a rights iss
+      damaged: “Promoters sold Sansera shares worth ₹1,660 crore through a rights issu”: the article says that 1660crore was sold, and not that it was done with or through “a rights iss
+means    govt-sees-1-5-trillion              damaged HELD   true passes
+      damaged: “October 2026”: the article gives October 2026 of another matter only, so the year is a guess here
+      damaged: “₹30,188 crore was raised through the LIC share sale”: the article says that 30188crore was raised, and not that it was done with or through “the LIC share sale”
+      damaged: “₹30,188 crore was raised through the LIC share sale”: the article says that 30188crore was raised, and not that it was done with or through “the LIC share sale”
+period   govt-eyes-1-5-trn                   damaged HELD   true passes
+      damaged: ₹78438crore is the figure for FY26: this line leaves that out
+      damaged: “The Centre received ₹78,438 crore in dividends in FY25”: the article gives 78438crore, and nowhere says that it was received: say what the article says of it
+      damaged: “The Centre received ₹78,438 crore in dividends in FY25”: the article gives 78438crore, and nowhere says that it was received: say what the article says of it
+period   govt-sees-1-5-trillion              damaged HELD   true passes
+      damaged: “The first public InvIT mobilised around ₹9,000 crore in Q1 FY26”: the article gives 9000crore, and nowhere says that it was mobilised: say what the article says of it
+      damaged: “The first public InvIT mobilised around ₹9,000 crore in Q1 FY26”: the article gives 9000crore, and nowhere says that it was mobilised: say what the article says of it
+period   midday-2026-12-12-s3                damaged HELD   true passes
+      damaged: “The government raised around ₹55,700 crore in Q3 FY27”: the article gives 55700crore, and nowhere says that it was raised: say what the article says of it
+      damaged: “The government raised around ₹55,700 crore in Q3 FY27”: the article gives 55700crore, and nowhere says that it was raised: say what the article says of it
+{'means': '5/5 damaged held, 0 false alarms', 'period': '3/3 damaged held, 0 false alarms'}

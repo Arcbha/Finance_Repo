@@ -27,3 +27,15 @@ told as fact in `menutmp-jio`. `trace.txt` takes the bank fraud story through a 
 `cases3.py` also holds the two lines that were held for a missing year, with the year: both pass, their damaged twins are held. The first version of the rule also held true lines on nine saved posts; it was
 corrected on those, so the saved posts no longer count as unseen. `scale-15.txt`: every saved article's own sentences, and its planned acts put into the past by code. `trace-repeated-amount.txt`: the Jio line
 through retry and fallback. `ratio-years.txt`: fourteen cases of whose year it is.
+
+## Revision 16: the money it was done with, the exact period, the right group
+
+| | damaged lines held | true lines held |
+|---|---|---|
+| fourth set (`cases4.py`, frozen first), before the rules (`run4-0-before.txt`) | 2 of 8 | 0 of 8 |
+| fourth set, first version of the rules (`run4-1-first.txt`) | 8 of 8 | 0 of 8 |
+| fourth set, now (`run4-after-16.txt`) | 8 of 8 | 0 of 8 |
+
+First, second and third set: unchanged (`run*-after-16.txt`). `funding.txt`: the repayment and the money behind it, in both orders of the article. `groups.txt`: state-run and private insurers against premium, in
+both orders. `trace-funding-and-groups.txt`: both through retry and fallback, with Urban Company as the unrelated story. The first version held one true line on a saved post ("this calendar year" beside another
+year); it was corrected on that, so the saved posts are not unseen.

@@ -4541,3 +4541,12 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-699 · 2026-12-31 · Any year on the slide dated the ratio
 - Cause: the comparison check looked for a year anywhere on the slide, so the reserves' year or another row's stood in for the ratio's.
 - Rule: the year stands in the ratio's own clause or row, or in a label the whole comparison shares, with one period. A year the article does not give this ratio for, or one in which it was below 100% under "exceeded", is held. Check: engine/story_line.py ratio_years, engine/test_status_words.py.
+
+## E-700 · 2026-12-31 · A confirmed repayment let through a planned source of the money
+- Symptom: "Reliance cleared ₹8,800 crore of debt with the Jio IPO money" passed once the article said that the debt was cleared, although the IPO was only planned to pay for it.
+- Cause: the check asked if the act was done and never with what.
+- Rule: what an act was done with, through or because of stands only where the same finished act says so. A plan, another source or a bare mention ("before the IPO") is no proof; the act alone stays tellable. Check: engine/status_words.py linked, engine/test_status_words.py.
+
+## E-701 · 2026-12-31 · One group's 110.3% hid the other's 74%, and Q1 FY26 passed as Q2 FY26
+- Cause: ratios were pooled by year, and any shared piece of a date counted as the same period.
+- Rule: a ratio is read for its group and its year, in both directions; a line that names no group is held where the groups differ. Quarter, month and year are each held against their own kind. Check: engine/story_line.py misread, engine/status_words.py same_time, engine/test_story_line.py, engine/test_status_words.py.

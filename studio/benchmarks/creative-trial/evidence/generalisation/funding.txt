@@ -1,0 +1,63 @@
+in order
+OK  passes repayment alone | Reliance cleared ₹8,800 crore of debt. | 
+OK  passes planned funding, confirmed repayment | Reliance cleared ₹8,800 crore of debt. | 
+OK  passes conflicting funding | Reliance cleared ₹8,800 crore of debt. | 
+OK  passes funding confirmed | Reliance cleared ₹8,800 crore of debt. | 
+OK  passes funding confirmed in the next sentence | Reliance cleared ₹8,800 crore of debt. | 
+OK  held   repayment alone | Reliance cleared ₹8,800 crore of debt with the Jio IPO money. | s that 8800crore was cleared, and not that it was done with or through “the Jio IPO money”
+OK  held   planned funding, confirmed repayment | Reliance cleared ₹8,800 crore of debt with the Jio IPO money. | s that 8800crore was cleared, and not that it was done with or through “the Jio IPO money”
+OK  held   conflicting funding | Reliance cleared ₹8,800 crore of debt with the Jio IPO money. | s that 8800crore was cleared, and not that it was done with or through “the Jio IPO money”
+OK  passes funding confirmed | Reliance cleared ₹8,800 crore of debt with the Jio IPO money. | 
+OK  passes funding confirmed in the next sentence | Reliance cleared ₹8,800 crore of debt with the Jio IPO money. | 
+OK  held   repayment alone | Reliance used the Jio IPO to clear ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  held   planned funding, confirmed repayment | Reliance used the Jio IPO to clear ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  held   conflicting funding | Reliance used the Jio IPO to clear ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  passes funding confirmed | Reliance used the Jio IPO to clear ₹8,800 crore of debt. | 
+OK  passes funding confirmed in the next sentence | Reliance used the Jio IPO to clear ₹8,800 crore of debt. | 
+OK  held   repayment alone | Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  held   planned funding, confirmed repayment | Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  held   conflicting funding | Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  passes funding confirmed | Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt. | 
+OK  passes funding confirmed in the next sentence | Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt. | 
+OK  held   repayment alone | Jio IPO money cleared ₹8,800 crore of Reliance debt. |  says that 8800crore was cleared, and not that it was done with or through “Jio IPO money”
+OK  held   planned funding, confirmed repayment | Jio IPO money cleared ₹8,800 crore of Reliance debt. |  says that 8800crore was cleared, and not that it was done with or through “Jio IPO money”
+OK  held   conflicting funding | Jio IPO money cleared ₹8,800 crore of Reliance debt. |  says that 8800crore was cleared, and not that it was done with or through “Jio IPO money”
+OK  passes funding confirmed | Jio IPO money cleared ₹8,800 crore of Reliance debt. | 
+OK  passes funding confirmed in the next sentence | Jio IPO money cleared ₹8,800 crore of Reliance debt. | 
+OK  held   repayment alone | Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it. | le says that 8800crore was cleared, and not that it was done with or through “The Jio IPO”
+OK  held   planned funding, confirmed repayment | Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it. | le says that 8800crore was cleared, and not that it was done with or through “The Jio IPO”
+OK  held   conflicting funding | Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it. | le says that 8800crore was cleared, and not that it was done with or through “The Jio IPO”
+OK  passes funding confirmed | Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it. | 
+OK  passes funding confirmed in the next sentence | Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it. | 
+reversed
+OK  passes repayment alone | Reliance cleared ₹8,800 crore of debt. | 
+OK  passes planned funding, confirmed repayment | Reliance cleared ₹8,800 crore of debt. | 
+OK  passes conflicting funding | Reliance cleared ₹8,800 crore of debt. | 
+OK  passes funding confirmed | Reliance cleared ₹8,800 crore of debt. | 
+OK  held   repayment alone | Reliance cleared ₹8,800 crore of debt with the Jio IPO money. | s that 8800crore was cleared, and not that it was done with or through “the Jio IPO money”
+OK  held   planned funding, confirmed repayment | Reliance cleared ₹8,800 crore of debt with the Jio IPO money. | s that 8800crore was cleared, and not that it was done with or through “the Jio IPO money”
+OK  held   conflicting funding | Reliance cleared ₹8,800 crore of debt with the Jio IPO money. | s that 8800crore was cleared, and not that it was done with or through “the Jio IPO money”
+OK  passes funding confirmed | Reliance cleared ₹8,800 crore of debt with the Jio IPO money. | 
+OK  held   repayment alone | Reliance used the Jio IPO to clear ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  held   planned funding, confirmed repayment | Reliance used the Jio IPO to clear ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  held   conflicting funding | Reliance used the Jio IPO to clear ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  passes funding confirmed | Reliance used the Jio IPO to clear ₹8,800 crore of debt. | 
+OK  held   repayment alone | Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  held   planned funding, confirmed repayment | Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  held   conflicting funding | Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt. | le says that 8800crore was cleared, and not that it was done with or through “the Jio IPO”
+OK  passes funding confirmed | Thanks to the Jio IPO, Reliance cleared ₹8,800 crore of debt. | 
+OK  held   repayment alone | Jio IPO money cleared ₹8,800 crore of Reliance debt. |  says that 8800crore was cleared, and not that it was done with or through “Jio IPO money”
+OK  held   planned funding, confirmed repayment | Jio IPO money cleared ₹8,800 crore of Reliance debt. |  says that 8800crore was cleared, and not that it was done with or through “Jio IPO money”
+OK  held   conflicting funding | Jio IPO money cleared ₹8,800 crore of Reliance debt. |  says that 8800crore was cleared, and not that it was done with or through “Jio IPO money”
+OK  passes funding confirmed | Jio IPO money cleared ₹8,800 crore of Reliance debt. | 
+OK  held   repayment alone | Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it. | le says that 8800crore was cleared, and not that it was done with or through “The Jio IPO”
+OK  held   planned funding, confirmed repayment | Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it. | le says that 8800crore was cleared, and not that it was done with or through “The Jio IPO”
+OK  held   conflicting funding | Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it. | le says that 8800crore was cleared, and not that it was done with or through “The Jio IPO”
+OK  passes funding confirmed | Reliance cleared ₹8,800 crore of debt. The Jio IPO paid for it. | 
+OK  held   Reliance cleared the ₹8,800 crore of debt on 5 October, before the Jio IPO.
+OK  held   Reliance, which plans the Jio IPO, cleared the ₹8,800 crore of debt on 5 October.
+OK  held   Reliance cleared the ₹8,800 crore of debt on 5 October with bank loans and not with the Jio IPO.
+OK  held   Reliance cleared the ₹8,800 crore of debt on 5 October, ahead of the Jio IPO.
+OK  passes Reliance cleared the ₹8,800 crore of debt on 5 October using net proceeds of the Jio Platforms IPO.
+OK  passes Proceeds of the Jio IPO repaid the ₹8,800 crore of Reliance debt.
+OK  passes Reliance used the Jio IPO proceeds to repay the ₹8,800 crore of debt.

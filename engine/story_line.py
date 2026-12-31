@@ -422,6 +422,60 @@ def ratio_years(b, said):
     return set()
 
 
+UNDER = re.compile(r"(?i)\b(?:(?:below|under|less than|lower than|short of|within)(?: the| their)?(?: [a-z]+)? premiums?)\b")
+UP, DOWN = re.compile(r"(?i)\b(?:rose|risen|climbed|jumped|increased|grew|worsened|went up)\b"), re.compile(r"(?i)\b(?:fell|fallen|dropped|declined|eased|decreased|improved|went down)\b")
+
+
+def by_group(said, pair):
+    """{(group, year): the ratio in %}, read a clause at a time, so that one group's 110.3% never stands for the other's 74% (E-701)"""
+    own, out = owners(said, pair), {}
+    for y in said:
+        if WIDE.search(y):
+            named, alone = groups(y, pair), owners([y], pair)          # "Their claims rose to 110.3% …, while the ratio at private insurers remained at 74%": whoever they are, they are the other group
+            for f, years in periods(y).items():
+                other = 1 - next(iter(named)) if len(named) == 1 and re.search(r"\b(?:Their|They)\b", y) and TURN.search(y) else own.get(f)
+                g = alone.get(f, other)
+                if f.endswith("%") and g is not None:
+                    out.update({(g, k): float(re.sub(r"[^\d.]", "", f)) for k in years})
+    return out
+
+
+def misread(spec, sources, pack=None, by=None):
+    """→ [(slide, why)]: a ratio told in words ("private insurers' claims exceeded premium in FY26") against the figure the article gives that very group in that year, and against its own year
+    before when the words say that it rose or fell. A line that names no group is held where the groups lie on both sides of 100%"""
+    from deal_words import own_articles
+    out = []
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        own = sentences(own_articles(s, sources, pack, by))
+        said = list(dict.fromkeys(y for k, _, x in texts(s) if k != "rows" for y in SENT.split(x) if y.strip())) + [
+            " ".join(str(r.get(c) or "") for c in ("name", "value", *([] if years_of(f"{r.get('name')} {r.get('value')}") else ["change"]))) for r in s.get("rows") or [] if isinstance(r, dict)]          # "FY26 | above premium | 93.2% in FY22": the last cell has a year of its own
+        top = [y for k in ("title", "heading", "dek", "sub") for y in SENT.split(str(s.get(k) or ""))]
+        for pair in PAIRS:
+            got = by_group(own, pair)
+            if not got:
+                continue
+            for x in said:
+                for part in PARTS_OF.split(x):
+                    over, under = OVER.search(part), UNDER.search(part)
+                    if not (over or under) and not (WIDE.search(part) and (UP.search(part) or DOWN.search(part))) or re.search(r"(?i)\bnot\b|n[’']t\b|\?", part):
+                        continue
+                    years, who = ratio_years(part, said), groups(part, pair)
+                    if not who and (lead := next((y for y in top if y != x and WIDE.search(y) and len(groups(y, pair)) == 1 and re.search(r"\d%", y)), None)):          # "State-run claims reached 110.3% of premium in FY26. Claims alone exceeded premium there."
+                        who, years = groups(lead, pair), years or years_of(lead)
+                    mine = {k: v for k, v in got.items() if (not who or k[0] in who) and (not years or k[1] in years)}
+                    if over and any(v <= 100 for v in mine.values()) or under and any(v >= 100 for v in mine.values()):
+                        out.append((n, f"“{part.strip()[:70]}”: the article has " + ", ".join(f"{v:g}% for {pair_name(pair, g)} in {k}" for (g, k), v in sorted(mine.items())) + ": say whose claims and which year, or leave it out"))
+                    for g in who if len(who) == 1 and WIDE.search(part) else ():
+                        run = [v for (h, _), v in sorted(got.items()) if h == g]
+                        if len(run) == 2 and (UP.search(part) and run[1] <= run[0] or DOWN.search(part) and run[1] >= run[0]):
+                            out.append((n, f"“{part.strip()[:70]}”: the article has {run[0]:g}% and then {run[1]:g}% for {pair_name(pair, g)}"))
+    return list(dict.fromkeys(out))
+
+
+def pair_name(pair, g):
+    return {0: "state-run ones", 1: "private ones"}[g] if pair is PAIRS[0] else ("death claims", "injury claims")[g]
+
+
 def joined(spec, sources, extra=None, pack=None, by=None):
     """→ [(slide, why)]: "Private insurers keep more per claim, yet state-run insurers' claims exceed premium." sets money put aside for third-party claims beside a ratio of all motor
     claims, with neither named and no year, and "keep more" reads as profit. The comparison is read over the whole slide, also when its halves stand in the headline and the second line, in
@@ -448,9 +502,6 @@ def joined(spec, sources, extra=None, pack=None, by=None):
             got_in = ratio_years(b, said)
             if ratios and got_in and not got_in & set().union(*map(years_of, ratios)) and any(map(years_of, ratios)):
                 out.append((n, f"“{b[:60]}”: the article gives this ratio for no such year ({', '.join(sorted(got_in))})"))
-            of = [float(re.sub(r"[^\d.]", "", f)) for y in ratios for f, ys in periods(y).items() if f.endswith("%") and ys & got_in]
-            if OVER.search(b) and not re.search(r"(?i)\bnot\b|n[’']t\b", b) and of and max(of) <= 100:
-                out.append((n, f"“{b[:60]}”: in {', '.join(sorted(got_in))} the article has no such ratio above 100%"))
         if pairs:
             want = [w for w, ok in ((f"“{got[0]}” for the money set aside", got[0] in whole.lower()), ("that the ratio is of all of them", WIDER.search(whole)),
                                     ("the ratio's year", all(ratio_years(b, said) for _, b in pairs))) if not ok]
@@ -635,7 +686,7 @@ def faults(spec, sources, pack=None, by=None):
     the writer is told, and what is still open after its tries stays open (E-688)"""
     import status_words
     return [(n, x) for n, _, x in scoped(spec, sources)] + dated(spec, sources, pack, by) + [(n, f"“{x[:70]}”: the article says how many were resolved, not that fewer are left") for n, x in fell(spec, sources)] \
-        + [(n, x) for n, *_, x in undated(spec, sources, pack, by)] + unmeasured(spec, sources, pack, by) + swapped(spec, sources, pack, by) + unnamed(spec, sources) + whole_of(spec, sources) + joined(spec, sources, None, pack, by) + status_words.faults(spec, sources, pack, by)
+        + [(n, x) for n, *_, x in undated(spec, sources, pack, by)] + unmeasured(spec, sources, pack, by) + swapped(spec, sources, pack, by) + unnamed(spec, sources) + whole_of(spec, sources) + joined(spec, sources, None, pack, by) + misread(spec, sources, pack, by) + status_words.faults(spec, sources, pack, by)
 
 
 def attempt(spec, n, wrong, change):

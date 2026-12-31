@@ -58,6 +58,82 @@ NO_NAME = set("The This That These Those It Its They Their In On At By For From 
 TOLD = {"taken in": r"collections?|revenues?|receipts|raised|mobili[sz]ed|garnered", "raised": r"mobili[sz]ation|fund-?rais\w+|issuances?", "spent": r"expenditure|spending|outlays?|cost", "repaid": r"repayments?", "bought": r"purchases?|acquisition of", "sold": r"sales? of"}
 
 
+MONTHS = "January February March April May June July August September October November December".split()
+MONTH = "|".join(MONTHS)
+ORDER = {"first": 1, "second": 2, "third": 3, "fourth": 4}
+
+
+def spans(t):
+    """{"quarter": …, "month": …, "year": …} a text names, so that they can be held against each other. A financial year is the two calendar years it lies in; "July to September" is a quarter"""
+    out, x = {"quarter": set(), "month": set(), "year": set(), "fy": set()}, t
+    for m in re.finditer(rf"\b({MONTH})(?:\s?(?:-|–|to|through)\s?)({MONTH})\b", x):
+        if (MONTHS.index(m[2]) - MONTHS.index(m[1])) % 12 == 2 and MONTHS.index(m[1]) % 3 == 0:
+            out["quarter"].add((MONTHS.index(m[1]) // 3 + 3) % 4 + 1)
+            x = x.replace(m[0], " ")
+    out["quarter"] |= {int(q) for q in re.findall(r"\bQ([1-4])", x)} | {ORDER[q.lower()] for q in re.findall(r"(?i)\b(first|second|third|fourth)[- ]quarter\b", x)} | {(MONTHS.index(m) // 3 + 3) % 4 + 1 for m in re.findall(rf"\b({MONTH})[- ]quarter\b", x)}
+    out["month"] = {m[1] for m in re.finditer(rf"\b({MONTH})\b(?![- ]quarter)", x)}
+    out["fy"] = {int(y) for y in re.findall(r"FY ?(?:20)?(\d\d)(?!\d)", x)}
+    out["year"] = {int(y) for y in re.findall(r"\b(20\d\d)\b(?!-\d)", x)}
+    return out
+
+
+def same_time(x, y, near=""):
+    """may what y tells of its period stand for the period line x gives? Each kind is held against its own kind: Q1 FY26 is not Q2 FY26 although both say FY26. A quarter the article gives nowhere
+    near is not proven by the year alone"""
+    a, b = spans(x), spans(y)
+    around_it = spans(near)
+    now = re.search(r"(?i)\bthis (?:calendar |financial |fiscal )?(?:year|quarter|month)\b", y)          # "₹1.93 lakh crore this calendar year … than in 2025": the other year is the other sum's
+    for k in ("quarter", "month", "fy", "year"):
+        if not now and a[k] and b[k] and not a[k] & b[k]:
+            return False
+    if a["quarter"] and not b["quarter"]:
+        quarter = {(MONTHS.index(m) // 3 + 3) % 4 + 1 for m in b["month"]}
+        if not (quarter or around_it["quarter"]) & a["quarter"]:
+            return False
+    lies = lambda s: {y for f in s["fy"] for y in (1999 + f, 2000 + f)} or s["year"]  # noqa: E731
+    return not lies(a) or not lies(b) or bool(lies(a) & lies(b)) or bool(now)
+
+
+BY = re.compile(r"(?i)\b(?:with|using|from|through|via|out of|by (?:selling|using|issuing)|(?:funded|financed|paid for) (?:by|with|from)|thanks to|because of|due to|on the back of|after|following)\s+"
+                r"((?:(?!\b(?:in|on|at|during|for|and|while|but|as|to)\b)[^,;.]){3,70})")
+FUNDED = re.compile(r"(?i)^(?P<a>[^.;]{3,60}?) (?:paid for|funded|financed|covered) (?:it|this|that|the (?:repayment|debt|purchase|deal|loans?))\b|\b(?:money|funds|cash|payment|repayment|sum) (?:came|comes|was drawn|were drawn) from (?P<b>[^.;,]{3,60})")
+SPENT = re.compile(r"(?i)\b(?:used|uses|using|tapped|tapping|drew on|spent|put) (?P<a>[^,;.]{3,60}?) (?:to|towards?|into)\s*(?:\w+\s*)?$|^(?P<b>[^,;.]{3,60}? (?:money|proceeds|funds|cash|loans?))\s*(?:ha(?:s|ve|d) )?(?:fully |also )?$")          # "used the IPO to clear …", "IPO money cleared …"
+USED_TO = re.compile(r"(?i)\b(?:used|tapped|drew on) (?P<by>[^,;.]{3,60}?) to (?P<do>clear|repay|prepay|retire|settle|buy|acquire|raise|invest|pay)\b(?P<rest>(?:[^,;.]|[,.](?=\d))*)")
+PAST = {"buy": "bought", "pay": "paid", "repay": "repaid", "prepay": "prepaid", "raise": "raised", "retire": "retired", "acquire": "acquired", "settle": "settled", "clear": "cleared", "invest": "invested"}
+CAUSE = re.compile(r"(?i)\b(?:thanks to|because of|due to|on the back of|by (?:selling|using|issuing)|using|with|through|via)\s+([^,;.]{3,70})")
+PLAIN = set("money fund funds proceeds proceed cash net amount sum its their the new own help public higher lower more people investors investor".split())
+
+
+def backed(phrase, y):
+    """the article's clause y names the same means: every short name in capitals, and at least half of what else the phrase says"""
+    caps = {w for w in re.findall(r"\b[A-Z]{2,}[a-z]?\b", phrase)}
+    if any(not re.search(rf"\b{re.escape(w.rstrip('s'))}", y) for w in caps):
+        return False
+    want = {w for w in claims.stems(phrase) if w not in PLAIN and not re.fullmatch(r"[\d.,]+", w)}
+    return not want or 2 * len(want & claims.stems(y)) >= len(want)
+
+
+def linked(y, done):
+    """the words of the article's sentence y that say what the finished act was done with: "through a QIP", "in its IPO", "the IPO raised …", "₹2,500 crore QIP". A bare mention ("before the IPO",
+    "Reliance, which plans an IPO, …", "not with the IPO") is none"""
+    out = [y[m.end():m.end() + 80] for m in re.finditer(r"(?i)\b(?:with|using|from|through|via|out of|by|in (?:a|an|its|the|their)|thanks to|because of|due to|on the back of|after|following)\s", y)
+           if not re.search(r"(?i)\b(?:not|never|rather than|instead of|and not|without|help)\s*$", y[:m.start()])]
+    out = [re.split(r"(?i)\b(?:before|ahead of|and not|but not|not|rather than|instead of|while|whereas|which|who|despite|without)\b|[;,](?!\d)", w)[0] for w in out]
+    out += [m[1] for m in re.finditer(rf"(?i)(?:^|, |\band )([^,;]{{3,60}}?) (?:ha(?:s|ve|d) )?(?:{done})\b", y)] + re.findall(r"(?i)(?:crore|lakh|illion) ((?:[\w-]+ ?){1,4})", y)
+    return " · ".join(re.sub(r"(?i)\b(?:before|ahead of|despite|without|not)\b.*", "", w) for w in out)
+
+
+def plainly(x):
+    """"used the IPO to clear ₹8,800 crore of debt" says both that it was cleared and with what: read as "cleared ₹8,800 crore of debt with the IPO"."""
+    return USED_TO.sub(lambda m: f"{PAST[m['do'].lower()]}{m['rest'].rstrip()} with {m['by']}", x)
+
+
+def means(x, lead=""):
+    """what a line says an act was done with, through or because of, after its verb (x) or before it (lead); a date or another amount is none"""
+    first = [m["a"] or m["b"] for m in SPENT.finditer(lead)] or [m[1] for m in CAUSE.finditer(lead)]
+    return [w.strip() for w in first if not WHEN.match(w.strip()) and not re.match(r"[₹$€£\d]", w.strip())] + [m[1].strip() for m in BY.finditer(x) if not WHEN.match(m[1].strip()) and not re.match(r"(?:about |around )?[₹$€£\d]", m[1].strip()) and re.search(r"[a-z]{3}|[A-Z]{2}", m[1])]
+
+
 def names(x, article=""):
     """who a line speaks of. A word that is only capital because it opens the sentence ("Insurers raised …") is a name when the article writes it so in mid-sentence too"""
     return {re.sub(r"(?:'s|’s|s)$", "", m[0]).lower() for m in NAMED.finditer(x) if m[0] not in NO_NAME and not WHEN.fullmatch(m[0])
@@ -83,13 +159,16 @@ def proven(done, f, act, x, y, before="", after="", who=frozenset()):
     kinds = lambda t: {k for k, w in OBJECT.items() if re.search(rf"(?i)\b(?:{w})\b", t)}  # noqa: E731
     if kinds(x) and kinds(y) and not kinds(x) & kinds(y):
         return False
-    when = lambda t: {m[0].lower().replace(" ", "") for m in WHEN.finditer(t)}  # noqa: E731
-    return not when(x) or not when(y) or bool(re.search(r"(?i)\bthis (?:calendar |financial |fiscal )?(?:year|quarter|month)\b", y)) or bool(when(x) & when(y))
+    clause, i = around(y, at)
+    first = next((k for _, k in figures(clause) if k > i), len(clause))
+    period = clause[i:first] if any(spans(clause[i:first]).values()) else clause if any(spans(clause).values()) else y          # "₹5 crore in Q1 FY26 and ₹8 crore in Q2 FY26": each sum its own
+    return same_time(x, period, f"{before} {y} {after}")
 
 
 def of_moves(x, top, said):
     """an amount told as repaid, spent, raised, bought … that no sentence of the article tells as that. Every sentence with the amount is asked, in any order: one that only gives a balance
     neither proves nor excuses it → [why]"""
+    line, x, top, said = x, plainly(x), plainly(top), [plainly(y) for y in said]          # the writer is shown the words as written
     out, whole = [], " ".join(said)
     who = names(x, whole) or names(top, whole)
     sums = lambda t: [(f, i) for f, i in figures(t) if re.search(r"crore|lakh|illion", unit_of(f))]  # noqa: E731
@@ -106,8 +185,13 @@ def of_moves(x, top, said):
             if not m or "?" in x or AHEAD.search(part) or re.search(r"(?i)\bpropos\w+|\bagreed\b", part):
                 continue
             homes = [(y, said[i - 1] if i else "", said[i + 1] if i + 1 < len(said) else "") for i, y in enumerate(said) if any(g == f for g, _ in figures(y))]
-            if homes and not any(proven(done, f, act, x, y, b, c, who) for y, b, c in homes):
-                out.append(f"“{x[:70]}”: the article gives {f}, and nowhere says that it was {m[0].lower()}: say what the article says of it")
+            proofs = [(y, b, c) for y, b, c in homes if proven(done, f, act, x, y, b, c, who)]
+            told = [*means(part[m.end():], part[:m.start()]), *([] if at is None else [m2["a"] or m2["b"] for y in SENT.split(top) if y.rstrip(".") != x.rstrip(".") and (m2 := FUNDED.search(y))])]
+            for phrase in told if proofs else ():          # that it was done is told; with what, only where the same finished act says so. "The IPO is expected to pay for it" is no proof (E-700)
+                if not any(backed(phrase, linked(around(y, next(i for g, i in figures(y) if g == f))[0], f'{done}|{TOLD.get(act, done)}')) or (m2 := FUNDED.search(c)) and not AHEAD.search(c) and backed(phrase, c) for y, b, c in proofs):
+                    out.append(f"“{line[:70]}”: the article says that {f} was {m[0].lower()}, and not that it was done with or through “{phrase[:40]}”")
+            if homes and not proofs:
+                out.append(f"“{line[:70]}”: the article gives {f}, and nowhere says that it was {m[0].lower()}: say what the article says of it")
                 break
     return out
 
@@ -139,6 +223,7 @@ def around(text, i):
 
 def forecast(home, f):
     """True: the article tells this figure as to come; False: as a fact"""
+    home = re.sub(r", (?:which|who)\b[^,\d]*,", "", home)          # "Reliance, which plans the Jio IPO, cleared …": the plan is not of the act
     if re.match(r"(?:#|Headline:)", home) and re.search(r" to [a-z]{3,}", home):          # "CEPA to open Rs 4.65 lakh crore market"
         return True
     for g, i in figures(home):
