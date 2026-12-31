@@ -24,6 +24,6 @@ told as fact in `menutmp-jio`. `trace.txt` takes the bank fraud story through a 
 | first set, now (`run-after-15.txt`) | 19 of 19 | 1 of 19 |
 | second set, now (`run2-after-15.txt`) | 13 of 13 | 1 of 13 |
 
-`cases3.py` also holds the two lines that were held for a missing year, with the year: both pass, their damaged twins are held. The first version of the rule also held true lines on seven saved posts; it was
+`cases3.py` also holds the two lines that were held for a missing year, with the year: both pass, their damaged twins are held. The first version of the rule also held true lines on nine saved posts; it was
 corrected on those, so the saved posts no longer count as unseen. `scale-15.txt`: every saved article's own sentences, and its planned acts put into the past by code. `trace-repeated-amount.txt`: the Jio line
 through retry and fallback. `ratio-years.txt`: fourteen cases of whose year it is.
