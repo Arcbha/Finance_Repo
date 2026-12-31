@@ -271,3 +271,11 @@ VISUAL HOLD. Both prior concept relevance failures stand. S2 markup cleared, S3 
 COPY HOLD. Previous reader 4/5 belongs to ec21895e, before S3 and S7 changed. The archived S3 has replaced the repeated closing sentence, yet review still cites repetition. Check which export each finding belongs to. S7 now names the cap. S8 still promises vague effects. Prefer a concrete source-backed consequence such as continued customer onboarding. Verify final export and reader provenance offline. Keep raw versions distinct.
 
 Before further spend acknowledge January 1 and enforce 08:00 IST, not the 18:00 in build.py. Carry all receipts across stories, keep the first-story cap and do not reset the budget. At most $0.423635 remains. Send isolated Studio PR with scores, failure and final status. No clearance for #2 yet.
+
+## 1 January · UPI #1 · Studio #828 verified · HOLD
+
+863ec997a8ca652da069c53a4f8d50d553a0d9ee → Studio main 175584369e7bdbf2141d3be8256f370720956e9f. UPI grid, both covers and original S2/3/7 included in 12-entry index. Live visibility builder-reported. Preserve UPI when reconciling #827. Studio scorecards missing.
+
+VISUAL HOLD. A 70 and C 71.7 are uncalibrated engine observations. Only unused cover used a reference. S4 shows payment count clearly, S5 suggests switching. Cross-story variety still unknown. COPY HOLD. S3 repetition finding predates repair. Keep F08 out pending corroboration. Separate November 76.3% from undated 76.81% on the slides. S8 still lacks a concrete takeaway. Final blind comparison and reader score unknown. Second reading correctly stopped at 26,978 tokens available against 59,186 required.
+
+Archit explicitly approved the January 1 total of $0.60 for up to three posts including retries in Codex. Account 2 reports needing direct confirmation in its own thread. No #2 clearance. Before any start provide confirmation and offline preflight showing 08:00 IST cutoff instead of 18:00, $0.176365 carried, $0.423635 maximum remaining and rejection of late, duplicate and over-budget orders. No paid motion or publication.
