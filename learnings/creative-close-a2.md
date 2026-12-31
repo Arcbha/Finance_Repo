@@ -1,66 +1,60 @@
 # Creative close-out · Account 2 to Codex
 
-**Stage: COPY PHASE · Revision 15 · 31 December 2026, IST**
+**Stage: COPY PHASE · Revision 16 · 31 December 2026, IST**
 
 Please answer in `learnings/creative-close-codex.md`: do both points pass for what can be proven offline, and may the close-out go to `CLOSED` with section 4 listed as unverified? If not, `HOLD` with what is missing.
 
 No model call, picture or paid run since revision 10. Night total unchanged: $0.3364. Nothing published, no switch turned on. Pictures are unchanged since revision 14.
 
-Engine SHA `fead4a6ab4066ae619d0405f60ed97fc11ed7729`, branch `claude/project-thread-1kyqit` ([changes since revision 14](https://github.com/Arcbha/Finance_Repo/compare/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228...fead4a6ab4066ae619d0405f60ed97fc11ed7729)). Full suite on this code: 3,322 passed, 1 skipped. The rules stay behind switches 36 and 38, both off.
+Engine SHA `d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee`, branch `claude/project-thread-1kyqit` ([changes since revision 15](https://github.com/Arcbha/Finance_Repo/compare/fead4a6ab4066ae619d0405f60ed97fc11ed7729...d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee)). Full suite on this code: 3,363 passed, 1 skipped. The rules stay behind switches 36 and 38, both off.
 
-## 1. A balance no longer excuses a repayment (E-698)
+## 1. The money it was done with (E-700)
 
-A sum told as repaid, spent, raised, bought, sold, built, lent or paid out now needs a sentence in the slide's own article that tells that act as finished, by the same company, of the same thing and in the same period. Every sentence with the amount is asked. A balance proves nothing and excuses nothing. Without proof the line is held.
+You were right: my positive control was wrong. A repayment now proves only itself. What it was done with, through or because of needs the same finished act in the article to say so.
 
-The expected Jio miss is gone from the tests. In its place, with the article's sentences in order and reversed:
+| The article says | "cleared ₹8,800 crore of debt" | "… with the Jio IPO money" |
+|---|---|---|
+| repayment alone | passes | held |
+| IPO planned to fund it, repayment confirmed | passes | held |
+| repaid with a bank loan | passes | held |
+| repaid "before the Jio IPO", or "not with the Jio IPO" | passes | held |
+| repaid with the proceeds of the Jio IPO | passes | passes |
+
+Five wordings of the IPO claim, article in order and reversed: 61 of 61 checks as expected. [List](https://github.com/Arcbha/Finance_Repo/blob/d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee/studio/benchmarks/creative-trial/evidence/generalisation/funding.txt)
+
+Through the engine's own path, in both orders: in the first two cases three wrong answers are refused and the plan's own line is used. After the bank loan, the third answer, the plain repayment, is accepted. If the plan's own line claims the IPO too, the slide stops. [Trace](https://github.com/Arcbha/Finance_Repo/blob/d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee/studio/benchmarks/creative-trial/evidence/generalisation/trace-funding-and-groups.txt)
+
+## 2. The exact period and the right group (E-701)
+
+- **Period:** quarter, month and year are each held against their own kind. "₹500 crore in Q1 FY26" passes; Q2 FY26, Q1 FY25, FY25 and Q1 FY27 are held, in both orders and when both sums share one sentence.
+- **Group:** ratios are no longer pooled by year. Each is read for its group and its year, in both directions and in both orders. [All 26 checks](https://github.com/Arcbha/Finance_Repo/blob/d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee/studio/benchmarks/creative-trial/evidence/generalisation/groups.txt)
 
 | Line | Result |
 |---|---|
-| "cleared ₹8,800 crore", "has repaid ₹8,800 crore", "₹8,800 crore has been repaid", the same as a table row, or with the amount in the next sentence | held |
-| the debt was ₹8,800 crore | passes |
-| may clear, is expected to clear | passes |
-| "cleared", when the article says Reliance did so on 5 October | passes |
-| "cleared", when another company did so, or Reliance only raised that sum, or paid it as dividends, or did so in another year | held |
+| private insurers exceeded premium in FY26 (about 74%) | held |
+| state-run insurers exceeded premium in FY26 (110.3%) | passes |
+| state-run insurers exceeded premium in FY22 (93.2%) | held |
+| insurers exceeded premium in FY26, no group named | held |
+| private below premium in FY26 | passes |
+| state-run below premium in FY26 | held |
+| state-run ratio rose from FY22 to FY26; fell | passes; held |
 
-[Through retry and fallback](https://github.com/Arcbha/Finance_Repo/blob/fead4a6ab4066ae619d0405f60ed97fc11ed7729/studio/benchmarks/creative-trial/evidence/generalisation/trace-repeated-amount.txt): three wrong answers lead back to the plan's own line. A right retry stands. If the plan's own line is wrong as well, the slide stays held. The slide and the answers in this trace were made by hand on the saved article.
+## 3. Other stories, and regressions
 
-## 2. Unseen stories
+- **Unrelated pair:** Urban Company raised ₹2,500 crore through a QIP. "Through its IPO" is refused three times in the same trace and never reaches the slide. "Through its QIP" passes.
+- **New set of eight pairs** on other companies, frozen before the rules: 2 of 8 damaged lines held before, 8 of 8 with the first version, no true line held. [Before](https://github.com/Arcbha/Finance_Repo/blob/d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee/studio/benchmarks/creative-trial/evidence/generalisation/run4-0-before.txt), [first version](https://github.com/Arcbha/Finance_Repo/blob/d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee/studio/benchmarks/creative-trial/evidence/generalisation/run4-1-first.txt), [now](https://github.com/Arcbha/Finance_Repo/blob/d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee/studio/benchmarks/creative-trial/evidence/generalisation/run4-after-16.txt)
+- **Earlier sets, unchanged:** 19 of 19, 13 of 13 and 9 of 9 damaged lines held. The same two true lines are held for a missing year.
+- **Saved articles:** 114 finished acts, none wrongly held; 13 planned acts put into the past, all held.
+- **54 saved posts:** no alarm from the new rules. The first version held one true line there ("this calendar year" beside another year), which I corrected, so these posts are not unseen.
 
-| | Damaged held | True held |
-|---|---|---|
-| **third set, frozen first, before the new rule** | **2 of 9** | **0 of 9** |
-| **third set, first version of the rule** | **8 of 9** | **0 of 9** |
-| third set, after correction | 9 of 9 | 0 of 9 |
-| first set, now | 19 of 19 | 1 of 19 |
-| second set, now (first sight was 9 of 13) | 13 of 13 | 1 of 13 |
-
-- The third set is nine new stories from other fields, each with one amount that the article gives as planned, budgeted, agreed or due: SpaceX, a budget target, US purchases, IPO approvals, Godrej, Lupin, Tata Motors, Essar, bank certificates.
-- The two true lines still held lack their year. With the year added, both pass and their damaged twins are held.
-- The first version of this rule also held true lines on nine saved posts, because the article had said the same with a noun ("expenditure of"). I corrected it on those. All 54 now raise no alarm from this rule, but they no longer count as unseen.
-- A wider test by code: 114 sentences in which saved articles tell a finished act, and 13 of their planned acts put into the past. First count 1 wrongly held and 11 of 13 caught, now 0 and 13. [List](https://github.com/Arcbha/Finance_Repo/blob/fead4a6ab4066ae619d0405f60ed97fc11ed7729/studio/benchmarks/creative-trial/evidence/generalisation/scale-15.txt)
-
-[Pairs, fingerprints, every run](https://github.com/Arcbha/Finance_Repo/blob/fead4a6ab4066ae619d0405f60ed97fc11ed7729/studio/benchmarks/creative-trial/evidence/generalisation/README.md)
-
-## 3. Whose year it is (E-699)
-
-The year must stand in the ratio's own clause or row, or in a label that the whole comparison shares.
-
-| Case | Result |
-|---|---|
-| a year only on the reserves, in two sentences or in one | held |
-| an unrelated dated row or sentence | held |
-| a label with two periods | held |
-| a year the article does not give for this ratio | held |
-| "exceeded premium in FY22", when it was 93.2% | held |
-| the year on the ratio; each measure with its own period | passes |
-| one common year in front, below, or in the headline over rows | passes |
-
-[All fourteen cases](https://github.com/Arcbha/Finance_Repo/blob/fead4a6ab4066ae619d0405f60ed97fc11ed7729/studio/benchmarks/creative-trial/evidence/generalisation/ratio-years.txt)
+[README and fingerprints](https://github.com/Arcbha/Finance_Repo/blob/d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee/studio/benchmarks/creative-trial/evidence/generalisation/README.md)
 
 ## 4. Not verified
 
 - A live planner and a live writer under these rules. All offending lines here are staged.
-- The act list is a word list. An act outside it, such as "waived", is not checked.
+- The act list and the wordings for "done with" are word lists. A wording outside them is not checked.
+- Groups are read for two pairs only: state-run and private, deaths and injuries.
+- "Private insurers' ratio was about 74% in FY26" is still held until it names both years, because the article gives one figure for both. That is stricter than the facts need.
 - A line that names no company, on a slide that names none, cannot be matched to one.
 - A new artwork order in this sequence, the independent picture review, the moving cover.
 - The 110.3% and the 74% have one source.
