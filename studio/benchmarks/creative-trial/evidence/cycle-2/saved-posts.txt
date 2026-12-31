@@ -1,0 +1,19 @@
+evening-2026-12-30-v3 | STR (2, '“Paid more than premium”: the article compares claims with the premium earned and says nothing of what was paid out')
+evening-2026-12-30-v3 | STR (2, '“Paid less than they earned”: the article compares claims with the premium earned and says nothing of what was paid out')
+evening-2026-12-30-v3 | STR (5, '25.8% is the share held by “Claims pending for more than five years”: this line leaves that condition out')
+evening-2026-12-30-v3 | STR (5, '20% is the share held by “Claims pending for more than five years”: this line leaves that condition out')
+evening-2026-12-30-v3 | FAULT (4, 'these figures are about third-party claims only: say “third-party claims” once on this slide')
+evening-2026-12-30-v3 | FAULT (5, 'these figures are about third-party claims only: say “third-party claims” once on this slide')
+evening-2026-12-30-v3 | FAULT (6, 'these figures are about third-party claims only: say “third-party claims” once on this slide')
+evening-2026-12-30-v3 | NAME (2, 'every figure of this post comes from one report: name it here (Reserve Bank of India)')
+evening-2026-12-30-v3 | ORDER [1, 5, 6, 3, 4, 2, 7, 8]
+evening-2026-12-30-v3 | STR (2, '“Paid more than premium”: the article compares claims with the premium earned and says nothing of what was paid out')
+evening-2026-12-30-v3 | STR (2, '“Paid less than they earned”: the article compares claims with the premium earned and says nothing of what was paid out')
+evening-2026-12-30-v3 | STR (5, '25.8% is the share held by “Claims pending for more than five years”: this line leaves that condition out')
+evening-2026-12-30-v3 | STR (5, '20% is the share held by “Claims pending for more than five years”: this line leaves that condition out')
+evening-2026-12-30-v3 | FAULT (4, 'these figures are about third-party claims only: say “third-party claims” once on this slide')
+evening-2026-12-30-v3 | FAULT (5, 'these figures are about third-party claims only: say “third-party claims” once on this slide')
+evening-2026-12-30-v3 | FAULT (6, 'these figures are about third-party claims only: say “third-party claims” once on this slide')
+evening-2026-12-30-v3 | NAME (2, 'every figure of this post comes from one report: name it here (Reserve Bank of India)')
+evening-2026-12-30-v3 | ORDER [1, 5, 6, 3, 4, 2, 7, 8]
+posts 50

@@ -1844,7 +1844,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         for x in [*claims.onlookers(spec, None if not drawn else todo).values(), *claims.described_once(spec, None if not drawn else todo), *([] if drawn else claims.short_cells(spec))]:
             print(f"put right by code: {x}")
         for n in ask_nums:
-            for x in deal_words.mend(slug, spec, pack, [n]):                 # a pending deal, a ceiling (switch 38, E-662)
+            for x in deal_words.mend(slug, spec, pack, [n], lambda k: check_all(spec, [k], pack, allowed).get(k)):                 # a pending deal, a ceiling, what a figure is about (switch 38, E-662, E-684)
                 print(f"put right by code: {x}")
             for x in claims.set_right(spec["slides"][n - 1], pack):         # the writer's own lines too (E-320)
                 print(f"slide {n}: put right by code: {x}")
@@ -1880,6 +1880,11 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         for n in list(fails):
             for x in drop_told(spec["slides"][n - 1], lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
                 print(f"slide {n}: put right by code: {x}")
+        import story_line
+        for x in deal_words.mend(slug, spec, pack, ask_nums, lambda k: check_all(spec, [k], pack, allowed).get(k)):          # once more: a row that was dropped since left room (E-684)
+            print(f"put right by code: {x}")
+        if len(spec["slides"]) - 1 in ask_nums and (x := story_line.ending(slug, spec, lambda k: check_all(spec, [k], pack, allowed).get(k))):          # what comes next (switch 38, E-686)
+            print(f"put right by code: {x}")
         fails = check_all(spec, todo, pack, allowed)
         for n in [n for n, p in fails.items() if only_long(p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):

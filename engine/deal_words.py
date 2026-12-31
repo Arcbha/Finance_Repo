@@ -39,6 +39,10 @@ PLAN = """
 - Claims against premium are a ratio, never what an insurer "paid". Money set aside says nothing of who has been paid. A share keeps its condition in its own line
   ("a third of the loans are overdue by a year", never "share of loans: a third"). Cases resolved in a month are not a fall in the cases that are left.
 - When every figure comes from one report, the first slide after the cover says whose report it is. A month from another year than the article's is printed with its year.
+  Never "the last count" or "the latest figure" unless an article calls it that: say the date it is from.
+- A word that narrows a figure ("third-party claims", "retail loans") stands on every slide whose figure it narrows, and never beside a figure about all of them.
+- When the cover is one sum, the body goes from the sum to its parts: how much of it is oldest or most at risk, who holds it, what one case is worth, then what is measured
+  another way. The closing slide says what to watch next and where it will be seen.
 - A right or a rule is told by what it lets somebody do ("choose most of the board"), not by its legal name. The last story slide says what is still undecided.
 """
 
@@ -64,7 +68,7 @@ def texts(s):
                 if isinstance(x, str):
                     out.append((k, i, x))
                 elif isinstance(x, dict):
-                    out += [(k, (i, c), str(x[c])) for c in ("name", "value", "text") if x.get(c)]
+                    out += [(k, (i, c), str(x[c])) for c in ("name", "value", "change", "text") if x.get(c)]
     return out
 
 
@@ -400,34 +404,57 @@ MAKE = re.compile(r"(?i)^(?P<who>[A-Z][^,.;]{8,90}?) (?:make|makes|made|account|
 UNPAID = re.compile(r"(?i)\b(?:have|has|had) (?:not|never|yet to) (?:yet )?(?:received?|been paid|got|get)\b|\b(?:have|has)n[’']t (?:received|been paid|got)\b|\bnot (?:yet )?(?:been )?paid\b|\bnobody (?:has been|was) paid\b")
 BACK = re.compile(r"(?i)\b(?:these|those|such|that old|the oldest|of them)\b")
 COMMON = set("claims claim pending reserves reserve money".split())
+PCT = re.compile(r"\d[\d.]*\s?%")
 
 
-def stretched(spec, sources, change=False):
+def own_articles(s, sources, pack=None, by=None):
+    """the articles this slide's own fact comes from; every article where the slide cites none. Another story's article supports nothing here"""
+    import slide_build
+    ids = {x for c in slide_build.cites(s) for x in (((pack or {}).get(c) or {}).get("sources") or ((pack or {}).get(c) or {}).get("cited") or [])}
+    return [by[i] for i in ids if i in by] or sources if by else sources
+
+
+def supports(line, y, least=2, drop="money paid received amount rupees crore lakh"):
+    """the article's sentence y speaks of what the line speaks of: two words of substance in common, or the line's only one"""
+    import claims
+    mine = claims.stems(line) - claims.stems(drop)
+    return bool(mine) and len(mine & claims.stems(y)) >= min(least, len(mine))
+
+
+def home(fig, near, said):
+    """of the article's sentences that print this figure, the one that shares most with the slide: 20 % can be a share here and a growth rate there → sentence or \"\""""
+    import claims
+    mine = claims.stems(near)
+    rows = [x for x in said if fig in {flat(f[0]) for f in PCT.finditer(x)}]
+    return max(rows, key=lambda x: len(mine & claims.stems(x)), default="")
+
+
+def stretched(spec, sources, change=False, pack=None, by=None):
     """→ [(slide, what is wrong)]: "paid more than premium" where the article compares claims with the premium earned; a share printed without the condition it
-    is the share of; people said to be unpaid where the article only gives a reserve"""
-    said = [" ".join(x.split()) for t in sources for x in SENT.split(t)]
-    ratios = {flat(m[1]) for x in said for m in RATIO.finditer(x) if not re.search(r"(?i)\bpaid\b", x)}
-    parts = {}
-    for x in said:
-        if (m := MAKE.search(x)) and (own := [w for w in re.findall(r"[a-z]{4,}", m["who"].lower()) if w not in COMMON | {"than", "more", "less", "that", "with", "from"}]):
-            parts.update({flat(f[0]): (m["who"], own) for f in re.finditer(r"\d[\d.]*\s?%", x)})
-    out, unpaid = [], any(UNPAID.search(x) for x in said)
+    is the share of; people said to be unpaid where the article only gives a reserve. Each line is held against its own slide's article and, there, against the sentence it is
+    about: one "has not been paid" about somebody else used to excuse every reserve of the post (E-683)"""
+    out = []
     for n, s in enumerate(spec.get("slides") or [], 1):
         if s.get("type") == "end":
             continue
+        said = [" ".join(x.split()) for t in own_articles(s, sources, pack, by) for x in SENT.split(t)]
         rows, whole = texts(s), " ".join(t for *_, t in texts(s))
-        if any(flat(f[0]) in ratios for f in re.finditer(r"\d[\d.]*\s?%", whole)):
-            out += [(n, f"“{t[:60]}”: the article compares claims with the premium earned and says nothing of what was paid out") for *_, t in rows if PAID.search(t)]
+        homes = {f: home(f, whole, said) for f in {flat(m[0]) for m in PCT.finditer(whole)}}
+        if any((m := RATIO.search(x)) and not re.search(r"(?i)\bpaid\b", x) for x in homes.values()):
+            out += [(n, f"“{t[:60]}”: the article compares claims with the premium earned and says nothing of what was paid out") for *_, t in rows for x in SENT.split(t)
+                    if PAID.search(x) and not any(PAID.search(y) and supports(x, y) and {flat(f[0]) for f in re.finditer(FIG, x)} <= {flat(f[0]) for f in re.finditer(FIG, y)} for y in said if y not in homes.values())]
+        before = ""
         for k, i, t in rows:
-            if k == "rows" and i[1] != "value":
-                continue
             line = " ".join(str(s[k][i[0]].get(c) or "") for c in ("name", "value", "change")) if k == "rows" else t
-            for f in re.finditer(r"\d[\d.]*\s?%", line):
-                who, own = parts.get(flat(f[0]), ("", []))
-                if own and not any(w in line.lower() for w in own) and not BACK.search(line):
-                    out.append((n, f"{f[0]} is the share held by “{who}”: this line leaves that condition out"))
-        if not unpaid:
-            out += [(n, f"“{x[:60]}”: the article gives what is set aside, not who has been paid") for *_, t in rows for x in SENT.split(t) if UNPAID.search(x)]
+            for f in PCT.finditer(line) if k != "rows" or i[1] == "value" else ():
+                m = MAKE.search(homes.get(flat(f[0]), ""))
+                own = [w for w in re.findall(r"[a-z]{4,}", m["who"].lower()) if w not in COMMON | {"than", "more", "less", "that", "with", "from"}] if m else []
+                has = lambda x: sum(w in x.lower() for w in own) >= (len(own) if len(own) < 3 else .6 * len(own))  # noqa: E731
+                if own and not has(line) and not (BACK.search(line) and has(before)):
+                    out.append((n, f"{f[0]} is the share held by “{m['who']}”: this line leaves that condition out" + (", and nothing above it on the slide says which ones it means" if BACK.search(line) else "")))
+            before += " " + t
+        out += [(n, f"“{x[:60]}”: the article gives what is set aside, not who has been paid") for *_, t in rows for x in SENT.split(t)
+                if UNPAID.search(x) and not any(UNPAID.search(y) and supports(x, y) for y in said)]
     return list(dict.fromkeys(out))
 
 
@@ -437,11 +464,17 @@ def articles(slug):
     return list(fact_pack.source_texts(slug).values())
 
 
-def mend(slug, spec, pack, nums=None, wrong=lambda n: []):
+def by_source(slug):
+    import fact_pack
+    return fact_pack.source_texts(slug)
+
+
+def mend(slug, spec, pack, nums=None, wrong=None):
     """what code can put right without a writer, taken back where it opens another fault → notes. The cover is mended where its lines are set (cover)"""
     if not on(slug):
         return []
-    out, was = [], json.loads(json.dumps(spec["slides"]))
+    out, was, checked = [], json.loads(json.dumps(spec["slides"])), wrong is not None
+    wrong = wrong or (lambda n: [])
     before = {n: set(map(str, wrong(n) or [])) for n in range(1, len(was) + 1)}
     sure(spec, pack, change=True)
     ceilings(spec, articles(slug), change=True)
@@ -456,6 +489,9 @@ def mend(slug, spec, pack, nums=None, wrong=lambda n: []):
             spec["slides"][n - 1] = a
             continue
         out.append(f"slide {n}: told as the article tells it: what is not settled, a ceiling, what a figure stands on")
+    if checked:                                    # a word more needs somebody to count the words
+        import story_line
+        out += story_line.mend(spec, articles(slug), nums, wrong)
     return out
 
 
@@ -490,7 +526,8 @@ def problems(slug, spec, pack, nums=None):
         out.setdefault(n, []).append(f"{x.strip()} is a ceiling in the article: print “up to” with it")
     for n, x in footing(spec, articles(slug)):
         out.setdefault(n, []).append(x)
-    for n, x in stretched(spec, articles(slug)):
+    import story_line
+    for n, x in stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug)):
         out.setdefault(n, []).append(x)
     for n, x in surer(spec, articles(slug)):
         out.setdefault(n, []).append(f"“{x[:80]}”: in the article this is only suggested: say suggests")
@@ -500,7 +537,8 @@ def problems(slug, spec, pack, nums=None):
 def unclear(slug, slides):
     """{slide: [line]} the writer is told together with what else could be clearer; it stops nothing"""
     out = {}
-    for n, x in twice({"slides": slides}) + empty(slides) if on(slug) else ():
+    import story_line
+    for n, x in twice({"slides": slides}) + empty(slides) + story_line.unnamed({"slides": slides}, articles(slug)) + story_line.whole_of({"slides": slides}, articles(slug)) if on(slug) else ():
         out.setdefault(n, []).append(x)
     return out
 
@@ -509,10 +547,11 @@ def stops(slug, spec, pack):
     """the lines no render may print, a cover's too; what is only told twice stops nothing"""
     if not on(slug):
         return []
+    import story_line
     return [f"slide {n}: says more than its fact: “{x[:80]}” tells the deal as settled, and it still needs approval" for n, x in sure(spec, pack)] \
         + [f"slide {n}: says more than its fact: {x.strip()} is “up to” in the article" for n, x in ceilings(spec, articles(slug))] \
         + [f"slide {n}: says more than its fact: {x}" for n, x in footing(spec, articles(slug))] \
-        + [f"slide {n}: says more than its fact: {x}" for n, x in stretched(spec, articles(slug))] \
+        + [f"slide {n}: says more than its fact: {x}" for n, x in stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug))] \
         + [f"slide {n}: says more than its fact: “{x[:80]}” is only suggested in the article" for n, x in surer(spec, articles(slug)) if n > 1]
 
 
@@ -520,7 +559,7 @@ def main(slugs):
     import slide_build
     for slug in slugs:
         spec, pack = slide_build.load(slug), slide_build.facts(slug)
-        rows = [f"slide {n}: as settled: {x}" for n, x in sure(spec, pack)] + [f"slide {n}: a ceiling: {x}" for n, x in ceilings(spec, articles(slug))] + [f"slide {n}: {x}" for n, x in twice(spec) + empty(spec["slides"]) + surer(spec, articles(slug))]
+        rows = [f"slide {n}: as settled: {x}" for n, x in sure(spec, pack)] + [f"slide {n}: a ceiling: {x}" for n, x in ceilings(spec, articles(slug))] + [f"slide {n}: {x}" for n, x in twice(spec) + empty(spec["slides"]) + surer(spec, articles(slug)) + stretched(spec, articles(slug), pack=pack, by=by_source(slug))]
         print("\n".join(f"{slug}: {x}" for x in rows or ["PASS"]))
 
 

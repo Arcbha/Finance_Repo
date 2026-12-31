@@ -124,14 +124,26 @@ PAGE = re.compile(r"(?i)\b(?:headline|text|rows?|list|bars?|follow|dateline|cove
 
 def scenes_line(slug, last=5, most=4):
     """what the last posts' inner pictures showed, in the freshness review's own words. Only covers were held against earlier ones: the insurance trial's hands over tied papers had
-    stood on slide 4 of the bank-fraud trial (E-681). Told before the ideas, so nothing is bought twice; no picture is refused for it"""
+    stood on slide 4 of the bank-fraud trial (E-681). Told before the ideas, so nothing is bought twice; no picture is refused for it. What stood in three or more of
+    those posts is named, and a post without a record is named too: silence would read as "nothing like it was shown" (E-687)"""
     import sameness
     kept, rows = (json.loads(sameness.LEDGER.read_text()) if sameness.LEDGER.is_file() else {}).get("posts", {}), []
+    seen, blank = {}, []
     for p in reversed(sameness.recent(slug, last)):
-        told = [x for x in kept.get(p, {}).get("phrases", []) if not PAGE.search(x)][:most]
-        if told:
-            rows.append("  · " + " · ".join(" ".join(x.split()[:11]) for x in told) + "\n")
-    return ("- WHAT THE LAST POSTS' INNER PICTURES SHOWED. The same gesture on another object reads as the same picture: where one of yours comes close, find what only this story has:\n" + "".join(rows)) if rows else ""
+        every = [x for x in kept.get(p, {}).get("phrases", []) if not PAGE.search(x)]
+        for w in {re.sub(r"s$", "", w) for x in every for w in re.findall(r"[a-z]{4,}", x.lower())} - PLACE:
+            seen[w] = seen.get(w, 0) + 1
+        if every:
+            rows.append("  · " + " · ".join(" ".join(x.split()[:11]) for x in every[:most]) + "\n")
+        else:
+            blank.append(p)
+    often = [f"{w} ({k} of {len(rows)})" for w, k in sorted(seen.items(), key=lambda x: (-x[1], x[0])) if k >= 3][:4]
+    return ("- WHAT THE LAST POSTS' INNER PICTURES SHOWED. The same gesture on another object reads as the same picture: where one of yours comes close, find what only this story has:\n" + "".join(rows)
+            + (f"  Seen again and again: {', '.join(often)}.\n" if often else "") + (f"  No record of what {', '.join(blank)} showed: nothing is known to be free because of that.\n" if blank else "")) if rows else ""
+
+
+PLACE = set("with from over under beside above below across behind into onto upper lower foot half band strip slide photo picture photograph drawing painted illustration small large long open against their three four five "
+            "each other between crop ground view right left that this same down along".split())
 
 
 # ---------------------------------------------------------------- an order

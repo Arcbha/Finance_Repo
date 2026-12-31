@@ -1631,6 +1631,11 @@ def plan_post(slug, *, write=True, context="production", replies=None):
             next(x for x in plan["slides"] if x["n"] == k)["reword"] = fields
         if not write:
             break
+        import story_line
+        plan, note = story_line.settle_order(slug, plan, {k: {"text": fact_text(notes, k)} for k in fact_index(notes)}, lambda p: validate(p, n, notes, slug, spec.get("slides")))          # switch 38, E-686
+        if note:
+            print(f"· {note}")
+            previous = plan                                          # a further answer patches the slides by their new numbers
         terms_to_words(plan, slug, n)
         merge(slug, plan, d)
         for line in preflight.fix(slug):

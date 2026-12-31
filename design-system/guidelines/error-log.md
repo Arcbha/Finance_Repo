@@ -4478,3 +4478,19 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-682 · 2026-12-31 · The slot kept for a scheduled post was only checked by whoever started a trial
 - Rule: build.py asks on the build machine as well: before setup, before a resume, at the start of the loop and before every further run. In a slot it ends before anything is written or asked of a provider.
 - Check: engine/test_spend_guard.py.
+
+## E-683 · 2026-12-31 · One "has not been paid" anywhere in the sources excused every reserve of the post
+- Also: a percentage with two meanings was read by the first, "these" passed with nothing above it to point at, a real payment beside a ratio was refused, a row's third cell was never read.
+- Rule: a line is held against its own slide's article and, there, the sentence it is about. Check: engine/test_story_line.py.
+
+## E-684 · 2026-12-31 · "Third-party" was said on one slide and dropped on three with the same money
+- Rule: an article's narrow word ("known as third-party claims") stays on every slide whose figure it narrows and never stands beside a figure about all of them. Code puts it in, and gives shares their "These claims'", where nothing else breaks. Check: engine/test_story_line.py.
+
+## E-685 · 2026-12-31 · "The last full count" and "fewer pending" had no source; the report was named on slide 3
+- Rule: a month of another year carries its year, counted back from the article's date; "last" needs an article that says so; resolved is not fewer left; slide 2 names the report. Check: engine/test_story_line.py.
+
+## E-686 · 2026-12-31 · The oldest claims came fifth and the plan's "Watch pending claims" was lost by the slide words
+- Rule: under a cover that is one sum, the slides that split it come first, moved by code in the accepted plan. The plan's closing line comes back when the slide words drop it. Check: engine/test_story_line.py.
+
+## E-687 · 2026-12-31 · The brief listed earlier pictures and not that hands stood in five of five
+- Rule: what three or more of the last posts showed is named, and so is a post without a record. Told, never refused. Check: engine/test_story_line.py.

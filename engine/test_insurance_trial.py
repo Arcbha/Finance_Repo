@@ -158,4 +158,4 @@ def test_the_brief_tells_what_earlier_inner_pictures_showed(monkeypatch, tmp_pat
     assert D.scenes_line("x") == ""
     (tmp_path / "s.json").write_text(json.dumps({"posts": {"p": {"phrases": ["photo band across the top over the headline", "two hands loosening tape on a paper-topped old ledger"]}, "q": {"phrases": ["headline over a list"]}}}))
     line = D.scenes_line("x")
-    assert "two hands loosening tape" in line and "band across" not in line and line.count("\n") == 2
+    assert "two hands loosening tape" in line and "band across" not in line and line.count("\n") == 3 and "No record of what q showed" in line

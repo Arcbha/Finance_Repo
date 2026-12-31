@@ -1,0 +1,59 @@
+# B: code only
+CODE slide 5: told as the article tells it: what is not settled, a ceiling, what a figure stands on
+CODE slide 6: told as the article tells it: what is not settled, a ceiling, what a figure stands on
+CODE slide 2: a line that says something differs and not what is left out
+CODE slide 5: a line that says something differs and not what is left out
+CODE slide 5: its shares say what they are the share of: These claims’ share of reserves at state-run companies
+CODE slide 4: “third-party” is said where the article means it: Insurers reserve ₹4.7 lakh for a third-party injury claim, less than h
+CODE slide 5: “third-party” is said where the article means it: The report suggests larger, disputed third-party claims stay open long
+CODE slide 6: “third-party” is said where the article means it: Four state-run insurers carry half the pending third-party motor claim
+CODE slide 7: it said nothing of what comes next, the plan's own line is back: Watch pending claims in the next RBI report.
+CODE slide 2: the saved plan's own rows, as in the replay (slide_build.own_line)
+  2.dek: "Claims alone exceeded premium there in FY26. Yet private insurers lead on another measure."
+     -> "Claims alone exceeded premium there in FY26."
+  2.rows: [{"name": "State-run insurers, FY26", "value": "Paid more than premium", "change": "93.2% in FY22"}, {"name": "Private insurers, FY26", "value": "about 74%", "change": "Paid less than they earned"}]
+     -> [{"name": "State-run, FY22", "value": "93.2%"}, {"name": "Private insurers", "value": "around 74%", "change": "ratio stayed there"}]
+  4.copy: ["Insurers reserve ₹4.7 lakh for an injury claim, less than half what a death claim holds."]
+     -> ["Insurers reserve ₹4.7 lakh for a third-party injury claim, less than half what a death claim holds."]
+  5.dek: "The report says larger, disputed claims stay open longest. The two insurer groups' totals differ too."
+     -> "The report suggests larger, disputed third-party claims stay open longest."
+  5.rows: [{"name": "Reserves for pending motor claims", "value": "₹91,927 crore"}, {"name": "Share of reserves at state-run companies", "value": "25.8%"}, {"name": "Share of reserves at private insurers", "value": "20%"}]
+     -> [{"name": "Reserves for pending motor claims", "value": "₹91,927 crore"}, {"name": "These claims’ share of reserves at state-run companies", "value": "25.8%"}, {"name": "These claims’ share of reserves at private insurers", "value": "20%"}]
+  6.heading: "Four state-run insurers carry half the pending motor claims"
+     -> "Four state-run insurers carry half the pending third-party motor claims"
+  6.rows: [{"name": "Four state-run insurers: share of pending motor claims", "value": "half", "change": "Reserves: ₹41,373 crore"}, {"name": "20 private insurers: share of pending motor claims", "value": "the other half", "change": "Reserves: ₹50,554 crore"}]
+     -> [{"name": "Four state-run insurers", "value": "half", "change": "Reserves: ₹41,373 crore"}, {"name": "20 private insurers", "value": "the other half", "change": "Reserves: ₹50,554 crore"}]
+  7.bullets: ["The regulator ran a grievance drive.", "It cleared tribunal-stuck motor matters.", "Tribunals handle road accident compensation cases."]
+     -> ["The regulator ran a grievance drive.", "It cleared tribunal-stuck motor matters.", "Watch pending claims in the next RBI report."]
+
+# C: by hand, on top of B (the differences are against A)
+  2.dek: "Claims alone exceeded premium there in FY26. Yet private insurers lead on another measure."
+     -> "This is all motor insurance, in the Reserve Bank of India's report. The other slides are about third-party claims."
+  2.rows: [{"name": "State-run insurers, FY26", "value": "Paid more than premium", "change": "93.2% in FY22"}, {"name": "Private insurers, FY26", "value": "about 74%", "change": "Paid less than they earned"}]
+     -> [{"name": "State-run insurers, FY22", "value": "93.2%"}, {"name": "Private insurers", "value": "about 74%", "change": "stayed near that level"}]
+  4.dek: "Insurers keep this money ready before settlement. Families claiming for a road death have more earmarked than injured claimants."
+     -> "It is an average reserve for families claiming after a road death. The final cost depends on the tribunal's award."
+  4.copy: ["Insurers reserve ₹4.7 lakh for an injury claim, less than half what a death claim holds."]
+     -> ["For a third-party injury claim, the average is ₹4.7 lakh."]
+  5.dek: "The report says larger, disputed claims stay open longest. The two insurer groups' totals differ too."
+     -> "The report suggests larger, disputed third-party claims stay open longest."
+  5.rows: [{"name": "Reserves for pending motor claims", "value": "₹91,927 crore"}, {"name": "Share of reserves at state-run companies", "value": "25.8%"}, {"name": "Share of reserves at private insurers", "value": "20%"}]
+     -> [{"name": "Reserves for pending motor claims", "value": "₹91,927 crore"}, {"name": "These claims’ share of reserves at state-run companies", "value": "25.8%"}, {"name": "These claims’ share of reserves at private insurers", "value": "20%"}]
+  6.heading: "Four state-run insurers carry half the pending motor claims"
+     -> "Four state-run insurers carry half the pending third-party motor claims"
+  6.dek: "Their share of the money is smaller than that of the private group."
+     -> "Yet they hold less of the money set aside: the private group has the larger part."
+  6.rows: [{"name": "Four state-run insurers: share of pending motor claims", "value": "half", "change": "Reserves: ₹41,373 crore"}, {"name": "20 private insurers: share of pending motor claims", "value": "the other half", "change": "Reserves: ₹50,554 crore"}]
+     -> [{"name": "Four state-run insurers", "value": "half", "change": "Reserves: ₹41,373 crore"}, {"name": "20 private insurers", "value": "the other half", "change": "Reserves: ₹50,554 crore"}]
+  7.dek: "The drive came from the Insurance Regulatory and Development Authority of India."
+     -> "It happened during a drive organised by the insurance regulator, Irdai."
+  7.bullets: ["The regulator ran a grievance drive.", "It cleared tribunal-stuck motor matters.", "Tribunals handle road accident compensation cases."]
+     -> ["That is not the number still pending.", "Watch pending third-party claims in the next RBI report."]
+  8.heading: "₹91,927 crore: the motor claims figure to track"
+     -> "Follow The Rupee Magazine for the next count of pending accident claims."
+  8.dek: "We'll see whether pending motor cases go down."
+     -> "Watch how many are older than five years."
+  8.line: "Follow The Rupee Magazine to check later motor claim counts."
+     -> "Follow The Rupee Magazine for the next count of pending accident claims."
+  8.cta: "We'll see whether pending motor cases go down."
+     -> "Watch how many are older than five years."

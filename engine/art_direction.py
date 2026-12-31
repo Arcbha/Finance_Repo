@@ -299,6 +299,9 @@ def keep_angle(slug, plan, spec):
     """a pair stands on two confirmed facts, and its line is no surer than they are; anything else is dropped, never a reason to ask again"""
     if not on(ANGLE, slug):
         return
+    import story_line
+    if story_line.on(slug) and (line := story_line.closing(plan)):
+        spec["closing"] = line                               # what comes next, for the slide words to be held against (E-686)
     spec["visuals"] = [str(v).strip().lower()[:30] for v in plan.get("visuals") or [] if isinstance(v, str) and v.strip()][:6]
     got = plan.get("surprise") if isinstance(plan.get("surprise"), dict) else {}
     path = ROOT / "studio/carousels" / slug / "facts.json"

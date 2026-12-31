@@ -1,0 +1,58 @@
+· slide 4: its body is left to the slide words call, no second plan call: slide 4: "average ₹4.7" — fact `F04` gives average ₹15.9 and ₹4.7 to compared; a figure keeps its owner
+left [] None
+PLAN AS ANSWERED, faults: []
+faults of the new order: []
+NOTE told from the cover's sum to its parts: the plan's slides 5, 6, 3, 4, 2 are now 2 to 6
+faults after: []
+1 HOOK F01 | ₹91,927 crore set aside: which insurers face more pressure? | More than 1 million road accident death and injury claims were pending at March-end. | 
+2 LOCK-IN F02 | ₹20,758 crore is tied to claims pending over five years | The report says larger, disputed claims stay open longest. The two insurer groups' totals differ too. | 
+3 BODY 1 F05 | Four state-run insurers carry half the pending motor claims | Their share of the money is smaller than that of the private group. | 
+4 BODY 1 F06 | Private insurers averaged ₹10 lakh set aside per pending claim | At state-run companies it was ₹8.3 lakh, the Reserve Bank of India's report shows. | ['Death and injury claims need very different sums.']
+5 BODY 2 F04 | A death claim has ₹15.9 lakh set aside on average | Insurers keep this money ready before settlement. Families claiming for a road death have more earmarked than injured claimants. | 
+6 BODY 2 F07 | State-run insurers' motor claims reached 110.3% of premium | Claims alone exceeded premium there in FY26. | 
+7 CLOSING F10 | Insurers resolved 57,403 tribunal matters in November | The drive came from the Insurance Regulatory and Development Authority of India. | ['Watch pending claims in the next RBI report.', 'A fall would mean fewer are waiting.']
+8 CTA F01 | ₹91,927 crore: the motor claims figure to track | We'll see whether pending motor cases go down. | 
+{"HOOK": "₹91,927 crore set aside: which insurers face more pressure?", "LOCK-IN": {"type": "contrast", "text": "The report says larger, disputed claims stay open longest."}, "BODY 1": {"slides": [3, 4], "insight": "The group keeping more per claim is not the one with claims above premium."}, "REHOOK 1": "Death and injury claims need very different sums.", "BODY 2": {"slides": [5, 6], "insight": "Old claims and the split between insurer groups show where money is still pending."}, "CLOSING": "Watch pending claims in the next RBI report.", "CTA": "Follow The Rupee Magazine to check later motor claim counts."}
+{"lens": "sector", "shape": "zoom", "shapeWhy": "One large pool of claim money splits into insurer groups, claim types and age.", "companies": [], "effect": {"slide": 6, "text": "Claims alone exceeded premium there in FY26."}, "insight": {"line": "Private insurers keep more per claim, yet state-run insurers' claims exceed premium.", "slide": 4}, "dinnerNumber": {"text": "110.3%", "slide": 6}, "rupeeMaths": {"text": "A death claim has ₹15.9 lakh set aside on average", "slide": 5}, "screenshot": {"slide": 6, "why": "It compares state-run claims with their past and with private insurers."}}
+closing: Watch pending claims in the next RBI report.
+ASK holds: True
+put right by code: slide 2: told as the article tells it: what is not settled, a ceiling, what a figure stands on
+put right by code: slide 2: a line that says something differs and not what is left out
+put right by code: slide 2: “third-party” is said where the article means it: The report suggests larger, disputed third-party claims stay open long
+slide 2: heading figure dropped from the body by code: row “Set aside for claims over five years ₹20,758 crore”
+put right by code: slide 3: told as the article tells it: what is not settled, a ceiling, what a figure stands on
+put right by code: slide 3: “third-party” is said where the article means it: Four state-run insurers carry half the pending third-party motor claim
+put right by code: slide 4: “third-party” is said where the article means it: Private insurers averaged ₹10 lakh set aside per pending third-party c
+slide 4: put right by code: “Insurers keep money in reserve until a motor accident claim ” left out: the article does not say it
+put right by code: slide 5: “third-party” is said where the article means it: Insurers reserve ₹4.7 lakh for a third-party injury claim, less than h
+put right by code: slide 2: its shares say what they are the share of: These claims’ share of reserves at state-run companies
+put right by code: slide 2: the report is named: The Reserve Bank of India’s report suggests larger, disputed third-party claims 
+round 1: 5 slide(s) asked, 3/5 valid
+round 2: 3 slide(s) asked, 3/5 valid
+round 3: 2 slide(s) asked, 4/5 valid
+slide 6: the plan's own line is used, the rewrites kept failing
+· slide 3 could be clearer (not blocking): “Four state-run insurers half Reserves: ₹41,373 crore” repeats this slide's own heading or dek: use the line for the why or the comparison
+· slide 6 could be clearer (not blocking): the row “State-run insurers, FY26” has words where the other rows have a figure: put its figure there, and what it means into the dek · this figure is about all claims of that kind, the other slides are about third-party claims: say so in a few words
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+rc 0 requests 3
+--- told again:
+"fix": [
+"“Four state-run insurers half Reserves: ₹41,373 crore” repeats this slide's own heading or dek: use the line for the why or the comparison"
+"fix": [
+"“Private insurers set aside more per pending motor claim, ave” prints 10 a second time on this slide: say what it means instead"
+"fix": [
+"“Paid less than they earned”: the article compares claims with the premium earned and says nothing of what was paid out",
+--- told again:
+"fix": [
+"fix": [
+"“Paid more than premium”: the article compares claims with the premium earned and says nothing of what was paid out",
+"“Paid less than they earned”: the article compares claims with the premium earned and says nothing of what was paid out",
+"the row “State-run insurers, FY26” has words where the other rows have a figure: put its figure there, and what it means into the dek",
+1 None | ₹91,927 crore set aside: which insurers face more pressure? | More than 1 million road accident death and injury claims were pending at March-end. | None
+2 data | ₹20,758 crore is tied to claims pending over five years | The Reserve Bank of India’s report suggests larger, disputed third-party claims stay open longest. | [{'name': 'Reserves for pending motor claims', 'value': '₹91,927 crore'}, {'name': 'These claims’ share of reserves at state-run companies', 'value': '25.8%'}, {'name': 'These claims’ share of reserves at private insurers', 'value': '20%'}]
+3 signature-follow | Four state-run insurers carry half the pending third-party motor claims | Their share of the money is smaller than that of the private group. | [{'name': 'Four state-run insurers', 'value': 'half', 'change': 'Reserves: ₹41,373 crore'}, {'name': '20 private insurers', 'value': 'the other half', 'change': 'Reserves: ₹50,554 crore'}]
+4 None | Private insurers averaged ₹10 lakh set aside per pending third-party claim | At state-run companies it was ₹8.3 lakh, the Reserve Bank of India's report shows. | ["The averages come from the Reserve Bank's report on third-party motor claims at the end of March."]
+5 None | A death claim has ₹15.9 lakh set aside on average | Insurers keep this money ready before settlement. Families claiming for a road death have more earmarked than injured claimants. | ['Insurers reserve ₹4.7 lakh for a third-party injury claim, less than half what a death claim holds.']
+6 None | State-run insurers' motor claims reached 110.3% of premium | Claims alone exceeded premium there in FY26. | [{'name': 'State-run, FY22', 'value': '93.2%'}, {'name': 'Private insurers', 'value': 'around 74%', 'change': 'ratio stayed there'}]
+7 None | Insurers resolved 57,403 tribunal matters in November | The drive came from the Insurance Regulatory and Development Authority of India. | ['Watch pending claims in the next RBI report.', 'A fall would mean fewer are waiting.']
+8 None | ₹91,927 crore: the motor claims figure to track | We'll see whether pending motor cases go down. | None

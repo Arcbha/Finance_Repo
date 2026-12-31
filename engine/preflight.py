@@ -210,7 +210,7 @@ def fix(slug):
         import art_direction
         done += art_direction.fresh_copy(slug, spec, lambda n: slide_build.check_all(spec, [n], pack, slide_build.layouts()))
         import deal_words
-        done += deal_words.mend(slug, spec, pack)                       # saved words too: a lost “up to” stopped the render of a post code could mend (E-662)
+        done += deal_words.mend(slug, spec, pack, None, lambda n: slide_build.check_all(spec, [n], pack, slide_build.layouts()).get(n))                       # saved words too: a lost “up to” stopped the render of a post code could mend (E-662)
     extra = spec.get("acronyms", ())
 
     def recap(text, extra):
