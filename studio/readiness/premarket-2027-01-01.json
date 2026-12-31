@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2027-01-01",
  "kind": "premarket",
- "at": "2026-12-31T13:26+05:30",
+ "at": "2027-01-01T01:36+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "621f04b",
-  "subject": "build-now: flowviz flow-2026-12-31",
-  "date": "2026-12-31T11:16:20+05:30"
+  "sha": "f1ef237",
+  "subject": "Merge claude/kick-20270101-005344 (scheduled run)",
+  "date": "2026-12-31T19:27:48Z"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -160,7 +160,7 @@
    "balance": {
     "balance": {
      "currency": "USD",
-     "total": "6.23"
+     "total": "6.22"
     }
    },
    "ok": true,
@@ -179,18 +179,18 @@
  "market": {
   "kind": "premarket",
   "session": "2026-12-31",
-  "checked": "2027-01-01T06:45+05:30",
+  "checked": "2027-01-01T01:36+05:30",
   "mode": "observe",
   "model_calls": 0,
   "closes": {
    "Nifty 50": {
-    "close": "25203.25",
-    "change": "+0.50%",
+    "close": "25309.90",
+    "change": "+0.92%",
     "date": "2026-12-31"
    },
    "Sensex": {
-    "close": "82058.35",
-    "change": "+0.63%",
+    "close": "82115.24",
+    "change": "+0.70%",
     "date": "2026-12-31"
    }
   },

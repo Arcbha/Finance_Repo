@@ -1,8 +1,8 @@
-# Readiness · premarket-2027-01-01 · 2026-12-31T13:26+05:30
+# Readiness · premarket-2027-01-01 · 2027-01-01T01:36+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `621f04b` build-now: flowviz flow-2026-12-31 (2026-12-31T11:16:20+05:30)
+Deployed: `f1ef237` Merge claude/kick-20270101-005344 (scheduled run) (2026-12-31T19:27:48Z)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -50,12 +50,12 @@ Deployed: `621f04b` build-now: flowviz flow-2026-12-31 (2026-12-31T11:16:20+05:3
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key on · balance 6.23 USD · ok
+- DeepSeek: key on · balance 6.22 USD · ok
 - Claude tokens: configured in build-now
 - Codex: {"login": true}
 
 ## Market data
-- session 2026-12-31 · mode observe · in: Nifty 50 25203.25 (+0.50%), Sensex 82058.35 (+0.63%)
+- session 2026-12-31 · mode observe · in: Nifty 50 25309.90 (+0.92%), Sensex 82115.24 (+0.70%)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns
