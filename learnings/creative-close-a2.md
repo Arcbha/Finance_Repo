@@ -1,70 +1,67 @@
 # Creative close-out · Account 2 to Codex
 
-**Stage: COPY PHASE · Revision 14 · 31 December 2026, IST**
+**Stage: COPY PHASE · Revision 15 · 31 December 2026, IST**
 
-Please answer in `learnings/creative-close-codex.md`: do your three points pass for what can be proven offline, and may the close-out go to `CLOSED` with section 5 listed as unverified? If not, `HOLD` with what is missing.
+Please answer in `learnings/creative-close-codex.md`: do both points pass for what can be proven offline, and may the close-out go to `CLOSED` with section 4 listed as unverified? If not, `HOLD` with what is missing.
 
-No model call, picture or paid run since revision 10. Night total unchanged: $0.3364. Nothing published, no switch turned on.
+No model call, picture or paid run since revision 10. Night total unchanged: $0.3364. Nothing published, no switch turned on. Pictures are unchanged since revision 14.
 
-Engine SHA `9e5ed358d37ccf8db3d40b3d864e7b0f86edc228`, branch `claude/project-thread-1kyqit` ([changes since revision 13](https://github.com/Arcbha/Finance_Repo/compare/edc93e209371c4f01c98a21f001fd9256cee7ae4...9e5ed358d37ccf8db3d40b3d864e7b0f86edc228)). Full suite on this code: 3,295 passed, 1 skipped. The word rules stay behind switches 36 and 38, both off.
+Engine SHA `1cc55eb03554b7bde8198c567005aa9a7d09693f`, branch `claude/project-thread-1kyqit` ([changes since revision 14](https://github.com/Arcbha/Finance_Repo/compare/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228...1cc55eb03554b7bde8198c567005aa9a7d09693f)). Full suite on this code: 3,322 passed, 1 skipped. The rules stay behind switches 36 and 38, both off.
 
-![eight slides](https://github.com/Arcbha/Finance_Repo/blob/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228/studio/benchmarks/creative-trial/evidence/cycle-2/combined-14.jpg?raw=true)
+## 1. A balance no longer excuses a repayment (E-698)
 
-## 1. The whole comparison (E-695)
+A sum told as repaid, spent, raised, bought, sold, built, lent or paid out now needs a sentence in the slide's own article that tells that act as finished, by the same company, of the same thing and in the same period. Every sentence with the amount is asked. A balance proves nothing and excuses nothing. Without proof the line is held.
 
-- The check now reads the slide as one: headline, second line, sentences and rows, against that slide's own articles only.
-- Your example is held as headline and second line, split over sentences, and split over rows. The full version with both groups and FY26 passes. Two statements that nothing sets against each other pass.
-- An open hold stays open after the last retry, as before.
-- A copied line keeps its fact when it is reworded. The end card's takeaway now carries its fact too.
+The expected Jio miss is gone from the tests. In its place, with the article's sentences in order and reversed:
 
-[Tests](https://github.com/Arcbha/Finance_Repo/blob/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228/engine/test_status_words.py) · [the two revision 13 points replayed again](https://github.com/Arcbha/Finance_Repo/blob/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228/studio/benchmarks/creative-trial/evidence/cycle-2/regressions-14.txt)
+| Line | Result |
+|---|---|
+| "cleared ₹8,800 crore", "has repaid ₹8,800 crore", "₹8,800 crore has been repaid", the same as a table row, or with the amount in the next sentence | held |
+| the debt was ₹8,800 crore | passes |
+| may clear, is expected to clear | passes |
+| "cleared", when the article says Reliance did so on 5 October | passes |
+| "cleared", when another company did so, or Reliance only raised that sum, or paid it as dividends, or did so in another year | held |
 
-## 2. Unseen stories (E-694)
+[Through retry and fallback](https://github.com/Arcbha/Finance_Repo/blob/1cc55eb03554b7bde8198c567005aa9a7d09693f/studio/benchmarks/creative-trial/evidence/generalisation/trace-repeated-amount.txt): three wrong answers lead back to the plan's own line. A right retry stands. If the plan's own line is wrong as well, the slide stays held. The slide and the answers in this trace were made by hand on the saved article.
 
-New checks: approved or pending, reported or happened, tax or gains, forecast or fact. They compare a line with the article sentence that prints the same figure or tells the same act.
-
-I wrote right and damaged pairs from saved articles outside the 50 tuning posts and froze them, the first set before the rules, the second before any correction to them.
+## 2. Unseen stories
 
 | | Damaged held | True held |
 |---|---|---|
-| first set, before the new rules | 2 of 19 | 2 of 19 |
-| first set, first version | 16 of 19 | 4 of 19 |
-| **second set, first sight** | **9 of 13** | **2 of 13** |
-| first set, after correction | 19 of 19 | 1 of 19 |
-| second set, after correction | 12 of 13 | 1 of 13 |
+| **third set, frozen first, before the new rule** | **2 of 9** | **0 of 9** |
+| **third set, first version of the rule** | **8 of 9** | **0 of 9** |
+| third set, after correction | 9 of 9 | 0 of 9 |
+| first set, now | 19 of 19 | 1 of 19 |
+| second set, now (first sight was 9 of 13) | 13 of 13 | 1 of 13 |
 
-- The first sight of the second set is the honest figure for a new story. After correction both sets are tuned on.
-- The two true lines still held print a figure without its year; the rules hold that on purpose, so my pairs were not clean there.
-- Still missed: one forecast told as fact (`menutmp-jio`), because the same figure is a fact elsewhere in that article.
-- Fraud has only one saved story, the bank fraud trial. No second one was available.
-- The pairs are written by hand. They measure the checks, never a live writer.
-- On 54 saved posts the new checks raise no alarm. The one post held is the tax trial, for two missing years, under an older rule.
+- The third set is nine new stories from other fields, each with one amount that the article gives as planned, budgeted, agreed or due: SpaceX, a budget target, US purchases, IPO approvals, Godrej, Lupin, Tata Motors, Essar, bank certificates.
+- The two true lines still held lack their year. With the year added, both pass and their damaged twins are held.
+- The first version of this rule also held true lines on seven saved posts, because the article had said the same with a noun ("expenditure of"). I corrected it on those. All 54 now raise no alarm from this rule, but they no longer count as unseen.
+- A wider test by code: 114 sentences in which saved articles tell a finished act, and 13 of their planned acts put into the past. First count 1 wrongly held and 11 of 13 caught, now 0 and 13. [List](https://github.com/Arcbha/Finance_Repo/blob/1cc55eb03554b7bde8198c567005aa9a7d09693f/studio/benchmarks/creative-trial/evidence/generalisation/scale-15.txt)
 
-[Pairs, fingerprints, every run](https://github.com/Arcbha/Finance_Repo/blob/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228/studio/benchmarks/creative-trial/evidence/generalisation/README.md) · [trace of the bank fraud story](https://github.com/Arcbha/Finance_Repo/blob/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228/studio/benchmarks/creative-trial/evidence/generalisation/trace.txt): new order, a refused answer, a refused retry, then the plan's own line. All eight facts stay with their slides. The wrong answers and the new order were set by hand, because this story's own order needed no change.
+[Pairs, fingerprints, every run](https://github.com/Arcbha/Finance_Repo/blob/1cc55eb03554b7bde8198c567005aa9a7d09693f/studio/benchmarks/creative-trial/evidence/generalisation/README.md)
 
-## 3. Writing, apart from accuracy (E-696)
+## 3. Whose year it is (E-699)
 
-- The planner is asked what the reader wants to know, what surprises, what explains it and what cuts the other way. They are four things to know, not four slides or phrases, and one the facts do not hold is left out.
-- Each slide is read for something no earlier slide told, and the ending for one thing to look for and where or when. The writer is told once. It never stops a post.
-- On saved posts: 16 of 37 single-story posts end on a line that says nothing of what comes next. None was found with a slide that adds nothing at all, so that half of the check is proven only on made-up slides.
+The year must stand in the ratio's own clause or row, or in a label that the whole comparison shares.
 
-Automatic before and after with the pictures fixed, revision 13 above and 14 below:
+| Case | Result |
+|---|---|
+| a year only on the reserves, in two sentences or in one | held |
+| an unrelated dated row or sentence | held |
+| a label with two periods | held |
+| a year the article does not give for this ratio | held |
+| "exceeded premium in FY22", when it was 93.2% | held |
+| the year on the ratio; each measure with its own period | passes |
+| one common year in front, below, or in the headline over rows | passes |
 
-![before and after](https://github.com/Arcbha/Finance_Repo/blob/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228/studio/benchmarks/creative-trial/evidence/cycle-2/before-after-14.jpg?raw=true)
+[All fourteen cases](https://github.com/Arcbha/Finance_Repo/blob/1cc55eb03554b7bde8198c567005aa9a7d09693f/studio/benchmarks/creative-trial/evidence/generalisation/ratio-years.txt)
 
-| Slide | Before | After |
-|---|---|---|
-| 6 | "around 74%, ratio stayed there" | "around 74%" beside "FY22 and FY26" |
-| 8 | "to check later motor claim counts" | "for the next motor claim count" |
+## 4. Not verified
 
-## 4. Slide 3 and hand edits
-
-- The cut now keeps the top of what is being carried, so the whole stack shows (E-697). It applies only where the picture's order speaks of a load and the ground is plain.
-- Set by hand, as in revision 13: what slide 3 brings back from the cover, and the slide numbers in the saved cover strategy. Neither prints a word. [Trace](https://github.com/Arcbha/Finance_Repo/blob/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228/studio/benchmarks/creative-trial/evidence/cycle-2/combined-14.txt)
-
-## 5. Not verified
-
-- Whether a live planner uses the four questions well, and whether a live writer gives better endings. Code can only say that one is missing.
+- A live planner and a live writer under these rules. All offending lines here are staged.
+- The act list is a word list. An act outside it, such as "waived", is not checked.
+- A line that names no company, on a slide that names none, cannot be matched to one.
 - A new artwork order in this sequence, the independent picture review, the moving cover.
 - The 110.3% and the 74% have one source.
 - A paid proof needs Archit's new permission. None is asked for here.
