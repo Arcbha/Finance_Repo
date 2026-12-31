@@ -1,0 +1,24 @@
+{
+ "words-600f5c6891756b1ebc1d": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-31T05:41:11+00:00",
+  "req": "build-20261231-110254-flow-2026-12-31",
+  "attempt": "52909636964.1",
+  "reply": [
+   "{\"title\":[\"Ather Energy spends ₹75.9\",\"of every ₹100 on\",\"materials and goods\"],\"about\":\"Every ₹100 that comes in gives Ather Energy ₹95.9 from sales and ₹4.1 from other income. Materials and goods take ₹75.9 of that ₹100. Other running costs take ₹11.3, staff ₹7.9, depreciation ₹3.1 and interest ₹1.7, leaving a profit of ₹0.1.\"}",
+   {
+    "input_tokens": 354,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 102,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}

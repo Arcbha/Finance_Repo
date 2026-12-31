@@ -1,0 +1,350 @@
+{
+ "id": "flow-2026-12-31",
+ "about": "Every ₹100 that comes in gives Ather Energy ₹95.9 from sales and ₹4.1 from other income. Materials and goods take ₹75.9 of that ₹100. Other running costs take ₹11.3, staff ₹7.9, depreciation ₹3.1 and interest ₹1.7, leaving a profit of ₹0.1.",
+ "theme": "times",
+ "grammar": "breakdown",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 11.5,
+ "scale": 5.4,
+ "palette": {
+  "bg": "#f8f1ea",
+  "ink": "#1d1b19",
+  "hub": "#41413e",
+  "marker": "#f6d35a",
+  "green": {
+   "bar": "#2a9871",
+   "band": "#b7d8cc",
+   "dash": "#5e9d8a"
+  },
+  "red": {
+   "bar": "#d3473a",
+   "band": "#efbfbb",
+   "dash": "#ba6c70",
+   "text": "#c8302b"
+  },
+  "blue": {
+   "bar": "#3c72d1",
+   "band": "#cad2ec",
+   "dash": "#7a8ec2"
+  },
+  "yellow": {
+   "bar": "#efc23d",
+   "band": "#f2dca5",
+   "dash": "#cfb45c"
+  }
+ },
+ "title": {
+  "text": "Ather Energy spends ₹75.9\nof every ₹100 on\nmaterials and goods",
+  "x": 44,
+  "y": 161,
+  "o": {
+   "s": 40.3
+  }
+ },
+ "subtitle": {
+  "text": "Where every ₹100 went · Ather Energy, consolidated, Sep 2026 quarter",
+  "x": 44,
+  "y": 293
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 74,
+   "thick": 9,
+   "align": "center",
+   "center": 653.5,
+   "gap": 23,
+   "labelSide": "right",
+   "labelGapX": 10
+  },
+  {
+   "id": "M",
+   "pos": 274,
+   "thick": 8,
+   "align": "center",
+   "center": 653.5
+  },
+  {
+   "id": "R",
+   "pos": 463,
+   "thick": 8,
+   "align": "center",
+   "center": 633.5,
+   "gap": 9,
+   "labelMin": 38,
+   "labelSide": "right",
+   "labelGapX": 10
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sales",
+   "col": "L",
+   "value": 95.9,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹95.9",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Sales",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹1,464 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "other",
+   "col": "L",
+   "value": 4.1,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹4.1",
+      "s": "value"
+     },
+     {
+      "t": "Other income",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100.0,
+   "hub": true,
+   "labelSide": "above",
+   "labelGap": 7,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "hub"
+     }
+    ],
+    [
+     {
+      "t": "came in",
+      "s": "hubNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "goods",
+   "col": "R",
+   "value": 75.9,
+   "color": "red",
+   "label": [
+    [
+     {
+      "t": "₹75.9",
+      "s": "valueXL",
+      "c": "red",
+      "cp": "text"
+     }
+    ],
+    [
+     {
+      "t": "Materials &amp; goods",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹1,159 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "running",
+   "col": "R",
+   "value": 11.3,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹11.3",
+      "s": "value"
+     },
+     {
+      "t": "Other running costs",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "staff",
+   "col": "R",
+   "value": 7.9,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹7.9",
+      "s": "value"
+     },
+     {
+      "t": "Staff",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "wear",
+   "col": "R",
+   "value": 3.1,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹3.1",
+      "s": "value"
+     },
+     {
+      "t": "Depreciation",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "interest",
+   "col": "R",
+   "value": 1.7,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹1.7",
+      "s": "value"
+     },
+     {
+      "t": "Interest &amp; other",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "profit",
+   "col": "R",
+   "value": 0.1,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹0.1",
+      "s": "value"
+     },
+     {
+      "t": "Profit",
+      "s": "name"
+     }
+    ]
+   ],
+   "gapBefore": 17
+  }
+ ],
+ "links": [
+  {
+   "from": "sales",
+   "to": "hub",
+   "value": 95.9
+  },
+  {
+   "from": "other",
+   "to": "hub",
+   "value": 4.1
+  },
+  {
+   "from": "hub",
+   "to": "goods",
+   "value": 75.9
+  },
+  {
+   "from": "hub",
+   "to": "running",
+   "value": 11.3
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 7.9
+  },
+  {
+   "from": "hub",
+   "to": "wear",
+   "value": 3.1
+  },
+  {
+   "from": "hub",
+   "to": "interest",
+   "value": 1.7
+  },
+  {
+   "from": "hub",
+   "to": "profit",
+   "value": 0.1
+  }
+ ],
+ "particles": {
+  "speed": 32,
+  "len": 11,
+  "thick": 2.5,
+  "density": 1.8
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Materials & goods: ₹75.9 of every ₹100, or ₹1,159 crore",
+  "source": "Source: Ather Energy consolidated results, Sep 2026 quarter · Screener.in · per ₹100, rounded",
+  "x": 44,
+  "y": 1028
+ },
+ "brand": {
+  "x": 580,
+  "y": 1034,
+  "r": 16,
+  "letter": "R",
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ]
+ },
+ "look": "A",
+ "topic": {
+  "subject": "Ather Energy",
+  "side": "company"
+ },
+ "by": "flow-build",
+ "sources": [
+  {
+   "name": "Ather Energy · consolidated financial results, Sep 2026 quarter (company filing, page 3)",
+   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8b95011c-a3cb-467d-9f8a-b18f4d0c3bf3.pdf",
+   "figures": "₹ crore. Sep 2026: revenue 1,464.24, staff 120.69, depreciation 46.87, pbt 1.26, net profit 1.26, finance 26.04, total expenses 1,525.69, other income 62.71, materials 1,159.07"
+  },
+  {
+   "name": "Screener.in · ATHERENERG · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/ATHERENERG/consolidated/#quarters",
+   "figures": "₹ crore. Sep 2026: revenue 1,464, expenses 1,453, operating profit 11, other income 63, interest 26, depreciation 47, pbt 1, net profit 1, Material Cost 1,160, Employee Cost 121, Other Expenses 172 | Jun 2025: revenue 645, expenses 779, operating profit -134, other income 28, interest 24, depreciation 48, pbt -178, net profit -178, Material Cost 518, Employee Cost 119, Other Expenses 142"
+  }
+ ]
+}
