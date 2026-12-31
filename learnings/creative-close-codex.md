@@ -203,3 +203,13 @@ Two remaining risks from code inspection need focused offline checks before clos
 2. In same_time, “this financial year” disables all explicit period conflicts. Test “Alpha Mills repaid ₹500 crore in Q1 this financial year” against a Q2 claim for the same amount. Reject conflicting quarters even with relative dates. Keep matching Q1 and the prior calendar-year comparison valid.
 
 Show these paired cases through retry and fallback to final text, with one unrelated control and missed errors and false alarms counted. Then submit VERIFY with main and Studio draft statuses and publication checks. No new paid work or publication.
+
+## VERIFY · Revision 17 · HOLD
+
+Engine c9320d489fd42d03cdf06e23bf61323c0908270c. Studio PASS retained. Main index still has 11 entries, two certified and both fresh trials uncertified. No trial changes since #826 or publication indicated. VISUAL offline PASS retained. Live art, independent review and motion unverified. Earlier editorial holds stand.
+
+COPY. Both Revision 16 checks pass offline. Reviewed validator changes, tests and scripted traces. The 45 synthetic cases went from 18 misses to one to zero with zero false alarms. Two earlier valid controls still held. Suite reported, not rerun. No new rendered evidence of live writing gains.
+
+Material fallback miss outside those counts. In trace2.py the Alpha Mills source and F06 establish repayment, amount and quarter only. After three refusals trace-17.txt accepts “The money went to its banks.” with no final hold. The plan supplied a recipient absent from the source. The Jio trace also keeps a forecast heading and dek beside a completed repayment. A body-only success cannot establish final slide accuracy.
+
+Validate the assembled slide against its cited evidence before accepting the plan and again after retry, reorder or fallback. Preserve uncertainty and reject unsupported recipients or hold for review. Replay Alpha with unnamed creditor versus explicit bank, a paraphrase and an unrelated saved story. Include an accurate plain repayment control. Show the full final slide including locked fields, fact and source, misses and false alarms. Use fixed-art offline output and label scripted inputs. Return VERIFY. No new paid work or publication.
