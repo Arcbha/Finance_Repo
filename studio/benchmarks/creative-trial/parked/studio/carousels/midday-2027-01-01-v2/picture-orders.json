@@ -1,0 +1,173 @@
+{
+ "orders": [
+  {
+   "slide": 3,
+   "page": "bleed",
+   "approach": "reference",
+   "medium": "Hand-painted glossy enamel on sheet metal, matching the cover",
+   "view": "High bird's-eye view, looking along a road from far above",
+   "crop": "The road enters at the foot and climbs to the far end near the top; fields run out of every edge",
+   "setting": "One continuous plain whose weather changes along the road from dry heat to monsoon, green harvest and cool winter mist",
+   "light": "Changes with each stretch: hard sun, rain light, warm afternoon, pale winter morning",
+   "surface": "Glossy enamel, visible brush ends, wet sheen on the monsoon stretch",
+   "colour": "Lemon dry fields, deep teal rain, emerald crops, pale aqua mist; one coral load and one lemon load",
+   "calm": "The broad pale lemon dry field filling the lower 45 percent, one even tone",
+   "shows": "Two small trucks with tall coral and lemon loads are at the start of the road, just above the calm field. The road winds through four stretches of weather. A small striped height bar stands beside the road at the far end.",
+   "relations": [
+    "Four different stretches of weather lie between the trucks and the bar",
+    "Both trucks are at the beginning of the road"
+   ],
+   "visible": [
+    "two trucks at the start",
+    "a road through changing seasons",
+    "a height bar at the far end"
+   ],
+   "never": [
+    {
+     "implies": "The trucks have already met the limit",
+     "so": "They are at the start of the road and their loads are still tall"
+    }
+   ],
+   "teaches": "The extension covers a full round of seasons, and the limit still waits at the end of it."
+  },
+  {
+   "slide": 4,
+   "page": "below",
+   "approach": "hybrid",
+   "medium": "Crisp colour studio photograph of real objects",
+   "view": "Straight on, low, from about three metres away",
+   "crop": "The small tea glass is whole at the left; the refrigerator is so tall that it runs out of the top",
+   "setting": "One continuous coral painted floor and wall",
+   "light": "Clear soft daylight from the left with short clean shadows",
+   "surface": "Ribbed glass, steaming tea, smooth enamelled steel, matte painted wall",
+   "colour": "Wall and floor coral #F58F7C, refrigerator pale aqua, tea true to life, both discs lemon",
+   "calm": "The bare coral wall above the tea glass",
+   "shows": "A small glass of tea stands on the floor at the left. A full-size refrigerator stands at the right. One plain lemon disc of the same size rests on the floor in front of each.",
+   "relations": [
+    "Exactly one lemon disc in front of each object",
+    "The two discs are the same size"
+   ],
+   "visible": [
+    "a glass of tea",
+    "a refrigerator",
+    "two identical discs"
+   ],
+   "never": [
+    {
+     "implies": "A costlier purchase counts for more",
+     "so": "Each object has one identical disc"
+    }
+   ],
+   "teaches": "A cheap tea and a costly refrigerator each add one payment to the count."
+  },
+  {
+   "slide": 5,
+   "page": "above",
+   "approach": "direction",
+   "medium": "Clean matte 3D render with soft, precise edges",
+   "view": "Close, slightly from the left, at the height of the sockets",
+   "crop": "The row of sockets runs out of the right edge; the lamp cord enters from the foot",
+   "setting": "A smooth white wall filling the frame",
+   "light": "Bright diffuse morning light with thin soft shadows",
+   "surface": "Matte moulded plastic, woven cord, faint wall texture",
+   "colour": "Socket plates coral, lemon, aqua and emerald; cord and plug deep teal; wall white",
+   "calm": "The plain white wall along the lower edge",
+   "shows": "A row of wall sockets in different colours, all with the same three round holes. One deep teal plug stands just in front of the third socket, its pins lined up with the holes. The first two sockets are empty.",
+   "relations": [
+    "Every socket has the same hole pattern",
+    "There is only one plug"
+   ],
+   "visible": [
+    "one plug",
+    "different coloured sockets with matching holes"
+   ],
+   "never": [
+    {
+     "implies": "Users have been forced to leave an app",
+     "so": "All sockets are intact and equally open"
+    },
+    {
+     "implies": "The number of sockets shows market share",
+     "so": "The row runs out of the frame and cannot be counted"
+    }
+   ],
+   "teaches": "What 'works across apps' means: one connection fits many, so switching is easier."
+  },
+  {
+   "slide": 6,
+   "page": "between",
+   "approach": "direction",
+   "medium": "Two-tone linocut with halftone-dot shading",
+   "view": "From low on the ground, looking steeply up under a roof",
+   "crop": "The roof runs out of the top and both sides; two pillars are cut by the foot",
+   "setting": "The underside of a vast open pavilion roof against a clear sky",
+   "light": "Sky light from behind the roof edge, with the underside in graded shade",
+   "surface": "Carved gouge marks, slightly uneven ink, round dots growing in the shadows",
+   "colour": "Navy #17305A roof and shade, coral pillars, pale aqua sky and slim posts",
+   "calm": "The solid navy underside of the roof",
+   "shows": "A huge flat roof rests mainly on two massive coral pillars near the centre. Several very slim pale posts stand farther back and carry little of it. The roof is level and sound.",
+   "relations": [
+    "Exactly two pillars are massive",
+    "Every other post is much thinner than those two"
+   ],
+   "visible": [
+    "one wide roof",
+    "two massive pillars",
+    "slim posts behind"
+   ],
+   "never": [
+    {
+     "implies": "UPI is failing or about to collapse",
+     "so": "The roof is level, with no crack, tilt or debris"
+    }
+   ],
+   "borrow": {
+    "from": "studio/artwork/bm-20261207-172447-shots-10/01.jpg",
+    "technique": "Builds light and shade from dots that grow and shrink",
+    "seen": "In the shade spreading across the underside of the roof"
+   },
+   "teaches": "Why a cap was proposed: a shared system can rest too heavily on two supports."
+  },
+  {
+   "slide": 7,
+   "page": "bleed",
+   "approach": "direction",
+   "medium": "Natural-light colour photograph of a real ground layout",
+   "view": "Straight down from about six metres above",
+   "crop": "The string outline enters at the upper left and runs out of the right edge, so its end is unseen",
+   "setting": "Smooth bare ground dusted with pale aqua pigment, filling the frame to every edge",
+   "light": "Low early morning sun from the right, giving each peg a long thin shadow",
+   "surface": "Fine powder, taut cotton string, rough wooden pegs",
+   "colour": "Ground mid aqua #8FD3D6, string white, pegs coral",
+   "calm": "The untouched aqua ground across the lower half",
+   "shows": "In the upper half, taut white string between coral pegs marks the outline of a broad flight of steps on the ground. Nothing has been built inside the outline. The outline continues beyond the right edge.",
+   "relations": [
+    "The steps exist only as string outlines",
+    "The last step is outside the frame"
+   ],
+   "visible": [
+    "string and pegs",
+    "the outline of steps",
+    "empty ground inside it"
+   ],
+   "never": [
+    {
+     "implies": "The phased plan is final or already under way",
+     "so": "Nothing is built and the outline has no visible end"
+    },
+    {
+     "implies": "The number of phases is known",
+     "so": "The outline runs out of the frame"
+    }
+   ],
+   "teaches": "A phased approach means stages, and those stages have not yet been set out in full."
+  }
+ ],
+ "feeling": {
+  "plan": "ruling",
+  "words": "",
+  "creative": "wait",
+  "agree": false,
+  "left_out": []
+ }
+}

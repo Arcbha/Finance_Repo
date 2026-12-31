@@ -1,0 +1,155 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No price move: a compliance deadline shifts by one year, so the colour is open and unhurried, neither gain nor loss.",
+  "news": "NPCI gives PhonePe and Google Pay until 31 December 2027 to meet the 30% UPI volume cap.",
+  "brand": "The slit-scan silhouette (shots-37) lends pale open light to cover a; cover c takes sign-painter's enamel depth.",
+  "sector": "Payments: coral and lemon are the two large loads as object paint only, never brand colours.",
+  "moment": "Midday on 1 January: clear, high, even daylight.",
+  "hook_word": "'delayed' in emerald on aqua (about 5:1); 'one' in lemon on the deep teal road (about 7:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0041",
+   "p0007"
+  ],
+  "how": "p0041: its teal is deepened to a road colour 0A4A57 and its coral warmed to F0705F as object paint. p0007: its pale aqua is lifted to C9E9EC for the open field. Lemon and emerald are added so the set matches neither seed."
+ },
+ "theme": "aqua-road-open-bar",
+ "accent": "#00806D",
+ "accent_text": "#00695A",
+ "accent_hi": "#FFE27A",
+ "counter": "#F0705F",
+ "counter_text": "#A8321F",
+ "counter_hi": "#FF9E8C",
+ "gain": "#00695A",
+ "loss": "#B3261E",
+ "ground": [
+  "#C9E9EC",
+  "#DDF2F3",
+  "#B4DFE4"
+ ],
+ "base": "#C9E9EC",
+ "type": "#0C2A36",
+ "type_soft": "#35505B",
+ "scrim": "rgba(221,242,243,0.92)",
+ "hairline": "rgba(12,42,54,0.18)",
+ "roles": {
+  "aqua": {
+   "hex": "#C9E9EC",
+   "role": "Cover a field and the sky of cover c; dark ink reads on it."
+  },
+  "road": {
+   "hex": "#0A4A57",
+   "role": "Cover c road and slide 2 ground; white or lemon words only."
+  },
+  "coral": {
+   "hex": "#F0705F",
+   "role": "Object paint: the taller load and its returns inside; slide 4 ground in a lighter tint."
+  },
+  "lemon": {
+   "hex": "#FFE27A",
+   "role": "Object paint: the second load; emphasis on deep grounds only."
+  },
+  "emerald": {
+   "hex": "#00695A",
+   "role": "Emphasis text on pale grounds."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#0C2A36",
+  "wordmark": "#0C2A36",
+  "date": "#0C2A36",
+  "note": "Dark chrome on pale and coral slides; white chrome on slides 2, 6 and 8 and over the road at the foot of cover c. No box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#DDF2F3",
+   "#C9E9EC"
+  ],
+  "type": "#0C2A36",
+  "type_soft": "#35505B",
+  "accent_role": "00695A for emphasis",
+  "counter_role": "A8321F for the 30% limit",
+  "hairline": "rgba(12,42,54,0.18)"
+ },
+ "seedream": "Fine-art studio photograph with slit-scan distortion, near-black silhouettes against luminous pale aqua, clean vertical slats, soft film grain, wide empty light, no text, no letters, no logos",
+ "seedream_c": "Hand-painted glossy enamel on sheet metal in the manner of Indian sign painters, smooth blended shading, confident dark contours, visible brush ends, deep teal, coral, lemon and pale aqua, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#C9E9EC",
+    "accent": "#00695A"
+   },
+   "note": "Cover a: aqua field, dark ink, emerald emphasis. Cover c: aqua sky above, deep teal road below, white words, lemon emphasis."
+  },
+  "2": {
+   "palette": {
+    "ground": "#0A4A57",
+    "accent": "#FFE27A"
+   },
+   "type": "#FFFFFF",
+   "type_soft": "#CFE8EA"
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFF0A8",
+    "accent": "#00695A"
+   },
+   "type": "#0C2A36",
+   "type_soft": "#35505B"
+  },
+  "4": {
+   "palette": {
+    "ground": "#F58F7C",
+    "accent": "#003D38"
+   },
+   "type": "#0C2A36",
+   "type_soft": "#17343F"
+  },
+  "5": {
+   "palette": {
+    "ground": "#FFFFFF",
+    "accent": "#00695A"
+   },
+   "type": "#0C2A36",
+   "type_soft": "#35505B"
+  },
+  "6": {
+   "palette": {
+    "ground": "#17305A",
+    "accent": "#FF9E8C"
+   },
+   "type": "#FFFFFF",
+   "type_soft": "#D3DDEE"
+  },
+  "7": {
+   "palette": {
+    "ground": "#8FD3D6",
+    "accent": "#00544A"
+   },
+   "type": "#0C2A36",
+   "type_soft": "#35505B"
+  },
+  "8": {
+   "palette": {
+    "ground": "#00594D",
+    "accent": "#FFE27A"
+   },
+   "type": "#FFFFFF",
+   "type_soft": "#D2EBE6"
+  }
+ },
+ "rhythm": "1 aqua and deep teal · 2 deep teal · 3 lemon · 4 coral · 5 white · 6 navy · 7 mid aqua · 8 emerald",
+ "rejected": "Pink, lilac, sage and amber cover grounds, and crimson, violet, rust and cobalt accents: all rest after the last five posts. Black from shots-31 is too grim for a routine extension.",
+ "approved": [
+  "#C9E9EC",
+  "#0A4A57",
+  "#F0705F",
+  "#FFE27A",
+  "#00695A"
+ ],
+ "madeBy": "creative-director"
+}

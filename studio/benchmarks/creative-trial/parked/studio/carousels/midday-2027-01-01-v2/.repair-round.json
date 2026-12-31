@@ -1,0 +1,35 @@
+{
+ "at": "2026-12-31T19:23:53+00:00",
+ "req": "build-20270101-003624-midday-2027-01-01-v2",
+ "attempt": "53022414480.1",
+ "asked": false,
+ "stages": {
+  "render": {
+   "status": "done",
+   "blocked": [],
+   "fixed": [],
+   "left": [
+    {
+     "owner": "layout",
+     "slide": null,
+     "what": "Header band clear in art · slide 7: 3.0% edge ink in the top 124 px of slide-7.png",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": false,
+   "seen": {
+    "01.png": "86731eab68f7d36bfc34b26d1ff7e40aa9af77b50b8c4e17f237821a7fe6b76b",
+    "02.png": "b5f12ddca70e8f97d4ebb304fc1b5c03f912aeb4cf5a4f0f685c4a309e0d7d97",
+    "03.png": "60573e6cb021ee272820013ac08d373001dfd0fb6c069efd2eca52b12b0a610b",
+    "04.png": "1955bdfdef9e37ed006ed9a9d1d91a4c01b5f831c1496ce49f88bd1fa18c327f",
+    "05.png": "1d1781a2d97c8af6c06af2fd700043dccb9076caa3c80913d674b002b0937f77",
+    "06.png": "da650f42d21e502d649ee1306f20f3d68b41a027830596342962ab3a0c7fe71d",
+    "07.png": "1b23171b8bc4542442b5c90231d1198b4fd711bcc735a142ebb8e3e4b2550b50",
+    "08.png": "157893007e7837483d3a1867ffbac2b6a2a4309c13f16a68207578f9bb2759ea"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}

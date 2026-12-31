@@ -1,0 +1,332 @@
+{
+ "mood": "wait",
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "Thinner, still too tall",
+   "idea": "Two tall people stand at a height bar. Their outlines are thinning into slats, yet both heads are still above the bar: the joint share has fallen, and each app remains over the limit.",
+   "beats": "See two dark figures, notice both heads clear the bar, notice their edges thinning away, then read that the limit is delayed.",
+   "alt": "Two tall silhouettes in profile beside a height bar, both heads above it, their front edges breaking into thin vertical slats on pale aqua.",
+   "approach": "reference",
+   "art": {
+    "order": {
+     "medium": "Fine-art studio photograph with a slit-scan effect: near-black silhouettes whose front edges break into thin vertical slats",
+     "view": "Straight side profile at chest height, from about four metres away",
+     "crop": "Both heads whole with air above them; the bodies run out of the foot of the frame and the rear figure's back is cut by the left edge",
+     "setting": "plain",
+     "light": "Broad, even backlight from a pale luminous wall, midday clear, with a faint cool rim on hair and shoulders",
+     "surface": "Fine film grain, soft cotton folds just visible in the dark, crisp slat edges",
+     "colour": "Figures near-black with a deep teal rim; height bar coral; wall pale aqua",
+     "calm": "The same bare luminous wall fills the right 60 percent of the frame, even and empty from top to bottom",
+     "shows": "In the left 38 percent, two tall adults in long loose kurtas stand one behind the other in profile, facing right, arms down. A lit phone glows through each chest pocket. One slim coral height bar enters from the left edge at shoulder level. The front edges of both figures thin into vertical slats that end before 38 percent of the width",
+     "relations": [
+      "Exactly two figures, and both heads are entirely above the coral bar",
+      "One figure is clearly taller than the other",
+      "The slats affect only the front edges; heads and torsos remain solid"
+     ],
+     "visible": [
+      "two tall people",
+      "a height bar below both heads",
+      "edges thinning into slats"
+     ],
+     "never": [
+      {
+       "implies": "The limit is already being enforced on them",
+       "so": "The bar touches nobody, no guard or gate is present, and both stand relaxed"
+      },
+      {
+       "implies": "The two apps are vanishing",
+       "so": "Most of each body is solid and upright"
+      }
+     ],
+     "approach": "reference",
+     "at": "lower",
+     "teaches": "",
+     "borrow": {
+      "from": "studio/artwork/bm-20261128-191440-shots-37/01.jpg",
+      "technique": "Cuts a dark profile silhouette into thin vertical slats on one side against pale light",
+      "seen": "Along the front edges of both standing figures, left of the words"
+     }
+    },
+    "ref": [
+     "studio/editor-assets/midday-2027-01-01-v2/taste-20261128-191440-shots-37-art.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 50%",
+    "prompt": "Reference picture: use only its technique: Cuts a dark profile silhouette into thin vertical slats on one side against pale light. It has to be plainly seen here: Along the front edges of both standing figures, left of the words. Nothing of its subject, people, words or colours. Fine-art studio photograph with a slit-scan effect: near-black silhouettes whose front edges break into thin vertical slats, straight side profile at chest height, from about four metres away. In the left 38 percent, two tall adults in long loose kurtas stand one behind the other in profile, facing right, arms down. A lit phone glows through each chest pocket. One slim coral height bar enters from the left edge at shoulder level. The front edges of both figures thin into vertical slats that end before 38 percent of the width. Framing: Both heads whole with air above them; the bodies run out of the foot of the frame and the rear figure's back is cut by the left edge. Light: Broad, even backlight from a pale luminous wall, midday clear, with a faint cool rim on hair and shoulders. Surface: Fine film grain, soft cotton folds just visible in the dark, crisp slat edges. Exactly: Exactly two figures, and both heads are entirely above the coral bar; One figure is clearly taller than the other; The slats affect only the front edges; heads and torsos remain solid. Must be recognised at once: two tall people; a height bar below both heads; edges thinning into slats. The bar touches nobody, no guard or gate is present, and both stand relaxed. Most of each body is solid and upright. Colour: Figures near-black with a deep teal rim; height bar coral; wall pale aqua. It stands alone on an even pale teal ground. Skin and hair keep their natural Indian tones. No text, no letters, no numbers, no logos."
+   },
+   "label": {
+    "text": "1 January · Midday",
+    "x": 470,
+    "y": 300,
+    "size": 28,
+    "w": 263,
+    "plate": "near",
+    "emph": null
+   },
+   "claim": {
+    "lines": [
+     "UPI limit",
+     "*delayed* for",
+     "PhonePe,",
+     "Google Pay"
+    ],
+    "x": 470,
+    "y": 368,
+    "w": 512,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "near"
+   },
+   "form": "explain",
+   "dek": {
+    "lines": [
+     "Their joint share has",
+     "fallen. Each app is still",
+     "above 30%."
+    ],
+    "x": 470,
+    "y": 792,
+    "w": 473,
+    "size": 44,
+    "ink": "type",
+    "plate": "near",
+    "emph": null
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "slit-scan silhouette photograph",
+     "view": "side profile at chest height, figures cropped at the foot",
+     "kept": "The dark profile on pale light and the one-sided dissolve into slats",
+     "fresh": "Two figures measured against a height bar, with the words in a right-hand column of open light"
+    },
+    "artwork": {
+     "chose": null,
+     "why": "Shots-37 shows something losing its edge while its core stays solid, which is how a falling but still over-limit share works.",
+     "taste": {
+      "from": "bm-20261128-191440-shots-37",
+      "how": [
+       "composition",
+       "technique"
+      ],
+      "took": "The left-weighted profile silhouette, the pale backlight and the slit-scan break along one side"
+     },
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-04",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-06",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-37",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-15",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-21"
+     ]
+    },
+    "approach": "reference"
+   },
+   "motion": {
+    "action": "The long kurtas of both figures swell and settle in a slow, steady breeze while the figures stay in place.",
+    "still": "The text fields, the bare wall, the height bar and both heads stay still."
+   },
+   "echo": {
+    "element": "The coral height bar",
+    "s3": "It stands at the far end of a road that passes through a full year of weather."
+   },
+   "inkOn": "picture",
+   "near": "#C9E9EC"
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The bar swung open",
+   "idea": "Two trucks carry loads taller than the road's height limit. The limit bar is still there, but it is swung open beside the road: the rule stands and does not yet have to be met.",
+   "beats": "See two towering loads, find the striped bar lower than both, see it swung clear of the road, then read that they get one more year.",
+   "alt": "Enamel painting of two trucks with very tall covered loads waiting beside a striped height-limit bar that is swung open, above a wide deep teal road.",
+   "approach": "direction",
+   "art": {
+    "order": {
+     "medium": "Hand-painted glossy enamel on sheet metal, in the craft of Indian sign painters, with smooth blended shading and firm dark contours",
+     "view": "Exactly side-on from across a wide road, about forty metres away, with the eye level with the height bar",
+     "crop": "The front truck and the bar are whole; the rear truck's tail runs out of the left edge; the road runs out of the frame on both sides and at the foot",
+     "setting": "A broad open highway on a flat plain, with a clear sky filling the top and road surface filling the lower half to every edge",
+     "light": "High clear midday sun from the upper left, short shadows directly under the trucks",
+     "surface": "Glossy enamel with visible brush ends, slight ripples in the metal, taut rope over heavy canvas",
+     "colour": "Front load coral, rear load lemon, truck bodies deep emerald, bar white and coral, sky pale aqua, road deep teal",
+     "calm": "The empty deep teal road across the lower half, one even tone without lane marks, stones or shadows",
+     "shows": "In the upper half, two trucks stand nose to tail facing right, each stacked very high under a roped canvas cover. Ahead of them at the right stands one roadside post with a striped height-limit bar. The bar is hinged open, pointing along the verge away from the trucks, so the road ahead is clear. The lower half is bare road",
+     "relations": [
+      "Exactly two trucks, and the top of each load is higher than the bar",
+      "The front load is clearly taller than the rear load, which is only slightly above bar height",
+      "The bar is swung parallel to the road and blocks no lane"
+     ],
+     "visible": [
+      "two trucks with overtall loads",
+      "a striped height-limit bar",
+      "the bar swung open, clear of the road"
+     ],
+     "never": [
+      {
+       "implies": "The limit has been scrapped",
+       "so": "The post and bar stand intact beside the road, ready to swing back"
+      },
+      {
+       "implies": "The trucks have been stopped or punished",
+       "so": "The road ahead is open and there is no guard, police or damage"
+      },
+      {
+       "implies": "The loads already meet the limit",
+       "so": "Both canvas tops are visibly higher than the bar"
+      }
+     ],
+     "approach": "direction",
+     "at": "lower",
+     "teaches": ""
+    },
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%",
+    "prompt": "Hand-painted glossy enamel on sheet metal, in the craft of Indian sign painters, with smooth blended shading and firm dark contours, exactly side-on from across a wide road, about forty metres away, with the eye level with the height bar. In the upper half, two trucks stand nose to tail facing right, each stacked very high under a roped canvas cover. Ahead of them at the right stands one roadside post with a striped height-limit bar. The bar is hinged open, pointing along the verge away from the trucks, so the road ahead is clear. The lower half is bare road. Framing: The front truck and the bar are whole; the rear truck's tail runs out of the left edge; the road runs out of the frame on both sides and at the foot. The scene fills the frame to every edge: A broad open highway on a flat plain, with a clear sky filling the top and road surface filling the lower half to every edge. Light: High clear midday sun from the upper left, short shadows directly under the trucks. Surface: Glossy enamel with visible brush ends, slight ripples in the metal, taut rope over heavy canvas. Exactly: Exactly two trucks, and the top of each load is higher than the bar; The front load is clearly taller than the rear load, which is only slightly above bar height; The bar is swung parallel to the road and blocks no lane. Must be recognised at once: two trucks with overtall loads; a striped height-limit bar; the bar swung open, clear of the road. The post and bar stand intact beside the road, ready to swing back. The road ahead is open and there is no guard, police or damage. Both canvas tops are visibly higher than the bar. Words will be printed over the lowest 49 percent of the frame: that part is The empty deep teal road across the lower half, one even tone without lane marks, stones or shadows, soft and low in detail, dark enough for white words, continuous with the rest and never a separate panel. The faces, hands and main action stand outside it. Colour: Front load coral, rear load lemon, truck bodies deep emerald, bar white and coral, sky pale aqua, road deep teal. No people. No text, no letters, no numbers, no logos."
+   },
+   "label": {
+    "text": "1 January · Midday",
+    "x": 330,
+    "y": 732,
+    "size": 28,
+    "w": 303,
+    "ink": "white"
+   },
+   "claim": {
+    "lines": [
+     "PhonePe and",
+     "Google Pay get",
+     "*one* more year"
+    ],
+    "x": 330,
+    "y": 800,
+    "w": 696,
+    "size": 96,
+    "ink": "white",
+    "emph": "accent_hi"
+   },
+   "form": "context",
+   "dek": {
+    "lines": [
+     "The 30% UPI limit waits",
+     "until December 2027."
+    ],
+    "x": 330,
+    "y": 1122,
+    "w": 696,
+    "size": 44,
+    "ink": "white"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "sign-painter's enamel on sheet metal",
+     "view": "side-on from far across a road, level with the bar",
+     "kept": "Nothing from the six",
+     "fresh": "A road height limit explains a market-share cap, with the words set right on the open road"
+    },
+    "artwork": {
+     "chose": null,
+     "why": "None of the six shows a limit that exists but is held open, so the story leads with its own scene.",
+     "taste": {
+      "from": null,
+      "how": [],
+      "took": ""
+     },
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-04",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-06",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-37",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-15",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-21"
+     ]
+    },
+    "approach": "direction"
+   },
+   "motion": {
+    "action": "The large canvas covers on both loads swell and sink against their ropes in a slow, steady wind, while the trucks stay parked.",
+    "still": "The text fields, the road, the wheels, the post and the open bar stay still."
+   },
+   "echo": {
+    "element": "The two trucks with tall coral and lemon loads",
+    "s3": "They travel a road through a full year of weather, with the height bar waiting at its far end."
+   },
+   "inkOn": "picture"
+  }
+ ],
+ "chosen": "c",
+ "why": "Cover c explains the ruling at a glance: two loads over the limit, and a limit that stands but is held open. It says neither scrapped nor enforced. Cover a carries the falling joint share well, but needs a second look."
+}

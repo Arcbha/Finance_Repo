@@ -1,0 +1,163 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "1 January · Midday",
+   "px": 28,
+   "l": 330,
+   "r": 633,
+   "t": 732,
+   "b": 766,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "PhonePe and",
+   "px": 96,
+   "l": 330,
+   "r": 1026,
+   "t": 800,
+   "b": 896,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Google Pay get",
+   "px": 96,
+   "l": 330,
+   "r": 1026,
+   "t": 896,
+   "b": 992,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "one more year",
+   "px": 96,
+   "l": 330,
+   "r": 1026,
+   "t": 992,
+   "b": 1088,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The 30% UPI limit waits",
+   "px": 44,
+   "l": 330,
+   "r": 1026,
+   "t": 1122,
+   "b": 1175,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "until December 2027.",
+   "px": 44,
+   "l": 330,
+   "r": 1026,
+   "t": 1175,
+   "b": 1228,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-c-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 330,
+   "r": 919.328125,
+   "t": 790,
+   "b": 906,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 330,
+   "r": 997.6875,
+   "t": 886,
+   "b": 1002,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 330,
+   "r": 499.375,
+   "t": 982,
+   "b": 1098,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 499.375,
+   "r": 967.578125,
+   "t": 982,
+   "b": 1098,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "midday-2027-01-01-v2",
+ "answers": {
+  "2": {
+   "what": "In November 2026, PhonePe had a 44.9% share of UPI transactions and Google Pay 31.4%, each above the 30% cap.",
+   "why": null,
+   "care": "While both sit above 30%, NPCI can keep pressing them to shrink their share.",
+   "compared_with": "the 30% UPI market share cap, and share of UPI transactions as reported by NPCI",
+   "fact": "F05"
+  },
+  "3": {
+   "what": "NPCI extended the deadline for PhonePe and Google Pay to comply with the 30% UPI volume market share cap by one year, until 31 December 2027.",
+   "why": "NPCI cited ecosystem developments, operational continuity and customer convenience.",
+   "care": "Both apps keep operating above the cap until the new deadline.",
+   "compared_with": "the earlier deadline that was about to run out",
+   "fact": "F01"
+  },
+  "4": {
+   "what": "UPI processed 24.7 billion transactions worth ₹31.13 trillion in November 2026.",
+   "why": null,
+   "care": "The 30% cap applies to the number of payments an app handles, not to the total money moved.",
+   "compared_with": null,
+   "fact": "F04"
+  },
+  "5": {
+   "what": "The combined UPI volume market share of PhonePe and Google Pay fell from a peak of 86.45% to 76.81% over the past two-and-a-half years.",
+   "why": "NPCI credited initiatives such as AutoPay mandate interoperability, MyUPI and the Mobile Number Mapper.",
+   "care": "The top two apps' share is moving toward, but still above, the 30% cap in aggregate? The cap applies to each app, so the reader tracks each app separately.",
+   "compared_with": "the 86.45% peak over the past two-and-a-half years",
+   "fact": "F02"
+  },
+  "6": {
+   "what": "NPCI first proposed the 30% UPI market share cap in 2020, extending its deadline by two years in December 2022 and another two years in December 2024.",
+   "why": "The cap was proposed to counter concentration risk from the top two apps' bulk of ecosystem transactions.",
+   "care": "A rule meant to spread payments across more apps keeps getting pushed back.",
+   "compared_with": null,
+   "fact": "F06"
+  },
+  "7": {
+   "what": "NPCI will conduct periodic reviews of the UPI volume cap and communicate a phased approach based on market conditions and UPI's growth.",
+   "why": null,
+   "care": "The phased plan, when it comes, decides how fast PhonePe and Google Pay must get under the cap.",
+   "compared_with": null,
+   "fact": "F07"
+  }
+ },
+ "left": {
+  "4": [
+   "says one point in two lines (“Each app's share is its slice of the payment count.”)"
+  ],
+  "5": [
+   "“That fall came over the past two-and-a-half years.” points at “That fall”, which this slide never gives: give it, or leave the line out"
+  ],
+  "7": [
+   "ends without saying what to look for next and where or when it will show: name that one thing, from the facts"
+  ]
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "slug": "midday-2027-01-01-v2",
+ "mode": "observe",
+ "calibrated": false,
+ "limits": {
+  "first axes": 7,
+  "eligible": 85,
+  "revise": 75
+ },
+ "options": [
+  {
+   "id": "a",
+   "headline": "UPI limit delayed for PhonePe, Google Pay",
+   "decision": "reject",
+   "fact": "F02",
+   "adds": "They have thinned, yet both still stand above the mark they will have to meet.",
+   "axes": {
+    "angle": {
+     "before": 6.0,
+     "after": 7.0,
+     "used": 7.0,
+     "evidence": "Both heads are above the bar while the edges thin"
+    },
+    "relevance": {
+     "before": 5.0,
+     "after": 7.0,
+     "used": 6,
+     "evidence": "A lit phone in each pocket and exactly two unequal figures",
+     "lowered": "serves another story unchanged: Two large firms still above a regulator's ownership ceiling"
+    },
+    "metaphor": {
+     "before": 7.0,
+     "after": 7.0,
+     "used": 7.0,
+     "evidence": "Height stands for share and the bar for the limit"
+    },
+    "link": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "The headline gives the delay; the picture shows they are still over"
+    },
+    "originality": {
+     "before": 7.0,
+     "after": 7.0,
+     "used": 7.0,
+     "evidence": "Slit-scan loss joined to a height bar"
+    },
+    "reference": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "One-sided vertical slats on a dark profile"
+    },
+    "thumbnail": {
+     "before": 6.0,
+     "after": 7.0,
+     "used": 7.0,
+     "evidence": "Near-black figures on pale aqua with an empty right side"
+    },
+    "motion": {
+     "before": 5.0,
+     "after": 6.0,
+     "used": 6.0,
+     "evidence": "Long kurtas fill the lower left and move in place"
+    }
+   },
+   "notes": [],
+   "fact_text": "The combined UPI volume market share of PhonePe and Google Pay fell from a peak of 86.45% to 76.81% over the past two-and-a-half years.",
+   "alone": "Two people are fading at the edges but are still too tall for a height mark.",
+   "also_fits": [
+    "Two large firms still above a regulator's ownership ceiling"
+   ],
+   "changed": "Added the glowing phones and unequal heights to tie the figures to two payment apps, and kept the slats clear of the word column.",
+   "totals": {
+    "before": 62.5,
+    "after": 72.0,
+    "used": 70.0
+   }
+  },
+  {
+   "id": "c",
+   "headline": "PhonePe and Google Pay get one more year",
+   "decision": "reject",
+   "fact": "F01",
+   "adds": "Both are still over the limit, and the limit still stands; it is only being held open.",
+   "axes": {
+    "angle": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "The bar is swung open, not removed"
+    },
+    "relevance": {
+     "before": 6.0,
+     "after": 7.0,
+     "used": 6,
+     "evidence": "Two loads, one far above and one just above the bar",
+     "lowered": "serves another story unchanged: Two companies given more time to meet another size limit"
+    },
+    "metaphor": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "A height limit works as a share cap does"
+    },
+    "link": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 6,
+     "evidence": "The headline gives the year; the picture shows why it was needed",
+     "lowered": "no evidence that can be pointed at"
+    },
+    "originality": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "A road height bar painted in sign-painter's enamel"
+    },
+    "reference": {
+     "skipped": "own idea"
+    },
+    "thumbnail": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "Coral and lemon loads against pale sky above a deep road"
+    },
+    "motion": {
+     "before": 6.0,
+     "after": 7.0,
+     "used": 7.0,
+     "evidence": "Two large canvas covers swell in place"
+    }
+   },
+   "notes": [],
+   "fact_text": "NPCI has extended the deadline for PhonePe and Google Pay to comply with the 30% UPI volume market share cap by one year, until 31 December 2027.",
+   "alone": "Two overloaded trucks are too tall for a height limit, but the bar has been opened for now.",
+   "also_fits": [
+    "Two companies given more time to meet another size limit"
+   ],
+   "changed": "The first idea had the bar across the road, which said enforcement. It is now hinged open, and the two loads have unequal heights.",
+   "totals": {
+    "before": 67.2,
+    "after": 77.2,
+    "used": 71.7
+   }
+  }
+ ],
+ "would_buy": []
+}

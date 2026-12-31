@@ -1,0 +1,12 @@
+{
+ "slug": "midday-2027-01-01-v2",
+ "rc": 2,
+ "lines": [
+  "art: ✗ Cover readability: local contrast below 3:1 on ‘PhonePe and’ — move the text off the artwork; local contrast below 3:1 on ‘Google Pay get’ — move the text off the artwork; local contrast below 3:1 on ‘one more year’ — move the text off the artwork; local contrast below 4.5:1 on ‘The 30% UPI limit waits’ — move the text off the artwork; local contrast below 4.5:1 on ‘until December 2027.’ — move the text off the artwork",
+  "art:   audit ledger: poster:midday-2027-01-01-v2-cover run 1 · FAIL · 1 failed",
+  "art: ✗ studio/posters/midday-2027-01-01-v2-cover/poster.png · studio/posters/midday-2027-01-01-v2-cover/poster.jpg — fix the ✗ gates",
+  "art: COVER RENDER FAILED: poster.py render exit 1 — see studio/posters/midday-2027-01-01-v2-cover/audit.txt"
+ ],
+ "stops": [],
+ "seconds": 110
+}

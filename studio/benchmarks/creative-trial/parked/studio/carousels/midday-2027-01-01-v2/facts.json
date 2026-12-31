@@ -1,0 +1,173 @@
+{
+ "slug": "midday-2027-01-01-v2",
+ "at": "2027-01-01T00:41:59",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "NPCI has extended the deadline for PhonePe and Google Pay to comply with the 30% UPI volume market share cap by one year, until 31 December 2027.",
+   "who": "PhonePe, Google Pay and UPI users and investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "NPCI cited ecosystem developments, operational continuity and customer convenience for the extension.",
+   "figures": [
+    "30%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "The combined UPI volume market share of PhonePe and Google Pay fell from a peak of 86.45% to 76.81% over the past two-and-a-half years.",
+   "who": "UPI users and investors tracking concentration in digital payments",
+   "sources": [
+    "S01"
+   ],
+   "why": "NPCI credited initiatives such as AutoPay mandate interoperability, MyUPI and the Mobile Number Mapper.",
+   "background": "PhonePe and Google Pay are the two largest third-party UPI payment apps in India.",
+   "figures": [
+    "76.81%",
+    "86.45%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "25 new TPAPs have been onboarded during the period in which PhonePe and Google Pay's combined UPI market share declined.",
+   "who": "Newer UPI payment app providers and retail investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "NPCI said the onboarding reflected efforts to broaden ecosystem participation and address market concentration.",
+   "background": "TPAPs are third-party application providers that offer UPI payments to customers.",
+   "figures": [
+    "25"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "UPI processed 24.7 billion transactions worth ₹31.13 trillion in November 2026.",
+   "who": "Indian retail investors and payments industry watchers",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "24.7billion",
+    "31.13trillion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "In November 2026, PhonePe had a 44.9% share of UPI transactions, Google Pay 31.4% and Paytm 7.8%.",
+   "who": "Investors in PhonePe, Google Pay's parent and Paytm",
+   "sources": [
+    "S01"
+   ],
+   "background": "Market share is measured on UPI transaction volume as reported by NPCI.",
+   "figures": [
+    "31.4%",
+    "44.9%",
+    "7.8%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "NPCI first proposed the 30% UPI market share cap in 2020, and the deadline has been extended twice before: by two years in December 2022 and by another two years in December 2024.",
+   "who": "UPI payment app providers and retail investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "30%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "The cap was proposed to counter concentration risk from the top two apps' bulk of ecosystem transactions."
+  },
+  {
+   "id": "F07",
+   "text": "NPCI will conduct periodic reviews of the UPI volume cap and communicate a phased approach in due course based on market conditions and UPI's growth trajectory.",
+   "who": "PhonePe, Google Pay and other UPI payment app providers",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F08",
+   "text": "The extension allows PhonePe and Google Pay to continue onboarding new customers and is seen as especially positive for Walmart-backed PhonePe, which is readying groundwork for a public share sale.",
+   "who": "PhonePe investors and prospective IPO investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "PhonePe is a Walmart-backed UPI payment app preparing for a public share sale.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1188,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 989,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

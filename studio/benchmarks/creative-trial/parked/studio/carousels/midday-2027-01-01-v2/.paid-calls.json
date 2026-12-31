@@ -1,0 +1,327 @@
+{
+ "facts-662a110ea709e31bd5dc": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-31T19:11:55+00:00",
+  "req": "build-20270101-003624-midday-2027-01-01-v2",
+  "attempt": "53022414480.1",
+  "reply": {
+   "id": "db3f935c-b7c0-454b-8468-1e0a93b71dfc",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"NPCI has extended the deadline for PhonePe and Google Pay to comply with the 30% UPI volume market share cap by one year, until 31 December 2027.\",\n      \"who\": \"PhonePe, Google Pay and UPI users and investors\",\n      \"sources\": [\"S01\"],\n      \"why\": \"NPCI cited ecosystem developments, operational continuity and customer convenience for the extension.\",\n      \"background\": \"NPCI runs UPI; its 30% cap limits any single app's share of UPI transaction volume.\",\n      \"compare\": \"Earlier deadline was 31 December 2026.\"\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"The combined UPI volume market share of PhonePe and Google Pay fell from a peak of 86.45% to 76.81% over the past two-and-a-half years.\",\n      \"who\": \"UPI users and investors tracking concentration in digital payments\",\n      \"sources\": [\"S01\"],\n      \"why\": \"NPCI credited initiatives such as AutoPay mandate interoperability, MyUPI and the Mobile Number Mapper.\",\n      \"background\": \"PhonePe and Google Pay are the two largest third-party UPI payment apps in India.\",\n      \"compare\": \"Down from a peak of 86.45%.\"\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"25 new TPAPs have been onboarded during the period in which PhonePe and Google Pay's combined UPI market share declined.\",\n      \"who\": \"Newer UPI payment app providers and retail investors\",\n      \"sources\": [\"S01\"],\n      \"why\": \"NPCI said the onboarding reflected efforts to broaden ecosystem participation and address market concentration.\",\n      \"background\": \"TPAPs are third-party application providers that offer UPI payments to customers.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"UPI processed 24.7 billion transactions worth ₹31.13 trillion in November 2026.\",\n      \"who\": \"Indian retail investors and payments industry watchers\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"UPI is India's real-time retail payments platform run by NPCI.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"In November 2026, PhonePe had a 44.9% share of UPI transactions, Google Pay 31.4% and Paytm 7.8%.\",\n      \"who\": \"Investors in PhonePe, Google Pay's parent and Paytm\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"Market share is measured on UPI transaction volume as reported by NPCI.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"NPCI first proposed the 30% UPI market share cap in 2020, and the deadline has been extended twice before: by two years in December 2022 and by another two years in December 2024.\",\n      \"who\": \"UPI payment app providers and retail investors\",\n      \"sources\": [\"S01\"],\n      \"why\": \"The cap was proposed to counter concentration risk from the top two apps' bulk of ecosystem transactions.\",\n      \"background\": \"NPCI's volume cap limits any single UPI app's share of transactions.\",\n      \"compare\": \"Two earlier extensions of two years each.\"\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"NPCI will conduct periodic reviews of the UPI volume cap and communicate a phased approach in due course based on market conditions and UPI's growth trajectory.\",\n      \"who\": \"PhonePe, Google Pay and other UPI payment app providers\",\n      \"sources\": [\"S01\"],\n      \"why\": \"\",\n      \"background\": \"NPCI sets and enforces UPI market share rules for payment app providers.\",\n      \"compare\": \"\"\n    },\n    {\n      \"id\": \"F08\",\n      \"text\": \"The extension allows PhonePe and Google Pay to continue onboarding new customers and is seen as especially positive for Walmart-backed PhonePe, which is readying groundwork for a public share sale.\",\n      \"who\": \"PhonePe investors and prospective IPO investors\",\n      \"sources\": [\"S01\"],\n      \"why\": \"The extra year lets the top two players keep adding customers without the cap binding.\",\n      \"background\": \"PhonePe is a Walmart-backed UPI payment app preparing for a public share sale.\",\n      \"compare\": \"\"\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1188,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 989,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-ce612a6167b2b1c653df": {
+  "step": "plan",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-31T19:11:59+00:00",
+  "req": "build-20270101-003624-midday-2027-01-01-v2",
+  "attempt": "53022414480.1",
+  "reply": "{\"picks\":[{\"key\":\"F01\",\"why\":\"The deadline for the two biggest payment apps has moved a year.\"},{\"key\":\"F05\",\"why\":\"It shows where each app stands against the limit.\"},{\"key\":\"F02\",\"why\":\"The two leaders' joint share is falling.\"},{\"key\":\"F04\",\"why\":\"It gives the size of the payments system being shared.\"},{\"key\":\"F06\",\"why\":\"Past delays put this extension in context.\"},{\"key\":\"F07\",\"why\":\"Reviews and a phased plan are still to come.\"}],\"structure\":{\"HOOK\":\"PhonePe and Google Pay get one more year\",\"LOCK-IN\":{\"type\":\"proof\",\"text\":\"PhonePe and Google Pay each sit above the limit\"},\"BODY 1\":{\"slides\":[3],\"insight\":\"The extra year comes with continuity and customer convenience as stated reasons\"},\"REHOOK 1\":\"The limit does not count the rupees you send.\",\"BODY 2\":{\"slides\":[5],\"insight\":\"The joint share has fallen, though each app remains above the limit\"},\"REHOOK 2\":\"The limit itself has a longer history.\",\"BODY 3\":{\"slides\":[6],\"insight\":\"The concern about leaning on two apps goes back years\"},\"CLOSING\":\"A step-by-step plan comes later, with no date yet.\",\"CTA\":\"Follow The Rupee Magazine for NPCI's app limit plan.\"},\"slides\":[{\"n\":1,\"component\":\"HOOK\",\"cite\":\"F01\",\"who\":\"\",\"heading\":\"PhonePe and Google Pay get one more year\",\"dek\":\"Neither must meet the 30% share limit on UPI payments yet.\",\"block\":\"para\",\"copy\":[\"UPI is the system behind instant bank payments from phones.\"],\"picture\":{\"subject\":\"a smartphone being used to pay at a shop counter\",\"kind\":\"product\",\"why\":\"The story is about apps used to make everyday payments\"}},{\"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F05\",\"who\":\"\",\"heading\":\"PhonePe and Google Pay each sit above the limit\",\"dek\":\"UPI payment shares, November 2026, from National Payments Corporation of India (NPCI). Their old deadline was about to run out.\",\"block\":\"rows\",\"rows\":[{\"name\":\"PhonePe\",\"value\":\"44.9%\",\"note\":\"payment app\"},{\"name\":\"Google Pay\",\"value\":\"31.4%\",\"note\":\"payment app\"},{\"name\":\"Paytm\",\"value\":\"7.8%\",\"note\":\"payment app\"}],\"picture\":{\"subject\":\"two smartphones making payments side by side\",\"kind\":\"product\",\"why\":\"The slide compares payment apps\"},\"kind\":\"chart\",\"openLine\":\"Their old deadline was about to run out.\",\"pays\":\"shows why the cover's extra year matters to each app\"},{\"n\":3,\"component\":\"BODY 1\",\"cite\":\"F01\",\"who\":\"PhonePe and Google Pay\",\"heading\":\"NPCI gives PhonePe and Google Pay until 31 December 2027\",\"dek\":\"NPCI, which runs UPI, added one year to their deadline. It cites customer convenience and keeping services running.\",\"block\":\"para\",\"copy\":[\"The limit does not count the rupees you send.\"],\"picture\":{\"subject\":\"a customer paying a shopkeeper by phone\",\"kind\":\"literal\",\"why\":\"Continuity of everyday payments is a stated reason\"},\"kind\":\"sentence\",\"openLine\":\"The limit does not count the rupees you send.\",\"pays\":\"gives the new date that replaces the expiring deadline\"},{\"n\":4,\"component\":\"REHOOK 1\",\"cite\":\"F04\",\"who\":\"\",\"heading\":\"UPI cap counts payments: 24.7 billion in November 2026\",\"dek\":\"An app's share is its slice of that count. They were worth ₹31.13 trillion, but value does not count.\",\"block\":\"para\",\"copy\":[\"Yet the two biggest apps' slice has been shrinking.\"],\"picture\":{\"subject\":\"a phone tapped to pay at a busy market stall\",\"kind\":\"market\",\"why\":\"The limit counts individual payments\"},\"kind\":\"number\",\"openLine\":\"Yet the two biggest apps' slice has been shrinking.\",\"pays\":\"explains that the limit counts transactions rather than rupee value\"},{\"n\":5,\"component\":\"BODY 2\",\"cite\":\"F02\",\"who\":\"\",\"heading\":\"PhonePe, Google Pay joint share: 86.45% peak to 76.81%\",\"dek\":\"That fall came over the past two-and-a-half years. NPCI credits steps like MyUPI and AutoPay that works across apps.\",\"block\":\"para\",\"copy\":[\"The limit itself has a longer history.\"],\"picture\":{\"subject\":\"a hand choosing between phones at a payment counter\",\"kind\":\"literal\",\"why\":\"The slide is about payments spreading beyond two apps\"},\"kind\":\"chart\",\"openLine\":\"The limit itself has a longer history.\",\"pays\":\"shows the size of the shrinking slice and what NPCI credits\"},{\"n\":6,\"component\":\"BODY 3\",\"cite\":\"F06\",\"who\":\"\",\"heading\":\"NPCI first proposed the 30% cap in 2020\",\"dek\":\"The worry was UPI leaning too heavily on two apps. This delay leaves that open.\",\"block\":\"rows\",\"rows\":[{\"name\":\"December 2022\",\"value\":\"two years\",\"note\":\"first extension\"},{\"name\":\"December 2024\",\"value\":\"two years\",\"note\":\"second extension\"}],\"picture\":{\"subject\":\"a shop counter relying on phone payments\",\"kind\":\"place\",\"why\":\"Reliance on payment apps is the concern behind the limit\"},\"kind\":\"steps\",\"pays\":\"traces the limit's history and the concern behind it\"},{\"n\":7,\"component\":\"CLOSING\",\"cite\":\"F07\",\"who\":\"\",\"heading\":\"NPCI will keep reviewing the limit facing PhonePe, Google Pay\",\"dek\":\"A step-by-step plan comes later, with no date yet. Look for it in NPCI announcements.\",\"block\":\"para\",\"copy\":[\"The plan depends on market conditions and UPI's growth.\"],\"picture\":{\"subject\":\"a phone and payment soundbox on a shop counter\",\"kind\":\"product\",\"why\":\"Future reviews concern the apps behind these payments\"},\"kind\":\"answer\",\"pays\":\"says what remains undecided after the earlier delays\"},{\"n\":8,\"component\":\"CTA\",\"cite\":\"F07\",\"who\":\"\",\"heading\":\"PhonePe and Google Pay: the plan ahead\",\"dek\":\"Learn how that plan may touch the UPI apps you use.\",\"picture\":{\"subject\":\"a smartphone held ready to pay at a shop\",\"kind\":\"product\",\"why\":\"It returns to the payment apps readers use\"}}],\"follow\":{\"slide3\":\"Follow The Rupee Magazine as this app limit story moves.\",\"last\":\"Follow The Rupee Magazine for NPCI's app limit plan.\"},\"caption\":\"PhonePe and Google Pay have more time, though each app is still above UPI's share limit.\",\"deep\":{\"lens\":\"sector\",\"shape\":\"zoom\",\"shapeWhy\":\"One limit can be examined through current shares, the new date and its history\",\"companies\":[\"PhonePe\",\"Google Pay\",\"Paytm\"],\"effect\":{\"slide\":3,\"text\":\"added one year to their deadline\"},\"insight\":{\"line\":\"PhonePe and Google Pay each sit above the limit\",\"slide\":2},\"dinnerNumber\":{\"text\":\"44.9%\",\"slide\":2},\"rupeeMaths\":{\"text\":\"They were worth ₹31.13 trillion, but value does not count.\",\"slide\":4},\"screenshot\":{\"slide\":2,\"why\":\"It compares the three apps' shares and shows who is above the limit\"}},\"feeling\":{\"mood\":\"ruling\",\"second\":\"wait\",\"because\":\"NPCI has moved a compliance deadline by a year\"},\"reader\":{\"question\":\"Why do these two apps still get more time?\",\"surprise\":2,\"explanation\":3,\"counterpoint\":6},\"surprise\":{\"facts\":[\"F02\",\"F05\"],\"line\":\"Their joint share has fallen, yet each app remains above the limit.\"},\"visuals\":[\"smartphone\",\"phone\",\"shop\",\"counter\",\"soundbox\",\"shopkeeper\"]}"
+ },
+ "plan-84b2636b79c5b5d50347": {
+  "step": "plan",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-31T19:13:53+00:00",
+  "req": "build-20270101-003624-midday-2027-01-01-v2",
+  "attempt": "53022414480.1",
+  "reply": "{\"slides\":[{\"n\":6,\"component\":\"BODY 3\",\"cite\":\"F06\",\"who\":\"PhonePe and Google Pay\",\"heading\":\"NPCI first proposed the 30% cap in 2020\",\"dek\":\"The worry was UPI leaning too heavily on two apps. This delay leaves that open.\",\"block\":\"rows\",\"rows\":[{\"name\":\"First extension\",\"value\":\"two years\",\"note\":\"earlier delay\"},{\"name\":\"Second extension\",\"value\":\"two years\",\"note\":\"another delay\"}],\"picture\":{\"subject\":\"a shop counter relying on phone payments\",\"kind\":\"place\",\"why\":\"Reliance on payment apps is the concern behind the limit\"},\"kind\":\"steps\",\"pays\":\"traces the limit's history and the concern behind it\",\"whoTold\":true}]}"
+ },
+ "slides-dc0b335a04532c5eb295": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-31T19:14:04+00:00",
+  "req": "build-20270101-003624-midday-2027-01-01-v2",
+  "attempt": "53022414480.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "magazine-columns",
+     "kicker": "UPI shares",
+     "heading": "PhonePe and Google Pay each sit above the limit",
+     "dek": "UPI payment shares, November 2026, from National Payments Corporation of India (NPCI). Their old deadline was about to run out.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "PhonePe",
+       "value": "44.9%</br>",
+       "change": "of UPI transactions"
+      },
+      {
+       "name": "Google Pay",
+       "value": "31.4%",
+       "change": "of UPI transactions"
+      },
+      {
+       "name": "Paytm",
+       "value": "7.8%",
+       "change": "of UPI transactions"
+      }
+     ],
+     "picture": {
+      "subject": "A phone held in a hand, showing a QR code payment screen at a street tea stall, with the shop owner across the counter",
+      "kind": "literal",
+      "why": "The story is about UPI payment apps and the shares they handle; a real QR payment is the thing the limit counts.",
+      "medium": "editorial photograph"
+     },
+     "art": "Close view of a hand holding a smartphone up to a small QR code stand on a tea stall counter, the stall owner blurred behind, warm morning light, busy Indian street behind, shallow depth of field, natural colour, photorealistic, no readable text",
+     "motif": "UPI QR code payments",
+     "answers": {
+      "what": "In November 2026, PhonePe had a 44.9% share of UPI transactions and Google Pay 31.4%, each above the 30% cap.",
+      "why": null,
+      "care": "While both sit above 30%, NPCI can keep pressing them to shrink their share.",
+      "compared_with": "the 30% UPI market share cap, and share of UPI transactions as reported by NPCI",
+      "fact": "F05"
+     }
+    },
+    "3": {
+     "layout": "annotated-object",
+     "kicker": "Deadline extended",
+     "heading": "NPCI gives PhonePe and Google Pay until 31 December 2027",
+     "dek": "NPCI, which runs UPI, added one year to their deadline. It cites customer convenience and keeping services running.",
+     "block": "para",
+     "copy": [
+      "NPCI said the extra year keeps payments running for customers. The deadline now sits a full year ahead."
+     ],
+     "picture": {
+      "subject": "A UPI payment processing centre with rows of servers, seen through glass with technicians at desks",
+      "kind": "place",
+      "why": "The story is about NPCI's control over the UPI system, so the real place that runs UPI tells it.",
+      "medium": "editorial photograph"
+     },
+     "art": "Interior of a payments operations centre in India, rows of server racks under cool blue light behind a glass wall, two technicians at desks with monitors, clean modern room, wide angle, photorealistic, no readable text or logos",
+     "motif": "UPI payment systems",
+     "answers": {
+      "what": "NPCI extended the deadline for PhonePe and Google Pay to comply with the 30% UPI volume market share cap by one year, until 31 December 2027.",
+      "why": "NPCI cited ecosystem developments, operational continuity and customer convenience.",
+      "care": "Both apps keep operating above the cap until the new deadline.",
+      "compared_with": "the earlier deadline that was about to run out",
+      "fact": "F01"
+     }
+    },
+    "4": {
+     "layout": "numeral-bleed",
+     "kicker": "Count vs value",
+     "heading": "UPI cap counts payments: 24.7 billion in November 2026",
+     "dek": "An app's share is its slice of that count. They were worth ₹31.13 trillion, but value does not count.",
+     "block": "para",
+     "copy": [
+      "Each app's share is its slice of the payment count."
+     ],
+     "picture": {
+      "subject": "A busy market lane in India with shoppers holding phones at payment points",
+      "kind": "place",
+      "why": "Billions of payments are everyday market transactions; the lane shows what the count is made of.",
+      "medium": "editorial photograph"
+     },
+     "art": "Busy Indian market lane, shoppers at vegetable stalls, one customer holding a phone over a counter, hand-painted shop fronts blurred behind, late afternoon golden light, photorealistic, no readable signs",
+     "motif": "Everyday UPI payments",
+     "answers": {
+      "what": "UPI processed 24.7 billion transactions worth ₹31.13 trillion in November 2026.",
+      "why": null,
+      "care": "The 30% cap applies to the number of payments an app handles, not to the total money moved.",
+      "compared_with": null,
+      "fact": "F04"
+     }
+    },
+    "5": {
+     "layout": "split-horizontal",
+     "kicker": "Share falls",
+     "heading": "PhonePe, Google Pay joint share: 86.45% peak to 76.81%",
+     "dek": "That fall came over the past two-and-a-half years. NPCI credits steps like MyUPI and AutoPay that works across apps.",
+     "block": "para",
+     "copy": [
+      "The two big apps are getting a smaller slice, and NPCI credits steps that help smaller apps."
+     ],
+     "picture": {
+      "subject": "A small shopkeeper scanning a QR code stand on a counter with a phone",
+      "kind": "product",
+      "why": "Smaller apps gaining share shows up at counters like this one.",
+      "medium": "editorial photograph"
+     },
+     "art": "Close-up of a small Indian shop counter with a printed QR code stand and a phone held up to it, shopkeeper watching from behind the counter, warm indoor light, shallow depth of field, photorealistic, no readable text",
+     "motif": "UPI QR code payments",
+     "answers": {
+      "what": "The combined UPI volume market share of PhonePe and Google Pay fell from a peak of 86.45% to 76.81% over the past two-and-a-half years.",
+      "why": "NPCI credited initiatives such as AutoPay mandate interoperability, MyUPI and the Mobile Number Mapper.",
+      "care": "The top two apps' share is moving toward, but still above, the 30% cap in aggregate? The cap applies to each app, so the reader tracks each app separately.",
+      "compared_with": "the 86.45% peak over the past two-and-a-half years",
+      "fact": "F02"
+     }
+    },
+    "6": {
+     "layout": "timeline-rail",
+     "kicker": "Cap history",
+     "heading": "NPCI first proposed the 30% cap in 2020",
+     "dek": "The worry was UPI leaning too heavily on two apps. This delay leaves that open.",
+     "block": "para",
+     "copy": [
+      "The worry was two apps carrying most payments. The deadline moved twice before, in December 2022 and December 2024."
+     ],
+     "picture": {
+      "subject": "A payment operations room wall with a large screen showing UPI transaction trends, staff at desks",
+      "kind": "place",
+      "why": "The cap history is set by NPCI's reviews of the network; its operations room is where that work happens.",
+      "medium": "editorial photograph"
+     },
+     "art": "Payments operations room in India, large wall screen showing line charts without readable labels, three staff at desks viewed from behind, blue and amber light, wide shot, photorealistic, no readable text",
+     "motif": "UPI payment systems",
+     "answers": {
+      "what": "NPCI first proposed the 30% UPI market share cap in 2020, extending its deadline by two years in December 2022 and another two years in December 2024.",
+      "why": "The cap was proposed to counter concentration risk from the top two apps' bulk of ecosystem transactions.",
+      "care": "A rule meant to spread payments across more apps keeps getting pushed back.",
+      "compared_with": null,
+      "fact": "F06"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "What next",
+     "heading": "NPCI will keep reviewing the limit facing PhonePe, Google Pay",
+     "dek": "A step-by-step plan comes later, with no date yet. Look for it in NPCI announcements.",
+     "block": "para",
+     "copy": [
+      "NPCI says it will check the cap periodically and share a phased plan based on market conditions and UPI's growth."
+     ],
+     "picture": {
+      "subject": "A phone on a desk showing a UPI app screen, a cup of tea beside it, someone scrolling",
+      "kind": "product",
+      "why": "What changes next for the reader shows up in the payment app they use daily.",
+      "medium": "editorial photograph"
+     },
+     "art": "Smartphone lying on a wooden table showing a payment app interface blurred beyond recognition, a steaming cup of tea beside it, a hand reaching toward the phone, soft window light, top-down angle, photorealistic, no readable text",
+     "motif": "UPI payment systems",
+     "answers": {
+      "what": "NPCI will conduct periodic reviews of the UPI volume cap and communicate a phased approach based on market conditions and UPI's growth.",
+      "why": null,
+      "care": "The phased plan, when it comes, decides how fast PhonePe and Google Pay must get under the cap.",
+      "compared_with": null,
+      "fact": "F07"
+     }
+    }
+   },
+   {
+    "input_tokens": 2066,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1280,
+    "output_tokens": 2217,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-1c1f41c8b213904c287b": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-31T19:14:31+00:00",
+  "req": "build-20270101-003624-midday-2027-01-01-v2",
+  "attempt": "53022414480.1",
+  "reply": [
+   {
+    "4": {
+     "copy": [
+      "Each app's share is its slice of the payment count."
+     ]
+    },
+    "5": {
+     "dek": "That joint share fell over the past two-and-a-half years. NPCI credits steps like MyUPI and AutoPay that works across apps.",
+     "copy": [
+      "The two big apps hold a smaller slice. NPCI credits steps that help smaller apps."
+     ]
+    },
+    "6": {
+     "copy": [
+      "Two apps carrying most payments was the worry. The deadline moved twice before, in December 2022 and December 2024."
+     ]
+    },
+    "7": {
+     "copy": [
+      "A phased plan will come later in NPCI announcements, at a date still open."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1858,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 136,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-521b8051e9acc7807f68": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-31T19:14:50+00:00",
+  "req": "build-20270101-003624-midday-2027-01-01-v2",
+  "attempt": "53022414480.1",
+  "reply": [
+   {
+    "6": {
+     "copy": [
+      "Two apps carrying most payments was the worry. The deadline moved twice, in December 2022 and December 2024."
+     ]
+    },
+    "7": {
+     "dek": "A phased plan is coming; look for it in NPCI announcements.",
+     "copy": [
+      "A phased plan will come later, in NPCI announcements."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1105,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 71,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-2930810fbed29b7ff820": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2026-12-31T19:15:14+00:00",
+  "req": "build-20270101-003624-midday-2027-01-01-v2",
+  "attempt": "53022414480.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No price move: a compliance deadline shifts by one year, so the colour is open and unhurried, neither gain nor loss.\",\"news\":\"NPCI gives PhonePe and Google Pay until 31 December 2027 to meet the 30% UPI volume cap.\",\"brand\":\"The slit-scan silhouette (shots-37) lends pale open light to cover a; cover c takes sign-painter's enamel depth.\",\"sector\":\"Payments: coral and lemon are the two large loads as object paint only, never brand colours.\",\"moment\":\"Midday on 1 January: clear, high, even daylight.\",\"hook_word\":\"'delayed' in emerald on aqua (about 5:1); 'one' in lemon on the deep teal road (about 7:1).\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0041\",\"p0007\"],\"how\":\"p0041: its teal is deepened to a road colour 0A4A57 and its coral warmed to F0705F as object paint. p0007: its pale aqua is lifted to C9E9EC for the open field. Lemon and emerald are added so the set matches neither seed.\"},\"theme\":\"aqua-road-open-bar\",\"accent\":\"#00806D\",\"accent_text\":\"#00695A\",\"accent_hi\":\"#FFE27A\",\"counter\":\"#F0705F\",\"counter_text\":\"#A8321F\",\"counter_hi\":\"#FF9E8C\",\"gain\":\"#00695A\",\"loss\":\"#B3261E\",\"ground\":[\"#C9E9EC\",\"#DDF2F3\",\"#B4DFE4\"],\"base\":\"#C9E9EC\",\"type\":\"#0C2A36\",\"type_soft\":\"#35505B\",\"scrim\":\"rgba(221,242,243,0.92)\",\"hairline\":\"rgba(12,42,54,0.18)\",\"roles\":{\"aqua\":{\"hex\":\"#C9E9EC\",\"role\":\"Cover a field and the sky of cover c; dark ink reads on it.\"},\"road\":{\"hex\":\"#0A4A57\",\"role\":\"Cover c road and slide 2 ground; white or lemon words only.\"},\"coral\":{\"hex\":\"#F0705F\",\"role\":\"Object paint: the taller load and its returns inside; slide 4 ground in a lighter tint.\"},\"lemon\":{\"hex\":\"#FFE27A\",\"role\":\"Object paint: the second load; emphasis on deep grounds only.\"},\"emerald\":{\"hex\":\"#00695A\",\"role\":\"Emphasis text on pale grounds.\"}},\"chromeColors\":{\"swipe\":\"#0C2A36\",\"wordmark\":\"#0C2A36\",\"date\":\"#0C2A36\",\"note\":\"Dark chrome on pale and coral slides; white chrome on slides 2, 6 and 8 and over the road at the foot of cover c. No box behind Swipe.\"},\"explainer\":{\"ground\":[\"#DDF2F3\",\"#C9E9EC\"],\"type\":\"#0C2A36\",\"type_soft\":\"#35505B\",\"accent_role\":\"00695A for emphasis\",\"counter_role\":\"A8321F for the 30% limit\",\"hairline\":\"rgba(12,42,54,0.18)\"},\"seedream\":\"Fine-art studio photograph with slit-scan distortion, near-black silhouettes against luminous pale aqua, clean vertical slats, soft film grain, wide empty light, no text, no letters, no logos\",\"seedream_c\":\"Hand-painted glossy enamel on sheet metal in the manner of Indian sign painters, smooth blended shading, confident dark contours, visible brush ends, deep teal, coral, lemon and pale aqua, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#C9E9EC\",\"accent\":\"#00695A\"},\"note\":\"Cover a: aqua field, dark ink, emerald emphasis. Cover c: aqua sky above, deep teal road below, white words, lemon emphasis.\"},\"2\":{\"palette\":{\"ground\":\"#0A4A57\",\"accent\":\"#FFE27A\"},\"type\":\"#FFFFFF\",\"type_soft\":\"#CFE8EA\"},\"3\":{\"palette\":{\"ground\":\"#FFF0A8\",\"accent\":\"#00695A\"},\"type\":\"#0C2A36\",\"type_soft\":\"#35505B\"},\"4\":{\"palette\":{\"ground\":\"#F58F7C\",\"accent\":\"#003D38\"},\"type\":\"#0C2A36\",\"type_soft\":\"#17343F\"},\"5\":{\"palette\":{\"ground\":\"#FFFFFF\",\"accent\":\"#00695A\"},\"type\":\"#0C2A36\",\"type_soft\":\"#35505B\"},\"6\":{\"palette\":{\"ground\":\"#17305A\",\"accent\":\"#FF9E8C\"},\"type\":\"#FFFFFF\",\"type_soft\":\"#D3DDEE\"},\"7\":{\"palette\":{\"ground\":\"#8FD3D6\",\"accent\":\"#00544A\"},\"type\":\"#0C2A36\",\"type_soft\":\"#35505B\"},\"8\":{\"palette\":{\"ground\":\"#00594D\",\"accent\":\"#FFE27A\"},\"type\":\"#FFFFFF\",\"type_soft\":\"#D2EBE6\"}},\"rhythm\":\"1 aqua and deep teal · 2 deep teal · 3 lemon · 4 coral · 5 white · 6 navy · 7 mid aqua · 8 emerald\",\"rejected\":\"Pink, lilac, sage and amber cover grounds, and crimson, violet, rust and cobalt accents: all rest after the last five posts. Black from shots-31 is too grim for a routine extension.\",\"approved\":[\"#C9E9EC\",\"#0A4A57\",\"#F0705F\",\"#FFE27A\",\"#00695A\"]},\"cover_spec\":{\"mood\":\"wait\",\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"Thinner, still too tall\",\"idea\":\"Two tall people stand at a height bar. Their outlines are thinning into slats, yet both heads are still above the bar: the joint share has fallen, and each app remains over the limit.\",\"beats\":\"See two dark figures, notice both heads clear the bar, notice their edges thinning away, then read that the limit is delayed.\",\"alt\":\"Two tall silhouettes in profile beside a height bar, both heads above it, their front edges breaking into thin vertical slats on pale aqua.\",\"approach\":\"reference\",\"art\":{\"order\":{\"medium\":\"Fine-art studio photograph with a slit-scan effect: near-black silhouettes whose front edges break into thin vertical slats\",\"view\":\"Straight side profile at chest height, from about four metres away\",\"crop\":\"Both heads whole with air above them; the bodies run out of the foot of the frame and the rear figure's back is cut by the left edge\",\"setting\":\"plain\",\"light\":\"Broad, even backlight from a pale luminous wall, midday clear, with a faint cool rim on hair and shoulders\",\"surface\":\"Fine film grain, soft cotton folds just visible in the dark, crisp slat edges\",\"colour\":\"Figures near-black with a deep teal rim; height bar coral; wall pale aqua #C9E9EC\",\"calm\":\"The same bare luminous wall fills the right 60 percent of the frame, even and empty from top to bottom\",\"shows\":\"In the left 38 percent, two tall adults in long loose kurtas stand one behind the other in profile, facing right, arms down. A lit phone glows through each chest pocket. One slim coral height bar enters from the left edge at shoulder level. The front edges of both figures thin into vertical slats that end before 38 percent of the width.\",\"relations\":[\"Exactly two figures, and both heads are entirely above the coral bar\",\"One figure is clearly taller than the other\",\"The slats affect only the front edges; heads and torsos remain solid\"],\"visible\":[\"two tall people\",\"a height bar below both heads\",\"edges thinning into slats\"],\"never\":[{\"implies\":\"The limit is already being enforced on them\",\"so\":\"The bar touches nobody, no guard or gate is present, and both stand relaxed\"},{\"implies\":\"The two apps are vanishing\",\"so\":\"Most of each body is solid and upright\"}],\"borrow\":{\"from\":\"studio/artwork/bm-20261128-191440-shots-37/01.jpg\",\"technique\":\"Cuts a dark profile silhouette into thin vertical slats on one side against pale light\",\"seen\":\"Along the front edges of both standing figures, left of the words\"}},\"ref\":[\"studio/artwork/bm-20261128-191440-shots-37/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"1 January · Midday\",\"x\":470,\"y\":300,\"size\":28},\"claim\":{\"lines\":[\"UPI limit\",\"*delayed* for\",\"PhonePe,\",\"Google Pay\"],\"x\":470,\"y\":368,\"w\":562,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"form\":\"explain\",\"dek\":{\"lines\":[\"Their joint share has\",\"fallen. Each app is still\",\"above 30%.\"],\"x\":470,\"y\":792,\"w\":562,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"slit-scan silhouette photograph\",\"view\":\"side profile at chest height, figures cropped at the foot\",\"kept\":\"The dark profile on pale light and the one-sided dissolve into slats\",\"fresh\":\"Two figures measured against a height bar, with the words in a right-hand column of open light\"},\"artwork\":{\"chose\":null,\"why\":\"Shots-37 shows something losing its edge while its core stays solid, which is how a falling but still over-limit share works.\",\"taste\":{\"from\":\"bm-20261128-191440-shots-37\",\"how\":[\"composition\",\"technique\"],\"took\":\"The left-weighted profile silhouette, the pale backlight and the slit-scan break along one side\"}}},\"motion\":{\"action\":\"The long kurtas of both figures swell and settle in a slow, steady breeze while the figures stay in place.\",\"still\":\"The text fields, the bare wall, the height bar and both heads stay still.\"},\"echo\":{\"element\":\"The coral height bar\",\"s3\":\"It stands at the far end of a road that passes through a full year of weather.\"},\"assessment\":{\"fact\":\"F02\",\"unsettled\":true,\"says\":\"PhonePe and Google Pay's combined UPI volume share fell from a peak of 86.45% to 76.81%.\",\"adds\":\"They have thinned, yet both still stand above the mark they will have to meet.\",\"alone\":\"Two people are fading at the edges but are still too tall for a height mark.\",\"only_here\":[\"exactly two over-height figures of unequal height\",\"a phone glowing in each pocket\",\"one shared limit bar below both heads\"],\"also_fits\":[\"Two large firms still above a regulator's ownership ceiling\"],\"changed\":\"Added the glowing phones and unequal heights to tie the figures to two payment apps, and kept the slats clear of the word column.\",\"axes\":{\"angle\":[6,7,\"Both heads are above the bar while the edges thin\"],\"relevance\":[5,7,\"A lit phone in each pocket and exactly two unequal figures\"],\"metaphor\":[7,7,\"Height stands for share and the bar for the limit\"],\"link\":[7,8,\"The headline gives the delay; the picture shows they are still over\"],\"originality\":[7,7,\"Slit-scan loss joined to a height bar\"],\"reference\":[7,8,\"One-sided vertical slats on a dark profile\"],\"thumbnail\":[6,7,\"Near-black figures on pale aqua with an empty right side\"],\"motion\":[5,6,\"Long kurtas fill the lower left and move in place\"]}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The bar swung open\",\"idea\":\"Two trucks carry loads taller than the road's height limit. The limit bar is still there, but it is swung open beside the road: the rule stands and does not yet have to be met.\",\"beats\":\"See two towering loads, find the striped bar lower than both, see it swung clear of the road, then read that they get one more year.\",\"alt\":\"Enamel painting of two trucks with very tall covered loads waiting beside a striped height-limit bar that is swung open, above a wide deep teal road.\",\"approach\":\"direction\",\"art\":{\"order\":{\"medium\":\"Hand-painted glossy enamel on sheet metal, in the craft of Indian sign painters, with smooth blended shading and firm dark contours\",\"view\":\"Exactly side-on from across a wide road, about forty metres away, with the eye level with the height bar\",\"crop\":\"The front truck and the bar are whole; the rear truck's tail runs out of the left edge; the road runs out of the frame on both sides and at the foot\",\"setting\":\"A broad open highway on a flat plain, with a clear sky filling the top and road surface filling the lower half to every edge\",\"light\":\"High clear midday sun from the upper left, short shadows directly under the trucks\",\"surface\":\"Glossy enamel with visible brush ends, slight ripples in the metal, taut rope over heavy canvas\",\"colour\":\"Front load coral #F0705F, rear load lemon #FFE27A, truck bodies deep emerald, bar white and coral, sky pale aqua #C9E9EC, road deep teal #0A4A57\",\"calm\":\"The empty deep teal road across the lower half, one even tone without lane marks, stones or shadows\",\"shows\":\"In the upper half, two trucks stand nose to tail facing right, each stacked very high under a roped canvas cover. Ahead of them at the right stands one roadside post with a striped height-limit bar. The bar is hinged open, pointing along the verge away from the trucks, so the road ahead is clear. The lower half is bare road.\",\"relations\":[\"Exactly two trucks, and the top of each load is higher than the bar\",\"The front load is clearly taller than the rear load, which is only slightly above bar height\",\"The bar is swung parallel to the road and blocks no lane\"],\"visible\":[\"two trucks with overtall loads\",\"a striped height-limit bar\",\"the bar swung open, clear of the road\"],\"never\":[{\"implies\":\"The limit has been scrapped\",\"so\":\"The post and bar stand intact beside the road, ready to swing back\"},{\"implies\":\"The trucks have been stopped or punished\",\"so\":\"The road ahead is open and there is no guard, police or damage\"},{\"implies\":\"The loads already meet the limit\",\"so\":\"Both canvas tops are visibly higher than the bar\"}]},\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"1 January · Midday\",\"x\":330,\"y\":732,\"size\":28},\"claim\":{\"lines\":[\"PhonePe and\",\"Google Pay get\",\"*one* more year\"],\"x\":330,\"y\":800,\"w\":702,\"size\":96,\"ink\":\"white\",\"emph\":\"accent_hi\"},\"form\":\"context\",\"dek\":{\"lines\":[\"The 30% UPI limit waits\",\"until December 2027.\"],\"x\":330,\"y\":1122,\"w\":702,\"size\":44,\"ink\":\"white\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"sign-painter's enamel on sheet metal\",\"view\":\"side-on from far across a road, level with the bar\",\"kept\":\"Nothing from the six\",\"fresh\":\"A road height limit explains a market-share cap, with the words set right on the open road\"},\"artwork\":{\"chose\":null,\"why\":\"None of the six shows a limit that exists but is held open, so the story leads with its own scene.\",\"taste\":{\"from\":null,\"how\":[],\"took\":\"\"}}},\"motion\":{\"action\":\"The large canvas covers on both loads swell and sink against their ropes in a slow, steady wind, while the trucks stay parked.\",\"still\":\"The text fields, the road, the wheels, the post and the open bar stay still.\"},\"echo\":{\"element\":\"The two trucks with tall coral and lemon loads\",\"s3\":\"They travel a road through a full year of weather, with the height bar waiting at its far end.\"},\"assessment\":{\"fact\":\"F01\",\"unsettled\":true,\"says\":\"NPCI extended the deadline to comply with the 30% UPI volume cap by one year, until 31 December 2027.\",\"adds\":\"Both are still over the limit, and the limit still stands; it is only being held open.\",\"alone\":\"Two overloaded trucks are too tall for a height limit, but the bar has been opened for now.\",\"only_here\":[\"exactly two over-limit loads, one much taller and one just above\",\"a limit bar intact but swung open\"],\"also_fits\":[\"Two companies given more time to meet another size limit\"],\"changed\":\"The first idea had the bar across the road, which said enforcement. It is now hinged open, and the two loads have unequal heights.\",\"axes\":{\"angle\":[7,8,\"The bar is swung open, not removed\"],\"relevance\":[6,7,\"Two loads, one far above and one just above the bar\"],\"metaphor\":[7,8,\"A height limit works as a share cap does\"],\"link\":[7,8,\"The headline gives the year; the picture shows why it was needed\"],\"originality\":[7,8,\"A road height bar painted in sign-painter's enamel\"],\"reference\":[\"n/a\",\"n/a\",\"own idea\"],\"thumbnail\":[7,8,\"Coral and lemon loads against pale sky above a deep road\"],\"motion\":[6,7,\"Two large canvas covers swell in place\"]}}}],\"chosen\":\"c\",\"why\":\"Cover c explains the ruling at a glance: two loads over the limit, and a limit that stands but is held open. It says neither scrapped nor enforced. Cover a carries the falling joint share well, but needs a second look.\"},\"strategy\":\"The picture tells the news as a road height limit: PhonePe and Google Pay are both still over it, and the bar is held open for one more year.\\nSERIES: One feature about a limit and what it measures, tied by coral, lemon and deep teal and by things a reader can compare by eye. It moves from exact shares to a year-long road, two unequal purchases, a shared socket, a roof on two pillars and a plan still in string; medium, distance and page change each time.\\nNo leader face: the story concerns NPCI, PhonePe and Google Pay, while Paytm appears only as a comparison share.\\nSLIDE 2: SCALE | PhonePe = 44.9%; Google Pay = 31.4%; Paytm = 7.8%\\nSLIDE 8: CLOSE | the plan is still to come, and the reader knows what to look for\\nCHECK slide 3: customer convenience and keeping services running as NPCI's reasons are not in the verified facts.\\nCHECK slide 5: NPCI crediting MyUPI and AutoPay across apps is not in the verified facts.\\nCHECK slide 6: the worry about UPI leaning on two apps is not in the verified facts.\\nCHECK slide 8: that the plan may touch the apps a reader uses is an inference, so keep 'may'.\",\"orders\":[{\"slide\":3,\"page\":\"bleed\",\"approach\":\"reference\",\"medium\":\"Hand-painted glossy enamel on sheet metal, matching the cover\",\"view\":\"High bird's-eye view, looking along a road from far above\",\"crop\":\"The road enters at the foot and climbs to the far end near the top; fields run out of every edge\",\"setting\":\"One continuous plain whose weather changes along the road from dry heat to monsoon, green harvest and cool winter mist\",\"light\":\"Changes with each stretch: hard sun, rain light, warm afternoon, pale winter morning\",\"surface\":\"Glossy enamel, visible brush ends, wet sheen on the monsoon stretch\",\"colour\":\"Lemon dry fields, deep teal rain, emerald crops, pale aqua mist; one coral load and one lemon load\",\"calm\":\"The broad pale lemon dry field filling the lower 45 percent, one even tone\",\"shows\":\"Two small trucks with tall coral and lemon loads are at the start of the road, just above the calm field. The road winds through four stretches of weather. A small striped height bar stands beside the road at the far end.\",\"relations\":[\"Four different stretches of weather lie between the trucks and the bar\",\"Both trucks are at the beginning of the road\"],\"visible\":[\"two trucks at the start\",\"a road through changing seasons\",\"a height bar at the far end\"],\"never\":[{\"implies\":\"The trucks have already met the limit\",\"so\":\"They are at the start of the road and their loads are still tall\"}],\"teaches\":\"The extension covers a full round of seasons, and the limit still waits at the end of it.\"},{\"slide\":4,\"page\":\"below\",\"approach\":\"hybrid\",\"medium\":\"Crisp colour studio photograph of real objects\",\"view\":\"Straight on, low, from about three metres away\",\"crop\":\"The small tea glass is whole at the left; the refrigerator is so tall that it runs out of the top\",\"setting\":\"One continuous coral painted floor and wall\",\"light\":\"Clear soft daylight from the left with short clean shadows\",\"surface\":\"Ribbed glass, steaming tea, smooth enamelled steel, matte painted wall\",\"colour\":\"Wall and floor coral #F58F7C, refrigerator pale aqua, tea true to life, both discs lemon\",\"calm\":\"The bare coral wall above the tea glass\",\"shows\":\"A small glass of tea stands on the floor at the left. A full-size refrigerator stands at the right. One plain lemon disc of the same size rests on the floor in front of each.\",\"relations\":[\"Exactly one lemon disc in front of each object\",\"The two discs are the same size\"],\"visible\":[\"a glass of tea\",\"a refrigerator\",\"two identical discs\"],\"never\":[{\"implies\":\"A costlier purchase counts for more\",\"so\":\"Each object has one identical disc\"}],\"teaches\":\"A cheap tea and a costly refrigerator each add one payment to the count.\"},{\"slide\":5,\"page\":\"above\",\"approach\":\"direction\",\"medium\":\"Clean matte 3D render with soft, precise edges\",\"view\":\"Close, slightly from the left, at the height of the sockets\",\"crop\":\"The row of sockets runs out of the right edge; the lamp cord enters from the foot\",\"setting\":\"A smooth white wall filling the frame\",\"light\":\"Bright diffuse morning light with thin soft shadows\",\"surface\":\"Matte moulded plastic, woven cord, faint wall texture\",\"colour\":\"Socket plates coral, lemon, aqua and emerald; cord and plug deep teal; wall white\",\"calm\":\"The plain white wall along the lower edge\",\"shows\":\"A row of wall sockets in different colours, all with the same three round holes. One deep teal plug stands just in front of the third socket, its pins lined up with the holes. The first two sockets are empty.\",\"relations\":[\"Every socket has the same hole pattern\",\"There is only one plug\"],\"visible\":[\"one plug\",\"different coloured sockets with matching holes\"],\"never\":[{\"implies\":\"Users have been forced to leave an app\",\"so\":\"All sockets are intact and equally open\"},{\"implies\":\"The number of sockets shows market share\",\"so\":\"The row runs out of the frame and cannot be counted\"}],\"teaches\":\"What 'works across apps' means: one connection fits many, so switching is easier.\"},{\"slide\":6,\"page\":\"between\",\"approach\":\"direction\",\"medium\":\"Two-tone linocut with halftone-dot shading\",\"view\":\"From low on the ground, looking steeply up under a roof\",\"crop\":\"The roof runs out of the top and both sides; two pillars are cut by the foot\",\"setting\":\"The underside of a vast open pavilion roof against a clear sky\",\"light\":\"Sky light from behind the roof edge, with the underside in graded shade\",\"surface\":\"Carved gouge marks, slightly uneven ink, round dots growing in the shadows\",\"colour\":\"Navy #17305A roof and shade, coral pillars, pale aqua sky and slim posts\",\"calm\":\"The solid navy underside of the roof\",\"shows\":\"A huge flat roof rests mainly on two massive coral pillars near the centre. Several very slim pale posts stand farther back and carry little of it. The roof is level and sound.\",\"relations\":[\"Exactly two pillars are massive\",\"Every other post is much thinner than those two\"],\"visible\":[\"one wide roof\",\"two massive pillars\",\"slim posts behind\"],\"never\":[{\"implies\":\"UPI is failing or about to collapse\",\"so\":\"The roof is level, with no crack, tilt or debris\"}],\"borrow\":{\"from\":\"studio/artwork/bm-20261207-172447-shots-10/01.jpg\",\"technique\":\"Builds light and shade from dots that grow and shrink\",\"seen\":\"In the shade spreading across the underside of the roof\"},\"teaches\":\"Why a cap was proposed: a shared system can rest too heavily on two supports.\"},{\"slide\":7,\"page\":\"bleed\",\"approach\":\"direction\",\"medium\":\"Natural-light colour photograph of a real ground layout\",\"view\":\"Straight down from about six metres above\",\"crop\":\"The string outline enters at the upper left and runs out of the right edge, so its end is unseen\",\"setting\":\"Smooth bare ground dusted with pale aqua pigment, filling the frame to every edge\",\"light\":\"Low early morning sun from the right, giving each peg a long thin shadow\",\"surface\":\"Fine powder, taut cotton string, rough wooden pegs\",\"colour\":\"Ground mid aqua #8FD3D6, string white, pegs coral\",\"calm\":\"The untouched aqua ground across the lower half\",\"shows\":\"In the upper half, taut white string between coral pegs marks the outline of a broad flight of steps on the ground. Nothing has been built inside the outline. The outline continues beyond the right edge.\",\"relations\":[\"The steps exist only as string outlines\",\"The last step is outside the frame\"],\"visible\":[\"string and pegs\",\"the outline of steps\",\"empty ground inside it\"],\"never\":[{\"implies\":\"The phased plan is final or already under way\",\"so\":\"Nothing is built and the outline has no visible end\"},{\"implies\":\"The number of phases is known\",\"so\":\"The outline runs out of the frame\"}],\"teaches\":\"A phased approach means stages, and those stages have not yet been set out in full.\"}]}"
+ }
+}

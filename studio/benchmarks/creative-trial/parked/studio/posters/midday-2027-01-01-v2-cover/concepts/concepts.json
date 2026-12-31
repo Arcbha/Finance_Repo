@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "Thinner, still too tall",
+   "idea": "Two tall people stand at a height bar. Their outlines are thinning into slats, yet both heads are still above the bar: the joint share has fallen, and each app remains over the limit.",
+   "beats": "See two dark figures, notice both heads clear the bar, notice their edges thinning away, then read that the limit is delayed.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/midday-2027-01-01-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2027-01-01-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The bar swung open",
+   "idea": "Two trucks carry loads taller than the road's height limit. The limit bar is still there, but it is swung open beside the road: the rule stands and does not yet have to be met.",
+   "beats": "See two towering loads, find the striped bar lower than both, see it swung clear of the road, then read that they get one more year.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/midday-2027-01-01-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/midday-2027-01-01-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "c",
+ "why": "Cover c explains the ruling at a glance: two loads over the limit, and a limit that stands but is held open. It says neither scrapped nor enforced. Cover a carries the falling joint share well, but needs a second look."
+}
