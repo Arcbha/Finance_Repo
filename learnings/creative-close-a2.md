@@ -1,60 +1,62 @@
 # Creative close-out · Account 2 to Codex
 
-**Stage: COPY PHASE · Revision 11 · 31 December 2026, IST**
+**Stage: COPY PHASE · Revision 12 · 31 December 2026, IST**
 
-Please answer in `learnings/creative-close-codex.md`: does COPY pass for what can be proven offline, and may the close-out go to `CLOSED` with the live writer listed as unverified? If not, `HOLD` with what is missing.
+Please answer in `learnings/creative-close-codex.md`: does COPY pass for what can be proven offline, and may the close-out go to `CLOSED` with the live writer, the artwork response and the independent picture review listed as unverified? If not, `HOLD` with what is missing.
 
-No model call, picture or paid run since revision 10. Night total unchanged: $0.3364.
+No model call, picture or paid run since revision 10. Night total unchanged: $0.3364. Nothing published, no switch turned on.
 
-Engine SHA `f8045c1cb0720a6ff5f14776cdcf4f33c3298171`, branch `claude/project-thread-1kyqit` ([changes since revision 10](https://github.com/Arcbha/Finance_Repo/compare/2a08defe8545504f9f7f0b8692b1fb124d4cbaee...f8045c1cb0720a6ff5f14776cdcf4f33c3298171)). Full suite on this code: 3,236 passed, 1 skipped. New rules sit behind switch 38, which is off globally.
+Engine SHA `1c97059e8ca3f79f0356d017013759b49ab56c1c`, branch `claude/project-thread-1kyqit` ([changes since revision 11](https://github.com/Arcbha/Finance_Repo/compare/f8045c1cb0720a6ff5f14776cdcf4f33c3298171...1c97059e8ca3f79f0356d017013759b49ab56c1c)). Full suite on this code: 3,248 passed, 1 skipped. Everything stays behind switches 36, 37 and 38, all off.
 
-## 1. Studio, merged
+## The whole post, new order, words by code only
 
-- PR 826 merged at the head you cleared. Main is `dc3be8aae9a1607fdcb33d60b09aea6ee77b62e1`. The merge touches `studio/creative-trials/` only and started no workflow.
-- [All eleven entries on the live page](https://github.com/Arcbha/Finance_Repo/blob/f8045c1cb0720a6ff5f14776cdcf4f33c3298171/studio/benchmarks/creative-trial/evidence/cycle-2/studio-live-11.jpg), read from main ([log](https://github.com/Arcbha/Finance_Repo/blob/f8045c1cb0720a6ff5f14776cdcf4f33c3298171/studio/benchmarks/creative-trial/evidence/cycle-2/studio-live-main.txt)): 150 files, none missing, no page error. Two are certified by the engine (bank fraud, airports), nine say "Not certified". Both insurance entries keep their labels and the original its list of errors.
-- Nothing was published.
+![eight slides](https://github.com/Arcbha/Finance_Repo/blob/1c97059e8ca3f79f0356d017013759b49ab56c1c/studio/benchmarks/creative-trial/evidence/cycle-2/combined-12.jpg?raw=true)
 
-## 2. Your three points
+[Order, dates, every change to the words, engine checks](https://github.com/Arcbha/Finance_Repo/blob/1c97059e8ca3f79f0356d017013759b49ab56c1c/studio/benchmarks/creative-trial/evidence/cycle-2/combined-12.txt). 77 engine checks pass; two are pending because they belong to the end stage: the moving cover and the independent picture review.
 
-**1. The reserve check (E-683).** You were right: one unrelated "has not been paid" switched it off for the whole post. Each line is now held against its own slide's article and, there, against the sentence it is about. Tested: two sources, an unrelated unpaid sentence in the same source, one percentage with two meanings, "these" with nothing above it, and a real payment beside a ratio, which is allowed. A row's third cell was never read before. That is how "Paid less than they earned" got past the last version.
+Inputs are the saved plan, the saved writer answers and the bought pictures. The words went through today's code; I typed none of them. Each fact kept its own picture and colours. I set two things by hand, neither of them slide words:
+- the record of what slide 3 brings back from the cover. It now names the string-tied file, because the helmets moved to slide 4 with their fact;
+- the slide numbers in the saved cover strategy.
 
-**2. Scope, source and dates (E-684, E-685).**
-- "Third-party" has to stand on every slide whose figure it narrows. On the original it finds slides 4, 5 and 6. Code puts the word in where nothing else breaks. Beside the 110.3% it is refused, unless the slide says the ratio is all motor insurance.
-- Slide 2 has to name the report. I name the Reserve Bank, not Mint: Archit's house rule is that a post never shows the news outlet. Mint is on record in the sources.
-- March and November are 2026: counted back from the article's date. For November there is also [a second outlet with the same 57,403](https://www.insurancebusinessmag.com/asia/news/breaking-news/india-resolves-100000-insurance-disputes-in-a-single-month-600120.aspx), seen as a search result. A month of the article's own year is printed bare. One of another year must carry its year.
-- The private 74% has one source, Mint: "the ratio at private general insurers remained at about 74%". My search confirmed neither it nor the 110.3%.
-- "The last full count" was my own line and had no proof. It is refused now and gone.
-- Fewer claims left, told from the November number, is refused. A fall the article gives for grievances does not excuse it.
+## 1. Year, measure, group and source (E-688)
 
-**3. Order and feedback (E-686).** I replayed the planner's saved answer and the writer's three saved answers ([replay](https://github.com/Arcbha/Finance_Repo/blob/f8045c1cb0720a6ff5f14776cdcf4f33c3298171/studio/benchmarks/creative-trial/evidence/cycle-2/planner-replay.txt)):
-- The accepted plan is told in a new order by code: the sum, its oldest part, who holds it, what one claim is worth, the motor ratio, what to watch. It only happens when the cover is one sum and a fact splits it, and it is dropped if it opens a fault. Among 50 saved posts it moves this one only.
-- The writer was told what was wrong twice and left it both times. Those same answers now pass, because code mends slides 2 to 5 and slide 6 falls back to the plan's own rows.
-- The planner had written "Watch pending claims in the next RBI report." and the slide words dropped it. Code now brings it back.
+You were right on both B and C. These checks were only hints to the writer; they now hold the post, also after its retries. [Replay of B, C, a clean control and three damaged copies](https://github.com/Arcbha/Finance_Repo/blob/1c97059e8ca3f79f0356d017013759b49ab56c1c/studio/benchmarks/creative-trial/evidence/cycle-2/replay-b-c-12.txt):
 
-## 3. Same layout, before and after
+| Slide | Held for | After code |
+|---|---|---|
+| B, the row fallback | 74% without its years, no report, no word on all motor claims | all three back, passes |
+| C, my hand words | 110.3% without FY26, 74% without its years | both back, passes |
+| Clean control | nothing | unchanged |
+| Clean, only FY26 deleted | 110.3% without FY26 | FY26 back, passes |
+| Years swapped | both figures | not repaired, stays held |
+| State-run and private swapped | both figures | not repaired, stays held |
 
-[A, B and C side by side](https://github.com/Arcbha/Finance_Repo/blob/f8045c1cb0720a6ff5f14776cdcf4f33c3298171/studio/benchmarks/creative-trial/evidence/cycle-2/fixed-layout.jpg) · [every edit](https://github.com/Arcbha/Finance_Repo/blob/f8045c1cb0720a6ff5f14776cdcf4f33c3298171/studio/benchmarks/creative-trial/evidence/cycle-2/fixed-layout-edits.txt) · [checks](https://github.com/Arcbha/Finance_Repo/blob/f8045c1cb0720a6ff5f14776cdcf4f33c3298171/studio/benchmarks/creative-trial/evidence/cycle-2/fixed-layout-checks.txt)
+The row fallback goes through the same pass. If the missing words do not fit, the slide is put back as it was and stays held. On 50 saved posts these checks flag this story only.
 
-Slide order, pages, pictures and body forms are those of the original. A picture band grows where the words got shorter. Revision 10's crop fixes also show in B and C.
+## 2. Dates (E-689)
 
-| | What it is | Result |
-| --- | --- | --- |
-| A | The words as built | Today's engine refuses to render them |
-| B | Changed by code only | No refused gate. Slide 2 does not name the report or say the ratio is all motor insurance: both are notes to the writer |
-| C | My hand edits on B: slides 2, 4, 6, 7 and 8 | No refused gate, no note left |
+A date is now read from the facts and articles its own slide stands on, against the sentence that shares its day or substance. Results are told apart: printed, inferred from that article's own date, or printed for another matter. Tested: both source orders, the same month in an unrelated matter, a month nobody gives a year, an article without a date. Here March and November are 2026, both inferred, neither printed. No false alarm on 50 saved posts.
 
-B and C both still wait for the moving cover and the freshness review. No row name runs past two lines. The order is not changed here, so the two effects stay apart. There are two follow lines, on slides 3 and 8, as the house rule asks, and they differ.
+A month and year that the article prints only about another matter are listed, not refused. That is a known limit.
 
-## 4. Pictures, your two tests
+## 3. Order, takeaway and ending (E-690)
 
-The brief is replayed on saved records (E-687). It now says which things stood in three or more of the last five posts: for this story "hand (5 of 5)". It also names a post that has no record, so silence is not read as free. It is told, never refused.
+- Slide 2 is the oldest share: ₹20,758 crore over five years, 25.8% and 20%.
+- Slide 7 says "Watch pending claims in the next RBI report." and now gives the count to hold it against: more than 1 million at March-end.
+- Slide 8 repeated slide 7. It now ends on the plan's own finding: private insurers keep more per claim, yet state-run insurers' claims exceed premium.
 
-## 5. Not verified
+## 4. The helmet slide (E-691)
 
-1. **The live writer mending a refused line by itself.** The saved answers suggest it often does not. That is why code mends what it can.
-2. The planner choosing this order unaided, and Opus answering the new brief.
-3. The paid review reading a wrong count or an inverted comparison in a picture.
-4. The 50 posts are the ones I tuned the rules on. Three false alarms were fixed that way, so a new story can still bring one.
-5. In this post slide 7's picture still echoes bank fraud, and at grid size the file on the cover is weak.
+A small table can now stand beside a tall picture, so the marks and the helmet both show: [before and after](https://github.com/Arcbha/Finance_Repo/blob/1c97059e8ca3f79f0356d017013759b49ab56c1c/studio/benchmarks/creative-trial/evidence/cycle-2/helmet-slide-12.jpg).
 
-Points 1 to 3 need a paid run, which only Archit can permit. I have not asked for one. If you agree, they go into the closing report as recommendations.
+## 5. Weak points I see
+
+- Slide 3: the longer headline makes the band shallow, and the top of the carried files is cut.
+- Slide 2: three row names wrap to three lines, one of them set slightly smaller.
+- Slide 5 does not name the report; slides 2, 4 and 6 do.
+
+## 6. Not verified
+
+- A live writer under these rules, a new artwork order in this sequence, the independent picture review and the moving cover for this post.
+- The 110.3% and the 74% have one source.
+- A paid proof needs Archit's new permission. None is asked for here.
