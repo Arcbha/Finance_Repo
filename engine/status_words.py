@@ -77,21 +77,32 @@ def spans(t):
     return out
 
 
+def dated(y, today):
+    """"Q1 this financial year" with the year it means, counted from the article's own date (year, month): the quarter beside it still counts, and so does the year (E-702).
+    "The previous year" is counted from another year in the text and stays as it is"""
+    if not today:
+        return y
+    year, month = today
+    def put(m):
+        back = m[1].lower() == "last"
+        return f"{m[0]} FY{(year + (month > 3) - back) % 100:02d}" if m[2] else f"{m[0]} {year - back}"
+    return re.sub(r"(?i)\b(this|(?:the )?current|last) (?:(financial|fiscal) |calendar )?(?:year|fiscal\b)(?! (?:FY|20)\d)", put, y)
+
+
 def same_time(x, y, near=""):
     """may what y tells of its period stand for the period line x gives? Each kind is held against its own kind: Q1 FY26 is not Q2 FY26 although both say FY26. A quarter the article gives nowhere
     near is not proven by the year alone"""
     a, b = spans(x), spans(y)
     around_it = spans(near)
-    now = re.search(r"(?i)\bthis (?:calendar |financial |fiscal )?(?:year|quarter|month)\b", y)          # "₹1.93 lakh crore this calendar year … than in 2025": the other year is the other sum's
     for k in ("quarter", "month", "fy", "year"):
-        if not now and a[k] and b[k] and not a[k] & b[k]:
+        if a[k] and b[k] and not a[k] & b[k]:
             return False
     if a["quarter"] and not b["quarter"]:
         quarter = {(MONTHS.index(m) // 3 + 3) % 4 + 1 for m in b["month"]}
         if not (quarter or around_it["quarter"]) & a["quarter"]:
             return False
     lies = lambda s: {y for f in s["fy"] for y in (1999 + f, 2000 + f)} or s["year"]  # noqa: E731
-    return not lies(a) or not lies(b) or bool(lies(a) & lies(b)) or bool(now)
+    return not lies(a) or not lies(b) or bool(lies(a) & lies(b))
 
 
 BY = re.compile(r"(?i)\b(?:with|using|from|through|via|out of|by (?:selling|using|issuing)|(?:funded|financed|paid for) (?:by|with|from)|thanks to|because of|due to|on the back of|after|following)\s+"
@@ -113,12 +124,36 @@ def backed(phrase, y):
     return not want or 2 * len(want & claims.stems(y)) >= len(want)
 
 
-def linked(y, done):
+KIN = {"repaid": r"repay\w*|debts?|loans?|dues|borrowings?", "bought": r"acqui\w+|purchase\w*|buy\w*|takeover", "spent": r"invest\w*|spend\w*|expan\w+|capex|projects?|plants?|factor\w+", "built": r"build\w*|construct\w+|projects?|plants?|factor\w+", "paid out": r"dividends?|buybacks?"}
+NOT = r"(?:\b(?:not|never|no|none|without|rather than|instead of)\b|n[’']t\b)"
+
+
+def elsewhere(x, act):
+    """does a source of money come with a purpose that is not this act: "for a separate acquisition", "to buy a company"?"""
+    m = re.search(r"(?i)\b(?:for|to|towards?|into)\b (.*)", x)
+    return bool(m) and (bool(re.search(r"(?i)\b(?:separate|another|other|different)\b", m[1])) or any(re.search(rf"(?i)\b(?:{w})\b", m[1]) for k, w in KIN.items() if k != act) and not re.search(rf"(?i)\b(?:{KIN.get(act, 'it')})\b", m[1]))
+
+
+def funded(c, act):
+    """the source that the sentence after the act affirms for that very act; "" when it denies it, plans it or gives it to something else (E-702)"""
+    m = FUNDED.search(c)
+    if not m or AHEAD.search(c):
+        return ""
+    if m["b"]:
+        return "" if elsewhere(c[m.start("b"):], act) else re.split("(?i)" + NOT, m["b"])[0]
+    what = c[m.end("a"):m.end()]          # "funded the purchase" after a repayment is another act
+    if act in KIN and re.search(r"\bthe \w+$", what) and not re.search(rf"(?i)\b(?:{KIN[act]}|deal)$", what):
+        return ""
+    return re.split(r"(?i)\bbut\b", m["a"])[-1] if re.search("(?i)" + NOT + r".*\bbut\b", m["a"]) else "" if re.search("(?i)" + NOT, m["a"]) else m["a"]
+
+
+def linked(y, done, act=""):
     """the words of the article's sentence y that say what the finished act was done with: "through a QIP", "in its IPO", "the IPO raised …", "₹2,500 crore QIP". A bare mention ("before the IPO",
     "Reliance, which plans an IPO, …", "not with the IPO") is none"""
     out = [y[m.end():m.end() + 80] for m in re.finditer(r"(?i)\b(?:with|using|from|through|via|out of|by|in (?:a|an|its|the|their)|thanks to|because of|due to|on the back of|after|following)\s", y)
            if not re.search(r"(?i)\b(?:not|never|rather than|instead of|and not|without|help)\s*$", y[:m.start()])]
     out = [re.split(r"(?i)\b(?:before|ahead of|and not|but not|not|rather than|instead of|while|whereas|which|who|despite|without)\b|[;,](?!\d)", w)[0] for w in out]
+    out = [w for w in out if not elsewhere(w, act)]
     out += [m[1] for m in re.finditer(rf"(?i)(?:^|, |\band )([^,;]{{3,60}}?) (?:ha(?:s|ve|d) )?(?:{done})\b", y)] + re.findall(r"(?i)(?:crore|lakh|illion) ((?:[\w-]+ ?){1,4})", y)
     return " · ".join(re.sub(r"(?i)\b(?:before|ahead of|despite|without|not)\b.*", "", w) for w in out)
 
@@ -140,7 +175,7 @@ def names(x, article=""):
             and (re.search(r"[a-z0-9,] $", x[:m.start()]) or re.search(rf"[a-z,] {re.escape(re.sub('s$', '', m[0]))}", article))}
 
 
-def proven(done, f, act, x, y, before="", after="", who=frozenset()):
+def proven(done, f, act, x, y, before="", after="", who=frozenset(), period=True):
     """does the article's sentence y tell this act as done, by the same one, of the same thing and in the same period as line x? before, after: the sentences y may lean on ("The company …")"""
     if forecast(y, f):
         return False
@@ -161,6 +196,8 @@ def proven(done, f, act, x, y, before="", after="", who=frozenset()):
         return False
     clause, i = around(y, at)
     first = next((k for _, k in figures(clause) if k > i), len(clause))
+    if not period:
+        return True
     period = clause[i:first] if any(spans(clause[i:first]).values()) else clause if any(spans(clause).values()) else y          # "₹5 crore in Q1 FY26 and ₹8 crore in Q2 FY26": each sum its own
     return same_time(x, period, f"{before} {y} {after}")
 
@@ -168,7 +205,8 @@ def proven(done, f, act, x, y, before="", after="", who=frozenset()):
 def of_moves(x, top, said):
     """an amount told as repaid, spent, raised, bought … that no sentence of the article tells as that. Every sentence with the amount is asked, in any order: one that only gives a balance
     neither proves nor excuses it → [why]"""
-    line, x, top, said = x, plainly(x), plainly(top), [plainly(y) for y in said]          # the writer is shown the words as written
+    today = next(((int(m[1]), int(m[2])) for y in said if (m := re.search(r"\b(20\d\d)-(\d\d)-\d\d", y))), None)
+    line, x, top, said = x, *(dated(plainly(y), today) for y in (x, top)), [dated(plainly(y), today) for y in said]          # the writer is shown the words as written
     out, whole = [], " ".join(said)
     who = names(x, whole) or names(top, whole)
     sums = lambda t: [(f, i) for f, i in figures(t) if re.search(r"crore|lakh|illion", unit_of(f))]  # noqa: E731
@@ -188,9 +226,12 @@ def of_moves(x, top, said):
             proofs = [(y, b, c) for y, b, c in homes if proven(done, f, act, x, y, b, c, who)]
             told = [*means(part[m.end():], part[:m.start()]), *([] if at is None else [m2["a"] or m2["b"] for y in SENT.split(top) if y.rstrip(".") != x.rstrip(".") and (m2 := FUNDED.search(y))])]
             for phrase in told if proofs else ():          # that it was done is told; with what, only where the same finished act says so. "The IPO is expected to pay for it" is no proof (E-700)
-                if not any(backed(phrase, linked(around(y, next(i for g, i in figures(y) if g == f))[0], f'{done}|{TOLD.get(act, done)}')) or (m2 := FUNDED.search(c)) and not AHEAD.search(c) and backed(phrase, c) for y, b, c in proofs):
+                if not any(backed(phrase, linked(around(y, next(i for g, i in figures(y) if g == f))[0], f'{done}|{TOLD.get(act, done)}', act)) or (src := funded(c, act)) and backed(phrase, src) for y, b, c in proofs):
                     out.append(f"“{line[:70]}”: the article says that {f} was {m[0].lower()}, and not that it was done with or through “{phrase[:40]}”")
             if homes and not proofs:
+                if any(proven(done, f, act, x, y, b, c, who, period=False) for y, b, c in homes):
+                    out.append(f"“{line[:70]}”: the article says that {f} was {m[0].lower()}, and in another period: give the one it gives")
+                    break
                 out.append(f"“{line[:70]}”: the article gives {f}, and nowhere says that it was {m[0].lower()}: say what the article says of it")
                 break
     return out

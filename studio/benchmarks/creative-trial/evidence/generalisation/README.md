@@ -39,3 +39,9 @@ through retry and fallback. `ratio-years.txt`: fourteen cases of whose year it i
 First, second and third set: unchanged (`run*-after-16.txt`). `funding.txt`: the repayment and the money behind it, in both orders of the article. `groups.txt`: state-run and private insurers against premium, in
 both orders. `trace-funding-and-groups.txt`: both through retry and fallback, with Urban Company as the unrelated story. The first version held one true line on a saved post ("this calendar year" beside another
 year); it was corrected on that, so the saved posts are not unseen.
+
+## Revision 17: a source of money said of that act, a quarter beside a relative year
+
+`pairs17.py`, 45 pairs, frozen before the rules: 2 of 20 unsupported lines held before (`pairs17-0-before.txt`), 19 with the first version (`pairs17-1-first.txt`), 20 now (`pairs17-now.txt`); no supported line
+wrongly held at any time. `trace-17.txt`: both through retry and fallback, with Tata Power as the unrelated story. The Alpha Mills articles and the Tata Power, IndiGo and Beta Yarn ones are made up for the test.
+The first version held one true line on a saved post ("the previous year's"); it was corrected.

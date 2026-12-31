@@ -4550,3 +4550,7 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-701 · 2026-12-31 · One group's 110.3% hid the other's 74%, and Q1 FY26 passed as Q2 FY26
 - Cause: ratios were pooled by year, and any shared piece of a date counted as the same period.
 - Rule: a ratio is read for its group and its year, in both directions; a line that names no group is held where the groups differ. Quarter, month and year are each held against their own kind. Check: engine/story_line.py misread, engine/status_words.py same_time, engine/test_story_line.py, engine/test_status_words.py.
+
+## E-702 · 2026-12-31 · A denied source of money, and any quarter beside "this financial year"
+- Cause: the whole sentence after an act was searched for the source, so "a bank loan, not the Jio IPO" named the IPO; and a relative year switched the period check off.
+- Rule: the source counts only when that sentence affirms it for the same act, not when it denies it, plans it or gives it to another purpose. A relative year is counted from the article's date and the quarter beside it still counts. Check: engine/status_words.py funded, dated, engine/test_status_words.py with pairs17.py.

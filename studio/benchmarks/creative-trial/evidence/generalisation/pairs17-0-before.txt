@@ -1,0 +1,46 @@
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. Funds came from a bank loan, not the Jio IPO.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. Not the Jio IPO but a bank loan funded it.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. The Jio IPO never funded it.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. Funds came from the Jio IPO for a separate acquisition.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. The money came from the Jio IPO to buy a cable company.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. The Jio IPO funded the purchase of a cable company.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt after money came from the Jio IPO for a separate acquisition.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. Funds came from the Jio IPO.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. Funds for the repayment came from the Jio IPO.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. The money came from the Jio IPO, not a bank loan.
+OK  passes Reliance repaid ₹8,800 crore of debt. | article: Reliance repaid ₹8,800 crore of debt. The Jio IPO funded the repayment.
+BAD passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. Funds came from a bank loan, not the Jio IPO.
+BAD passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. Not the Jio IPO but a bank loan funded it.
+BAD passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. The Jio IPO never funded it.
+BAD passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. Funds came from the Jio IPO for a separate acquisition.
+BAD passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. The money came from the Jio IPO to buy a cable company.
+BAD passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. The Jio IPO funded the purchase of a cable company.
+BAD passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt after money came from the Jio IPO for a separate acquisition.
+OK  passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. Funds came from the Jio IPO.
+OK  passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. Funds for the repayment came from the Jio IPO.
+OK  passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. The money came from the Jio IPO, not a bank loan.
+OK  passes Reliance repaid ₹8,800 crore of debt with the Jio IPO money. | article: Reliance repaid ₹8,800 crore of debt. The Jio IPO funded the repayment.
+BAD passes Tata Power bought a ₹3,200 crore solar plant with its QIP money. | article: Tata Power bought a ₹3,200 crore solar plant. The cash came from bank loans, not the QIP.
+BAD passes Tata Power bought a ₹3,200 crore solar plant with its QIP money. | article: Tata Power bought a ₹3,200 crore solar plant. The cash came from the QIP for a separate wind project.
+OK  passes Tata Power bought a ₹3,200 crore solar plant with its QIP money. | article: Tata Power bought a ₹3,200 crore solar plant. The cash came from the QIP.
+OK  passes Alpha Mills repaid ₹500 crore in Q1. | article: Alpha Mills repaid ₹500 crore in Q1 this financial year.
+OK  passes Alpha Mills repaid ₹500 crore in Q1 FY27. | article: Alpha Mills repaid ₹500 crore in Q1 this financial year.
+OK  passes Alpha Mills repaid ₹500 crore in FY27. | article: Alpha Mills repaid ₹500 crore in Q1 this financial year.
+BAD passes Alpha Mills repaid ₹500 crore in Q2. | article: Alpha Mills repaid ₹500 crore in Q1 this financial year.
+BAD passes Alpha Mills repaid ₹500 crore in Q2 FY27. | article: Alpha Mills repaid ₹500 crore in Q1 this financial year.
+BAD passes Alpha Mills repaid ₹500 crore in Q1 FY26. | article: Alpha Mills repaid ₹500 crore in Q1 this financial year.
+BAD passes Alpha Mills repaid ₹500 crore in FY25. | article: Alpha Mills repaid ₹500 crore in Q1 this financial year.
+OK  passes Alpha Mills repaid ₹500 crore in Q1. | article: Alpha Mills repaid ₹500 crore in Q1 of the current financial year.
+OK  passes Alpha Mills repaid ₹500 crore in Q1 FY27. | article: Alpha Mills repaid ₹500 crore in Q1 of the current financial year.
+OK  passes Alpha Mills repaid ₹500 crore in FY27. | article: Alpha Mills repaid ₹500 crore in Q1 of the current financial year.
+OK  held   Alpha Mills repaid ₹500 crore in Q2. | article: Alpha Mills repaid ₹500 crore in Q1 of the current financial year. | the article gives 500crore, and nowhere says that it was repaid: say what the article says of it
+OK  held   Alpha Mills repaid ₹500 crore in Q2 FY27. | article: Alpha Mills repaid ₹500 crore in Q1 of the current financial year. | the article gives 500crore, and nowhere says that it was repaid: say what the article says of it
+BAD passes Alpha Mills repaid ₹500 crore in Q1 FY26. | article: Alpha Mills repaid ₹500 crore in Q1 of the current financial year.
+BAD passes Alpha Mills repaid ₹500 crore in FY25. | article: Alpha Mills repaid ₹500 crore in Q1 of the current financial year.
+BAD passes IndiGo raised ₹900 crore in Q3 FY27. | article: IndiGo raised ₹900 crore in the second quarter this fiscal year.
+OK  passes IndiGo raised ₹900 crore in Q2 FY27. | article: IndiGo raised ₹900 crore in the second quarter this fiscal year.
+OK  passes Companies raised ₹1.93 lakh crore in 2026. | article: Companies raised ₹1.93 lakh crore this calendar year, nearly 10% higher than the ₹1.76 lakh crore in 2025.
+BAD passes Companies raised ₹1.93 lakh crore in 2025. | article: Companies raised ₹1.93 lakh crore this calendar year, nearly 10% higher than the ₹1.76 lakh crore in 2025.
+BAD passes Beta Yarn repaid ₹70 crore in Q1 FY27. | article: Beta Yarn repaid ₹70 crore in Q1 last financial year.
+OK  passes Beta Yarn repaid ₹70 crore in Q1 FY26. | article: Beta Yarn repaid ₹70 crore in Q1 last financial year.
+2 of 20 unsupported lines held, 18 missed; 0 of 25 supported lines wrongly held

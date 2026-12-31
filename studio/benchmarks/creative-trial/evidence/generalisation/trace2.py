@@ -24,7 +24,7 @@ def run(name,art,answers,own="Its debt had come down to that level in the Septem
     print('result',rc,'| slide 5:',s.get('copy'),'| fact',s.get('cite')); print('held at the end:',[x for x in W.stops(S,sp,sb.facts(S)) if 'slide 5' in x] or 'nothing')
 bad=["Reliance cleared ₹8,800 crore of debt with the Jio IPO money.","It has repaid ₹8,800 crore.","Reliance paid off ₹8,800 crore of loans."]
 bad=["Reliance cleared ₹8,800 crore of debt with the Jio IPO money.","Reliance used the Jio IPO to clear ₹8,800 crore of debt.","Jio IPO money paid off ₹8,800 crore of loans."]
-if __name__=="__main__" and "quick" not in sys.argv:
+if __name__=="__main__" and not {"quick","r17"} & set(sys.argv):
     alone="Reliance cleared ₹8,800 crore of debt."
     PAID="Reliance cleared the ₹8,800 crore of debt on 5 October."
     for turn in (0,1):
@@ -38,12 +38,29 @@ if __name__=="__main__" and "quick" not in sys.argv:
     run('5 the plan\'s own line claims the IPO as well: nothing is let through',ART+"\n\n"+PAID,bad,own=bad[0])
 
 
-U=re.sub(r'<!--.*?-->','',Path('/home/user/trial/news/inbox/urban-company-jump-8-record/article.md').read_text(),flags=re.S)
-u=dict(own="Large investors bought the new shares.",fact="Urban Company raised ₹2,500 crore through a qualified institutional placement.",head="Urban Company has new money",dek="Its shares hit a record.",who="Urban Company",kick="Urban Company")
-run('unrelated story: Urban Company, the money from the IPO',U,["Urban Company raised ₹2,500 crore through its IPO.","Urban Company used its IPO to raise ₹2,500 crore.","Thanks to its IPO, Urban Company raised ₹2,500 crore."],**u)
-run('unrelated story: Urban Company, the share sale the article names',U,["Urban Company raised ₹2,500 crore through its QIP."],**u)
-from importlib import import_module
-sys.path.insert(0,'/home/user/trial/engine'); R=import_module('test_story_line').RATIO
-g=dict(own="Private insurers stayed below premium in both years.",fact="Motor claims at state-run insurers were 110.3% of premium in FY26 and at private insurers about 74%.",head="Two groups of insurers, two results",dek="State-run insurers' claims exceeded premium in FY26.",who="insurers",kick="Motor claims")
-run('ratios: the private group told as above premium',R,["Private insurers' claims exceeded premium in FY26.","Insurers' motor claims exceeded premium in FY26.","State-run insurers' claims exceeded premium in FY22."],**g)
-run('ratios: each group with its own',R,["Private insurers' claims stayed below premium in FY26."],**g)
+if "r17" not in sys.argv:
+    U=re.sub(r'<!--.*?-->','',Path('/home/user/trial/news/inbox/urban-company-jump-8-record/article.md').read_text(),flags=re.S)
+    u=dict(own="Large investors bought the new shares.",fact="Urban Company raised ₹2,500 crore through a qualified institutional placement.",head="Urban Company has new money",dek="Its shares hit a record.",who="Urban Company",kick="Urban Company")
+    run('unrelated story: Urban Company, the money from the IPO',U,["Urban Company raised ₹2,500 crore through its IPO.","Urban Company used its IPO to raise ₹2,500 crore.","Thanks to its IPO, Urban Company raised ₹2,500 crore."],**u)
+    run('unrelated story: Urban Company, the share sale the article names',U,["Urban Company raised ₹2,500 crore through its QIP."],**u)
+    from importlib import import_module
+    sys.path.insert(0,'/home/user/trial/engine'); R=import_module('test_story_line').RATIO
+    g=dict(own="Private insurers stayed below premium in both years.",fact="Motor claims at state-run insurers were 110.3% of premium in FY26 and at private insurers about 74%.",head="Two groups of insurers, two results",dek="State-run insurers' claims exceeded premium in FY26.",who="insurers",kick="Motor claims")
+    run('ratios: the private group told as above premium',R,["Private insurers' claims exceeded premium in FY26.","Insurers' motor claims exceeded premium in FY26.","State-run insurers' claims exceeded premium in FY22."],**g)
+    run('ratios: each group with its own',R,["Private insurers' claims stayed below premium in FY26."],**g)
+
+
+if "r17" in sys.argv:
+    RE="Reliance repaid ₹8,800 crore of debt."; ipo="Reliance repaid ₹8,800 crore of debt with the Jio IPO money."
+    three=[ipo,"Reliance used the Jio IPO to repay ₹8,800 crore of debt.",RE]; all3=[ipo,"Reliance used the Jio IPO to repay ₹8,800 crore of debt.","Thanks to the Jio IPO, Reliance repaid ₹8,800 crore of debt."]
+    run('funds from a bank loan, not the Jio IPO; the third answer is the plain repayment',ART+"\n\n"+RE+" Funds came from a bank loan, not the Jio IPO.\n",three)
+    run('the same, wrong three times',ART+"\n\n"+RE+" Funds came from a bank loan, not the Jio IPO.\n",all3)
+    run('funds from the Jio IPO for a separate acquisition, wrong three times',ART+"\n\n"+RE+" Funds came from the Jio IPO for a separate acquisition.\n",all3)
+    run('funds for the repayment from the Jio IPO',ART+"\n\n"+RE+" Funds for the repayment came from the Jio IPO.\n",[ipo])
+    head="# Alpha Mills cuts its debt\n2026-12-01T18:38:54+05:30\n\nAlpha Mills makes cloth in Surat. "
+    q=dict(own="The money went to its banks.",head="Alpha Mills owes less now",dek="It makes cloth in Surat.",who="Alpha Mills",kick="Alpha Mills",fact="Alpha Mills repaid ₹500 crore in Q1 FY27.")
+    run('Q1 this financial year, told as Q2',head+"Alpha Mills repaid ₹500 crore in Q1 this financial year.\n",["Alpha Mills repaid ₹500 crore in Q2.","Alpha Mills repaid ₹500 crore in Q2 FY27.","Alpha Mills repaid ₹500 crore in Q1 FY27."],**q)
+    run('the same, wrong three times',head+"Alpha Mills repaid ₹500 crore in Q1 this financial year.\n",["Alpha Mills repaid ₹500 crore in Q2.","Alpha Mills repaid ₹500 crore in Q2 FY27.","In Q2, Alpha Mills repaid ₹500 crore."],**q)
+    u=dict(own="The plant is in Rajasthan.",head="Tata Power adds a solar plant",dek="The plant is in Rajasthan.",who="Tata Power",kick="Tata Power",fact="Tata Power bought a ₹3,200 crore solar plant in Q2 FY27.")
+    art="# Tata Power buys a plant\n2026-12-01T18:38:54+05:30\n\nTata Power bought a ₹3,200 crore solar plant in the second quarter this fiscal year. The cash came from bank loans, not its QIP. The plant is in Rajasthan.\n"
+    run('unrelated control: Tata Power, wrong money, wrong quarter, then right',art,["Tata Power bought a ₹3,200 crore solar plant with its QIP money.","Tata Power bought a ₹3,200 crore solar plant in Q3 FY27.","Tata Power bought a ₹3,200 crore solar plant in Q2 FY27."],**u)

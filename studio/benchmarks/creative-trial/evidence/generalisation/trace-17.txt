@@ -1,0 +1,100 @@
+
+== funds from a bank loan, not the Jio IPO; the third answer is the plain repayment
+held before anything is asked: nothing
+  answer 1: Reliance repaid ₹8,800 crore of debt with the Jio IPO money.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance repaid ₹8,800 crore of debt with the Jio IPO money.”: the article says that 8800crore was repaid, and not that it was done with or through “the Jio IPO money”",']
+  answer 2: Reliance used the Jio IPO to repay ₹8,800 crore of debt.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance used the Jio IPO to repay ₹8,800 crore of debt.”: the article says that 8800crore was repaid, and not that it was done with or through “the Jio IPO”"']
+  answer 3: Reliance repaid ₹8,800 crore of debt.
+round 3: 1 slide(s) asked, 1/1 valid
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Reliance repaid ₹8,800 crore of debt.'] | fact F06
+held at the end: nothing
+
+== the same, wrong three times
+held before anything is asked: nothing
+  answer 1: Reliance repaid ₹8,800 crore of debt with the Jio IPO money.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance repaid ₹8,800 crore of debt with the Jio IPO money.”: the article says that 8800crore was repaid, and not that it was done with or through “the Jio IPO money”",']
+  answer 2: Reliance used the Jio IPO to repay ₹8,800 crore of debt.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance used the Jio IPO to repay ₹8,800 crore of debt.”: the article says that 8800crore was repaid, and not that it was done with or through “the Jio IPO”"']
+  answer 3: Thanks to the Jio IPO, Reliance repaid ₹8,800 crore of debt.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Its debt had come down to that level in the September quarter.'] | fact F06
+held at the end: nothing
+
+== funds from the Jio IPO for a separate acquisition, wrong three times
+held before anything is asked: nothing
+  answer 1: Reliance repaid ₹8,800 crore of debt with the Jio IPO money.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance repaid ₹8,800 crore of debt with the Jio IPO money.”: the article says that 8800crore was repaid, and not that it was done with or through “the Jio IPO money”",']
+  answer 2: Reliance used the Jio IPO to repay ₹8,800 crore of debt.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance used the Jio IPO to repay ₹8,800 crore of debt.”: the article says that 8800crore was repaid, and not that it was done with or through “the Jio IPO”"']
+  answer 3: Thanks to the Jio IPO, Reliance repaid ₹8,800 crore of debt.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Its debt had come down to that level in the September quarter.'] | fact F06
+held at the end: nothing
+
+== funds for the repayment from the Jio IPO
+held before anything is asked: nothing
+  answer 1: Reliance repaid ₹8,800 crore of debt with the Jio IPO money.
+round 1: 1 slide(s) asked, 1/1 valid
+  told: []
+  answer 2: Reliance repaid ₹8,800 crore of debt with the Jio IPO money.
+round 2: 1 slide(s) asked, 1/1 valid
+· slide 5 could be clearer (not blocking): “Reliance repaid ₹8,800 crore of debt with the Jio IPO money.” repeats this slide's own heading or dek: use the line for the why or the comparison
+2 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Reliance repaid ₹8,800 crore of debt with the Jio IPO money.'] | fact F06
+held at the end: nothing
+
+== Q1 this financial year, told as Q2
+held before anything is asked: nothing
+  answer 1: Alpha Mills repaid ₹500 crore in Q2.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: []
+  answer 2: Alpha Mills repaid ₹500 crore in Q2 FY27.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: []
+  answer 3: Alpha Mills repaid ₹500 crore in Q1 FY27.
+round 3: 1 slide(s) asked, 1/1 valid
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Alpha Mills repaid ₹500 crore in Q1 FY27.'] | fact F06
+held at the end: nothing
+
+== the same, wrong three times
+held before anything is asked: nothing
+  answer 1: Alpha Mills repaid ₹500 crore in Q2.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: []
+  answer 2: Alpha Mills repaid ₹500 crore in Q2 FY27.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: []
+  answer 3: In Q2, Alpha Mills repaid ₹500 crore.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['The money went to its banks.'] | fact F06
+held at the end: nothing
+
+== unrelated control: Tata Power, wrong money, wrong quarter, then right
+held before anything is asked: nothing
+  answer 1: Tata Power bought a ₹3,200 crore solar plant with its QIP money.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Tata Power bought a ₹3,200 crore solar plant with its QIP money.”: the article says that 3200crore was bought, and not that it was done with or through “its QIP money”",']
+  answer 2: Tata Power bought a ₹3,200 crore solar plant in Q3 FY27.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: []
+  answer 3: Tata Power bought a ₹3,200 crore solar plant in Q2 FY27.
+round 3: 1 slide(s) asked, 1/1 valid
+· slide 5 could be clearer (not blocking): “Tata Power bought a ₹3,200 crore solar plant in Q2 FY27.” repeats this slide's own heading or dek: use the line for the why or the comparison
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Tata Power bought a ₹3,200 crore solar plant in Q2 FY27.'] | fact F06
+held at the end: nothing

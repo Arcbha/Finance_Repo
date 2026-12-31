@@ -17,6 +17,7 @@ import cases2  # noqa: E402
 import cases3  # noqa: E402
 import cases4  # noqa: E402
 import fact_pack  # noqa: E402
+import pairs17  # noqa: E402
 import status_words as Z  # noqa: E402
 import story_line as L  # noqa: E402
 
@@ -154,6 +155,17 @@ def test_a_period_is_the_acts_own_and_exact(ok, when):
     one = "Alpha Mills repaid ₹500 crore of debt in Q1 FY26 and ₹900 crore of debt in Q2 FY26."
     for src in ([a, b], [b, a], [one]):
         assert bool(moves(f"Alpha Mills repaid ₹500 crore of debt in {when}.", "2026-12-01\n\nAlpha Mills makes cloth.", *src)) != bool(ok), (when, src)
+
+
+@pytest.mark.parametrize("ok,line,article", pairs17.CASES)
+def test_a_source_is_affirmed_for_that_act_and_a_relative_year_keeps_its_quarter(ok, line, article):
+    assert bool(pairs17.held(line, article)) != ok          # E-702
+
+
+def test_a_wrong_period_is_told_as_that_and_the_previous_year_is_not_counted_from_today():
+    assert "in another period" in pairs17.held("Alpha Mills repaid ₹500 crore in Q2.", "Alpha Mills repaid ₹500 crore in Q1 this financial year.")[0]
+    assert Z.dated("less than the previous year's ₹5 crore", (2026, 12)) == "less than the previous year's ₹5 crore"
+    assert Z.dated("in Q1 this financial year", (2027, 2)).endswith("FY27") and Z.dated("in Q1 this financial year", None) == "in Q1 this financial year"
 
 
 def test_the_sum_beside_a_finished_one_is_not_finished():

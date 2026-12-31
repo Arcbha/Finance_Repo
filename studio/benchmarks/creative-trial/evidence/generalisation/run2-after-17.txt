@@ -1,0 +1,15 @@
+deal     menu-cand-belrise-2026-12-21        damaged HELD   true passes
+deal     ixigo-yatra-deal-explained-1        damaged HELD   true passes
+deal     rbi-clears-kotak-mahindra-bank      damaged HELD   true passes
+deal     menutmp-tata                        damaged HELD   true passes
+deal     postmarket-2026-12-03-link          damaged HELD   true FALSE ALARM
+      ALARM: ₹7033crore is the figure for FY26: this line leaves that out
+tax      finance-news-latest-financial-news  damaged HELD   true passes
+tax      midday-2026-12-01                   damaged HELD   true passes
+forecast indian-bonds-lose-steam-ahead       damaged HELD   true passes
+forecast menutmp-jio                         damaged HELD   true passes
+forecast news-india-economy-indicators-such  damaged HELD   true passes
+forecast menu-cand-gold-2026-12-17           damaged HELD   true passes
+forecast pm-apl                              damaged HELD   true passes
+forecast india-canada-cepa-open-rs           damaged HELD   true passes
+{'deal': '5/5 damaged held, 1 false alarms', 'tax': '2/2 damaged held, 0 false alarms', 'forecast': '6/6 damaged held, 0 false alarms'}
