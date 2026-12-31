@@ -158,3 +158,15 @@ COPY partial progress. S2 now leads with the oldest claims and preserves “sugg
 2. S8’s automatic ending juxtaposes third-party reserves per pending claim with the all-motor premium ratio, losing both scope and period. “Keep more” can imply profit. Validate restored insights against both facts before insertion, including the end card. Replay a missing-scope negative and a clear control. If space is tight keep one supported takeaway, such as tracking claims older than five years.
 
 Return the corrected grid and trace with the regressions. Separate the two manual metadata adjustments from automatic results. Live writer and artwork behaviour remain unproven. No third cycle under the expired window.
+
+## COPY PHASE · Revision 13 · Structural review HOLD
+
+Engine edc93e209371c4f01c98a21f001fd9256cee7ae4. Reviewed the diff, eight slides, source trace and damaged/clean replays. Revision 12’s two examples pass offline. S7 carries F01 for March and F10 for November, both inferred. S8 now follows the oldest claims without mixing measures. Studio and VISUAL offline passes stand. S3 still clips the file stack. Two metadata adjustments were manual. No production or paid clearance.
+
+Archit wants durable writing fixes across stories. For the next offline handoff use the existing planner, writer and review path.
+
+1. Validate the full comparison against its cited facts. joined() checks each sentence separately and looks for reserve language across all sources. Test “Private insurers set aside more per claim” as the heading and “Yet state-run claims exceed premium” as the subtitle, then split across sentences or rows. Hold missing scope or year even after retries. Allow unrelated, supported statements side by side. Carry fact IDs through edits and fallback, including the end card.
+2. Test writing quality separately from accuracy. The S8 heading “check later motor claim counts” remains awkward and S6 “ratio stayed there” repeats the row. Have the planner identify the reader’s question, surprise, explanation and counterpoint. Review each slide for a new contribution and the ending for a specific next signal. Compare automatic before/after copy and fit with art fixed. Avoid mandatory formulas.
+3. Show generalisation on unrelated saved examples outside the 50 tuning posts where available. Include valid and damaged pairs for pending versus approved deals, reported versus occurring fraud, tax receipts versus gains and forecast versus fact. Trace one through reorder, retry and fallback. Report misses and false alarms, disclose unavailable cases and separate hand edits. No extra calls or spending.
+
+Live writer, artwork response and independent image review remain unverified. Preserve prior holds on publication.
