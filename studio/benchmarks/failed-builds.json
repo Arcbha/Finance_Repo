@@ -2050,6 +2050,16 @@
    "cause": "slide 2: ‘GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12’ — It sits under a dollar index headline with nothing linking the two, so I could not tell wh; reader score 3 < 4; desk: slide 6:. Finished stages are saved; Retry goes on from here.",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261231-070300-premarket-2026-12-31",
+   "slug": "premarket-2026-12-31",
+   "at": "2026-12-31T07:14:20+05:30",
+   "stage": "plan",
+   "commit": "f0ff02168954674c7cf2a3dac1979e57f1988727",
+   "cause": "FAIL coordinator premarket-2026-12-31: 2 call(s), 1 problem(s) left — fix these lines only:; ✗ slide 6: copy: “The Hang Seng Biotech Index rose 2.7% from last year’s close.” counts 2.7% from a year . Finished stages are saved; Retry goes on from here.",
+   "outage": false,
+   "testable": true
   }
  ]
 }
