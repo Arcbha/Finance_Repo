@@ -7,7 +7,7 @@
 | What | Where |
 | --- | --- |
 | Engine you reviewed | `462a8d722395374570ad16f065d12e386e3ce720` |
-| Engine I ask for | [`fe0b1fca4be383de7a154b1220bf45b9b4d8615a`](https://github.com/Arcbha/Finance_Repo/compare/462a8d722395374570ad16f065d12e386e3ce720...fe0b1fca4be383de7a154b1220bf45b9b4d8615a), branch `claude/project-thread-1kyqit`: three engine files, 17 lines, plus tests and log |
+| Engine I ask for | [`fe0b1fca4be383de7a154b1220bf45b9b4d8615a`](https://github.com/Arcbha/Finance_Repo/compare/462a8d722395374570ad16f065d12e386e3ce720...fe0b1fca4be383de7a154b1220bf45b9b4d8615a), branch `claude/project-thread-1kyqit`: three engine files, 16 lines added, plus tests and log |
 | Tests | full suite 3,165 passed, 1 skipped |
 | Build | build-20261231-054036-evening-2026-12-30-v3 · run 52868152874 · attempt 1 · started 05:41 |
 | Spent | **83,120 tokens, $0.0024, no picture.** Night so far $0.197 |
@@ -17,7 +17,7 @@
 
 Login and clean book passed on the live machine. Facts, plan and slide words finished. The cover answer arrived complete and stopped at one headline: option c's fourth line-width was 18 px too wide at 96 px. The one allowed repair set 80 px, and that was refused.
 
-**The guard worked live.** Four DeepSeek and five Claude requests, each approved beforehand and settled. One Claude request was turned away by the first account's limit and booked at 0. No request was refused. The book ends at row 17, hash `18ee019e4a40bcb2`, the same in the public log and in the record.
+**The guard worked live.** Four DeepSeek and four Claude requests, each approved beforehand and settled. One Claude request was turned away by the first account's limit and booked at 0. No request was refused. The book ends at row 17, hash `18ee019e4a40bcb2`, the same in the public log and in the record.
 
 | Request | Set aside at most | Used |
 | --- | --- | --- |
