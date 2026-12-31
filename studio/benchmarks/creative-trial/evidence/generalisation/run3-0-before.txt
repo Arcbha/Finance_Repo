@@ -1,0 +1,22 @@
+done     menutmp-mtar                        damaged MISSED true passes
+done     govt-sees-1-5-trillion              damaged HELD   true passes
+      damaged: “The government received ₹75,000 crore of dividends in FY27”: 75000crore is a forecast in the article: say who expects it, or could
+      damaged: “The government received ₹75,000 crore of dividends in FY27”: 75000crore is a forecast in the article: say who expects it, or could
+done     india-us-trade-deal-protects        damaged HELD   true passes
+      damaged: “India bought $500 billion of US goods”: the article has this only as planned, it still needs its approvals
+      damaged: “India bought $500 billion of US goods”: the article has this only as planned, it still needs its approvals
+done     india-inc-eyes-rs-5                 damaged MISSED true passes
+done     premarket-2026-12-09                damaged MISSED true passes
+done     lupin-sells-brazilian-arm-medquimi  damaged MISSED true passes
+done     tata-motors-pv-focus-company        damaged MISSED true passes
+done     essar-ports-wins-bid-develop        damaged MISSED true passes
+done     postmarket-2026-12-21-rbi           damaged MISSED true passes
+tax      trial:midday-2026-12-30-v2          damaged HELD   true passes
+      damaged: “Short-term gains fell to ₹23,541 crore in FY26”: 23541crore is the tax collected, not what was taxed
+      damaged: “Investors had gained ₹34,519 crore in FY25.”: 34519crore is the tax collected, not what was taxed
+      damaged: “Short-term gains fell to ₹23,541 crore in FY26”: 23541crore is the tax collected, not what was taxed
+      damaged: “Investors had gained ₹34,519 crore in FY25.”: 34519crore is the tax collected, not what was taxed
+deal     postmarket-2026-12-03-link          damaged HELD   true passes
+      damaged: “Regulators and shareholders approved the deal”: the article has that approval still to come (shareholders)
+      damaged: “Regulators and shareholders approved the deal”: the article has that approval still to come (shareholders)
+{'done': '2/9 damaged held, 0 false alarms', 'tax': '1/1 damaged held, 0 false alarms', 'deal': '1/1 damaged held, 0 false alarms'}

@@ -1,0 +1,36 @@
+done     menutmp-mtar                        damaged HELD   true passes
+      damaged: “SpaceX has spent $24 billion on a data centre”: the article gives 24billion, and nowhere says that it was spent: say what the article says of it
+      damaged: “SpaceX has spent $24 billion on a data centre”: the article gives 24billion, and nowhere says that it was spent: say what the article says of it
+done     govt-sees-1-5-trillion              damaged HELD   true passes
+      damaged: “The government received ₹75,000 crore of dividends in FY27”: 75000crore is a forecast in the article: say who expects it, or could
+      damaged: “The government received ₹75,000 crore of dividends in FY27”: 75000crore is a forecast in the article: say who expects it, or could
+done     india-us-trade-deal-protects        damaged HELD   true passes
+      damaged: “India bought $500 billion of US goods”: the article has this only as planned, it still needs its approvals
+      damaged: “India bought $500 billion of US goods”: the article has this only as planned, it still needs its approvals
+done     india-inc-eyes-rs-5                 damaged HELD   true passes
+      damaged: “116 companies raised ₹1.45 lakh crore through IPOs”: the article gives 1.45lakh crore, and nowhere says that it was raised: say what the article says of it
+      damaged: “116 companies raised ₹1.45 lakh crore through IPOs”: the article gives 1.45lakh crore, and nowhere says that it was raised: say what the article says of it
+done     premarket-2026-12-09                damaged HELD   true passes
+      damaged: “Godrej Properties invested ₹10,000 crore in Telangana”: the article gives 10000crore, and nowhere says that it was invested: say what the article says of it
+      damaged: “Godrej Properties invested ₹10,000 crore in Telangana”: the article gives 10000crore, and nowhere says that it was invested: say what the article says of it
+done     lupin-sells-brazilian-arm-medquimi  damaged HELD   true passes
+      damaged: “Lupin received $40 million for Medquimica”: the article gives 40million, and nowhere says that it was received: say what the article says of it
+      damaged: “Lupin received $40 million for Medquimica”: the article gives 40million, and nowhere says that it was received: say what the article says of it
+done     tata-motors-pv-focus-company        damaged HELD   true passes
+      damaged: “Tata Motors PV invested ₹4,000 crore in a new plant”: the article gives 4000crore, and nowhere says that it was invested: say what the article says of it
+      damaged: “Tata Motors PV invested ₹4,000 crore in a new plant”: the article gives 4000crore, and nowhere says that it was invested: say what the article says of it
+done     essar-ports-wins-bid-develop        damaged HELD   true passes
+      damaged: “Essar Ports built an ₹8,000 crore logistics hub”: the article gives 8000crore, and nowhere says that it was built: say what the article says of it
+      damaged: “Essar Ports built an ₹8,000 crore logistics hub”: the article gives 8000crore, and nowhere says that it was built: say what the article says of it
+done     postmarket-2026-12-21-rbi           damaged HELD   true passes
+      damaged: “Banks repaid ₹6.7 trillion of certificates”: the article gives 6.7trillion, and nowhere says that it was repaid: say what the article says of it
+      damaged: “Banks repaid ₹6.7 trillion of certificates”: the article gives 6.7trillion, and nowhere says that it was repaid: say what the article says of it
+tax      trial:midday-2026-12-30-v2          damaged HELD   true passes
+      damaged: “Short-term gains fell to ₹23,541 crore in FY26”: 23541crore is the tax collected, not what was taxed
+      damaged: “Investors had gained ₹34,519 crore in FY25.”: 34519crore is the tax collected, not what was taxed
+      damaged: “Short-term gains fell to ₹23,541 crore in FY26”: 23541crore is the tax collected, not what was taxed
+      damaged: “Investors had gained ₹34,519 crore in FY25.”: 34519crore is the tax collected, not what was taxed
+deal     postmarket-2026-12-03-link          damaged HELD   true passes
+      damaged: “Regulators and shareholders approved the deal”: the article has that approval still to come (shareholders)
+      damaged: “Regulators and shareholders approved the deal”: the article has that approval still to come (shareholders)
+{'done': '9/9 damaged held, 0 false alarms', 'tax': '1/1 damaged held, 0 false alarms', 'deal': '1/1 damaged held, 0 false alarms'}

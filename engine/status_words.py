@@ -17,7 +17,7 @@ from deal_words import SENT, articles, by_source, own_articles, texts  # noqa: E
 
 UNIT = r"(?:%|percent|per cent|lakh crore|crore|lakh|trillion|billion|million)"
 NUMBER = re.compile(rf"(?:[₹$€£]|\bRs\.? ?|INR ?)?\s?(\d[\d,]*(?:\.\d+)?)(?:(?:\s?(?:-|–|to|and)\s?\d[\d,.]*)(?=\s?{UNIT}))?\s?({UNIT})?")
-AHEAD = re.compile(r"(?i)\b(?:project(?:s|ed|ions?)|forecast\w*|expect\w*|estimate[sd]? (?:that|to|at)|(?:is|are) (?:seen|set|likely)|seen [a-z]+ing|likely|sees|may|might|could|would|will|aim\w*|target\w*|plan(?:s|ned|ning)?|hopes?|outlook|potential\w*)\b")
+AHEAD = re.compile(r"(?i)\b(?:project(?:s|ed|ions?)|forecast\w*|expect\w*|estimate[sd]? (?:that|to|at)|(?:is|are) (?:seen|set|likely)|seen [a-z]+ing|likely|sees|may|might|could|would|will|aim\w*|target\w*|plan(?:s|ned|ning)?|hopes?|outlook|potential\w*|eye[sd]?|eyeing)\b")
 LOOSE = re.compile(r"(?i)\bpropos\w+|\bup to\b|\bimpl(?:y|ies)\b|\bchance\b|\bodds\b|\bdue\b|\bcomes? up\b|\bupcoming\b|\boffer(?:s|ed|ing)?\b|\bselling\b")          # a line that says itself that it is not over
 WAS = re.compile(r"(?i)\b(?:rose|fell|grew|saved|earn(?:s|ed)?|hit|reached|jumped|dropped|slipped|has|have|had|was|were|is|are|made|cut|did|stood|climbed|eased|felt|won|sold|bought|paid|[a-z]{3,}ed)\b")
 BASE = re.compile(r"(?i)\b(?:from|against|compared (?:with|to)|up from|down from|versus|than|following|after)\s*(?:about |around |nearly |(?:the |its |a |an )?(?:current |earlier |previous )?)(?:[₹$€£]|Rs\.? ?|INR ?)?\s*$")
@@ -36,6 +36,80 @@ NEEDS = re.compile(r"(?i)\bsubject to\b|\bawait\w*|\buntil\b[^.;]{0,30}\bapprova
 ACTS = {"buying": r"acquir\w+|bought|buy|buys|purchas\w+|t(?:ake|ook|aken) over", "merging": r"merg\w+", "splitting": r"demerg\w+|spun off|split off", "leaving the exchange": r"delist\w*", "listing": r"\blisted\b|\blisting\b|\blist\b|now trades?",
         "selling": r"\bsold\b|\bsell\b|divest\w+"}
 DONE = re.compile(r"(?i)(?<!be )(?<!the )(?<!to )(?<!not )\b(?:(?:has|have|had|now) (?:been )?)?(acquired|bought|purchased|taken over|took over|merged|demerged|delisted|listed|sold|divested|completed)\b(?! (?:entity|company|firm|group|unit|by\b))|\bnow trades?\b")
+
+
+# what is done with an amount: told as done. Each act is proven by its own words only: a balance is no repayment, a nod for an offer is no money raised
+MOVES = {"repaid": r"cleared|repaid|settled|retired|paid (?:off|down|back)|paid|wiped out|extinguished|discharged",
+         "spent": r"invested|spent|poured|put in|ploughed",
+         "raised": r"raised|mobili[sz]ed|garnered", "taken in": r"collected|brought in|received|earned|fetched|pocketed|netted|banked|got|generated",
+         "bought": r"bought|acquired|purchased|picked up|took over",
+         "sold": r"sold|divested|offloaded",
+         "built": r"built|constructed|completed|finished|opened",
+         "lent": r"lent|disbursed|provided",
+         "paid out": r"distributed|returned|handed (?:out|back)"}
+NOT_DONE = r"(?:\b(?:to|be|being|will|would|could|may|might|can|if|once|when|until|unless|not|never|yet|expected|likely|set|due|plan\w*|propos\w+|aim\w*|n[’']t)(?: \w+)? )$"
+OBJECT = {"debt": r"debts?|loans?|borrowings?|dues|liabilit\w+|certificates|bonds?", "sales": r"sales|revenues?|turnover", "profit": r"profits?|earnings", "dividend": r"dividends?", "tax": r"tax(?:es)?|GST|duty"}
+WHEN = re.compile(r"\bFY ?\d\d\b|\bQ[1-4]\b|\b(?i:first|second|third|fourth) quarter\b|\b20\d\d\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b")
+NAMED = re.compile(r"\b[A-Z][A-Za-z&]+\b")
+NO_NAME = set("The This That These Those It Its They Their In On At By For From And But Yet While After Before Of A An As If When More Less Headline Standfirst Crore Rs INR USD Both All Some".split())
+
+
+# the nouns an article tells the same thing with
+TOLD = {"taken in": r"collections?|revenues?|receipts|raised|mobili[sz]ed|garnered", "raised": r"mobili[sz]ation|fund-?rais\w+|issuances?", "spent": r"expenditure|spending|outlays?|cost", "repaid": r"repayments?", "bought": r"purchases?|acquisition of", "sold": r"sales? of"}
+
+
+def names(x, article=""):
+    """who a line speaks of. A word that is only capital because it opens the sentence ("Insurers raised …") is a name when the article writes it so in mid-sentence too"""
+    return {re.sub(r"(?:'s|’s|s)$", "", m[0]).lower() for m in NAMED.finditer(x) if m[0] not in NO_NAME and not WHEN.fullmatch(m[0])
+            and (re.search(r"[a-z0-9,] $", x[:m.start()]) or re.search(rf"[a-z,] {re.escape(re.sub('s$', '', m[0]))}", article))}
+
+
+def proven(done, f, act, x, y, before="", after="", who=frozenset()):
+    """does the article's sentence y tell this act as done, by the same one, of the same thing and in the same period as line x? before, after: the sentences y may lean on ("The company …")"""
+    if forecast(y, f):
+        return False
+    at, last = next(i for g, i in figures(y) if g == f), lambda i: max((j for _, j in figures(y) if j < i), default=-1)  # noqa: E731
+    told = [m for m in re.finditer(rf"(?i)\b(?:{done}{'|' + TOLD[act] if act in TOLD else ''})\b", y)          # "₹10,000 crore, including ₹2,500 crore already invested" proves the second sum alone
+            if not re.search("(?i)" + NOT_DONE, y[:m.start()]) and (m.start() < at or last(m.start()) == at)]
+    if not told and re.match(r"(?:The|That|This) (?:amount|total|sum|figure)\b", y):          # "The amount of ₹1.93 lakh crore …" stands on the sentence before it
+        told = [m for m in re.finditer(rf"(?i)\b(?:{done}{'|' + TOLD[act] if act in TOLD else ''})\b", before) if not re.search("(?i)" + NOT_DONE, before[:m.start()]) and not AHEAD.search(before)]
+        if act in TOLD and {g for g, _ in figures(after)} & {g for g, _ in figures(y)}:          # or on the one after it, which names the sum it goes on about
+            told += re.findall(rf"(?i)\b(?:{TOLD[act]})\b", after)
+    if not told:
+        return False
+    theirs = names(y, f"{before} {y} {after}")
+    if who and theirs and not who & theirs and not any(re.search(rf"(?i)\b{re.escape(w)}", y) for w in who) and not (re.match(r"(?i)(?:the|it|its|they)\b", y) and any(re.search(rf"(?i)\b{re.escape(w)}", before) for w in who)):
+        return False
+    kinds = lambda t: {k for k, w in OBJECT.items() if re.search(rf"(?i)\b(?:{w})\b", t)}  # noqa: E731
+    if kinds(x) and kinds(y) and not kinds(x) & kinds(y):
+        return False
+    when = lambda t: {m[0].lower().replace(" ", "") for m in WHEN.finditer(t)}  # noqa: E731
+    return not when(x) or not when(y) or bool(re.search(r"(?i)\bthis (?:calendar |financial |fiscal )?(?:year|quarter|month)\b", y)) or bool(when(x) & when(y))
+
+
+def of_moves(x, top, said):
+    """an amount told as repaid, spent, raised, bought … that no sentence of the article tells as that. Every sentence with the amount is asked, in any order: one that only gives a balance
+    neither proves nor excuses it → [why]"""
+    out, whole = [], " ".join(said)
+    who = names(x, whole) or names(top, whole)
+    sums = lambda t: [(f, i) for f, i in figures(t) if re.search(r"crore|lakh|illion", unit_of(f))]  # noqa: E731
+    here = sums(x)
+    if not here and x.rstrip(".") in top and any(re.search(rf"(?i)\b(?:{w})\b", x) for w in OBJECT.values()) and len(sums(top)) == 1:          # "… has cleared its debt." and then "The amount was ₹8,800 crore."
+        here = [(sums(top)[0][0], None)]
+    for f, at in here or figures(x):
+        part, place = (x, 10 ** 6) if at is None else around(x, at)
+        after = [i for _, i in figures(part) if i > place]
+        if not re.search(r"crore|lakh|illion", unit_of(f)):          # a share or a price is no sum of money that somebody moved
+            continue
+        for act, done in MOVES.items():
+            m = next((m for m in re.finditer(rf"(?i)\b(?:{done})\b", part) if not re.search("(?i)" + NOT_DONE, part[:m.start()]) and (m.start() < place or not any(i < m.start() for i in after))), None)
+            if not m or "?" in x or AHEAD.search(part) or re.search(r"(?i)\bpropos\w+|\bagreed\b", part):
+                continue
+            homes = [(y, said[i - 1] if i else "", said[i + 1] if i + 1 < len(said) else "") for i, y in enumerate(said) if any(g == f for g, _ in figures(y))]
+            if homes and not any(proven(done, f, act, x, y, b, c, who) for y, b, c in homes):
+                out.append(f"“{x[:70]}”: the article gives {f}, and nowhere says that it was {m[0].lower()}: say what the article says of it")
+                break
+    return out
 
 
 def figures(text):
@@ -149,7 +223,7 @@ def faults(spec, sources, pack=None, by=None):
     for n, s in enumerate(spec.get("slides") or [], 1):
         said = [" ".join(y.split()) for t in own_articles(s, sources, pack, by) for z in t.split("\n") for y in SENT.split(re.sub(r"([.!?][”\"])(?=[A-Z])", r"\1 ", z).replace(".” ", "”. ")) if y.strip()]
         for x, top in lines(s):
-            out += [(n, w) for w in of_figures(x, top, said) + of_acts(x, top, said)]
+            out += [(n, w) for w in of_figures(x, top, said) + of_moves(x, top, said) + of_acts(x, top, said)]
     return list(dict.fromkeys(out))
 
 

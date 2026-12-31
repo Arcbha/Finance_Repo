@@ -14,12 +14,12 @@ SETS = ROOT / "studio/benchmarks/creative-trial/evidence/generalisation"
 sys.path.append(str(SETS))
 import cases  # noqa: E402
 import cases2  # noqa: E402
+import cases3  # noqa: E402
 import fact_pack  # noqa: E402
 import status_words as Z  # noqa: E402
 import story_line as L  # noqa: E402
 
-MISSED = {("menutmp-jio", "forecast")}          # known: "cleared ₹8,800 crore" is a debt level elsewhere in the same article
-ALARM = {("postmarket-2026-12-03-link", "deal")}          # known: the true line gives a figure of FY26 without its year
+ALARM = ("The combined business is expected to generate ₹7,033 crore", "Regulators and shareholders must still approve the deal.")          # rightly held: a figure of FY26 without its year; the third set has it complete
 
 
 def held(line, src):
@@ -28,7 +28,7 @@ def held(line, src):
     return [x for _, x in L.faults({"slides": [{"type": "cover", "title": "x"}, s, {"type": "end", "line": "Follow"}]}, [src])]
 
 
-HERE = [c for c in [*cases.CASES, *cases2.CASES] if not c[1].startswith("trial:")]
+HERE = [c for c in [*cases.CASES, *cases2.CASES, *cases3.CASES] if not c[1].startswith("trial:")]
 
 
 def test_the_sets_are_the_frozen_ones():
@@ -43,8 +43,8 @@ def test_unseen_stories(kind, where, true, damaged):
     if not at.is_file():
         pytest.skip("article not here")
     src = fact_pack.unglued(re.sub(r"<!--.*?-->", "", at.read_text(), flags=re.S))
-    assert bool(held(damaged, src)) == ((where, kind) not in MISSED)
-    assert bool(held(true, src)) == ((where, kind) in ALARM)
+    assert held(damaged, src)
+    assert bool(held(true, src)) == (true == ALARM)
 
 
 FRAUD = ("2026-12-29\n\nBanks reported frauds involving ₹48,379 crore in FY26. Among frauds reported since April 2023, those that occurred in FY26 involved ₹8,562 crore. "
@@ -92,3 +92,64 @@ def test_a_carried_line_keeps_its_fact_through_a_new_wording():
     s = {"cite": "F10", "carried": [{"text": "The count at March-end: more than 1 million third-party claims.", "cite": "F01"}]}
     assert L.carried(s, "More than 1 million third-party claims were pending: the count at March-end.")["cite"] == "F01"
     assert L.carried(s, "Insurers resolved 57,403 matters in November.") is s
+
+
+# ------------------------------------------------------------------ one amount, a balance here and a plan there (E-698)
+JIO = ("2026-12-01\n\nThe Mukesh Ambani-led Reliance Group company is expected to clear its ₹8,800 crore debt by using the net proceeds of the Jio Platforms IPO in the third quarter of the current financial year.",
+       "The company is cash rich and its debt came down to ₹8,800 crore during the July to September 2026 quarter.")
+PAID = "Reliance cleared the ₹8,800 crore of debt on 5 October."
+CLAIMS = ["Reliance cleared ₹8,800 crore of debt with the Jio IPO money.", "Reliance has repaid ₹8,800 crore.", "The debt of ₹8,800 crore has been repaid.", "Reliance cleared ₹8,800 crore, and may clear more."]
+
+
+def moves(x, *article):
+    return Z.faults({"slides": [{"type": "cover", "title": "x"}, {"heading": "What Reliance does with its debt" if "ebt" in x else "H", "dek": x}]}, [" ".join(article)])
+
+
+@pytest.mark.parametrize("article", [JIO, JIO[::-1]], ids=["in order", "reversed"])
+def test_a_balance_never_proves_a_repayment_in_any_order(article):
+    for x in CLAIMS:
+        assert moves(x, *article), x
+    for x in ("Reliance's debt was ₹8,800 crore in the September quarter.", "Reliance may clear ₹8,800 crore of debt.", "Reliance is expected to clear ₹8,800 crore of debt in the third quarter."):
+        assert not moves(x, *article), x
+    rows = {"heading": "H", "rows": [{"name": "Debt Reliance cleared", "value": "₹8,800 crore"}]}
+    assert Z.faults({"slides": [{"type": "cover", "title": "x"}, rows]}, [" ".join(article)])
+    two = {"heading": "Reliance has cleared its debt", "dek": "The amount was ₹8,800 crore."}
+    assert Z.faults({"slides": [{"type": "cover", "title": "x"}, two]}, [" ".join(article)])
+
+
+def test_only_the_same_act_by_the_same_company_of_the_same_thing_proves_it():
+    for x in CLAIMS:
+        assert not moves(x, *JIO, PAID) and not moves(x, PAID, *JIO), x
+        assert moves(x, *JIO, "Adani Power cleared ₹8,800 crore of debt on 5 October."), x
+        assert moves(x, *JIO, "Reliance raised ₹8,800 crore on 5 October."), x
+    assert moves("Reliance cleared ₹8,800 crore of debt.", *JIO, "Reliance paid ₹8,800 crore of dividends.")
+    assert moves("Reliance cleared ₹8,800 crore of debt in FY26.", *JIO, "Reliance cleared ₹8,800 crore of debt in FY21.")
+
+
+def test_the_sum_beside_a_finished_one_is_not_finished():
+    src = "2026-12-09\n\nGodrej Properties signed an agreement for a proposed ₹10,000 crore investment in Telangana, including ₹2,500 crore already invested."
+    assert moves("Godrej Properties invested ₹10,000 crore in Telangana.", src) and not moves("Godrej Properties already invested ₹2,500 crore in Telangana.", src)
+
+
+# ------------------------------------------------------------------ whose year it is (E-699)
+A, B = "Private insurers set aside more per third-party claim", "Yet across all motor claims, state-run insurers exceeded premium"
+
+
+@pytest.mark.parametrize("ok,s", [
+    (0, {"heading": A + " in FY26", "dek": B + "."}),
+    (0, {"heading": "H", "dek": A + " in FY26, yet across all motor claims state-run insurers exceeded premium."}),
+    (0, {"heading": A, "dek": B + ".", "rows": [{"name": "Matters resolved, FY26", "value": "57,403"}]}),
+    (0, {"heading": A, "dek": B + ".", "copy": ["Insurers resolved 57,403 matters in FY26."]}),
+    (0, {"heading": A, "dek": B + ".", "copy": ["Both figures are for FY25 and FY26."]}),
+    (0, {"heading": "Third-party and all motor claims", "rows": [{"name": "Set aside per claim, FY26", "value": "₹10 lakh"}, {"name": "Claims against premium", "value": "110.3%"}]}),
+    (0, {"heading": A, "dek": B + " in FY24."}),
+    (0, {"heading": A, "dek": B + " in FY22."}),
+    (1, {"heading": A, "dek": B + " in FY26."}),
+    (1, {"heading": A + " at March 2026", "dek": B + " in FY26."}),
+    (1, {"heading": A, "dek": "In FY26, all motor claims at state-run insurers exceeded premium."}),
+    (1, {"heading": A, "dek": B + ".", "copy": ["Both figures are for FY26."]}),
+    (1, {"heading": "FY26: third-party claims and all motor claims", "rows": [{"name": "Set aside per claim", "value": "₹10 lakh"}, {"name": "Claims against premium", "value": "110.3%"}]}),
+], ids=["year on the reserves", "the same in one sentence", "an unrelated row", "an unrelated sentence", "a label with two years", "a row's own year", "a year not in the article", "a year below 100%", "year on the ratio",
+        "each its own", "common, in front", "common, below", "common, over rows"])
+def test_the_ratio_carries_its_own_year(ok, s):
+    assert (not L.joined({"slides": [{"type": "cover", "title": "x"}, s]}, [RBI])) == bool(ok)

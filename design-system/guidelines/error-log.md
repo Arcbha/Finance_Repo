@@ -4533,3 +4533,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 
 ## E-697 · 2026-12-31 · The cut took away what the men were carrying
 - Rule: where the picture's order says that something is carried and the ground is plain, the cut keeps its top edge. Check: engine/compose.py high_end, engine/test_picture_crop.py.
+
+## E-698 · 2026-12-31 · A balance excused a repayment nobody reported
+- Symptom: "Reliance cleared ₹8,800 crore" passed, because the article gives the same amount as the size of the debt; the repayment is only expected. The miss stood in the tests as a known exception.
+- Rule: a sum told as repaid, spent, raised, bought, sold, built, lent or paid out needs a sentence of the article that tells that same act as finished, by the same company, of the same thing and period. Every sentence with the amount is asked, in any order; a balance neither proves nor excuses. No proof, no line. Check: engine/status_words.py of_moves, engine/test_status_words.py.
+
+## E-699 · 2026-12-31 · Any year on the slide dated the ratio
+- Cause: the comparison check looked for a year anywhere on the slide, so the reserves' year or another row's stood in for the ratio's.
+- Rule: the year stands in the ratio's own clause or row, or in a label the whole comparison shares, with one period. A year the article does not give this ratio for, or one in which it was below 100% under "exceeded", is held. Check: engine/story_line.py ratio_years, engine/test_status_words.py.

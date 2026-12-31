@@ -13,3 +13,17 @@ rules (first set) and before any correction to them (second set). No writer made
 
 The honest figure for a new story is the first sight of the second set. The two true lines still held give a figure without its year, which the rules hold on purpose. Still missed: a forecast
 told as fact in `menutmp-jio`. `trace.txt` takes the bank fraud story through a new order, refused answers and the fallback. `endings-saved-posts.txt`: saved single-story posts whose last story slide says nothing of what comes next.
+
+## Revision 15: one amount told as two things
+
+| | damaged lines held | true lines held |
+|---|---|---|
+| third set (`cases3.py`), before the new rule (`run3-0-before.txt`) | 2 of 9 | 0 of 9 |
+| third set, first version of the rule (`run3-1-first.txt`) | 8 of 9 | 0 of 9 |
+| third set, now (`run3-after-15.txt`) | 9 of 9 | 0 of 9 |
+| first set, now (`run-after-15.txt`) | 19 of 19 | 1 of 19 |
+| second set, now (`run2-after-15.txt`) | 13 of 13 | 1 of 13 |
+
+`cases3.py` also holds the two lines that were held for a missing year, with the year: both pass, their damaged twins are held. The first version of the rule also held true lines on seven saved posts; it was
+corrected on those, so the saved posts no longer count as unseen. `scale-15.txt`: every saved article's own sentences, and its planned acts put into the past by code. `trace-repeated-amount.txt`: the Jio line
+through retry and fallback. `ratio-years.txt`: fourteen cases of whose year it is.

@@ -400,6 +400,28 @@ TURNS = re.compile(r"(?i)^\W*(?:yet|but|while|whereas|however|still|though|altho
 EACH_ONE = re.compile(r"(?i)\b(?:per|each|every) (?:[a-z-]+ )?(?:claim|case)\b")
 
 
+PARTS_OF = re.compile(r"(?i);|,? \b(?:yet|but|while|whereas|however|though|although)\b")
+LABEL = re.compile(r"(?i)^\W*(?:in |for |during )?(?:FY ?\d\d|20\d\d)\b\s*[:,–—-]|\b(?:both|all|two|these) (?:[a-z-]+ )?(?:figures?|measures?|numbers?|ratios?|rows?|counts?)\b|\b(?:both|all) (?:are )?(?:for|in|from)\b|"
+                   r"^\W*(?:in |for |during )?(?:FY ?\d\d|20\d\d)\W*$")
+OVER = re.compile(r"(?i)\b(?:exceed\w*|(?:above|over|more than|higher than|topp\w+|overtook|outran)(?: the)?(?: [a-z]+)? premiums?)\b")
+
+
+def years_of(x):
+    return fy(x) | set(re.findall(r"\b20\d\d\b", re.sub(r"(?i)\byear (?:to|ended|ending) (?:31 )?March 20\d\d", "", x)))
+
+
+def ratio_years(b, said):
+    """the period a ratio stands on: in its own clause, or in a label the whole comparison shares ("In FY26, …", "FY26: …", "Both figures are for FY26."). A year that dates the reserves, or
+    another row, is not the ratio's; a label with two periods says of neither figure which is its own (E-699)"""
+    own = " ".join(p for p in PARTS_OF.split(b) if WIDE.search(p))
+    if got := years_of(own):
+        return got
+    for x in [b, *said]:
+        if len(got := years_of(x)) == 1 and LABEL.search(x):
+            return got
+    return set()
+
+
 def joined(spec, sources, extra=None, pack=None, by=None):
     """→ [(slide, why)]: "Private insurers keep more per claim, yet state-run insurers' claims exceed premium." sets money put aside for third-party claims beside a ratio of all motor
     claims, with neither named and no year, and "keep more" reads as profit. The comparison is read over the whole slide, also when its halves stand in the headline and the second line, in
@@ -421,9 +443,17 @@ def joined(spec, sources, extra=None, pack=None, by=None):
         part, all_of = [y for y in [*said, *rows] if POOL.search(y) or EACH_ONE.search(y)], [y for y in [*said, *rows] if WIDE.search(y)]
         pairs = [(a, b) for a in part for b in all_of if a == b or TURNS.search(a) or TURNS.search(b) or a in rows and b in rows
                  or any(len(groups(a, p)) == len(groups(b, p)) == 1 and groups(a, p) != groups(b, p) for p in PAIRS)]
+        ratios = [y for y in sentences(own) if WIDE.search(y)]
+        for b in dict.fromkeys(b for _, b in pairs):
+            got_in = ratio_years(b, said)
+            if ratios and got_in and not got_in & set().union(*map(years_of, ratios)) and any(map(years_of, ratios)):
+                out.append((n, f"“{b[:60]}”: the article gives this ratio for no such year ({', '.join(sorted(got_in))})"))
+            of = [float(re.sub(r"[^\d.]", "", f)) for y in ratios for f, ys in periods(y).items() if f.endswith("%") and ys & got_in]
+            if OVER.search(b) and not re.search(r"(?i)\bnot\b|n[’']t\b", b) and of and max(of) <= 100:
+                out.append((n, f"“{b[:60]}”: in {', '.join(sorted(got_in))} the article has no such ratio above 100%"))
         if pairs:
             want = [w for w, ok in ((f"“{got[0]}” for the money set aside", got[0] in whole.lower()), ("that the ratio is of all of them", WIDER.search(whole)),
-                                    ("the ratio's year", any(fy(b) or re.search(r"\b20\d\d\b", b) for _, b in pairs) or fy(whole))) if not ok]
+                                    ("the ratio's year", all(ratio_years(b, said) for _, b in pairs))) if not ok]
             if want:
                 a, b = pairs[0]
                 out.append((n, f"“{a[:60]}”{'' if a == b else f' and “{b[:60]}”'} set{'s' if a == b else ''} two figures against each other that count different things: say {', '.join(want)}, or tell one of them"))

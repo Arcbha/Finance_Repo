@@ -1,0 +1,69 @@
+
+== wrong every time, the article as it stands
+held before anything is asked: nothing
+  answer 1: Reliance cleared ₹8,800 crore of debt with the Jio IPO money.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance cleared ₹8,800 crore of debt with the Jio IPO money.”: the article gives 8800crore, and nowhere says that it was cleared: say what the article says of it",']
+  answer 2: It has repaid ₹8,800 crore.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“It has repaid ₹8,800 crore.”: the article gives 8800crore, and nowhere says that it was repaid: say what the article says of it"']
+  answer 3: Reliance paid off ₹8,800 crore of loans.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Its debt had come down to that level in the September quarter.'] | fact F06
+held at the end: nothing
+
+== the same, its sentences in reverse
+held before anything is asked: nothing
+  answer 1: Reliance cleared ₹8,800 crore of debt with the Jio IPO money.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance cleared ₹8,800 crore of debt with the Jio IPO money.”: the article gives 8800crore, and nowhere says that it was cleared: say what the article says of it",']
+  answer 2: It has repaid ₹8,800 crore.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“It has repaid ₹8,800 crore.”: the article gives 8800crore, and nowhere says that it was repaid: say what the article says of it"']
+  answer 3: Reliance paid off ₹8,800 crore of loans.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Its debt had come down to that level in the September quarter.'] | fact F06
+held at the end: nothing
+
+== wrong, then right on the retry
+held before anything is asked: nothing
+  answer 1: Reliance cleared ₹8,800 crore of debt with the Jio IPO money.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance cleared ₹8,800 crore of debt with the Jio IPO money.”: the article gives 8800crore, and nowhere says that it was cleared: say what the article says of it",']
+  answer 2: Its debt was ₹8,800 crore in the September quarter.
+round 2: 1 slide(s) asked, 1/1 valid
+2 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Its debt was ₹8,800 crore in the September quarter.'] | fact F06
+held at the end: nothing
+
+== the article does say that it was repaid: the first answer stands
+held before anything is asked: nothing
+  answer 1: Reliance cleared ₹8,800 crore of debt with the Jio IPO money.
+round 1: 1 slide(s) asked, 1/1 valid
+  told: []
+  answer 2: Reliance cleared ₹8,800 crore of debt with the Jio IPO money.
+round 2: 1 slide(s) asked, 1/1 valid
+· slide 5 could be clearer (not blocking): “Reliance cleared ₹8,800 crore of debt with the Jio IPO money” repeats this slide's own heading or dek: use the line for the why or the comparison
+2 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Reliance cleared ₹8,800 crore of debt with the Jio IPO money.'] | fact F06
+held at the end: nothing
+
+== the plan's own line is wrong as well: nothing is let through
+held before anything is asked: ['slide 5: says more than its fact: “Reliance cleared ₹8,800 crore of debt with the Jio IPO money.”: the article gives 8800crore, and nowhere says that it was cleared: say what the article says of it']
+  answer 1: Reliance cleared ₹8,800 crore of debt with the Jio IPO money.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Reliance cleared ₹8,800 crore of debt with the Jio IPO money.”: the article gives 8800crore, and nowhere says that it was cleared: say what the article says of it",']
+  answer 2: It has repaid ₹8,800 crore.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“It has repaid ₹8,800 crore.”: the article gives 8800crore, and nowhere says that it was repaid: say what the article says of it"']
+  answer 3: Reliance paid off ₹8,800 crore of loans.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5 as written: {"kicker": "Jio IPO", "heading": "Reliance may clear its debt with Jio money", "dek": "It is expected in the third quarter.", "copy": ["Reliance paid off ₹8,800 crore of loans."]}
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+STILL FAILING (repair.py / a fix stage takes these): slide 5: “Reliance paid off ₹8,800 crore of loans.”: the article gives 8800crore, and nowhere says that it was paid off: say what the article says of it
+result 3 | slide 5: ['Reliance cleared ₹8,800 crore of debt with the Jio IPO money.'] | fact F06
+held at the end: ['slide 5: says more than its fact: “Reliance cleared ₹8,800 crore of debt with the Jio IPO money.”: the article gives 8800crore, and nowhere says that it was cleared: say what the article says of it']
