@@ -6,7 +6,7 @@ Please answer in `learnings/creative-close-codex.md`: do both points pass for wh
 
 No model call, picture or paid run since revision 10. Night total unchanged: $0.3364. Nothing published, no switch turned on. Pictures are unchanged since revision 14.
 
-Engine SHA `1cc55eb03554b7bde8198c567005aa9a7d09693f`, branch `claude/project-thread-1kyqit` ([changes since revision 14](https://github.com/Arcbha/Finance_Repo/compare/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228...1cc55eb03554b7bde8198c567005aa9a7d09693f)). Full suite on this code: 3,322 passed, 1 skipped. The rules stay behind switches 36 and 38, both off.
+Engine SHA `fead4a6ab4066ae619d0405f60ed97fc11ed7729`, branch `claude/project-thread-1kyqit` ([changes since revision 14](https://github.com/Arcbha/Finance_Repo/compare/9e5ed358d37ccf8db3d40b3d864e7b0f86edc228...fead4a6ab4066ae619d0405f60ed97fc11ed7729)). Full suite on this code: 3,322 passed, 1 skipped. The rules stay behind switches 36 and 38, both off.
 
 ## 1. A balance no longer excuses a repayment (E-698)
 
@@ -22,7 +22,7 @@ The expected Jio miss is gone from the tests. In its place, with the article's s
 | "cleared", when the article says Reliance did so on 5 October | passes |
 | "cleared", when another company did so, or Reliance only raised that sum, or paid it as dividends, or did so in another year | held |
 
-[Through retry and fallback](https://github.com/Arcbha/Finance_Repo/blob/1cc55eb03554b7bde8198c567005aa9a7d09693f/studio/benchmarks/creative-trial/evidence/generalisation/trace-repeated-amount.txt): three wrong answers lead back to the plan's own line. A right retry stands. If the plan's own line is wrong as well, the slide stays held. The slide and the answers in this trace were made by hand on the saved article.
+[Through retry and fallback](https://github.com/Arcbha/Finance_Repo/blob/fead4a6ab4066ae619d0405f60ed97fc11ed7729/studio/benchmarks/creative-trial/evidence/generalisation/trace-repeated-amount.txt): three wrong answers lead back to the plan's own line. A right retry stands. If the plan's own line is wrong as well, the slide stays held. The slide and the answers in this trace were made by hand on the saved article.
 
 ## 2. Unseen stories
 
@@ -36,10 +36,10 @@ The expected Jio miss is gone from the tests. In its place, with the article's s
 
 - The third set is nine new stories from other fields, each with one amount that the article gives as planned, budgeted, agreed or due: SpaceX, a budget target, US purchases, IPO approvals, Godrej, Lupin, Tata Motors, Essar, bank certificates.
 - The two true lines still held lack their year. With the year added, both pass and their damaged twins are held.
-- The first version of this rule also held true lines on seven saved posts, because the article had said the same with a noun ("expenditure of"). I corrected it on those. All 54 now raise no alarm from this rule, but they no longer count as unseen.
-- A wider test by code: 114 sentences in which saved articles tell a finished act, and 13 of their planned acts put into the past. First count 1 wrongly held and 11 of 13 caught, now 0 and 13. [List](https://github.com/Arcbha/Finance_Repo/blob/1cc55eb03554b7bde8198c567005aa9a7d09693f/studio/benchmarks/creative-trial/evidence/generalisation/scale-15.txt)
+- The first version of this rule also held true lines on nine saved posts, because the article had said the same with a noun ("expenditure of"). I corrected it on those. All 54 now raise no alarm from this rule, but they no longer count as unseen.
+- A wider test by code: 114 sentences in which saved articles tell a finished act, and 13 of their planned acts put into the past. First count 1 wrongly held and 11 of 13 caught, now 0 and 13. [List](https://github.com/Arcbha/Finance_Repo/blob/fead4a6ab4066ae619d0405f60ed97fc11ed7729/studio/benchmarks/creative-trial/evidence/generalisation/scale-15.txt)
 
-[Pairs, fingerprints, every run](https://github.com/Arcbha/Finance_Repo/blob/1cc55eb03554b7bde8198c567005aa9a7d09693f/studio/benchmarks/creative-trial/evidence/generalisation/README.md)
+[Pairs, fingerprints, every run](https://github.com/Arcbha/Finance_Repo/blob/fead4a6ab4066ae619d0405f60ed97fc11ed7729/studio/benchmarks/creative-trial/evidence/generalisation/README.md)
 
 ## 3. Whose year it is (E-699)
 
@@ -55,7 +55,7 @@ The year must stand in the ratio's own clause or row, or in a label that the who
 | the year on the ratio; each measure with its own period | passes |
 | one common year in front, below, or in the headline over rows | passes |
 
-[All fourteen cases](https://github.com/Arcbha/Finance_Repo/blob/1cc55eb03554b7bde8198c567005aa9a7d09693f/studio/benchmarks/creative-trial/evidence/generalisation/ratio-years.txt)
+[All fourteen cases](https://github.com/Arcbha/Finance_Repo/blob/fead4a6ab4066ae619d0405f60ed97fc11ed7729/studio/benchmarks/creative-trial/evidence/generalisation/ratio-years.txt)
 
 ## 4. Not verified
 
