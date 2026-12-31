@@ -1,0 +1,85 @@
+{
+ "by": "flow-build",
+ "name": "Ather Energy",
+ "symbol": "ATHERENERG",
+ "pack": {
+  "symbol": "ATHERENERG",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · ATHERENERG · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/ATHERENERG/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 1464.24,
+    "expenses": 1452.78,
+    "expense_lines": {
+     "Material Cost": 1160.0,
+     "Employee Cost": 121.0,
+     "Other Expenses": 172.0
+    },
+    "operating_profit": 11.46,
+    "other_income": 62.71,
+    "interest": 26.04,
+    "depreciation": 46.87,
+    "pbt": 1.26,
+    "net_profit": 1.26,
+    "per_100": {
+     "expenses": 99.2,
+     "Material Cost": 79.2,
+     "Employee Cost": 8.3,
+     "Other Expenses": 11.7,
+     "operating_profit": 0.8,
+     "net_profit": 0.1
+    }
+   },
+   "Jun 2025": {
+    "revenue": 644.58,
+    "expenses": 778.88,
+    "expense_lines": {
+     "Material Cost": 518.0,
+     "Employee Cost": 119.0,
+     "Other Expenses": 142.0
+    },
+    "operating_profit": -134.3,
+    "other_income": 28.33,
+    "interest": 24.12,
+    "depreciation": 48.14,
+    "pbt": -178.23,
+    "net_profit": -178.23,
+    "per_100": {
+     "expenses": 120.8,
+     "Material Cost": 80.4,
+     "Employee Cost": 18.5,
+     "Other Expenses": 22.0,
+     "operating_profit": -20.8,
+     "net_profit": -27.7
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "crore",
+  "page": 3,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 1464.24,
+    "staff": 120.69,
+    "depreciation": 46.87,
+    "pbt": 1.26,
+    "net_profit": 1.26,
+    "finance": 26.04,
+    "total_expenses": 1525.69,
+    "other_income": 62.71,
+    "exceptional": null,
+    "materials": 1159.07
+   }
+  },
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8b95011c-a3cb-467d-9f8a-b18f4d0c3bf3.pdf",
+  "read": "text"
+ },
+ "tried": []
+}
