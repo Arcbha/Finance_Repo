@@ -18,51 +18,51 @@
  "slides": [
   {
    "post": "evening-2026-12-29-v3",
-   "mean_of_three": 0.72,
+   "mean_of_three": 0.707,
    "nearest": [
     5,
     4,
-    0.797
+    0.784
    ],
    "alike": false
   },
   {
    "post": "evening-2026-12-29-v4",
-   "mean_of_three": 0.683,
+   "mean_of_three": 0.667,
    "nearest": [
     5,
     6,
-    0.768
+    0.739
    ],
    "alike": false
   },
   {
    "post": "evening-2026-12-30-v2",
-   "mean_of_three": 0.594,
+   "mean_of_three": 0.553,
    "nearest": [
-    7,
     3,
-    0.664
+    6,
+    0.574
    ],
    "alike": false
   },
   {
    "post": "evening-2026-12-30-v3",
-   "mean_of_three": 0.696,
+   "mean_of_three": 0.711,
    "nearest": [
     5,
     3,
-    0.777
+    0.748
    ],
    "alike": false
   },
   {
    "post": "midday-2026-12-30-v2",
-   "mean_of_three": 0.701,
+   "mean_of_three": 0.727,
    "nearest": [
     5,
     7,
-    0.783
+    0.774
    ],
    "alike": false
   }
@@ -138,59 +138,32 @@
      "words at the foot left"
     ]
    },
-   "same": [
-    {
-     "mine": 5,
-     "theirs": 6,
-     "shape": 0.705,
-     "place": 0.915,
-     "ground": 11,
-     "medium": true,
-     "view": true,
-     "form": true,
-     "same": "same recipe",
-     "recurs": [
-      "page form band top",
-      "busy and calm parts alike (0.92)"
-     ]
-    }
-   ],
+   "same": [],
    "recurring": [
     {
      "mine": 5,
      "theirs": 6,
-     "shape": 0.705,
-     "place": 0.915,
-     "recurs": [
-      "page form band top",
-      "busy and calm parts alike (0.92)"
-     ]
-    },
-    {
-     "mine": 5,
-     "theirs": 4,
-     "shape": 0.793,
-     "place": 0.875,
+     "shape": 0.694,
+     "place": 0.883,
      "recurs": [
       "page form band top",
       "busy and calm parts alike (0.88)"
      ]
     },
     {
-     "mine": 4,
-     "theirs": 5,
-     "shape": 0.642,
-     "place": 0.813,
+     "mine": 5,
+     "theirs": 4,
+     "shape": 0.78,
+     "place": 0.789,
      "recurs": [
-      "page form band bottom",
-      "busy and calm parts alike (0.81)"
+      "page form band top"
      ]
     },
     {
      "mine": 4,
-     "theirs": 2,
-     "shape": 0.497,
-     "place": 0.618,
+     "theirs": 5,
+     "shape": 0.575,
+     "place": 0.687,
      "recurs": [
       "page form band bottom"
      ]
@@ -198,8 +171,17 @@
     {
      "mine": 4,
      "theirs": 7,
-     "shape": 0.484,
-     "place": 0.586,
+     "shape": 0.448,
+     "place": 0.611,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 4,
+     "theirs": 2,
+     "shape": 0.432,
+     "place": 0.517,
      "recurs": [
       "page form band bottom"
      ]
@@ -224,37 +206,37 @@
    "same": [],
    "recurring": [
     {
-     "mine": 4,
-     "theirs": 5,
-     "shape": 0.562,
-     "place": 0.79,
+     "mine": 5,
+     "theirs": 6,
+     "shape": 0.73,
+     "place": 0.717,
      "recurs": [
-      "page form band bottom"
+      "page form band top"
      ]
     },
     {
      "mine": 5,
      "theirs": 4,
-     "shape": 0.66,
-     "place": 0.742,
-     "recurs": [
-      "page form band top"
-     ]
-    },
-    {
-     "mine": 5,
-     "theirs": 6,
-     "shape": 0.758,
-     "place": 0.741,
+     "shape": 0.646,
+     "place": 0.713,
      "recurs": [
       "page form band top"
      ]
     },
     {
      "mine": 4,
+     "theirs": 5,
+     "shape": 0.523,
+     "place": 0.663,
+     "recurs": [
+      "page form band bottom"
+     ]
+    },
+    {
+     "mine": 4,
      "theirs": 3,
-     "shape": 0.546,
-     "place": 0.706,
+     "shape": 0.463,
+     "place": 0.629,
      "recurs": [
       "page form band bottom"
      ]
@@ -281,47 +263,29 @@
     {
      "mine": 6,
      "theirs": 4,
-     "shape": 0.404,
-     "place": 0.844,
+     "shape": 0.411,
+     "place": 0.82,
      "recurs": [
       "page form between",
-      "busy and calm parts alike (0.84)"
-     ]
-    },
-    {
-     "mine": 5,
-     "theirs": 4,
-     "shape": 0.444,
-     "place": 0.803,
-     "recurs": [
-      "busy and calm parts alike (0.80)"
-     ]
-    },
-    {
-     "mine": 4,
-     "theirs": 3,
-     "shape": 0.504,
-     "place": 0.758,
-     "recurs": [
-      "page form band bottom"
+      "busy and calm parts alike (0.82)"
      ]
     },
     {
      "mine": 5,
      "theirs": 5,
-     "shape": 0.398,
-     "place": 0.696,
+     "shape": 0.385,
+     "place": 0.707,
      "recurs": [
       "page form band top"
      ]
     },
     {
-     "mine": 7,
-     "theirs": 6,
-     "shape": 0.247,
-     "place": -0.352,
+     "mine": 4,
+     "theirs": 3,
+     "shape": 0.434,
+     "place": 0.638,
      "recurs": [
-      "page form bleed"
+      "page form band bottom"
      ]
     }
    ],
@@ -344,29 +308,19 @@
    "same": [],
    "recurring": [
     {
-     "mine": 5,
-     "theirs": 3,
-     "shape": 0.773,
-     "place": 0.811,
-     "recurs": [
-      "page form band top",
-      "busy and calm parts alike (0.81)"
-     ]
-    },
-    {
      "mine": 6,
      "theirs": 6,
-     "shape": 0.462,
-     "place": 0.687,
+     "shape": 0.474,
+     "place": 0.736,
      "recurs": [
       "page form between"
      ]
     },
     {
      "mine": 5,
-     "theirs": 7,
-     "shape": 0.476,
-     "place": 0.667,
+     "theirs": 3,
+     "shape": 0.744,
+     "place": 0.72,
      "recurs": [
       "page form band top"
      ]
@@ -374,17 +328,26 @@
     {
      "mine": 4,
      "theirs": 5,
-     "shape": 0.613,
-     "place": 0.646,
+     "shape": 0.611,
+     "place": 0.679,
      "recurs": [
       "page form band bottom"
      ]
     },
     {
      "mine": 5,
+     "theirs": 7,
+     "shape": 0.449,
+     "place": 0.604,
+     "recurs": [
+      "page form band top"
+     ]
+    },
+    {
+     "mine": 5,
      "theirs": 2,
-     "shape": 0.372,
-     "place": 0.59,
+     "shape": 0.363,
+     "place": 0.499,
      "recurs": [
       "page form band top"
      ]
@@ -413,18 +376,27 @@
     {
      "mine": 5,
      "theirs": 7,
-     "shape": 0.777,
-     "place": 0.9,
+     "shape": 0.768,
+     "place": 0.915,
      "recurs": [
       "page form band top",
-      "busy and calm parts alike (0.90)"
+      "busy and calm parts alike (0.92)"
+     ]
+    },
+    {
+     "mine": 5,
+     "theirs": 3,
+     "shape": 0.676,
+     "place": 0.726,
+     "recurs": [
+      "page form band top"
      ]
     },
     {
      "mine": 4,
      "theirs": 2,
-     "shape": 0.499,
-     "place": 0.768,
+     "shape": 0.457,
+     "place": 0.634,
      "recurs": [
       "page form band bottom"
      ]
@@ -432,19 +404,10 @@
     {
      "mine": 4,
      "theirs": 6,
-     "shape": 0.592,
-     "place": 0.691,
+     "shape": 0.535,
+     "place": 0.588,
      "recurs": [
       "page form band bottom"
-     ]
-    },
-    {
-     "mine": 5,
-     "theirs": 3,
-     "shape": 0.67,
-     "place": 0.69,
-     "recurs": [
-      "page form band top"
      ]
     }
    ],

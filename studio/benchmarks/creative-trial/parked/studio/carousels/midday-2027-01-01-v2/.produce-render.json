@@ -1,23 +1,21 @@
 {
   "step": "render",
-  "status": "failed",
-  "problems": [
-    "layout: Header band clear in art · slide 7: 3.0% edge ink in the top 124 px of slide-7.png"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "none",
-      "seconds": 55.6,
-      "rc": 1
+      "seconds": 54.0,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2027-01-01-v2/carousel.json": "8069f7f8eb2826ced58c26be64f96f53026dcadc638cc0aceda14da538d57603"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2027-01-01-v2/carousel.json": "8fab662c85a8f66b6aa391057096a3e8a7794daaf37608ef7d180d022ea802e6"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2027-01-01-v2/audit.txt": "670b1087a1fec321ce4e40025b70e9af2859e47285a22ca25b5ab34d0c6a8ffd"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/midday-2027-01-01-v2/audit.txt": "736feaca8121edeb1909d5ebf0d443cfca94a4bb5f7ac41de16f577885e86e91"
   },
-  "at": "2026-12-31T19:23:53+00:00",
-  "req": "build-20270101-003624-midday-2027-01-01-v2",
-  "attempt": "53022414480.1"
+  "at": "2026-12-31T19:46:50+00:00",
+  "req": "build-20270101-011130-midday-2027-01-01-v2",
+  "attempt": "53027213910.1"
 }

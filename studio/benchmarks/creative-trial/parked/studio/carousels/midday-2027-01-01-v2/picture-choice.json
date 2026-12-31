@@ -1,0 +1,98 @@
+{
+ "3": {
+  "first": {
+   "art": "Close view of The two trucks with tall coral and lemon loads: They travel a road through a full year of weather, with the height bar waiting at its far end. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Hand-painted glossy enamel on sheet metal, matching the cover, high bird's-eye view, looking along a road from far above. Two small trucks with tall coral and lemon loads are at the start of the road, just above the calm field. The road winds through four stretches of weather. A small striped height bar stands beside the road at the far end. Framing: The road enters at the foot and climbs to the far end near the top; fields run out of every edge. The scene fills the frame to every edge: One continuous plain whose weather changes along the road from dry heat to monsoon, green harvest and cool winter mist. Light: Changes with each stretch: hard sun, rain light, warm afternoon, pale winter morning. Surface: Glossy enamel, visible brush ends, wet sheen on the monsoon stretch. Exactly: Four different stretches of weather lie between the trucks and the bar; Both trucks are at the beginning of the road. Must be recognised at once: two trucks at the start; a road through changing seasons; a height bar at the far end. They are at the start of the road and their loads are still tall. Words will be printed over the upper 52 percent of the frame: that part is The broad pale lemon dry field filling the lower 45 percent, one even tone, soft and low in detail, continuous with the rest and never a separate panel. The faces, hands and main action stand outside it. Colour: Lemon dry fields, deep teal rain, emerald crops, pale aqua mist; one coral load and one lemon load. No people. No text, no letters, no logos.",
+   "seedreamAssets": [
+    "studio/carousels/midday-2027-01-01-v2/assets/seedream/midday-2027-01-01-v2-s3.png"
+   ],
+   "pictureOrder": {
+    "slide": 3,
+    "page": "rail",
+    "approach": "direction",
+    "medium": "Hand-painted glossy enamel on sheet metal, matching the cover",
+    "view": "High bird's-eye view, looking along a road from far above",
+    "crop": "The road enters at the foot and climbs to the far end near the top; fields run out of every edge",
+    "setting": "One continuous plain whose weather changes along the road from dry heat to monsoon, green harvest and cool winter mist",
+    "light": "Changes with each stretch: hard sun, rain light, warm afternoon, pale winter morning",
+    "surface": "Glossy enamel, visible brush ends, wet sheen on the monsoon stretch",
+    "colour": "Lemon dry fields, deep teal rain, emerald crops, pale aqua mist; one coral load and one lemon load",
+    "calm": "The broad pale lemon dry field filling the lower 45 percent, one even tone",
+    "shows": "Two small trucks with tall coral and lemon loads are at the start of the road, just above the calm field. The road winds through four stretches of weather. A small striped height bar stands beside the road at the far end",
+    "relations": [
+     "Four different stretches of weather lie between the trucks and the bar",
+     "Both trucks are at the beginning of the road"
+    ],
+    "visible": [
+     "two trucks at the start",
+     "a road through changing seasons",
+     "a height bar at the far end"
+    ],
+    "never": [
+     {
+      "implies": "The trucks have already met the limit",
+      "so": "They are at the start of the road and their loads are still tall"
+     }
+    ],
+    "teaches": "The extension covers a full round of seasons, and the limit still waits at the end of it",
+    "at": "full page"
+   },
+   "composition": "top",
+   "artRefs": [
+    "studio/posters/midday-2027-01-01-v2-cover/assets/seedream/option-c.png"
+   ],
+   "artSize": "1280x1600"
+  },
+  "refused": "desk: Regenerate the picture with two trucks at the road's start, four distinct weather stretches, and one clear striped height bar spanning the far end.",
+  "kept": "new",
+  "why": "Its weather stretches are more distinct, and both versions have only an upright post as the bar."
+ },
+ "7": {
+  "first": {
+   "art": "Natural-light colour photograph of a real ground layout, straight down from about six metres above. In the upper half, taut white string between coral pegs marks the outline of a broad flight of steps on the ground. Nothing has been built inside the outline. The outline continues beyond the right edge. Framing: The string outline enters at the upper left and runs out of the right edge, so its end is unseen. The scene fills the frame to every edge: Smooth bare ground dusted with pale aqua pigment, filling the frame to every edge. Light: Low early morning sun from the right, giving each peg a long thin shadow. Surface: Fine powder, taut cotton string, rough wooden pegs. Exactly: The steps exist only as string outlines; The last step is outside the frame. Must be recognised at once: string and pegs; the outline of steps; empty ground inside it. Nothing is built and the outline has no visible end. The outline runs out of the frame. Words will be printed over the upper 49 percent of the frame: that part is The untouched aqua ground across the lower half, soft and low in detail, continuous with the rest and never a separate panel. The faces, hands and main action stand outside it. Colour: Ground mid aqua #8FD3D6, string white, pegs coral. No people. No text, no letters, no numbers, no logos.",
+   "seedreamAssets": [
+    "studio/carousels/midday-2027-01-01-v2/assets/seedream/midday-2027-01-01-v2-s7.png"
+   ],
+   "pictureOrder": {
+    "slide": 7,
+    "page": "bleed",
+    "approach": "direction",
+    "medium": "Natural-light colour photograph of a real ground layout",
+    "view": "Straight down from about six metres above",
+    "crop": "The string outline enters at the upper left and runs out of the right edge, so its end is unseen",
+    "setting": "Smooth bare ground dusted with pale aqua pigment, filling the frame to every edge",
+    "light": "Low early morning sun from the right, giving each peg a long thin shadow",
+    "surface": "Fine powder, taut cotton string, rough wooden pegs",
+    "colour": "Ground mid aqua #8FD3D6, string white, pegs coral",
+    "calm": "The untouched aqua ground across the lower half",
+    "shows": "In the upper half, taut white string between coral pegs marks the outline of a broad flight of steps on the ground. Nothing has been built inside the outline. The outline continues beyond the right edge",
+    "relations": [
+     "The steps exist only as string outlines",
+     "The last step is outside the frame"
+    ],
+    "visible": [
+     "string and pegs",
+     "the outline of steps",
+     "empty ground inside it"
+    ],
+    "never": [
+     {
+      "implies": "The phased plan is final or already under way",
+      "so": "Nothing is built and the outline has no visible end"
+     },
+     {
+      "implies": "The number of phases is known",
+      "so": "The outline runs out of the frame"
+     }
+    ],
+    "teaches": "A phased approach means stages, and those stages have not yet been set out in full",
+    "at": "full page"
+   },
+   "composition": "top",
+   "artRefs": [],
+   "artSize": "1280x1600"
+  },
+  "refused": "desk: Regenerate the picture with pegs and string clearly outlining a rising staircase on empty ground, its last step running outside the frame.",
+  "kept": "new",
+  "why": "Its string outline reads more clearly in the narrow frame, though neither picture shows a rising staircase."
+ }
+}

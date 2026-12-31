@@ -20,7 +20,7 @@ LOCK-IN (proof): PhonePe and Google Pay each sit above the limit
 BODY 1 — slides 3 — insight: The extra year comes with continuity and customer convenience as stated reasons
 REHOOK 1: The deadline now sits a full year ahead.
 BODY 2 — slides 5 — insight: The joint share has fallen, though each app remains above the limit
-REHOOK 2: The two big apps are getting a smaller slice, and NPCI credits steps that help smaller apps.
+REHOOK 2: NPCI credits tools such as MyUPI and AutoPay that works across apps.
 BODY 3 — slides 6 — insight: The concern about leaning on two apps goes back years
 CLOSING: A step-by-step plan comes later, with no date yet.
 CTA: Follow The Rupee Magazine for NPCI's app limit plan.

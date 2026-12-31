@@ -1,0 +1,16 @@
+{
+ "slug": "midday-2027-01-01-v2",
+ "export": "ec21895ec6f3ae0d",
+ "defects": [
+  {
+   "slide": 3,
+   "area": "repeat",
+   "what": "31 December 2027 told on slides [3]: The line \"The deadline now sits a full year ahead.\" repeats the headline date and \"added one year to their deadline\" on the same slide, with nothing new."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“NPCI will later set out a step-by-step approach for the limit.”: It does not say what the steps are for. I had to guess whether NPCI means phasing in enforcement of the 30% cap, changing the cap itself, or moving users off the two apps."
+  }
+ ]
+}

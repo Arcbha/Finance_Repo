@@ -1,35 +1,47 @@
 {
- "at": "2026-12-31T19:23:53+00:00",
- "req": "build-20270101-003624-midday-2027-01-01-v2",
- "attempt": "53022414480.1",
+ "at": "2026-12-31T19:50:00+00:00",
+ "req": "build-20270101-011130-midday-2027-01-01-v2",
+ "attempt": "53027213910.1",
  "asked": false,
  "stages": {
-  "render": {
+  "review": {
    "status": "done",
-   "blocked": [],
-   "fixed": [],
-   "left": [
-    {
-     "owner": "layout",
-     "slide": null,
-     "what": "Header band clear in art · slide 7: 3.0% edge ink in the top 124 px of slide-7.png",
-     "drop": []
-    }
+   "blocked": [
+    3,
+    4,
+    5,
+    6,
+    7
    ],
+   "fixed": [
+    "slide 4: heading, dek rewritten in the review's own words",
+    "slide 5: heading, dek, copy rewritten in the review's own words",
+    "slide 6: dek rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words",
+    "slide 3: a new picture",
+    "slide 7: a new picture"
+   ],
+   "left": [],
    "asked": false,
-   "retry": false,
+   "retry": true,
    "seen": {
     "01.png": "86731eab68f7d36bfc34b26d1ff7e40aa9af77b50b8c4e17f237821a7fe6b76b",
-    "02.png": "b5f12ddca70e8f97d4ebb304fc1b5c03f912aeb4cf5a4f0f685c4a309e0d7d97",
-    "03.png": "60573e6cb021ee272820013ac08d373001dfd0fb6c069efd2eca52b12b0a610b",
-    "04.png": "1955bdfdef9e37ed006ed9a9d1d91a4c01b5f831c1496ce49f88bd1fa18c327f",
+    "02.png": "2a051fd9fab4e98ad7e979190bc122a9528b75aff6e7ead1da8dfebf960f19b5",
+    "03.png": "3744b315ffa4dd7cddafe8e526ebc4c788234dc8c9aa6cfba644bffef801e7ec",
+    "04.png": "e0648993d66b5c9bf1ef1c5f6ae248a578184a01875b2bbacfc0f25e15380d8a",
     "05.png": "1d1781a2d97c8af6c06af2fd700043dccb9076caa3c80913d674b002b0937f77",
-    "06.png": "da650f42d21e502d649ee1306f20f3d68b41a027830596342962ab3a0c7fe71d",
-    "07.png": "1b23171b8bc4542442b5c90231d1198b4fd711bcc735a142ebb8e3e4b2550b50",
-    "08.png": "157893007e7837483d3a1867ffbac2b6a2a4309c13f16a68207578f9bb2759ea"
+    "06.png": "fe3842a7891c75d724eee490102b740b3345c3008d74b18a3d3a3bfebfd06b8a",
+    "07.png": "345f5365f5e3ea6e00366e99a12b582675fe3e2432e8ccbc5909f02209e97d01",
+    "08.png": "248dd09872d15c44d6bc5a9ca6cecab3039460fe946a52e53d64da02ab1eba46"
    },
-   "pictures": []
+   "pictures": [
+    3,
+    7
+   ]
   }
  },
- "bought": []
+ "bought": [
+  "picture-3",
+  "picture-7"
+ ]
 }

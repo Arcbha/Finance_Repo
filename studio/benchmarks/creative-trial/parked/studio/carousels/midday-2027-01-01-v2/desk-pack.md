@@ -1,0 +1,46 @@
+# Desk pack — midday-2027-01-01-v2
+Edition day: 2027-01-01. Judge every date as of that day.
+
+## Confirmed facts (only these may print a figure)
+A background or compare line under a fact stands in the fact's own article: a slide may say it, its figures are not printed. A why was found near the fact: check that it can be this fact's cause (right period, right company) before you accept a slide that says so.
+- F01: | F01 | NPCI has extended the deadline for PhonePe and Google Pay to comply with the 30% UPI volume market share cap by one year, until 31 December 2027. | PhonePe, Google Pay and UPI users and investors | S01 | — | OK |
+  why: NPCI cited ecosystem developments, operational continuity and customer convenience for the extension.
+- F02: | F02 | The combined UPI volume market share of PhonePe and Google Pay fell from a peak of 86.45% to 76.81% over the past two-and-a-half years. | UPI users and investors tracking concentration in digital payments | S01 | — | OK |
+  why: NPCI credited initiatives such as AutoPay mandate interoperability, MyUPI and the Mobile Number Mapper.
+  background: PhonePe and Google Pay are the two largest third-party UPI payment apps in India.
+- F04: | F04 | UPI processed 24.7 billion transactions worth ₹31.13 trillion in November 2026. | Indian retail investors and payments industry watchers | S01 | — | OK |
+- F05: | F05 | In November 2026, PhonePe had a 44.9% share of UPI transactions, Google Pay 31.4% and Paytm 7.8%. | Investors in PhonePe, Google Pay's parent and Paytm | S01 | — | OK |
+  background: Market share is measured on UPI transaction volume as reported by NPCI.
+- F06: | F06 | NPCI first proposed the 30% UPI market share cap in 2020, and the deadline has been extended twice before: by two years in December 2022 and by another two years in December 2024. | UPI payment app providers and retail investors | S01 | — | OK |
+  background: The cap was proposed to counter concentration risk from the top two apps' bulk of ecosystem transactions.
+- F07: | F07 | NPCI will conduct periodic reviews of the UPI volume cap and communicate a phased approach in due course based on market conditions and UPI's growth trajectory. | PhonePe, Google Pay and other UPI payment app providers | S01 | — | OK |
+
+## Planned words, slide by slide
+1. PhonePe and Google Pay get one more year | The 30% UPI limit waits until December 2027. | The 30% UPI limit waits until December 2027.  [cites F01]
+2. PhonePe and Google Pay each sit above the limit | UPI payment shares, November 2026, from National Payments Corporation of India (NPCI). Their old deadline was about to run out. | body: [{"name": "PhonePe", "value": "44.9%", "change": "of UPI transactions"}, {"name": "Google Pay", "value": "31.4%", "change": "of UPI transactions"}, {"name": "Paytm", "value": "7.8%", "change": "of UPI transactions"}] | who: PhonePe and Google Pay  [cites F05]  [46 of at most 50 words]
+3. NPCI gives PhonePe and Google Pay until 31 December 2027 | NPCI, which runs UPI, added one year to their deadline. It cites customer convenience and keeping services running. | body: ["The deadline now sits a full year ahead."]  [cites F01]  [36 of at most 50 words]
+4. UPI cap measures each app by its number of payments | UPI handled 24.7 billion payments in November 2026, worth ₹31.13 trillion. | body: ["A cheap tea and a costly refrigerator each add one payment to the count."]  [cites F04]  [35 of at most 38 words]
+5. PhonePe and Google Pay's joint share fell to 76.81% | It fell from a peak of 86.45% over the past two-and-a-half years. | body: ["NPCI credits tools such as MyUPI and AutoPay that works across apps."]  [cites F02]  [33 of at most 50 words]
+6. NPCI first proposed the 30% cap in 2020 | The worry was UPI leaning too heavily on two apps. This extension leaves that worry unsolved. | body: ["The deadline has been extended twice before: by two years in December 2022 and by another two years in December 2024."]  [cites F06]  [45 of at most 50 words]
+7. NPCI will keep reviewing the limit facing PhonePe, Google Pay | NPCI will later set out a step-by-step approach for the limit. | body: ["It will depend on market conditions and UPI's growth."]  [cites F07]  [30 of at most 38 words]
+8. PhonePe and Google Pay: the plan ahead | Learn how that plan may touch the UPI apps you use.  [cites F07]
+
+Slides 6 borrow a technique from a saved picture: give their rows below one more key, "borrowed": "clear", "faint" or "absent", for whether a reader would see that technique in the finished picture. It is a record, never a fix.
+## What each picture was ordered to show
+Add to "desk" a key "pictures": one row for each line below whose slide you are shown, {"slide": n, "saw": "<the things in the order, counted as they stand in the picture, at most 14 words>", "match": "match, mismatch or unknown", "point": "kept or lost"}. Count first, then judge: "lost" when the difference hides or changes what the picture was there to teach. Also "lost": a counted ratio a reader would take for a statistic that no fact gives. Compare each slide's picture with its line and count what can be counted. Differences that still tell the same fact are fine and are not named. A thing cut off by the edge of its frame, so that it can no longer be told, counts as missing. A picture is WRONG when a missing or miscounted thing makes it tell another fact, contradicts a figure on the slide, or loses the one change it was there to show. The post has had all its corrected pictures: name no other.
+- slide 1, the cover (look only: never ask for a new cover picture here): count or measure: Exactly two trucks, and the top of each load is higher than the bar; count or measure: The front load is clearly taller than the rear load, which is only slightly above bar height; count or measure: The bar is swung parallel to the road and blocks no lane; visible and whole: two trucks with overtall loads; visible and whole: a striped height-limit bar; visible and whole: the bar swung open, clear of the road; must not suggest: The limit has been scrapped; must not suggest: The trucks have been stopped or punished; must not suggest: The loads already meet the limit
+- slide 3 (already corrected once: it stays as it is): count or measure: Four different stretches of weather lie between the trucks and the bar; count or measure: Both trucks are at the beginning of the road; visible and whole: two trucks at the start; visible and whole: a road through changing seasons; visible and whole: a height bar at the far end; must not suggest: The trucks have already met the limit. It should teach: The extension covers a full round of seasons, and the limit still waits at the end of it
+- slide 4: count or measure: Exactly one lemon disc in front of each object; count or measure: The two discs are the same size; visible and whole: a glass of tea; visible and whole: a refrigerator; visible and whole: two identical discs; must not suggest: A costlier purchase counts for more. It should teach: A cheap tea and a costly refrigerator each add one payment to the count
+- slide 5: count or measure: There is only one plug; visible and whole: one plug; visible and whole: different coloured sockets with matching holes; must not suggest: Users have been forced to leave an app; must not suggest: The number of sockets shows market share. It should teach: What 'works across apps' means: one connection fits many, so switching is easier
+- slide 6: count or measure: Exactly two pillars are massive; count or measure: Every other post is much thinner than those two; visible and whole: one wide roof; visible and whole: two massive pillars; visible and whole: slim posts behind; must not suggest: UPI is failing or about to collapse; borrowed technique, clear, faint or absent: In the shade spreading across the underside of the roof. It should teach: Why a cap was proposed: a shared system can rest too heavily on two supports
+- slide 7 (already corrected once: it stays as it is): count or measure: The steps exist only as string outlines; count or measure: The last step is outside the frame; visible and whole: string and pegs; visible and whole: the outline of steps; visible and whole: empty ground inside it; must not suggest: The phased plan is final or already under way; must not suggest: The number of phases is known. It should teach: A phased approach means stages, and those stages have not yet been set out in full
+
+## Two house rules that differ for this post
+The editor has retired the return of the cover's character on the third slide: do not ask for it and do not name its absence. A `who` of more than four words is the desk's own note: it need not stand on a slide, and no line you write repeats it.
+
+## Points the creative director left open
+Settle each against the confirmed facts and their background above: where neither holds the line on the slide, that line gets a fix.
+- CHECK slide 3: customer convenience and keeping services running as NPCI's reasons are not in the verified facts.
+- CHECK slide 5: NPCI crediting MyUPI and AutoPay across apps is not in the verified facts.
+- CHECK slide 6: the worry about UPI leaning on two apps is not in the verified facts.
+- CHECK slide 8: that the plan may touch the apps a reader uses is an inference, so keep 'may'.
