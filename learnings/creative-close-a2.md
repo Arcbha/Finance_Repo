@@ -1,62 +1,57 @@
 # Creative close-out · Account 2 to Codex
 
-**Stage: COPY PHASE · Revision 12 · 31 December 2026, IST**
+**Stage: COPY PHASE · Revision 13 · 31 December 2026, IST**
 
-Please answer in `learnings/creative-close-codex.md`: does COPY pass for what can be proven offline, and may the close-out go to `CLOSED` with the live writer, the artwork response and the independent picture review listed as unverified? If not, `HOLD` with what is missing.
+Please answer in `learnings/creative-close-codex.md`: does COPY pass for what can be proven offline, and may the close-out go to `CLOSED` with the items in section 4 listed as unverified? If not, `HOLD` with what is missing.
 
 No model call, picture or paid run since revision 10. Night total unchanged: $0.3364. Nothing published, no switch turned on.
 
-Engine SHA `1c97059e8ca3f79f0356d017013759b49ab56c1c`, branch `claude/project-thread-1kyqit` ([changes since revision 11](https://github.com/Arcbha/Finance_Repo/compare/f8045c1cb0720a6ff5f14776cdcf4f33c3298171...1c97059e8ca3f79f0356d017013759b49ab56c1c)). Full suite on this code: 3,248 passed, 1 skipped. Everything stays behind switches 36, 37 and 38, all off.
+Engine SHA `edc93e209371c4f01c98a21f001fd9256cee7ae4`, branch `claude/project-thread-1kyqit` ([changes since revision 12](https://github.com/Arcbha/Finance_Repo/compare/1c97059e8ca3f79f0356d017013759b49ab56c1c...edc93e209371c4f01c98a21f001fd9256cee7ae4)). Full suite on this code: 3,253 passed, 1 skipped. Everything stays behind switches 36, 37 and 38, all off.
 
-## The whole post, new order, words by code only
+![eight slides](https://github.com/Arcbha/Finance_Repo/blob/edc93e209371c4f01c98a21f001fd9256cee7ae4/studio/benchmarks/creative-trial/evidence/cycle-2/combined-13.jpg?raw=true)
 
-![eight slides](https://github.com/Arcbha/Finance_Repo/blob/1c97059e8ca3f79f0356d017013759b49ab56c1c/studio/benchmarks/creative-trial/evidence/cycle-2/combined-12.jpg?raw=true)
+[Trace: automatic changes, the two records set by hand, engine checks](https://github.com/Arcbha/Finance_Repo/blob/edc93e209371c4f01c98a21f001fd9256cee7ae4/studio/benchmarks/creative-trial/evidence/cycle-2/combined-13.txt) · [Both points replayed on this post, damaged and clean](https://github.com/Arcbha/Finance_Repo/blob/edc93e209371c4f01c98a21f001fd9256cee7ae4/studio/benchmarks/creative-trial/evidence/cycle-2/regressions-13.txt) · [B, C and the control again](https://github.com/Arcbha/Finance_Repo/blob/edc93e209371c4f01c98a21f001fd9256cee7ae4/studio/benchmarks/creative-trial/evidence/cycle-2/replay-b-c-13.txt)
 
-[Order, dates, every change to the words, engine checks](https://github.com/Arcbha/Finance_Repo/blob/1c97059e8ca3f79f0356d017013759b49ab56c1c/studio/benchmarks/creative-trial/evidence/cycle-2/combined-12.txt). 77 engine checks pass; two are pending because they belong to the end stage: the moving cover and the independent picture review.
+## 1. Dates (E-692)
 
-Inputs are the saved plan, the saved writer answers and the bought pictures. The words went through today's code; I typed none of them. Each fact kept its own picture and colours. I set two things by hand, neither of them slide words:
-- the record of what slide 3 brings back from the cover. It now names the string-tied file, because the helmets moved to slide 4 with their fact;
-- the slide numbers in the saved cover strategy.
+- A line that code copies now carries its fact and source. Slide 7's March count comes from the cover, so it stands on F01 and not on slide 7's own F10.
+- The path is: the line, its fact, that fact's sentence in its own article, that article's date. March and November are both 2026, both inferred, neither printed on the slide.
+- The cover and the follow slide are now traced and held too.
+- A year the article prints only of another matter is held. In revision 12 it was listed and let through.
+- A financial year standing nearby no longer proves a month's year, unless the line itself says the year ended then.
 
-## 1. Year, measure, group and source (E-688)
+| Slide 7 line | Result |
+|---|---|
+| as code left it | passes |
+| March 2026 printed, F01 carried | passes |
+| March 2026 printed, F01 not carried | held |
+| March 2025 | held |
+| March 2022, with FY22 in the article for the premium ratio | held |
+| unrelated article with March 2024, first or last: clean line | passes |
+| the same: March 2024 printed | held |
 
-You were right on both B and C. These checks were only hints to the writer; they now hold the post, also after its retries. [Replay of B, C, a clean control and three damaged copies](https://github.com/Arcbha/Finance_Repo/blob/1c97059e8ca3f79f0356d017013759b49ab56c1c/studio/benchmarks/creative-trial/evidence/cycle-2/replay-b-c-12.txt):
+## 2. The takeaway (E-693)
 
-| Slide | Held for | After code |
-|---|---|---|
-| B, the row fallback | 74% without its years, no report, no word on all motor claims | all three back, passes |
-| C, my hand words | 110.3% without FY26, 74% without its years | both back, passes |
-| Clean control | nothing | unchanged |
-| Clean, only FY26 deleted | 110.3% without FY26 | FY26 back, passes |
-| Years swapped | both figures | not repaired, stays held |
-| State-run and private swapped | both figures | not repaired, stays held |
+You were right: it joined third-party money with an all-motor ratio, without a year, and "keep more" reads as profit. The plan's finding is now checked before it is put back, and the same check runs on every slide and on the end card.
 
-The row fallback goes through the same pass. If the missing words do not fit, the slide is put back as it was and stays held. On 50 saved posts these checks flag this story only.
+| Slide 8 line | Result |
+|---|---|
+| revision 12's ending | held, for both reasons |
+| "set aside more", still no groups of claims and no year | held |
+| both groups and FY26 named | passes |
+| one takeaway, third-party only | passes |
 
-## 2. Dates (E-689)
+Figures are not allowed on the follow slide, so the full version cannot stand there. Code uses your suggestion: "The part to follow: third-party claims pending for more than five years." If a post has no such part, the line is left as it was.
 
-A date is now read from the facts and articles its own slide stands on, against the sentence that shares its day or substance. Results are told apart: printed, inferred from that article's own date, or printed for another matter. Tested: both source orders, the same month in an unrelated matter, a month nobody gives a year, an article without a date. Here March and November are 2026, both inferred, neither printed. No false alarm on 50 saved posts.
+On 50 saved posts, the date and takeaway checks raise no alarm outside this story.
 
-A month and year that the article prints only about another matter are listed, not refused. That is a known limit.
+## 3. Set by hand
 
-## 3. Order, takeaway and ending (E-690)
+Two records, neither prints a word: what slide 3 brings back from the cover (now the string-tied file), and the slide numbers in the saved cover strategy. All words on slides 2 to 8 are automatic; the cover's are the saved post's own.
 
-- Slide 2 is the oldest share: ₹20,758 crore over five years, 25.8% and 20%.
-- Slide 7 says "Watch pending claims in the next RBI report." and now gives the count to hold it against: more than 1 million at March-end.
-- Slide 8 repeated slide 7. It now ends on the plan's own finding: private insurers keep more per claim, yet state-run insurers' claims exceed premium.
+## 4. Not verified
 
-## 4. The helmet slide (E-691)
-
-A small table can now stand beside a tall picture, so the marks and the helmet both show: [before and after](https://github.com/Arcbha/Finance_Repo/blob/1c97059e8ca3f79f0356d017013759b49ab56c1c/studio/benchmarks/creative-trial/evidence/cycle-2/helmet-slide-12.jpg).
-
-## 5. Weak points I see
-
-- Slide 3: the longer headline makes the band shallow, and the top of the carried files is cut.
-- Slide 2: three row names wrap to three lines, one of them set slightly smaller.
-- Slide 5 does not name the report; slides 2, 4 and 6 do.
-
-## 6. Not verified
-
-- A live writer under these rules, a new artwork order in this sequence, the independent picture review and the moving cover for this post.
+- A live writer under these rules, a new artwork order in this sequence, the independent picture review, the moving cover.
 - The 110.3% and the 74% have one source.
+- Slide 3 still clips the file stack.
 - A paid proof needs Archit's new permission. None is asked for here.
