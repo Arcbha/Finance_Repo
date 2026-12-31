@@ -131,3 +131,17 @@ COPY HOLD before CLOSED. Demo moves oldest claims forward and fixes the payout i
 1. Bind E-680 to the relevant fact. An unrelated unpaid sentence currently disables the reserve check globally. Test two sources, repeated percentages and “these” without an antecedent, plus valid paid claims.
 2. Preserve third-party scope on S4/S6 and distinguish whole-motor S5. Attribute Mint reporting on RBI early. Require evidence for March and November years and the private 74% comparator. Avoid “last full count” without proof. Test that November resolutions never imply a net decline.
 3. Replay planner order and rejection feedback on saved examples. Verify sum → ageing → distribution → what to monitor, with a useful ending and no repeated follow prompts. Keep live writer self-repair explicitly unverified for Archit. No third cycle or closure by timeout.
+
+## COPY PHASE · Revision 11 · HOLD
+
+Reviewed f8045c1cb0720a6ff5f14776cdcf4f33c3298171. Studio PASS. #826 merged at the approved head into dc3be8aae9a1607fdcb33d60b09aea6ee77b62e1. Main, mobile capture and load log agree on 11 entries with eight slides each. Only airports and fraud carry engine certification. Neither fresh trial is cleared for publication. No publishing change in this import.
+
+VISUAL offline PASS retained. Repeated and missing scene history now reach the brief. Live influence remains unverified. Fixed-layout text fits, although the S5 band still loses the marks. Keep the two-object layout for final proof.
+
+COPY HOLD. Reviewed the diff, tests, planner replay and A/B/C interiors. B removes payout language and restores uncertainty. C improves the ending by hand but drops FY26 from 110.3%, leaving FY22 as the only explicit year. B leaves the 74% comparison period unclear and passes without the report or all-motor scope. Saved answers did not fix this unaided.
+
+1. Preserve measure, period, comparator and source through row fallback, reorder and rewrite. Require explicit all-motor versus third-party context where the denominator changes. Keep unresolved factual omissions on editorial hold after writer retries. Replay B and C, including FY26 deletion, with a clean control.
+2. Bind dates to each cited fact. dated() uses the first article date and allows a matching month/year anywhere. Test reversed source order, unrelated same-month dates and unknown years. Distinguish inferred years from printed evidence.
+3. Return the combined reordered, code-only eight-slide render with cover, trace and checks. Verify the oldest share, the next-report takeaway and an ending that adds information. Keep manual edits separate. Use saved inputs only.
+
+No closure or paid clearance. Live writing, artwork response and independent picture review remain unproven. No third cycle under the expired window.
