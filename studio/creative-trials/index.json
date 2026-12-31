@@ -2,6 +2,102 @@
  "version": 1,
  "trials": [
   {
+   "slug": "review-2026-12-31-v20",
+   "kind": "Offline review",
+   "title": "Revision 20 · Who received the shares?",
+   "subject": "Urban Company",
+   "when": "31 December 2026",
+   "finished": "2026-12-31",
+   "certified": false,
+   "certification": "Four scripted versions of slide 5. This tests the validator, not a fresh post or a live writer.",
+   "editorial": "The fourth version makes the exchange clearest. Urban Company received the cash and investors received shares. The headline is generic. The final test caught 16 of 16 incorrect statements and accepted 12 of 12 controls.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v20/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v20/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v20/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v20/04.jpg"
+    }
+   ],
+   "grid": "review-2026-12-31-v20/grid.jpg",
+   "covers": [],
+   "corrections": [],
+   "references": [],
+   "influence": "Existing offline renders from engine 6ad7c81. No new picture purchase or motion review.",
+   "cost": {
+    "usd": 0,
+    "runs": 0,
+    "tokens": 0,
+    "attempts": []
+   }
+  },
+  {
+   "slug": "review-2026-12-31-v18",
+   "kind": "Offline review",
+   "title": "Revision 18 · Accident claims, revised carousel",
+   "subject": "Insurance",
+   "when": "31 December 2026",
+   "finished": "2026-12-31",
+   "certified": false,
+   "certification": "Editorial hold. Saved artwork and partly hand-written copy. Compare with the original accident claims trial below.",
+   "editorial": "Slide 2 brings the oldest claims forward. Slide 6 separates all motor claims from third-party claims. Slide 7 avoids implying the backlog shrank. The single source and repeated follow requests still need review.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v18/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v18/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v18/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v18/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v18/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v18/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v18/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "review-2026-12-31-v18/08.jpg"
+    }
+   ],
+   "grid": "review-2026-12-31-v18/grid.jpg",
+   "covers": [],
+   "corrections": [],
+   "references": [],
+   "influence": "Existing offline renders from engine 6ad7c81. No new picture purchase or motion review.",
+   "cost": {
+    "usd": 0,
+    "runs": 0,
+    "tokens": 0,
+    "attempts": []
+   }
+  },
+  {
    "slug": "demo-2026-12-31-v2",
    "kind": "Offline demonstration",
    "title": "Demonstration: accident claims with words rewritten by hand",
