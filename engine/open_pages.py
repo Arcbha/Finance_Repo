@@ -181,10 +181,54 @@ def veiled(im, tone, share, where, end):
     return Image.fromarray((a * (1 - k) + np.array(compose.rgb(tone), dtype=float) * k).round().astype("uint8"))
 
 
+def standing(im):
+    """where something stands on the ground of its picture: 160 by 200 yes or no"""
+    import numpy as np
+    from PIL import ImageFilter
+    soft = np.asarray(im.convert("RGB").resize((160, 200)).filter(ImageFilter.GaussianBlur(1.2)), dtype=float)
+    off = np.abs(soft - np.median(soft, axis=1, keepdims=True)).sum(axis=2)
+    if (off > 200).mean() >= .003:
+        return off > 200
+    hue = soft - soft.mean(axis=2, keepdims=True)                                        # small things on open ground: by their colour, for the ground's own shadows are as dark
+    return np.abs(hue - np.median(hue, axis=1, keepdims=True)).sum(axis=2) > 60
+
+
+def band_is_kinder(src):
+    """a wide thing in a tall picture: a cut to the rail loses more than a third of it, and a band across the page a good deal less (E-711)"""
+    import numpy as np
+    from PIL import Image
+    at = ROOT / src if not Path(src).is_absolute() else Path(src)
+    if not at.is_file():
+        return False
+    im = Image.open(at)
+    a = standing(im)
+    if a.sum() < .003 * a.size:
+        return False
+    keep = lambda sums, box: max(sums[x:x + box].sum() for x in range(len(sums) - box + 1)) / sums.sum()  # noqa: E731
+    wide_box = round(160 * min(1, (compose.W - 72 - COLUMN - 44) / (compose.H - compose.BAND - compose.FOOT) * im.height / im.width))
+    tall_box = round(200 * min(1, 560 / compose.W * im.width / im.height))                 # the least a band gets under words of ordinary length
+    rail_keeps, band_keeps = keep(a.sum(axis=0), wide_box), keep(a.sum(axis=1), tall_box)
+    return bool(rail_keeps < .65 and band_keeps > rail_keeps + .2)
+
+
+def down(at, ratio):
+    """where a tall picture is cut to a band, in % from the top: round what stands on its ground"""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(at)
+    rows, box = standing(im).sum(axis=1), round(200 * min(1, im.width / ratio / im.height))
+    room = 200 - box
+    if room < 2 or not rows.sum():
+        return 50
+    sums = [rows[y:y + box].sum() for y in range(room + 1)]
+    best = [y for y, v in enumerate(sums) if v >= .98 * max(sums)]
+    return round(100 * int(np.mean(best)) / room)                                              # as much above it as below it
+
+
 def across(src, ratio):
     """where a picture wider than the rail is cut, in % from the left: the part with the most drawn in it stays"""
     import numpy as np
-    from PIL import Image, ImageFilter
+    from PIL import Image
     at = ROOT / src if not Path(src).is_absolute() else Path(src)
     if not at.is_file():
         return 50
@@ -195,8 +239,7 @@ def across(src, ratio):
     a = np.asarray(im.convert("L").resize((160, 200)), dtype=float)
     cols = (np.abs(np.diff(a, axis=0)) > 14).sum(axis=0).astype(float)
     # a thing stands out from what lies left and right of it; grass, water and brushwork are drawn all over and are no reason to cut two lorries off (E-709)
-    soft = np.asarray(im.convert("RGB").resize((160, 200)).filter(ImageFilter.GaussianBlur(1.2)), dtype=float)
-    things = (np.abs(soft - np.median(soft, axis=1, keepdims=True)).sum(axis=2) > 200).sum(axis=0).astype(float)
+    things = standing(im).sum(axis=0).astype(float)
     if things.sum() >= .01 * 160 * 200 and (cols > .1 * 200).mean() > .8:
         cols = things
     room, box = 160 - round(box), round(box)

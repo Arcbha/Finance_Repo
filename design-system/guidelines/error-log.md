@@ -4594,3 +4594,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: slide 7 stopped the build at "Header band clear in art" (3.0% against 1.8%), after every picture was paid for.
 - Cause: the page was set without measuring what the picture has in the top 124 px.
 - Rule: such a picture starts under the header, on the approved colour nearest its own top; a calm one still fills the slide. Check: open_pages.head_ink and bleed, engine/test_first_paid_test.py.
+
+## E-711 · 2027-01-01 · Pegs across a whole picture stood beside the words as three pegs
+- Symptom: slide 7 after its second picture: the steps outlined with string were cut to a narrow strip that showed a post and a line; the reviewer said the point was lost.
+- Cause: a picture that cannot fill the slide always went to the rail, which keeps a tall thing whole and cuts a wide one; the band was cut at its middle.
+- Rule: what stands on the picture's ground is measured; where the rail loses more than a third of it and a band much less, it goes in a band cut round it. Check: open_pages.band_is_kinder and down, art_direction.pages, engine/test_first_paid_test.py.

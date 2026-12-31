@@ -118,3 +118,24 @@ def test_the_follow_line_stays_in_the_words_column(tmp_path):
     s = {"heading": "One more year", "dek": "The limit waits.", "block": "para", "copy": ["It was due in December."], "follow": "Follow The Rupee Magazine as this app limit story moves."}
     page, why = P.make("rail", 3, [{}, {}, s, {}], COLOR, tmp_path, ground(tmp_path, 250))
     assert page and f'cz-follow" style="max-width:{P.COLUMN}px' in page, why
+
+
+# ------------------------------------------------------------------ a wide thing in a tall picture (E-711)
+def pegs(tmp_path, across):
+    im = Image.new("RGB", (1280, 1600), "#8FD3D8")
+    dr = ImageDraw.Draw(im)
+    for x in across:
+        dr.rectangle((x, 300, x + 34, 400), fill="#D84A3A")
+    for y in range(900, 1600, 40):                                                                              # the ground's own shadows
+        dr.line((0, y, 1280, y + 15), fill="#5FA3A8", width=6)
+    im.save(tmp_path / f"w{len(across)}.png")
+    return str(tmp_path / f"w{len(across)}.png")
+
+
+def test_a_wide_thing_goes_in_a_band_cut_round_it_and_a_tall_one_stays_beside_the_words(tmp_path):
+    wide, narrow = pegs(tmp_path, (60, 330, 610, 900, 1190)), pegs(tmp_path, (560, 700))
+    assert P.band_is_kinder(wide) and not P.band_is_kinder(narrow)
+    at, box = P.down(wide, 1080 / 560), 1280 * 560 / 1080
+    top = at / 100 * (1600 - box)
+    assert top <= 300 and top + box >= 400
+    assert not P.band_is_kinder(tmp_path / "gone.png")

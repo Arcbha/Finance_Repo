@@ -1098,8 +1098,11 @@ def pages(slug, spec):
             chrome = open_pages.chrome(page, s, n, color, s["seedreamAssets"][0])
         elif page:
             import open_pages
-            html, _ = open_pages.make(page, n, slides, color, d, s["seedreamAssets"][0])
-            if not html and page == "bleed":                   # a tall picture keeps all it shows beside the words; a band under them would cut half of it away (E-679)
+            kinder = page in ("bleed", "rail") and s.get("block") != "rows" and open_pages.band_is_kinder(s["seedreamAssets"][0])
+            html, _ = (None, "") if page == "rail" and kinder else open_pages.make(page, n, slides, color, d, s["seedreamAssets"][0])
+            if not html and kinder:
+                s["pictureOrder"]["cutBy"] = "things"              # the band is cut round what stands there (E-711)
+            elif not html and page == "bleed":                   # a tall picture keeps all it shows beside the words; a band under them would cut half of it away (E-679)
                 html, _ = open_pages.make("rail", n, slides, color, d, s["seedreamAssets"][0])
                 if html:
                     page = s["pictureOrder"]["page"] = "rail"

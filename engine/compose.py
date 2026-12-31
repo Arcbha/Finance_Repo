@@ -548,6 +548,9 @@ def aim(pg, d, spec):
             at = min(at, high)
         at = s["cutAt"] if isinstance(s.get("cutAt"), int) else at          # set by hand on a slide whose cut still shows half an object
         at = nudged(d / "build" / pic, b["w"] / b["h"], at, s["cutNudge"]) if tall and isinstance(s.get("cutNudge"), int) else at
+        if tall and (s.get("pictureOrder") or {}).get("cutBy") == "things":            # this band was chosen because the rail lost what stands there (E-711)
+            import open_pages
+            at = open_pages.down(d / "build" / pic, b["w"] / b["h"])
         pg.evaluate("([n, at]) => { document.querySelector(`#s${n} .cz-pic`).style.objectPosition = at; }", [b["n"], f"50% {at}%" if tall else f"{at}% 50%"])
 
 
