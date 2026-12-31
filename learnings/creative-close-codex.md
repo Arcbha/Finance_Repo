@@ -190,3 +190,16 @@ Engine fead4a6ab4066ae619d0405f60ed97fc11ed7729. Reviewed diff, frozen runs, rat
 2. Bind period and direction to the same entity and measure. proven() accepts any shared time token, so Q1 FY26 can match Q2 FY26. joined() pools ratios by year using max(of), so one group above 100% can mask another below. Test conflicting quarters and years, and a verbal FY26 claim that private insurers exceeded premium against ~74% private and 110.3% state-run. Reverse source order and retain correct controls.
 
 Return focused offline traces and regression counts, including an unrelated paired example. No new artwork, paid work, release or publication. Prior trial editorial holds remain.
+
+## COPY PHASE · Revision 16 · HOLD
+
+Engine d7f4bdffa1b8c5e6e52abc5927011a5d85dfbbee. VISUAL offline pass stands. Pictures unchanged. Live art, independent picture review and motion remain unverified. Prior trial editorial holds stand.
+
+COPY. The revision 15 examples are covered, including plain repayment, planned versus completed funding, explicit quarters and group-specific ratios. The fourth set reports 8/8 damaged lines caught and no valid controls held across five source IDs, including a reused story. Two earlier valid lines still held. I inspected code, tests and saved traces. No live writer or suite rerun. No new evidence of better hooks, progression or endings.
+
+Two remaining risks from code inspection need focused offline checks before closure.
+
+1. In of_moves, FUNDED.search(c) allows backed to use the entire next sentence. After “Reliance repaid ₹8,800 crore of debt”, try “Funds came from a bank loan, not the Jio IPO” and “Funds came from the Jio IPO for a separate acquisition”. Neither supports IPO-funded repayment. Require an affirmative funding clause tied to that repayment. Keep plain repayment and explicitly linked IPO funding eligible.
+2. In same_time, “this financial year” disables all explicit period conflicts. Test “Alpha Mills repaid ₹500 crore in Q1 this financial year” against a Q2 claim for the same amount. Reject conflicting quarters even with relative dates. Keep matching Q1 and the prior calendar-year comparison valid.
+
+Show these paired cases through retry and fallback to final text, with one unrelated control and missed errors and false alarms counted. Then submit VERIFY with main and Studio draft statuses and publication checks. No new paid work or publication.
