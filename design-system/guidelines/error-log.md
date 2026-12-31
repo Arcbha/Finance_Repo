@@ -4494,3 +4494,18 @@ A figure told twice inside one slide but printed once stays there once (evening-
 
 ## E-687 · 2026-12-31 · The brief listed earlier pictures and not that hands stood in five of five
 - Rule: what three or more of the last posts showed is named, and so is a post without a record. Told, never refused. Check: engine/test_story_line.py.
+
+## E-688 · 2026-12-31 · A figure lost its year, its owner's report and its base, and passed
+- Symptom: "State-run insurers' motor claims reached 110.3% of premium" printed without FY26 beside a row for FY22; "Private insurers, around 74%" gave no year; neither said that the base was all motor claims.
+- Cause: the scope and source checks were hints to the writer, never a hold, and the plan's own rows came back after the last code pass. Nothing compared a figure's year or group with the article's.
+- Rule: a figure keeps its year, measure, group and source through row fallback, reorder and rewrite. Code puts back what the article gives; what doesn't fit holds the post. A swapped year or group is never repaired, only held. Check: engine/test_story_line.py.
+
+## E-689 · 2026-12-31 · A month took its year from the first article
+- Cause: `dated` used the first article's date for every slide and accepted the month and year of any other matter.
+- Rule: a date is read from the facts and articles its own slide stands on, against the sentence that shares its day or its substance. Printed, inferred (counted back from that article's own date) and elsewhere are told apart; a year nobody gives is refused. Check: engine/test_story_line.py.
+
+## E-690 · 2026-12-31 · The last two slides said one thing twice
+- Rule: "Watch pending claims …" stands beside the last known count from the cover, and the follow slide ends on the plan's own finding, never on the closing point again. Check: engine/test_story_line.py.
+
+## E-691 · 2026-12-31 · A tall picture under a small table lost half of what it showed
+- Rule: two or three short rows stand beside a tall picture; a larger table keeps the page's width and the picture its band. Check: engine/test_story_line.py.

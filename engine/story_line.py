@@ -22,7 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
-from deal_words import FIG, SENT, articles, flat, on, put, texts  # noqa: E402
+import claims  # noqa: E402
+from deal_words import FIG, SENT, articles, by_source, flat, on, put, texts  # noqa: E402
 
 MONTHS = "January February March April May June July August September October November December".split()
 
@@ -38,6 +39,12 @@ def told(s):
 def body(spec):
     """(number, slide) of the slides that tell something: not the cover, not the follow slide"""
     return [(n, s) for n, s in enumerate(spec.get("slides") or [], 1) if n > 1 and s.get("type") != "end"]
+
+
+def fact_ids(s, pack):
+    """the facts a slide stands on: the one it cites and those its record names beside it"""
+    import slide_build
+    return [c for c in dict.fromkeys([*slide_build.cites(s), *re.findall(r"\bF\d+\b", str(s.get("fact") or ""))]) if c in (pack or {})]
 
 
 # ------------------------------------------------------------------ scope (E-684)
@@ -62,6 +69,15 @@ def scope(sources):
         elif re.search(rf"(?i)\b{m[2]}\b", x) and re.search(r"(?i)\bpremiums?\b|\bratio\b", x):
             outside |= figs
     return m[1], m[2], inside - outside, outside - inside
+
+
+PLAIN = {"the", "all", "pending", "their", "its", "of", "such", "these", "those", "meaning", "that", "over", "about", "to", "for", "and", "on", "in", "whose", "when", "more"}
+
+
+def kind_of(sources, got):
+    """what sort of claims a wider figure is about ("motor"), as its own sentence says it; never "meaning claims" """
+    return next((m[1].lower() for x in sentences(sources) if {flat(f[0]) for f in re.finditer(FIG, x)} & got[3]
+                 for m in re.finditer(rf"(?i)\b([a-z]+) {got[1]}\b", x) if m[1].lower() not in PLAIN), "")
 
 
 def scoped(spec, sources):
@@ -116,12 +132,120 @@ def conditioned(s, sources):
 
 
 def whole_of(spec, sources):
-    """→ [(slide, why)] for the writer, nothing stops: a figure about all of them, on a slide between slides about the narrow ones"""
+    """→ [(slide, why)]: a figure about all of them, on a slide between slides about the narrow ones"""
     got = scope(sources)
     if not got or not any(re.search(rf"(?i)\b{got[0]}\b", told(s)) for _, s in body(spec)):
         return []
     return [(n, f"this figure is about all {got[1]} of that kind, the other slides are about {got[0]} {got[1]}: say so in a few words") for n, s in body(spec)
             if {flat(f[0]) for f in re.finditer(FIG, told(s))} & got[3] and not WIDER.search(told(s))]
+
+
+# ------------------------------------------------------------------ a figure keeps its year and its measure (E-688)
+YEAR = r"FY ?\d\d(?!\d)"
+STAYED = re.compile(r"(?i)\b(?:remained|stayed|held|unchanged|steady)\b")
+BOTH = re.compile(rf"(?i)\b(?:both|these|those|all) years\b|\b(?:throughout|since)\b|{YEAR}")
+OF = re.compile(r"^\s*(?:%\s*)?of (?:the |their |its |all )?((?:[a-z-]+ ){0,2}?[a-z-]+)")
+SAME_THING = (("reserves", "reserve", "set aside", "money", "reserved"), ("premium", "premiums"), ("deposits", "deposit"), ("loans", "loan", "credit", "lending"), ("revenue", "revenues", "sales"))
+
+
+def fy(x):
+    """the years a text names, "FY26" and "the year to March 2026" alike"""
+    return {f"FY{m}" for m in re.findall(r"FY ?(\d\d)(?!\d)", x)} | {f"FY{m}" for m in re.findall(r"(?i)\byear (?:to|ended|ending) (?:31 )?March 20(\d\d)", x)}
+
+
+def periods(sentence):
+    """{a figure: the years the sentence gives it}: "rose to 110.3% of premium earned in FY26 from 93.2% in FY22 … remained at about 74%" → 110.3 % FY26, 93.2 % FY22, 74 % both.
+    A figure followed by another before its year has none of its own"""
+    figs = [m for m in re.finditer(FIG, sentence) if SUM.search(m[0]) and not re.search(r"FY ?$", sentence[:m.start()])]
+    out = {}
+    for i, m in enumerate(figs):
+        end = figs[i + 1].start() if i + 1 < len(figs) else len(sentence)
+        near = sentence[m.end():end]
+        if y := re.search(rf"\b(?:in|during) ({YEAR})", near):
+            out[flat(m[0])] = {y[1].replace(" ", "")}
+        elif STAYED.search(sentence[figs[i - 1].end() if i else 0:m.start()]) and len(fy(sentence)) == 2:
+            out[flat(m[0])] = fy(sentence)
+    return out
+
+
+def units(s):
+    """the pieces of a slide that are read as one: headline with second line, each row, each sentence of the body"""
+    out = [("top", f"{s.get('heading') or s.get('title') or ''} {s.get('dek') or ''}")]
+    out += [(("rows", i), " ".join(str(r.get(c) or "") for c in ("name", "value", "change"))) for i, r in enumerate(s.get("rows") or []) if isinstance(r, dict)]
+    return out + [((k, i), x) for k in ("copy", "bullets", "items") for i, v in enumerate(s.get(k) or []) if isinstance(v, (str, dict)) for x in SENT.split(v if isinstance(v, str) else " ".join(map(str, v.values())))]
+
+
+def undated(spec, sources, pack=None, by=None):
+    """→ [(slide, piece, figure, years, why)]: a figure the article ties to a year, printed without it, or with only another figure's year beside it"""
+    from deal_words import own_articles
+    from claims import stems
+    out = []
+    for n, s in body(spec):
+        said, whole = sentences(own_articles(s, sources, pack, by)), stems(told(s))
+        years = fy(told(s))
+        for where, x in units(s):
+            shown = [flat(m[0]) for m in re.finditer(FIG, x) if SUM.search(m[0])]
+            for f in dict.fromkeys(shown):
+                homes = [y for y in said if f in {flat(m[0]) for m in re.finditer(FIG, y)}]
+                home = max(homes, key=lambda y: len(whole & stems(y)), default="")
+                want = periods(home).get(f)
+                if not want:
+                    continue
+                if not (BOTH.search(x) and (len(fy(x)) == 0 or fy(x) >= want) if len(want) > 1 else want <= fy(x) or years == want):          # the slide's one year may stand in another line
+                    out.append((n, where, f, sorted(want), f"{f} is the figure for {' and '.join(sorted(want))}: this line leaves that out"))
+    return out
+
+
+PAIRS = ((r"state-run|state-owned|public[- ]sector|government-owned|psu", r"private(?:[- ]sector)?"), (r"deaths?|fatal", r"injur(?:y|ies|ed)"))
+TURN = re.compile(r"(?i),? \b(?:while|whereas|against|compared (?:with|to)|versus|than|but|and(?= [^,;]*?[₹%\d]))\b |; ")
+
+
+def groups(x, pair):
+    return {i for i, p in enumerate(pair) if re.search(rf"(?i)\b(?:{p})\b", x)}
+
+
+def owners(said, pair):
+    """{a figure: which of the two groups the article gives it to}, a clause at a time: "₹10 lakh against ₹8.3 lakh for state-run companies". "Their motor claims rose to 110.3%"
+    belongs to the one group the sentence before names. A figure of both, or of nobody named, is left out"""
+    out = {}
+    for prev, x in zip([[""], *([y] for y in said)], said):
+        for part in TURN.split(x):
+            who = groups(part, pair) or (groups(prev[0], pair) if re.match(r"(?:Their|They)\b", x) and x.startswith(part) else set())
+            for m in re.finditer(FIG, part):
+                if SUM.search(m[0]):
+                    out.setdefault(flat(m[0]), set()).add(next(iter(who)) if len(who) == 1 else None)
+    return {f: next(iter(w)) for f, w in out.items() if len(w) == 1 and None not in w}
+
+
+def swapped(spec, sources, pack=None, by=None):
+    """→ [(slide, why)]: a line that names one group only and prints the other group's figure (E-688)"""
+    from deal_words import own_articles
+    out = []
+    for n, s in body(spec):
+        said = sentences(own_articles(s, sources, pack, by))
+        for pair in PAIRS:
+            own = owners(said, pair)
+            for _, x in units(s):
+                who = groups(x, pair)
+                out += [(n, f"“{x[:70]}”: {f} is the figure of the other group in the article") for f in dict.fromkeys(flat(m[0]) for m in re.finditer(FIG, x)) if len(who) == 1 and f in own and own[f] not in who]
+    return list(dict.fromkeys(out))
+
+
+def unmeasured(spec, sources, pack=None, by=None):
+    """→ [(slide, why)]: a share whose slide never says of what: "110.3%" without the word premium"""
+    from deal_words import PCT, home, own_articles
+    out = []
+    for n, s in body(spec):
+        said, whole = sentences(own_articles(s, sources, pack, by)), told(s)
+        for m in PCT.finditer(whole):
+            at = home(flat(m[0]), whole, said)
+            i = next((k.end() for k in PCT.finditer(at) if flat(k[0]) == flat(m[0])), -1)
+            if i >= 0 and (of := OF.search(at[i:])):
+                kin = next((g for w in of[1].split() for g in SAME_THING if w in g), ())
+                noun = kin[0] if kin else ""
+                if kin and not any(re.search(rf"(?i)\b{k}", whole) for k in kin):
+                    out.append((n, f"{m[0]} is a share of {noun}: the slide never says so"))
+    return list(dict.fromkeys(out))
 
 
 # ------------------------------------------------------------------ dates (E-685)
@@ -135,36 +259,63 @@ def written(text):
     return date(*map(int, m.groups())) if m else None
 
 
-def year_of(month, day, said):
-    """the year a month has in an article written on `day`: printed beside it, or the last month of that name that was over by then. A month told as to come
-    ("by March") has none here"""
-    years = {m[2] for x in said for m in MONTH.finditer(x) if m[1] == month and m[2]}
-    if len(years) == 1:
-        return int(years.pop()), "printed"
-    mine = [x for x in said if re.search(rf"\b{month}\b", x)]
-    if years or not mine or not day or any(re.search(rf"(?i)\b(?:by|until|till|from|next) (?:the end of )?{month}\b", x) for x in mine):
-        return None, ""
+def year_of(month, about, facts=()):
+    """(year, "printed" | "inferred" | "") of a month a line tells. about: [(sentence, the date of ITS article)] of what the line is about; facts: the slide's own facts. Printed beside
+    the month there, it is evidence. Counted back from that article's date, it is inferred: the last month of that name over by then. Two answers, or a month told as to
+    come, are no answer"""
+    years = {int(m[2]) for x in [*facts, *(y for y, _ in about)] for m in MONTH.finditer(x) if m[1] == month and m[2]}
+    if years:
+        return (years.pop(), "printed") if len(years) == 1 else (None, "")
     k = MONTHS.index(month) + 1
-    return (day.year if k <= day.month else day.year - 1), "counted back from the article's date"
+    if any(re.search(rf"(?i)\b(?:by|until|till|from|next) (?:the end of )?{month}\b", y) for y, _ in about):
+        return None, ""
+    years = {day.year if k <= day.month else day.year - 1 for _, day in about if day}
+    return (years.pop(), "inferred") if len(years) == 1 else (None, "")
 
 
-def dated(spec, sources):
-    """→ [(slide, what is wrong)]. A printed year that no fact holds is refused by the figures' own check already; here a year is held against the article's own words"""
-    from deal_words import supports
-    out, said = [], sentences(sources)
-    day = next((d for t in sources for d in [written(t)] if d), None)
+def months_told(spec, sources, pack=None, by=None):
+    """every month a slide prints → [(slide, the words, month, printed year or None, year, how it is known, the slide's text)]. A line is held against the articles of its own slide's
+    facts, each with its own date, and there against the sentences it shares its substance or its day with. "elsewhere": the article prints that month and year of another matter, which
+    proves nothing of this one; it is listed for the desk and stops nothing"""
+    from deal_words import own_articles, supports
+    out = []
     for n, s in body(spec):
-        whole = told(s)
+        said = [(" ".join(y.split()), written(t)) for t in own_articles(s, sources, pack, by) for y in SENT.split(t)]
+        facts = [str(((pack or {}).get(c) or {}).get("text") or "") for c in fact_ids(s, pack)]
         for x in (x for *_, t in texts(s) for x in SENT.split(t)):
             for m in MONTH.finditer(x):
-                about = [y for y in said if re.search(rf"\b{m[1]}\b", y) and supports(x.replace(m[0], ""), y, 3)]
-                year, _ = year_of(m[1], day, about)
-                if m[2] and year and year != int(m[2]) and not any(f[1] == m[1] and f[2] == m[2] for y in said for f in MONTH.finditer(y)):
-                    out.append((n, f"“{m[0]}”: the article speaks of {m[1]} {year}"))
-                if not m[2] and year and day and year < day.year and not re.search(r"\b20\d\d\b|\bFY|\byear\b", whole):
-                    out.append((n, f"“{m[0]}” is {m[1]} {year}, not this year's: print the year"))
-            if (m := LATEST.search(x)) and not any(LATEST.search(y) for y in said):
-                out.append((n, f"“{m[0]}”: no article says there is no newer one. Say what date the count is from"))
+                num = re.search(rf"(\d{{1,2}}) {m[1]}|{m[1]} (\d{{1,2}})(?!\d)", x)
+                num = num and (num[1] or num[2])
+                same = lambda y: bool(num and re.search(rf"\b{num} {m[1]}\b|\b{m[1]} {num}\b", y))  # noqa: E731,B023 — the same day of the same month
+                about = [(y, d) for y, d in said if re.search(rf"\b{m[1]}\b", y) and (same(y) or supports(x.replace(m[0], ""), y, 3))]
+                here = [f for f in facts if re.search(rf"\b{m[1]}\b", f)]                                      # its own fact: every one that names the month, or the nearest where they differ
+                if len({f[2] for y in here for f in MONTH.finditer(y) if f[1] == m[1] and f[2]}) > 1:
+                    here = [y for y in here if same(y) or supports(x.replace(m[0], ""), y, 2)]
+                year, how = year_of(m[1], about, here)
+                if not year and m[2]:
+                    if m[1] == "March" and f"FY{m[2][2:]}" in fy(x) | {k for y in here for k in fy(y)}:
+                        year, how = int(m[2]), "inferred"                                              # FY21 ends in March 2021
+                    elif not about and any(f[1] == m[1] and f[2] == m[2] for y, _ in said for f in MONTH.finditer(y)):
+                        year, how = int(m[2]), "elsewhere"
+                out.append((n, m[0], m[1], int(m[2]) if m[2] else None, year, how, told(s)))
+    return out
+
+
+def dated(spec, sources, pack=None, by=None):
+    """→ [(slide, what is wrong)]: a printed year with another year, or none, behind it; a month of an earlier year printed bare; "the last count" nobody called the last"""
+    from deal_words import own_articles
+    out = []
+    day = max((d for t in sources for d in [written(t)] if d), default=None)                          # when the post is told: its newest article
+    for n, words, month, printed, year, how, whole in months_told(spec, sources, pack, by):
+        if printed and year and printed != year:
+            out.append((n, f"“{words}”: the article speaks of {month} {year}" + (" (counted back from its date)" if how == "inferred" else "")))
+        elif printed and not year:
+            out.append((n, f"“{words}”: nothing this slide stands on gives {month} a year, so the year is a guess"))
+        elif not printed and year and day and year < day.year and not re.search(r"\b20\d\d\b|\bFY|\byear\b", whole):
+            out.append((n, f"“{words}” is {month} {year}, not this year's: print the year"))
+    for n, s in body(spec):
+        said = sentences(own_articles(s, sources, pack, by))
+        out += [(n, f"“{m[0]}”: no article says there is no newer one. Say what date the count is from") for *_, t in texts(s) for m in LATEST.finditer(t) if not any(LATEST.search(y) for y in said)]
     return list(dict.fromkeys(out))
 
 
@@ -333,13 +484,121 @@ def ending(slug, spec, wrong):
     return ""
 
 
+COUNT = re.compile(r"((?:[Mm]ore than |[Oo]ver |[Aa]bout |[Nn]early |[Aa]round |[Aa]lmost )?\d[\d.,]*(?: (?:million|lakh|crore|billion))?) ([^.]*?)\b(?:were|was|are|is) (pending|open|unpaid|outstanding|unsettled) at (?:the )?([^.,;]+)")
+AHEAD = re.compile(r"(?i)\b(?:whether|watch|track|see if|next report)\b")
+
+
+def baseline(slug, spec, wrong, end_wrong):
+    """"Watch pending claims in the next RBI report." tells nobody what to hold the next count against. The cover's own second line gives it ("More than 1 million … claims were
+    pending at March-end."), and the closing slide sets it beside this month's figure. The follow slide's second line, which says the closing point again, gives way to the plan's own finding → notes (E-690)"""
+    slides, line, notes = spec.get("slides") or [], str(spec.get("closing") or ""), []
+    if len(slides) < 5 or not line or not on(slug) or slides[-1].get("type") != "end":
+        return notes
+    n, count = len(slides) - 1, " ".join(str(slides[0].get("dek") or "").split())
+    s, about = slides[n - 1], claims.stems(line)
+    k = {"bullets": "bullets", "numbered": "items"}.get(s.get("block"), "copy")
+    v = s.get(k) if isinstance(s.get(k), list) else []
+    m = COUNT.search(count)
+    if m and len(claims.stems(count) & about) >= 2 and line in v and not any(re.search(r"\d", str(x)) for x in v):
+        got = scope(articles(slug))
+        what = f"{got[0]} {got[1]}" if got and got[1] in count else next((w for w in re.findall(r"[a-z]+s\b", m[2]) if w in line), "")
+        new = what and f"The count at {m[4]}: {m[1][0].lower() + m[1][1:]} {what}."
+        keep = [*[x for x in v[:v.index(line)]][-1:], line, new]
+        for keep in (keep, [line, new]):
+            if new and attempt(spec, n, wrong, lambda s, x=keep: s.update({k: x})):
+                notes.append(f"slide {n}: what to watch now has the count to hold the next one against: {new}")
+                break
+    end = slides[-1]
+    dek, point = str(end.get("dek") or ""), str((spec.get("insight") if isinstance(spec.get("insight"), dict) else {}).get("line") or "")
+    if dek and point and not re.search(r"\d", point) and claims.stems(dek) & about and AHEAD.search(dek):
+        if attempt(spec, n + 1, end_wrong, lambda s: s.update(dek=point, cta=point)):
+            notes.append(f"slide {n + 1}: its second line said the closing point again, the post's own finding stands there: {point}")
+    return notes
+
+
 # ------------------------------------------------------------------ where deal_words asks
-def faults(spec, sources):
-    """[(slide, what is wrong)]: lines no render may print"""
-    return [(n, x) for n, _, x in scoped(spec, sources)] + dated(spec, sources) + [(n, f"“{x[:70]}”: the article says how many were resolved, not that fewer are left") for n, x in fell(spec, sources)]
+def faults(spec, sources, pack=None, by=None):
+    """[(slide, what is wrong)]: lines no render may print. What a figure loses (its year, its measure, whose it is, what it counts) holds the post like a wrong figure does:
+    the writer is told, and what is still open after its tries stays open (E-688)"""
+    return [(n, x) for n, _, x in scoped(spec, sources)] + dated(spec, sources, pack, by) + [(n, f"“{x[:70]}”: the article says how many were resolved, not that fewer are left") for n, x in fell(spec, sources)] \
+        + [(n, x) for n, *_, x in undated(spec, sources, pack, by)] + unmeasured(spec, sources, pack, by) + swapped(spec, sources, pack, by) + unnamed(spec, sources) + whole_of(spec, sources)
 
 
-def mend(spec, sources, nums, wrong):
+def attempt(spec, n, wrong, change):
+    """one change to slide n, kept when it opens no new fault → True"""
+    s = spec["slides"][n - 1]
+    before, was = set(map(str, wrong(n) or [])), json.loads(json.dumps(s))
+    change(s)
+    for k in s.get("lockedCopy") or {}:
+        s["lockedCopy"][k] = s.get(k)
+    if s != was and not set(map(str, wrong(n) or [])) - before:
+        return True
+    s.clear()
+    s.update(was)
+    return False
+
+
+def add(k, i, text):
+    return lambda s: put(s, k, i, text)
+
+
+ORIGIN = re.compile(r"(?i)^(?:the|these|those) (?:averages?|figures?|numbers?|data|totals?|sums?) (?:come|comes|are|is|were) (?:taken )?from\b")
+
+
+def context(spec, sources, nums, wrong, pack=None, by=None):
+    """the year, the source and the count a line lost, put back in the article's own terms → notes"""
+    out, mine = [], lambda n: nums is None or n in nums
+    for n, where, f, want, _ in undated(spec, sources, pack, by):
+        if not mine(n):
+            continue
+        s, years = spec["slides"][n - 1], " and ".join(want)
+        ways = []
+        if where == "top":
+            for k in ("heading", "dek"):
+                parts = SENT.split(str(s.get(k) or ""))
+                i = next((i for i, x in enumerate(parts) if f in {flat(m[0]) for m in re.finditer(FIG, x)} and not fy(x)), None)
+                if i is not None:
+                    new = [*parts[:i], re.sub(r"([.!?]?)$", rf" in {years}\1", parts[i], count=1), *parts[i + 1:]]
+                    ways.append(add(k, None, " ".join(new)))
+        elif where[0] == "rows":
+            r = s["rows"][where[1]]
+            if not fy(str(r.get("name"))):
+                ways.append(lambda s, i=where[1], r=r: put(s, "rows", (i, "name"), f"{r['name']}, {years}"))
+        else:
+            v = (s.get(where[0]) or [None] * (where[1] + 1))[where[1]]
+            if isinstance(v, str) and not fy(v):
+                ways.append(add(where[0], where[1], re.sub(r"([.!?]?)$", rf" in {years}\1", v, count=1)))
+        if any(attempt(spec, n, wrong, w) for w in ways):
+            out.append(f"slide {n}: {f} has its year again: {years}")
+    for n, s in body(spec):                                    # "The averages come from the Reserve Bank's report …" under a line that names the report: the plan's own line to the next slide has more to say
+        v, lead = s.get("copy"), str(s.get("openLine") or "")
+        if mine(n) and isinstance(v, list) and len(v) == 1 and lead and ORIGIN.search(str(v[0])) and not re.search(r"\d", str(v[0])) and re.search(r"\breport\b", str(s.get("dek") or "")) and attempt(
+                spec, n, wrong, lambda s, x=lead: s.update(copy=[x])):
+            out.append(f"slide {n}: its body only named the report its second line names already, the plan's own line stands there: {lead}")
+    got, who = scope(sources), reporter(sources) if len(sources) == 1 else None
+    lost, wide = [n for n, _ in unnamed(spec, sources)], [n for n, _ in whole_of(spec, sources)]
+    for n in sorted({*lost, *wide}):
+        if not mine(n):
+            continue
+        s, whose = spec["slides"][n - 1], f"{'' if who and who[0].lower().startswith('the ') else 'The '}{who[0]}’s report" if who else ""
+        kind = kind_of(sources, got) if got else ""
+        every = f"all {kind + ' ' if kind else ''}{got[1]}{{}}, not only {got[0]} ones" if got else ""
+        lines = [f"{whose} counts {every.format(' here')}."] if whose and n in wide else []                 # where the base changes, whose count it is comes with it; without it where there is no room
+        lines += [f"This covers {every.format('')}."] if n in wide and n not in lost else [f"The figures are from {whose[0].lower() + whose[1:]}."] if n not in wide else []
+        old = str(s.get("dek") or "").strip()
+        for line in lines:
+            ways = [add("dek", None, f"{old} {line}".strip()), *([add("copy", None, [*(s.get("copy") or []), line])] if s.get("block") in (None, "", "para") else [])]
+            years, head = sorted(fy(old)), str(s.get("heading") or "")
+            if old and not SUM.search(re.sub(YEAR, "", old)) and len(years) < 2:                 # no room beside a second line with no figure of its own ("Claims alone exceeded premium there in FY26."): it goes, its year moves up
+                up = f"{head} in {years[0]}" if years and not fy(head) else head
+                ways.append(lambda s, x=line, h=up: s.update(heading=h, dek=x))
+            if any(attempt(spec, n, wrong, w) for w in ways):
+                out.append(f"slide {n}: what its figure counts or whose it is stands there again: {line}")
+                break
+    return out
+
+
+def mend(spec, sources, nums, wrong, pack=None, by=None):
     """the narrow word put in by code, taken back where it opens another fault → notes"""
     from deal_words import VAGUE
     got, out = scope(sources), []
@@ -390,14 +649,14 @@ def mend(spec, sources, nums, wrong):
                 break
             s.clear()
             s.update(was)
-    return out
+    return out + context(spec, sources, nums, wrong, pack, by)
 
 
 def main(slugs):
     import slide_build
     for slug in slugs:
         spec, pack, src = slide_build.load(slug), slide_build.facts(slug), articles(slug)
-        rows = [f"slide {n}: {x}" for n, x in faults(spec, src) + unnamed(spec, src)]
+        rows = [f"slide {n}: {x}" for n, x in faults(spec, src, pack, by_source(slug))]
         rows += [f"order: {seq}"] if (seq := order(spec["slides"], pack)) else []
         print("\n".join(f"{slug}: {x}" for x in rows or ["PASS"]))
 

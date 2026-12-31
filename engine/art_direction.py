@@ -1049,16 +1049,28 @@ def drawn_words(html):
     return [" ".join(h.unescape(x).split()) for x in re.findall(r">([^<>]+)<", part[0]) if x.strip()] if part else []
 
 
+def upright(at):
+    """a picture clearly taller than wide"""
+    from PIL import Image
+    if not at.is_file():
+        return False
+    with Image.open(at) as im:
+        return im.height >= 1.15 * im.width
+
+
 def pages(slug, spec):
     """the pages code owns, written where compose.py takes a slide's own page from (build/custom-<n>.html). Called whenever carousel.json is
     saved, so a repaired word reaches them. → the slides written"""
     slides = spec.get("slides") or []
     ours = [n for n, s in enumerate(slides, 1) if s.get("drawn") or ((s.get("pictureOrder") or {}).get("at") == "full page" or (s.get("pictureOrder") or {}).get("page")) and s.get("seedreamAssets")]
+    d = ROOT / "studio/carousels" / slug
+    if is_open(slug) and on(INNER, slug):                      # a tall picture under a small table was cut to a band that lost half of what it shows: it is tried beside the words (E-691)
+        ours = sorted({*ours, *(n for n, s in enumerate(slides, 1) if s.get("block") == "rows" and s.get("seedreamAssets") and s.get("pictureOrder") and not s["pictureOrder"].get("page") and not s.get("drawn")
+                                and upright(ROOT / s["seedreamAssets"][0]))})
     if not ours or not on(INNER, slug):
         return []
     import compose
     import inner_slides
-    d = ROOT / "studio/carousels" / slug
     rj = lambda p: json.loads(p.read_text()) if p.is_file() else {}  # noqa: E731
     color, facts = rj(d / "color.json"), rj(d / "facts.json").get("facts") or []
     _, cover = chosen(slug)
@@ -1074,6 +1086,13 @@ def pages(slug, spec):
         chrome, page = None, (s.get("pictureOrder") or {}).get("page") if is_open(slug) else None
         if s.get("drawn"):
             html = (drawn.get(n) or {}).get("html")
+        elif is_open(slug) and not page and s.get("block") == "rows" and s["pictureOrder"].get("at") != "full page":
+            import open_pages
+            html, _ = open_pages.make("rail", n, slides, color, d, s["seedreamAssets"][0])
+            if not html:
+                continue                                       # its table needs the page's width: the band stays as it was
+            page = s["pictureOrder"]["page"] = "rail"
+            chrome = open_pages.chrome(page, s, n, color, s["seedreamAssets"][0])
         elif page:
             import open_pages
             html, _ = open_pages.make(page, n, slides, color, d, s["seedreamAssets"][0])

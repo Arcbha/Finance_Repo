@@ -83,7 +83,7 @@ def test_code_puts_the_narrow_word_in(line, new):
 
 def test_a_mended_line_is_taken_back_where_it_opens_a_fault():
     s = one(heading="₹41,373 crore is set aside", dek="They carry half the pending claims.")
-    assert L.mend(s, [RBI], None, lambda n: ["too long"] if "third-party" in str(s) else []) == [] and "third-party" not in str(s)
+    assert not any("“third-party”" in x for x in L.mend(s, [RBI], None, lambda n: ["too long"] if "third-party" in str(s) else [])) and "third-party" not in str(s)
     assert L.mend(s, [RBI], None, lambda n: []) and "third-party" in s["slides"][1]["dek"]
 
 
@@ -95,14 +95,14 @@ def test_a_share_under_a_headline_that_names_the_condition_is_mended_by_code():
 
 # ------------------------------------------------------------------ dates, "the last count", resolved is not fewer (E-685)
 def test_a_year_needs_evidence_and_a_month_of_another_year_needs_its_year():
-    day = L.written(RBI)
-    assert L.year_of("March", day, L.sentences([RBI])) == (2026, "counted back from the article's date") and L.year_of("November", day, L.sentences([RBI]))[0] == 2026
+    day, near = L.written(RBI), lambda m: [(x, L.written(RBI)) for x in L.sentences([RBI]) if m in x]
+    assert L.year_of("March", near("March")) == (2026, "inferred") and L.year_of("November", near("November")) == (2026, "inferred")
     count = "More than 1 million claims were pending at the end of March"
     assert not L.dated(one(dek=count + "."), [RBI]) and not L.dated(one(dek=count + " 2026."), [RBI])
     assert L.dated(one(dek=count + " 2025."), [RBI])
     older = RBI.replace("2026-12-30", "2026-02-10")
     assert "March 2025" in L.dated(one(dek=count + "."), [older])[0][1] and not L.dated(one(dek=count + " 2025."), [older])
-    assert L.year_of("March", day, ["The claims are to be settled by March"]) == (None, "")               # to come: no year is guessed
+    assert L.year_of("March", [("The claims are to be settled by March", day)]) == (None, "")               # to come: no year is guessed
 
 
 def test_the_last_count_needs_an_article_that_says_so():
@@ -121,6 +121,135 @@ def test_slide_2_names_the_report():
     assert "Reserve Bank of India" in L.unnamed(bare, [RBI])[0][1] and not L.unnamed(bare, [OTHER])
     L.mend(bare, [RBI], None, lambda n: [])
     assert bare["slides"][1]["dek"].startswith("The Reserve Bank of India’s report suggests") and not L.unnamed(bare, [RBI])
+
+
+# ------------------------------------------------------------------ year, measure, comparator and source stay with the figure (E-688)
+RATIO = RBI.replace("from 93.2% in FY22.", "from 93.2% in FY22, while the ratio at private general insurers remained at about 74%.")
+CLEAN = {"heading": "State-run insurers' motor claims reached 110.3% of premium in FY26", "dek": "The Reserve Bank of India's report counts all motor claims here, not only third-party ones.", "block": "rows",
+         "rows": [{"name": "State-run insurers, FY22", "value": "93.2%"}, {"name": "Private insurers, FY22 and FY26", "value": "about 74%"}]}
+THIRD = {"heading": "₹20,758 crore is set aside for third-party claims"}
+
+
+def slide(**k):
+    return spec({**json.loads(json.dumps(CLEAN)), **k}, dict(THIRD))
+
+
+def why(s, src=RATIO):
+    return " | ".join(x for n, x in L.faults(s, [src]) if n == 2)
+
+
+def test_the_periods_an_article_gives():
+    assert L.periods(L.sentences([RATIO])[-1]) == {"110.3%": {"FY26"}, "93.2%": {"FY22"}, "74%": {"FY22", "FY26"}}
+
+
+def test_a_clean_slide_passes_and_each_loss_is_held():
+    assert why(slide()) == ""
+    assert "110.3% is the figure for FY26" in why(slide(heading="State-run insurers' motor claims reached 110.3% of premium"))                       # C of revision 11: FY22 the only year left
+    assert "74% is the figure for FY22 and FY26" in why(slide(rows=[CLEAN["rows"][0], {"name": "Private insurers", "value": "around 74%", "change": "ratio stayed there"}]))         # B
+    assert "93.2% is the figure for FY22" in why(slide(rows=[{"name": "State-run insurers", "value": "93.2%"}, CLEAN["rows"][1]]))
+    assert "share of premium" in why(slide(heading="State-run insurers' motor claims reached 110.3% in FY26"))
+    assert "name it here" in why(slide(dek="This counts all motor claims, not only third-party ones."))
+    assert "say so in a few words" in why(slide(dek="The Reserve Bank of India's report gives the ratio."))
+
+
+def test_the_year_of_one_figure_is_no_year_for_another():
+    s = slide(heading="Motor claims reached 110.3% of premium", dek="It was 93.2% in FY22, in the Reserve Bank of India's report on all motor claims.", rows=[])
+    assert "110.3% is the figure for FY26" not in why(slide()) and "110.3%" in why(slide(heading=s["slides"][1]["heading"]))
+    assert "110.3%" in why(s)
+
+
+def test_code_puts_back_what_was_lost_and_takes_back_what_does_not_fit():
+    lost = lambda: slide(heading="State-run insurers' motor claims reached 110.3% of premium", dek="Claims alone exceeded premium there.", rows=[CLEAN["rows"][0], {"name": "Private insurers", "value": "around 74%"}])  # noqa: E731
+    s = lost()
+    assert L.mend(s, [RATIO], None, lambda n: []) and why(s) == ""
+    assert s["slides"][1]["heading"].endswith("of premium in FY26") and s["slides"][1]["rows"][1]["name"] == "Private insurers, FY22 and FY26"
+    s = lost()
+    assert L.mend(s, [RATIO], None, lambda n: ["too long"] if s != lost() else []) == [] and s == lost() and "110.3%" in why(s)       # no room: the slide stays held, never quietly passed
+
+
+def test_what_the_writer_leaves_open_holds_the_post(monkeypatch):
+    s = slide(heading="State-run insurers' motor claims reached 110.3% of premium")
+    monkeypatch.setattr(W, "on", lambda slug: True)
+    monkeypatch.setattr(W, "articles", lambda slug: [RATIO])
+    monkeypatch.setattr(W, "by_source", lambda slug: {})
+    assert any("FY26" in x for x in W.stops("x", s, {})) and any("FY26" in x for x in W.problems("x", s, {})[2])
+
+
+# ------------------------------------------------------------------ a date belongs to its own fact (E-689)
+A = "2026-12-30T18:00\n\nMore than 1 million road claims were pending before tribunals at the end of March. A circular of March 2024 set the format."
+B = "2026-02-10T09:00\n\nFarm insurers settled crop claims worth ₹900 crore in November."
+TWO, BY = {"F01": {"text": "More than 1 million road claims were pending before tribunals at the end of March.", "sources": ["S01"]}, "F02": {"text": "Farm insurers settled crop claims worth ₹900 crore in November.", "sources": ["S02"]}}, {"S01": A, "S02": B}
+
+
+@pytest.mark.parametrize("sources", [[A, B], [B, A]])
+def test_the_order_of_the_sources_changes_no_year(sources):
+    say = lambda cite, dek: L.dated(one(cite=cite, dek=dek), sources, TWO, BY)  # noqa: E731
+    assert say("F02", "Farm insurers settled crop claims worth ₹900 crore in November 2025.") == []                       # February's article: the November before it
+    assert "speaks of November 2025" in say("F02", "Farm insurers settled crop claims worth ₹900 crore in November 2026.")[0][1]
+    assert "print the year" in say("F02", "Farm insurers settled crop claims worth ₹900 crore in November.")[0][1]
+    assert say("F01", "More than 1 million road claims were pending before tribunals at the end of March.") == []
+
+
+def test_the_same_month_of_another_matter_proves_nothing():
+    line = "More than 1 million road claims were pending before tribunals at the end of March 2024."
+    assert "speaks of March 2026 (counted back" in L.dated(one(cite="F01", dek=line), [A, B], TWO, BY)[0][1]
+    how = lambda dek, cite="F01": [(y, h) for *_, y, h, _ in L.months_told(one(cite=cite, dek=dek), [A, B], TWO, BY)]  # noqa: E731
+    assert how(line.replace("2024", "2026")) == [(2026, "inferred")]
+    assert how("The circular of March 2024 set the format.") == [(2024, "printed")]
+    assert how("Lawyers met in March 2024.") == [(2024, "elsewhere")]
+
+
+def test_a_year_nobody_gives_is_refused():
+    assert "a guess" in L.dated(one(cite="F01", dek="Lawyers met in June 2026."), [A, B], TWO, BY)[0][1]
+    undated = {"S01": A.split("\n\n", 1)[1].replace(" A circular of March 2024 set the format.", "")}
+    assert "a guess" in L.dated(one(cite="F01", dek="More than 1 million road claims were pending before tribunals at the end of March 2026."), list(undated.values()), TWO, undated)[0][1]
+
+
+# ------------------------------------------------------------------ whose figure it is (E-688)
+def test_a_figure_stays_with_its_own_group():
+    said = L.sentences(["State-run insurers are weak. Their motor claims rose to 110.3% of premium from 93.2%, while the ratio at private insurers remained at about 74%. "
+                        "Private insurers set aside ₹10 lakh against ₹8.3 lakh for state-run companies.", "More than 1 million death and injury claims are open. It is ₹15.9 lakh for a death claim and ₹4.7 lakh for an injury claim."])
+    assert L.owners(said, L.PAIRS[0]) == {"110.3%": 0, "93.2%": 0, "74%": 1, "₹10lakh": 1, "₹8.3lakh": 0}
+    assert L.owners(said, L.PAIRS[1]) == {"₹15.9lakh": 0, "₹4.7lakh": 1}
+    src = RATIO.replace("Their motor claims", "The finances of state-run insurers are weak. Their motor claims")
+    bad = slide(rows=[{"name": "Private insurers, FY22", "value": "93.2%"}, {"name": "State-run insurers, FY22 and FY26", "value": "about 74%"}])
+    assert why(bad, src).count("other group") == 2 and why(slide(), src) == ""
+
+
+# ------------------------------------------------------------------ the last two slides (E-690)
+def closing_post(**end):
+    s = spec({"heading": "a"}, {"heading": "b"}, {"heading": "Insurers resolved 57,403 tribunal matters in November", "block": "bullets", "bullets": ["Watch pending claims in the next RBI report.", "A fall would mean fewer are waiting."]})
+    s["slides"][0]["dek"] = "More than 1 million road accident death and injury claims were pending at March-end."
+    s["slides"][-1].update({"type": "end", "line": "Follow The Rupee Magazine to check later counts.", "dek": "We'll see whether pending motor cases go down.", **end})
+    s["closing"], s["insight"] = "Watch pending claims in the next RBI report.", {"line": "Private insurers keep more per claim, yet state-run insurers' claims exceed premium."}
+    return s
+
+
+def test_the_ending_gives_the_count_and_the_finding(monkeypatch):
+    monkeypatch.setattr(L, "on", lambda slug: True)
+    monkeypatch.setattr(L, "articles", lambda slug: [RATIO])
+    ok = lambda n: []  # noqa: E731
+    s = closing_post()
+    assert len(L.baseline("x", s, ok, ok)) == 2
+    assert s["slides"][-2]["bullets"][-1].startswith("The count at March-end: more than 1 million") and s["slides"][-1]["dek"] == s["slides"][-1]["cta"] == s["insight"]["line"]
+    s = closing_post(dek="Nothing here says it again.")
+    s["slides"][0]["dek"] = "No count stands here."
+    was = json.dumps(s)
+    assert L.baseline("x", s, ok, ok) == [] and json.dumps(s) == was
+    s = closing_post()
+    was = json.dumps(s)
+    assert L.baseline("x", s, lambda n: ["too long"] if json.dumps(s) != was else [], lambda n: ["too long"] if json.dumps(s) != was else []) == [] and json.dumps(s) == was
+    monkeypatch.setattr(L, "on", lambda slug: False)
+    assert L.baseline("x", s, ok, ok) == []
+
+
+# ------------------------------------------------------------------ a small table beside a tall picture (E-691)
+def test_a_small_table_stands_beside_a_tall_picture():
+    import open_pages as P
+    rows = lambda *r: {"heading": "₹20,758 crore is tied to old claims", "dek": "It is a part of the sum.", "block": "rows", "rows": [{"name": a, "value": b, **({"change": c} if c else {})} for a, b, c in r]}  # noqa: E731
+    make = lambda s: P.make("rail", 2, [{"type": "cover", "title": "x"}, s, {}, {}, {}], {}, L.Path("."), "assets/x.png")  # noqa: E731
+    assert "page's width" in str(make(rows(("a", "1%", "up"), ("b", "2%", "")))[1]) and "page's width" in str(make(rows(*[("a", "1%", "")] * 4))[1])
+    assert "page's width" not in str(make(rows(("State-run insurers", "25.8%", ""), ("Private insurers", "20%", "")))[1])
 
 
 # ------------------------------------------------------------------ the order and the ending (E-686)

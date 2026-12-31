@@ -1602,6 +1602,8 @@ def own_line(slug, spec, n, start, todo, pack, allowed):
     look = lambda: check_all(spec, todo, pack, allowed)  # noqa: E731
     had = json.loads(json.dumps(s))
     s[key], s["kicker"] = json.loads(json.dumps(own)), start.get("kicker") or s.get("kicker") or ""
+    import deal_words
+    deal_words.mend(slug, spec, pack, [n], lambda k: check_all(spec, [k], pack, allowed).get(k))          # the plan's words lose a year or a source as the writer's do (E-688)
     again = look()
     if n in again and only_long(again[n]) and shorten(spec, n, lambda: look().get(n)):
         again = look()
@@ -1883,8 +1885,14 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         import story_line
         for x in deal_words.mend(slug, spec, pack, ask_nums, lambda k: check_all(spec, [k], pack, allowed).get(k)):          # once more: a row that was dropped since left room (E-684)
             print(f"put right by code: {x}")
-        if len(spec["slides"]) - 1 in ask_nums and (x := story_line.ending(slug, spec, lambda k: check_all(spec, [k], pack, allowed).get(k))):          # what comes next (switch 38, E-686)
+        last = len(spec["slides"]) - 1
+        ours = last in ask_nums or not drawn and (not nums or last in nums)          # the plan's own closing slide passes unasked, and is ours to end as long as nothing is drawn
+        if ours and (x := story_line.ending(slug, spec, lambda k: check_all(spec, [k], pack, allowed).get(k))):          # what comes next (switch 38, E-686)
             print(f"put right by code: {x}")
+        if ours and str(spec.get("closing") or ""):          # and what to hold it against (E-690)
+            import carousel
+            for x in story_line.baseline(slug, spec, lambda k: check_all(spec, [k], pack, allowed).get(k), lambda k: carousel.follow_problems(slug, spec["slides"])):
+                print(f"put right by code: {x}")
         fails = check_all(spec, todo, pack, allowed)
         for n in [n for n, p in fails.items() if only_long(p)]:
             if shorten(spec, n, lambda n=n: check_all(spec, todo, pack, allowed).get(n)):

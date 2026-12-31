@@ -187,9 +187,12 @@ def rail(n, s, slides, T, color, src, d):
     px = next((p for p in (76, 68, 62) if len(lines(head, p, COLUMN, 700)) <= 6 and max(wide(w, p, 700) for w in head.split()) <= COLUMN), 0)
     if not px:
         raise ValueError("its heading does not fit a narrow column")
-    if s.get("block") == "rows":
-        raise ValueError("a table needs the page's width")
-    if any(len(lines(x, 28, COLUMN - 34)) > 3 for x in body_words(s)):
+    if s.get("block") == "rows":                               # two or three short rows stand in the column, name and figure; more, or a third cell, needs the page (E-691)
+        rows = [r for r in s.get("rows") or [] if isinstance(r, dict)]
+        if len(rows) > 3 or any(str(r.get("change") or "").strip() for r in rows) or any(
+                len(lines(str(r.get("name") or ""), 28, COLUMN - 32 - compose.text_px(str(r.get("value") or ""), 40, 700))) > 3 for r in rows):
+            raise ValueError("a table needs the page's width")
+    elif any(len(lines(x, 28, COLUMN - 34)) > 3 for x in body_words(s)):
         raise ValueError("a line of its words would take four lines in a narrow column")
     side = "left" if s.get("railAt") == "left" else "right"
     words = compose.text_zone(s, T).replace('<h1 class="g-title', f'<h1 style="font-size:{px}px;line-height:1.04;text-wrap:wrap" class="g-title', 1)

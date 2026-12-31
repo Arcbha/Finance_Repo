@@ -102,7 +102,7 @@ def test_two_things_that_do_not_fit_a_band_both_stay_on_the_rail(tmp_path):
     slide = {"heading": "Claims pending over five years", "dek": "The report's count.", "block": "para", "copy": ["These old claims hold a part of the reserves."]}
     page, why = P.make("rail", 2, [{}, slide, {}], COLOR, tmp_path, src)
     assert page and f"object-position:{at}% 50%" in page and "data-cut" in page, why
-    assert P.make("rail", 2, [{}, {**slide, "block": "rows", "rows": [{"name": "a", "value": "1"}]}, {}], COLOR, tmp_path, src)[0] is None
+    assert P.make("rail", 2, [{}, {**slide, "block": "rows", "rows": [{"name": "a", "value": "1"}] * 4}, {}], COLOR, tmp_path, src)[0] is None
 
 
 # ------------------------------------------------------------------ counts

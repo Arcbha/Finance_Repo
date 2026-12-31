@@ -409,8 +409,8 @@ PCT = re.compile(r"\d[\d.]*\s?%")
 
 def own_articles(s, sources, pack=None, by=None):
     """the articles this slide's own fact comes from; every article where the slide cites none. Another story's article supports nothing here"""
-    import slide_build
-    ids = {x for c in slide_build.cites(s) for x in (((pack or {}).get(c) or {}).get("sources") or ((pack or {}).get(c) or {}).get("cited") or [])}
+    import story_line
+    ids = {x for c in story_line.fact_ids(s, pack) for x in (((pack or {}).get(c) or {}).get("sources") or ((pack or {}).get(c) or {}).get("cited") or [])}
     return [by[i] for i in ids if i in by] or sources if by else sources
 
 
@@ -491,7 +491,7 @@ def mend(slug, spec, pack, nums=None, wrong=None):
         out.append(f"slide {n}: told as the article tells it: what is not settled, a ceiling, what a figure stands on")
     if checked:                                    # a word more needs somebody to count the words
         import story_line
-        out += story_line.mend(spec, articles(slug), nums, wrong)
+        out += story_line.mend(spec, articles(slug), nums, wrong, pack, by_source(slug))
     return out
 
 
@@ -527,7 +527,7 @@ def problems(slug, spec, pack, nums=None):
     for n, x in footing(spec, articles(slug)):
         out.setdefault(n, []).append(x)
     import story_line
-    for n, x in stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug)):
+    for n, x in stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug), pack, by_source(slug)):
         out.setdefault(n, []).append(x)
     for n, x in surer(spec, articles(slug)):
         out.setdefault(n, []).append(f"“{x[:80]}”: in the article this is only suggested: say suggests")
@@ -537,8 +537,7 @@ def problems(slug, spec, pack, nums=None):
 def unclear(slug, slides):
     """{slide: [line]} the writer is told together with what else could be clearer; it stops nothing"""
     out = {}
-    import story_line
-    for n, x in twice({"slides": slides}) + empty(slides) + story_line.unnamed({"slides": slides}, articles(slug)) + story_line.whole_of({"slides": slides}, articles(slug)) if on(slug) else ():
+    for n, x in twice({"slides": slides}) + empty(slides) if on(slug) else ():
         out.setdefault(n, []).append(x)
     return out
 
@@ -551,7 +550,7 @@ def stops(slug, spec, pack):
     return [f"slide {n}: says more than its fact: “{x[:80]}” tells the deal as settled, and it still needs approval" for n, x in sure(spec, pack)] \
         + [f"slide {n}: says more than its fact: {x.strip()} is “up to” in the article" for n, x in ceilings(spec, articles(slug))] \
         + [f"slide {n}: says more than its fact: {x}" for n, x in footing(spec, articles(slug))] \
-        + [f"slide {n}: says more than its fact: {x}" for n, x in stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug))] \
+        + [f"slide {n}: says more than its fact: {x}" for n, x in stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug), pack, by_source(slug))] \
         + [f"slide {n}: says more than its fact: “{x[:80]}” is only suggested in the article" for n, x in surer(spec, articles(slug)) if n > 1]
 
 
