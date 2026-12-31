@@ -196,7 +196,40 @@ def test_the_same_month_of_another_matter_proves_nothing():
     how = lambda dek, cite="F01": [(y, h) for *_, y, h, _ in L.months_told(one(cite=cite, dek=dek), [A, B], TWO, BY)]  # noqa: E731
     assert how(line.replace("2024", "2026")) == [(2026, "inferred")]
     assert how("The circular of March 2024 set the format.") == [(2024, "printed")]
-    assert how("Lawyers met in March 2024.") == [(2024, "elsewhere")]
+    assert how("Lawyers met in March 2024.") == [(2024, "elsewhere")] and "of another matter only" in L.dated(one(cite="F01", dek="Lawyers met in March 2024."), [A, B], TWO, BY)[0][1]
+
+
+CIRCULAR = {**TWO, "F03": {"text": "More than 1 million road claims were pending at the end of March. The ratio was 93.2% in FY25. A circular of March 2024 set the format.", "sources": ["S01"]}}
+
+
+def test_a_year_is_not_borrowed_from_another_matter_in_the_same_fact():
+    for sources in ([A, B], [B, A]):
+        how = lambda dek: [(y, h) for *_, y, h, _ in L.months_told(one(cite="F03", dek=dek), sources, CIRCULAR, BY)]  # noqa: E731,B023
+        assert how("More than 1 million road claims were pending at the end of March.") == [(2026, "inferred")]
+        bad = L.dated(one(cite="F03", dek="More than 1 million road claims were pending in March 2025. The ratio was 93.2% in FY25."), sources, CIRCULAR, BY)
+        assert bad and "speaks of March 2026" in bad[0][1]                                                                              # FY25 stands beside it, of another figure
+    assert how("Investors reached four crore in March 2021, when FY21 ended.") == [(2021, "inferred")]
+
+
+@pytest.mark.parametrize("sources", [[A, B], [B, A]])
+def test_a_copied_line_keeps_the_fact_it_stood_on(sources):
+    line = "The count at March-end: more than 1 million third-party claims."
+    s = one(cite="F02", dek="Farm insurers settled crop claims worth ₹900 crore in November.", copy=["Watch pending claims.", line])
+    how = lambda: {m: (y, h) for _, _, m, _, y, h, _ in L.months_told(s, sources, TWO, BY)}  # noqa: E731
+    assert how()["March"] == (None, "") and how()["November"] == (2025, "inferred")                                                    # as in revision 12: nothing on this slide speaks of March
+    s["slides"][1]["carried"] = [{"text": line, "cite": "F01", "fact": "", "slide": 1}]
+    assert how()["March"] == (2026, "inferred") and how()["November"] == (2025, "inferred")
+    s["slides"][1]["copy"][1] = "The count at March-end 2025: more than 1 million third-party claims."
+    s["slides"][1]["carried"][0]["text"] = s["slides"][1]["copy"][1]
+    assert any("March" in x for _, x in L.dated(s, sources, TWO, BY))
+
+
+def test_the_cover_is_traced_and_held_too():
+    s = one(cite="F01", dek="Nothing.")
+    s["slides"][0].update(cite="F01", title="Claims wait", sub="More than 1 million road claims were pending at March-end.")
+    assert [(n, y, h) for n, *_, y, h, _ in L.months_told(s, [A, B], TWO, BY)] == [(1, 2026, "inferred")]
+    s["slides"][0]["sub"] = "More than 1 million road claims were pending in March 2025."
+    assert L.dated(s, [A, B], TWO, BY)[0][0] == 1
 
 
 def test_a_year_nobody_gives_is_refused():
@@ -230,17 +263,43 @@ def test_the_ending_gives_the_count_and_the_finding(monkeypatch):
     monkeypatch.setattr(L, "articles", lambda slug: [RATIO])
     ok = lambda n: []  # noqa: E731
     s = closing_post()
+    s["insight"]["line"] = MIXED.replace("keep more per claim", "set aside more for each pending third-party claim").split(", yet")[0] + "."
     assert len(L.baseline("x", s, ok, ok)) == 2
     assert s["slides"][-2]["bullets"][-1].startswith("The count at March-end: more than 1 million") and s["slides"][-1]["dek"] == s["slides"][-1]["cta"] == s["insight"]["line"]
+    assert s["slides"][-2]["carried"][0]["text"] == s["slides"][-2]["bullets"][-1] and s["slides"][-2]["carried"][0]["slide"] == 1
+    s = closing_post()                                              # the plan's finding mixes two counts: one supported part of the sum stands there instead
+    s["slides"][1]["heading"] = "₹20,758 crore is tied to claims pending over five years"
+    notes = L.baseline("x", s, ok, ok)
+    assert any("is not used" in x for x in notes) and s["slides"][-1]["dek"] == "The part to follow: third-party claims pending for more than five years."
+    s = closing_post()                                              # and with no such part, nothing is put in its place
+    L.baseline("x", s, ok, ok)
+    assert s["slides"][-1]["dek"].startswith("We'll see")
     s = closing_post(dek="Nothing here says it again.")
     s["slides"][0]["dek"] = "No count stands here."
     was = json.dumps(s)
     assert L.baseline("x", s, ok, ok) == [] and json.dumps(s) == was
     s = closing_post()
     was = json.dumps(s)
-    assert L.baseline("x", s, lambda n: ["too long"] if json.dumps(s) != was else [], lambda n: ["too long"] if json.dumps(s) != was else []) == [] and json.dumps(s) == was
+    assert not [x for x in L.baseline("x", s, lambda n: ["too long"] if json.dumps(s) != was else [], lambda n: ["too long"] if json.dumps(s) != was else []) if "is not used" not in x] and json.dumps(s) == was
     monkeypatch.setattr(L, "on", lambda slug: False)
     assert L.baseline("x", s, ok, ok) == []
+
+
+# ------------------------------------------------------------------ a takeaway against both its facts (E-693)
+MIXED = "Private insurers keep more per claim, yet state-run insurers' claims exceed premium."
+
+
+def test_a_takeaway_that_joins_two_counts_is_held():
+    say = lambda x: " | ".join(w for _, w in L.joined({}, [RATIO], x))  # noqa: E731
+    assert "reads as profit" in say(MIXED) and "third-party" in say(MIXED) and "year" in say(MIXED)
+    bare = "Private insurers set aside more per claim, yet state-run insurers' claims exceed premium."
+    assert "reads as profit" not in say(bare) and "count different things" in say(bare)
+    assert "year" in say("Private insurers set aside more per third-party claim, yet across all motor claims state-run insurers exceeded premium.")
+    assert say("Private insurers set aside more per third-party claim, yet across all motor claims state-run insurers exceeded premium in FY26.") == ""
+    assert say("Private insurers set aside more for each pending third-party claim.") == "" and say("State-run insurers' motor claims reached 110.3% of premium in FY26.") == ""
+    s = slide()
+    s["slides"][-1].update({"type": "end", "line": "Follow us", "dek": MIXED, "cta": MIXED})
+    assert any(n == len(s["slides"]) and "count different things" in x for n, x in L.faults(s, [RATIO]))                                # the end card too
 
 
 # ------------------------------------------------------------------ a small table beside a tall picture (E-691)

@@ -4509,3 +4509,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 
 ## E-691 · 2026-12-31 · A tall picture under a small table lost half of what it showed
 - Rule: two or three short rows stand beside a tall picture; a larger table keeps the page's width and the picture its band. Check: engine/test_story_line.py.
+
+## E-692 · 2026-12-31 · A copied count lost its fact, and a year of another matter passed as evidence
+- Symptom: "The count at March-end …" was copied from the cover to slide 7, whose own fact says nothing of March; its year could not be traced. A year the article prints only of another matter was listed and let through.
+- Rule: a line code copies carries the fact and source it came from (`carried`). A printed year is held unless its own fact or that fact's sentence in its own article gives it; an unrelated financial year proves nothing. The cover is traced and held too. Check: engine/test_story_line.py.
+
+## E-693 · 2026-12-31 · The last slide joined two figures that count different things
+- Symptom: "Private insurers keep more per claim, yet state-run insurers' claims exceed premium." set money put aside for third-party claims beside a ratio of all motor claims, with no year; "keep more" reads as profit.
+- Rule: a line that joins them names both groups of claims and the year, on every slide and on the end card, or tells one of them. The plan's finding is checked before it is put back; if it fails, the oldest part of the sum stands there. Check: engine/test_story_line.py.

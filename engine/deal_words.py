@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 SWITCH = "38_deal_words"
-FIELDS = ("title", "heading", "dek", "rows", "items", "bullets", "copy", "cta", "line")
+FIELDS = ("title", "sub", "heading", "dek", "rows", "items", "bullets", "copy", "cta", "line")
 SENT = re.compile(r"(?<!\bCorp\.)(?<!\bLtd\.)(?<!\bInc\.)(?<!\bCo\.)(?<!\bvs\.)(?<=[.!?])\s+")
 MAYBE = re.compile(r"(?i)\b(?:would|could|may|might|if|plans?|planned|propos\w+|subject to|seeks?|aims?|wants?|once|unless|whether|expect\w*)\b|\?")
 SURE = re.compile(r"(?i)\b(?:will|shall|(?:is|are) (?:set|due|poised|going) to|gets?|wins?|gains? control|takes? (?:over|control)|becomes?)\b")

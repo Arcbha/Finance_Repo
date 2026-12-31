@@ -49,7 +49,7 @@ def fact_ids(s, pack):
 
 # ------------------------------------------------------------------ scope (E-684)
 NAMED = re.compile(r"\b(?:known as|called|termed) ([a-z]+(?:-[a-z]+)?) (claims|loans|deposits|bonds|shares|accounts|policies)\b")
-POOL = re.compile(r"(?i)\b(?:pending|set aside|reserves?|outstanding|unsettled|overdue|unpaid)\b")
+POOL = re.compile(r"(?i)\b(?:pending|set aside|reserves?(?! Bank)|outstanding|unsettled|overdue|unpaid)\b")
 WIDER = re.compile(r"(?i)\b(?:all|whole|overall|entire|every kind|not only|not just|wider|as well as)\b")
 SUM = re.compile(r"[₹$€£]|%|crore|lakh|illion")
 
@@ -273,28 +273,40 @@ def year_of(month, about, facts=()):
     return (years.pop(), "inferred") if len(years) == 1 else (None, "")
 
 
+def carried(s, line):
+    """the slide itself, or for a line code brought from another slide the fact that line stood on there"""
+    got = next((c for c in s.get("carried") or [] if isinstance(c, dict) and c.get("text") == line), None)
+    return {"cite": got["cite"], "fact": got.get("fact")} if got else s
+
+
 def months_told(spec, sources, pack=None, by=None):
     """every month a slide prints → [(slide, the words, month, printed year or None, year, how it is known, the slide's text)]. A line is held against the articles of its own slide's
     facts, each with its own date, and there against the sentences it shares its substance or its day with. "elsewhere": the article prints that month and year of another matter, which
-    proves nothing of this one; it is listed for the desk and stops nothing"""
+    proves nothing of this one: the line is held (E-692)"""
     from deal_words import own_articles, supports
     out = []
-    for n, s in body(spec):
-        said = [(" ".join(y.split()), written(t)) for t in own_articles(s, sources, pack, by) for y in SENT.split(t)]
-        facts = [str(((pack or {}).get(c) or {}).get("text") or "") for c in fact_ids(s, pack)]
-        for x in (x for *_, t in texts(s) for x in SENT.split(t)):
+    slides = [(n, s) for n, s in enumerate(spec.get("slides") or [], 1)]                        # the cover and the follow slide too
+    for n, s, k, i, line in [(n, s, k, i, t) for n, s in slides for k, i, t in texts(s)]:
+        own = carried(s, line)                                                                          # a line brought from another slide stands on that slide's fact, not on this one's
+        said = [(" ".join(y.split()), written(t)) for t in own_articles(own, sources, pack, by) for y in SENT.split(t)]
+        facts = [y for c in fact_ids(own, pack) for y in SENT.split(str(((pack or {}).get(c) or {}).get("text") or ""))]
+        for x in SENT.split(line):
             for m in MONTH.finditer(x):
                 num = re.search(rf"(\d{{1,2}}) {m[1]}|{m[1]} (\d{{1,2}})(?!\d)", x)
                 num = num and (num[1] or num[2])
                 same = lambda y: bool(num and re.search(rf"\b{num} {m[1]}\b|\b{m[1]} {num}\b", y))  # noqa: E731,B023 — the same day of the same month
                 about = [(y, d) for y, d in said if re.search(rf"\b{m[1]}\b", y) and (same(y) or supports(x.replace(m[0], ""), y, 3))]
-                here = [f for f in facts if re.search(rf"\b{m[1]}\b", f)]                                      # its own fact: every one that names the month, or the nearest where they differ
-                if len({f[2] for y in here for f in MONTH.finditer(y) if f[1] == m[1] and f[2]}) > 1:
-                    here = [y for y in here if same(y) or supports(x.replace(m[0], ""), y, 2)]
+                here = [f for f in facts if re.search(rf"\b{m[1]}\b", f) and (same(f) or supports(x.replace(m[0], ""), f, 1))]          # its own fact, where it speaks of the same matter
+                if len({f[2] for y in here for f in MONTH.finditer(y) if f[1] == m[1]}) > 1:                  # one with a year and one without are two matters as well
+                    here = [y for y in here if same(y) or supports(x.replace(m[0], ""), y, 3)]
+                near = here if len(here) == 1 else [f for f in here if supports(x.replace(m[0], ""), f, 2)]                                    # the line, its fact, that fact's sentence in its own article
+                about += [] if any(f[1] == m[1] and f[2] for y in here for f in MONTH.finditer(y)) else [(y, d) for y, d in said if (y, d) not in about and re.search(rf"\b{m[1]}\b", y) and any(supports(f.replace(m[1], ""), y, 3) for f in near)]
                 year, how = year_of(m[1], about, here)
                 if not year and m[2]:
-                    if m[1] == "March" and f"FY{m[2][2:]}" in fy(x) | {k for y in here for k in fy(y)}:
+                    if m[1] == "March" and re.search(rf"FY ?{m[2][2:]}\b[^.;,]{{0,20}}\b(?:end|ends|ended|closed)\b|\b(?:year|FY ?{m[2][2:]}) (?:to|ended|ending|that ended in)\b", x):
                         year, how = int(m[2]), "inferred"                                              # FY21 ends in March 2021
+                    elif re.search(rf"(?i)(?:{'|'.join(MONTHS)}) ?(?:–|-|to) ?{m[0]}|{m[0]} (?:half-year|quarter)", x) and any(m[0] in y and re.search(r"(?i)half-year|first half|six months|quarter", y) for y, _ in said):
+                        year, how = int(m[2]), "printed"                                               # "April–September 2026": "its September 2026 half-year results"
                     elif not about and any(f[1] == m[1] and f[2] == m[2] for y, _ in said for f in MONTH.finditer(y)):
                         year, how = int(m[2]), "elsewhere"
                 out.append((n, m[0], m[1], int(m[2]) if m[2] else None, year, how, told(s)))
@@ -307,7 +319,9 @@ def dated(spec, sources, pack=None, by=None):
     out = []
     day = max((d for t in sources for d in [written(t)] if d), default=None)                          # when the post is told: its newest article
     for n, words, month, printed, year, how, whole in months_told(spec, sources, pack, by):
-        if printed and year and printed != year:
+        if how == "elsewhere":
+            out.append((n, f"“{words}”: the article gives {month} {printed} of another matter only, so the year is a guess here"))
+        elif printed and year and printed != year:
             out.append((n, f"“{words}”: the article speaks of {month} {year}" + (" (counted back from its date)" if how == "inferred" else "")))
         elif printed and not year:
             out.append((n, f"“{words}”: nothing this slide stands on gives {month} a year, so the year is a guess"))
@@ -368,6 +382,43 @@ def owned(s, who):
     """"The report suggests …" on the slide that has to name the report: whose it is → [(field, index, text)]"""
     the = "" if who.lower().startswith("the ") else "The "
     return [(k, i, new) for k, i, t in texts(s) if k != "rows" for new in [re.sub(r"\bThe (?:latest )?report\b", f"{the}{who}’s report", t, count=1)] if new != t]
+
+
+# ------------------------------------------------------------------ a takeaway is held against both its facts (E-693)
+KEEPS = re.compile(r"(?i)\b(?:keeps?|kept|holds?|held|retains?|retained|earns?|earned|makes?|made|pockets?)\b (?:\w+ )?(?:more|less|most)\b")
+ASIDE = re.compile(r"(?i)\b(?:set aside|sets aside|setting aside|reserves?(?! Bank)|reserved|provisions?)\b")
+WIDE = re.compile(r"(?i)\bpremiums?\b|\bratio\b")
+
+
+def joined(spec, sources, extra=None):
+    """→ [(slide, why)]: "Private insurers keep more per claim, yet state-run insurers' claims exceed premium." sets money put aside for third-party claims beside a ratio of all motor
+    claims, with neither named and no year, and "keep more" reads as profit. extra: a line not on any slide yet, judged alone as slide 0"""
+    got, out = scope(sources), []
+    aside = any(ASIDE.search(x) for x in sentences(sources))
+    lines = [(0, extra)] if extra is not None else [(n, x) for n, s in enumerate(spec.get("slides") or [], 1) for _, x in [*[(k, str(s.get(k) or "")) for k in ("heading", "title", "dek")], *units(s)[1:], *[(k, s[k]) for k in ("line", "cta") if isinstance(s.get(k), str)]]]
+    for n, x in lines:
+        parts = SENT.split(x)
+        for y in parts:
+            if aside and (m := KEEPS.search(y)) and re.search(r"(?i)\bclaims?\b|\bcases?\b", y) and not ASIDE.search(y):
+                out.append((n, f"“{m[0]}” reads as profit: the article says it is set aside for claims"))
+            if got and WIDE.search(y) and (POOL.search(y) or re.search(r"(?i)\b(?:per|each|every) (?:[a-z-]+ )?(?:claim|case)\b", y)):
+                want = [w for w, ok in ((f"“{got[0]}” for the money set aside", got[0] in y.lower()), ("that the ratio is of all of them", WIDER.search(y)), ("the ratio's year", fy(y) or re.search(r"\b20\d\d\b", y))) if not ok]
+                if want:
+                    out.append((n, f"“{y[:60]}” joins two figures that count different things: say {', '.join(want)}, or tell one of them"))
+    return list(dict.fromkeys(out))
+
+
+OLDEST = re.compile(r"\b((?:[a-z-]+ )?(?:claims|loans|cases|dues|deposits|accounts|bills)) (pending|unsettled|unpaid|overdue|open|outstanding) (?:for )?(?:over|more than|longer than) ((?:a|one|two|three|four|five|six|seven|eight|nine|ten) (?:years?|months?))\b")
+
+
+def oldest(spec, sources):
+    """one takeaway the post has shown: "₹20,758 crore is tied to claims pending over five years" → what to follow, in words only"""
+    got = scope(sources)
+    for _, s in body(spec):
+        if m := OLDEST.search(str(s.get("heading") or "")):
+            what = m[1].split()[-1]
+            return f"The part to follow: {got[0] + ' ' if got and got[1] == what else ''}{what} {m[2]} for more than {m[3]}."
+    return ""
 
 
 # ------------------------------------------------------------------ the order (E-686)
@@ -490,7 +541,8 @@ AHEAD = re.compile(r"(?i)\b(?:whether|watch|track|see if|next report)\b")
 
 def baseline(slug, spec, wrong, end_wrong):
     """"Watch pending claims in the next RBI report." tells nobody what to hold the next count against. The cover's own second line gives it ("More than 1 million … claims were
-    pending at March-end."), and the closing slide sets it beside this month's figure. The follow slide's second line, which says the closing point again, gives way to the plan's own finding → notes (E-690)"""
+    pending at March-end."), and the closing slide sets it beside this month's figure. The follow slide's second line, which says the closing point again, gives way to the plan's own finding
+    where that holds against both its facts, or to the oldest part of the sum → notes (E-690, E-693)"""
     slides, line, notes = spec.get("slides") or [], str(spec.get("closing") or ""), []
     if len(slides) < 5 or not line or not on(slug) or slides[-1].get("type") != "end":
         return notes
@@ -505,14 +557,21 @@ def baseline(slug, spec, wrong, end_wrong):
         new = what and f"The count at {m[4]}: {m[1][0].lower() + m[1][1:]} {what}."
         keep = [*[x for x in v[:v.index(line)]][-1:], line, new]
         for keep in (keep, [line, new]):
-            if new and attempt(spec, n, wrong, lambda s, x=keep: s.update({k: x})):
+            src = {"text": new, "cite": slides[0].get("cite"), "fact": slides[0].get("fact"), "slide": 1}
+            if new and attempt(spec, n, wrong, lambda s, x=keep, c=src: s.update({k: x, "carried": [*(s.get("carried") or []), c]})):
                 notes.append(f"slide {n}: what to watch now has the count to hold the next one against: {new}")
                 break
     end = slides[-1]
-    dek, point = str(end.get("dek") or ""), str((spec.get("insight") if isinstance(spec.get("insight"), dict) else {}).get("line") or "")
-    if dek and point and not re.search(r"\d", point) and claims.stems(dek) & about and AHEAD.search(dek):
-        if attempt(spec, n + 1, end_wrong, lambda s: s.update(dek=point, cta=point)):
-            notes.append(f"slide {n + 1}: its second line said the closing point again, the post's own finding stands there: {point}")
+    dek, src = str(end.get("dek") or ""), articles(slug)
+    if dek and claims.stems(dek) & about and AHEAD.search(dek):
+        point = str((spec.get("insight") if isinstance(spec.get("insight"), dict) else {}).get("line") or "")
+        if point and (why := joined(spec, src, point)):
+            notes.append(f"slide {n + 1}: the plan's own finding is not used, {why[0][1]}: {point}")
+            point = ""
+        for x, what in ((point, "the post's own finding"), (oldest(spec, src), "the one part of the sum to follow")):
+            if x and not re.search(r"\d", x) and attempt(spec, n + 1, end_wrong, lambda s, x=x: s.update(dek=x, cta=x)):
+                notes.append(f"slide {n + 1}: its second line said the closing point again, {what} stands there: {x}")
+                break
     return notes
 
 
@@ -521,7 +580,7 @@ def faults(spec, sources, pack=None, by=None):
     """[(slide, what is wrong)]: lines no render may print. What a figure loses (its year, its measure, whose it is, what it counts) holds the post like a wrong figure does:
     the writer is told, and what is still open after its tries stays open (E-688)"""
     return [(n, x) for n, _, x in scoped(spec, sources)] + dated(spec, sources, pack, by) + [(n, f"“{x[:70]}”: the article says how many were resolved, not that fewer are left") for n, x in fell(spec, sources)] \
-        + [(n, x) for n, *_, x in undated(spec, sources, pack, by)] + unmeasured(spec, sources, pack, by) + swapped(spec, sources, pack, by) + unnamed(spec, sources) + whole_of(spec, sources)
+        + [(n, x) for n, *_, x in undated(spec, sources, pack, by)] + unmeasured(spec, sources, pack, by) + swapped(spec, sources, pack, by) + unnamed(spec, sources) + whole_of(spec, sources) + joined(spec, sources)
 
 
 def attempt(spec, n, wrong, change):

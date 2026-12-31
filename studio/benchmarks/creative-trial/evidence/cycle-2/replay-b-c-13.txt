@@ -1,0 +1,67 @@
+
+===== B, the row fallback 
+  slide 2 as it stands:
+    State-run insurers' motor claims reached 110.3% of premium | Claims alone exceeded premium there in FY26. Yet private insurers lead on another measure. | [{'name': 'State-run, FY22', 'value': '93.2%'}, {'name': 'Private insurers', 'value': 'around 74%', 'change': 'ratio stayed there'}]
+  held for:
+   - slide 2: says more than its fact: 74% is the figure for FY22 and FY26: this line leaves that out
+   - slide 2: says more than its fact: every figure of this post comes from one report: name it here (Reserve Bank of India)
+   - slide 2: says more than its fact: this figure is about all claims of that kind, the other slides are about third-party claims: say so in a few words
+  code: slide 2: a line that says something differs and not what is left out
+  code: slide 2: 74% has its year again: FY22 and FY26
+  code: slide 2: what its figure counts or whose it is stands there again: The Reserve Bank of India’s report counts all motor claims here, not only third-party ones.
+  slide 2 after:
+    State-run insurers' motor claims reached 110.3% of premium | Claims alone exceeded premium there in FY26. The Reserve Bank of India’s report counts all motor claims here, not only third-party ones. | [{'name': 'State-run, FY22', 'value': '93.2%'}, {'name': 'Private insurers, FY22 and FY26', 'value': 'around 74%', 'change': 'ratio stayed there'}]
+  still held for: nothing
+
+===== C, the words by hand 
+  slide 2 as it stands:
+    State-run insurers' motor claims reached 110.3% of premium | This is all motor insurance, in the Reserve Bank of India's report. The other slides are about third-party claims. | [{'name': 'State-run insurers, FY22', 'value': '93.2%'}, {'name': 'Private insurers', 'value': 'about 74%', 'change': 'stayed near that level'}]
+  held for:
+   - slide 2: says more than its fact: 110.3% is the figure for FY26: this line leaves that out
+   - slide 2: says more than its fact: 74% is the figure for FY22 and FY26: this line leaves that out
+  code: slide 2: 110.3% has its year again: FY26
+  code: slide 2: 74% has its year again: FY22 and FY26
+  slide 2 after:
+    State-run insurers' motor claims reached 110.3% of premium in FY26 | This is all motor insurance, in the Reserve Bank of India's report. The other slides are about third-party claims. | [{'name': 'State-run insurers, FY22', 'value': '93.2%'}, {'name': 'Private insurers, FY22 and FY26', 'value': 'about 74%', 'change': 'stayed near that level'}]
+  still held for: nothing
+
+===== CLEAN control 
+  slide 2 as it stands:
+    State-run insurers' motor claims reached 110.3% of premium in FY26 | The Reserve Bank of India's report counts all motor claims here, not only third-party ones. | [{'name': 'State-run insurers, FY22', 'value': '93.2%'}, {'name': 'Private insurers, FY22 and FY26', 'value': 'about 74%'}]
+  held for:
+    nothing
+  slide 2 after:
+    State-run insurers' motor claims reached 110.3% of premium in FY26 | The Reserve Bank of India's report counts all motor claims here, not only third-party ones. | [{'name': 'State-run insurers, FY22', 'value': '93.2%'}, {'name': 'Private insurers, FY22 and FY26', 'value': 'about 74%'}]
+  still held for: nothing
+
+===== CLEAN with only FY26 deleted 
+  slide 2 as it stands:
+    State-run insurers' motor claims reached 110.3% of premium | The Reserve Bank of India's report counts all motor claims here, not only third-party ones. | [{'name': 'State-run insurers, FY22', 'value': '93.2%'}, {'name': 'Private insurers, FY22 and FY26', 'value': 'about 74%'}]
+  held for:
+   - slide 2: says more than its fact: 110.3% is the figure for FY26: this line leaves that out
+  code: slide 2: 110.3% has its year again: FY26
+  slide 2 after:
+    State-run insurers' motor claims reached 110.3% of premium in FY26 | The Reserve Bank of India's report counts all motor claims here, not only third-party ones. | [{'name': 'State-run insurers, FY22', 'value': '93.2%'}, {'name': 'Private insurers, FY22 and FY26', 'value': 'about 74%'}]
+  still held for: nothing
+
+===== owners swapped 
+  slide 2 as it stands:
+    State-run insurers' motor claims reached 110.3% of premium in FY26 | The Reserve Bank of India's report counts all motor claims here, not only third-party ones. | [{'name': 'Private insurers, FY22', 'value': '93.2%'}, {'name': 'State-run insurers, FY22 and FY26', 'value': 'about 74%'}]
+  held for:
+   - slide 2: says more than its fact: “Private insurers, FY22 93.2% ”: 93.2% is the figure of the other group in the article
+   - slide 2: says more than its fact: “State-run insurers, FY22 and FY26 about 74% ”: 74% is the figure of the other group in the article
+  slide 2 after:
+    State-run insurers' motor claims reached 110.3% of premium in FY26 | The Reserve Bank of India's report counts all motor claims here, not only third-party ones. | [{'name': 'Private insurers, FY22', 'value': '93.2%'}, {'name': 'State-run insurers, FY22 and FY26', 'value': 'about 74%'}]
+  still held for: ['slide 2: says more than its fact: “Private insurers, FY22 93.2% ”: 93.2% is the figure of the other group in the article', 'slide 2: says more than its fact: “State-run insurers, FY22 and FY26 about 74% ”: 74% is the figure of the other group in the article']
+  every check: ['“Private insurers, FY22 93.2% ”: 93.2% is the figure of the other group in the article', '“State-run insurers, FY22 and FY26 about 74% ”: 74% is the figure of the other group in the article']
+
+===== years swapped 
+  slide 2 as it stands:
+    State-run insurers' motor claims reached 110.3% of premium in FY22 | The Reserve Bank of India's report counts all motor claims here, not only third-party ones. | [{'name': 'State-run insurers, FY26', 'value': '93.2%'}, {'name': 'Private insurers, FY22 and FY26', 'value': 'about 74%'}]
+  held for:
+   - slide 2: says more than its fact: 110.3% is the figure for FY26: this line leaves that out
+   - slide 2: says more than its fact: 93.2% is the figure for FY22: this line leaves that out
+  slide 2 after:
+    State-run insurers' motor claims reached 110.3% of premium in FY22 | The Reserve Bank of India's report counts all motor claims here, not only third-party ones. | [{'name': 'State-run insurers, FY26', 'value': '93.2%'}, {'name': 'Private insurers, FY22 and FY26', 'value': 'about 74%'}]
+  still held for: ['slide 2: says more than its fact: 110.3% is the figure for FY26: this line leaves that out', 'slide 2: says more than its fact: 93.2% is the figure for FY22: this line leaves that out']
+  every check: ['110.3% is the figure for FY26: this line leaves that out', '93.2% is the figure for FY22: this line leaves that out']
