@@ -2,6 +2,102 @@
  "version": 1,
  "reels": [
   {
+   "slug": "flow-2026-12-31",
+   "title": "Ather Energy spends ₹75.9 of every ₹100 on materials and goods",
+   "angle": "Every ₹100 that comes in gives Ather Energy ₹95.9 from sales and ₹4.1 from other income. Materials and goods take ₹75.9 of that ₹100. Other running costs take ₹11.3, staff ₹7.9, depreciation ₹3.1 and interest ₹1.7, leaving a profit of ₹0.1.",
+   "theme": "flowviz",
+   "captions": "none",
+   "moves": 0,
+   "duration": 11.5,
+   "timing": "loop",
+   "audit": "PASS",
+   "critic": "—",
+   "mp4": "studio/previews/flow-2026-12-31.mp4",
+   "poster": "studio/previews/flow-2026-12-31.jpg",
+   "mb": 1.8,
+   "rendered": "2026-12-31T05:45:57Z",
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+     "main",
+     "B"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": null,
+      "minutes": 0.0
+     },
+     "B": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.1
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 420,
+     "cache_read": 0,
+     "cache_write": 3855,
+     "total": 4277
+    },
+    "minutes": 0.1,
+    "failovers": 1,
+    "finished": "2026-12-31T05:41:23+00:00",
+    "kind": "flowviz"
+   }
+  },
+  {
+   "slug": "flow-2026-12-30",
+   "title": "Hero MotoCorp spends ₹71.2 of each ₹100 on materials and goods",
+   "angle": "Hero MotoCorp takes in ₹100 of sales. It spends ₹71.2 of that on materials and goods. Its operating profit is ₹13.3 for every ₹100.",
+   "theme": "flowviz",
+   "captions": "none",
+   "moves": 0,
+   "duration": 6.25,
+   "timing": "loop",
+   "audit": "PASS",
+   "critic": "—",
+   "mp4": "studio/previews/flow-2026-12-30.mp4",
+   "poster": "studio/previews/flow-2026-12-30.jpg",
+   "mb": 0.4,
+   "rendered": "2026-12-30T05:46:02Z",
+   "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+     "main",
+     "B"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": null,
+      "minutes": 0.0
+     },
+     "B": {
+      "session_pct": 0.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.1
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 406,
+     "cache_read": 0,
+     "cache_write": 3777,
+     "total": 4185
+    },
+    "minutes": 0.1,
+    "failovers": 1,
+    "finished": "2026-12-30T05:42:55+00:00",
+    "kind": "flowviz"
+   }
+  },
+  {
    "slug": "flow-2026-12-29",
    "title": "Swiggy loses ₹11.85 for every ₹100 it brings in",
    "angle": "For every ₹100 that comes in, Swiggy takes in ₹97.30 from sales and ₹2.70 from other income. Materials and goods take ₹44.25, other running costs take ₹54.26, staff takes ₹8.69, and depreciation and interest take ₹4.65. The loss is ₹11.85 per ₹100 that comes in.",
@@ -947,6 +1043,125 @@
   }
  ],
  "carousels": [
+  {
+   "slug": "premarket-2026-12-30",
+   "kind": "carousel",
+   "title": "Dollar index heads for best year since 2015",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/01.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/02.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/03.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/04.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/05.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/06.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/07.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/premarket-2026-12-30/08.jpg",
+     "full": "studio/carousels/premarket-2026-12-30/out/08.png"
+    }
+   ],
+   "caption": "The dollar moved before India’s market opened, and you can see what that means in a bill paid from here.",
+   "rendered": "2026-12-30T03:14:07Z",
+   "created": "2026-12-30T01:52:57Z",
+   "coverOptions": {
+    "poster": "premarket-2026-12-30-cover",
+    "chosen": "c",
+    "why": "The banknote sail says dollar and strength in one glance at phone size, and the small boats show what an index does: compare. The sail is large, sits clear of the words and has one simple movement. Option a is livelier, but it needs a second look before the ribbon reads as the dollar.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The green ribbon leads",
+      "idea": "A dancer in a star-banded top hat sweeps one huge banknote-green ribbon high while shorter coloured ribbons lie slack on the floor: the dollar has the lift, the other currencies wait.",
+      "beats": "Read the figure first, then see the green ribbon in the air, then notice the limp ribbons below it.",
+      "src": "studio/posters/premarket-2026-12-30-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The dollar sails ahead",
+      "idea": "A paper boat with a towering banknote-green sail runs ahead of two smaller paper boats: the dollar has the wind this year and the other currencies follow.",
+      "beats": "The huge green sail reads as money at once, the full belly of the sail says strength, and the small boats behind say compared with whom.",
+      "src": "studio/posters/premarket-2026-12-30-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 1.0,
+    "account": "B",
+    "accounts": [
+     "main",
+     "B"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 0.0,
+      "weekly_pct": null,
+      "minutes": 0.0
+     },
+     "B": {
+      "session_pct": 1.0,
+      "weekly_pct": 1.0,
+      "minutes": 0.9
+     }
+    },
+    "tokens": {
+     "input": 12,
+     "output": 8216,
+     "cache_read": 22272,
+     "cache_write": 39797,
+     "total": 70297
+    },
+    "minutes": 0.9,
+    "failovers": 1,
+    "finished": "2026-12-30T03:14:28+00:00",
+    "kind": "revise",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 2: ‘GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12’ — It sits under a dollar index headline with nothing linking the two, so I could not tell wh",
+    "reader score 3 < 4",
+    "desk: slide 6: Rewrite the dek to say that the US dollar is what softened, because 'a slight dip' can be read as a fall in gold."
+   ]
+  },
   {
    "slug": "evening-2026-12-27-v3",
    "kind": "carousel",

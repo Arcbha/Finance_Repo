@@ -1,0 +1,26 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "slide 2: ‘GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12’ — It sits under a dollar index headline with nothing linking the two, so I could not tell wh",
+    "reader score 3 < 4",
+    "desk: slide 6: Rewrite the dek to say that the US dollar is what softened, because 'a slight dip' can be read as a fall in gold."
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 26.3,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-30/audit.txt": "4c26342fad2ce9628a6cf163b25689265161e9ca6a1026fd3859966dcb618099"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-30/desk.md": "8e6fdde43ab604648d222a2304e457ca88f1a8e7db2d732509f03548c2c76011",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-30/cold-read.json": "b9563daced1bafeca5e64061d423bc4e7ca57574f4565c6f723160d82d9ce27c"
+  },
+  "at": "2026-12-30T03:14:33+00:00",
+  "req": "build-20261230-083130-premarket-2026-12-30",
+  "attempt": "52667533835.1"
+}

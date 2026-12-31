@@ -1,0 +1,31 @@
+{
+ "slug": "premarket-2026-12-30",
+ "export": "f0baec5034c61a40",
+ "defects": [
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12% vs previous close of 25,432.00 for these futures.”: It sits under a dollar index headline with nothing linking the two, so I could not tell why it was there or whether the dollar had affected it."
+  },
+  {
+   "slide": 6,
+   "area": "reader",
+   "what": "“Despite the dollar's strong year, a slight dip helped Indian gold traders' February contract.”: It does not say what dipped, so I had to guess it was the dollar, even though slide 1 says the index rose 0.36%. \"Helped Indian gold traders' February contract\" also does not clearly say that the contrac"
+  },
+  {
+   "slide": 6,
+   "area": "desk",
+   "what": "Rewrite the dek to say that the US dollar is what softened, because 'a slight dip' can be read as a fall in gold."
+  },
+  {
+   "slide": 8,
+   "area": "reader",
+   "what": "“Follow The Rupee Magazine for how exchange shares trade.”: 'Exchange shares' is not explained. I had to guess it means shares of stock exchange companies such as BSE."
+  },
+  {
+   "slide": 8,
+   "area": "reader",
+   "what": "“See how you can read a BSE share move alongside other stocks.”: I could not tell where I am meant to see this or what reading the move alongside other stocks involves. No slide shows how."
+  }
+ ]
+}

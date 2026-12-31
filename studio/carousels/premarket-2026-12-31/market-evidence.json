@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1798106400&period2=1798797600",
+    "date": "2026-12-30",
+    "name": "Nasdaq",
+    "close": "24729.82",
+    "change": "-0.83%"
+  },
+  {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&period1=1798106400&period2=1798797600",
+    "date": "2026-12-30",
+    "name": "S&P 500",
+    "close": "7331.44",
+    "change": "-0.84%"
+  },
+  {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&period1=1798106400&period2=1798797600",
+    "date": "2026-12-30",
+    "name": "Dow Jones",
+    "close": "49962.51",
+    "change": "-0.98%"
+  }
+]

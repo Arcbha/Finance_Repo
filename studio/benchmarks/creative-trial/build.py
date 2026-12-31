@@ -32,9 +32,9 @@ TRIAL = json.loads((HERE / "trial.json").read_text())      # {"slug", "stamp", "
 SLUG = TRIAL["slug"]
 KIND = SLUG.split("-")[0]
 REQUEST = f"build-{TRIAL['stamp']}-{SLUG}"           # a new stamp is an ask to try again, as production's Retry is
-# Archit, 31 December 01:28 IST: up to three trials in one night, $0.60 together, 170,000 tokens a post, nothing paid after 08:00 IST. The night's first
-# trial (Yes Bank) cost $0.194. engine/spend_guard.py approves every paid request against these before it leaves; the targets stay 110,000 and $0.20
-LIMITS = {"usd": 0.40, "night_usd": 0.60, "night_before": 0.194, "tokens": 170_000, "stop": "2026-12-31T08:00:00+05:30", "clips": False}
+# Archit, 1 January 2027 00:26 IST: one test carousel, unpublished, aiming at $0.20 and 110,000 tokens, stopped at $0.40; 170,000 tokens a post stays the ceiling
+# of the brief. engine/spend_guard.py approves every paid request against these before it leaves. The two trials before it have their own account ($0.3364)
+LIMITS = {"usd": 0.40, "night_usd": 0.40, "night_before": 0, "tokens": 170_000, "stop": "2027-01-01T18:00:00+05:30", "clips": False}
 LINK = TRIAL["link"]
 SWITCHES = ("30_creative_approaches", "31_inner_settings", "32_cover_placement", "33_attribution", "34_spare_words", "35_fact_ties", "36_story_surprise", "37_open_direction", "38_deal_words", "39_cover_assessment")
 ROUTING = ROOT / "studio/model-routing.json"
@@ -86,7 +86,7 @@ def slot_free(at=None):
 
 def fresh():
     """a post nobody has started: nothing parked, no post, no receipt of it anywhere"""
-    runs = [k for name in RECEIPTS for k in json.loads((ROOT / name).read_text())["runs"] if SLUG in k]
+    runs = [k for name in books(ROOT) for k in json.loads((ROOT / name).read_text())["runs"] if SLUG in k]
     return not runs and not (HERE / "parked").exists() and not (ROOT / "studio/carousels" / SLUG).exists()
 
 
@@ -124,7 +124,9 @@ def setup(head=None):
     print("ready:", REQUEST)
 
 
-RECEIPTS = ("studio/carousel-usage.json", "studio/model-usage/2026-12.json")
+def books(root):
+    """every receipt book there: a new month has a book of its own, and a post that starts on the last night of one can go on in the next"""
+    return ["studio/carousel-usage.json", *sorted(f"studio/model-usage/{f.name}" for f in (Path(root) / "studio/model-usage").glob("20??-??.json"))]
 
 
 def park(record, n, last):
@@ -154,7 +156,7 @@ def park(record, n, last):
             f.unlink()
     (box / "shelf.json").write_text(json.dumps(back, indent=1) + "\n")
     print("from the shelf:", back)
-    rows = {name: {k: r for k, r in json.loads((record / name).read_text())["runs"].items() if SLUG in k} for name in RECEIPTS}
+    rows = {name: {k: r for k, r in json.loads((record / name).read_text())["runs"].items() if SLUG in k} for name in books(record)}
     (box / "receipts.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
     (box / "ledger.json").write_text(json.dumps(head) + "\n")
     print({k: list(v) for k, v in rows.items()})
@@ -181,7 +183,7 @@ def resume():
         if f.is_file():
             f.write_text(json.dumps({**json.loads(f.read_text()), "status": "waiting"}) + "\n")
     for name, rows in json.loads((box / "receipts.json").read_text()).items():
-        whole = json.loads((ROOT / name).read_text())
+        whole = json.loads((ROOT / name).read_text()) if (ROOT / name).is_file() else {"runs": {}}
         whole["runs"].update(rows)
         (ROOT / name).write_text(json.dumps(whole, indent=1, ensure_ascii=False) + "\n")
     setup(json.loads((box / "ledger.json").read_text()))

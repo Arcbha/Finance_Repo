@@ -22,6 +22,7 @@ import spend_guard as G
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "evening-2099-01-05-v3"
+BOOKS = ("studio/carousel-usage.json", "studio/model-usage/2026-12.json")
 LIM = {"slug": SLUG, "usd": .40, "night_usd": .60, "night_before": .194, "tokens": 170_000, "stop": "2099-01-05T08:00:00+05:30", "clips": True}
 EARLY = datetime(2099, 1, 4, 20, 0, tzinfo=timezone.utc)                    # 01:30 IST
 
@@ -392,7 +393,7 @@ def trial(box, monkeypatch):
 
 
 def test_the_trials_limits_are_the_ones_archit_gave(trial):
-    assert trial.LIMITS == {"usd": .40, "night_usd": .60, "night_before": .194, "tokens": 170_000, "stop": "2026-12-31T08:00:00+05:30", "clips": False}
+    assert trial.LIMITS == {"usd": .40, "night_usd": .40, "night_before": 0, "tokens": 170_000, "stop": "2027-01-01T18:00:00+05:30", "clips": False}
 
 
 def test_a_restart_begins_from_every_earlier_attempt(trial, box, monkeypatch):
@@ -485,7 +486,7 @@ def kept(trial, box, tmp_path_factory, monkeypatch):
     G.hold("seedream", .3)
     shutil.copytree(box / "studio", rec / "repo/studio")
     for base in (rec / "repo", root):
-        for n in trial.RECEIPTS:
+        for n in BOOKS:
             (base / n).parent.mkdir(parents=True, exist_ok=True)
             (base / n).write_text('{"runs": {}}')
     (root / "bookmarks").mkdir()
@@ -527,13 +528,13 @@ def test_an_older_or_broken_book_is_neither_parked_nor_resumed(kept, how):
 def test_a_started_post_never_gets_a_new_book(trial, box, tmp_path, monkeypatch):
     monkeypatch.setattr(trial, "ROOT", box)
     monkeypatch.setattr(trial, "HERE", tmp_path / "trial-folder")
-    for n in trial.RECEIPTS:
+    for n in BOOKS:
         (box / n).parent.mkdir(parents=True, exist_ok=True)
         (box / n).write_text('{"runs": {}}')
     assert trial.fresh()
-    (box / trial.RECEIPTS[0]).write_text(json.dumps({"runs": {f"1-{SLUG}": {}}}))
+    (box / BOOKS[0]).write_text(json.dumps({"runs": {f"1-{SLUG}": {}}}))
     assert not trial.fresh()
-    (box / trial.RECEIPTS[0]).write_text('{"runs": {}}')
+    (box / BOOKS[0]).write_text('{"runs": {}}')
     (tmp_path / "trial-folder/parked").mkdir(parents=True)
     assert not trial.fresh()
 
@@ -752,3 +753,13 @@ def test_the_workflow_reaches_no_provider_before_the_slot_is_asked():
     first = next(i for i, s in enumerate(steps) if "build.py" in s)
     assert "build.py setup" in steps[first] and "continue-on-error" not in steps[first]
     assert not any(k in s for s in steps[:first] for k in ("DEEPSEEK_API_KEY", "SEEDANCE_API_KEYS", "CLAUDE_TOKEN", "OAUTH_SECRET"))
+
+
+def test_a_post_that_goes_on_in_a_new_year_keeps_what_it_cost(kept):
+    """E-706: only December's receipt book was parked, so a trial of 1 January would have lost its receipts on the second machine"""
+    trial, rec, here, root, old, head = kept
+    (rec / "repo/studio/model-usage/2027-01.json").write_text(json.dumps({"version": 1, "runs": {f"1-{SLUG}": {"usd": .02}, "1-other": {}}}))
+    trial.park(rec, str(head["n"]), head["h"])
+    trial.resume()
+    assert json.loads((root / "studio/model-usage/2027-01.json").read_text())["runs"] == {f"1-{SLUG}": {"usd": .02}}
+    assert not trial.fresh()

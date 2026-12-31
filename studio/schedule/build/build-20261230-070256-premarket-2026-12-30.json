@@ -1,0 +1,339 @@
+{
+  "slug": "premarket-2026-12-30",
+  "kind": "premarket",
+  "note": "",
+  "item": "2026-12-30-premarket",
+  "prefer": "main",
+  "added": "2026-12-30T07:02:56+05:30",
+  "status": "done",
+  "by": "scheduler",
+  "kicked_at": "2026-12-30T07:02:57+05:30",
+  "started": "2026-12-30T07:21:19+05:30",
+  "attempts": 1,
+  "provider": "studio",
+  "verdict": "CHOOSE",
+  "summary": "Choose a cover in Studio to continue.",
+  "coordinator_used": "planner+flash",
+  "coordinator_note": "Planner controller directed the run; DeepSeek Flash did the work.",
+  "finished": "2026-12-30T07:30:40+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "B",
+    "accounts": [
+      "main",
+      "B"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": null,
+        "minutes": 0.0
+      },
+      "B": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 1.6
+      }
+    },
+    "tokens": {
+      "input": 2,
+      "output": 11246,
+      "cache_read": 0,
+      "cache_write": 16065,
+      "total": 27313
+    },
+    "minutes": 1.6,
+    "failovers": 1,
+    "finished": "2026-12-30T01:57:26+00:00",
+    "kind": "premarket"
+  },
+  "cost_note": [
+    "Whole post, every run so far: 1 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 5 DeepSeek request(s) · 18,888 tokens · about $0.004",
+    "Whole post, every run so far — premarket-2026-12-30: DeepSeek $0.004 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "premarket-2026-12-30",
+    "run": "build-20261230-070256-premarket-2026-12-30",
+    "steps": 18,
+    "first_pass": 18,
+    "first_steps": 18,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [
+      "regression: creative 2.0 % vs median 1 % of 7 comparable editions"
+    ],
+    "providers": {
+      "deepseek": {
+        "calls": 5,
+        "tokens": 18888,
+        "pct": 0.0,
+        "usd": 0.01,
+        "unread": 0
+      },
+      "codex": {
+        "calls": 2,
+        "tokens": 36374,
+        "pct": 1.0,
+        "usd": 0.0,
+        "unread": 1
+      },
+      "claude": {
+        "calls": 2,
+        "tokens": 27313,
+        "pct": 2.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedream": {
+        "calls": 2,
+        "tokens": 16000,
+        "pct": 0.0,
+        "usd": 0.048,
+        "unread": 0
+      }
+    },
+    "call_seconds": 168,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.058,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 18888,
+        "claude tokens": 27313,
+        "claude session %": 2.0,
+        "codex tokens": 36374,
+        "codex session %": 1.0,
+        "seedream tokens": 16000
+      },
+      "estimated": {
+        "deepseek USD": 0.01,
+        "seedream USD": 0.048
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "claude-other 1 metered, 0 in stage records ✗ · deepseek 5 = 5 · opus 1 = 1 · seedream 2 = 2 · sol 2 = 2"
+  },
+  "post_total": {
+    "runs": 1,
+    "test_runs": 0,
+    "finished": false,
+    "phases": {
+      "first-build": 1
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "claude-other": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1
+      },
+      "claude": {
+        "calls": 2,
+        "requests": 2,
+        "turns": 2,
+        "tokens": 27313,
+        "session_pct": 2.0
+      },
+      "opus": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 27313,
+        "session_pct": 2.0
+      },
+      "sol": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 36374
+      },
+      "codex": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 36374,
+        "session_pct": 1.0,
+        "not_read": 1
+      },
+      "deepseek": {
+        "requests": 5,
+        "tokens": 18888,
+        "usd": 0.01
+      },
+      "seedream": {
+        "calls": 2,
+        "tokens": 16000,
+        "usd": 0.048
+      }
+    },
+    "over_target": []
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        8,
+        8
+      ],
+      "first_pass_rate": 1.0,
+      "tokens": 82575,
+      "models": {
+        "claude-other": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 27313,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 16065,
+          "output": 11246
+        },
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 36374,
+          "input": 15378,
+          "cache_read": 18432,
+          "cache_write": 0,
+          "output": 2564
+        },
+        "deepseek": {
+          "calls": 5,
+          "requests": 5,
+          "tokens": 18888,
+          "input": 12166,
+          "cache_read": 2048,
+          "cache_write": 0,
+          "output": 4674
+        }
+      },
+      "stages": {
+        "readiness": {
+          "deepseek": 39
+        },
+        "facts": {
+          "deepseek": 10724
+        },
+        "plan": {
+          "sol": 36374
+        },
+        "slides": {
+          "deepseek": 8125
+        },
+        "creative": {
+          "opus": 27313
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0519,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 1
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        8,
+        8
+      ],
+      "first_pass_rate": 1.0,
+      "tokens": 82575,
+      "models": {
+        "claude-other": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 0,
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0
+        },
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 27313,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 16065,
+          "output": 11246
+        },
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 36374,
+          "input": 15378,
+          "cache_read": 18432,
+          "cache_write": 0,
+          "output": 2564
+        },
+        "deepseek": {
+          "calls": 5,
+          "requests": 5,
+          "tokens": 18888,
+          "input": 12166,
+          "cache_read": 2048,
+          "cache_write": 0,
+          "output": 4674
+        }
+      },
+      "stages": {
+        "readiness": {
+          "deepseek": 39
+        },
+        "facts": {
+          "deepseek": 10724
+        },
+        "plan": {
+          "sol": 36374
+        },
+        "slides": {
+          "deepseek": 8125
+        },
+        "creative": {
+          "opus": 27313
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0519,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 1
+    }
+  }
+}

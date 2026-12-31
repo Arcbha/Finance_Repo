@@ -382,3 +382,7 @@
 {"at": "2026-12-27T10:23:30+00:00", "kind": "evening", "slug": "evening-2026-12-27-v4", "account": "B", "accounts": ["main", "B"], "session_pct": 1.0, "weekly_pct": 0.0, "tokens": 34751, "minutes": 1.7, "status": "failed"}
 {"at": "2026-12-28T05:45:28+00:00", "kind": "flowviz", "slug": "flow-2026-12-28", "account": "B", "accounts": ["main", "B"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 4420, "minutes": 0.1, "status": "done"}
 {"at": "2026-12-29T05:45:12+00:00", "kind": "flowviz", "slug": "flow-2026-12-29", "account": "B", "accounts": ["main", "B"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 4485, "minutes": 0.1, "status": "done"}
+{"at": "2026-12-30T01:57:26+00:00", "kind": "premarket", "slug": "premarket-2026-12-30", "account": "B", "accounts": ["main", "B"], "session_pct": 2.0, "weekly_pct": 0.0, "tokens": 27313, "minutes": 1.6, "status": "done"}
+{"at": "2026-12-30T03:14:28+00:00", "kind": "revise", "slug": "premarket-2026-12-30", "account": "B", "accounts": ["main", "B"], "session_pct": 1.0, "weekly_pct": 1.0, "tokens": 70297, "minutes": 0.9, "status": "failed"}
+{"at": "2026-12-30T05:42:55+00:00", "kind": "flowviz", "slug": "flow-2026-12-30", "account": "B", "accounts": ["main", "B"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 4185, "minutes": 0.1, "status": "done"}
+{"at": "2026-12-31T05:41:23+00:00", "kind": "flowviz", "slug": "flow-2026-12-31", "account": "B", "accounts": ["main", "B"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 4277, "minutes": 0.1, "status": "done"}

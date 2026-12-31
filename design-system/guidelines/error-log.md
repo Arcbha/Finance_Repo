@@ -4569,3 +4569,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: "Institutional investors received the money, ₹2,500 crore." could pass on an article that only gives them the shares.
 - Cause: the match for "received" ended at the verb, so what was received was lost and one receipt proved both.
 - Rule: the first thing named after the act (shares, or money) is bound to its receiver, active and passive; a line about money needs a receipt of money and one about shares a receipt of shares. When the article does not name the thing, it proves neither. Check: engine/status_words.py thing, passed, receivers, of_receivers; engine/test_status_words.py with slides20.py.
+
+## E-706 · 2027-01-01 · A trial that starts in a new year would have lost its receipts at the second machine
+- Symptom: found before a start, nothing lost: build.py parked and searched only studio/model-usage/2026-12.json.
+- Cause: the month was written into the code; production writes one receipt book a month.
+- Rule: every receipt book there is read, parked and put back. Check: studio/benchmarks/creative-trial/build.py books, engine/test_spend_guard.py.

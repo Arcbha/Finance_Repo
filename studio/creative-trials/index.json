@@ -1,0 +1,1098 @@
+{
+ "version": 1,
+ "trials": [
+  {
+   "slug": "demo-2026-12-31-v2",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: accident claims with words rewritten by hand",
+   "subject": "Insurance",
+   "when": "Drawn 31 December 2026",
+   "finished": "2026-12-31T08:31+05:30",
+   "certified": false,
+   "certification": "Uncertified. A demonstration: the words were rewritten by hand, not by the engine, and no reader, desk or freshness review has seen it. The insurance trial of 31 December stays as it was built.",
+   "editorial": "What changed: the oldest claims now come second, the 110.3% is told as a ratio and not as money paid, the two shares say which claims they belong to, and slide 7 no longer reads as a fall in the backlog. The corrected engine keeps the helmet and the height marks on slide 2, and the end of the strip on slide 5. The pictures are the ones the trial bought. Slide 6 shows four people against a longer row: only the four is a count. Every figure comes from one article about the Reserve Bank of India’s report.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "The same cover as the trial",
+     "src": "demo-2026-12-31-v2/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "As in the insurance trial. No new picture was made or bought.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2026-12-31-v2/grid.jpg"
+  },
+  {
+   "slug": "evening-2026-12-30-v3",
+   "kind": "Fresh trial",
+   "title": "₹91,927 crore held for pending road accident claims",
+   "subject": "Insurance",
+   "when": "Built 31 December 2026",
+   "finished": "2026-12-31T07:24+05:30",
+   "certified": false,
+   "certification": "Uncertified. The review never ran: the build stopped at a layout check on slide 6, before any reader, desk or freshness review. Known factual errors, listed below. Not for publishing.",
+   "editorial": "The words have known errors. Slide 2 says insurers “paid” more than premium, but the source compares claims with the premium earned. Slide 5 gives 25.8% and 20% without saying they are the share of claims older than five years, and says “the report says” where the report only suggests. Slides 2 and 5 each announce a difference without naming it. Pictures: slide 2 lost the end of its red strip, slide 5 lost its helmet, and slide 6 has a four-line label. Every figure comes from one article about the Reserve Bank of India’s report.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "Two relatives wait on a tribunal bench. A helmet and a tied case file fill the place between them",
+     "src": "evening-2026-12-30-v3/cover-a.jpg"
+    },
+    {
+     "id": "c",
+     "chosen": false,
+     "idea": "A damaged car was to stand past its painted line, as claims passed the premium. The picture shows it inside the line, so it says the opposite",
+     "src": "evening-2026-12-30-v3/cover-c.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "Clear on the chosen cover: two people seen from behind with a space between them. The setting, the people and the helmet are its own. The other slides borrow nothing from the saved artwork.",
+   "references": [
+    {
+     "id": "20261207-172447-shots-19",
+     "src": "bookmarks/20261207-172447-shots-19/01.jpg",
+     "verdict": "Seen on the chosen cover",
+     "what": "two people from behind and the space between them"
+    },
+    {
+     "id": "20261130-173110-shots-21",
+     "src": "bookmarks/20261130-173110-shots-21/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-33",
+     "src": "bookmarks/20261130-173110-shots-33/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261126-205945-shots",
+     "src": "bookmarks/20261126-205945-shots/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-27",
+     "src": "bookmarks/20261207-172447-shots-27/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-16",
+     "src": "bookmarks/20261207-172447-shots-16/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 83120,
+    "target_tokens": 110000,
+    "usd": 0.142,
+    "target_usd": 0.2,
+    "runs": 2,
+    "attempts": [
+     {
+      "at": "31 Dec 05:41",
+      "ended": "stopped at the headline check of the unused cover",
+      "tokens": 83120,
+      "usd": 0.002
+     },
+     {
+      "at": "07:10",
+      "ended": "all pictures bought and slides made, stopped at a four-line label before the review",
+      "tokens": 0,
+      "usd": 0.14
+     }
+    ]
+   },
+   "grid": "evening-2026-12-30-v3/grid.jpg"
+  },
+  {
+   "slug": "demo-2026-12-31",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: Yes Bank with words rewritten by hand",
+   "subject": "Banking",
+   "when": "Drawn 31 December 2026",
+   "finished": "2026-12-31T03:50+05:30",
+   "certified": false,
+   "certification": "Not certified. A demonstration: the words were rewritten by hand, not by the engine. It never went through the reader, desk or freshness review. Pictures, layout and colours are those of the Yes Bank trial of 30 December, which stays as it was built.",
+   "editorial": "What changed: the cover and slide 2 now say the deal still needs approvals, slide 4 calls the new net worth pro forma, and slide 5 says the 26% is one cap for the whole open offer, whose price is separate from the ₹22.1 issue price. Slide 6 shows three violet chairs of five: that split is only an illustration, since the source says no more than a majority of the directors. Every figure rests on one article. Whether the engine can write this well by itself is not shown.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "A woman reaches for a bar and stops just short. Same picture as the trial, with the line under the headline rewritten",
+     "src": "demo-2026-12-31/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "As in the Yes Bank trial. No new picture was made or bought.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2026-12-31/grid.jpg"
+  },
+  {
+   "slug": "evening-2026-12-30-v2",
+   "kind": "Fresh trial",
+   "title": "Yes Bank stock closes below deal price",
+   "subject": "Banking",
+   "when": "Built 30 December 2026",
+   "finished": "2026-12-30T22:56+05:30",
+   "certified": false,
+   "certification": "Not certified. The engine checks and the freshness review passed and the blind reader understood 4 of 5 with no question left, but the desk still asks for new words on slides 3 and 4. Building stopped there to stay inside the token limit.",
+   "editorial": "The strongest looking trial so far, but not ready to publish. No slide says that the deal still needs regulatory and shareholder approvals, the cover says SMBC will buy as if it were settled, slide 6 says one thing twice, and slides 2 and 4 give the same money in rupees and in dollars.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v2/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "A woman reaches for a bar and stops just short: the stock closed just under the deal price",
+     "src": "evening-2026-12-30-v2/cover-a.jpg"
+    },
+    {
+     "id": "c",
+     "chosen": false,
+     "idea": "Violet silk covers most of a cash box, its ends still untied: majority ownership is approved, not finished",
+     "src": "evening-2026-12-30-v2/cover-c.jpg"
+    }
+   ],
+   "corrections": [
+    {
+     "slide": 3,
+     "why": "The first picture had both posts touching the bar. The point is that one stops short, so one new picture was bought.",
+     "src": "evening-2026-12-30-v2/fix-3.jpg"
+    }
+   ],
+   "influence": "Clear on both covers and on slide 4, which borrows banknote engraving. The chosen one takes one black figure on a single strong colour with a large dotted shape behind it, and tells its own story with it.",
+   "references": [
+    {
+     "id": "20261128-191440-shots-20",
+     "src": "bookmarks/20261128-191440-shots-20/01.jpg",
+     "verdict": "Seen on the chosen cover",
+     "what": "one solid black figure on a single colour, large dotted shape behind"
+    },
+    {
+     "id": "20261128-191440-shots-49",
+     "src": "bookmarks/20261128-191440-shots-49/01.jpg",
+     "verdict": "Only on the unused cover",
+     "what": "light falling across plain cloth"
+    },
+    {
+     "id": "20261128-191440-shots-30",
+     "src": "bookmarks/20261128-191440-shots-30/01.jpg",
+     "verdict": "Seen on slide 4",
+     "what": "an object drawn only in banknote lines"
+    },
+    {
+     "id": "20261130-173110-shots-07",
+     "src": "bookmarks/20261130-173110-shots-07/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-39",
+     "src": "bookmarks/20261130-173110-shots-39/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261128-191440-shots-17",
+     "src": "bookmarks/20261128-191440-shots-17/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 159487,
+    "target_tokens": 110000,
+    "usd": 0.194,
+    "target_usd": 0.2,
+    "runs": 5,
+    "attempts": [
+     {
+      "at": "30 Dec 21:10",
+      "ended": "all slides made, stopped by a check that miscounted earlier trials",
+      "tokens": 68508,
+      "usd": 0.131
+     },
+     {
+      "at": "21:48",
+      "ended": "needed repair after the review; the moving cover was refused",
+      "tokens": 47366,
+      "usd": 0.045
+     },
+     {
+      "at": "22:16",
+      "ended": "the repair was undone by one refused line",
+      "tokens": 894,
+      "usd": 0.018
+     },
+     {
+      "at": "22:38",
+      "ended": "reader passed it, desk asked for clearer lines",
+      "tokens": 26101,
+      "usd": 0
+     },
+     {
+      "at": "22:56",
+      "ended": "desk asked for new words again, stopped at the limit",
+      "tokens": 16618,
+      "usd": 0
+     }
+    ]
+   },
+   "grid": "evening-2026-12-30-v2/grid.jpg"
+  },
+  {
+   "slug": "demo-2026-12-30-v4",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: basmati export revenue may rise",
+   "subject": "Basmati",
+   "when": "Drawn 30 December 2026",
+   "finished": "2026-12-30T18:43+05:30",
+   "certified": false,
+   "certification": "A demonstration, not a finished post: no model chose these pictures, and it never went through the reader, desk or publishing checks. The words are those of the earlier trial.",
+   "editorial": "The ring box was bought for the earlier trial and not used there. Slide 3 is dim: the strait is hard to make out behind the words.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v4/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v4/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v4/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v4/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v4/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v4/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v4/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v4/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "demo",
+     "chosen": true,
+     "idea": "One grain of rice in a ring box: each tonne is worth more",
+     "src": "demo-2026-12-30-v4/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "No saved artwork was used. The pictures were picked by hand from archives and earlier purchases.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2026-12-30-v4/grid.jpg"
+  },
+  {
+   "slug": "demo-2026-12-30-v3",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: long-term gains tax up, short-term down",
+   "subject": "Tax",
+   "when": "Drawn 30 December 2026",
+   "finished": "2026-12-30T18:42+05:30",
+   "certified": false,
+   "certification": "A demonstration, not a finished post: no model chose these pictures, and it never went through the reader, desk or publishing checks. The words are those of the earlier trial, with five corrections: one rupee unit, the two cutoff dates and the listed-shares rule.",
+   "editorial": "The clearest metaphor of the four, and the only cover that is not a photo. Its headline stands where the airports headline stands.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v3/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v3/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v3/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v3/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v3/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v3/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v3/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v3/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "demo",
+     "chosen": true,
+     "idea": "Two children on a see-saw, one up and one down: an oil painting from the Cleveland Museum of Art",
+     "src": "demo-2026-12-30-v3/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "No saved artwork was used. The pictures were picked by hand from archives and earlier purchases.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2026-12-30-v3/grid.jpg"
+  },
+  {
+   "slug": "demo-2026-12-30-v2",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: bank fraud cases fall, the amount climbs",
+   "subject": "Banking",
+   "when": "Drawn 30 December 2026",
+   "finished": "2026-12-30T18:41+05:30",
+   "certified": false,
+   "certification": "A demonstration, not a finished post: no model chose these pictures, and it never went through the reader, desk or publishing checks. The words are those of the earlier trial.",
+   "editorial": "Strongest palette of the four. Slides 2 and 3 are both stepped bars, one after the other.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v2/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v2/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v2/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v2/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v2/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v2/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v2/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30-v2/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "demo",
+     "chosen": true,
+     "idea": "The worn dial of an old bank safe, close enough to touch",
+     "src": "demo-2026-12-30-v2/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "No saved artwork was used. The pictures were picked by hand from archives and earlier purchases.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2026-12-30-v2/grid.jpg"
+  },
+  {
+   "slug": "demo-2026-12-30",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: airports without flights",
+   "subject": "Airports",
+   "when": "Drawn 30 December 2026",
+   "finished": "2026-12-30T18:40+05:30",
+   "certified": false,
+   "certification": "A demonstration, not a finished post: no model chose these pictures, and it never went through the reader, desk or publishing checks. The words are those of the earlier trial.",
+   "editorial": "Never publish: the runway on the cover is in Florida, not India. It only shows how the page would look with a real photo of one of the 18 airports.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2026-12-30/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-30/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "demo",
+     "chosen": true,
+     "idea": "One long empty runway under an open sky",
+     "src": "demo-2026-12-30/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "No saved artwork was used. The pictures were picked by hand from archives and earlier purchases.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2026-12-30/grid.jpg"
+  },
+  {
+   "slug": "midday-2026-12-30-v2",
+   "title": "Long-term gains tax hits a high as short-term falls",
+   "subject": "Tax and investors",
+   "when": "Built 30 December 2026",
+   "finished": "2026-12-30T07:25+05:30",
+   "certified": false,
+   "certification": "All engine checks and the desk review passed, but the blind reader understood only 3 of 5 because of one line on slide 3. It was not certified.",
+   "editorial": "The best explainer of the three, not ready untouched. Trillion beside crore hides that collections grew almost tenfold, and the long boat on the cover should stand above the mark.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2026-12-30-v2/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "c",
+     "chosen": true,
+     "idea": "Two chambers of one canal lock, a long boat and a short one",
+     "src": "midday-2026-12-30-v2/cover-c.jpg"
+    },
+    {
+     "id": "a",
+     "chosen": false,
+     "idea": "Two paper trees with baskets",
+     "src": "midday-2026-12-30-v2/cover-a.jpg"
+    }
+   ],
+   "film": {
+    "used": false,
+    "note": "Refused: only 2.7% of the frame moved, where 6% is asked. A free second cut failed too, so the cover stayed a still.",
+    "src": "midday-2026-12-30-v2/clip.mp4"
+   },
+   "corrections": [
+    {
+     "slide": 3,
+     "why": "One correction was bought. It repeated the fault: both boats still stand in front of the gate.",
+     "src": "midday-2026-12-30-v2/fix-3.jpg"
+    }
+   ],
+   "influence": "None is visible in the finished post. One was used on the cover that was not chosen.",
+   "references": [
+    {
+     "id": "20261128-191440-shots-25",
+     "src": "bookmarks/20261128-191440-shots-25/01.jpg",
+     "verdict": "Only on the unused cover",
+     "what": "paper craft, side light, faint grid"
+    },
+    {
+     "id": "20261130-173110-shots-41",
+     "src": "bookmarks/20261130-173110-shots-41/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261128-191440-shots-39",
+     "src": "bookmarks/20261128-191440-shots-39/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-20",
+     "src": "bookmarks/20261207-172447-shots-20/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-03",
+     "src": "bookmarks/20261130-173110-shots-03/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261128-191440-shots-03",
+     "src": "bookmarks/20261128-191440-shots-03/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 152922,
+    "target_tokens": 110000,
+    "usd": 0.205,
+    "target_usd": 0.2,
+    "runs": 8,
+    "attempts": [
+     {
+      "at": "30 Dec 05:49",
+      "ended": "wrong edition name, stopped at the facts",
+      "tokens": 0,
+      "usd": 0
+     },
+     {
+      "at": "05:59",
+      "ended": "stopped at the plan",
+      "tokens": 24727,
+      "usd": 0.001
+     },
+     {
+      "at": "06:09",
+      "ended": "stopped at the headline of slide 7",
+      "tokens": 9704,
+      "usd": 0.002
+     },
+     {
+      "at": "06:18",
+      "ended": "needed repair after the review",
+      "tokens": 90640,
+      "usd": 0.203
+     },
+     {
+      "at": "06:40",
+      "ended": "refused before the build",
+      "tokens": 0,
+      "usd": 0
+     },
+     {
+      "at": "06:48",
+      "ended": "held back for the 7:00 edition",
+      "tokens": 0,
+      "usd": 0
+     },
+     {
+      "at": "07:07",
+      "ended": "one look, still 3 of 5",
+      "tokens": 13177,
+      "usd": 0
+     },
+     {
+      "at": "07:19",
+      "ended": "last look, still 3 of 5",
+      "tokens": 14674,
+      "usd": 0
+     }
+    ]
+   },
+   "grid": "midday-2026-12-30-v2/grid.jpg"
+  },
+  {
+   "slug": "evening-2026-12-29-v4",
+   "title": "Bank fraud cases fall, the amount climbs",
+   "subject": "Banking",
+   "when": "Built 30 December 2026",
+   "finished": "2026-12-30T03:57+05:30",
+   "certified": true,
+   "certification": "All engine checks passed with a moving cover, the blind reader understood 5 of 5, and the desk review passed.",
+   "editorial": "Close to ready. Slide 6 draws the average fraud case without saying so, the picture on slide 5 is cut, and no slide says that a reported amount is not a loss.",
+   "slides": [
+    {
+     "type": "video",
+     "src": "evening-2026-12-29-v4/01.mp4",
+     "poster": "evening-2026-12-29-v4/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v4/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "c",
+     "chosen": true,
+     "idea": "One enormous old case beside two small ones, as first set, with a box behind the headline",
+     "src": "evening-2026-12-29-v4/cover-c.jpg"
+    },
+    {
+     "id": "a",
+     "chosen": false,
+     "idea": "A torch finds one swollen old file on a shelf",
+     "src": "evening-2026-12-29-v4/cover-a.jpg"
+    }
+   ],
+   "film": {
+    "used": true,
+    "note": "Accepted at the first try: the door swings and light moves over the files.",
+    "src": "evening-2026-12-29-v4/clip.mp4"
+   },
+   "corrections": [
+    {
+     "slide": 5,
+     "why": "The review found one card where two on either side of a divide were ordered, and bought one correction.",
+     "src": "evening-2026-12-29-v4/fix-5.jpg"
+    }
+   ],
+   "influence": "None is visible in the finished post. One was used on the cover that was not chosen.",
+   "references": [
+    {
+     "id": "20261130-173110-shots-25",
+     "src": "bookmarks/20261130-173110-shots-25/01.jpg",
+     "verdict": "Only on the unused cover",
+     "what": "diagonal beam of light, upright bars"
+    },
+    {
+     "id": "20261128-191440-shots-07",
+     "src": "bookmarks/20261128-191440-shots-07/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-28",
+     "src": "bookmarks/20261207-172447-shots-28/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-22",
+     "src": "bookmarks/20261207-172447-shots-22/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-36",
+     "src": "bookmarks/20261130-173110-shots-36/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-20",
+     "src": "bookmarks/20261207-172447-shots-20/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 125103,
+    "target_tokens": 110000,
+    "usd": 0.221,
+    "target_usd": 0.2,
+    "runs": 5,
+    "attempts": [
+     {
+      "at": "30 Dec 02:12",
+      "ended": "stopped at the plan",
+      "tokens": 26693,
+      "usd": 0.001
+     },
+     {
+      "at": "02:31",
+      "ended": "stopped at the first drawing",
+      "tokens": 36835,
+      "usd": 0.14
+     },
+     {
+      "at": "03:07",
+      "ended": "needed repair after the review",
+      "tokens": 51039,
+      "usd": 0.081
+     },
+     {
+      "at": "03:31",
+      "ended": "stopped: the finished slides were not carried over",
+      "tokens": 0,
+      "usd": 0
+     },
+     {
+      "at": "03:47",
+      "ended": "certified",
+      "tokens": 10536,
+      "usd": 0
+     }
+    ]
+   },
+   "grid": "evening-2026-12-29-v4/grid.jpg"
+  },
+  {
+   "slug": "evening-2026-12-29-v3",
+   "title": "Airports built under UDAN that have no scheduled flights",
+   "subject": "Infrastructure",
+   "when": "Built 29 to 30 December 2026",
+   "finished": "2026-12-30T01:31+05:30",
+   "certified": true,
+   "certification": "All engine checks passed, the blind reader understood 5 of 5, and the desk review passed.",
+   "editorial": "Not ready untouched. Slides 1 to 3 repeat the same two figures, slide 4 shows two empty seats where four were ordered, and the runways on slide 6 read as blue tiles.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-29-v3/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "A marshaller signals on an empty runway",
+     "src": "evening-2026-12-29-v3/cover-a.jpg"
+    },
+    {
+     "id": "c",
+     "chosen": false,
+     "idea": "Boarding stairs that open onto empty sky",
+     "src": "evening-2026-12-29-v3/cover-c.jpg"
+    }
+   ],
+   "film": {
+    "used": false,
+    "note": "Refused: only 4.7% of the frame moved, where 6% is asked. The cover stayed a still.",
+    "src": "evening-2026-12-29-v3/clip.mp4"
+   },
+   "corrections": [],
+   "influence": "One of six was used. The chosen cover took its wide scene, its lone figure and its print texture from a saved artwork.",
+   "references": [
+    {
+     "id": "20261128-191440-shots-38",
+     "src": "bookmarks/20261128-191440-shots-38/01.jpg",
+     "verdict": "Clearly used",
+     "what": "wide open scene, a figure looking across it, print texture"
+    },
+    {
+     "id": "20261207-172447-shots-20",
+     "src": "bookmarks/20261207-172447-shots-20/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-21",
+     "src": "bookmarks/20261207-172447-shots-21/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-31",
+     "src": "bookmarks/20261207-172447-shots-31/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-02",
+     "src": "bookmarks/20261130-173110-shots-02/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-23",
+     "src": "bookmarks/20261130-173110-shots-23/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 104661,
+    "target_tokens": 110000,
+    "usd": 0.187,
+    "target_usd": 0.2,
+    "runs": 5,
+    "attempts": [
+     {
+      "at": "29 Dec 23:16",
+      "ended": "stopped at the check of the creative answer",
+      "tokens": 60341,
+      "usd": 0.002
+     },
+     {
+      "at": "23:43",
+      "ended": "stopped at the spacing of the cover",
+      "tokens": 0,
+      "usd": 0.048
+     },
+     {
+      "at": "30 Dec 00:12",
+      "ended": "stopped at the spacing of slide 3",
+      "tokens": 0,
+      "usd": 0.092
+     },
+     {
+      "at": "00:43",
+      "ended": "stopped after the review",
+      "tokens": 34323,
+      "usd": 0.045
+     },
+     {
+      "at": "01:24",
+      "ended": "certified",
+      "tokens": 9997,
+      "usd": 0
+     }
+    ]
+   },
+   "grid": "evening-2026-12-29-v3/grid.jpg"
+  }
+ ]
+}

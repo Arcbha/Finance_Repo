@@ -6,13 +6,18 @@
       "stage": "start",
       "at": "2026-12-27T04:09:52Z",
       "note": "/evening 2026-12-27"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-30T01:22:57Z",
+      "note": "stale: dated 2026-12-27, more than 3 days old, left open at start"
     }
   ],
   "command": "/evening 2026-12-27",
   "pipeline": "carousel",
-  "status": "open",
+  "status": "dead",
   "stage": "start",
-  "updated": "2026-12-27T04:09:52Z",
+  "updated": "2026-12-30T01:22:57Z",
   "branch": "main",
   "where": "github",
   "cost": {
@@ -48,5 +53,6 @@
     "kind": "evening",
     "total_pct": 3.0,
     "runs": 2
-  }
+  },
+  "dead_why": "stale: dated 2026-12-27, more than 3 days old, left open at start"
 }
