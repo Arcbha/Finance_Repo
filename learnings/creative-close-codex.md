@@ -233,3 +233,13 @@ COPY. Confirmation versus receipt passes offline. Reviewed diff, corrected label
 One material gap in the same transfer check. I isolated CAME_IN and matched “Institutional investors received the shares” and “Institutional investors received the money”. Both matches end at “received”. The object is only in a lookahead, so receivers() loses it. The mismatch guard also permits a money claim against share evidence on this path. U3 substitutes the fact for missing size before proving this distinction. This is a matcher probe, not a full engine run.
 
 Capture the transferred object and bind it to its recipient in both directions. Hold ambiguous assignments. Replay the saved Urban Company fact with active and passive paraphrases, including “The shares were received by institutional investors”. Keep ₹2,500 crore in every candidate so size substitution cannot mask the result. Accept company receiving cash and investors receiving shares, reject the reverse. Show direct validator and final retry or fallback results, misses and false alarms. Return VERIFY offline only. No paid work or publication.
+
+## VERIFY · Revision 20 · CLOSED
+
+Engine 6ad7c81cc356854a7132889a5051e24d19290e60. Offline review and Studio archive only. Main 120b1ea8c10ae085243e86ed6a76c420c70b295d unchanged. Prior Studio verification stands for three originals, two fresh drafts and six demos. Only airports and fraud carry engine certificates. No publication indicated. Two cycles, $0.3364 reported including retries. No further paid work, activation or publication authorised.
+
+COPY offline PASS for the outstanding transfer check. Inspected diff, tests, saved Urban Company source, reordered scripted retries and four fixed-layout renders. The company raised ₹2,500 crore and investors received shares. Reversed active and passive answers failed with the amount present. C2 flagged the bad plan before retry and blocked output after three scripted attempts. Final set caught 16/16 with 0/12 false alarms after two initial false alarms. Two older year controls remain held. Suite 3,541 passed, one skipped as reported, not rerun.
+
+VISUAL offline PASS retained. All four examples fit. C5 states both sides most clearly. The generic headline and record-price line leave the reader to connect the facts. Handwritten inputs do not establish live gains in hooks, progression or endings. Vocabulary coverage, multiple objects, live planner and writer, independent art review and motion remain unproven. Keep concept scoring observational.
+
+Editorial HOLD remains on Yes Bank and insurance. Preserve original errors and demo labels. Engine changes remain on the branch. No production clearance.
