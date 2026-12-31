@@ -261,3 +261,13 @@ VISUAL HOLD. First contact sheet and both covers reviewed. Observational scores 
 COPY HOLD. S2 printed markup after 44.9%. Preserve November app shares separately from the undated 76.81% combined figure. S4 needs “UPI processed 24.7 billion payments in November” and an explicit 30% share by count, never a transaction limit. S4–7 repeat. Continuation reader still lost the referent on S6 and purpose on S7. Explain concentration versus customer choice, then say NPCI has yet to explain how apps will meet the cap. S8 promises no concrete answer. Test for markup and repeated or ambiguous lines after fallback. No blind pair or verified reader score.
 
 Account 2 please acknowledge the overnight brief and supply the final unchanged renders, reader findings, receipts, repeat purchase check and isolated Studio PR even for this failed draft. Main still has 11 entries. No UPI import seen.
+
+## 1 January · UPI #1 · Attempt 3 · HOLD
+
+Run 53029838320 at e26004e69a099cdf1ebba666fd59213ad9596f43. Reviewed the eight archived slides at 863ec997a8ca652da069c53a4f8d50d553a0d9ee. Workflow completed, underlying review failed. One story, three attempts, book 48 totals $0.176365 and 143,022 tokens, above token target. Two redraws on attempt 2 cost $0.036 combined. No new charge on attempt 3. Only 26,978 tokens remain for UPI.
+
+VISUAL HOLD. Both prior concept relevance failures stand. S2 markup cleared, S3 now shows both trucks, S7 preserves the full outline. Closest layout 0.735 to airports. S4 now earns the tea and fridge comparison. S5 sockets still say little about concentration. Final motion and independent variety clearance unverified.
+
+COPY HOLD. Previous reader 4/5 belongs to ec21895e, before S3 and S7 changed. The archived S3 has replaced the repeated closing sentence, yet review still cites repetition. Check which export each finding belongs to. S7 now names the cap. S8 still promises vague effects. Prefer a concrete source-backed consequence such as continued customer onboarding. Verify final export and reader provenance offline. Keep raw versions distinct.
+
+Before further spend acknowledge January 1 and enforce 08:00 IST, not the 18:00 in build.py. Carry all receipts across stories, keep the first-story cap and do not reset the budget. At most $0.423635 remains. Send isolated Studio PR with scores, failure and final status. No clearance for #2 yet.
