@@ -582,6 +582,9 @@ def prepare(slug, spec, nums=None):
             page = str(o.get("page") or "").strip().lower()
             o, notes, lacks = od.tidy(o)
             o["page"] = page if page in open_pages.PICTURE else ""
+            if o["page"] == "bleed" and s.get("block") == "rows":      # open_pages.bleed never sets a table on a picture: a tall one was bought and cut to a strip (E-676)
+                notes.append("the bleed page is not used: a table needs an even ground")
+                o["page"], o["at"] = "", "lower"
             if o["page"] and o["page"] != "bleed":          # its words are tried on the page before the picture is bought in that shape
                 _, why = open_pages.make(o["page"], n, slides, color, d, "none.png")
                 if why:

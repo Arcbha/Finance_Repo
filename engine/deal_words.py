@@ -34,6 +34,8 @@ PLAN = """
 - Keep prices apart: the price of a deal's new shares is not the price an open offer pays, unless a fact says it is. A gap with no stated reason is told without one.
 - A figure keeps the word it stands on (pro forma, provisional), with what that means in a few words. Net worth is assets minus liabilities, not minus debts. An offer for "up to 26%"
   limits the whole offer, never what one holder may sell.
+- Keep the source's own doubt: what a report only suggests is told as "suggests". A row's value is its figure, never a phrase; a share says of what it is a share. Never announce that
+  two things differ without saying how.
 - A right or a rule is told by what it lets somebody do ("choose most of the board"), not by its legal name. The last story slide says what is still undecided.
 """
 
@@ -334,6 +336,60 @@ def counted(o, fact):
     return f"a split of {pairs[0][0]} in {total} is in no fact: shown as most, not to be counted"
 
 
+# ------------------------------------------------------------------ how sure the source is, and what a table's rows say (E-675)
+SAID = re.compile(r"(?i)\b((?:the )?(?:report|study|survey|data|figures?|bank|regulator|RBI)[^.;,]{0,30}?) (says|shows|finds|said|showed|found)(?: that)? ")
+SOFT = re.compile(r"(?i)\b(?:suggest\w*|indicat\w+|appears?|points? to)\b")
+VAGUE = re.compile(r"(?i)\b(?:lead|differ|stand out|do better|do worse|fare \w+) (?:on|in) (?:another|other|a different) (?:measures?|counts?|ways?)\b|\b(?:totals?|numbers?|figures?|groups?|shares?) (?:also )?differs? (?:too|as well)\b|\b(?:totals?|numbers?|figures?|shares?) also differs?\b")
+
+
+def surer(spec, sources, change=False):
+    """→ [(slide, sentence)]: "the report says X" where the article has it only suggesting X. change: the article's own word"""
+    import claims
+    soft, out = [claims.stems(x) for t in sources for x in SENT.split(t) if SOFT.search(x)], []
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        for k, i, text in texts(s):
+            done = []
+            for x in SENT.split(text):
+                m = SAID.search(x)
+                if m and not SOFT.search(x) and not MAYBE.search(x) and any(len((mine := claims.stems(x[m.end():])) & q) >= max(3, .5 * len(mine)) for q in soft):
+                    out.append((n, x))
+                    x = f"{x[:m.start(2)]}{'suggested' if m[2].endswith('d') else 'suggests'} {x[m.end():]}"
+                done.append(x)
+            if change and " ".join(done) != text:
+                put(s, k, i, " ".join(done))
+                if isinstance(s.get("lockedCopy"), dict) and k in s["lockedCopy"]:
+                    s["lockedCopy"][k] = s[k]
+    return out
+
+
+def one_measure(s):
+    """rows that all end on the same measure after a colon, which the heading has said already, are told by whom they are about: "Four state-run insurers: share of pending
+    motor claims" wrapped to four lines, and the insurance trial stopped after its pictures were bought → True when the names were cut"""
+    rows = s.get("rows") if isinstance(s.get("rows"), list) else []
+    parts = [str(r.get("name") or "").partition(": ") for r in rows if isinstance(r, dict)]
+    if len(parts) < 2 or len(parts) != len(rows) or len({p[2].strip().lower() for p in parts}) != 1 or not parts[0][2] or len({p[0] for p in parts}) != len(parts):
+        return False
+    words = {w for w in re.findall(r"[a-z]{4,}", parts[0][2].lower())} - {"share", "part", "number", "total"}
+    if not words or not words <= set(re.findall(r"[a-z]{4,}", f"{s.get('heading') or s.get('title') or ''}".lower())):
+        return False
+    for r, p in zip(rows, parts):
+        r["name"] = p[0]
+    return True
+
+
+def empty(slides):
+    """→ [(slide, why)]: a line that announces a difference and does not name it; a table row with words where its slide's own figure belongs"""
+    out = []
+    for n, s in enumerate(slides, 1):
+        for _, _, t in texts(s) if s.get("type") != "end" else ():
+            out += [(n, f"says that something differs and not what (“{x[:70]}”): give the figure, or say it another way") for x in SENT.split(t) if VAGUE.search(x) and not re.search(r"\d", x)]
+        rows = [r for r in s.get("rows") or [] if isinstance(r, dict)]
+        bare = [r for r in rows if not re.search(r"\d|\bhalf\b", str(r.get("value") or ""))]
+        if bare and len(bare) < len(rows) and re.search(r"\d", str(s.get("heading") or "")):
+            out.append((n, f"the row “{str(bare[0].get('name'))[:40]}” has words where the other rows have a figure: put its figure there, and what it means into the dek"))
+    return out
+
+
 # ------------------------------------------------------------------ where the engine asks
 def articles(slug):
     import fact_pack
@@ -349,6 +405,9 @@ def mend(slug, spec, pack, nums=None, wrong=lambda n: []):
     sure(spec, pack, change=True)
     ceilings(spec, articles(slug), change=True)
     footing(spec, articles(slug), change=True)
+    surer(spec, articles(slug), change=True)
+    for s in spec["slides"][1:]:
+        one_measure(s)
     for n, (a, b) in enumerate(zip(was, spec["slides"]), 1):
         if a == b:
             continue
@@ -390,13 +449,15 @@ def problems(slug, spec, pack, nums=None):
         out.setdefault(n, []).append(f"{x.strip()} is a ceiling in the article: print “up to” with it")
     for n, x in footing(spec, articles(slug)):
         out.setdefault(n, []).append(x)
+    for n, x in surer(spec, articles(slug)):
+        out.setdefault(n, []).append(f"“{x[:80]}”: in the article this is only suggested: say suggests")
     return {n: p for n, p in out.items() if nums is None or n in nums}
 
 
 def unclear(slug, slides):
     """{slide: [line]} the writer is told together with what else could be clearer; it stops nothing"""
     out = {}
-    for n, x in twice({"slides": slides}) if on(slug) else ():
+    for n, x in twice({"slides": slides}) + empty(slides) if on(slug) else ():
         out.setdefault(n, []).append(x)
     return out
 
@@ -407,14 +468,15 @@ def stops(slug, spec, pack):
         return []
     return [f"slide {n}: says more than its fact: “{x[:80]}” tells the deal as settled, and it still needs approval" for n, x in sure(spec, pack)] \
         + [f"slide {n}: says more than its fact: {x.strip()} is “up to” in the article" for n, x in ceilings(spec, articles(slug))] \
-        + [f"slide {n}: says more than its fact: {x}" for n, x in footing(spec, articles(slug))]
+        + [f"slide {n}: says more than its fact: {x}" for n, x in footing(spec, articles(slug))] \
+        + [f"slide {n}: says more than its fact: “{x[:80]}” is only suggested in the article" for n, x in surer(spec, articles(slug)) if n > 1]
 
 
 def main(slugs):
     import slide_build
     for slug in slugs:
         spec, pack = slide_build.load(slug), slide_build.facts(slug)
-        rows = [f"slide {n}: as settled: {x}" for n, x in sure(spec, pack)] + [f"slide {n}: a ceiling: {x}" for n, x in ceilings(spec, articles(slug))] + [f"slide {n}: {x}" for n, x in twice(spec)]
+        rows = [f"slide {n}: as settled: {x}" for n, x in sure(spec, pack)] + [f"slide {n}: a ceiling: {x}" for n, x in ceilings(spec, articles(slug))] + [f"slide {n}: {x}" for n, x in twice(spec) + empty(spec["slides"]) + surer(spec, articles(slug))]
         print("\n".join(f"{slug}: {x}" for x in rows or ["PASS"]))
 
 

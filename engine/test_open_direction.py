@@ -282,3 +282,23 @@ def test_a_comparison_may_print_the_figure_it_compares_with():
     assert said({**new, "drawn": "SCALE"}) == [] and said(new)                                                         # a drawing alone earns it
     assert said({**new, "drawn": "SCALE", "copy": ["It is ₹1.81 lakh crore now."]})                                     # its own sentence does not
     assert said({"heading": "Gains tax again", "drawn": "SCALE", "labels": ["₹1.81 lakh crore", "FY26"]})                # nothing new in the bars
+
+
+def test_no_tall_picture_is_ordered_for_a_table(monkeypatch, tmp_path):
+    """insurance trial, slide 5: a page that is all picture was ordered for a table, which never stands on one; the tall picture was cut to a strip and lost its helmet (E-676)"""
+    d = tmp_path / "studio/carousels/x"
+    d.mkdir(parents=True)
+    order = {"slide": 2, "page": "bleed", "approach": "direction", "medium": "photograph", "view": "eye level", "crop": "all of it is whole", "setting": "a room", "light": "daylight", "surface": "paint",
+             "colour": "wall #B5D3C6", "calm": "the wall at the left", "shows": "A helmet hangs on a hook beside six pencil marks", "relations": ["one helmet on one hook"], "visible": ["a helmet"],
+             "never": [{"implies": "the claim is settled", "so": "the helmet still hangs"}], "teaches": "how long it is"}
+    (d / "picture-orders.json").write_text(json.dumps({"orders": [order]}))
+    monkeypatch.setattr(D, "ROOT", tmp_path)
+    monkeypatch.setattr(D, "on", lambda name, slug: name != D.INNER)
+    monkeypatch.setattr(D, "chosen", lambda slug: ({}, None))
+    monkeypatch.setattr(D, "is_open", lambda slug: True)
+    monkeypatch.setattr(D, "ground", lambda color, n: "#B5D3C6")
+    monkeypatch.setattr(D, "unrelated", lambda *a: [])
+    for body, size in (({"block": "rows", "rows": [{"name": "a", "value": "1"}]}, "2048x1152"), ({"block": "para", "copy": ["Words."]}, "1280x1600")):
+        spec = {"slides": [{"type": "cover"}, {"type": "clip", "heading": "Old claims", "fact": "F01", **body}, {"type": "end"}]}
+        done = D.prepare("x", spec)
+        assert spec["slides"][1].get("artSize") == size, done

@@ -215,3 +215,35 @@ def test_the_offer_is_capped_and_not_each_holder(line, right):
     assert bool(W.footing(spec, [MORE])) == bool(right)
     W.footing(spec, [MORE], change=True)
     assert spec["slides"][1]["copy"][0] == (right or line)
+
+
+# ---- the insurance trial (E-675)
+CLAIMS = ("Their average rises with the age of the claim, which the report said suggests that \"larger, contested claims remain unresolved the longest\". The report said reserves rose to ₹91,927 crore.")
+
+
+def test_what_the_report_only_suggests_is_told_so(on, monkeypatch):
+    monkeypatch.setattr(W, "articles", lambda slug: [CLAIMS])
+    line = "The report says larger, disputed claims stay open longest. More follows."
+    spec = post({"block": "rows", "heading": "Old claims", "dek": line, "rows": [{"name": "All", "value": "₹91,927 crore"}]})
+    assert W.surer(spec, [CLAIMS]) and any("suggested" in x for x in W.stops("x", spec, {})) and "suggests" in " ".join(W.problems("x", spec, {})[2])
+    W.mend("x", spec, {})
+    assert spec["slides"][1]["dek"] == "The report suggests larger, disputed claims stay open longest. More follows." and not W.stops("x", spec, {})
+    for fine in ("The report says reserves rose to ₹91,927 crore.", "The report suggests larger, contested claims remain unresolved the longest.", "Larger claims are paid by four insurers."):
+        assert not W.surer(post({"block": "para", "heading": "x", "copy": [fine]}), [CLAIMS])
+
+
+def test_a_measure_the_heading_gave_is_not_told_in_every_row(on, monkeypatch):
+    monkeypatch.setattr(W, "articles", lambda slug: [])
+    rows = [{"name": "Four state-run insurers: share of pending motor claims", "value": "half"}, {"name": "20 private insurers: share of pending motor claims", "value": "the other half"}]
+    spec = post({"block": "rows", "heading": "Four state-run insurers carry half the pending motor claims", "rows": rows})
+    W.mend("x", spec, {})
+    assert [r["name"] for r in spec["slides"][1]["rows"]] == ["Four state-run insurers", "20 private insurers"]
+    assert not W.one_measure({"heading": "Four insurers carry half", "rows": [{"name": f"{x}: share of pending motor claims"} for x in "AB"]})            # the heading does not say it
+    assert not W.one_measure({"heading": "Pending motor claims", "rows": [{"name": "A: pending claims"}, {"name": "B: motor claims"}]})                    # two measures
+
+
+def test_a_difference_without_its_figure_goes_to_the_writer(on):
+    rows = [{"name": "State-run insurers", "value": "Paid more than premium"}, {"name": "Private insurers", "value": "about 74%"}]
+    got = W.unclear("x", [{"type": "cover"}, {"heading": "Claims reached 110.3% of premium", "dek": "Private insurers lead on another measure.", "block": "rows", "rows": rows}, {"type": "end"}])
+    assert len(got[2]) == 2 and "what" in got[2][0] and "figure" in got[2][1]
+    assert not W.unclear("x", [{"type": "cover"}, {"heading": "Two halves", "dek": "Their totals also differ by ₹9,181 crore.", "block": "rows", "rows": [{"name": "A", "value": "yes"}, {"name": "B", "value": "no"}]}, {"type": "end"}])

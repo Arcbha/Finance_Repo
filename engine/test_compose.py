@@ -80,3 +80,23 @@ def test_a_leader_is_named_with_the_photo():
     assert compose.who_is_it(pic) == "Anil Agarwal · Vedanta"
     assert compose.who_is_it("assets/seedream/ship.png") == "" and compose.who_is_it(None) == ""
     assert {"anil", "agarwal", "vedanta"} <= grammar.public_tokens({"heading": "A buyback", "seedreamAssets": [pic]})
+
+
+def test_a_strip_whose_end_is_the_point_keeps_its_end(tmp_path):
+    """insurance trial, slide 2: the strip runs past the sheet, and the cut took away the part past the sheet (E-677)"""
+    from PIL import Image, ImageDraw
+    order = {"colour": "table #17494A; sheet white; strip crimson #C2334D; key plain steel", "visible": ["a paper sheet with a car key", "a strip longer than the sheet"],
+             "relations": ["exactly one sheet and one strip", "the strip ends below the lower edge of the sheet"]}
+    assert compose.must_show(order) == ("#C2334D", True)
+    assert compose.must_show({**order, "relations": ["one strip"]}) == ("#C2334D", False)
+    assert compose.must_show({**order, "visible": ["a car key"]}) == (None, False) and compose.must_show({}) == (None, False)
+    im = Image.new("RGB", (1600, 900), "#17494A")
+    ImageDraw.Draw(im).rectangle((700, 0, 780, 850), fill="#C2334D")
+    im.save(tmp_path / "a.png")
+    low, box, room = compose.low_end(tmp_path / "a.png", 1080 / 440, "#C2334D"), 1600 * 440 / 1080, 900 - 1600 * 440 / 1080
+    assert low / 100 * room + box >= 850                                             # the end stands in the frame
+    assert compose.low_end(tmp_path / "a.png", 1080 / 440, "#C2334D", 50) is None          # most of it shows already
+    ImageDraw.Draw(im).rectangle((0, 0, 1600, 560), fill="#17494A")
+    im.save(tmp_path / "b.png")
+    assert compose.low_end(tmp_path / "b.png", 1080 / 440, "#C2334D", 0) == low            # it lies outside the cut: the cut goes to it
+    assert compose.low_end(tmp_path / "a.png", 1080 / 440, "#3355CC") is None and compose.low_end(tmp_path / "a.png", 16 / 9, "#C2334D") is None

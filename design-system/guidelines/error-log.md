@@ -4443,3 +4443,17 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom (free rehearsal of the insurance trial, before its pictures were bought): the cover stayed still by rule, and the loop stage then failed for want of loop.mp4. The Yes Bank rehearsals passed only because an older clip lay on disk.
 - Rule: the clip is no required output while the post itself says why its cover does not move. Every other missing output still fails.
 - Check: engine/test_still_cover.py.
+
+## E-675 · 2026-12-31 · A row name wrapped to a fourth line on the build machine, after the pictures were bought
+- Symptom (insurance trial, slide 6): both row names ended in "share of pending motor claims". Three lines in the local browser, four on the build machine: gate "Paragraphs" stopped the post.
+- Rule: a measure that ends every row name and stands in the heading is told once, in the heading. "The report says" becomes "suggests" where the article only has it suggesting. A line that announces a difference without its figure, and words where a row's figure belongs, go to the writer.
+- Not covered: text that fits by a hair on one machine can still wrap on another.
+- Check: engine/test_deal_words.py.
+
+## E-676 · 2026-12-31 · A page-filling picture was ordered for a table
+- Symptom (slide 5): the tall picture was bought, the page refused it ("a table needs an even ground"), and a strip of it showed neither the helmet nor what it was for.
+- Rule: a slide with a table never orders that page; its picture is ordered wide. Check: engine/test_open_direction.py.
+
+## E-677 · 2026-12-31 · The cut took away what the picture's order said must stay visible
+- Symptom (slide 2): the strip that runs past the sheet lost its end, which was the point.
+- Rule: the coloured thing an order says must be visible stays in the box, and its end does when the order says it ends or runs past something. Check: engine/test_compose.py.

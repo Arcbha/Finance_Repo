@@ -400,6 +400,41 @@ def level_line(px):
     return int(wide.argmax()) + 1 if wide.size and wide.max() else None
 
 
+def must_show(order):
+    """(the colour of the thing the order says must stay visible, whether the point is where that thing ends). "strip crimson #C2334D" with "a strip longer than the sheet":
+    the cut took the strip's end away, and with it what the slide teaches (insurance trial, slide 2: E-677)"""
+    seen = " ".join(map(str, order.get("visible") or [])).lower()
+    for part in str(order.get("colour") or "").split(";"):
+        m = re.search(r"([a-z]{3,})\b[^#;]*?(#[0-9A-Fa-f]{6})", part.lower())
+        if m and re.search(rf"\b{re.escape(m[1].rstrip('s'))}s?\b", seen) and delta_chroma(m[2]) > 60:
+            ends = any(re.search(rf"\b{re.escape(m[1].rstrip('s'))}s?\b", r.lower()) and re.search(r"(?i)\b(?:ends?|runs?|reach\w*) (?:on )?(?:below|past|beyond)\b", r) for r in map(str, order.get("relations") or []))
+            return m[2].upper(), ends
+    return None, False
+
+
+def delta_chroma(h):
+    return max(rgb(h)) - min(rgb(h))
+
+
+def low_end(path, ratio, colour, at=None):
+    """the cut, in %, that keeps the lowest end of the one thing in that colour inside the box with air under it; None when it can't be told. at: None as well when
+    a cut there already shows two thirds of the thing (slide 5's cut left its helmet out)"""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    im = im.resize((160, max(8, round(160 * im.height / im.width))), Image.Resampling.BOX)
+    box, hsv = round(160 / ratio), np.asarray(im.convert("HSV"), dtype=float)
+    hue = np.asarray(Image.new("RGB", (1, 1), colour).convert("HSV"), dtype=float)[0, 0, 0]
+    off = np.abs(hsv[..., 0] - hue)
+    rows = np.where(((np.minimum(off, 255 - off) < 12) & (hsv[..., 1] > 130) & (hsv[..., 2] > 70)).sum(axis=1) >= 3)[0]
+    room = im.height - box
+    if room < 2 or not len(rows) or len(rows) > .98 * im.height:
+        return None
+    if at is not None and np.mean((rows >= at / 100 * room) & (rows < at / 100 * room + box)) >= .66:
+        return None
+    return max(0, min(100, round(100 * (rows.max() + 1 + .05 * box - box) / room)))
+
+
 def crop_at(path, ratio, accent=None, meets=False):
     """where to cut a picture that is taller (or wider) than its box, in % along that side. Every cut was at the middle: slide 3 of
     premarket-2026-12-24 bought the mitt twice, whole and right, and both times the box showed a sliver of it (E-202). The cut goes
@@ -454,6 +489,9 @@ def aim(pg, d, spec):
             continue
         accent = color.get("accent") if b["n"] == 3 and s.get("coverEcho") else None
         tall, at = crop_at(d / "build" / pic, b["w"] / b["h"], accent, bool(MEETS.search(" ".join(map(str, [*((s.get("pictureOrder") or {}).get("relations") or []), *((s.get("pictureOrder") or {}).get("visible") or [])])))))
+        colour, ends = must_show(s.get("pictureOrder") or {})
+        if tall and colour and (low := low_end(d / "build" / pic, b["w"] / b["h"], colour, None if ends else at)) is not None:
+            at = max(at, low)
         at = s["cutAt"] if isinstance(s.get("cutAt"), int) else at          # set by hand on a slide whose cut still shows half an object
         at = nudged(d / "build" / pic, b["w"] / b["h"], at, s["cutNudge"]) if tall and isinstance(s.get("cutNudge"), int) else at
         pg.evaluate("([n, at]) => { document.querySelector(`#s${n} .cz-pic`).style.objectPosition = at; }", [b["n"], f"50% {at}%" if tall else f"{at}% 50%"])

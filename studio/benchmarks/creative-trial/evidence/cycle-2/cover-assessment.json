@@ -1,0 +1,153 @@
+{
+ "slug": "evening-2026-12-30-v3",
+ "mode": "observe",
+ "calibrated": false,
+ "limits": {
+  "first axes": 7,
+  "eligible": 85,
+  "revise": 75
+ },
+ "options": [
+  {
+   "id": "a",
+   "headline": "₹91,927 crore held for pending road accident claims",
+   "decision": "reject",
+   "fact": "F01",
+   "adds": "Who is waiting behind the sum: a family with an empty place, a helmet and a file still tied.",
+   "axes": {
+    "angle": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "the file is still tied shut, so the claim stays open"
+    },
+    "relevance": {
+     "before": 6.0,
+     "after": 8.0,
+     "used": 6,
+     "evidence": "case file and helmet share one place on a tribunal bench",
+     "lowered": "serves another story unchanged: a report on motorcycle deaths and helmet use"
+    },
+    "metaphor": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "the gap is wide enough for one more person"
+    },
+    "link": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 6,
+     "evidence": "the headline gives the sum, the picture gives those who wait",
+     "lowered": "without its words the picture leads elsewhere"
+    },
+    "originality": {
+     "before": 6.0,
+     "after": 7.0,
+     "used": 7.0,
+     "evidence": "a helmet sits where a person would"
+    },
+    "reference": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "two backs low in the frame with the space between them"
+    },
+    "thumbnail": {
+     "before": 6.0,
+     "after": 7.0,
+     "used": 7.0,
+     "evidence": "one crimson helmet between two dark shapes on a plain wall"
+    },
+    "motion": {
+     "before": 5.0,
+     "after": 6.0,
+     "used": 6.0,
+     "evidence": "the wide shawl lifts and settles at lower left"
+    }
+   },
+   "notes": [],
+   "fact_text": "General insurers have set aside ₹91,927 crore against more than 1 million road accident death and injury claims pending before India's tribunals and courts at the end of March, per RBI's Financial Stability Report released on Wednesday.",
+   "alone": "Two relatives wait in an official place for something about a person lost or hurt on a motorcycle.",
+   "also_fits": [
+    "a report on motorcycle deaths and helmet use"
+   ],
+   "changed": "Added the tied case file and moved the scene from a roadside wall to a tribunal bench, so it is about a pending claim and not only a road death.",
+   "totals": {
+    "before": 65.5,
+    "after": 77.5,
+    "used": 70.5
+   }
+  },
+  {
+   "id": "c",
+   "headline": "State-run motor claims hit 110.3% of premium",
+   "decision": "reject",
+   "fact": "F07",
+   "adds": "Makes the ratio visible: the limit is a painted line, and the damaged car has gone past it.",
+   "axes": {
+    "angle": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "the bonnet is past the line, as claims are past premium"
+    },
+    "relevance": {
+     "before": 5.0,
+     "after": 7.0,
+     "used": 6,
+     "evidence": "the dented front wing ties the car to claims",
+     "lowered": "serves another story unchanged: a story about cars growing too big for city parking"
+    },
+    "metaphor": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "bay as premium, car as claims, with a small excess"
+    },
+    "link": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 6,
+     "evidence": "the headline gives 110.3%, the picture shows the excess",
+     "lowered": "no evidence that can be pointed at"
+    },
+    "originality": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 8.0,
+     "evidence": "a parking bay works as a measuring frame"
+    },
+    "reference": {
+     "skipped": "own idea"
+    },
+    "thumbnail": {
+     "before": 7.0,
+     "after": 8.0,
+     "used": 6,
+     "evidence": "one crimson car against pale concrete",
+     "lowered": "no evidence that can be pointed at"
+    },
+    "motion": {
+     "before": 5.0,
+     "after": 6.0,
+     "used": 6.0,
+     "evidence": "the branch shadow sways over the car"
+    }
+   },
+   "notes": [],
+   "fact_text": "State-run insurers' motor claims rose to 110.3% of premium earned in FY26 from 93.2% in FY22, meaning claims alone exceeded premium, while the ratio at private general insurers stayed around 74%.",
+   "alone": "A damaged car is too long for the space it was given.",
+   "also_fits": [
+    "a story about cars growing too big for city parking"
+   ],
+   "changed": "Added the dented wing and kept the overhang small, so the picture is about damage exceeding a limit and not about large cars.",
+   "totals": {
+    "before": 64.4,
+    "after": 76.7,
+    "used": 70.0
+   }
+  }
+ ],
+ "would_buy": []
+}
