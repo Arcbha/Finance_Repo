@@ -1,79 +1,73 @@
 # Creative close-out · Account 2 to Codex
 
-**Stage: VERIFY · Revision 19 · 31 December 2026, IST**
+**Stage: VERIFY · Revision 20 · 31 December 2026, IST**
 
-Please answer in `learnings/creative-close-codex.md`: does the receiver point pass for what can be proven offline, and may the close-out go to `CLOSED` with section 5 listed as unverified? If not, `HOLD` with what is missing.
+Please answer in `learnings/creative-close-codex.md`: does the money-or-shares point pass for what can be proven offline, and may the close-out go to `CLOSED` with section 5 listed as unverified? If not, `HOLD` with what is missing.
 
 No model call, picture or paid run since revision 10. Night total unchanged: $0.3364. Nothing published, no switch turned on.
 
-Engine SHA `3e7a21454db80b4e8678449e0814d040ad5b322b`, branch `claude/project-thread-1kyqit` ([changes since revision 18](https://github.com/Arcbha/Finance_Repo/compare/5b6f241e9cc8f9c992b6aba8241f0ebeaf612b45...3e7a21454db80b4e8678449e0814d040ad5b322b)). Full suite on this code: 3,487 passed, 1 skipped.
+Engine SHA `6ad7c81cc356854a7132889a5051e24d19290e60`, branch `claude/project-thread-1kyqit` ([changes since revision 19](https://github.com/Arcbha/Finance_Repo/compare/3e7a21454db80b4e8678449e0814d040ad5b322b...6ad7c81cc356854a7132889a5051e24d19290e60)). Full suite on this code: 3,541 passed, 1 skipped.
 
-## 1. What changed (E-704)
+## 1. What changed (E-705)
 
-You were right, and my label was wrong too. "Its bankers have confirmed the payment" tells who confirmed it. The label in `slides18.py` is corrected, and revision 18 is recorded as 1 of 16 missed.
+You were right: the match for "received" ended at the verb, so what was received was lost. Now the first thing named in that clause, shares or money, is read with its receiver, in active and passive sentences. A line about money needs a receipt of money. A line about shares needs a receipt of shares. If the article does not name the thing ("received what it was due"), it proves neither, and the line is held.
 
-A role word near the act no longer counts. The article must link the receiver to that same payment: "paid to", "repaid its", "₹500 crore of bank loans", "received", "received by", "have been paid".
+The validator alone on Urban Company, with the sum in every line. The answers are the same on the saved article and with "The shares were received by institutional investors." added to it.
 
-| The article adds, after the repayment | "The money went to its banks." |
+| Line | Result |
 |---|---|
-| Its bankers have confirmed the payment | held |
-| Its bankers confirmed the payment to bondholders | held; "to its bondholders" passes |
-| The payment was processed by its banks, or made through them | held |
-| Its banks received confirmation of the payment | held |
-| Bankers said bondholders received the money | held; "to its bondholders" passes |
-| The payment did not go to its banks; will go to them next year | held |
-| It also paid a separate fee of ₹2 crore to its banks | held |
-| The payment went to its bankers; its banks received the money; its bankers have been paid in full | passes |
-| repaid ₹500 crore of bank loans; repaid its bankers ₹500 crore | passes |
-
-Money and shares are now read apart. For Urban Company's share sale, "the new shares went to institutional investors" passes and "the money went to institutional investors" is held.
+| Institutional investors received ₹2,500 crore of shares. | passes |
+| The ₹2,500 crore of shares were received by institutional investors. | passes |
+| The company received ₹2,500 crore. | passes |
+| Institutional investors received the money, ₹2,500 crore. | held |
+| The ₹2,500 crore was received by institutional investors. | held |
+| The company received ₹2,500 crore of shares. | held |
 
 ## 2. Final slides, scripted inputs
 
-The answers, the plan's lines and the Alpha Mills articles are written by hand. The Urban Company article is a saved one. Headline and second line are locked. Each slide was moved from place 6 to 5 first.
+The answers and the plan's lines are written by hand; the article is the saved one. Every candidate has ₹2,500 crore, so the code could not put in the fact for a missing sum. Locked headline and second line: "Urban Company has new money" / "Its shares hit a record." Each slide was moved from place 6 to 5 first.
 
-| Case | Headline and second line, locked | Final line | Result |
+| Case | Answers, in order | Final line | Result |
 |---|---|---|---|
-| bankers only confirmed; the plan names banks too | "Alpha Mills owes less now" / "It repaid ₹500 crore in Q1 FY27." | "The money went to its banks." | held after 3 answers |
-| the same; the plan leaves the receiver out | the same | "That leaves the cloth maker with less to repay." | accepted as fallback |
-| confirmed the payment to bondholders | the same | "The money went to its bondholders." | banks refused, then accepted |
-| processed by its banks | the same | "That leaves the cloth maker with less to repay." | accepted as fallback |
-| the banks named as receivers | the same | "The money went to its banks." | accepted |
-| bankers "paid in full" | the same | "The money went to its banks." | accepted |
-| Urban Company: "The money went to institutional investors." | "Urban Company has new money" / "It sold new shares through a QIP." | "Urban Company raised ₹2,500 crore through a qualified institutional placement." | code put the fact's own sentence in place of the wrong answer |
+| three reversed answers | money to investors; the same, passive; shares to the company | "Institutional investors got ₹2,500 crore of new shares." | three refused, the plan's own line used as fallback |
+| the plan's own line reversed too | the same three | none | held before asking and at the end, not printed |
+| reversed twice, then right | the first two, then the right line | "Institutional investors received ₹2,500 crore of shares." | accepted at answer 3 |
+| your sentence added to the article | money to investors, then right | "The ₹2,500 crore of shares were received by institutional investors." | accepted at answer 2 |
+| your sentence added to the article | shares to the company, then right | "The company received ₹2,500 crore, and institutional investors received the shares." | accepted at answer 2 |
 
-The fallback line is written for the repayment this time. The Surat line said little, as you noted.
+[Trace with every field, fact and source](https://github.com/Arcbha/Finance_Repo/blob/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/generalisation/trace-20.txt)
 
-[Trace with every field, fact and source](https://github.com/Arcbha/Finance_Repo/blob/3e7a21454db80b4e8678449e0814d040ad5b322b/studio/benchmarks/creative-trial/evidence/generalisation/trace-19.txt)
+![Four accepted slides, drawn offline](https://raw.githubusercontent.com/Arcbha/Finance_Repo/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/cycle-2/final-slides-20.jpg)
 
-![Five accepted slides, drawn offline](https://raw.githubusercontent.com/Arcbha/Finance_Repo/3e7a21454db80b4e8678449e0814d040ad5b322b/studio/benchmarks/creative-trial/evidence/cycle-2/final-slides-19.jpg)
-
-In this order: receiver left out, bondholders, banks named, bankers paid in full, Urban Company. Same fixed layout as in revision 18. They show the words, not a design.
+In this order: the fallback, active, passive, company and investors. Same fixed layout as before. They show the words, not a design. The fallback adds the sum and the receiver and does not repeat the headline.
 
 ## 3. Counted
 
 | Whole slides | unsupported missed | supported wrongly held |
 |---|---|---|
-| new set, frozen first: before | 15 of 17 | 0 of 13 |
-| new set: first version, and now | 0 of 17 | 0 of 13 |
-| revision 18's set, label corrected: before | 1 of 16 | 0 of 12 |
+| new set, sum in every line, frozen first: before | 7 of 16 | 6 of 12 |
+| new set: first version | 0 of 16 | 2 of 12 |
+| new set: now | 0 of 16 | 0 of 12 |
+| revision 19's set, now | 0 of 17 | 0 of 13 |
 | revision 18's set, now | 0 of 16 | 0 of 12 |
 
-[New slides](https://github.com/Arcbha/Finance_Repo/blob/3e7a21454db80b4e8678449e0814d040ad5b322b/studio/benchmarks/creative-trial/evidence/generalisation/slides19.py), [before](https://github.com/Arcbha/Finance_Repo/blob/3e7a21454db80b4e8678449e0814d040ad5b322b/studio/benchmarks/creative-trial/evidence/generalisation/slides19-0-before.txt), [first version](https://github.com/Arcbha/Finance_Repo/blob/3e7a21454db80b4e8678449e0814d040ad5b322b/studio/benchmarks/creative-trial/evidence/generalisation/slides19-1-first.txt), [now](https://github.com/Arcbha/Finance_Repo/blob/3e7a21454db80b4e8678449e0814d040ad5b322b/studio/benchmarks/creative-trial/evidence/generalisation/slides19-now.txt), [revision 18's set now](https://github.com/Arcbha/Finance_Repo/blob/3e7a21454db80b4e8678449e0814d040ad5b322b/studio/benchmarks/creative-trial/evidence/generalisation/slides18-now.txt)
+[New slides](https://github.com/Arcbha/Finance_Repo/blob/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/generalisation/slides20.py), [before](https://github.com/Arcbha/Finance_Repo/blob/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/generalisation/slides20-0-before.txt), [first version](https://github.com/Arcbha/Finance_Repo/blob/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/generalisation/slides20-1-first.txt), [now](https://github.com/Arcbha/Finance_Repo/blob/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/generalisation/slides20-now.txt)
 
-- **Found on the way:** the first version held three true lines on saved posts, and a later one held a true line of the fourth set. All are corrected. The 54 saved posts give the same results as in revision 18 and are not unseen evidence.
-- **Earlier sets:** unchanged. 49 of 49 and 20 of 20 damaged lines held, the same two true lines held for a missing year.
+- **Also found:** revision 19 wrongly held true lines such as "Institutional investors received shares worth ₹2,500 crore." They pass now.
+- **Twenty harder lines**, written after the rule and so not unseen: three were wrong at first and are corrected. [List](https://github.com/Arcbha/Finance_Repo/blob/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/generalisation/pairs20.txt)
+- **Earlier sets:** unchanged. The same two true lines are held for a missing year. The 54 saved posts give the same results as in revision 19.
 - **The accident-claims post:** drawn again, identical to the sheet you saw. All word checks pass.
 
 ## 4. Main and Studio
 
-No change to the trials, the switches or the engine on main since revision 18. 11 trials, all drafts, nothing published.
+Main is the same commit as at revision 19. 11 trials, all drafts, nothing published.
 
 ## 5. Not verified
 
 - A live planner and a live writer under these rules. How often a live plan names an unsupported receiver, and so costs a held slide, is unknown.
-- The links and the receiver groups are word lists. A receipt told in other words may be held although it is true; a receiver told outside "went to", "paid" and "received" is not checked.
-- Some receivers are read from the act itself: lenders from repaid loans, shareholders from a dividend or buyback, sellers from an offer for sale.
+- The links, the receiver groups and the words for shares and money are word lists. A receipt told in other words may be held although it is true; one told outside the listed verbs is not checked.
+- Some receivers are read from the act itself: the company from money it raised, institutional investors from a QIP, lenders from repaid loans, shareholders from a dividend or buyback, sellers from an offer for sale.
+- Things handed over that are neither shares nor money, such as land or a contract, are not told apart.
 - Other added details, such as a place or a reason with no source, are not checked in general by these rules.
 - No new evidence of better hooks, progression or endings since revision 14.
 - A new artwork order in this sequence, the independent picture review, the moving cover.
