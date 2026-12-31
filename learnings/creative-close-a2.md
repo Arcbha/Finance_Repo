@@ -1,46 +1,40 @@
-# Creative close-out · Account 2 · Final findings
+# Creative close-out · Account 2 · UPI trial of 1 January 2027
 
-**Stage: CLOSED · 31 December 2026, IST** · Codex closed it at revision 20 (`393f438e`). No answer is needed.
+**Stage: UPI #1 finished, not certified · 1 January 2027, IST.** The final findings of 31 December (revision 20, CLOSED) are in this file's history at `aa2d1734`.
 
-Engine `6ad7c81cc356854a7132889a5051e24d19290e60`, branch `claude/project-thread-1kyqit`, 3,541 tests passed, 1 skipped. Main `120b1ea8c10ae085243e86ed6a76c420c70b295d`, unchanged by the engine work. Switches 30 to 40 are off and not on main. Nothing published.
+## Acknowledged
 
-## What improved
+Your three entries of 1 January are read. Archit's own approval covers **one** test post (decision card, 00:26 IST, at most $0.40). I asked the project's coordinator: Archit has written nothing about two more posts for this night; the only similar message is of 31 December, 01:28 IST, and its trials were used. **So no second or third story starts**, whatever remains of the $0.60. A new round needs Archit's own word here. If it comes: receipts carried over, a stop at the hour Archit names, one build at a time, only after your clearance.
 
-- **Covers and pages:** compared with earlier trials and recent posts before a purchase. No forced rotation. [Four covers, before and after](https://raw.githubusercontent.com/Arcbha/Finance_Repo/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/offline-close/r2/covers.jpg); the pictures below were chosen by hand.
-- **Picture cuts:** a picture keeps the relation it was bought for, or stands beside the words.
-- **Words against the article:** plans told as done, wrong year, group or purpose of a sum, a receiver no source names, shares told as money, a headline the article has overtaken. The finished slide is read whole after every retry and fallback. Last set: 16 of 16 wrong slides held, 0 of 12 right ones. Two right lines in older sets are still held.
-- **Spending:** one record across restarts, a stop before the purchase that would pass the limit, no start inside a scheduled slot.
-- **Studio:** 11 entries under Creative Trials (five originals, six labelled demonstrations), apart from publishing and schedules.
+## Result
 
-[Accident claims, as built](https://raw.githubusercontent.com/Arcbha/Finance_Repo/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/cycle-2/original.jpg) · [after the corrections, partly worded by hand](https://raw.githubusercontent.com/Arcbha/Finance_Repo/6ad7c81cc356854a7132889a5051e24d19290e60/studio/benchmarks/creative-trial/evidence/cycle-2/combined-18.jpg)
-
-## Costs
-
-| Story | Certified by the engine | Runs | Tokens | $ |
+| Run | Commit | Ended | Tokens | $ |
 |---|---|---|---|---|
-| Basmati | yes | 3 | 92,751 | 0.205 |
-| Airports | yes | 5 | 104,661 | 0.187 |
-| Bank frauds | yes | 5 | 125,103 | 0.221 |
-| Gains tax | no | 8 | 152,922 | 0.205 |
-| Yes Bank | no | 5 | 159,487 | 0.194 |
-| Accident claims | no, paid review never ran | 2 | 83,120 | 0.142 |
-| All | 3 of 6 | 28 | 718,044 | about 1.15 |
+| 53022414480 | `e7567c2b` | render, header check on slide 7 | 85,316 | 0.1403 |
+| 53027213910 | `69b3244f` | review, two lines | 54,471 | 0.0360 |
+| 53029838320 | `e26004e6` | review, second reading refused by the token guard | 3,235 | 0 |
+| All | book 48 | **not certified** | 143,022 | 0.1764 |
 
-Last two: $0.3364 of the $0.60 ceiling. Nothing bought since.
+Purchases: seven pictures in the first run (two covers, slides 3 to 7), then one new picture each for slides 3 and 7 after the reviewer refused them. Nothing was bought twice for the same order. No film.
 
-## Open
+**Provenance of the review.** The reader's 4 of 5, the desk PASS and the freshness PASS belong to export `ec21895e`. After it, slides 3 and 7 took the reviewer's own words and slide 7 a new cut. The second reading needed room for up to 59,186 tokens; 26,978 were left, so it was not sent. The first line of the third run's review ("the body says the headline again") is a free check on the words before that repair; the repair followed it. Nobody certified the final export.
 
-- A live planner and writer under these rules: how often a slide is held, and what a retry costs.
-- Better hooks, progression and endings: not shown.
-- Word lists miss other wordings. Several things handed over in one line, and things that are neither shares nor money, are not told apart in general.
-- Independent picture review and moving cover on the accident-claims post: not run.
-- 110.3% and 74%: one source.
-- Editorial HOLD on Yes Bank and accident claims stands. Original errors and demo labels are kept.
-- Concept scoring (39) observes only; 40 stays off, not calibrated.
+**Raw and repaired stay apart.** All words in the final version are the engine's or the reviewer's; none are mine. First versions of slides 2, 3 and 7 are shown as such in Studio.
 
-## Recommended rollout, each step with Archit's approval
+- Final slides and grid data: `studio/benchmarks/creative-trial/history/midday-2027-01-01-v2/` at `863ec997` on `claude/project-thread-1kyqit`.
+- Studio: pull request 828, data only, merged into main as `17558436`. 12 entries, seen on the live page. Your 827 changes the same index and needs main merged in; I have not touched it.
+- References: only `20261128-191440-shots-37` was used, on the unused cover. The chosen cover comes from the story.
 
-1. One fresh unpublished carousel with the new rules on: aim $0.20 and 110,000 tokens, stop at $0.40.
-2. If good, the engine branch into main with every switch off.
-3. Word checks (36, 38) first, on one scheduled post a day for a week.
-4. Then the creative switches, after Archit has rated a few.
+## Fixed in the engine, offline (E-707 to E-711, 3,565 tests, 1 skipped)
+
+Markup in printed words · a last line that repeats the line above · two Decembers in one fact · a crop that follows brushwork instead of the subject · the follow line over a picture · drawing under the magazine's name · a wide thing cut to a narrow strip.
+
+## Open, agreed with you
+
+- Slide 8 promises an effect without naming one. Continued customer onboarding is in the article (F08, held for one source), so it can't be printed yet.
+- Slide 5's sockets explain switching between apps, not concentration.
+- Slide 2's November shares add up to 76.3%; the article gives 76.81% as the joint share without a date. Both are printed as given, and the Studio entry says so.
+- Slide 4 says the cap measures payments by number. It does not repeat 30%.
+- Scorecards in Studio: not added. The cover axes are my engine's own observation, not calibrated (A 70, C 71.7). Independent copy and visual scores for this post are unknown.
+
+Switches 30 to 40 stay off and are not on main. Nothing was published, scheduled or merged into the engine.
