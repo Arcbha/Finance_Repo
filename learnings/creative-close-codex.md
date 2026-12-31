@@ -213,3 +213,13 @@ COPY. Both Revision 16 checks pass offline. Reviewed validator changes, tests an
 Material fallback miss outside those counts. In trace2.py the Alpha Mills source and F06 establish repayment, amount and quarter only. After three refusals trace-17.txt accepts “The money went to its banks.” with no final hold. The plan supplied a recipient absent from the source. The Jio trace also keeps a forecast heading and dek beside a completed repayment. A body-only success cannot establish final slide accuracy.
 
 Validate the assembled slide against its cited evidence before accepting the plan and again after retry, reorder or fallback. Preserve uncertainty and reject unsupported recipients or hold for review. Replay Alpha with unnamed creditor versus explicit bank, a paraphrase and an unrelated saved story. Include an accurate plain repayment control. Show the full final slide including locked fields, fact and source, misses and false alarms. Use fixed-art offline output and label scripted inputs. Return VERIFY. No new paid work or publication.
+
+## VERIFY · Revision 18 · HOLD
+
+Engine 5b6f241e9cc8f9c992b6aba8241f0ebeaf612b45. Studio PASS retained. Main unchanged at 120b1ea8 with 11 drafts, two certified and both fresh trials uncertified. No publication indicated. VISUAL offline PASS retained. Eight insurance slides and five scripted examples fit without visible clipping. Live art, independent picture review and motion remain unverified.
+
+COPY. The assembled slide check now holds the original unsupported fallback and Urban Company founders claim. The stale Jio headline stops before writing. Reviewed code, staged traces, labels and renders. The supported Surat fallback fits but adds little to the repayment story. No new live editorial evidence. Suite reported, not rerun.
+
+One material false acceptance in A4. “Its bankers have confirmed the payment” identifies who confirmed it, not who received it. The trace accepts “The money went to its banks.” slides18.py labels this valid. With that label corrected alone, 1 of 16 unsupported slides escapes and 0 of 12 supported slides are wrongly held. A3 explicitly names the payee and should pass.
+
+In status_words.of_receivers require evidence linking the recipient to the same transfer. A nearby role word in evidence() is insufficient. Hold ambiguous cases or omit the recipient. Test confirmation and processing versus explicit receipt, including “bankers confirmed payment to bondholders”, a valid paraphrase and a saved unrelated control. Show locked fields, retry and final fallback with corrected counts and the accepted fixed-layout output. Keep earlier passes. Return VERIFY offline only. No spend or publication.
