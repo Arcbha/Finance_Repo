@@ -2,6 +2,144 @@
  "version": 1,
  "trials": [
   {
+   "slug": "midday-2027-01-01-v2",
+   "kind": "Fresh trial",
+   "title": "PhonePe and Google Pay get one more year",
+   "subject": "Payments",
+   "when": "Built 1 January 2027",
+   "finished": "2027-01-01T01:41+05:30",
+   "certified": false,
+   "certification": "Uncertified. The review ran once: every figure matched the article, the desk and freshness checks passed, and the fresh reader gave 4 of 5, with one unclear line on slide 7 and one repeated line on slide 3. Both lines now carry the reviewer’s own words, but the second reading did not fit in the token limit, so the reviewer has not seen the finished version. Not for publishing.",
+   "editorial": "Every figure comes from one article. It gives 44.9% and 31.4% for the two apps and 76.81% for their joint share, which do not add up exactly; both are printed as the article has them. The table on slide 2 does not repeat that the limit is 30%. The sentence on tea and a refrigerator explains the picture, it is not a reported fact.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "midday-2027-01-01-v2/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2027-01-01-v2/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2027-01-01-v2/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2027-01-01-v2/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2027-01-01-v2/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2027-01-01-v2/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2027-01-01-v2/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "midday-2027-01-01-v2/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "c",
+     "chosen": true,
+     "idea": "Two trucks loaded above a height limit, and the bar is held open: the rule stands but need not be met yet",
+     "src": "midday-2027-01-01-v2/cover-c.jpg"
+    },
+    {
+     "id": "a",
+     "chosen": false,
+     "idea": "Two tall people whose outlines thin away, with a line across: the joint share has fallen, and each is still over the limit. The headline needed a box",
+     "src": "midday-2027-01-01-v2/cover-a.jpg"
+    }
+   ],
+   "corrections": [
+    {
+     "slide": 2,
+     "why": "The first version printed a piece of code after 44.9%. The engine now removes such marks.",
+     "src": "midday-2027-01-01-v2/first-2.jpg"
+    },
+    {
+     "slide": 3,
+     "why": "The first version cut the trucks off, and the follow line ran over the picture. The reviewer also asked for one new picture.",
+     "src": "midday-2027-01-01-v2/first-3.jpg"
+    },
+    {
+     "slide": 7,
+     "why": "The first version had string and pegs under the magazine’s name and said the same thing twice. One new picture was bought, and the engine now shows it whole.",
+     "src": "midday-2027-01-01-v2/first-7.jpg"
+    }
+   ],
+   "influence": "None on the chosen cover, which comes from the story. The unused cover takes the thinning outline from a saved picture. The other slides borrow nothing from the saved artwork.",
+   "references": [
+    {
+     "id": "20261128-191440-shots-37",
+     "src": "bookmarks/20261128-191440-shots-37/01.jpg",
+     "verdict": "Only on the unused cover",
+     "what": "a figure dissolving into slats"
+    },
+    {
+     "id": "20261207-172447-shots-10",
+     "src": "bookmarks/20261207-172447-shots-10/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261126-173349-shots",
+     "src": "bookmarks/20261126-173349-shots/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261128-191440-shots-31",
+     "src": "bookmarks/20261128-191440-shots-31/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261128-191440-shots-32",
+     "src": "bookmarks/20261128-191440-shots-32/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-19",
+     "src": "bookmarks/20261130-173110-shots-19/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 143022,
+    "target_tokens": 110000,
+    "usd": 0.176,
+    "target_usd": 0.2,
+    "runs": 3,
+    "attempts": [
+     {
+      "at": "1 Jan 00:36",
+      "ended": "all eight slides made, stopped at a layout check on slide 7",
+      "tokens": 85316,
+      "usd": 0.14
+     },
+     {
+      "at": "01:11",
+      "ended": "reviewed; two new pictures bought; two lines to clear up",
+      "tokens": 54471,
+      "usd": 0.036
+     },
+     {
+      "at": "01:31",
+      "ended": "lines put right for free; the second reading did not fit in the token limit",
+      "tokens": 3235,
+      "usd": 0
+     }
+    ]
+   },
+   "grid": "midday-2027-01-01-v2/grid.jpg"
+  },
+  {
    "slug": "demo-2026-12-31-v2",
    "kind": "Offline demonstration",
    "title": "Demonstration: accident claims with words rewritten by hand",
