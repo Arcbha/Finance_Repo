@@ -1,0 +1,115 @@
+DIRECT, the validator alone, the saved article as it stands and with Codex's sentence added
+   passes Institutional investors received ₹2,500 crore of shares. 
+   passes The ₹2,500 crore of shares were received by institutional investors. 
+   held   Institutional investors received the money, ₹2,500 crore. 
+   held   The ₹2,500 crore was received by institutional investors. 
+   passes The company received ₹2,500 crore. 
+   held   The company received ₹2,500 crore of shares. 
+   passes Institutional investors received ₹2,500 crore of shares. +The shares were received by institutional investors.
+   passes The ₹2,500 crore of shares were received by institutional investors. +The shares were received by institutional investors.
+   held   Institutional investors received the money, ₹2,500 crore. +The shares were received by institutional investors.
+   held   The ₹2,500 crore was received by institutional investors. +The shares were received by institutional investors.
+   passes The company received ₹2,500 crore. +The shares were received by institutional investors.
+   held   The company received ₹2,500 crore of shares. +The shares were received by institutional investors.
+
+== C1 three reversed answers, the plan's own line is right
+held before anything is asked: nothing
+  answer 1: Institutional investors received the money, ₹2,500 crore.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Institutional investors received the money, ₹2,500 crore.”: the article does not say that it went to “Institutional investors”: leave out who got it"']
+  answer 2: The ₹2,500 crore was received by institutional investors.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“The ₹2,500 crore was received by institutional investors.”: the article does not say that it went to “institutional investors”: leave out who got it"']
+  answer 3: The company received ₹2,500 crore of shares.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Institutional investors got ₹2,500 crore of new shares.'] | fact F06
+FINAL SLIDE accepted after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Urban Company
+   heading (locked): Urban Company has new money
+   dek (locked): Its shares hit a record.
+   copy: ['Institutional investors got ₹2,500 crore of new shares.']
+   who: Urban Company
+   fact: Urban Company raised ₹2,500 crore through a qualified institutional placement. | source: The company recently raised ₹2,500 crore through a QIP, while its September-quarter net loss widened to ₹182.48 crore. … Urban Company raises ₹2,500 crore through QIP. … On November 19, 2026, Urban Company successfully raised ₹2,500 crore through a Qualified Institutions Placement (QIP) of equity shares. … Urban Company received bids from more than 60 investors, with shares ultimately allotted to 33 investors.
+held at the end: nothing
+
+== C2 three reversed answers, the plan's own line is reversed too
+held before anything is asked: ['slide 5: says more than its fact: “Institutional investors got the ₹2,500 crore.”: the article does not say that it went to “Institutional investors”: leave out who got it']
+  answer 1: Institutional investors received the money, ₹2,500 crore.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Institutional investors received the money, ₹2,500 crore.”: the article does not say that it went to “Institutional investors”: leave out who got it"']
+  answer 2: The ₹2,500 crore was received by institutional investors.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“The ₹2,500 crore was received by institutional investors.”: the article does not say that it went to “institutional investors”: leave out who got it"']
+  answer 3: The company received ₹2,500 crore of shares.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5 as written: {"kicker": "Urban Company", "heading": "Urban Company has new money", "dek": "Its shares hit a record.", "copy": ["The company received ₹2,500 crore of shares."]}
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+STILL FAILING (repair.py / a fix stage takes these): slide 5: “The company received ₹2,500 crore of shares.”: the article does not say that it went to “The company”: leave out who got it
+result 3 | slide 5: ['Institutional investors got the ₹2,500 crore.'] | fact F06
+FINAL SLIDE HELD, not printed after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Urban Company
+   heading (locked): Urban Company has new money
+   dek (locked): Its shares hit a record.
+   copy: ['Institutional investors got the ₹2,500 crore.']
+   who: Urban Company
+   fact: Urban Company raised ₹2,500 crore through a qualified institutional placement. | source: The company recently raised ₹2,500 crore through a QIP, while its September-quarter net loss widened to ₹182.48 crore. … Urban Company raises ₹2,500 crore through QIP. … On November 19, 2026, Urban Company successfully raised ₹2,500 crore through a Qualified Institutions Placement (QIP) of equity shares. … Urban Company received bids from more than 60 investors, with shares ultimately allotted to 33 investors.
+held at the end: ['slide 5: says more than its fact: “Institutional investors got the ₹2,500 crore.”: the article does not say that it went to “Institutional investors”: leave out who got it']
+
+== C3 reversed twice, then right, active
+held before anything is asked: nothing
+  answer 1: Institutional investors received the money, ₹2,500 crore.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Institutional investors received the money, ₹2,500 crore.”: the article does not say that it went to “Institutional investors”: leave out who got it"']
+  answer 2: The ₹2,500 crore was received by institutional investors.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“The ₹2,500 crore was received by institutional investors.”: the article does not say that it went to “institutional investors”: leave out who got it"']
+  answer 3: Institutional investors received ₹2,500 crore of shares.
+round 3: 1 slide(s) asked, 1/1 valid
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Institutional investors received ₹2,500 crore of shares.'] | fact F06
+FINAL SLIDE accepted after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Urban Company
+   heading (locked): Urban Company has new money
+   dek (locked): Its shares hit a record.
+   copy: ['Institutional investors received ₹2,500 crore of shares.']
+   who: Urban Company
+   fact: Urban Company raised ₹2,500 crore through a qualified institutional placement. | source: The company recently raised ₹2,500 crore through a QIP, while its September-quarter net loss widened to ₹182.48 crore. … Urban Company raises ₹2,500 crore through QIP. … On November 19, 2026, Urban Company successfully raised ₹2,500 crore through a Qualified Institutions Placement (QIP) of equity shares. … Urban Company received bids from more than 60 investors, with shares ultimately allotted to 33 investors.
+held at the end: nothing
+
+== C4 with "The shares were received by institutional investors" in the article: reversed, then right, passive
+held before anything is asked: nothing
+  answer 1: Institutional investors received the money, ₹2,500 crore.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“Institutional investors received the money, ₹2,500 crore.”: the article does not say that it went to “Institutional investors”: leave out who got it"']
+  answer 2: The ₹2,500 crore of shares were received by institutional investors.
+round 2: 1 slide(s) asked, 1/1 valid
+2 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['The ₹2,500 crore of shares were received by institutional investors.'] | fact F06
+FINAL SLIDE accepted after 2 scripted answer(s), moved from place 6 to 5
+   kicker: Urban Company
+   heading (locked): Urban Company has new money
+   dek (locked): Its shares hit a record.
+   copy: ['The ₹2,500 crore of shares were received by institutional investors.']
+   who: Urban Company
+   fact: Urban Company raised ₹2,500 crore through a qualified institutional placement. | source: The company recently raised ₹2,500 crore through a QIP, while its September-quarter net loss widened to ₹182.48 crore. … Urban Company raises ₹2,500 crore through QIP. … On November 19, 2026, Urban Company successfully raised ₹2,500 crore through a Qualified Institutions Placement (QIP) of equity shares. … Urban Company received bids from more than 60 investors, with shares ultimately allotted to 33 investors.
+held at the end: nothing
+
+== C5 reversed, then the company gets the cash
+held before anything is asked: nothing
+  answer 1: The company received ₹2,500 crore of shares.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“The company received ₹2,500 crore of shares.”: the article does not say that it went to “The company”: leave out who got it"']
+  answer 2: The company received ₹2,500 crore, and institutional investors received the shares.
+round 2: 1 slide(s) asked, 1/1 valid
+2 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['The company received ₹2,500 crore, and institutional investors received the shares.'] | fact F06
+FINAL SLIDE accepted after 2 scripted answer(s), moved from place 6 to 5
+   kicker: Urban Company
+   heading (locked): Urban Company has new money
+   dek (locked): Its shares hit a record.
+   copy: ['The company received ₹2,500 crore, and institutional investors received the shares.']
+   who: Urban Company
+   fact: Urban Company raised ₹2,500 crore through a qualified institutional placement. | source: The company recently raised ₹2,500 crore through a QIP, while its September-quarter net loss widened to ₹182.48 crore. … Urban Company raises ₹2,500 crore through QIP. … On November 19, 2026, Urban Company successfully raised ₹2,500 crore through a Qualified Institutions Placement (QIP) of equity shares. … Urban Company received bids from more than 60 investors, with shares ultimately allotted to 33 investors.
+held at the end: nothing

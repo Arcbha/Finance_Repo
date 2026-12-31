@@ -60,3 +60,10 @@ unsupported slides and wrongly held none of 12. The old outputs keep the old lab
 `slides19.py`, 30 whole slides, frozen before the rule: 2 of 17 unsupported ones held before (`slides19-0-before.txt`), 17 with the first version (`slides19-1-first.txt`) and now (`slides19-now.txt`); none of 13
 supported ones wrongly held at any time. The first version held three true lines on saved posts and one of the fourth set in between; both were corrected. `trace-19.txt`: seven scripted runs; `draw19.sh` and
 `../cycle-2/final-slides-19.jpg`: five of them drawn.
+
+## Revision 20: what was handed over, bound to who got it
+
+`slides20.py`, 28 whole slides with the sum in every line, frozen before the rule: 9 of 16 unsupported ones held before and 6 of 12 supported ones wrongly held (`slides20-0-before.txt`); 16 of 16 and 2 of 12 with
+the first version (`slides20-1-first.txt`); 16 of 16 and none now (`slides20-now.txt`). `pairs20.txt`: twenty harder lines, written after the rule and therefore not unseen; three were wrong at first and were
+corrected. `trace-20.txt`: the validator alone on twelve lines about Urban Company, then five scripted runs through retry and fallback, ₹2,500 crore in every line. `draw20.sh` and `../cycle-2/final-slides-20.jpg`:
+the four accepted ones drawn.

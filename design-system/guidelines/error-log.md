@@ -4564,3 +4564,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: "The money went to its banks." passed because the article said "Its bankers have confirmed the payment".
 - Cause: any mention of the role beside the act counted as proof, and the test pair carried the same wrong label.
 - Rule: the article must link the receiver to that same payment: paid to, repaid, loans of, received, received by. Confirming, processing, arranging or advising is no receipt, nor is a payment still to come or another sum. Money and shares are read apart. Check: engine/status_words.py receivers, of_receivers; engine/test_status_words.py.
+
+## E-705 · 2026-12-31 · Investors who received shares were told as receiving the money
+- Symptom: "Institutional investors received the money, ₹2,500 crore." could pass on an article that only gives them the shares.
+- Cause: the match for "received" ended at the verb, so what was received was lost and one receipt proved both.
+- Rule: the first thing named after the act (shares, or money) is bound to its receiver, active and passive; a line about money needs a receipt of money and one about shares a receipt of shares. When the article does not name the thing, it proves neither. Check: engine/status_words.py thing, passed, receivers, of_receivers; engine/test_status_words.py with slides20.py.

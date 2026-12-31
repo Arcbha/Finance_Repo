@@ -30,7 +30,7 @@ def run(name,art,answers,own="Its debt had come down to that level in the Septem
     if rc==0 and SHOTS is not None: SHOTS[name]={**{k:s.get(k) for k in ('kicker','heading','dek','copy','who')},'_fact':fact,'_art':art}
 bad=["Reliance cleared ₹8,800 crore of debt with the Jio IPO money.","It has repaid ₹8,800 crore.","Reliance paid off ₹8,800 crore of loans."]
 bad=["Reliance cleared ₹8,800 crore of debt with the Jio IPO money.","Reliance used the Jio IPO to clear ₹8,800 crore of debt.","Jio IPO money paid off ₹8,800 crore of loans."]
-if __name__=="__main__" and not {"quick","r17","r18","r19"} & set(sys.argv):
+if __name__=="__main__" and not {"quick","r17","r18","r19","r20"} & set(sys.argv):
     alone="Reliance cleared ₹8,800 crore of debt."
     PAID="Reliance cleared the ₹8,800 crore of debt on 5 October."
     for turn in (0,1):
@@ -44,7 +44,7 @@ if __name__=="__main__" and not {"quick","r17","r18","r19"} & set(sys.argv):
     run('5 the plan\'s own line claims the IPO as well: nothing is let through',ART+"\n\n"+PAID,bad,own=bad[0])
 
 
-if not {"r17","r18","r19"} & set(sys.argv):
+if not {"r17","r18","r19","r20"} & set(sys.argv):
     U=re.sub(r'<!--.*?-->','',Path('/home/user/trial/news/inbox/urban-company-jump-8-record/article.md').read_text(),flags=re.S)
     u=dict(own="Large investors bought the new shares.",fact="Urban Company raised ₹2,500 crore through a qualified institutional placement.",head="Urban Company has new money",dek="Its shares hit a record.",who="Urban Company",kick="Urban Company")
     run('unrelated story: Urban Company, the money from the IPO',U,["Urban Company raised ₹2,500 crore through its IPO.","Urban Company used its IPO to raise ₹2,500 crore.","Thanks to its IPO, Urban Company raised ₹2,500 crore."],**u)
@@ -70,6 +70,25 @@ if "r17" in sys.argv:
     u=dict(own="The plant is in Rajasthan.",head="Tata Power adds a solar plant",dek="The plant is in Rajasthan.",who="Tata Power",kick="Tata Power",fact="Tata Power bought a ₹3,200 crore solar plant in Q2 FY27.")
     art="# Tata Power buys a plant\n2026-12-01T18:38:54+05:30\n\nTata Power bought a ₹3,200 crore solar plant in the second quarter this fiscal year. The cash came from bank loans, not its QIP. The plant is in Rajasthan.\n"
     run('unrelated control: Tata Power, wrong money, wrong quarter, then right',art,["Tata Power bought a ₹3,200 crore solar plant with its QIP money.","Tata Power bought a ₹3,200 crore solar plant in Q3 FY27.","Tata Power bought a ₹3,200 crore solar plant in Q2 FY27."],**u)
+
+if "r20" in sys.argv:
+    SHOTS={}
+    U=re.sub(r'<!--.*?-->','',Path('/home/user/trial/news/inbox/urban-company-jump-8-record/article.md').read_text(),flags=re.S)
+    sys.path.insert(0,'/home/user/trial/studio/benchmarks/creative-trial/evidence/generalisation')
+    print("DIRECT, the validator alone, the saved article as it stands and with Codex's sentence added")
+    import slides20
+    for more in ("","+The shares were received by institutional investors."):
+        for l in ("Institutional investors received ₹2,500 crore of shares.","The ₹2,500 crore of shares were received by institutional investors.","Institutional investors received the money, ₹2,500 crore.","The ₹2,500 crore was received by institutional investors.","The company received ₹2,500 crore.","The company received ₹2,500 crore of shares."):
+            g=slides20.held(slides20.U(l),slides20.text(slides20.URBAN+more)); print("  ","held  " if g else "passes",l,more)
+    u=dict(own="Institutional investors got ₹2,500 crore of new shares.",fact="Urban Company raised ₹2,500 crore through a qualified institutional placement.",head="Urban Company has new money",dek="Its shares hit a record.",who="Urban Company",kick="Urban Company")
+    wrong=["Institutional investors received the money, ₹2,500 crore.","The ₹2,500 crore was received by institutional investors.","The company received ₹2,500 crore of shares."]
+    P=U+"\n\nThe shares were received by institutional investors.\n"
+    run('C1 three reversed answers, the plan\'s own line is right',U,wrong,**u)
+    run('C2 three reversed answers, the plan\'s own line is reversed too',U,wrong,**{**u,"own":"Institutional investors got the ₹2,500 crore."})
+    run('C3 reversed twice, then right, active',U,[*wrong[:2],"Institutional investors received ₹2,500 crore of shares."],**u)
+    run('C4 with "The shares were received by institutional investors" in the article: reversed, then right, passive',P,[wrong[0],"The ₹2,500 crore of shares were received by institutional investors."],**u)
+    run('C5 reversed, then the company gets the cash',P,[wrong[2],"The company received ₹2,500 crore, and institutional investors received the shares."],**u)
+    Path('/tmp/w/gen/shots.json').write_text(json.dumps(SHOTS,ensure_ascii=False,indent=1))
 
 if "r19" in sys.argv:
     SHOTS={}

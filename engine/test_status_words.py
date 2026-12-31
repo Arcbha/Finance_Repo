@@ -20,6 +20,7 @@ import fact_pack  # noqa: E402
 import pairs17  # noqa: E402
 import slides18  # noqa: E402
 import slides19  # noqa: E402
+import slides20  # noqa: E402
 import status_words as Z  # noqa: E402
 import story_line as L  # noqa: E402
 
@@ -201,7 +202,7 @@ def test_the_ratio_carries_its_own_year(ok, s):
 
 
 # ------------------------------------------------------------------ the finished slide, headline and second line included (E-703)
-@pytest.mark.parametrize("ok,s,article", [*slides18.CASES, *slides19.CASES])
+@pytest.mark.parametrize("ok,s,article", [*slides18.CASES, *slides19.CASES, *((o, s, slides20.text(a)) for o, s, a in slides20.CASES if a.startswith("#") or (ROOT / "news/inbox" / slides20.URBAN / "article.md").is_file())])
 def test_who_got_it_and_what_is_long_done(ok, s, article):
     if not article.startswith("#") and not (ROOT / "news/inbox" / article / "article.md").is_file():
         pytest.skip("article not here")
@@ -239,3 +240,28 @@ def test_a_receiver_is_linked_to_the_payment_itself(ok, line, article):
 
 def test_a_filing_is_no_money():
     assert not Z.of_events({"slides": [{"heading": "H", "dek": "The confidential filing went to the market regulator."}]}, ["Zepto filed confidentially with Sebi."])
+
+
+@pytest.mark.parametrize("ok,line,more", [
+    (0,"Institutional investors received ₹90 crore.","Institutional investors received the shares."),(1,"Institutional investors received ₹90 crore of shares.","Institutional investors received the shares."),
+    (0,"The ₹90 crore went to the fund.","The shares were handed to the fund."),(1,"The ₹90 crore of shares went to the fund.","The shares were handed to the fund."),
+    (0,"The fund was paid ₹90 crore.","The shares went to the fund."),(1,"The company was paid ₹90 crore.","The shares went to the fund."),
+    (0,"The fund got ₹90 crore.","The fund paid cash and got the shares."),(1,"The fund got ₹90 crore of shares.","The fund paid cash and got the shares."),
+    (0,"The fund got ₹90 crore.","The fund received shares and cash."),(0,"The company got ₹90 crore of shares.","The fund paid cash and got the shares."),
+    (0,"The ₹90 crore went to the fund.","The company sold the shares to the fund, and the money went to the company."),(1,"The ₹90 crore went to the company.","The company sold the shares to the fund, and the money went to the company."),
+    (0,"The ₹90 crore was collected by the fund.","The shares were received by the fund."),(1,"Shares worth ₹90 crore were received by the fund.","The shares were received by the fund."),
+    (0,"The fund received ₹90 crore in cash.","The fund received ₹90 crore in shares."),(1,"The fund received ₹90 crore in shares.","The fund received ₹90 crore in shares."),
+    (0,"The fund received ₹90 crore.","The fund received ₹90 crore worth of shares."),(0,"The company paid the fund ₹90 crore.","The company gave the fund the shares."),(0,"The fund received the shares, worth ₹90 crore.","The fund received the money for its shares, ₹90 crore."),
+    (0,"The fund received them for ₹90 crore in cash.","The fund received it.")
+])
+def test_what_was_handed_over_is_bound_to_who_got_it(ok, line, more):
+    assert bool(slides20.held(slides20.B(line), f"{slides20.DAY}Beta Yarn raised ₹90 crore in a share issue. {more}")) != ok          # E-705
+
+
+@pytest.mark.parametrize("y,shares,money", [
+    ("Institutional investors received the shares.", ["Institutional investors"], []), ("Institutional investors received the money.", [], ["Institutional investors"]),
+    ("The shares were received by institutional investors.", ["institutional investors"], []), ("The money was received by institutional investors.", [], ["institutional investors"]),
+    ("The fund received shares and cash.", ["The fund"], []), ("The fund received what it was due.", [], []),
+])
+def test_the_thing_itself_is_read_in_both_directions(y, shares, money):
+    assert Z.receivers(y, shares=True) == shares and Z.receivers(y, shares=False) == money
