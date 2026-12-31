@@ -4433,3 +4433,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom (Codex): at 139,000 used, 30,000 set aside for Opus and 32,000 used breaks 170,000. Seen with the program itself: Claude Code asks up to four times when an answer is cut at its length, 32,000 each, inside one launch.
 - Rule: on a trial machine Claude Code's requests go through engine/claude_gate.py on the same machine. Each one is approved at an upper bound (bytes of text, pictures by size, max_tokens lowered to what is left) or not sent. DeepSeek counts bytes too. Codex can't be bounded on its login, so it is asked nothing: the plan goes to Sonnet by the allowed fallback. A Claude run is cut at 15 minutes and does not start with fewer than 17 left.
 - Check: engine/test_spend_guard.py (Codex's case at 139,000, side by side, repeats, broken answers, and the real program against a stand-in provider).
+
+## E-673 · 2026-12-31 · The check on the cover answer refused a size its own brief offered
+- Symptom: the brief of switch 32 says a headline may be 80 to 96 px, the preflight and the audit take 80, and cover_quality.ladder did not. The insurance trial's repair set 80 px, was refused, and the run stopped after 46,302 Opus tokens.
+- Rule: every check of a cover's sizes reads the same smallest size, art_direction.least_headline. A saved answer that now passes is used again without a call.
+- Check: engine/test_overnight_fixes.py.
+
+## E-674 · 2026-12-31 · A first run without a clip had to show a clip
+- Symptom (free rehearsal of the insurance trial, before its pictures were bought): the cover stayed still by rule, and the loop stage then failed for want of loop.mp4. The Yes Bank rehearsals passed only because an older clip lay on disk.
+- Rule: the clip is no required output while the post itself says why its cover does not move. Every other missing output still fails.
+- Check: engine/test_still_cover.py.

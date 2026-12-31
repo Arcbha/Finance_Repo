@@ -221,3 +221,29 @@ def test_a_still_nobody_approved_for_motion_ends_as_a_still_cover(tmp_path, monk
     assert "clip" not in spec["slides"][0] and spec["editorOverrides"]["stillCover"] == still_cover.UNAPPROVED and "does not move" in still_cover.issue(d)
     said.stderr = "Seedance: no answer"                                      # anything else stops the post as before
     assert produce_end.loop("p") == 1
+
+
+def test_a_first_run_without_a_clip_counts_as_done_only_when_the_cover_says_why(tmp_path):
+    """no loop.mp4 has ever existed: the stage asked for it all the same, after seven pictures were bought (E-674)"""
+    import json
+
+    import produce
+    import still_cover
+    d = tmp_path / "studio/carousels/evening-2099-01-05"
+    d.mkdir(parents=True)
+    spec = {"slides": [{"type": "cover"}], "editorOverrides": {"stillCover": still_cover.UNAPPROVED}}
+    outs = [tmp_path / "studio/posters/evening-2099-01-05-cover/loop.mp4", d / "audit.txt", d / "carousel.json"]
+    (d / "audit.txt").write_text("PASS")
+
+    def go(name="loop"):
+        (d / "carousel.json").write_text(json.dumps(spec))
+        (d / f".produce-{name}.json").unlink(missing_ok=True)
+        return produce.checkpoint(d, name, [d / "carousel.json"], outs, lambda: produce.StepResult(name, "done"))
+    assert go().status == "done"
+    assert produce.checkpoint(d, "loop", [d / "carousel.json"], outs, lambda: 1 / 0).status == "skipped"
+    assert go("render").status == "failed"
+    (d / "audit.txt").unlink()
+    assert go().status == "failed"
+    (d / "audit.txt").write_text("PASS")
+    spec["editorOverrides"] = {}
+    assert go().status == "failed"

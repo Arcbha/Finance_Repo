@@ -80,27 +80,30 @@ def text_problems(oid, kind, block):
     return out
 
 
-def ladder(oid, blocks):
+def ladder(oid, blocks, least=None):
     """the audit's own ladder check (carousel.ladder_problems, gate "Type ladder") on the option's blocks, plus the cover's
-    roles: the label is a tag (28), the dek is body (44), the claim is the heading (96) or the hero (≥ 118)"""
+    roles: the label is a tag (28), the dek is body (44), the claim is the heading (96) or the hero (≥ 118).
+    least: the smallest headline this post's cover may carry (art_direction.least_headline), as at the preflight and the audit (E-673)"""
     import carousel
     tiers = carousel.TYPE_TIERS
     role = {"label": tiers["tag"], "dek": tiers["body"]}
     items = [{"px": b["size"], "text": " ".join(str(x) for x in _lines(b) or [])} for b in blocks.values()
              if isinstance(b.get("size"), (int, float))]
-    out = [f"{oid}: Type ladder — {p}" for p in carousel.ladder_problems(items)]
+    out = [f"{oid}: Type ladder — {p}" for p in carousel.ladder_problems(items, least)]
     for k, want in role.items():
         size = (blocks.get(k) or {}).get("size")
         if isinstance(size, (int, float)) and abs(size - want) > 2:
             out.append(f"{oid}: Type ladder — {k} {size} px: the ladder says {want}")
     size = (blocks.get("claim") or {}).get("size")
-    if isinstance(size, (int, float)) and size < HERO and abs(size - tiers["heading"]) > 3:
+    if isinstance(size, (int, float)) and size < HERO and abs(size - tiers["heading"]) > 3 and not (least and least <= size < tiers["heading"]):
         out.append(f"{oid}: Type ladder — claim {size} px: {tiers['heading']} (heading) or one hero size ≥ {HERO}")
     return list(dict.fromkeys(out))
 
 
-def problems(spec, color):
+def problems(spec, color, slug=None):
+    import art_direction
     import cover_build
+    least = art_direction.least_headline(slug)
     out = []
     ground = rgb((color or {}).get("ground")) or rgb((color or {}).get("base"))
     plate = rgb((color or {}).get("scrim"), ground or (255, 255, 255))
@@ -132,7 +135,7 @@ def problems(spec, color):
                     if best < need:
                         out.append(f"{oid}: Contrast — {k} ink {name!r} is {best:.1f}:1 on the ground and the plate "
                                    f"(≥ {need}:1 at {size} px)")
-        out += ladder(oid, blocks)
+        out += ladder(oid, blocks, least)
         boxes = {k: cover_build.box(b, k) for k, b in blocks.items() if isinstance(_lines(b), list) and _lines(b) and isinstance(b.get("size"), (int, float))}
         order = sorted(boxes.items(), key=lambda kv: kv[1][1])
         for i, (ka, a) in enumerate(order):

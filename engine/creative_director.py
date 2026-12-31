@@ -510,7 +510,7 @@ def problems(reply, slug):
         out.append("cover_spec carries a hex: inks are color.json token names")
     kind = (re.match(r"(premarket|postmarket|midday|evening)", slug) or [None, ""])[1]
     import cover_quality                                 # PR 5: ladder, spacing, contrast, printing text — before any purchase
-    out += cover_quality.problems(spec, color)
+    out += cover_quality.problems(spec, color, slug)
     cover_build.lift(spec, color, kind)
     out += cover_build.problems(spec, color, kind)
     for o in spec.get("options") or []:                  # zero financial errors: a cover figure is a confirmed notes fact
@@ -566,7 +566,7 @@ def problems(reply, slug):
                 if not ok]
     if not out:                                          # only a sound spec is worth a browser: the type as it really sets
         # line breaks and sizes are the code's to set, never a reason to ask again or to stop (E-136)
-        out += cover_build.fit_type(spec, color, slug, lambda s: cover_quality.problems(s, color) + cover_build.problems(s, color, kind))
+        out += cover_build.fit_type(spec, color, slug, lambda s: cover_quality.problems(s, color, slug) + cover_build.problems(s, color, kind))
     return out
 
 

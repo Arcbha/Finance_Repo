@@ -84,7 +84,11 @@ def checkpoint(d, name, inputs, outputs, action, free=False):
         else:
             result.retry_at = provider_ready.wait_until(waits)
     after = digest(outputs)
-    if result.status == "done" and (not after or None in after.values() or result.problems):
+    missing = [k for k, v in after.items() if v is None]
+    if name == "loop" and result.status == "done" and missing:        # a cover that says why it does not move has no clip to show for it: a post's first
+        import still_cover                                           # run bought its pictures and would have stopped here (E-674)
+        missing = [k for k in missing if not (k.endswith("/loop.mp4") and still_cover.issue(d))]
+    if result.status == "done" and (not after or missing or result.problems):
         result.status = "failed"
         result.problems.append("Incomplete step outputs")
     row = {k: v for k, v in asdict(result).items() if k != "retry_at" or v}

@@ -488,3 +488,15 @@ def test_a_source_limit_is_not_worn_away(tmp_path, monkeypatch):                
     (d / "S01.md").write_text("Note: The government based the figures on ITRs filed up to November 30, 2026, and up to May 31, 2021, for earlier assessment years.")
     assert ad.tells_limit("p", ["It counts returns filed by a cutoff years earlier than recent years', so compare carefully."])
     assert not ad.tells_limit("p", ["This FY17 total covers all asset types together."]) and not ad.tells_limit("q", ["filed years earlier"])
+
+
+def test_the_cover_answers_own_check_takes_the_headline_size_its_brief_offered(monkeypatch):
+    """the brief said 80 to 96 px, the preflight and the audit take 80, and the check on the answer did not: the insurance trial stopped there (E-673)"""
+    import art_direction as ad
+    import cover_quality as cq
+    spec = lambda px, dek=44: {"options": [{"id": "c", "claim": {"lines": ["State-run", "motor"], "x": 532, "y": 216, "size": px, "ink": "type"},  # noqa: E731
+                                            "dek": {"lines": ["Claims alone were"], "x": 532, "y": 660, "size": dek, "ink": "type"}}]}
+    said = lambda *a, slug="evening-2099-01-05": [p for p in cq.problems(spec(*a), {}, slug) if "ladder" in p]  # noqa: E731
+    monkeypatch.setattr(ad, "least_headline", lambda slug: 80 if slug else None)
+    assert said(80) == [] == said(96) and said(79) and said(80, 40) and said(100)
+    assert said(80, slug=None)
