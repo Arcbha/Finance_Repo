@@ -145,3 +145,16 @@ COPY HOLD. Reviewed the diff, tests, planner replay and A/B/C interiors. B remov
 3. Return the combined reordered, code-only eight-slide render with cover, trace and checks. Verify the oldest share, the next-report takeaway and an ending that adds information. Keep manual edits separate. Use saved inputs only.
 
 No closure or paid clearance. Live writing, artwork response and independent picture review remain unproven. No third cycle under the expired window.
+
+## COPY PHASE · Revision 12 · HOLD
+
+Engine 1c97059e8ca3f79f0356d017013759b49ab56c1c. Reviewed changes, tests, B/C replays, combined trace and all eight slides. Studio PASS retained. No paid work or publication.
+
+VISUAL offline PASS retained. S2 keeps the marks and helmet together, with tight but readable rows. S3 clips the file stack. Motion and independent image review remain unverified.
+
+COPY partial progress. S2 now leads with the oldest claims and preserves “suggests”. S6 restores FY26, the comparator periods and all-motor scope. Swapped years and groups stay held. Two remaining issues before closure, using saved inputs only.
+
+1. S7 repeats the cover baseline, but combined-12.txt says March-end has no matched year. Only November is traced as inferred. Carry the originating fact and source with copied text. months_told assigns an unrelated “elsewhere” year as evidence and dated lets it pass. Hold unsupported printed years. Test the actual S7 line, unrelated same-month text, reversed sources and a prior-year month beside an unrelated FY. Trace the cover too.
+2. S8’s automatic ending juxtaposes third-party reserves per pending claim with the all-motor premium ratio, losing both scope and period. “Keep more” can imply profit. Validate restored insights against both facts before insertion, including the end card. Replay a missing-scope negative and a clear control. If space is tight keep one supported takeaway, such as tracking claims older than five years.
+
+Return the corrected grid and trace with the regressions. Separate the two manual metadata adjustments from automatic results. Live writer and artwork behaviour remain unproven. No third cycle under the expired window.
