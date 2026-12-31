@@ -2,6 +2,187 @@
  "version": 1,
  "trials": [
   {
+   "slug": "demo-2026-12-31-v2",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: accident claims with words rewritten by hand",
+   "subject": "Insurance",
+   "when": "Drawn 31 December 2026",
+   "finished": "2026-12-31T08:31+05:30",
+   "certified": false,
+   "certification": "Uncertified. A demonstration: the words were rewritten by hand, not by the engine, and no reader, desk or freshness review has seen it. The insurance trial of 31 December stays as it was built.",
+   "editorial": "What changed: the oldest claims now come second, the 110.3% is told as a ratio and not as money paid, the two shares say which claims they belong to, and slide 7 no longer reads as a fall in the backlog. The corrected engine keeps the helmet and the height marks on slide 2, and the end of the strip on slide 5. The pictures are the ones the trial bought. Slide 6 shows four people against a longer row: only the four is a count. Every figure comes from one article about the Reserve Bank of India’s report.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2026-12-31-v2/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "The same cover as the trial",
+     "src": "demo-2026-12-31-v2/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "As in the insurance trial. No new picture was made or bought.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2026-12-31-v2/grid.jpg"
+  },
+  {
+   "slug": "evening-2026-12-30-v3",
+   "kind": "Fresh trial",
+   "title": "₹91,927 crore held for pending road accident claims",
+   "subject": "Insurance",
+   "when": "Built 31 December 2026",
+   "finished": "2026-12-31T07:24+05:30",
+   "certified": false,
+   "certification": "Uncertified. The review never ran: the build stopped at a layout check on slide 6, before any reader, desk or freshness review. Known factual errors, listed below. Not for publishing.",
+   "editorial": "The words have known errors. Slide 2 says insurers “paid” more than premium, but the source compares claims with the premium earned. Slide 5 gives 25.8% and 20% without saying they are the share of claims older than five years, and says “the report says” where the report only suggests. Slides 2 and 5 each announce a difference without naming it. Pictures: slide 2 lost the end of its red strip, slide 5 lost its helmet, and slide 6 has a four-line label. Every figure comes from one article about the Reserve Bank of India’s report.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "evening-2026-12-30-v3/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "a",
+     "chosen": true,
+     "idea": "Two relatives wait on a tribunal bench. A helmet and a tied case file fill the place between them",
+     "src": "evening-2026-12-30-v3/cover-a.jpg"
+    },
+    {
+     "id": "c",
+     "chosen": false,
+     "idea": "A damaged car was to stand past its painted line, as claims passed the premium. The picture shows it inside the line, so it says the opposite",
+     "src": "evening-2026-12-30-v3/cover-c.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "Clear on the chosen cover: two people seen from behind with a space between them. The setting, the people and the helmet are its own. The other slides borrow nothing from the saved artwork.",
+   "references": [
+    {
+     "id": "20261207-172447-shots-19",
+     "src": "bookmarks/20261207-172447-shots-19/01.jpg",
+     "verdict": "Seen on the chosen cover",
+     "what": "two people from behind and the space between them"
+    },
+    {
+     "id": "20261130-173110-shots-21",
+     "src": "bookmarks/20261130-173110-shots-21/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261130-173110-shots-33",
+     "src": "bookmarks/20261130-173110-shots-33/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261126-205945-shots",
+     "src": "bookmarks/20261126-205945-shots/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-27",
+     "src": "bookmarks/20261207-172447-shots-27/01.jpg",
+     "verdict": "Not used"
+    },
+    {
+     "id": "20261207-172447-shots-16",
+     "src": "bookmarks/20261207-172447-shots-16/01.jpg",
+     "verdict": "Not used"
+    }
+   ],
+   "cost": {
+    "tokens": 83120,
+    "target_tokens": 110000,
+    "usd": 0.142,
+    "target_usd": 0.2,
+    "runs": 2,
+    "attempts": [
+     {
+      "at": "31 Dec 05:41",
+      "ended": "stopped at the headline check of the unused cover",
+      "tokens": 83120,
+      "usd": 0.002
+     },
+     {
+      "at": "07:10",
+      "ended": "all pictures bought and slides made, stopped at a four-line label before the review",
+      "tokens": 0,
+      "usd": 0.14
+     }
+    ]
+   },
+   "grid": "evening-2026-12-30-v3/grid.jpg"
+  },
+  {
    "slug": "demo-2026-12-31",
    "kind": "Offline demonstration",
    "title": "Demonstration: Yes Bank with words rewritten by hand",
