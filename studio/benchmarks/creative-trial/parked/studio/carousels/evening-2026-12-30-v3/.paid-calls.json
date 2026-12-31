@@ -1,0 +1,361 @@
+{
+ "facts-e864baa01f3180bb3037": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-31T00:15:50+00:00",
+  "req": "build-20261231-054036-evening-2026-12-30-v3",
+  "attempt": "52868152874.1",
+  "reply": {
+   "id": "133757d0-a37e-4b91-9ffe-6c4b313e47fb",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"General insurers have set aside ₹91,927 crore against more than 1 million road accident death and injury claims pending before India's tribunals and courts at the end of March, per RBI's Financial Stability Report released on Wednesday.\", \"who\": \"General insurance policyholders and motor accident claimants\", \"why\": \"Compensation is sought from insurers for third-party motor accident claims still unresolved in tribunals and courts.\", \"background\": \"Third-party claims are sought by someone other than the policyholder and the insurer; Motor Accident Claims Tribunals hear most such disputes.\", \"compare\": \"More than 1 million claims were pending at the end of March\", \"sources\": [\"S01\"]}, {\"id\": \"F02\", \"text\": \"Of the ₹91,927 crore general insurers hold for pending motor third-party claims, ₹20,758 crore is tied to claims pending for more than five years.\", \"who\": \"General insurers and long-pending accident claimants\", \"why\": \"Larger, contested claims remain unresolved the longest, the report said.\", \"background\": \"Motor third-party reserves cover compensation a claimant other than the policyholder and insurer seeks from the insurer.\", \"compare\": \"25.8% of reserves at state-run companies vs 20% at private insurers\", \"sources\": [\"S01\"]}, {\"id\": \"F03\", \"text\": \"Death claims make up 40% of pending motor cases but 69% of the money, at ₹63,486 crore, as of the end of March.\", \"who\": \"Families of road accident victims and general insurers\", \"why\": \"Death compensation is far larger per claim than injury compensation, so it dominates the reserve pool.\", \"background\": \"The figures come from RBI's Financial Stability Report on motor third-party claims pending at the end of March.\", \"compare\": \"40% of pending motor cases\", \"sources\": [\"S01\"]}, {\"id\": \"F04\", \"text\": \"Insurers have set aside an average of ₹15.9 lakh for each pending motor death claim, compared with ₹4.7 lakh for an injury claim.\", \"who\": \"Motor accident claimants and general insurers\", \"why\": \"Death claims attract larger tribunal awards than injury claims.\", \"background\": \"These averages are per claim in the reserves RBI reviewed at the end of March.\", \"compare\": \"₹4.7 lakh for an injury claim\", \"sources\": [\"S01\"]}, {\"id\": \"F05\", \"text\": \"Four state-run insurers carry half the pending motor claims and ₹41,373 crore of the reserves, while 20 private insurers account for the remaining ₹50,554 crore.\", \"who\": \"Policyholders and investors in state-run and private general insurers\", \"why\": \"The claims are split between four state-run insurers and 20 private insurers.\", \"background\": \"State-run insurers also have a higher share of claims pending over five years, at 25.8% of reserves.\", \"compare\": \"₹41,373 crore state-run vs ₹50,554 crore private\", \"sources\": [\"S01\"]}, {\"id\": \"F06\", \"text\": \"Private insurers set aside more per pending motor claim, averaging ₹10 lakh, against ₹8.3 lakh at state-run companies, as of the end of March.\", \"who\": \"Investors comparing state-run and private general insurers\", \"why\": \"Private insurers' average reserves per claim are higher than those of state-run companies.\", \"background\": \"The averages come from RBI's Financial Stability Report on third-party motor claims pending at the end of March.\", \"compare\": \"₹8.3 lakh at state-run companies\", \"sources\": [\"S01\"]}, {\"id\": \"F07\", \"text\": \"State-run insurers' motor claims rose to 110.3% of premium earned in FY26 from 93.2% in FY22, meaning claims alone exceeded premium, while the ratio at private general insurers stayed around 74%.\", \"who\": \"Investors in state-run general insurers\", \"why\": \"State-run insurers' motor claims outgrew the premium they earned.\", \"background\": \"The claims ratio compares motor claims paid with premium earned in a year.\", \"compare\": \"93.2% in FY22\", \"sources\": [\"S01\"]}, {\"id\": \"F08\", \"text\": \"Pending grievances at non-life insurers rose to 10,640 at the end of September from 9,374 at the end of March, with 6,808 at state-run insurers and 3,832 at private insurers.\", \"who\": \"General and health insurance customers\", \"why\": \"Complaints to the regulator's Bima Bharosa portal accumulated over the six months to September.\", \"background\": \"Bima Bharosa is the insurance regulator's grievance portal for policyholders.\", \"compare\": \"9,374 at the end of March\", \"sources\": [\"S01\"]}, {\"id\": \"F09\", \"text\": \"In the six months to September, general and health insurers handled 127,562 grievances, about 71% of the number handled in all of FY26, and nearly three in four non-life complaints were about claims.\", \"who\": \"General and health insurance policyholders\", \"why\": \"Claims disputes dominate the complaints insurers receive.\", \"background\": \"The complaints were lodged on the insurance regulator's Bima Bharosa portal.\", \"compare\": \"About 71% of the FY26 total\", \"sources\": [\"S01\"]}, {\"id\": \"F10\", \"text\": \"Insurers resolved 57,403 matters before motor accident claims tribunals in November, during a grievance resolution drive organized by the Insurance Regulatory and Development Authority of India.\", \"who\": \"Motor accident claimants awaiting tribunal hearings\", \"why\": \"A grievance resolution drive organized by the insurance regulator cleared the pending matters.\", \"background\": \"The drive followed RBI's finding of over 1 million pending motor claims.\", \"compare\": \"57,403 matters resolved in November\", \"sources\": [\"S01\"]}, {\"id\": \"F11\", \"text\": \"Irdai said in a September consultation paper that motor insurance commissions grew 259% between FY23 and FY25, far outpacing a 34% rise in premiums.\", \"who\": \"Motor insurance buyers and insurers\", \"why\": \"The insurance regulator sought to rein in the cost of selling motor insurance.\", \"background\": \"Irdai is the insurance regulator; the paper was a consultation on motor insurance selling costs.\", \"compare\": \"34% rise in premiums over the same period\", \"sources\": [\"S01\"]}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1174,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1399,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-baa2817989c0a722dc39": {
+  "step": "plan",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-31T00:15:56+00:00",
+  "req": "build-20261231-054036-evening-2026-12-30-v3",
+  "attempt": "52868152874.1",
+  "reply": "{\"picks\":[{\"key\":\"F01\",\"why\":\"Shows the size of motor claim money insurers still have pending.\"},{\"key\":\"F07\",\"why\":\"State-run motor claims exceeded premium, which matters for earnings.\"},{\"key\":\"F06\",\"why\":\"Compares how much each insurer group keeps per pending claim.\"},{\"key\":\"F04\",\"why\":\"Explains why death and injury claims need different sums.\"},{\"key\":\"F02\",\"why\":\"Shows how much money is stuck in old claims.\"},{\"key\":\"F05\",\"why\":\"Shows how claims and money split across insurer groups.\"}],\"structure\":{\"HOOK\":\"₹91,927 crore set aside: which insurers face more pressure?\",\"LOCK-IN\":{\"type\":\"contrast\",\"text\":\"Claims alone exceeded premium there in FY26.\"},\"BODY 1\":{\"slides\":[3,4],\"insight\":\"The group keeping more per claim is not the one with claims above premium.\"},\"REHOOK 1\":\"Death and injury claims need very different sums.\",\"BODY 2\":{\"slides\":[5,6],\"insight\":\"Old claims and the split between insurer groups show where money is still pending.\"},\"CLOSING\":\"Watch pending claims in the next RBI report.\",\"CTA\":\"Follow The Rupee Magazine to check later motor claim counts.\"},\"slides\":[{\"n\":1,\"component\":\"HOOK\",\"cite\":\"F01\",\"who\":\"\",\"heading\":\"₹91,927 crore set aside: which insurers face more pressure?\",\"dek\":\"More than 1 million road accident death and injury claims were pending at March-end.\",\"block\":\"para\",\"copy\":[],\"picture\":{\"subject\":\"Damaged car on an Indian road\",\"kind\":\"literal\",\"why\":\"Motor accident claims start with a road crash.\"}},{\"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F07\",\"who\":\"\",\"heading\":\"State-run insurers' motor claims reached 110.3% of premium\",\"dek\":\"Claims alone exceeded premium there in FY26. Yet private insurers lead on another measure.\",\"block\":\"rows\",\"rows\":[{\"name\":\"State-run, FY22\",\"value\":\"93.2%\"},{\"name\":\"Private insurers\",\"value\":\"around 74%\",\"note\":\"ratio stayed there\"}],\"picture\":{\"subject\":\"Damaged cars waiting at a repair garage\",\"kind\":\"literal\",\"why\":\"Shows the motor claims that insurers pay for.\"},\"kind\":\"number\",\"openLine\":\"Yet private insurers lead on another measure.\",\"pays\":\"It shows which insurer group faces claims above premium.\"},{\"n\":3,\"component\":\"BODY 1\",\"cite\":\"F06\",\"who\":\"\",\"heading\":\"Private insurers averaged ₹10 lakh set aside per pending claim\",\"dek\":\"At state-run companies it was ₹8.3 lakh, the Reserve Bank of India's report shows.\",\"block\":\"para\",\"copy\":[\"Death and injury claims need very different sums.\"],\"picture\":{\"subject\":\"Reserve Bank of India building\",\"kind\":\"place\",\"why\":\"The central bank's report gives this comparison.\"},\"kind\":\"versus\",\"openLine\":\"Death and injury claims need very different sums.\",\"pays\":\"It gives the other measure, where private insurers are higher.\"},{\"n\":4,\"component\":\"BODY 1\",\"cite\":\"F04\",\"who\":\"families claiming for road accident deaths\",\"heading\":\"A death claim has ₹15.9 lakh set aside on average\",\"dek\":\"Insurers keep this money ready before settlement. Families claiming for a road death have more earmarked than injured claimants.\",\"block\":\"para\",\"copy\":[\"Injury claims average ₹4.7 lakh. Some claims have waited for years.\"],\"picture\":{\"subject\":\"Ambulance on an Indian road\",\"kind\":\"literal\",\"why\":\"Death and injury claims follow serious road accidents.\"},\"kind\":\"sentence\",\"openLine\":\"Some claims have waited for years.\",\"pays\":\"It puts separate sums on death and injury claims.\"},{\"n\":5,\"component\":\"BODY 2\",\"cite\":\"F02\",\"who\":\"\",\"heading\":\"₹20,758 crore is tied to claims pending over five years\",\"dek\":\"The report says larger, disputed claims stay open longest. The two insurer groups' totals differ too.\",\"block\":\"rows\",\"rows\":[{\"name\":\"State-run insurers\",\"value\":\"25.8%\",\"note\":\"of money set aside\"},{\"name\":\"Private insurers\",\"value\":\"20%\",\"note\":\"of money set aside\"}],\"picture\":{\"subject\":\"Indian district court building\",\"kind\":\"place\",\"why\":\"Disputed accident claims are heard by tribunals and courts.\"},\"kind\":\"chart\",\"openLine\":\"The two insurer groups' totals differ too.\",\"pays\":\"It shows how much money belongs to claims that waited for years.\"},{\"n\":6,\"component\":\"BODY 2\",\"cite\":\"F05\",\"who\":\"\",\"heading\":\"Four state-run insurers carry half the pending motor claims\",\"dek\":\"Their share of the money is smaller than that of the private group.\",\"block\":\"rows\",\"rows\":[{\"name\":\"Four state-run insurers\",\"value\":\"₹41,373 crore\"},{\"name\":\"20 private insurers\",\"value\":\"₹50,554 crore\"}],\"picture\":{\"subject\":\"Rows of cars in city traffic\",\"kind\":\"market\",\"why\":\"Both insurer groups cover vehicles on the road.\"},\"kind\":\"data-art\",\"pays\":\"It sets out the two groups' totals.\"},{\"n\":7,\"component\":\"CLOSING\",\"cite\":\"F10\",\"who\":\"\",\"heading\":\"Insurers resolved 57,403 tribunal matters in November\",\"dek\":\"The drive came from the Insurance Regulatory and Development Authority of India.\",\"block\":\"bullets\",\"items\":[\"Watch pending claims in the next RBI report.\",\"A fall would mean fewer are waiting.\"],\"picture\":{\"subject\":\"Wooden gavel beside a toy car\",\"kind\":\"literal\",\"why\":\"The matters were before motor accident claims tribunals.\"},\"kind\":\"answer\",\"pays\":\"It moves from pending money to cases recently resolved and what to track.\"},{\"n\":8,\"component\":\"CTA\",\"cite\":\"F01\",\"who\":\"\",\"heading\":\"₹91,927 crore: the motor claims figure to track\",\"dek\":\"We'll see whether pending motor cases go down.\",\"picture\":{\"subject\":\"Car driving on an open Indian highway\",\"kind\":\"literal\",\"why\":\"Ends on the vehicle at the centre of motor claims.\"}}],\"follow\":{\"slide3\":\"Follow The Rupee Magazine and track crash claim money\",\"last\":\"Follow The Rupee Magazine to check later motor claim counts.\"},\"caption\":\"₹91,927 crore was set aside for road accident claims still pending at March-end. See how state-run and private insurers compare, and why death claims need bigger sums.\",\"deep\":{\"lens\":\"sector\",\"shape\":\"zoom\",\"shapeWhy\":\"One large pool of claim money splits into insurer groups, claim types and age.\",\"companies\":[],\"effect\":{\"slide\":2,\"text\":\"Claims alone exceeded premium there in FY26.\"},\"insight\":{\"line\":\"Private insurers keep more per claim, yet state-run insurers' claims exceed premium.\",\"slide\":3},\"dinnerNumber\":{\"text\":\"110.3%\",\"slide\":2},\"rupeeMaths\":{\"text\":\"A death claim has ₹15.9 lakh set aside on average\",\"slide\":4},\"screenshot\":{\"slide\":2,\"why\":\"It compares state-run claims with their past and with private insurers.\"}},\"feeling\":{\"mood\":\"strain\",\"second\":\"wait\",\"because\":\"Claims remain pending and state-run insurers face pressure.\"},\"surprise\":{\"facts\":[\"F06\",\"F07\"],\"line\":\"Private insurers set aside more per claim; state-run claims exceeded premium.\"},\"visuals\":[\"car\",\"vehicle\",\"road\",\"courthouse\",\"building\",\"gavel\"]}"
+ },
+ "slides-922a497ac038f232b385": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-31T00:17:24+00:00",
+  "req": "build-20261231-054036-evening-2026-12-30-v3",
+  "attempt": "52868152874.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "split-vertical",
+     "kicker": "Claims overtake premium",
+     "heading": "State-run insurers' motor claims reached 110.3% of premium",
+     "dek": "Claims alone exceeded premium there in FY26. Yet private insurers lead on another measure.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "State-run insurers, FY26",
+       "value": "110.3% of premium earned",
+       "change": "At 93.2% in FY22"
+      },
+      {
+       "name": "Private insurers, FY26",
+       "value": "about 74%",
+       "change": "Paid less than they earned"
+      }
+     ],
+     "answers": {
+      "what": "State-run insurers' motor claims rose to 110.3% of premium earned in FY26 from 93.2% in FY22, so claims alone exceeded premium.",
+      "why": null,
+      "care": "The claims ratio compares motor claims paid with premium earned in a year, so these insurers are paying out more than they take in on motor policies.",
+      "compared_with": "93.2% in FY22; private general insurers stayed around 74%",
+      "fact": "F07"
+     },
+     "art": "Front desk of a state-run insurance office: rows of steel chairs where claimants wait, a clerk at the counter, late-afternoon light through the open door, empty forms on the counter, documentary photo, warm daylight, plain grey floor.",
+     "motif": "Claim forms and settlement desks of motor insurance",
+     "picture": {
+      "subject": "A state-run motor insurance claims counter with waiting chairs",
+      "kind": "place",
+      "why": "It shows the office where these motor claims are paid out.",
+      "medium": "documentary photo"
+     }
+    },
+    "3": {
+     "layout": "split-horizontal",
+     "kicker": "Money set aside",
+     "heading": "Private insurers averaged ₹10 lakh set aside per pending claim",
+     "dek": "At state-run companies it was ₹8.3 lakh, the Reserve Bank of India's report shows.",
+     "block": "para",
+     "answers": {
+      "what": "Private insurers set aside more per pending motor claim, averaging ₹10 lakh against ₹8.3 lakh at state-run companies, as of the end of March.",
+      "why": null,
+      "care": "The averages come from RBI's Financial Stability Report on third-party motor claims pending at the end of March.",
+      "compared_with": "₹8.3 lakh at state-run companies, as of the end of March",
+      "fact": "F06"
+     },
+     "copy": [
+      "Insurers keep money in reserve until a motor accident claim is settled, a standard safeguard."
+     ],
+     "art": "A private insurer's claims team at desks, stacks of claim files being sorted, one officer reviewing a file by a window, cool morning light, glass-walled office, plain light floor.",
+     "motif": "Claim forms and settlement desks of motor insurance",
+     "picture": {
+      "subject": "A private insurer's claims team sorting motor accident files",
+      "kind": "place",
+      "why": "It shows the office that sets aside the money per claim.",
+      "medium": "documentary photo"
+     }
+    },
+    "4": {
+     "layout": "inset-zoom",
+     "kicker": "Death claim reserve",
+     "heading": "A death claim has ₹15.9 lakh set aside on average",
+     "dek": "Insurers keep this money ready before settlement. Families claiming for a road death have more earmarked than injured claimants.",
+     "block": "para",
+     "answers": {
+      "what": "Insurers have set aside an average of ₹15.9 lakh for each pending motor death claim, compared with ₹4.7 lakh for an injury claim.",
+      "why": null,
+      "care": "Families claiming for road accident deaths have more money earmarked per claim than injured claimants do.",
+      "compared_with": "₹4.7 lakh for an injury claim",
+      "fact": "F04"
+     },
+     "copy": [
+      "Insurers reserve ₹4.7 lakh for an injury claim, less than half what a death claim holds."
+     ],
+     "art": "A road accident tribunal hearing room: empty bench and chairs, a road safety barrier and a small memorial cross seen through the window, soft daylight, quiet hall, plain wooden floor.",
+     "motif": "Claim forms and settlement desks of motor insurance",
+     "picture": {
+      "subject": "A road accident claims tribunal room with a memorial cross outside",
+      "kind": "place",
+      "why": "It is where road death claims are heard and settled.",
+      "medium": "documentary photo"
+     }
+    },
+    "5": {
+     "layout": "timeline-rail",
+     "kicker": "Oldest pending claims",
+     "heading": "₹20,758 crore is tied to claims pending over five years",
+     "dek": "The report says larger, disputed claims stay open longest. The two insurer groups' totals differ too.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Reserves for pending motor claims",
+       "value": "₹91,927 crore"
+      },
+      {
+       "name": "Set aside for claims over five years",
+       "value": "₹20,758 crore"
+      },
+      {
+       "name": "Share of reserves at state-run companies",
+       "value": "25.8%"
+      },
+      {
+       "name": "Share of reserves at private insurers",
+       "value": "20%"
+      }
+     ],
+     "answers": {
+      "what": "Of the ₹91,927 crore general insurers hold for pending motor third-party claims, ₹20,758 crore is tied to claims pending over five years.",
+      "why": "Larger, contested claims remain unresolved the longest, the report said.",
+      "care": "Motor third-party reserves cover compensation a claimant other than the policyholder and insurer seeks from the insurer; 25.8% of reserves at state-run companies and 20% at private insurers are stuck in old claims.",
+      "compared_with": "25.8% of reserves at state-run companies vs 20% at private insurers",
+      "fact": "F02"
+     },
+     "art": "Long corridor of an insurance claims archive with steel cupboards and cardboard boxes on the floor, a clerk walking with a bundle of files, low afternoon light slanting across, worn tiles.",
+     "motif": "Claim forms and settlement desks of motor insurance",
+     "picture": {
+      "subject": "A claims archive corridor stacked with old motor claim files",
+      "kind": "place",
+      "why": "It shows where claims that stay open for years are stored.",
+      "medium": "documentary photo"
+     }
+    },
+    "6": {
+     "layout": "map-callouts",
+     "kicker": "Who holds the work",
+     "heading": "Four state-run insurers carry half the pending motor claims",
+     "dek": "Their share of the money is smaller than that of the private group.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Four state-run insurers: share of pending motor claims",
+       "value": "half",
+       "change": "Reserves: ₹41,373 crore"
+      },
+      {
+       "name": "20 private insurers: share of pending motor claims",
+       "value": "the other half",
+       "change": "Reserves: ₹50,554 crore"
+      }
+     ],
+     "answers": {
+      "what": "Four state-run insurers carry half the pending motor claims and ₹41,373 crore of the reserves, while 20 private insurers account for the remaining ₹50,554 crore.",
+      "why": null,
+      "care": "The four state-run insurers hold less money behind the same half of claims than 20 private insurers do.",
+      "compared_with": "₹50,554 crore held by 20 private insurers",
+      "fact": "F05"
+     },
+     "art": "Four older brick insurance buildings on a city street with a bus and autorickshaws passing, later a row of newer glass insurance offices, bright midday light, wide street view.",
+     "motif": "Claim forms and settlement desks of motor insurance",
+     "picture": {
+      "subject": "A city street lined with state-run and private insurance office buildings",
+      "kind": "place",
+      "why": "It shows the two groups of offices that hold these claims.",
+      "medium": "documentary photo"
+     }
+    },
+    "7": {
+     "layout": "stack-top-left",
+     "kicker": "Tribunal drive",
+     "heading": "Insurers resolved 57,403 tribunal matters in November",
+     "dek": "The drive came from the Insurance Regulatory and Development Authority of India.",
+     "block": "bullets",
+     "bullets": [
+      "The regulator ran a grievance drive this November.",
+      "It cleared matters stuck at motor accident claims tribunals.",
+      "Tribunals decide road accident compensation cases."
+     ],
+     "answers": {
+      "what": "Insurers resolved 57,403 matters before motor accident claims tribunals in November, during a grievance resolution drive organized by the Insurance Regulatory and Development Authority of India.",
+      "why": null,
+      "care": "The motor accident claims tribunals, where road accident compensation cases are decided, cleared a batch of pending matters in one drive.",
+      "compared_with": null,
+      "fact": "F10"
+     },
+     "art": "A motor accident claims tribunal bench with an advocate and a clerk reviewing case papers, ceiling fan above, sunlight through tall windows, wooden benches in the foreground.",
+     "motif": "Claim forms and settlement desks of motor insurance",
+     "picture": {
+      "subject": "A motor accident claims tribunal bench reviewing case papers",
+      "kind": "place",
+      "why": "It is where the cleared tribunal matters were decided.",
+      "medium": "documentary photo"
+     }
+    }
+   },
+   {
+    "input_tokens": 2138,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2155,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-35cee64acf25436f9ee0": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-31T00:17:43+00:00",
+  "req": "build-20261231-054036-evening-2026-12-30-v3",
+  "attempt": "52868152874.1",
+  "reply": [
+   {
+    "2": {
+     "rows": [
+      {
+       "name": "State-run insurers, FY26",
+       "value": "Paid more than premium",
+       "change": "93.2% in FY22"
+      },
+      {
+       "name": "Private insurers, FY26",
+       "value": "about 74%",
+       "change": "Paid less than they earned"
+      }
+     ]
+    },
+    "3": {
+     "copy": [
+      "These averages come from the Reserve Bank's report on third-party motor claims pending at the end of March, so the gap is what state-run insurers hold for each unresolved case."
+     ]
+    },
+    "6": {
+     "rows": [
+      {
+       "name": "Four state-run insurers",
+       "value": "half of pending claims",
+       "change": "Reserves: ₹41,373 crore"
+      },
+      {
+       "name": "20 private insurers",
+       "value": "the other half",
+       "change": "Reserves: ₹50,554 crore"
+      }
+     ]
+    },
+    "7": {
+     "bullets": [
+      "The regulator ran a grievance drive.",
+      "It cleared tribunal-stuck motor matters.",
+      "Tribunals handle road accident compensation cases."
+     ]
+    }
+   },
+   {
+    "input_tokens": 1905,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 196,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-6394df2652c6c0e9d927": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-31T00:17:54+00:00",
+  "req": "build-20261231-054036-evening-2026-12-30-v3",
+  "attempt": "52868152874.1",
+  "reply": [
+   {
+    "3": {
+     "copy": [
+      "The averages come from the Reserve Bank's report on third-party motor claims at the end of March."
+     ]
+    }
+   },
+   {
+    "input_tokens": 671,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 32,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-76e95033e2e97b7f8dc3": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "rejected",
+  "at": "2026-12-31T00:18:08+00:00",
+  "req": "build-20261231-054036-evening-2026-12-30-v3",
+  "attempt": "52868152874.1",
+  "refused_reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"No market move: money set aside while more than 1 million claims stay pending, so the colour is still and cool, with one warm red.\",\"news\":\"₹91,927 crore held for pending road accident claims; state-run motor claims at 110.3% of premium in FY26.\",\"brand\":\"Bookmark 20261207-172447-shots-19 lent its quiet and its gap between two people, not its orange and violet sky.\",\"sector\":\"Crimson is the road: helmet, damaged car, file string. Eucalyptus is the waiting room.\",\"moment\":\"Evening edition, shown as soft late daylight on a plain wall, not as darkness.\",\"hook_word\":\"'pending' in crimson on eucalyptus, about 5.7:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0549\",\"p0002\"],\"how\":\"p0549's sage is lightened and cooled into a eucalyptus wall, and its terracotta is pushed to a clear coral. p0002's red moves toward crimson and its steel blue splits into a deep and a pale blue. Its cream is dropped.\"},\"theme\":\"eucalyptus-waiting-room-crimson\",\"accent\":\"#C2334D\",\"accent_text\":\"#8E1238\",\"accent_hi\":\"#FFAFA0\",\"counter\":\"#2C6488\",\"counter_text\":\"#1F4E6E\",\"counter_hi\":\"#9CCBE8\",\"gain\":\"#17594A\",\"loss\":\"#8E1238\",\"ground\":[\"#B5D3C6\",\"#C9DCEB\",\"#17494A\"],\"base\":\"#B5D3C6\",\"type\":\"#10272B\",\"type_soft\":\"#2F4A4C\",\"scrim\":\"rgba(181,211,198,0.92)\",\"hairline\":\"rgba(16,39,43,0.18)\",\"roles\":{\"eucalyptus\":{\"hex\":\"#B5D3C6\",\"role\":\"Cover a wall and slide 5 ground; ink type about 9.6:1\"},\"pale_blue\":{\"hex\":\"#C9DCEB\",\"role\":\"Cover c concrete and slide 3 ground\"},\"crimson\":{\"hex\":\"#C2334D\",\"role\":\"Object paint only: helmet, car, file string\"},\"deep_crimson\":{\"hex\":\"#8E1238\",\"role\":\"Tension word on light grounds; ground of slide 8\"},\"pine\":{\"hex\":\"#17494A\",\"role\":\"Deep ground of slide 2, with white type\"},\"coral\":{\"hex\":\"#F0836B\",\"role\":\"Full strong ground of slide 6, with ink type\"},\"deep_blue\":{\"hex\":\"#1F4E6E\",\"role\":\"Deep ground of slide 7, with white type\"}},\"chromeColors\":{\"swipe\":\"#10272B\",\"wordmark\":\"#10272B\",\"date\":\"#10272B\",\"note\":\"Ink chrome on light slides 1, 3, 4, 5 and 6; white chrome on deep slides 2, 7 and 8. No box behind Swipe.\"},\"explainer\":{\"ground\":[\"#FFFFFF\",\"#C9DCEB\"],\"type\":\"#10272B\",\"type_soft\":\"#2F4A4C\",\"accent_role\":\"8E1238 for the claim side\",\"counter_role\":\"1F4E6E for the comparison\",\"hairline\":\"rgba(16,39,43,0.18)\"},\"seedream\":\"Hand-painted animation background, matte opaque colour, clean simplified figures, soft late daylight, eucalyptus green wall, one crimson object, quiet and tender, no text, no letters, no logos\",\"seedream_c\":\"Realistic colour photograph from directly overhead, pale blue-grey concrete, one dented crimson car, crisp leaf shadow, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.03:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#B5D3C6\",\"accent\":\"#8E1238\"},\"type\":\"#10272B\",\"type_soft\":\"#2F4A4C\",\"note\":\"Cover a: eucalyptus wall, crimson helmet. Cover c: pale blue concrete #C9DCEB, crimson car. Ink type on both.\"},\"2\":{\"palette\":{\"ground\":\"#17494A\",\"accent\":\"#FFAFA0\"},\"type\":\"#FFFFFF\",\"type_soft\":\"#D3E4DE\"},\"3\":{\"palette\":{\"ground\":\"#C9DCEB\",\"accent\":\"#8E1238\"},\"type\":\"#10272B\",\"type_soft\":\"#2F4A4C\"},\"4\":{\"palette\":{\"ground\":\"#FFFFFF\",\"accent\":\"#8E1238\"},\"type\":\"#10272B\",\"type_soft\":\"#2F4A4C\"},\"5\":{\"palette\":{\"ground\":\"#B5D3C6\",\"accent\":\"#8E1238\"},\"type\":\"#10272B\",\"type_soft\":\"#2F4A4C\"},\"6\":{\"palette\":{\"ground\":\"#F0836B\",\"accent\":\"#5A0A22\"},\"type\":\"#10272B\",\"type_soft\":\"#1F383B\"},\"7\":{\"palette\":{\"ground\":\"#1F4E6E\",\"accent\":\"#FFAFA0\"},\"type\":\"#FFFFFF\",\"type_soft\":\"#D6E5F0\"},\"8\":{\"palette\":{\"ground\":\"#8E1238\",\"accent\":\"#FFC9BE\"},\"type\":\"#FFFFFF\",\"type_soft\":\"#FBE3DF\"}},\"rhythm\":\"1 eucalyptus · 2 deep pine · 3 pale blue · 4 white · 5 eucalyptus · 6 coral · 7 deep blue · 8 deep crimson\",\"rejected\":\"Pink, lilac, amber and purple grounds, which the last posts used; the orange-violet sunset of the reference; saffron beside green, which reads as party colour; near-black for grief.\",\"approved\":[\"#B5D3C6\",\"#C2334D\",\"#1F4E6E\"]},\"cover_spec\":{\"mood\":\"strain\",\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The place between them\",\"idea\":\"Two relatives wait on a tribunal bench. The place between them holds a motorcycle helmet and a tied case file: the claim is still open and someone is missing.\",\"beats\":\"Two backs, then the gap, then the helmet, then the sum held while they wait.\",\"alt\":\"Painted scene of a woman and an older man seen from behind on a long bench, with a crimson motorcycle helmet and a string-tied file in the space between them.\",\"approach\":\"reference\",\"art\":{\"order\":{\"medium\":\"hand-painted animation background in matte opaque colour, with simplified figures\",\"view\":\"from behind the two people, at seated eye level, about four metres away\",\"crop\":\"both people whole from head to bench seat; the bench runs out of the frame left and right and its legs are cut by the bottom edge\",\"setting\":\"the waiting hall of an Indian claims tribunal, with one tall bare painted wall filling the frame to every edge\",\"light\":\"soft late-afternoon daylight from a window out of frame on the left, falling on shoulders, helmet and bench\",\"surface\":\"matte paint, faint brush marks, worn wood on the bench, soft cotton cloth\",\"colour\":\"wall in even eucalyptus #B5D3C6; helmet and file string in crimson #C2334D; shawl in steel blue #2C6488; the man's shirt off-white; hair near-black\",\"calm\":\"the bare wall in the upper 55 percent of the frame, one even tone with no window, door, notice or shadow edge\",\"shows\":\"In the lower 45 percent, a woman in a wide shawl sits at the left of a long wooden bench and an older man sits at the right, both facing away. In the wide empty place between them rest one scuffed motorcycle helmet and one thick paper case file tied with string.\",\"relations\":[\"exactly two people, one on each side of the gap\",\"the gap between them is wide enough for one more person\",\"one helmet and one file rest in the gap\",\"every head stays below the middle of the frame\"],\"visible\":[\"two people waiting, seen from behind\",\"a motorcycle helmet in the empty place\",\"a case file tied shut with string\"],\"never\":[{\"implies\":\"the claim has been settled or paid\",\"so\":\"the file is still tied shut and no money is in the picture\"},{\"implies\":\"a romance or a pleasant outing\",\"so\":\"the two are of different generations, sit apart and face a bare indoor wall\"}],\"borrow\":{\"from\":\"studio/artwork/bm-20261207-172447-shots-19/01.jpg\",\"technique\":\"seats two people with their backs to the viewer, low in the frame, and lets the space between them carry the feeling under a large calm field\",\"seen\":\"in the two backs at the left and right of the bench, the helmet-filled gap and the bare wall above\"}},\"ref\":[\"studio/artwork/bm-20261207-172447-shots-19/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"30 December · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"₹91,927 crore held\",\"for *pending* road\",\"accident claims\"],\"x\":60,\"y\":216,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"form\":\"context\",\"dek\":{\"lines\":[\"More than 1 million were\",\"unsettled at March-end.\"],\"x\":60,\"y\":548,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"hand-painted animation background\",\"view\":\"from behind, seated eye level, middle distance\",\"kept\":\"two backs, the space between them, a large calm field above\",\"fresh\":\"a tribunal bench, two generations of one family, and a helmet where a third person would sit\"},\"artwork\":{\"chose\":null,\"why\":\"Reference 5 is the only one of the six that makes absence and waiting visible without a threat. The wrapped face and the broken image suggest hidden wrongdoing, which no fact states.\",\"taste\":{\"from\":\"5\",\"how\":[\"composition\",\"technique\"],\"took\":\"Two people seen from behind, low in the frame, with the gap between them as the subject, in matte painted colour.\"}}},\"motion\":{\"action\":\"The woman's wide shawl, spread across her back and the bench, slowly lifts and settles in a steady breeze, again and again, in the lower left of the picture.\",\"still\":\"The text fields, the bare wall, the helmet, the file, the bench and the man stay still.\"},\"echo\":{\"element\":\"the crimson motorcycle helmet\",\"s3\":\"Returns as two matching helmets, each beside the money set aside for one average claim.\"},\"why\":\"The words stand on one bare, even wall instead of over busy art. It differs from the recent covers in view, from behind at seated height, and in its human scale; painted colour was used once recently, but for a bright standing figure outdoors.\",\"assessment\":{\"fact\":\"F01\",\"unsettled\":true,\"says\":\"Insurers have set aside ₹91,927 crore against more than 1 million pending road accident death and injury claims.\",\"adds\":\"Who is waiting behind the sum: a family with an empty place, a helmet and a file still tied.\",\"alone\":\"Two relatives wait in an official place for something about a person lost or hurt on a motorcycle.\",\"only_here\":[\"the helmet in the empty seat\",\"the string-tied claim file beside it\"],\"also_fits\":[\"a report on motorcycle deaths and helmet use\"],\"changed\":\"Added the tied case file and moved the scene from a roadside wall to a tribunal bench, so it is about a pending claim and not only a road death.\",\"axes\":{\"angle\":[7,8,\"the file is still tied shut, so the claim stays open\"],\"relevance\":[6,8,\"case file and helmet share one place on a tribunal bench\"],\"metaphor\":[7,8,\"the gap is wide enough for one more person\"],\"link\":[7,8,\"the headline gives the sum, the picture gives those who wait\"],\"originality\":[6,7,\"a helmet sits where a person would\"],\"reference\":[7,8,\"two backs low in the frame with the space between them\"],\"thumbnail\":[6,7,\"one crimson helmet between two dark shapes on a plain wall\"],\"motion\":[5,6,\"the wide shawl lifts and settles at lower left\"]}}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Longer than its bay\",\"idea\":\"A damaged car is longer than the bay painted for it. The bay is the premium earned, the car is the claims, and its nose is over the line.\",\"beats\":\"A car from above, then the dent, then the line it has crossed, then the figure.\",\"alt\":\"Overhead photograph of a dented crimson car parked in a painted bay, its bonnet reaching past the bay's end line.\",\"approach\":\"direction\",\"art\":{\"order\":{\"medium\":\"realistic colour photograph\",\"view\":\"directly overhead, from about ten metres up, looking straight down\",\"crop\":\"the car is whole and stands upright along the left side; the neighbouring bay on the left is cut by the frame edge\",\"setting\":\"an open concrete parking yard filling the frame to every edge\",\"light\":\"clear morning sun from the left, with a leafy branch out of frame casting its shadow over the car\",\"surface\":\"fine concrete grain, slightly worn white paint lines, creased metal on one front wing\",\"colour\":\"concrete in pale blue-grey #C9DCEB; car in crimson #C2334D; lines white; windows deep blue #1F4E6E\",\"calm\":\"the bare concrete to the right of the bay, from 45 percent of the width to the right edge, with no lines, stains or shadows\",\"shows\":\"One ordinary small car, dented at a front wing, stands in a white-painted parking bay in the left 42 percent of the frame, its nose pointing up. The bay is closed by a white line at each end. The bonnet reaches over the upper end line; the rear sits just inside the lower one.\",\"relations\":[\"exactly one car\",\"the front of the car lies past the bay's upper end line\",\"the rear of the car lies inside the lower end line\",\"the part past the line is much smaller than the part inside\"],\"visible\":[\"a car seen from above\",\"a dented front wing\",\"the bay's end line passing under the bonnet\"],\"never\":[{\"implies\":\"the insurers have collapsed\",\"so\":\"the car is whole and upright, with one dent and no wreckage\"},{\"implies\":\"a fatal crash scene\",\"so\":\"the car is parked in daylight, with no people, glass or emergency vehicles\"}]},\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"30 December · Evening\",\"x\":532,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"State-run\",\"motor\",\"claims hit\",\"*110.3%*\",\"of premium\"],\"x\":532,\"y\":216,\"w\":500,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"form\":\"explain\",\"dek\":{\"lines\":[\"Claims alone were\",\"more than premium\",\"earned in FY26.\",\"Private insurers\",\"stayed around 74%.\"],\"x\":532,\"y\":740,\"w\":500,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"overhead colour photograph\",\"view\":\"straight down from above\",\"kept\":\"nothing from the six\",\"fresh\":\"a parking bay used as a measure that the car outgrows\"},\"artwork\":{\"chose\":null,\"why\":\"None of the six explains one amount exceeding another. The story leads: a motor object and a painted limit do it at once.\",\"taste\":{\"from\":\"\",\"how\":[],\"took\":\"Nothing; this is its own idea.\"}}},\"motion\":{\"action\":\"The broad shadow of a leafy branch sways slowly to and fro across the car and its bay on the left, in a steady repeating cycle.\",\"still\":\"The text fields, the bare concrete on the right, the car and the painted lines stay still.\"},\"echo\":{\"element\":\"the dented crimson car\",\"s3\":\"Does not return; slide 3 turns to the money set aside for one average claim.\"},\"why\":\"No recent cover looks straight down, and none sets its words in a right-hand column. The pale blue ground is away from the recent pink and amber.\",\"assessment\":{\"fact\":\"F07\",\"unsettled\":false,\"says\":\"State-run insurers' motor claims rose to 110.3% of premium earned in FY26 from 93.2% in FY22.\",\"adds\":\"Makes the ratio visible: the limit is a painted line, and the damaged car has gone past it.\",\"alone\":\"A damaged car is too long for the space it was given.\",\"only_here\":[\"the dented car standing for motor claims\",\"the bay's end line crossed by the bonnet\"],\"also_fits\":[\"a story about cars growing too big for city parking\"],\"changed\":\"Added the dented wing and kept the overhang small, so the picture is about damage exceeding a limit and not about large cars.\",\"axes\":{\"angle\":[7,8,\"the bonnet is past the line, as claims are past premium\"],\"relevance\":[5,7,\"the dented front wing ties the car to claims\"],\"metaphor\":[7,8,\"bay as premium, car as claims, with a small excess\"],\"link\":[7,8,\"the headline gives 110.3%, the picture shows the excess\"],\"originality\":[7,8,\"a parking bay works as a measuring frame\"],\"reference\":[\"n/a\",\"n/a\",\"own idea\"],\"thumbnail\":[7,8,\"one crimson car against pale concrete\"],\"motion\":[5,6,\"the branch shadow sways over the car\"]}}}],\"chosen\":\"a\",\"why\":\"Option a leads with the main fact and shows the people behind it: a claim still tied shut and a place left empty. Option c explains the 110.3% ratio more sharply, but that is the subject of slide 2, so it would spend the next page's point on the cover.\"},\"strategy\":\"A family waits on a tribunal bench with a helmet and a tied file in the empty place, so the ₹91,927 crore is seen as money held for people whose claims are still open.\\nSERIES: The path of one road claim, told through its own things: helmet, case file, crimson string, family home. Crimson marks the claim on every picture; medium, distance and ground change from page to page.\\nSLIDE 4: SCALE | pending motor death claim = ₹15.9 lakh; injury claim = ₹4.7 lakh\\nSLIDE 8: CLOSE | The figure to watch is ₹91,927 crore, and whether pending motor cases go down.\\nCHECK slide 5: 'larger, disputed claims stay open longest' is not in the verified facts; F02 gives only the ₹20,758 crore and the two shares.\\nCHECK slide 5: 'the two insurer groups' totals differ' is not what F02 states; it gives shares of reserves, 25.8% at state-run companies and 20% at private insurers.\",\"orders\":[{\"slide\":2,\"page\":\"above\",\"approach\":\"direction\",\"medium\":\"realistic still-life photograph\",\"view\":\"from directly above, close\",\"crop\":\"the policy sheet is whole; the long strip enters at the top edge and ends inside the frame\",\"setting\":\"a deep pine-green painted table filling the frame to every edge\",\"light\":\"hard daylight from the upper left with short crisp shadows\",\"surface\":\"smooth paper, a creased paper strip, brushed metal key\",\"colour\":\"table #17494A; sheet white; strip crimson #C2334D; key plain steel\",\"calm\":\"the bare green table at the right of the frame\",\"shows\":\"One blank motor policy sheet lies flat with a car key on its corner. A blank crimson paper strip, creased like a long repair bill, lies down the sheet and runs on past its lower edge.\",\"relations\":[\"exactly one sheet and one strip\",\"the strip ends below the lower edge of the sheet\",\"the part beyond the sheet is much shorter than the part on it\"],\"visible\":[\"a paper sheet with a car key\",\"a strip longer than the sheet\"],\"never\":[{\"implies\":\"the insurers cannot pay\",\"so\":\"sheet, strip and key are intact and nothing is torn or empty\"}],\"teaches\":\"What a ratio above 100% means: the bill runs past what the policy brought in.\"},{\"slide\":3,\"page\":\"below\",\"approach\":\"hybrid\",\"medium\":\"hand-painted still life in matte opaque colour\",\"view\":\"straight on at table height, near\",\"crop\":\"both helmets are whole; the shelf runs out of the frame at both sides\",\"setting\":\"a long plain shelf against a pale blue wall filling the frame\",\"light\":\"soft even daylight from the left\",\"surface\":\"matte paint, scuffed helmet shell, paper edges\",\"colour\":\"wall #C9DCEB; helmets crimson #C2334D; paper bundles off-white with deep blue #1F4E6E bands\",\"calm\":\"the pale blue wall above the shelf\",\"shows\":\"Two identical motorcycle helmets stand apart on one shelf. Beside each stands one banded bundle of plain paper seen edge-on, as money put by. The right bundle is slightly taller than the left one.\",\"relations\":[\"exactly two helmets of the same size\",\"one bundle beside each helmet\",\"the right bundle is taller than the left by less than a quarter\"],\"visible\":[\"two matching helmets\",\"two bundles of slightly different height\"],\"never\":[{\"implies\":\"the money has been paid out\",\"so\":\"both bundles are still banded and no hand touches them\"}],\"teaches\":\"The comparison is per claim: the same kind of case, with a different amount put by.\"},{\"slide\":5,\"page\":\"bleed\",\"approach\":\"direction\",\"medium\":\"natural-light documentary-style photograph\",\"view\":\"standing eye level inside a home, about one metre from a door frame\",\"crop\":\"the door frame runs out of the top and bottom; only a strip of the next room shows at the right edge\",\"setting\":\"the inside of a modest Indian home, with a painted eucalyptus-green wall filling the frame\",\"light\":\"soft daylight from the doorway on the right\",\"surface\":\"chalky wall paint, worn wood, pencil lines, light dust on the helmet\",\"colour\":\"wall #B5D3C6; wood pale grey; helmet crimson #C2334D\",\"calm\":\"the bare wall in the left 60 percent of the frame, in even light\",\"shows\":\"At the right, a wooden door frame carries six short pencil lines at rising heights, the marks of a growing child. Beside the frame, low on the wall, a dusty motorcycle helmet hangs from a hook.\",\"relations\":[\"exactly six pencil marks, each higher than the last\",\"one helmet on one hook\",\"no person in the frame\"],\"visible\":[\"a child's height marks on a door frame\",\"a dusty motorcycle helmet\"],\"never\":[{\"implies\":\"the claim is settled\",\"so\":\"the helmet still hangs in place under dust\"},{\"implies\":\"these are a named real family\",\"so\":\"no person, portrait or name is shown\"}],\"teaches\":\"How long more than five years is in a home: a child grows while the claim stays open.\"},{\"slide\":6,\"page\":\"between\",\"approach\":\"direction\",\"medium\":\"black line engraving with one flat colour\",\"view\":\"side view at ground level, middle distance\",\"crop\":\"the four carriers at the left are whole; the row at the right runs out of the frame\",\"setting\":\"plain\",\"light\":\"even, with shading made by engraved lines only\",\"surface\":\"fine cut lines, slight ink grain on paper\",\"colour\":\"ground coral #F0836B; lines ink #10272B; the string around the load deep crimson #8E1238; papers white\",\"calm\":\"the plain coral ground above the load\",\"shows\":\"One very long bundle of tied case files is carried at shoulder height. A crimson string marks its middle. Four people carry the left half. Under the right half, a closer row of carriers continues out of the frame.\",\"relations\":[\"exactly four carriers left of the string\",\"the string is at the middle of the load\",\"the right-hand row is cut by the frame edge so it cannot be counted\"],\"visible\":[\"four people under one half of a load\",\"a longer row under the other half\"],\"never\":[{\"implies\":\"the state-run insurers are collapsing\",\"so\":\"all carriers stand upright and the load is level\"}],\"teaches\":\"How concentrated the caseload is: four carry as many claims as all the others together.\"},{\"slide\":7,\"page\":\"above\",\"approach\":\"direction\",\"medium\":\"cut-paper collage with photographed hands\",\"view\":\"over the desk from a clerk's side, very close\",\"crop\":\"only two hands and forearms enter from the bottom; the row of tied files runs out of the frame at the right\",\"setting\":\"a tribunal clerk's desk in deep blue filling the frame to every edge\",\"light\":\"soft light from above with small paper shadows\",\"surface\":\"cut paper edges, rough file covers, twisted cotton string\",\"colour\":\"desk #1F4E6E; files pale blue #C9DCEB; string crimson #C2334D; hands true to life\",\"calm\":\"the bare blue desk at the upper left\",\"shows\":\"Two hands lay one closed case file on a small finished pile at the left, its crimson string lying loose beside it. At the right, other files are still tied and continue out of the frame.\",\"relations\":[\"one loose string lies beside the finished pile\",\"files at the right are still tied\",\"the row of tied files is cut by the frame edge\"],\"visible\":[\"hands putting down a finished case file\",\"a loose crimson string\",\"files still tied\"],\"never\":[{\"implies\":\"the whole backlog is cleared\",\"so\":\"tied files remain at the right and run out of the frame\"},{\"implies\":\"every resolved matter ended in a payment\",\"so\":\"no money or cheque is shown\"}],\"teaches\":\"What resolved looks like: one file leaves the queue while others stay in it.\"}]}"
+ },
+ "creative-3723af2b7605ec9123d3": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "rejected",
+  "at": "2026-12-31T00:20:50+00:00",
+  "req": "build-20261231-054036-evening-2026-12-30-v3",
+  "attempt": "52868152874.1",
+  "refused_reply": "{\"cover_spec\": {\"options\": [{\"id\": \"c\", \"claim\": {\"size\": 80}, \"dek\": {\"y\": 660}}]}}"
+ }
+}

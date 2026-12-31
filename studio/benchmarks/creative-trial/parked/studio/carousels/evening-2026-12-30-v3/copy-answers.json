@@ -1,0 +1,52 @@
+{
+ "slug": "evening-2026-12-30-v3",
+ "answers": {
+  "2": {
+   "what": "State-run insurers' motor claims rose to 110.3% of premium earned in FY26 from 93.2% in FY22, so claims alone exceeded premium.",
+   "why": null,
+   "care": "The claims ratio compares motor claims paid with premium earned in a year, so these insurers are paying out more than they take in on motor policies.",
+   "compared_with": "93.2% in FY22; private general insurers stayed around 74%",
+   "fact": "F07"
+  },
+  "3": {
+   "what": "Private insurers set aside more per pending motor claim, averaging ₹10 lakh against ₹8.3 lakh at state-run companies, as of the end of March.",
+   "why": null,
+   "care": "The averages come from RBI's Financial Stability Report on third-party motor claims pending at the end of March.",
+   "compared_with": "₹8.3 lakh at state-run companies, as of the end of March",
+   "fact": "F06"
+  },
+  "4": {
+   "what": "Insurers have set aside an average of ₹15.9 lakh for each pending motor death claim, compared with ₹4.7 lakh for an injury claim.",
+   "why": null,
+   "care": "Families claiming for road accident deaths have more money earmarked per claim than injured claimants do.",
+   "compared_with": "₹4.7 lakh for an injury claim",
+   "fact": "F04"
+  },
+  "5": {
+   "what": "Of the ₹91,927 crore general insurers hold for pending motor third-party claims, ₹20,758 crore is tied to claims pending over five years.",
+   "why": "Larger, contested claims remain unresolved the longest, the report said.",
+   "care": "Motor third-party reserves cover compensation a claimant other than the policyholder and insurer seeks from the insurer; 25.8% of reserves at state-run companies and 20% at private insurers are stuck in old claims.",
+   "compared_with": "25.8% of reserves at state-run companies vs 20% at private insurers",
+   "fact": "F02"
+  },
+  "6": {
+   "what": "Four state-run insurers carry half the pending motor claims and ₹41,373 crore of the reserves, while 20 private insurers account for the remaining ₹50,554 crore.",
+   "why": null,
+   "care": "The four state-run insurers hold less money behind the same half of claims than 20 private insurers do.",
+   "compared_with": "₹50,554 crore held by 20 private insurers",
+   "fact": "F05"
+  },
+  "7": {
+   "what": "Insurers resolved 57,403 matters before motor accident claims tribunals in November, during a grievance resolution drive organized by the Insurance Regulatory and Development Authority of India.",
+   "why": null,
+   "care": "The motor accident claims tribunals, where road accident compensation cases are decided, cleared a batch of pending matters in one drive.",
+   "compared_with": null,
+   "fact": "F10"
+  }
+ },
+ "left": {
+  "6": [
+   "“Four state-run insurers: share of pending motor claims half ” repeats this slide's own heading or dek: use the line for the why or the comparison"
+  ]
+ }
+}

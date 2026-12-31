@@ -1,0 +1,19 @@
+{
+  "step": "market",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.0,
+      "rc": 0
+    }
+  ],
+  "inputs": {},
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-30-v3/market-gate.json": "3c6ea74cb5cbbc055d1002476d947b5874366bd32dbfe3d5985d4acfa2e1a717"
+  },
+  "at": "2026-12-31T00:15:50+00:00",
+  "req": "build-20261231-054036-evening-2026-12-30-v3",
+  "attempt": "52868152874.1"
+}
