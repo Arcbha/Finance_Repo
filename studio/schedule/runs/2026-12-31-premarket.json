@@ -3,6 +3,8 @@
   "recurring": "premarket",
   "date": "2026-12-31",
   "slug": "premarket-2026-12-31",
-  "status": "started",
-  "started": "2026-12-31T07:03:00+05:30"
+  "status": "failed",
+  "started": "2026-12-31T07:03:00+05:30",
+  "finished": "2026-12-31T07:14:20+05:30",
+  "error": ": copy: “The Hang Seng Biotech Index rose 2.7% from last year’s close.” counts 2.7% from a year ea CONTROLLER STOPPED: plan failed FAIL coordinator premarket-2026-12-31: 2 call(s), 1 problem(s) left — fix these lines only:; ✗ slide 6: copy: “The Hang Seng Biotech Index rose 2.7% from last year’s close.” counts 2.7% from a year . Finished stages are saved; Retry goes on from here."
 }

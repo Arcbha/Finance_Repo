@@ -1,0 +1,19 @@
+{
+  "step": "readiness",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.4,
+      "rc": 0
+    }
+  ],
+  "inputs": {},
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/readiness/premarket-2026-12-31.json": "027b0385b036ff8c817511a7691a35be1b45067914e7124d9d0f984fea3acf4c"
+  },
+  "at": "2026-12-31T01:41:50+00:00",
+  "req": "build-20261231-070300-premarket-2026-12-31",
+  "attempt": "52879789472.1"
+}
