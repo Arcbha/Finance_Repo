@@ -1840,6 +1840,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         pack = clear_copy.told_once(spec["slides"], pack)
     import deal_words
     import repair_round
+    if stale := deal_words.plan_faults(slug, spec, pack, todo):          # a locked headline no writer may change: held before a word is asked for (E-703)
+        print("HELD FOR REVIEW, the plan's own headline or second line says more than its facts: " + "; ".join(stale))
+        return 3
 
     def finish(ask_nums):
         """the ending, and the wordings no writer is needed for (switch 38, E-686, E-690, E-696): after every answer, and once more when a slide falls back to the plan's own line"""
@@ -2010,6 +2013,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     log_row(slug, "slide-build", calls, used, status, notes or f"{len(todo)} slide(s) written")
     print(f"{calls} DeepSeek call(s), {used['input']} in / {used['output']} out → carousel.json"
           + (f"\nSTILL FAILING (repair.py / a fix stage takes these): {notes}" if fails else ""))
+    if not fails and (open_ := deal_words.unproven(slug, spec, pack, todo)):          # the whole slide as it will be drawn, its locked headline and second line too, after every retry, new order and fallback (E-703)
+        print("HELD FOR REVIEW, the finished slide says more than its facts: " + "; ".join(open_))
+        return 3
     if not fails and not nums:
         return written_before(slug, todo, pack, allowed, ask_fn)
     return 0 if not fails else 3

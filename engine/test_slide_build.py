@@ -106,6 +106,20 @@ class SlideBuild(unittest.TestCase):
         self.assertEqual((rows[0]["text"], rows[0]["status"]), ("NSE trades at ₹2,629", "OK"))
         self.assertEqual(slide_build.cleaned(["worth Rs. 574 a share"]), ["worth ₹574 a share"])
 
+    def test_a_finished_slide_is_read_whole_before_the_plan_is_done(self):
+        """every answer passed, and the assembled slide still says more than its facts: held, not done (E-703)"""
+        import deal_words
+        good_two = lambda msg: ({"2": good(2, "stack-bottom", "Nasdaq rose 3.86% to 24,353.43 on 17 Dec."), "3": good(3, "split-vertical", "Micron fell about 8% after the close on 17 Dec.")}, {})  # noqa: E731
+        orig, asked = (deal_words.unproven, deal_words.plan_faults), []
+        try:
+            deal_words.unproven = lambda *a: ["slide 2: says more than its fact"]
+            self.assertEqual(slide_build.plan(SLUG, ask_fn=good_two), 3)
+            deal_words.unproven, deal_words.plan_faults = orig[0], lambda *a: ["slide 2: long done"]
+            self.assertEqual(slide_build.plan(SLUG, overwrite=True, ask_fn=lambda msg: asked.append(msg)), 3)
+            self.assertEqual(asked, [])          # nothing is asked for under a headline no writer may change
+        finally:
+            deal_words.unproven, deal_words.plan_faults = orig
+
     def test_plan_reasks_only_failing_slides(self):
         asked = []
 

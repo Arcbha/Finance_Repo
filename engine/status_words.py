@@ -297,6 +297,8 @@ def of_figures(x, top, said):
             continue
         share = {y: len(claims.stems(f"{x} {top}") & claims.stems(y)) for y in homes}
         near = [y for y in homes if share[y] >= max(share.values()) - (max(share.values()) > 3)]          # the same number may stand elsewhere, of something else
+        if all(forecast(y, f) and STANDS.search(y[:next(i for g, i in figures(y) if g == f)]) for y in near) and not any(re.search(rf"(?i)\b(?:{d})\b", x) for d in MOVES.values()):
+            continue          # "is expected to clear its ₹8,800 crore debt": the clearing is to come, the debt is there
         ahead = [forecast(y, f) for y in near]
         ahead += [False] * any(share[y] >= 3 and not forecast(y, f) for y in homes)
         if all(ahead) and not AHEAD.search(x) and not LOOSE.search(x) and (WAS.search(x) or not AHEAD.search(top)):
@@ -343,14 +345,98 @@ def of_acts(x, top, said):
     return out
 
 
+STANDS = re.compile(r"(?i)\b(?:clear|repay|prepay|settle|retire|pay (?:off|back|down)|cut|reduce) (?:its|their|the)(?: [a-z-]+){0,2} \W{0,2}(?:Rs\.? ?)?$")
+# who can get money, and the article's words that say so: a bank is a lender and a creditor, a creditor need not be a bank (E-703)
+ROLES = {r"banks?|bankers?": r"\bbank(?:s|ers?)?\b", r"lenders?|creditors?": r"\b(?:lenders?|creditors?|banks?|bankers?|NBFCs?|loans?|debts?|borrowings?|bondholders?)\b", r"bondholders?|debenture holders?": r"\b(?:bond|debenture|note)",
+         r"shareholders?|stockholders?": r"\b(?:share|stock)holders?\b|\bdividends?\b|\bbuybacks?\b", r"investors?": r"\b(?:invest\w*|(?:share|stock|unit)holders?|funds?|FPIs?|FIIs?|institution\w*|promoters?|IPO|QIP|bonds?)\b",
+         r"suppliers?|vendors?": r"\b(?:suppliers?|vendors?)\b", r"employees?|workers?|staff": r"\b(?:employees?|workers?|staff|workforce|wages?|salar\w+)\b", r"customers?|buyers?|consumers?|users?|clients?": r"\b(?:customers?|buyers?|consumers?|users?|clients?|subscribers?)\b",
+         r"founders?|promoters?": r"\b(?:founders?|promoters?)\b", r"farmers?": r"\bfarm\w*", r"government|centre|exchequer|treasury|taxman": r"(?i:\b(?:government|exchequer|treasury|taxman|ministry|tax\w*)\b)|\bCentre\b",
+         r"owners?|holders?|sellers?": r"\b(?:own\w*|(?:share|stock|unit)?holders?|sell\w*|sale|promoters?|founders?|investors?)\b",
+         r"insurers?": r"\binsur\w+", r"victims?|families|claimants?": r"\b(?:victims?|famil\w+|claimants?|kin)\b", r"partners?|contractors?|landlords?|dealers?|brokers?|exporters?|importers?|states?": None}
+ROLE = "|".join(ROLES)
+STOPS = r"(?=[.,;:!?]|$| \W?\d| (?:in|on|at|for|after|before|by|as|and|with|that|who|when|from|over|while|but|because|first|instead|too)\b)"
+TO = re.compile(rf"(?i)\b(?:went|goes|flow(?:ed|s)|(?:was|were|been|is|are) (?:paid|handed|given|returned|sent|transferred|sold|issued|allotted|lent))(?: out| back| straight| mostly| mainly| all| largely)* to (?P<to>[^.,;:]{{3,60}}?){STOPS}")
+PAID_WHOM = re.compile(rf"(?i)\b(?:paid|repaid|pays?|repays?|compensated|reimbursed|refunded|handed|gave)(?: off| back| out)?(?: to)? (?P<to>(?:(?:its|the|their|his|her|some|all|many|most|other|[a-z]+) ){{0,3}}(?:{ROLE})){STOPS}")
+GOT = re.compile(rf"(?i)^(?P<to>(?:[a-z'’]+ ){{0,3}}(?:{ROLE})) (?:have |has |had |already |also )*(?:(?:were|was|been) (?:paid|repaid)\b|(?:got|received|pocketed|collected)\b(?=[^.;]*(?:₹|\bmoney\b|\bcash\b|\bpayments?\b|\bproceeds\b|\bfunds\b)))")
+VAGUE = set("its the their his her some all many most other large big small new own old existing former various several two three few these those a an of current present selling earlier people everyone those".split())
+
+
+def evidence(s, x, said, who):
+    """the article's sentences that speak of the act this slide tells: those with one of its amounts and the ones beside them, never one about another company. All of them where the slide has no amount"""
+    if s.get("title"):          # a cover speaks of the whole story
+        return said
+    whole = " ".join(said)
+    sums = {f for y in [x, *(z for _, _, z in texts(s))] for f, _ in figures(y) if re.search(r"crore|lakh|illion", unit_of(f))}
+    at = {i for i, y in enumerate(said) if sums & {f for f, _ in figures(y)}}
+    near = sorted({j for i in at for j in (i - 1, i, i + 1) if 0 <= j < len(said)}) if at else range(len(said))
+    ours = lambda y: not (them := {w for w in names(y, whole) if not re.search(ROLE, w)}) or not who or bool(who & them) or any(re.search(rf"(?i)\b{re.escape(w)}", y) for w in who)  # noqa: E731
+    return [said[j] for j in near if j in at or ours(said[j]) or re.match(r"(?:The|It|Its|They|Their|This|That)\b", said[j])]
+
+
+def of_receivers(s, x, top, said):
+    """who a line says got the money, and the article does not: "The money went to its banks" where it only tells that ₹500 crore was repaid (E-703) → [why]"""
+    if "?" in x or re.search(r"(?i)\b(?:not|may|might|could|would|will|if)\b", x):
+        return []
+    out, whole = [], " ".join(said)
+    for m in [*TO.finditer(x), *PAID_WHOM.finditer(x), *GOT.finditer(x)]:
+        phrase = m["to"].strip()
+        if re.match(r"(?i)(?:about |around |a |just )?[\W\d]*\d", phrase) or re.match(r"(?i)(?:zero|work|market|court|waste|plan|sleep)\b", phrase):
+            continue
+        home = [re.sub(rf"(?i)\bnot (?:to )?(?:its |the |a |any )?(?:{ROLE})\b", "", y) for y in evidence(s, x, said, names(x, whole) | names(top, whole))]
+        near, role = " ".join(home), next((k for k in ROLES if re.search(rf"(?i)\b(?:{k})$", phrase)), None)
+        rest = [w for w in re.findall(r"[A-Za-z][\w-]+", re.sub(rf"(?i)\b(?:{role})$", "", phrase) if role else phrase) if w.lower() not in VAGUE]
+        lost = bool(role) and not re.search(ROLES[role] or rf"\b{re.escape(phrase.split()[-1].rstrip('s'))}", near, re.I if ROLES[role] is None or "?i" not in ROLES[role] else 0)
+        lost = lost or any(not claims.stems(w) <= claims.stems(near) for w in rest)
+        if lost:
+            out.append(f"“{x[:70]}”: the article does not say that it went to “{phrase[:40]}”: leave out who got it")
+    return out
+
+
+BARE = {"repaid": r"clear|repay|prepay|settle|retire|pay (?:off|back|down)", "bought": r"buy|acquire|purchase|take over", "raised": r"raise|mobili[sz]e", "sold": r"sell|divest|offload", "spent": r"invest|spend", "built": r"build|construct|open|complete"}
+YET = r"(?:may|might|could|will|to) (?:soon |now |also |fully |then )*(?:{})\b(?P<what>[^.,;]*)"
+
+
+def of_overtaken(x, top, said):
+    """a line that still expects what the article tells as finished: "Reliance may clear its debt" over "cleared ₹8,800 crore of debt". One that speaks of more, of something else or of a sum the
+    article does not yet tell as done stays (E-703) → [why]"""
+    if "?" in x or re.search(r"(?i)\b(?:more|further|another|rest|remaining|next|again|was|were|had)\b", x):
+        return []
+    out, caps = [], lambda z: {w for w in NAMED.findall(z) if w not in NO_NAME and not WHEN.fullmatch(w)}  # noqa: E731
+    who = caps(x) or caps(top)
+    drop = claims.stems("entire whole full all total money crore lakh rupees with")
+    for act, bare in BARE.items():
+        m = re.search(r"(?i)\b" + YET.format(bare), x)
+        what = claims.stems(re.split(r"(?i)\b(?:with|using|in|by|from|through|on|at|for|via)\b", re.sub(r"[₹$]?\d[\d.,]*", " ", m["what"]))[0]) - drop if m else set()
+        if not what:
+            continue
+        same = [y for y in said if 2 * len(what & claims.stems(y)) > len(what) and (not who or who & caps(y) or re.match(r"(?:The|It|Its|They)\b", y))]
+        due = [y for y in same if re.search(r"(?i)\b" + YET.format(bare), y) and AHEAD.search(y)]
+        done = [y for y in same if not LOOSE.search(y) and re.search(rf"(?i)\b(?:{MOVES[act]})\b", y) and any(proven(MOVES[act], f, act, "", y) for f, _ in figures(y) if re.search(r"crore|lakh|illion", unit_of(f)))]
+        paid = {f for y in done for f, _ in figures(y)}
+        if done and all({f for f, _ in figures(y)} & paid for y in due):
+            out.append(f"“{x[:70]}”: the article tells this as done: “{done[0][:80]}”")
+    return out
+
+
+def told(s, sources, pack=None, by=None):
+    """the sentences of the articles this slide cites"""
+    return [" ".join(y.split()) for t in own_articles(s, sources, pack, by) for z in t.split("\n") for y in SENT.split(re.sub(r"([.!?][”\"])(?=[A-Z])", r"\1 ", z).replace(".” ", "”. ")) if y.strip()]
+
+
+def of_events(spec, sources, pack=None, by=None):
+    """[(slide, what is wrong)]: who is said to have got the money, and what is still expected although it is done"""
+    return list(dict.fromkeys((n, w) for n, s in enumerate(spec.get("slides") or [], 1) if s for said in [told(s, sources, pack, by)] for x, top in lines(s)
+                              for w in of_receivers(s, x, top, said) + of_overtaken(x, top, said)))
+
+
 def faults(spec, sources, pack=None, by=None):
     """[(slide, what is wrong)] over every slide, the cover and the follow slide too"""
     out = []
     for n, s in enumerate(spec.get("slides") or [], 1):
-        said = [" ".join(y.split()) for t in own_articles(s, sources, pack, by) for z in t.split("\n") for y in SENT.split(re.sub(r"([.!?][”\"])(?=[A-Z])", r"\1 ", z).replace(".” ", "”. ")) if y.strip()]
+        said = told(s, sources, pack, by)
         for x, top in lines(s):
             out += [(n, w) for w in of_figures(x, top, said) + of_moves(x, top, said) + of_acts(x, top, said)]
-    return list(dict.fromkeys(out))
+    return list(dict.fromkeys(out + of_events(spec, sources, pack, by)))
 
 
 def main(slugs):

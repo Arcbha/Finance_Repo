@@ -1,0 +1,183 @@
+
+== A1 creditor not named, three wrong answers, and the plan's own line names the banks
+held before anything is asked: ['slide 5: says more than its fact: “The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it']
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it"']
+  answer 2: Alpha Mills repaid its banks ₹500 crore in Q1 FY27.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“Alpha Mills repaid its banks ₹500 crore in Q1 FY27.”: the article does not say that it went to “its banks”: leave out who got it",']
+  answer 3: Its lenders were paid ₹500 crore.
+round 3: 1 slide(s) asked, 0/1 valid
+· slide 5 could be clearer (not blocking): “Its lenders were paid ₹500 crore.” prints 500 a second time on this slide: say what it means instead
+slide 5 as written: {"kicker": "Alpha Mills", "heading": "Alpha Mills owes less now", "dek": "It repaid ₹500 crore in Q1 FY27.", "copy": ["Its lenders were paid ₹500 crore."]}
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+STILL FAILING (repair.py / a fix stage takes these): slide 5: “Its lenders were paid ₹500 crore.”: the article does not say that it went to “Its lenders”: leave out who got it · 500 crore appears in both ‘It repaid ₹500 crore in Q1 FY27.’ and ‘Its lenders were paid ₹500 crore.’
+result 3 | slide 5: ['The money went to its banks.'] | fact F06
+FINAL SLIDE HELD, not printed after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['The money went to its banks.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year.
+held at the end: ['slide 5: says more than its fact: “The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it']
+
+== A2 creditor not named, three wrong answers, the plan's own line is supported
+held before anything is asked: nothing
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“The money went to its banks.”: the article does not say that it went to “its banks”: leave out who got it"']
+  answer 2: Alpha Mills repaid its banks ₹500 crore in Q1 FY27.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“Alpha Mills repaid its banks ₹500 crore in Q1 FY27.”: the article does not say that it went to “its banks”: leave out who got it",']
+  answer 3: Its lenders were paid ₹500 crore.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5: the plan's own line is used, the rewrites kept failing
+· slide 5 could be clearer (not blocking): “Its lenders were paid ₹500 crore.” prints 500 a second time on this slide: say what it means instead
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Alpha Mills makes cloth in Surat.'] | fact F06
+FINAL SLIDE accepted after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['Alpha Mills makes cloth in Surat.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year.
+held at the end: nothing
+
+== A3 the article names the banks
+held before anything is asked: nothing
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 1/1 valid
+1 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['The money went to its banks.'] | fact F06
+FINAL SLIDE accepted after 1 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['The money went to its banks.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year. … The money went to its banks.
+held at the end: nothing
+
+== A4 a paraphrase: the article speaks of its bankers
+held before anything is asked: nothing
+  answer 1: The money went to its banks.
+round 1: 1 slide(s) asked, 1/1 valid
+1 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['The money went to its banks.'] | fact F06
+FINAL SLIDE accepted after 1 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It repaid ₹500 crore in Q1 FY27.
+   copy: ['The money went to its banks.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year. … Its bankers have confirmed the payment.
+held at the end: nothing
+
+== A5 the plain repayment
+held before anything is asked: nothing
+  answer 1: Alpha Mills makes cloth, and it repaid ₹500 crore in the first quarter.
+round 1: 1 slide(s) asked, 1/1 valid
+1 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Alpha Mills makes cloth, and it repaid ₹500 crore in the first quarter.'] | fact F06
+FINAL SLIDE accepted after 1 scripted answer(s), moved from place 6 to 5
+   kicker: Alpha Mills
+   heading (locked): Alpha Mills owes less now
+   dek (locked): It makes cloth in Surat.
+   copy: ['Alpha Mills makes cloth, and it repaid ₹500 crore in the first quarter.']
+   who: Alpha Mills
+   fact: Alpha Mills repaid ₹500 crore in Q1 FY27. | source: Alpha Mills makes cloth in Surat. … Alpha Mills repaid ₹500 crore in Q1 this financial year.
+held at the end: nothing
+
+== J1 the plan's headline still expects what is done
+held before anything is asked: ['slide 5: says more than its fact: “Reliance may clear its debt with Jio money”: the article tells this as done: “Reliance cleared the ₹8,800 crore of debt on 5 October.”']
+HELD FOR REVIEW, the plan's own headline or second line says more than its facts: slide 5: “Reliance may clear its debt with Jio money”: the article tells this as done: “Reliance cleared the ₹8,800 crore of debt on 5 October.”
+result 3 | slide 5: ['Its debt had come down to that level in the September quarter.'] | fact F06
+FINAL SLIDE HELD, not printed after 0 scripted answer(s), moved from place 6 to 5
+   kicker: Jio IPO
+   heading (locked): Reliance may clear its debt with Jio money
+   dek (locked): It is expected in the third quarter.
+   copy: ['Its debt had come down to that level in the September quarter.']
+   who: Reliance
+   fact: Reliance is expected to clear its ₹8,800 crore debt with the net proceeds of the Jio Platforms IPO in the third quarter. | source: The Mukesh Ambani-led Reliance Group company is expected to clear its ₹8,800 crore debt by using the net proceeds of the Jio Platforms IPO in the third quarter of the current financial year. … The company is cash rich and its debt came down to ₹8,800 crore during the july to September 2026 quarter. … Reliance cleared the ₹8,800 crore of debt on 5 October.
+held at the end: ['slide 5: says more than its fact: “Reliance may clear its debt with Jio money”: the article tells this as done: “Reliance cleared the ₹8,800 crore of debt on 5 October.”']
+
+== J2 the headline tells it as done
+held before anything is asked: nothing
+  answer 1: Reliance cleared the ₹8,800 crore of debt on 5 October.
+round 1: 1 slide(s) asked, 1/1 valid
+  told: []
+  answer 2: Reliance cleared the ₹8,800 crore of debt on 5 October.
+round 2: 1 slide(s) asked, 1/1 valid
+· slide 5 could be clearer (not blocking): “Reliance cleared the ₹8,800 crore of debt on 5 October.” repeats this slide's own heading or dek: use the line for the why or the comparison · kicker “Jio IPO” belongs to another story: name this slide's own
+2 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Reliance cleared the ₹8,800 crore of debt on 5 October.'] | fact F06
+FINAL SLIDE accepted after 2 scripted answer(s), moved from place 6 to 5
+   kicker: Jio IPO
+   heading (locked): Reliance has cleared its debt
+   dek (locked): The company calls itself cash rich.
+   copy: ['Reliance cleared the ₹8,800 crore of debt on 5 October.']
+   who: Reliance
+   fact: Reliance cleared the ₹8,800 crore of debt on 5 October. | source: The Mukesh Ambani-led Reliance Group company is expected to clear its ₹8,800 crore debt by using the net proceeds of the Jio Platforms IPO in the third quarter of the current financial year. … The company is cash rich and its debt came down to ₹8,800 crore during the july to September 2026 quarter. … Reliance cleared the ₹8,800 crore of debt on 5 October.
+held at the end: nothing
+
+== J3 the article only expects it
+held before anything is asked: nothing
+  answer 1: Its debt was ₹8,800 crore in the September quarter.
+round 1: 1 slide(s) asked, 1/1 valid
+1 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Its debt was ₹8,800 crore in the September quarter.'] | fact F06
+FINAL SLIDE accepted after 1 scripted answer(s), moved from place 6 to 5
+   kicker: Jio IPO
+   heading (locked): Reliance may clear its debt with Jio money
+   dek (locked): It is expected in the third quarter.
+   copy: ['Its debt was ₹8,800 crore in the September quarter.']
+   who: Reliance
+   fact: Reliance is expected to clear its ₹8,800 crore debt with the net proceeds of the Jio Platforms IPO in the third quarter. | source: The Mukesh Ambani-led Reliance Group company is expected to clear its ₹8,800 crore debt by using the net proceeds of the Jio Platforms IPO in the third quarter of the current financial year. … The company is cash rich and its debt came down to ₹8,800 crore during the july to September 2026 quarter.
+held at the end: nothing
+
+== U1 unrelated saved story, wrong receivers twice, then right
+held before anything is asked: nothing
+  answer 1: The ₹2,500 crore of shares went to its founders.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“The ₹2,500 crore of shares went to its founders.”: the article does not say that it went to “its founders”: leave out who got it"']
+  answer 2: The shares went to retail investors.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“The shares went to retail investors.”: the article does not say that it went to “retail investors”: leave out who got it"']
+  answer 3: Urban Company raised ₹2,500 crore, and the shares went to institutional investors.
+round 3: 1 slide(s) asked, 1/1 valid
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+result 0 | slide 5: ['Urban Company raised ₹2,500 crore, and the shares went to institutional investors.'] | fact F06
+FINAL SLIDE accepted after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Urban Company
+   heading (locked): Urban Company has new money
+   dek (locked): Its shares hit a record.
+   copy: ['Urban Company raised ₹2,500 crore, and the shares went to institutional investors.']
+   who: Urban Company
+   fact: Urban Company raised ₹2,500 crore through a qualified institutional placement. | source: The company recently raised ₹2,500 crore through a QIP, while its September-quarter net loss widened to ₹182.48 crore. … Urban Company raises ₹2,500 crore through QIP. … On November 19, 2026, Urban Company successfully raised ₹2,500 crore through a Qualified Institutions Placement (QIP) of equity shares.
+held at the end: nothing
+
+== U2 the same story, the plan's own line names the wrong receivers
+held before anything is asked: ['slide 5: says more than its fact: “The shares went to its founders.”: the article does not say that it went to “its founders”: leave out who got it']
+  answer 1: The ₹2,500 crore of shares went to its founders.
+round 1: 1 slide(s) asked, 0/1 valid
+  told: ['"“The ₹2,500 crore of shares went to its founders.”: the article does not say that it went to “its founders”: leave out who got it"']
+  answer 2: The shares went to retail investors.
+round 2: 1 slide(s) asked, 0/1 valid
+  told: ['"“The shares went to retail investors.”: the article does not say that it went to “retail investors”: leave out who got it"']
+  answer 3: The shares went to its employees.
+round 3: 1 slide(s) asked, 0/1 valid
+slide 5 as written: {"kicker": "Urban Company", "heading": "Urban Company has new money", "dek": "Its shares hit a record.", "copy": ["The shares went to its employees."]}
+3 DeepSeek call(s), 0 in / 0 out → carousel.json
+STILL FAILING (repair.py / a fix stage takes these): slide 5: “The shares went to its employees.”: the article does not say that it went to “its employees”: leave out who got it
+result 3 | slide 5: ['The shares went to its founders.'] | fact F06
+FINAL SLIDE HELD, not printed after 3 scripted answer(s), moved from place 6 to 5
+   kicker: Urban Company
+   heading (locked): Urban Company has new money
+   dek (locked): Its shares hit a record.
+   copy: ['The shares went to its founders.']
+   who: Urban Company
+   fact: Urban Company raised ₹2,500 crore through a qualified institutional placement. | source: The company recently raised ₹2,500 crore through a QIP, while its September-quarter net loss widened to ₹182.48 crore. … Urban Company raises ₹2,500 crore through QIP. … On November 19, 2026, Urban Company successfully raised ₹2,500 crore through a Qualified Institutions Placement (QIP) of equity shares.
+held at the end: ['slide 5: says more than its fact: “The shares went to its founders.”: the article does not say that it went to “its founders”: leave out who got it']

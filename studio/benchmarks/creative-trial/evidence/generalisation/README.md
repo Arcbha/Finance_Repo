@@ -45,3 +45,10 @@ year); it was corrected on that, so the saved posts are not unseen.
 `pairs17.py`, 45 pairs, frozen before the rules: 2 of 20 unsupported lines held before (`pairs17-0-before.txt`), 19 with the first version (`pairs17-1-first.txt`), 20 now (`pairs17-now.txt`); no supported line
 wrongly held at any time. `trace-17.txt`: both through retry and fallback, with Tata Power as the unrelated story. The Alpha Mills articles and the Tata Power, IndiGo and Beta Yarn ones are made up for the test.
 The first version held one true line on a saved post ("the previous year's"); it was corrected.
+
+## Revision 18: the finished slide, headline and second line included
+
+`slides18.py`, 28 whole slides, frozen before the rules: 0 of 15 unsupported ones held before and 1 of 13 supported ones wrongly held (`slides18-0-before.txt`); 12 of 15 and none with the first version
+(`slides18-1-first.txt`); 15 of 15 and none now (`slides18-now.txt`). The first version also raised about fifteen alarms on true lines of saved posts ("Owners get more shares"); it was corrected on those, so the
+54 saved posts are not unseen. `trace-18.txt`: ten scripted runs with the full final slide, its locked fields, fact and source. `draw18.sh` draws five of them on the trial's saved pictures:
+`../cycle-2/final-slides-18.jpg`. `../cycle-2/combined-18.jpg`: the accident-claims post drawn again under these rules, its words unchanged.

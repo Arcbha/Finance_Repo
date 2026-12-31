@@ -7,6 +7,7 @@ import fact_pack
 ART=re.sub(r'<!--.*?-->','',Path('/home/user/trial/news/inbox/menutmp-jio/article.md').read_text(),flags=re.S)
 REV='2026-12-01\n\n'+' '.join(reversed(re.split(r'(?<=[.!?])\s+',' '.join(fact_pack.unglued(ART).split()))))
 DONE=ART+"\n\nReliance cleared the ₹8,800 crore of debt on 5 October.\n"
+SHOTS=None
 def run(name,art,answers,own="Its debt had come down to that level in the September quarter.",fact="Reliance is expected to clear its ₹8,800 crore debt with the net proceeds of the Jio Platforms IPO in the third quarter.",head="Reliance may clear its debt with Jio money",dek="It is expected in the third quarter.",who="Reliance",kick="Jio IPO"):
     shutil.rmtree(D); shutil.copytree(K,D); shutil.rmtree(D/'out',ignore_errors=True); [(D/f).unlink(missing_ok=True) for f in ('.paid-calls.json','copy-answers.json')]
     reg=json.loads((D/'sources.json').read_text()); reg.append({**reg[0],'id':'S99'}); (D/'sources.json').write_text(json.dumps(reg)); (D/'sources/S99.md').write_text(art)
@@ -18,13 +19,18 @@ def run(name,art,answers,own="Its debt had come down to that level in the Septem
     print(f'\n== {name}'); print('held before anything is asked:',[x for x in W.stops(S,sb.load(S),sb.facts(S)) if 'slide 5' in x] or 'nothing'); seq=list(answers); n=[0]
     def ask(msg):
         a=seq[min(n[0],len(seq)-1)]; n[0]+=1
-        if n[0]>1: print('  told:',[x.strip()[:260] for x in msg.splitlines() if 'nowhere says' in x or 'not that it was done' in x or 'say whose claims' in x or 'forecast in the article' in x][:2])
+        if n[0]>1: print('  told:',[x.strip()[:260] for x in msg.splitlines() if 'nowhere says' in x or 'not that it was done' in x or 'does not say that' in x or 'another period' in x or 'say whose claims' in x or 'forecast in the article' in x][:2])
         print(f'  answer {n[0]}:',a); return {'5':{'layout':'','block':'para','copy':[a]}},{'input_tokens':0,'output_tokens':0}
     rc=sb.plan(S,nums=[5],overwrite=True,ask_fn=ask); sp=sb.load(S); s=sp['slides'][4]
-    print('result',rc,'| slide 5:',s.get('copy'),'| fact',s.get('cite')); print('held at the end:',[x for x in W.stops(S,sp,sb.facts(S)) if 'slide 5' in x] or 'nothing')
+    print('result',rc,'| slide 5:',s.get('copy'),'| fact',s.get('cite'))
+    print('FINAL SLIDE',{0:'accepted',3:'HELD, not printed'}.get(rc,rc),'after',n[0],'scripted answer(s), moved from place 6 to 5')
+    for k in ('kicker','heading','dek','copy','who'): print(f'   {k}{" (locked)" if k in (s.get("lockedCopy") or {}) else ""}:',s.get(k))
+    print('   fact:',next(x['text'] for x in json.loads((D/'facts.json').read_text())['facts'] if x['id']=='F06'),'| source:',' … '.join(dict.fromkeys(y for y in re.split(r'(?<=[.!?])\s+',' '.join(fact_pack.unglued(re.sub(r'^#.*|^2026.*','',art,flags=re.M)).split())) if re.search(r'500 crore|8,800 crore|bank|makes cloth|Institution',y) and 'Disclaimer' not in y))[:600])
+    print('held at the end:',[x for x in W.stops(S,sp,sb.facts(S)) if 'slide 5' in x] or 'nothing')
+    if rc==0 and SHOTS is not None: SHOTS[name]={**{k:s.get(k) for k in ('kicker','heading','dek','copy','who')},'_fact':fact,'_art':art}
 bad=["Reliance cleared ₹8,800 crore of debt with the Jio IPO money.","It has repaid ₹8,800 crore.","Reliance paid off ₹8,800 crore of loans."]
 bad=["Reliance cleared ₹8,800 crore of debt with the Jio IPO money.","Reliance used the Jio IPO to clear ₹8,800 crore of debt.","Jio IPO money paid off ₹8,800 crore of loans."]
-if __name__=="__main__" and not {"quick","r17"} & set(sys.argv):
+if __name__=="__main__" and not {"quick","r17","r18"} & set(sys.argv):
     alone="Reliance cleared ₹8,800 crore of debt."
     PAID="Reliance cleared the ₹8,800 crore of debt on 5 October."
     for turn in (0,1):
@@ -38,7 +44,7 @@ if __name__=="__main__" and not {"quick","r17"} & set(sys.argv):
     run('5 the plan\'s own line claims the IPO as well: nothing is let through',ART+"\n\n"+PAID,bad,own=bad[0])
 
 
-if "r17" not in sys.argv:
+if not {"r17","r18"} & set(sys.argv):
     U=re.sub(r'<!--.*?-->','',Path('/home/user/trial/news/inbox/urban-company-jump-8-record/article.md').read_text(),flags=re.S)
     u=dict(own="Large investors bought the new shares.",fact="Urban Company raised ₹2,500 crore through a qualified institutional placement.",head="Urban Company has new money",dek="Its shares hit a record.",who="Urban Company",kick="Urban Company")
     run('unrelated story: Urban Company, the money from the IPO',U,["Urban Company raised ₹2,500 crore through its IPO.","Urban Company used its IPO to raise ₹2,500 crore.","Thanks to its IPO, Urban Company raised ₹2,500 crore."],**u)
@@ -64,3 +70,24 @@ if "r17" in sys.argv:
     u=dict(own="The plant is in Rajasthan.",head="Tata Power adds a solar plant",dek="The plant is in Rajasthan.",who="Tata Power",kick="Tata Power",fact="Tata Power bought a ₹3,200 crore solar plant in Q2 FY27.")
     art="# Tata Power buys a plant\n2026-12-01T18:38:54+05:30\n\nTata Power bought a ₹3,200 crore solar plant in the second quarter this fiscal year. The cash came from bank loans, not its QIP. The plant is in Rajasthan.\n"
     run('unrelated control: Tata Power, wrong money, wrong quarter, then right',art,["Tata Power bought a ₹3,200 crore solar plant with its QIP money.","Tata Power bought a ₹3,200 crore solar plant in Q3 FY27.","Tata Power bought a ₹3,200 crore solar plant in Q2 FY27."],**u)
+
+if "r18" in sys.argv:
+    SHOTS={}
+    head="# Alpha Mills cuts its debt\n2026-12-01T18:38:54+05:30\n\nAlpha Mills makes cloth in Surat. "
+    rep="Alpha Mills repaid ₹500 crore in Q1 this financial year."
+    q=dict(own="The money went to its banks.",head="Alpha Mills owes less now",dek="It repaid ₹500 crore in Q1 FY27.",who="Alpha Mills",kick="Alpha Mills",fact="Alpha Mills repaid ₹500 crore in Q1 FY27.")
+    bad=["The money went to its banks.","Alpha Mills repaid its banks ₹500 crore in Q1 FY27.","Its lenders were paid ₹500 crore."]
+    run('A1 creditor not named, three wrong answers, and the plan\'s own line names the banks',head+rep+"\n",bad,**q)
+    run('A2 creditor not named, three wrong answers, the plan\'s own line is supported',head+rep+"\n",bad,**{**q,"own":"Alpha Mills makes cloth in Surat."})
+    run('A3 the article names the banks',head+rep+" The money went to its banks.\n",["The money went to its banks."],**q)
+    run('A4 a paraphrase: the article speaks of its bankers',head+rep+" Its bankers have confirmed the payment.\n",["The money went to its banks."],**q)
+    run('A5 the plain repayment',head+rep+"\n",["Alpha Mills makes cloth, and it repaid ₹500 crore in the first quarter."],**{**q,"dek":"It makes cloth in Surat.","own":"It repaid ₹500 crore in Q1 FY27."})
+    P=ART+"\n\nReliance cleared the ₹8,800 crore of debt on 5 October.\n"
+    run('J1 the plan\'s headline still expects what is done',P,["Reliance cleared ₹8,800 crore of debt."])
+    run('J2 the headline tells it as done',P,["Reliance cleared the ₹8,800 crore of debt on 5 October."],head="Reliance has cleared its debt",dek="The company calls itself cash rich.",own="The debt was ₹8,800 crore.",fact="Reliance cleared the ₹8,800 crore of debt on 5 October.")
+    run('J3 the article only expects it',ART,["Its debt was ₹8,800 crore in the September quarter."])
+    u=dict(own="The shares went to institutional investors.",fact="Urban Company raised ₹2,500 crore through a qualified institutional placement.",head="Urban Company has new money",dek="Its shares hit a record.",who="Urban Company",kick="Urban Company")
+    U=re.sub(r'<!--.*?-->','',Path('/home/user/trial/news/inbox/urban-company-jump-8-record/article.md').read_text(),flags=re.S)
+    run('U1 unrelated saved story, wrong receivers twice, then right',U,["The ₹2,500 crore of shares went to its founders.","The shares went to retail investors.","Urban Company raised ₹2,500 crore, and the shares went to institutional investors."],**u)
+    run('U2 the same story, the plan\'s own line names the wrong receivers',U,["The ₹2,500 crore of shares went to its founders.","The shares went to retail investors.","The shares went to its employees."],**{**u,"own":"The shares went to its founders."})
+    Path('/tmp/w/gen/shots.json').write_text(json.dumps(SHOTS,ensure_ascii=False,indent=1))

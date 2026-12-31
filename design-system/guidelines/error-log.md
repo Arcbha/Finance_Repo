@@ -4554,3 +4554,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-702 · 2026-12-31 · A denied source of money, and any quarter beside "this financial year"
 - Cause: the whole sentence after an act was searched for the source, so "a bank loan, not the Jio IPO" named the IPO; and a relative year switched the period check off.
 - Rule: the source counts only when that sentence affirms it for the same act, not when it denies it, plans it or gives it to another purpose. A relative year is counted from the article's date and the quarter beside it still counts. Check: engine/status_words.py funded, dated, engine/test_status_words.py with pairs17.py.
+
+## E-703 · 2026-12-31 · The plan's fallback line named a receiver no source gives, under a headline that was out of date
+- Symptom: "The money went to its banks." was accepted after three refusals, although the article only tells the repayment; "Reliance may clear its debt" stood over "Reliance cleared ₹8,800 crore of debt".
+- Cause: the word checks read acts, sums and periods, never who got the money; a line about the future was never held against what the article tells as done; the finished slide was not read once more before it was called done.
+- Rule: who got the money stands in the article beside that act (a bank is a creditor, a creditor need not be a bank). A headline may not expect what the article tells as done. A faulty locked headline stops before a writer is asked; the finished slide is read whole after every retry, new order and fallback, and held for review if it says more. Check: engine/status_words.py of_receivers, of_overtaken; engine/deal_words.py plan_faults, unproven; engine/slide_build.py plan; engine/test_status_words.py, engine/test_slide_build.py.

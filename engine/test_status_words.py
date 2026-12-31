@@ -18,6 +18,7 @@ import cases3  # noqa: E402
 import cases4  # noqa: E402
 import fact_pack  # noqa: E402
 import pairs17  # noqa: E402
+import slides18  # noqa: E402
 import status_words as Z  # noqa: E402
 import story_line as L  # noqa: E402
 
@@ -196,3 +197,30 @@ A, B = "Private insurers set aside more per third-party claim", "Yet across all 
 def test_the_ratio_carries_its_own_year(ok, s):
     spec = {"slides": [{"type": "cover", "title": "x"}, s]}
     assert (not L.joined(spec, [RBI]) and not L.misread(spec, [RBI])) == bool(ok)
+
+
+# ------------------------------------------------------------------ the finished slide, headline and second line included (E-703)
+@pytest.mark.parametrize("ok,s,article", slides18.CASES)
+def test_who_got_it_and_what_is_long_done(ok, s, article):
+    if not article.startswith("#") and not (ROOT / "news/inbox" / article / "article.md").is_file():
+        pytest.skip("article not here")
+    assert bool(slides18.held(s, article)) != ok
+
+
+@pytest.mark.parametrize("line", ["The money went to work.", "Half of it went to ₹900 crore of bonds.", "Who got the money?", "Investors got a higher tax-free limit.", "The money may go to its banks."])
+def test_a_line_that_names_no_receiver_is_left_alone(line):
+    assert not Z.of_events({"slides": [slides18.A(line)]}, [slides18.DAY + slides18.REPAID])
+
+
+def test_a_plans_own_headline_is_held_before_a_word_is_asked_for(monkeypatch):
+    import deal_words as W
+    stale = [c for c in slides18.CASES if c[1]["heading"] == "Reliance may clear its debt with Jio money" and not c[0]][0]
+    monkeypatch.setattr(W, "on", lambda slug: True)
+    monkeypatch.setattr(W, "articles", lambda slug: [stale[2]])
+    monkeypatch.setattr(W, "by_source", lambda slug: {})
+    spec = {"slides": [{"type": "cover", "title": "x"}, stale[1]]}
+    assert "tells this as done" in W.plan_faults("s", spec, {}, [2])[0] and not W.plan_faults("s", spec, {}, [1])
+    assert not W.plan_faults("s", {"slides": [{}, slides18.A("The money went to its banks.")]}, {}, [2])          # the body is the writer's, and is asked for again
+    assert W.unproven("s", spec, {}, [2]) and not W.unproven("s", spec, {}, [1])
+    monkeypatch.setattr(W, "on", lambda slug: False)
+    assert W.plan_faults("s", spec, {}, [2]) == [] == W.unproven("s", spec, {}, [2])

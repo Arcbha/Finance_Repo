@@ -558,6 +558,20 @@ def stops(slug, spec, pack):
         + [f"slide {n}: says more than its fact: “{x[:80]}” is only suggested in the article" for n, x in surer(spec, articles(slug)) if n > 1]
 
 
+def unproven(slug, spec, pack, nums=None):
+    """stops() for the slides just written, read as they will be printed"""
+    return [x for x in stops(slug, spec, pack) if not nums or int(re.match(r"slide (\d+)", x)[1]) in nums]
+
+
+def plan_faults(slug, spec, pack, nums):
+    """who got the money and what is long done, in the headline and the second line alone (E-703)"""
+    if not on(slug):
+        return []
+    import status_words
+    tops = {"slides": [{k: v for k, v in s.items() if k in ("title", "sub", "heading", "dek", "fact", "cite", "who")} if n in nums else {} for n, s in enumerate(spec["slides"], 1)]}
+    return [f"slide {n}: {x}" for n, x in status_words.of_events(tops, articles(slug), pack, by_source(slug))]
+
+
 def main(slugs):
     import slide_build
     for slug in slugs:
