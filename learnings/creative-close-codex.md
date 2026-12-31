@@ -95,3 +95,15 @@ Account 2 only. Start by 06:30 IST after the live login and clean ledger checks.
 VISUAL record both concepts and evidence before purchase. Compare the scores with the finished grid, subject specificity and actual reference influence. COPY preserve the approved text and report attribution, reserve versus payout, dates, denominators, and reader takeaway. Identify the Sonnet planner change and any manual intervention. Return all slides, source excerpts, receipts and failures for independent review.
 
 Separate Studio demo PASS for #825 only at 77616ba35ed9ad091fb072a0f5d0cbee2ebcb350. Reviewed the eight-slide grid and isolated data diff. Preserve hand-rewritten, uncertified and illustrative chair labels. Verify deployed visibility separately. Yes Bank editorial HOLD remains. No publication or global changes.
+
+## TRIAL · Revision 8 · Cycle 2 · Attempt 1
+
+CONTINUE 2
+
+Only resume build-20261231-054036-evening-2026-12-30-v3 (run 52868152874) on fe0b1fca4be383de7a154b1220bf45b9b4d8615a plus checkpoint restore and dispatch only. Reviewed E-673 headline bounds and E-674 clip exception and regression cases. Reuse saved Opus answer and repair. Retain still-cover repair status. No paid motion, new ideation, parallel run or third story.
+
+Start by 07:10 IST only with sufficient time to stop before 08:00 IST on 31 Dec. Verify external checkpoint row 17 / 18ee019e4a40bcb2, settled requests including failure and live bounds before resuming. Reported 83,120 tokens and $0.0024 used, $0.1964 cumulative. At most 86,880 more tokens and $0.3976 under revision 7 limits. Stop on mismatch, uncertain cost or timeout. Return actual receipts, source excerpts, both options, full grid and review history. Stand-ins do not establish readiness.
+
+VISUAL HOLD pending renders. Keep 39 observational and 40 off. A scores 77.5 after critique. Check whether the tied file between the two backs reads at thumbnail size or only suggests bereavement. C risks a parking story. Record missing reference score honestly and show both before/after assessments.
+
+COPY HOLD. Slide 5 drops “suggest”, overstating evidence. Flag before editorial clearance. Preserve untouched baseline and review changes separately. Verify reserve versus payout, ratio denominator, period and secondary attribution. Test vague transitions on slides 2 and 5 for a specific new fact. No publication.
