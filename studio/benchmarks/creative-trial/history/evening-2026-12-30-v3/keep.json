@@ -1,0 +1,112 @@
+{
+ "at": "2026-12-30",
+ "urls": [
+  "https://www.livemint.com/industry/banking/insurers-hold-91927-crore-against-pending-motor-accident-claims-reserve-bank-financial-stability-report-11798630161267.html"
+ ],
+ "palette": [
+  {
+   "slide": 1,
+   "look": null,
+   "ground": "#B5D3C6",
+   "accent": "#8E1238"
+  },
+  {
+   "slide": 2,
+   "look": null,
+   "ground": "#17494A",
+   "accent": "#FFAFA0"
+  },
+  {
+   "slide": 3,
+   "look": null,
+   "ground": "#C9DCEB",
+   "accent": "#8E1238"
+  },
+  {
+   "slide": 4,
+   "look": null,
+   "ground": "#FFFFFF",
+   "accent": "#8E1238"
+  },
+  {
+   "slide": 5,
+   "look": null,
+   "ground": "#B5D3C6",
+   "accent": "#8E1238"
+  },
+  {
+   "slide": 6,
+   "look": null,
+   "ground": "#F0836B",
+   "accent": "#5A0A22"
+  },
+  {
+   "slide": 7,
+   "look": null,
+   "ground": "#1F4E6E",
+   "accent": "#FFAFA0"
+  },
+  {
+   "slide": 8,
+   "look": null,
+   "ground": "#8E1238",
+   "accent": "#FFC9BE"
+  }
+ ],
+ "elements": [],
+ "cover": {
+  "id": "a",
+  "approach": "reference",
+  "order": {
+   "medium": "hand-painted animation background in matte opaque colour, with simplified figures",
+   "view": "from behind the two people, at seated eye level, about four metres away",
+   "shows": "In the lower 45 percent, a woman in a wide shawl sits at the left of a long wooden bench and an older man sits at the right, both facing away. In the wide empty place between them rest one scuffed motorcycle helmet and one thick paper case file tied with string"
+  }
+ },
+ "shortlist": [
+  "20261130-173110-shots-21",
+  "20261130-173110-shots-33",
+  "20261126-205945-shots",
+  "20261207-172447-shots-27",
+  "20261207-172447-shots-19",
+  "20261207-172447-shots-16"
+ ],
+ "cover_composition": null,
+ "ways": {
+  "1": {
+   "medium": "hand-painted animation background in matte opaque colour, with simplified figures",
+   "view": "from behind the two people, at seated eye level, about four metres away",
+   "form": "cover",
+   "words": "head left"
+  },
+  "2": {
+   "medium": "realistic still-life photograph",
+   "view": "from directly above, close",
+   "form": "band top"
+  },
+  "3": {
+   "medium": "hand-painted still life in matte opaque colour",
+   "view": "straight on at table height, near",
+   "form": "band top"
+  },
+  "4": {
+   "form": "NUMERAL"
+  },
+  "5": {
+   "medium": "natural-light documentary-style photograph",
+   "view": "standing eye level inside a home, about one metre from a door frame",
+   "form": "band bottom"
+  },
+  "6": {
+   "medium": "black line engraving with one flat colour",
+   "view": "side view at ground level, middle distance",
+   "form": "between"
+  },
+  "7": {
+   "medium": "cut-paper collage with photographed hands",
+   "view": "over the desk from a clerk's side, very close",
+   "form": "band top"
+  },
+  "8": {}
+ }
+}
