@@ -435,6 +435,7 @@ def cover_headlines(spec, slug):
     dry run on option c's "Three falls. Now the open." (E-228): held here, the call's own correction settles it."""
     import editorial
     import grammar as G
+    import share_words
 
     def text(b):
         b = b if isinstance(b, dict) else {}
@@ -452,6 +453,7 @@ def cover_headlines(spec, slug):
         own = text(o.get("label")) + text(o.get("dek"))
         out += [f"{o.get('id')}: " + why.replace("slide 1: the headline", "the cover headline", 1)
                 for why in editorial.headline_issues([(1, head)], own + [head] + lines, comps)]
+        out += [f"{o.get('id')}: the cover's words: {x}" for x in share_words.cover(slug, o)]          # a limit without what it limits (switch 38, E-712)
         if head.strip() and not says_what_changed(head):
             out.append(f"{o.get('id')}: the cover headline \"{head.replace('*', '')}\" says no event: name what happened in a cited "
                        "fact (a rise, fall, cut, call, deal or its figure), e.g. \"JPMorgan *cuts* Manappuram\", never a standing state "

@@ -455,8 +455,9 @@ def keeps_scope(slug, opt):
     planned = (json.loads(at.read_text()).get("slides") or [{}])[0] if at.is_file() else {}
     opt.pop("leavesOut", None)
     import deal_words
+    import headline
     import slide_build
-    mended = deal_words.cover(slug, opt, slide_build.facts(slug)) if deal_words.on(slug) else []
+    mended = [x for x in [headline.cover(slug, opt)] if x] + deal_words.cover(slug, opt, slide_build.facts(slug)) if deal_words.on(slug) else []
     lost, line, claim = word_parity.scope(planned, opt), " ".join(str(planned.get("dek") or "").split()), opt.get("claim")
     if not lost or not isinstance(claim, dict):
         return mended

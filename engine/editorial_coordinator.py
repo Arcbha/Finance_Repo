@@ -994,6 +994,7 @@ def validate(plan, n, notes, slug="", skeleton=None):
     for those fields only. Content checks the engine can make without a render: exact fact IDs, every printed number in its
     cited fact, mandatory roles of the edition, picks used, picture plans complete."""
     import edition
+    import share_words
     out = []
     slides = plan.get("slides")
     if not isinstance(slides, list) or [s.get("n") for s in slides if isinstance(s, dict)] != list(range(1, n + 1)):
@@ -1032,6 +1033,8 @@ def validate(plan, n, notes, slug="", skeleton=None):
         for f in ("heading", "dek"):
             if not str(s.get(f) or "").strip():
                 out.append(f"slide {k}: {f} is missing")
+        if sums := share_words.sums(slug, printed(s)):                     # two shares of one month added up by code (switch 38, E-712)
+            s["worked"] = sorted({*(s.get("worked") or []), *sums})
         if dates := own_week(slug, printed(s)) + own_year(slug, printed(s), fact_text(notes, cite)):                    # code vouches for the post's own week, on the slide and in every later check
             s["worked"] = sorted({*(s.get("worked") or []), *dates})
         if SPELLED.search(printed(s)):
@@ -1636,6 +1639,13 @@ def plan_post(slug, *, write=True, context="production", replies=None):
         if note:
             print(f"· {note}")
             previous = plan                                          # a further answer patches the slides by their new numbers
+        import headline
+        import worth
+        faults_of = lambda p: validate(p, n, notes, slug, spec.get("slides"))  # noqa: E731
+        plan, note = headline.choose(slug, plan, {k: {"text": fact_text(notes, k)} for k in fact_index(notes)}, faults_of)          # switch 38, E-713
+        for note in [note, *worth.at_plan(slug, plan, faults_of)]:                                                          # E-714
+            if note:
+                print(f"· {note}")
         terms_to_words(plan, slug, n)
         merge(slug, plan, d)
         for line in preflight.fix(slug):

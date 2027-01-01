@@ -4599,3 +4599,17 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: slide 7 after its second picture: the steps outlined with string were cut to a narrow strip that showed a post and a line; the reviewer said the point was lost.
 - Cause: a picture that cannot fill the slide always went to the rail, which keeps a tall thing whole and cuts a wide one; the band was cut at its middle.
 - Rule: what stands on the picture's ground is measured; where the rail loses more than a third of it and a band much less, it goes in a band cut round it. Check: open_pages.band_is_kinder and down, art_direction.pages, engine/test_first_paid_test.py.
+
+## E-712 · 2027-01-01 · Two shares added up to 76.3% on slide 2, and slide 5 gave the same two as 76.81%
+- Symptom: a reader meets one thing with two values. The cover said "The 30% UPI limit", which reads as a limit on what a person may pay.
+- Cause: the article gives the joint share without a month; nobody compared it with the parts. The page also broke a name ("Google. Pay with 31.4%"), so the first version of the check, tested on a cleaned text, missed the real article.
+- Rule: an undated joint share is left out where its dated parts are told; code adds the parts up with their month. A limit on a share says a share of what, is never a reader's own limit, and is not broken before its date. Check: engine/share_words.py, engine/test_share_words.py. Switch 38.
+
+## E-713 · 2027-01-01 · The cover headline said who gets a year and not what for
+- Symptom: "PhonePe and Google Pay get one more year". The plan wrote one headline, so nothing could be chosen.
+- Rule: the plan gives three; code takes the first one that is whole (what for, no label, no empty phrase) and passes every check the first had to pass. No taste score: a tried one agreed with 2 of the editor's 10 choices. Check: engine/headline.py, engine/test_headline_and_ending.py. Switch 38.
+
+## E-714 · 2027-01-01 · The last slide only promised to tell more
+- Symptom: "Learn how that plan may touch the UPI apps you use." 35 of 44 saved posts end on such a line, and 19 have a slide that tells the cover's news again. The article's other side (experts who call the cap not feasible) never reached the plan.
+- Cause: the planner was asked for what the reader gets next; only sentences with figures became facts.
+- Rule: the plan names what is still open and the last slide says it; a headline that repeats the cover is written new by the call that writes the slide; the other side is shown to the plan as somebody's view. Check: engine/worth.py, engine/test_headline_and_ending.py. Switch 38.

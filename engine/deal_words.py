@@ -53,8 +53,13 @@ def on(slug):
 
 
 def ask(slug):
+    if not on(slug):
+        return ""
+    import headline
+    import share_words
     import worth
-    return PLAN + worth.ASK if on(slug) else ""
+    said = articles(slug)
+    return PLAN + worth.ASK + headline.ASK + share_words.note(said) + (worth.side_note(said) if len(said) <= 3 else "")          # a roundup's articles each have another news
 
 
 def texts(s):
@@ -543,7 +548,9 @@ def mend(slug, spec, pack, nums=None, wrong=None):
             continue
         out.append(f"slide {n}: told as the article tells it: what is not settled, a ceiling, what a figure stands on")
     if checked:                                    # a word more needs somebody to count the words
+        import share_words
         import story_line
+        out += share_words.settle(slug, spec, wrong, nums)
         out += story_line.mend(spec, articles(slug), nums, wrong, pack, by_source(slug))
     return out
 
@@ -579,8 +586,9 @@ def problems(slug, spec, pack, nums=None):
         out.setdefault(n, []).append(f"{x.strip()} is a ceiling in the article: print “up to” with it")
     for n, x in footing(spec, articles(slug)):
         out.setdefault(n, []).append(x)
+    import share_words
     import story_line
-    for n, x in stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug), pack, by_source(slug)):
+    for n, x in share_words.faults(spec, articles(slug)) + stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug), pack, by_source(slug)):
         out.setdefault(n, []).append(x)
     for n, x in surer(spec, articles(slug)):
         out.setdefault(n, []).append(f"“{x[:80]}”: in the article this is only suggested: say suggests")
@@ -602,11 +610,12 @@ def stops(slug, spec, pack):
     """the lines no render may print, a cover's too; what is only told twice stops nothing"""
     if not on(slug):
         return []
+    import share_words
     import story_line
     return [f"slide {n}: says more than its fact: “{x[:80]}” tells the deal as settled, and it still needs approval" for n, x in sure(spec, pack)] \
         + [f"slide {n}: says more than its fact: {x.strip()} is “up to” in the article" for n, x in ceilings(spec, articles(slug))] \
         + [f"slide {n}: says more than its fact: {x}" for n, x in footing(spec, articles(slug))] \
-        + [f"slide {n}: says more than its fact: {x}" for n, x in stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug), pack, by_source(slug))] \
+        + [f"slide {n}: says more than its fact: {x}" for n, x in share_words.faults(spec, articles(slug)) + stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug), pack, by_source(slug))] \
         + [f"slide {n}: says more than its fact: “{x[:80]}” is only suggested in the article" for n, x in surer(spec, articles(slug)) if n > 1]
 
 
