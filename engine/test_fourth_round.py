@@ -44,3 +44,38 @@ def test_a_table_one_word_over_says_its_exemptions_shorter():
     over = slide_build.visible_words(s) - slide_build.copy_limit(s)
     assert over == 1 and slide_build.shorter_rows(7, s, lambda: [])
     assert s["rows"][0]["change"] == "With exemptions" and len(s["rows"]) == 2
+
+
+def test_two_findings_are_a_paragraph():
+    """E-723: three answers brought two bullets for evening-2027-01-01-v5, and the post stopped"""
+    import slide_build
+    two = ["The shortfall was just short of 1% of deposits on December 30.", "Heavy borrowing and uneven cash weighed on bonds."]
+    s = {"block": "bullets", "bullets": list(two), "blockFixed": True}
+    assert slide_build.fill_list(s, {}, lambda: [], para=True) and s["block"] == "para" and s["copy"] == two and "bullets" not in s
+    s = {"block": "bullets", "bullets": list(two)}
+    assert slide_build.fill_list(s, {}, lambda: ["still wrong"], para=True) == [] and s == {"block": "bullets", "bullets": two}
+    assert slide_build.fill_list(s, {}, lambda: []) == [] and s["block"] == "bullets"                    # post-market's fixed lists
+
+
+def test_a_starting_rate_is_no_figure_told_twice():
+    """E-723: cars went to 40% from 50%, wine to 45% from 50%"""
+    import editorial
+    cars, wine = (4, ["In-quota duty 40% from 50%"]), (5, ["At $15 or more 45% from 50%"])
+    assert editorial.post_repeat_issues([cars, wine]) == []
+    assert editorial.post_repeat_issues([cars, (5, ["Car duty falls to 40% from 50%"])])                  # the same change again
+    assert editorial.post_repeat_issues([cars, (5, ["The old rate was 50%"])])
+
+
+def test_a_row_under_its_own_headline_keeps_the_change():
+    import slide_build
+    s = {"block": "rows", "heading": "Eligible Australian wine from $15 gets 45% duty", "rows": [
+        {"name": "$5 to under $15", "value": "70%", "change": "from 75%"}, {"name": "At $15 or more", "value": "45%", "change": "from 50%"}]}
+    slide_build.heading_echo(s)
+    assert s["rows"][1] == {"name": "At $15 or more", "value": "from 50%"} and s["rows"][0]["value"] == "70%"
+
+
+def test_a_trade_deals_name_is_nobodys_phrase():
+    import voice
+    page = {"p1": voice.words("the india uk trade deal took effect as markets cheered the new pact")}
+    assert voice.copied("Agreement: India–UK trade deal", page) == []
+    assert voice.copied("markets cheered the new pact", page)

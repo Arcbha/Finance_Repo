@@ -5,32 +5,29 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F02",
-      "dek": "Bond yield is the return you earn on a government bond at its current price.",
       "picture": {
         "subject": "The Reserve Bank of India headquarters exterior, cropped to exclude signs",
         "kind": "place",
         "why": "Starts the continuous scene at the central bank."
       },
       "title": "How far did yields rise as RBI tightened?",
-      "sub": "Bond yield is the return you earn on a government bond at its current price.",
+      "sub": "Higher oil prices and inflation pushed India's bond yields up in 2026.",
       "fact": "F02 | The Indian 10-year government bond yield surged 0.71 percentage points in 2026, its first and biggest rise since 2022. | Indian fixed-income investors | S01 | — | OK · values 0.71 01 02 1 10 2 2022 2026",
       "layout": "full-bleed-caption",
-      "medium": "photo"
+      "medium": "photo",
+      "dek": "Higher oil prices and inflation pushed India's bond yields up in 2026."
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F02",
       "who": "Indian fixed-income investors",
-      "dek": "Buying a government bond means lending to the government. Indian fixed-income investors saw their biggest jump in returns since 2022.",
-      "block": "para",
       "picture": {
         "subject": "A government bond certificate lying beside a stack of rupee notes on a desk",
         "kind": "document",
         "why": "The yield figure is a return on government borrowing, so the bond itself shows what Indian fixed-income investors hold.",
         "medium": "Editorial illustration with muted navy and cream tones, grain texture, soft afternoon window light"
       },
-      "heading": "Government bond yield rises 0.71 percentage points in 2026",
       "fact": "F02 | The Indian 10-year government bond yield surged 0.71 percentage points in 2026, its first and biggest rise since 2022. | Indian fixed-income investors | S01 | — | OK · values 0.71 01 02 1 10 2 2022 2026 0.75",
       "slot": "data",
       "kind": "number",
@@ -39,18 +36,21 @@
       "artFact": "An Indian government bond trading desk with all screens out of focus: Moves from the central bank to the market where yields changed.",
       "layout": "split-horizontal",
       "medium": "chart",
-      "copy": [
-        "The Reserve Bank raised rates to curb inflation."
-      ],
       "lockedCopy": {
         "heading": "Government bond yield rises 0.71 percentage points in 2026",
-        "dek": "Buying a government bond means lending to the government. Indian fixed-income investors saw their biggest jump in returns since 2022."
+        "dek": "Buying a government bond means lending to the government. Its yearly return, the yield, made its biggest jump since 2022."
       },
       "blockFixed": true,
       "kicker": "Bond yield jump",
       "art": "A single printed Indian government bond certificate with a blank emblem, lying on a dark wooden desk beside bundled rupee notes; low three-quarter angle at desk height, soft window light from the left, shadow falling across the paper, no lettering or unlabelled chart lines visible. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
       "motif": "Rupee notes and bond certificates on a desk",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "heading": "Government bond yield rises 0.71 percentage points in 2026",
+      "dek": "Buying a government bond means lending to the government. Its yearly return, the yield, made its biggest jump since 2022.",
+      "block": "para",
+      "copy": [
+        "Indian fixed-income investors saw the value of bonds they already held fall, as the Reserve Bank raised rates to curb inflation."
+      ]
     },
     {
       "type": "clip",
@@ -132,32 +132,34 @@
       "component": "BODY 2",
       "cite": "F09",
       "who": "Indian fixed-income investors",
-      "dek": "Uneven cash availability and expectations of heavy government borrowing also weighed on bonds.",
-      "block": "bullets",
       "picture": {
         "subject": "An Indian bank cash-processing floor with no visible text",
         "kind": "place",
         "why": "Shifts the scene from policy rates to cash available in the banking system."
       },
-      "heading": "Banking system’s cash shortfall nears ₹2.6 trillion",
       "fact": "F09 | The liquidity deficit was around 2.6 trillion rupees ($27.81 billion) as of December 30, 2026, just short of 1% of deposits. | Indian fixed-income investors | S01 | — | OK · values 01 09 1 1% 2.6 2026 27.81 30 9",
       "kind": "data-art",
       "openLine": "The benchmark shows how long yields rose.",
       "pays": "Identifies the cash and borrowing pressures beyond rate hikes",
       "artFact": "An Indian bank cash-processing floor with no visible text: Shifts the scene from policy rates to cash available in the banking system.",
-      "layout": "corner-stack",
+      "layout": "diagonal",
       "medium": "photo",
       "whoTold": true,
-      "bullets": [
-        "Rupee example: the banking system’s shortfall",
-        "Measured on December 30",
-        "The benchmark shows how long yields rose."
-      ],
       "lockedCopy": {
         "heading": "Banking system’s cash shortfall nears ₹2.6 trillion",
         "dek": "Uneven cash availability and expectations of heavy government borrowing also weighed on bonds."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "heading": "Banking system’s cash shortfall nears ₹2.6 trillion",
+      "dek": "Uneven cash availability and expectations of heavy government borrowing also weighed on bonds.",
+      "block": "para",
+      "copy": [
+        "The gap was just short of 1% of deposits on December 30, 2026."
+      ],
+      "art": "Interior of a bank branch looking across an empty teller counter, cash trays and a transaction window on the right, warm overhead lamps, calm and quiet, nobody in frame, no signs or readable text. No readable text, no numbers, no names, no logos.",
+      "motif": "Bank counters and currency trays",
+      "kicker": "Cash shortfall",
+      "builtBy": "slide_build"
     },
     {
       "type": "clip",

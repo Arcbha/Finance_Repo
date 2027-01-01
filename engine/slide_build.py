@@ -155,7 +155,7 @@ def list_count(s):
     return [f"{s['block']} with {len(had)} items (3–5): one short finding of the fact on each"] if isinstance(had, list) and had and not 3 <= len(had) <= 5 else []
 
 
-def fill_list(s, planned, check):
+def fill_list(s, planned, check, para=False):
     """a list one or two lines short takes the plan's own lines whose figures the slide does not tell yet; check() → what is still wrong.
     Kept only when nothing is (E-505) → the lines added"""
     key = LISTS.get(s.get("block"))
@@ -171,6 +171,15 @@ def fill_list(s, planned, check):
             if len(s[key]) >= 3 and not check():
                 return added
     s[key] = had
+    # two findings are a paragraph, not a list: the plan had no third, three answers brought two, and the post stopped (evening-2027-01-01-v5, E-723)
+    if para and key == "bullets" and all(isinstance(x, str) and len(x.split()) >= 5 for x in had):
+        for lines in (had, *[[x] for x in had]):
+            s.pop(key, None)
+            s.update(block="para", copy=[x if x.rstrip()[-1] in ".!?" else x.rstrip() + "." for x in lines])
+            if not check():
+                return ["told as a paragraph"]
+        s.pop("copy", None)
+        s.update({"block": "bullets", key: had})
     return []
 
 
@@ -1267,6 +1276,11 @@ def heading_echo(s):
     top = {k for f in ("heading", "dek") for k in editorial.figures(" ".join(str(s.get(f) or "").replace("*", "").split()))}
     out, kept = [], []
     rows = s.get("rows") if s.get("block") == "rows" and isinstance(s.get("rows"), list) else []
+    for r in rows:                              # "At $15 or more · 45% · from 50%" under "… gets 45% duty": the rate stands above, the change stays (E-723)
+        if isinstance(r, dict) and re.fullmatch(r"(?i)(?:from|up from|down from) \S*\d\S*", str(r.get("change") or "").strip()) \
+                and (vs := set(editorial.figures(str(r.get("value") or "")))) and vs <= top and not top & set(editorial.figures(str(r["change"]))):
+            out.append(f"row “{r.get('name')} {r['value']}” → {r['change']}")
+            r["value"] = r.pop("change").strip()
     for r in [r for r in rows if isinstance(r, dict) and not r.get("change") and top & set(editorial.figures(str(r.get("value") or "")))]:
         # a row with another figure keeps that one, and the last amount of a table and a step of a scale ("Up to ₹2.5 lakh · 85%") never go: "6.7 trillion rupees ($72.6 billion)" left
         # with its row, and "Certificates · maturing" and "Paying · bank treasuries" were printed alone (evening-2026-12-21-v5)
@@ -1790,8 +1804,9 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
                                                 *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]):
             print(f"wording put right by code: {x}")
         for n in todo:                              # a list too short takes what the plan had for it (E-505)
-            if 1 < n <= len(spec["slides"]) - 2 and list_count(spec["slides"][n - 1]) and fill_list(spec["slides"][n - 1], start[n], lambda n=n: check_all(spec, todo, pack, allowed).get(n)):
-                print(f"slide {n}: put right by code: its list was short, the plan's own line completes it")
+            if 1 < n <= len(spec["slides"]) - 2 and list_count(spec["slides"][n - 1]) and fill_list(spec["slides"][n - 1], start[n], lambda n=n: check_all(spec, todo, pack, allowed).get(n),
+                                                                                                    para=not str(slug).startswith("postmarket-")):
+                print(f"slide {n}: put right by code: its list was short, and is whole now")
         for x in period_months.on_slides(spec, todo, lambda n: [*check_all(spec, todo, pack, allowed).get(n, []),
                                                                 *(clear_copy.read(spec["slides"], pack, [n], slug).get(n, []) if clear else [])]):
             print(f"wording put right by code: {x}")
