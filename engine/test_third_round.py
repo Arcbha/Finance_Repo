@@ -84,3 +84,31 @@ def test_the_gift_nifty_line_says_why_it_is_there():
     line = gift_nifty.fitting_line(r, [])
     assert line == "An early signal for Indian shares: GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12% vs previous close of 25,432.00 for these futures."
     assert gift_nifty.fitting_line(r, ["Gold pays no interest, and it costs money to store it well."]).startswith("GIFT Nifty (overnight")
+
+
+def test_a_picture_in_a_top_band_is_no_ribbon():
+    """E-719: "hanging brass bell, top band" took in every post that showed a ribbon, and the review of a finished post failed on a bell
+    nobody had drawn (evening-2026-12-27-v6)"""
+    import sameness
+    ribbon = "painted woman pulling a giant slit ribbon that fans into five strips"
+    assert sameness.anchor("hanging brass bell rung by two hands, top band, slide 5") is None
+    assert sameness.anchor("parked airliner at an airport, photo band") is None
+    assert sameness.anchor(ribbon) == "streak" and sameness.is_of("speed streaks across the frame", ribbon)
+
+
+def test_the_cover_cites_the_fact_it_tells(tmp_path, monkeypatch):
+    """E-718: the plan's line cited the share price, the cover said "paid dividends 10 years running", which is the post's first fact"""
+    import cover_build
+    d = tmp_path / "studio/carousels/evening-2099-01-01"
+    d.mkdir(parents=True)
+    (d / "notes.md").write_text("| F01 | Ten listed players have never skipped a dividend payout in the last 10 years. | savers | S01 | — | OK |\n"
+                                "| F02 | TCS shares closed 0.88% lower at ₹2472 per share and have declined 25.5% in one year. | holders | S01 | — | OK |\n")
+    monkeypatch.setattr(cover_build, "ROOT", tmp_path)
+    monkeypatch.setattr(cover_build, "cite_figures", lambda o, slug: ({}, None))
+    s1 = {"title": "Tata Consultancy Services paid dividends 10 years running", "dek": "", "cite": "F02",
+          "fact": "F02 | TCS shares closed 0.88% lower at ₹2472 per share and have declined 25.5% in one year."}
+    assert cover_build.hold_facts(s1, "evening-2099-01-01-cover") == ["F01"]
+    assert s1["cite"] == "F01" and "one year" not in s1["fact"]
+    s2 = {"title": "TCS shares closed 0.88% lower after 10 years of dividends", "dek": "", "cite": "F02", "fact": s1["fact"] and "F02 | 0.88%"}
+    cover_build.hold_facts(s2, "evening-2099-01-01-cover")
+    assert s2["cite"] == "F02" and "0.88%" in s2["fact"]

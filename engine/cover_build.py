@@ -894,11 +894,15 @@ _MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
 DAY = re.compile(rf"(?<![\d.,₹$€])(\d{{1,2}})(?:st|nd|rd|th)? ({_MONTH})\b|\b({_MONTH}) (\d{{1,2}})(?![\d.,]*\d|%)")
 
 
+COUNTED = re.compile(r"(?<![\d.,₹$])(\d{1,2}) ([a-z]{4,})\b")
+
+
 def hold_facts(s1, slug):
     """slide 1's `fact` holds the facts of every figure it prints: the financial check reads one against the other, and the plan's
     fact alone stopped test 16 after eight pictures ("numbers outside fact ['8%']", a figure notes.md confirms). Only a confirmed
     fact is added; a figure with none stays an error. → [fact ids added]"""
     import editorial_coordinator as ec
+    import repair
     d = ROOT / "studio/carousels" / post_slug(Path(slug).name)
     if not (d / "notes.md").is_file():
         return []
@@ -919,6 +923,20 @@ def hold_facts(s1, slug):
         if not same.search(held):
             cited.update({m[0]: k for k, line in list(ec.fact_index(notes).items())[::-1]
                           if status.get(k, "confirmed") == "confirmed" and same.search(line)})
+    # nor is a small count: "paid dividends 10 years running" stands in the post's first fact, the plan's line cited the share price, and the
+    # render would have refused it with eight pictures bought (evening-2026-12-27-v4, E-718)
+    for m in COUNTED.finditer(f"{s1.get('title') or ''} {s1.get('dek') or ''}".replace("*", "")):
+        same = re.compile(rf"(?i)(?<![\d.,₹$]){m[1]}[ -]{re.escape(m[2].rstrip('s'))}s?\b")
+        if not same.search(held):
+            cited.update({m[0]: k for k, line in list(ec.fact_index(notes).items())[::-1]
+                          if status.get(k, "confirmed") == "confirmed" and same.search(line)})
+    # every figure the cover prints is another fact's: the plan's own fact is not what it tells, and the year in it was held against the cover's
+    # ten (E-718)
+    own = ec.fact_line(d, str(s1.get("cite") or "")) or ""
+    shown = repair.numbers(f"{s1.get('title') or ''} {s1.get('dek') or ''}".replace("*", ""))
+    if cited and own and s1["cite"] not in cited.values() and shown and not shown & repair.numbers(own.split("|")[1] if "|" in own else own):
+        s1["cite"] = next(iter(cited.values()))
+        held = ""
     for fid in dict.fromkeys(cited.values()):
         line = ec.fact_line(d, fid)
         if line and line not in held:
