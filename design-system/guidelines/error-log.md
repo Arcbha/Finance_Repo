@@ -4235,3 +4235,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2027-01-01-v5 bought a clip of a swaying palm, which wrote letters across the sky and was refused; code can sway a tree for free, but "palm" was not on its list.
 - Rule: palms and fronds are trees for `engine/soft_motion.py`; a bought clip that wrote letters gives way to the free loop where code can make one, before another is filmed.
 - Check: engine/test_fourth_round.py.
+
+## E-726 · 2027-01-01 · Unlike pictures counted as one because of the hour or the band
+- Symptom: evening-2027-01-01-v7 had its reader, desk and freshness PASS and was stopped for "stacked cartons in a warehouse", which its trolley, an oil pump and stone steps at sunset had been filed under; 69 phrases in the ledger sat in the wrong drawer the same way.
+- Rule: two phrases are compared without the hour the place is seen at and without the band the picture sits in (`sameness.told`); the ledger heals itself once.
+- Check: engine/test_fourth_round.py.
