@@ -361,3 +361,35 @@ def test_vertical_crop_and_overlong_text(tmp_path):
     slide = dict(SLIDES[3], pictureOrder=order, copy=["Very long text. " * 90])
     page, why = P.make("rail", 2, [{}, slide, {}], COLOR, tmp_path, str(src))
     assert not page and "cannot share" in why
+
+
+@pytest.mark.parametrize("at,edge", [("upper", "left"), ("lower", "right"), ("lower", "left")])
+def test_print_holds_reference_edge_and_follow_on_swapped_headlines(tmp_path, at, edge):
+    from PIL import Image
+    src = tmp_path / "print.png"
+    Image.new("RGB", (400, 500), "brown").save(src)
+    order = {"at": at, "borrow": {"technique": "raking light", "seen": f"lit {edge} edge"}}
+    for heading in ("18 of 97 airports lack flights", "Banks change what they report"):
+        slide = dict(SLIDES[2], heading=heading, pictureOrder=order)
+        page, why = P.make("rail", 3, [{}, {}, slide, {}], COLOR, tmp_path, str(src))
+        assert page, why
+        assert f'data-print="{edge}"' in page and "object-fit:contain" in page
+        assert page.count(heading) == page.count(slide["follow"]) == 1
+        assert (page.index("<img") < page.index(heading)) == (at == "upper")
+        assert f'bottom:{P.compose.FOOT + 150}px' in page
+        retry, _ = P.make("rail", 3, [{}, {}, slide, {}], COLOR, tmp_path, str(src))
+        assert page == retry
+
+
+def test_facing_refuses_wide_art_and_table_or_copy_overflow(tmp_path):
+    from PIL import Image
+    src = tmp_path / "print.png"
+    Image.new("RGB", (800, 400), "brown").save(src)
+    slide = dict(SLIDES[2], pictureOrder={"relations": ["left and right"]})
+    page, why = P.make("rail", 3, [{}, {}, slide, {}], COLOR, tmp_path, str(src))
+    assert page and 'data-page="mounted"' in page, why
+    Image.new("RGB", (400, 500), "brown").save(src)
+    for update in (dict(block="rows", rows=[dict(name="A", value="1", change="2")]),
+                   dict(copy=["The long story. " * 90])):
+        page, why = P.make("rail", 3, [{}, {}, dict(slide, **update), {}], COLOR, tmp_path, str(src))
+        assert not page and why

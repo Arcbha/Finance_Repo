@@ -275,10 +275,72 @@ def keep_frame(src, order, ratio):
         return bool(cols[start:start + width].sum() < total * .85)
 
 
+def facing(n, s, slides, T, src, d, room):
+    """Portrait print and reading column. Keep the reference edge intact.
+    Lower plates sit below the headline. Upper plates lead with the image.
+    """
+    from PIL import Image
+    if s.get("block") != "para" or s.get("hero") or not s.get("heading") or not s.get("copy"):
+        return None
+    with Image.open(ROOT / src) as im:
+        ratio = im.width / im.height
+    if not .53 <= ratio <= 1.05:
+        return None
+    order = s.get("pictureOrder") or {}
+    lead = order.get("at") == "upper"
+    side = s.get("railAt")
+    if side not in ("left", "right"):
+        # Keep an edge-lit detail at the outside, away from the type gutter.
+        detail = str((order.get("borrow") or {}).get("seen", "")).lower()
+        match = re.search(r"\b(left|right)(?:-hand)? (?:edge|margin|rim)\b", detail)
+        side = match[1] if match else ("left" if lead else "right")
+    width = 426 if lead else 362
+    head = s["heading"]
+    title_px = 62 if lead else (72 if len(head) > 34 else 88)
+    title_width = width if lead else 936
+    if any(wide(w, title_px, 700) > title_width for w in head.split()):
+        return None
+    title_h = len(lines(head, title_px, title_width, 700)) * title_px * 1.06 + 64
+    body = [s.get("dek") or "", *body_words(s)]
+    if any(wide(w, 32, 450) > width for x in body for w in x.split()):
+        return None
+    body_h = sum(len(lines(x, 32, width - 12, 450)) * 45 for x in body if x) + 120
+    if title_h + body_h > room or (not lead and room - title_h < 560):
+        return None
+    words = compose.text_zone(s, T)
+    title, end, rest = words.partition("</h1>")
+    if not end:
+        return None
+    title += end
+    if lead:
+        rest = title.replace("<h1 ", '<h1 style="font-size:62px" ', 1) + rest
+        title = ""
+    else:
+        title = f'<div class="cz-text" style="padding:24px 72px 36px">{title}</div>'
+    edge = "left" if side == "right" else "right"
+    align = "0%" if side == "left" else "100%"
+    flow = "row" if side == "left" else "row-reverse"
+    pic = image(src, d, f"object-fit:contain;object-position:{align} 50%")
+    inner = (title + f'<div data-print="{side}" style="display:flex;flex-direction:{flow};flex:1;min-height:0;gap:44px;padding:0 0 24px">'
+             f'<div class="cz-picbox" data-frame="whole">{pic}</div>'
+             f'<div class="cz-text" style="padding:0;padding-{edge}:72px;width:{width+72}px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center">'
+             f'<div>{rest}</div></div></div>')
+    return frame(n, len(slides), T, "facing", inner, s), T
+
+
 def mounted(n, s, slides, T, src, d):
     """Let the art keep its edges. Type and art never overlap or obscure a datum."""
     order = s.get("pictureOrder") or {}
-    if tall_of(s) + 240 + 74 > compose.H - compose.BAND - compose.FOOT:
+    room = compose.H - compose.BAND - compose.FOOT
+    if n == 3 and (s.get("follow3") or isinstance(s.get("follow"), str)):
+        room -= 150
+    if pair := facing(n, s, slides, T, src, d, room):
+        return pair
+    rows = s.get("rows") or []
+    if s.get("block") == "rows":
+        # body_words only returns free text, so budget for wrapped cells too.
+        room -= sum(max(len(lines(row.get("name"), 32, 460)), len(lines(row.get("value"), 40, 340, 700))) * 48 for row in rows)
+    if tall_of(s) + 240 + 74 > room:
         raise ValueError("the complete picture and text cannot share this page")
     top = order.get("at") == "upper"
     panel = ('<div class="cz-picbox" data-frame="whole" style="min-height:240px;margin:16px 0">'
@@ -289,6 +351,12 @@ def mounted(n, s, slides, T, src, d):
 
 def rail(n, s, slides, T, color, src, d):
     ratio = (compose.W - 72 - COLUMN - 44) / (compose.H - compose.BAND - compose.FOOT)
+    # Table height depends on real cells. Preserve the existing row checks
+    # before allowing a table to use a full-width mount.
+    if s.get("block") == "rows":
+        rows = s.get("rows") or []
+        if len(rows) > 3 or any(not isinstance(r, dict) or str(r.get("change") or "").strip() for r in rows):
+            raise ValueError("a table needs the page's width")
     if src and keep_frame(src, s.get("pictureOrder") or {}, ratio):
         return mounted(n,s,slides,T,src,d)
     head = s.get("heading") or ""
