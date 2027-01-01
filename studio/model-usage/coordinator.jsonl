@@ -86,3 +86,4 @@
 {"slug": "evening-2027-01-01-v5", "at": "2027-01-01T07:10:44Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 2, "attempts": [{"provider": "sol", "rc": 0, "seconds": 55}, {"provider": "sol", "rc": 0, "seconds": 18}]}
 {"slug": "evening-2027-01-01-v6", "at": "2027-01-01T07:17:15Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 49}, {"provider": "sol", "rc": 0, "seconds": 30}]}
 {"slug": "evening-2027-01-01-v7", "at": "2027-01-01T07:37:25Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 2, "attempts": [{"provider": "sol", "rc": 0, "seconds": 55}, {"provider": "sol", "rc": 0, "seconds": 17}]}
+{"slug": "evening-2027-01-01-v5", "at": "2027-01-01T09:54:02Z", "calls": 1, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 0, "reused": true}, {"provider": "sol", "rc": 0, "seconds": 14}]}

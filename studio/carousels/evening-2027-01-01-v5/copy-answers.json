@@ -1,0 +1,55 @@
+{
+ "slug": "evening-2027-01-01-v5",
+ "answers": {
+  "2": {
+   "what": "The 10-year Indian government bond yield rose 0.71 percentage points in 2026, the biggest rise since 2022.",
+   "why": "The RBI raised rates by 0.75 percentage points in the final quarter to curb inflation.",
+   "care": "Bond investors saw higher yields but falling bond prices.",
+   "compared_with": "Its first and biggest rise since 2022.",
+   "fact": "F02"
+  },
+  "3": {
+   "what": "Brent crude jumped 47% in 2026 to around $90 per barrel.",
+   "why": "Global supply fears followed the US-Israeli war on Iran starting in February.",
+   "care": "Higher oil prices feed into inflation and the rupee for Indian households and investors.",
+   "compared_with": "Prices in 2025, before the February war.",
+   "fact": "F05"
+  },
+  "4": {
+   "what": "The RBI raised rates by 0.75 percentage points in the final quarter of 2026.",
+   "why": "Higher oil prices pressured the rupee and stoked inflation in India.",
+   "care": "Newer bonds can offer better returns, so existing fixed payments look less attractive.",
+   "compared_with": null,
+   "fact": "F04"
+  },
+  "5": {
+   "what": "The liquidity deficit was around 2.6 trillion rupees as of December 30, 2026.",
+   "why": "Expectations of heavy government borrowing and uneven liquidity weighed on bonds.",
+   "care": "Tighter cash can keep bond yields higher, affecting fixed-income investors.",
+   "compared_with": "Just short of 1% of deposits.",
+   "fact": "F09"
+  },
+  "6": {
+   "what": "The benchmark 6.94% 2036 Indian government bond yield ended 2026 at 7.3040%.",
+   "why": "Yields rise as prices fall; the benchmark bond lost value as rates rose.",
+   "care": "This is the yield Indian bond investors earn on the main bond they track.",
+   "compared_with": "Its second consecutive quarterly rise in yield.",
+   "fact": "F01"
+  },
+  "7": {
+   "what": "Analysts expect the RBI to raise rates only once in 2027, pushing the terminal repo rate to 6.25%.",
+   "why": "Investors expect most of the rate-hiking cycle to be behind them.",
+   "care": "The expected move is largely priced in, so bond investors should watch whether it is delivered.",
+   "compared_with": "The current repo rate, after the 2026 hikes.",
+   "fact": "F10"
+  }
+ },
+ "left": {
+  "5": [
+   "“Heavy government borrowing and uneven cash in banks weighed ” repeats this slide's own heading or dek: use the line for the why or the comparison"
+  ],
+  "6": [
+   "“The 6.94% 2036 Indian government bond is the benchmark. Its ”: % move with no period; say since when or against what (vs previous close, from last year)"
+  ]
+ }
+}
