@@ -1,0 +1,25 @@
+{
+  "step": "render",
+  "status": "failed",
+  "problems": [
+    "✓ 8 slides → studio/carousels/evening-2027-01-02-v2/out/ · contact.jpg",
+    "✓ preview → studio/previews/carousels/evening-2027-01-02-v2/ (8 slides) + studio/previews/index.json",
+    "✗ Header contrast (pixels)"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 65.1,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/carousel.json": "fe0560dd7e4aabd8a760f980278f494ec54057b08051e476b4aa336b710f10ec"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/audit.txt": "79cb81960f0ed9f7122a5391b210ad3dc66543688a05e21c459e01bc5b1dc57d"
+  },
+  "at": "2027-01-01T18:42:50+00:00",
+  "req": "build-20270101-235002-evening-2027-01-02-v2",
+  "attempt": "53181425311.1"
+}

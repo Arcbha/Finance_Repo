@@ -1,0 +1,182 @@
+{
+ "slug": "evening-2027-01-02-v2",
+ "at": "2027-01-01T21:08:26",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The Indian rupee closed at 93.55 per dollar on Friday 1 January 2027, down 0.1% from its previous closing level.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "why": "Higher oil prices and a broadly stronger dollar amid holiday-thinned trading",
+   "figures": [
+    "0.1%",
+    "93.55"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "Oil prices had jumped 7% on Thursday 31 December 2026 after US President Donald Trump's top security officials met to discuss next steps in the Iran war.",
+   "who": "Indian retail investors watching crude costs and the rupee",
+   "sources": [
+    "S01"
+   ],
+   "compare": "Prior oil price level",
+   "figures": [
+    "7%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "word_not_in_source",
+   "note": "“2026” is a year its source does not name"
+  },
+  {
+   "id": "F03",
+   "text": "The dollar index climbed to a 22-month high, logging its best annual performance in over a decade, as traders evaluated the Federal Reserve's policy tightening cycle.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "compare": "22-month high, best year in over a decade",
+   "figures": [
+    "22"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "Minutes from the US central bank's latest policy meeting on Wednesday 30 December 2026 showed a solid majority of policymakers saw the need for further rate hikes in 2027.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F05",
+   "text": "Traders reckon a leg higher in energy prices or further dollar strength could push the rupee to near 94 per dollar, likely drawing Reserve Bank of India intervention.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "94"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "RBI Governor Sanjay Malhotra said the current account deficit should stay at reasonable levels, hoping the worst of the West Asia conflict is behind us.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "why": "Uncertainty over a durable resolution to the West Asia conflict",
+   "background": "The RBI governor sets monetary and exchange-rate policy",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F07",
+   "text": "RBI Governor Sanjay Malhotra reiterated that there is no target price, level or band for the exchange rate.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "background": "The RBI's stated foreign exchange policy",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "price_target"
+  },
+  {
+   "id": "F08",
+   "text": "Traders said durable foreign portfolio inflows would be key to limiting pressure on the rupee and preventing depreciation expectations from building up again.",
+   "who": "Indian retail investors tracking the rupee",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "text": "Later in the day the focus will turn to the release of India's foreign exchange reserves data for the week ended December 25.",
+   "sources": [
+    "S01"
+   ],
+   "own_sentence": true,
+   "id": "F09",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "dated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 907,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 818,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

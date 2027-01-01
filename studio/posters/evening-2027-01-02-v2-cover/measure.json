@@ -1,0 +1,145 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "2 January · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 379,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Rupee slips to",
+   "px": 128,
+   "l": 60,
+   "r": 1020,
+   "t": 222,
+   "b": 350,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "93.55 a dollar",
+   "px": 128,
+   "l": 60,
+   "r": 1020,
+   "t": 350,
+   "b": 478,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Oil prices rose and the US dollar got",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 516,
+   "b": 569,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "stronger in quiet holiday trading.",
+   "px": 44,
+   "l": 60,
+   "r": 1020,
+   "t": 569,
+   "b": 622,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 466.96875,
+   "t": 208,
+   "b": 363,
+   "family": "Inter",
+   "bridge": 5.98
+  },
+  {
+   "l": 466.96875,
+   "r": 747.78125,
+   "t": 208,
+   "b": 363,
+   "family": "Inter",
+   "bridge": 5.98
+  },
+  {
+   "l": 747.78125,
+   "r": 891.265625,
+   "t": 208,
+   "b": 363,
+   "family": "Inter",
+   "bridge": 5.98
+  },
+  {
+   "l": 60,
+   "r": 872.25,
+   "t": 336,
+   "b": 491,
+   "family": "Inter",
+   "bridge": 5.98
+  }
+ ],
+ "readerIssues": []
+}

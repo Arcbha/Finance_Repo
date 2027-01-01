@@ -1,0 +1,268 @@
+{
+ "facts-37a569aeb32997b39d1a": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T15:38:21+00:00",
+  "req": "build-20270101-210119-evening-2027-01-02-v2",
+  "attempt": "53159197182.1",
+  "reply": {
+   "id": "4b42f256-0888-4bef-9ff8-290151690bef",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"The Indian rupee closed at 93.55 per dollar on Friday 1 January 2027, down 0.1% from its previous closing level.\", \"who\": \"Indian retail investors tracking the rupee\", \"sources\": [\"S01\"], \"why\": \"Higher oil prices and a broadly stronger dollar amid holiday-thinned trading\", \"background\": \"The rupee's value against the US dollar, set in the foreign exchange market\", \"compare\": \"Previous closing level\"}, {\"id\": \"F02\", \"text\": \"Oil prices had jumped 7% on Thursday 31 December 2026 after US President Donald Trump's top security officials met to discuss next steps in the Iran war.\", \"who\": \"Indian retail investors watching crude costs and the rupee\", \"sources\": [\"S01\"], \"why\": \"Trump's top security officials met to discuss next steps in the Iran war\", \"background\": \"Crude oil prices feed India's import bill and pressure the rupee\", \"compare\": \"Prior oil price level\"}, {\"id\": \"F03\", \"text\": \"The dollar index climbed to a 22-month high, logging its best annual performance in over a decade, as traders evaluated the Federal Reserve's policy tightening cycle.\", \"who\": \"Indian retail investors tracking the rupee\", \"sources\": [\"S01\"], \"why\": \"Traders evaluated the extent of the Federal Reserve's policy tightening cycle\", \"background\": \"The dollar index measures the US dollar against major currencies\", \"compare\": \"22-month high, best year in over a decade\"}, {\"id\": \"F04\", \"text\": \"Minutes from the US central bank's latest policy meeting on Wednesday 30 December 2026 showed a solid majority of policymakers saw the need for further rate hikes in 2027.\", \"who\": \"Indian retail investors tracking the rupee\", \"sources\": [\"S01\"], \"why\": \"A solid majority of Fed policymakers saw the need for further rate hikes in 2027\", \"background\": \"The Fed sets US interest rates, which affect the dollar and the rupee\", \"compare\": \"\"}, {\"id\": \"F05\", \"text\": \"Traders reckon a leg higher in energy prices or further dollar strength could push the rupee to near 94 per dollar, likely drawing Reserve Bank of India intervention.\", \"who\": \"Indian retail investors tracking the rupee\", \"sources\": [\"S01\"], \"why\": \"A leg higher in energy prices or further dollar strength\", \"background\": \"The RBI intervenes in the forex market to curb rupee swings\", \"compare\": \"Near 94 per dollar\"}, {\"id\": \"F06\", \"text\": \"RBI Governor Sanjay Malhotra said the current account deficit should stay at reasonable levels, hoping the worst of the West Asia conflict is behind us.\", \"who\": \"Indian retail investors tracking the rupee\", \"sources\": [\"S01\"], \"why\": \"Uncertainty over a durable resolution to the West Asia conflict\", \"background\": \"The RBI governor sets monetary and exchange-rate policy\", \"compare\": \"\"}, {\"id\": \"F07\", \"text\": \"RBI Governor Sanjay Malhotra reiterated that there is no target price, level or band for the exchange rate.\", \"who\": \"Indian retail investors tracking the rupee\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"The RBI's stated foreign exchange policy\", \"compare\": \"\"}, {\"id\": \"F08\", \"text\": \"Traders said durable foreign portfolio inflows would be key to limiting pressure on the rupee and preventing depreciation expectations from building up again.\", \"who\": \"Indian retail investors tracking the rupee\", \"sources\": [\"S01\"], \"why\": \"Pressure on the rupee and re-emerging depreciation expectations\", \"background\": \"Foreign portfolio inflows are overseas money invested in Indian markets\", \"compare\": \"\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 907,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 818,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-98cfbb076cc19f4d679c": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T15:38:29+00:00",
+  "req": "build-20270101-210119-evening-2027-01-02-v2",
+  "attempt": "53159197182.1",
+  "reply": "{\n  \"picks\": [\n    {\n      \"key\": \"F01\",\n      \"why\": \"Friday’s close sets the starting point for reading the rupee when markets reopen.\"\n    },\n    {\n      \"key\": \"F05\",\n      \"why\": \"Traders flag where another rise in oil or the dollar could prompt central bank action.\"\n    },\n    {\n      \"key\": \"F08\",\n      \"why\": \"Steady foreign investment could ease pressure even if the dollar stays strong.\"\n    },\n    {\n      \"key\": \"F03\",\n      \"why\": \"The dollar’s longer run shows why oil isn’t the only part of the story.\"\n    },\n    {\n      \"key\": \"F09\",\n      \"why\": \"The reserves release is the next check on India’s foreign currency holdings.\"\n    }\n  ],\n  \"structure\": {\n    \"HOOK\": \"Why did a dollar cost more rupees?\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"At Friday’s close, a US dollar cost ₹93.55.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"A stronger dollar and a bigger oil bill can both raise the rupee cost of imports.\"\n    },\n    \"REHOOK 1\": \"You can feel a higher dollar bill even without buying more oil.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"Foreign investment can offset some dollar demand even when the US currency is strong globally.\"\n    },\n    \"CLOSING\": \"Watch India’s reserves for a measure of the foreign currency available to support the rupee.\",\n    \"CTA\": \"Follow The Rupee Magazine to read the next rupee move.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Why did a dollar cost more rupees?\",\n      \"dek\": \"Oil prices rose as the US currency strengthened in quiet holiday trading.\",\n      \"block\": \"para\",\n      \"copy\": [\"The market is shut on Saturday, so Friday’s close is the latest.\"],\n      \"picture\": {\n        \"subject\": \"Currency trading desk with monitors out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where the exchange rate moves without displaying any quotes.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Example: the price of a US dollar\",\n      \"dek\": \"At Friday’s close, a US dollar cost ₹93.55.\",\n      \"block\": \"para\",\n      \"copy\": [\"The previous close tells you how much the exchange rate moved.\"],\n      \"kind\": \"number\",\n      \"openLine\": \"The previous close tells you how much the exchange rate moved.\",\n      \"pays\": \"Gives the rupee cost of buying a dollar at Friday’s close\",\n      \"picture\": {\n        \"subject\": \"US banknote with all markings out of focus\",\n        \"kind\": \"literal\",\n        \"why\": \"Makes clear what the quoted rupee amount buys.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian retail investors tracking the rupee\",\n      \"heading\": \"Rupee ends 1 January 2027 lower\",\n      \"dek\": \"Indian retail investors tracking the rupee saw it fall 0.1% from its previous close.\",\n      \"block\": \"para\",\n      \"copy\": [\"You can feel a higher dollar bill even without buying more oil.\"],\n      \"kind\": \"sentence\",\n      \"openLine\": \"You can feel a higher dollar bill even without buying more oil.\",\n      \"pays\": \"Measures the change from the previous close\",\n      \"picture\": {\n        \"subject\": \"A balance tilting under an unmarked oil barrel and plain metal weights\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Connects a small currency move to a bill paid in dollars.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F05\",\n      \"who\": \"\",\n      \"heading\": \"Traders see the rupee nearing 94 per dollar\",\n      \"dek\": \"Pricier oil or a stronger dollar could push the exchange rate there. Dearer imports can squeeze profits when selling prices stay put.\",\n      \"block\": \"para\",\n      \"copy\": [\"The Reserve Bank of India could step in, but support needn’t come only from the central bank.\"],\n      \"kind\": \"steps\",\n      \"openLine\": \"The Reserve Bank of India could step in, but support needn’t come only from the central bank.\",\n      \"pays\": \"Shows how exchange rates can raise import costs without raising the amount bought\",\n      \"picture\": {\n        \"subject\": \"Oil tanker unloading at an import terminal\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the kind of purchase whose rupee cost can rise.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F08\",\n      \"who\": \"\",\n      \"heading\": \"Foreign investment can support the rupee\",\n      \"dek\": \"Traders say steady inflows matter because overseas buyers can bring in dollars and exchange them for rupees.\",\n      \"block\": \"para\",\n      \"copy\": [\"That support matters more when the US currency is strengthening broadly.\"],\n      \"kind\": \"data-art\",\n      \"openLine\": \"That support matters more when the US currency is strengthening broadly.\",\n      \"pays\": \"Identifies foreign investment as another source of support\",\n      \"picture\": {\n        \"subject\": \"Foreign exchange desk with US and Indian banknotes out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the currency exchange behind overseas investment.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F03\",\n      \"who\": \"\",\n      \"heading\": \"Dollar index reaches a 22-month high\",\n      \"dek\": \"The index tracks the US currency against other currencies. Its annual performance was the best in over a decade.\",\n      \"block\": \"para\",\n      \"copy\": [\"Traders were weighing the Federal Reserve’s moves to tighten monetary policy.\"],\n      \"kind\": \"chart\",\n      \"pays\": \"Shows that dollar strength extended beyond the rupee\",\n      \"picture\": {\n        \"subject\": \"US banknotes at a currency counter, with markings blurred\",\n        \"kind\": \"literal\",\n        \"why\": \"Keeps the focus on the currency measured by the index.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F09\",\n      \"who\": \"\",\n      \"heading\": \"India’s reserves update covers week ended December 25\",\n      \"dek\": \"Watch India’s reserves for a measure of the foreign currency available to support the rupee.\",\n      \"kind\": \"photo\",\n      \"pays\": \"Points to the next release that puts India’s capacity to support the rupee in context\",\n      \"picture\": {\n        \"subject\": \"Reserve Bank of India headquarters with signage out of frame\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the institution that holds India’s foreign exchange reserves.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Follow The Rupee Magazine to read the next rupee move.\",\n      \"dek\": \"You’ll see whether oil or the dollar is adding pressure.\",\n      \"picture\": {\n        \"subject\": \"Rupee and dollar banknotes on a trading desk, with markings blurred\",\n        \"kind\": \"market\",\n        \"why\": \"Returns to the exchange rate the post explains.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine as oil and the rupee move.\",\n    \"last\": \"Follow The Rupee Magazine to read the next rupee move.\"\n  },\n  \"caption\": \"An oil bill can cost more in rupees even when the amount of oil stays put.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"versus\",\n    \"shapeWhy\": \"The story weighs demand for dollars against the foreign money and central bank support that can ease pressure on the rupee.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 4,\n      \"text\": \"Dearer imports can squeeze profits when selling prices stay put.\"\n    },\n    \"insight\": {\n      \"line\": \"You can feel a higher dollar bill even without buying more oil.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹93.55\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"At Friday’s close, a US dollar cost ₹93.55.\",\n      \"slide\": 2\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It gives traders’ conditional exchange-rate level, the import-profit link and the possibility of central bank action.\"\n    }\n  }\n}"
+ },
+ "plan-bbb956f71572c0b75846": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T15:39:28+00:00",
+  "req": "build-20270101-210119-evening-2027-01-02-v2",
+  "attempt": "53159197182.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Why did the Indian rupee weaken on Friday?\",\n      \"dek\": \"Oil prices rose as the US currency strengthened in quiet holiday trading.\",\n      \"block\": \"para\",\n      \"copy\": [\"The market is shut on Saturday, so Friday’s close is the latest.\"],\n      \"picture\": {\n        \"subject\": \"Currency trading desk with monitors out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Shows where the exchange rate moves without displaying any quotes.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F05\",\n      \"who\": \"Indian retail investors tracking the rupee\",\n      \"heading\": \"Traders say the rupee could near 94 per dollar\",\n      \"dek\": \"Pricier oil or a stronger dollar could push the exchange rate there.\",\n      \"block\": \"para\",\n      \"copy\": [\"The Reserve Bank of India could step in, but support needn’t come only from the central bank.\"],\n      \"kind\": \"steps\",\n      \"openLine\": \"The Reserve Bank of India could step in, but support needn’t come only from the central bank.\",\n      \"pays\": \"Gives the level at which traders expect the central bank could step in\",\n      \"picture\": {\n        \"subject\": \"Oil tanker unloading at an import terminal\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the kind of purchase whose rupee cost can rise.\"\n      },\n      \"whoTold\": true\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F08\",\n      \"who\": \"Indian retail investors tracking the rupee\",\n      \"heading\": \"Traders see overseas buying supporting the Indian rupee\",\n      \"dek\": \"Overseas buyers can swap dollars for rupees. Traders say steady inflows could ease pressure on the currency.\",\n      \"block\": \"para\",\n      \"copy\": [\"That support matters more when the US currency is strengthening broadly.\"],\n      \"kind\": \"data-art\",\n      \"openLine\": \"That support matters more when the US currency is strengthening broadly.\",\n      \"pays\": \"Identifies foreign investment as another source of support\",\n      \"picture\": {\n        \"subject\": \"Foreign exchange desk with US and Indian banknotes out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the currency exchange behind overseas investment.\"\n      },\n      \"whoTold\": true\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian retail investors tracking the rupee\",\n      \"heading\": \"Follow The Rupee Magazine for the link between oil and rupees.\",\n      \"dek\": \"You’ll see whether oil or the dollar is adding pressure.\",\n      \"picture\": {\n        \"subject\": \"Rupee and dollar banknotes on a trading desk, with markings blurred\",\n        \"kind\": \"market\",\n        \"why\": \"Returns to the exchange rate the post explains.\"\n      },\n      \"whoTold\": true\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"versus\",\n    \"shapeWhy\": \"The story weighs demand for dollars against the foreign money and central bank support that can ease pressure on the rupee.\",\n    \"companies\": [],\n    \"group\": \"Indian retail investors tracking the rupee\",\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"Traders say steady inflows could ease pressure on the currency.\"\n    },\n    \"insight\": {\n      \"line\": \"You can feel a higher dollar bill even without buying more oil.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹93.55\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"At Friday’s close, a US dollar cost ₹93.55.\",\n      \"slide\": 2\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It gives traders’ conditional exchange-rate level, what could push the rupee there and how the central bank might respond.\"\n    }\n  },\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine as oil and the rupee move.\",\n    \"last\": \"Follow The Rupee Magazine for the link between oil and rupees.\"\n  }\n}"
+ },
+ "slides-c1943c2f2310fc074e79": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T15:40:01+00:00",
+  "req": "build-20270101-210119-evening-2027-01-02-v2",
+  "attempt": "53159197182.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "statement",
+     "kicker": "Rupee close",
+     "heading": "Example: the price of a US dollar",
+     "dek": "At Friday’s close, a US dollar cost ₹93.55.",
+     "block": "para",
+     "copy": [
+      "The rupee ended 0.1% below Thursday’s level after oil prices rose and the dollar got stronger."
+     ],
+     "picture": {
+      "subject": "A currency counter at a bank showing stacks of US dollar notes beside Indian rupee notes",
+      "kind": "literal",
+      "why": "Shows the exchange rate as the real thing a reader would hand over at a counter",
+      "medium": "photographic"
+     },
+     "art": "Close-up of a bank currency counter with neat stacks of US dollar and Indian rupee banknotes side by side, warm indoor lighting, dark wooden counter, shallow depth of field, no text or numbers visible",
+     "motif": "stacks of banknotes",
+     "answers": {
+      "what": "The rupee closed at 93.55 per dollar on Friday 1 January 2027, down 0.1% from its previous close",
+      "why": "Higher oil prices and a broadly stronger dollar during holiday-thinned trading",
+      "care": "Imported goods and overseas travel cost a little more when the rupee is weaker",
+      "compared_with": "The previous closing level of the rupee",
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "stack-bottom",
+     "kicker": "Why it moved",
+     "heading": "Rupee ends 1 January 2027 lower",
+     "dek": "Indian retail investors tracking the rupee saw it fall 0.1% from its previous close.",
+     "block": "para",
+     "copy": [
+      "With many traders on holiday, costlier crude oil and a stronger dollar nudged the rupee down."
+     ],
+     "picture": {
+      "subject": "An oil tanker at a port with crude storage tanks behind it",
+      "kind": "place",
+      "why": "Oil prices are the cause the fact table names, and India buys most of its crude from abroad",
+      "medium": "photographic"
+     },
+     "art": "Wide view of a large oil tanker docked at an Indian port at dawn, rows of white crude storage tanks behind, calm harbour water, soft orange light, no text or logos",
+     "motif": "stacks of banknotes",
+     "answers": {
+      "what": "The rupee ended lower on 1 January 2027",
+      "why": "Higher oil prices and a broadly stronger dollar amid holiday-thinned trading",
+      "care": "A weaker rupee can raise the cost of imported fuel and goods",
+      "compared_with": "The previous closing level of the rupee",
+      "fact": "F01"
+     }
+    },
+    "4": {
+     "layout": "centered-poster",
+     "kicker": "Next stop: 94",
+     "heading": "Traders say the rupee could near 94 per dollar",
+     "dek": "Pricier oil or a stronger dollar could push the exchange rate there.",
+     "block": "para",
+     "copy": [
+      "Traders add that a Reserve Bank of India response would likely follow."
+     ],
+     "picture": {
+      "subject": "The Reserve Bank of India headquarters building in Mumbai",
+      "kind": "leader",
+      "why": "The Reserve Bank of India (India’s central bank) is the body traders expect to step in",
+      "medium": "photographic"
+     },
+     "art": "Front view of a grand stone central bank building in Mumbai with columns and a flagpole, early morning light, trees framing the entrance, no readable text or signs",
+     "motif": "stacks of banknotes",
+     "answers": {
+      "what": "Traders think energy prices or dollar strength could push the rupee towards 94 per dollar",
+      "why": "A leg higher in energy prices or further dollar strength",
+      "care": "Imported goods and foreign travel would cost more if the rupee weakens further",
+      "compared_with": null,
+      "fact": "F05"
+     }
+    },
+    "5": {
+     "layout": "split-horizontal",
+     "kicker": "Steady inflows",
+     "heading": "Traders see overseas buying supporting the Indian rupee",
+     "dek": "Overseas buyers can swap dollars for rupees. Traders say steady inflows could ease pressure on the currency.",
+     "block": "para",
+     "copy": [
+      "Such steady buying would help keep traders from expecting the rupee to keep falling."
+     ],
+     "picture": {
+      "subject": "A foreign exchange dealer’s desk with a trading screen showing currency pairs",
+      "kind": "market",
+      "why": "Overseas portfolio inflows move through dollar-for-rupee trades in the currency market",
+      "medium": "photographic"
+     },
+     "art": "Over-the-shoulder view of a currency trader’s desk with multiple glowing monitors showing charts with abstract lines, dim blue office light, blurred figures in background, no readable text or numbers",
+     "motif": "stacks of banknotes",
+     "answers": {
+      "what": "Traders say durable foreign portfolio inflows are key to limiting pressure on the rupee",
+      "why": "Overseas buyers swap dollars for rupees, adding demand for the currency",
+      "care": "Steadier flows can mean a calmer rupee, which helps buyers of imported goods",
+      "compared_with": null,
+      "fact": "F08"
+     }
+    },
+    "6": {
+     "layout": "corner-stack",
+     "kicker": "Dollar strength",
+     "heading": "Dollar index reaches a 22-month high",
+     "dek": "The dollar index tracks the US currency against other currencies. It logged its best yearly performance in over a decade.",
+     "block": "para",
+     "copy": [
+      "Traders are weighing how much higher the US central bank will push interest rates."
+     ],
+     "picture": {
+      "subject": "A stack of US hundred-dollar bills on a dark desk beside a small desk globe",
+      "kind": "product",
+      "why": "The dollar’s strength against other currencies is the story",
+      "medium": "photographic"
+     },
+     "art": "Low-angle close-up of a neat stack of US hundred-dollar notes on a dark walnut desk, a small globe softly out of focus behind, moody side lighting, no readable text",
+     "motif": "stacks of banknotes",
+     "answers": {
+      "what": "The dollar index climbed to a 22-month high",
+      "why": "Traders evaluated the Federal Reserve’s policy tightening cycle",
+      "care": "A stronger dollar tends to pull the rupee lower",
+      "compared_with": "Its level over the past 22 months and its yearly performance over the past decade",
+      "fact": "F03"
+     }
+    },
+    "7": {
+     "layout": "full-bleed-caption",
+     "kicker": "Reserves watch",
+     "heading": "India’s reserves update covers week ended December 25",
+     "dek": "Watch India’s reserves for a measure of the foreign currency available to support the rupee.",
+     "block": "para",
+     "copy": [
+      "The data lands later on Friday, 1 January."
+     ],
+     "picture": {
+      "subject": "Vault shelves at the Reserve Bank of India holding gold bars",
+      "kind": "place",
+      "why": "Foreign exchange reserves include foreign currency and gold held by the central bank",
+      "medium": "photographic"
+     },
+     "art": "Rows of gold bars on steel shelves inside a dim bank vault, cool overhead light reflecting off the metal, heavy vault door partly open in the background, no text or numbers",
+     "motif": "stacks of banknotes",
+     "answers": {
+      "what": "India’s foreign exchange reserves data for the week ended December 25 is due later in the day",
+      "why": null,
+      "care": "Reserves show how much foreign currency is available to support the rupee",
+      "compared_with": null,
+      "fact": "F09"
+     }
+    }
+   },
+   {
+    "input_tokens": 1982,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1824,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-4c8df0d11ff067485b14": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T15:40:19+00:00",
+  "req": "build-20270101-210119-evening-2027-01-02-v2",
+  "attempt": "53159197182.1",
+  "reply": [
+   {
+    "2": {
+     "copy": [
+      "The rupee ended weaker than Thursday's close after oil prices rose and the dollar got stronger."
+     ]
+    },
+    "3": {
+     "copy": [
+      "With many traders on holiday, costlier crude oil and a stronger dollar nudged the rupee down on Friday."
+     ]
+    }
+   },
+   {
+    "input_tokens": 984,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 61,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-5be77753c6385eb685f9": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2027-01-01T15:40:39+00:00",
+  "req": "build-20270101-210119-evening-2027-01-02-v2",
+  "attempt": "53159197182.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A small 0.1% slip, so the mood is a gentle sag in daylight, not a crash\",\"news\":\"Rupee closed at 93.55 per dollar on Friday 1 January 2027; oil rose and the US dollar strengthened in quiet holiday trading\",\"brand\":\"Editor bookmark 20261130-173110-shots-13: one large, simple illustrated form with clear ground around it\",\"sector\":\"Bottle teal is the oil drum and raspberry is the rupee cloth, as object paint only\",\"moment\":\"Holiday quiet: flat, bright pistachio daylight with no dusk and no trading-screen glow\",\"hook_word\":\"'slips' and 'falls' sit in deep berry on pistachio; the rest of the claim is green-black ink\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0456\",\"p0466\"],\"how\":\"p0456: the leaf green is paled and greyed into the pistachio cover field, and its pinks are dropped as grounds. p0466: the pink is deepened to raspberry for the hammock and taken down to berry for text; its yellow and cream are left out. Bottle teal and green-black ink are added.\"},\"theme\":\"pistachio-holiday-sag\",\"accent\":\"#DB4A88\",\"accent_text\":\"#8E1748\",\"accent_hi\":\"#DB4A88\",\"counter\":\"#1F6240\",\"counter_text\":\"#1F6240\",\"counter_hi\":\"#1F6240\",\"gain\":\"#1F6240\",\"loss\":\"#8E1748\",\"ground\":[\"#FBFCFA\",\"#E6F4D9\",\"#EFF3F1\"],\"base\":\"#FBFCFA\",\"type\":\"#16261F\",\"type_soft\":\"#435147\",\"scrim\":\"rgba(251,252,250,0.92)\",\"hairline\":\"rgba(22,38,31,0.16)\",\"roles\":{\"pistachio\":{\"hex\":\"#CDE8B5\",\"role\":\"Cover FIELD in both options; carries ink and berry type\"},\"raspberry\":{\"hex\":\"#DB4A88\",\"role\":\"OBJECT paint only: the rupee hammock and its fringe; never body text\"},\"berry\":{\"hex\":\"#8E1748\",\"role\":\"The tension word and every fall as text\"},\"leaf\":{\"hex\":\"#1F6240\",\"role\":\"Support and inflows as text, mainly slide 5\"},\"bottle_teal\":{\"hex\":\"#1F4E5A\",\"role\":\"OBJECT paint only: the oil drum\"}},\"chromeColors\":{\"swipe\":\"#16261F\",\"wordmark\":\"#16261F\",\"date\":\"#16261F\",\"note\":\"Ink chrome on every slide, with no box behind Swipe. The cover field stays plain behind the wordmark.\"},\"explainer\":{\"ground\":[\"#FBFCFA\",\"#E6F4D9\"],\"type\":\"#16261F\",\"type_soft\":\"#435147\",\"accent_role\":\"8E1748 for falls and pressure\",\"counter_role\":\"1F6240 for support and inflows\",\"hairline\":\"rgba(22,38,31,0.16)\"},\"seedream\":\"Flat hand-painted gouache editorial illustration, large simple rounded shapes, soft dry-brush grain, few details, plain pistachio green background, raspberry pink and deep bottle teal objects, even daylight, no text, no letters, no logos\",\"seedream_c\":\"Real studio still-life photograph of a handmade tabletop set, plain seamless pale pistachio backdrop, soft even daylight, gentle contact shadow, crisp material texture, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.02:saturation=1.04:gamma=1.0\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#CDE8B5\",\"accent\":\"#DB4A88\"},\"note\":\"Cover a: pistachio field, raspberry hammock, teal drum. Cover c: the same field as a studio backdrop.\"},\"2\":{\"palette\":{\"ground\":\"#FBFCFA\",\"accent\":\"#8E1748\"}},\"3\":{\"palette\":{\"ground\":\"#E6F4D9\",\"accent\":\"#8E1748\"}},\"4\":{\"palette\":{\"ground\":\"#EFF3F1\",\"accent\":\"#8E1748\"}},\"5\":{\"palette\":{\"ground\":\"#E6F4D9\",\"accent\":\"#1F6240\"}},\"6\":{\"palette\":{\"ground\":\"#FBFCFA\",\"accent\":\"#8E1748\"}},\"7\":{\"palette\":{\"ground\":\"#EFF3F1\",\"accent\":\"#1F6240\"}},\"8\":{\"palette\":{\"ground\":\"#E6F4D9\",\"accent\":\"#8E1748\"}}},\"rhythm\":\"1 pistachio · 2 paper · 3 pale leaf · 4 cool mist · 5 pale leaf · 6 paper · 7 cool mist · 8 pale leaf\",\"rejected\":\"Pink, teal, peach and periwinkle cover fields, and the yellow inner slides, because the last five posts used them; cream and tan as earth grounds; dark trading-screen blue as too heavy for a 0.1% move\",\"approved\":[\"#16261F\",\"#435147\",\"#CDE8B5\",\"#E6F4D9\",\"#FBFCFA\",\"#EFF3F1\",\"#DB4A88\",\"#8E1748\",\"#1F6240\",\"#1F4E5A\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The sagging hammock\",\"idea\":\"A heavy oil drum has taken over a holiday hammock made of banknote-patterned cloth. The cloth is the rupee: it still holds, but it sags under the weight of oil.\",\"beats\":\"Read the rupee's slip and the 93.55 level, see the drum weighing down the cloth, then learn from the dek that the dollar also strengthened.\",\"alt\":\"Illustration of a large teal oil drum lying in a raspberry pink hammock that sags between two short white posts on a pistachio green ground.\",\"art\":{\"prompt\":\"Flat hand-painted gouache editorial illustration with soft dry-brush grain and large simple rounded shapes. One very large deep bottle-teal steel oil drum lies on its side in a wide raspberry-pink cloth hammock. The cloth has fine engraved rosette and wave patterns like banknote paper and a short fringe. The hammock sags deeply under the weight and hangs by thick ropes from two short sturdy white wooden posts at the far left and far right. Posts, ropes, hammock and drum all sit entirely in the lower half of the frame. The hammock fills almost the full width, its lowest point just above a low strip of simple green grass. The entire upper half is empty, plain, flat pistachio green with no objects, clouds or texture changes. Even bright daylight, calm holiday mood, gentle humour. No people, no trees, no text, no letters, no numbers, no logos.\",\"ref\":[\"studio/artwork/bm-20261130-173110-shots-13/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"2 January · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Rupee *slips* to\",\"93.55 a dollar\"],\"x\":60,\"y\":222,\"w\":960,\"size\":128,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Oil prices rose and the US dollar got\",\"stronger in quiet holiday trading.\"],\"x\":60,\"y\":516,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat gouache-style editorial illustration with dry-brush grain\",\"kept\":\"One large simple form, rounded shapes and clear ground around it\",\"fresh\":\"A new object and scene: an oil drum in a banknote-cloth hammock, in pistachio, raspberry and bottle teal\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-04\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-37\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-15\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"No offered picture shows oil or a currency under pressure. The closest by note, the ribbon dancer (20261128-191440-shots-42), suggests a portfolio reacting to news, and its ribbons spread across the space the words need.\",\"taste\":{\"from\":\"20261130-173110-shots-13\",\"took\":\"One large, simple illustrated form on a plain ground, with few details\"}}},\"motion\":{\"action\":\"The loaded hammock sways slowly a few degrees from side to side between its posts, carrying the big drum with it, and eases back to where it began in one steady repeating movement.\",\"still\":\"The text field, the pistachio ground, both posts and the grass stay still.\"},\"echo\":{\"element\":\"The raspberry hammock with the teal oil drum\",\"s3\":\"Seen from one end at grass level, the loaded hammock hangs slightly lower, its fringe just touching the grass.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Outweighed\",\"idea\":\"A heavy oil drum holds down one end of a seesaw while a scalloped brass coin, standing for the rupee, is left up in the air. Oil has the weight and the coin is outmatched.\",\"beats\":\"See the drum outweigh the coin, read the 0.1% fall, then get the closing price and the dollar's part in the dek.\",\"alt\":\"Studio photograph of a teal oil drum holding down one end of a white seesaw, with a large scalloped brass coin raised on the other end.\",\"art\":{\"prompt\":\"Real studio still-life photograph of a handmade tabletop set against a plain seamless pale pistachio green backdrop. A thick white wooden seesaw on a raspberry-pink wedge fills the width of the frame. On its lowered left end stands one large deep bottle-teal steel oil drum with realistic ridges and a slight sheen. On its raised right end, one oversized plain brass coin with a scalloped edge and a blank smooth face stands upright in a small slot. All objects sit in the upper half of the frame, below a clear strip at the very top. The seesaw base rests on a seamless pistachio tabletop near the middle of the frame. The entire lower half is empty, smooth, evenly lit pale pistachio surface. Soft daylight, gentle contact shadow, crisp material texture. No people, no hands, no text, no letters, no numbers, no logos.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"2 January · Evening\",\"x\":60,\"y\":812,\"size\":28},\"claim\":{\"lines\":[\"Rupee *falls* 0.1%\",\"as oil prices rise\"],\"x\":60,\"y\":884,\"w\":960,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"A US dollar cost ₹93.55 at Friday’s close.\",\"The dollar also grew stronger.\"],\"x\":60,\"y\":1112,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph of a tabletop set\",\"kept\":\"One clear visual joke on a plain, bright field\",\"fresh\":\"Real materials, a seesaw as the metaphor, and the words below the picture\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-04\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-37\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-15\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"The wild option needs a photographed contest of weight between oil and the rupee, which none of the offered pictures shows.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"A single everyday-object joke staged on a flat, bright field\"}}},\"motion\":{\"action\":\"The big seesaw tips slowly a few degrees on its wedge, carrying the drum and coin with it, and eases back to where it began in one steady repeating movement.\",\"still\":\"The text field, the backdrop, the tabletop and the pink wedge stay still.\"},\"echo\":{\"element\":\"The scalloped brass coin on the white seesaw\",\"s3\":\"Close side view: the coin leans back slightly in its slot on the raised plank, with the drum blurred behind.\"}}],\"chosen\":\"a\",\"why\":\"The hammock joins the three parts of the story in one picture: oil is the weight, the rupee is the cloth and the holiday is the setting. A gentle sag also suits a 0.1% fall better than a dramatic drop, and the swaying cloth gives the loop one large, simple movement.\"},\"strategy\":\"## Idea\\nOil has climbed into the rupee's holiday hammock. The banknote-patterned cloth holds, but it sags.\\n\\n## Why this picture tells the news\\n- The drum is oil, the cloth is the rupee and the hammock is quiet holiday trading.\\n- The fall was 0.1%, so the cloth sags and does not tear.\\n- The dek adds the stronger US dollar, which the picture does not show.\\n\\n## Palette story\\n- Pistachio gives the cover a field that the last five posts did not use.\\n- Raspberry belongs to the rupee cloth and bottle teal to the oil drum. Both are object paint only.\\n- Berry text marks falls and pressure. Leaf green text marks support.\\n- Inner slides move between paper, pale leaf and cool mist.\\n\\n## What later slides carry\\n- **2:** One large ₹93.55 on paper. Do not use a two-row data list.\\n- **3:** The echo: the loaded hammock from one end, fringe touching the grass, with 0.1% in berry.\\n- **4:** A taut rope close-up for pressure, with 94 as a level traders say is possible, not a forecast of ours.\\n- **5:** Leaf green leads. Show support arriving, such as a sturdy extra post.\\n- **6:** The dollar gets its own picture. Keep the drum out, because this slide is not about oil.\\n- **7:** A calm picture of stored reserves. Give the week ended December 25 and no reserves figure.\\n- **8:** Pale leaf ground, ink type and one berry accent.\\n\\n## Guardrails\\n- The hammock and drum return once only, on slide 3.\\n- Keep the upper half of cover a plain so the words stay clear.\\n- Avoid palms, striped poles, animals and trading screens, which appear in recent posts.\"}"
+ }
+}
