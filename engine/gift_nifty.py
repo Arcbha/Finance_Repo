@@ -318,6 +318,9 @@ def apply(slug, slides):
     # a sentence with this same reading stays: worded again here, the page would no longer print what carousel.json says
     same = [lead + x for lead in (LEAD, "") for x in (slide_line(r), whose_close(slide_line(r)))]
     s["copy"] = copy + [next((c for c in s.get("copy") or [] if c in same and len(" ".join([*map(str, copy), c])) <= FULL), line)]
+    import slide_build                             # the reason goes first when it would take the slide past its words (E-717)
+    if s["copy"][-1].startswith(LEAD) and slide_build.visible_words(s) > slide_build.copy_limit(s):
+        s["copy"][-1] = s["copy"][-1][len(LEAD):]
     # the reading is re-taken on every run: an older GIFT segment is replaced, never kept (test 16, 2026-12-22: the line said
     # +0.33% from the 01:23 reading while the fact still held the 00:46 one at +0.28% → "numbers outside fact" at render)
     base = re.sub(r"\s*·?\s*`" + KEY + r"`\s*\|.*$", "", str(s.get("fact") or ""), flags=re.S)

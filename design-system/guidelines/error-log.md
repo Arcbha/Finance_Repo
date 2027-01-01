@@ -4168,11 +4168,14 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2026-12-27-v4 would have stopped at the render, after its pictures: "numbers outside fact ['10']", "“10 years” where its source says “one year”". Found in a free rehearsal.
 - Cause: the cover said "paid dividends 10 years running" (F01) while the plan's line cited the share price (F02). Small counts were not looked up like money, years and days are.
 - Rule: a count on the cover finds its confirmed fact, and when nothing the cover prints comes from the plan's fact, the cover cites the fact it tells (`cover_build.hold_facts`).
+- Check: engine/test_third_round.py.
 
 ## E-719 · 2027-01-01 · A bell in a top band counted as a ribbon
 - Symptom: a rehearsal of evening-2026-12-27-v6 failed its review on "hanging brass bell", "queue of office workers" and an airliner, none of them in the post.
 - Cause: E-336 taught `concepts()` that "top band" names a place; `anchor()` still read it as a ribbon, so every post with a real ribbon took those pictures in.
 - Rule: both read the phrase the same way (`sameness.anchor`). Saved links fall away by themselves.
+- Check: engine/test_third_round.py.
+
 ## E-638 · 2027-01-01 · Slide 2 was never compared beside a moving cover
 - Symptom: "Composition echo" passed posts whose slide 2 repeated an earlier post's page (found by Account 2; E-616 to E-637 and E-639 on are used on its trial branch).
 - Cause: `sameness.echo` dropped the first picture as the cover. A moving cover has no 01.png, so slide 2 was dropped: 67 of 109 saved posts.
