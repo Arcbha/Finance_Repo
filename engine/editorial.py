@@ -242,6 +242,9 @@ def asked_for(body, slides):
 NEXT_GROUP = re.compile(r"(?i)\b(?:next|another|other|remaining|further) (\d[\d,]*)(?![\d.]|,\d|\s*(?:%|per cent|points?|bps|lakh|crore|million|billion|trillion|days?|weeks?|months?|years?)\b|%)")
 
 
+STARTED = re.compile(r"(?i)\bfrom \d+(?:\.\d+)?\s?(?:%|per cent\b)")
+
+
 def post_repeat_issues(slide_lines, skip=()):
     """a figure has ONE home in the post. The same figure (with its unit) on two body slides is a repeat the reader pays for twice;
     the cover may preview one figure, the last two slides may not restate a body figure."""
@@ -256,6 +259,13 @@ def post_repeat_issues(slide_lines, skip=()):
                 if not unit and value < 1000 and value == value.to_integral():
                     continue                       # bare small integers (counts, ages) are not figures worth a rule
                 here.add((value, unit))
+        # "70% from 75%" on the wine slide and "40% from 50%" on the cars slide share no change, only a starting rate (E-723). The same change told
+        # again brings its new rate along, and that is a repeat as before
+        new = {k for k in here if k not in home or home[k] == n}
+        for t in lines:
+            for value, unit in figures(" ".join(m[0] for m in STARTED.finditer(str(t)))):
+                if (value, unit) in here and (value, unit) not in new and any(u == unit for _, u in new):
+                    here.discard((value, unit))
         for key in sorted(here):
             if key in home and home[key] != n:
                 out.append(f"slide {n}: {(str(key[0]) + ' ' + key[1]).strip()} already said on slide {home[key]} — give it one home and say something new")

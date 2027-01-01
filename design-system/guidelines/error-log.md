@@ -4220,3 +4220,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2027-01-01-v3 had 39 of 38 words on slide 7 after three DeepSeek answers.
 - Rule: code says "Some exemptions apply" as "With exemptions" before giving up.
 - Check: engine/test_fourth_round.py.
+
+## E-723 · 2027-01-01 · Good slide words refused for form, before the pictures
+- Symptom: evening-2027-01-01-v5 stopped on "bullets with 2 items (3–5)"; -v7 on "50 % already said on slide 4" (cars 40% from 50%, wine 45% from 50%), a row repeating its headline's 45%, and "india uk trade deal" as a copied newspaper phrase.
+- Rule: two findings are printed as a paragraph (not on post-market's fixed lists); a shared starting rate is no repeat when the new rate differs; a row under its own headline keeps only the change; a trade deal's name is nobody's phrase.
+- Check: engine/test_fourth_round.py.

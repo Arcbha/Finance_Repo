@@ -5,41 +5,28 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F01",
-      "dek": "India is lowering customs duty on select cars, whisky and wine. Customs duty is a tax on goods brought into a country.",
       "picture": {
         "subject": "A passenger car and unlabelled whisky and wine bottles at a cargo terminal",
         "kind": "literal",
         "why": "Shows the products in the story without labels or readable words."
       },
       "title": "Which imports could get cheaper in India?",
-      "sub": "India is lowering customs duty on select cars, whisky and wine. Customs duty is a tax on goods brought into a country.",
+      "sub": "India is lowering customs duty on select cars, whisky and wine.",
       "fact": "F01 | Under the India-UK CETA, the combined BCD and AIDC on eight specified spirit tariff lines, including Scotch and blended whisky and specified gin lines, will decline to 71.1% from 75% on 1 January 2027. | Importers and buyers of Scotch, blended whisky and gin | S01 | — | OK · values 01 1 2027 71.1% 75%",
       "layout": "centered-poster",
-      "medium": "photo"
+      "medium": "photo",
+      "dek": "India is lowering customs duty on select cars, whisky and wine."
     },
     {
       "type": "clip",
       "component": "LOCK-IN",
       "cite": "F01",
       "who": "Importers of eligible Scotch, blended whisky and gin",
-      "dek": "Importers of eligible Scotch, blended whisky and gin pay less tax than before. The whisky rate adds up from separate charges.",
-      "block": "rows",
-      "rows": [
-        {
-          "name": "Previous combined duty",
-          "value": "75%"
-        },
-        {
-          "name": "Agreement",
-          "value": "India–UK trade deal"
-        }
-      ],
       "picture": {
         "subject": "Unlabelled Scotch, blended whisky and gin bottles",
         "kind": "product",
         "why": "Shows the drinks covered by the rate change."
       },
-      "heading": "India cuts select spirits duty to 71.1%",
       "fact": "F01 | Under the India-UK CETA, the combined BCD and AIDC on eight specified spirit tariff lines, including Scotch and blended whisky and specified gin lines, will decline to 71.1% from 75% on 1 January 2027. | Importers and buyers of Scotch, blended whisky and gin | S01 | — | OK · values 01 1 2027 71.1% 75%",
       "slot": "data",
       "kind": "number",
@@ -50,9 +37,22 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "India cuts select spirits duty to 71.1%",
-        "dek": "Importers of eligible Scotch, blended whisky and gin pay less tax than before. The whisky rate adds up from separate charges."
+        "dek": "Importers of eligible Scotch, blended whisky and gin pay less tax than before. That rate is two charges added together."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "heading": "India cuts select spirits duty to 71.1%",
+      "dek": "Importers of eligible Scotch, blended whisky and gin pay less tax than before. That rate is two charges added together.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Previous combined duty",
+          "value": "75%"
+        },
+        {
+          "name": "Agreement",
+          "value": "India–UK trade deal"
+        }
+      ]
     },
     {
       "type": "clip",
@@ -60,24 +60,11 @@
       "cite": "F02",
       "who": "Importers of eligible Scotch, blended whisky and gin",
       "whoTold": true,
-      "dek": "The extra charge goes towards farm infrastructure and development. Cars have a different limit on who gets a lower rate.",
-      "block": "rows",
-      "rows": [
-        {
-          "name": "Basic customs duty",
-          "value": "23.7%"
-        },
-        {
-          "name": "Farm infrastructure and development levy",
-          "value": "On top"
-        }
-      ],
       "picture": {
         "subject": "An unlabelled whisky bottle next to two stacks of blank counters",
         "kind": "metaphor",
         "why": "Makes the separate parts of the tax visible without adding figures."
       },
-      "heading": "The extra levy on select spirits is 47.4%",
       "fact": "F02 | The 71.1% combined duty on the eight specified spirit tariff lines comprises BCD of 23.7% and AIDC of 47.4%. | Importers of Scotch and blended whisky and specified gin | S01 | — | OK · values 01 02 1 2 23.7% 47.4% 71.1%",
       "slot": "signature-follow",
       "follow": "Follow The Rupee Magazine for what goes into import tax.",
@@ -91,9 +78,15 @@
       "medium": "3d",
       "lockedCopy": {
         "heading": "The extra levy on select spirits is 47.4%",
-        "dek": "The extra charge goes towards farm infrastructure and development. Cars have a different limit on who gets a lower rate."
+        "dek": "The extra charge goes towards farm infrastructure and development."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "heading": "The extra levy on select spirits is 47.4%",
+      "dek": "The extra charge goes towards farm infrastructure and development.",
+      "block": "para",
+      "copy": [
+        "It sits on top of a basic customs duty of 23.7%."
+      ]
     },
     {
       "type": "clip",
@@ -101,7 +94,30 @@
       "cite": "F05",
       "who": "Importers of eligible Scotch, blended whisky and gin",
       "whoTold": true,
-      "dek": "A quota is a cap on how many vehicles get the lower tax. For wine, the bottle price decides the rate.",
+      "picture": {
+        "subject": "A row of small hatchbacks parked nose to tail at a port loading yard",
+        "kind": "product",
+        "why": "The lower vehicle duty is capped by the number of cars in quota",
+        "medium": "High-contrast editorial photo collage with a single dot motif"
+      },
+      "fact": "F05 | For passenger vehicles with engine capacity up to 1,500 cc and specified mid-sized petrol and diesel vehicles, the combined duty on in-quota imports will fall to 40% from 50%, with concessional imports capped at 6,000 vehicles per category. | Buyers and importers of small and mid-sized passenger cars | S01 | — | OK · values 01 05 1 1,500 40% 5 50% 6,000 30 2027",
+      "kind": "steps",
+      "openLine": "For wine, the bottle price decides the rate.",
+      "pays": "Explains the vehicle cap and what it limits.",
+      "artFact": "Small and mid-sized passenger cars parked at an import terminal: Shows the vehicles subject to the cap.",
+      "layout": "diagonal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Eligible passenger cars get 40% duty within quota",
+        "dek": "A quota caps how many vehicles get the lower tax. It covers engines up to 1,500 cc and some mid-sized cars."
+      },
+      "blockFixed": true,
+      "kicker": "Car duty",
+      "art": "Small hatchbacks parked nose to tail in a port loading yard, no badges or number plates, overcast bright light, concrete ground, low wide angle, space on the left for type. No readable text, no numbers, no names, no logos.",
+      "motif": "one small dot, the post's recurring mark",
+      "builtBy": "slide_build",
+      "heading": "Eligible passenger cars get 40% duty within quota",
+      "dek": "A quota caps how many vehicles get the lower tax. It covers engines up to 1,500 cc and some mid-sized cars.",
       "block": "rows",
       "rows": [
         {
@@ -112,30 +128,7 @@
           "name": "Cap",
           "value": "6,000 per category"
         }
-      ],
-      "picture": {
-        "subject": "A row of small hatchbacks parked nose to tail at a port loading yard",
-        "kind": "product",
-        "why": "The lower vehicle duty is capped by the number of cars in quota",
-        "medium": "High-contrast editorial photo collage with a single dot motif"
-      },
-      "heading": "Eligible passenger cars get 40% duty within quota",
-      "fact": "F05 | For passenger vehicles with engine capacity up to 1,500 cc and specified mid-sized petrol and diesel vehicles, the combined duty on in-quota imports will fall to 40% from 50%, with concessional imports capped at 6,000 vehicles per category. | Buyers and importers of small and mid-sized passenger cars | S01 | — | OK · values 01 05 1 1,500 40% 5 50% 6,000 30 2027",
-      "kind": "steps",
-      "openLine": "For wine, the bottle price decides the rate.",
-      "pays": "Explains the vehicle cap and what it limits.",
-      "artFact": "Small and mid-sized passenger cars parked at an import terminal: Shows the vehicles subject to the cap.",
-      "layout": "diagonal",
-      "medium": "photo",
-      "lockedCopy": {
-        "heading": "Eligible passenger cars get 40% duty within quota",
-        "dek": "A quota is a cap on how many vehicles get the lower tax. For wine, the bottle price decides the rate."
-      },
-      "blockFixed": true,
-      "kicker": "Car duty",
-      "art": "Small hatchbacks parked nose to tail in a port loading yard, no badges or number plates, overcast bright light, concrete ground, low wide angle, space on the left for type. No readable text, no numbers, no names, no logos.",
-      "motif": "one small dot, the post's recurring mark",
-      "builtBy": "slide_build"
+      ]
     },
     {
       "type": "clip",
@@ -143,14 +136,11 @@
       "cite": "F13",
       "who": "Importers of eligible Scotch, blended whisky and gin",
       "whoTold": true,
-      "dek": "The India–Australia trade deal sorts bottles by price. For petrol and diesel cars, the annual cap itself can change.",
-      "block": "rows",
       "picture": {
         "subject": "Unlabelled Australian wine bottles in a packing crate",
         "kind": "product",
         "why": "Shows the imported product without implying a shop price."
       },
-      "heading": "Eligible Australian wine from $15 gets 45% duty",
       "fact": "F13 | Under the India-Australia ECTA's sixth tranche from 1 January 2027, the combined duty on eligible Australian wine priced at $5 or more but below $15 per 750 ml bottle declines to 70% from 75%, and on wine priced at $15 or more falls to 45% from 50%. | Importers and buyers of Australian wine | S01 | — | OK · values 01 1 13 15 2027 45% 5 50% 70% 75% 750",
       "kind": "versus",
       "openLine": "For petrol and diesel cars, the annual cap itself can change.",
@@ -160,9 +150,23 @@
       "medium": "photo",
       "lockedCopy": {
         "heading": "Eligible Australian wine from $15 gets 45% duty",
-        "dek": "The India–Australia trade deal sorts bottles by price. For petrol and diesel cars, the annual cap itself can change."
+        "dek": "The India–Australia trade deal sets the duty by the price of a 750 ml bottle."
       },
-      "blockFixed": true
+      "blockFixed": true,
+      "heading": "Eligible Australian wine from $15 gets 45% duty",
+      "dek": "The India–Australia trade deal sets the duty by the price of a 750 ml bottle.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "$5 to under $15",
+          "value": "70%",
+          "change": "from 75%"
+        },
+        {
+          "name": "$15 or more",
+          "value": "from 50%"
+        }
+      ]
     },
     {
       "type": "clip",
@@ -170,27 +174,12 @@
       "cite": "F07",
       "who": "Importers of eligible Scotch, blended whisky and gin",
       "whoTold": true,
-      "dek": "The cap follows the trade deal’s own year, so compare the limits by agreement year.",
-      "block": "rows",
-      "rows": [
-        {
-          "name": "Year 1",
-          "value": "20,000 cars",
-          "change": "first deal year"
-        },
-        {
-          "name": "Year 2",
-          "value": "quota rises",
-          "change": "second deal year"
-        }
-      ],
       "picture": {
         "subject": "A port car lot with rows of hatchbacks parked in blocks",
         "kind": "place",
         "why": "The quota counts cars arriving under the deal, shown as a lot filling up",
         "medium": "High-contrast editorial photo collage with a single dot motif"
       },
-      "heading": "British petrol and diesel car quota reaches 24,500",
       "fact": "F07 | The total quota for internal combustion engine passenger cars rises to 24,500 units in year 2, up from 20,000 in year 1. | Importers of British passenger cars | S01 | — | OK · values 01 07 1 2 20,000 24,500 7 30 -2",
       "kind": "chart",
       "pays": "Shows that the total vehicle cap grew after the first agreement year.",
@@ -199,13 +188,19 @@
       "medium": "archive",
       "lockedCopy": {
         "heading": "British petrol and diesel car quota reaches 24,500",
-        "dek": "The cap follows the trade deal’s own year, so compare the limits by agreement year."
+        "dek": "This is the cap for the second year of the India–UK trade deal. Only cars within it get the lower duty."
       },
       "blockFixed": true,
       "kicker": "Car quota",
       "art": "Port car lot with rows of hatchbacks parked in blocks, no badges or plates, high aerial angle, late afternoon side light, asphalt ground, clear space at top left for type. No readable text, no numbers, no names, no logos.",
       "motif": "one small dot, the post's recurring mark",
-      "builtBy": "slide_build"
+      "builtBy": "slide_build",
+      "heading": "British petrol and diesel car quota reaches 24,500",
+      "dek": "This is the cap for the second year of the India–UK trade deal. Only cars within it get the lower duty.",
+      "block": "para",
+      "copy": [
+        "In the deal's first year, the cap was 20,000 cars."
+      ]
     },
     {
       "type": "clip",
