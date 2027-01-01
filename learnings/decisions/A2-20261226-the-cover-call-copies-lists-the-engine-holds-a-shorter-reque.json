@@ -14,6 +14,14 @@
    "key": "fe7345d8145b0118",
    "reason": "Sent to the thread: Optimise Sol, Sonnet and Opus usage",
    "finding_commit": "db3a953b70cc2029e40b4446abec54ef0cb350bf"
+  },
+  {
+   "at": "2027-01-01T04:12:48+00:00",
+   "status": "DEFERRED",
+   "key": "fe7345d8145b0118",
+   "reason": "The shorter request is on main behind switch 25_short_cover_answer, off; the paid comparison waits for five certified posts",
+   "finding_commit": "2ac6e305b2587355022faa83c672e0be18584b67",
+   "revisit": "2027-01-10"
   }
  ]
 }
