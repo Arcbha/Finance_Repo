@@ -21,6 +21,13 @@
    "key": "8666e7334efb0772",
    "reason": "A record without a patch, read by the thread that owns the builds",
    "finding_commit": "6dbf67056678cb68b35774ec62c4aa051c70c684"
+  },
+  {
+   "at": "2027-01-01T04:13:45+00:00",
+   "status": "CLOSED",
+   "key": "8666e7334efb0772",
+   "reason": "A record without a patch, read by the thread that owns the builds",
+   "finding_commit": "74ddb0961298bd186c826eb27fbb6df9c04f0c1d"
   }
  ]
 }
