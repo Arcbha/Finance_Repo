@@ -457,8 +457,9 @@ def new_take(pdir, refused):
     m = {k: v for k, v in (p.get("motion") or {}).items() if k not in ("review", "model_used")}
     if not m.get("action") or m.get("engine", "seedance") != "seedance":
         return "this loop is not a Seedance take"
+    import soft_motion
     cut = still_cover.next_cut(pdir)
-    if still_cover.free_left(pdir) and (cut is None or still_cover.refusals(pdir, refused)):
+    if still_cover.free_left(pdir) and (cut is None or still_cover.refusals(pdir, refused) or soft_motion.kind(m["action"])[0] == "hang"):      # every cut of it swings the hook too (E-733)
         p["motion"] = {**{k: v for k, v in still_cover.note(m, refused).items() if k not in ("avoid", "cut")}, "free": True}
         paid_calls.write_json(pdir / "poster.json", p)
         return run_engine("poster.py", "loop", pdir.name)

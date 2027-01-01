@@ -580,6 +580,16 @@ def run(slug, runner=None, d=None, stop_after=None, redo=(), keep=(), repair=Non
             r = unrepaired(slug, st, d, r)
             if r.status == "done":
                 out.append(r)
+        if r.status == "failed" and st.name == "render" and repair is repair_round:       # words corrected after the review refused the loop: the old
+            try:                                                                         # refusal failed this render, before any stage could make a new loop (E-733)
+                took = rr.loop_again(slug, d)
+            except Exception as exc:  # noqa: BLE001 — the repair round below then says what is open
+                took = f"no new take of the refused loop: {type(exc).__name__} {str(exc)[:120]}"
+            if took:
+                print(took)
+            if took.startswith(("a new take", "a still cover")):
+                r = run_stage(slug, st, runner, d)
+                out.append(r)
         if r.status == "failed" and repair and st.name in ("render", "loop", "review"):
             row, again = repair(slug, st, d)
             out += [row] if row else []
