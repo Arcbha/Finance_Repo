@@ -233,7 +233,7 @@
    "when": "Drawn 1 January 2027",
    "finished": "2027-01-01T13:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and seven slides were rewritten by hand, not by the engine. It passes every check made by code except freshness: bars with large figures were used in two of the last five posts. No reviewer or reader has seen this version whole. Not for publishing.",
+   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and seven slides were rewritten by hand, not by the engine. It passes every check made by code except freshness. The freshness review refused it: in a grid it still looks related to the Yes Bank post, and slide 3 is that post’s slide 4. One fresh reader saw the cover and slide 5; nobody has read it whole. Not for publishing.",
    "editorial": "The pictures and pages are those of the engine’s own version. The headline is Codex’s suggestion, with a line under it that names both apps, the month and the deadline for each. “UPI counts one tea and one fridge the same” is an explanation, not a reported fact. One article only.",
    "slides": [
     {
@@ -273,7 +273,7 @@
     {
      "id": "demo",
      "chosen": true,
-     "idea": "The two app marks above the limit line, with a new headline and second line",
+     "idea": "The two apps’ own colours, each as wide as its share of the payments, and everybody else in grey",
      "src": "demo-2027-01-01-v2/cover.jpg"
     }
    ],
@@ -308,7 +308,7 @@
        "slides": [
         1
        ],
-       "why": "In a small test, readers scored three headlines for this story alike. This exact pair of lines was not among them."
+       "why": "One fresh reader gave it 7 of 10, the same as the version before it: apps they use, a large number and a deadline."
       },
       {
        "what": "Why it matters to the reader",
@@ -375,7 +375,7 @@
        "slides": [
         1
        ],
-       "why": "The two apps are the subject, and both sit above the line they are over."
+       "why": "The headline says three in four, and the picture is cut that way."
       },
       {
        "what": "Reads at grid size",
@@ -391,7 +391,7 @@
        "slides": [
         1
        ],
-       "why": "Only a story on these two apps could carry it."
+       "why": "Only a story on these two apps’ shares could carry it."
       },
       {
        "what": "Slide 2",
@@ -412,7 +412,7 @@
         6,
         7
        ],
-       "why": "Slides 3 and 7 are words alone."
+       "why": "Slide 5 now counts in a hundred squares and shows what was lost since the peak. Slides 3 and 7 are words alone."
       },
       {
        "what": "Words and picture say one thing",
@@ -622,6 +622,221 @@
         2
        ],
        "why": "The stake before and after, with the half-way mark, is understood without the text."
+      },
+      {
+       "what": "Inner pictures vary and teach",
+       "mark": "partial",
+       "slides": [
+        2,
+        3,
+        4,
+        5,
+        7
+       ],
+       "why": "Stake, prices and offer explain. Slides 4 and 7 are words alone."
+      },
+      {
+       "what": "Words and picture say one thing",
+       "mark": "partial",
+       "slides": [
+        6
+       ],
+       "why": "The chairs fit, but their colours belong to the older version."
+      },
+      {
+       "what": "Saved artwork used",
+       "mark": "weak",
+       "slides": [
+        1
+       ],
+       "why": "None is used."
+      }
+     ]
+    },
+    "reader": {
+     "score": null,
+     "of": 5,
+     "current": false,
+     "version": "unknown",
+     "note": "No reader has scored this version. An earlier drawing was read once without a score; what that reader could not follow was corrected where code can."
+    }
+   }
+  },
+  {
+   "slug": "demo-2027-01-01-v4",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: Yes Bank, a cover about who would own it",
+   "subject": "Banks",
+   "when": "Drawn 1 January 2027",
+   "finished": "2027-01-01T13:00+05:30",
+   "certified": false,
+   "certification": "Uncertified. A demonstration: only the cover’s headline and second line were written by hand; the engine drew the picture from them, and slides 2 to 8 are those of its own version. It passes every check made by code except freshness, which has not been reviewed again. Three fresh readers saw only the cover, two of them in a first drawing, and each gave it 7 of 10. The covers about the price gap had 4, 5 and 4 from other readers. Few readers, so a good sign and no proof. Not for publishing.",
+   "editorial": "The headline leads with the 62% stake instead of a gap of ₹0.39, and its second line says who must still agree. Codex suggested “SMBC could take control of Yes Bank”; the check on facts refused it, because the article gives the 62% to the parent group, Sumitomo Mitsui. Slide 3 still tells the price.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v4/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v4/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v4/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v4/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v4/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v4/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v4/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v4/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "demo",
+     "chosen": true,
+     "idea": "The bank itself under its own sign: what the buyer holds now, what it would hold, and everybody else",
+     "src": "demo-2027-01-01-v4/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "None. Nothing was made or bought. The saved artwork library was not used: a cover on a company’s own mark is outside that share while the trial switch is on.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2027-01-01-v4/grid.jpg",
+   "scores": {
+    "copy": {
+     "by": "Scored by Claude on 1 January from the slides as shown. Not blind, not a reader's score.",
+     "about": "These words, as shown here",
+     "rows": [
+      {
+       "what": "Headline is clear",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Says what may happen, to whom and how certain it is."
+      },
+      {
+       "what": "Headline makes you swipe",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Three fresh readers gave it 7 of 10: a well-known bank could change hands."
+      },
+      {
+       "what": "Why it matters to the reader",
+       "mark": "partial",
+       "slides": [
+        5
+       ],
+       "why": "Readers ask what happens to their shares. Slide 5 says they may get to sell, not at what price or when."
+      },
+      {
+       "what": "Facts and figures",
+       "mark": "partial",
+       "slides": [
+        1,
+        2,
+        3,
+        5
+       ],
+       "why": "Figures match the article. One article only."
+      },
+      {
+       "what": "How it works",
+       "mark": "partial",
+       "slides": [
+        4,
+        7
+       ],
+       "why": "SMBC is used before it is explained. Board rules are hard to follow."
+      },
+      {
+       "what": "The other side",
+       "mark": "partial",
+       "slides": [
+        5
+       ],
+       "why": "The missing approvals are named. No reason is offered for the lower price."
+      },
+      {
+       "what": "Each slide adds something",
+       "mark": "partial",
+       "slides": [
+        1,
+        2
+       ],
+       "why": "Slide 2 shows the cover’s stake once more."
+      },
+      {
+       "what": "Ending",
+       "mark": "weak",
+       "slides": [
+        8
+       ],
+       "why": "Promises what slide 7 has already told."
+      }
+     ]
+    },
+    "visual": {
+     "by": "Scored by Claude on 1 January from the slides as shown. Not blind, not a reader's score.",
+     "about": "These pictures, as shown here",
+     "rows": [
+      {
+       "what": "Cover idea fits this story",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "The picture is the news: how much of the bank would be theirs."
+      },
+      {
+       "what": "Reads at grid size",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Name and figure hold at thumbnail size."
+      },
+      {
+       "what": "Could not be another story's cover",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Only a story about who owns this bank could use it."
+      },
+      {
+       "what": "Slide 2",
+       "mark": "partial",
+       "slides": [
+        2
+       ],
+       "why": "Clear, but the cover has shown the same split."
       },
       {
        "what": "Inner pictures vary and teach",
