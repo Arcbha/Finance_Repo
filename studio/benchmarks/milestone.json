@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T11:30:31+00:00",
+ "at": "2027-01-01T11:45:17+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -23,10 +23,10 @@
  },
  "all": {
   "stories": 17,
-  "certified": 10,
-  "attempts": 55,
-  "tokens_per_post": 174769,
-  "usd_per_post": 0.2667,
+  "certified": 11,
+  "attempts": 56,
+  "tokens_per_post": 159730,
+  "usd_per_post": 0.2425,
   "reader_lowest": 2,
   "repeats": 0
  },
@@ -177,11 +177,11 @@
   {
    "slug": "evening-2027-01-01-v3",
    "title": "Sebi overhauls SME IPO rules",
-   "state": "queued",
-   "attempts": 2,
-   "tokens": 100371,
+   "state": "certified",
+   "attempts": 3,
+   "tokens": 109714,
    "usd": 0.2234,
-   "reader": 3,
+   "reader": 5,
    "repeats": 0,
    "why": ""
   },
