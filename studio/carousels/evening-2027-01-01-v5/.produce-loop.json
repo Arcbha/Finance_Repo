@@ -1,0 +1,26 @@
+{
+  "step": "loop",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "seedance",
+      "seconds": 54.0,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/carousel.json": "583c9ea21b106d3341764c06b74d5ea42b9d03751661ab6f3fa265d762537796"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2027-01-01-v5-cover/loop.mp4": "8ee5a3a1bf3cf5a4ed257c223e8f29d45b4ea15f19d45409147099827b4e0e1f",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/audit.txt": "f1c84010bf22ca7b6ecdfcaec2a7ab4a31acdb05b47bccd5f0556081bb388963",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/carousel.json": "583c9ea21b106d3341764c06b74d5ea42b9d03751661ab6f3fa265d762537796"
+  },
+  "at": "2027-01-01T12:00:29+00:00",
+  "req": "build-20270101-164937-evening-2027-01-01-v5",
+  "attempt": "53133868168.1",
+  "needs_repair": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the camera moved or the clip did not open on the cover"
+  ]
+}

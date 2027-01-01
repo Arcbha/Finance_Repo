@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 5 as written: {\"kicker\": \"Cash shortfall\", \"heading\": \"Banking system’s cash shortfall nears ₹2.6 trillion\", \"dek\": \"Uneven cash availability and expectations of heavy government borrowing also weighed on bonds.\", \"bullets\": [\"The cash shortfall was just short of 1% of deposits on December 30, 2026.\", \"Heavy government borrowing and uneven cash in banks weighed on bonds.\"]}",
-    "3 DeepSeek call(s), 5542 in / 2112 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 5: bullets with 2 items (3–5): one short finding of the fact on each"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 45.0,
-      "rc": 3
+      "seconds": 1.4,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/facts.json": "94289cebf0cdce1eb27f5f9be0d65ff760fa76f2a05e00332ebf3079fe03ca6c",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/carousel.json": "4798b2951a66fc5adf7e1c388b98ddc5fef6e85bcc1c492b16a4a33ba6d58009"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/carousel.json": "911544646ff465cfb256703977d4167f21a390b1d9ec6ed5ffef49cb581ca931"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/carousel.json": "4798b2951a66fc5adf7e1c388b98ddc5fef6e85bcc1c492b16a4a33ba6d58009"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/carousel.json": "911544646ff465cfb256703977d4167f21a390b1d9ec6ed5ffef49cb581ca931"
   },
-  "at": "2027-01-01T09:54:49+00:00",
-  "req": "build-20270101-144444-evening-2027-01-01-v5",
-  "attempt": "53121519865.1"
+  "at": "2027-01-01T11:51:12+00:00",
+  "req": "build-20270101-164937-evening-2027-01-01-v5",
+  "attempt": "53133868168.1"
 }

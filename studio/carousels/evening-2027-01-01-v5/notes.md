@@ -15,10 +15,10 @@
 
 ## Structure
 
-HOOK: How far did yields rise as RBI tightened?
+HOOK: Bond yields jump 0.71 points as RBI tightens
 LOCK-IN (proof): Indian fixed-income investors saw the biggest annual rise in government bond yields since 2022.
 BODY 1 — slides 4 — insight: A bond’s payments can stay fixed even as its price falls and its yield rises.
-REHOOK 1: The oil shock mattered to bonds through India’s response to inflation.
+REHOOK 1: The RBI lends to banks at a higher repo rate, so borrowing costs rise across the country.
 BODY 2 — slides 5, 6 — insight: A cash shortfall added pressure, while the benchmark showed the yield rise lasted beyond one quarter.
 CLOSING: A rate rise beyond what analysts expect could make fresh government borrowing costlier.
 CTA: Follow The Rupee Magazine to track RBI rates and bond prices

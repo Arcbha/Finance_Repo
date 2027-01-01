@@ -1687,3 +1687,10 @@
 {"at": "2027-01-01T11:29:27Z", "kind": "carousel", "slug": "evening-2027-01-01-v6", "run": 11, "verdict": "FAIL", "spec": "ec8f000e7533", "fails": []}
 {"at": "2027-01-01T11:43:25Z", "kind": "carousel", "slug": "evening-2027-01-01-v3", "run": 4, "verdict": "FAIL", "spec": "dfa0918b9481", "fails": []}
 {"at": "2027-01-01T11:44:39Z", "kind": "carousel", "slug": "evening-2027-01-01-v3", "run": 5, "verdict": "PASS", "spec": "dfa0918b9481", "fails": []}
+{"at": "2027-01-01T11:56:17Z", "kind": "poster", "slug": "evening-2027-01-01-v5-cover", "run": 1, "verdict": "PASS", "spec": "045f830c504a", "fails": []}
+{"at": "2027-01-01T11:59:31Z", "kind": "carousel", "slug": "evening-2027-01-01-v5", "run": 1, "verdict": "FAIL", "spec": "550c54d55a2f", "fails": []}
+{"at": "2027-01-01T12:00:29Z", "kind": "loop", "slug": "evening-2027-01-01-v5-cover", "run": 1, "verdict": "FAIL", "spec": "045f830c504a", "fails": [{"gate": "Loop gates", "got": "loop.json ok=false", "want": "every ✓ line of poster.py loop"}]}
+{"at": "2027-01-01T12:00:50Z", "kind": "loop", "slug": "evening-2027-01-01-v5-cover", "run": 2, "verdict": "FAIL", "spec": "4a8a7dfd8982", "fails": [{"gate": "Loop gates", "got": "loop.json ok=false", "want": "every ✓ line of poster.py loop"}]}
+{"at": "2027-01-01T12:01:36Z", "kind": "carousel", "slug": "evening-2027-01-01-v5", "run": 2, "verdict": "FAIL", "spec": "a8aa244e83a0", "fails": []}
+{"at": "2027-01-01T12:03:44Z", "kind": "carousel", "slug": "evening-2027-01-01-v5", "run": 3, "verdict": "FAIL", "spec": "02d46e4c5be8", "fails": []}
+{"at": "2027-01-01T12:04:51Z", "kind": "carousel", "slug": "evening-2027-01-01-v5", "run": 4, "verdict": "FAIL", "spec": "02d46e4c5be8", "fails": [{"gate": "Sameness review", "got": "resting elements used: sun disc on a horizon (evening-2027-01-01-v6, evening-2027-01-01-v3)", "want": "the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back"}]}

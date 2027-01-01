@@ -1,0 +1,148 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Yields climbed all year and the RBI tightened at the end: a bright, tense picture with one thing growing tall and one thing pulling tight.",
+  "news": "Evening 1 January 2027: 10-year government bond yield up 0.71 percentage points in 2026; benchmark ends at 7.3040%; RBI rates up 0.75 percentage points in the final quarter.",
+  "brand": "Taste sheet: the grainy big-animal illustration (20261128-191440-shots-38) for option a, the single object on flat pink (20261130-173110-shots-04) for option c.",
+  "sector": "The tiger and palm recall the RBI's own emblem. Marigold is the tiger and green is the palm, both as object paint only.",
+  "moment": "Evening edition without dusk or night: a flat, clear pink sky.",
+  "hook_word": "'jump' in violet on pink, about 6:1. Violet means a rising yield, which is neither a gain nor a loss."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0469",
+   "p0461"
+  ],
+  "how": "p0469: the light pink is deepened to FFC2DA for the cover field and its navy is pulled towards violet for the ink. p0461: the purple is cooled and darkened to 6D1F9C for the accent text. Marigold and palm green are new object paints."
+ },
+ "theme": "pink-sky-tiger-palm",
+ "accent": "#F59A23",
+ "accent_text": "#6D1F9C",
+ "accent_hi": "#8E3BC4",
+ "counter": "#0F8A63",
+ "counter_text": "#075E46",
+ "counter_hi": "#0F8A63",
+ "gain": "#075E46",
+ "loss": "#A3193A",
+ "ground": [
+  "#FFF9FB",
+  "#FFE3EE",
+  "#F3E3F7"
+ ],
+ "base": "#FFF9FB",
+ "type": "#1B1638",
+ "type_soft": "#544C70",
+ "scrim": "rgba(255,249,251,0.92)",
+ "hairline": "rgba(27,22,56,0.16)",
+ "roles": {
+  "pink": {
+   "hex": "#FFC2DA",
+   "role": "Cover field only: the flat sky of option a and the seamless backdrop of option c."
+  },
+  "marigold": {
+   "hex": "#F59A23",
+   "role": "Object paint only: the tiger's coat. Never text."
+  },
+  "palm": {
+   "hex": "#0F8A63",
+   "role": "Object paint only: the palm crown and small plants. Never text."
+  },
+  "violet": {
+   "hex": "#6D1F9C",
+   "role": "The tension word, rising yields and rates as text, and the tightened sash or belt."
+  },
+  "crimson": {
+   "hex": "#A3193A",
+   "role": "Falls and shortfalls as text, such as the cash deficit."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1B1638",
+  "wordmark": "#1B1638",
+  "date": "#1B1638",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FFF9FB",
+   "#F3E3F7"
+  ],
+  "type": "#1B1638",
+  "type_soft": "#544C70",
+  "accent_role": "6D1F9C for rising yields and rates",
+  "counter_role": "075E46 for a helpful effect, such as better returns on new bonds",
+  "hairline": "rgba(27,22,56,0.16)"
+ },
+ "seedream": "Contemporary editorial illustration, bold simplified shapes, visible dry-brush and grain texture, flat clear pink sky, marigold, palm green and violet paint, soft even daylight, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, one large object on a seamless flat pink backdrop, soft daylight from the left, crisp natural texture, gentle contact shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#FFC2DA",
+    "accent": "#F59A23"
+   },
+   "note": "Cover a: pink sky, marigold tiger, green palm, violet sash. Cover c: pink studio, pale dough, violet belt."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FFF9FB",
+    "accent": "#6D1F9C"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFE3EE",
+    "accent": "#6D1F9C"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#F3E3F7",
+    "accent": "#6D1F9C"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FFF9FB",
+    "accent": "#A3193A"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FFE3EE",
+    "accent": "#6D1F9C"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F3E3F7",
+    "accent": "#6D1F9C"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FFE3EE",
+    "accent": "#6D1F9C"
+   }
+  }
+ },
+ "rhythm": "1 pink · 2 paper · 3 blush · 4 orchid · 5 paper · 6 blush · 7 orchid · 8 blush",
+ "rejected": "Peach, teal, periwinkle, olive and lime grounds (the last five covers); yellow and mint panels (recent inner slides); cream and brown seeds (earth grounds); dark trading-room blue (repeated in recent pictures).",
+ "approved": [
+  "#1B1638",
+  "#544C70",
+  "#FFC2DA",
+  "#FFF9FB",
+  "#FFE3EE",
+  "#F3E3F7",
+  "#F59A23",
+  "#6D1F9C",
+  "#8E3BC4",
+  "#0F8A63",
+  "#075E46",
+  "#A3193A"
+ ],
+ "madeBy": "creative-director"
+}

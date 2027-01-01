@@ -1,0 +1,198 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The tiger pulls it tight",
+   "idea": "The RBI's emblem carries a tiger and a palm tree. Here the tiger pulls a violet sash tight around the trunk, yet the palm still towers over it: the central bank tightens while yields stand high.",
+   "beats": "Read the claim at left, follow the tall trunk down the right side, then find the tiger hauling on the sash at its foot.",
+   "alt": "Illustration of a marigold tiger pulling a violet sash tight around the trunk of a very tall palm tree against a flat pink sky.",
+   "art": {
+    "prompt": "Contemporary editorial illustration with bold simplified shapes and visible dry-brush grain. Vertical 4:5 poster. One very tall palm tree stands at the far right, its slim curved trunk running almost the full height of the picture, its large green crown near the top right corner, kept entirely inside the right third. At the foot of the trunk, in the bottom quarter of the picture, a big powerful marigold-orange tiger with dark stripes stands on its hind legs, leaning back to the left, pulling a broad violet cloth sash tight around the trunk with both front paws, determined and slightly comic expression. A low strip of green ground at the very bottom. The sky is one perfectly flat clear pink, hex FFC2DA. The left two thirds of the picture, from the top down to the tiger, is completely empty flat pink. Soft even daylight, no sun, no clouds, no buildings, no other animals, no text, no letters, no logos.",
+    "ref": [
+     "studio/editor-assets/evening-2027-01-01-v5/taste-20261128-191440-shots-38-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "1 January · Evening",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 319
+   },
+   "claim": {
+    "lines": [
+     "Bond yields",
+     "*jump* 0.71",
+     "points as RBI",
+     "tightens"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 660,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Oil and inflation pushed",
+     "India's 10-year yield up.",
+     "The 0.71 percentage point",
+     "rise in 2026 is the",
+     "biggest since 2022."
+    ],
+    "x": 60,
+    "y": 642,
+    "w": 580,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Grainy, hand-painted editorial animal illustration",
+     "kept": "One large animal, warm coat colour, simplified shapes and brush grain from the bookmark",
+     "fresh": "A new tiger, a tall palm, a violet sash and a flat pink sky, with the action built around tightening"
+    },
+    "artwork": {
+     "offered": [
+      "20261126-214040-shots",
+      "20261128-191440-shots-03",
+      "20261128-191440-shots-04",
+      "20261128-191440-shots-05",
+      "20261128-191440-shots-06",
+      "20261128-191440-shots-09",
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-11",
+      "20261128-191440-shots-14",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-21",
+      "20261128-191440-shots-22",
+      "20261128-191440-shots-26",
+      "20261128-191440-shots-27",
+      "20261128-191440-shots-29",
+      "20261128-191440-shots-31",
+      "20261128-191440-shots-33",
+      "20261128-191440-shots-34",
+      "20261128-191440-shots-37",
+      "20261128-191440-shots-38",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-47",
+      "20261130-173110-shots-01",
+      "20261130-173110-shots-03",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-06",
+      "20261130-173110-shots-07",
+      "20261130-173110-shots-08",
+      "20261130-173110-shots-10",
+      "20261130-173110-shots-11",
+      "20261130-173110-shots-12",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-14",
+      "20261130-173110-shots-15",
+      "20261130-173110-shots-16",
+      "20261130-173110-shots-17",
+      "20261130-173110-shots-18",
+      "20261130-173110-shots-21"
+     ],
+     "chose": null,
+     "why": "None of the offered pictures shows tightening or a climb while leaving a quiet field for the words. Many carry their own lettering or fill the frame, and the ribbon dancer repeats recent ribbon covers.",
+     "taste": {
+      "from": "20261128-191440-shots-38",
+      "took": "The large warm-coated animal, simplified shapes and grainy painted texture"
+     }
+    }
+   },
+   "motion": {
+    "action": "The palm's big green crown sways slowly a few degrees to the right and eases back to where it began, in one steady repeating movement.",
+    "still": "The tiger, sash, trunk foot, ground, flat pink sky and all text fields stay still."
+   },
+   "echo": {
+    "element": "The marigold tiger and the tall palm",
+    "s3": "The tiger hugs the bending palm with both arms, bracing it beside one large plain oil barrel."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "Dough under a belt",
+   "idea": "Dough keeps rising even with a belt buckled round it. The dough is the yield, the belt is the RBI's tightening, and the squeeze shows both in one object.",
+   "beats": "Read the claim across the top, then see the huge dough bulging above and below the tight violet belt.",
+   "alt": "Studio photograph of a huge ball of dough rising out of a steel pot, squeezed by a tight violet leather belt, on a pink backdrop.",
+   "art": {
+    "prompt": "Real studio still-life photograph, vertical 4:5. One enormous smooth pale ball of bread dough rises high out of a wide polished Indian steel cooking pot, with a broad violet leather belt with a plain steel buckle fastened very tightly around the dough's middle, so the dough bulges above and below the belt. The dough and pot are centred and fill the lower 42 percent of the picture, large and close. The upper 58 percent is completely empty seamless flat pink backdrop, hex FFC2DA. Soft daylight from the left, crisp flour texture, gentle contact shadow, slightly absurd and witty, no hands, no people, no other props, no text, no letters, no logos.",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 100%",
+    "shift": 12
+   },
+   "label": {
+    "text": "1 January · Evening",
+    "x": 60,
+    "y": 132,
+    "size": 28,
+    "w": 319,
+    "ink": "type"
+   },
+   "claim": {
+    "lines": [
+     "Bond yield *climbs*",
+     "to 7.3040% as",
+     "RBI tightens"
+    ],
+    "x": 60,
+    "y": 197,
+    "w": 960,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "Oil and inflation pushed India's 10-year",
+     "yield up in 2026. It was the biggest rise",
+     "since 2022."
+    ],
+    "x": 60,
+    "y": 517,
+    "w": 960,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph",
+     "kept": "One everyday food object shown large on flat pink",
+     "fresh": "Rising dough squeezed by a buckled belt, an original picture of yields under tightening"
+    },
+    "artwork": {
+     "offered": [
+      "20261130-173110-shots-04"
+     ],
+     "chose": null,
+     "why": "The hot dog picture carries its own lettering and has no link to bonds, so only its simple pink staging is useful.",
+     "taste": {
+      "from": "20261130-173110-shots-04",
+      "took": "A single food object with deadpan humour on a flat pink field"
+     }
+    }
+   },
+   "motion": {
+    "action": "The big dough swells slowly upward above the belt and settles back to its first shape, in one steady repeating breath.",
+    "still": "The belt, buckle, steel pot, pink backdrop and all text fields stay still."
+   },
+   "echo": {
+    "element": "The belted dough in its steel pot",
+    "s3": "The dough leans over the pot's rim, straining its belt, beside one small plain oil barrel."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "The tiger and palm point to the RBI itself, and the pulled sash makes tightening visible at a glance. The tall palm carries the rise, its crown gives a large, simple movement, and the left side stays clear for the words."
+}

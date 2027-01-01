@@ -181,7 +181,8 @@
     "storage tanks silhouetted against a sunset sky",
     "giant iridescent silicon wafer disc rising like a sun behind rooftops on the cover",
     "sun disc on a horizon, here a giant chip wafer rising behind rooftops on the cover",
-    "oil pumpjack against a sunset horizon, top band"
+    "oil pumpjack against a sunset horizon, top band",
+    "stepped stone mound with a summit marker under sunset sky, top band"
    ],
    "concepts": [
     "disc",
@@ -743,7 +744,10 @@
     "painted resting camel carrying a marigold mound before trading screens, top band",
     "big screen with a falling line chart in a busy trading office, foot band",
     "woman writing at a white desk in a sunlit office, top photo band",
-    "hand resting on two string-tied paper bundles on a wooden desk, top band"
+    "hand resting on two string-tied paper bundles on a wooden desk, top band",
+    "government certificate beside cash bundles on a desk, top band",
+    "headline stack over a bank counter hall, foot band",
+    "hand turning a dripping brass tap, top photo band"
    ],
    "concepts": [
     "block",
@@ -1327,7 +1331,8 @@
     "headline top-left above the dancer, two-line note at the foot",
     "headline top-left over a full-bleed render, two-line note at the foot",
     "bold headline and dek stacked top-left above painted art",
-    "headline stacked top-left over cover art"
+    "headline stacked top-left over cover art",
+    "headline and dek stacked top-left over painted art"
    ],
    "concepts": [
     "art",
@@ -10209,7 +10214,8 @@
    "aliases": [
     "candlestick chart monitor in the top band",
     "twin monitors with bar and candlestick charts",
-    "candlestick monitors before a glass office block, top band"
+    "candlestick monitors before a glass office block, top band",
+    "monitor with a line chart on a dim desk, top band"
    ],
    "concepts": [
     "candlestick",
@@ -13585,6 +13591,46 @@
     "office",
     "street"
    ]
+  },
+  "E1330": {
+   "name": "painted tiger hauling a knotted purple sash beside a tall palm, cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "haul",
+    "knott",
+    "paint",
+    "palm",
+    "purple",
+    "sash",
+    "tall",
+    "tiger"
+   ]
+  },
+  "E1331": {
+   "name": "tiger gripping a palm trunk beside an oil barrel and tanker, top band",
+   "aliases": [],
+   "concepts": [
+    "barrel",
+    "gripp",
+    "oil",
+    "palm",
+    "tanker",
+    "tiger",
+    "trunk",
+    "zone"
+   ]
+  },
+  "E1332": {
+   "name": "people walking towards a flagged building",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "figure",
+    "flagg",
+    "toward",
+    "walk"
+   ]
   }
  },
  "posts": {
@@ -16680,6 +16726,30 @@
     "factory chimney over tiled-roof sheds",
     "multi-storey office block along a street",
     "sun disc on a horizon"
+   ]
+  },
+  "evening-2027-01-01-v5": {
+   "elements": [
+    "E1330",
+    "E122",
+    "E041",
+    "E1331",
+    "E1332",
+    "E1071",
+    "E007",
+    "E039"
+   ],
+   "phrases": [
+    "painted tiger hauling a knotted purple sash beside a tall palm, cover",
+    "headline and dek stacked top-left over painted art",
+    "government certificate beside cash bundles on a desk, top band",
+    "tiger gripping a palm trunk beside an oil barrel and tanker, top band",
+    "people walking towards a flagged building",
+    "headline stack over a bank counter hall, foot band",
+    "monitor with a line chart on a dim desk, top band",
+    "stepped stone mound with a summit marker under sunset sky, top band",
+    "photo band across the top over headline, dek and body",
+    "hand turning a dripping brass tap, top photo band"
    ]
   }
  }

@@ -1,0 +1,174 @@
+{
+ "rounds": [
+  {
+   "at": "2027-01-01T12:00:50+00:00",
+   "req": "build-20270101-164937-evening-2027-01-01-v5",
+   "attempt": "53133868168.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the camera moved or the clip did not open on the cover [cover put back:   review studio/posters/evening-2027-01-01-v5-cover/loop-strip.jpg at phone size: is it the named action — \"The palm's big green crown sways slowly a few degrees to the right and eases back to where i]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "2e567885a2308744865b408cba589baaccd2dcc8278fd5813f41579cfa2d5065",
+    "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
+    "03.png": "b54f0e86dce20c16a771128e56f2f1504ff91eb1b53dd93711e9cdc10cdad113",
+    "04.png": "dc24031e6f595b69d12904ea771e31bf1b131bac55263d30c4133b81dfe3f11b",
+    "05.png": "158593687021308e705ae728af0a8a4224eee46c3827ae0a9a86e136b24ecbae",
+    "06.png": "554c9b0a72f8810e308ef517bb8e7786ce8e219ead9ceeac02801d2370cc7229",
+    "07.png": "2c93ab8e798919389d4694144c00970e2c5bfa66e2eddbd1a9d005a4da2ae9d9",
+    "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
+   }
+  },
+  {
+   "at": "2027-01-01T12:03:44+00:00",
+   "req": "build-20270101-164937-evening-2027-01-01-v5",
+   "attempt": "53133868168.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: dek, copy rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 7: dek rewritten in the review's own words",
+    "slide 4: a new picture"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "2e567885a2308744865b408cba589baaccd2dcc8278fd5813f41579cfa2d5065",
+    "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
+    "03.png": "b78b0c99cec6e390d37c73e7f59dcefbdae520e8cfe057f9c9af769229e3e2e6",
+    "04.png": "dc24035f68c0fc181a4cba8c31ee054b85c4107d9b48343fb90df24f21997050",
+    "05.png": "4d0638478790a29030d8ad9c45b5c6aafbfd6c3704466b5780e7d6130e15fb11",
+    "06.png": "5f9f2e48e8df6005a659d48e0e4698563c2d772c16ab1f05a939d84d78b10543",
+    "07.png": "eec1f4f1849189092d5519db444483f18a5b32fcf0b6a6adccd002fe9e2bad35",
+    "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2027-01-01T12:01:37+00:00",
+   "req": "build-20270101-164937-evening-2027-01-01-v5",
+   "attempt": "53133868168.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2027-01-01T12:03:44+00:00",
+   "req": "build-20270101-164937-evening-2027-01-01-v5",
+   "attempt": "53133868168.1",
+   "action": "changed",
+   "why": "slides 3, 4, 5, 6, 7 changed since the last look; 3, 5, 6, 7 in its own words",
+   "slides": [
+    4
+   ],
+   "own": [
+    3,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2027-01-01T12:02:28+00:00",
+   "req": "build-20270101-164937-evening-2027-01-01-v5",
+   "attempt": "53133868168.1",
+   "action": "full",
+   "slides": [],
+   "engine": "05f98afdd3dc",
+   "files": {
+    "01.png": "2e567885a2308744865b408cba589baaccd2dcc8278fd5813f41579cfa2d5065",
+    "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
+    "03.png": "b54f0e86dce20c16a771128e56f2f1504ff91eb1b53dd93711e9cdc10cdad113",
+    "04.png": "dc24031e6f595b69d12904ea771e31bf1b131bac55263d30c4133b81dfe3f11b",
+    "05.png": "158593687021308e705ae728af0a8a4224eee46c3827ae0a9a86e136b24ecbae",
+    "06.png": "554c9b0a72f8810e308ef517bb8e7786ce8e219ead9ceeac02801d2370cc7229",
+    "07.png": "2c93ab8e798919389d4694144c00970e2c5bfa66e2eddbd1a9d005a4da2ae9d9",
+    "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "Repo rate is the rate at which RBI lends to banks is told twice (slides [4, 7]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Explain that 6.94% is the bond's fixed interest rate, distinct from the 7.3040% yield."
+    },
+    {
+     "id": "s4-picture-seen-in-recent-posts",
+     "slide": 4,
+     "what": "seen in recent posts: do not show pale columned institutional building facade in a top band; show A close-up of a hand tightening a brass tap, water thinning to drops."
+    }
+   ],
+   "asked": [
+    [
+     3,
+     "India is the world's third-largest crude importer."
+    ],
+    [
+     3,
+     "which rose after war began in February."
+    ],
+    [
+     5,
+     "Banking system’s cash shortfall nears ₹2.6 trillion"
+    ],
+    [
+     5,
+     "The gap was just short of 1% of deposits on December 30, 2026."
+    ],
+    [
+     6,
+     "The 6.94% 2036 Indian government bond is the benchmark."
+    ],
+    [
+     7,
+     "Analysts expect RBI’s repo rate to reach 6.25%"
+    ]
+   ]
+  },
+  {
+   "at": "2027-01-01T12:04:12+00:00",
+   "req": "build-20270101-164937-evening-2027-01-01-v5",
+   "attempt": "53133868168.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "05f98afdd3dc",
+   "files": {
+    "01.png": "2e567885a2308744865b408cba589baaccd2dcc8278fd5813f41579cfa2d5065",
+    "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
+    "03.png": "b78b0c99cec6e390d37c73e7f59dcefbdae520e8cfe057f9c9af769229e3e2e6",
+    "04.png": "dc24035f68c0fc181a4cba8c31ee054b85c4107d9b48343fb90df24f21997050",
+    "05.png": "4d0638478790a29030d8ad9c45b5c6aafbfd6c3704466b5780e7d6130e15fb11",
+    "06.png": "5f9f2e48e8df6005a659d48e0e4698563c2d772c16ab1f05a939d84d78b10543",
+    "07.png": "eec1f4f1849189092d5519db444483f18a5b32fcf0b6a6adccd002fe9e2bad35",
+    "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     4,
+     "The final-quarter increase targeted inflation."
+    ]
+   ]
+  }
+ ]
+}

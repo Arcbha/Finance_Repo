@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The tiger pulls it tight",
+   "idea": "The RBI's emblem carries a tiger and a palm tree. Here the tiger pulls a violet sash tight around the trunk, yet the palm still towers over it: the central bank tightens while yields stand high.",
+   "beats": "Read the claim at left, follow the tall trunk down the right side, then find the tiger hauling on the sash at its foot.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-01-v5-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-01-v5-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Dough under a belt",
+   "idea": "Dough keeps rising even with a belt buckled round it. The dough is the yield, the belt is the RBI's tightening, and the squeeze shows both in one object.",
+   "beats": "Read the claim across the top, then see the huge dough bulging above and below the tight violet belt.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-01-v5-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-01-v5-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The tiger and palm point to the RBI itself, and the pulled sash makes tightening visible at a glance. The tall palm carries the rise, its crown gives a large, simple movement, and the left side stays clear for the words."
+}

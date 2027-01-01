@@ -1086,6 +1086,116 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2027-01-01-v5",
+   "kind": "carousel",
+   "title": "Bond yields jump 0.71 points as RBI tightens",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v5/01.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v5/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v5/02.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v5/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v5/03.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v5/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v5/04.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v5/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v5/05.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v5/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v5/06.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v5/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v5/07.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v5/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v5/08.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v5/out/08.png"
+    }
+   ],
+   "caption": "The oil shock reached India’s bond market, but rate hikes weren’t the whole story.",
+   "rendered": "2027-01-01T12:03:44Z",
+   "created": "2027-01-01T07:09:13Z",
+   "postDate": "2027-01-01",
+   "coverOptions": {
+    "poster": "evening-2027-01-01-v5-cover",
+    "chosen": "a",
+    "why": "The tiger and palm point to the RBI itself, and the pulled sash makes tightening visible at a glance. The tall palm carries the rise, its crown gives a large, simple movement, and the left side stays clear for the words.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The tiger pulls it tight",
+      "idea": "The RBI's emblem carries a tiger and a palm tree. Here the tiger pulls a violet sash tight around the trunk, yet the palm still towers over it: the central bank tightens while yields stand high.",
+      "beats": "Read the claim at left, follow the tall trunk down the right side, then find the tiger hauling on the sash at its foot.",
+      "src": "studio/posters/evening-2027-01-01-v5-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Dough under a belt",
+      "idea": "Dough keeps rising even with a belt buckled round it. The dough is the yield, the belt is the RBI's tightening, and the squeeze shows both in one object.",
+      "beats": "Read the claim across the top, then see the huge dough bulging above and below the tight violet belt.",
+      "src": "studio/posters/evening-2027-01-01-v5-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Refused: Sameness review",
+    "✗ Sameness review"
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.5
+     }
+    },
+    "tokens": {
+     "input": 10,
+     "output": 19185,
+     "cache_read": 0,
+     "cache_write": 43975,
+     "total": 63170
+    },
+    "minutes": 2.5,
+    "failovers": 0,
+    "finished": "2027-01-01T12:04:07+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "evening-2027-01-01-v3",
    "kind": "carousel",
    "title": "Sebi halves SME IPO minimum to ₹1 lakh",
