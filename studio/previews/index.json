@@ -1086,6 +1086,116 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-27-v6",
+   "kind": "carousel",
+   "title": "Why did the Dow rise on Christmas Eve?",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-27-v6/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-27-v6/01.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v6/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v6/02.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v6/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v6/03.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v6/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v6/04.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v6/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v6/05.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v6/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v6/06.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v6/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v6/07.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v6/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v6/08.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v6/out/08.png"
+    }
+   ],
+   "caption": "US shares rose on Christmas Eve, but the rally didn't tell you where borrowing costs might go next.",
+   "rendered": "2027-01-01T06:09:29Z",
+   "created": "2026-12-27T04:29:20Z",
+   "postDate": "2026-12-27",
+   "coverOptions": {
+    "poster": "evening-2026-12-27-v6-cover",
+    "chosen": "a",
+    "why": "Option a tells the cause as well as the date: two sides hold one ribbon and it rises. The ribbon is also a large, simple thing to animate. Option c sets Christmas on Wall Street quickly, but the truce is only a detail on the tree.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The truce ribbon",
+      "idea": "Two dancers, one in cobalt and one in raspberry, hold the ends of one huge ribbon. The two sides of the trade truce keep hold of the same cloth, and it lifts between them as US shares did.",
+      "beats": "The eye lands on the lifted ribbon, reads the two colours as two sides, then drops to the question and the dek.",
+      "src": "studio/posters/evening-2026-12-27-v6-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The fir on Wall Street",
+      "idea": "A towering Christmas fir stands before a columned exchange building, wrapped in one wide ribbon that is blue on one side and red on the other. The holiday, the market and the truce share one picture.",
+      "beats": "The large question reads down the left while the fir climbs the right edge, then the dek answers at the foot.",
+      "src": "studio/posters/evening-2026-12-27-v6-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 0.7
+     }
+    },
+    "tokens": {
+     "input": 4,
+     "output": 5615,
+     "cache_read": 0,
+     "cache_write": 22868,
+     "total": 28487
+    },
+    "minutes": 0.7,
+    "failovers": 0,
+    "finished": "2026-12-27T09:32:58+00:00",
+    "kind": "evening",
+    "total_pct": 2.0,
+    "runs": 2
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "evening-2026-12-27-v3",
    "kind": "carousel",
    "title": "Stylam Industries will split each share into five",
@@ -1423,120 +1533,6 @@
     "reader score 3 < 4",
     "desk: slide 6: Rewrite the dek to say that the US dollar is what softened, because 'a slight dip' can be read as a fall in gold."
    ]
-  },
-  {
-   "slug": "evening-2026-12-27-v6",
-   "kind": "carousel",
-   "title": "Why did the Dow rise on Christmas Eve?",
-   "theme": "",
-   "audit": "FAIL",
-   "slides": [
-    {
-     "type": "video",
-     "src": "studio/previews/carousels/evening-2026-12-27-v6/01.mp4",
-     "poster": "studio/previews/carousels/evening-2026-12-27-v6/01.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v6/out/01.mp4"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v6/02.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v6/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v6/03.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v6/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v6/04.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v6/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v6/05.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v6/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v6/06.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v6/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v6/07.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v6/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v6/08.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v6/out/08.png"
-    }
-   ],
-   "caption": "US shares rose on Christmas Eve, but the rally didn't tell you where borrowing costs might go next.",
-   "rendered": "2026-12-27T09:34:54Z",
-   "created": "2026-12-27T04:29:20Z",
-   "postDate": "2026-12-27",
-   "coverOptions": {
-    "poster": "evening-2026-12-27-v6-cover",
-    "chosen": "a",
-    "why": "Option a tells the cause as well as the date: two sides hold one ribbon and it rises. The ribbon is also a large, simple thing to animate. Option c sets Christmas on Wall Street quickly, but the truce is only a detail on the tree.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "The truce ribbon",
-      "idea": "Two dancers, one in cobalt and one in raspberry, hold the ends of one huge ribbon. The two sides of the trade truce keep hold of the same cloth, and it lifts between them as US shares did.",
-      "beats": "The eye lands on the lifted ribbon, reads the two colours as two sides, then drops to the question and the dek.",
-      "src": "studio/posters/evening-2026-12-27-v6-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "The fir on Wall Street",
-      "idea": "A towering Christmas fir stands before a columned exchange building, wrapped in one wide ribbon that is blue on one side and red on the other. The holiday, the market and the truce share one picture.",
-      "beats": "The large question reads down the left while the fir climbs the right edge, then the dek answers at the foot.",
-      "src": "studio/posters/evening-2026-12-27-v6-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "Pending review: cover motion",
-    "Pending review: visual freshness",
-    "copy: slide 3: US-China trade truce lifting US shares is told twice (slides [2, 3]): remove it here and say something new from the slide's facts [repair refused: lost figure(s) ['0.71']; adds: 500  ap"
-   ],
-   "cost": {
-    "session_pct": 1.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 1.0,
-      "weekly_pct": 0.0,
-      "minutes": 0.7
-     }
-    },
-    "tokens": {
-     "input": 4,
-     "output": 5615,
-     "cache_read": 0,
-     "cache_write": 22868,
-     "total": 28487
-    },
-    "minutes": 0.7,
-    "failovers": 0,
-    "finished": "2026-12-27T09:32:58+00:00",
-    "kind": "evening",
-    "total_pct": 2.0,
-    "runs": 2
-   }
   },
   {
    "slug": "evening-2026-12-27-v7",

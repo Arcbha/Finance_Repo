@@ -428,5 +428,42 @@
     }
    }
   ]
+ },
+ "recheck-9131066659467adbd8be": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T06:09:35+00:00",
+  "req": "build-20270101-110042-evening-2026-12-27-v6",
+  "attempt": "53097921108.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"US shares rose on Christmas Eve, 24 December, with the Dow up 0.86%, the S&P 500 up 0.71% and the Nasdaq Composite up 0.63%.\", \"why\": \"The slides say an extended US-China trade truce helped US shares, even though markets expect the Federal Reserve to raise rates in January.\", \"soWhat\": \"As an Indian investor, I should watch the expected US rate hike and check any semiconductor-linked shares I hold, since the US chip index had fallen more than 3% that week.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"0.86%, 24 December\",\"fact\":\"F02\",\"ok\":true},{\"slide\":2,\"figure\":\"432.16 points to 50,538.62\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"52.66 points\",\"fact\":\"F03\",\"ok\":true},{\"slide\":3,\"figure\":\"7,431.10 on 24 December, up 0.71%\",\"fact\":\"F03\",\"ok\":true},{\"slide\":4,\"figure\":\"0.63%\",\"fact\":\"F04\",\"ok\":true},{\"slide\":4,\"figure\":\"158.19 points to 25,187.15 on 24 December 2026\",\"fact\":\"F04\",\"ok\":true},{\"slide\":5,\"figure\":\"more than 3%, Wednesday 23 December\",\"fact\":\"F06\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"slide3\":\"Slide 3 shows the two dancers stretching the blue-red ribbon over a container port, above fully readable heading, text and follow line.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates match the confirmed facts, and the earlier review points on these slides are settled.\"},\"motion\":{\"review\":\"pass: The broad ribbon swells and changes its folds, then settles, while the dancers, background and text stay essentially steady.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2030,
+        "cache_read": 0,
+        "cache_write": 11629,
+        "total": 13663
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }

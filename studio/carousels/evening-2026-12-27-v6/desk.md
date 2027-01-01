@@ -12,3 +12,14 @@ Why: Slide 4 makes a false claim, slide 5 is tangled, and slide 2 overstates tec
 Cold read: FAIL — 6 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 4 fixes
+
+## Final · combined review (2027-01-01T06:09:56+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: edeb00b7a27f676b
+
+
+Why: Figures and dates match the confirmed facts, and the earlier review points on these slides are settled.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

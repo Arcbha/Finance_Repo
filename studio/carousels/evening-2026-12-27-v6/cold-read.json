@@ -1,43 +1,66 @@
 {
-  "export": "7cc704bb1b929ba32491019deabdf9845699705c8f2713a61c9e84a029e28c59",
+  "export": "edeb00b7a27f676b9504a8793635584274ee68925f76a782f197aef513937a6e",
   "reader": "sonnet",
-  "at": "2026-12-27T09:33:02+00:00",
-  "what": "US stocks rose on 24 December, with the Dow up 0.86%, the S&P 500 up 0.71% and the Nasdaq up 0.63%, although a US chip index was down more than 3% for the week through Wednesday.",
-  "why": "The slides credit a longer US-China trade truce and gains in big US tech companies, even though markets expect the US central bank to raise rates by a quarter point in January.",
-  "soWhat": "If I own chip-linked shares I should note the US chip index's weakness, and I should watch the January rate decision because higher rates can make borrowing costlier for companies, though the slides don't clearly say what this means for Indian markets.",
-  "confusions": [
-    {
-      "slide": 1,
-      "line": "A longer trade truce helped US shares. Markets largely expect a quarter-point rate hike in January.",
-      "why": "The cover does not say who the truce is between or whose rate is expected to rise, and the second sentence does not connect to why the Dow rose."
-    },
-    {
-      "slide": 2,
-      "line": "Dow gains 0.86% vs previous close on 24 December",
-      "why": "At first read I could not tell whether 24 December was the day of the gain or the date of the previous close."
-    },
-    {
-      "slide": 5,
-      "line": "Through Wednesday's close, Indian retail investors in semiconductor-linked stocks saw the US chip index fall.",
-      "why": "The sentence is tangled: I had to guess why Indian investors are part of what happened, and no reason is given for the chip fall right after slides about tech-led gains."
-    },
-    {
-      "slide": 5,
-      "line": "Indian investors who own shares linked to chips should note this weak start.",
-      "why": "I could not tell what 'weak start' is the start of, since the headline is about a fall over the week, or which shares count as linked to chips."
-    }
-  ],
-  "repeats": [
-    {
-      "slides": [
-        2,
-        3
-      ],
-      "figure": "US-China trade truce lifting US shares",
-      "why": "Slide 3 gives the same reason for the rise again without adding anything about the truce."
-    }
-  ],
-  "score": 3,
+  "at": "2027-01-01T06:09:53+00:00",
+  "what": "US shares rose on Christmas Eve, 24 December, with the Dow up 0.86%, the S&P 500 up 0.71% and the Nasdaq Composite up 0.63%.",
+  "why": "The slides say an extended US-China trade truce helped US shares, even though markets expect the Federal Reserve to raise rates in January.",
+  "soWhat": "As an Indian investor, I should watch the expected US rate hike and check any semiconductor-linked shares I hold, since the US chip index had fallen more than 3% that week.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked claims against facts hardest; slide 4 wrongly says the Nasdaq holds mostly very large companies.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "0.86%, 24 December",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "432.16 points to 50,538.62",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "52.66 points",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "7,431.10 on 24 December, up 0.71%",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "0.63%",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "158.19 points to 25,187.15 on 24 December 2026",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "more than 3%, Wednesday 23 December",
+        "fact": "F06",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [],
+    "slide3": "Slide 3 shows the two dancers stretching the blue-red ribbon over a container port, above fully readable heading, text and follow line.",
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures and dates match the confirmed facts, and the earlier review points on these slides are settled."
+  },
   "freshness": {
     "elements": [
       "two painted women stretching a billowing two-tone ribbon between them, filling the cover's top",
@@ -55,63 +78,27 @@
     "verdict": "PASS",
     "why": "The ribbon cover and its new pictures read as a distinct post, and no resting element appears outside fixed chrome."
   },
-  "desk": {
-    "figures": [],
-    "fixes": [
-      {
-        "slide": 4,
-        "change": "Remove the false claim that the Nasdaq Composite holds mostly very large companies.",
-        "set": {
-          "body": [
-            "The Nasdaq Composite has many technology companies. It rose 158.19 points to 25,187.15 on 24 December 2026."
-          ]
-        }
-      },
-      {
-        "slide": 5,
-        "change": "Untangle the dek, date Wednesday, drop 'weak start' and explain semiconductor-linked stocks.",
-        "set": {
-          "dek": "This US index tracks chip makers. It had fallen this week by Wednesday's close, 23 December.",
-          "body": [
-            "This matters for Indian retail investors in semiconductor-linked stocks, meaning shares tied to the chip business."
-          ]
-        }
-      },
-      {
-        "slide": 2,
-        "change": "Make the date clearly the day of the gain, and replace 'tech gains' with the supported very large companies.",
-        "set": {
-          "headline": "Dow gains 0.86% on 24 December",
-          "dek": "The Dow tracks a group of large US companies. It rose although markets expect a January rate hike.",
-          "body": [
-            "Very large companies gained, and the US-China trade truce was extended. The Dow Jones Industrial Average rose 432.16 points to 50,538.62."
-          ]
-        }
-      }
-    ],
-    "clearer": [
-      {
-        "slide": 3,
-        "set": {
-          "dek": "The S&P 500 tracks 500 large US companies. It also climbed on Christmas Eve."
-        }
-      }
-    ],
-    "slide3": "The cover's two women stretch the ribbon over a container port, above fully readable headline, text and follow line.",
-    "rule": "I checked claims against facts hardest; slide 4 wrongly says the Nasdaq holds mostly very large companies.",
-    "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 4 makes a false claim, slide 5 is tangled, and slide 2 overstates tech's role."
-  },
   "motion": {
-    "review": "pass: The broad ribbon swells and changes its curve between the two dancers, then settles, on a steady background."
+    "review": "pass: The broad ribbon swells and changes its folds, then settles, while the dancers, background and text stay essentially steady."
+  },
+  "recheck": {
+    "slides": [
+      1,
+      3,
+      4
+    ],
+    "own": [
+      2,
+      5
+    ],
+    "first": "7cc704bb1b929ba3"
   },
   "files": {
-    "01.mp4": "483c084d3183cd655d933ddcf0a8049cad23e53ddb3cfa3ee3997c3c0396c723",
-    "02.png": "9a0273bf6053343ed2293e890675ba335e4671092c27faa5ad1d4e9c49224330",
-    "03.png": "b689e60c9acc80e9fff72a0d15424236b8b03f52840ac569e0772ef5bb1436ee",
-    "04.png": "6a20d11b353e82a973f5e229caffed1331827b3e7c974f88e08f1a92fe3a9399",
-    "05.png": "f5a58eed08472b9786dcafa7c7fa8b4cae225366cbd666685dba68bf0e5691e3",
+    "01.mp4": "a1bb3c1123f1ff3964e9c50abb4cd2299fc2ab74f7f2023cc61b8f0079701ae1",
+    "02.png": "31c53e76fe160a59e58299c8ef2574a24ba7bbe9ebce3ce43cd1cfd9346d1c74",
+    "03.png": "7e716d066748f6e5f2fa345b746000b17640f9af32806e10d4b43a9e442bc4c5",
+    "04.png": "5d5b296952bc466379943f859a74bc6706b24365b2603f40d064c9f18eedb2fc",
+    "05.png": "ef2a28bfaec0ad6d873898d84775ab1f4b6c8fbd268368d829c022823a5bd874",
     "06.png": "5c77b8c91fd343f063df681394856b4cfdf0a82bf639592d56c7b23b67a21221",
     "07.png": "d76de4ce2994ab0985730d65a845ce3386f2ccf0f69cc4bcbf157d42765b21ec",
     "08.png": "d6a6970d9cfbee108b1fa8de00269407aec34c2e2e6b5797a2bf3376013282ce"
@@ -134,6 +121,6 @@
     "F07": "87617c86231fcb8b",
     "F08": "8556f6357a047b84"
   },
-  "cover": "7eeb2dfdb2571dd4",
+  "cover": "966cd04defc6ea98",
   "rules": 1
 }
