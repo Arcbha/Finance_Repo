@@ -2100,6 +2100,46 @@
    "cause": "✗ slide 1: ‘Customs duty is a tax on goods brought into a country.’ is a standalone definition — explain customs duty by what it did in this story, or write the plain words instead; ✗ house style: dee",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20270101-144442-evening-2027-01-01-v6",
+   "slug": "evening-2027-01-01-v6",
+   "at": "2027-01-01T14:58:34+05:30",
+   "stage": "review",
+   "commit": "a92412eaaeb42906de421896281e2f4b9bc8fbdf",
+   "cause": "1 finding(s), by slide → studio/carousels/evening-2027-01-01-v6/review.json; slide 5 · repeat: December fall in both main indices, led by bank shares told on slides [3, 5]: Slide 3 already says both",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-144443-evening-2027-01-01-v3",
+   "slug": "evening-2027-01-01-v3",
+   "at": "2027-01-01T15:18:12+05:30",
+   "stage": "review",
+   "commit": "1bdd12d839491fa0b708f37b16a047278c80e96a",
+   "cause": "slide 3: ‘checked at the draft filing’ — The slide does not say what the draft filing is or who files it, so I had to guess it is a; reader score 3 < 4; desk: slide 3: Say companies must list on the S",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-144444-evening-2027-01-01-v5",
+   "slug": "evening-2027-01-01-v5",
+   "at": "2027-01-01T15:24:57+05:30",
+   "stage": "slides",
+   "commit": "f753556b096968912f998c62e9866aa187331947",
+   "cause": "slide 5 as written: {\"kicker\": \"Cash shortfall\", \"heading\": \"Banking system’s cash shortfall nears ₹2.6 trillion\", \"dek\": \"Uneven cash availability and expectations of heavy government borrowing also",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-144445-evening-2027-01-01-v7",
+   "slug": "evening-2027-01-01-v7",
+   "at": "2027-01-01T15:32:48+05:30",
+   "stage": "slides",
+   "commit": "a798c0033959d1a69ad1c8f40920d9236b7b82a4",
+   "cause": "slide 5 as written: {\"kicker\": \"Wine duty\", \"heading\": \"Eligible Australian wine from $15 gets 45% duty\", \"dek\": \"The India–Australia trade deal sorts bottles by price. For petrol and diesel cars, the",
+   "outage": false,
+   "testable": true
   }
  ]
 }
