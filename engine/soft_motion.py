@@ -13,7 +13,7 @@ enough to see. A spring, a coil or a cushion is pressed down on its foot, with w
 barrier's striped bar turns a few degrees on its post, straight, and covers what is above it (E-574). A thing that floats rocks and dips
 whole, with whatever it carries, and the water around it gives way (E-580). poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
 any refusal, goes to Seedance as before. A hammock is cloth; a wide ribbon needs 8 px to be seen, and bent that far it still holds its
-shape: both had bought clips, one that showed no swing and two that grew over the words (evening-2026-12-27-v2 and -v3, E-622).
+shape: both had bought clips, one that showed no swing and two that grew over the words (evening-2026-12-27-v2 and -v3, E-714).
 """
 import re
 import subprocess

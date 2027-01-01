@@ -7,7 +7,7 @@ INDEX_NAME = re.compile(r"(?i)\b(S&P|S&P BSE|BSE|Nifty|Nasdaq|FTSE|CSI|Kospi|Rus
 
 
 def figures(line):
-    # the 500 of "S&P 500" is a name: a headline and a body that both name the index were "one figure twice" (evening-2026-12-27-v6, E-621)
+    # the 500 of "S&P 500" is a name: a headline and a body that both name the index were "one figure twice" (evening-2026-12-27-v6, E-713)
     line = INDEX_NAME.sub(r"\1", line)
     # Ignore calendar years, index names (Nifty 50) and short bare integers.
     for match in re.finditer(r"(?<![\w.])([+-]?\d(?:,?\d)*(?:\.\d+)?)(\s*(?:%|per cent|points?\b|crore\b|lakh\b|bps\b))?", line.replace("−", "-"), re.I):

@@ -1,4 +1,4 @@
-"""What stopped the four open test posts on 27 December and the live 7:00 post on 28, 29, 31 December and 1 January (E-620 to E-624)."""
+"""What stopped the four open test posts on 27 December and the live 7:00 post on 28, 29, 31 December and 1 January (E-712 to E-716)."""
 import json
 import sys
 from pathlib import Path
@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cover_build  # noqa: E402
 import editorial  # noqa: E402
 import editorial_coordinator as ec  # noqa: E402
+import gift_nifty  # noqa: E402
 import meaning_words  # noqa: E402
 import soft_motion  # noqa: E402
 
@@ -71,8 +72,15 @@ def test_a_third_body_without_its_rehook_is_part_of_the_second():
 
 
 def test_the_live_post_runs_on_every_switch_the_certified_posts_ran_on():
-    """it kept the settings of 24 December while each fix went to the test posts' switches: four of five live plans failed (E-624)"""
+    """it kept the settings of 24 December while each fix went to the test posts' switches: four of five live plans failed (E-716)"""
     routing = json.loads((ROOT / "studio/model-routing.json").read_text())
     live = routing["controller"]["carry_on"]["premarket"]
     phases = routing["primary"]["economics"]["budget"]["phase_slugs"]
     assert [k for k, v in phases.items() if "evening-2026-12-27-v7" in v and live not in v] == []
+
+
+def test_the_gift_nifty_line_says_why_it_is_there():
+    r = {"value": 25462.0, "previousClose": 25432.0, "pct": "+0.12%"}
+    line = gift_nifty.fitting_line(r, [])
+    assert line == "An early signal for Indian shares: GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12% vs previous close of 25,432.00 for these futures."
+    assert gift_nifty.fitting_line(r, ["Gold pays no interest, and it costs money to store it well."]).startswith("GIFT Nifty (overnight")

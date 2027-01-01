@@ -174,7 +174,7 @@ def two_breaths(spec):
 
 def fed_named(spec):
     """"what markets expect the Fed to do" on the cover alone: the audit wants the Fed explained where it is first used, and the cover is that place
-    (E-623). The dek says "the US central bank" when nothing else on the cover does and its sentence keeps its length. → [option ids changed]"""
+    (E-715). The dek says "the US central bank" when nothing else on the cover does and its sentence keeps its length. → [option ids changed]"""
     import grammar
     done = []
     for o in (spec or {}).get("options") or []:
@@ -197,7 +197,7 @@ ROW = re.compile(r"(\d+)(\*?) (years?|months|weeks|days|quarters|sessions)(\*?)(
 
 def running(spec):
     """"Tata Consultancy Services paid dividends 10 years in a row" is one word over the cover's nine, in the last answer allowed
-    (evening-2026-12-27-v4, E-620): "10 years running" says it in two words less. → [option ids changed]"""
+    (evening-2026-12-27-v4, E-712): "10 years running" says it in two words less. → [option ids changed]"""
     done = []
     for o in (spec or {}).get("options") or []:
         claim = o.get("claim")

@@ -38,7 +38,7 @@ def test_a_patch_changes_only_what_it_names():
         o["kind"] = kind
     assert cd.patched(old, whole) is whole
     touched = cd.patched(old, {"color": {}, "strategy": "z", "cover_spec": {"options": [{"id": "a", "claim": {"lines": ["one"]}}, {"id": "c"}]}})
-    assert [o["art"] for o in touched["cover_spec"]["options"]] == [o["art"] for o in old["cover_spec"]["options"]]      # E-620
+    assert [o["art"] for o in touched["cover_spec"]["options"]] == [o["art"] for o in old["cover_spec"]["options"]]      # E-712
 
 
 @pytest.fixture
@@ -148,5 +148,5 @@ def test_low_effort_needs_the_lean_call_too(monkeypatch):
 
 
 def test_lean_opus_is_on_for_the_live_post_since_january():
-    assert cd.lean_opus("premarket-2026-12-18-v2") and cd.lean_opus("premarket-2026-12-24")      # E-624
+    assert cd.lean_opus("premarket-2026-12-18-v2") and cd.lean_opus("premarket-2026-12-24")      # E-716
     assert not cd.lean_opus("premarket-2026-12-10") and not cd.lean_opus(None)

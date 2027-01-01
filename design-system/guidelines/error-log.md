@@ -4131,30 +4131,35 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the foot of the slide is read once more alone, as one block of text, before the line is called missing.
 - Check: engine/test_second_round.py.
 
-## E-620 · 2027-01-01 · A repair that touched all three parts replaced the whole cover answer
+## E-712 · 2027-01-01 · A repair that touched all three parts replaced the whole cover answer
 - Symptom: evening-2026-12-27-v4 crashed in the creative stage (two options without a kind). The repaired claim, "… paid dividends 10 years in a row", was then one word over nine.
 - Cause: a repair naming color, cover_spec and strategy was taken for a whole answer, though its options held an id and a claim alone.
 - Rule: only an answer with two whole options replaces the earlier one; "in a row" is "running" when the claim is too long.
 - Check: engine/test_third_round.py, engine/test_lean_creative.py.
 
-## E-621 · 2027-01-01 · The 500 of "S&P 500" counted as a figure told twice
+## E-713 · 2027-01-01 · The 500 of "S&P 500" counted as a figure told twice
 - Symptom: evening-2026-12-27-v6's repair was refused because the headline and the body both name the index.
 - Rule: the number in an index's name is no figure, unless a unit follows it ("Nifty 500 points higher").
 - Check: engine/test_third_round.py.
 
-## E-622 · 2027-01-01 · A hammock and a wide ribbon were filmed though code can move them
+## E-714 · 2027-01-01 · A hammock and a wide ribbon were filmed though code can move them
 - Symptom: three bought clips, one without its named swing, two that grew over the words (evening-2026-12-27-v2 and -v3).
 - Cause: "hammock" was no cloth, and a wide ribbon needs 8 px to be seen where 5 was the most allowed.
 - Rule: both move from the cover's own pixels.
 - Check: engine/test_third_round.py.
 
-## E-623 · 2027-01-01 · Four small false stops ended live 7:00 plans
+## E-715 · 2027-01-01 · Four small false stops ended live 7:00 plans
 - Symptom: premarket-2026-12-28, -29 and 2027-01-01 stopped on "shares" for "equities", "loses" for "a loss", "explain the Fed" on the plan's cover line that is never printed, and a third body without its optional rehook line.
 - Rule: equities are shares and a loss is a fall; the cover call says "the US central bank"; a third body without a rehook is part of the second.
 - Check: engine/test_third_round.py.
 
-## E-624 · 2027-01-01 · The live post was left behind on old settings
+## E-716 · 2027-01-01 · The live post was left behind on old settings
 - Symptom: the 7:00 post failed at its plan on 28, 29, 31 December and 1 January. Two of the four pass from the same answers on the test posts' settings.
 - Cause: later dates copy premarket-2026-12-24's settings (controller.carry_on), and every fix since then hangs on switches that post was not in.
 - Rule: the post the live edition copies is in every switch the certified posts ran on.
 - Check: engine/test_third_round.py (test_the_live_post_runs_on_every_switch_the_certified_posts_ran_on).
+
+## E-717 · 2027-01-01 · The GIFT Nifty line stood under another story with no reason given
+- Symptom: under a dollar headline the reader of premarket-2026-12-30 "could not tell why it was there".
+- Rule: the line opens with "An early signal for Indian shares:" wherever the slide has room.
+- Check: engine/test_third_round.py.

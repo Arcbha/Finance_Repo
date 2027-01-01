@@ -40,9 +40,10 @@ def cells(s):
 def bracket(s, term, plain):
     """"Brent rose" → "Brent (the world oil price) rose", at the first place that takes it"""
     import clear_copy
+    import gift_nifty
     for box, key in cells(s):
         hit = clear_copy.find(term, box[key])
-        if hit and not box[key].startswith("GIFT Nifty"):
+        if hit and not gift_nifty.ours(box[key]):
             end = hit.end() + len(re.match(r"(?: (?:crude|oil|futures|index)\b)*", box[key][hit.end():])[0])      # "Brent crude (…)"
             yield box, key, f"{box[key][:end]} ({plain}){box[key][end:]}"
 

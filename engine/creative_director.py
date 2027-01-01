@@ -655,7 +655,7 @@ def patch_prompt(reply, issues, facts=()):
 
 def patched(old, new):
     """the earlier answer with the repair's parts laid over it; a whole answer replaces it. A repair that touches all three parts is still a
-    repair: two options of an id and a claim alone took the place of the whole covers, and the build crashed (evening-2026-12-27-v4, E-620)"""
+    repair: two options of an id and a claim alone took the place of the whole covers, and the build crashed (evening-2026-12-27-v4, E-712)"""
     options = (new.get("cover_spec") or {}).get("options") if isinstance(new.get("cover_spec"), dict) else None
     if all(k in new for k in ("color", "cover_spec", "strategy")) and isinstance(options, list) and len(options) == 2 \
             and all(isinstance(o, dict) and o.get("kind") and o.get("art") for o in options):

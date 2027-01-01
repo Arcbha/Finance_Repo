@@ -202,11 +202,22 @@ def slide_line(r):
 PARA = 180          # characters a composed paragraph holds in its three lines (engine/compose.py, about 62 a line)
 
 
+# Why it stands on a slide of another story: under a dollar headline the reader "could not tell why it was there", and a test reader said the
+# same of other posts (premarket-2026-12-30, E-717)
+LEAD = "An early signal for Indian shares: "
+
+
+def ours(line):
+    """code's own market sentence, no draft line for a writer or a wording check"""
+    return str(line).startswith(("GIFT Nifty", LEAD + "GIFT Nifty"))
+
+
 def fitting_line(r, others):
-    """slide_line, without its explanation when the slide's own sentences leave no room for it in three lines"""
+    """slide_line, saying why it is there; without that, and then without its explanation, when the slide's own sentences leave no room for it
+    in three lines"""
     line = slide_line(r)
     fits = lambda x: len(" ".join([*map(str, others), x])) <= PARA  # noqa: E731
-    return next((x for x in (whose_close(line), line) if fits(x)), line.replace(" (overnight Nifty futures)", ""))
+    return next((x for x in (LEAD + whose_close(line), LEAD + line, whose_close(line), line) if fits(x)), line.replace(" (overnight Nifty futures)", ""))
 
 
 FULL = 186          # what three lines can hold at most: a repair may try it, the render's gate "Paragraphs" decides
@@ -305,7 +316,7 @@ def apply(slug, slides):
     copy = [c for c in (s.get("copy") or []) if "GIFT Nifty" not in str(c)]
     line = fitting_line(r, copy) if s.get("block", "para") == "para" else slide_line(r)
     # a sentence with this same reading stays: worded again here, the page would no longer print what carousel.json says
-    same = (slide_line(r), whose_close(slide_line(r)))
+    same = [lead + x for lead in (LEAD, "") for x in (slide_line(r), whose_close(slide_line(r)))]
     s["copy"] = copy + [next((c for c in s.get("copy") or [] if c in same and len(" ".join([*map(str, copy), c])) <= FULL), line)]
     # the reading is re-taken on every run: an older GIFT segment is replaced, never kept (test 16, 2026-12-22: the line said
     # +0.33% from the 01:23 reading while the fact still held the 00:46 one at +0.28% → "numbers outside fact" at render)

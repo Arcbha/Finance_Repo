@@ -21,7 +21,7 @@ PAIRS = [(W(x), W(y)) for x, y in (
     (r"(?:net )?profits?|PAT|EBITDA|EBIT|earnings|bottom line", r"revenues?|sales|turnover|top line|income"),
     (r"export\w*|shipments?|goods", r"import\w*"),
     (r"retail|consumer|CPI", r"wholesale|WPI|producer"),
-    (r"debt|bonds?|debentures?|borrow\w*", r"equit(?:y|ies)|shares?|stocks?"),      # "sold Indian equities" was no word for shares (premarket-2026-12-28, E-623)
+    (r"debt|bonds?|debentures?|borrow\w*", r"equit(?:y|ies)|shares?|stocks?"),      # "sold Indian equities" was no word for shares (premarket-2026-12-28, E-715)
     (r"year[- ](?:on|over)[- ]year|yoy|(?:year|last year)[- ](?:ago|earlier|before)|(?:last|previous) year|(?:corresponding|same) (?:period|quarter)|(?:from|than|over) last year|12 months",
      r"quarter[- ](?:on|over)[- ]quarter|qoq|sequential\w*|(?:previous|preceding|prior) quarter|quarter (?:ago|earlier|before)|month[- ](?:on|over)[- ]month|mom|(?:from|than|over) the (?:previous|prior) month|month (?:ago|earlier|before)"),
 )]

@@ -1047,7 +1047,7 @@ def full_name(spec, name):
 def on_code_line(s, f):
     """a reader's finding on the sentence code writes. No model may reword it: asked to, one wrote "Nifty futures open higher" beside
     a reading of -0.04% (run 12 of premarket-2026-12-23, E-179)"""
-    return bool(code_line(s)) and f["what"].startswith("reader: “GIFT Nifty")
+    return bool(code_line(s)) and f["what"].startswith(("reader: “GIFT Nifty", "reader: “An early signal for Indian shares"))
 
 
 def still_wrong(spec, n, f):
@@ -1097,7 +1097,7 @@ def writing(spec, n):
     out = {re.sub(r"\d[\d,.]*|‘[^’]*’", "#", x): x for x in editorial.writing_issues(spec) if x.startswith(f"slide {n}: ")}
     lines = [x for v in printed(spec["slides"][n - 1]).values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, str)]
     # a figure told twice on one slide: read by the render's audit, or by the paid reader after it (slide 3, run 14 of premarket-2026-12-23)
-    out.update({f"copy {x}": x for x in editorial.copy_issues([x for x in lines if not x.startswith("GIFT Nifty")])})
+    out.update({f"copy {x}": x for x in editorial.copy_issues([x for x in lines if not gift_nifty.ours(x)])})
     out.update({f"cause {x}": x for x in editorial.cause_issues([(n, x) for x in lines])})
     import slide_build
     over = slide_build.long_paragraph(spec["slides"][n - 1])

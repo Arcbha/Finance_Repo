@@ -332,8 +332,8 @@ def price_headlines(plan, notes):
 LONG_DEK = re.compile(r"slide (\d+): a dek sentence of \d+ words")
 # the cover call writes the cover's headline and is held to this same rule there (creative_director.cover_headlines): the plan's only points it
 # the cover call writes slide 1's printed words and is held to the same rules before a picture is bought: "explain the Fed" on the plan's pointer
-# line ended a live post (premarket-2026-12-29, E-623)
-COVER_NOTE = re.compile(r"slide 1: (?:a dek sentence of \d+ words|the headline names nothing a reader can check|explain .+ at first use)")
+# line ended a live post (premarket-2026-12-29, E-715)
+COVER_NOTE = re.compile(r"slide 1: (?:a dek sentence of \d+ words|the headline names nothing a reader can check|explain (?:the )?(?i:fed|federal reserve) at first use)")
 JOINT = re.compile(r"(?:, (?:but|and|while|so)| while) (?=(?:the|a|an|their|its|his|her|they|it|[A-Z])\b)")
 
 
@@ -1435,7 +1435,7 @@ def refused_yet_fine(slug, d, n, notes, skeleton):
 
 def two_bodies(plan):
     """a third body needs a second rehook line before it. The line is optional in the plan's form, so the map without one is the same story in two
-    bodies: the last stop of premarket-2026-12-29, after both plan calls (E-623) → True when folded"""
+    bodies: the last stop of premarket-2026-12-29, after both plan calls (E-715) → True when folded"""
     st = plan.get("structure")
     if not isinstance(st, dict) or st.get("REHOOK 2") or not all(isinstance(st.get(k), dict) for k in ("BODY 2", "BODY 3")):
         return False
