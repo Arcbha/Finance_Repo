@@ -13,13 +13,18 @@ def tender_issues(slides, pack):
             continue
         body = row["text"].replace(row["rests"], "")
         before = pct.findall(body)
-        # The offer size may be printed first. A third, unrelated percentage
-        # cannot safely be treated as the resulting holding.
-        after = [x for x in pct.findall(row["rests"]) if len(before) == 2 and float(x) > float(before[-1])]
-        if len(before) != 2 or len(after) != 1 or not full(row["rests"]) or not re.search(r"stake|holding|ownership", body, re.I):
+        if not full(row["rests"]) or not re.search(r"(?i)tender|open offer|offer is taken up",row["rests"]):
             continue
-        if float(after[0]) > float(before[-1]) > float(before[0]) and re.search(r"(?i)tender|open offer|offer is taken up",row["rests"]):
-            cases[row["id"]] = (before[-1], after[0])
+        # Some packs attach the conditional holding to the offer rather
+        # than the prior holding. Never treat the offer size as ownership.
+        if re.search(r"(?i)open offer", body) and len(before) == 1:
+            after = [x for x in pct.findall(row["rests"]) if x not in before]
+            if len(after) == 1 and re.search(r"(?i)stake|holding|ownership",row["rests"]):
+                cases[row["id"]] = (None, after[0])
+        elif len(before) == 2 and re.search(r"stake|holding|ownership", body, re.I):
+            after = [x for x in pct.findall(row["rests"]) if float(x) > float(before[-1])]
+            if len(after) == 1 and float(before[-1]) > float(before[0]):
+                cases[row["id"]] = (before[-1], after[0])
     for n, slide in enumerate(slides, 1):
         cites = slide.get("cite")
         cites = cites if isinstance(cites, list) else [cites]
@@ -31,6 +36,7 @@ def tender_issues(slides, pack):
             fields.setdefault(group, []).append(line)
         text = " ".join(x for group in fields.values() for x in group)
         parts = [part for group in fields.values() for part in tender_parts(" ".join(group), pct)]
+        yield from vote_issues(n, fields, rows, cites)
         for key, values in cases.items():
             if key not in cites and (len(cases) != 1 or not re.search(r"(?i)stake|ownership|hold|own|share|tender", text)):
                 continue
@@ -109,3 +115,54 @@ def repeated(order, earlier):
 def scene_conflict(slides, n, order, by):
     earlier = [by.get(i) or s.get("pictureOrder") or {} for i, s in enumerate(slides[:n-1], 1) if i > 1]
     return repeated(order, earlier)
+
+
+VOTE_CAP = re.compile(
+    r"(?i)\b(\d+(?:\.\d+)?)% (?:ceiling|cap|limit) on voting rights\b|"
+    r"\bvoting rights\b[^.;%]{0,40}\b(?:capped|limited) (?:at|to) (\d+(?:\.\d+)?)%"
+)
+VOTE = re.compile(r"(?i)\b(?:votes?|voting (?:power|rights?|share|cap|limit))\b")
+PERCENT = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:%|per cent\b|percent\b)",re.I)
+
+
+def vote_caps(rows):
+    return {float(m[1] or m[2]) for row in rows if row.get("status","OK")=="OK"
+            for m in VOTE_CAP.finditer(str(row.get("text") or ""))}
+
+
+def vote_amounts(text):
+    """Extract unambiguous vote quantities, excluding adjacent stakes and offer sizes."""
+    for part in re.split(r"(?i)(?<=[.!?])\s+|[;]|\s+(?:but|whereas|while|versus)\s+", text):
+        if not VOTE.search(part):
+            continue
+        if re.search(r"(?i)\b(?:votes? cast|turnout|in favour|resolution|voted|ballots?|against|polling|for the motion)\b", part):
+            continue
+        values = list(PERCENT.finditer(part))
+        for m in values:
+            left,right = part[:m.start()],part[m.end():]
+            if re.match(r"(?i)\s*(?:stake|ownership|open offer|of (?:the )?(?:capital|shares|company))\b",right):
+                continue
+            if re.match(r"(?i)\s*(?:(?:ceiling|cap|limit) on |of (?:the )?)?(?:votes?|voting rights)\b",right):
+                yield float(m[1])
+            elif VOTE.search(left) and not re.search(r"(?i)stake|offer|holding|ownership|capital|%", VOTE.split(left)[-1]):
+                yield float(m[1])
+
+
+def vote_issues(n, fields, rows, cites):
+    caps = vote_caps(rows)
+    if not caps:
+        return
+    for group in fields.values():
+        text = " ".join(group)
+        for value in vote_amounts(text):
+            if len(caps) != 1:
+                specific = vote_caps([r for r in rows if r.get("id") in cites])
+                if len(specific) != 1:
+                    yield n, "more than one voting ceiling. Cite the applicable rule."
+                    continue
+                ceiling = next(iter(specific))
+            else:
+                ceiling = next(iter(caps))
+            states_limit = re.search(r"(?i)\b(?:ceiling|stop(?:s)? at|cap(?:ped)?|limited to|limit|maximum)\b",text)
+            if value > ceiling or (states_limit and value != ceiling):
+                yield n, f"{value:g}% conflicts with the {ceiling:g}% voting ceiling. Check whether the figure measures ownership or offer size."

@@ -143,3 +143,41 @@ def test_non_offer_is_unchanged():
     rest = "If all workers sell their shares, public ownership could reach 71.42%."
     pack = [dict(PACK[0],rests=rest,text=BASE+" "+rest)]
     assert not list(R.tender_issues([{"heading":"Zen could hold 62%","cite":"F1"}],pack))
+
+
+VOTING = {"id":"F10","status":"OK","text":"RBI rules generally cap one foreign investor's stake at 15%. The regulator has made exceptions while retaining the 26% ceiling on voting rights."}
+TENDER = {"id":"F03","status":"OK","text":"Zen will make an open offer for up to 26% of Acme Bank's share capital. "+REST,"rests":REST}
+
+
+@pytest.mark.parametrize("content,bad", [
+    ({"title":"Voting power","sub":"62% for one owner"},True),
+    ({"heading":"A 62% stake but 26% of the votes"},False),
+    ({"rows":[{"name":"Voting rights","value":"71.42%"}]},True),
+    ({"cta":"Watch for the new owner's 62% voting rights"},True),
+    ({"heading":"Voting rights are capped at 15%"},True),
+    ({"heading":"The 26% cap on voting rights"},False),
+    ({"heading":"The 62% cap on voting rights"},True),
+    ({"heading":"The resolution won 62% of votes cast"},False),
+    ({"heading":"One owner could hold 15% of votes"},False),
+    ({"heading":"Zen could hold a 71.42% stake"},True),
+    ({"heading":"Zen could hold a 71.42% stake if everyone sells"},False),
+    ({"heading":"The open offer covers up to 26% of share capital"},False),
+])
+def test_deal_units_survive_reordering(content,bad):
+    slide = dict(content,cite=["F03","F10"])
+    for rows in ([TENDER,VOTING],[VOTING,TENDER]):
+        assert bool(list(R.tender_issues([slide],rows))) == bad
+
+
+@pytest.mark.parametrize("cap",["26","26.5"])
+def test_vote_diagram_ignores_offer_order(tmp_path,cap):
+    from test_told_pages import COLOR
+    vote = dict(VOTING,text=VOTING["text"].replace("26%",cap+"%"))
+    slide = {"heading":f"Votes stop at {cap}% for any owner","block":"para","cite":["F03","F10"]}
+    slides = [{},slide,{"type":"end"}]
+    for rows in ([vote,TENDER],[TENDER,vote]):
+        job = told_pages.job(2,slides,rows)
+        assert job["of"]=="of the votes"
+        page = told_pages.make(job,2,slides,COLOR,tmp_path)
+        assert f'data-ceiling="{cap}"' in page["html"]
+        assert f"Up to {cap}%" in page["labels"]
