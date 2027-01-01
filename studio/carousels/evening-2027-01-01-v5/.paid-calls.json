@@ -35,11 +35,11 @@
  "plan-9e2490daf209f4aeeec3": {
   "step": "plan",
   "provider": "sol",
-  "status": "rejected",
+  "status": "answered",
   "at": "2027-01-01T07:09:24+00:00",
   "req": "build-20270101-120413-evening-2027-01-01-v5",
   "attempt": "53104488383.1",
-  "refused_reply": "{\n  \"picks\": [\n    {\"key\": \"F02\", \"why\": \"Shows how much government borrowing costs rose over the year.\"},\n    {\"key\": \"F05\", \"why\": \"Explains why an overseas oil shock mattered to Indian inflation.\"},\n    {\"key\": \"F04\", \"why\": \"Connects the central bank’s inflation response to falling bond prices.\"},\n    {\"key\": \"F09\", \"why\": \"Shows why government bonds were under pressure beyond rate hikes.\"},\n    {\"key\": \"F01\", \"why\": \"Checks whether the yield rise persisted beyond a single quarter.\"},\n    {\"key\": \"F10\", \"why\": \"Separates the rate rise analysts expect from what could still surprise markets.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"How far did yields rise as RBI tightened?\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"Indian fixed-income investors saw the biggest annual rise in government bond yields since 2022.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"A bond’s payments can stay fixed even as its price falls and its yield rises.\"\n    },\n    \"REHOOK 1\": \"The oil shock mattered to bonds through India’s response to inflation.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"A cash shortfall added pressure, while the benchmark showed the yield rise lasted beyond one quarter.\"\n    },\n    \"CLOSING\": \"A rate rise beyond what analysts expect could make fresh government borrowing costlier.\",\n    \"CTA\": \"Follow The Rupee Magazine to track RBI rates and bond prices\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"How far did yields rise as RBI tightened?\",\n      \"dek\": \"Bond yield is the return you earn on a government bond at its current price.\",\n      \"block\": \"para\",\n      \"copy\": [\"The Reserve Bank of India sets the rate at which it lends to banks.\"],\n      \"picture\": {\n        \"subject\": \"The Reserve Bank of India headquarters exterior, cropped to exclude signs\",\n        \"kind\": \"place\",\n        \"why\": \"Starts the continuous scene at the central bank.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian fixed-income investors\",\n      \"heading\": \"Government bond yield rises 0.71 percentage points in 2026\",\n      \"dek\": \"Indian fixed-income investors saw the biggest annual rise in government bond yields since 2022.\",\n      \"block\": \"para\",\n      \"copy\": [\"Part of the pressure came from outside India.\"],\n      \"picture\": {\n        \"subject\": \"An Indian government bond trading desk with all screens out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Moves from the central bank to the market where yields changed.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"Part of the pressure came from outside India.\",\n      \"pays\": \"Quantifies the annual rise asked about on the cover\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F05\",\n      \"who\": \"\",\n      \"heading\": \"World oil price reaches around $90 a barrel\",\n      \"dek\": \"Brent tracks global crude prices, which rose after war began in February, adding to inflation in India.\",\n      \"block\": \"para\",\n      \"copy\": [\"The oil shock mattered to bonds through India’s response to inflation.\"],\n      \"picture\": {\n        \"subject\": \"An oil tanker unloading crude at an Indian port, with no readable markings\",\n        \"kind\": \"place\",\n        \"why\": \"Shows how a global oil shock reaches an importing country.\"\n      },\n      \"kind\": \"photo\",\n      \"openLine\": \"The oil shock mattered to bonds through India’s response to inflation.\",\n      \"pays\": \"Identifies the overseas oil shock that added to Indian inflation\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F04\",\n      \"who\": \"\",\n      \"heading\": \"RBI raises rates by 0.75 percentage points\",\n      \"dek\": \"The final-quarter increase targeted inflation. New bonds can offer better returns, making existing fixed payments less attractive.\",\n      \"block\": \"para\",\n      \"copy\": [\"When existing bond prices fall, yields rise, but higher policy rates weren’t the only pressure.\"],\n      \"picture\": {\n        \"subject\": \"The central bank’s policy meeting room with no nameplates or readable screens\",\n        \"kind\": \"place\",\n        \"why\": \"Returns to the room where the policy response was decided.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"When existing bond prices fall, yields rise, but higher policy rates weren’t the only pressure.\",\n      \"pays\": \"Shows how the inflation response can lower existing bond prices\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"\",\n      \"heading\": \"Banking system’s cash shortfall nears ₹2.6 trillion\",\n      \"dek\": \"Uneven cash availability and expectations of heavy government borrowing also weighed on bonds.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Rupee example: the banking system’s shortfall\",\n        \"Measured on December 30\",\n        \"The benchmark shows how long yields rose.\"\n      ],\n      \"picture\": {\n        \"subject\": \"An Indian bank cash-processing floor with no visible text\",\n        \"kind\": \"place\",\n        \"why\": \"Shifts the scene from policy rates to cash available in the banking system.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The benchmark shows how long yields rose.\",\n      \"pays\": \"Identifies the cash and borrowing pressures beyond rate hikes\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Benchmark government bond yield ends year at 7.3040%\",\n      \"dek\": \"The main bond the market tracks recorded its second straight quarterly increase in yield.\",\n      \"block\": \"para\",\n      \"copy\": [\"The latest rise was from the previous quarter’s close.\"],\n      \"picture\": {\n        \"subject\": \"An Indian government bond dealer monitoring an out-of-focus trading screen\",\n        \"kind\": \"market\",\n        \"why\": \"Returns to the trading floor for the year-end evidence.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Shows that the benchmark yield rose for consecutive quarters\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F10\",\n      \"who\": \"\",\n      \"heading\": \"Analysts expect RBI’s repo rate to reach 6.25%\",\n      \"dek\": \"Watch the repo rate in 2027, the rate at which RBI lends to banks.\",\n      \"block\": \"para\",\n      \"copy\": [\"A rate rise beyond what analysts expect could make fresh government borrowing costlier.\"],\n      \"picture\": {\n        \"subject\": \"The entrance to the RBI policy meeting room with no readable signage\",\n        \"kind\": \"place\",\n        \"why\": \"Ends at the place associated with the next rate decision.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Shifts from the year-end yield to the policy decision that could change borrowing costs\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F10\",\n      \"who\": \"\",\n      \"heading\": \"Follow The Rupee Magazine to track RBI rates and bond prices\",\n      \"dek\": \"You’ll see what the next decision means for government borrowing.\",\n      \"picture\": {\n        \"subject\": \"An Indian government bond trading desk with no readable displays\",\n        \"kind\": \"market\",\n        \"why\": \"Closes the scene where the next rate decision will show up in prices.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to track oil and bond yields\",\n    \"last\": \"Follow The Rupee Magazine to track RBI rates and bond prices\"\n  },\n  \"caption\": \"The oil shock reached India’s bond market, but rate hikes weren’t the whole story.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"panorama\",\n    \"shapeWhy\": \"One continuous scene moves from the central bank to bond desks, the oil port and the banking system, then back to the next rate decision.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"A rate rise beyond what analysts expect could make fresh government borrowing costlier.\"\n    },\n    \"insight\": {\n      \"line\": \"The oil shock mattered to bonds through India’s response to inflation.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"0.71 percentage points\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Banking system’s cash shortfall nears ₹2.6 trillion\",\n      \"slide\": 5\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It names the rate hike and explains why an existing bond can lose value even though its payments stay fixed.\"\n    }\n  }\n}"
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F02\", \"why\": \"Shows how much government borrowing costs rose over the year.\"},\n    {\"key\": \"F05\", \"why\": \"Explains why an overseas oil shock mattered to Indian inflation.\"},\n    {\"key\": \"F04\", \"why\": \"Connects the central bank’s inflation response to falling bond prices.\"},\n    {\"key\": \"F09\", \"why\": \"Shows why government bonds were under pressure beyond rate hikes.\"},\n    {\"key\": \"F01\", \"why\": \"Checks whether the yield rise persisted beyond a single quarter.\"},\n    {\"key\": \"F10\", \"why\": \"Separates the rate rise analysts expect from what could still surprise markets.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"How far did yields rise as RBI tightened?\",\n    \"LOCK-IN\": {\n      \"type\": \"proof\",\n      \"text\": \"Indian fixed-income investors saw the biggest annual rise in government bond yields since 2022.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [4],\n      \"insight\": \"A bond’s payments can stay fixed even as its price falls and its yield rises.\"\n    },\n    \"REHOOK 1\": \"The oil shock mattered to bonds through India’s response to inflation.\",\n    \"BODY 2\": {\n      \"slides\": [5, 6],\n      \"insight\": \"A cash shortfall added pressure, while the benchmark showed the yield rise lasted beyond one quarter.\"\n    },\n    \"CLOSING\": \"A rate rise beyond what analysts expect could make fresh government borrowing costlier.\",\n    \"CTA\": \"Follow The Rupee Magazine to track RBI rates and bond prices\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"How far did yields rise as RBI tightened?\",\n      \"dek\": \"Bond yield is the return you earn on a government bond at its current price.\",\n      \"block\": \"para\",\n      \"copy\": [\"The Reserve Bank of India sets the rate at which it lends to banks.\"],\n      \"picture\": {\n        \"subject\": \"The Reserve Bank of India headquarters exterior, cropped to exclude signs\",\n        \"kind\": \"place\",\n        \"why\": \"Starts the continuous scene at the central bank.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian fixed-income investors\",\n      \"heading\": \"Government bond yield rises 0.71 percentage points in 2026\",\n      \"dek\": \"Indian fixed-income investors saw the biggest annual rise in government bond yields since 2022.\",\n      \"block\": \"para\",\n      \"copy\": [\"Part of the pressure came from outside India.\"],\n      \"picture\": {\n        \"subject\": \"An Indian government bond trading desk with all screens out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Moves from the central bank to the market where yields changed.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"Part of the pressure came from outside India.\",\n      \"pays\": \"Quantifies the annual rise asked about on the cover\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F05\",\n      \"who\": \"\",\n      \"heading\": \"World oil price reaches around $90 a barrel\",\n      \"dek\": \"Brent tracks global crude prices, which rose after war began in February, adding to inflation in India.\",\n      \"block\": \"para\",\n      \"copy\": [\"The oil shock mattered to bonds through India’s response to inflation.\"],\n      \"picture\": {\n        \"subject\": \"An oil tanker unloading crude at an Indian port, with no readable markings\",\n        \"kind\": \"place\",\n        \"why\": \"Shows how a global oil shock reaches an importing country.\"\n      },\n      \"kind\": \"photo\",\n      \"openLine\": \"The oil shock mattered to bonds through India’s response to inflation.\",\n      \"pays\": \"Identifies the overseas oil shock that added to Indian inflation\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F04\",\n      \"who\": \"\",\n      \"heading\": \"RBI raises rates by 0.75 percentage points\",\n      \"dek\": \"The final-quarter increase targeted inflation. New bonds can offer better returns, making existing fixed payments less attractive.\",\n      \"block\": \"para\",\n      \"copy\": [\"When existing bond prices fall, yields rise, but higher policy rates weren’t the only pressure.\"],\n      \"picture\": {\n        \"subject\": \"The central bank’s policy meeting room with no nameplates or readable screens\",\n        \"kind\": \"place\",\n        \"why\": \"Returns to the room where the policy response was decided.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"When existing bond prices fall, yields rise, but higher policy rates weren’t the only pressure.\",\n      \"pays\": \"Shows how the inflation response can lower existing bond prices\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"\",\n      \"heading\": \"Banking system’s cash shortfall nears ₹2.6 trillion\",\n      \"dek\": \"Uneven cash availability and expectations of heavy government borrowing also weighed on bonds.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"Rupee example: the banking system’s shortfall\",\n        \"Measured on December 30\",\n        \"The benchmark shows how long yields rose.\"\n      ],\n      \"picture\": {\n        \"subject\": \"An Indian bank cash-processing floor with no visible text\",\n        \"kind\": \"place\",\n        \"why\": \"Shifts the scene from policy rates to cash available in the banking system.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"The benchmark shows how long yields rose.\",\n      \"pays\": \"Identifies the cash and borrowing pressures beyond rate hikes\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Benchmark government bond yield ends year at 7.3040%\",\n      \"dek\": \"The main bond the market tracks recorded its second straight quarterly increase in yield.\",\n      \"block\": \"para\",\n      \"copy\": [\"The latest rise was from the previous quarter’s close.\"],\n      \"picture\": {\n        \"subject\": \"An Indian government bond dealer monitoring an out-of-focus trading screen\",\n        \"kind\": \"market\",\n        \"why\": \"Returns to the trading floor for the year-end evidence.\"\n      },\n      \"kind\": \"chart\",\n      \"pays\": \"Shows that the benchmark yield rose for consecutive quarters\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F10\",\n      \"who\": \"\",\n      \"heading\": \"Analysts expect RBI’s repo rate to reach 6.25%\",\n      \"dek\": \"Watch the repo rate in 2027, the rate at which RBI lends to banks.\",\n      \"block\": \"para\",\n      \"copy\": [\"A rate rise beyond what analysts expect could make fresh government borrowing costlier.\"],\n      \"picture\": {\n        \"subject\": \"The entrance to the RBI policy meeting room with no readable signage\",\n        \"kind\": \"place\",\n        \"why\": \"Ends at the place associated with the next rate decision.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Shifts from the year-end yield to the policy decision that could change borrowing costs\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F10\",\n      \"who\": \"\",\n      \"heading\": \"Follow The Rupee Magazine to track RBI rates and bond prices\",\n      \"dek\": \"You’ll see what the next decision means for government borrowing.\",\n      \"picture\": {\n        \"subject\": \"An Indian government bond trading desk with no readable displays\",\n        \"kind\": \"market\",\n        \"why\": \"Closes the scene where the next rate decision will show up in prices.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to track oil and bond yields\",\n    \"last\": \"Follow The Rupee Magazine to track RBI rates and bond prices\"\n  },\n  \"caption\": \"The oil shock reached India’s bond market, but rate hikes weren’t the whole story.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"panorama\",\n    \"shapeWhy\": \"One continuous scene moves from the central bank to bond desks, the oil port and the banking system, then back to the next rate decision.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"A rate rise beyond what analysts expect could make fresh government borrowing costlier.\"\n    },\n    \"insight\": {\n      \"line\": \"The oil shock mattered to bonds through India’s response to inflation.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"0.71 percentage points\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Banking system’s cash shortfall nears ₹2.6 trillion\",\n      \"slide\": 5\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It names the rate hike and explains why an existing bond can lose value even though its payments stay fixed.\"\n    }\n  }\n}"
  },
  "plan-1a6081474a8e100d5b1b": {
   "step": "plan",
@@ -49,5 +49,278 @@
   "req": "build-20270101-120413-evening-2027-01-01-v5",
   "attempt": "53104488383.1",
   "refused_reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"How far did government bond returns rise?\",\n      \"dek\": \"New buyers could earn more from existing bonds after their prices fell.\",\n      \"block\": \"para\",\n      \"copy\": [\"The Reserve Bank of India sets the rate at which it lends to banks.\"],\n      \"picture\": {\n        \"subject\": \"The Reserve Bank of India headquarters exterior, cropped to exclude signs\",\n        \"kind\": \"place\",\n        \"why\": \"Starts the continuous scene at the central bank.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F10\",\n      \"who\": \"Indian fixed-income investors\",\n      \"heading\": \"Analysts expect RBI’s lending rate to reach 6.25%\",\n      \"dek\": \"Indian fixed-income investors have largely factored in the expected 2027 rise in what RBI charges banks to borrow.\",\n      \"block\": \"para\",\n      \"copy\": [\"Watch whether RBI goes beyond that forecast, which could make fresh government borrowing costlier.\"],\n      \"picture\": {\n        \"subject\": \"The entrance to the RBI policy meeting room with no readable signage\",\n        \"kind\": \"place\",\n        \"why\": \"Ends at the place associated with the next rate decision.\"\n      },\n      \"kind\": \"sentence\",\n      \"pays\": \"Shifts from the year-end yield to the policy decision that could change borrowing costs\",\n      \"whoTold\": true\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"panorama\",\n    \"shapeWhy\": \"One continuous scene moves from the central bank to bond desks, the oil port and the banking system, then back to the next rate decision.\",\n    \"companies\": [],\n    \"group\": \"Indian fixed-income investors\",\n    \"effect\": {\n      \"slide\": 7,\n      \"text\": \"Indian fixed-income investors have largely factored in the expected 2027 rise in what RBI charges banks to borrow.\"\n    },\n    \"insight\": {\n      \"line\": \"The oil shock mattered to bonds through India’s response to inflation.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"0.71 percentage points\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Banking system’s cash shortfall nears ₹2.6 trillion\",\n      \"slide\": 5\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It names the rate hike and explains why an existing bond can lose value even though its payments stay fixed.\"\n    }\n  }\n}"
+ },
+ "plan-efd5f873d77e9111886e": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T09:53:45+00:00",
+  "req": "build-20270101-144444-evening-2027-01-01-v5",
+  "attempt": "53121519865.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F02\",\n      \"who\": \"Indian fixed-income investors\",\n      \"heading\": \"Government bond yield rises 0.71 percentage points in 2026\",\n      \"dek\": \"Buying a government bond means lending to the government. Indian fixed-income investors saw their biggest jump in returns since 2022.\",\n      \"block\": \"para\",\n      \"copy\": [\"Part of the pressure came from outside India.\"],\n      \"picture\": {\n        \"subject\": \"An Indian government bond trading desk with all screens out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Moves from the central bank to the market where yields changed.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"Part of the pressure came from outside India.\",\n      \"pays\": \"Quantifies the annual rise asked about on the cover\"\n    }\n  ]\n}"
+ },
+ "slides-a7b8a3922c49ec9f8f34": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2027-01-01T09:54:05+00:00",
+  "req": "build-20270101-144444-evening-2027-01-01-v5",
+  "attempt": "53121519865.1",
+  "refused_reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "Bond yield jump",
+     "heading": "Government bond yield rises 0.71 percentage points in 2026",
+     "dek": "Buying a government bond means lending to the government. Indian fixed-income investors saw their biggest jump in returns since 2022.",
+     "block": "para",
+     "copy": [
+      "The RBI raised rates by 0.75 percentage points in the final quarter to curb inflation.",
+      "This is the biggest rise since 2022."
+     ],
+     "picture": {
+      "subject": "A government bond certificate lying beside a stack of rupee notes on a desk",
+      "kind": "document",
+      "why": "The yield figure is a return on government borrowing, so the bond itself shows what Indian fixed-income investors hold.",
+      "medium": "Editorial illustration with muted navy and cream tones, grain texture, soft afternoon window light"
+     },
+     "art": "A single printed Indian government bond certificate with a blank emblem, lying on a dark wooden desk beside bundled rupee notes; low three-quarter angle at desk height, soft window light from the left, shadow falling across the paper, no lettering or numbers visible",
+     "motif": "Rupee notes and bond certificates on a desk",
+     "answers": {
+      "what": "The 10-year Indian government bond yield rose 0.71 percentage points in 2026, the biggest rise since 2022.",
+      "why": "The RBI raised rates by 0.75 percentage points in the final quarter to curb inflation.",
+      "care": "Bond investors saw higher yields but falling bond prices.",
+      "compared_with": "Its first and biggest rise since 2022.",
+      "fact": "F02"
+     }
+    },
+    "3": {
+     "layout": "full-bleed-caption",
+     "kicker": "Oil price jump",
+     "heading": "World oil price reaches around $90 a barrel",
+     "dek": "Brent tracks global crude prices, which rose after war began in February.",
+     "block": "para",
+     "copy": [
+      "Brent (the world oil price) jumped 47% in 2026.",
+      "Global supply fears followed the war on Iran. India is the world's third-largest crude importer."
+     ],
+     "picture": {
+      "subject": "An oil tanker at a port terminal with crude storage tanks behind it",
+      "kind": "place",
+      "why": "This is the oil itself and the docks that bring it to India, the subject of the price jump.",
+      "medium": "Photojournalistic editorial image, wide framing, warm dusk light, slight grain"
+     },
+     "art": "A large crude oil tanker alongside a coastal terminal at dusk, storage tanks and cranes silhouetted in the background, warm orange light on the water, shot from a low shore angle, no markings or flags with readable symbols",
+     "motif": "Oil tankers and refineries",
+     "answers": {
+      "what": "Brent crude jumped 47% in 2026 to around $90 per barrel.",
+      "why": "Global supply fears followed the US-Israeli war on Iran starting in February.",
+      "care": "Higher oil prices feed into inflation and the rupee for Indian households and investors.",
+      "compared_with": "Prices in 2025, before the February war.",
+      "fact": "F05"
+     }
+    },
+    "4": {
+     "layout": "stack-bottom",
+     "kicker": "RBI rate hike",
+     "heading": "RBI raises rates by 0.75 percentage points",
+     "dek": "The final-quarter increase targeted inflation. New bonds can offer better returns, making existing fixed payments less attractive.",
+     "block": "para",
+     "copy": [
+      "Higher oil prices pressured the rupee and stoked inflation.",
+      "The repo rate is the rate at which RBI lends to banks."
+     ],
+     "picture": {
+      "subject": "The Reserve Bank of India headquarters building in Mumbai seen from the street",
+      "kind": "place",
+      "why": "The rate decision comes from the RBI itself, so the building shows the institution that raised rates.",
+      "medium": "Documentary-style photograph, clean street view, overcast soft light, muted greens and stone"
+     },
+     "art": "A wide street-level view of a large stone central bank building with columns and a tall flagpole, pedestrians passing in the foreground, overcast soft light, neutral grey-green palette, no signs or lettering legible",
+     "motif": "Indian institutional buildings in soft daylight",
+     "answers": {
+      "what": "The RBI raised rates by 0.75 percentage points in the final quarter of 2026.",
+      "why": "Higher oil prices pressured the rupee and stoked inflation in India.",
+      "care": "Newer bonds can offer better returns, so existing fixed payments look less attractive.",
+      "compared_with": null,
+      "fact": "F04"
+     }
+    },
+    "5": {
+     "layout": "diagonal",
+     "kicker": "Cash shortfall",
+     "heading": "Banking system’s cash shortfall nears ₹2.6 trillion",
+     "dek": "Uneven cash availability and expectations of heavy government borrowing also weighed on bonds.",
+     "block": "bullets",
+     "bullets": [
+      "The gap was around ₹2.6 trillion as of December 30, 2026.",
+      "That is just short of 1% of deposits.",
+      "Heavy government borrowing and uneven cash weighed on bonds."
+     ],
+     "picture": {
+      "subject": "The interior of a bank branch with an empty teller counter and stacked currency trays",
+      "kind": "place",
+      "why": "The shortfall sits in the banking system, so a bank interior shows the cash being counted.",
+      "medium": "Documentary photograph, natural indoor light, cool neutral palette, shallow depth"
+     },
+     "art": "Interior of a bank branch looking across an empty teller counter, cash trays and a transaction window on the right, warm overhead lamps, calm and quiet, nobody in frame, no signs or readable text",
+     "motif": "Bank counters and currency trays",
+     "answers": {
+      "what": "The liquidity deficit was around 2.6 trillion rupees as of December 30, 2026.",
+      "why": "Expectations of heavy government borrowing and uneven liquidity weighed on bonds.",
+      "care": "Tighter cash can keep bond yields higher, affecting fixed-income investors.",
+      "compared_with": "Just short of 1% of deposits.",
+      "fact": "F09"
+     }
+    },
+    "6": {
+     "layout": "corner-stack",
+     "kicker": "Year-end yield",
+     "heading": "Benchmark government bond yield ends year at 7.3040%",
+     "dek": "The main bond the market tracks recorded its second straight quarterly increase in yield.",
+     "block": "para",
+     "copy": [
+      "Bond yield rises as prices fall.",
+      "The 6.94% 2036 bond is the benchmark Indian government security."
+     ],
+     "picture": {
+      "subject": "A trading floor screen showing a government bond yield curve at closing time",
+      "kind": "market",
+      "why": "The yield is a market measure, so a trading screen at close shows the bond being priced.",
+      "medium": "Editorial photograph, dark room glow, teal and amber accent, slight motion blur"
+     },
+     "art": "A close view of a trading desk monitor with a glowing line chart of rising and falling curves, blurred office behind, low evening light, teal and amber glow, no numbers or text legible on the screen",
+     "motif": "Glowing trading screens after market close",
+     "answers": {
+      "what": "The benchmark 6.94% 2036 Indian government bond yield ended 2026 at 7.3040%.",
+      "why": "Yields rise as prices fall; the benchmark bond lost value as rates rose.",
+      "care": "This is the yield Indian bond investors earn on the main bond they track.",
+      "compared_with": "Its second consecutive quarterly rise in yield.",
+      "fact": "F01"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "2027 rate outlook",
+     "heading": "Analysts expect RBI’s repo rate to reach 6.25%",
+     "dek": "Watch the repo rate in 2027, the rate at which RBI lends to banks.",
+     "block": "para",
+     "copy": [
+      "Analysts expect one more rate rise in 2027. Investors think most hikes are behind them."
+     ],
+     "picture": {
+      "subject": "A single upward step in a series of pavers leading to a small stone platform at sunrise",
+      "kind": "literal",
+      "why": "The expected final rate rise is one more step, and the picture shows that last move ahead.",
+      "medium": "Minimalist editorial illustration, soft dawn gradient, clean negative space"
+     },
+     "art": "A path of pale stone steps rising gently toward a small round platform on a hilltop at sunrise, one final step slightly raised above the rest, soft pink and gold sky, wide empty sky above, no text or symbols",
+     "motif": "Stone steps at dawn",
+     "answers": {
+      "what": "Analysts expect the RBI to raise rates only once in 2027, pushing the terminal repo rate to 6.25%.",
+      "why": "Investors expect most of the rate-hiking cycle to be behind them.",
+      "care": "The expected move is largely priced in, so bond investors should watch whether it is delivered.",
+      "compared_with": "The current repo rate, after the 2026 hikes.",
+      "fact": "F10"
+     }
+    }
+   },
+   {
+    "input_tokens": 2372,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1796,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-571fb4116352fc5c90c8": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2027-01-01T09:54:29+00:00",
+  "req": "build-20270101-144444-evening-2027-01-01-v5",
+  "attempt": "53121519865.1",
+  "refused_reply": [
+   {
+    "2": {
+     "kicker": "Bond yield jump",
+     "copy": [
+      "The Reserve Bank raised rates to curb inflation."
+     ]
+    },
+    "4": {
+     "kicker": "RBI rate hike",
+     "copy": [
+      "The RBI lends to banks at a higher repo rate, so borrowing costs rise across the country."
+     ]
+    },
+    "5": {
+     "kicker": "Cash shortfall",
+     "bullets": [
+      "The gap was just short of 1% of deposits on December 30, 2026.",
+      "Heavy government borrowing is expected to keep cash tight."
+     ]
+    },
+    "6": {
+     "kicker": "Year-end yield",
+     "copy": [
+      "The 6.94% coupon 2036 government bond is the benchmark: the main bond the market tracks."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2054,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 145,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-5cf036b4282bdd3c2ff9": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2027-01-01T09:54:39+00:00",
+  "req": "build-20270101-144444-evening-2027-01-01-v5",
+  "attempt": "53121519865.1",
+  "refused_reply": [
+   {
+    "5": {
+     "bullets": [
+      "The cash shortfall was just short of 1% of deposits on December 30, 2026.",
+      "Heavy government borrowing and uneven cash in banks weighed on bonds."
+     ]
+    },
+    "6": {
+     "copy": [
+      "The 6.94% 2036 Indian government bond is the benchmark. Its yield is the return on government bonds, and it rises as prices fall."
+     ],
+     "kicker": "Year-end yield",
+     "heading": "Benchmark government bond yield ends year at 7.3040%",
+     "dek": "The main bond the market tracks recorded its second straight quarterly increase in yield."
+    }
+   },
+   {
+    "input_tokens": 1116,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 171,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
  }
 }

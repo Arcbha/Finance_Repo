@@ -1,39 +1,30 @@
 {
- "at": "2027-01-01T07:28:43+00:00",
- "req": "build-20270101-120414-evening-2027-01-01-v6",
- "attempt": "53105158196.1",
- "asked": true,
+ "at": "2027-01-01T09:27:55+00:00",
+ "req": "build-20270101-144442-evening-2027-01-01-v6",
+ "attempt": "53117948109.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
+   "second": true,
+   "open": 2,
    "blocked": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
+    5
    ],
    "fixed": [
-    "slide 2: dek, copy rewritten in the review's own words",
-    "slide 3: dek rewritten in the review's own words",
-    "slide 4: copy rewritten in the review's own words",
-    "slide 5: copy rewritten; dek rewritten in the review's own words",
-    "slide 6: dek, copy rewritten in the review's own words",
-    "slide 7: copy rewritten in the review's own words",
-    "slide 5: heading rewritten"
+    "slide 5: dek rewritten in the review's own words"
    ],
    "left": [],
-   "asked": true,
+   "asked": false,
    "retry": true,
    "seen": {
     "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
-    "02.png": "e09b037e60585656d412896225a93a48aed5473e94ffd5e480c1a04c1dcdad3b",
-    "03.png": "0663599642f314cc2661295c77bfe155ee29a205281eb175e59e1da58e5e298b",
-    "04.png": "009f79806059517f99c5fd1a1f2ee6cbd671bd541ccf34211d6c0c6ee6f32ede",
-    "05.png": "8212c0b0c5968063ae9d079ea9513cb1e65f319db4bd3d675bf47866db185e4e",
-    "06.png": "0111aa44717818037c125f31e6e3b87a417a850c72be361d3f60c30dde9f872d",
-    "07.png": "7d04dfc92a4f7efdd3f9041a476dd6d60b55c7ea6a7e92a4391621e35962f890",
+    "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
+    "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
+    "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
+    "05.png": "bcf45358dd634259ba582c3b67c1e2002c7d1cbd199d2b1bc0f1b913d9d06ec5",
+    "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
+    "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
     "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"
    },
    "pictures": []

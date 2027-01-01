@@ -5,95 +5,105 @@
       "type": "cover",
       "component": "HOOK",
       "cite": "F02",
-      "dek": "New buyers could earn more from existing bonds after their prices fell.",
+      "dek": "Bond yield is the return you earn on a government bond at its current price.",
       "picture": {
         "subject": "The Reserve Bank of India headquarters exterior, cropped to exclude signs",
         "kind": "place",
         "why": "Starts the continuous scene at the central bank."
       },
-      "title": "How far did government bond returns rise?",
-      "sub": "New buyers could earn more from existing bonds after their prices fell.",
+      "title": "How far did yields rise as RBI tightened?",
+      "sub": "Bond yield is the return you earn on a government bond at its current price.",
       "fact": "F02 | The Indian 10-year government bond yield surged 0.71 percentage points in 2026, its first and biggest rise since 2022. | Indian fixed-income investors | S01 | — | OK · values 0.71 01 02 1 10 2 2022 2026",
       "layout": "full-bleed-caption",
       "medium": "photo"
     },
     {
-      "type": "statement",
-      "text": "",
-      "reword": {
-        "dek": [
-          "explain bond yield at first use, in the sentence that uses it, or write it in plain words"
-        ]
-      },
+      "type": "clip",
       "component": "LOCK-IN",
       "cite": "F02",
       "who": "Indian fixed-income investors",
-      "dek": "Indian fixed-income investors saw the biggest annual rise in government bond yields since 2022.",
+      "dek": "Buying a government bond means lending to the government. Indian fixed-income investors saw their biggest jump in returns since 2022.",
       "block": "para",
-      "copy": [
-        "Part of the pressure came from outside India."
-      ],
       "picture": {
-        "subject": "An Indian government bond trading desk with all screens out of focus",
-        "kind": "market",
-        "why": "Moves from the central bank to the market where yields changed."
+        "subject": "A government bond certificate lying beside a stack of rupee notes on a desk",
+        "kind": "document",
+        "why": "The yield figure is a return on government borrowing, so the bond itself shows what Indian fixed-income investors hold.",
+        "medium": "Editorial illustration with muted navy and cream tones, grain texture, soft afternoon window light"
       },
       "heading": "Government bond yield rises 0.71 percentage points in 2026",
-      "fact": "F02 | The Indian 10-year government bond yield surged 0.71 percentage points in 2026, its first and biggest rise since 2022. | Indian fixed-income investors | S01 | — | OK · values 0.71 01 02 1 10 2 2022 2026",
+      "fact": "F02 | The Indian 10-year government bond yield surged 0.71 percentage points in 2026, its first and biggest rise since 2022. | Indian fixed-income investors | S01 | — | OK · values 0.71 01 02 1 10 2 2022 2026 0.75",
       "slot": "data",
       "kind": "number",
       "openLine": "Part of the pressure came from outside India.",
       "pays": "Quantifies the annual rise asked about on the cover",
       "artFact": "An Indian government bond trading desk with all screens out of focus: Moves from the central bank to the market where yields changed.",
       "layout": "split-horizontal",
-      "medium": "chart"
+      "medium": "chart",
+      "copy": [
+        "The Reserve Bank raised rates to curb inflation."
+      ],
+      "lockedCopy": {
+        "heading": "Government bond yield rises 0.71 percentage points in 2026",
+        "dek": "Buying a government bond means lending to the government. Indian fixed-income investors saw their biggest jump in returns since 2022."
+      },
+      "blockFixed": true,
+      "kicker": "Bond yield jump",
+      "art": "A single printed Indian government bond certificate with a blank emblem, lying on a dark wooden desk beside bundled rupee notes; low three-quarter angle at desk height, soft window light from the left, shadow falling across the paper, no lettering or unlabelled chart lines visible. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "Rupee notes and bond certificates on a desk",
+      "builtBy": "slide_build"
     },
     {
-      "type": "statement",
-      "text": "",
+      "type": "clip",
       "component": "REHOOK 1",
       "cite": "F05",
       "who": "Indian fixed-income investors",
-      "whoTold": true,
       "dek": "Brent tracks global crude prices, which rose after war began in February.",
       "block": "para",
-      "copy": [
-        "The oil shock mattered to bonds through India’s response to inflation."
-      ],
       "picture": {
-        "subject": "An oil tanker unloading crude at an Indian port, with no readable markings",
+        "subject": "An oil tanker at a port terminal with crude storage tanks behind it",
         "kind": "place",
-        "why": "Shows how a global oil shock reaches an importing country."
+        "why": "This is the oil itself and the docks that bring it to India, the subject of the price jump.",
+        "medium": "Photojournalistic editorial image, wide framing, warm dusk light, slight grain"
       },
       "heading": "World oil price reaches around $90 a barrel",
       "fact": "F05 | Brent crude prices jumped 47% in 2026 to around $90 per barrel after the US-Israeli war on Iran started in February. | Indian investors and consumers | S01 | — | OK · values +47% 01 05 1 2026 47% 5 90",
       "slot": "signature-follow",
       "follow": "Follow The Rupee Magazine to track oil and bond yields",
-      "line": "Follow The Rupee Magazine",
       "kind": "photo",
       "openLine": "The oil shock mattered to bonds through India’s response to inflation.",
       "pays": "Identifies the overseas oil shock that added to Indian inflation",
       "artFact": "An oil tanker unloading crude at an Indian port, with no readable markings: Shows how a global oil shock reaches an importing country.",
       "textOn": "plate",
       "layout": "full-bleed-caption",
-      "medium": "photo"
+      "medium": "photo",
+      "whoTold": true,
+      "copy": [
+        "Brent (the world oil price) jumped 47% in 2026.",
+        "Global supply fears followed the war on Iran. India is the world's third-largest crude importer."
+      ],
+      "line": "Follow The Rupee Magazine",
+      "lockedCopy": {
+        "heading": "World oil price reaches around $90 a barrel",
+        "dek": "Brent tracks global crude prices, which rose after war began in February."
+      },
+      "blockFixed": true,
+      "kicker": "Oil price jump",
+      "art": "A large crude oil tanker alongside a coastal terminal at dusk, storage tanks and cranes silhouetted in the background, warm orange light on the water, shot from a low shore angle, no markings or flags with readable symbols. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "Oil tankers and refineries",
+      "builtBy": "slide_build"
     },
     {
-      "type": "statement",
-      "text": "",
+      "type": "clip",
       "component": "BODY 1",
       "cite": "F04",
       "who": "Indian fixed-income investors",
-      "whoTold": true,
       "dek": "The final-quarter increase targeted inflation. New bonds can offer better returns, making existing fixed payments less attractive.",
       "block": "para",
-      "copy": [
-        "When existing bond prices fall, yields rise, but higher policy rates weren’t the only pressure."
-      ],
       "picture": {
-        "subject": "The central bank’s policy meeting room with no nameplates or readable screens",
+        "subject": "The Reserve Bank of India headquarters building in Mumbai seen from the street",
         "kind": "place",
-        "why": "Returns to the room where the policy response was decided."
+        "why": "The rate decision comes from the RBI itself, so the building shows the institution that raised rates.",
+        "medium": "Documentary-style photograph, clean street view, overcast soft light, muted greens and stone"
       },
       "heading": "RBI raises rates by 0.75 percentage points",
       "fact": "F04 | The Reserve Bank of India raised rates by 0.75 percentage points in the final quarter of 2026 to rein in inflation. | Indian borrowers and bond investors | S01 | — | OK · values 0.75 01 04 1 2026 4",
@@ -102,15 +112,26 @@
       "pays": "Shows how the inflation response can lower existing bond prices",
       "artFact": "The central bank’s policy meeting room with no nameplates or readable screens: Returns to the room where the policy response was decided.",
       "layout": "stack-bottom",
-      "medium": "photo"
+      "medium": "photo",
+      "whoTold": true,
+      "copy": [
+        "The RBI lends to banks at a higher repo rate, so borrowing costs rise across the country."
+      ],
+      "lockedCopy": {
+        "heading": "RBI raises rates by 0.75 percentage points",
+        "dek": "The final-quarter increase targeted inflation. New bonds can offer better returns, making existing fixed payments less attractive."
+      },
+      "blockFixed": true,
+      "kicker": "RBI rate hike",
+      "art": "A wide street-level view of a large stone central bank building with columns and a tall flagpole, pedestrians passing in the foreground, overcast soft light, neutral grey-green palette, no signs or lettering legible. No readable text, no numbers, no names, no logos.",
+      "motif": "Indian institutional buildings in soft daylight",
+      "builtBy": "slide_build"
     },
     {
-      "type": "statement",
-      "text": "",
+      "type": "clip",
       "component": "BODY 2",
       "cite": "F09",
       "who": "Indian fixed-income investors",
-      "whoTold": true,
       "dek": "Uneven cash availability and expectations of heavy government borrowing also weighed on bonds.",
       "block": "bullets",
       "picture": {
@@ -118,11 +139,6 @@
         "kind": "place",
         "why": "Shifts the scene from policy rates to cash available in the banking system."
       },
-      "bullets": [
-        "Rupee example: the banking system’s shortfall",
-        "Measured on December 30",
-        "The benchmark shows how long yields rose."
-      ],
       "heading": "Banking system’s cash shortfall nears ₹2.6 trillion",
       "fact": "F09 | The liquidity deficit was around 2.6 trillion rupees ($27.81 billion) as of December 30, 2026, just short of 1% of deposits. | Indian fixed-income investors | S01 | — | OK · values 01 09 1 1% 2.6 2026 27.81 30 9",
       "kind": "data-art",
@@ -130,59 +146,86 @@
       "pays": "Identifies the cash and borrowing pressures beyond rate hikes",
       "artFact": "An Indian bank cash-processing floor with no visible text: Shifts the scene from policy rates to cash available in the banking system.",
       "layout": "corner-stack",
-      "medium": "photo"
+      "medium": "photo",
+      "whoTold": true,
+      "bullets": [
+        "Rupee example: the banking system’s shortfall",
+        "Measured on December 30",
+        "The benchmark shows how long yields rose."
+      ],
+      "lockedCopy": {
+        "heading": "Banking system’s cash shortfall nears ₹2.6 trillion",
+        "dek": "Uneven cash availability and expectations of heavy government borrowing also weighed on bonds."
+      },
+      "blockFixed": true
     },
     {
-      "type": "statement",
-      "text": "",
+      "type": "clip",
       "component": "BODY 2",
       "cite": "F01",
       "who": "Indian fixed-income investors",
-      "whoTold": true,
       "dek": "The main bond the market tracks recorded its second straight quarterly increase in yield.",
       "block": "para",
-      "copy": [
-        "The latest rise was from the previous quarter’s close."
-      ],
       "picture": {
-        "subject": "An Indian government bond dealer monitoring an out-of-focus trading screen",
+        "subject": "A trading floor screen showing a government bond yield curve at closing time",
         "kind": "market",
-        "why": "Returns to the trading floor for the year-end evidence."
+        "why": "The yield is a market measure, so a trading screen at close shows the bond being priced.",
+        "medium": "Editorial photograph, dark room glow, teal and amber accent, slight motion blur"
       },
       "heading": "Benchmark government bond yield ends year at 7.3040%",
       "fact": "F01 | The benchmark 6.94% 2036 Indian government bond yield ended 2026 at 7.3040%, posting a second quarterly rise. | Indian fixed-income investors | S01 | — | OK · values 01 1 2026 2036 6.94% 7.3040%",
       "kind": "chart",
       "pays": "Shows that the benchmark yield rose for consecutive quarters",
       "artFact": "An Indian government bond dealer monitoring an out-of-focus trading screen: Returns to the trading floor for the year-end evidence.",
-      "layout": "split-horizontal",
-      "medium": "chart"
+      "layout": "corner-stack",
+      "medium": "chart",
+      "whoTold": true,
+      "copy": [
+        "The 6.94% 2036 Indian government bond is the benchmark. Its yield is the return on government bonds, and it rises as prices fall."
+      ],
+      "lockedCopy": {
+        "heading": "Benchmark government bond yield ends year at 7.3040%",
+        "dek": "The main bond the market tracks recorded its second straight quarterly increase in yield."
+      },
+      "blockFixed": true,
+      "kicker": "Year-end yield",
+      "art": "A close view of a trading desk monitor with a glowing line chart of rising and falling curves, blurred office behind, low evening light, teal and amber glow legible on the screen. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+      "motif": "Glowing trading screens after market close",
+      "builtBy": "slide_build"
     },
     {
-      "type": "statement",
-      "text": "",
-      "reword": {
-        "dek": [
-          "a dek sentence of 18 words (≤ 16: a child reads it in one breath)"
-        ]
-      },
+      "type": "clip",
       "component": "CLOSING",
       "cite": "F10",
       "who": "Indian fixed-income investors",
-      "whoTold": true,
-      "dek": "Indian fixed-income investors have largely factored in the expected 2027 rise in what RBI charges banks to borrow.",
+      "dek": "Watch the repo rate in 2027, the rate at which RBI lends to banks.",
       "block": "para",
       "picture": {
-        "subject": "The entrance to the RBI policy meeting room with no readable signage",
-        "kind": "place",
-        "why": "Ends at the place associated with the next rate decision."
+        "subject": "A single upward step in a series of pavers leading to a small stone platform at sunrise",
+        "kind": "literal",
+        "why": "The expected final rate rise is one more step, and the picture shows that last move ahead.",
+        "medium": "Minimalist editorial illustration, soft dawn gradient, clean negative space"
       },
-      "heading": "Analysts expect RBI’s lending rate to reach 6.25%",
+      "heading": "Analysts expect RBI’s repo rate to reach 6.25%",
       "fact": "F10 | Analysts expect the RBI to raise rates only once in 2027, which would push the terminal repo rate to 6.25%, a move that is largely priced in. | Indian fixed-income investors | S01 | — | OK · values 01 1 10 2027 6.25%",
       "kind": "sentence",
       "pays": "Shifts from the year-end yield to the policy decision that could change borrowing costs",
       "artFact": "The entrance to the RBI policy meeting room with no readable signage: Ends at the place associated with the next rate decision.",
       "layout": "stack-bottom",
-      "medium": "collage"
+      "medium": "collage",
+      "whoTold": true,
+      "copy": [
+        "Analysts expect one more rate rise in 2027. Investors think most hikes are behind them."
+      ],
+      "lockedCopy": {
+        "heading": "Analysts expect RBI’s repo rate to reach 6.25%",
+        "dek": "Watch the repo rate in 2027, the rate at which RBI lends to banks."
+      },
+      "blockFixed": true,
+      "kicker": "2027 rate outlook",
+      "art": "A path of pale stone steps rising gently toward a small round platform on a hilltop at sunrise, one final step slightly raised above the rest, soft pink and gold sky, wide empty sky above or symbols. No readable text, no numbers, no names, no logos.",
+      "motif": "Stone steps at dawn",
+      "builtBy": "slide_build"
     },
     {
       "type": "end",
@@ -190,7 +233,6 @@
       "component": "CTA",
       "cite": "F10",
       "who": "Indian fixed-income investors",
-      "whoTold": true,
       "dek": "You’ll see what the next decision means for government borrowing.",
       "picture": {
         "subject": "An Indian government bond trading desk with no readable displays",
@@ -202,7 +244,8 @@
       "follow": true,
       "cta": "You’ll see what the next decision means for government borrowing.",
       "layout": "centered-poster",
-      "medium": "chart"
+      "medium": "chart",
+      "whoTold": true
     }
   ],
   "structure": {

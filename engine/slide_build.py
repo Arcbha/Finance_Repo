@@ -999,7 +999,9 @@ def shorter_rows(n, s, check):
     def each(f, rows):
         return [{k: f(v) if k in ("value", "change", "text") and isinstance(v, str) else v for k, v in r.items()} for r in rows]
     tidy = each(lambda v: without_tail(re.sub(r"\s*\([^()]*\)", "", v)), had)
-    tries = [tidy]
+    # one word over, and the post stopped: "Some exemptions apply" is "With exemptions" (evening-2027-01-01-v3, E-721)
+    brief = each(lambda v: re.sub(r"(?i)^some (exemptions|exceptions|limits|conditions) apply$", lambda m: f"With {m[1].lower()}", tight(v)), tidy)
+    tries = [tidy, brief]
     for rows in (had, tidy):
         spare = [i for i, r in enumerate(rows) if not re.search(r"\d", " ".join(map(str, r.values()))) and not LIMITS.search(" ".join(map(str, r.values())))]
         left = rows

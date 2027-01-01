@@ -1,27 +1,26 @@
 {
   "step": "review",
-  "status": "done",
-  "problems": [],
+  "status": "failed",
+  "problems": [
+    "1 finding(s), by slide → studio/carousels/evening-2027-01-01-v6/review.json",
+    "  slide 5 · repeat: December fall in both main indices, led by bank shares told on slides [3, 5]: Slide 3 already says both main indices fell in December with bank stocks leading the weakness, and slide 5 tells it again with nothing new about December.",
+    "slides [3, 5]: December fall in both main indices, led by bank shares told twice"
+  ],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 27.8,
+      "seconds": 28.0,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/audit.txt": "01c5d087121f2e60b0c4d83652735f2a9ce01af70267774ea140136e6862ac8f"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/audit.txt": "799cf762a6d37f80d7efa0189c1318992f3625c9a19a9825840b1fcf2e4acda6"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/desk.md": "f7d80280fd6050750967c0f5cc5392b9ca6a50d7f92378cca4242d5fb97ec5ea",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/cold-read.json": "054ddf95bc70e1dce70032c10ac700a17f762db985c42ba7ddb837a11bed3673"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/desk.md": "d2edaa437c1757ef9ea489bb1505496a34c7fd5a64dc86b709eefc5043bb39bc",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/cold-read.json": "b5def140a75530f099f87f4510bff5346d9d2305a764f22938f35178b12497ad"
   },
-  "at": "2027-01-01T07:29:11+00:00",
-  "req": "build-20270101-120414-evening-2027-01-01-v6",
-  "attempt": "53105158196.1",
-  "needs_repair": [
-    "slide 5: ‘Crude prices rise as Indian markets fall in seven separate m’ — I had to guess whether crude rose in each of those seven months, only at some point in the",
-    "slide 5: ‘Crude oil prices rose amid the West Asia conflict, and overs’ — No time is given, and this follows a slide about record November buying, so I had to guess",
-    "reader score 3 < 4"
-  ]
+  "at": "2027-01-01T09:28:23+00:00",
+  "req": "build-20270101-144442-evening-2027-01-01-v6",
+  "attempt": "53117948109.1"
 }

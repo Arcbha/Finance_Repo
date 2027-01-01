@@ -1086,11 +1086,124 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2027-01-01-v3",
+   "kind": "carousel",
+   "title": "Sebi halves SME IPO minimum to ₹1 lakh",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2027-01-01-v3/01.mp4",
+     "poster": "studio/previews/carousels/evening-2027-01-01-v3/01.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v3/02.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v3/03.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v3/04.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v3/05.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v3/06.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v3/07.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v3/08.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v3/out/08.png"
+    }
+   ],
+   "caption": "A smaller IPO bid changes what you need to apply, but not whether your money stays in the offer.",
+   "rendered": "2027-01-01T09:47:31Z",
+   "created": "2027-01-01T07:02:00Z",
+   "postDate": "2027-01-01",
+   "coverOptions": {
+    "poster": "evening-2027-01-01-v3-cover",
+    "chosen": "a",
+    "why": "The cut melon shows 'halves' at phone size without explanation, and the human face makes a rule change friendly. The same melon goes on a weighing scale on slide 3, which explains listing by company value. Option c is clear too, but a viewer must first work out what the boom stands for.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Half will do",
+      "idea": "A fruit seller offers half a giant watermelon. The smallest amount you must take has been cut in two, just as Sebi cut the minimum SME IPO bid from ₹2 lakh to ₹1 lakh.",
+      "beats": "Read 'halves', see the clean cut face of the melon, then learn the old minimum in the dek.",
+      "src": "studio/posters/evening-2027-01-01-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The bar comes down",
+      "idea": "A fairground entry boom has been lowered to half the height of its post, so a small visitor can step over it. The entry limit for SME IPO bidders has come down the same way.",
+      "beats": "See the low striped boom against its tall post, read 'cuts', then learn the old minimum.",
+      "src": "studio/posters/evening-2027-01-01-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 3: ‘checked at the draft filing’ — The slide does not say what the draft filing is or who files it, so I had to guess it is a",
+    "reader score 3 < 4",
+    "desk: slide 3: Say companies must list on the SME platform, since Sebi does not list companies. Explain who files the draft."
+   ],
+   "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 1.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.4
+     }
+    },
+    "tokens": {
+     "input": 10,
+     "output": 19366,
+     "cache_read": 0,
+     "cache_write": 46535,
+     "total": 65911
+    },
+    "minutes": 2.4,
+    "failovers": 0,
+    "finished": "2027-01-01T09:47:54+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "evening-2027-01-01-v6",
    "kind": "carousel",
    "title": "Nifty 50 snaps its decade-long winning streak",
    "theme": "",
-   "audit": "PASS",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "video",
@@ -1135,7 +1248,7 @@
     }
    ],
    "caption": "A November rally wasn’t enough to save India’s winning streak, but smaller stocks had a different year.",
-   "rendered": "2027-01-01T07:28:43Z",
+   "rendered": "2027-01-01T09:27:55Z",
    "created": "2027-01-01T07:15:37Z",
    "postDate": "2027-01-01",
    "coverOptions": {
@@ -1164,14 +1277,8 @@
      }
     ]
    },
-   "state": "needs-repair",
-   "issues": [
-    "fresh reader: slide 5: ‘Crude prices rise as Indian markets fall in seven separate m’ — I had to guess whether crude rose in each of those seven months, only at some point in the",
-    "fresh reader: slide 5: ‘Crude oil prices rose amid the West Asia conflict, and overs’ — No time is given, and this follows a slide about record November buying, so I had to guess",
-    "fresh reader: reader score 3 < 4"
-   ],
    "cost": {
-    "session_pct": 2.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -1179,23 +1286,32 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 2.0,
+      "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 2.4
+      "minutes": 0.9
      }
     },
     "tokens": {
-     "input": 10,
-     "output": 18033,
+     "input": 12,
+     "output": 7566,
      "cache_read": 0,
-     "cache_write": 43582,
-     "total": 61625
+     "cache_write": 22458,
+     "total": 30036
     },
-    "minutes": 2.4,
+    "minutes": 0.9,
     "failovers": 0,
-    "finished": "2027-01-01T07:29:06+00:00",
-    "kind": "evening"
-   }
+    "finished": "2027-01-01T09:28:18+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "1 finding(s), by slide → studio/carousels/evening-2027-01-01-v6/review.json",
+    "slide 5 · repeat: December fall in both main indices, led by bank shares told on slides [3, 5]: Slide 3 already says both main indices fell in December with bank stocks leading the weakness, and slide",
+    "slides [3, 5]: December fall in both main indices, led by bank shares told twice"
+   ]
   },
   {
    "slug": "evening-2027-01-01-v2",

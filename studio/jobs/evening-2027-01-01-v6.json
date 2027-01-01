@@ -28,7 +28,7 @@
   ],
   "reader_question": "",
   "cost": {
-    "session_pct": 2.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -36,21 +36,23 @@
     ],
     "by_account": {
       "main": {
-        "session_pct": 2.0,
+        "session_pct": 1.0,
         "weekly_pct": 0.0,
-        "minutes": 2.4
+        "minutes": 0.9
       }
     },
     "tokens": {
-      "input": 10,
-      "output": 18033,
+      "input": 12,
+      "output": 7566,
       "cache_read": 0,
-      "cache_write": 43582,
-      "total": 61625
+      "cache_write": 22458,
+      "total": 30036
     },
-    "minutes": 2.4,
+    "minutes": 0.9,
     "failovers": 0,
-    "finished": "2027-01-01T07:29:06+00:00",
-    "kind": "evening"
+    "finished": "2027-01-01T09:28:18+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 2
   }
 }

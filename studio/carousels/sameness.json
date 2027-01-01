@@ -51,7 +51,8 @@
     "ornate clock tower illustration",
     "pipeline valves and gauges at sunset",
     "building photo band at the foot with torn-paper clock tower inset",
-    "trading desk with monitors, wall clock and tea cup, slide 7"
+    "trading desk with monitors, wall clock and tea cup, slide 7",
+    "framed dial gauge inset in the photo's corner"
    ],
    "concepts": [
     "dial"
@@ -614,7 +615,8 @@
     "picture band across the top over the headline and body",
     "headline, dek and body stacked above a photo foot band",
     "picture band across the top over headline, dek and body",
-    "photo band across the foot under headline, dek and body"
+    "photo band across the foot under headline, dek and body",
+    "headline and body on top, photo band across the foot"
    ],
    "concepts": [
     "block",
@@ -739,7 +741,9 @@
     "crowded trading floor under wall screens, photo across the top",
     "old exchange building with lettered sign on a wet street, foot band",
     "painted resting camel carrying a marigold mound before trading screens, top band",
-    "big screen with a falling line chart in a busy trading office, foot band"
+    "big screen with a falling line chart in a busy trading office, foot band",
+    "woman writing at a white desk in a sunlit office, top photo band",
+    "hand resting on two string-tied paper bundles on a wooden desk, top band"
    ],
    "concepts": [
     "block",
@@ -11014,7 +11018,9 @@
   },
   "E1132": {
    "name": "elderly man and clerk at an office counter",
-   "aliases": [],
+   "aliases": [
+    "clerk at an office counter serving a short queue of men, foot band"
+   ],
    "concepts": [
     "clerk",
     "counter",
@@ -13490,6 +13496,94 @@
     "project",
     "room",
     "zone"
+   ]
+  },
+  "E1323": {
+   "name": "painted seller in a straw hat hugging a giant halved watermelon, foot of cover",
+   "aliases": [],
+   "concepts": [
+    "cover",
+    "foot",
+    "giant",
+    "halv",
+    "hat",
+    "hugg",
+    "paint",
+    "seller",
+    "straw",
+    "watermelon"
+   ]
+  },
+  "E1324": {
+   "name": "giant halved watermelon on a weighing scale beside its seller, top band over a town",
+   "aliases": [
+    "halved watermelon on a weighing scale, top band"
+   ],
+   "concepts": [
+    "giant",
+    "halv",
+    "scale",
+    "seller",
+    "town",
+    "watermelon",
+    "weigh",
+    "zone"
+   ]
+  },
+  "E1325": {
+   "name": "machinist at a lathe in a workshop, top photo band",
+   "aliases": [],
+   "concepts": [
+    "lathe",
+    "machinist",
+    "photo",
+    "workshop",
+    "zone"
+   ]
+  },
+  "E1326": {
+   "name": "man walking through an open iron factory gate, top band",
+   "aliases": [],
+   "concepts": [
+    "factory",
+    "figure",
+    "gate",
+    "iron",
+    "open",
+    "through",
+    "walk",
+    "zone"
+   ]
+  },
+  "E1327": {
+   "name": "open cloth market stalls with shoppers",
+   "aliases": [],
+   "concepts": [
+    "cloth",
+    "market",
+    "open",
+    "shopper",
+    "stall"
+   ]
+  },
+  "E1328": {
+   "name": "factory chimney over tiled-roof sheds",
+   "aliases": [],
+   "concepts": [
+    "chimney",
+    "factory",
+    "shed",
+    "tiled-roof"
+   ]
+  },
+  "E1329": {
+   "name": "multi-storey office block along a street",
+   "aliases": [],
+   "concepts": [
+    "block",
+    "multi-storey",
+    "office",
+    "street"
    ]
   }
  },
@@ -16549,6 +16643,43 @@
     "dim meeting room with a projected bar chart, top band",
     "dark room with a glowing data screen, top band over headline",
     "follow slide with brand lockup and plain headline"
+   ]
+  },
+  "evening-2027-01-01-v3": {
+   "elements": [
+    "E1323",
+    "E1025",
+    "E041",
+    "E1324",
+    "E039",
+    "E1132",
+    "E1325",
+    "E003",
+    "E1326",
+    "E1018",
+    "E1327",
+    "E1328",
+    "E1329",
+    "E007"
+   ],
+   "phrases": [
+    "painted seller in a straw hat hugging a giant halved watermelon, foot of cover",
+    "cover headline and dek stacked above a single large object on a plain ground",
+    "woman writing at a white desk in a sunlit office, top photo band",
+    "giant halved watermelon on a weighing scale beside its seller, top band over a town",
+    "hand resting on two string-tied paper bundles on a wooden desk, top band",
+    "headline and body on top, photo band across the foot",
+    "clerk at an office counter serving a short queue of men, foot band",
+    "machinist at a lathe in a workshop, top photo band",
+    "framed dial gauge inset in the photo's corner",
+    "photo band across the top over headline and body",
+    "man walking through an open iron factory gate, top band",
+    "two-row data list with labels, large values and thin rules",
+    "halved watermelon on a weighing scale, top band",
+    "open cloth market stalls with shoppers",
+    "factory chimney over tiled-roof sheds",
+    "multi-storey office block along a street",
+    "sun disc on a horizon"
    ]
   }
  }

@@ -95,6 +95,12 @@ def unexplained(slides):
         public = " ".join(grammar.words_of(s))
         for term, meaning in TERMS.items():
             hit = re.search(term, public, re.IGNORECASE)
+            # the cover may use a trade word bare, as the gate "Jargon explained" has it; the first slide after it explains it. "explain bonds
+            # at first use" on the plan's cover line, which the cover call writes again, stopped evening-2027-01-01-v5 (E-720). The Fed is
+            # never bare: the cover says "the US central bank"
+            bare = n == 1 < len(slides) and hit and term != r"\b(?:the fed|federal reserve)\b"
+            if bare and not re.search(meaning, public, re.IGNORECASE):
+                continue
             if hit and term not in seen:
                 seen.add(term)
                 # "The yield (the return at the current price) on government bonds": what the bonds pay and who borrows stand in one breath, and a

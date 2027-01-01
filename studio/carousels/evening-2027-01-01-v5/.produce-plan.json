@@ -1,26 +1,22 @@
 {
   "step": "plan",
-  "status": "failed",
-  "problems": [
-    "✗ Edition copy: slide 1: explain bonds at first use",
-    "✗ Script rulebook: rulebook: the `HOOK` sentence isn't in the narration word for word: “How far did yields rise as RBI tightened?”",
-    "FLAG regression: plan 2 calls vs median 1 of 10 comparable editions"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "sol",
-      "seconds": 80.5,
-      "rc": 1
+      "seconds": 19.6,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/facts.json": "94289cebf0cdce1eb27f5f9be0d65ff760fa76f2a05e00332ebf3079fe03ca6c"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/carousel.json": "6be3d5cc5b717dba9ad3b5e8a62c7de845faa68183ca3797204465e689ad93bb",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/carousel.json": "58bd4f2921b7f12d008c0117233e3acda6bc98b4690797d69794b902a2890d6c",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/notes.md": "250d5037389369e1d5618735016727c3d2e763e028192386a381223c28ed90f2"
   },
-  "at": "2027-01-01T07:10:44+00:00",
-  "req": "build-20270101-120413-evening-2027-01-01-v5",
-  "attempt": "53104488383.1"
+  "at": "2027-01-01T09:54:02+00:00",
+  "req": "build-20270101-144444-evening-2027-01-01-v5",
+  "attempt": "53121519865.1"
 }

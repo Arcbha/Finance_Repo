@@ -17,3 +17,14 @@
 | F13 | Under the India-Australia ECTA's sixth tranche from 1 January 2027, the combined duty on eligible Australian wine priced at $5 or more but below $15 per 750 ml bottle declines to 70% from 75%, and on wine priced at $15 or more falls to 45% from 50%. | Importers and buyers of Australian wine | S01 | — | OK |
 
 - S01 — https://www.livemint.com/economy/scheduled-tariff-concessions-under-uk-australia-and-nz-trade-pacts-take-effect-from-january-1-alcohol-cars-in-focus-11798728180475.html
+
+## Structure
+
+HOOK: Which imports could get cheaper in India?
+LOCK-IN (proof): The whisky rate adds up from separate charges.
+BODY 1 — slides 3 — insight: The basic levy is only part of the tax charged at the border.
+REHOOK 1: For wine, the bottle price decides the rate.
+BODY 2 — slides 5, 6 — insight: Wine qualifies by price, while the car quota limits how many vehicles can get a lower rate.
+CLOSING: From 1 January 2027, watch whether eligible honey gets cheaper in shops as import tax falls.
+CTA: Follow The Rupee Magazine for where import tax savings go.
+4S: subject ✓ · stakes ✓ · simple ✓ · superclear ✓

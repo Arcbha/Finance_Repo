@@ -1,26 +1,22 @@
 {
   "step": "plan",
-  "status": "failed",
-  "problems": [
-    "✗ slide 1: ‘Customs duty is a tax on goods brought into a country.’ is a standalone definition — explain customs duty by what it did in this story, or write the plain words instead",
-    "✗ house style: deep: rupeeMaths text must be printed word for word on the slide it names, with ₹",
-    "FLAG regression: plan 2 calls vs median 1 of 10 comparable editions"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "sol",
-      "seconds": 79.0,
-      "rc": 1
+      "seconds": 6.1,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/facts.json": "a40803801ede8eb687b380eb4e68b7820ee17bada592aed560f320510197832c"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/carousel.json": null,
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/notes.md": "384feb95bab6d25e5e44907203df93634935c11f02df9a6e18f13ab53631838a"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/carousel.json": "6d177c3d92a5bf70482153fbee4d03dc6361779ef7b05b4126ea14851bc3b69e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/notes.md": "fadf0a368ed8798524881959522ab7fc8e2f64e8da86b090fd9447b838ccacd1"
   },
-  "at": "2027-01-01T07:37:25+00:00",
-  "req": "build-20270101-120415-evening-2027-01-01-v7",
-  "attempt": "53107174833.1"
+  "at": "2027-01-01T10:01:32+00:00",
+  "req": "build-20270101-144445-evening-2027-01-01-v7",
+  "attempt": "53122185771.1"
 }

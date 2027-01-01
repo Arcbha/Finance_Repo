@@ -23,3 +23,37 @@ Why: Slide 5 matches F10; clearer wording ties the year, crude prices and sellin
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2027-01-01T09:25:45+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 434a484b3a3eae89
+
+
+Why: Slide 5 matches F10, and the added December line helps readers place one of the seven months.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
+
+## Final · combined review (2027-01-01T09:27:05+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: c4e7428f278b4ad8
+
+- Fix slide 5: Keep the first dek sentence. Rewrite the second to give December's bank-share weakness.
+
+Why: Slide 5 lets readers pin December's fall on oil and conflict, though the pack points to bank stocks.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 2 fixes
+
+## Final · combined review (2027-01-01T09:28:23+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: f153519cd7f0b7e1
+
+
+Why: Figures and dates hold, and the rewritten dek settles the last review's request.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
