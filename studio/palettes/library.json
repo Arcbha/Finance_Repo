@@ -1030,7 +1030,12 @@
     "Coolors: Trending"
    ],
    "likes": "23.3K",
-   "used_by": [],
+   "used_by": [
+    {
+     "slug": "evening-2027-01-02-v9",
+     "date": "2027-01-02"
+    }
+   ],
    "last_trending": "2027-01-01",
    "source": {
     "name": "Coolors",
@@ -3945,6 +3950,10 @@
     {
      "slug": "evening-2026-12-27-v7",
      "date": "2026-12-27"
+    },
+    {
+     "slug": "evening-2027-01-02-v9",
+     "date": "2027-01-02"
     }
    ],
    "source": {

@@ -1,0 +1,272 @@
+{
+ "facts-5ed76dfe968a411aa938": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T17:01:19+00:00",
+  "req": "build-20270101-210123-evening-2027-01-02-v9",
+  "attempt": "53169143248.1",
+  "reply": {
+   "id": "88721937-31ac-471c-ab93-c1276fdf6579",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"Syncom Formulations (India) shares surged nearly 10% in intraday trade on 1 January 2027, touching a high of ₹31.68 apiece.\", \"who\": \"Retail investors tracking the small-cap pharma stock\", \"why\": \"Strong Q2FY27 earnings support investor sentiment\", \"background\": \"Syncom Formulations (India) is a generic pharmaceutical player listed in the small-cap pharma space.\", \"compare\": \"A sharp rebound after a two-session losing streak\", \"sources\": [\"S01\"]}, {\"id\": \"F02\", \"text\": \"Syncom Formulations (India) revenue from operations rose 13.23% year-on-year to ₹142.14 crore in Q2FY27, compared with ₹121.72 crore in the corresponding quarter of the previous financial year.\", \"who\": \"Investors in Syncom Formulations (India)\", \"why\": \"Growth in revenue and profitability during the September quarter of FY27\", \"background\": \"The figures are from the company's consolidated results for the September quarter of FY27.\", \"compare\": \"₹121.72 crore in Q2FY26\", \"sources\": [\"S01\"]}, {\"id\": \"F03\", \"text\": \"Syncom Formulations (India) net profit rose 60.54% year-on-year to ₹26.65 crore in Q2FY27, against ₹16.60 crore in Q2FY26.\", \"who\": \"Investors in Syncom Formulations (India)\", \"why\": \"Improvement in profitability during the September quarter of FY27\", \"background\": \"The figures are from the company's consolidated results for the September quarter of FY27.\", \"compare\": \"₹16.60 crore in Q2FY26\", \"sources\": [\"S01\"]}, {\"id\": \"F04\", \"text\": \"Syncom Formulations (India) operating profit increased 73.53% to ₹31.93 crore in Q2FY27 from ₹18.40 crore a year earlier.\", \"who\": \"Investors in Syncom Formulations (India)\", \"why\": \"Operating profit registered a strong improvement in the September quarter of FY27\", \"background\": \"The figures are from the company's consolidated results for the September quarter of FY27.\", \"compare\": \"₹18.40 crore a year earlier\", \"sources\": [\"S01\"]}, {\"id\": \"F05\", \"text\": \"Syncom Formulations (India) net profit margin expanded to 18.7% in Q2FY27 from 13.6% in the corresponding quarter last year.\", \"who\": \"Investors in Syncom Formulations (India)\", \"why\": \"Better margin performance alongside revenue growth\", \"background\": \"The margin figures are from the company's consolidated results for the September quarter of FY27.\", \"compare\": \"13.6% in the corresponding quarter last year\", \"sources\": [\"S01\"]}, {\"id\": \"F06\", \"text\": \"Syncom Formulations (India) consolidated revenue from operations for the first half of FY27 stood at ₹267.67 crore, compared with ₹238.62 crore in the corresponding period last year.\", \"who\": \"Investors in Syncom Formulations (India)\", \"why\": \"Growth in revenue during the first half of FY27\", \"background\": \"The figures are from the company's consolidated results for the first half of FY27.\", \"compare\": \"₹238.62 crore in the corresponding period last year\", \"sources\": [\"S01\"]}, {\"id\": \"F07\", \"text\": \"Syncom Formulations (India) touched a 52-week high of ₹32.60 on 29 December 2026.\", \"who\": \"Investors tracking Syncom Formulations (India)\", \"why\": \"Strong buying interest witnessed in the counter\", \"background\": \"The 52-week high reflects the buying interest in the small-cap pharma stock.\", \"compare\": \"A 52-week high level\", \"sources\": [\"S01\"]}, {\"id\": \"F08\", \"text\": \"Syncom Formulations (India) stock had gained more than 100% over the preceding year, making it a multibagger for investors during the period.\", \"who\": \"Investors in Syncom Formulations (India)\", \"why\": \"Strong buying interest over the past year\", \"background\": \"The stock is one of the notable performers in the small-cap pharma space.\", \"compare\": \"More than 100% gain over the preceding year\", \"sources\": [\"S01\"]}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1058,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 975,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-d4f96f909c4369f49f65": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T17:01:27+00:00",
+  "req": "build-20270101-210123-evening-2027-01-02-v9",
+  "attempt": "53169143248.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\":\"F01\",\"why\":\"Sizes the rebound and separates the intraday price from the close.\"},\n    {\"key\":\"F02\",\"why\":\"Shows how much operating revenue grew compared with the same quarter a year earlier.\"},\n    {\"key\":\"F09\",\"why\":\"Confirms that profitability improved alongside revenue.\"},\n    {\"key\":\"F07\",\"why\":\"Gives you a recent peak to compare with the rebound.\"},\n    {\"key\":\"F08\",\"why\":\"Puts the latest swing in the context of a much longer rally.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"Why did Syncom Formulations (India) shares jump?\",\n    \"LOCK-IN\":{\"type\":\"proof\",\"text\":\"Syncom Formulations (India) rose nearly 10% versus its previous close during trade on 1 January 2027.\"},\n    \"BODY 1\":{\"slides\":[4],\"insight\":\"Better sales can improve earnings expectations and make buyers willing to pay more.\"},\n    \"REHOOK 1\":\"The earnings give you a reason buyers may have returned.\",\n    \"BODY 2\":{\"slides\":[5,6],\"insight\":\"Profitability improved too, but stronger results don’t tell you how much buyers will pay.\"},\n    \"CLOSING\":\"The next results will show whether profitability kept improving.\",\n    \"CTA\":\"Follow The Rupee Magazine for the next pharma earnings update.\"\n  },\n  \"slides\": [\n    {\n      \"n\":1,\"component\":\"HOOK\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"Why did Syncom Formulations (India) shares jump?\",\n      \"dek\":\"Better earnings helped support demand for the generic medicine maker’s stock.\",\n      \"block\":\"para\",\"copy\":[\"The price you saw during trade wasn’t necessarily the closing price.\"],\n      \"picture\":{\"subject\":\"Generic tablets in an unmarked blister pack\",\"kind\":\"product\",\"why\":\"Shows what the company makes without putting a brand on the pack.\"}\n    },\n    {\n      \"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"Syncom Formulations (India) rebounds in Friday trade\",\n      \"dek\":\"Syncom Formulations (India) rose nearly 10% versus its previous close during trade on 1 January 2027.\",\n      \"block\":\"para\",\"copy\":[\"Price example: At the session high, one share cost ₹31.68. The rebound followed a losing streak.\"],\n      \"picture\":{\"subject\":\"An unlabelled intraday chart of Syncom Formulations (India) shares\",\"kind\":\"market\",\"why\":\"Shows the session peak without presenting it as the close.\"},\n      \"kind\":\"number\",\n      \"openLine\":\"The rebound followed a losing streak.\",\n      \"pays\":\"Puts a size and a date on the jump.\"\n    },\n    {\n      \"n\":3,\"component\":\"REHOOK 1\",\"cite\":\"F01\",\"who\":\"its shareholders\",\n      \"heading\":\"Syncom Formulations (India) breaks a losing streak\",\n      \"dek\":\"Its shareholders saw their holdings recover some value during trade after two sessions of losses.\",\n      \"block\":\"para\",\"copy\":[\"The earnings give you a reason buyers may have returned.\"],\n      \"picture\":{\"subject\":\"A spring released after being pressed down\",\"kind\":\"metaphor\",\"why\":\"Makes the reversal after consecutive losses easy to picture.\"},\n      \"kind\":\"sentence\",\n      \"openLine\":\"The earnings give you a reason buyers may have returned.\",\n      \"pays\":\"Shows the price direction before Friday’s rebound.\"\n    },\n    {\n      \"n\":4,\"component\":\"BODY 1\",\"cite\":\"F02\",\"who\":\"\",\n      \"heading\":\"Syncom Formulations (India) lifts operating revenue\",\n      \"dek\":\"Sales from regular business rose 13.23% from a year earlier in the September quarter of FY27.\",\n      \"block\":\"rows\",\"rows\":[\n        {\"name\":\"September quarter\",\"value\":\"₹142.14 crore\"},\n        {\"name\":\"Same quarter a year earlier\",\"value\":\"₹121.72 crore\"}\n      ],\n      \"picture\":{\"subject\":\"Unmarked blister packs moving along a medicine packaging line\",\"kind\":\"product\",\"why\":\"Connects operating revenue to the company’s regular business.\"},\n      \"kind\":\"chart\",\n      \"openLine\":\"\",\n      \"pays\":\"Shows the sales growth behind the stronger earnings.\"\n    },\n    {\n      \"n\":5,\"component\":\"BODY 2\",\"cite\":\"F09\",\"who\":\"\",\n      \"heading\":\"Syncom Formulations (India) improves profitability\",\n      \"dek\":\"The September results showed the business became more profitable as sales grew.\",\n      \"block\":\"para\",\"copy\":[\"Better earnings can make buyers bid higher. Even then, a stock can stay below its earlier peak.\"],\n      \"picture\":{\"subject\":\"Generic medicines in plain cartons ready for dispatch\",\"kind\":\"product\",\"why\":\"Keeps the earnings discussion tied to the medicine business.\"},\n      \"kind\":\"answer\",\n      \"openLine\":\"Even then, a stock can stay below its earlier peak.\",\n      \"pays\":\"Shows that the improvement went beyond sales.\"\n    },\n    {\n      \"n\":6,\"component\":\"BODY 2\",\"cite\":\"F07\",\"who\":\"\",\n      \"heading\":\"Syncom Formulations (India) hit ₹32.60 in December\",\n      \"dek\":\"Strong buying took the stock to a 52-week high on 29 December 2026.\",\n      \"block\":\"para\",\"copy\":[\"Friday’s rebound stopped short of the December peak.\"],\n      \"picture\":{\"subject\":\"An unlabelled share-price chart showing the December peak and Friday rebound\",\"kind\":\"market\",\"why\":\"Lets you see that the rebound did not set a new high.\"},\n      \"kind\":\"data-art\",\n      \"pays\":\"Identifies the earlier peak Friday’s rally didn’t reach.\"\n    },\n    {\n      \"n\":7,\"component\":\"CLOSING\",\"cite\":\"F08\",\"who\":\"\",\n      \"heading\":\"Syncom Formulations (India) more than doubled over the preceding year\",\n      \"dek\":\"The next results will show whether profitability kept improving.\",\n      \"block\":\"para\",\"copy\":[\"The stock gained more than 100% over the preceding year, before Friday’s rebound.\"],\n      \"picture\":{\"subject\":\"An unlabelled year-long chart of Syncom Formulations (India) shares\",\"kind\":\"market\",\"why\":\"Shows the longer price trend behind the latest move.\"},\n      \"kind\":\"chart\",\n      \"pays\":\"Puts the recent peak in the context of a longer rise.\"\n    },\n    {\n      \"n\":8,\"component\":\"CTA\",\"cite\":\"F09\",\"who\":\"\",\n      \"heading\":\"Syncom Formulations (India) reports stronger results\",\n      \"dek\":\"You’ll see how pharma sales and profitability change as new results come in.\",\n      \"picture\":{\"subject\":\"Plain blister packs of generic tablets\",\"kind\":\"product\",\"why\":\"Keeps the follow slide on the same pharma story.\"}\n    }\n  ],\n  \"follow\": {\n    \"slide3\":\"Follow The Rupee Magazine to connect pharma earnings with share prices.\",\n    \"last\":\"Follow The Rupee Magazine for the next pharma earnings update.\"\n  },\n  \"caption\":\"Syncom Formulations (India) shares bounced on Friday, but the price still fell short of December’s peak.\",\n  \"deep\": {\n    \"lens\":\"sector\",\n    \"shape\":\"zoom\",\n    \"shapeWhy\":\"The post starts with the share-price rebound, then zooms into the earnings and the earlier peak.\",\n    \"companies\":[\"Syncom Formulations (India)\"],\n    \"effect\":{\"slide\":5,\"text\":\"The September results showed the business became more profitable as sales grew.\"},\n    \"insight\":{\"line\":\"The price you saw during trade wasn’t necessarily the closing price.\",\"slide\":2},\n    \"dinnerNumber\":{\"text\":\"nearly 10%\",\"slide\":2},\n    \"rupeeMaths\":{\"text\":\"At the session high, one share cost ₹31.68.\",\"slide\":2},\n    \"screenshot\":{\"slide\":2,\"why\":\"It names the company, dates the move and gives both the comparison base and the intraday price.\"}\n  }\n}"
+ },
+ "plan-50cc40fe66ca9500b467": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T17:02:17+00:00",
+  "req": "build-20270101-210123-evening-2027-01-02-v9",
+  "attempt": "53169143248.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 3,\n      \"component\": \"REHOOK 1\",\n      \"cite\": \"F01\",\n      \"who\": \"its shareholders\",\n      \"heading\": \"Syncom Formulations (India) shares surged during Friday trade\",\n      \"dek\": \"Its shareholders saw their holdings recover some value after two sessions of losses.\",\n      \"block\": \"para\",\n      \"copy\": [\"The earnings give you a reason buyers may have returned.\"],\n      \"picture\": {\n        \"subject\": \"A spring released after being pressed down\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Makes the reversal after consecutive losses easy to picture.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"The earnings give you a reason buyers may have returned.\",\n      \"pays\": \"Shows the price direction before Friday’s rebound.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F02\",\n      \"who\": \"its shareholders\",\n      \"heading\": \"Syncom Formulations (India) lifts operating revenue\",\n      \"dek\": \"Sales rose 13.23% year on year in the September quarter of FY27. Sales alone don’t tell you whether profitability improved.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"September quarter\", \"value\": \"₹142.14 crore\"},\n        {\"name\": \"Same quarter a year earlier\", \"value\": \"₹121.72 crore\"}\n      ],\n      \"picture\": {\n        \"subject\": \"Unmarked blister packs moving along a medicine packaging line\",\n        \"kind\": \"product\",\n        \"why\": \"Connects operating revenue to the company’s regular business.\"\n      },\n      \"kind\": \"chart\",\n      \"openLine\": \"Sales alone don’t tell you whether profitability improved.\",\n      \"pays\": \"Shows the sales growth behind the stronger earnings.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F09\",\n      \"who\": \"its shareholders\",\n      \"heading\": \"Syncom Formulations (India) improves profitability\",\n      \"dek\": \"The September results showed the business became more profitable as sales grew.\",\n      \"block\": \"para\",\n      \"copy\": [\"Better earnings can make buyers bid higher. Even then, a stock can stay below its earlier peak.\"],\n      \"picture\": {\n        \"subject\": \"Generic medicines in plain cartons ready for dispatch\",\n        \"kind\": \"product\",\n        \"why\": \"Keeps the earnings discussion tied to the medicine business.\"\n      },\n      \"kind\": \"answer\",\n      \"openLine\": \"Even then, a stock can stay below its earlier peak.\",\n      \"pays\": \"Confirms that profitability improved alongside sales.\",\n      \"whoTold\": true\n    }\n  ]\n}"
+ },
+ "slides-c38d7f664cd047da1a9f": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T17:02:46+00:00",
+  "req": "build-20270101-210123-evening-2027-01-02-v9",
+  "attempt": "53169143248.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "statement",
+     "kicker": "Friday rebound",
+     "heading": "Syncom Formulations (India) rebounds in Friday trade",
+     "dek": "Syncom Formulations (India) rose nearly 10% versus its previous close during trade on 1 January 2027.",
+     "block": "para",
+     "copy": [
+      "The stock touched ₹31.68 during the session.",
+      "A two-session losing streak came before it."
+     ],
+     "picture": {
+      "subject": "a generic pharma tablet production line",
+      "kind": "product",
+      "why": "Syncom is a small-cap generic pharma maker; the production line is the company's real business.",
+      "medium": "digital collage, deep teal ground with warm amber light, flat graphic shadows, no lettering"
+     },
+     "art": "Rows of white generic pharmaceutical tablets rolling along a stainless steel factory line, close low angle, warm amber overhead light cutting across a deep teal steel floor, shallow depth of field, no labels or logos",
+     "motif": "steel and teal with amber light",
+     "answers": {
+      "what": "Syncom Formulations (India) traded nearly 10% higher versus its previous close on 1 January 2027 and touched ₹31.68",
+      "why": null,
+      "care": "Shareholders saw the stock recover value in intraday trade",
+      "compared_with": "the previous close",
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "diagonal",
+     "kicker": "Holdings recover",
+     "heading": "Syncom Formulations (India) shares surged during Friday trade",
+     "dek": "Its shareholders saw their holdings recover some value after two sessions of losses.",
+     "block": "para",
+     "copy": [
+      "A sharp rebound followed a two-session losing streak.",
+      "Shareholders' holdings were worth more during the session."
+     ],
+     "picture": {
+      "subject": "a pharma packing hall with boxes on a conveyor",
+      "kind": "place",
+      "why": "It shows the company's own pharmaceutical operation, which is what shareholders own a share of.",
+      "medium": "digital collage, deep teal ground with warm amber light, flat graphic shadows, no lettering"
+     },
+     "art": "A clean pharmaceutical packing hall, white medicine cartons moving along a conveyor toward a stainless steel packing machine, diagonal over-the-shoulder angle, warm amber ceiling lights reflected on a deep teal floor, no text on any surface",
+     "motif": "steel and teal with amber light",
+     "answers": {
+      "what": "Syncom Formulations (India) shares surged in Friday trade, touching ₹31.68 intraday",
+      "why": null,
+      "care": "Shareholders' holdings recovered some value after two sessions of losses",
+      "compared_with": "two sessions of losses before Friday",
+      "fact": "F01"
+     }
+    },
+    "4": {
+     "layout": "magazine-columns",
+     "kicker": "September quarter sales",
+     "heading": "Syncom Formulations (India) lifts operating revenue",
+     "dek": "Sales rose 13.23% year on year in the September quarter of FY27. Sales alone don’t tell you whether profitability improved.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Revenue from operations, September quarter of FY27",
+       "value": "₹142.14 crore",
+       "change": "vs ₹121.72 crore a year earlier"
+      }
+     ],
+     "picture": {
+      "subject": "a tablet blister-packing machine",
+      "kind": "product",
+      "why": "Revenue comes from selling tablets; the machine that packs them is the revenue in real form.",
+      "medium": "digital collage, deep teal ground with warm amber light, flat graphic shadows, no lettering"
+     },
+     "art": "Close view of a tablet blister-packing machine sealing foil over tablets on a stainless steel roller, warm amber side light, deep teal factory background, sharp product detail, no printed words or logos",
+     "motif": "steel and teal with amber light",
+     "answers": {
+      "what": "Syncom Formulations (India) revenue from operations rose 13.23% year on year in the September quarter of FY27",
+      "why": "Growth in revenue and profitability in the September quarter of FY27",
+      "care": "A reader can see sales growth, while profit still needs checking in the results",
+      "compared_with": "₹121.72 crore in the same quarter a year earlier",
+      "fact": "F02"
+     }
+    },
+    "5": {
+     "layout": "split-horizontal",
+     "kicker": "Profit lifted",
+     "heading": "Syncom Formulations (India) improves profitability",
+     "dek": "The September results showed the business became more profitable as sales grew.",
+     "block": "para",
+     "copy": [
+      "The company reported growth in revenue and profitability in the September quarter of FY27.",
+      "The company's results were consolidated."
+     ],
+     "picture": {
+      "subject": "a pharma factory floor with two operators at a filling machine",
+      "kind": "place",
+      "why": "It shows the September quarter's sales and profit being made, in the plant that produced them.",
+      "medium": "digital collage, deep teal ground with warm amber light, flat graphic shadows, no lettering"
+     },
+     "art": "Two workers in white coats at a stainless steel tablet filling machine inside a bright generic pharma plant, wide horizontal composition, warm amber overhead light on a deep teal floor, no readable text on clothing or machines",
+     "motif": "steel and teal with amber light",
+     "answers": {
+      "what": "Syncom Formulations (India) reported growth in revenue and profitability in the September quarter of FY27",
+      "why": null,
+      "care": "A reader learns sales growth came with better profitability, not sales alone",
+      "compared_with": null,
+      "fact": "F09"
+     }
+    },
+    "6": {
+     "layout": "inset-zoom",
+     "kicker": "December peak",
+     "heading": "Syncom Formulations (India) hit ₹32.60 in December",
+     "dek": "Strong buying took the stock to a 52-week high on 29 December 2026.",
+     "block": "para",
+     "copy": [
+      "That was the stock's highest level in 52 weeks.",
+      "Strong buying interest pushed the small-cap pharma stock to that high."
+     ],
+     "picture": {
+      "subject": "a pharma warehouse aisle stacked with medicine cartons",
+      "kind": "place",
+      "why": "Buying interest in the stock rests on the company's medicine stock; the warehouse is the real thing.",
+      "medium": "digital collage, deep teal ground with warm amber light, flat graphic shadows, no lettering"
+     },
+     "art": "Long warehouse aisle with tall stacks of plain white medicine cartons on pallets, low centred perspective, warm amber strip lights along the ceiling, deep teal floor and shadows, no printed labels or logos",
+     "motif": "steel and teal with amber light",
+     "answers": {
+      "what": "Syncom Formulations (India) touched a 52-week high of ₹32.60 on 29 December 2026",
+      "why": "Strong buying interest in the stock",
+      "care": "A reader sees how far the stock had climbed within a year",
+      "compared_with": "a 52-week high level",
+      "fact": "F07"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Year of gains",
+     "heading": "Syncom Formulations (India) more than doubled over the preceding year",
+     "dek": "The next results will show whether profitability kept improving.",
+     "block": "para",
+     "copy": [
+      "The stock gained more than 100% over the preceding year, making it a multibagger."
+     ],
+     "picture": {
+      "subject": "a finished generic medicine bottle coming off a filling line",
+      "kind": "product",
+      "why": "The medicine bottles are what the company sells; the year's gain hangs on that business.",
+      "medium": "digital collage, deep teal ground with warm amber light, flat graphic shadows, no lettering"
+     },
+     "art": "A single amber glass medicine bottle with a plain white cap emerging from a stainless steel filling line, centred product shot, warm amber rim light, deep teal ground, crisp shadow, no label or text on the bottle",
+     "motif": "steel and teal with amber light",
+     "answers": {
+      "what": "Syncom Formulations (India) stock gained more than 100% over the preceding year, a multibagger for investors",
+      "why": null,
+      "care": "A reader sees the size of the past year's gain and that the next results carry it",
+      "compared_with": "more than 100% gain over the preceding year",
+      "fact": "F08"
+     }
+    }
+   },
+   {
+    "input_tokens": 2074,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2035,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-90394d9b7c6894f567ec": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T17:03:02+00:00",
+  "req": "build-20270101-210123-evening-2027-01-02-v9",
+  "attempt": "53169143248.1",
+  "reply": [
+   {
+    "3": {
+     "copy": [
+      "By 1 January, the day's high reached ₹31.68 a share.",
+      "That is where the rebound carried the price."
+     ]
+    }
+   },
+   {
+    "input_tokens": 635,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 39,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-b5f945affdaa53f7fa8f": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2027-01-01T17:03:23+00:00",
+  "req": "build-20270101-210123-evening-2027-01-02-v9",
+  "attempt": "53169143248.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A sharp one-day jump of nearly 10% in a small medicine maker, near its 52-week high: springy, bright and clean.\",\"news\":\"Syncom Formulations (India) rose nearly 10% intraday on 1 January 2027 to a high of ₹31.68; September-quarter revenue and profitability grew.\",\"brand\":\"Editor bookmarks 20261128-191440-shots-42 (ribbon dancer on a pale field) and 20261130-173110-shots-04 (one glossy object on one flat colour).\",\"sector\":\"Pharma: pistachio field as a fresh pharmacy green, with a coral capsule as the single hot object.\",\"moment\":\"Evening edition on a Saturday, told in clear studio daylight with no dusk and no trading screens.\",\"hook_word\":\"'jumps' in deep leaf green on pistachio, about 5.8:1; the rest of the claim in green-black ink, about 12:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0035\",\"p0464\"],\"how\":\"p0035: the leaf tint DDE5B6 is made fresher and more saturated as D6E8A6, and its browns are dropped. p0464: the coral FA5C5C is warmed and deepened to F0604D for object paint only. Deep leaf green and green-black ink are added for type.\"},\"theme\":\"pistachio-coral-spring\",\"accent\":\"#F0604D\",\"accent_text\":\"#17603A\",\"accent_hi\":\"#2E8B57\",\"counter\":\"#17603A\",\"counter_text\":\"#17603A\",\"counter_hi\":\"#2E8B57\",\"gain\":\"#17603A\",\"loss\":\"#B3261E\",\"ground\":[\"#FAFCF7\",\"#EAF3D2\",\"#E9EEF0\"],\"base\":\"#FAFCF7\",\"type\":\"#14261D\",\"type_soft\":\"#445247\",\"scrim\":\"rgba(250,252,247,0.92)\",\"hairline\":\"rgba(20,38,29,0.16)\",\"roles\":{\"pistachio\":{\"hex\":\"#D6E8A6\",\"role\":\"Cover field for both options; a flat, calm ground under the type.\"},\"coral\":{\"hex\":\"#F0604D\",\"role\":\"Object paint only: the capsule, the ribbon and the carton trim. Never used for text.\"},\"leaf\":{\"hex\":\"#17603A\",\"role\":\"The tension word, rises and key figures as text.\"},\"brick\":{\"hex\":\"#B3261E\",\"role\":\"Falls as text only, if slide 3 mentions the earlier losses.\"}},\"chromeColors\":{\"swipe\":\"#14261D\",\"wordmark\":\"#14261D\",\"date\":\"#14261D\",\"note\":\"Ink chrome on every slide, with no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#FAFCF7\",\"#EAF3D2\"],\"type\":\"#14261D\",\"type_soft\":\"#445247\",\"accent_role\":\"17603A for rises and key figures\",\"counter_role\":\"B3261E for falls\",\"hairline\":\"rgba(20,38,29,0.16)\"},\"seedream\":\"Flat contemporary editorial illustration, smooth rounded shapes, fine confident contour lines, subtle paper grain, pistachio green field, coral and deep leaf green with small white accents, generous empty space, no text, no letters, no logos\",\"seedream_c\":\"Real studio product photograph, seamless pistachio green backdrop, soft daylight from the left, one soft contact shadow, glossy coral and white object, crisp detail, generous empty space, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#D6E8A6\",\"accent\":\"#F0604D\"},\"note\":\"Both covers: pistachio field, coral object, ink type, leaf-green tension word.\"},\"2\":{\"palette\":{\"ground\":\"#FAFCF7\",\"accent\":\"#17603A\"}},\"3\":{\"palette\":{\"ground\":\"#EAF3D2\",\"accent\":\"#17603A\"},\"note\":\"The cover object returns here in a new action.\"},\"4\":{\"palette\":{\"ground\":\"#E9EEF0\",\"accent\":\"#17603A\"}},\"5\":{\"palette\":{\"ground\":\"#FAFCF7\",\"accent\":\"#17603A\"}},\"6\":{\"palette\":{\"ground\":\"#EAF3D2\",\"accent\":\"#17603A\"}},\"7\":{\"palette\":{\"ground\":\"#E9EEF0\",\"accent\":\"#17603A\"}},\"8\":{\"palette\":{\"ground\":\"#EAF3D2\",\"accent\":\"#17603A\"}}},\"rhythm\":\"1 pistachio · 2 paper · 3 pale leaf · 4 cool grey · 5 paper · 6 pale leaf · 7 cool grey · 8 pale leaf\",\"rejected\":\"Pink, lavender, periwinkle, pale blue, butter yellow, peach and teal grounds rest after the last five posts, as do purple, blue, crimson and rust accents. The browns of p0035 are dropped under the no-earth rule.\",\"approved\":[\"#14261D\",\"#445247\",\"#D6E8A6\",\"#FAFCF7\",\"#EAF3D2\",\"#E9EEF0\",\"#F0604D\",\"#17603A\",\"#2E8B57\",\"#B3261E\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The ribbon leap\",\"idea\":\"A dancer leaps above an open medicine bottle, pulling a broad coral ribbon out of it: the medicine maker's good news sets its shares dancing.\",\"beats\":\"The leap reads first, then the ribbon leads down to the medicine bottle, then the claim below names the company and the move.\",\"alt\":\"Illustration of a dancer leaping with a broad coral ribbon that streams from an open medicine bottle, on a pistachio green field.\",\"art\":{\"prompt\":\"Flat contemporary editorial illustration with smooth rounded shapes, fine contour lines and subtle paper grain. One graceful dancer in a white and deep green costume leaps with arms wide, holding one very broad coral ribbon that sweeps in a single large curve out of the open neck of a plain white medicine bottle. Dancer, ribbon and bottle all sit within the upper half of the frame, below a thin calm strip at the top edge. The entire lower half is completely empty flat pistachio green, the same colour as the background. Simple anonymous face, no extra objects, no text, no letters, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-42/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 0%\"},\"label\":{\"text\":\"2 January · Evening\",\"x\":60,\"y\":752,\"size\":28},\"claim\":{\"lines\":[\"Syncom Formulations\",\"(India) *jumps*\",\"nearly 10% in trade\"],\"x\":60,\"y\":822,\"w\":972,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The generic medicine maker had reported\",\"higher sales and better profitability.\"],\"x\":60,\"y\":1146,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Flat editorial illustration with fine contours and light paper grain\",\"kept\":\"The airy single dancer and the sweeping ribbon on a plain field\",\"fresh\":\"A medicine bottle as the ribbon's source, one broad ribbon in place of many, a pistachio field, and words below the picture\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-04\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-37\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-15\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"The ribbon dancer is the closest fit, and the editor's note on it is about a portfolio dancing to news. But the figure and ribbons fill its frame, leaving no calm field for the full company name, and nothing in it says medicine. It serves as taste only.\",\"taste\":{\"from\":\"20261128-191440-shots-42\",\"took\":\"The dancer's open pose, the looping ribbon and the plain, airy ground\"}}},\"motion\":{\"action\":\"The broad coral ribbon swells and settles gently along its curve from the bottle's neck, in one slow, steady repeating movement.\",\"still\":\"The dancer, the bottle, the pistachio ground and the whole lower half with the words stay still.\"},\"echo\":{\"element\":\"The dancer with the coral ribbon\",\"s3\":\"Kneeling, she gathers the fallen ribbon back into her arms, recovering part of what had slipped away.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"Capsule in the box\",\"idea\":\"A jack-in-the-box for a medicine maker: a giant coral and white capsule springs out of a plain medicine carton, so the jump and the business read in one look.\",\"beats\":\"The claim reads first, the sprung capsule acts it out on the right, and the dek at lower left gives the results behind the company.\",\"alt\":\"Studio photo of a large coral and white capsule on a metal spring, popping out of an open white medicine carton on a pistachio green backdrop.\",\"art\":{\"prompt\":\"Real studio product photograph on a seamless flat pistachio green backdrop. A plain white medicine carton stands open at the lower right of the frame, and one oversized glossy capsule, half coral and half white, has sprung out of it on a single thick polished steel coil spring, like a jack-in-the-box. Carton, spring and capsule stay within the right half of the frame and below the upper 42 percent of the picture. The upper 42 percent and the whole left half are completely empty smooth pistachio green. Soft daylight from the left, one soft contact shadow falling to the right, crisp detail, blank packaging, no people, no text, no letters, no logos.\",\"ref\":[\"studio/artwork/bm-20261130-173110-shots-04/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"2 January · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Syncom Formulations\",\"(India) *jumps*\",\"nearly 10% in trade\"],\"x\":60,\"y\":222,\"w\":972,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The generic medicine\",\"maker had reported\",\"higher sales and\",\"better profitability.\"],\"x\":60,\"y\":1030,\"w\":480,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph of one oversized object\",\"kept\":\"One glossy object alone on one flat, saturated colour\",\"fresh\":\"A jack-in-the-box built from a medicine carton, a steel spring and a capsule\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-04\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-37\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-15\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"No offered picture shows a medicine or a sudden jump. The hot dog on flat pink lends its staging only.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"A single glossy everyday object staged large on one flat colour\"}}},\"motion\":{\"action\":\"The big capsule sways a few degrees to one side on its spring and eases back upright, in one slow, steady repeating movement.\",\"still\":\"The carton, the pistachio backdrop and both text areas stay still.\"},\"echo\":{\"element\":\"The coral and white capsule on its spring\",\"s3\":\"Seen from the side, the half-pressed capsule pushes the carton lid open again, rising after being held down.\"}}],\"chosen\":\"c\",\"why\":\"The capsule springing from a medicine carton shows both the business and the jump without explanation. It is one large object with one simple movement, and it leaves clear space for the full company name. The dancer is charming but needs the words to make sense.\"},\"strategy\":\"## Idea\\nA medicine maker's shares jumped, so a capsule jumps out of its box. The chosen cover (c) is a jack-in-the-box made from a plain carton, a steel spring and one coral and white capsule.\\n\\n## Why this picture tells the news\\n- The capsule and carton say pharma; the spring says a sudden move.\\n- The claim names the company in full and gives the checkable move: nearly 10% in trade on 1 January 2027 (F01).\\n- The dek states the reported results (F09) without claiming they caused the jump, because no verified fact proves the cause.\\n- The label says Evening, not Close: 2 January 2027 is a Saturday.\\n\\n## Palette story\\n- Pistachio is the field: fresh, pharmacy-like and absent from the last five posts.\\n- Coral belongs to the capsule only. Leaf green carries rises and the tension word.\\n- Later slides alternate paper, pale leaf and cool grey.\\n\\n## What each slide carries\\n- 2: the intraday move and the ₹31.68 high, in leaf green.\\n- 3: the capsule returns, half-pressed and pushing the lid open again.\\n- 4: revenue, with a coral detail in the photo.\\n- 5: profitability in words only; no profit figure is verified.\\n- 6: the ₹32.60 high of 29 December 2026 as one large figure.\\n- 7: the gain of more than 100% over the preceding year.\\n- 8: pale leaf ground and a quiet sign-off.\\n- Avoid the two-row data list with thin rules; it is resting.\\n\\n## Check before publishing\\n- F02 does not add up: ₹121.72 crore to ₹142.14 crore is a rise of about 16.8%, not 13.23%. Recheck the source before slide 4 runs.\\n- Slide 3's \\\"two sessions of losses\\\" is not in the verified facts. Source it or cut it; if cut, the echo still works as a simple rise.\"}"
+ }
+}

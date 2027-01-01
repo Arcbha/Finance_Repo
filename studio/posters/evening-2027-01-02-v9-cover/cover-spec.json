@@ -1,0 +1,236 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The ribbon leap",
+      "idea": "A dancer leaps above an open medicine bottle, pulling a broad coral ribbon out of it: the medicine maker's good news sets its shares dancing.",
+      "beats": "The leap reads first, then the ribbon leads down to the medicine bottle, then the claim below names the company and the move.",
+      "alt": "Illustration of a dancer leaping with a broad coral ribbon that streams from an open medicine bottle, on a pistachio green field.",
+      "art": {
+        "prompt": "Flat contemporary editorial illustration with smooth rounded shapes, fine contour lines and subtle paper grain. One graceful dancer in a white and deep green costume leaps with arms wide, holding one very broad coral ribbon that sweeps in a single large curve out of the open neck of a plain white medicine bottle. Dancer, ribbon and bottle all sit within the upper half of the frame, below a thin calm strip at the top edge. The entire lower half is completely empty flat pistachio green, the same colour as the background. Simple anonymous face, no extra objects, no text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/evening-2027-01-02-v9/taste-20261128-191440-shots-42-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 0%"
+      },
+      "label": {
+        "text": "2 January · Evening",
+        "x": 60,
+        "y": 656,
+        "size": 28,
+        "w": 319
+      },
+      "claim": {
+        "lines": [
+          "Syncom",
+          "Formulations",
+          "(India) *jumps*",
+          "nearly 10% in trade"
+        ],
+        "x": 60,
+        "y": 726,
+        "w": 966,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The generic medicine maker had reported",
+          "higher sales and better profitability."
+        ],
+        "x": 60,
+        "y": 1146,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat editorial illustration with fine contours and light paper grain",
+          "kept": "The airy single dancer and the sweeping ribbon on a plain field",
+          "fresh": "A medicine bottle as the ribbon's source, one broad ribbon in place of many, a pistachio field, and words below the picture"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-04",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-06",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-37",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-15",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-21"
+          ],
+          "chose": null,
+          "why": "The ribbon dancer is the closest fit, and the editor's note on it is about a portfolio dancing to news. But the figure and ribbons fill its frame, leaving no calm field for the full company name, and nothing in it says medicine. It serves as taste only.",
+          "taste": {
+            "from": "20261128-191440-shots-42",
+            "took": "The dancer's open pose, the looping ribbon and the plain, airy ground"
+          }
+        }
+      },
+      "motion": {
+        "action": "The broad coral ribbon swells and settles gently along its curve from the bottle's neck, in one slow, steady repeating movement.",
+        "still": "The dancer, the bottle, the plain background and the whole lower half with the words stay still."
+      },
+      "echo": {
+        "element": "The dancer with the coral ribbon",
+        "s3": "Kneeling, she gathers the fallen ribbon back into her arms, recovering part of what had slipped away."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "Capsule in the box",
+      "idea": "A jack-in-the-box for a medicine maker: a giant coral and white capsule springs out of a plain medicine carton, so the jump and the business read in one look.",
+      "beats": "The claim reads first, the sprung capsule acts it out on the right, and the dek at lower left gives the results behind the company.",
+      "alt": "Studio photo of a large coral and white capsule on a metal spring, popping out of an open white medicine carton on a pistachio green backdrop.",
+      "art": {
+        "prompt": "Real studio product photograph on a seamless flat pistachio green backdrop. A plain white medicine carton stands open at the lower right of the frame, and one oversized glossy capsule, half coral and half white, has sprung out of it on a single thick polished steel coil spring, like a jack-in-the-box. Carton, spring and capsule stay within the right half of the frame and below the upper 42 percent of the picture. The upper 42 percent and the whole left half are completely empty smooth pistachio green. Soft daylight from the left, one soft contact shadow falling to the right, crisp detail, blank packaging, no people, no text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/evening-2027-01-02-v9/taste-20261130-173110-shots-04-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "2 January · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 319
+      },
+      "claim": {
+        "lines": [
+          "Syncom",
+          "Formulations",
+          "(India) *jumps*",
+          "nearly 10% in trade"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 966,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The generic medicine",
+          "maker had reported",
+          "higher sales and",
+          "better profitability."
+        ],
+        "x": 60,
+        "y": 1030,
+        "w": 480,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio still-life photograph of one oversized object",
+          "kept": "One glossy object alone on one flat, saturated colour",
+          "fresh": "A jack-in-the-box built from a medicine carton, a steel spring and a capsule"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-04",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-06",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-37",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-15",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-21"
+          ],
+          "chose": null,
+          "why": "No offered picture shows a medicine or a sudden jump. The hot dog on flat pink lends its staging only.",
+          "taste": {
+            "from": "20261130-173110-shots-04",
+            "took": "A single glossy everyday object staged large on one flat colour"
+          }
+        }
+      },
+      "motion": {
+        "action": "The big capsule sways a few degrees to one side on its spring and eases back upright, in one slow, steady repeating movement.",
+        "still": "The carton, the plain background and both text areas stay still."
+      },
+      "echo": {
+        "element": "The coral and white capsule on its spring",
+        "s3": "Seen from the side, the half-pressed capsule pushes the carton lid open again, rising after being held down."
+      }
+    }
+  ],
+  "chosen": "c",
+  "why": "The capsule springing from a medicine carton shows both the business and the jump without explanation. It is one large object with one simple movement, and it leaves clear space for the full company name. The dancer is charming but needs the words to make sense."
+}
