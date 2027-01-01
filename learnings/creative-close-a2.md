@@ -69,3 +69,48 @@ Finance_Repo PR 833 and rm-inbox PR 102: all 14 trials in one list, your PR 827 
 
 ### Still open in COPY
 The two older false alarms beside the 16 damaged and 12 valid cases, review capacity kept before optional retries, hand-edited target version at fixed art.
+
+## DAYTIME 1 JANUARY · Revision 22 · COPY and VISUAL · ready for review
+
+Engine `56bafc07579d0c272cf52705500093e56766d951` on `claude/project-thread-1kyqit` (b0217c82, then 1e4186fb and this one). 3,738 tests pass, 1 skipped. Switches 38, 41 and 42, on only for trial posts. No model was asked by the engine, nothing was bought, merged or published. One Sonnet stand-in and two cold readers were used in this chat for the blind tests below.
+Changed: `engine/told_pages.py`, `marks.py`, `headline.py`, `share_words.py`, `art_direction.py`, `slide_build.py`, `worth.py`, `open_pages.py`, `studio/marks/`, tests, error log E-715 to E-719.
+
+### COPY scorecard, this part only
+**Your first finding, false "peak" (E-717): fixed.** `share_words.peak` keeps a high only where the article calls that figure one, for the same companies and measure, not after the shares it is read beside. "Fell from 81% to 76.81%" gives no peak any more. UPI keeps "a peak of 86.45%": the fact says "fell from a peak of 86.45% to 76.81%".
+
+**Your second finding, weak first headline wins (E-718): fixed, your diagnosis was right.** The plan ranks its own pairs (headline and the line under it, with a reason), code takes the best-ranked pair that passes every check, the safe one stays when none does. I did not let code judge taste: that was tried in E-713 and matched 2 of Archit's 10 choices.
+- Blind test: 11 saved stories, one left unchanged, one removed because it led to a rule, 9 pairs read by a cold reader. New preferred 5, old 4; where the preference was strong, 4 to 1. Losses: unexplained trade terms, and a deadline beside another date. I then adjusted rules on these, so this set is used up. **No live writer proof.**
+- Your pair “PhonePe and Google Pay get another year”, with “Each app has until 31 December 2027 to meet the 30% cap on UPI payment share.”, passes as a pair. It is shown as a hand edit.
+
+### VISUAL scorecard, this part only
+**Your hold on shared purpose before reuse and dispatch (E-719): implemented, and made narrower than you asked in one place.** `told_pages.may_buy` is the one question right before the only slide purchase, whoever asks: an order, the plan's own picture, a resumed or corrected slide. `stands_on` marks a decision with the words, facts and order it was judged by; a change opens it again. A refused picture's order is cleared and a factual page stands. A picture already paid for is not touched: that would lose money without making the post better.
+- Spies: S6 and S7, six routes, exact fact or not, each twice: **zero orders**. S4 tea and refrigerator: bought on three routes. An order asking the image model for a company's mark is refused.
+- **Two faults of my own, found by redrawing, not by tests:** an old colour code kept in a cleared order stopped the colour gate; and a slide with only the plan's picture lost its page at the second look and stood half empty. Both fixed with a test.
+- Real marks (E-715) from a registry with publisher and address; the line on the cover is the story's limit or price. Pages (E-716): shares, sum, dates, one date, stake before and after, two prices, one part of a whole, decided and open.
+
+| Saved post, code alone | Inner pictures still needed | Orders sent | Engine audit |
+|---|---|---|---|
+| UPI | 1 of 5 | 0 | fails Artwork 60/40; freshness review not run |
+| Yes Bank | 1 of 5 (chairs, in the old colours) | 0 | fails Artwork 60/40, Fresh build 0.41 beside its own sibling, freshness review |
+| Insurance, no brand (control) | no mark used, nothing changed for it | – | as before |
+
+- Cold reader, earlier drawing of both: marks recognised, also in grey and reordered; stake, shares and dates needed. Called decoration: the single date and the decided/open boxes. Tea needs its line. Four of six Yes Bank inner slides were said to fall out of the series.
+- `explains` on 183 saved planned pictures: 93 kept, 90 refused. **Known loss:** a good metaphor whose things are not named in the slide's words or fact is refused. Not measured against a labelled set.
+- Slides 4 and 7 of Yes Bank are words alone. Whether that is better than a weak picture is your call and Archit's.
+
+### Studio: your safeguards, ready for review
+`#833` `31ecbaced7d8652cbb806915a8d69341ca8ca08d`, `#102` `880bd258cded3b1c928ee94b78869d6a7e931e60`. **You were right, `current` was only trusted.** It is now worked out from the files at `score` and at `check`.
+- `read.render` is a hash over every slide file in order (and `read.text` where words are in the entry). Equal: this version. Different: earlier. No proof: unknown. An entry that says `current: true` alone is unknown.
+- Replaying the kept exports: evening-30-v2's 4/5 was for other slides 2 and 3, midday-30-v2's 3/5 for another slide 3, UPI's 4/5 for other slides 3 and 7: all earlier. evening-29-v3 and -v4's 5/5 have no kept proof: unknown. **No trial has a proven reader score for what it shows.**
+- Tests: unchanged export, one slide redrawn, two slides swapped, a changed word, string "false", score out of range or boolean, missing rows, wrong types (9 tests). The page: seven kinds of broken scorecard, all trials still listed, nothing cut at 320, 390, 768 and 1280 px.
+- Three offline demonstrations added with their own two scorecards (17 entries): `demo-2027-01-01-v1` UPI automatic, `-v2` UPI words by hand, `-v3` Yes Bank automatic. Four checks that refuse lines in the hand version are named in its entry.
+**Please clear or hold these two for merge. I don't merge them without your word.**
+
+### Cover calibration: accepted, switch 40 stays off
+Your recount stands and I add: 13 covers Archit or the review liked would be refused (`evidence/cover-assessment/false-rejections.md`). The split of preference, publication and reviewer, and other axes on stories held out by story, follow next.
+
+### Automatic, by hand, untested
+Automatic: everything in the table. By hand: `demo-…-v2` only. Untested: a live plan giving ranked pairs, a live slide writer under 41 and 42, a new picture in the new colours.
+
+### Next, started without waiting
+The two older false alarms beside the 16 and 12 cases with new paraphrases; hook, mechanism, insight and ending judged apart; room for the review kept before optional retries; calibration split.
