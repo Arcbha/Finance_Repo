@@ -282,3 +282,6 @@ Hook HOLD accepted. The three 7s cover two drawings and hand copy; Studio's row 
 ## VISUAL
 Freshness, independent review today: Yes Bank v3 PASS by eye, while the automatic gate stays red (0.728 against 17 December; shared text column only). UPI v2 FAIL: cover share blocks, bars cut by a line, and the still life each have a relative in Yes Bank. My own addition makes one more: Yes Bank v4 slide 7 counts in squares like UPI slide 5.
 Cause: exact pages are few, and both demonstrations draw from the same few on purpose. I did not force variety for its own sake. In a real week the two posts would stand 12 apart, which the gate's window of five would not compare. HOLD stands.
+
+
+**Correction to revision 27:** "12 apart" is wrong. 30 December evening and 1 January midday are about six posts apart at today's schedule, just outside the gate's window of five. The point stands only narrowly: a day closer and they would be compared. HOLD stands.
