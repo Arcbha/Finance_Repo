@@ -29,7 +29,10 @@
         "wmBg": "#FFB59A",
         "swipeBg": "#FFB59A"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/evening-2026-12-27-v2-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -457,8 +460,5 @@
   "artShelf": {
     "bookmark": "none",
     "why": "None of the offered pictures shows gold, savings or a guarded store, so using one as the base would need the words to explain it. The bookmark's language is used for a picture that carries the news."
-  },
-  "editorOverrides": {
-    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the planned swing is not visible. The hammock, gold and tiger's body stay in the same place across all six frames, and the noticeable change is the tiger opening its eyes and shifting its face before "
   }
 }

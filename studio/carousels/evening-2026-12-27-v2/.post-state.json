@@ -74,7 +74,7 @@
  ],
  "counts": {
   "full": 1,
-  "changed": 3
+  "changed": 4
  },
  "decisions": [
   {
@@ -115,6 +115,16 @@
    "at": "2026-12-27T09:16:43+00:00",
    "req": "build-20261227-143750-evening-2026-12-27-v2",
    "attempt": "52085839203.1",
+   "action": "changed",
+   "why": "slides 1 changed since the last look",
+   "slides": [
+    1
+   ]
+  },
+  {
+   "at": "2027-01-01T05:50:06+00:00",
+   "req": "build-20270101-110040-evening-2026-12-27-v2",
+   "attempt": "53096209296.1",
    "action": "changed",
    "why": "slides 1 changed since the last look",
    "slides": [
@@ -274,6 +284,28 @@
      "RBI reserves fell by $1.17 billion"
     ]
    ]
+  },
+  {
+   "at": "2027-01-01T05:50:28+00:00",
+   "req": "build-20270101-110040-evening-2026-12-27-v2",
+   "attempt": "53096209296.1",
+   "action": "changed",
+   "slides": [
+    1
+   ],
+   "engine": "ee3cffe378d7",
+   "files": {
+    "01.mp4": "3b85c950bc171286480b862b907023590e2fb51a332c267dc3cde64549a725b4",
+    "02.png": "1b7511121a8957156422dd0fd9da98cd738def995209f11c9c87a9a4a7aa7716",
+    "03.png": "4d161a3505dffdd882fb495b3fdefb67a77e390c28d17858e4bce0a9eb31b664",
+    "04.png": "48048761191eba93663eee1eb516a73b7c7119d080f548552cb62e421754cc2b",
+    "05.png": "f2fa5cce9dd3b940f7c394a42d4d9e63f3d78637872fd5a95529ff337f4b92ea",
+    "06.png": "984123de54a9c8823f6baec932c5d2b504374af1a3049dac3e6ff2e0a90e7e5e",
+    "07.png": "bdd7a1339df69bf4ab4f0ee63b0d97d23009581f0b78189584285404a26e7af7",
+    "08.png": "70072f933b87362cbb7c5e9bc308a2f358aa3807eac5a05d418ba4bc8adcc8a7"
+   },
+   "blocking": [],
+   "asked": []
   }
  ]
 }

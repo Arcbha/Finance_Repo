@@ -20,7 +20,7 @@ A background or compare line under a fact stands in the fact's own article: a sl
   why: Year-on-year reserves were higher despite the latest weekly decline.
 
 ## Planned words, slide by slide
-1. RBI reserves fell by $1.17 billion | Gold's lower value pulled India's total down to $700.87 billion by 18 December. | Gold's lower value pulled India's total down to $700.87 billion by 18 December.  [cites F01]
+1. RBI forex reserves fell by $1.17 billion | Gold's lower value pulled India's total down to $700.87 billion by 18 December. | Gold's lower value pulled India's total down to $700.87 billion by 18 December.  [cites F01]
 2. RBI reserves fell by $1.17 billion | The total fell even though foreign currency assets rose. Gold explains why those moves can happen together. | body: ["In the week ended 18 December, India's gold holdings were worth less, which dragged the total down."]  [cites F01]  [40 of at most 50 words]
 3. RBI gold value fell by $2.089 billion | Gold's fall from the previous week was bigger than the fall in total reserves. Foreign currency assets moved the other way. | body: ["Gold is only one part of India's reserves, but its value swing was the largest fall in the week."]  [cites F02]  [47 of at most 50 words]
 4. RBI foreign currency assets rose by $920 million | Investors tracking the RBI's foreign currency holdings saw them rise from the week before. Gold and Special Drawing Rights fell. | body: ["Foreign currency assets are the largest share of India's reserves, at $584.629 billion in the week ended 18 December."] | who: Investors tracking the RBI's foreign currency holdings  [cites F03]  [47 of at most 50 words]

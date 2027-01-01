@@ -46,3 +46,14 @@ Why: Figures and date are correct, but the cover does not say which reserves fel
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2027-01-01T05:50:28+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 1eeb57cacf796999
+
+
+Why: Slide 1 matches F01, names forex reserves as the last review asked, and gives a supported cause.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

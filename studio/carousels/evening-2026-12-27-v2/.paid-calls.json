@@ -366,11 +366,11 @@
  "recheck-182f22f994451e2a871e": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2026-12-27T09:16:43+00:00",
   "req": "build-20261227-143750-evening-2026-12-27-v2",
   "attempt": "52085839203.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"India's reserves held by the RBI fell by $1.17 billion to $700.87 billion in the week ended 18 December.\", \"why\": \"The value of the gold in the reserves fell by $2.089 billion and Special Drawing Rights fell by $133 million, which outweighed a $920 million rise in foreign currency assets.\", \"soWhat\": \"It looks like a small weekly dip rather than a worry, since reserves are still up $9.762 billion since March-end and $7.551 billion from a year ago.\", \"confusions\": [{\"slide\": 1, \"line\": \"RBI reserves fell by $1.17 billion\", \"why\": \"The cover never says these are foreign exchange reserves, so I had to guess what kind of reserves were meant.\"}], \"repeats\": [], \"score\": 4}",
@@ -391,6 +391,43 @@
        "requests": 2,
        "session_pct": 1.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-451b9892d9fc2f9647d3": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T05:50:07+00:00",
+  "req": "build-20270101-110040-evening-2026-12-27-v2",
+  "attempt": "53096209296.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India's foreign exchange reserves, held by the RBI, fell by $1.17 billion to $700.87 billion in the week ended 18 December.\", \"why\": \"The value of the gold in the reserves fell by $2.089 billion, which outweighed a $920 million rise in foreign currency assets.\", \"soWhat\": \"It is a small weekly dip driven mainly by gold's value, and reserves are still higher than at March-end and a year ago, so I see no reason for alarm.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\": {\"figures\": [{\"slide\": 1, \"figure\": \"$1.17 billion\", \"fact\": \"F01\", \"ok\": true}, {\"slide\": 1, \"figure\": \"$700.87 billion\", \"fact\": \"F01\", \"ok\": true}, {\"slide\": 1, \"figure\": \"18 December\", \"fact\": \"F01\", \"ok\": true}], \"fixes\": [], \"clearer\": [], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 1 matches F01, names forex reserves as the last review asked, and gives a supported cause.\"}, \"motion\": {\"review\": \"pass: The hammock's lower folds rise and sag gently, with the resting tiger and gold shifting slightly, while the background holds.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1639,
+        "cache_read": 0,
+        "cache_write": 7613,
+        "total": 9256
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }

@@ -1,18 +1,12 @@
 {
-  "export": "ca7d44c50698e14141395d9b8df0d07a11679501a2a2461aaa57e7e1b015d416",
+  "export": "1eeb57cacf796999549c3122bd06a1b9302f58a5d1f7edf65186dbc63828a164",
   "reader": "sonnet",
-  "at": "2026-12-27T09:17:05+00:00",
-  "what": "India's reserves held by the RBI fell by $1.17 billion to $700.87 billion in the week ended 18 December.",
-  "why": "The value of the gold in the reserves fell by $2.089 billion and Special Drawing Rights fell by $133 million, which outweighed a $920 million rise in foreign currency assets.",
-  "soWhat": "It looks like a small weekly dip rather than a worry, since reserves are still up $9.762 billion since March-end and $7.551 billion from a year ago.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 1,
-      "line": "RBI reserves fell by $1.17 billion",
-      "why": "The cover never says these are foreign exchange reserves, so I had to guess what kind of reserves were meant."
-    }
-  ],
+  "at": "2027-01-01T05:50:26+00:00",
+  "what": "India's foreign exchange reserves, held by the RBI, fell by $1.17 billion to $700.87 billion in the week ended 18 December.",
+  "why": "The value of the gold in the reserves fell by $2.089 billion, which outweighed a $920 million rise in foreign currency assets.",
+  "soWhat": "It is a small weekly dip driven mainly by gold's value, and reserves are still higher than at March-end and a year ago, so I see no reason for alarm.",
+  "score": 5,
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "I checked plain clarity hardest; slide 6's backwards logic and slide 5's unexplained March comparison broke it.",
@@ -91,22 +85,11 @@
         "ok": true
       }
     ],
-    "fixes": [
-      {
-        "slide": 1,
-        "change": "Change the headline to \"RBI forex reserves fell by $1.17 billion\", so readers know which reserves fell."
-      }
-    ],
+    "fixes": [],
     "clearer": [],
-    "question": {
-      "slide": 1,
-      "understood": false,
-      "missing": "The cover never says these are foreign exchange reserves.",
-      "kind": "blocking"
-    },
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Figures and date are correct, but the cover does not say which reserves fell."
+    "verdict": "PASS",
+    "why": "Slide 1 matches F01, names forex reserves as the last review asked, and gives a supported cause."
   },
   "freshness": {
     "elements": [
@@ -123,14 +106,17 @@
     "verdict": "PASS",
     "why": "The tiger-and-hammock world is new, and the shared photo-band layouts are not resting; the follow slide is fixed chrome."
   },
+  "motion": {
+    "review": "pass: The hammock's lower folds rise and sag gently, with the resting tiger and gold shifting slightly, while the background holds."
+  },
   "recheck": {
     "slides": [
       1
     ],
-    "first": "43c2d62a6f22d778"
+    "first": "ca7d44c50698e141"
   },
   "files": {
-    "01.png": "da608f800267157ac36a97d19a2d577550018b6843b698d0d0812cdd9e98c594",
+    "01.mp4": "3b85c950bc171286480b862b907023590e2fb51a332c267dc3cde64549a725b4",
     "02.png": "1b7511121a8957156422dd0fd9da98cd738def995209f11c9c87a9a4a7aa7716",
     "03.png": "4d161a3505dffdd882fb495b3fdefb67a77e390c28d17858e4bce0a9eb31b664",
     "04.png": "48048761191eba93663eee1eb516a73b7c7119d080f548552cb62e421754cc2b",
@@ -157,6 +143,6 @@
     "F06": "50b14645253cfb3b",
     "F07": "37080adb76de8f98"
   },
-  "cover": "46f9a6987515708d",
+  "cover": "139554681814c610",
   "rules": 1
 }

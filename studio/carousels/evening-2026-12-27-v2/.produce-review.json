@@ -1,26 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "  slide 1 · desk: Change the headline to \"RBI forex reserves fell by $1.17 billion\", so readers know which reserves fell.",
-    "slide 1: ‘RBI reserves fell by $1.17 billion’ — The cover never says these are foreign exchange reserves, so I had to guess what kind of r",
-    "desk: slide 1: Change the headline to \"RBI forex reserves fell by $1.17 billion\", so readers know which reserves fell."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 24.7,
-      "rc": 1
+      "seconds": 22.1,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/audit.txt": "db7e8e5a8899040778db5d79943cb3b594c5b2a4ef740ee55e8de2c8ab9b2576"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/audit.txt": "c0cc3dc7c1a7ce702a0fa744ebe5172c7d000c8afd8ea8640094f8d4e10ab25e"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/desk.md": "29e5209dae9d664f5ef17def595954845b6b6c298d6baf8a98324792dba98f5f",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/cold-read.json": "fa9cabdcd3aa9f1059458ebe934521e99a83b7c561349a98d6f33d611da76b96"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/desk.md": "060832aac1a1e6576bd476dc147abeb6af3e7716df831523a14b163ba5eda1c2",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v2/cold-read.json": "cbcc906d6c991f4fa7befecb586963d26b43c0fbe0d388f3ee8e4172ba28ee5a"
   },
-  "at": "2026-12-27T09:17:07+00:00",
-  "req": "build-20261227-143750-evening-2026-12-27-v2",
-  "attempt": "52085839203.1"
+  "at": "2027-01-01T05:50:28+00:00",
+  "req": "build-20270101-110040-evening-2026-12-27-v2",
+  "attempt": "53096209296.1"
 }
