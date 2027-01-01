@@ -1,12 +1,11 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
+  "ACCEPTED": 2,
   "CLOSED": 101,
   "DEFERRED": 13,
   "IMPLEMENTED": 2,
   "REJECTED": 4,
-  "REVIEWED": 1,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -6716,15 +6715,15 @@
    "title": "What the paid looks after the first one were bought for, 25 and 26 December",
    "area": "engine/cold_read.py",
    "priority": "P3",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "A record without a patch, read by the thread that owns the builds",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:42:40+00:00",
-   "updated_at": "2026-12-26T15:04:17+00:00",
+   "updated_at": "2027-01-01T04:13:40+00:00",
    "revision": 2,
    "key": "8666e7334efb0772",
    "files": {
@@ -6752,6 +6751,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T15:04:17+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2027-01-01T04:13:40+00:00",
      "by": "account-1"
     }
    ]
