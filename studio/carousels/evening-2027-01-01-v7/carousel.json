@@ -1,0 +1,336 @@
+{
+  "slug": "evening-2027-01-01-v7",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F01",
+      "dek": "India is lowering customs duty on select cars, whisky and wine. Customs duty is a tax on goods brought into a country.",
+      "picture": {
+        "subject": "A passenger car and unlabelled whisky and wine bottles at a cargo terminal",
+        "kind": "literal",
+        "why": "Shows the products in the story without labels or readable words."
+      },
+      "title": "Which imports could get cheaper in India?",
+      "sub": "India is lowering customs duty on select cars, whisky and wine. Customs duty is a tax on goods brought into a country.",
+      "fact": "F01 | Under the India-UK CETA, the combined BCD and AIDC on eight specified spirit tariff lines, including Scotch and blended whisky and specified gin lines, will decline to 71.1% from 75% on 1 January 2027. | Importers and buyers of Scotch, blended whisky and gin | S01 | — | OK · values 01 1 2027 71.1% 75%",
+      "layout": "centered-poster",
+      "medium": "photo"
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F01",
+      "who": "Importers of eligible Scotch, blended whisky and gin",
+      "dek": "Importers of eligible Scotch, blended whisky and gin pay less tax than before. The whisky rate adds up from separate charges.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Previous combined duty",
+          "value": "75%"
+        },
+        {
+          "name": "Agreement",
+          "value": "India–UK trade deal"
+        }
+      ],
+      "picture": {
+        "subject": "Unlabelled Scotch, blended whisky and gin bottles",
+        "kind": "product",
+        "why": "Shows the drinks covered by the rate change."
+      },
+      "heading": "India cuts select spirits duty to 71.1%",
+      "fact": "F01 | Under the India-UK CETA, the combined BCD and AIDC on eight specified spirit tariff lines, including Scotch and blended whisky and specified gin lines, will decline to 71.1% from 75% on 1 January 2027. | Importers and buyers of Scotch, blended whisky and gin | S01 | — | OK · values 01 1 2027 71.1% 75%",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The whisky rate adds up from separate charges.",
+      "pays": "Gives the rate cut for eligible spirits.",
+      "artFact": "Unlabelled Scotch, blended whisky and gin bottles: Shows the drinks covered by the rate change.",
+      "layout": "annotated-object",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "India cuts select spirits duty to 71.1%",
+        "dek": "Importers of eligible Scotch, blended whisky and gin pay less tax than before. The whisky rate adds up from separate charges."
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F02",
+      "who": "Importers of eligible Scotch, blended whisky and gin",
+      "whoTold": true,
+      "dek": "The extra charge goes towards farm infrastructure and development. Cars have a different limit on who gets a lower rate.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Basic customs duty",
+          "value": "23.7%"
+        },
+        {
+          "name": "Farm infrastructure and development levy",
+          "value": "On top"
+        }
+      ],
+      "picture": {
+        "subject": "An unlabelled whisky bottle next to two stacks of blank counters",
+        "kind": "metaphor",
+        "why": "Makes the separate parts of the tax visible without adding figures."
+      },
+      "heading": "The extra levy on select spirits is 47.4%",
+      "fact": "F02 | The 71.1% combined duty on the eight specified spirit tariff lines comprises BCD of 23.7% and AIDC of 47.4%. | Importers of Scotch and blended whisky and specified gin | S01 | — | OK · values 01 02 1 2 23.7% 47.4% 71.1%",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine for what goes into import tax.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "data-art",
+      "openLine": "Cars have a different limit on who gets a lower rate.",
+      "pays": "Breaks the spirits tax into its separate charges.",
+      "artFact": "An unlabelled whisky bottle next to two stacks of blank counters: Makes the separate parts of the tax visible without adding figures.",
+      "textOn": "plate",
+      "layout": "stack-bottom",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "The extra levy on select spirits is 47.4%",
+        "dek": "The extra charge goes towards farm infrastructure and development. Cars have a different limit on who gets a lower rate."
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "clip",
+      "component": "REHOOK 1",
+      "cite": "F05",
+      "who": "Importers of eligible Scotch, blended whisky and gin",
+      "whoTold": true,
+      "dek": "A quota is a cap on how many vehicles get the lower tax. For wine, the bottle price decides the rate.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Earlier combined duty",
+          "value": "50%"
+        },
+        {
+          "name": "Cap",
+          "value": "6,000 per category"
+        }
+      ],
+      "picture": {
+        "subject": "A row of small hatchbacks parked nose to tail at a port loading yard",
+        "kind": "product",
+        "why": "The lower vehicle duty is capped by the number of cars in quota",
+        "medium": "High-contrast editorial photo collage with a single dot motif"
+      },
+      "heading": "Eligible passenger cars get 40% duty within quota",
+      "fact": "F05 | For passenger vehicles with engine capacity up to 1,500 cc and specified mid-sized petrol and diesel vehicles, the combined duty on in-quota imports will fall to 40% from 50%, with concessional imports capped at 6,000 vehicles per category. | Buyers and importers of small and mid-sized passenger cars | S01 | — | OK · values 01 05 1 1,500 40% 5 50% 6,000 30 2027",
+      "kind": "steps",
+      "openLine": "For wine, the bottle price decides the rate.",
+      "pays": "Explains the vehicle cap and what it limits.",
+      "artFact": "Small and mid-sized passenger cars parked at an import terminal: Shows the vehicles subject to the cap.",
+      "layout": "diagonal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Eligible passenger cars get 40% duty within quota",
+        "dek": "A quota is a cap on how many vehicles get the lower tax. For wine, the bottle price decides the rate."
+      },
+      "blockFixed": true,
+      "kicker": "Car duty",
+      "art": "Small hatchbacks parked nose to tail in a port loading yard, no badges or number plates, overcast bright light, concrete ground, low wide angle, space on the left for type. No readable text, no numbers, no names, no logos.",
+      "motif": "one small dot, the post's recurring mark",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F13",
+      "who": "Importers of eligible Scotch, blended whisky and gin",
+      "whoTold": true,
+      "dek": "The India–Australia trade deal sorts bottles by price. For petrol and diesel cars, the annual cap itself can change.",
+      "block": "rows",
+      "picture": {
+        "subject": "Unlabelled Australian wine bottles in a packing crate",
+        "kind": "product",
+        "why": "Shows the imported product without implying a shop price."
+      },
+      "heading": "Eligible Australian wine from $15 gets 45% duty",
+      "fact": "F13 | Under the India-Australia ECTA's sixth tranche from 1 January 2027, the combined duty on eligible Australian wine priced at $5 or more but below $15 per 750 ml bottle declines to 70% from 75%, and on wine priced at $15 or more falls to 45% from 50%. | Importers and buyers of Australian wine | S01 | — | OK · values 01 1 13 15 2027 45% 5 50% 70% 75% 750",
+      "kind": "versus",
+      "openLine": "For petrol and diesel cars, the annual cap itself can change.",
+      "pays": "Shows how bottle price changes the tax rate.",
+      "artFact": "Unlabelled Australian wine bottles in a packing crate: Shows the imported product without implying a shop price.",
+      "layout": "centered-poster",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "Eligible Australian wine from $15 gets 45% duty",
+        "dek": "The India–Australia trade deal sorts bottles by price. For petrol and diesel cars, the annual cap itself can change."
+      },
+      "blockFixed": true
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F07",
+      "who": "Importers of eligible Scotch, blended whisky and gin",
+      "whoTold": true,
+      "dek": "The cap follows the trade deal’s own year, so compare the limits by agreement year.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Year 1",
+          "value": "20,000 cars",
+          "change": "first deal year"
+        },
+        {
+          "name": "Year 2",
+          "value": "quota rises",
+          "change": "second deal year"
+        }
+      ],
+      "picture": {
+        "subject": "A port car lot with rows of hatchbacks parked in blocks",
+        "kind": "place",
+        "why": "The quota counts cars arriving under the deal, shown as a lot filling up",
+        "medium": "High-contrast editorial photo collage with a single dot motif"
+      },
+      "heading": "British petrol and diesel car quota reaches 24,500",
+      "fact": "F07 | The total quota for internal combustion engine passenger cars rises to 24,500 units in year 2, up from 20,000 in year 1. | Importers of British passenger cars | S01 | — | OK · values 01 07 1 2 20,000 24,500 7 30 -2",
+      "kind": "chart",
+      "pays": "Shows that the total vehicle cap grew after the first agreement year.",
+      "artFact": "Rows of British passenger cars awaiting unloading: Shows the shipments that count towards the annual limit.",
+      "layout": "stack-top-left",
+      "medium": "archive",
+      "lockedCopy": {
+        "heading": "British petrol and diesel car quota reaches 24,500",
+        "dek": "The cap follows the trade deal’s own year, so compare the limits by agreement year."
+      },
+      "blockFixed": true,
+      "kicker": "Car quota",
+      "art": "Port car lot with rows of hatchbacks parked in blocks, no badges or plates, high aerial angle, late afternoon side light, asphalt ground, clear space at top left for type. No readable text, no numbers, no names, no logos.",
+      "motif": "one small dot, the post's recurring mark",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F11",
+      "who": "Importers of eligible Scotch, blended whisky and gin",
+      "whoTold": true,
+      "dek": "Only certified honey valued at $30 per kg or more qualifies.",
+      "block": "para",
+      "copy": [
+        "Buyers may see a lower landed cost on certified jars."
+      ],
+      "picture": {
+        "subject": "A jar of dark honey on a wooden board with a honey dipper",
+        "kind": "product",
+        "why": "Manuka honey is the product whose import duty is cut",
+        "medium": "High-contrast editorial photo collage with a single dot motif"
+      },
+      "heading": "Qualifying New Zealand Manuka honey gets 42% duty",
+      "fact": "F11 | The duty on certified Manuka honey valued at $30 per kg or more will decline to 42% from 51% from 1 January 2027. | Importers and buyers of New Zealand Manuka honey | S01 | — | OK · values 01 1 11 2027 30 42% 51%",
+      "kind": "photo",
+      "pays": "Adds a certification exception and gives the reader a shop-price test.",
+      "artFact": "An unlabelled jar of Manuka honey on a shop shelf: Shows where the reader can look for a change in price.",
+      "layout": "cards-grid",
+      "medium": "engraving",
+      "lockedCopy": {
+        "heading": "Qualifying New Zealand Manuka honey gets 42% duty",
+        "dek": "Only certified honey valued at $30 per kg or more qualifies."
+      },
+      "blockFixed": true,
+      "kicker": "Honey duty",
+      "art": "A jar of dark honey on a wooden board with a honey dipper, jar label turned away, bright window light from the left, warm wood ground, close view, single dot motif on the board. No readable text, no numbers, no names, no logos.",
+      "motif": "one small dot, the post's recurring mark",
+      "builtBy": "slide_build"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine for where import tax savings go.",
+      "component": "CTA",
+      "cite": "F11",
+      "who": "Importers of eligible Scotch, blended whisky and gin",
+      "whoTold": true,
+      "dek": "Certified Manuka honey importers pay less duty on qualifying shipments.",
+      "picture": {
+        "subject": "An unlabelled honey jar at a shop checkout",
+        "kind": "place",
+        "why": "Brings the story back to the price paid at the shop."
+      },
+      "heading": "Follow The Rupee Magazine for where import tax savings go.",
+      "fact": "F11 | The duty on certified Manuka honey valued at $30 per kg or more will decline to 42% from 51% from 1 January 2027. | Importers and buyers of New Zealand Manuka honey | S01 | — | OK · values 01 1 11 2027 30 42% 51%",
+      "follow": true,
+      "cta": "Certified Manuka honey importers pay less duty on qualifying shipments.",
+      "layout": "stack-bottom",
+      "medium": "collage"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": 4,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2027-01-01",
+  "edition": "explained",
+  "lens": "macro",
+  "shape": "zoom",
+  "shapeWhy": "The cover shows the import tax cuts together, then each slide zooms into one rate, eligibility rule or price effect.",
+  "insight": {
+    "line": "The whisky rate adds up from separate charges.",
+    "slide": 2
+  },
+  "screenshot": {
+    "slide": 4,
+    "why": "It gives the old and new car duty, explains the quota and states the cap per category."
+  },
+  "dinnerNumber": {
+    "text": "India cuts select spirits duty to 71.1%",
+    "slide": 2,
+    "cite": "F01"
+  },
+  "practical": {
+    "companies": [],
+    "effectSlide": 8
+  },
+  "caption": "A lower tax at the border doesn’t always mean a lower price at the shop.",
+  "picks": [
+    {
+      "key": "F01",
+      "why": "The new spirits rate changes the tax importers pay on eligible shipments."
+    },
+    {
+      "key": "F02",
+      "why": "The tax split shows why the basic duty alone understates the import charge."
+    },
+    {
+      "key": "F05",
+      "why": "The vehicle cap limits how many imports qualify for the lower rate."
+    },
+    {
+      "key": "F13",
+      "why": "Bottle prices determine which Australian wine rate applies."
+    },
+    {
+      "key": "F07",
+      "why": "The larger annual quota lets more petrol and diesel car imports qualify."
+    },
+    {
+      "key": "F11",
+      "why": "Certification and value determine which New Zealand honey gets the lower rate."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "AIDC",
+    "BCD",
+    "CETA",
+    "ECTA"
+  ]
+}
