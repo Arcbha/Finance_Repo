@@ -206,7 +206,7 @@ def problems(repo):
         s, sub = str(rel), rel.parts[1:]
         if p.is_symlink():
             out.append((s, "a link, not a file")); continue
-        if rel.parts[0] != TOP or not (sub in (("README.md",), ("index.json",)) or (len(sub) > 1 and sub[0] in A2_DIRS + A1_DIRS)):
+        if rel.parts[0] != TOP or not (sub == ("index.json",) or (len(sub) == 1 and p.suffix == ".md") or (len(sub) > 1 and sub[0] in A2_DIRS + A1_DIRS)):
             out.append((s, "outside the folders this branch may hold")); continue
         if p.name == ".gitkeep":
             continue

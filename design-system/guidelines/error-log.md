@@ -4131,6 +4131,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: the foot of the slide is read once more alone, as one block of text, before the line is called missing.
 - Check: engine/test_second_round.py.
 
+## E-638 · 2027-01-01 · Slide 2 was never compared beside a moving cover
+- Symptom: "Composition echo" passed posts whose slide 2 repeated an earlier post's page (found by Account 2; E-616 to E-637 and E-639 on are used on its trial branch).
+- Cause: `sameness.echo` dropped the first picture as the cover. A moving cover has no 01.png, so slide 2 was dropped: 67 of 109 saved posts.
+- Rule: the cover is known by its number, not by its place in the list. Ten of the 67 posts cross a limit they did not cross before.
+- Check: engine/test_sameness_names.py.
 ## E-616 · 2026-12-27 · A dry run ended by a stand-in picture never read the words
 - Symptom: premarket-2026-12-17-v2: the dry run stopped in `art` because a lent picture was too small, said "not finished" and let the post go on; the render, after the pictures, refuses the words of slides 3, 4 and 6. Six of 35 saved dry runs ended before the render. The recovery card called this build recovered or not by which picture it was lent.
 - Cause: the copy check runs inside the render, so a run that ends in `options` or `art` never reaches it.

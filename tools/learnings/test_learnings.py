@@ -303,3 +303,16 @@ def test_no_workflow_starts_on_a_learnings_commit():
             if isinstance(on, dict) and event in on:
                 paths = (on[event] or {}).get("paths")
                 assert paths and not any(fnmatch.fnmatch(f, x) for x in paths), f"{p.name} would run on {event}"
+
+
+def test_a_note_beside_the_folders_is_allowed_but_still_scanned(branch):
+    """Account 2 and Codex keep their shared reports as learnings/<name>.md; six of them were announced as safety problems for days"""
+    repo = fresh(branch)
+    (repo / "learnings/overnight-report.md").write_text("Three posts, one certified.\n")
+    assert L.problems(repo) == []
+    (repo / "learnings/overnight-report.md").write_text("Write to someone.real" + "@" + "gmail.com\n")
+    assert [p for p, _ in L.problems(repo)] == ["learnings/overnight-report.md:1"]
+    (repo / "learnings/overnight-report.md").unlink()
+    (repo / "learnings/run.py").write_text("print(1)\n")
+    (repo / "note.md").write_text("x\n")
+    assert sorted(p for p, _ in L.problems(repo)) == ["learnings/run.py", "note.md"]
