@@ -600,6 +600,9 @@ def problems(slug, spec, pack, nums=None):
     out = {}
     if not on(slug):
         return out
+    from reader_art import tender_issues
+    for n, x in tender_issues(spec.get("slides", []), pack):
+        out.setdefault(n, []).append(x)
     for n, x in sure(spec, pack):
         out.setdefault(n, []).append(f"“{x[:80]}” tells the deal as settled, and it still needs approval: say would, could or plans to")
     for n, x in ceilings(spec, articles(slug)):
@@ -636,7 +639,8 @@ def stops(slug, spec, pack):
         return []
     import share_words
     import story_line
-    return [f"slide {n}: says more than its fact: “{x[:80]}” tells the deal as settled, and it still needs approval" for n, x in sure(spec, pack)] \
+    from reader_art import tender_issues
+    return [f"slide {n}: {x}" for n, x in tender_issues(spec.get("slides", []), pack)] + [f"slide {n}: says more than its fact: “{x[:80]}” tells the deal as settled, and it still needs approval" for n, x in sure(spec, pack)] \
         + [f"slide {n}: says more than its fact: {x.strip()} is “up to” in the article" for n, x in ceilings(spec, articles(slug))] \
         + [f"slide {n}: says more than its fact: {x}" for n, x in footing(spec, articles(slug))] \
         + [f"slide {n}: says more than its fact: {x}" for n, x in share_words.faults(spec, articles(slug)) + stretched(spec, articles(slug), pack=pack, by=by_source(slug)) + story_line.faults(spec, articles(slug), pack, by_source(slug))] \

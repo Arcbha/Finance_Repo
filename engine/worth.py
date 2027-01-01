@@ -172,6 +172,12 @@ def review(slides, slug=""):
         words, figs = words | w, figs | f
     if end >= 4 and one_story(slides, slug):
         x = told(slides[end - 1])
+        if len(slides) > end:
+            last = slides[-1]
+            closing = " ".join(str(last.get(k) or "") for k in ("dek", "cta", "copy", "line"))
+            takeaway = claims.stems(closing) - claims.stems("follow The Rupee Magazine for more")
+            if len(takeaway) >= 4 and len(takeaway - claims.stems(x)) <= 1:
+                out.setdefault(end+1, []).append("the closing line repeats the previous slide. Give a specific next check, who issues it and what remains uncertain, or end on the consequence.")
         if not (CHOICE.search(x) or AHEAD.search(x) and PLACE.search(x)):
             out.setdefault(end, []).append("ends without saying what to look for next and where or when it will show: name that one thing, from the facts")
     return out

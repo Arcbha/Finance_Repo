@@ -672,6 +672,9 @@ def decide(slug, spec, facts, orders=(), nums=None, sources=None):
         if not o and (s.get("artFact") or s.get("art")) and not s.get("toldBy"):                     # the plan's own picture would be bought where nothing was ordered: its subject is read, never the reason behind the colon
             o = {"shows": str(s.get("artFact") or s["art"]).split(":")[0]}
         good, why = explains(o, s, facts, names) if o else (False, "")
+        from reader_art import scene_conflict
+        if good and scene_conflict(slides, n, o, by):
+            good, why = False, "same scene, framing and light as an earlier slide"
         if j and not (j["job"] == "STATUS" and (good or any(x["job"] == "STATUS" for x in out.values()))):          # an exact page comes before a picture, this one only where no picture tells it
             j["moved"] = twice(j, s)
             out[n] = j
@@ -744,6 +747,9 @@ def may_buy(slug, spec, n, facts, orders=()):
     if not o:
         o = {"shows": str(s.get("artFact") or s.get("art") or "").split(":")[0]}
     names = [x for m in marks.book() for x in [m["name"], *m.get("aliases", [])]]
+    from reader_art import scene_conflict
+    if scene_conflict(spec["slides"], n, o, {x.get("slide"): x for x in orders if isinstance(x, dict)}):
+        return "same scene, framing and light as an earlier slide"
     good, why = explains(o, s, facts, names)
     if not good:
         return why

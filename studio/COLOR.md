@@ -78,3 +78,9 @@ Learned from 9 references: v1 set (ig-DfEBI1SFOQS hook, ig-DfTc6X5qyPJ colour-pe
 - Never a warm-black / espresso / brown / umber / tan / stone ground and never a black / graphite / charcoal ground — carousels, covers, posters. No engine theme names (launch/ember/noir/paper). Gate "No earth / noir" (floor; it replaced the 2026-11-30 "budget" of 2 earth grounds).
 - Why it kept coming back: fresh trending seeds were reshaped toward "a true black point" and sector materials (boardroom wood, bullion, dawn) became brown grounds. A material is texture or an accent idea, never the ground. Reach first for clean lights, fresh mid-tones and saturated colour fields (Mor Pankh Morning is the loved direction).
 - The per-slide plan in color.json `slides` is what gets built (gate "Colour plan followed").
+
+## Creative trials · art-led identity
+
+Start with the action or consequence the reader needs to see. Borrow a lighting, perspective, texture or composition technique from a specific offered reference. State where it appears. Keep the illustration legible with the mark hidden. If an unrelated headline fits equally well, change the objects or relationship. Lead with the artwork’s palette. Use contrast for legibility. Give verified branding the smallest useful role, such as a masthead mark, headline accent or comparison label. There is no fixed colour ratio. Keep company colours consistent on charts. Leave the closing page independent of advertiser identity.
+
+Check the whole sequence at thumbnail size. A cover, slide 2 and the explanatory pages should perform different jobs. Compare recent work by silhouette, crop, light and medium before considering colour. When a diagram communicates a claim more precisely, use it. Never buy an illustration to meet a quota or generate a missing logo.

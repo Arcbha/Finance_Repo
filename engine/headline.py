@@ -26,6 +26,8 @@ sys.path.insert(0, str(ROOT / "engine"))
 import claims  # noqa: E402
 
 ASK = """
+Give the reader a reason to care before naming the administrative action. Contrast a measured surprise with its consequence. Write one alternative that explains who can do what now. Keep the qualifier and period with the number. For a conditional stake prefer a plain majority headline when the assumption cannot fit. The last line should name one unresolved decision and who makes it. Do not repeat a deadline or promise an answer the source lacks.
+
 - "headlines": three covers you would be glad to run, different in what they tell: [{"rank": 1, "heading": "at most 9 words", "dek": "the line under it, at most 20 words", "why": "what this reader learns
   first, in at most 15 words"}]. Before writing them, ask what in these facts a reader would not expect, and what somebody would say first to a friend. Say what happened together with what it is
   about: never more time, more money or a new right without what it is for, in the headline or the line under it. If two confirmed facts pull apart, one of the three holds both. Plain sentences:
@@ -111,6 +113,8 @@ def pick(own, opts, right, surprise=""):
     bad, far = faults(own["heading"], own["dek"]), claims.stems(surprise)
     ranked = [o for o in opts if o.get("rank") is not None]
     if ranked:
+        from reader_art import stronger
+        ranked = stronger(own, ranked, surprise)
         mine = next((o["rank"] for o in ranked if o["heading"] == own["heading"]), None)
         for o in ranked:
             if not bad and mine is None and o["rank"] > 2:          # a sound headline the plan did not rank gives way to its first two only: the third of Siemens' left the day's news out
