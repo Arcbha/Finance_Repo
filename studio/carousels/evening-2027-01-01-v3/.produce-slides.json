@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 7 as written: {\"kicker\": \"Effecting dates\", \"heading\": \"Sebi phases in checks on IPO money\", \"dek\": \"Watch the start dates to know which rules apply to an offer.\", \"rows\": [{\"name\": \"Issue-proceeds monitoring\", \"value\": \"Mandatory for any size, 30 days after publication\", \"change\": \"Banks, insurers and OFS shares of existing owners exempt\"}, {\"name\": \"Other SME IPO changes\", \"value\": \"Take effect 90 days after publication\", \"change\": \"After publication\"}]}",
-    "3 DeepSeek call(s), 5898 in / 2495 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 7: 50 words on the slide (≤ 38)"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 60.0,
-      "rc": 3
+      "seconds": 4.3,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/facts.json": "8786d8ebb3dcf469e0c1cf7f7ad8c24f190f60f04f0b339c99be1679e3b8da8d",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/carousel.json": "e98fc6191a7c28b663bfee986cb73271f5695d03eade612c0982d4aafe0cd927"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/carousel.json": "a4f869cf026537135f2a8ccb1af10bc167663bd43b4d08a870a401fd735efa65"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/carousel.json": "e98fc6191a7c28b663bfee986cb73271f5695d03eade612c0982d4aafe0cd927"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/carousel.json": "a4f869cf026537135f2a8ccb1af10bc167663bd43b4d08a870a401fd735efa65"
   },
-  "at": "2027-01-01T07:04:26+00:00",
-  "req": "build-20270101-120412-evening-2027-01-01-v3",
-  "attempt": "53103691317.1"
+  "at": "2027-01-01T09:34:17+00:00",
+  "req": "build-20270101-144443-evening-2027-01-01-v3",
+  "attempt": "53119436521.1"
 }

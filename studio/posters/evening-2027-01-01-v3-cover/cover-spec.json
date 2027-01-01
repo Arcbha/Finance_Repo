@@ -1,0 +1,229 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "Half will do",
+      "idea": "A fruit seller offers half a giant watermelon. The smallest amount you must take has been cut in two, just as Sebi cut the minimum SME IPO bid from ₹2 lakh to ₹1 lakh.",
+      "beats": "Read 'halves', see the clean cut face of the melon, then learn the old minimum in the dek.",
+      "alt": "Illustration of a fruit seller in a straw hat holding half of a giant watermelon, its red cut face towards the viewer, on an apricot background.",
+      "art": {
+        "prompt": "Flat editorial illustration, vertical 4:5. An Indian woman fruit seller in a wide straw hat and bottle-green apron stands at the bottom centre, seen from the chest up, hugging one enormous half of a watermelon with both arms. The melon has been cut cleanly in two and its flat red cut face with dark seeds points straight at the viewer, with a thick green striped rind below. The melon half spans three quarters of the picture width and fills the lowest third of the frame. Her calm smiling face and hat sit just above it. The top of the hat stays below the middle of the frame. The whole upper 53 percent is completely empty, plain flat apricot-pink. Simple bold shapes, soft dry-brush grain, sparse dark contour lines, even daylight, melon red, bottle green, ink navy and white. One person, two hands, one melon half, no other objects, no text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/evening-2027-01-01-v3/taste-20261128-191440-shots-10-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "1 January · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 319
+      },
+      "claim": {
+        "lines": [
+          "Sebi *halves*",
+          "SME IPO minimum",
+          "to ₹1 lakh"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 820,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The minimum was ₹2 lakh. An SME IPO is",
+          "a small company’s first share sale."
+        ],
+        "x": 60,
+        "y": 548,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Flat grained editorial illustration",
+          "kept": "The straw-hatted figure, simple shapes and soft grain of the bookmark",
+          "fresh": "A giant halved melon as the minimum bid, on a clear apricot field with open space for type"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-04",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-06",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-37",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-15",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-21"
+          ],
+          "chose": null,
+          "why": "No offered picture shows an amount being halved or an entry limit coming down. The closest in spirit, the straw-hatted figure, sits on a tan ground and fills the space the words need, so it lends its language only.",
+          "taste": {
+            "from": "20261128-191440-shots-10",
+            "took": "The straw-hatted figure, flat simplified shapes and soft printed grain"
+          }
+        }
+      },
+      "motion": {
+        "action": "The seller slowly tilts the big melon half a few degrees to one side and eases it back level, in one steady repeating movement.",
+        "still": "The text fields, the plain background and the seller's face and hat stay still."
+      },
+      "echo": {
+        "element": "The giant watermelon half",
+        "s3": "The melon half sits on a large market weighing scale, being weighed: value decides where a company lists."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The bar comes down",
+      "idea": "A fairground entry boom has been lowered to half the height of its post, so a small visitor can step over it. The entry limit for SME IPO bidders has come down the same way.",
+      "beats": "See the low striped boom against its tall post, read 'cuts', then learn the old minimum.",
+      "alt": "Photograph of a painted wooden miniature gate with a thick red and white boom set halfway down a tall post, and a small wooden figure beside it, on an apricot backdrop.",
+      "art": {
+        "prompt": "Real studio photograph, vertical 4:5, of a handmade painted-wood miniature fairground entry gate. A tall bottle-green post stands at the left. One very thick melon-red and white striped wooden boom is hinged at exactly half the height of the post and reaches horizontally across most of the picture width, with a deep striped cloth valance hanging from it. An empty hinge bracket near the top of the post shows where the boom used to sit. A small carved wooden visitor in an ink-navy coat stands behind the boom at the right, head and shoulders clearly above it. The whole gate sits between 12 and 57 percent of the frame height. The lowest 40 percent is completely empty, smooth plain apricot-pink surface running seamlessly into the same backdrop. Soft even daylight, visible brush marks, gentle short shadow. No text, no letters, no numbers, no logos.",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 0%"
+      },
+      "label": {
+        "text": "1 January · Evening",
+        "x": 60,
+        "y": 836,
+        "size": 28,
+        "w": 319
+      },
+      "claim": {
+        "lines": [
+          "Sebi *cuts* SME IPO",
+          "minimum to ₹1 lakh"
+        ],
+        "x": 60,
+        "y": 906,
+        "w": 950,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The minimum was ₹2 lakh. An SME IPO is",
+          "a small company’s first share sale."
+        ],
+        "x": 60,
+        "y": 1134,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "Studio photograph of a painted-wood miniature",
+          "kept": "The fairground subject and playful colour of the taste sheet",
+          "fresh": "A lowered entry boom as the smaller minimum bid, photographed as a real handmade object"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-04",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-06",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-37",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-15",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-21"
+          ],
+          "chose": null,
+          "why": "The wild option needs a physical object whose height shows the limit coming down, and no offered picture has one.",
+          "taste": {
+            "from": "20261128-191440-shots-05",
+            "took": "The fairground setting and its cheerful, toy-like mood"
+          }
+        }
+      },
+      "motion": {
+        "action": "The thick striped boom dips a few degrees from its hinge, its cloth valance following softly, and rises back level in one slow repeating movement.",
+        "still": "The text fields, the post, the wooden visitor and the plain background stay still."
+      },
+      "echo": {
+        "element": "The striped boom and its tall post",
+        "s3": "The boom stands raised upright beside a small model shop, measuring its height: value decides where a company lists."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "The cut melon shows 'halves' at phone size without explanation, and the human face makes a rule change friendly. The same melon goes on a weighing scale on slide 3, which explains listing by company value. Option c is clear too, but a viewer must first work out what the boom stands for."
+}

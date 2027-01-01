@@ -1,0 +1,115 @@
+{
+  "export": "13fb8e2e32845b4f7160921c05b3e5053c9e1d6018eff80442157fe5d416b6c0",
+  "reader": "sonnet",
+  "at": "2027-01-01T09:47:57+00:00",
+  "what": "Sebi halved the minimum application in an SME IPO from ₹2 lakh to ₹1 lakh and set other rules for SME listings, including using a company's estimated value to decide whether it belongs on the SME platform.",
+  "why": "The slides do not explain why Sebi made these changes.",
+  "soWhat": "I can apply to a small company's IPO with at least ₹1 lakh, spread over four lots, and companies valued up to ₹1,000 crore after the IPO would be on the SME platform.",
+  "score": 3,
+  "confusions": [
+    {
+      "slide": 3,
+      "line": "Sebi will list smaller companies with a value of up to ₹1,000 crore on the SME platform",
+      "why": "I thought Sebi was the regulator, so I had to guess whether it lists companies itself, or whether these companies must or only may use the SME platform."
+    },
+    {
+      "slide": 3,
+      "line": "checked at the draft filing",
+      "why": "The slide does not say what the draft filing is or who files it, so I had to guess it is an early version of the IPO papers."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked figures hardest; every date, rupee value and day count on slides 1 to 7 matches the confirmed facts.",
+    "figures": [
+      {
+        "slide": 3,
+        "figure": "₹1,000 crore",
+        "fact": "F04",
+        "ok": true
+      }
+    ],
+    "fixes": [
+      {
+        "slide": 3,
+        "change": "Say companies must list on the SME platform, since Sebi does not list companies. Explain who files the draft.",
+        "set": {
+          "dek": "Value means estimated worth after the IPO. It is checked when companies file draft IPO papers.",
+          "body": [
+            "Companies valued at up to ₹1,000 crore must list on the SME platform. It is the exchange segment for smaller companies."
+          ]
+        }
+      }
+    ],
+    "clearer": [],
+    "slide3": "A halved watermelon on a weighing scale, between market stalls and an office block, sits above fully readable headline, dek, body and follow line.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "“Sebi will list smaller companies” misleads, because the regulator does not list companies and the requirement is lost."
+  },
+  "freshness": {
+    "elements": [
+      "painted seller in a straw hat hugging a giant halved watermelon, foot of cover",
+      "cover headline and dek stacked above a single large object on a plain ground",
+      "woman writing at a white desk in a sunlit office, top photo band",
+      "giant halved watermelon on a weighing scale beside its seller, top band over a town",
+      "hand resting on two string-tied paper bundles on a wooden desk, top band",
+      "headline and body on top, photo band across the foot",
+      "clerk at an office counter serving a short queue of men, foot band",
+      "machinist at a lathe in a workshop, top photo band",
+      "framed dial gauge inset in the photo's corner",
+      "photo band across the top over headline and body",
+      "man walking through an open iron factory gate, top band",
+      "two-row data list with labels, large values and thin rules",
+      "halved watermelon on a weighing scale, top band",
+      "open cloth market stalls with shoppers",
+      "factory chimney over tiled-roof sheds",
+      "multi-storey office block along a street",
+      "sun disc on a horizon"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The new picture shows no resting element, and the watermelon on a scale is new beside recent posts."
+  },
+  "recheck": {
+    "slides": [
+      3
+    ],
+    "own": [
+      5,
+      6,
+      7
+    ],
+    "first": "5f0ac2ee4d756219"
+  },
+  "files": {
+    "01.mp4": "1f0f2e2aeb40b0f0b4682c1deb9f6f4a7ea3a021a0ac9e8ab007986309fe4c30",
+    "02.png": "b004880c8afd6189d717a932ba236c3d924420b04f74125667123690a4ee7a97",
+    "03.png": "aaa3577660a5370acaea4d405e4d78b68d5352aad3bb54e1209d14e3b73a3c7b",
+    "04.png": "0fe7a9a92bd27d76a7795aed191971e460c5de1f6049fb6cf0cc9ec00a91a0a6",
+    "05.png": "6ec661123a777f4de444cc99c2ac759c73d6ea10cf0e938d39d6b3566f53c504",
+    "06.png": "a69d1d22eb40ca26e98142ff8bb9c3613fccd8d2d122a89846b57419f1c2e102",
+    "07.png": "a91ce221493ba2cd019b01f7b408e2078755ccbaf3d9e2e4234900be3784089f",
+    "08.png": "3a7955312cc55bfe7cdaa7ea95f1cf0e22757efc873af4addff19c3246a335a6"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "db9289095a9e5132",
+    "3": "4413d5e3315e405e",
+    "4": "d688f0448b696e06",
+    "5": "071bd5c5206f9dc7",
+    "6": "763652b93d98d48c",
+    "7": "c631a166a4414d36",
+    "8": "fe7a34f068722abc"
+  },
+  "facts": {
+    "F01": "8b4d8e3f754a9063",
+    "F02": "1af748ac80430fb5",
+    "F04": "02757db0c17d848b",
+    "F06": "5b29e5d1cb6d211a",
+    "F08": "48655a442316786b",
+    "F10": "7c36ca2e46a58e68"
+  },
+  "cover": "43f004c0f04170c5",
+  "rules": 1
+}

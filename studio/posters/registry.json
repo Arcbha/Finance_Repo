@@ -3979,5 +3979,27 @@
   "rating": null,
   "published": null,
   "notes": null
+ },
+ "evening-2027-01-01-v3-cover": {
+  "date": "2027-01-01",
+  "title": "",
+  "mode": "learn",
+  "for": "carousel-cover",
+  "carousel": "evening-2027-01-01-v3",
+  "story": "evening-2027-01-01-v3",
+  "recipe": null,
+  "recipes": [],
+  "moves": [],
+  "newMove": "",
+  "palette": null,
+  "fonts": {
+   "display": "Inter",
+   "body": "Inter"
+  },
+  "references": [],
+  "file": "studio/posters/evening-2027-01-01-v3-cover/poster.png",
+  "rating": null,
+  "published": null,
+  "notes": null
  }
 }

@@ -1,0 +1,170 @@
+{
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2027-01-01T09:45:02+00:00",
+   "req": "build-20270101-144443-evening-2027-01-01-v3",
+   "attempt": "53119436521.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2027-01-01T09:47:31+00:00",
+   "req": "build-20270101-144443-evening-2027-01-01-v3",
+   "attempt": "53119436521.1",
+   "action": "changed",
+   "why": "slides 3, 5, 6, 7 changed since the last look; 5, 6, 7 in its own words",
+   "slides": [
+    3
+   ],
+   "own": [
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2027-01-01T09:46:03+00:00",
+   "req": "build-20270101-144443-evening-2027-01-01-v3",
+   "attempt": "53119436521.1",
+   "action": "full",
+   "slides": [],
+   "engine": "cd3f81b95a6a",
+   "files": {
+    "01.mp4": "1f0f2e2aeb40b0f0b4682c1deb9f6f4a7ea3a021a0ac9e8ab007986309fe4c30",
+    "02.png": "b004880c8afd6189d717a932ba236c3d924420b04f74125667123690a4ee7a97",
+    "03.png": "6a64dcd830cf4c0a1ad92dbbb252ebd5194504a22bf28b2de319dc0ff00827cb",
+    "04.png": "0fe7a9a92bd27d76a7795aed191971e460c5de1f6049fb6cf0cc9ec00a91a0a6",
+    "05.png": "5504b8303a780144f61007cab66870b062380080d0b204da0fe529a15caff99f",
+    "06.png": "2c6d0f62659ff36c8cd67ef201d4d25a4c9baeefa917de6c64bd9b6cf06db13f",
+    "07.png": "33d04792b9a70a8ad138bdc33c64f189469b26c7acfee7688ee2eb6ac214ab26",
+    "08.png": "3a7955312cc55bfe7cdaa7ea95f1cf0e22757efc873af4addff19c3246a335a6"
+   },
+   "blocking": [
+    {
+     "id": "s6-copy-repeat",
+     "slide": 6,
+     "what": "₹3 crore three-year average is told twice (slides [6]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s3-picture-desk",
+     "slide": 3,
+     "what": "desk: Repaint the picture's building signs as blank panels; the lettering on the right-hand office block is garbled nonsense."
+    }
+   ],
+   "asked": [
+    [
+     3,
+     "Sebi ties the listing segment to company value"
+    ],
+    [
+     3,
+     "Sebi checks that value at the draft offer stage."
+    ],
+    [
+     3,
+     "a post-issue valuation of up to ₹1,000 crore will be required to list on the SME platform, replacing paid-up capital-based listing criteria"
+    ],
+    [
+     5,
+     "Under the alternative profit route"
+    ],
+    [
+     5,
+     "Sebi requires refunds if institutional allotment falls short"
+    ],
+    [
+     6,
+     "Companies seeking an SME listing must average at least ₹3 crore in operating profit."
+    ],
+    [
+     7,
+     "Sebi phases in checks on IPO money"
+    ],
+    [
+     7,
+     "30 days after publication"
+    ],
+    [
+     7,
+     "With exemptions"
+    ],
+    [
+     7,
+     "Most SME IPO changes"
+    ]
+   ]
+  },
+  {
+   "at": "2027-01-01T09:48:01+00:00",
+   "req": "build-20270101-144443-evening-2027-01-01-v3",
+   "attempt": "53119436521.1",
+   "action": "changed",
+   "slides": [
+    3
+   ],
+   "engine": "cd3f81b95a6a",
+   "files": {
+    "01.mp4": "1f0f2e2aeb40b0f0b4682c1deb9f6f4a7ea3a021a0ac9e8ab007986309fe4c30",
+    "02.png": "b004880c8afd6189d717a932ba236c3d924420b04f74125667123690a4ee7a97",
+    "03.png": "aaa3577660a5370acaea4d405e4d78b68d5352aad3bb54e1209d14e3b73a3c7b",
+    "04.png": "0fe7a9a92bd27d76a7795aed191971e460c5de1f6049fb6cf0cc9ec00a91a0a6",
+    "05.png": "6ec661123a777f4de444cc99c2ac759c73d6ea10cf0e938d39d6b3566f53c504",
+    "06.png": "a69d1d22eb40ca26e98142ff8bb9c3613fccd8d2d122a89846b57419f1c2e102",
+    "07.png": "a91ce221493ba2cd019b01f7b408e2078755ccbaf3d9e2e4234900be3784089f",
+    "08.png": "3a7955312cc55bfe7cdaa7ea95f1cf0e22757efc873af4addff19c3246a335a6"
+   },
+   "blocking": [
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Say companies must list on the SME platform, since Sebi does not list companies. Explain who files the draft."
+    }
+   ],
+   "asked": [
+    [
+     3,
+     "Sebi will list smaller companies with a value of up to ₹1,000 crore on the SME platform"
+    ],
+    [
+     3,
+     "checked at the draft filing"
+    ]
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2027-01-01T09:47:31+00:00",
+   "req": "build-20270101-144443-evening-2027-01-01-v3",
+   "attempt": "53119436521.1",
+   "stage": "review",
+   "fixed": [
+    "slide 3: heading rewritten; dek rewritten in the review's own words",
+    "slide 5: dek, copy rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 7: dek, rows rewritten in the review's own words",
+    "slide 3: copy rewritten",
+    "slide 3: a new picture"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "1f0f2e2aeb40b0f0b4682c1deb9f6f4a7ea3a021a0ac9e8ab007986309fe4c30",
+    "02.png": "b004880c8afd6189d717a932ba236c3d924420b04f74125667123690a4ee7a97",
+    "03.png": "aaa3577660a5370acaea4d405e4d78b68d5352aad3bb54e1209d14e3b73a3c7b",
+    "04.png": "0fe7a9a92bd27d76a7795aed191971e460c5de1f6049fb6cf0cc9ec00a91a0a6",
+    "05.png": "6ec661123a777f4de444cc99c2ac759c73d6ea10cf0e938d39d6b3566f53c504",
+    "06.png": "a69d1d22eb40ca26e98142ff8bb9c3613fccd8d2d122a89846b57419f1c2e102",
+    "07.png": "a91ce221493ba2cd019b01f7b408e2078755ccbaf3d9e2e4234900be3784089f",
+    "08.png": "3a7955312cc55bfe7cdaa7ea95f1cf0e22757efc873af4addff19c3246a335a6"
+   }
+  }
+ ]
+}
