@@ -2140,6 +2140,16 @@
    "cause": "slide 5 as written: {\"kicker\": \"Wine duty\", \"heading\": \"Eligible Australian wine from $15 gets 45% duty\", \"dek\": \"The India–Australia trade deal sorts bottles by price. For petrol and diesel cars, the",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20270101-164935-evening-2027-01-01-v6",
+   "slug": "evening-2027-01-01-v6",
+   "at": "2027-01-01T17:00:08+05:30",
+   "stage": "review",
+   "commit": "c5391cfbbcdb202a42bcf2b1160cd903c30313ab",
+   "cause": "slide 5 · repeat: December 2026 fall told on slides [3, 5]: Slide 3 already said the main indices fell in December, so saying on slide 5 that December was a negative month adds almost nothing about",
+   "outage": false,
+   "testable": true
   }
  ]
 }
