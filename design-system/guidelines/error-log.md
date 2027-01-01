@@ -4711,3 +4711,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: "both objects are the same colour, two tokens by the fridge and one by the tea" passed for "each counts once"; two sentences ("Tea counts once. A fridge counts once too.") weren't read as a comparison. A close of ₹105 on an offer of ₹100 was a gap of 4.8%.
 - Cause: a word of equality anywhere was enough; two prices were sorted and lost whose they were.
 - Rule: numbers are bound to the thing they stand beside, two that disagree refuse the picture, and equality of a colour, size or place counts for nothing. A gap is measured from the price offered, and only when one price is the offer's and one the market's. Check: engine/told_pages.py `related`, `counted`, engine/headline.py `slight`; cases in test_told_pages.py and test_slight_gap.py.
+
+## E-734 · 2027-01-01 · The white card came back in the next post
+- Symptom: a blind reviewer knew slide 3 of one post as slide 4 of the other: lines on a white card. One of them told an exchange, "money in return for shares".
+- Cause: whatever had no page of its own fell to the card.
+- Rule: a sentence in which one named party gives and gets something back from another, borne out by a fact, is drawn: both parties, an arrow each way, dashes while it is open. A third party, no return or another giver: no such page. Check: engine/told_pages.py `swap`, `traded`; engine/test_swap_page.py. Switch 41.

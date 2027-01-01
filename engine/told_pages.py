@@ -287,6 +287,23 @@ def decision(slides, n, held):
     return ""
 
 
+GIVE = re.compile(r"([A-Z][\w&.’']*(?: [A-Z][\w&.’']*)*)(?:, (?:[^,.]{3,60}),)? (?P<if>would|will|could|may|plans to|is to|wants to|has agreed to|agreed to)? ?(?:put in|puts in|invests?|invested|injects?|injected|pays?|paid|hands? over|brings? in) "
+                  r"(?P<what>(?:fresh |new )?(?:money|cash|capital|funds)|(?:up to |about |nearly |over )?(?:₹|\$)\s?[\d,.]+(?: (?:lakh )?(?:crore|lakh|billion|million|trillion))?)(?: [^.;]{0,40}?)? (?:in return for|in exchange for|for|against) (?P<back>(?:new |fresh |its |their |the )?(?:shares|equity|bonds|debentures|warrants|preference shares))\b")
+
+
+def swap(s, mine):
+    """who gives what to whom and gets what back, from one sentence of the slide that a fact bears out → {...} or None"""
+    import marks
+    text = ". ".join(str(x).replace("*", "").rstrip(".") for k in ("heading", "dek") for x in [s.get(k)] if x) + ". " + " ".join(x for x in s.get("copy") or [] if isinstance(x, str))
+    for m in GIVE.finditer(text):
+        giver = m[1]
+        known = [x for x in marks.named(str(s.get("heading") or "") + " " + m[0]) if x not in giver and giver not in x]
+        if len(known) != 1 or not any(giver.split()[0] in f["text"] and known[0] in f["text"] for f in mine):          # two parties, both in the fact: a third makes it another story
+            continue
+        return {"giver": giver, "other": known[0], "gives": m["what"], "back": re.sub(r"^(?:its|their|the) ", "", m["back"]), "open": bool(m["if"])}
+    return None
+
+
 def job(n, slides, facts, sources=()):
     """→ {"job", "why", ...what the page needs} or None: nothing exact to draw"""
     import share_words
@@ -327,6 +344,8 @@ def job(n, slides, facts, sources=()):
     far = [m for m in DATE.finditer(head) if AHEAD.search(head[:m.start()]) and m[2]]
     if len(far) == 1:
         return {"job": "DAY", "date": when(far[0]), "why": "the slide's news is a date: it is the page"}
+    if got := swap(s, mine):
+        return {"job": "SWAP", **got, "why": "one side gives and gets something back: both stand there with what passes between them"}
     pending = [f for f in mine if OPEN.search(f["text"]) and UNTOLD.search(f["text"])]
     if pending and len(pending) == len(mine) and OPEN.search(words(s)):
         for k in range(n - 1, 1, -1):                                          # what is settled: the nearest earlier slide whose own fact is done and is about the same actors
@@ -535,7 +554,19 @@ def status(n, s, N, T, color, j, d):
     return page(n, {k: v for k, v in s.items() if k not in ("dek", "copy", "bullets", "block")}, N, T, inner, ["Decided", "Still open", j["settled"]])
 
 
-MAKE = {"SHARES": shares, "SUM": total, "DATES": dates, "DAY": day, "STATUS": status, "STAKE": stake, "PRICE": price, "PART": part}
+def traded(n, s, N, T, color, j, d):
+    """two parties, one above the other, and an arrow each way with what it carries; an open deal in dashes. Their own words, nothing added"""
+    import marks
+    c, dash = T["accent"] if compose.contrast(T["accent"], T["ground"]) >= 3 else T["ink"], ' stroke-dasharray="16 12"' if j["open"] else ""
+    cap = lambda x: html.escape(x[:1].upper() + x[1:])  # noqa: E731
+    row = lambda name: f'<div style="display:flex;align-items:center;min-height:112px;padding:0 36px;border:4px solid {T["ink"]}">{marks.icon(name, 72, d) if (marks.find(name) or {}).get("box") else label(name, 64, T, color, d)}</div>'  # noqa: E731
+    arrow = lambda down: (f'<svg width="44" height="130" viewBox="0 0 44 130" style="flex:none{"" if down else ";transform:rotate(180deg)"}"><path d="M22 2V112" stroke="{c}" stroke-width="7" fill="none"{dash}/><path d="M4 102L22 128L40 102Z" fill="{c}"/></svg>')  # noqa: E731
+    way = lambda text, down: f'<div style="display:flex;align-items:center;gap:20px;flex:1 1 0">{arrow(down)}<b style="font-size:38px;line-height:1.15;font-weight:800;color:{T["ink"]}">{cap(text)}</b></div>'  # noqa: E731
+    inner = (f'<div data-inner="swap" style="margin:auto 72px 40px">{row(j["giver"])}<div style="display:flex;gap:30px;margin:16px 0;padding:0 36px">{way(j["gives"], True)}{way(j["back"], False)}</div>{row(j["other"])}</div>')
+    return page(n, s, N, T, inner, [j["giver"], j["other"], cap(j["gives"]), cap(j["back"])])
+
+
+MAKE = {"SWAP": traded, "SHARES": shares, "SUM": total, "DATES": dates, "DAY": day, "STATUS": status, "STAKE": stake, "PRICE": price, "PART": part}
 
 
 def make(j, n, slides, color, d):
