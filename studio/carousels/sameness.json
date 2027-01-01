@@ -178,11 +178,8 @@
     "sun disc on a horizon with clouds",
     "sun disc with rays above a card",
     "sunburst rays behind headline",
-    "storage tanks silhouetted against a sunset sky",
     "giant iridescent silicon wafer disc rising like a sun behind rooftops on the cover",
-    "sun disc on a horizon, here a giant chip wafer rising behind rooftops on the cover",
-    "oil pumpjack against a sunset horizon, top band",
-    "stepped stone mound with a summit marker under sunset sky, top band"
+    "sun disc on a horizon, here a giant chip wafer rising behind rooftops on the cover"
    ],
    "concepts": [
     "disc",
@@ -9967,7 +9964,9 @@
     "warehouse forklift and stacked cartons",
     "warehouse stacked with cartons and sacks, top band",
     "warehouse of cartons and sacks at sunset, top band",
-    "bottle and stacked sacks on a flat trolley, top band"
+    "bottle and stacked sacks on a flat trolley, top band",
+    "oil pumpjack against a sunset horizon, top band",
+    "stepped stone mound with a summit marker under sunset sky, top band"
    ],
    "concepts": [
     "carton",
@@ -13702,6 +13701,18 @@
     "wooden",
     "zone"
    ]
+  },
+  "E1338": {
+   "name": "storage tanks silhouetted against a sunset sky",
+   "aliases": [],
+   "concepts": [
+    "against",
+    "silhouett",
+    "sky",
+    "storage",
+    "sun",
+    "tank"
+   ]
   }
  },
  "posts": {
@@ -16740,12 +16751,12 @@
     "E041",
     "E1320",
     "E1219",
-    "E007",
     "E039",
     "E1321",
     "E1322",
     "E001",
-    "E603"
+    "E603",
+    "E1051"
    ],
    "phrases": [
     "fuzzy wide-eyed creature shining a torch on a drooping sunflower, filling the cover",
@@ -16807,7 +16818,7 @@
     "E1331",
     "E1332",
     "E1071",
-    "E007",
+    "E1051",
     "E039"
    ],
    "phrases": [

@@ -372,11 +372,11 @@
  "recheck-9e22484084411737f3b0": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2027-01-01T12:03:46+00:00",
   "req": "build-20270101-164937-evening-2027-01-01-v5",
   "attempt": "53133868168.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"The RBI raised its repo rate, the rate at which it lends to banks, by 0.75 percentage points, and India's 10-year government bond yield rose 0.71 points over 2026.\", \"why\": \"Costlier oil after war on Iran began stoked inflation, which the RBI raised rates to curb, while heavy expected government borrowing and a bank cash shortfall also weighed on bonds.\", \"soWhat\": \"Bonds I already hold have lost value and borrowing costs more, though newer bonds can offer better returns.\", \"confusions\": [{\"slide\": 4, \"line\": \"The final-quarter increase targeted inflation.\", \"why\": \"I had to guess which quarter is meant (October to December 2026 or the Indian financial year's January to March), and whether the whole 0.75 points came in that one quarter or it was only the last of several rises.\"}], \"repeats\": [], \"score\": 3}",
@@ -397,6 +397,80 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-803462a0a7c582a11889": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2027-01-01T13:27:40+00:00",
+  "req": "build-20270101-184905-evening-2027-01-01-v5",
+  "attempt": "53144094006.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India's 10-year government bond yield rose 0.71 percentage points in 2026, its biggest jump since 2022, as the RBI raised rates.\", \"why\": \"War on Iran raised supply fears and pushed up oil prices, which stoked inflation in India, so the RBI raised rates by 0.75 points to curb it, and that made older bonds less attractive.\", \"soWhat\": \"Bonds I already hold are likely worth less, while new bonds can offer better returns and borrowing is getting costlier.\", \"confusions\": [{\"slide\": 4, \"line\": \"making existing fixed payments less attractive\", \"why\": \"It does not say what the fixed payments are, so I had to guess that it means the interest on bonds already issued.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":1,\"figure\":\"1 January · Evening\",\"fact\":\"none\",\"ok\":true},{\"slide\":1,\"figure\":\"0.71 points\",\"fact\":\"F02\",\"ok\":true},{\"slide\":1,\"figure\":\"10-year\",\"fact\":\"F02\",\"ok\":true},{\"slide\":1,\"figure\":\"2026\",\"fact\":\"F02\",\"ok\":true},{\"slide\":1,\"figure\":\"since 2022\",\"fact\":\"F02\",\"ok\":true},{\"slide\":3,\"figure\":\"around $90 a barrel\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"47% in 2026\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"February\",\"fact\":\"F05\",\"ok\":true},{\"slide\":3,\"figure\":\"third-largest\",\"fact\":\"F05\",\"ok\":true},{\"slide\":4,\"figure\":\"0.75 percentage points\",\"fact\":\"F04\",\"ok\":true},{\"slide\":4,\"figure\":\"October–December 2026\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":4,\"set\":{\"dek\":\"Rates rose that much in total during October–December 2026 to curb inflation. New bonds can pay more, so older bonds' fixed interest looks less attractive.\"}}],\"question\":{\"slide\":4,\"understood\":true,\"missing\":\"The line does not say the fixed payments are interest on older bonds.\",\"kind\":\"blocking\"},\"slide3\":\"The tiger grips a palm trunk beside an oil barrel, tankers and charts, illustrating the oil story, and every line reads in full.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates match the pack, the earlier unclear line is settled, and one optional clarification is offered.\"},\"motion\":{\"review\":\"pass: The palm's trunk and crown sway gently from the foot, while the tiger, ground and text stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 3116,
+        "cache_read": 0,
+        "cache_write": 11303,
+        "total": 14423
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-c71c7721c84f2e6cde21": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T13:29:03+00:00",
+  "req": "build-20270101-184905-evening-2027-01-01-v5",
+  "attempt": "53144094006.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The RBI raised its repo rate by a total of 0.75 percentage points during October to December 2026.\", \"why\": \"It did so to curb inflation, which the earlier slides link partly to costlier oil.\", \"soWhat\": \"Borrowing gets costlier, and older bonds I hold with fixed interest look less attractive than new ones that can pay more.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\": {\"figures\": [{\"slide\": 4, \"figure\": \"0.75 percentage points\", \"fact\": \"F04\", \"ok\": true}, {\"slide\": 4, \"figure\": \"October–December 2026\", \"fact\": \"F04\", \"ok\": true}], \"fixes\": [], \"clearer\": [], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 4 matches F04, and the rewritten dek clearly explains why older bonds look less attractive.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1165,
+        "cache_read": 0,
+        "cache_write": 6749,
+        "total": 7918
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.1,
        "account": "main",
        "outcome": "ok"
       }

@@ -1,74 +1,32 @@
 {
- "at": "2027-01-01T12:03:44+00:00",
- "req": "build-20270101-164937-evening-2027-01-01-v5",
- "attempt": "53133868168.1",
+ "at": "2027-01-01T13:29:02+00:00",
+ "req": "build-20270101-184905-evening-2027-01-01-v5",
+ "attempt": "53144094006.1",
  "asked": false,
  "stages": {
-  "loop": {
-   "status": "done",
-   "blocked": [
-    1
-   ],
-   "fixed": [],
-   "left": [
-    {
-     "owner": "animation",
-     "slide": 1,
-     "what": "the camera moved or the clip did not open on the cover [cover put back:   review studio/posters/evening-2027-01-01-v5-cover/loop-strip.jpg at phone size: is it the named action — \"The palm's big green crown sways slowly a few degrees to the right and eases back to where i]",
-     "drop": []
-    }
-   ],
-   "asked": false,
-   "retry": false,
-   "seen": {
-    "01.png": "2e567885a2308744865b408cba589baaccd2dcc8278fd5813f41579cfa2d5065",
-    "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
-    "03.png": "b54f0e86dce20c16a771128e56f2f1504ff91eb1b53dd93711e9cdc10cdad113",
-    "04.png": "dc24031e6f595b69d12904ea771e31bf1b131bac55263d30c4133b81dfe3f11b",
-    "05.png": "158593687021308e705ae728af0a8a4224eee46c3827ae0a9a86e136b24ecbae",
-    "06.png": "554c9b0a72f8810e308ef517bb8e7786ce8e219ead9ceeac02801d2370cc7229",
-    "07.png": "2c93ab8e798919389d4694144c00970e2c5bfa66e2eddbd1a9d005a4da2ae9d9",
-    "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
-   },
-   "pictures": [],
-   "clips_refused": "the camera moved or the clip did not open on the cover"
-  },
   "review": {
    "status": "done",
    "blocked": [
-    3,
-    4,
-    5,
-    6,
-    7
+    4
    ],
    "fixed": [
-    "slide 3: dek, copy rewritten in the review's own words",
-    "slide 5: dek, copy rewritten in the review's own words",
-    "slide 6: copy rewritten in the review's own words",
-    "slide 7: dek rewritten in the review's own words",
-    "slide 4: a new picture"
+    "slide 4: dek rewritten in the review's own words"
    ],
    "left": [],
    "asked": false,
    "retry": true,
    "seen": {
-    "01.png": "2e567885a2308744865b408cba589baaccd2dcc8278fd5813f41579cfa2d5065",
+    "01.mp4": "d82e4d65cd089db3a7a28e27e2d95875239fb114fdd9564401766be4dc2144ec",
     "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
-    "03.png": "b54f0e86dce20c16a771128e56f2f1504ff91eb1b53dd93711e9cdc10cdad113",
-    "04.png": "dc24031e6f595b69d12904ea771e31bf1b131bac55263d30c4133b81dfe3f11b",
-    "05.png": "158593687021308e705ae728af0a8a4224eee46c3827ae0a9a86e136b24ecbae",
-    "06.png": "554c9b0a72f8810e308ef517bb8e7786ce8e219ead9ceeac02801d2370cc7229",
-    "07.png": "2c93ab8e798919389d4694144c00970e2c5bfa66e2eddbd1a9d005a4da2ae9d9",
+    "03.png": "504d5f3b70ed207d746509f5021ff83a9d3ddd8039b228591b4e72ce262ce4f5",
+    "04.png": "f6f4fdd2ce1d915a45f3656d060012cd3a921004d6bc3ba2fc2277bfd78b0b07",
+    "05.png": "4d0638478790a29030d8ad9c45b5c6aafbfd6c3704466b5780e7d6130e15fb11",
+    "06.png": "5f9f2e48e8df6005a659d48e0e4698563c2d772c16ab1f05a939d84d78b10543",
+    "07.png": "eec1f4f1849189092d5519db444483f18a5b32fcf0b6a6adccd002fe9e2bad35",
     "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
    },
-   "pictures": [
-    4
-   ]
+   "pictures": []
   }
  },
- "bought": [
-  "clip",
-  "picture-4"
- ]
+ "bought": []
 }

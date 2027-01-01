@@ -7,16 +7,16 @@ Elements:
 - headline and dek stacked top-left over painted art
 - government certificate beside cash bundles on a desk, top band
 - tiger gripping a palm trunk beside an oil barrel and tanker, top band
-- pale columned institutional building facade in a top band
 - people walking towards a flagged building
 - headline stack over a bank counter hall, foot band
 - monitor with a line chart on a dim desk, top band
 - stepped stone mound with a summit marker under sunset sky, top band
 - photo band across the top over headline, dek and body
+- hand turning a dripping brass tap, top photo band
 
 Resting hits:
-- slide 4: pale columned institutional building facade in a top band → A close-up of a hand tightening a brass tap, water thinning to drops.
+- none
 
-Why: Slide 4 reuses the resting pale columned building in a top band.
+Why: The dripping tap held by a hand appears nowhere in recent posts and uses no resting element.
 
-Verdict: FAIL
+Verdict: PASS

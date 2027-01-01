@@ -3282,17 +3282,6 @@
  ],
  "Sameness review": [
   {
-   "post": "premarket-2026-12-21",
-   "kind": "carousel",
-   "at": "2026-12-21T02:29:06Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-21",
    "kind": "carousel",
    "at": "2026-12-21T15:37:52Z",
@@ -3424,6 +3413,29 @@
      "path": "slides[0].clip.src",
      "from": null,
      "to": "studio/posters/midday-2026-12-20-v2-cover/loop.mp4"
+    }
+   ]
+  },
+  {
+   "post": "evening-2027-01-01-v5",
+   "kind": "carousel",
+   "at": "2027-01-01T13:25:59Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[2].copy[0]",
+     "from": "Brent (the world oil price) jumped 47% in 2026.",
+     "to": "Brent jumped 47% in 2026."
+    },
+    {
+     "path": "slides[3].dek",
+     "from": "The final-quarter increase targeted inflation. New bonds can offer better return",
+     "to": "Rates rose that much in total during October–December 2026 to curb inflation. Ne"
+    },
+    {
+     "path": "slides[3].lockedCopy.dek",
+     "from": "The final-quarter increase targeted inflation. New bonds can offer better return",
+     "to": "Rates rose that much in total during October–December 2026 to curb inflation. Ne"
     }
    ]
   }
@@ -7491,17 +7503,6 @@
  ],
  "Loop gates": [
   {
-   "post": "evening-2026-12-24-v4-cover",
-   "kind": "loop",
-   "at": "2026-12-26T08:05:43Z",
-   "changed": 0,
-   "changes": [
-    {
-     "path": "(no spec change: assets, page or engine)"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-26-v5-cover",
    "kind": "loop",
    "at": "2026-12-26T14:04:12Z",
@@ -7548,6 +7549,29 @@
      "path": "motion.free",
      "from": null,
      "to": "True"
+    }
+   ]
+  },
+  {
+   "post": "evening-2027-01-01-v5-cover",
+   "kind": "loop",
+   "at": "2027-01-01T13:26:43Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "motion.cut",
+     "from": "1",
+     "to": null
+    },
+    {
+     "path": "motion.free",
+     "from": null,
+     "to": "True"
+    },
+    {
+     "path": "motion.refusals[0]",
+     "from": "the camera moved or the clip did not open on the cover",
+     "to": null
     }
    ]
   }

@@ -1,48 +1,89 @@
 {
-  "export": "b792b1cd9a1dc7be701e51a77445d0a58434c52562a224856e8b0772e990b87f",
+  "export": "0c6e25d0c01a775653d981ea2f9087024aa2996eba15e479e9e2fb63a029b325",
   "reader": "sonnet",
-  "at": "2027-01-01T12:04:10+00:00",
-  "what": "The RBI raised its repo rate, the rate at which it lends to banks, by 0.75 percentage points, and India's 10-year government bond yield rose 0.71 points over 2026.",
-  "why": "Costlier oil after war on Iran began stoked inflation, which the RBI raised rates to curb, while heavy expected government borrowing and a bank cash shortfall also weighed on bonds.",
-  "soWhat": "Bonds I already hold have lost value and borrowing costs more, though newer bonds can offer better returns.",
-  "score": 3,
-  "confusions": [
-    {
-      "slide": 4,
-      "line": "The final-quarter increase targeted inflation.",
-      "why": "I had to guess which quarter is meant (October to December 2026 or the Indian financial year's January to March), and whether the whole 0.75 points came in that one quarter or it was only the last of several rises."
-    }
-  ],
+  "at": "2027-01-01T13:29:17+00:00",
+  "what": "The RBI raised its repo rate by a total of 0.75 percentage points during October to December 2026.",
+  "why": "It did so to curb inflation, which the earlier slides link partly to costlier oil.",
+  "soWhat": "Borrowing gets costlier, and older bonds I hold with fixed interest look less attractive than new ones that can pay more.",
+  "score": 5,
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "I checked clarity hardest; slide 6 prints 6.94% beside a 7.3040% yield without explaining the difference.",
-    "slide3": "The tiger grips a palm beside an oil barrel and tanker, above fully readable text and follow footer.",
+    "slide3": "The tiger grips a palm trunk beside an oil barrel, tankers and charts, illustrating the oil story, and every line reads in full.",
     "figures": [
+      {
+        "slide": 1,
+        "figure": "1 January · Evening",
+        "fact": "none",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "0.71 points",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "10-year",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "2026",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "since 2022",
+        "fact": "F02",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "around $90 a barrel",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "47% in 2026",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "February",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "third-largest",
+        "fact": "F05",
+        "ok": true
+      },
       {
         "slide": 4,
         "figure": "0.75 percentage points",
         "fact": "F04",
         "ok": true
+      },
+      {
+        "slide": 4,
+        "figure": "October–December 2026",
+        "fact": "F04",
+        "ok": true
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 4,
-        "set": {
-          "dek": "Rates rose that much in total during October–December 2026 to curb inflation. New bonds can offer better returns, making existing fixed payments less attractive."
-        }
-      }
-    ],
-    "question": {
-      "slide": 4,
-      "understood": false,
-      "missing": "The quarter's months and year, and whether 0.75 points is the quarter's total.",
-      "kind": "blocking"
-    },
+    "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "The figure matches F04; a clearer dek would settle the reader's doubt about the quarter."
+    "why": "Slide 4 matches F04, and the rewritten dek clearly explains why older bonds look less attractive."
   },
   "freshness": {
     "elements": [
@@ -65,19 +106,13 @@
     "slides": [
       4
     ],
-    "own": [
-      3,
-      5,
-      6,
-      7
-    ],
-    "first": "73555b0a164e316c"
+    "first": "d507016ab5adc9e0"
   },
   "files": {
-    "01.png": "2e567885a2308744865b408cba589baaccd2dcc8278fd5813f41579cfa2d5065",
+    "01.mp4": "d82e4d65cd089db3a7a28e27e2d95875239fb114fdd9564401766be4dc2144ec",
     "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
-    "03.png": "b78b0c99cec6e390d37c73e7f59dcefbdae520e8cfe057f9c9af769229e3e2e6",
-    "04.png": "dc24035f68c0fc181a4cba8c31ee054b85c4107d9b48343fb90df24f21997050",
+    "03.png": "504d5f3b70ed207d746509f5021ff83a9d3ddd8039b228591b4e72ce262ce4f5",
+    "04.png": "6b4059710f958d9957879effa77accb1212cab1cfb99d91720ef93766a249a76",
     "05.png": "4d0638478790a29030d8ad9c45b5c6aafbfd6c3704466b5780e7d6130e15fb11",
     "06.png": "5f9f2e48e8df6005a659d48e0e4698563c2d772c16ab1f05a939d84d78b10543",
     "07.png": "eec1f4f1849189092d5519db444483f18a5b32fcf0b6a6adccd002fe9e2bad35",

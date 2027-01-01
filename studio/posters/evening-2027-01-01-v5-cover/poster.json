@@ -89,7 +89,10 @@
  "motion": {
   "engine": "seedance",
   "action": "The palm's big green crown sways slowly a few degrees to the right and eases back to where it began, in one steady repeating movement.",
-  "still": "The tiger, sash, trunk foot, ground, flat pink sky and all text fields stay still. The empty area around the moving subject stays empty from the first second to the last: nothing rises, leans, swings or grows into it"
+  "still": "The tiger, sash, trunk foot, ground, flat pink sky and all text fields stay still. The empty area around the moving subject stays empty from the first second to the last: nothing rises, leans, swings or grows into it",
+  "free": true,
+  "review": "pass: The palm's trunk and crown sway gently from the foot, while the tiger, ground and text stay still.",
+  "reviewed": "b1355ff23aefdb22"
  },
  "seedreamAsset": "studio/posters/evening-2027-01-01-v5-cover/assets/seedream/option-a.png",
  "chosenOption": "a"

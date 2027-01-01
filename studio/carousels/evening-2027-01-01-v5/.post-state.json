@@ -49,11 +49,32 @@
     "07.png": "eec1f4f1849189092d5519db444483f18a5b32fcf0b6a6adccd002fe9e2bad35",
     "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
    }
+  },
+  {
+   "at": "2027-01-01T13:29:02+00:00",
+   "req": "build-20270101-184905-evening-2027-01-01-v5",
+   "attempt": "53144094006.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "d82e4d65cd089db3a7a28e27e2d95875239fb114fdd9564401766be4dc2144ec",
+    "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
+    "03.png": "504d5f3b70ed207d746509f5021ff83a9d3ddd8039b228591b4e72ce262ce4f5",
+    "04.png": "6b4059710f958d9957879effa77accb1212cab1cfb99d91720ef93766a249a76",
+    "05.png": "4d0638478790a29030d8ad9c45b5c6aafbfd6c3704466b5780e7d6130e15fb11",
+    "06.png": "5f9f2e48e8df6005a659d48e0e4698563c2d772c16ab1f05a939d84d78b10543",
+    "07.png": "eec1f4f1849189092d5519db444483f18a5b32fcf0b6a6adccd002fe9e2bad35",
+    "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 1
+  "changed": 3
  },
  "decisions": [
   {
@@ -78,6 +99,28 @@
     5,
     6,
     7
+   ]
+  },
+  {
+   "at": "2027-01-01T13:27:39+00:00",
+   "req": "build-20270101-184905-evening-2027-01-01-v5",
+   "attempt": "53144094006.1",
+   "action": "changed",
+   "why": "slides 1, 3, 4 changed since the last look",
+   "slides": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "at": "2027-01-01T13:29:02+00:00",
+   "req": "build-20270101-184905-evening-2027-01-01-v5",
+   "attempt": "53144094006.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
    ]
   }
  ],
@@ -169,6 +212,57 @@
      "The final-quarter increase targeted inflation."
     ]
    ]
+  },
+  {
+   "at": "2027-01-01T13:28:09+00:00",
+   "req": "build-20270101-184905-evening-2027-01-01-v5",
+   "attempt": "53144094006.1",
+   "action": "changed",
+   "slides": [
+    1,
+    3,
+    4
+   ],
+   "engine": "06d834e0bf32",
+   "files": {
+    "01.mp4": "d82e4d65cd089db3a7a28e27e2d95875239fb114fdd9564401766be4dc2144ec",
+    "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
+    "03.png": "504d5f3b70ed207d746509f5021ff83a9d3ddd8039b228591b4e72ce262ce4f5",
+    "04.png": "f6f4fdd2ce1d915a45f3656d060012cd3a921004d6bc3ba2fc2277bfd78b0b07",
+    "05.png": "4d0638478790a29030d8ad9c45b5c6aafbfd6c3704466b5780e7d6130e15fb11",
+    "06.png": "5f9f2e48e8df6005a659d48e0e4698563c2d772c16ab1f05a939d84d78b10543",
+    "07.png": "eec1f4f1849189092d5519db444483f18a5b32fcf0b6a6adccd002fe9e2bad35",
+    "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     4,
+     "making existing fixed payments less attractive"
+    ]
+   ]
+  },
+  {
+   "at": "2027-01-01T13:29:20+00:00",
+   "req": "build-20270101-184905-evening-2027-01-01-v5",
+   "attempt": "53144094006.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "06d834e0bf32",
+   "files": {
+    "01.mp4": "d82e4d65cd089db3a7a28e27e2d95875239fb114fdd9564401766be4dc2144ec",
+    "02.png": "62d9c8d10088035a9198ad1f67cba13453fb3179af6afdec3e3a3eb1dc4b6762",
+    "03.png": "504d5f3b70ed207d746509f5021ff83a9d3ddd8039b228591b4e72ce262ce4f5",
+    "04.png": "6b4059710f958d9957879effa77accb1212cab1cfb99d91720ef93766a249a76",
+    "05.png": "4d0638478790a29030d8ad9c45b5c6aafbfd6c3704466b5780e7d6130e15fb11",
+    "06.png": "5f9f2e48e8df6005a659d48e0e4698563c2d772c16ab1f05a939d84d78b10543",
+    "07.png": "eec1f4f1849189092d5519db444483f18a5b32fcf0b6a6adccd002fe9e2bad35",
+    "08.png": "9183fc273b17dbcc1b68bddf678026655f065e11f847bfa9a7ddc756c20465b6"
+   },
+   "blocking": [],
+   "asked": []
   }
  ]
 }

@@ -5,22 +5,18 @@
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 28.1,
-      "rc": 1
+      "seconds": 17.7,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/audit.txt": "188d9b51714d09e76ea54d66b19a14fc350bfbe0977e91f9620d879ee0325970"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/audit.txt": "224cb6bd1f62ffa962447b146dcafa0c70e15dfc2a3be8b2207e1c6bc4a0cd6e"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/desk.md": "eae35f2943687f3cc56709bcf4f4491c5e1f8f117c00342b47098b73d0a12e39",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/cold-read.json": "0535bbf6ba65e754174888ec67b53c82b9d1deee62375e72414bcbf278d59ec9"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/desk.md": "69ec79dce686c440c39fa3b0558ddba05584a8a97aa32dc4ec4134970ffd2fe3",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v5/cold-read.json": "1dff405d682f259c8e51c1f84f1010021bb43f71b7756ee7e98d873af3d880a3"
   },
-  "at": "2027-01-01T12:04:12+00:00",
-  "req": "build-20270101-164937-evening-2027-01-01-v5",
-  "attempt": "53133868168.1",
-  "needs_repair": [
-    "slide 4: ‘The final-quarter increase targeted inflation.’ — I had to guess which quarter is meant (October to December 2026 or the Indian financial ye",
-    "reader score 3 < 4"
-  ]
+  "at": "2027-01-01T13:29:20+00:00",
+  "req": "build-20270101-184905-evening-2027-01-01-v5",
+  "attempt": "53144094006.1"
 }
