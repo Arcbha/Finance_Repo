@@ -23,6 +23,15 @@
    "reason": "Given to the thread that repairs the pre-market post now, with the 30 December reader result",
    "finding_commit": "d5f68137930a3506fff3de29f8a5ef5a93576333",
    "revisit": "2027-01-08"
+  },
+  {
+   "at": "2027-01-01T05:31:01+00:00",
+   "status": "ADAPTED",
+   "key": "73a8f939f0cc1655",
+   "reason": "Confirmed by the reader of premarket-2026-12-30, slide 2. Our own wording: the line says why it stands there when there is room (E-717)",
+   "finding_commit": "425f0f21c7c3365349043defc9a2f61a79c0650e",
+   "reproduced": "yes",
+   "pr": "829"
   }
  ]
 }

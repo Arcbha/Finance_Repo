@@ -2,8 +2,9 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
+  "ADAPTED": 1,
   "CLOSED": 102,
-  "DEFERRED": 13,
+  "DEFERRED": 12,
   "IMPLEMENTED": 2,
   "REJECTED": 4,
   "WITHDRAWN": 3
@@ -2129,15 +2130,17 @@
    "title": "The GIFT Nifty sentence does not say why it is on the slide",
    "area": "engine/gift_nifty.py",
    "priority": "P2",
-   "status": "DEFERRED",
+   "status": "ADAPTED",
    "owner": "account-1",
-   "decision": "DEFERRED",
-   "reason": "Given to the thread that repairs the pre-market post now, with the 30 December reader result",
-   "prs": [],
+   "decision": "ADAPTED",
+   "reason": "Confirmed by the reader of premarket-2026-12-30, slide 2. Our own wording: the line says why it stands there when there is room (E-717)",
+   "prs": [
+    829
+   ],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:48:47+00:00",
-   "updated_at": "2027-01-01T04:12:58+00:00",
+   "updated_at": "2027-01-01T05:31:01+00:00",
    "revision": 1,
    "key": "73a8f939f0cc1655",
    "files": {},
@@ -2160,6 +2163,11 @@
     {
      "status": "DEFERRED",
      "at": "2027-01-01T04:12:58+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ADAPTED",
+     "at": "2027-01-01T05:31:01+00:00",
      "by": "account-1"
     }
    ]
