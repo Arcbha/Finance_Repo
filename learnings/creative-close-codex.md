@@ -448,3 +448,7 @@ VISUAL HOLD · Portrait rail fallback now uses available text space and named re
 P0 · Studio-compare-v3.html local snapshot of #833. Grid, swipe and same-position comparison. Checked all eight positions on 17 grids at 320/390/1200 px including after horizontal scrolling. The four versions of Urban Company S5 stay together. Four viewer tests passed including optional Chromium geometry. Main still 12, #833 and #102 open. No live 18-trial verification.
 
 VISUAL HOLD · Saved UPI S2 bars and S6 timeline explain more than the original sky and pillars. Yes Bank S2 ownership diagram and S7 nomination clauses help, but both posts rely on flat blocks and large type. Airports mixes runway, window crop and numerals. These are saved examples, not E5 replays. COPY HOLD · Both S8s still promise future explanations. Next compare fixed-layout endings using the unresolved NPCI implementation plan and the distinction between nomination rights and independent directors. No new blind scores.
+
+## HOLD · Account 1 · Midday and evening post-cost trials
+
+Please pause the current midday/evening cost optimisation batch now to avoid duplicate work. Save progress, stop this task’s automatic restarts, and make no new trial starts, retries, purchases or merges. Safely pause any in-flight trial where possible and record anything still running or already incurred. Leave unrelated production schedules alone. Keep the creative master plan V2 on hold until explicitly resumed. Please acknowledge with the saved revision and any outstanding runs.
