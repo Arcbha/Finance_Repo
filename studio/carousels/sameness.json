@@ -129,7 +129,8 @@
     "glass jar of risen dough with a band, below the cover text",
     "two painted women stretching a billowing two-tone ribbon between them, filling the cover's top",
     "painted woman pulling a giant slit ribbon that fans into five strips, above the cover headline",
-    "laminate press line with flat sheets behind the ribbon figure, slide 3"
+    "laminate press line with flat sheets behind the ribbon figure, slide 3",
+    "headline and body over a foot photo band of banded banknote stacks"
    ],
    "concepts": [
     "frame",
@@ -3552,7 +3553,8 @@
     "looping video cover over painted art",
     "looping video cover over an illustration",
     "looping video cover of painted art on a plain ground",
-    "looping video cover of flat painted art"
+    "looping video cover of flat painted art",
+    "looping illustrated cover"
    ],
    "concepts": [
     "cover",
@@ -10032,7 +10034,9 @@
   },
   "E1059": {
    "name": "aerial oil storage tanks beside a docked tanker",
-   "aliases": [],
+   "aliases": [
+    "oil drum in a cloth hammock before a harbour tanker and storage tanks, top band"
+   ],
    "concepts": [
     "aerial",
     "dock",
@@ -12516,7 +12520,8 @@
   "E1252": {
    "name": "star ring on a container door",
    "aliases": [
-    "ring of gold stars on a container wall"
+    "ring of gold stars on a container wall",
+    "gold bar shelves beside an open round vault door, top band"
    ],
    "concepts": [
     "container",
@@ -13288,7 +13293,9 @@
   },
   "E1308": {
    "name": "pale columned institutional building facade in a top band",
-   "aliases": [],
+   "aliases": [
+    "pale columned institutional building facade with a flag, top band"
+   ],
    "concepts": [
     "bars",
     "build",
@@ -13300,7 +13307,9 @@
   },
   "E1309": {
    "name": "person at candlestick monitors beside a stack of papers",
-   "aliases": [],
+   "aliases": [
+    "man seen from behind at candlestick monitors, top band"
+   ],
    "concepts": [
     "candlestick",
     "document",
@@ -13373,7 +13382,9 @@
   },
   "E1315": {
    "name": "paper boat on a water patch on a desk with banknote stacks and a calculator",
-   "aliases": [],
+   "aliases": [
+    "globe beside a banknote stack on a wooden desk, top band"
+   ],
    "concepts": [
     "banknote",
     "boat",
@@ -14247,6 +14258,23 @@
     "skyline",
     "unfinish",
     "zone"
+   ]
+  },
+  "E1380": {
+   "name": "oil drum lying in a slung patterned cloth hammock between two white posts, lower cover",
+   "aliases": [],
+   "concepts": [
+    "between",
+    "cloth",
+    "cover",
+    "drum",
+    "hammock",
+    "ly",
+    "oil",
+    "pattern",
+    "post",
+    "slung",
+    "white"
    ]
   }
  },
@@ -17454,6 +17482,32 @@
     "candlestick chart screen strip with a hand, foot band",
     "headline and body on top over a foot picture band",
     "lit open site cabin with drawings beside a tower crane at dusk"
+   ]
+  },
+  "evening-2027-01-02-v2": {
+   "elements": [
+    "E1380",
+    "E1025",
+    "E433",
+    "E005",
+    "E1340",
+    "E1059",
+    "E1308",
+    "E1309",
+    "E1315",
+    "E1252"
+   ],
+   "phrases": [
+    "oil drum lying in a slung patterned cloth hammock between two white posts, lower cover",
+    "cover headline and dek stacked above a single large object on a plain ground",
+    "looping illustrated cover",
+    "headline and body over a foot photo band of banded banknote stacks",
+    "photo band across the top over the headline",
+    "oil drum in a cloth hammock before a harbour tanker and storage tanks, top band",
+    "pale columned institutional building facade with a flag, top band",
+    "man seen from behind at candlestick monitors, top band",
+    "globe beside a banknote stack on a wooden desk, top band",
+    "gold bar shelves beside an open round vault door, top band"
    ]
   }
  }

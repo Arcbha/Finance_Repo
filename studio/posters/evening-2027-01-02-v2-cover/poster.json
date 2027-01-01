@@ -89,7 +89,9 @@
  "motion": {
   "engine": "seedance",
   "action": "The loaded hammock sways slowly a few degrees from side to side between its posts, carrying the big drum with it, and eases back to where it began in one steady repeating movement.",
-  "still": "The text field, the plain background, both posts and the grass stay still. The empty area at the top of the picture stays empty from the first second to the last: nothing rises, leans, swings or grows into it"
+  "still": "The text field, the plain background, both posts and the grass stay still. The empty area at the top of the picture stays empty from the first second to the last: nothing rises, leans, swings or grows into it",
+  "review": "pass: The drum and pink hammock rock gently between the posts, while the text, background and grass stay still.",
+  "reviewed": "1c502289655b87bd"
  },
  "seedreamAsset": "studio/posters/evening-2027-01-02-v2-cover/assets/seedream/option-a.png",
  "chosenOption": "a"
