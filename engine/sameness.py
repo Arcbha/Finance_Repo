@@ -355,12 +355,15 @@ def _shingles(text):
 
 def _pages(slug):
     """the post's own slide pages; pages written by engine/compose.py are the engine's shared builder, not a copied build (only
-    their custom-<n>.html sections are the post's own code), so they are left out (2026-12-17)"""
+    their custom-<n>.html sections are the post's own code), so they are left out (2026-12-17). So are the pages that
+    engine/open_pages.py frames (told and open pages): nobody copied them, and how they look is measured by the composition echo (E-722)"""
     d = CAR / slug / "build"
-    return sorted(p for p in d.glob("*.html") if COMPOSED not in p.read_text(errors="ignore")[:600]) if d.is_dir() else []
+    own = lambda t: COMPOSED not in t[:600] and not FRAMED.match(t)  # noqa: E731
+    return sorted(p for p in d.glob("*.html") if own(p.read_text(errors="ignore"))) if d.is_dir() else []
 
 
 COMPOSED = '<meta name="composer" content="engine/compose.py">'
+FRAMED = re.compile(r'\s*<section class="g page cz (\w+)" id="s\d+" data-page="\1"')
 
 
 def skeleton(slug):

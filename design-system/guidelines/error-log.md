@@ -4648,3 +4648,14 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: "three in four", "a third" passed every figure check, right or wrong; they make the clearest covers, so more of them will come.
 - Cause: the checks read digits.
 - Rule: a fraction in words needs a figure of the article near it (a share, two shares added for a pair, two amounts), or the article's own words. Check: engine/share_words.py `untold`, engine/test_share_words.py. Switch 38. Tried beside it and thrown out: two new wordings of the headline brief, which a blind reader liked no better than the old one (4 to 6 and 4 to 5 on twenty stories; studio/benchmarks/creative-trial/evidence/headline-briefs).
+
+## E-722 · 2027-01-01 · Two gates refused what the new direction asks for
+- Symptom: a cover on the real PhonePe and Google Pay marks failed "Artwork 60/40" (take a saved picture instead); a post whose pages code draws failed "Fresh build" at 0.41 beside another post.
+- Cause: the share rule knew only saved pictures and "our own"; the page check took the engine's shared page frame for a build copied from another post.
+- Rule: under switch 42 a cover whose file stands on the lead company's sound mark is left out of the share, for itself and for the posts after it; a copied or hand-written page is still compared, pages framed by engine/open_pages.py are not (their look is measured by "Composition echo"). Check: engine/marks.py `stands`, engine/test_real_subject_gates.py.
+
+## E-723 · 2027-01-01 · Two companies, one cover; and the mark stood on the wrong side of its line
+- Symptom: a strict blind look called the UPI and Yes Bank posts one template: both covers had the marks on top, a full-width line and a label under it. On Yes Bank the headline said "closes below deal price" while the bank's sign stood above the deal price line. Slides 4 and 7 of Yes Bank were one page twice.
+- Cause: one cover composition for every real mark; pages were compared with other posts only, never inside a post.
+- Rule: the side of the line comes from the story. Above a limit, the marks stand on it; a share that closed under a price has its company's mark hanging under that price, with the words above. The second sheet of a post is set as slips when its lines fit. Nothing rotates. Check: engine/test_real_subject_gates.py. Open: two stories with the same relation still get the same cover composition.
+- Seen on the same redraw: "two shares added up: about three in every four" was refused, because "up" was read as a rise (E-721). "Added up" and "make up" are sums. Check: engine/test_share_words.py.

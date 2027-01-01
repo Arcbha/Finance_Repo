@@ -427,9 +427,10 @@ def artwork_share(slug, slides):
     now = any(i in blob for i in used.get(slug, []))
     reg = json.loads(PALETTE_REG.read_text()) if PALETTE_REG.exists() else {}
     keep, tests = {}, unpublished_tests()
+    import marks
     for k in reg:
         b = story.story(k, ROOT)
-        if k not in tests and not same_post(k, slug):
+        if k not in tests and not same_post(k, slug) and not marks.stands(k):      # a cover on the company's own mark had no picture to choose: the next post doesn't pay for it
             keep.pop(b, None); keep[b] = k
     prev = list(keep.values())[-(ART_WINDOW - 1):]
     n_used = sum(1 for p in prev if used.get(p)) + (1 if now else 0)
@@ -453,7 +454,8 @@ def artwork_problems(slug, slides):
     share, now, prev = artwork_share(slug, slides)
     st = ROOT / "studio/artwork/status.json"
     unused = (json.loads(st.read_text()).get("unused", 0) if st.exists() else 0)
-    if not now and share < ART_SHARE and unused:
+    import marks
+    if not now and share < ART_SHARE and unused and not marks.stands(slug):        # E-722: real subjects first (editor 29 Dec 2026, 1 Jan 2027); the reason and the record are still asked for
         probs.append(f"artwork share {share:.0%} of the last {len(prev) + 1} posts (want ≥ {ART_SHARE:.0%}): this post takes a bookmark picture "
                      f"({unused} unused; schedule.py art taste/auto/choose → art use)")
     if not aw:
@@ -2973,7 +2975,9 @@ def audit(slug, d, spec, slides, theme, meas):
         MOTIF_MEAS[slug] = meas_m
         ap = artwork_problems(slug, slides)
         sh_, now_, _ = artwork_share(slug, slides)
-        check("Artwork 60/40", not ap, "; ".join(ap) or f"{'uses a bookmark picture' if now_ else 'own cover, inspired by the taste sheet'} · share {sh_:.0%}",
+        import marks
+        own_ = f"stands on the real mark of {' and '.join(who_)}" if (who_ := marks.stands(slug)) else "own cover, inspired by the taste sheet"
+        check("Artwork 60/40", not ap, "; ".join(ap) or f"{'uses a bookmark picture' if now_ else own_} · share {sh_:.0%}",
               "≥ 60 % of the last 10 posts take the editor's artwork; the rest are our own but inspired by it; coverTest.artwork {offered, chose, why, taste} (COVER-PLAYBOOK §7e)")
         lp_, lc_ = layout_problems(slug, slides)
         check("Layout rotation", not lp_, "; ".join(lp_) or " · ".join(f"{k} {v}" for k, v in lc_.items()),

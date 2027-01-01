@@ -93,7 +93,8 @@ SHOP = "2026-12-21\n\nLotus Bakers sells 24% of India's packaged bread. Its prof
 @pytest.mark.parametrize("good,src,line", [
     (1, UPI, "Two apps handle three in four UPI payments"), (0, UPI, "Two apps handle nine in ten UPI payments"), (0, UPI, "Two apps handle half of all UPI payments"), (1, UPI, "PhonePe handles nearly half of UPI payments"),
     (0, UPI, "PhonePe handles more than half of UPI payments"), (1, UPI, "PhonePe has to shrink by a third to meet the 30% cap on its share"), (0, UPI, "PhonePe has to shrink by half to meet the 30% cap on its share"),
-    (1, UPI, "Google Pay handles nearly a third of UPI payments"), (0, UPI, "Google Pay handles two in three UPI payments"),
+    (1, UPI, "That is their two shares added up: about three in every four UPI payments"), (1, UPI, "The two apps make up three in four UPI payments"), (0, UPI, "The two apps make up nine in ten UPI payments"),
+    (0, UPI, "PhonePe's share of UPI payments is up by a half"), (1, UPI, "Google Pay handles nearly a third of UPI payments"), (0, UPI, "Google Pay handles two in three UPI payments"),
     (1, ROADS, "State-run insurers carry half the pending motor claims"), (1, ROADS, "State-run insurers hold less than half of the motor reserves"), (0, ROADS, "State-run insurers carry a fifth of the pending motor claims"),
     (1, ROADS, "Death claims take about two-thirds of the motor claims money"), (1, SHOP, "Lotus Bakers sells almost a quarter of packaged bread"), (1, SHOP, "Lotus Bakers' profit fell by a third"),
     (0, SHOP, "Lotus Bakers' profit fell by a quarter"), (1, SHOP, "Lotus Bakers sold less in the second half"), (1, SHOP, "Lotus Bakers lost money in one quarter"), (1, INFY, "Infosys fell over a third in one year"), (0, INFY, "Infosys fell by half in one year"), (1, SHOP, "Five of seven Lotus Bakers ovens run at night"),

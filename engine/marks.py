@@ -113,8 +113,12 @@ def colours(color, name, ground, least=3.0):
     return next((c for c in pool if compose.contrast(c, ground) >= least), None)
 
 
-def plate(slug, names, color, out, line=""):
-    """the cover's picture from the marks themselves, equal in size, on the cover's own ground. line: the limit they all stand above, in its own colour"""
+LINE = 820                   # where the limit or price runs when the marks hang under it: the words stand above
+
+
+def plate(slug, names, color, out, line="", below=False):
+    """the cover's picture from the marks themselves, equal in size, on the cover's own ground. line: the limit they all stand above, in its own
+    colour; below: the line is a price this company's share closed under, so its mark hangs under it and the words stand above (E-723)"""
     from PIL import Image, ImageDraw
     if not 1 <= len(names) <= 3 or not all(usable(n) for n in names):
         return None
@@ -124,16 +128,17 @@ def plate(slug, names, color, out, line=""):
     im, side = Image.new("RGB", (W * k, H * k), ground), {1: 560, 2: 420, 3: 290}[len(names)]
     gap = 936 - side * len(names) if len(names) > 1 else 0
     gap = gap // max(1, len(names) - 1)
-    top, d = 170, ImageDraw.Draw(im)
+    below = bool(below and line)
+    top, d = LINE + (12 if below and usable(names[0]).get("box") else 52) if below else 170, ImageDraw.Draw(im)
     signs = len(names) == 1 and usable(names[0]).get("box")
     if signs:                                              # the company's own sign across the page, in the sign's own colour, read from its file
-        side = 420
+        side = H - top if below else 420
         with Image.open(SHELF / usable(names[0])["file"]) as whole:
             art = whole.convert("RGB").crop(signs)
         field = max(art.getcolors(1 << 20))[1]
         d.rectangle((0, top * k, W * k, (top + side) * k), fill=field)
         art = art.resize((936 * k, round(936 * k * art.height / art.width)), Image.LANCZOS)
-        im.paste(art, (72 * k, (top + side // 2) * k - art.height // 2))
+        im.paste(art, (72 * k, (top + (190 if below else side // 2)) * k - art.height // 2))
     for i, n in enumerate(names if not signs else ()):
         m = usable(n)
         x, r = 72 + i * (side + gap), round(side * .22)
@@ -149,14 +154,14 @@ def plate(slug, names, color, out, line=""):
     if line:
         cap = ((color.get("brand") or {}).get("limit") or {}).get("hex")
         if cap:
-            y = top + side + 46
+            y = LINE if below else top + side + 46
             d.rectangle((0, y * k, W * k, (y + 12) * k), fill=cap)
             if isinstance(line, str):                      # a bare line read as a rule under two logos (a cold reader, 1 January): the limit's own figure stands on it, from the article
                 from PIL import ImageFont
                 font = ImageFont.truetype(str(FONT), 54 * k)
                 font.set_variation_by_axes([800])
                 small = (color["brand"]["limit"].get("text") or cap)
-                d.text(((W - 72) * k - d.textlength(line, font=font), (y + 26) * k), line, font=font, fill=small)
+                d.text(((W - 72) * k - d.textlength(line, font=font), (y - 78 if below else y + 26) * k), line, font=font, fill=small)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out)
@@ -285,20 +290,36 @@ def cover(slug, reply):
         return out + [f"no real mark on a cover, by the artist's own exception: {why[:160]}"]
     told = lambda x: " ".join(map(str, (x.get("claim") or {}).get("lines") or [])).replace("*", "") if isinstance(x.get("claim"), dict) else ""  # noqa: E731
     o = next((x for x in opts if (x.get("art") or {}).get("marks")), None) or next((x for x in opts if not above(slug, lead) and line_of(slug, lead, told(x))), next((x for x in opts if x.get("id") == "c"), opts[-1]))
-    at = plate(slug, lead, reply.get("color") or {}, ROOT / "studio/posters" / f"{slug}-cover/assets/marks-cover.png", line_of(slug, lead, told(o)))
+    at = plate(slug, lead, reply.get("color") or {}, ROOT / "studio/posters" / f"{slug}-cover/assets/marks-cover.png", (said := line_of(slug, lead, told(o))), below=(under_it := bool(said) and not above(slug, lead)))
     o["art"] = {"src": at.relative_to(ROOT).as_posix(), "marks": lead, "position": "50% 50%"}
     o["approach"] = "direction"
     for k in ("inkOn", "motion"):                         # a clip model would redraw the marks
         o.pop(k, None)
-    under(o, {1: 700 if usable(lead[0]).get("box") else 800, 2: 700, 3: 560}[len(lead)])
+    under(o, 170, LINE - 96) if under_it else under(o, {1: 700 if usable(lead[0]).get("box") else 800, 2: 700, 3: 560}[len(lead)])
     return out + [f"{o.get('id')}: the cover stands on the real marks of {' and '.join(lead)}; no picture is bought for it"]
 
 
-def under(o, y):
-    """the words below the marks, on the plain ground, in the slide's own ink"""
+def stands(slug):
+    """the companies whose real marks the chosen cover stands on, [] when it stands on anything else. Read from the files, never from what a cover says of itself"""
+    at = ROOT / "studio/posters" / f"{slug}-cover/cover-spec.json"
+    if not on(slug) or not at.is_file():
+        return []
+    try:
+        c = json.loads(at.read_text())
+        o = next((x for x in c.get("options") or [] if x.get("id") == c.get("chosen")), {})
+        art, lead = o.get("art") or {}, post(slug)[2]["lead"]
+        names = art.get("marks") or []
+        ok = names and all(n in lead and usable(n) for n in names) and str(art.get("src") or "").endswith("/marks-cover.png") and (ROOT / art["src"]).is_file()
+    except (ValueError, AttributeError, TypeError, KeyError, OSError):
+        return []
+    return list(names) if ok else []
+
+
+def under(o, y, end=1236):
+    """the words below the marks, or above the line they hang from, on the plain ground, in the slide's own ink"""
     claim, n = o.get("claim"), lambda k: len((o.get(k) or {}).get("lines") or []) if isinstance(o.get(k), dict) else 0
     if isinstance(claim, dict):                            # three long lines and two under them still end above the footer
-        room = 1236 - y - 66 - 38 - round(n("dek") * ((o.get("dek") or {}).get("size") or 44) * 1.2)
+        room = end - y - 66 - 38 - round(n("dek") * ((o.get("dek") or {}).get("size") or 44) * 1.2)
         big = claim.get("size") or 96
         claim["size"] = big if big <= 96 or big >= 118 and big * n("claim") <= room else 96          # the ladder: a heading, or a hero of 118 and more
     for k, size, gap in (("label", 28, 32), ("claim", 96, 38), ("dek", 44, 0)):

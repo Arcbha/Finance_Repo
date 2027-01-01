@@ -220,7 +220,7 @@ PART = {"half": 2, "halves": 2, "third": 3, "thirds": 3, "quarter": 4, "quarters
 SOME = re.compile(r"(?i)\b(?P<how>more than|over|above|nearly|almost|just under|under|less than|about|around|roughly)?\s?\b(?:(?P<n>one|two|three|four|five|six|seven|eight|nine|\d{1,2})(?: |-)(?:in|out of)(?: |-)(?:every )?(?P<m>two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\b(?![\d.,%]*\d)(?! (?:lakh|crore|days?|months?|years?|weeks?))"
                   r"|(?<!in )(?P<k>a|one|two|three|four)[ -](?P<p>thirds?|quarters?|fifths?|tenths?)(?= (?:of|as|less|fewer|more|cheaper|lower|higher|below|above)\b|[.,;]|$)"
                   r"|(?<!first )(?<!second )(?<!last )(?<!latter )(?<!this )(?<!next )(?<!each )(?<!point; )(?P<h>half)\b(?!-year|-point|[ -](?:a|an|yearly|century)\b| of (?:FY|20\d\d|the (?:year|month|decade|session|day))| ended| year))")
-BY = re.compile(r"(?i)\b(?:by|shrink|shrinks|cut|fell|falls?|down|lose|lost|drop\w*|rose|up|grew)\b[^.]{0,14}$")
+BY = re.compile(r"(?i)\b(?:by|shrink|shrinks|cut|fell|falls?|down|lose|lost|drop\w*|rose|(?<!added )(?<!adds )(?<!add )(?<!make )(?<!makes )(?<!made )(?<!making )up|grew)\b[^.]{0,14}$")           # "added up: about three in four" is a sum, not a rise
 AMOUNT = re.compile(r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s?(lakh crore|trillion|billion|crore|lakh|million|tonnes|MW)?\b(?!\s?(?:%|per cent))")
 
 

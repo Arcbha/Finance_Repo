@@ -1128,6 +1128,21 @@ def upright(at):
         return im.height >= 1.15 * im.width
 
 
+def second_sheet(slug, slides, color, d):
+    """two slides of one post whose lines stand on a sheet look like one slide twice: the second is set as slips where its lines fit (E-723)"""
+    import open_pages
+    import told_pages
+    sheets = [n for n, s in enumerate(slides, 1) if s.get("drawn") == "DOCUMENT"] if told_pages.on(slug) else []
+    plain = not any(slides[n - 1].get("setAs") for n in sheets)
+    for n in sheets[1:] if plain else ():
+        s = slides[n - 1]
+        s["setAs"] = "slips"
+        if not open_pages.make("document", n, slides, color, d)[0]:
+            s.pop("setAs")
+        else:
+            break
+
+
 def pages(slug, spec):
     """the pages code owns, written where compose.py takes a slide's own page from (build/custom-<n>.html). Called whenever carousel.json is
     saved, so a repaired word reaches them. → the slides written"""
@@ -1148,6 +1163,7 @@ def pages(slug, spec):
     old = {n: at.read_text() for n in ours if (at := d / "build" / f"custom-{n}.html").is_file()}
     for n in old:
         (d / "build" / f"custom-{n}.html").unlink()
+    second_sheet(slug, slides, color, d)
     drawn = settings(slug, spec, color, facts, cover) if any(slides[n - 1].get("drawn") for n in ours) else {}
     (d / "build").mkdir(exist_ok=True)
     out = []

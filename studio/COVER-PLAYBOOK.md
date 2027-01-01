@@ -171,6 +171,9 @@ replaced. Two fixes, both guidance for the artist, not fences:
   name 1–3 bookmark ids and what you took (drawing style, texture, crop, light, palette treatment, composition, mood) in
   `taste`. "Fits by story" still decides WHICH picture; the share decides WHETHER: while the share is under 60 %, pick the best fit
   and bend it to the story (§7d routes). Gate "Artwork 60/40".
+  Trial only (switch 42_real_subjects): a cover that stands on the company's own mark is outside the share, both ways. It may take no
+  saved picture, and the next post doesn't have to make up for it (editor 2026-12-29: never force a reference where it adds nothing;
+  2027-01-01: real subjects first). The reason and the record are still asked for (E-722).
 - **Leave a thread the editor can see.** The editor picked that picture because something in it moved them. Whatever route you
   take (§7d — own, heavy copy, as-is, mix, all open), aim for at least one thing a viewer would recognise from it: the composition,
   the drawing style or texture, a figure's pose, the palette treatment, the light, the mood, the world. Then go further than the
