@@ -1,24 +1,21 @@
 {
   "step": "render",
-  "status": "failed",
-  "problems": [
-    "engine: the repair was taken back, it opened: ✗ Text contrast",
-    "layout: Header contrast (pixels) · 1 “Swipe →” rgb(22, 38, 31) 3.0:1"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "none",
-      "seconds": 63.6,
-      "rc": 1
+      "seconds": 59.8,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/carousel.json": "4b3c05d7bf95f9f15fe6f599104bffab5437b28ea56723a0de79b2b34694b28a"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/carousel.json": "d90aeb5c740a4cb9327dc27e70dbe7ff6cfe38038b640887ed892a8b31ae3ab8"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/audit.txt": "e4fc9473dea940023c4f691748852322a7c3cec3960239a961342fa5b5300219"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/audit.txt": "ed20699367c533b84a53de408162e01fa1d05f354dcfafb3e43ba7a9ab6beb53"
   },
-  "at": "2027-01-01T15:48:41+00:00",
-  "req": "build-20270101-210119-evening-2027-01-02-v2",
-  "attempt": "53159197182.1"
+  "at": "2027-01-01T18:44:42+00:00",
+  "req": "build-20270101-235002-evening-2027-01-02-v2",
+  "attempt": "53181425311.1"
 }

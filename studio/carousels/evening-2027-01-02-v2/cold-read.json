@@ -1,0 +1,110 @@
+{
+  "export": "98957627e92c773b8fd4c5f121ee5ebd6bcc91e43b5274c402bd5f4ad4a0c2d0",
+  "reader": "sonnet",
+  "at": "2027-01-01T18:48:58+00:00",
+  "what": "The rupee slipped 0.1% to 93.55 a dollar on Friday, 1 January 2027, in quiet holiday trading.",
+  "why": "Costlier crude oil and a stronger US dollar nudged it down while many traders were on holiday.",
+  "soWhat": "The rupee could weaken towards 94 a dollar if oil or the dollar rises further, though the RBI would likely step in and lasting foreign inflows could limit the pressure.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 7,
+      "line": "India's reserves data was due on 1 January",
+      "why": "Reading this on 2 January, I could not tell whether the data came out, was delayed or showed anything important. The slide says only that it was due and which week it covers, with no figure."
+    }
+  ],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked staleness hardest: slide 7 still called Friday's release 'due later' on 2 January.",
+    "slide3": "The oil drum rests in the pink hammock before a tanker and storage tanks, above fully readable text.",
+    "figures": [
+      {
+        "slide": 7,
+        "figure": "1 January",
+        "fact": "F09",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "December 25",
+        "fact": "F09",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 7,
+        "set": {
+          "dek": "Reserves are foreign currency and gold that India can use to support the rupee."
+        }
+      }
+    ],
+    "question": {
+      "slide": 7,
+      "understood": true,
+      "missing": "Status of the release: whether the data came out, and what it showed.",
+      "kind": "blocking"
+    },
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Both slides match the confirmed facts, and the last review's requests on them are settled."
+  },
+  "freshness": {
+    "elements": [
+      "oil drum lying in a slung patterned cloth hammock between two white posts, lower cover",
+      "cover headline and dek stacked above a single large object on a plain ground",
+      "looping illustrated cover",
+      "headline and body over a foot photo band of banded banknote stacks",
+      "photo band across the top over the headline",
+      "oil drum in a cloth hammock before a harbour tanker and storage tanks, top band",
+      "pale columned institutional building facade with a flag, top band",
+      "man seen from behind at candlestick monitors, top band",
+      "globe beside a banknote stack on a wooden desk, top band",
+      "gold bar shelves beside an open round vault door, top band"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The drum hammock cover and new pictures set this post apart, though top-band layouts recur."
+  },
+  "recheck": {
+    "slides": [
+      5,
+      7
+    ],
+    "own": [
+      4,
+      6
+    ],
+    "first": "40db00747607a56f"
+  },
+  "files": {
+    "01.mp4": "77c4436084eb40192d5524fe08b186b93be2f65595804de334b543ed45da5ecd",
+    "02.png": "067661233e02b9bb58efccbd3e5be18ddf2a1efcf78e4b6b0bcfdc6b7c4fdcbc",
+    "03.png": "29166840a7d2ff8f4f11ab88fa949f54ff602dc501478fa5911a1f0c00121438",
+    "04.png": "42f4861beaeb8b1c5e754c253ba8352fcb0a8c3b53c65bb90822aeb91349cad1",
+    "05.png": "36473e850d68831cfea7b43ea610b22470a9fd86820b184ac3cfd84da1f691b8",
+    "06.png": "5d31dd23748c010fe31b148f8e7147e2101fc89ae8d6ebdaca44921d2ce33c56",
+    "07.png": "3132d899181fdc000ac754c64e50e9180e5143be23f081699fac2927a3b59ef2",
+    "08.png": "ac5f90068a02e31e9c40da2d8c8b704c06aef80ade6a547aed3f81e9983c6d2d"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "6e52fcde0e59f65b",
+    "3": "be406ee8bd84e915",
+    "4": "ff7085abe22b4199",
+    "5": "de57fc4bd7c22c9e",
+    "6": "47efea2441e8b3eb",
+    "7": "8769a31e8c03d7ee",
+    "8": "d0178433ab0e9e56"
+  },
+  "facts": {
+    "F01": "db65fd77fae0bc2e",
+    "F03": "fd2f2889e8b62980",
+    "F05": "a0b081b4437d4205",
+    "F08": "85a9c5d36910c1a4",
+    "F09": "63578cfde8e22162"
+  },
+  "cover": "58777a9c1f548593",
+  "rules": 1
+}

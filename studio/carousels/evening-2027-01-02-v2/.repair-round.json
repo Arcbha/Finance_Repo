@@ -1,37 +1,54 @@
 {
- "at": "2027-01-01T15:50:28+00:00",
- "req": "build-20270101-210119-evening-2027-01-02-v2",
- "attempt": "53159197182.1",
+ "at": "2027-01-01T18:50:02+00:00",
+ "req": "build-20270101-235002-evening-2027-01-02-v2",
+ "attempt": "53181425311.1",
  "asked": false,
  "stages": {
   "render": {
    "status": "done",
    "blocked": [],
-   "fixed": [],
-   "left": [
-    {
-     "owner": "engine",
-     "slide": null,
-     "what": "the repair was taken back, it opened: ✗ Text contrast",
-     "drop": []
-    },
-    {
-     "owner": "layout",
-     "slide": null,
-     "what": "Header contrast (pixels) · 1 “Swipe →” rgb(22, 38, 31) 3.0:1",
-     "drop": []
-    }
+   "fixed": [
+    "slide 1: chrome ink #000000 on the header band (11.8:1), footer #000000"
    ],
+   "left": [],
    "asked": false,
-   "retry": false,
+   "retry": true,
    "seen": {
     "01.png": "b9cb5f2e0bbe528d4329e6640220403bf389ea4456e841339bae9993d41cad5c",
-    "02.png": "b374eaf72a8219ee9eb541efb77e4967bca3cc30830e45719246ee44a966fd46",
+    "02.png": "067661233e02b9bb58efccbd3e5be18ddf2a1efcf78e4b6b0bcfdc6b7c4fdcbc",
     "03.png": "29166840a7d2ff8f4f11ab88fa949f54ff602dc501478fa5911a1f0c00121438",
     "04.png": "bfed5388651647bc00e9d0fe51f26cb22ad8cbf3097dfa662f379ef212ee2caf",
-    "05.png": "66538b4aaa96cfa3b13ca30a0277e4398acbbcc81b1dd121a22e0622f5f0803f",
+    "05.png": "3e81b1ee20382170b8859640e065f9a415041d0e2391f6b266d0511cefd96709",
     "06.png": "653ecc661b99b50e391f097aba695b74e6b34ae56239c29e1de26bf11a2cc5a6",
-    "07.png": "a723b116f5b0d4fd441874e112a6f60268901699a9ba70c3019631497d0b0049",
+    "07.png": "a1e489adc8860741a2285572739de8f94fb4a8627c54e3e160965b8f58337a38",
+    "08.png": "ac5f90068a02e31e9c40da2d8c8b704c06aef80ade6a547aed3f81e9983c6d2d"
+   },
+   "pictures": []
+  },
+  "review": {
+   "status": "done",
+   "second": true,
+   "open": 1,
+   "blocked": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "fixed": [
+    "slide 7: dek rewritten in the review's own words"
+   ],
+   "left": [],
+   "asked": false,
+   "retry": true,
+   "seen": {
+    "01.mp4": "77c4436084eb40192d5524fe08b186b93be2f65595804de334b543ed45da5ecd",
+    "02.png": "067661233e02b9bb58efccbd3e5be18ddf2a1efcf78e4b6b0bcfdc6b7c4fdcbc",
+    "03.png": "29166840a7d2ff8f4f11ab88fa949f54ff602dc501478fa5911a1f0c00121438",
+    "04.png": "42f4861beaeb8b1c5e754c253ba8352fcb0a8c3b53c65bb90822aeb91349cad1",
+    "05.png": "36473e850d68831cfea7b43ea610b22470a9fd86820b184ac3cfd84da1f691b8",
+    "06.png": "5d31dd23748c010fe31b148f8e7147e2101fc89ae8d6ebdaca44921d2ce33c56",
+    "07.png": "3132d899181fdc000ac754c64e50e9180e5143be23f081699fac2927a3b59ef2",
     "08.png": "ac5f90068a02e31e9c40da2d8c8b704c06aef80ade6a547aed3f81e9983c6d2d"
    },
    "pictures": []

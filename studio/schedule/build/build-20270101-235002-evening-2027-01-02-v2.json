@@ -4,10 +4,314 @@
   "note": "Editor's story link: https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-starts-2027-on-the-defensive-slips-on-oil-and-dollar-worries/articleshow/137222567.cms",
   "by": "chat",
   "controller_test": true,
-  "status": "running",
+  "status": "failed",
   "why": "batch 4, second build from paid work after PR with E-727 to E-733",
   "added": "2027-01-01T23:50:02+05:30",
   "started": "2027-01-02T00:10:24+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "error": "The studio run ended (cancelled) before completing the build stage.",
+  "finished": "2027-01-02T00:19:53+05:30",
+  "cost": {
+    "session_pct": 1.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 1.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.8
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 7431,
+      "cache_read": 0,
+      "cache_write": 30010,
+      "total": 37449
+    },
+    "minutes": 0.8,
+    "failovers": 0,
+    "finished": "2027-01-01T18:48:55+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 2
+  },
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "evening-2027-01-02-v2",
+    "run": "build-20270101-235002-evening-2027-01-02-v2",
+    "steps": 9,
+    "first_pass": 3,
+    "first_steps": 6,
+    "retries": 3,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "claude": {
+        "calls": 2,
+        "tokens": 37449,
+        "pct": 1.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "pct": 0.0,
+        "usd": 0.0446,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "—",
+    "cold_read": 4,
+    "desk": "FIX",
+    "usd": 0.045,
+    "consumption": {
+      "measured": {
+        "claude tokens": 37449,
+        "claude session %": 1.0,
+        "seedance tokens": 44590
+      },
+      "estimated": {
+        "seedance USD": 0.0446
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "seedance 1 metered · sonnet 2 = 2"
+  },
+  "post_total": {
+    "runs": 2,
+    "test_runs": 2,
+    "finished": false,
+    "phases": {
+      "first-build": 2
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 21465,
+        "session_pct": 2.0
+      },
+      "claude": {
+        "calls": 3,
+        "requests": 5,
+        "turns": 5,
+        "tokens": 58914,
+        "session_pct": 3.0
+      },
+      "sol": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 20173
+      },
+      "codex": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 20173,
+        "session_pct": 1.0,
+        "not_read": 1
+      },
+      "deepseek": {
+        "requests": 3,
+        "tokens": 8496
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 71296,
+        "usd": 0.158
+      },
+      "sonnet": {
+        "calls": 2,
+        "requests": 4,
+        "turns": 4,
+        "tokens": 37449,
+        "session_pct": 1.0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "usd": 0.0446
+      }
+    },
+    "over_target": [
+      "Sonnet review calls"
+    ]
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 2,
+      "requests": 2,
+      "kinds": {
+        "fresh": 1,
+        "rework": 1,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        12,
+        15
+      ],
+      "first_pass_rate": 0.8,
+      "tokens": 87583,
+      "models": {
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 21465,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12054,
+          "output": 9409
+        },
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 20173,
+          "input": 11146,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3395
+        },
+        "deepseek": {
+          "calls": 3,
+          "requests": 3,
+          "tokens": 8496,
+          "input": 3873,
+          "cache_read": 1920,
+          "cache_write": 0,
+          "output": 2703
+        },
+        "sonnet": {
+          "calls": 2,
+          "requests": 4,
+          "tokens": 37449,
+          "input": 8,
+          "cache_read": 0,
+          "cache_write": 30010,
+          "output": 7431
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 1853
+        },
+        "plan": {
+          "sol": 20173
+        },
+        "slides": {
+          "deepseek": 6643
+        },
+        "creative": {
+          "opus": 21465
+        },
+        "review": {
+          "sonnet": 37449
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        1,
+        1
+      ],
+      "usd": 0.2042,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 2,
+      "requests": 2,
+      "kinds": {
+        "fresh": 1,
+        "rework": 1,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        12,
+        15
+      ],
+      "first_pass_rate": 0.8,
+      "tokens": 87583,
+      "models": {
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 21465,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12054,
+          "output": 9409
+        },
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 20173,
+          "input": 11146,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3395
+        },
+        "deepseek": {
+          "calls": 3,
+          "requests": 3,
+          "tokens": 8496,
+          "input": 3873,
+          "cache_read": 1920,
+          "cache_write": 0,
+          "output": 2703
+        },
+        "sonnet": {
+          "calls": 2,
+          "requests": 4,
+          "tokens": 37449,
+          "input": 8,
+          "cache_read": 0,
+          "cache_write": 30010,
+          "output": 7431
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 1853
+        },
+        "plan": {
+          "sol": 20173
+        },
+        "slides": {
+          "deepseek": 6643
+        },
+        "creative": {
+          "opus": 21465
+        },
+        "review": {
+          "sonnet": 37449
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        1,
+        1
+      ],
+      "usd": 0.2042,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }

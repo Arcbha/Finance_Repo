@@ -1739,3 +1739,10 @@
 {"at": "2027-01-01T17:08:18Z", "kind": "poster", "slug": "evening-2027-01-02-v9-cover", "run": 1, "verdict": "PASS", "spec": "959940a7b3ce", "fails": []}
 {"at": "2027-01-01T17:11:20Z", "kind": "carousel", "slug": "evening-2027-01-02-v9", "run": 1, "verdict": "FAIL", "spec": "a1d31d0cd27f", "fails": [{"gate": "Paragraphs", "got": "slide 4: a 4-line paragraph “Revenue from operations, Septe…” (≤ 3: rows · numbered · bullets)", "want": "no paragraph past 3 lines: facts go into rows · numbered · bullets (§3)"}]}
 {"at": "2027-01-01T17:12:10Z", "kind": "carousel", "slug": "evening-2027-01-02-v9", "run": 2, "verdict": "FAIL", "spec": "579951fb1664", "fails": [{"gate": "Paragraphs", "got": "slide 4: a 4-line paragraph “Revenue from operations, Septe…” (≤ 3: rows · numbered · bullets)", "want": "no paragraph past 3 lines: facts go into rows · numbered · bullets (§3)"}]}
+{"at": "2027-01-01T18:42:50Z", "kind": "carousel", "slug": "evening-2027-01-02-v2", "run": 4, "verdict": "FAIL", "spec": "d32a6f2e53d0", "fails": [{"gate": "Header contrast (pixels)", "got": "1 “Swipe →” rgb(22, 38, 31) 3.0:1", "want": "every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)"}]}
+{"at": "2027-01-01T18:43:41Z", "kind": "carousel", "slug": "evening-2027-01-02-v2", "run": 5, "verdict": "FAIL", "spec": "fb067c72bb72", "fails": []}
+{"at": "2027-01-01T18:44:41Z", "kind": "carousel", "slug": "evening-2027-01-02-v2", "run": 6, "verdict": "FAIL", "spec": "fb067c72bb72", "fails": []}
+{"at": "2027-01-01T18:45:40Z", "kind": "loop", "slug": "evening-2027-01-02-v2-cover", "run": 1, "verdict": "PASS", "spec": "e0ad28f6bb82", "fails": []}
+{"at": "2027-01-01T18:46:36Z", "kind": "carousel", "slug": "evening-2027-01-02-v2", "run": 7, "verdict": "FAIL", "spec": "253052ad6977", "fails": []}
+{"at": "2027-01-01T18:48:31Z", "kind": "carousel", "slug": "evening-2027-01-02-v2", "run": 8, "verdict": "FAIL", "spec": "32bd40370778", "fails": []}
+{"at": "2027-01-01T18:49:57Z", "kind": "carousel", "slug": "evening-2027-01-02-v2", "run": 9, "verdict": "FAIL", "spec": "9645eef213fd", "fails": []}

@@ -2598,74 +2598,6 @@
  ],
  "Header contrast (pixels)": [
   {
-   "post": "evening-2026-12-21",
-   "kind": "carousel",
-   "at": "2026-12-21T15:35:37Z",
-   "changed": 20,
-   "changes": [
-    {
-     "path": "artShelf.bookmark",
-     "from": null,
-     "to": "20261207-172447-shots-22"
-    },
-    {
-     "path": "artShelf.why",
-     "from": null,
-     "to": "The saved lone-object storm-field photograph anchors the selected reimagined air"
-    },
-    {
-     "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#FF8A4C"
-    },
-    {
-     "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#F4F2EE"
-    },
-    {
-     "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#F4F2EE"
-    },
-    {
-     "path": "slides[1].medium",
-     "from": "chart",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[2].followCarrier",
-     "from": null,
-     "to": "Machined aircraft identification strip with a thin orange edge"
-    },
-    {
-     "path": "slides[2].followStyle",
-     "from": null,
-     "to": "airframe identification strip"
-    },
-    {
-     "path": "slides[3].medium",
-     "from": "photo",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[4].medium",
-     "from": "collage",
-     "to": "editor-art"
-    },
-    {
-     "path": "slides[4].wild",
-     "from": null,
-     "to": "True"
-    },
-    {
-     "path": "slides[5].medium",
-     "from": "document",
-     "to": "editor-art"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-20-v3",
    "kind": "carousel",
    "at": "2026-12-25T20:53:08Z",
@@ -2799,6 +2731,29 @@
      "path": "slides[0].chromeColors.swipeBg",
      "from": "#CDE8B5",
      "to": "#435147"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#16261F",
+     "to": "#000000"
+    }
+   ]
+  },
+  {
+   "post": "evening-2027-01-02-v2",
+   "kind": "carousel",
+   "at": "2027-01-01T18:43:41Z",
+   "changed": 3,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#16261F",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#16261F",
+     "to": "#000000"
     },
     {
      "path": "slides[0].chromeColors.wm",
