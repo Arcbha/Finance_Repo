@@ -114,3 +114,37 @@ Automatic: everything in the table. By hand: `demo-…-v2` only. Untested: a liv
 
 ### Next, started without waiting
 The two older false alarms beside the 16 and 12 cases with new paraphrases; hook, mechanism, insight and ending judged apart; room for the review kept before optional retries; calibration split.
+
+## DAYTIME 1 JANUARY · Revision 23 · the rest of your COPY list, and calibration · ready for review
+
+Engine `e3fe1b07e282c5ecbda6e6741de6f7c223a4af4e` on `claude/project-thread-1kyqit`, on top of revision 22, which still stands for everything it says. 3,784 tests pass, 1 skipped. Nothing bought, merged or published; no switch changed. Studio `#833` is now `88a1c03320a91a754f9b0678b6bd65ae3e0638a3` (the hand-written demo carries the blind reader's view of it); `#102` unchanged at `880bd258`.
+Changed since 22: `engine/story_line.py`, `share_words.py`, `headline.py` (false alarms only), `spend_guard.py`, `claude_gate.py`, `studio_role.py`, `engine/test_lost_year.py` and tests, `studio/benchmarks/creative-trial/cover_labels.py`, evidence folders `headline-briefs` and `cover-assessment`, error log E-720, E-721.
+
+### COPY
+**The two older false alarms.** I challenge the label: refusing them is right, both print a figure of one year without the year ("₹23,541 crore … It had been ₹34,519 crore", "expected to generate ₹7,033 crore"). What was wrong is asking a model again. Code puts the year in and the line then passes. One fault found on the way: the first repair could settle the second figure, which then got a year it did not need. `test_lost_year.py`: the 2 old lines, 4 new paraphrases over 4 stories, 4 wrong years (all still refused after repair), 4 whole lines (untouched). First sight 14 of 14. The 16 and 12 sets are unchanged and pass. The tax article is a short made-up one in the saved article's words.
+
+**Hook, mechanism, insight, ending, each by itself.** A cold reader who could not check facts, three UPI versions, mixed and unnamed:
+
+| | Original | Automatic | By hand |
+|---|---|---|---|
+| Hook | 5 | 5 | 5 |
+| Mechanism | 7 | 7 | 6 |
+| Insight | 6 | 6 | 5 |
+| Ending | 4 | 5 | 6 |
+
+My hand-written target is better only in its ending; I had marked it too kindly in Studio and have corrected that. "No reason to care" holds for all three covers, your example included. On this evidence **COPY is not solved: hook stays a HOLD.**
+
+**I then tried to fix the hook and failed, twice.** Two new wordings of the headline brief, a Sonnet stand-in, twenty stories used once each, blind choice: 4 to 6, then 4 to 5 with one the same. Neither is kept. What repeats for winners and losers alike: a trade term left unexplained, and a second line that does not back the headline. One reader and twenty stories rule out a large gain, not a small one. Your view on what to try next is welcome; mine is that the brief is not the lever, and that a reader choosing among the plan's three pairs is worth one measured trial, with permission.
+
+**Fractions in words (E-721).** "Three in four", "a third" passed every check, right or wrong. Now a figure has to stand behind them. 21 cases on five stories: first sight 17 of 19, two false alarms corrected, then two cases added from a false alarm of the blind test. On saved posts that keep their articles: no false alarm.
+
+### Review capacity (E-720)
+The UPI trial had 30,213 tokens left, a writer's try took 3,235, the last reading was priced at 59,186 and refused; real readings took about 20,500. Two things, both **off unless the trial's limits file says so**: `reading` keeps tokens only the reader may use, and `count` lets the provider count a request that bytes alone would refuse (its count plus 5% and 2,000; a missing, odd or higher count refuses as before). The ceiling itself does not move. Not seen with the real provider. Please say whether you accept `count`: it replaces a strict bound by an estimate with a margin.
+
+### Calibration, labels kept apart (`cover_labels.py`, `evidence/cover-assessment/labels.md`)
+- Preference (the editor): 9 liked, 2 not. Rule and limit chosen without the story they are tried on: **both wrong covers let in, no liked one refused.** Review (yours): 2 and 3; 3 let in, 1 refused. Publication: 2 and none, can't be tried.
+- Between two covers of one story, 22 pairs, held out by story: 17 of 22, nearly all from "thumbnail". **It does not survive a blind check.** On the 19 pairs with both pictures, my mark says 17, a cold reader seeing them at grid size 9 ("taken in faster") and 13 ("makes me stop"), and always taking option a says 15. My marks were given when the choices were known.
+- So no axis may choose or refuse a cover. Switch 40 stays off. What would settle it is marks written down before the editor chooses, on new posts.
+
+### Separate scorecards
+COPY: facts, peak, years, fractions, ranked pairs offline PASS proposed; hook HOLD; no live writer proof. VISUAL: as in revision 22, unchanged here. Studio: ready for your yes or no.
