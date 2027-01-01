@@ -403,7 +403,8 @@ def writing_issues(spec, slides=None, cover_texts=()):
     # the cited facts name things too: "Nasdaq slides …" opens on its name, and no other slide said Nasdaq mid-sentence (E-171)
     all_lines = [w for _, ws in per_slide for w in ws] + [str(s["fact"]) for s in slides if s.get("fact")]
     terms = glossary_terms()
-    body = [(n, ws) for n, ws in per_slide if slides[n - 1].get("type") not in ("end", "meme")]
+    # a limit drawn through the bars it is for is the line they are read against, not the figure told again (engine/told_pages.py, switch 41)
+    body = [(n, [w for w in ws if w not in ((slides[n - 1].get("toldBy") or {}).get("line") or [])]) for n, ws in per_slide if slides[n - 1].get("type") not in ("end", "meme")]
     return list(dict.fromkeys(headline_issues(heads, all_lines, comps) + referent_issues(body) + definition_issues(asked_for(body, slides), terms)
                               + post_repeat_issues(compared(body, slides), skip={1})))
 

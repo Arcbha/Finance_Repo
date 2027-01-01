@@ -51,6 +51,50 @@ def test_a_sound_headline_is_never_replaced_and_a_refused_one_never_taken():
     assert H.choose("off", p, {}, lambda p: []) == (p, "")
 
 
+BLAND = {"heading": "NPCI changes the deadline for UPI apps", "dek": "PhonePe and Google Pay now have until 31 December 2027.", "rank": 3}
+STRONG = {"heading": "PhonePe and Google Pay get another year", "dek": "Each app has until 31 December 2027 to meet the 30% cap on its share of UPI payments.", "rank": 1}
+PUNCHY = {"heading": "PhonePe and Google Pay escape the UPI cap", "dek": "The 30% limit is gone for both apps until 31 December 2027.", "rank": 2}
+
+
+@pytest.mark.parametrize("order", [(0, 1, 2), (2, 1, 0), (1, 2, 0), (0, 2, 1)])
+def test_the_planners_rank_decides_wherever_the_option_stands(order):
+    """a bland first headline without a fault won because it came first (Codex, revision 21)"""
+    p = plan(BLAND["heading"], [[BLAND, STRONG, PUNCHY][i] for i in order])
+    got, note = H.choose("x", p, {}, lambda p: [])
+    assert (got["slides"][0]["heading"], got["slides"][0]["dek"]) == (STRONG["heading"], STRONG["dek"]) and "ranks below" in note
+
+
+@pytest.mark.parametrize("order", [(0, 1, 2), (2, 1, 0), (1, 2, 0)])
+def test_a_misleading_rank_one_is_refused_and_the_next_right_one_runs(order):
+    wrong = lambda p: ["slide 1: the cap still stands"] if "escape" in p["slides"][0]["heading"] else []  # noqa: E731
+    rows = [BLAND, {**STRONG, "rank": 2}, {**PUNCHY, "rank": 1}]
+    got, _ = H.choose("x", plan(BLAND["heading"], [rows[i] for i in order]), {}, wrong)
+    assert got["slides"][0]["heading"] == STRONG["heading"]
+    p = plan(BLAND["heading"], [{**PUNCHY, "rank": 1}])
+    assert H.choose("x", p, {}, wrong) == (p, "")                      # nothing better is right: the safe one stays
+
+
+def test_a_sound_headline_outside_the_list_gives_way_to_its_first_two_only():
+    wrong = lambda p: [] if p["slides"][0]["heading"] in (BLAND["heading"], STRONG["heading"]) else ["slide 1: no"]  # noqa: E731
+    rows = [{**PUNCHY, "rank": 1}, {**PUNCHY, "heading": "UPI apps are free of the cap", "rank": 2}, {**STRONG, "rank": 3}]
+    p = plan(BLAND["heading"], rows)
+    assert H.choose("x", p, {}, wrong) == (p, "")
+
+
+def test_an_option_with_a_term_the_safe_one_did_not_need_is_passed_over():
+    """a blind reader preferred the plain dividend cover to the one with "record date" (1 January)"""
+    own = "Indian Oil sets its dividend date"
+    rows = [{"heading": "Indian Oil pays ₹3 a share", "dek": "Its record date is 30 December and the shares trade without it after.", "rank": 1},
+            {"heading": "Indian Oil pays ₹3 if you own by Tuesday", "dek": "Shares have to be in your account by 30 December; buying that day is too late.", "rank": 2}]
+    assert H.choose("x", plan(own, rows), {}, lambda p: [])[0]["slides"][0]["heading"] == rows[1]["heading"]
+
+
+def test_headline_and_line_are_read_as_one():
+    assert H.faults(STRONG["heading"]) and not H.faults(STRONG["heading"], STRONG["dek"])
+    assert H.faults(STRONG["heading"], "The limit waits until December 2027.")                       # the line does not rescue it
+    assert "again" in H.faults("PhonePe and Google Pay get another year to meet the cap", "Google Pay and PhonePe get another year")[0]
+
+
 @pytest.mark.parametrize("line", ["You'll see whether eligible airports get scheduled routes.", "Learn how that plan may touch the UPI apps you use.", "See which tax requests turn into Budget decisions.", "Shareholders will get a breakdown of what the board decides.",
                                   "Indian investors can keep track of export duties and company news.", "We’ll explain the panel’s recommendations for readers."])
 def test_a_last_line_that_only_promises(line):

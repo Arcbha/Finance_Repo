@@ -293,7 +293,7 @@ def test_no_tall_picture_is_ordered_for_a_table(monkeypatch, tmp_path):
              "never": [{"implies": "the claim is settled", "so": "the helmet still hangs"}], "teaches": "how long it is"}
     (d / "picture-orders.json").write_text(json.dumps({"orders": [order]}))
     monkeypatch.setattr(D, "ROOT", tmp_path)
-    monkeypatch.setattr(D, "on", lambda name, slug: name != D.INNER)
+    monkeypatch.setattr(D, "on", lambda name, slug: name not in (D.INNER, "41_told_pages"))
     monkeypatch.setattr(D, "chosen", lambda slug: ({}, None))
     monkeypatch.setattr(D, "is_open", lambda slug: True)
     monkeypatch.setattr(D, "ground", lambda color, n: "#B5D3C6")

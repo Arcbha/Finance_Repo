@@ -411,6 +411,8 @@ def problems(slug, res=None, spec=None):
             continue
         blk = s.get("block")
         items = s.get(BLOCKS.get(blk, "")) if blk else None
+        if not blk and (s.get("toldBy") or {}).get("said"):          # its lines stand in the page code drew (engine/told_pages.py)
+            continue
         if blk not in BLOCKS:
             P["Body block"].append(f"slide {n}: `block` missing — one of rows · numbered · bullets · para")
         elif not isinstance(items, list) or not items:
@@ -442,7 +444,7 @@ def problems(slug, res=None, spec=None):
         pics = sorted(r.get("pics") or [], key=lambda p: -(p["x1"] - p["x0"]) * (p["y1"] - p["y0"]))
         for p in pics[:1]:
             f = _file(p["src"])
-            if f and f.exists():
+            if f and f.exists() and f.parent.name != "marks":          # a company's mark beside its name comes back on purpose (engine/marks.py)
                 main[r["slide"]] = f
     seen = sorted(main.items())
     for i, (a, fa) in enumerate(seen):

@@ -114,6 +114,12 @@ def brief(slug, text, sheets, out=None):
             import open_direction
             new = open_direction.brief(new, slug)
         import cover_assess
+        import marks
+        import told_pages
+        if line := told_pages.ask(slug):                  # what each slide has to make plain, before how it looks (switch 41)
+            new = new.replace("EXAMPLE color.json", line + "\nEXAMPLE color.json", 1)
+        if line := marks.ask(slug):                       # the post's own companies as they are (switch 42)
+            new = new.replace("EXAMPLE color.json", line + "\nEXAMPLE color.json", 1)
         if line := cover_assess.ask(slug):                # the two ideas are judged in the same answer (switch 39)
             new = new.replace("EXAMPLE color.json", line + "\nEXAMPLE color.json", 1)
         (Path(out or ROOT / "studio/carousels" / slug) / "artwork-shortlist.json").write_text(json.dumps(got["shortlist"], indent=1, ensure_ascii=False) + "\n")
@@ -444,7 +450,8 @@ def answer(reply, slug):
         if not space:
             done.append(f"{opt.get('id')}: its words leave no clear room for the picture: they may cover the subject")
         art["prompt"] = orders.text(o, color, orders.own_ground(color, opt.get("id")) or ground(color, 1), space)
-    return done
+    import marks
+    return done + marks.cover(slug, reply)                 # the companies' own marks, switch 42
 
 
 def keeps_scope(slug, opt):
@@ -559,6 +566,7 @@ def prepare(slug, spec, nums=None):
     color, slides = rj(d / "color.json"), spec["slides"]
     facts = rj(d / "facts.json").get("facts") or []
     _, cover = chosen(slug)
+    done += told_first(slug, spec, color, facts, nums)
     drawn = settings(slug, spec, color, facts, cover) if on(INNER, slug) else {}
     for n, g in sorted(drawn.items()):
         s = slides[n - 1]
@@ -580,7 +588,7 @@ def prepare(slug, spec, nums=None):
         if not isinstance(n, int) or not 2 <= n < len(slides) or nums and n not in nums:
             continue
         s = slides[n - 1]
-        if s.get("drawn") or s.get("seedreamAssets") or s.get("pictureOrder"):
+        if s.get("drawn") or s.get("toldBy") or s.get("seedreamAssets") or s.get("pictureOrder"):
             continue
         opened = is_open(slug)
         if opened:
@@ -643,6 +651,34 @@ def prepare(slug, spec, nums=None):
     done += [f"slide {n}: its fact is only asked for, proposed or awaited, and its order does not say what the picture must not imply"
              for n in waits if slides[n - 1].get("pictureOrder") and not slides[n - 1]["pictureOrder"]["never"]]
     return done
+
+
+def told_first(slug, spec, color, facts, nums=None):
+    """switches 41 and 42, before any order is written out: a slide whose point is exact gets its page, one whose picture would say nothing of it gets none, and the post keeps to
+    its own few grounds. A slide that has its picture already is not touched. → what was done"""
+    import marks
+    import told_pages
+    d, out = ROOT / "studio/carousels" / slug, []
+    if marks.on(slug):
+        who = marks.subjects(spec, facts)
+        out += [f"no mark: {x}" for x in who["gaps"]]
+        if moved := marks.carry(color, spec, who):
+            out += moved
+            (d / "color.json").write_text(json.dumps(color, indent=1, ensure_ascii=False) + "\n")
+    if not told_pages.on(slug):
+        return out
+    at = d / "picture-orders.json"
+    asked = json.loads(at.read_text()).get("orders") or [] if at.is_file() else []
+    out += [f"slide {n}: {j['why']}" for n, j in sorted(told_pages.decide(slug, spec, facts, asked, nums).items()) if j.get("weak")]
+    for n, g in sorted(told_pages.settings(slug, spec, color, facts, asked, nums).items()):
+        s = spec["slides"][n - 1]
+        s["toldBy"] = {"job": g["job"], "why": g["reason"], **({"instead": g["instead"]} if g.get("instead") else {}), **({"line": g["line"]} if g.get("line") else {})}
+        for k in g["moved"]:                              # the page says these lines itself
+            s["toldBy"].setdefault("said", {})[k] = s.pop(k, None)
+        s.pop("pictureOrder", None)
+        s["art"] = "No picture: the slide's own words and figures are the page"
+        out.append(f"slide {n}: no picture is ordered: {g['reason']}" + (f" ({g['job'].lower()} page)" if g.get("html") else ""))
+    return out
 
 
 def slide_list(s):
@@ -1012,7 +1048,16 @@ def settings(slug, spec, color, facts, cover):
     got = {n: g for n, g in got.items() if g["job"] not in ("PICTURE", "CLOSE")}
     if is_open(slug):
         open_settings(slug, spec, color, facts, got, own + said.read_text())
+    import told_pages
+    if told_pages.on(slug) and any(s.get("toldBy") for s in spec["slides"]):
+        got = {n: g for n, g in got.items() if not spec["slides"][n - 1].get("toldBy")}
+        got.update({n: g for n, g in told_pages.settings(slug, {**spec, "slides": spec["slides"]}, color, facts, orders_of(d)).items() if spec["slides"][n - 1].get("toldBy")})
     return got
+
+
+def orders_of(d):
+    at = d / "picture-orders.json"
+    return json.loads(at.read_text()).get("orders") or [] if at.is_file() else []
 
 
 def open_settings(slug, spec, color, facts, got, said):

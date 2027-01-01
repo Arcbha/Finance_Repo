@@ -1,0 +1,249 @@
+"""E-715, E-716: real marks of the story's own companies, one colour for one company, and a page or a picture chosen by what it makes plain"""
+import json
+import re
+
+import pytest
+
+import compose
+import deal_words
+import marks as M
+import share_words
+import told_pages as T
+
+SAID = ["PhonePe and Google Pay got another year to comply with the 30% cap on UPI market share, until 31 December, 2027. The combined market share of PhonePe and Google Pay has declined from a peak of 86.45% to 76.81%. "
+        "In November 2026 PhonePe led with a share of 44.9% and Google Pay with 31.4%."]
+F = lambda i, t: {"id": i, "text": t, "status": "OK"}  # noqa: E731
+FACTS = [F("F01", "NPCI has extended the deadline for PhonePe and Google Pay to comply with the 30% UPI volume market share cap by one year, until 31 December 2027."),
+         F("F02", "The combined UPI volume market share of PhonePe and Google Pay fell from a peak of 86.45% to 76.81%."), F("F04", "UPI processed 24.7 billion transactions worth ₹31.13 trillion in November 2026."),
+         F("F05", "In November 2026, PhonePe had a 44.9% share of UPI transactions, Google Pay 31.4% and Paytm 7.8%."),
+         F("F06", "NPCI first proposed the 30% UPI market share cap in 2020, and the deadline has been extended twice before: by two years in December 2022 and by another two years in December 2024."),
+         F("F07", "NPCI will conduct periodic reviews of the UPI volume cap and communicate a phased approach in due course based on market conditions.")]
+COLOR = {"chosen_by": "colorist", "base": "#FFFFFF", "type": "#16132B", "type_soft": "#474A5C", "accent": "#A63A00", "gain": "#00695A", "loss": "#B3261E",
+         "brand": {"PhonePe": {"hex": "#5F259F", "on_dark": "#B182F5"}, "Google Pay": {"hex": "#4285F4", "on_dark": "#8AB4F8"}, "limit": {"hex": "#D94F00", "on_dark": "#FF9A3D"}}, "slides": {}}
+
+
+def post():
+    row = lambda n, v: {"name": n, "value": v, "change": "of UPI transactions"}  # noqa: E731
+    return {"slides": [
+        {"type": "cover", "heading": "PhonePe and Google Pay get one more year", "dek": "The 30% UPI share limit waits.", "cite": "F01"},
+        {"heading": "PhonePe and Google Pay each sit above the limit", "dek": "UPI payment shares, November 2026.", "block": "rows", "rows": [row("PhonePe", "44.9%"), row("Google Pay", "31.4%"), row("Paytm", "7.8%")], "cite": "F05"},
+        {"heading": "NPCI gives PhonePe and Google Pay until 31 December 2027", "dek": "It cites customer convenience.", "block": "para", "copy": ["The limit is on each app's share of UPI payments."], "cite": "F01"},
+        {"heading": "UPI cap measures each app by its number of payments", "dek": "UPI handled 24.7 billion payments.", "block": "para", "copy": ["A cheap tea and a costly refrigerator each add one payment to the count."], "cite": "F04"},
+        {"heading": "PhonePe and Google Pay's joint share was 76.3% in November 2026", "dek": "That is their two shares added up.", "cite": "F02"},
+        {"heading": "NPCI first proposed the 30% cap in 2020", "dek": "The worry was UPI leaning too heavily on two apps.", "block": "para",
+         "copy": ["The deadline has been extended twice before: by two years in December 2022 and by another two years in December 2024."], "cite": "F06"},
+        {"heading": "NPCI will keep reviewing the limit facing PhonePe, Google Pay", "dek": "NPCI will later share a staged plan for its cap.", "block": "para", "copy": ["It will depend on market conditions and UPI's growth."], "cite": "F07"},
+        {"type": "end", "heading": "Follow"}]}
+
+
+@pytest.fixture(autouse=True)
+def switched_on(monkeypatch):
+    for m in (T, M):
+        monkeypatch.setattr(m, "on", lambda slug: slug != "off")
+    for m in (deal_words, share_words):
+        monkeypatch.setattr(m, "articles", lambda slug: SAID)
+
+
+ROOF = {"slide": 6, "visible": ["one wide roof", "two massive pillars", "slim posts behind"], "shows": "A huge flat roof rests mainly on two massive coral pillars near the centre.", "teaches": "Why a cap was proposed: a system can rest too heavily on two supports."}
+PEGS = {"slide": 7, "visible": ["pegs in the ground", "a string outline of steps"], "shows": "Coral pegs joined with string trace wide steps on bare ground.", "teaches": "A staged plan is set out before it is built."}
+TEA = {"slide": 4, "visible": ["a glass of tea", "a refrigerator", "two identical discs"], "shows": "A small glass of tea stands at the left, a refrigerator at the right, one disc before each.", "teaches": "Each counts once."}
+
+
+def test_each_slide_gets_what_its_own_point_needs():
+    got = T.decide("x", post(), FACTS, [ROOF, PEGS, TEA])
+    assert {n: j["job"] for n, j in got.items()} == {2: "SHARES", 3: "DAY", 4: "KEEP", 5: "SUM", 6: "DATES", 7: "STATUS"}
+    assert got[2]["limit"] == 30 and [e[1] for e in got[6]["events"]] == ["2020", "December 2022", "December 2024", "31 December 2027"] and got[6]["events"][1][2] == "Extended by two years"
+
+
+@pytest.mark.parametrize("order", [ROOF, PEGS, {**ROOF, "visible": ["a roof with the PhonePe logo", "two pillars with app icons"], "shows": "A roof marked PhonePe and Google Pay rests on two pillars."},
+                                   {**ROOF, "shows": "A wide canopy held up by two thick columns.", "visible": ["canopy", "columns"]}, {**PEGS, "shows": "A staircase is chalked on a floor.", "visible": ["a chalk staircase"]}])
+def test_a_picture_that_says_nothing_of_the_slide_is_never_ordered(order):
+    p = post()
+    for s in p["slides"]:                                          # even where no exact page can be drawn
+        s["cite"] = "F04" if s.get("cite") in ("F06", "F07") else s.get("cite")
+    good, why = T.explains(order, p["slides"][order["slide"] - 1], FACTS, ["PhonePe", "Google Pay", "Paytm"])
+    assert not good and "nothing of that" in why
+
+
+def test_the_reason_behind_an_order_is_never_read():
+    a = T.explains({**ROOF, "teaches": "the cap, UPI, two apps, payments, the worry"}, post()["slides"][5], FACTS)
+    assert not a[0] and a == T.explains({**ROOF, "teaches": ""}, post()["slides"][5], FACTS)
+    assert T.explains(TEA, post()["slides"][3], FACTS)[0] and not T.explains(TEA, post()["slides"][6], FACTS)[0]          # the same picture on another slide
+
+
+@pytest.mark.parametrize("slide,order,good", [
+    ({"heading": "Lenders want gold loans settled by weight", "dek": "A branch weighs the jewellery before it lends."}, {"visible": ["a bangle on a scale"], "shows": "Jewellery lies on a brass weighing scale."}, True),
+    ({"heading": "18 regional airports have no flights", "dek": "Their runways stand unused."}, {"visible": ["an empty runway"], "shows": "A runway with grass in its cracks."}, True),
+    ({"heading": "The regulator wants faster rulings", "dek": "It has asked for comments."}, {"visible": ["a runner at a start line"], "shows": "A runner crouches at a white line."}, False),
+    ({"heading": "Inflation crossed the 6% line", "dek": "Food prices led."}, {"visible": ["a glass thermometer breaking"], "shows": "A thermometer bursts at its top."}, False)])          # a sound metaphor is lost here: said so in the handoff
+def test_other_stories(slide, order, good):
+    assert T.explains(order, slide, [])[0] is good
+
+
+def test_every_length_is_exact_and_every_word_is_the_slides_own(tmp_path):
+    p = post()
+    for n, j in T.decide("x", p, FACTS, []).items():
+        if j["job"] in T.MAKE:
+            got = T.make(j, n, p["slides"], COLOR, tmp_path)
+            assert got.get("html"), (n, got)
+            if j["job"] in ("SHARES", "SUM"):
+                bars = {float(v): float(w) for v, w in re.findall(r'data-bar="([\d.]+)"[^>]*?width:([\d.]+)px', got["html"])}
+                one = {round((w + (4 if j["job"] == "SUM" else 0)) / v, 1) for v, w in bars.items()}
+                assert len(one) == 1, bars
+    line = T.make(T.decide("x", p, FACTS, [])[2], 2, p["slides"], COLOR, tmp_path)["html"]
+    assert line.count("of UPI transactions") == 1 and "30% limit for each" in line
+
+
+def test_a_company_keeps_its_colour_and_a_missing_mark_its_name(monkeypatch, tmp_path):
+    p = post()
+    j = T.decide("x", p, FACTS, [])[2]
+    page = T.make(j, 2, p["slides"], COLOR, tmp_path)["html"]
+    assert re.search(r'data-of="PhonePe"[^>]*#5F259F', page) and re.search(r'data-of="Google Pay"[^>]*#4285F4', page) and page.count("data-mark=") == 3
+    who = M.subjects(p, FACTS)
+    assert who["lead"] == ["PhonePe", "Google Pay"] and M.problems(p, COLOR, who, {2: page}) == []
+    swapped = page.replace("#5F259F", "#000001").replace("#4285F4", "#5F259F")
+    assert any("Google Pay is drawn in the colour of PhonePe" in x for _, x in M.problems(p, COLOR, who, {2: swapped}))
+    wrong = page.replace('data-mark="PhonePe"', 'data-mark="Google Pay"')
+    assert any("beside the name PhonePe" in x for _, x in M.problems(p, COLOR, who, {2: wrong}))
+    assert any("cover only" in x for _, x in M.problems(p, COLOR, who, {2: "<section>PhonePe</section>"}))
+    monkeypatch.setattr(M, "SHELF", tmp_path)
+    (tmp_path / "marks.json").write_text(json.dumps({"marks": [{"name": "PhonePe", "file": "gone.png", "sha256": "0", "page": "p", "published_by": "PhonePe", "publishers": ["PhonePe"]}]}))
+    bare = T.make(j, 2, p["slides"], COLOR, tmp_path)["html"]
+    assert "data-mark=" not in bare and "PhonePe" in bare and M.subjects(p, FACTS)["gaps"] == ["PhonePe: its file is missing"]
+
+
+def test_a_mark_is_the_companys_own_or_none(monkeypatch, tmp_path):
+    assert all(M.sound(m) == [] for m in M.book()) and len(M.book()) >= 4
+    assert M.find("phonepe")["name"] == "PhonePe" and M.find("Yes") is None and M.find("Google") is None and M.named("Yes, the bank said") == []
+    m = M.find("PhonePe")
+    assert M.sound({**m, "published_by": "Somebody Else"}) and M.sound({**m, "sha256": "0"}) and M.sound({**m, "page": ""})
+    only_talked_of = {"slides": [{"heading": "Lenders get more time"}, {"heading": "PhonePe was asked too"}]}
+    assert M.subjects(only_talked_of, [F("F1", "The RBI gave lenders more time.")])["all"] == []
+
+
+def test_the_post_keeps_to_three_grounds_and_a_post_without_a_brand_is_not_touched():
+    eight = ["#FFFFFF", "#0A4A57", "#FFF0A8", "#F58F7C", "#FFFFFF", "#17305A", "#8FD3D7", "#00594A"]
+    color = {"slides": {str(n): {"palette": {"ground": g, "accent": "#A63A00"}, "type": "#FFFFFF" if g in ("#0A4A57", "#17305A", "#00594A") else "#111111"} for n, g in enumerate(eight, 1)}}
+    was = json.dumps(color)
+    M.carry(color, post(), {"all": [], "lead": [], "gaps": []})
+    assert json.dumps(color) == was
+    M.carry(color, post(), M.subjects(post(), FACTS))
+    used = {s["palette"]["ground"] for s in color["slides"].values()}
+    assert len(used) <= 3 and used <= set(eight) and all(compose.contrast(s["type"], s["palette"]["ground"]) >= 4.5 for s in color["slides"].values())
+
+
+def reply():
+    return {"color": COLOR, "cover_spec": {"options": [{"id": i, "claim": {"lines": ["PhonePe and", "Google Pay get"], "size": 96}, "dek": {"lines": ["x"], "size": 44}, "art": {"prompt": "lorries"}, "motion": {"action": "x"}} for i in "ac"]}}
+
+
+def test_one_cover_stands_on_the_real_marks_and_the_artist_may_say_why_not(monkeypatch, tmp_path):
+    monkeypatch.setattr(M, "ROOT", tmp_path)
+    monkeypatch.setattr(M, "post", lambda slug: (post(), FACTS, M.subjects(post(), FACTS)))
+    r = reply()
+    said = M.cover("x", r)
+    c = r["cover_spec"]["options"][1]
+    assert c["art"]["marks"] == ["PhonePe", "Google Pay"] and (tmp_path / c["art"]["src"]).is_file() and "motion" not in c and "prompt" not in c["art"] and "no picture is bought" in said[-1]
+    assert r["cover_spec"]["options"][0]["art"] == {"prompt": "lorries"}
+    r = reply()
+    r["cover_spec"]["options"][0]["exception"] = "the story is the crowd at the counter"
+    assert "exception" in M.cover("x", r)[-1] and all("marks" not in o["art"] for o in r["cover_spec"]["options"])
+    r = reply()
+    assert M.cover("off", r) == [] and r == reply()
+    monkeypatch.setattr(M, "usable", lambda n: None if n == "Google Pay" else M.find(n))          # one real mark beside a missing one would take sides
+    assert all("marks" not in o["art"] for o in (M.cover("x", r), r)[1]["cover_spec"]["options"])
+
+
+def test_the_marks_stand_on_the_limit_only_where_the_article_puts_them_above_it():
+    assert M.above("x", ["PhonePe", "Google Pay"]) and not M.above("x", ["PhonePe", "Paytm"]) and not M.above("x", ["PhonePe"], ["PhonePe grew its market share."])
+
+
+def test_a_post_never_becomes_words_alone():
+    line = lambda n: {"heading": f"The regulator answers question {n}", "dek": "Lenders were told by letter.", "block": "para", "copy": ["Nothing else changed."], "cite": "F9"}  # noqa: E731
+    p = {"slides": [{"type": "cover", "heading": "x"}, *[line(n) for n in range(2, 8)], {"type": "end"}]}
+    got = T.decide("x", p, [F("F9", "The regulator answered lenders by letter.")], [{"slide": n, "shows": "A ladder leans on a cliff.", "visible": ["a ladder"]} for n in range(2, 8)], sources=[])
+    assert [j["job"] for j in got.values()].count("WORDS") == 3 and all("LOOK AT THIS" in j["why"] for j in got.values() if j["job"] == "KEEP")
+
+
+YES = {"slides": [
+    {"type": "cover", "heading": "Yes Bank stock closes below deal price", "dek": "SMBC will buy shares at ₹22.1 each. The stock rose 2.41% to ₹21.71.", "cite": "Y4"},
+    {"heading": "Yes Bank backs a proposed 62% stake", "dek": "Japan's Sumitomo Mitsui Financial Group owns 24.9%.", "block": "rows", "rows": [{"name": "Investor", "value": "SMBC, its banking arm"}], "cite": "Y1"},
+    {"heading": "Yes Bank closes below the transaction price", "dek": "The price belongs to the stake proposal.", "block": "bullets", "bullets": ["Stock closed at ₹21.71 on Wednesday, up 2.41%.", "Deal price set at ₹22.1 per share.", "The rise left it below."], "cite": "Y4"},
+    {"type": "end", "heading": "Follow"}]}
+
+
+def yes_facts(one="", four=""):
+    f = lambda i, t: {"id": i, "text": t, "status": "OK"}  # noqa: E731
+    return [f("Y1", one or "Yes Bank's board approved a proposal for SMFG to raise its stake from 24.9% to 62% through a ₹53,180 crore capital infusion."),
+            f("Y4", four or "Yes Bank's stock on BSE gained 2.41% on Wednesday, closing at ₹21.71 apiece, lower than the transaction price of ₹22.1 per share.")]
+
+
+def fixed_ids(p):
+    import copy
+    p = copy.deepcopy(p)
+    for s in p["slides"]:
+        if s.get("cite"):
+            s["cite"] = s["cite"].replace("Y", "F0")
+    return p, [{**f, "id": f["id"].replace("Y", "F0")} for f in yes_facts()]
+
+
+def test_a_stake_and_two_prices_are_drawn_from_their_own_facts(tmp_path):
+    p, facts = fixed_ids(YES)
+    got = T.decide("x", p, facts, [], sources=[])
+    assert got[2]["job"] == "STAKE" and (got[2]["now"], got[2]["then"]) == ("24.9", "62") and got[3]["job"] == "PRICE" and got[3]["gap"] == "₹0.39"
+    a = T.make(got[2], 2, p["slides"], COLOR, tmp_path)["html"]
+    assert "width:580.3px" in a and "left:233.1px" in a and "as proposed" in a and "held now" in a and "Half" in a          # 62 and 24.9 of 936
+    b = T.make(got[3], 3, p["slides"], COLOR, tmp_path)["html"]
+    assert b.count("₹21.71") == 1 and b.count("₹22.1<") == 1 and "Stock closed on Wednesday, up 2.41%" in b and "₹0.39 lower" in b and "The rise left it below." in b
+
+
+def test_the_holder_is_called_what_the_slide_calls_it():
+    p, facts = fixed_ids(YES)
+    facts[0]["text"] = facts[0]["text"].replace("SMFG", "Sumitomo Mitsui Financial Group (SMFG)")
+    assert T.decide("x", p, facts, [], sources=[])[2]["who"] == "Sumitomo"
+
+
+@pytest.mark.parametrize("one,four", [
+    ("SMFG raised its stake in the insurer to 62%.", "Yes Bank's stock closed at ₹21.71 after the lender raised ₹22.1 crore."),                         # one holding; an amount is no price
+    ("Yes Bank's profit margin rose from 24.9% to 62%.", "Yes Bank's stock opened at ₹21.71 and touched ₹22.1."),                                     # no holding; two prices nobody sets against each other
+])
+def test_nothing_is_drawn_that_the_fact_does_not_set_side_by_side(one, four):
+    p, _ = fixed_ids(YES)
+    facts = [{"id": "F01", "text": one, "status": "OK"}, {"id": "F04", "text": four, "status": "OK"}]
+    assert not {"STAKE", "PRICE"} & {j["job"] for j in T.decide("x", p, facts, [], sources=[]).values()}
+
+
+def test_a_price_line_stands_only_over_the_headline_it_is_about(monkeypatch):
+    p, facts = fixed_ids(YES)
+    monkeypatch.setattr(M, "post", lambda slug: (p, facts, {"lead": ["Yes Bank"], "all": ["Yes Bank"], "gaps": []}))
+    assert M.line_of("x", ["Yes Bank"], sources=[]) == "₹22.1 deal price"
+    assert M.line_of("x", ["Yes Bank"], "Yes Bank board approves plan for 62% Japanese stake", []) == ""
+    assert M.line_of("x", ["Yes Bank"], "Yes Bank stock beats deal price", []) == ""
+
+
+def test_a_person_is_not_a_reason_and_neither_are_coins_in_a_press():
+    """a cold reader took the press for printing money"""
+    sell = {"heading": "Yes Bank shareholders get a chance to sell", "dek": "SMBC will offer to buy shares from shareholders."}
+    assert not T.explains({"visible": ["a shareholder with one paper", "an open window"], "shows": "A woman holds a paper at a window."}, sell, [])[0]
+    cash = {"heading": "Yes Bank is set to receive fresh capital", "dek": "SMBC will put in money in return for shares."}
+    assert not T.explains({"visible": ["coins about to go in", "a sheet coming out"], "shows": "A hand holds coins over a press; a sheet is halfway out."}, cash, [])[0]
+    assert not T.explains({"visible": ["banknotes viewed edge-on"], "shows": "A pile of banknotes."}, cash, [])[0]
+
+
+def test_the_logo_is_a_window_on_the_untouched_file():
+    m = M.find("Yes Bank")
+    a, b, c, e = m["box"]
+    tag = M.icon("Yes Bank", 84)
+    assert M.sound(m) == [] and "overflow:hidden" in tag and f"width:{c - a:.1f}px;height:84px" in tag and 'data-mark="Yes Bank"' in tag
+
+
+def test_one_share_of_one_whole(tmp_path):
+    s = {"heading": "Yes Bank shareholders get a chance to sell", "dek": "SMBC will offer to buy shares.", "block": "para", "copy": ["The offer covers up to 26% of Yes Bank's share capital."], "cite": "F03"}
+    p = {"slides": [{"type": "cover", "heading": "c"}, s, {"type": "end"}]}
+    fact = lambda t: [{"id": "F03", "text": t, "status": "OK"}]  # noqa: E731
+    got = T.decide("x", p, fact("SMBC will make an open offer for up to 26% of its expanded share capital."), [], sources=[])[2]
+    assert (got["job"], got["part"], got["bound"]) == ("PART", "26", "up to")
+    page = T.make(got, 2, p["slides"], COLOR, tmp_path)["html"]
+    assert "Up to 26%" in page and "width:243.4px" in page
+    assert T.decide("x", p, fact("Profit rose 26% and the capital is ₹5 crore."), [], sources=[]).get(2) is None          # a rise is not a part
+    s["copy"] = ["The offer covers 26% of Yes Bank's share capital."]                                                    # "up to" was lost: nothing is drawn on it
+    assert T.decide("x", p, fact("SMBC will make an open offer for up to 26% of its expanded share capital."), [], sources=[]).get(2) is None

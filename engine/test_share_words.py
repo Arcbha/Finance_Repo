@@ -55,3 +55,29 @@ def test_a_stop_inside_a_name_does_not_hide_a_share():
     got = W.pair([said])
     assert str(got["sum"]) == "76.3" and got["off"]
     assert W.whole_names("Profits rose at Tata. Steel fell.") == "Profits rose at Tata. Steel fell."
+
+
+TABLE = "The UPI platform processed 24.7 billion transactions in November 2026, with PhonePe leading with a share of 44.9% and Google Pay with 31.4%."
+
+
+@pytest.mark.parametrize("said,high", [
+    ("The combined market share of PhonePe and Google Pay fell from 81% to 76.81%.", None),                                                              # an earlier reading is not a peak
+    ("The combined market share of PhonePe and Google Pay is 76.81%, and 97% of merchants accept UPI.", None),                                           # an unrelated larger figure
+    ("The combined market share of PhonePe and Google Pay fell from 81% to 76.81%, and UPI use hit a record high of 92% of digital payments.", None) ,   # a record, of something else
+    ("The combined market share of PhonePe and Google Pay could reach a peak of 90% by 2028 from 76.81%.", None),                                        # not yet
+    ("The combined market share of PhonePe and Google Pay by value fell from a peak of 88% to 76.81%.", None),                                           # another measure
+    ("The combined market share of PhonePe and Google Pay has declined from a peak of 86.45% to 76.81% over the past two-and-a-half years.", "86.45"),
+    ("The combined market share of PhonePe and Google Pay peaked at 86.45% and is now 76.81%.", "86.45"),
+    ("The combined market share of PhonePe and Google Pay, 86.45% at its peak, has come down to 76.81%.", "86.45"),
+])
+def test_only_what_the_article_calls_a_peak_is_told_as_one(monkeypatch, said, high):
+    got = W.pair([f"{said} {TABLE}"])
+    assert (str(got["peak"]) if got["peak"] else None) == high
+    monkeypatch.setattr(W, "on", lambda slug: True)
+    monkeypatch.setattr(W, "articles", lambda slug: [f"{said} {TABLE}"])
+    spec = {"slides": [{"type": "cover", "title": "c"}, {"heading": "November 2026", "rows": [{"name": "PhonePe", "value": "44.9%"}, {"name": "Google Pay", "value": "31.4%"}]},
+                       {"heading": "The joint share of PhonePe and Google Pay is 76.81%", "dek": "It fell from 81%."}]}
+    for _ in range(2):                                     # and again after a retry has read its own lines
+        W.settle("x", spec, lambda s: [])
+    last = spec["slides"][2]
+    assert "76.3% in November 2026" in last["heading"] and ("peak" in last["dek"]) == bool(high) and "81%" not in last["dek"], last

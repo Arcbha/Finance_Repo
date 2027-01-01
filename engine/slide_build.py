@@ -2088,7 +2088,7 @@ def art(slug, nums=None):
     for n, s in enumerate(spec["slides"], 1):
         if (nums and n not in nums) or not compose.composable(s, n, N) or s.get("seedreamAssets") or not s.get("art"):
             continue
-        if directed and s.get("drawn"):
+        if directed and (s.get("drawn") or s.get("toldBy")):
             continue
         look = lambda n=n, s=s: problems(n, s, spec["slides"][n - 2] if n > 1 else None, spec["slides"][n] if n < N else None, pack, allowed)  # noqa: E731
         bad = look()

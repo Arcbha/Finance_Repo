@@ -82,6 +82,35 @@ def parts(said):
     return out
 
 
+HIGH = re.compile(r"(?i)\b(?:peak(?:ed|s)?|(?:all-time |record )?high|highest|record)(?: (?:share|level|reading|point|combined|joint|market|of|at|was|is|stood)){0,5} (?:about |around |nearly )?$")
+HIGH_AFTER = re.compile(r"(?i)^(?: (?:combined|joint|market|share)){0,3},? (?:(?:at|was) (?:its|the|their) )?(?:peak|(?:all-time|record) high|highest)\b")
+NOT_YET = re.compile(r"(?i)\b(?:could|would|may|might|will|expected|forecast\w*|projected|estimated?|target\w*|by 20\d\d)\b")
+
+
+def peak(said, who, total, when_, table):
+    """the joint share's high, only where the article itself calls that figure one, for the same companies and the same measure, and not after the shares it is read beside → Decimal or None.
+    "Fell from 81% to 76.81%" names an earlier reading, not a peak (E-717)"""
+    years = [int(m) for m in when_ if m.isdigit()]
+    for x in said:
+        here = {key(n) for n in names_in(x)}
+        if not all(k in here for k in who) or not JOINT.search(x) or not SHARE.search(x):
+            continue
+        for v, a, b in pcts(x):
+            if v <= total or not (HIGH.search(x[:a]) or HIGH_AFTER.search(x[b:])):
+                continue
+            part = re.split(r"[,;]| and | but | while ", x[:a])[-1] + x[a:b] + re.split(r"[,;]| and | but | while | to ", x[b:])[0]
+            clause = re.split(r"; |, (?:and|but|while) | while | but ", x[:a])[-1] + re.split(r"; |, (?:and|but|while) | while | but ", x[a:])[0]
+            if not (JOINT.search(clause) or SHARE.search(clause) or re.match(r"(?i)\s*(?:(?:down|up|it|they|their|from)\b|peak)", clause)):          # "…, and UPI use hit a record high of 92 %"
+                continue
+            if NOT_YET.search(part) or years and any(int(m) > max(years) for m in moments(part) if m.isdigit()):
+                continue
+            other = lambda t: set(re.findall(r"(?i)\b(?:value|revenue|profit|users?|merchants?|deposits?|loans?)\b", t.lower()))  # noqa: E731
+            if other(x) - other(table):                  # a share of the value is not a share of the payments
+                continue
+            return v
+    return None
+
+
 def pair(sources):
     """the joint share and the parts it is read beside → {"names", "joint": [all its figures], "last", "sum", "when": moments of the parts, "dated": the joint share's own} or None"""
     said = [x for t in sources for x in split(t)]
@@ -96,12 +125,12 @@ def pair(sources):
             if len(who) < 2:
                 continue
             total = sum((t["shares"][k][0] for k in who), Decimal(0))
-            if abs(total - figs[-1][0]) > 5:                 # two other shares, not these two added up
+            last = next((v for v, a, _ in figs if re.search(r"(?i)\bto\s+(?:about |around |nearly )?$", x[:a])), min((v for v, *_ in figs), key=lambda v: abs(v - total)))
+            if abs(total - last) > 5:                        # two other shares, not these two added up; a further figure of the sentence is somebody else's
                 continue
-            last = next((v for v, a, _ in figs if re.search(r"(?i)\bto\s+(?:about |around |nearly )?$", x[:a])), figs[-1][0])
             own = moments(x)
             written = {key(y): y for y in names_in(x)}
-            return {"names": [written.get(k, t["shares"][k][1]) for k in who], "joint": [v for v, *_ in figs], "last": last, "sum": total, "when": t["moments"], "dated": own, "said": x, "parts": [t["shares"][k][0] for k in who],
+            return {"names": [written.get(k, t["shares"][k][1]) for k in who], "joint": [v for v, *_ in figs], "last": last, "sum": total, "when": t["moments"], "dated": own, "said": x, "parts": [t["shares"][k][0] for k in who], "peak": peak(said, who, total, t["moments"], t["said"]),
                     "off": abs(total - last) > Decimal("0.1") and not (own & {m for m in t["moments"] if not m.isdigit()})}
     return None
 
@@ -244,9 +273,9 @@ def settle(slug, spec, wrong, nums=None):
         if n == 1 or len(got["names"]) != 2 or nums is not None and n not in nums:
             continue
         names = [next((w for w in names_in(" ".join(x for *_, x in lines(s))) if key(w) == key(k)), k) for k in (a, b)]
-        peak = max(got["joint"])
+        high = got["peak"]
         head = f"{names[0]} and {names[1]}'s joint share was {show(got['sum'])} in {when(got)}"
-        dek = "That is their two shares added up" + (f", down from a peak of {show(peak)}." if peak > got["sum"] and peak != got["last"] else ".")
+        dek = "That is their two shares added up" + (f", down from a peak of {show(high)}." if high and high != got["last"] else ".")
         keep = {k: [x for x in s.get(k) or [] if not isinstance(x, str) or got["last"] not in {v for v, *_ in pcts(x)}] for k in ("copy", "bullets", "items") if isinstance(s.get(k), list)}
         was = json.loads(json.dumps(s))
         if attempt(spec, n, wrong, lambda s: s.update({"heading": head, "dek": dek, **keep, "worked": sorted({*(s.get("worked") or []), show(got["sum"])}), **vouched(s, got)})):

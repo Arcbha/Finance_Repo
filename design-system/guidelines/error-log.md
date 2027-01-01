@@ -4613,3 +4613,23 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: "Learn how that plan may touch the UPI apps you use." 35 of 44 saved posts end on such a line, and 19 have a slide that tells the cover's news again. The article's other side (experts who call the cap not feasible) never reached the plan.
 - Cause: the planner was asked for what the reader gets next; only sentences with figures became facts.
 - Rule: the plan names what is still open and the last slide says it; a headline that repeats the cover is written new by the call that writes the slide; the other side is shown to the plan as somebody's view. Check: engine/worth.py, engine/test_headline_and_ending.py. Switch 38.
+
+## E-715 · 2027-01-01 · A post about two apps everybody knows showed lorries, sockets and a roof
+- Symptom: the UPI carousel had eight unrelated grounds and no slide on which a reader could see PhonePe or Google Pay.
+- Cause: "no logos" is right for an image model and was read as a rule for the whole post; only the subject held the slides together.
+- Rule: the story's own companies appear as their real marks (file, page, publisher and checksum kept), one colour for one company, at most three grounds; a mark is never redrawn or sent to a model, never on the end card, and a missing one is logged and said in type. The artist may write an exception. Check: engine/marks.py, engine/test_told_pages.py. Switch 42.
+
+## E-716 · 2027-01-01 · A roof for a cap and pegs for stages taught nothing
+- Symptom: slides 6 and 7 bought pictures for a word association; each had a good reason in its order, which the reader never sees.
+- Cause: every inner slide had a picture to fill, and the review was given the order's own reason.
+- Rule: first what the slide has to make plain. Exact relations are drawn from the facts; a picture is ordered only when a thing seen in it is in the slide's words or its fact, and the reason is never read. Otherwise no order is sent, on a retry neither. Known loss: a sound metaphor whose thing no line names (a thermometer for inflation) is not ordered inside; covers are not touched by this rule. Check: engine/told_pages.py, engine/test_told_pages.py. Switch 41.
+
+## E-717 · 2027-01-01 · An earlier share was called a peak
+- Symptom: the repair of a joint share wrote "down from a peak of" for the largest figure of the sentence, whatever that figure was (found by Codex as a risk; the saved article does say peak).
+- Cause: every percentage of a sentence was kept as one list, without what each one is.
+- Rule: a figure is a peak only where the article calls it one, for the same companies, the same measure and not after the shares it is read beside; else the dated sum stands alone. Check: engine/share_words.py `peak`, engine/test_share_words.py. Switch 38.
+
+## E-718 · 2027-01-01 · A safe headline won because it came first
+- Symptom: of three options the first one without a fault ran; better ones never competed.
+- Cause: code can only refuse, and it was also asked to choose.
+- Rule: the planner ranks its own options, each with the line under it, in the answer it gives anyway; code takes the best-ranked pair that passes every check and keeps the safe one when none does. Check: engine/headline.py, engine/test_headline_and_ending.py. Switch 38.

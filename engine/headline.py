@@ -9,8 +9,10 @@ chosen. Now it gives three different ones in the answer it gives anyway, and cod
   whole     time, money or a right is told with what it is for
   plain     a sentence with somebody doing something: no label, no teaser, no question without an answer, nothing louder than its facts
 
-The plan's own pick stays unless it has one of these faults and another has fewer. Among those, the one that holds the plan's own surprise goes first. There is no score for taste: a first version
-had one, and it agreed with two of the editor's ten saved choices between two headlines (studio/budget/bench/role-review), so it was thrown out.
+The choice between right ones is editorial, so the planner makes it, in the same answer: each option comes with the line that stands under it and a rank (the most particular consequence, the clearest,
+the one that matters to this reader). A safe first headline no longer wins because it came first (Codex, 1 January). Code only refuses: it takes the best-ranked pair that has no fault and passes every
+check as a pair, and keeps the plan's own headline where none does. There is no score for taste in code: a first version had one, and it agreed with two of the editor's ten saved choices between two
+headlines (studio/budget/bench/role-review), so it was thrown out.
 
   python3 engine/headline.py <slug> [...]     the saved cover headline and its faults
 """
@@ -24,9 +26,12 @@ sys.path.insert(0, str(ROOT / "engine"))
 import claims  # noqa: E402
 
 ASK = """
-- "headlines": three cover headlines you would be glad to run, different in what they tell, each at most 9 words and right by itself. Before writing them, ask what in these facts a reader would not
-  expect, and what somebody would say first to a friend. Say what happened together with what it is about: never more time, more money or a new right without what it is for. If two confirmed
-  facts pull apart, one of the three holds both. Plain sentences: no label, no colon, no teaser, nothing the second line has to rescue. Slide 1's heading is the one of them you would pick.
+- "headlines": three covers you would be glad to run, different in what they tell: [{"rank": 1, "heading": "at most 9 words", "dek": "the line under it, at most 20 words", "why": "what this reader learns
+  first, in at most 15 words"}]. Before writing them, ask what in these facts a reader would not expect, and what somebody would say first to a friend. Say what happened together with what it is
+  about: never more time, more money or a new right without what it is for, in the headline or the line under it. If two confirmed facts pull apart, one of the three holds both. Plain sentences:
+  no label, no colon, no teaser. The line under it adds something and never says the headline again.
+  Rank them yourself, read as a pair on a phone: 1 is the one with the most particular consequence for this reader, told most clearly. Safe and general is never rank 1 when a right one says more; neither
+  is a line that is sharper than its facts. No trade term and no name a reader has to look up, and never two figures of different days set against each other. Slide 1 carries your rank 1.
 """
 GIVEN = re.compile(r"(?i)\b(?:get|gets|got|win|wins|won|receive[sd]?|seeks?|sought|secures?|secured|given|granted)\b(?: [\w’'-]+){0,4}? (?:time|years?|months?|days?|relief|reprieve|approval|nod|permission|chance|extension|money|funds|funding)\b")
 FOR = re.compile(r"(?i)\b(?:to (?!\d)[a-z]{3,}|for (?!(?:now|a|an|the|one|two|three) (?:day|week|month|year))[a-zA-Z’'₹\d-]+|over|under|from|at|on)\b")
@@ -40,11 +45,11 @@ def on(slug):
     return deal_words.on(slug)
 
 
-def faults(head):
-    """what a reader misses in it, whatever it is about → [line]"""
-    x = " ".join(str(head).replace("*", "").split())
+def faults(head, dek=""):
+    """what a reader misses in it, whatever it is about; dek: the line that stands under it, read with it → [line]"""
+    x, under = (" ".join(str(t or "").replace("*", "").split()) for t in (head, dek))
     out = []
-    if (m := GIVEN.search(x)) and not FOR.search(x[m.end():]):
+    if (m := GIVEN.search(x)) and not FOR.search(x[m.end():]) and not re.search(r"(?i)\bto (?!\d)(?:meet|comply|pay|repay|cut|bring|sell|raise|file|finish|complete|build|buy|reach|get|keep|settle|answer|shrink|fund)\b", under):
         out.append("says that something is given and not what for")
     if LABEL.search(x):
         out.append("a label, not a sentence")
@@ -54,50 +59,88 @@ def faults(head):
         out.append("an empty phrase where the news should be")
     if STIR.search(x):
         out.append("louder than its facts")
+    told, more = claims.stems(x), claims.stems(under)
+    if more and len(more - told) < 2:
+        out.append("the line under it says the headline again")
     return out
 
 
-def pick(heads, right, surprise=""):
-    """heads: the plan's own first → the one to run. Only one that `right` has nothing against, and only when the plan's own has a fault this one has not"""
-    own, far = heads[0], claims.stems(surprise)
-    if not faults(own):
+def options(plan):
+    """the plan's own covers, best first → [{"heading", "dek", "rank"}]. Plain lines (an older answer) have no rank and no line of their own"""
+    out = []
+    for i, h in enumerate(plan.get("headlines") or []):
+        h = {"heading": h} if isinstance(h, str) else h
+        if not isinstance(h, dict):
+            continue
+        line = lambda k, h=h: " ".join(str(h.get(k) or "").split())  # noqa: E731
+        if 3 <= len(line("heading").split()) <= 9:
+            r = h.get("rank")
+            out.append({"heading": line("heading"), "dek": line("dek"), "rank": r if isinstance(r, int) and not isinstance(r, bool) else None, "at": i})
+    return sorted(out, key=lambda o: (o["rank"] is None, o["rank"] or 0, o["at"]))
+
+
+def pick(own, opts, right, surprise=""):
+    """own and opts: {"heading", "dek"}. The best-ranked pair without a fault that `right` has nothing against; without a rank only a faulty own gives way, first to the one that holds the plan's surprise"""
+    bad, far = faults(own["heading"], own["dek"]), claims.stems(surprise)
+    ranked = [o for o in opts if o.get("rank") is not None]
+    if ranked:
+        mine = next((o["rank"] for o in ranked if o["heading"] == own["heading"]), None)
+        for o in ranked:
+            if not bad and mine is None and o["rank"] > 2:          # a sound headline the plan did not rank gives way to its first two only: the third of Siemens' left the day's news out
+                break
+            if o["heading"] == own["heading"] and (not o["dek"] or o["dek"] == own["dek"]):
+                if not bad:
+                    return own
+            elif not faults(o["heading"], o["dek"] or own["dek"]) and right(o):
+                return o
         return own
-    rest = sorted((h for h in heads[1:] if len(faults(h)) < len(faults(own))), key=lambda h: (len(faults(h)), -len(claims.stems(h) & far)))
-    return next((h for h in rest if right(h)), own)
+    if not bad:
+        return own
+    rest = sorted((o for o in opts if len(faults(o["heading"], own["dek"])) < len(bad)), key=lambda o: (len(faults(o["heading"], own["dek"])), -len(claims.stems(o["heading"]) & far)))
+    return next((o for o in rest if right(o)), own)
 
 
 def choose(slug, plan, pack, wrong):
-    """the plan with its strongest right headline → (plan, note). `wrong(plan)`: the plan's problems, as its own checks read it"""
-    heads = [" ".join(str(h).split()) for h in plan.get("headlines") or [] if isinstance(h, str) and 3 <= len(h.split()) <= 9]
+    """the plan with its strongest right cover, headline and line together → (plan, note). `wrong(plan)`: the plan's problems, as its own checks read it"""
+    opts = options(plan)
     first = next((s for s in plan.get("slides") or [] if isinstance(s, dict) and s.get("n") == 1), None)
-    if not on(slug) or not heads or not first or not first.get("heading"):
+    if not on(slug) or not opts or not first or not first.get("heading"):
         return plan, ""
     import deal_words
     before, tried = set(map(str, wrong(plan) or [])), {}
 
-    def put(h):
+    def put(o):
         p = json.loads(json.dumps(plan))
         s = next(s for s in p["slides"] if s.get("n") == 1)
-        old, s["heading"] = s["heading"], h
+        old, s["heading"] = s["heading"], o["heading"]
+        if o["dek"]:
+            s["dek"] = o["dek"]
         hook = str((p.get("structure") or {}).get("HOOK") or "")
         if isinstance(p.get("structure"), dict) and (old.rstrip(".?!") in hook or hook.rstrip(".?!") in old):
-            p["structure"]["HOOK"] = h
+            p["structure"]["HOOK"] = o["heading"]
         return p
 
-    def said(h):
-        return deal_words.stops(slug, {"slides": [{"type": "cover", "title": h, "sub": first.get("dek"), "cite": first.get("cite")}]}, pack)
-    was = set(said(first["heading"]))
+    def said(h, dek):
+        return deal_words.stops(slug, {"slides": [{"type": "cover", "title": h, "sub": dek, "cite": first.get("cite")}]}, pack)
+    own = {"heading": " ".join(str(first["heading"]).split()), "dek": " ".join(str(first.get("dek") or "").split())}
+    was = set(said(first["heading"], first.get("dek")))
+    import clear_copy
+    gloss = clear_copy.terms()
+    hard = lambda h, dek: {t for t, plain in gloss.items() if (re.search(rf"\b{re.escape(t)}\b", f"{h}. {dek}") if t.isupper() else clear_copy.uses(t, f"{h}. {dek}")) and not clear_copy.explained(t, plain, f"{h}. {dek}")}  # noqa: E731
+    known = hard(own["heading"], own["dek"])
 
-    def right(h):
-        p = put(h)
-        if set(map(str, wrong(p) or [])) - before or set(said(h)) - was:
+    def right(o):
+        p = put(o)
+        if hard(o["heading"], o["dek"] or own["dek"]) - known or set(map(str, wrong(p) or [])) - before or set(said(o["heading"], o["dek"] or first.get("dek"))) - was:
             return False
-        tried[h] = p
+        tried[o["heading"], o["dek"]] = p
         return True
-    own = " ".join(str(first["heading"]).split())
     surprise = " ".join(str((plan.get(k) or {}).get("line") or "") for k in ("surprise", "insight") if isinstance(plan.get(k), dict))
-    best = pick([own, *[h for h in heads if h != own]], right, surprise)
-    return (tried[best], f"the cover's headline: “{best}” in place of “{own}”, which {'; '.join(faults(own))}") if best != own else (plan, "")
+    best = pick(own, opts, right, surprise)
+    if best is own:
+        return plan, ""
+    why = "; ".join(faults(own["heading"], own["dek"])) or "it ranks below it in the plan's own order"
+    return tried[best["heading"], best["dek"]], f"the cover's headline: “{best['heading']}” in place of “{own['heading']}”: {why}"
 
 
 def cover(slug, opt):
@@ -108,15 +151,16 @@ def cover(slug, opt):
         return ""
     first = (json.loads(at.read_text()).get("slides") or [{}])[0]
     old, new = " ".join(map(str, claim["lines"])), str(first.get("title") or first.get("heading") or "")
-    if not new or not faults(old) or faults(new):
+    line = " ".join(map(str, (opt.get("dek") or {}).get("lines") or [])) if isinstance(opt.get("dek"), dict) else ""
+    if not new or not faults(old, line) or faults(new, line):          # read with the line that will stand under it on this cover, not with the plan's
         return ""
     wide, rows = max(len(str(x).replace("*", "")) for x in claim["lines"]), [""]
     for w in new.split():
         rows = rows[:-1] + [f"{rows[-1]} {w}".strip()] if len(f"{rows[-1]} {w}".strip()) <= wide else rows + [w]
     if len(rows) > len(claim["lines"]) or max(map(len, rows)) > wide:
-        return f"{opt.get('id')}: its headline {'; '.join(faults(old))}, and the plan's does not fit its lines"
+        return f"{opt.get('id')}: its headline {'; '.join(faults(old, line))}, and the plan's does not fit its lines"
     claim["lines"] = rows
-    return f"{opt.get('id')}: its headline {'; '.join(faults(old))}: the plan's own stands there: {new}"
+    return f"{opt.get('id')}: its headline {'; '.join(faults(old, line))}: the plan's own stands there: {new}"
 
 
 def main(slugs):

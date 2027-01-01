@@ -1,0 +1,117 @@
+You plan covers for The Rupee Magazine, an Instagram magazine on Indian markets for retail investors in India. For each story below you get its confirmed facts only. Write its headlines as this instruction says:
+
+- "headlines": three covers you would be glad to run, different in what they tell: [{"rank": 1, "heading": "at most 9 words", "dek": "the line under it, at most 20 words", "why": "what this reader learns
+  first, in at most 15 words"}]. Before writing them, ask what in these facts a reader would not expect, and what somebody would say first to a friend. Say what happened together with what it is
+  about: never more time, more money or a new right without what it is for, in the headline or the line under it. If two confirmed facts pull apart, one of the three holds both. Plain sentences:
+  no label, no colon, no teaser. The line under it adds something and never says the headline again.
+  Rank them yourself, read as a pair on a phone: 1 is the one with the most particular consequence for this reader, told most clearly. Safe and general is never rank 1 when a right one says more; neither
+  is a line that is sharper than its facts. Slide 1 carries your rank 1.
+
+Rules: only what the facts say; whose claim or plan it is stays; a plan is not done; no news outlet's name; everyday words.
+Answer with one JSON object {"story key": {"headlines": [...]}} written to the file you are told. Every option also names the fact it rests on: "cite": "F01".
+
+STORY evening-2026-12-19-v2
+  F01: Patanjali Foods has put its proposed ₹965-crore share buyback on hold and will revisit its terms, citing volatility and a decline in the share price.
+  F02: On 16 December 2026, Patanjali Foods' board approved a buyback of fully paid-up equity shares of face value ₹2 each at a maximum price of ₹400 per share, through the open market route on the BSE and the National Stock Exchange.
+  F03: At the maximum buyback price and size, Patanjali Foods could repurchase up to 2.41 crore equity shares, representing 2.22% of its fully paid-up equity share capital as of 15 December 2026.
+  F04: The maximum buyback size of ₹965 crore represented 9.98% of the aggregate of Patanjali Foods' fully paid-up equity share capital and free reserves, based on its latest audited standalone and consolidated financial statements as of 31 March 2026.
+  F05: Under the proposed structure, Patanjali Foods was required to utilise at least 75% of the maximum buyback size, amounting to ₹723.75 crore, towards the buyback, and at least 40% of the maximum size, or ₹386 crore, during the initial half of the 66 working days from the opening of the buyback.
+  F06: Patanjali Foods shares settled at ₹311.40 apiece on the NSE on Friday, 18 December 2026, down 0.51% from the previous close of ₹313.
+  F07: Patanjali Foods shares have fallen approximately 44% so far in 2026, according to NSE data.
+  F08: Patanjali Foods' market capitalisation stood at ₹33,884 crore.
+  F09: The promoters, members of the promoter group and persons in control of Patanjali Foods were not eligible to participate in the proposed buyback.
+  F10: Patanjali Foods said it will inform the stock exchanges about the date of the board meeting, its outcome and the revised buyback terms in due course.
+
+STORY evening-2026-12-21-v5
+  F01: Certificates of deposit (CDs) worth 6.7 trillion rupees ($72.6 billion) are due to mature between December 21 and March 31, depository data showed.
+  F02: India's banking-system liquidity deficit widened to more than 3 trillion rupees last week, reaching levels last seen nearly three years back.
+  F03: The RBI has injected nearly 5 trillion rupees through longer-term 14-day and 28-day variable-rate repo (VRR) operations over the past two weeks.
+  F04: The RBI has held several one-on-one discussions with lenders over the past few days, mainly state-run banks, on tight liquidity conditions and plans to roll over maturing certificates of deposit, three treasury officials said on Monday.
+  F05: Banks have sought more such VRR operations, with some expecting two- to three-month liquidity injections in the coming weeks.
+  F06: The RBI plans to prioritise VRRs of varying maturities over other tools to manage upcoming CD redemptions, a person familiar with the central bank's thinking said.
+
+STORY evening-2026-12-25-v2
+  F01: Straive has filed a draft red herring prospectus with Sebi for a ₹3,000 crore IPO that is entirely an offer for sale, with no fresh issue of shares.
+  F02: In the Straive IPO, SPI Global Content Holding and Starnmeer BV will sell shares worth up to ₹2,051 crore and ₹949 crore, respectively.
+  F03: Straive reported revenue from operations of ₹3,482.79 crore in FY26, up 20.34% (compare: 20.34% growth over the previous year's revenue).
+  F04: Straive's EBITDA margin stood at 23.09% in FY26, while its adjusted EBITDA margin was 25.11%.
+  F06: For the six months ended September 30, 2026, the Americas accounted for 66.99% of Straive's revenue, Europe 28.36% and other geographies 4.65%.
+  F07: The global AI operationalisation services market was estimated at $516.25 billion in FY26 and is projected to reach $1.30 trillion by FY31, at a 20.36% CAGR, according to an Everest Group report cited in Straive's DRHP.
+  F08: Straive's AI-First Industry Group revenue rose from ₹732.19 crore in FY24 to ₹1,396.73 crore in FY26, a CAGR of 38.12%.
+  F09: Straive's AI-Powered Industry Group revenue grew from ₹1,515.88 crore in FY24 to ₹1,832.97 crore in FY26, a CAGR of 9.96%.
+  F10: Straive's AI-First Industry Group reported net revenue retention of 115.51% in FY26, compared with 112.93% in FY25.
+  F11: Since EQT's acquisition, the company has expanded its capabilities through acquisitions, including Gramener, SG Analytics and NextGen Invent, strengthening its presence in data science, analytics, research and healthcare-focused AI services.
+  F12: EQT Partners acquired Straive, then known as SPi Global, from Swiss private equity firm Partners Group in 2021 at a valuation of $800 million to $1 billion.
+  F13: Axis Capital, BofA Securities India, Goldman Sachs (India) Securities and IIFL Capital Services are the book-running lead managers to Straive's IPO.
+
+STORY evening-2026-12-27-v2
+  F01: India's foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended 18 December 2026, RBI data showed (compare: $700.869 billion in the reporting week).
+  F02: India's gold reserves declined by $2.089 billion to $93.289 billion in the week ended 18 December 2026, the biggest contributor to the overall fall in forex reserves.
+  F03: Foreign currency assets, the largest share of India's forex reserves, increased by $920 million to $584.629 billion in the week ended 18 December 2026.
+  F04: India's Special Drawing Rights fell by $133 million to $18.224 billion in the week ended 18 December 2026.
+  F06: India's foreign exchange reserves have increased by $9.762 billion since the end of March 2026.
+  F07: India's total foreign exchange reserves were higher by $7.551 billion year-on-year, according to RBI data.
+
+STORY evening-2026-12-27-v6
+  F02: The Dow Jones Industrial Average rose 432.16 points, or 0.86%, to 50,538.62 on 24 December 2026.
+  F03: The S&P 500 gained 52.66 points, or 0.71%, to 7,431.10 on 24 December 2026.
+  F04: The Nasdaq Composite gained 158.19 points, or 0.63%, to 25,187.15 on 24 December 2026.
+  F05: Anthropic hit a post-debut high in early trade on 24 December 2026, after raising $81.3 billion in November in the largest stock-market listing on record.
+  F06: Through Wednesday's close, 23 December 2026, the Philadelphia Semiconductor Index had shed more than 3% this week.
+  F07: As of Wednesday's close, 23 December 2026, the S&P 500 had advanced over 7% for this year.
+  F08: Markets were largely pricing in a quarter-point rate hike when the Federal Reserve meets in January, CME's FedWatch Tool showed.
+
+STORY midday-2026-12-17-v3
+  F01: Siemens shares rose for a fourth consecutive session on 17 December 2026, trading around 2% higher in early trade after climbing nearly 8% and paring most of those gains; the stock had gained nearly 12% over the previous three sessions.
+  F02: Siemens shares opened at ₹3,800 on the BSE on 17 December 2026, touched an intraday high of ₹4,063 and an intraday low of ₹3,786.35.
+  F03: Smart Infrastructure accounted for 55% of Siemens' business in FY26, unchanged from FY25.
+  F04: Digital Industries contributed 23% of Siemens' business in FY26, compared with 25% in FY25.
+  F07: The domestic market accounted for 87% of Siemens' revenue in FY26, while exports contributed 13%.
+  F08: As of March 2026, Siemens had a total order book of ₹45,000 crore, of which ₹26,300 crore came from its Mobility business.
+  F09: Siemens is setting up a medium-voltage and vacuum interrupter plant in Goa and is evaluating capacity expansion at its Nashik and Chhatrapati Sambhajinagar mobility facilities.
+  F10: Siemens is almost debt-free and has maintained a healthy dividend payout ratio of 19.1%.
+  F11: Siemens was trading at a price-to-earnings multiple of around 94 times on 17 December 2026, while several heavy engineering and capital goods companies trade at P/E multiples approaching 100 times.
+  F12: Siemens had been consolidating in the ₹3,472 to ₹3,792 range for the past five weeks before breaking above it on 17 December 2026, supported by a sharp increase in trading volumes.
+
+STORY midday-2026-12-20-v2
+  F01: Lupin Ltd agreed to sell its Brazilian subsidiary Medquimica Industria Farmaceutica Ltda to Biolab Farma Genericos Ltda, a wholly owned subsidiary of Biolab & Co, for $40 million on a cash-free and debt-free basis (announced 20 December 2026).
+  F02: The $40 million consideration is payable partly upfront, with the balance to be paid in tranches over the next two years, subject to customary working capital and net debt adjustments, Lupin said in an exchange filing.
+  F03: The sale involves Lupin subsidiaries Nanomi B V and Lupin Atlantis Holdings S A and is subject to customary conditions, including approval by Brazil's Administrative Council for Economic Defense (CADE).
+  F04: Medquimica's portfolio spans over-the-counter medicines, branded generics, hospital products, generics and dietary supplements.
+  F05: After the divestment, Lupin will continue to serve the Brazilian market through a dedicated local affiliate.
+
+STORY midday-2026-12-21-v2
+  F01: Pre-listing shareholder lock-ins worth $103 billion across 142 recently listed companies are scheduled to expire between 21 Dec 2026 and 31 Mar 2027, per Nuvama Alternative & Quantitative Research (Abhilash Pagaria).
+  F02: NSE's six-month lock-in on 222.04 crore shares, about 90% of its outstanding equity, expires on 24 Mar 2027; at ₹2,629 (17 Dec) those shares are worth about ₹5.84 lakh crore.
+  F03: NSE's three-month lock-in on around 1.89 crore shares, less than 1% of its outstanding equity, expires on 21 Dec 2026.
+  F04: SBI Funds Management's six-month lock-in on 142.78 crore shares, 70% of its outstanding equity, expires on 18 Jan 2027; at ₹532 (17 Dec) they are worth about ₹75,957 crore (compare: 7% below the Rs 574 IPO price as of 17 Dec 2026).
+  F05: The two largest unlocks — NSE and SBI Funds Management — together account for about ₹6.6 lakh crore worth of shares at the prices used in Nuvama's report.
+  F07: Aditya Infotech (CP Plus) is up 552% over its IPO price, with its lock-in on 2.36 crore shares, 20% of equity, expiring on 4 Feb 2027 and worth about ₹10,382 crore at ₹4,399 (17 Dec).
+  F08: Azad Engineering's lock-in on 1.18 crore shares, 20% of its equity, lifts on 29 Dec 2026, after the stock gained 420% over its IPO price of ₹524.
+  F09: INDO-MIM faces a six-month lock-in expiry on 8 Feb 2027 for 28.62 crore shares, 58% of its outstanding equity, worth around ₹44,533 crore; it is up 221% from its IPO price.
+  F10: Urban Company's lock-in on 30.33 crore shares, 21% of its outstanding equity, expires on 17 Mar 2027; at ₹192 apiece they are worth about ₹5,823 crore, with the stock up 86% from its ₹103 IPO price.
+  F11: Dhoot Transmission faces a large unlock on 15 Feb 2027 when restrictions on 12.84 crore shares, 63% of its outstanding equity, lift; it is up 115% from its IPO price.
+  F12: Manipal Health Enterprises' six-month lock-in on 34.47 crore shares, 26% of its outstanding equity, expires on 4 Feb 2027; at ₹784 a share they are worth about ₹27,024 crore.
+
+STORY midday-2026-12-25-v2
+  F01: Sebi proposed extending the automated freezing of PANs of designated persons and their immediate relatives at the securities level during trading window closures to cover all unpublished price sensitive information (UPSI) events, on Thursday 24 December 2026.
+  F04: The top 1,000 listed companies, excluding benchmark constituents, will come under the extended framework from July 1, 2027, Sebi proposed on 24 December 2026.
+  F05: The next 1,000 companies will be covered by the extended framework from October 1, 2027, Sebi proposed on 24 December 2026.
+  F07: Companies getting listed after the issuance of the circular will be covered from the first day of the second quarter following their listing quarter, Sebi proposed.
+  F08: Sebi has sought public comments on the proposals and the draft circular by January 14, 2027.
+
+STORY midday-2026-12-26-v2
+  F01: Indian Oil Corporation has announced an interim dividend of ₹3 per equity share for FY27 and fixed Wednesday, 30 December 2026 as the record date.
+  F02: Indian Oil shares closed 0.48% higher at ₹146.70 per share on BSE on Thursday, 24 December 2026.
+  F03: IRCON International's board approved an interim dividend of ₹2 per equity share, representing 100% of the stock's ₹2 face value, with a record date of Thursday, 31 December 2026.
+  F04: RVNL has announced a dividend of Re 1 per share for FY27 and fixed Thursday, 31 December 2026 as the record date.
+  F06: IRCTC shares closed 0.98% lower at ₹425.45 per share on BSE on Thursday, 24 December 2026.
+  F07: RVNL's share price has declined by 2.34% over two weeks and 46.89% over one year.
+
+STORY midday-2026-12-26-v7
+  F01: Karur Vysya Bank’s DLite Mobile App services were briefly paused over suspicious IPs (internet protocols).
+  F04: Karur Vysya Bank shares closed 0.61% at ₹308.40 per share on NSE with a market capitalisation of ₹29,809.19 crore on Thursday, December 24.
+  F05: Karur Vysya Bank shares touched a 52-week high of ₹397.85 per share on November 17, 2026.
+  F06: Karur Vysya Bank shares dipped to a 52-week low of ₹247.62 per share on December 24, 2025.
+  F08: Indian Bank's internet banking services were hit by a prolonged outage that disrupted both retail and corporate banking operations, affecting more than 1.2 crore customers.
+  F09: The temporary suspension of Karur Vysya’s mobile banking services came amid rising concerns around artificial intelligence-led cyberattacks.
