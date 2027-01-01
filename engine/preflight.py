@@ -173,10 +173,6 @@ def structure_lines(slug, spec=None):
         if best and difflib.SequenceMatcher(None, best.lower(), m.group(2).lower()).ratio() >= 0.55:
             notes = notes[:m.start(2)] + best + notes[m.end(2):]
             done.append(f"notes.md {k}: now the slide's own sentence “{best[:50]}”")
-        elif k == "HOOK" and len(top := str((spec.get("slides") or [{}])[0].get("title") or (spec.get("slides") or [{}])[0].get("heading") or "").replace("*", "").strip()) > 12:
-            # the second answer wrote the cover's line anew and left the map's HOOK as it was: the hook is what the cover prints (E-720)
-            notes = notes[:m.start(2)] + top + notes[m.end(2):]
-            done.append(f"notes.md HOOK: now the cover's own line “{top[:50]}”")
         elif k != "HOOK" and spec.get("plannedBy") == "editorial-coordinator" and (own_line := turn_line(spec, k)):
             # the plan's rehook sentence was on the slide until the slide-words call rewrote that slide (test 15's saved work,
             # rehearsed 2026-12-23): the map names the line that now stands in its place

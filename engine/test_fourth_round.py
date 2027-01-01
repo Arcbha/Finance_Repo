@@ -1,5 +1,4 @@
 """The stops of batch 3's first builds (1 January 2027)."""
-import json
 import sys
 from pathlib import Path
 
@@ -17,16 +16,14 @@ def test_the_cover_may_use_a_trade_word_bare_and_the_next_slide_explains_it():
     assert edition.unexplained([{"heading": "The Fed raises rates"}, {}, {}]) == [(1, "The Fed")]
 
 
-def test_the_map_names_the_hook_the_cover_prints(tmp_path, monkeypatch):
+def test_the_map_names_the_hook_the_second_answer_wrote():
     """E-720: the second answer wrote the cover's line anew and the map kept the old hook"""
-    import preflight
-    monkeypatch.setattr(preflight, "ROOT", tmp_path)
-    d = tmp_path / "studio/carousels/evening-2099-01-01"
-    d.mkdir(parents=True)
-    (d / "notes.md").write_text("## Structure\nHOOK: How far did yields rise as RBI tightened?\n")
-    spec = {"slides": [{"heading": "Government borrowing got costlier this year"}, {"heading": "Another slide altogether"}]}
-    assert preflight.structure_lines("evening-2099-01-01", spec)
-    assert "HOOK: Government borrowing got costlier this year" in (d / "notes.md").read_text()
+    import editorial_coordinator as ec
+    before = {"structure": {"HOOK": "How far did yields rise?"}, "slides": [{"n": 1, "heading": "How far did yields rise?"}, {"n": 2}]}
+    new = {"slides": [{"n": 1, "heading": "Government borrowing got costlier"}]}
+    assert ec.patch_plan(before, new)["structure"]["HOOK"] == "Government borrowing got costlier"
+    assert ec.patch_plan(before, {**new, "structure": {"HOOK": "x"}})["structure"]["HOOK"] == "x"
+    assert ec.patch_plan(before, {"slides": [{"n": 2}]})["structure"]["HOOK"] == "How far did yields rise?"
 
 
 def test_a_cover_dek_keeps_its_news_and_loses_the_textbook_line():

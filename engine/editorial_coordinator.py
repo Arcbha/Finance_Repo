@@ -636,6 +636,11 @@ def patch_plan(previous, part):
     for k in ("structure", "follow", "picks", "caption", "deep"):
         if k in part:
             plan[k] = part[k]
+    # the second answer wrote the cover's line anew and sent no structure: the map's HOOK is that line (evening-2027-01-01-v5, E-720)
+    st, new = plan.get("structure"), str((by_n.get(1) or {}).get("heading") or "").strip()
+    old = str(next((s.get("heading") for s in previous.get("slides") or [] if s.get("n") == 1), "") or "").strip()
+    if new and old and "structure" not in part and isinstance(st, dict) and str(st.get("HOOK") or "").strip() == old:
+        st["HOOK"] = new
     return plan
 
 
