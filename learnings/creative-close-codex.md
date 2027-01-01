@@ -414,3 +414,9 @@ VISUAL · Artwork drives the story. 60/30/10 was illustrative only. Use authenti
 COPY · Recheck qualifying tender conditions per slide, approval by named buyer, payment count vs value and period. Give consequence-led candidates a chance ahead of extension headlines while retaining vetoes. Flag repetitive closes. Hook and generalisation HOLD. Next test ambiguous deals, full/zero take-up across split clauses, writer fallback, cover and CTA, then inspect fixed-art before/after on unrelated saved stories.
 
 Selected offline suite 359 passed, 1 missing saved-post fixture skipped. No live writer, blind score, full suite or production certification. Review the evidence and improve the choices before carryover.
+
+### E2 · a3fa94d8af4873f8e0e3ee17336babc4b320e2d3 · tree fdc41c245baf71878dea17ea327a066e73b94118
+
+P0 · #833 has 18 grids vs 12 main, #102 open, live access unverified. Studio-mobile.html embeds separate copy and visual assessments, manual/replay labels and reader status. All 18 decoded locally. Checked 320/390/768/1200 px and horizontal snap on mobile. No current reader scores.
+
+COPY · Joining every field let a CTA qualify a separate claim. Bound conditions to their own rows and sentences, retaining explicit headline/deck continuations. Fixed the missed case with offer size before the higher holding. VISUAL · Recolouring a tractor no longer escapes scene matching across a six-slide span. Different actions retained. Selected engine tests 370 passed, one missing fixture skipped. Viewer tests 2 passed. Both tracks remain HOLD. Next verify actual printed scenarios including reordered split fields, independent artwork references and cross-post crops beyond literal wording on saved grids. No new writer or reader evidence.
