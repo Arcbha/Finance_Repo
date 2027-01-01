@@ -233,7 +233,7 @@
    "when": "Drawn 1 January 2027",
    "finished": "2027-01-01T13:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and six slides were rewritten by hand, not by the engine. It fails four writing and layout checks and the saved-artwork share, and no reviewer has seen it. Not for publishing.",
+   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and six slides were rewritten by hand, not by the engine. It fails four writing and layout checks and the saved-artwork share, and no reviewer has seen it whole. A fresh reader who saw only the words, beside the other two versions, found the ending better, the hook no better, and the explanation slightly worse. Not for publishing.",
    "editorial": "The pictures and pages are those of the engine’s own version. The headline follows Codex’s suggestion. “One tea counts as much as one fridge” is an explanation, not a reported fact. Four checks still refuse lines here: the closing slide carries a figure, slide 4’s headline names nobody, slide 5 lacks its text block, and one line is out of step with the script.",
    "slides": [
     {
@@ -296,19 +296,19 @@
      "rows": [
       {
        "what": "Headline is clear",
-       "mark": "good",
-       "slides": [
-        1
-       ],
-       "why": "Another year of what, and for whom, is answered in two lines."
-      },
-      {
-       "what": "Headline makes you swipe",
        "mark": "partial",
        "slides": [
         1
        ],
-       "why": "“Another” hints that it has happened before. The cover does not say both are over the limit."
+       "why": "Complete, but a fresh reader found the second line stiff."
+      },
+      {
+       "what": "Headline makes you swipe",
+       "mark": "weak",
+       "slides": [
+        1
+       ],
+       "why": "A fresh reader gave it 5 of 10, like the other two versions: no reason to care yet."
       },
       {
        "what": "Why it matters to the reader",
@@ -330,11 +330,11 @@
       },
       {
        "what": "How it works",
-       "mark": "good",
+       "mark": "partial",
        "slides": [
         4
        ],
-       "why": "The clearest line in the post: one tea counts as much as one fridge."
+       "why": "The fresh reader had to decode the fridge headline. The line under it is clear."
       },
       {
        "what": "The other side",
@@ -346,23 +346,23 @@
       },
       {
        "what": "Each slide adds something",
-       "mark": "good",
+       "mark": "partial",
        "slides": [
         2,
         3,
-        4,
         5,
-        6
+        7
        ],
-       "why": "Each brings its own point."
+       "why": "Slide 5 adds up slide 2, and slide 3 says again that the date moved."
       },
       {
        "what": "Ending",
-       "mark": "partial",
+       "mark": "good",
        "slides": [
+        7,
         8
        ],
-       "why": "Ends on the open question: how the apps will reach 30%."
+       "why": "Says what is open and that no dates are given. The fresh reader liked this ending best."
       }
      ]
     },
