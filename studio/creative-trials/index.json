@@ -233,8 +233,8 @@
    "when": "Drawn 1 January 2027",
    "finished": "2027-01-01T13:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and six slides were rewritten by hand, not by the engine. It fails four writing and layout checks, and no reviewer has seen it whole. A fresh reader who saw only the words, beside the other two versions, found the ending better, the hook no better, and the explanation slightly worse. Not for publishing.",
-   "editorial": "The pictures and pages are those of the engine’s own version. The headline follows Codex’s suggestion. “One tea counts as much as one fridge” is an explanation, not a reported fact. Four checks still refuse lines here: the closing slide carries a figure, slide 4’s headline names nobody, slide 5 lacks its text block, and one line is out of step with the script.",
+   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and seven slides were rewritten by hand, not by the engine. It passes every check made by code except freshness: bars with large figures were used in two of the last five posts. No reviewer or reader has seen this version whole. Not for publishing.",
+   "editorial": "The pictures and pages are those of the engine’s own version. The headline is Codex’s suggestion, with a line under it that names both apps, the month and the deadline for each. “UPI counts one tea and one fridge the same” is an explanation, not a reported fact. One article only.",
    "slides": [
     {
      "type": "image",
@@ -273,7 +273,7 @@
     {
      "id": "demo",
      "chosen": true,
-     "idea": "The same cover as the engine’s version, with a new headline and second line",
+     "idea": "The two app marks above the limit line, with a new headline and second line",
      "src": "demo-2027-01-01-v2/cover.jpg"
     }
    ],
@@ -296,19 +296,19 @@
      "rows": [
       {
        "what": "Headline is clear",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Who handled how much is plain. The line under it says which apps, which month and until when."
+      },
+      {
+       "what": "Headline makes you swipe",
        "mark": "partial",
        "slides": [
         1
        ],
-       "why": "Complete, but a fresh reader found the second line stiff."
-      },
-      {
-       "what": "Headline makes you swipe",
-       "mark": "weak",
-       "slides": [
-        1
-       ],
-       "why": "A fresh reader gave it 5 of 10, like the other two versions: no reason to care yet."
+       "why": "In a small test, readers scored three headlines for this story alike. This exact pair of lines was not among them."
       },
       {
        "what": "Why it matters to the reader",
@@ -330,11 +330,11 @@
       },
       {
        "what": "How it works",
-       "mark": "partial",
+       "mark": "good",
        "slides": [
         4
        ],
-       "why": "The fresh reader had to decode the fridge headline. The line under it is clear."
+       "why": "The limit counts payments, whatever they are worth."
       },
       {
        "what": "The other side",
@@ -348,12 +348,11 @@
        "what": "Each slide adds something",
        "mark": "partial",
        "slides": [
+        1,
         2,
-        3,
-        5,
-        7
+        5
        ],
-       "why": "Slide 5 adds up slide 2, and slide 3 says again that the date moved."
+       "why": "The cover, slide 2 and slide 5 all stand on the same two shares."
       },
       {
        "what": "Ending",
@@ -362,7 +361,7 @@
         7,
         8
        ],
-       "why": "Says what is open and that no dates are given. The fresh reader liked this ending best."
+       "why": "Says what is decided, what is open and that no dates are given."
       }
      ]
     },
@@ -451,8 +450,8 @@
    "when": "Drawn 1 January 2027",
    "finished": "2027-01-01T13:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material, with no new writing by a model. The freshness review refused an earlier drawing: its cover was built like the PhonePe one and slides 4 and 7 were one page twice. Both were redrawn after that and have not been reviewed again. Slide 5 is still thin. Not for publishing.",
-   "editorial": "What changed: the bank’s own sign hangs under the deal price line, where the share closed, with the stake before and after on slide 2 and the two prices on slide 3. Four of the five inner pictures gave way to pages. The chairs on slide 6 keep their old colours because no new picture was bought.",
+   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material and told its words as a deal that still needs approvals, with no new writing by a model. The freshness review refused an earlier drawing: its cover was built like the PhonePe one and slides 4 and 7 were one page twice. Both were redrawn and have not been reviewed again. Three fresh readers saw only covers with this headline and gave them 4, 5 and 4 of 10: the small gap in price is not news to them. Not for publishing.",
+   "editorial": "What changed: both prices stand on the cover, the lower one under the line of the higher. “SMBC will buy” became “would buy”, the board rights became conditions, and slide 5 says which approvals are missing. The readers asked who SMBC is and how large the stake is, so the next version should lead with the stake. The engine now refuses a headline that rests on so small a gap when the plan has a better one.",
    "slides": [
     {
      "type": "image",
@@ -491,7 +490,7 @@
     {
      "id": "demo",
      "chosen": true,
-     "idea": "The bank’s own sign under the deal price line, where its share closed",
+     "idea": "The closing price and the bank’s own sign, under the line of the proposed deal price",
      "src": "demo-2027-01-01-v3/cover.jpg"
     }
    ],
@@ -520,19 +519,19 @@
      "rows": [
       {
        "what": "Headline is clear",
-       "mark": "good",
-       "slides": [
-        1
-       ],
-       "why": "Who, what and against which price, in one line."
-      },
-      {
-       "what": "Headline makes you swipe",
        "mark": "partial",
        "slides": [
         1
        ],
-       "why": "A price below the deal is a good question. The cover does not say why it matters."
+       "why": "Clear on the price. It does not say who SMBC is or how large the stake is."
+      },
+      {
+       "what": "Headline makes you swipe",
+       "mark": "weak",
+       "slides": [
+        1
+       ],
+       "why": "A gap of ₹0.39 is small, and fresh readers said so. The proposed 62% stake is the news, and it waits on slide 2."
       },
       {
        "what": "Why it matters to the reader",
@@ -540,7 +539,7 @@
        "slides": [
         5
        ],
-       "why": "Says shareholders may sell. Not at what price or when."
+       "why": "Says shareholders may get to sell. Not at what price or when."
       },
       {
        "what": "Facts and figures",
@@ -563,11 +562,11 @@
       },
       {
        "what": "The other side",
-       "mark": "weak",
+       "mark": "partial",
        "slides": [
-        3
+        5
        ],
-       "why": "No reason is offered for the lower price, and nobody doubts the deal."
+       "why": "The missing approvals are named. No reason is offered for the lower price."
       },
       {
        "what": "Each slide adds something",
@@ -598,7 +597,7 @@
        "slides": [
         1
        ],
-       "why": "Says whose story it is, and the sign hangs where the share closed: under the price."
+       "why": "The closing price stands under the line of the proposed price, on the bank’s own blue."
       },
       {
        "what": "Reads at grid size",
@@ -606,7 +605,7 @@
        "slides": [
         1
        ],
-       "why": "Name and price line hold at thumbnail size."
+       "why": "Name and price hold at thumbnail size."
       },
       {
        "what": "Could not be another story's cover",
@@ -634,7 +633,7 @@
         5,
         7
        ],
-       "why": "Stake, prices and offer explain. Slides 4 and 7 are words alone, now set in two ways."
+       "why": "Stake, prices and offer explain. Slides 4 and 7 are words alone."
       },
       {
        "what": "Words and picture say one thing",
