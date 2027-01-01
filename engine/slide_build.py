@@ -1783,6 +1783,22 @@ def size_from_fact(spec, n, pack, faults):
     return False
 
 
+def final_copy_status(slug, spec, pack):
+    """Inspect the whole saved result, including locked and untouched slides.
+    Never order a rewrite here. Editorial notes alone do not block a draft.
+    """
+    import deal_words
+    import worth
+    if not deal_words.on(slug):
+        return 0
+    for n, notes in worth.review(spec["slides"], slug).items():
+        print(f"· final slide {n} editorial review (not blocking): {' · '.join(notes)}")
+    if issues := deal_words.unproven(slug, spec, pack):
+        print("HELD FOR REVIEW, the finished slide says more than its facts: " + "; ".join(issues))
+        return 3
+    return 0
+
+
 def written_before(slug, todo, pack, allowed, ask_fn=None):
     """what a whole-post run does once its own slides are finished → the stage's exit code"""
     # a whole-post run checks the slides it did not write too, as the copy stage will: a rule that reads two slides (the closing
@@ -1796,7 +1812,7 @@ def written_before(slug, todo, pack, allowed, ask_fn=None):
     if stale:
         print(f"slide(s) {', '.join(map(str, stale))} written before are refused now: written again")
         return plan(slug, nums=stale, ask_fn=ask_fn)
-    return 0
+    return final_copy_status(slug, spec, pack)
 
 
 def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
@@ -1835,8 +1851,8 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
         for n in todo:
             print(f"slide {n} is written again: {fails[n][0]}")
     if not todo:
-        print("no open slides (every composable slide has its heading and passes; --overwrite to redo)")
-        return 0
+        print("no open slides. Checking the finished copy.")
+        return final_copy_status(slug, spec, pack)
     brief = briefs(slug)
     for x in fitted_deks(slug, spec, todo, lambda n: check_all(spec, [n], pack, allowed).get(n)):
         print(f"put right by code: {x}")
@@ -2040,8 +2056,7 @@ def plan(slug, nums=None, overwrite=False, *, ask_fn=None):
     log_row(slug, "slide-build", calls, used, status, notes or f"{len(todo)} slide(s) written")
     print(f"{calls} DeepSeek call(s), {used['input']} in / {used['output']} out → carousel.json"
           + (f"\nSTILL FAILING (repair.py / a fix stage takes these): {notes}" if fails else ""))
-    if not fails and (open_ := deal_words.unproven(slug, spec, pack, todo)):          # the whole slide as it will be drawn, its locked headline and second line too, after every retry, new order and fallback (E-703)
-        print("HELD FOR REVIEW, the finished slide says more than its facts: " + "; ".join(open_))
+    if not fails and final_copy_status(slug, spec, pack):
         return 3
     if not fails and not nums:
         return written_before(slug, todo, pack, allowed, ask_fn)

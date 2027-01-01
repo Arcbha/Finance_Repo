@@ -374,14 +374,19 @@ def job(n, slides, facts, sources=()):
     if s.get("block") in ("para", None):
         on = set(re.findall(r"[\d.]+(?=%)", words(s)))
         aside = {v for f in mine for v in re.findall(r"[\d.]+(?=%)", str(f.get("rests") or "")) if v not in f["text"].replace(str(f.get("rests")), "")}          # what the figure rests on is told beside it, and is no second share
+        # Match the rule before a same-number offer, independent of citation order.
+        from reader_art import vote_amounts, vote_caps
+        caps = vote_caps(mine)
+        vote_values = set(vote_amounts(str(s.get("heading") or "")))
+        if len(caps) == 1 and vote_values == caps:
+            value = next(iter(caps))
+            if 0 < value < 100:
+                return {"job": "PART", "part": f"{value:g}", "bound": "up to", "of": "of the votes", "why": "one owner's voting ceiling"}
         for f in mine:
             whole = r"(?:share capital|capital|equity|shares|company|total|voting rights|sales|exports|imports|production|loans|deposits|payments|investors)"
             m = re.search(rf"(?i)\b(?:(up to|over|more than|at least|about|nearly|around) )?(\d+(?:\.\d+)?)% of (?!gdp\b)(?:[\w’'-]+ ){{0,4}}{whole}\b", f["text"])
             if len(on - aside or on) == 1 and m and 0 < float(m[2]) < 100 and re.search(rf"(?i){re.escape((m[1] or '') + ' ' if m[1] else '')}{re.escape(m[2])}% of\b", words(s)):
                 return {"job": "PART", "part": m[2], "bound": (m[1] or "").lower(), "why": "one share of one whole: the piece lies in it"}
-            m = re.search(r"(?i)\b(\d+(?:\.\d+)?)% (?:ceiling|cap|limit) on voting rights\b|\bvoting rights\b[^.;]{0,40}\b(?:capped|limited) (?:at|to) (\d+(?:\.\d+)?)%", f["text"])
-            if m and (v := m[1] or m[2]) in on and 0 < float(v) < 100 and re.search(rf"(?i)\bvot(?:es?|ing)\b[^.]*\b{re.escape(v)}%", str(s.get("heading"))):          # a slide on votes, whatever else its text says
-                return {"job": "PART", "part": v, "bound": "up to", "of": "of the votes", "why": "the most that one owner may vote, of all votes"}
             m = re.search(r"(?i)\b(?:stake|holding)\b[^.;]{0,40}\b(?:could|may|might|would) (?:rise|increase|go up|climb) to (\d+(?:\.\d+)?)%", str(f.get("rests") or ""))
             if m and on == {m[1]} and float(m[1]) < 100:
                 return {"job": "PART", "part": m[1], "bound": "up to", "of": "of the company", "why": "the most the owner could hold, of the whole company"}
@@ -563,11 +568,16 @@ def part(n, s, N, T, color, j, d):
     w, say = float(j["part"]) / 100 * wide, f"{j['bound'].capitalize()} {j['part']}%".strip()
     size = min(150, int(wide / max(1, len(say)) / .575))                        # "Up to 71.42%" ran over the edge at the full size
     if "votes" in str(j.get("of")):                        # votes are counted, a holding is cut: two measures of one owner never share a drawing
-        pale, got, key = open_pages.mix(T["ground"], T["ink"], .2), hundred([float(j["part"])])[0], "Each square is 1 in every 100 votes"
-        blocks = "".join('<div style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,38px);grid-auto-columns:38px;gap:5px">%s</div>' % "".join(
-            f'<i data-of="{"votes" if i < got else "rest"}" style="background:{c if i < got else pale}"></i>' for i in range(b, b + 25)) for b in range(0, 100, 25))
-        inner = (f'<div data-inner="votes" style="margin:auto 72px 40px"><b style="display:block;font-size:{size}px;line-height:.95;font-weight:800;letter-spacing:-.04em;white-space:nowrap;color:{small_on(c, T)}">{say}</b>'
-                 f'<div style="display:flex;justify-content:space-between;margin-top:40px">{blocks}</div><p class="g-source" style="margin:30px 0 0;font-size:28px;line-height:1.25;color:{T["soft"]}">{key}</p></div>')
+        # The sweep is continuous. Never round a fractional ceiling to whole squares.
+        pale = open_pages.mix(T["ground"], T["ink"], .18)
+        key = "Maximum voting power of one owner"
+        value = float(j["part"])
+        inner = (f'<div data-inner="votes" style="margin:auto 72px;display:flex;align-items:center;gap:40px">'
+                 f'<div aria-hidden="true" data-ceiling="{value:g}" style="flex:none;width:394px;height:394px;border-radius:50%;'
+                 f'background:conic-gradient({c} {value:g}%, {pale} 0);display:grid;place-items:center">'
+                 f'<div style="width:208px;height:208px;border-radius:50%;background:{T["ground"]}"></div></div>'
+                 f'<div><b style="display:block;font-size:{min(87,int(496/len(say)/.61))}px;line-height:1.16;font-weight:800;letter-spacing:-.04em;white-space:nowrap;color:{small_on(c, T)}">{say}</b>'
+                 f'<p class="g-source" style="margin:22px 0 0;font-size:38px;line-height:1.16;color:{T["ink"]}">{key}</p></div></div>')
         return page(n, s, N, T, inner, [say, key])
     inner = (f'<div data-inner="part" style="margin:auto 72px 40px"><b style="display:block;font-size:{size}px;line-height:.95;font-weight:800;letter-spacing:-.04em;white-space:nowrap;color:{small_on(c, T)}">{say}</b>'
              f'<div style="position:relative;height:190px;margin-top:40px;background:{open_pages.mix(T["ground"], T["ink"], .16)}"><i data-of="part" data-bar="{float(j["part"]):g}" style="position:absolute;left:0;top:0;bottom:0;width:{w:.1f}px;background:{c}"></i></div>'
@@ -672,6 +682,9 @@ def decide(slug, spec, facts, orders=(), nums=None, sources=None):
         if not o and (s.get("artFact") or s.get("art")) and not s.get("toldBy"):                     # the plan's own picture would be bought where nothing was ordered: its subject is read, never the reason behind the colon
             o = {"shows": str(s.get("artFact") or s["art"]).split(":")[0]}
         good, why = explains(o, s, facts, names) if o else (False, "")
+        from reader_art import scene_conflict
+        if good and scene_conflict(slides, n, o, by):
+            good, why = False, "same scene, framing and light as an earlier slide"
         if j and not (j["job"] == "STATUS" and (good or any(x["job"] == "STATUS" for x in out.values()))):          # an exact page comes before a picture, this one only where no picture tells it
             j["moved"] = twice(j, s)
             out[n] = j
@@ -744,6 +757,9 @@ def may_buy(slug, spec, n, facts, orders=()):
     if not o:
         o = {"shows": str(s.get("artFact") or s.get("art") or "").split(":")[0]}
     names = [x for m in marks.book() for x in [m["name"], *m.get("aliases", [])]]
+    from reader_art import scene_conflict
+    if scene_conflict(spec["slides"], n, o, {x.get("slide"): x for x in orders if isinstance(x, dict)}):
+        return "same scene, framing and light as an earlier slide"
     good, why = explains(o, s, facts, names)
     if not good:
         return why

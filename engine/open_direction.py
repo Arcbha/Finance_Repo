@@ -147,6 +147,16 @@ PLACE = set("with from over under beside above below across behind into onto upp
 
 
 # ---------------------------------------------------------------- an order
+def weak_transfer(b):
+    """Reject empty transfers without penalising a concise named technique."""
+    def key(t):
+        return " ".join(re.findall(r"[a-z0-9]+",t.lower()))
+    technique, seen = key(b["technique"]), key(b["seen"])
+    vague = {"nice","same","same style","style","vibe","like the reference","as above",
+             "everything","everywhere","same colours","same colors","looks good","in the picture"}
+    return not technique or not seen or technique == seen or technique in vague or seen in vague
+
+
 def tidy(order, inner=True):
     o, notes, lacks = orders.tidy({**order, "at": order.get("at") or {"above": "upper", "below": "lower", "bleed": "full page"}.get(str(order.get("page")), "lower")}, inner)
     for k in SAYS:
@@ -158,7 +168,10 @@ def tidy(order, inner=True):
         b = {}
     o.pop("borrow", None)
     if b.get("from"):
-        o["borrow"] = b
+        if weak_transfer(b):
+            notes.append("reference gives no visible change to the scene, so use independent direction")
+        else:
+            o["borrow"] = b
     if not o["setting"]:
         notes.append("it does not say where it happens: the medium's own scene is asked for")
     return o, notes, [x for x in lacks if x != "a measured relation"]
@@ -236,9 +249,9 @@ def lend(slug, path, offered=None):
     """one of the six, cut to its artwork, where the image step may read it → its path, or None when it was not one of the six"""
     import artwork_shortlist as shelf
     m = SHELF.search(str(path or ""))
-    if not m:
-        return path if path and (ROOT / path).is_file() else None
-    if offered is not None and m[1] not in offered:
+    # A missing shortlist cannot establish provenance on resume. Only a
+    # shortlisted ID can select a reference, never an arbitrary existing file.
+    if not m or not offered or m[1] not in offered:
         return None
     out = ROOT / "studio/editor-assets" / slug / f"taste-{m[1]}-art.jpg"
     if not out.is_file():

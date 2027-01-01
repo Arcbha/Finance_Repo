@@ -132,7 +132,7 @@ def pair(sources):
                 continue
             own = moments(x)
             written = {key(y): y for y in names_in(x)}
-            return {"names": [written.get(k, t["shares"][k][1]) for k in who], "joint": [v for v, *_ in figs], "last": last, "sum": total, "when": t["moments"], "dated": own, "said": x, "parts": [t["shares"][k][0] for k in who], "peak": peak(said, who, total, t["moments"], t["said"]),
+            return {"names": [written.get(k, t["shares"][k][1]) for k in who], "joint": [v for v, *_ in figs], "last": last, "sum": total, "when": t["moments"], "basis": t["said"], "dated": own, "said": x, "parts": [t["shares"][k][0] for k in who], "peak": peak(said, who, total, t["moments"], t["said"]),
                     "off": abs(total - last) > Decimal("0.1") and not (own & {m for m in t["moments"] if not m.isdigit()})}
     return None
 
@@ -171,10 +171,32 @@ def when(got):
     return " ".join(m)
 
 
+def pair_scope(text, got):
+    """A UPI transaction count cannot establish a share by value or in another month."""
+    if not got:
+        return ""
+    if re.search(r"(?i)\b(?:rupees?|money|spend|spending|value|amounts?)\b", text) and not re.search(r"(?i)\b(?:rupees?|money|spend|spending|value|amounts?)\b", got["basis"]):
+        return "the cited shares do not establish a share by value"
+    # A separate deadline sentence need not date the share.
+    text = " ".join(part for part in split(text) if not re.search(r"(?i)\b(?:until|deadline|extension)\b", part) or fractions(part) or any(abs(float(v)-float(got["sum"])) < .06 for v, *_ in pcts(part)))
+    if got["when"] and {x.lower() for x in moments(text)} - {x.lower() for x in got["when"]}:
+        return "the joint share needs the period of its component figures"
+    return ""
+
+
 def faults(spec, sources):
     """[(slide, what is wrong)]"""
     out, slides = [], spec.get("slides") or []
     got, cap = pair(sources), limit(sources)
+    if got:
+        for n, s in enumerate(slides, 1):
+            whole = " ".join(x for _, _, x in lines(s))
+            if not (JOINT.search(whole) or re.search(r"(?i)\btwo apps\b", whole) or all(k in key(whole) for k in map(key, got["names"]))):
+                continue
+            total = float(got["sum"])
+            if any(abs(float(v)-total) < .06 for v, *_ in pcts(whole)) or any(lo <= total <= hi and not change for _, _, lo, hi, change in fractions(whole)):
+                if why := pair_scope(whole, got):
+                    out.append((n, why))
     if got and got["off"]:
         shown = {n: {v for _, _, x in lines(s) for v, *_ in pcts(x)} for n, s in enumerate(slides, 1)}
         apart = any(sum(p in f for f in shown.values()) for p in got["parts"])

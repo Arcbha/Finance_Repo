@@ -183,7 +183,6 @@ def stake_told(slug, names, head):
     import told_pages
     if len(names) != 1 or not OWNS.search(head):
         return None
-    import deal_words
     spec, facts, _ = post(slug)
     first = lambda x: re.findall(r"[A-Za-z&]+", str(x).lower())[:2]  # noqa: E731
     near = lambda a, b: first(a)[:min(len(first(a)), len(first(b)))] == first(b)[:min(len(first(a)), len(first(b)))]  # noqa: E731          # "Zen" is Zen Holdings, "Zen Bank" is not
@@ -202,20 +201,17 @@ def stake_told(slug, names, head):
             if len(long) > 1 and " " not in j["who"] and not j["who"].isupper():
                 continue
         who = next(iter(long)) if len(long) == 1 and " " not in j["who"] and not j["who"].isupper() else j["who"]          # two words of a company's name, as every slide has to say it
-        need = deal_words.pending({f.get("id"): f for f in facts})
-        deals[(who, j["now"], j["then"])] = {**j, "who": who, "awaits": bool(need and j["open"] and (need is fact or same_deal(str(need.get("text") or ""), who, names[0])))}
+        needs = [f for f in facts if f.get("status", "OK") == "OK" and f.get("needs")]
+        matching = [f for f in needs if f is fact or re.search(rf"(?i)\b{re.escape(who)}\b", f.get("text", ""))]
+        if j["open"] and needs and not matching:
+            continue
+        deals[(who, j["now"], j["then"])] = {**j, "who": who, "awaits": bool(matching and j["open"])}
     said = lambda d: f"{d['then']}%" in head or first(d["who"])[0] in head.lower().split()  # noqa: E731
     if len(deals) > 1:                                    # two deals in one company: the headline says which one, or the cover stays plain
         deals = {k: d for k, d in deals.items() if said(d)}
     d = next(iter(deals.values())) if len(deals) == 1 else None
     other = re.findall(r"(\d+(?:\.\d+)?)%", head)
     return d if d and all(x in (d["now"], d["then"]) for x in other) else None
-
-
-def same_deal(text, buyer, company):
-    """a line on missing approvals belongs to this deal when it names its buyer or its company, or names no company at all ("The latest transaction will require …")"""
-    got = [x for x in re.findall(r"(?<![.!?] )(?<!^)\b[A-Z][\w&]+(?: [A-Z][\w&]+)*", text) if not re.fullmatch(r"(?:RBI|Sebi|SEBI|CCI|Reserve Bank|India|Competition Commission|Irdai|IRDAI|Wednesday|Monday|Tuesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)", x)]
-    return not got and not re.match(r"(?:[A-Z]\w+ ){2}", text) or any(w in text for w in (buyer.split()[0], company))
 
 
 def owned(name, color, out, j):
@@ -269,6 +265,8 @@ def held_together(slug, names, head, sources=None):
     sources = deal_words.articles(slug) if sources is None else sources
     two = share_words.pair(sources) if len(names) > 1 else None
     if not two or {key(n) for n in two["names"]} != {key(n) for n in names}:
+        return {}
+    if share_words.pair_scope(head, two):
         return {}
     total = float(two["sum"])
     told = any(abs(float(v) - total) < .06 for v, *_ in share_words.pcts(head)) or any(low <= total <= high and not change for _, _, low, high, change in share_words.fractions(head))
@@ -343,6 +341,23 @@ def carry(color, spec, who):
     plan, out = color.setdefault("slides", {}), []
     of = lambda n: ((plan.get(str(n)) or {}).get("palette") or {}).get("ground")  # noqa: E731
     used = [g for g in dict.fromkeys(of(n) for n in range(1, len(spec["slides"]) + 1)) if g]
+    # Reuse an authored, legible non-brand treatment for repeated logo grounds.
+    accents = {str(v.get("hex") or "").upper() for name,v in (color.get("brand") or {}).items()
+               if name != "limit" and isinstance(v,dict)}
+    other = [g for g in used if g.upper() not in accents]
+    seen = False
+    for n in range(1, len(spec["slides"])+1):
+        g = of(n)
+        if not g or g.upper() not in accents:
+            continue
+        if seen and other:
+            near = min(other,key=lambda v: abs(compose.contrast("#FFFFFF",v)-compose.contrast("#FFFFFF",g)))
+            peer = next(v for v in plan.values() if (v.get("palette") or {}).get("ground")==near)
+            if peer.get("type") and compose.contrast(peer["type"],near)>=4.5 and (not peer.get("type_soft") or compose.contrast(peer["type_soft"],near)>=4.5):
+                plan[str(n)] = {**plan[str(n)], "type":peer["type"],"type_soft":peer.get("type_soft") or peer["type"], "palette":dict(peer["palette"])}
+                out.append(f"slide {n}: keep brand ink for identity, use the authored {near} ground")
+        seen = True
+    used = list(dict.fromkeys(of(n) for n in range(1,len(spec["slides"])+1) if of(n)))
     if len(used) <= GROUNDS:
         return out
     first = of(1) or color.get("base")
@@ -351,7 +366,7 @@ def carry(color, spec, who):
     for n in range(2, len(spec["slides"]) + 1):
         g = of(n)
         if g and g not in keep:
-            near = min(keep, key=lambda k: abs(compose.contrast("#FFFFFF", k) - compose.contrast("#FFFFFF", g)))
+            near = min([x for x in keep if x.upper() not in accents] or keep, key=lambda k: abs(compose.contrast("#FFFFFF", k) - compose.contrast("#FFFFFF", g)))
             like = next(p for p in plan.values() if (p.get("palette") or {}).get("ground") == near)
             plan[str(n)] = {**plan[str(n)], **{k: like.get(k) for k in ("type", "type_soft") if like.get(k)}, "palette": dict(like["palette"])}
             out.append(f"slide {n}: its ground {g} belongs to no other slide: {near}, one of the post's own {len(keep)}")
@@ -386,8 +401,10 @@ def problems(spec, color, who, pages):
     return out
 
 
-ASK = """REAL SUBJECTS FIRST. The engine holds the real marks of: {names}. A reader knows them at sight, so the post is theirs from the cover to the last slide.
-- One cover option is built on them: "art": {{"marks": [{names_q}]}} and no order; the engine sets the files themselves, at equal size. If this story is better without them, write
+ASK = """ART FIRST. Real marks available: {names}. Compose an editorial scene about a consequence, not an advert.
+- Keep one original illustration. Translate a specific reference technique into the way a real object behaves. Say where its effect is visible. Preserve room for the headline. Check the art without the logo and against an unrelated headline.
+- Use the scene's own light and material as the dominant palette, supporting contrast for the words, true brand colour only where it identifies. No fixed percentages. A chart may own a slide. Follow it with a different viewpoint or medium when the facts warrant one.
+- Keep the other option as the factual control: "art": {{"marks": [{names_q}]}} and no order; the engine sets the files themselves, at equal size. If this story is better without them, write
   "exception": "<why>" in that option instead. Never order a mark, an app screen or a likeness from the image model, and never put one on an object.
 - color.json gets "brand": {{"<name>": {{"hex": "<measured from its mark: {measured}>", "on_dark": "<its step that reads on a dark ground>"}}, "limit": {{"hex": ..., "on_dark": ...}} where the story has a limit or target}}.
   One company keeps one colour on every slide, no other company, good or bad news takes it. At most three grounds in the post; what a regulator or court decides stands on a neutral one.
@@ -468,15 +485,36 @@ def cover(slug, reply):
         return out + [f"no real mark on a cover, by the artist's own exception: {why[:160]}"]
     told = lambda x: " ".join(map(str, (x.get("claim") or {}).get("lines") or [])).replace("*", "") if isinstance(x.get("claim"), dict) else ""  # noqa: E731
     o = next((x for x in opts if (x.get("art") or {}).get("marks")), None) or next((x for x in opts if held_together(slug, lead, told(x)) or stake_told(slug, lead, told(x))), None) or next((x for x in opts if not above(slug, lead) and line_of(slug, lead, told(x))), next((x for x in opts if x.get("id") == "c"), opts[-1]))
+    from reader_art import art_value
+    if len(opts) > 1 and not (o.get("art") or {}).get("marks") and art_value(o):
+        # Convert the least informative option, never erase the sole translated reference.
+        o = min(opts, key=lambda x: (art_value(x), x is not o))
     at = ROOT / "studio/posters" / f"{slug}-cover/assets/marks-cover.png"
-    if (held := held_together(slug, lead, told(o))) and fields(lead, reply.get("color") or {}, at, held, "All other apps" if re.search(r"(?i)\bapps?\b", told(o)) else "All others"):
+    import print_scene
+    held = held_together(slug, lead, told(o))
+    j = stake_told(slug, lead, told(o))
+    kind = print_scene.eligible(told(o), held, j, post(slug)[1])
+    # Reserve the footer and masthead. A long claim needs a different layout.
+    height = sum(len(b.get("lines") or [1]) * px + gap for k, px, gap in
+                 (("label", 34, 32), ("claim", 96, 38), ("dek", 53, 0))
+                 if isinstance((b := o.get(k)), dict) and (b.get("lines") or b.get("text")))
+    if kind and height <= 520 and print_scene.plate(lead, reply.get("color") or {}, at, kind):
+        o["art"] = {"src": at.relative_to(ROOT).as_posix(), "marks": lead, "position": "50% 50%"}
+        o["approach"] = "direction"
+        for k in ("inkOn", "motion"):
+            o.pop(k, None)
+        if isinstance(o.get("claim"), dict):
+            o["claim"]["size"] = 96
+        under(o, 706 if kind == "tickets" else 138, 1236 if kind == "tickets" else 665)
+        return out + [f"{o.get('id')}: original {kind} illustration with verified identity accents, no picture is bought"]
+    if held and fields(lead, reply.get("color") or {}, at, held, "All other apps" if re.search(r"(?i)\bapps?\b", told(o)) else "All others"):
         o["art"] = {"src": at.relative_to(ROOT).as_posix(), "marks": lead, "position": "50% 50%"}
         o["approach"] = "direction"
         for k in ("inkOn", "motion"):
             o.pop(k, None)
         under(o, 740)
         return out + [f"{o.get('id')}: the cover is what {' and '.join(lead)} hold together, each as wide as its share; no picture is bought for it"]
-    if (j := stake_told(slug, lead, told(o))) and owned(lead[0], reply.get("color") or {}, at, j):
+    if j and owned(lead[0], reply.get("color") or {}, at, j):
         o["art"] = {"src": at.relative_to(ROOT).as_posix(), "marks": lead, "position": "50% 50%"}
         o["approach"] = "direction"
         for k in ("inkOn", "motion"):

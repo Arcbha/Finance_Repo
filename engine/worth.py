@@ -60,6 +60,8 @@ def keep(plan, spec):
         out["open"] = last
     if out:
         spec["reader"] = out
+    else:
+        spec.pop("reader", None)
 
 
 def hollow(line):
@@ -163,8 +165,14 @@ def review(slides, slug=""):
     end = len(slides) - 1 if slides and slides[-1].get("type") == "end" else len(slides)
     for n in retold(slides):
         out.setdefault(n, []).append("its headline says the cover's news again: say there what this slide adds")
-    if slides and slides[-1].get("type") == "end" and hollow(slides[-1].get("dek") or slides[-1].get("cta") or ""):
-        out.setdefault(len(slides), []).append("its last line promises what the reader will see or learn: say what is decided and what is not, or what to check and where")
+    if end < len(slides):
+        last = slides[-1]
+        # A planned dek can differ from the rendered CTA. Check the actual
+        # line and CTA separately, and the burn-in copy for moving cards.
+        copy = last.get("copy") if last.get("clip") else None
+        visible = ([copy] if isinstance(copy, str) else copy) or [last.get("line"), last.get("cta") or last.get("dek")]
+        if any(hollow(x) for x in visible if x):
+            out.setdefault(len(slides), []).append("its last line promises what the reader will see or learn: say what is decided and what is not, or what to check and where")
     for n, s in enumerate(slides[1:end], 2):
         w, f = brought(s)
         if len(w) >= 4 and not f - figs and len(w - words) < max(3, len(w) // 4):
@@ -172,6 +180,12 @@ def review(slides, slug=""):
         words, figs = words | w, figs | f
     if end >= 4 and one_story(slides, slug):
         x = told(slides[end - 1])
+        if len(slides) > end:
+            last = slides[-1]
+            closing = " ".join(str(x) for x in visible if x)
+            takeaway = claims.stems(closing) - claims.stems("follow The Rupee Magazine for more")
+            if len(takeaway) >= 4 and len(takeaway - claims.stems(x)) <= 1:
+                out.setdefault(end+1, []).append("the closing line repeats the previous slide. Give a specific next check, who issues it and what remains uncertain, or end on the consequence.")
         if not (CHOICE.search(x) or AHEAD.search(x) and PLACE.search(x)):
             out.setdefault(end, []).append("ends without saying what to look for next and where or when it will show: name that one thing, from the facts")
     return out

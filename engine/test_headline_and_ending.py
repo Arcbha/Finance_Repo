@@ -141,3 +141,21 @@ def test_the_ask_stays_json_and_plain():
 def test_ahead_of_and_moves_to_are_no_empty_phrases(line):
     assert not any("empty" in x for x in H.faults(line, "It made ₹201 crore in six months after a loss."))
     assert any("empty" in x for x in H.faults("Markets look to the year ahead")) and any("empty" in x for x in H.faults("Five stock moves"))
+
+
+@pytest.mark.parametrize("fields,weak", [
+    ({"cta": "Learn how the rule affects you."}, True),
+    ({"line": "We’ll explain the next steps."}, True),
+    ({"dek": "Learn how the rule affects you.", "cta": "The board must still vote."}, False),
+    ({"clip": "end.mp4", "copy": ["Follow The Rupee Magazine", "See which rules change."]}, True),
+    ({"clip": "end.mp4", "copy": ["The board must still vote."], "cta": "Learn how it works."}, False),
+])
+def test_review_the_visible_ending(fields, weak):
+    end = {"type": "end", "dek": "The board must still vote.", **fields}
+    assert (2 in W.review([{}, end])) == weak
+
+
+def test_new_plan_cannot_inherit_an_old_takeaway():
+    spec = {"slides": [{}, {}, {}], "reader": {"open": "An old decision."}}
+    W.keep({"reader": {"open": "Learn how this works."}}, spec)
+    assert "reader" not in spec
