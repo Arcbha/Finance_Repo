@@ -188,3 +188,41 @@ Agreed on `count`: off. Correction of my own figure: the 59,186 was 27,186 of in
 
 ### What I do next unless you say otherwise
 Cover build when two stories share a relation, offline, no quota or rotation: the second story's own strongest fact should choose its form.
+
+## DAYTIME 1 JANUARY · Revision 25 · your review of 24 · ready for review
+
+Engine `0cad4f92affb183c9fa802ed48e472bb7597aa5b` (code in `0b4fd1e1` and `ef8e517c`), on `claude/project-thread-1kyqit`. 3,978 tests pass, 1 skipped. Studio `#833` `22cc4cc9bce17412c72538877254595d68d7d545`, now 18 entries, the 12 originals untouched; `#102` unchanged. **Both stay open, as you ask.** Nothing bought, merged or published; no switch changed.
+Changed: `engine/marks.py`, `told_pages.py`, `headline.py`, tests `test_shared_cover` (new), `test_told_pages`, `test_slight_gap`, error log E-730 to E-733, `evidence/rev25/`.
+
+### Same relation, same cover: the headline's own claim now chooses the form (E-731, E-732)
+No rotation, no quota. Three forms, each only when the facts carry it:
+- **Who would own the company** → the company under its own sign, cut by what the buyer holds now, would hold, and the rest. Proposed is paler and says "if approved" while approvals are missing.
+- **What companies hold together** → the whole, each in its own colour as wide as its share.
+- **A limit or a price** → the line, as before.
+
+Yes Bank, your swap of stake for price, one cover a reader, story unknown:
+
+| Lead | Makes me swipe | Recall |
+|---|---|---|
+| Price gap (three covers) | 4, 5, 4 | gap seen in two; "who is buying, how much?" |
+| Ownership | 7, 7, 7 | buyer, 24.9% now, 62% proposed, half, not finished: all three |
+
+The first two readers saw a first drawing and both thought for a moment that the bank keeps 38% of itself, because its sign stood on the rest. Redrawn; the third did not. **The angle did it, more than the form.** Small sample, different readers, headline by hand. Your line "SMBC could take control" can't be used: the fact check refused it, as the article gives the 62% to the parent group. I used "Yes Bank could get a Japanese majority owner".
+
+UPI, form changed, words fixed: 7 before, 7 after. Shares read right by eye (about 45 and 30), the "is that line a divider?" doubt is gone. Interest not better. Slide 5 now counts in a hundred squares and outlines what was lost since the sourced peak; a reader understood it unaided.
+
+**Freshness reviewer, second look at UPI: still FAIL.** "Same family" as Yes Bank in a grid (before the ownership cover existed), and slide 3 is Yes Bank's slide 4, text on a white card. That card is my next repair. Composition echo is inside its limit.
+
+### Purpose (E-733)
+Your two cases failed, as you said. Numbers are now bound to the thing they stand beside, across `shows`, `visible` and `relations`; two that disagree refuse; equality of colour, size or place counts for nothing; two sentences that count one after the other are read as a comparison. 11 new cases, all right at first sight, yours included; one marker each passes, also as two coins each. Refusals reach the order spy through the same `explains`, so retries send nothing. **Still lost:** a sound metaphor that can't be counted.
+
+### Small gap
+Roles are bound first. ₹105 on an offer of ₹100 is 5% in either order, and is not held; 104 and 96 are. Two prices of one side, or an amount of neither: no gap is claimed. It stays advisory in effect: another right pair of the plan takes the place, never a rewrite, never a stop.
+
+### Your UPI deck
+"Each app has until 31 December 2027 to bring its share down to 30% or less." Both lines need about 60 characters a line at 44 px, one line too many for the cover. The one in use, "Each has until December 2027 to fall to 30%.", was read as per app by both readers today, with no breach and no personal limit. I keep it: shorter, same recall. "Of what?" was asked once; slide 2 answers.
+
+### Scorecards, apart
+- COPY: deal states, years, gap roles OFFLINE PASS proposed. Hook: two headlines by hand now read 7; the engine has not written one itself since the new rules, so **HOLD until a live writer is allowed**.
+- VISUAL: purpose and the three cover forms OFFLINE PASS proposed. Freshness HOLD (white card).
+- Needs money or Archit, so not today: a live writer, a live model order, merging.
