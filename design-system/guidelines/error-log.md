@@ -4130,3 +4130,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: both readings, of the page and of its lower half, took the two rows for a part of the photo.
 - Rule: the foot of the slide is read once more alone, as one block of text, before the line is called missing.
 - Check: engine/test_second_round.py.
+
+## E-638 · 2027-01-01 · Slide 2 was never compared beside a moving cover
+- Symptom: "Composition echo" passed posts whose slide 2 repeated an earlier post's page (found by Account 2; E-616 to E-637 and E-639 on are used on its trial branch).
+- Cause: `sameness.echo` dropped the first picture as the cover. A moving cover has no 01.png, so slide 2 was dropped: 67 of 109 saved posts.
+- Rule: the cover is known by its number, not by its place in the list. Ten of the 67 posts cross a limit they did not cross before.
+- Check: engine/test_sameness_names.py.

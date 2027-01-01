@@ -456,8 +456,8 @@ ECHO_ASK = ECHO_POST - 0.03            # from here the review must name what the
 def echo(slug):
     """[(other post, top-3 mean similarity of body slides, best pair (mine, theirs, sim))] against the last WINDOW posts"""
     def body(p):
-        fs = sorted((CAR / p / "out").glob("*.png"))
-        return [(f, _desc(f)) for f in fs[1:-1]] if len(fs) > 2 else []
+        fs = [f for f in sorted((CAR / p / "out").glob("*.png")) if f.stem != "01"]      # a moving cover has no 01.png: slide 2 was dropped in its place (E-638)
+        return [(f, _desc(f)) for f in fs[:-1]] if len(fs) > 1 else []
     mine = body(slug)
     out = []
     if not mine:

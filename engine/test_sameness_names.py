@@ -29,3 +29,23 @@ def test_an_upper_band_is_the_top_and_a_lower_strip_the_foot():
     card = book(["photo in an upper band, words below"], ["framed painted illustration card at the top of slides 2, 3, 6"])
     assert sameness.names_shared(card, "a", "b")
     assert sameness.placed("photo strip in the lower third") == {"foot"} and sameness.placed("photo of the upper deck of a bus") == set()
+
+
+def test_slide_2_counts_beside_a_moving_cover(tmp_path, monkeypatch):
+    """a moving cover leaves 01.mp4 and no 01.png: slide 2 was dropped in its place, in 67 of 109 saved posts (E-638)"""
+    import numpy as np
+    from PIL import Image
+    import sameness
+    monkeypatch.setattr(sameness, "CAR", tmp_path)
+    monkeypatch.setattr(sameness, "recent", lambda slug, n: ["old"])
+    rng = np.random.default_rng(1)
+    same = rng.integers(0, 255, (27, 21), dtype="uint8")
+    for post, cover in (("old", True), ("new", False)):
+        out = tmp_path / post / "out"
+        out.mkdir(parents=True)
+        for n in range(1 if cover else 2, 6):
+            px = same if n == 2 else rng.integers(0, 255, (27, 21), dtype="uint8")
+            Image.fromarray(px).resize((216, 270), 0).save(out / f"{n:02d}.png")
+    (_, _, best), = sameness.echo("new")
+    assert best[1:] == ("02", "02") and best[0] > 0.99
+    assert all("05" not in b for b in best[1:])                       # the end card stays out
