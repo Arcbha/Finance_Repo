@@ -329,11 +329,20 @@ def job(n, slides, facts, sources=()):
                      "now": m[1], "then": m[2], "open": bool(re.search(r"(?i)\b(?:propos\w+|plan\w*|would|will|approv\w+|agreed?|offer\w*)\b", f["text"])), "why": "one holding before and after: both inside the whole company"}
     if (two := prices(s, mine)) and not any(prices(t, cited(t, facts)) for t in slides[1:n - 1]):
         return {"job": "PRICE", **two, "why": "two prices of one share: the lower stands under the line of the higher"}
-    if s.get("block") in ("para", None) and len(set(re.findall(r"[\d.]+(?=%)", words(s))) - {v for f in mine for v in re.findall(r"[\d.]+(?=%)", str(f.get("rests") or "")) if v not in f["text"].replace(str(f.get("rests")), "")}) == 1:          # what the figure rests on is told beside it, and is no second share
+    if s.get("block") in ("para", None):
+        on = set(re.findall(r"[\d.]+(?=%)", words(s)))
+        aside = {v for f in mine for v in re.findall(r"[\d.]+(?=%)", str(f.get("rests") or "")) if v not in f["text"].replace(str(f.get("rests")), "")}          # what the figure rests on is told beside it, and is no second share
         for f in mine:
-            m = re.search(r"(?i)\b(?:(up to|over|more than|at least|about|nearly|around) )?(\d+(?:\.\d+)?)% of (?!gdp\b)(?:[\w’'-]+ ){0,4}(?:share capital|capital|equity|shares|company|total|voting rights|sales|exports|imports|production|loans|deposits|payments|investors)\b", f["text"])
-            if m and 0 < float(m[2]) < 100 and re.search(rf"(?i){re.escape((m[1] or '') + ' ' if m[1] else '')}{re.escape(m[2])}% of\b", words(s)):
+            whole = r"(?:share capital|capital|equity|shares|company|total|voting rights|sales|exports|imports|production|loans|deposits|payments|investors)"
+            m = re.search(rf"(?i)\b(?:(up to|over|more than|at least|about|nearly|around) )?(\d+(?:\.\d+)?)% of (?!gdp\b)(?:[\w’'-]+ ){{0,4}}{whole}\b", f["text"])
+            if len(on - aside or on) == 1 and m and 0 < float(m[2]) < 100 and re.search(rf"(?i){re.escape((m[1] or '') + ' ' if m[1] else '')}{re.escape(m[2])}% of\b", words(s)):
                 return {"job": "PART", "part": m[2], "bound": (m[1] or "").lower(), "why": "one share of one whole: the piece lies in it"}
+            m = re.search(r"(?i)\b(\d+(?:\.\d+)?)% (?:ceiling|cap|limit) on voting rights\b|\bvoting rights\b[^.;]{0,40}\b(?:capped|limited) (?:at|to) (\d+(?:\.\d+)?)%", f["text"])
+            if m and (v := m[1] or m[2]) in on and 0 < float(v) < 100 and re.search(rf"(?i)\bvot(?:es?|ing)\b[^.]*\b{re.escape(v)}%", str(s.get("heading"))):          # a slide on votes, whatever else its text says
+                return {"job": "PART", "part": v, "bound": "up to", "of": "of the votes", "why": "the most that one owner may vote, of all votes"}
+            m = re.search(r"(?i)\b(?:stake|holding)\b[^.;]{0,40}\b(?:could|may|might|would) (?:rise|increase|go up|climb) to (\d+(?:\.\d+)?)%", str(f.get("rests") or ""))
+            if m and on == {m[1]} and float(m[1]) < 100:
+                return {"job": "PART", "part": m[1], "bound": "up to", "of": "of the company", "why": "the most the owner could hold, of the whole company"}
     said = [e for f in mine for e in events(f)]
     if len(said) >= 3:
         lead = [e for f in cited(slides[0], facts) for e in events(f) if e[3]]                       # where the line leads to now: the cover fact's own date
@@ -509,10 +518,19 @@ def stake(n, s, N, T, color, j, d):
 def part(n, s, N, T, color, j, d):
     """one share of one whole: the strip is the whole, the filled piece the share, with its own "up to" or "over" """
     c, wide = T["accent"] if compose.contrast(T["accent"], T["ground"]) >= 3 else T["ink"], 936
-    w = float(j["part"]) / 100 * wide
-    inner = (f'<div data-inner="part" style="margin:auto 72px 40px"><b style="display:block;font-size:150px;line-height:.95;font-weight:800;letter-spacing:-.04em;white-space:nowrap;color:{small_on(c, T)}">{(j["bound"] + " ").strip().capitalize() + " " if j["bound"] else ""}{j["part"]}%</b>'
-             f'<div style="position:relative;height:190px;margin-top:40px;background:{open_pages.mix(T["ground"], T["ink"], .16)}"><i data-of="part" data-bar="{float(j["part"]):g}" style="position:absolute;left:0;top:0;bottom:0;width:{w:.1f}px;background:{c}"></i></div></div>')
-    return page(n, s, N, T, inner, [f"{j['bound'].capitalize()} {j['part']}%".strip()])
+    w, say = float(j["part"]) / 100 * wide, f"{j['bound'].capitalize()} {j['part']}%".strip()
+    size = min(150, int(wide / max(1, len(say)) / .575))                        # "Up to 71.42%" ran over the edge at the full size
+    if "votes" in str(j.get("of")):                        # votes are counted, a holding is cut: two measures of one owner never share a drawing
+        pale, got, key = open_pages.mix(T["ground"], T["ink"], .2), hundred([float(j["part"])])[0], "Each square is 1 in every 100 votes"
+        blocks = "".join('<div style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,38px);grid-auto-columns:38px;gap:5px">%s</div>' % "".join(
+            f'<i data-of="{"votes" if i < got else "rest"}" style="background:{c if i < got else pale}"></i>' for i in range(b, b + 25)) for b in range(0, 100, 25))
+        inner = (f'<div data-inner="votes" style="margin:auto 72px 40px"><b style="display:block;font-size:{size}px;line-height:.95;font-weight:800;letter-spacing:-.04em;white-space:nowrap;color:{small_on(c, T)}">{say}</b>'
+                 f'<div style="display:flex;justify-content:space-between;margin-top:40px">{blocks}</div><p class="g-source" style="margin:30px 0 0;font-size:28px;line-height:1.25;color:{T["soft"]}">{key}</p></div>')
+        return page(n, s, N, T, inner, [say, key])
+    inner = (f'<div data-inner="part" style="margin:auto 72px 40px"><b style="display:block;font-size:{size}px;line-height:.95;font-weight:800;letter-spacing:-.04em;white-space:nowrap;color:{small_on(c, T)}">{say}</b>'
+             f'<div style="position:relative;height:190px;margin-top:40px;background:{open_pages.mix(T["ground"], T["ink"], .16)}"><i data-of="part" data-bar="{float(j["part"]):g}" style="position:absolute;left:0;top:0;bottom:0;width:{w:.1f}px;background:{c}"></i></div>'
+             + (f'<span style="display:block;margin-top:22px;font-size:36px;line-height:1.25;font-weight:600;color:{T["ink"]}">{j["of"]}</span>' if j.get("of") else "") + '</div>')
+    return page(n, s, N, T, inner, [say, *([j["of"]] if j.get("of") else [])])
 
 
 def without(x, fig):

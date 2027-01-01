@@ -442,3 +442,22 @@ def test_what_a_share_rests_on_does_not_take_its_page():
     slides = [{"heading": "x"}, s, {"type": "end"}]
     assert T.job(2, slides, [{"id": "F03", "text": f"{fact} {rests}", "rests": rests, "status": "OK"}])["part"] == "26"
     assert T.job(2, slides, [{"id": "F03", "text": f"{fact} {rests}", "status": "OK"}]) is None
+
+
+def test_the_most_an_owner_could_hold_and_may_vote_are_two_measures():
+    rests = "However, Zen's stake could rise to 71.42% if the entire 26% is tendered."
+    facts = [{"id": "F03", "text": f"Zen will make an open offer for up to 26% of Acme Bank's share capital. {rests}", "rests": rests, "status": "OK"},
+             {"id": "F10", "text": "RBI rules generally cap one foreign investor's stake at 15%. The regulator has made exceptions while retaining the 26% ceiling on voting rights.", "status": "OK"}]
+    own = {"heading": "Holders could sell", "block": "para", "copy": ["If all of it is sold, Zen's stake could rise to 71.42%."], "cite": "F03"}
+    vote = {"heading": "Acme Bank votes stop at 26% for any owner", "block": "para", "copy": ["One foreign investor is normally held to 15%."], "cite": "F10"}
+    slides = [{"heading": "x"}, own, vote, {"type": "end"}]
+    assert (T.job(2, slides, facts)["part"], T.job(2, slides, facts)["of"]) == ("71.42", "of the company")
+    assert (T.job(3, slides, facts)["part"], T.job(3, slides, facts)["of"]) == ("26", "of the votes")
+    vote["heading"] = "One foreign investor is normally held to 15%"
+    assert (T.job(3, slides, facts) or {}).get("of") != "of the votes"
+
+
+def test_a_long_figure_keeps_inside_the_page():
+    import inspect
+    src = inspect.getsource(T.part)
+    assert "size = min(150" in src and "font-size:{size}px" in src and "font-size:150px" not in src

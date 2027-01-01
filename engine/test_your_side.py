@@ -53,3 +53,25 @@ def test_told_once_it_is_asked_no_more():
 def test_a_condition_of_another_company_is_not_this_ones():
     other = "# T\nMega Steel's stake in Iron Works could rise to 80% if the lenders convert their loans."
     assert not Y.hinges(other, [OK("F01", "Acme Bank's board approved a proposal for Zen Group to raise its stake from 24.9% to 62%.")])
+
+
+RULE = "RBI rules generally cap one foreign investor's stake in a private bank at 15%. The regulator has made exceptions while retaining the 26% ceiling on voting rights. "
+
+
+def test_the_rule_that_limits_an_owner_is_kept_with_what_it_leans_on():
+    have = [OK("F01", "Zen Group will raise its stake in Acme Bank to 62%.")]
+    got = Y.held("# T\n" + RULE, have)
+    assert got[0].startswith("RBI rules") and "26% ceiling on voting rights" in got[0]
+    rows = Y.keep(list(have), {"S01": RULE})
+    assert next(r for r in rows if r.get("held"))["id"] == "F02" and "F02 is the rule" in Y.note(rows)
+    assert "F02" in Y.missing([{"cite": "F01"}, {"cite": "F01", "heading": "x"}, {"type": "end"}], rows)[0]
+
+
+@pytest.mark.parametrize("fact,line", [
+    ("Exports rose 4% in November.", RULE),                                                                                      # no stake in the news
+    ("Zen will raise its stake in Acme to 62%.", "The small-cap stock has a stake of 12% in Beta under Sebi rules."),             # "small-cap" caps nothing
+    ("Zen will raise its stake in Acme to 62%.", "The government may cap a foreign owner's stake in insurers at 49%, people said."),          # asked for, not in force
+    ("Zen will raise its stake in Acme to 62%.", "RBI kept the ceiling of 6% on inflation under the law."),                      # limits no owner
+    ("Two apps must fall to a 30% cap.", "NPCI rules cap each app at 30% of the payments.")])
+def test_no_rule_is_made_up(fact, line):
+    assert Y.held("# T\n" + line, [OK("F01", fact)]) == []

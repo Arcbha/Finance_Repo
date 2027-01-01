@@ -2,6 +2,7 @@
 had the answer. It never reached a slide, because a sentence without a figure is no fact here, or because nobody had asked for it. No model and no call: two rows more for a planner that is asked anyway.
   for_you  what shareholders, customers, borrowers ... may, can, must or no longer can
   hinges   what a figure the post already uses rests on: "62% … assuming no shares are tendered", "could rise to 71.42% if the entire 26% … are tendered"
+  held      the rule in force that limits what an ownership headline seems to give: 62% of a bank, and votes capped at 26%. In this article it stood four paragraphs under the last fact (E-736)
   python3 engine/your_side.py <article.md> ...     what would be kept"""
 import re
 import sys
@@ -19,6 +20,10 @@ MIGHT = re.compile(r"(?i)\b(?:could|would|may|might|will|can|assum\w+|excluding|
 SHARE = re.compile(r"(\d+(?:\.\d+)?)\s?(?:%|per cent\b|percent\b)")
 NAMES = re.compile(r"\b[A-Z][A-Za-z&]{2,}\b")
 LONG = 42
+OWNS = re.compile(r"(?i)\b(?:stakes?|acqui\w+|takeover|majority|ownership|sharehold\w+|promoter|control)\b")
+VOTES = re.compile(r"(?i)\bvot(?:ing|es?)\b")
+HELD = re.compile(r"(?i)(?<!small-)(?<!mid-)(?<!large-)(?<!m-)(?<!small )(?<!mid )(?<!large )(?<!market )\b(?:cap(?:s|ped|ping)?|ceilings?|limit(?:s|ed)?|restrict(?:s|ed)?|not (?:allowed|permitted)|cannot|can['’]t|maximum)\b")
+TO_WHOM = re.compile(r"(?i)\bvoting rights?\b|\b(?:stake|holding|ownership|own)\b")
 
 
 def said(text):
@@ -62,6 +67,25 @@ def hinges(text, rows):
     return out
 
 
+def held(text, rows):
+    """the standing rule that limits what an owner gets, where the news is a stake and no fact tells the rule: votes before holdings. A sentence that leans on the one before it ("The regulator …")
+    brings that one along → [text]"""
+    have = [str(r.get("text") or "") for r in rows if r.get("status") == "OK"]
+    if not any(OWNS.search(t) and SHARE.search(t) for t in have[:2]):
+        return []
+    lines, out = said(text), []
+    for i, x in enumerate(lines):
+        m = HELD.search(x)
+        if not m or not SHARE.search(x) or not TO_WHOM.search(x) or not 6 <= len(x.split()) <= LONG or TALK.search(x) or any(x[:60] in t for t in have):
+            continue
+        if not re.search(r"(?i)\b(?:rules?|regulat\w+|norms?|laws?|act|rbi|sebi|irdai|reserve bank|government|ceiling|voting rights)\b", x) or re.search(r"(?i)\b(?:propos\w+|plans?|may|could|seeks?|sought|draft)\b|[“”\"]", x):
+            continue          # a rule in force, not one asked for
+        if re.match(r"(?:The|This|That|It|They|These|Those)\b", x) and i and len(f"{lines[i - 1]} {x}".split()) <= 60:
+            x = f"{lines[i - 1]} {x}"
+        out.append((not VOTES.search(x), i, x))
+    return [x for *_, x in sorted(out)]
+
+
 def keep(rows, texts):
     """facts.json's rows with at most one more, the article's own sentence on the reader; and what a figure in use rests on, told at the end of that figure's own fact: a slide cites one fact, so
     a row of its own could never be printed beside the figure → rows"""
@@ -85,6 +109,10 @@ def keep(rows, texts):
             r.update(text=f"{r['text'].rstrip()} {line}", rests=line)
             r["figures"] = sorted({*(r.get("figures") or []), *("".join(x) for x in fact_pack.norm_figs(line))})
             break
+    for sid, t in texts.items():
+        if got := held(t, have):
+            add(got[0], sid, held=True)
+            break
     if not any(ACTS.search(str(r.get("text"))) or DONE_TO.search(str(r.get("text"))) for r in have):
         for sid, t in texts.items():
             if got := for_you(t):
@@ -96,11 +124,13 @@ def keep(rows, texts):
 
 
 def note(rows):
-    """for the plan, two lines at most, and none where the article is silent"""
+    """for the plan, three lines at most, and none where the article is silent"""
     you, rests = next((r for r in rows if r.get("you") and r.get("status") == "OK"), None), next((r for r in rows if r.get("rests") and r.get("status") == "OK"), None)
     out = ""
     if you:
         out += f"\n- What changes for the reader stands in {you['id']}. One slide, not the last, says it first and in everyday words: what they may do, get, pay or lose, or that nothing changes for them yet. Add nothing {you['id']} does not say."
+    if rule := next((r for r in rows if r.get("held") and r.get("status") == "OK"), None):
+        out += f"\n- {rule['id']} is the rule that limits what the new owner gets. Most readers don't know it: give it a slide of its own before any detail on seats or procedure, and say it as a rule for such companies, not as a term of this deal."
     if rests:
         out += f"\n- {rests['id']} ends with what its figure rests on (“{rests['rests'][:160]}”). The slide that cites it says so in one short sentence."
     return out
@@ -117,6 +147,8 @@ def missing(slides, pack):
         mine = [n for n, s in enumerate(slides, 1) if n > 1 and r["id"] in of(s)]
         if r.get("you") and not mine:
             out[0] = f"no slide says what changes for the reader: {r['id']} does (“{r['text'][:150]}”)"
+        if r.get("held") and not mine:
+            out.setdefault(0, f"no slide tells the rule that limits what the owner gets: {r['id']} does (“{r['text'][-150:]}”)")
         if r.get("rests") and mine:
             own = {m for m in SHARE.findall(r["rests"])} - {m for m in SHARE.findall(r["text"].replace(r["rests"], ""))}
             if not any(own & set(SHARE.findall(E.printed(slides[n - 1]))) or RESTS.search(E.printed(slides[n - 1])) for n in mine):

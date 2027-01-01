@@ -4721,3 +4721,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: two fresh readers read two whole carousels, gave each 3 of 5 and asked the same: what does it mean for me? They also asked whether the 62% includes the public offer. Both articles say it: customers can't be forced to switch apps; Zen's 62% becomes 71.42% if everybody sells.
 - Cause: a sentence without a figure is no fact here, and nobody looked for what a figure in use rests on.
 - Rule: one sentence on what the reader may, can, must or gets is kept as a fact, in the article's own words, and the plan is asked to tell it first on one slide. The condition of a figure in use joins that figure's own fact, as a slide cites one fact. The review is told where either is missing; it never stops a post, and a silent article changes nothing. Check: engine/your_side.py, engine/test_your_side.py. Switch 38.
+
+## E-736 · 2027-01-01 · The most surprising line of the article never reached the facts
+- Symptom: Yes Bank's post told the reader three times who sits on the board, and not that an owner's votes in an Indian private bank stop at 26%, however much it owns. The article says it four paragraphs under the last fact that was kept.
+- Cause: a standing rule is about no company and no day, so it looked like background.
+- Rule: where the news is a stake, one sentence on the rule in force that limits an owner (votes before holdings) is kept with the sentence it leans on, and the plan gives it a slide before seats and procedure. It is told as a rule for such companies, never as a term of the deal. 595 saved articles: two hits, both right. Check: engine/your_side.py held, engine/test_your_side.py. Switch 38.
+
+## E-737 · 2027-01-01 · Two measures of one owner shared one drawing, and a long figure left the page
+- Symptom: "up to 71.42%" of the company and "up to 26%" of the votes were the same strip; "Up to 71.42%" ran over the right edge.
+- Cause: every share had one page, and its figure one size.
+- Rule: a holding is a strip, votes are a hundred counted squares; the figure's size follows its length. Check: engine/told_pages.py part, engine/test_told_pages.py. Switch 41.
