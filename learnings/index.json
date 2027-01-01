@@ -2133,12 +2133,12 @@
    "status": "DEFERRED",
    "owner": "account-1",
    "decision": "DEFERRED",
-   "reason": "The wording is untested and only a paid review can show whether it helps; revisit with the next pre-market build",
+   "reason": "Given to the thread that repairs the pre-market post now, with the 30 December reader result",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-25T19:48:47+00:00",
-   "updated_at": "2026-12-25T20:27:53+00:00",
+   "updated_at": "2027-01-01T04:12:58+00:00",
    "revision": 1,
    "key": "73a8f939f0cc1655",
    "files": {},
@@ -2156,6 +2156,11 @@
     {
      "status": "DEFERRED",
      "at": "2026-12-25T20:27:53+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2027-01-01T04:12:58+00:00",
      "by": "account-1"
     }
    ]

@@ -15,6 +15,14 @@
    "reason": "The wording is untested and only a paid review can show whether it helps; revisit with the next pre-market build",
    "finding_commit": "56479bc4f3482124eea18fdf52c9e47cae8c269c",
    "revisit": "2026-12-28"
+  },
+  {
+   "at": "2027-01-01T04:12:58+00:00",
+   "status": "DEFERRED",
+   "key": "73a8f939f0cc1655",
+   "reason": "Given to the thread that repairs the pre-market post now, with the 30 December reader result",
+   "finding_commit": "d5f68137930a3506fff3de29f8a5ef5a93576333",
+   "revisit": "2027-01-08"
   }
  ]
 }
