@@ -1,60 +1,60 @@
 {
- "id": "evening-2026-12-27-v6",
- "started": "2026-12-27T04:29:20Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-27T04:29:20Z",
-   "note": "/evening 2026-12-27"
-  },
-  {
-   "stage": "dead",
-   "at": "2026-12-30T01:22:57Z",
-   "note": "stale: dated 2026-12-27, more than 3 days old, left open at start"
-  },
-  {
-   "stage": "done",
-   "at": "2027-01-01T06:10:50Z",
-   "note": "controller"
-  }
- ],
- "command": "/evening 2026-12-27",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2027-01-01T06:10:50Z",
- "branch": "main",
- "where": "github",
- "cost": {
-  "session_pct": 1.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "evening-2026-12-27-v6",
+  "started": "2026-12-27T04:29:20Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-27T04:29:20Z",
+      "note": "/evening 2026-12-27"
+    },
+    {
+      "stage": "dead",
+      "at": "2026-12-30T01:22:57Z",
+      "note": "stale: dated 2026-12-27, more than 3 days old, left open at start"
+    },
+    {
+      "stage": "done",
+      "at": "2027-01-01T06:10:50Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
-    "session_pct": 1.0,
+  "command": "/evening 2026-12-27",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2027-01-01T06:10:50Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "minutes": 0.7
-   }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.2
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 2030,
+      "cache_read": 0,
+      "cache_write": 11629,
+      "total": 13663
+    },
+    "minutes": 0.2,
+    "failovers": 0,
+    "finished": "2027-01-01T06:09:51+00:00",
+    "kind": "evening",
+    "total_pct": 2.0,
+    "runs": 3
   },
-  "tokens": {
-   "input": 4,
-   "output": 5615,
-   "cache_read": 0,
-   "cache_write": 22868,
-   "total": 28487
-  },
-  "minutes": 0.7,
-  "failovers": 0,
-  "finished": "2026-12-27T09:32:58+00:00",
-  "kind": "evening",
-  "total_pct": 2.0,
-  "runs": 2
- },
- "dead_why": "stale: dated 2026-12-27, more than 3 days old, left open at start",
- "publish": "ready",
- "issues": [],
- "reader_question": ""
+  "dead_why": "stale: dated 2026-12-27, more than 3 days old, left open at start",
+  "publish": "ready",
+  "issues": [],
+  "reader_question": ""
 }

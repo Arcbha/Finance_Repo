@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T06:01:52+00:00",
+ "at": "2027-01-01T06:11:29+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -12,21 +12,21 @@
   "repeats": 0
  },
  "now": {
-  "in_a_row": 0,
-  "certified": 0,
-  "attempts": 0,
-  "tokens_per_post": null,
-  "usd_per_post": null,
-  "reader_lowest": null,
+  "in_a_row": 2,
+  "certified": 2,
+  "attempts": 6,
+  "tokens_per_post": 90608,
+  "usd_per_post": 0.2049,
+  "reader_lowest": 5,
   "repeats": 0,
   "passed": false
  },
  "all": {
   "stories": 12,
-  "certified": 8,
-  "attempts": 44,
-  "tokens_per_post": 162850,
-  "usd_per_post": 0.2565,
+  "certified": 9,
+  "attempts": 45,
+  "tokens_per_post": 146274,
+  "usd_per_post": 0.228,
   "reader_lowest": 2,
   "repeats": 0
  },
@@ -155,11 +155,11 @@
   {
    "slug": "evening-2026-12-27-v6",
    "title": "US stocks end higher on Christmas Eve",
-   "state": "queued",
-   "attempts": 3,
-   "tokens": 86159,
+   "state": "certified",
+   "attempts": 4,
+   "tokens": 99822,
    "usd": 0.2054,
-   "reader": 3,
+   "reader": 5,
    "repeats": 0,
    "why": ""
   }
