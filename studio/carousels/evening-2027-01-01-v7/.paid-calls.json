@@ -505,73 +505,27 @@
  "repair-round-433bc3a7613b268c200c": {
   "step": "repair-round",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2027-01-01T12:21:23+00:00",
   "req": "build-20270101-164938-evening-2027-01-01-v7",
-  "attempt": "53135973861.1",
-  "reply": [
-   {
-    "3": {
-     "set": {
-      "copy": [
-       "A basic customs duty is a tax on goods brought into India. It is 23.7% here."
-      ]
-     },
-     "why": "Explains what customs duty does in plain words, keeping the 23.7% figure and staying under the copy limit."
-    }
-   },
-   {
-    "input_tokens": 477,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 384,
-    "output_tokens": 62,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "53135973861.1"
  },
  "repair-round-again-acb8ad9b25e2a28d568d": {
   "step": "repair-round-again",
   "provider": "deepseek",
-  "status": "answered",
+  "status": "superseded",
   "at": "2027-01-01T12:21:27+00:00",
   "req": "build-20270101-164938-evening-2027-01-01-v7",
-  "attempt": "53135973861.1",
-  "reply": [
-   {
-    "3": {
-     "set": {
-      "copy": [
-       "The extra levy sits on top of 23.7% of the spirit's value collected as basic customs duty, which is the tax on imported goods."
-      ]
-     },
-     "why": "Explains basic customs duty and names what the 23.7% is a share of."
-    }
-   },
-   {
-    "input_tokens": 188,
-    "cache_creation_input_tokens": 0,
-    "cache_read_input_tokens": 768,
-    "output_tokens": 70,
-    "service_tier": "standard",
-    "output_tokens_details": {
-     "thinking_tokens": 0,
-     "safety_tokens": 0
-    }
-   }
-  ]
+  "attempt": "53135973861.1"
  },
  "review-8e6079cf16a4c288a8cc": {
   "step": "review",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2027-01-01T12:25:53+00:00",
   "req": "build-20270101-164938-evening-2027-01-01-v7",
   "attempt": "53135973861.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"India has lowered import duty on some goods, including Scotch, other select spirits, some cars, Australian wine and New Zealand Manuka honey, with the spirits rate falling from 75% to 71.1%.\",\"why\":\"The slides link the cuts to trade deals, naming the India–UK deal for spirits and British cars and the India–Australia deal for wine, but give no deal for the honey or for the cars on slide 4.\",\"soWhat\":\"Some imported drinks, cars and honey may become cheaper to bring in, though only for eligible goods and, for cars, within a quota, and the slides show no investing angle.\",\"confusions\":[{\"slide\":2,\"line\":\"That rate is two charges added together.\",\"why\":\"The two charges are not named here, and I had to wait for the next slide to work out that they are 23.7% and 47.4%.\"},{\"slide\":4,\"line\":\"Eligible passenger cars get 40% duty within quota\",\"why\":\"The slide does not say which country's cars or which trade deal this applies to.\"},{\"slide\":4,\"line\":\"It covers engines up to 1,500 cc and some mid-sized cars.\",\"why\":\"\\\"Some mid-sized cars\\\" does not say which ones qualify, and it is unclear whether \\\"It\\\" means the quota or the lower tax.\"},{\"slide\":4,\"line\":\"6,000 per category\",\"why\":\"The categories are never defined, so I had to guess how many cars the cap covers.\"},{\"slide\":5,\"line\":\"$15 or more — from 50%\",\"why\":\"The new 45% rate is missing from the row, and \\\"from 50%\\\" sits where the other row shows the new rate.\"},{\"slide\":6,\"line\":\"British petrol and diesel car quota reaches 24,500\",\"why\":\"I could not tell how this relates to the 6,000 per category cap two slides earlier.\"},{\"slide\":6,\"line\":\"Only cars within it get the lower duty.\",\"why\":\"The slide never says what the lower duty is or what it was before.\"},{\"slide\":7,\"line\":\"Qualifying New Zealand Manuka honey gets 42% duty\",\"why\":\"There is no earlier rate or trade deal, so I had to assume that 42% is a cut and why it happened.\"},{\"slide\":7,\"line\":\"Buyers may see a lower landed cost on certified jars.\",\"why\":\"\\\"Landed cost\\\" is trade jargon that is never explained.\"},{\"slide\":8,\"line\":\"Follow The Rupee Magazine for where import tax savings go.\",\"why\":\"I could not tell what \\\"where savings go\\\" means, such as whether it is about prices, company profits or something else.\"}],\"repeats\":[{\"slides\":[7,8],\"figure\":\"Lower duty on certified Manuka honey\",\"why\":\"Slide 8 says again that qualifying Manuka honey pays less duty and adds nothing new.\"}],\"score\":3}",
@@ -592,6 +546,183 @@
        "requests": 2,
        "session_pct": 1.0,
        "minutes": 0.8,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "review-79b3beefd5305b2ec691": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T13:39:24+00:00",
+  "req": "build-20270101-184906-evening-2027-01-01-v7",
+  "attempt": "53145349476.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India lowered import duty on certain goods, including eligible Scotch, whisky and gin (75% to 71.1%), some British cars, some Australian wines and certified New Zealand Manuka honey.\", \"why\": \"The cuts come under India's trade deals with the UK, Australia and New Zealand.\", \"soWhat\": \"Some imported drinks, cars and honey are taxed less, so they may cost less, though only items meeting the price, type or quota conditions qualify.\", \"confusions\": [{\"slide\": 4, \"line\": \"A quota caps how many cars qualify: engines up to 1,500 cc and some mid-sized cars.\", \"why\": \"The part after the colon reads as if it explains the cap, but it lists which cars qualify. 'Some mid-sized cars' does not say which ones.\"}, {\"slide\": 4, \"line\": \"Each group gets 6,000 cars.\", \"why\": \"The previous lines never call these two kinds of car 'groups', so I had to guess that there are two groups with 6,000 each. It also does not say whether this is per year.\"}, {\"slide\": 5, \"line\": \"At that price, duty falls from 50% of the bottle's value.\", \"why\": \"The headline says 'from $15', so I had to guess whether 'that price' means exactly $15 or $15 and above.\"}, {\"slide\": 6, \"line\": \"The second year of the India–UK trade deal allows this many.\", \"why\": \"It does not say when the second year is or whether it has started, so I could not tell if 24,500 applies now or later.\"}, {\"slide\": 6, \"line\": \"Each car size has its own smaller cap within it.\", \"why\": \"Slide 4 gave 6,000 for each of two groups, and I had to guess how those relate to the 20,000 and 24,500 totals and which other sizes make up the rest.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"uniformed officer working a striped boom barrier on a post, cover\",\"bottles and small car on a flat trolley, cover\",\"headline top-left over art, dek at the foot, cover\",\"looping video cover of flat painted art\",\"top-left headline stack over two text blocks, photo band at the foot\",\"photo band across the top over the headline\",\"liquor bottles on a dim warehouse shelf, foot band\",\"platform trolley carrying a bottle and two sacks, top band\",\"row of parked cars at a port with cranes, foot band\",\"wine bottles with blank hang tags on a shelf, top band\",\"aerial grid of parked cars, foot band\",\"honey jar and dipper on a table by a window, top band\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The shared layouts are not resting, and the barrier, bottles, cars and honey give the post its own pictures.\"},\"desk\":{\"figures\":[],\"fixes\":[],\"clearer\":[{\"slide\":4,\"set\":{\"dek\":\"Two groups qualify: cars up to 1,500 cc, and specified mid-sized petrol and diesel cars.\",\"body\":[\"The duty was 50% of value before. Each group's yearly limit is 6,000 cars.\"]}},{\"slide\":5,\"set\":{\"body\":[\"At $15 or more, duty falls from 50% of the bottle's value.\",\"From $5 to under $15, it falls to 70% of the value from 75%.\"]}},{\"slide\":6,\"set\":{\"dek\":\"From 1 January 2027, the India–UK trade deal's second year allows this many.\",\"body\":[\"The total was 20,000 cars in the first year.\",\"Large cars get 12,500 of these. The two smaller groups get the rest.\"]}}],\"slide3\":\"A trolley carries a bottle and two sacks above the text, and every line reads in full.\",\"rule\":\"I checked figures hardest: slide 3's 23.7% and 47.4% add to slide 2's 71.1%, matching F02.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates match the pack; the remaining points are wording help for newcomers.\"},\"motion\":{\"review\":\"pass: The striped boom swings a few degrees up and back on its post, while everything else stays still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 6199,
+        "cache_read": 0,
+        "cache_write": 23526,
+        "total": 29729
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.7,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-6dcdbd6b6cebdd3292a2": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T13:40:21+00:00",
+  "req": "build-20270101-184906-evening-2027-01-01-v7",
+  "attempt": "53145349476.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "heading": "Australian wine at $15 or more falls to 45% duty",
+      "copy": [
+       "At $15 or more, duty falls from 50% of the bottle's value.",
+       "From $5 to under $15, it falls to 70% of the value from 75%."
+      ]
+     },
+     "why": "Names the $15-and-above price in the heading and copy so the duty is tied to that price, within word limits."
+    }
+   },
+   {
+    "input_tokens": 573,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 98,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "repair-round-again-c6d8f5e46e7e35c66332": {
+  "step": "repair-round-again",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T13:40:25+00:00",
+  "req": "build-20270101-184906-evening-2027-01-01-v7",
+  "attempt": "53145349476.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "heading": "Australian wine at $15 or more gets 45% duty",
+      "copy": [
+       "Duty falls from 50% of the bottle's value.",
+       "From $5 to under $15, it falls to 70% from 75%."
+      ]
+     },
+     "why": "Copy no longer leans on the unclear 'that price'; heading stays within its limit and words fit the slide cap."
+    }
+   },
+   {
+    "input_tokens": 196,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 896,
+    "output_tokens": 93,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-39f062f10c0d172aa647": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2027-01-01T13:41:36+00:00",
+  "req": "build-20270101-184906-evening-2027-01-01-v7",
+  "attempt": "53145349476.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India's duty on Australian wine falls to 45% from 50% for 750 ml bottles priced at $15 or more, and to 70% from 75% for bottles from $5 to under $15, as part of a wider set of import duty cuts.\", \"why\": \"The slides say the India–Australia trade deal sets these wine duties by bottle price, just as India's deals with the UK and New Zealand lower duties on other goods.\", \"soWhat\": \"Eligible imports such as Australian wine pay less tax, which could make them cheaper to buy, though the slides do not say shop prices or any investments will change.\", \"confusions\": [{\"slide\": 5, \"line\": \"Australian wine at $15 or more\", \"why\": \"The slide does not say which dollar this is. With Australian wine, $15 could mean Australian or US dollars, so I had to guess.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"$15\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"45%\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"750 ml\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"50%\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"$5\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"70%\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"75%\",\"fact\":\"F13\",\"ok\":true}],\"fixes\":[{\"slide\":5,\"change\":\"Name the currency as US dollars in the heading and second body line.\",\"set\":{\"headline\":\"Australian wine at US$15 or more gets 45% duty\",\"body\":[\"At that price, duty falls from 50% of the bottle's value.\",\"From US$5 to under US$15, it falls to 70% of the value from 75%.\"]}}],\"clearer\":[],\"question\":{\"slide\":5,\"understood\":true,\"missing\":\"The currency of the $15 price, since readers could take it as Australian or US dollars.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures match F13, but a bare dollar sign on Australian wine leaves the currency in doubt.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2686,
+        "cache_read": 0,
+        "cache_write": 7860,
+        "total": 10550
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-b34fc6516042f9ea1f45": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T13:43:17+00:00",
+  "req": "build-20270101-184906-evening-2027-01-01-v7",
+  "attempt": "53145349476.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India's duty on Australian wine drops from 50% to 45% for 750 ml bottles priced at US$15 or more, and from 75% to 70% for bottles from US$5 to under US$15.\", \"why\": \"The India–Australia trade deal sets the duty according to the price of the bottle, and these are the lower rates under it.\", \"soWhat\": \"Eligible Australian wine should cost less to import, with pricier bottles taxed at a much lower rate, though the slides don't say how much shop prices will change.\", \"confusions\": [{\"slide\": 5, \"line\": \"At that price, duty falls from 50% of the bottle's value.\", \"why\": \"The sentence gives only the old rate, so I had to go back to the headline to get the new 45% rate, and 'that price' points to a range (US$15 or more) rather than one price.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"US$15 or more\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"45%\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"750 ml\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"50%\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"US$5 to under US$15\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"70%\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"75%\",\"fact\":\"F13\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":5,\"set\":{\"body\":[\"US$15 or more: duty falls from 50% to 45% of value.\",\"From US$5 to under US$15, it falls to 70% of the value from 75%.\"]}}],\"question\":{\"slide\":5,\"understood\":true,\"missing\":\"none\",\"kind\":\"minor\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 5's figures match F13, and both requested changes, clearer heading and US dollars, are settled.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2573,
+        "cache_read": 0,
+        "cache_write": 7730,
+        "total": 10307
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
        "account": "main",
        "outcome": "ok"
       }

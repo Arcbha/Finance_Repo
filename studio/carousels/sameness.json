@@ -615,7 +615,8 @@
     "picture band across the top over headline, dek and body",
     "photo band across the foot under headline, dek and body",
     "headline and body on top, photo band across the foot",
-    "headline and text stacked over a photo band at the foot"
+    "headline and text stacked over a photo band at the foot",
+    "top-left headline stack over two text blocks, photo band at the foot"
    ],
    "concepts": [
     "block",
@@ -1330,7 +1331,8 @@
     "headline top-left over a full-bleed render, two-line note at the foot",
     "bold headline and dek stacked top-left above painted art",
     "headline stacked top-left over cover art",
-    "headline and dek stacked top-left over painted art"
+    "headline and dek stacked top-left over painted art",
+    "headline top-left over art, dek at the foot, cover"
    ],
    "concepts": [
     "art",
@@ -3577,7 +3579,8 @@
     "looping video cover: two painted figures pulling a long paper ribbon, lower half",
     "looping video cover over painted art",
     "looping video cover over an illustration",
-    "looping video cover of painted art on a plain ground"
+    "looping video cover of painted art on a plain ground",
+    "looping video cover of flat painted art"
    ],
    "concepts": [
     "cover",
@@ -9664,7 +9667,8 @@
    "name": "pink car with long aircraft wings on a flat ground line, lower cover",
    "aliases": [
     "pink hatchback fitted with long airliner wings, standing on a flat ground strip on the cover",
-    "pink hatchback fused with a huge airliner wing on a flat ground line, lower cover"
+    "pink hatchback fused with a huge airliner wing on a flat ground line, lower cover",
+    "bottles and small car on a flat trolley, cover"
    ],
    "concepts": [
     "aircraft",
@@ -9966,7 +9970,8 @@
     "warehouse of cartons and sacks at sunset, top band",
     "bottle and stacked sacks on a flat trolley, top band",
     "oil pumpjack against a sunset horizon, top band",
-    "stepped stone mound with a summit marker under sunset sky, top band"
+    "stepped stone mound with a summit marker under sunset sky, top band",
+    "platform trolley carrying a bottle and two sacks, top band"
    ],
    "concepts": [
     "carton",
@@ -13635,7 +13640,9 @@
   },
   "E1333": {
    "name": "uniformed officer lifting a striped boom barrier beside a loaded trolley, cover",
-   "aliases": [],
+   "aliases": [
+    "uniformed officer working a striped boom barrier on a post, cover"
+   ],
    "concepts": [
     "barrier",
     "boom",
@@ -13650,7 +13657,9 @@
   },
   "E1334": {
    "name": "liquor bottles on warehouse shelving, foot band",
-   "aliases": [],
+   "aliases": [
+    "liquor bottles on a dim warehouse shelf, foot band"
+   ],
    "concepts": [
     "bottl",
     "foot",
@@ -13663,7 +13672,8 @@
   "E1335": {
    "name": "row of parked cars before port cranes, foot band",
    "aliases": [
-    "aerial grid of parked cars, foot band"
+    "aerial grid of parked cars, foot band",
+    "row of parked cars at a port with cranes, foot band"
    ],
    "concepts": [
     "before",
@@ -13678,7 +13688,9 @@
   },
   "E1336": {
    "name": "wine rack with blank hanging price tags, top band",
-   "aliases": [],
+   "aliases": [
+    "wine bottles with blank hang tags on a shelf, top band"
+   ],
    "concepts": [
     "blank",
     "hang",
@@ -13691,7 +13703,9 @@
   },
   "E1337": {
    "name": "honey jar and wooden dipper on a windowsill table, top band",
-   "aliases": [],
+   "aliases": [
+    "honey jar and dipper on a table by a window, top band"
+   ],
    "concepts": [
     "dipper",
     "honey",
@@ -16832,6 +16846,34 @@
     "stepped stone mound with a summit marker under sunset sky, top band",
     "photo band across the top over headline, dek and body",
     "hand turning a dripping brass tap, top photo band"
+   ]
+  },
+  "evening-2027-01-01-v7": {
+   "elements": [
+    "E1333",
+    "E1027",
+    "E122",
+    "E433",
+    "E039",
+    "E1334",
+    "E1051",
+    "E1335",
+    "E1336",
+    "E1337"
+   ],
+   "phrases": [
+    "uniformed officer working a striped boom barrier on a post, cover",
+    "bottles and small car on a flat trolley, cover",
+    "headline top-left over art, dek at the foot, cover",
+    "looping video cover of flat painted art",
+    "top-left headline stack over two text blocks, photo band at the foot",
+    "photo band across the top over the headline",
+    "liquor bottles on a dim warehouse shelf, foot band",
+    "platform trolley carrying a bottle and two sacks, top band",
+    "row of parked cars at a port with cranes, foot band",
+    "wine bottles with blank hang tags on a shelf, top band",
+    "aerial grid of parked cars, foot band",
+    "honey jar and dipper on a table by a window, top band"
    ]
   }
  }

@@ -1,20 +1,20 @@
 # Freshness · evening-2027-01-01-v7
 
-Compared with the last post: **evening-2027-01-01-v3**. Written by engine/carousel.py on every render.
+Compared with the last post: **evening-2027-01-01-v5**. Written by engine/carousel.py on every render.
 
 ## Post vs last post
 | | last post | this post | fresh? |
 |---|---|---|---|
 | Headline face | — | — | ✗ same |
 | Body face | — | — | = fixed by the editor (roster.fixed.body) |
-| Slide 1 | `None` #FFC9A8 / #E8384F | `None` #F7BCD0 / #17458F | ✓ ground ΔE 27 · accent ΔE 94 |
-| Slide 2 | `None` #FBFAFC / #A3123A | `None` #FBFAFC / #17458F | ✓ ground ΔE 0 · accent ΔE 76 |
-| Slide 3 | `None` #FBFAFC / #0F5A43 | `None` #FCE4EC / #7A2142 | ✓ ground ΔE 11 · accent ΔE 70 |
-| Slide 4 | `None` #E3EEF6 / #A3123A | `None` #E3F0FA / #17458F | ✓ ground ΔE 1 · accent ΔE 76 |
-| Slide 5 | `None` #FBFAFC / #A3123A | `None` #FCE4EC / #7A2142 | ✓ ground ΔE 11 · accent ΔE 23 |
-| Slide 6 | `None` #FBFAFC / #0F5A43 | `None` #E3F0FA / #17458F | ✓ ground ΔE 8 · accent ΔE 67 |
-| Slide 7 | `None` #E3EEF6 / #A3123A | `None` #FBFAFC / #17458F | ✓ ground ΔE 7 · accent ΔE 76 |
-| Slide 8 | `None` #FBFAFC / #A3123A | `None` #FCE4EC / #17458F | ✓ ground ΔE 11 · accent ΔE 76 |
+| Slide 1 | `None` #FFC2DA / #F59A23 | `None` #F7BCD0 / #17458F | ✓ ground ΔE 3 · accent ΔE 123 |
+| Slide 2 | `None` #FFF9FB / #6D1F9C | `None` #FBFAFC / #17458F | ✓ ground ΔE 2 · accent ΔE 41 |
+| Slide 3 | `None` #FFE3EE / #6D1F9C | `None` #FCE4EC / #7A2142 | ✓ ground ΔE 2 · accent ΔE 55 |
+| Slide 4 | `None` #F3E3F7 / #6D1F9C | `None` #E3F0FA / #17458F | ✓ ground ΔE 12 · accent ΔE 41 |
+| Slide 5 | `None` #FFF9FB / #A3193A | `None` #FCE4EC / #7A2142 | ✓ ground ΔE 9 · accent ΔE 23 |
+| Slide 6 | `None` #FFE3EE / #6D1F9C | `None` #E3F0FA / #17458F | ✓ ground ΔE 15 · accent ΔE 41 |
+| Slide 7 | `None` #F3E3F7 / #6D1F9C | `None` #FBFAFC / #17458F | ✓ ground ΔE 13 · accent ΔE 41 |
+| Slide 8 | `None` #FFE3EE / #6D1F9C | `None` #FCE4EC / #17458F | ✓ ground ΔE 2 · accent ΔE 41 |
 
 ## Slide to slide (the swipe must change ground, medium or scale)
 | swipe | from | to | ground ΔE | accent ΔE |

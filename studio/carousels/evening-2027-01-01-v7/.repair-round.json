@@ -1,125 +1,33 @@
 {
- "at": "2027-01-01T12:28:58+00:00",
- "req": "build-20270101-164938-evening-2027-01-01-v7",
- "attempt": "53135973861.1",
+ "at": "2027-01-01T13:43:15+00:00",
+ "req": "build-20270101-184906-evening-2027-01-01-v7",
+ "attempt": "53145349476.1",
  "asked": true,
  "stages": {
-  "render": {
-   "status": "done",
-   "blocked": [
-    3
-   ],
-   "fixed": [
-    "slide 3: copy rewritten"
-   ],
-   "left": [],
-   "asked": true,
-   "retry": true,
-   "seen": {
-    "01.png": "b5a210b034e33d80027013f045311e9ce1a67ce1bcf0dcbe50a85a0f6983fa86",
-    "02.png": "523af688a45c08b8e0d4a4c3038e897ebec547978576dba9d7656f921ab197d1",
-    "03.png": "604a7b83745439c56da18cddf6e73e7c786bfb93d4a14b9c98ce719ff0c5a758",
-    "04.png": "44347e99c9d27689d40ff59cdf9e928def2310259a3f25e2bf77004d369bd1b9",
-    "05.png": "c9e90a1008159d3c5f800492f1e2912c5fc04fef53f1da98de763d5b8931d9ca",
-    "06.png": "5c613f25410ac8437228921fe5415ee5207b613856ec0027a3a09ce2edce3231",
-    "07.png": "3ed8208b1fa750f610738fe9ec848265d47f70047c4577484169b8a52e3b5f34",
-    "08.png": "59470c5c8ad36c70a08c45f5503c47aab727e66524bef4ab9b5189ae6fd2d826"
-   },
-   "pictures": []
-  },
   "review": {
    "status": "done",
+   "second": true,
+   "open": 2,
    "blocked": [
-    2,
     4,
     5,
-    6,
-    7,
-    8
+    6
    ],
    "fixed": [
-    "slide 2: dek rewritten in the review's own words",
-    "slide 4: heading, dek rewritten in the review's own words"
+    "slide 5: heading, copy rewritten in the review's own words"
    ],
-   "left": [
-    {
-     "owner": "art or engine",
-     "slide": 2,
-     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show old and new duty as two unequal stacks of tax stamps beside one bottle.",
-     "drop": []
-    },
-    {
-     "owner": "art or engine",
-     "slide": 4,
-     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show the quota as a car carrier with a limited number of loading bays.",
-     "drop": []
-    },
-    {
-     "owner": "art or engine",
-     "slide": 5,
-     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two wine bottles on price-step plinths, each carrying its new duty.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "reader: “$15 or more — from 50%” — The new 45% rate is missing from the row, and \"from 50%\" sits where the other row shows the new rate.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 5,
-     "what": "desk: Show 45% as the new rate in the second row, with 'from 50%' as the change.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “British petrol and diesel car quota reaches 24,500” — I could not tell how this relates to the 6,000 per category cap two slides earlier.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 6,
-     "what": "reader: “Only cars within it get the lower duty.” — The slide never says what the lower duty is or what it was before.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “Qualifying New Zealand Manuka honey gets 42% duty” — There is no earlier rate or trade deal, so I had to assume that 42% is a cut and why it happened.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 7,
-     "what": "reader: “Buyers may see a lower landed cost on certified jars.” — \"Landed cost\" is trade jargon that is never explained.",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 8,
-     "what": "reader: “Follow The Rupee Magazine for where import tax savings go.” — I could not tell what \"where savings go\" means, such as whether it is about prices, company profits or something else. [repair taken back, it opened: ✗ Follow slide]",
-     "drop": []
-    },
-    {
-     "owner": "copy",
-     "slide": 8,
-     "what": "the closing promises what slide 7 already told (Lower duty on certified Manuka honey): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in the heading [repair taken back, it opened: ✗ Follow slide]",
-     "drop": []
-    }
-   ],
+   "left": [],
    "asked": false,
-   "retry": false,
+   "retry": true,
    "seen": {
     "01.mp4": "079a8139fc212ee871b41b3bc0a796bcdf85d6f1549a23364e0bc0821d71753c",
-    "02.png": "523af688a45c08b8e0d4a4c3038e897ebec547978576dba9d7656f921ab197d1",
+    "02.png": "d326356eb14989c70aa21fa55de86b31e63a75bbc7a9b4c714a714c0a71405d1",
     "03.png": "a04e45ea6cf4e094aefce6335b9c94ed2602b843f1f322f5a07c485db5ac1edc",
-    "04.png": "44347e99c9d27689d40ff59cdf9e928def2310259a3f25e2bf77004d369bd1b9",
-    "05.png": "c9e90a1008159d3c5f800492f1e2912c5fc04fef53f1da98de763d5b8931d9ca",
-    "06.png": "5c613f25410ac8437228921fe5415ee5207b613856ec0027a3a09ce2edce3231",
-    "07.png": "3ed8208b1fa750f610738fe9ec848265d47f70047c4577484169b8a52e3b5f34",
-    "08.png": "59470c5c8ad36c70a08c45f5503c47aab727e66524bef4ab9b5189ae6fd2d826"
+    "04.png": "7c43e7a1f44fdfd67ea5b02521ad4273fc14ab4b69239fc74f1acc1144d7cbec",
+    "05.png": "86e5777c33157f3aa1a74c67eb8d5c0f3d085c418eda5043c9867c0c68fea8cc",
+    "06.png": "396c68f82de68ac7852be72ea737d4a0f7ad76ef4ef1b01027d96a44e823a029",
+    "07.png": "748f677fa516cc4f320d6678e8375d03542c9be9423c8097f901428c584afb1d",
+    "08.png": "9a25dd66b56ac9f01dc1b78509ff470d60f53b0235ec0eabd45b18e042d32d0c"
    },
    "pictures": []
   }

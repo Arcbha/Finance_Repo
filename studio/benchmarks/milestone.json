@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T13:30:35+00:00",
+ "at": "2027-01-01T13:45:19+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,8 +24,8 @@
  "all": {
   "stories": 17,
   "certified": 13,
-  "attempts": 60,
-  "tokens_per_post": 146617,
+  "attempts": 61,
+  "tokens_per_post": 150680,
   "usd_per_post": 0.2378,
   "reader_lowest": 2,
   "repeats": 0
@@ -210,13 +210,13 @@
   {
    "slug": "evening-2027-01-01-v7",
    "title": "Cars, whisky and wine get cheaper under three trade pacts",
-   "state": "queued",
-   "attempts": 3,
-   "tokens": 94089,
-   "usd": 0.2065,
-   "reader": 3,
+   "state": "failed",
+   "attempts": 4,
+   "tokens": 146915,
+   "usd": 0.2067,
+   "reader": 4,
    "repeats": 0,
-   "why": ""
+   "why": "ttle's value.”: The sentence gives only the old rate, so I had to go back to the headline to get the new 45% rate, and 'that price' poi review done needs-repair (fresh reader only): slide 5: ‘At that "
   }
  ]
 }

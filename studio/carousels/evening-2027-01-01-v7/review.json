@@ -1,84 +1,11 @@
 {
  "slug": "evening-2027-01-01-v7",
- "export": "408c67b778587570",
+ "export": "56e3610d0b8d5a5b",
  "defects": [
   {
-   "slide": 2,
-   "area": "reader",
-   "what": "“That rate is two charges added together.”: The two charges are not named here, and I had to wait for the next slide to work out that they are 23.7% and 47.4%."
-  },
-  {
-   "slide": 2,
-   "area": "freshness",
-   "what": "two-row data list with labels, large rupee values and thin rules",
-   "fix": "Show old and new duty as two unequal stacks of tax stamps beside one bottle."
-  },
-  {
-   "slide": 4,
-   "area": "reader",
-   "what": "“Eligible passenger cars get 40% duty within quota”: The slide does not say which country's cars or which trade deal this applies to."
-  },
-  {
-   "slide": 4,
-   "area": "reader",
-   "what": "“It covers engines up to 1,500 cc and some mid-sized cars.”: \"Some mid-sized cars\" does not say which ones qualify, and it is unclear whether \"It\" means the quota or the lower tax."
-  },
-  {
-   "slide": 4,
-   "area": "reader",
-   "what": "“6,000 per category”: The categories are never defined, so I had to guess how many cars the cap covers."
-  },
-  {
-   "slide": 4,
-   "area": "freshness",
-   "what": "two-row data list with labels, large rupee values and thin rules",
-   "fix": "Show the quota as a car carrier with a limited number of loading bays."
-  },
-  {
    "slide": 5,
    "area": "reader",
-   "what": "“$15 or more — from 50%”: The new 45% rate is missing from the row, and \"from 50%\" sits where the other row shows the new rate."
-  },
-  {
-   "slide": 5,
-   "area": "freshness",
-   "what": "two-row data list with labels, large rupee values and thin rules",
-   "fix": "Show two wine bottles on price-step plinths, each carrying its new duty."
-  },
-  {
-   "slide": 5,
-   "area": "desk",
-   "what": "Show 45% as the new rate in the second row, with 'from 50%' as the change."
-  },
-  {
-   "slide": 6,
-   "area": "reader",
-   "what": "“British petrol and diesel car quota reaches 24,500”: I could not tell how this relates to the 6,000 per category cap two slides earlier."
-  },
-  {
-   "slide": 6,
-   "area": "reader",
-   "what": "“Only cars within it get the lower duty.”: The slide never says what the lower duty is or what it was before."
-  },
-  {
-   "slide": 7,
-   "area": "reader",
-   "what": "“Qualifying New Zealand Manuka honey gets 42% duty”: There is no earlier rate or trade deal, so I had to assume that 42% is a cut and why it happened."
-  },
-  {
-   "slide": 7,
-   "area": "reader",
-   "what": "“Buyers may see a lower landed cost on certified jars.”: \"Landed cost\" is trade jargon that is never explained."
-  },
-  {
-   "slide": 8,
-   "area": "reader",
-   "what": "“Follow The Rupee Magazine for where import tax savings go.”: I could not tell what \"where savings go\" means, such as whether it is about prices, company profits or something else."
-  },
-  {
-   "slide": 8,
-   "area": "repeat",
-   "what": "Lower duty on certified Manuka honey told on slides [7, 8]: Slide 8 says again that qualifying Manuka honey pays less duty and adds nothing new."
+   "what": "“At that price, duty falls from 50% of the bottle's value.”: The sentence gives only the old rate, so I had to go back to the headline to get the new 45% rate, and 'that price' points to a range (US$15 or more) rather than one price."
   }
  ]
 }
