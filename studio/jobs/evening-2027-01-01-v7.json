@@ -1,0 +1,18 @@
+{
+ "id": "evening-2027-01-01-v7",
+ "started": "2027-01-01T07:35:50Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2027-01-01T07:35:50Z",
+   "note": "/evening 2027-01-01"
+  }
+ ],
+ "command": "/evening 2027-01-01",
+ "pipeline": "carousel",
+ "status": "open",
+ "stage": "start",
+ "updated": "2027-01-01T07:35:50Z",
+ "branch": "main",
+ "where": "github"
+}
