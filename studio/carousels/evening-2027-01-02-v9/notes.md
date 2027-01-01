@@ -5,7 +5,7 @@
 | key | fact (as it goes on screen) | who | source 1 | source 2 | status |
 |---|---|---|---|---|---|
 | F01 | Syncom Formulations (India) shares surged nearly 10% in intraday trade on 1 January 2027, touching a high of ₹31.68 apiece. | Retail investors tracking the small-cap pharma stock | S01 | — | OK |
-| F02 | Syncom Formulations (India) revenue from operations rose 13.23% year-on-year to ₹142.14 crore in Q2FY27, compared with ₹121.72 crore in the corresponding quarter of the previous financial year. | Investors in Syncom Formulations (India) | S01 | — | OK |
+| F02 | Syncom Formulations (India) revenue from operations rose to ₹142.14 crore in Q2FY27, compared with ₹121.72 crore in the corresponding quarter of the previous financial year. | Investors in Syncom Formulations (India) | S01 | — | OK |
 | F07 | Syncom Formulations (India) touched a 52-week high of ₹32.60 on 29 December 2026. | Investors tracking Syncom Formulations (India) | S01 | — | OK |
 | F08 | Syncom Formulations (India) stock had gained more than 100% over the preceding year, making it a multibagger for investors during the period. | Investors in Syncom Formulations (India) | S01 | — | OK |
 | F09 | Syncom Formulations reported a healthy improvement in its financial performance during the September quarter of FY27, with growth in revenue and profitability. |  | S01 | — | OK |
