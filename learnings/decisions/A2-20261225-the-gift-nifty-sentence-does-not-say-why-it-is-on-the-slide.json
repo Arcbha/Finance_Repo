@@ -32,6 +32,14 @@
    "finding_commit": "425f0f21c7c3365349043defc9a2f61a79c0650e",
    "reproduced": "yes",
    "pr": "829"
+  },
+  {
+   "at": "2027-01-01T05:31:05+00:00",
+   "status": "IMPLEMENTED",
+   "key": "73a8f939f0cc1655",
+   "reason": "Merged in PR 829 (E-717); no paid build has shown it yet",
+   "finding_commit": "238a55e3a7ea320579c749951c69df2c4540ae8d",
+   "pr": "829"
   }
  ]
 }
