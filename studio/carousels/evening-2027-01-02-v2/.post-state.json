@@ -142,6 +142,34 @@
      "The next figures were due later on Friday, 1 January."
     ]
    ]
+  },
+  {
+   "at": "2027-01-01T18:49:01+00:00",
+   "req": "build-20270101-235002-evening-2027-01-02-v2",
+   "attempt": "53181425311.1",
+   "action": "changed",
+   "slides": [
+    5,
+    7
+   ],
+   "engine": "956192831eef",
+   "files": {
+    "01.mp4": "77c4436084eb40192d5524fe08b186b93be2f65595804de334b543ed45da5ecd",
+    "02.png": "067661233e02b9bb58efccbd3e5be18ddf2a1efcf78e4b6b0bcfdc6b7c4fdcbc",
+    "03.png": "29166840a7d2ff8f4f11ab88fa949f54ff602dc501478fa5911a1f0c00121438",
+    "04.png": "42f4861beaeb8b1c5e754c253ba8352fcb0a8c3b53c65bb90822aeb91349cad1",
+    "05.png": "36473e850d68831cfea7b43ea610b22470a9fd86820b184ac3cfd84da1f691b8",
+    "06.png": "5d31dd23748c010fe31b148f8e7147e2101fc89ae8d6ebdaca44921d2ce33c56",
+    "07.png": "3132d899181fdc000ac754c64e50e9180e5143be23f081699fac2927a3b59ef2",
+    "08.png": "ac5f90068a02e31e9c40da2d8c8b704c06aef80ade6a547aed3f81e9983c6d2d"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     7,
+     "India's reserves data was due on 1 January"
+    ]
+   ]
   }
  ]
 }

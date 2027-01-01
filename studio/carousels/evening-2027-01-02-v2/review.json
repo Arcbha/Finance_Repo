@@ -1,36 +1,11 @@
 {
  "slug": "evening-2027-01-02-v2",
- "export": "40db00747607a56f",
+ "export": "98957627e92c773b",
  "defects": [
   {
-   "slide": 4,
-   "area": "reader",
-   "what": "“Traders add that a Reserve Bank of India response would likely follow.”: It does not say what the response would be, such as selling dollars or changing rates, so I had to guess."
-  },
-  {
-   "slide": 5,
-   "area": "desk",
-   "what": "The headline claims overseas buying is supporting the rupee now; the fact only says lasting inflows would be key."
-  },
-  {
-   "slide": 6,
-   "area": "reader",
-   "what": "“It logged its best yearly performance in over a decade.”: The year is not named. I had to guess it means 2026, especially as the story is dated early January 2027."
-  },
-  {
    "slide": 7,
    "area": "reader",
-   "what": "“India's reserves update covers week ended December 25”: The headline mentions an update but gives no figure or change, so I could not tell what happened to the reserves or why this matters today."
-  },
-  {
-   "slide": 7,
-   "area": "reader",
-   "what": "“The next figures were due later on Friday, 1 January.”: The cover is dated the evening of 2 January, so 'were due later' leaves me unsure whether the figures came out. I also could not tell if these 'next figures' are the same as the December 25 update."
-  },
-  {
-   "slide": 7,
-   "area": "desk",
-   "what": "Replace the stale 'next figures were due later' line and make clear which week the Friday release covers."
+   "what": "“India's reserves data was due on 1 January”: Reading this on 2 January, I could not tell whether the data came out, was delayed or showed anything important. The slide says only that it was due and which week it covers, with no figure."
   }
  ]
 }

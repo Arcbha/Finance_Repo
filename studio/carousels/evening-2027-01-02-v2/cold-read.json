@@ -1,34 +1,55 @@
 {
-  "export": "40db00747607a56fa3c55a59fdb439dadc7052fc42f76cc04bbb3d924b428aef",
+  "export": "98957627e92c773b8fd4c5f121ee5ebd6bcc91e43b5274c402bd5f4ad4a0c2d0",
   "reader": "sonnet",
-  "at": "2027-01-01T18:47:32+00:00",
-  "what": "The rupee slipped about 0.1% to close at 93.55 per US dollar on Friday, 1 January 2027.",
-  "why": "Crude oil got costlier and the US dollar got stronger while many traders were away on holiday.",
-  "soWhat": "The rupee could weaken towards 94 if oil or the dollar keeps rising, though lasting foreign buying of Indian shares and a likely RBI response may limit the pressure.",
+  "at": "2027-01-01T18:48:58+00:00",
+  "what": "The rupee slipped 0.1% to 93.55 a dollar on Friday, 1 January 2027, in quiet holiday trading.",
+  "why": "Costlier crude oil and a stronger US dollar nudged it down while many traders were on holiday.",
+  "soWhat": "The rupee could weaken towards 94 a dollar if oil or the dollar rises further, though the RBI would likely step in and lasting foreign inflows could limit the pressure.",
+  "score": 4,
   "confusions": [
     {
-      "slide": 4,
-      "line": "Traders add that a Reserve Bank of India response would likely follow.",
-      "why": "It does not say what the response would be, such as selling dollars or changing rates, so I had to guess."
-    },
-    {
-      "slide": 6,
-      "line": "It logged its best yearly performance in over a decade.",
-      "why": "The year is not named. I had to guess it means 2026, especially as the story is dated early January 2027."
-    },
-    {
       "slide": 7,
-      "line": "India's reserves update covers week ended December 25",
-      "why": "The headline mentions an update but gives no figure or change, so I could not tell what happened to the reserves or why this matters today."
-    },
-    {
-      "slide": 7,
-      "line": "The next figures were due later on Friday, 1 January.",
-      "why": "The cover is dated the evening of 2 January, so 'were due later' leaves me unsure whether the figures came out. I also could not tell if these 'next figures' are the same as the December 25 update."
+      "line": "India's reserves data was due on 1 January",
+      "why": "Reading this on 2 January, I could not tell whether the data came out, was delayed or showed anything important. The slide says only that it was due and which week it covers, with no figure."
     }
   ],
   "repeats": [],
-  "score": 3,
+  "desk": {
+    "rule": "I checked staleness hardest: slide 7 still called Friday's release 'due later' on 2 January.",
+    "slide3": "The oil drum rests in the pink hammock before a tanker and storage tanks, above fully readable text.",
+    "figures": [
+      {
+        "slide": 7,
+        "figure": "1 January",
+        "fact": "F09",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "December 25",
+        "fact": "F09",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 7,
+        "set": {
+          "dek": "Reserves are foreign currency and gold that India can use to support the rupee."
+        }
+      }
+    ],
+    "question": {
+      "slide": 7,
+      "understood": true,
+      "missing": "Status of the release: whether the data came out, and what it showed.",
+      "kind": "blocking"
+    },
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Both slides match the confirmed facts, and the last review's requests on them are settled."
+  },
   "freshness": {
     "elements": [
       "oil drum lying in a slung patterned cloth hammock between two white posts, lower cover",
@@ -46,61 +67,25 @@
     "verdict": "PASS",
     "why": "The drum hammock cover and new pictures set this post apart, though top-band layouts recur."
   },
-  "desk": {
-    "figures": [],
-    "fixes": [
-      {
-        "slide": 7,
-        "change": "Replace the stale 'next figures were due later' line and make clear which week the Friday release covers.",
-        "set": {
-          "headline": "India's reserves data was due on 1 January",
-          "dek": "India's foreign currency reserves can help support the rupee.",
-          "body": [
-            "Friday's scheduled release covers the week ended December 25."
-          ]
-        }
-      },
-      {
-        "slide": 5,
-        "change": "The headline claims overseas buying is supporting the rupee now; the fact only says lasting inflows would be key.",
-        "set": {
-          "headline": "Traders see lasting foreign money as key for the Indian rupee"
-        }
-      }
+  "recheck": {
+    "slides": [
+      5,
+      7
     ],
-    "clearer": [
-      {
-        "slide": 4,
-        "set": {
-          "body": [
-            "Traders add that the Reserve Bank of India would likely step into the currency market."
-          ]
-        }
-      },
-      {
-        "slide": 6,
-        "set": {
-          "dek": "The dollar index tracks the US currency against other currencies. Last year was its best in over a decade."
-        }
-      }
+    "own": [
+      4,
+      6
     ],
-    "slide3": "The oil drum rests in the pink hammock before a tanker and storage tanks, above fully readable text.",
-    "rule": "I checked staleness hardest: slide 7 still called Friday's release 'due later' on 2 January.",
-    "voice": "PASS",
-    "verdict": "FIX",
-    "why": "Slide 7 reads as stale, and slide 5's headline claims more than its confirmed fact."
-  },
-  "motion": {
-    "review": "pass: The drum and pink hammock rock gently between the posts, while the text, background and grass stay still."
+    "first": "40db00747607a56f"
   },
   "files": {
     "01.mp4": "77c4436084eb40192d5524fe08b186b93be2f65595804de334b543ed45da5ecd",
     "02.png": "067661233e02b9bb58efccbd3e5be18ddf2a1efcf78e4b6b0bcfdc6b7c4fdcbc",
     "03.png": "29166840a7d2ff8f4f11ab88fa949f54ff602dc501478fa5911a1f0c00121438",
-    "04.png": "bfed5388651647bc00e9d0fe51f26cb22ad8cbf3097dfa662f379ef212ee2caf",
-    "05.png": "3e81b1ee20382170b8859640e065f9a415041d0e2391f6b266d0511cefd96709",
-    "06.png": "653ecc661b99b50e391f097aba695b74e6b34ae56239c29e1de26bf11a2cc5a6",
-    "07.png": "a1e489adc8860741a2285572739de8f94fb4a8627c54e3e160965b8f58337a38",
+    "04.png": "42f4861beaeb8b1c5e754c253ba8352fcb0a8c3b53c65bb90822aeb91349cad1",
+    "05.png": "36473e850d68831cfea7b43ea610b22470a9fd86820b184ac3cfd84da1f691b8",
+    "06.png": "5d31dd23748c010fe31b148f8e7147e2101fc89ae8d6ebdaca44921d2ce33c56",
+    "07.png": "3132d899181fdc000ac754c64e50e9180e5143be23f081699fac2927a3b59ef2",
     "08.png": "ac5f90068a02e31e9c40da2d8c8b704c06aef80ade6a547aed3f81e9983c6d2d"
   },
   "looks": {
