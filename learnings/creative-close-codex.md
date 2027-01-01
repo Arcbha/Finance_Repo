@@ -442,3 +442,9 @@ VISUAL HOLD · Portrait rail fallback now uses available text space and named re
 ### E6 · 128fe23f9420d6f8584f6261a41af0ff768aa2fe · tree ed1dfe73c84aa7ef6b449ec104322bf48b1bd8b9
 
 21:30 IST check · COPY HOLD. The last writer check filtered out untouched slides and a resume could return success without it. Now recheck the whole draft including completed slides after repair. Equivalent decimal tender figures share a condition check. An advisory reads the final CTA or moving card copy separately from the planned dek. Offline restart and fallback controls held an approval-only or reversed 62.00% claim and accepted zero take-up. Mocked writer and source inputs, no live writer or new reader score. 407 selected tests passed, one absent post skipped. VISUAL HOLD unchanged. Main 12 vs #833 18, inbox #102 open, private access unverified. Next compare corrected endings on fixed art and inspect whole grids for repeated composition.
+
+### E7 · f948f555c5c7272cd9b751a8367b2bd5a9e32ba2 · tree 3dff0db17350ea197e8adaaa3a41c672e2c283e9
+
+P0 · Studio-compare-v3.html local snapshot of #833. Grid, swipe and same-position comparison. Checked all eight positions on 17 grids at 320/390/1200 px including after horizontal scrolling. The four versions of Urban Company S5 stay together. Four viewer tests passed including optional Chromium geometry. Main still 12, #833 and #102 open. No live 18-trial verification.
+
+VISUAL HOLD · Saved UPI S2 bars and S6 timeline explain more than the original sky and pillars. Yes Bank S2 ownership diagram and S7 nomination clauses help, but both posts rely on flat blocks and large type. Airports mixes runway, window crop and numerals. These are saved examples, not E5 replays. COPY HOLD · Both S8s still promise future explanations. Next compare fixed-layout endings using the unresolved NPCI implementation plan and the distinction between nomination rights and independent directors. No new blind scores.
