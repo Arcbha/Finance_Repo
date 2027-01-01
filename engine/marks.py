@@ -131,6 +131,64 @@ def _font(px, weight=800):
 LINE = 820                   # where the limit or price runs when the marks hang under it: the words stand above
 
 
+def fields(names, color, out, held, rest="All others"):
+    """the headline tells what these companies hold together: the picture is that whole. Each company's own colour is as wide as its share and its mark stands in it, equal in size; what is left is everybody else. No rule, no figure"""
+    from PIL import Image, ImageDraw
+    import compose
+    import told_pages
+    k, W, H, top, high = 2, 1080, 1350, 130, 560
+    plan = ((color.get("slides") or {}).get("1") or {}).get("palette") or {}
+    ground = plan.get("ground") or color.get("base") or "#FFFFFF"
+    hues = [colours(color, n, ground) for n in names]
+    if not all(hues) or len(set(hues)) < len(hues):
+        return None
+    parts = told_pages.hundred([held[n] for n in names])
+    im, x = Image.new("RGB", (W * k, H * k), ground), 0
+    d, side = ImageDraw.Draw(im), min(250, *(round(p / 100 * W) - 56 for p in parts[:-1]))
+    if side < 150:                                         # a field too narrow for its mark would make the small one look like less than it is
+        return None
+    for n, hue, p in zip(names, hues, parts):
+        w = round(p / 100 * W)
+        d.rectangle((x * k, top * k, (x + w) * k - 1, (top + high) * k), fill=hue)
+        with Image.open(SHELF / usable(n)["file"]) as icon_:
+            art = icon_.convert("RGBA").resize((side * k, side * k), Image.LANCZOS)
+        base = Image.new("RGBA", art.size, "#FFFFFF")
+        base.alpha_composite(art)
+        mask, r = Image.new("L", art.size, 0), round(side * .22)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, side * k - 1, side * k - 1), r * k, fill=255)
+        ax, ay = x + (w - side) // 2, top + (high - side) // 2
+        d.rounded_rectangle(((ax - 7) * k, (ay - 7) * k, (ax + side + 7) * k, (ay + side + 7) * k), (r + 7) * k, fill="#FFFFFF")          # every mark on the same white tile: one colour over its own field would vanish
+        im.paste(base.convert("RGB"), (ax * k, ay * k), mask)
+        x += w
+    if parts[-1]:
+        rgb = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)]  # noqa: E731
+        pale = "#" + "".join(f"{round(a + (b - a) * .16):02X}" for a, b in zip(rgb(ground), rgb(color.get("type") or "#111111")))
+        d.rectangle((x * k, top * k, W * k, (top + high) * k), fill=pale)
+        words, font = rest.rsplit(" ", 1), _font(36 * k, 700)
+        if W - x >= 170:
+            ink = compose.ink_for(pale, [color.get("type") or "#111111", "#111111"], compose.approved(color), 4.5)
+            for i, w in enumerate(words):
+                d.text(((x + W) // 2 * k, (top + high // 2 - 4 + i * 44) * k), w, font=font, fill=ink, anchor="ms")
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out)
+    return out
+
+
+def held_together(slug, names, head, sources=None):
+    """this option's headline says what two or three companies hold of one whole together, as a figure or as a fraction, and the article gives each one's share → {name: share} or {}"""
+    import deal_words
+    import share_words
+    sources = deal_words.articles(slug) if sources is None else sources
+    two = share_words.pair(sources) if len(names) > 1 else None
+    if not two or {key(n) for n in two["names"]} != {key(n) for n in names}:
+        return {}
+    total = float(two["sum"])
+    told = any(abs(float(v) - total) < .06 for v, *_ in share_words.pcts(head)) or any(low <= total <= high and not change for _, _, low, high, change in share_words.fractions(head))
+    by = {key(n): float(v) for n, v in zip(two["names"], two["parts"])}
+    return {n: by[key(n)] for n in names} if told and total <= 100 else {}
+
+
 def plate(slug, names, color, out, line="", below=None):
     """the cover's picture from the marks themselves, equal in size, on the cover's own ground. line: the limit they all stand above, in its own
     colour; below: the line is a price this company's share closed under, so its mark hangs under it with that close, and the words stand above. A sign
@@ -323,6 +381,14 @@ def cover(slug, reply):
         return out + [f"no real mark on a cover, by the artist's own exception: {why[:160]}"]
     told = lambda x: " ".join(map(str, (x.get("claim") or {}).get("lines") or [])).replace("*", "") if isinstance(x.get("claim"), dict) else ""  # noqa: E731
     o = next((x for x in opts if (x.get("art") or {}).get("marks")), None) or next((x for x in opts if not above(slug, lead) and line_of(slug, lead, told(x))), next((x for x in opts if x.get("id") == "c"), opts[-1]))
+    at = ROOT / "studio/posters" / f"{slug}-cover/assets/marks-cover.png"
+    if (held := held_together(slug, lead, told(o))) and fields(lead, reply.get("color") or {}, at, held, "All other apps" if re.search(r"(?i)\bapps?\b", told(o)) else "All others"):
+        o["art"] = {"src": at.relative_to(ROOT).as_posix(), "marks": lead, "position": "50% 50%"}
+        o["approach"] = "direction"
+        for k in ("inkOn", "motion"):
+            o.pop(k, None)
+        under(o, 740)
+        return out + [f"{o.get('id')}: the cover is what {' and '.join(lead)} hold together, each as wide as its share; no picture is bought for it"]
     two = None if above(slug, lead) else closed_under(slug, lead, told(o))
     said = {"close": "closing price"}
     at = plate(slug, lead, reply.get("color") or {}, ROOT / "studio/posters" / f"{slug}-cover/assets/marks-cover.png", line_of(slug, lead, told(o)),

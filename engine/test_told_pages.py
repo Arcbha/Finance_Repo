@@ -86,12 +86,34 @@ def test_every_length_is_exact_and_every_word_is_the_slides_own(tmp_path):
         if j["job"] in T.MAKE:
             got = T.make(j, n, p["slides"], COLOR, tmp_path)
             assert got.get("html"), (n, got)
-            if j["job"] in ("SHARES", "SUM"):
+            if j["job"] == "SHARES":
                 bars = {float(v): float(w) for v, w in re.findall(r'data-bar="([\d.]+)"[^>]*?width:([\d.]+)px', got["html"])}
-                one = {round((w + (4 if j["job"] == "SUM" else 0)) / v, 1) for v, w in bars.items()}
+                one = {round(w / v, 1) for v, w in bars.items()}
                 assert len(one) == 1, bars
     line = T.make(T.decide("x", p, FACTS, [])[2], 2, p["slides"], COLOR, tmp_path)["html"]
     assert line.count("of UPI transactions") == 1 and "30% limit for each" in line
+
+
+@pytest.mark.parametrize("parts,want", [((44.9, 31.4), [45, 31, 24]), ((33.3, 33.3), [33, 33, 34]), ((0.4, 62.0), [0, 62, 38]), ((60.5, 39.5), [61, 39, 0]), ((50, 50), [50, 50, 0]), ((24.5, 24.5, 24.5), [25, 25, 24, 26])])
+def test_the_hundred_squares_always_make_a_hundred(parts, want):
+    got = T.hundred(parts)
+    assert sum(got) == 100 and all(abs(a - b) < 1 for a, b in zip(got, parts)) and got == want
+
+
+def test_the_sum_is_counted_in_squares(tmp_path):
+    p = post()
+    page = T.make(T.decide("x", p, FACTS, [])[5], 5, p["slides"], COLOR, tmp_path)["html"]
+    assert [page.count(f'<i data-of="{w}"') for w in ("PhonePe", "Google Pay", "All others")] == [45, 31, 24] and "Each square is 1 in every 100, rounded" in page
+    p["slides"][4]["dek"] = "That is about three in every four UPI payments."
+    assert "Each square is 1 in every 100 UPI payments, rounded" in T.make(T.decide("x", p, FACTS, [])[5], 5, p["slides"], COLOR, tmp_path)["html"]
+
+
+def test_what_was_lost_since_the_peak_is_shown_only_where_the_slide_says_it(tmp_path):
+    p = post()
+    page = lambda: T.make(T.decide("x", p, FACTS, [])[5], 5, p["slides"], COLOR, tmp_path)["html"]  # noqa: E731
+    assert "data-was" not in page() and "peak" not in page()
+    p["slides"][4]["dek"] = "That is their two shares added up, down from a peak of 86.45%."
+    assert page().count("data-was") == 10 and "Lost since the peak" in page()          # 76 squares now, 86 then
 
 
 def test_a_company_keeps_its_colour_and_a_missing_mark_its_name(monkeypatch, tmp_path):

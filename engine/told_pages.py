@@ -258,7 +258,8 @@ def job(n, slides, facts, sources=()):
     two = share_words.pair(list(sources))
     if two and two["off"] and share_words.show(two["sum"]) in words(s):
         parts = [(a, float(v), share_words.show(v)) for a, v in zip(two["names"], two["parts"])]
-        return {"job": "SUM", "rows": parts, "total": share_words.show(two["sum"]), "why": "one figure made of two: the two stand in it"}
+        return {"job": "SUM", "rows": parts, "total": share_words.show(two["sum"]), "why": "one figure made of two: the two stand in it",
+                **({"peak": float(two["peak"])} if two.get("peak") and share_words.show(two["peak"]) in words(s) else {})}          # where they once stood, when the slide tells it
     for f in mine:
         m = STAKE.search(f["text"])
         if m and 0 < float(m[1]) < float(m[2]) <= 100 and f"{m[2]}%" in words(s):
@@ -349,21 +350,37 @@ def shares(n, s, N, T, color, j, d):
     return page(n, words_, N, T, inner, labels)
 
 
+def hundred(parts):
+    """shares of one whole as whole squares out of 100 that add up: the largest remainders get the squares left over → [n, ..., rest]"""
+    exact = [*parts, max(0.0, 100 - sum(parts))]
+    got = [int(x) for x in exact]
+    for k in sorted(range(len(exact)), key=lambda k: got[k] - exact[k])[:100 - sum(got)]:
+        got[k] += 1
+    return got
+
+
 def total(n, s, N, T, color, j, d):
-    """the two inside their sum, and the sum inside the whole: one strip from 0 to 100, exact. Their own figures have
-    their home on the slide that compares them, so only the names stand here"""
-    wide, x, strips, tags = 936, 0.0, "", ""
-    for name, v, f in j["rows"]:
-        w = v / 100 * wide
-        fill = ink_of(name, color, T) or open_pages.step(T)
-        strips += f'<i data-of="{html.escape(name, quote=True)}" data-bar="{v:g}" style="position:absolute;left:{x:.1f}px;top:0;bottom:0;width:{w - 4:.1f}px;background:{fill}"></i>'
-        tags += (f'<div style="position:absolute;left:{x:.1f}px;top:0;width:{w - 12:.0f}px">{label(name, 50, T, color, d).replace("font-size:38px", "font-size:34px")}</div>')
-        x += w
+    """the two inside their sum, and the sum inside the whole: a hundred squares in four blocks of 25, so "three in four" can be counted. The slide before compares lengths; this one counts.
+    Their own figures have their home there, so only the names stand here"""
     rest = "All other apps" if re.search(r"(?i)\bapps?\b", words(s)) else "All others"
-    tags += f'<span style="position:absolute;left:{x + 8:.0f}px;top:10px;width:{wide - x - 8:.0f}px;font-size:28px;line-height:1.25;color:{T["soft"]}">{rest}</span>'
-    inner = (f'<div data-inner="sum" style="margin:auto 72px;position:relative;height:390px"><div style="position:relative;height:56px">{tags}</div>'
-             f'<div style="position:relative;height:300px;margin-top:30px;background:{open_pages.mix(T["ground"], T["ink"], .2)}">{strips}</div></div>')
-    return page(n, s, N, T, inner, [rest, *[a for a, _, _ in j["rows"]]])
+    pale, cell, gap, key = open_pages.mix(T["ground"], T["ink"], .2), 38, 5, "Each square is 1 in every 100"
+    if of := re.search(r"(?i)\b(?:one|two|three|four|nine|\d+) (?:in|of|out of) (?:every )?(?:three|four|five|ten|\d+) ((?:[A-Z]{2,} )?[a-z]+s)\b", words(s)):          # what is counted, where the slide itself says so
+        key += f" {of[1]}"
+    key += ", rounded"
+    who = [(name, ink_of(name, color, T) or open_pages.step(T)) for name, _, _ in j["rows"]] + [(rest, pale)]
+    got = hundred([v for _, v, _ in j["rows"]])
+    run, high = [w for w, k in zip(who, got) for _ in range(k)], min(100, round(j.get("peak") or 0))
+    was = range(sum(got[:-1]), high)                       # what the two held at their peak and no longer hold: theirs in outline
+    edge = f"background:transparent;box-shadow:inset 0 0 0 4px {T['ink']}"
+    blocks = "".join('<div style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,%dpx);grid-auto-columns:%dpx;gap:%dpx">%s</div>' % (cell, cell, gap, "".join(
+        f'<i data-of="{html.escape(a, quote=True)}" {"data-was=1 " if i in was else ""}style="{edge if i in was else "background:" + c}"></i>' for i, (a, c) in enumerate(run[b:b + 25], b))) for b in range(0, 100, 25))
+    tags = "".join(label(a, 50, T, color, d).replace("font-size:38px", "font-size:34px") for a, _ in who[:-1])
+    tags += f'<span style="display:flex;align-items:center;gap:14px;font-size:30px;color:{T["soft"]}"><i style="width:34px;height:34px;background:{pale}"></i>{rest}</span>'
+    if len(was):
+        tags += f'<span style="display:flex;align-items:center;gap:14px;font-size:30px;color:{T["soft"]}"><i style="width:34px;height:34px;{edge}"></i>Lost since the peak</span>'
+    inner = (f'<div data-inner="sum" style="margin:auto 72px"><div style="display:flex;flex-wrap:wrap;gap:36px 44px;align-items:center;margin-bottom:38px">{tags}</div>'
+             f'<div style="display:flex;justify-content:space-between">{blocks}</div><p class="g-source" style="margin:30px 0 0;font-size:28px;line-height:1.25;color:{T["soft"]}">{key}</p></div>')
+    return page(n, s, N, T, inner, [rest, key, *(["Lost since the peak"] if len(was) else []), *[a for a, _, _ in j["rows"]]])
 
 
 def dates(n, s, N, T, color, j, d):

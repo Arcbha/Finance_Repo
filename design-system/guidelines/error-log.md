@@ -4690,3 +4690,14 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: "Two apps handled three in four UPI payments" got no mark cover, though the line under it names PhonePe and Google Pay.
 - Cause: only names in the headline itself counted as the cover's subject.
 - Rule: a headline that counts its companies takes them from the line under it, when that names exactly as many and each stands in a confirmed fact; otherwise nobody's mark is used. Check: engine/marks.py `COUNTED`, engine/test_counted_subjects.py. Switch 42.
+
+## E-730 · 2027-01-01 · A share and its sum were the same bar twice
+- Symptom: slide 2 compared two apps in bars and slide 5 added them up in one more bar; "three in four" had to be believed.
+- Cause: one drawing for two questions, how much and how many of all.
+- Rule: a sum of shares is counted in a hundred squares, four blocks of 25, rounded so that they always make a hundred; the exact figure stands in the slide's words. Check: engine/told_pages.py `hundred`, `total`; engine/test_told_pages.py `test_the_hundred_squares_always_make_a_hundred`. Switch 41.
+- Later the same day: the freshness reviewer still found slide 5 a repeat of the cover. Where the slide tells the peak, the squares the companies have lost since then stand in outline, so the page shows a change the cover does not.
+
+## E-731 · 2027-01-01 · Two mark covers, one template
+- Symptom: PhonePe with Google Pay and Yes Bank both had marks, a coloured rule and a label at its right end. "The same skeleton flipped", a blind reviewer said.
+- Cause: the code knew one picture for marks, a line, whatever the headline said.
+- Rule: the headline's own claim chooses the form. What companies hold together is drawn as the whole itself, each colour as wide as its share; a limit or a price stays a line. No rotation and no quota. A field too narrow for its mark, or a missing colour, falls back to the line. Check: engine/marks.py `held_together`, `fields`; engine/test_shared_cover.py. Switch 42.
