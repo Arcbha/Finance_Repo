@@ -39,7 +39,7 @@
    "dek": "At Friday’s close, a US dollar cost ₹93.55.",
    "block": "para",
    "copy": [
-    "The rupee ended weaker than Thursday's close after oil prices rose and the dollar got stronger."
+    "When a dollar costs more rupees, the rupee has weakened."
    ],
    "picture": {
     "subject": "A currency counter at a bank showing stacks of US dollar notes beside Indian rupee notes",
@@ -47,7 +47,7 @@
     "why": "Shows the exchange rate as the real thing a reader would hand over at a counter",
     "medium": "photographic"
    },
-   "heading": "Example: the price of a US dollar",
+   "heading": "A US dollar cost more rupees on Friday",
    "fact": "F01 | The Indian rupee closed at 93.55 per dollar on Friday 1 January 2027, down 0.1% from its previous closing level. | Indian retail investors tracking the rupee | S01 | — | OK · values -0.1% 0.1% 01 1 2027 93.55 −0.1%",
    "slot": "data",
    "kind": "number",
@@ -57,7 +57,7 @@
    "layout": "statement",
    "medium": "photo",
    "lockedCopy": {
-    "heading": "Example: the price of a US dollar",
+    "heading": "A US dollar cost more rupees on Friday",
     "dek": "At Friday’s close, a US dollar cost ₹93.55."
    },
    "blockFixed": true,
@@ -206,10 +206,10 @@
    "cite": "F08",
    "who": "Indian retail investors tracking the rupee",
    "whoTold": true,
-   "dek": "Overseas buyers can swap dollars for rupees. Traders say steady inflows could ease pressure on the currency.",
+   "dek": "Overseas investors swap dollars for rupees to buy Indian shares.",
    "block": "para",
    "copy": [
-    "Traders said durable foreign portfolio inflows would be key to limiting pressure on the rupee and preventing depreciation expectations from building up again."
+    "Traders say lasting foreign inflows are key to limiting pressure on the rupee."
    ],
    "picture": {
     "subject": "A foreign exchange dealer’s desk with a trading screen showing currency pairs",
@@ -227,7 +227,7 @@
    "medium": "chart",
    "lockedCopy": {
     "heading": "Traders see overseas buying supporting the Indian rupee",
-    "dek": "Overseas buyers can swap dollars for rupees. Traders say steady inflows could ease pressure on the currency."
+    "dek": "Overseas investors swap dollars for rupees to buy Indian shares."
    },
    "blockFixed": true,
    "kicker": "Steady inflows",
@@ -330,7 +330,7 @@
    "blockFixed": true,
    "kicker": "Reserves watch",
    "copy": [
-    "The data lands later on Friday, 1 January."
+    "The next figures were due later on Friday, 1 January."
    ],
    "art": "Rows of gold bars on steel shelves inside a dim bank vault, cool overhead light reflecting off the metal, heavy vault door partly open in the background. No readable text, no numbers, no names, no logos.",
    "motif": "stacks of banknotes",

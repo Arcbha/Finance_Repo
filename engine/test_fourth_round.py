@@ -150,6 +150,8 @@ def test_a_two_row_table_changes_its_look_while_the_ruled_one_rests(monkeypatch)
     assert "g-rows" in compose.block(s, {}) and "g-rows" in compose.block({**s, "rows": s["rows"] * 2}, {"tiles": True})
     tiles = compose.block(s, {"tiles": True})
     assert "g-tiles" in tiles and "g-rows" not in tiles and tiles.count("<div>") == 2 and "new shares" in tiles
+    one = compose.block({"block": "rows", "rows": [{"name": "Revenue from operations, September quarter", "value": "₹142.14 crore", "change": "vs ₹121.72 crore a year earlier"}]}, {})
+    assert "g-tiles" in one                                                               # E-731: squeezed to four lines in a table
     for name, rests in (("two-row data list with labels, large rupee values and thin rules", True), ("painted crown held between two hands", False)):
         compose.table_rests.cache_clear()
         monkeypatch.setattr(sameness, "ledger", lambda n=name: {"elements": {"E1": {"name": n}}, "posts": {}})
@@ -164,3 +166,26 @@ def test_the_footers_declared_ground_reads_with_its_ink():
     import autofix, compose
     ink, ground, score = autofix.best_ink(np.tile([150, 110, 110], (50, 1)).astype(float), ["#000000", "#FFFFFF", "#6E5A5A", "#C08A8A"])
     assert score >= 3 and compose.contrast(ink, ground) >= 4.5
+
+
+def test_a_growth_rate_its_own_figures_deny_goes():
+    """E-732: 13.23% was the rise on the quarter before, printed beside last year's figure"""
+    import claims, fact_pack as fp
+    said = "Syncom revenue from operations rose 13.23% year-on-year to ₹142.14 crore in Q2FY27, compared with ₹121.72 crore in the corresponding quarter."
+    assert fp.grown(said)[0] == "Syncom revenue from operations rose to ₹142.14 crore in Q2FY27, compared with ₹121.72 crore in the corresponding quarter."
+    for right in ("Net profit rose 60.54% year-on-year to ₹26.65 crore in Q2FY27, against ₹16.60 crore in Q2FY26.", "Profit fell 20% to ₹8 crore from ₹10 crore.",
+                  "Sales jumped nearly 17% to ₹142.14 crore from ₹121.72 crore.", "Profit rose 10% to ₹8 crore from ₹10 lakh."):
+        assert fp.grown(right) == (right, "")
+    src = ["The net profit rose 60.54% year-on-year to ₹26.65 crore during the quarter, against ₹16.60 crore in Q2FY26. The September quarter of FY27 was strong."]
+    assert claims.quarter("Net profit rose to ₹26.65 crore in Q2FY27, against ₹16.60 crore in Q2FY26.", src) == []
+
+
+def test_operating_profit_is_no_company():
+    """E-732: "Operating profit also rose …" made "Operating" the company the next sentences were about, and three true facts were dropped"""
+    import fig_meaning as fm
+    src = ("# Syncom Formulations shares jump 10%.\nSyncom Formulations reported better results. The company's net profit rose to ₹26.65 crore. Operating profit also registered "
+           "a strong improvement, increasing 73.53% to ₹31.93 crore from ₹18.40 crore. The improvement came with an expansion in net profit margin to 18.7% from 13.6%. "
+           "Syncom Formulations had touched a high of ₹32.60.")
+    assert fm.backs("Syncom Formulations operating profit increased 73.53% to ₹31.93 crore from ₹18.40 crore.", src)
+    assert fm.backs("Syncom Formulations net profit margin expanded to 18.7% from 13.6%.", src)
+    assert not fm.backs("Syncom Formulations operating profit decreased 73.53% to ₹31.93 crore.", src)

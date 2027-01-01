@@ -88,13 +88,13 @@
   {
    "type": "clip",
    "component": "REHOOK 1",
-   "cite": "F01",
+   "cite": "F03",
    "who": "its shareholders",
-   "dek": "Its shareholders saw their holdings recover some value after two sessions of losses.",
+   "dek": "It reached ₹26.65 crore in the September quarter of FY27, against ₹16.60 crore a year earlier.",
    "block": "para",
    "copy": [
-    "A sharp rebound followed a two-session losing streak.",
-    "Shareholders' holdings were worth more during the session."
+    "Net profit is what remains after all costs.",
+    "Its shareholders own that profit."
    ],
    "picture": {
     "subject": "a pharma packing hall with boxes on a conveyor",
@@ -102,21 +102,20 @@
     "why": "It shows the company's own pharmaceutical operation, which is what shareholders own a share of.",
     "medium": "digital collage, deep teal ground with warm amber light, flat graphic shadows, no lettering"
    },
-   "heading": "Syncom Formulations (India) shares surged during Friday trade",
-   "fact": "F01 | Syncom Formulations (India) shares surged nearly 10% in intraday trade on 1 January 2027, touching a high of ₹31.68 apiece. | Retail investors tracking the small-cap pharma stock | S01 | — | OK · values +10% 01 1 10% 2027 ₹31.68 2 27",
+   "heading": "Syncom Formulations (India) net profit rose 60.54%",
+   "fact": "F03 | Syncom Formulations (India) net profit rose 60.54% year-on-year to ₹26.65 crore in Q2FY27, against ₹16.60 crore in Q2FY26. | Investors in Syncom Formulations (India) | S01 | — | OK",
    "slot": "signature-follow",
    "follow": "Follow The Rupee Magazine to connect pharma earnings with share prices.",
    "line": "Follow The Rupee Magazine",
    "kind": "sentence",
-   "openLine": "The earnings give you a reason buyers may have returned.",
    "pays": "Shows the price direction before Friday’s rebound.",
    "artFact": "A spring released after being pressed down: Makes the reversal after consecutive losses easy to picture.",
    "textOn": "plate",
    "layout": "diagonal",
    "medium": "3d",
    "lockedCopy": {
-    "heading": "Syncom Formulations (India) shares surged during Friday trade",
-    "dek": "Its shareholders saw their holdings recover some value after two sessions of losses."
+    "heading": "Syncom Formulations (India) net profit rose 60.54%",
+    "dek": "It reached ₹26.65 crore in the September quarter of FY27, against ₹16.60 crore a year earlier."
    },
    "blockFixed": true,
    "kicker": "Holdings recover",
@@ -158,13 +157,18 @@
    "cite": "F02",
    "who": "its shareholders",
    "whoTold": true,
-   "dek": "Sales rose 13.23% year on year in the September quarter of FY27. Sales alone don’t tell you whether profitability improved.",
+   "dek": "The medicine maker sold more than a year earlier, over three months and over six.",
    "block": "rows",
    "rows": [
     {
-     "name": "Revenue from operations, September quarter of FY27",
+     "name": "September quarter of FY27",
      "value": "₹142.14 crore",
      "change": "vs ₹121.72 crore a year earlier"
+    },
+    {
+     "name": "First half of FY27",
+     "value": "₹267.67 crore",
+     "change": "vs ₹238.62 crore a year earlier"
     }
    ],
    "picture": {
@@ -174,16 +178,15 @@
     "medium": "digital collage, deep teal ground with warm amber light, flat graphic shadows, no lettering"
    },
    "heading": "Syncom Formulations (India) lifts operating revenue",
-   "fact": "F02 | Syncom Formulations (India) revenue from operations rose 13.23% year-on-year to ₹142.14 crore in Q2FY27, compared with ₹121.72 crore in the corresponding quarter of the previous financial year. | Investors in Syncom Formulations (India) | S01 | — | OK · values +13.23% 01 02 1 13.23% 2 27 ₹121.72 ₹142.14",
+   "fact": "F02 | Syncom Formulations (India) revenue from operations rose to ₹142.14 crore in Q2FY27, compared with ₹121.72 crore in the corresponding quarter of the previous financial year. Syncom Formulations (India) consolidated revenue from operations for the first half of FY27 stood at ₹267.67 crore, compared with ₹238.62 crore in the corresponding period last year. | Investors in Syncom Formulations (India) | S01 | — | OK",
    "kind": "chart",
-   "openLine": "Sales alone don’t tell you whether profitability improved.",
    "pays": "Shows the sales growth behind the stronger earnings.",
    "artFact": "Unmarked blister packs moving along a medicine packaging line: Connects operating revenue to the company’s regular business.",
    "layout": "magazine-columns",
    "medium": "photo",
    "lockedCopy": {
     "heading": "Syncom Formulations (India) lifts operating revenue",
-    "dek": "Sales rose 13.23% year on year in the September quarter of FY27. Sales alone don’t tell you whether profitability improved."
+    "dek": "The medicine maker sold more than a year earlier, over three months and over six."
    },
    "blockFixed": true,
    "kicker": "September quarter sales",
@@ -212,14 +215,13 @@
   {
    "type": "clip",
    "component": "BODY 2",
-   "cite": "F09",
+   "cite": "F05",
    "who": "its shareholders",
    "whoTold": true,
-   "dek": "The September results showed the business became more profitable as sales grew.",
+   "dek": "Its net profit margin rose to 18.7% in the September quarter, from 13.6% a year earlier.",
    "block": "para",
    "copy": [
-    "The company reported growth in revenue and profitability in the September quarter of FY27.",
-    "The company's results were consolidated."
+    "Net profit margin is the share of sales left as profit after all costs."
    ],
    "picture": {
     "subject": "a pharma factory floor with two operators at a filling machine",
@@ -227,17 +229,16 @@
     "why": "It shows the September quarter's sales and profit being made, in the plant that produced them.",
     "medium": "digital collage, deep teal ground with warm amber light, flat graphic shadows, no lettering"
    },
-   "heading": "Syncom Formulations (India) improves profitability",
-   "fact": "F09 | Syncom Formulations reported a healthy improvement in its financial performance during the September quarter of FY27, with growth in revenue and profitability. | | S01 | — | OK · values 01 09 1 27 9",
+   "heading": "Syncom Formulations (India) keeps more of each sale",
+   "fact": "F05 | Syncom Formulations (India) net profit margin expanded to 18.7% in Q2FY27 from 13.6% in the corresponding quarter last year. | Investors in Syncom Formulations (India) | S01 | — | OK",
    "kind": "answer",
-   "openLine": "Even then, a stock can stay below its earlier peak.",
    "pays": "Confirms that profitability improved alongside sales.",
    "artFact": "Generic medicines in plain cartons ready for dispatch: Keeps the earnings discussion tied to the medicine business.",
    "layout": "centered-poster",
    "medium": "photo",
    "lockedCopy": {
-    "heading": "Syncom Formulations (India) improves profitability",
-    "dek": "The September results showed the business became more profitable as sales grew."
+    "heading": "Syncom Formulations (India) keeps more of each sale",
+    "dek": "Its net profit margin rose to 18.7% in the September quarter, from 13.6% a year earlier."
    },
    "blockFixed": true,
    "kicker": "Profit lifted",
@@ -268,11 +269,10 @@
    "cite": "F07",
    "who": "its shareholders",
    "whoTold": true,
-   "dek": "Strong buying took the stock to a 52-week high on 29 December 2026.",
+   "dek": "That 52-week high came on 29 December 2026, three days before Friday’s jump.",
    "block": "para",
    "copy": [
-    "That was the stock's highest level in 52 weeks.",
-    "Strong buying interest pushed the small-cap pharma stock to that high."
+    "A 52-week high is the top price a stock reached in the past year."
    ],
    "picture": {
     "subject": "a pharma warehouse aisle stacked with medicine cartons",
@@ -289,7 +289,7 @@
    "medium": "chart",
    "lockedCopy": {
     "heading": "Syncom Formulations (India) hit ₹32.60 in December",
-    "dek": "Strong buying took the stock to a 52-week high on 29 December 2026."
+    "dek": "That 52-week high came on 29 December 2026, three days before Friday’s jump."
    },
    "blockFixed": true,
    "kicker": "December peak",
@@ -320,10 +320,10 @@
    "cite": "F08",
    "who": "its shareholders",
    "whoTold": true,
-   "dek": "The next results will show whether profitability kept improving.",
+   "dek": "The next results will show whether profit keeps growing.",
    "block": "para",
    "copy": [
-    "The stock gained more than 100% over the preceding year, making it a multibagger."
+    "The stock gained more than 100% over that year."
    ],
    "picture": {
     "subject": "a finished generic medicine bottle coming off a filling line",
@@ -340,7 +340,7 @@
    "medium": "chart",
    "lockedCopy": {
     "heading": "Syncom Formulations (India) more than doubled over the preceding year",
-    "dek": "The next results will show whether profitability kept improving."
+    "dek": "The next results will show whether profit keeps growing."
    },
    "blockFixed": true,
    "kicker": "Year of gains",

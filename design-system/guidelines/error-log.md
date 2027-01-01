@@ -4260,3 +4260,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2027-01-02-v2's cover had a dark "Swipe →" at 3.02:1 on pink cloth when it was set, 2.97:1 when it was judged; the repair chose black and declared a dark ground beside it, so it was taken back.
 - Rule: the footer's ink is taken with room to spare (3.45:1 before 3:1) and left off below 3.3:1; the declared ground both describes the pixels and reads with the ink.
 - Check: engine/test_fourth_round.py.
+
+## E-731 · 2027-01-01 · A one-row table squeezed its label to four lines
+- Symptom: evening-2027-01-02-v9 stopped at its render on "Paragraphs": one row with a long third cell left the label a 240 px column.
+- Rule: one row, or two with a long third cell, stands as name, figure and note one under the other (`.g-tiles`).
+- Check: engine/test_fourth_round.py.
+
+## E-732 · 2027-01-01 · A growth rate that its own two figures deny, and true profit facts dropped
+- Symptom: evening-2027-01-02-v9 printed "Sales rose 13.23% year on year" beside ₹142.14 crore against ₹121.72 crore, a rise of 16.8%: the article had mixed in the rise on the quarter before. Its true net profit, operating profit and margin were dropped, because "Operating profit …" read as a company named Operating and "during the quarter" as last year's quarter, so the slides had little to say.
+- Rule: `fact_pack.grown` takes a rate off a fact whose two amounts deny it, and keeps the amounts; "Operating", "Gross", "Consolidated" and "Standalone" name nobody; "during the quarter" is never the other quarter of its sentence.
+- Check: engine/test_fourth_round.py.

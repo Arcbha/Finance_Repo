@@ -873,6 +873,10 @@ def one_quarter(a, b):
     return a[0][:1] != "H" and b[0][:1] != "H" and not apart and bool({m for m, _ in a[1]} & {m for m, _ in b[1]})
 
 
+# "₹26.65 crore during the quarter, against ₹16.60 crore in Q2FY26": the first figure is not the quarter before's (E-732)
+THIS_QUARTER = re.compile(r"(?i)\b(?:during|in|for) (?:the|this|that) (?:reporting |reported )?quarter\b(?! (?:of|ended|ending))")
+
+
 def quarter(text, refs):
     """a figure told for another quarter than its source gives it: "₹120 crore in the third quarter" for the second. Quarters and years
     were taken off before figures were compared, so any quarter passed (E-298). The figure's own clause speaks first, then its sentence
@@ -885,7 +889,7 @@ def quarter(text, refs):
             for f in fig_meaning.read(sent, NOT_FIGURES):
                 if f["unit"] or f["cur"]:
                     before = OTHER_TIME.search(f["clause"]) and f["unit"] != "%"
-                    yield f, None if before else quarters(f["clause"]) or (whole if len(whole) == 1 else [])
+                    yield f, None if before else quarters(f["clause"]) or (whole if len(whole) == 1 and not THIS_QUARTER.search(f["clause"]) else [])
 
     theirs = [x for t in refs for x in told(bare(t))]
     known = [q for t in refs for q in quarters(bare(t))]

@@ -163,10 +163,14 @@ def table_rests(slug):
 
 def block(s, T):
     b = s.get("block")
-    if b == "rows" and (T or {}).get("tiles") and len(s.get("rows") or []) == 2 and all(len(re.sub(r"[*^_]", "", str(r.get("value", "")))) <= 18 for r in s["rows"]):
+    plain = lambda r, k: re.sub(r"[*^_]", "", str(r.get(k) or ""))  # noqa: E731
+    rows = (s.get("rows") or []) if b == "rows" else []
+    # one row is no table, and a long third cell squeezes the name to four lines (evening-2027-01-02-v9, E-731): name, figure, note one under the other
+    tight = len(rows) == 1 or len(rows) == 2 and ((T or {}).get("tiles") or any(len(plain(r, "change")) > 24 for r in rows))
+    if tight and all(len(plain(r, "value")) <= 18 for r in rows):
         return '<div class="g-body g-tiles">' + "".join(
             f'<div><span>{mk(r.get("name", ""), T)}</span><span class="v">{mk(r.get("value", ""), T)}</span>'
-            + (f'<span class="c">{mk(r["change"], T)}</span>' if r.get("change") else "") + "</div>" for r in s["rows"]) + "</div>"
+            + (f'<span class="c">{mk(r["change"], T)}</span>' if r.get("change") else "") + "</div>" for r in rows) + "</div>"
     if b == "rows":
         return '<div class="g-body g-rows">' + "".join(
             f'<div><span>{mk(r.get("name", ""), T)}</span><span class="v">{mk(r.get("value", ""), T)}</span>'

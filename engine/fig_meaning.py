@@ -14,13 +14,13 @@ from functools import lru_cache
 FIG = re.compile(r"([+\-−–]?)\s?([₹$€£]?)\s?(\d[\d,]*(?:\.\d+)?)\s?(%|bps|cr\b|crore|lakh|bn\b|billion|mn\b|million|x\b|pts|points|"
                  r"tn\b|trillion)?", re.I)
 UP = re.compile(r"\b(rose|risen|grew|grown|rise|rises|rising|up|gain|gains|gained|gaining|higher|jump|jumped|jumps|surge|surged|surges|climb|climbed|"
-                r"climbs|rally|rallied|rallies|advance|advanced|soar|soared|added|stronger|strengthened|beat|increase|increased)\b", re.I)
+                r"climbs|rally|rallied|rallies|advance|advanced|soar|soared|added|stronger|strengthened|beat|increase|increased|increasing)\b", re.I)
 DOWN = re.compile(r"\b(fell|fallen|fall|falls|falling|down|drop|dropped|drops|lower|decline|declined|declines|slump|slumped|slid|slide|"
-                  r"lose|lost|loses|losing|sank|sink|plunge|plunged|tumble|tumbled|shed|weaker|weakened|cut|decrease|decreased|"
+                  r"lose|lost|loses|losing|sank|sink|plunge|plunged|tumble|tumbled|shed|weaker|weakened|cut|decrease|decreased|decreasing|declining|"
                   r"crash|crashed|dipped|dip)\b", re.I)
 NEG = re.compile(r"\b(not|no|never|without)\b|n't", re.I)
 CLAUSE = re.compile(r"(?<=[.!?;])\s+|\n|,\s|\s[—–]\s|\s(?:and|but|while|whereas|after|before|(?<!much )(?<!many )(?<!high )(?<!low )as(?! (?:much|many|high|low|of)\b)|vs\.?|versus|despite|though|although|even as)\s", re.I)
-NOT_NAME = {"The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "That", "These", "Those", "Shares", "Stocks", "Stock",
+NOT_NAME = {"Operating", "Gross", "Consolidated", "Standalone", "Profitability", "Margins", "The", "A", "An", "For", "In", "On", "At", "Its", "It", "This", "That", "These", "Those", "Shares", "Stocks", "Stock",
             "Share", "Index", "Its", "Their", "Your", "You", "We", "Our", "What", "Why", "How", "When", "If", "So", "Then", "Up",
             "Down", "After", "Before", "Over", "Under", "From", "To", "Of", "By", "With", "Today", "Yesterday", "Tomorrow",
             "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Fiscal", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Jan", "Feb", "Mar", "Apr", "May",
