@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T06:11:29+00:00",
+ "at": "2027-01-01T06:22:16+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -12,17 +12,17 @@
   "repeats": 0
  },
  "now": {
-  "in_a_row": 2,
-  "certified": 2,
-  "attempts": 6,
-  "tokens_per_post": 90608,
-  "usd_per_post": 0.2049,
-  "reader_lowest": 5,
+  "in_a_row": 0,
+  "certified": 0,
+  "attempts": 0,
+  "tokens_per_post": null,
+  "usd_per_post": null,
+  "reader_lowest": null,
   "repeats": 0,
   "passed": false
  },
  "all": {
-  "stories": 12,
+  "stories": 17,
   "certified": 9,
   "attempts": 45,
   "tokens_per_post": 146274,
@@ -160,6 +160,61 @@
    "tokens": 99822,
    "usd": 0.2054,
    "reader": 5,
+   "repeats": 0,
+   "why": ""
+  },
+  {
+   "slug": "evening-2027-01-01-v2",
+   "title": "India's record year for IPOs",
+   "state": "queued",
+   "attempts": 0,
+   "tokens": 0,
+   "usd": 0,
+   "reader": null,
+   "repeats": 0,
+   "why": ""
+  },
+  {
+   "slug": "evening-2027-01-01-v3",
+   "title": "Sebi overhauls SME IPO rules",
+   "state": "queued",
+   "attempts": 0,
+   "tokens": 0,
+   "usd": 0,
+   "reader": null,
+   "repeats": 0,
+   "why": ""
+  },
+  {
+   "slug": "evening-2027-01-01-v5",
+   "title": "Indian bonds' worst year since 2022",
+   "state": "queued",
+   "attempts": 0,
+   "tokens": 0,
+   "usd": 0,
+   "reader": null,
+   "repeats": 0,
+   "why": ""
+  },
+  {
+   "slug": "evening-2027-01-01-v6",
+   "title": "Nifty ends its ten-year winning streak",
+   "state": "queued",
+   "attempts": 0,
+   "tokens": 0,
+   "usd": 0,
+   "reader": null,
+   "repeats": 0,
+   "why": ""
+  },
+  {
+   "slug": "evening-2027-01-01-v7",
+   "title": "Cars, whisky and wine get cheaper under three trade pacts",
+   "state": "queued",
+   "attempts": 0,
+   "tokens": 0,
+   "usd": 0,
+   "reader": null,
    "repeats": 0,
    "why": ""
   }
