@@ -1,0 +1,164 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The barrier lifts",
+   "idea": "A customs officer raises a big striped boom for a porter's trolley loaded with whisky, wine and a small car. The barrier is the duty: it still stands, but it has eased.",
+   "beats": "Read the cut and the rate, see the boom lifting over the three goods, then find the old rate and the other goods in the foot line.",
+   "alt": "Illustration on a pink ground: a customs officer in blue lifts a striped barrier above a luggage trolley carrying a large amber whisky bottle, a wine bottle and a small car.",
+   "art": {
+    "prompt": "Contemporary editorial illustration, large simple rounded shapes, thin confident ink contours, flat gouache colour with light paper grain. On a completely flat soft pink background, a friendly Indian customs officer in a plain customs-blue uniform and cap stands at the left beside a sturdy barrier post, one hand on the counterweight of a very large thick boom striped in blue and off-white. The boom rises gently from the post at the left towards the right edge and spans most of the frame width. Under the raised boom stands one wide luggage trolley carrying three oversized goods: a big square amber whisky bottle with a blank label, a plum-coloured wine bottle with a blank label, and one small rounded off-white car with nobody inside. All figures and objects sit between 34 percent and 80 percent of the image height. The top 32 percent and the bottom 18 percent are empty flat pink with no objects, no shadow and no horizon line. Even daylight, clear silhouettes, no text, no letters, no logos",
+    "ref": [
+     "studio/editor-assets/evening-2027-01-01-v7/taste-20261130-173110-shots-13-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "1 January · Evening",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 319,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "India *cuts* Scotch",
+     "duty to 71.1%"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 900,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "The import tax was 75%. Some cars",
+     "and wines get lower rates too."
+    ],
+    "x": 60,
+    "y": 1130,
+    "w": 780,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat gouache editorial illustration with thin ink contours",
+     "kept": "One large, simple gesture on a single flat colour field, with plenty of empty space",
+     "fresh": "A customs barrier as the main shape, with the claim above the picture and the dek below it"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-10",
+      "20261128-191440-shots-17",
+      "20261128-191440-shots-42",
+      "20261128-191440-shots-43",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-05",
+      "20261130-173110-shots-13"
+     ],
+     "chose": null,
+     "why": "No offered picture shows customs, a barrier, spirits or an import. The tin and the hot dog carry their own lettering and would point to the wrong product, so a new picture tells the news more clearly.",
+     "taste": {
+      "from": "20261130-173110-shots-13",
+      "took": "The oversized simple hand-and-object shapes, the thin contour and the calm flat ground"
+     }
+    }
+   },
+   "motion": {
+    "action": "The big striped boom dips slowly a few degrees on its post and rises back to where it began, in one slow, steady repeating movement.",
+    "still": "The officer's body, the trolley and its goods, the pink ground and all text fields stay still."
+   },
+   "echo": {
+    "element": "The luggage trolley with the amber whisky bottle",
+    "s3": "Seen from behind, the trolley stands at a farm storehouse, its whisky bottle beside stacked grain sacks."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The snipped tag",
+   "idea": "A real unlabelled whisky bottle wears an oversized blank price tag with one corner cleanly cut away. The missing piece is the small cut in duty.",
+   "beats": "Read the cut down the left column, see the bottle and its clipped tag at right, then learn the old rate in the dek.",
+   "alt": "Studio photograph on a pink backdrop: a tall amber whisky bottle with a very large blank paper tag hanging from its neck, one lower corner of the tag cut off.",
+   "art": {
+    "prompt": "Real studio still-life photograph, vertical frame, seamless soft pink backdrop that continues as the floor. At the right side stands one tall clear glass whisky bottle filled with glowing amber liquid, no label, plain stopper. From its neck, on a thick customs-blue cord, hangs one enormous blank off-white paper price tag, almost as tall as the bottle's body, hanging in front of it with amber glass visible on both sides. The lower corner of the tag has been cut away in one clean straight diagonal snip. Bottle and tag fill the right 35 percent of the frame, from 14 percent down to 92 percent of its height. The left 62 percent is completely empty smooth pink backdrop with no objects and no hard shadow. Large soft daylight from the left, crisp paper fibre and glass detail, shadow falling to the right, no text, no letters, no logos",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "1 January · Evening",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 319,
+    "ink": "black"
+   },
+   "claim": {
+    "lines": [
+     "India *cuts*",
+     "Scotch",
+     "duty",
+     "to 71.1%"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 620,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "The import tax",
+     "was 75%. Some cars",
+     "and wines get",
+     "lower rates too."
+    ],
+    "x": 60,
+    "y": 726,
+    "w": 460,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph",
+     "kept": "One amber drink as the hero on a single flat colour field",
+     "fresh": "An oversized clipped price tag, with the words in one tall left column"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-17",
+      "20261130-173110-shots-04",
+      "20261130-173110-shots-13"
+     ],
+     "chose": null,
+     "why": "The offered pictures have no unbranded spirit bottle or price tag, and the product pictures among them carry their own lettering.",
+     "taste": {
+      "from": "20261128-191440-shots-23",
+      "took": "The glowing amber drink set alone against one flat, warm colour"
+     }
+    }
+   },
+   "motion": {
+    "action": "The enormous paper tag sways slowly a few degrees on its cord and eases back to rest, in one slow, steady repeating movement.",
+    "still": "The bottle, its liquid, the pink backdrop and all text fields stay still."
+   },
+   "echo": {
+    "element": "The oversized blank price tag",
+    "s3": "The tag lies cut in two; the larger piece rests on an open sack of wheat."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a shows customs, the easing and all three kinds of goods in one glance, so it carries the whole story. Its boom is large, has one simple movement and sits clear of the words. Option c is cleaner but speaks mainly about whisky."
+}

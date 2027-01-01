@@ -1,0 +1,153 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "Import duty steps down on 1 January 2027: Scotch and other listed spirits go from 75% to 71.1%. A modest, good-humoured easing, so the light is bright and clean, not triumphant.",
+  "news": "India-UK, India-Australia and New Zealand items: spirits 71.1%, in-quota cars 40%, wine from $15 at 45%, Manuka honey 42%.",
+  "brand": "The editor's taste sheet: one big, simple shape on a flat colour field (20261130-173110-shots-13) and an amber drink on a single warm ground (20261128-191440-shots-23).",
+  "sector": "Amber is whisky and honey, plum is wine. Both are object paint only, never type.",
+  "moment": "New Year's Day evening without dusk: an even pink field and soft daylight.",
+  "hook_word": "'cuts' in customs blue on pink, about 5.7:1; the rest of the claim in ink, about 10:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0003",
+   "p0011"
+  ],
+  "how": "p0003: its pink is greyed and softened to F7BCD0 for the cover field, and its light blue is thinned to E3F0FA for inner grounds. p0011: its ochre is warmed to D98A2B for whisky and honey, and its deep red is turned to plum 7A2142 for wine. Customs blue 17458F and ink 1C1B3A are new."
+ },
+ "theme": "duty-free-pink-customs-blue",
+ "accent": "#D98A2B",
+ "accent_text": "#17458F",
+ "accent_hi": "#2F66C4",
+ "counter": "#7A2142",
+ "counter_text": "#7A2142",
+ "counter_hi": "#9A3158",
+ "gain": "#0B6B50",
+ "loss": "#A3263A",
+ "ground": [
+  "#FBFAFC",
+  "#FCE4EC",
+  "#E3F0FA"
+ ],
+ "base": "#FBFAFC",
+ "type": "#1C1B3A",
+ "type_soft": "#4A4A6A",
+ "scrim": "rgba(251,250,252,0.92)",
+ "hairline": "rgba(28,27,58,0.16)",
+ "roles": {
+  "pink": {
+   "hex": "#F7BCD0",
+   "role": "Cover FIELD for both options; carries ink and customs-blue type."
+  },
+  "customs_blue": {
+   "hex": "#17458F",
+   "role": "The tension word, key rates as text, the officer's uniform and the boom's stripes."
+  },
+  "amber": {
+   "hex": "#D98A2B",
+   "role": "OBJECT paint only: whisky and honey."
+  },
+  "plum": {
+   "hex": "#7A2142",
+   "role": "Wine as object paint; the second text accent on pale grounds."
+  },
+  "blush": {
+   "hex": "#FCE4EC",
+   "role": "Inner ground that carries the cover field through the series."
+  },
+  "pale_sky": {
+   "hex": "#E3F0FA",
+   "role": "Inner ground for the car and quota slides."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#1C1B3A",
+  "wordmark": "#1C1B3A",
+  "date": "#1C1B3A",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FBFAFC",
+   "#E3F0FA"
+  ],
+  "type": "#1C1B3A",
+  "type_soft": "#4A4A6A",
+  "accent_role": "17458F for the new, lower duty rates",
+  "counter_role": "7A2142 for the extra levy and for limits such as quotas",
+  "hairline": "rgba(28,27,58,0.16)"
+ },
+ "seedream": "Contemporary editorial illustration, large simple rounded shapes, confident thin ink contours, flat gouache colour with light paper grain, flat soft pink background #F7BCD0, customs blue #17458F, amber #D98A2B, plum #7A2142 and off-white, even daylight, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless soft pink backdrop #F7BCD0, large soft daylight from the left, crisp glass and paper texture, gentle natural shadow, amber liquid as the only saturated colour, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#F7BCD0",
+    "accent": "#17458F"
+   },
+   "note": "Both covers: pink field, ink type, blue tension word; amber lives only in the whisky."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBFAFC",
+    "accent": "#17458F"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FCE4EC",
+    "accent": "#7A2142"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E3F0FA",
+    "accent": "#17458F"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FCE4EC",
+    "accent": "#7A2142"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E3F0FA",
+    "accent": "#17458F"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FBFAFC",
+    "accent": "#17458F"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#FCE4EC",
+    "accent": "#17458F"
+   }
+  }
+ },
+ "rhythm": "1 pink · 2 paper · 3 blush · 4 pale sky · 5 blush · 6 pale sky · 7 paper · 8 blush",
+ "rejected": "Salmon, teal, periwinkle and the two greens rest as recent cover grounds; butter yellow rests after the Nifty post. Crimson, orange-red and magenta rest as hook-word colours. Whisky brown and cream grounds are refused as earth tones.",
+ "approved": [
+  "#1C1B3A",
+  "#4A4A6A",
+  "#F7BCD0",
+  "#FBFAFC",
+  "#FCE4EC",
+  "#E3F0FA",
+  "#17458F",
+  "#2F66C4",
+  "#D98A2B",
+  "#7A2142",
+  "#9A3158",
+  "#0B6B50",
+  "#A3263A"
+ ],
+ "madeBy": "creative-director"
+}

@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 5 as written: {\"kicker\": \"Wine duty\", \"heading\": \"Eligible Australian wine from $15 gets 45% duty\", \"dek\": \"The India–Australia trade deal sorts bottles by price. For petrol and diesel cars, the annual cap itself can change.\", \"rows\": [{\"name\": \"$5 to under $15\", \"value\": \"70%\", \"change\": \"from 75%\"}, {\"name\": \"At $15 or more\", \"value\": \"45%\", \"change\": \"from 50%\"}, {\"name\": \"Why now\", \"value\": \"Sixth tranche\", \"change\": \"India-Australia ECTA\"}]}",
-    "3 DeepSeek call(s), 8109 in / 3196 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 2: figure(s) ['23.7', '47.4'] are not in this slide's fact rows · rows: “goods” where its source says “Importers” · leave 47.4 % out of the body: slide 3 is the slide that tells it · 71.1 % appears in both ‘India cuts select spirits duty to 71.1%’ and ‘Combined duty 75% before to 71.1%’; slide 3: 47.4 % appears in both ‘The extra levy on select spirits is 47.4%’ and ‘Farm levy 47.4% Agriculture Infrastructure a’ · 47.4 % already said on slide 2 — give it one home and say something new; slide 5: 50 % already said on slide 4 — give it one home and say something new · 75 % already said on slide 2 — give it one home and say something new · 45 % appears in both ‘Eligible Australian wine from $15 gets 45% d’ and ‘At $15 or more 45% from 50%’"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 68.7,
-      "rc": 3
+      "seconds": 2.0,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/facts.json": "a40803801ede8eb687b380eb4e68b7820ee17bada592aed560f320510197832c",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/carousel.json": "99a96dfc3d7d41bb98b7e0c7bfa557b1dc9edf8a6e72bc42b773d75f0a8da98b"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/carousel.json": "b1a6895939a635933a0f6db086ebf438e0ed215e0b9c5c711b8826b775783ed2"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/carousel.json": "99a96dfc3d7d41bb98b7e0c7bfa557b1dc9edf8a6e72bc42b773d75f0a8da98b"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/carousel.json": "b1a6895939a635933a0f6db086ebf438e0ed215e0b9c5c711b8826b775783ed2"
   },
-  "at": "2027-01-01T10:02:43+00:00",
-  "req": "build-20270101-144445-evening-2027-01-01-v7",
-  "attempt": "53122185771.1"
+  "at": "2027-01-01T12:12:29+00:00",
+  "req": "build-20270101-164938-evening-2027-01-01-v7",
+  "attempt": "53135973861.1"
 }

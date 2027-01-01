@@ -1,0 +1,145 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "1 January · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 379,
+   "t": 150,
+   "b": 184,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "India cuts Scotch",
+   "px": 96,
+   "l": 60,
+   "r": 960,
+   "t": 222,
+   "b": 318,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "duty to 71.1%",
+   "px": 96,
+   "l": 60,
+   "r": 960,
+   "t": 318,
+   "b": 414,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "The import tax was 75%. Some cars",
+   "px": 44,
+   "l": 60,
+   "r": 840,
+   "t": 1130,
+   "b": 1183,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "and wines get lower rates too.",
+   "px": 44,
+   "l": 60,
+   "r": 840,
+   "t": 1183,
+   "b": 1236,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 295.734375,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 295.734375,
+   "r": 493.21875,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 493.21875,
+   "r": 827.0625,
+   "t": 212,
+   "b": 328,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 643.5625,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

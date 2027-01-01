@@ -1,0 +1,201 @@
+{
+  "export": "408c67b778587570944fde7edeb4c464dbf5b1db71a56321c19820d4d07be369",
+  "reader": "sonnet",
+  "at": "2027-01-01T12:26:46+00:00",
+  "what": "India has lowered import duty on some goods, including Scotch, other select spirits, some cars, Australian wine and New Zealand Manuka honey, with the spirits rate falling from 75% to 71.1%.",
+  "why": "The slides link the cuts to trade deals, naming the India–UK deal for spirits and British cars and the India–Australia deal for wine, but give no deal for the honey or for the cars on slide 4.",
+  "soWhat": "Some imported drinks, cars and honey may become cheaper to bring in, though only for eligible goods and, for cars, within a quota, and the slides show no investing angle.",
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "That rate is two charges added together.",
+      "why": "The two charges are not named here, and I had to wait for the next slide to work out that they are 23.7% and 47.4%."
+    },
+    {
+      "slide": 4,
+      "line": "Eligible passenger cars get 40% duty within quota",
+      "why": "The slide does not say which country's cars or which trade deal this applies to."
+    },
+    {
+      "slide": 4,
+      "line": "It covers engines up to 1,500 cc and some mid-sized cars.",
+      "why": "\"Some mid-sized cars\" does not say which ones qualify, and it is unclear whether \"It\" means the quota or the lower tax."
+    },
+    {
+      "slide": 4,
+      "line": "6,000 per category",
+      "why": "The categories are never defined, so I had to guess how many cars the cap covers."
+    },
+    {
+      "slide": 5,
+      "line": "$15 or more — from 50%",
+      "why": "The new 45% rate is missing from the row, and \"from 50%\" sits where the other row shows the new rate."
+    },
+    {
+      "slide": 6,
+      "line": "British petrol and diesel car quota reaches 24,500",
+      "why": "I could not tell how this relates to the 6,000 per category cap two slides earlier."
+    },
+    {
+      "slide": 6,
+      "line": "Only cars within it get the lower duty.",
+      "why": "The slide never says what the lower duty is or what it was before."
+    },
+    {
+      "slide": 7,
+      "line": "Qualifying New Zealand Manuka honey gets 42% duty",
+      "why": "There is no earlier rate or trade deal, so I had to assume that 42% is a cut and why it happened."
+    },
+    {
+      "slide": 7,
+      "line": "Buyers may see a lower landed cost on certified jars.",
+      "why": "\"Landed cost\" is trade jargon that is never explained."
+    },
+    {
+      "slide": 8,
+      "line": "Follow The Rupee Magazine for where import tax savings go.",
+      "why": "I could not tell what \"where savings go\" means, such as whether it is about prices, company profits or something else."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        7,
+        8
+      ],
+      "figure": "Lower duty on certified Manuka honey",
+      "why": "Slide 8 says again that qualifying Manuka honey pays less duty and adds nothing new."
+    }
+  ],
+  "score": 3,
+  "freshness": {
+    "elements": [
+      "uniformed officer lifting a striped boom barrier beside a loaded trolley, cover",
+      "two-row data list with labels, large rupee values and thin rules",
+      "headline and text stacked over a photo band at the foot",
+      "photo band across the top over the headline",
+      "bottle and stacked sacks on a flat trolley, top band",
+      "liquor bottles on warehouse shelving, foot band",
+      "row of parked cars before port cranes, foot band",
+      "wine rack with blank hanging price tags, top band",
+      "aerial grid of parked cars, foot band",
+      "honey jar and wooden dipper on a windowsill table, top band"
+    ],
+    "resting_hits": [
+      {
+        "slide": 2,
+        "element": "two-row data list with labels, large rupee values and thin rules",
+        "instead": "Show old and new duty as two unequal stacks of tax stamps beside one bottle."
+      },
+      {
+        "slide": 4,
+        "element": "two-row data list with labels, large rupee values and thin rules",
+        "instead": "Show the quota as a car carrier with a limited number of loading bays."
+      },
+      {
+        "slide": 5,
+        "element": "two-row data list with labels, large rupee values and thin rules",
+        "instead": "Show two wine bottles on price-step plinths, each carrying its new duty."
+      }
+    ],
+    "verdict": "FAIL",
+    "why": "Slides 2, 4 and 5 reuse the resting two-row list with thin rules."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 5,
+        "change": "Show 45% as the new rate in the second row, with 'from 50%' as the change.",
+        "set": {
+          "body": [
+            {
+              "name": "$5 to under $15",
+              "value": "70%",
+              "change": "from 75%"
+            },
+            {
+              "name": "$15 or more",
+              "value": "45%",
+              "change": "from 50%"
+            }
+          ]
+        }
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 2,
+        "set": {
+          "dek": "Importers of eligible Scotch, blended whisky and gin pay less tax than before. The new rate combines a basic import tax and a farm levy."
+        }
+      },
+      {
+        "slide": 4,
+        "set": {
+          "headline": "Eligible British cars get 40% duty within quota",
+          "dek": "A quota caps how many cars get the lower tax. The rate covers engines up to 1,500 cc and some mid-sized cars."
+        }
+      },
+      {
+        "slide": 6,
+        "set": {
+          "dek": "This total covers every petrol and diesel car size in the India–UK deal's second year. Large cars within the quota pay 25%, down from 30%."
+        }
+      },
+      {
+        "slide": 7,
+        "set": {
+          "body": [
+            "The India–New Zealand trade deal cut it from 51%."
+          ]
+        }
+      },
+      {
+        "slide": 8,
+        "set": {
+          "headline": "Follow The Rupee Magazine for which import taxes change.",
+          "dek": "Eligible British goods vehicles within quota pay 29.9% duty, down from 37%."
+        }
+      }
+    ],
+    "slide3": "A bottle and sacks ride a trolley above the text, suggesting a farm levy, and every line reads fully.",
+    "rule": "I checked clarity hardest; slide 5's second row omits the new 45% rate where readers expect it.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Figures match, but slide 5's table is incomplete and several lines need context for newcomers."
+  },
+  "motion": {
+    "review": "pass: The striped boom tilts slowly down and up on its post while everything else stays still."
+  },
+  "files": {
+    "01.mp4": "079a8139fc212ee871b41b3bc0a796bcdf85d6f1549a23364e0bc0821d71753c",
+    "02.png": "523af688a45c08b8e0d4a4c3038e897ebec547978576dba9d7656f921ab197d1",
+    "03.png": "a04e45ea6cf4e094aefce6335b9c94ed2602b843f1f322f5a07c485db5ac1edc",
+    "04.png": "44347e99c9d27689d40ff59cdf9e928def2310259a3f25e2bf77004d369bd1b9",
+    "05.png": "c9e90a1008159d3c5f800492f1e2912c5fc04fef53f1da98de763d5b8931d9ca",
+    "06.png": "5c613f25410ac8437228921fe5415ee5207b613856ec0027a3a09ce2edce3231",
+    "07.png": "3ed8208b1fa750f610738fe9ec848265d47f70047c4577484169b8a52e3b5f34",
+    "08.png": "59470c5c8ad36c70a08c45f5503c47aab727e66524bef4ab9b5189ae6fd2d826"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "88dffdaa0b97902b",
+    "3": "2caf53818dd5ee12",
+    "4": "ac0a5015a6f01d0e",
+    "5": "298109675ec0101b",
+    "6": "7803f5e4a84d8c6a",
+    "7": "00c14aaab9ef1cc6",
+    "8": "0ea2776637839c90"
+  },
+  "facts": {
+    "F01": "9fcab8476898eca2",
+    "F02": "61d2d9226412b156",
+    "F05": "2af450588327371d",
+    "F07": "8f410a845d52645e",
+    "F11": "a691c295059b24ef",
+    "F13": "9efdbc1a2c91ffff"
+  },
+  "cover": "2956851ef97b8f69",
+  "rules": 1
+}

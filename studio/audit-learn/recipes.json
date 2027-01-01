@@ -1336,74 +1336,6 @@
  ],
  "Jargon explained": [
   {
-   "post": "evening-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-19T03:46:01Z",
-   "changed": 44,
-   "changes": [
-    {
-     "path": "slides[0].dek",
-     "from": "The RBI's December minutes show five members backing a 50 bps repo hike to 6%, o",
-     "to": "Five members backed a 50 bps repo hike to 6%. One asked for 25 bps, one kept a n"
-    },
-    {
-     "path": "slides[0].kind",
-     "from": null,
-     "to": "cover"
-    },
-    {
-     "path": "slides[0].title",
-     "from": "Governor Malhotra wanted a sharper hike. One member said stop.",
-     "to": "Governor Malhotra wanted a sharper hike; one member said stop"
-    },
-    {
-     "path": "slides[1].chartArea",
-     "from": null,
-     "to": "0.58"
-    },
-    {
-     "path": "slides[1].chartArea.h",
-     "from": "0.58",
-     "to": null
-    },
-    {
-     "path": "slides[1].chartArea.w",
-     "from": "1",
-     "to": null
-    },
-    {
-     "path": "slides[1].chartArea.x",
-     "from": "0",
-     "to": null
-    },
-    {
-     "path": "slides[1].chartArea.y",
-     "from": "0.42",
-     "to": null
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "Five of six members backed the 50 bps hike to 6%. Nagesh Kumar wanted 25 bps ins",
-     "to": "Five of six members backed the hike to a 6% repo rate. Nagesh Kumar wanted 25 bp"
-    },
-    {
-     "path": "slides[1].heading",
-     "from": "Five members chose 50 bps; Nagesh Kumar chose to stop",
-     "to": "Five members backed 50 bps; Nagesh Kumar voted 25 bps"
-    },
-    {
-     "path": "slides[1].kind",
-     "from": null,
-     "to": "data-art"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "\"...not only continuing the policy tightening initiated in the last policy meeti",
-     "to": "\"...for a sharper tightening,\" Governor Sanjay Malhotra wrote, urging the commit"
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-22",
    "kind": "carousel",
    "at": "2026-12-22T12:20:18Z",
@@ -1564,37 +1496,27 @@
      "to": "The Fed sets the rate, and its building places the decision in the US capital."
     }
    ]
+  },
+  {
+   "post": "evening-2027-01-01-v7",
+   "kind": "carousel",
+   "at": "2027-01-01T12:22:26Z",
+   "changed": 2,
+   "changes": [
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#1C1B3A",
+     "to": "#4A4A6A"
+    },
+    {
+     "path": "slides[2].copy[0]",
+     "from": "It sits on top of a basic customs duty of 23.7%.",
+     "to": "The extra levy sits on top of 23.7% of the spirit's value collected as basic cus"
+    }
+   ]
   }
  ],
  "Follow slide": [
-  {
-   "post": "evening-2026-12-24-v2",
-   "kind": "carousel",
-   "at": "2026-12-26T14:33:08Z",
-   "changed": 4,
-   "changes": [
-    {
-     "path": "slides[7].cta",
-     "from": "Prospective shareholders can learn who gets paid when shares change hands.",
-     "to": "Prospective shareholders will learn what the company adds to its papers."
-    },
-    {
-     "path": "slides[7].dek",
-     "from": "Prospective shareholders can learn who gets paid when shares change hands.",
-     "to": "Prospective shareholders will learn what the company adds to its papers."
-    },
-    {
-     "path": "slides[7].heading",
-     "from": "Follow The Rupee Magazine to see where IPO money goes.",
-     "to": "Follow The Rupee Magazine for PhonePe's next filing."
-    },
-    {
-     "path": "slides[7].line",
-     "from": "Follow The Rupee Magazine to see where IPO money goes.",
-     "to": "Follow The Rupee Magazine for PhonePe's next filing."
-    }
-   ]
-  },
   {
    "post": "midday-2026-12-25-v2",
    "kind": "carousel",
@@ -1704,6 +1626,39 @@
      "path": "slides[7].line",
      "from": "Follow The Rupee Magazine for how BSE shares trade.",
      "to": "Follow The Rupee Magazine for how exchange shares trade."
+    }
+   ]
+  },
+  {
+   "post": "evening-2027-01-01-v7",
+   "kind": "carousel",
+   "at": "2027-01-01T12:28:54Z",
+   "changed": 5,
+   "changes": [
+    {
+     "path": "slides[7].cta",
+     "from": "Eligible British goods vehicles within quota pay 29.9% duty, down from 37%.",
+     "to": "Certified Manuka honey importers pay less duty on qualifying shipments."
+    },
+    {
+     "path": "slides[7].dek",
+     "from": "Eligible British goods vehicles within quota pay 29.9% duty, down from 37%.",
+     "to": "Certified Manuka honey importers pay less duty on qualifying shipments."
+    },
+    {
+     "path": "slides[7].fact",
+     "from": "F11 | The duty on certified Manuka honey valued at $30 per kg or more will decli",
+     "to": "F11 | The duty on certified Manuka honey valued at $30 per kg or more will decli"
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "Follow The Rupee Magazine for which import taxes change.",
+     "to": "Follow The Rupee Magazine for where import tax savings go."
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine for which import taxes change.",
+     "to": "Follow The Rupee Magazine for where import tax savings go."
     }
    ]
   }

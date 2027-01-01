@@ -1086,6 +1086,127 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2027-01-01-v7",
+   "kind": "carousel",
+   "title": "India cuts Scotch duty to 71.1%",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2027-01-01-v7/01.mp4",
+     "poster": "studio/previews/carousels/evening-2027-01-01-v7/01.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v7/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v7/02.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v7/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v7/03.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v7/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v7/04.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v7/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v7/05.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v7/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v7/06.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v7/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v7/07.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v7/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v7/08.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v7/out/08.png"
+    }
+   ],
+   "caption": "A lower tax at the border doesn’t always mean a lower price at the shop.",
+   "rendered": "2027-01-01T12:28:58Z",
+   "created": "2027-01-01T07:35:50Z",
+   "postDate": "2027-01-01",
+   "coverOptions": {
+    "poster": "evening-2027-01-01-v7-cover",
+    "chosen": "a",
+    "why": "Option a shows customs, the easing and all three kinds of goods in one glance, so it carries the whole story. Its boom is large, has one simple movement and sits clear of the words. Option c is cleaner but speaks mainly about whisky.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The barrier lifts",
+      "idea": "A customs officer raises a big striped boom for a porter's trolley loaded with whisky, wine and a small car. The barrier is the duty: it still stands, but it has eased.",
+      "beats": "Read the cut and the rate, see the boom lifting over the three goods, then find the old rate and the other goods in the foot line.",
+      "src": "studio/posters/evening-2027-01-01-v7-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The snipped tag",
+      "idea": "A real unlabelled whisky bottle wears an oversized blank price tag with one corner cleanly cut away. The missing piece is the small cut in duty.",
+      "beats": "Read the cut down the left column, see the bottle and its clipped tag at right, then learn the old rate in the dek.",
+      "src": "studio/posters/evening-2027-01-01-v7-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "art or engine: slide 2: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show old and new duty as two unequal stacks of tax stamps beside one bo",
+    "art or engine: slide 4: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show the quota as a car carrier with a limited number of loading bays.",
+    "art or engine: slide 5: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two wine bottles on price-step plinths, each carrying its new duty",
+    "copy: slide 5: reader: “$15 or more — from 50%” — The new 45% rate is missing from the row, and \"from 50%\" sits where the other row shows the new rate.",
+    "copy: slide 5: desk: Show 45% as the new rate in the second row, with 'from 50%' as the change.",
+    "copy: slide 6: reader: “British petrol and diesel car quota reaches 24,500” — I could not tell how this relates to the 6,000 per category cap two slides earlier.",
+    "copy: slide 6: reader: “Only cars within it get the lower duty.” — The slide never says what the lower duty is or what it was before.",
+    "copy: slide 7: reader: “Qualifying New Zealand Manuka honey gets 42% duty” — There is no earlier rate or trade deal, so I had to assume that 42% is a cut and why it happened.",
+    "copy: slide 7: reader: “Buyers may see a lower landed cost on certified jars.” — \"Landed cost\" is trade jargon that is never explained.",
+    "copy: slide 8: reader: “Follow The Rupee Magazine for where import tax savings go.” — I could not tell what \"where savings go\" means, such as whether it is about prices, company profits or something e",
+    "copy: slide 8: the closing promises what slide 7 already told (Lower duty on certified Manuka honey): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine"
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.2
+     }
+    },
+    "tokens": {
+     "input": 6,
+     "output": 16780,
+     "cache_read": 0,
+     "cache_write": 36393,
+     "total": 53179
+    },
+    "minutes": 2.2,
+    "failovers": 0,
+    "finished": "2027-01-01T12:26:44+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "evening-2027-01-01-v5",
    "kind": "carousel",
    "title": "Bond yields jump 0.71 points as RBI tightens",

@@ -4,10 +4,339 @@
   "note": "Editor's story link: https://www.livemint.com/economy/scheduled-tariff-concessions-under-uk-australia-and-nz-trade-pacts-take-effect-from-january-1-alcohol-cars-in-focus-11798728180475.html",
   "by": "chat",
   "controller_test": true,
-  "status": "running",
+  "status": "failed",
   "why": "Continue from paid work after PR 841 (E-723): slide words fixed, each rehearsed free to the end",
   "added": "2027-01-01T16:49:38+05:30",
   "started": "2027-01-01T17:41:12+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "error": "whether it is about prices, company profits or something else. [repair taken back, it opened: ✗ Follow slide] copy: slide 8: the closing promises what slide 7 already told (Lower duty on certified Manuka honey): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in the heading [repair taken back, it opened: ✗ Follow slide] ◌ Sameness review",
+  "finished": "2027-01-01T17:59:06+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.2
+      }
+    },
+    "tokens": {
+      "input": 6,
+      "output": 16780,
+      "cache_read": 0,
+      "cache_write": 36393,
+      "total": 53179
+    },
+    "minutes": 2.2,
+    "failovers": 0,
+    "finished": "2027-01-01T12:26:44+00:00",
+    "kind": "evening"
+  },
+  "cost_note": [
+    "Whole post, every run so far: 3 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 2 DeepSeek request(s) · 1,949 tokens · about $0.000",
+    "Whole post, every run so far — evening-2027-01-01-v7: DeepSeek $0.004 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "evening-2027-01-01-v7",
+    "run": "build-20270101-164938-evening-2027-01-01-v7",
+    "steps": 21,
+    "first_pass": 17,
+    "first_steps": 20,
+    "retries": 1,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "claude": {
+        "calls": 2,
+        "tokens": 53179,
+        "pct": 2.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 71296,
+        "pct": 0.0,
+        "usd": 0.158,
+        "unread": 0
+      },
+      "deepseek": {
+        "calls": 2,
+        "tokens": 1949,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "pct": 0.0,
+        "usd": 0.0446,
+        "unread": 0
+      }
+    },
+    "call_seconds": 90,
+    "audit": "FAIL",
+    "cold_read": 3,
+    "desk": "FIX",
+    "usd": 0.203,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 1949,
+        "claude tokens": 53179,
+        "claude session %": 2.0,
+        "seedream tokens": 71296,
+        "seedance tokens": 44590
+      },
+      "estimated": {
+        "seedream USD": 0.158,
+        "seedance USD": 0.0446
+      },
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "deepseek 2 = 2 · opus 1 = 1 · seedance 1 metered · seedream 8 = 8 · sonnet 1 = 1"
+  },
+  "post_total": {
+    "runs": 3,
+    "test_runs": 3,
+    "finished": false,
+    "phases": {
+      "first-build": 3
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sol": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 20627
+      },
+      "codex": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 20627,
+        "not_read": 2
+      },
+      "deepseek": {
+        "requests": 6,
+        "tokens": 20283
+      },
+      "opus": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 22185,
+        "session_pct": 1.0
+      },
+      "claude": {
+        "calls": 2,
+        "requests": 3,
+        "turns": 3,
+        "tokens": 53179,
+        "session_pct": 2.0
+      },
+      "sonnet": {
+        "calls": 1,
+        "requests": 2,
+        "turns": 2,
+        "tokens": 30994,
+        "session_pct": 1.0
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 71296,
+        "usd": 0.158
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "usd": 0.0446
+      }
+    },
+    "over_target": [
+      "DeepSeek requests"
+    ]
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        10,
+        14
+      ],
+      "first_pass_rate": 0.714,
+      "tokens": 94089,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 20627,
+          "input": 11987,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3008
+        },
+        "deepseek": {
+          "calls": 6,
+          "requests": 6,
+          "tokens": 20283,
+          "input": 11349,
+          "cache_read": 3712,
+          "cache_write": 0,
+          "output": 5222
+        },
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 22185,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12595,
+          "output": 9588
+        },
+        "sonnet": {
+          "calls": 1,
+          "requests": 2,
+          "tokens": 30994,
+          "input": 4,
+          "cache_read": 0,
+          "cache_write": 23798,
+          "output": 7192
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 4597
+        },
+        "plan": {
+          "sol": 20627
+        },
+        "slides": {
+          "deepseek": 13737
+        },
+        "creative": {
+          "opus": 22185
+        },
+        "review": {
+          "sonnet": 30994
+        },
+        "repair": {
+          "deepseek": 1949
+        }
+      },
+      "repair_tokens": 1949,
+      "reviews": [
+        1,
+        0
+      ],
+      "usd": 0.2065,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        10,
+        14
+      ],
+      "first_pass_rate": 0.714,
+      "tokens": 94089,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 20627,
+          "input": 11987,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3008
+        },
+        "deepseek": {
+          "calls": 6,
+          "requests": 6,
+          "tokens": 20283,
+          "input": 11349,
+          "cache_read": 3712,
+          "cache_write": 0,
+          "output": 5222
+        },
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 22185,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12595,
+          "output": 9588
+        },
+        "sonnet": {
+          "calls": 1,
+          "requests": 2,
+          "tokens": 30994,
+          "input": 4,
+          "cache_read": 0,
+          "cache_write": 23798,
+          "output": 7192
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 4597
+        },
+        "plan": {
+          "sol": 20627
+        },
+        "slides": {
+          "deepseek": 13737
+        },
+        "creative": {
+          "opus": 22185
+        },
+        "review": {
+          "sonnet": 30994
+        },
+        "repair": {
+          "deepseek": 1949
+        }
+      },
+      "repair_tokens": 1949,
+      "reviews": [
+        1,
+        0
+      ],
+      "usd": 0.2065,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }

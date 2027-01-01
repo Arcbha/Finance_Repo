@@ -20,10 +20,10 @@
 
 ## Structure
 
-HOOK: Which imports could get cheaper in India?
+HOOK: India cuts Scotch duty to 71.1%
 LOCK-IN (proof): The whisky rate adds up from separate charges.
 BODY 1 — slides 3 — insight: The basic levy is only part of the tax charged at the border.
-REHOOK 1: For wine, the bottle price decides the rate.
+REHOOK 1: The extra levy sits on top of 23.7% of the spirit's value collected as basic customs duty, which is the tax on imported goods.
 BODY 2 — slides 5, 6 — insight: Wine qualifies by price, while the car quota limits how many vehicles can get a lower rate.
 CLOSING: From 1 January 2027, watch whether eligible honey gets cheaper in shops as import tax falls.
 CTA: Follow The Rupee Magazine for where import tax savings go.

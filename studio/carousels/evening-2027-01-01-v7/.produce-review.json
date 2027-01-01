@@ -1,0 +1,34 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "art or engine: slide 2: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show old and new duty as two unequal stacks of tax stamps beside one bottle.",
+    "art or engine: slide 4: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show the quota as a car carrier with a limited number of loading bays.",
+    "art or engine: slide 5: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two wine bottles on price-step plinths, each carrying its new duty.",
+    "copy: slide 5: reader: “$15 or more — from 50%” — The new 45% rate is missing from the row, and \"from 50%\" sits where the other row shows the new rate.",
+    "copy: slide 5: desk: Show 45% as the new rate in the second row, with 'from 50%' as the change.",
+    "copy: slide 6: reader: “British petrol and diesel car quota reaches 24,500” — I could not tell how this relates to the 6,000 per category cap two slides earlier.",
+    "copy: slide 6: reader: “Only cars within it get the lower duty.” — The slide never says what the lower duty is or what it was before.",
+    "copy: slide 7: reader: “Qualifying New Zealand Manuka honey gets 42% duty” — There is no earlier rate or trade deal, so I had to assume that 42% is a cut and why it happened.",
+    "copy: slide 7: reader: “Buyers may see a lower landed cost on certified jars.” — \"Landed cost\" is trade jargon that is never explained.",
+    "copy: slide 8: reader: “Follow The Rupee Magazine for where import tax savings go.” — I could not tell what \"where savings go\" means, such as whether it is about prices, company profits or something else. [repair taken back, it opened: ✗ Follow slide]",
+    "copy: slide 8: the closing promises what slide 7 already told (Lower duty on certified Manuka honey): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in the heading [repair taken back, it opened: ✗ Follow slide]"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 66.4,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/audit.txt": "e772da22870401401247b37db10d8f270de5c0d4c4c9edebc3bb387978b6d6ee"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/desk.md": "a4547062b870a15826eebe480b4d8f2e802f622b9c263f03984d528dea294584",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/cold-read.json": "38b8c5c76d9adbb805ccb12e49cc10360ab5b99721d1f062572b40504ab734a2"
+  },
+  "at": "2027-01-01T12:26:50+00:00",
+  "req": "build-20270101-164938-evening-2027-01-01-v7",
+  "attempt": "53135973861.1"
+}

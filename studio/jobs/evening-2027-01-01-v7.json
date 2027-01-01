@@ -1,18 +1,44 @@
 {
- "id": "evening-2027-01-01-v7",
- "started": "2027-01-01T07:35:50Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2027-01-01T07:35:50Z",
-   "note": "/evening 2027-01-01"
+  "id": "evening-2027-01-01-v7",
+  "started": "2027-01-01T07:35:50Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2027-01-01T07:35:50Z",
+      "note": "/evening 2027-01-01"
+    }
+  ],
+  "command": "/evening 2027-01-01",
+  "pipeline": "carousel",
+  "status": "open",
+  "stage": "start",
+  "updated": "2027-01-01T07:35:50Z",
+  "branch": "main",
+  "where": "github",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.2
+      }
+    },
+    "tokens": {
+      "input": 6,
+      "output": 16780,
+      "cache_read": 0,
+      "cache_write": 36393,
+      "total": 53179
+    },
+    "minutes": 2.2,
+    "failovers": 0,
+    "finished": "2027-01-01T12:26:44+00:00",
+    "kind": "evening"
   }
- ],
- "command": "/evening 2027-01-01",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2027-01-01T07:35:50Z",
- "branch": "main",
- "where": "github"
 }

@@ -1,0 +1,175 @@
+{
+ "rounds": [
+  {
+   "at": "2027-01-01T12:22:27+00:00",
+   "req": "build-20270101-164938-evening-2027-01-01-v7",
+   "attempt": "53135973861.1",
+   "stage": "render",
+   "fixed": [
+    "slide 3: copy rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.png": "b5a210b034e33d80027013f045311e9ce1a67ce1bcf0dcbe50a85a0f6983fa86",
+    "02.png": "523af688a45c08b8e0d4a4c3038e897ebec547978576dba9d7656f921ab197d1",
+    "03.png": "a04e45ea6cf4e094aefce6335b9c94ed2602b843f1f322f5a07c485db5ac1edc",
+    "04.png": "44347e99c9d27689d40ff59cdf9e928def2310259a3f25e2bf77004d369bd1b9",
+    "05.png": "c9e90a1008159d3c5f800492f1e2912c5fc04fef53f1da98de763d5b8931d9ca",
+    "06.png": "5c613f25410ac8437228921fe5415ee5207b613856ec0027a3a09ce2edce3231",
+    "07.png": "3ed8208b1fa750f610738fe9ec848265d47f70047c4577484169b8a52e3b5f34",
+    "08.png": "59470c5c8ad36c70a08c45f5503c47aab727e66524bef4ab9b5189ae6fd2d826"
+   }
+  },
+  {
+   "at": "2027-01-01T12:28:58+00:00",
+   "req": "build-20270101-164938-evening-2027-01-01-v7",
+   "attempt": "53135973861.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 4: heading, dek rewritten in the review's own words"
+   ],
+   "open": [
+    {
+     "id": "s2-art or engine-seen-in-recent-posts",
+     "slide": 2,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show old and new duty as two unequal stacks of tax stamps beside one bottle."
+    },
+    {
+     "id": "s4-art or engine-seen-in-recent-posts",
+     "slide": 4,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show the quota as a car carrier with a limited number of loading bays."
+    },
+    {
+     "id": "s5-art or engine-seen-in-recent-posts",
+     "slide": 5,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two wine bottles on price-step plinths, each carrying its new duty."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Show 45% as the new rate in the second row, with 'from 50%' as the change."
+    },
+    {
+     "id": "s8-copy-other",
+     "slide": 8,
+     "what": "the closing promises what slide 7 already told (Lower duty on certified Manuka honey): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in the heading [repair taken back, it opened: ✗ Follow slide]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.mp4": "079a8139fc212ee871b41b3bc0a796bcdf85d6f1549a23364e0bc0821d71753c",
+    "02.png": "9781af285fae39c3e0a1335784fd7183989901758613c782d4f05663742667d6",
+    "03.png": "a04e45ea6cf4e094aefce6335b9c94ed2602b843f1f322f5a07c485db5ac1edc",
+    "04.png": "3b4f0c929e7f2839344b4f72881eb1c99cd0636ffe27fced8183430cd542929f",
+    "05.png": "c9e90a1008159d3c5f800492f1e2912c5fc04fef53f1da98de763d5b8931d9ca",
+    "06.png": "5c613f25410ac8437228921fe5415ee5207b613856ec0027a3a09ce2edce3231",
+    "07.png": "3ed8208b1fa750f610738fe9ec848265d47f70047c4577484169b8a52e3b5f34",
+    "08.png": "59470c5c8ad36c70a08c45f5503c47aab727e66524bef4ab9b5189ae6fd2d826"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2027-01-01T12:25:44+00:00",
+   "req": "build-20270101-164938-evening-2027-01-01-v7",
+   "attempt": "53135973861.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2027-01-01T12:26:50+00:00",
+   "req": "build-20270101-164938-evening-2027-01-01-v7",
+   "attempt": "53135973861.1",
+   "action": "full",
+   "slides": [],
+   "engine": "05f98afdd3dc",
+   "files": {
+    "01.mp4": "079a8139fc212ee871b41b3bc0a796bcdf85d6f1549a23364e0bc0821d71753c",
+    "02.png": "523af688a45c08b8e0d4a4c3038e897ebec547978576dba9d7656f921ab197d1",
+    "03.png": "a04e45ea6cf4e094aefce6335b9c94ed2602b843f1f322f5a07c485db5ac1edc",
+    "04.png": "44347e99c9d27689d40ff59cdf9e928def2310259a3f25e2bf77004d369bd1b9",
+    "05.png": "c9e90a1008159d3c5f800492f1e2912c5fc04fef53f1da98de763d5b8931d9ca",
+    "06.png": "5c613f25410ac8437228921fe5415ee5207b613856ec0027a3a09ce2edce3231",
+    "07.png": "3ed8208b1fa750f610738fe9ec848265d47f70047c4577484169b8a52e3b5f34",
+    "08.png": "59470c5c8ad36c70a08c45f5503c47aab727e66524bef4ab9b5189ae6fd2d826"
+   },
+   "blocking": [
+    {
+     "id": "s8-copy-other",
+     "slide": 8,
+     "what": "the closing promises what slide 7 already told (Lower duty on certified Manuka honey): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in the heading"
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Show 45% as the new rate in the second row, with 'from 50%' as the change."
+    },
+    {
+     "id": "s2-art or engine-seen-in-recent-posts",
+     "slide": 2,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show old and new duty as two unequal stacks of tax stamps beside one bottle."
+    },
+    {
+     "id": "s4-art or engine-seen-in-recent-posts",
+     "slide": 4,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show the quota as a car carrier with a limited number of loading bays."
+    },
+    {
+     "id": "s5-art or engine-seen-in-recent-posts",
+     "slide": 5,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two wine bottles on price-step plinths, each carrying its new duty."
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "That rate is two charges added together."
+    ],
+    [
+     4,
+     "Eligible passenger cars get 40% duty within quota"
+    ],
+    [
+     4,
+     "It covers engines up to 1,500 cc and some mid-sized cars."
+    ],
+    [
+     4,
+     "6,000 per category"
+    ],
+    [
+     5,
+     "$15 or more — from 50%"
+    ],
+    [
+     6,
+     "British petrol and diesel car quota reaches 24,500"
+    ],
+    [
+     6,
+     "Only cars within it get the lower duty."
+    ],
+    [
+     7,
+     "Qualifying New Zealand Manuka honey gets 42% duty"
+    ],
+    [
+     7,
+     "Buyers may see a lower landed cost on certified jars."
+    ],
+    [
+     8,
+     "Follow The Rupee Magazine for where import tax savings go."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The barrier lifts",
+   "idea": "A customs officer raises a big striped boom for a porter's trolley loaded with whisky, wine and a small car. The barrier is the duty: it still stands, but it has eased.",
+   "beats": "Read the cut and the rate, see the boom lifting over the three goods, then find the old rate and the other goods in the foot line.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-01-v7-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-01-v7-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The snipped tag",
+   "idea": "A real unlabelled whisky bottle wears an oversized blank price tag with one corner cleanly cut away. The missing piece is the small cut in duty.",
+   "beats": "Read the cut down the left column, see the bottle and its clipped tag at right, then learn the old rate in the dek.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-01-v7-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-01-v7-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a shows customs, the easing and all three kinds of goods in one glance, so it carries the whole story. Its boom is large, has one simple movement and sits clear of the words. Option c is cleaner but speaks mainly about whisky."
+}

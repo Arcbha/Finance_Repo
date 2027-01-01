@@ -617,7 +617,8 @@
     "headline, dek and body stacked above a photo foot band",
     "picture band across the top over headline, dek and body",
     "photo band across the foot under headline, dek and body",
-    "headline and body on top, photo band across the foot"
+    "headline and body on top, photo band across the foot",
+    "headline and text stacked over a photo band at the foot"
    ],
    "concepts": [
     "block",
@@ -9965,7 +9966,8 @@
    "aliases": [
     "warehouse forklift and stacked cartons",
     "warehouse stacked with cartons and sacks, top band",
-    "warehouse of cartons and sacks at sunset, top band"
+    "warehouse of cartons and sacks at sunset, top band",
+    "bottle and stacked sacks on a flat trolley, top band"
    ],
    "concepts": [
     "carton",
@@ -13630,6 +13632,75 @@
     "flagg",
     "toward",
     "walk"
+   ]
+  },
+  "E1333": {
+   "name": "uniformed officer lifting a striped boom barrier beside a loaded trolley, cover",
+   "aliases": [],
+   "concepts": [
+    "barrier",
+    "boom",
+    "cover",
+    "lift",
+    "load",
+    "officer",
+    "strip",
+    "trolley",
+    "uniform"
+   ]
+  },
+  "E1334": {
+   "name": "liquor bottles on warehouse shelving, foot band",
+   "aliases": [],
+   "concepts": [
+    "bottl",
+    "foot",
+    "liquor",
+    "shelv",
+    "warehouse",
+    "zone"
+   ]
+  },
+  "E1335": {
+   "name": "row of parked cars before port cranes, foot band",
+   "aliases": [
+    "aerial grid of parked cars, foot band"
+   ],
+   "concepts": [
+    "before",
+    "cars",
+    "cran",
+    "foot",
+    "park",
+    "port",
+    "row",
+    "zone"
+   ]
+  },
+  "E1336": {
+   "name": "wine rack with blank hanging price tags, top band",
+   "aliases": [],
+   "concepts": [
+    "blank",
+    "hang",
+    "price",
+    "rack",
+    "tags",
+    "wine",
+    "zone"
+   ]
+  },
+  "E1337": {
+   "name": "honey jar and wooden dipper on a windowsill table, top band",
+   "aliases": [],
+   "concepts": [
+    "dipper",
+    "honey",
+    "jar",
+    "table",
+    "windowsill",
+    "wooden",
+    "zone"
    ]
   }
  },
