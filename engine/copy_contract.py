@@ -105,6 +105,7 @@ def slide_lines(spec, n, pack, advice=False, own=None):
     import slide_build
     import voice
     slides, slug = spec["slides"], spec.get("slug") or ""
+    import gift_nifty
     s = slides[n - 1]
     got = own_rules(n, s) + next_day.read(s, slug)
     if s.get("type") != "end":
@@ -114,7 +115,7 @@ def slide_lines(spec, n, pack, advice=False, own=None):
     prefix = f"slide {n}: "
     got += [x[len(prefix):] for x in editorial.writing_issues(spec) if x.startswith(prefix)]
     lines = [text_of(x) for k in PRINTED if s.get(k) for x in (s[k] if isinstance(s[k], list) else [s[k]])]
-    got += editorial.copy_issues(list(dict.fromkeys(x for x in lines if not x.startswith("GIFT Nifty"))))
+    got += editorial.copy_issues(list(dict.fromkeys(x for x in lines if not gift_nifty.ours(x))))
     got += [f"“{x}” stands in a newspaper page we keep: say it in other words" for _, x in voice.copied(" \n ".join(lines))]
     if advice:
         import clear_copy

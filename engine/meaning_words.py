@@ -13,7 +13,7 @@ W = lambda x: re.compile(rf"(?i)\b(?:{x})\b")  # noqa: E731
 # "growth" is no direction: growth itself may be lower ("lower growth of 3%")
 PAIRS = [(W(x), W(y)) for x, y in (
     (r"rose|risen|ris(?:es|ing)|gain(?:s|ed|ing)?|jump(?:s|ed)?|climb(?:s|ed|ing)?|surg(?:e|es|ed|ing)|up(?! to)|advanc(?:e|es|ed|ing)|rall(?:y|ies|ied|ying)|increas\w+|grew|grow(?:s|n|ing)?|rise|higher",
-     r"fell|fall(?:s|en|ing)?|los(?:t|es?|ing|ses)|drop(?:s|ped|ping)?|declin\w+|slid(?:e|es)?|slip(?:s|ped)?|slump\w*|plung\w+|down|decreas\w+|tumbl\w+|sank|shed|dip(?:s|ped)?|minus|lower"),
+     r"fell|fall(?:s|en|ing)?|los(?:t|es?|ing|s(?:es)?)|drop(?:s|ped|ping)?|declin\w+|slid(?:e|es)?|slip(?:s|ped)?|slump\w*|plung\w+|down|decreas\w+|tumbl\w+|sank|shed|dip(?:s|ped)?|minus|lower"),
     (r"accelerat\w+|quicken\w*|sped up", r"slow(?:s|ed|er|ing)?|cool(?:s|ed|ing)?|eas(?:es|ed|ing)|moderat\w+"),
     (r"wid(?:er|en(?:s|ed|ing)?)|grew|deepen\w*|increas\w+|worsen\w*", r"narrow(?:s|ed|er|ing)?|shr[aiu]nk\w*|eas(?:ed|ing)"),
     (r"above|(?:over|past)(?= ?[₹$€£\d])(?! ?\d+ (?:day|week|month|quarter|year|session)s?\b)|exceed\w*|beyond|tops|topped|premium|beat(?:s|ing)?", r"below|under|beneath|discount|miss(?:es|ed)?"),     # "above ₹400" may be true of a share that is down
@@ -21,7 +21,7 @@ PAIRS = [(W(x), W(y)) for x, y in (
     (r"(?:net )?profits?|PAT|EBITDA|EBIT|earnings|bottom line", r"revenues?|sales|turnover|top line|income"),
     (r"export\w*|shipments?|goods", r"import\w*"),
     (r"retail|consumer|CPI", r"wholesale|WPI|producer"),
-    (r"debt|bonds?|debentures?|borrow\w*", r"equity|shares?|stocks?"),
+    (r"debt|bonds?|debentures?|borrow\w*", r"equit(?:y|ies)|shares?|stocks?"),      # "sold Indian equities" was no word for shares (premarket-2026-12-28, E-715)
     (r"year[- ](?:on|over)[- ]year|yoy|(?:year|last year)[- ](?:ago|earlier|before)|(?:last|previous) year|(?:corresponding|same) (?:period|quarter)|(?:from|than|over) last year|12 months",
      r"quarter[- ](?:on|over)[- ]quarter|qoq|sequential\w*|(?:previous|preceding|prior) quarter|quarter (?:ago|earlier|before)|month[- ](?:on|over)[- ]month|mom|(?:from|than|over) the (?:previous|prior) month|month (?:ago|earlier|before)"),
 )]

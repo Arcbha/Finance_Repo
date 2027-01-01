@@ -352,6 +352,7 @@ def normalize(reply):
     done += approve_own(reply)
     import cover_build
     done += [f"{i}: a text box kept inside the profile grid" for i in cover_build.in_grid((reply or {}).get("cover_spec"))]
+    done += [f"{i}: the Fed told as the US central bank" for i in cover_build.fed_named((reply or {}).get("cover_spec"))]
     done += [f"{i}: dek's last two sentences joined" for i in cover_build.short_dek((reply or {}).get("cover_spec"))]
     done += [f"{i}: the dek's sentence about what did not happen left out" for i in cover_build.only_what_happened((reply or {}).get("cover_spec"))]
     done += [f"{i}: the target's figure told once, in the dek" for i in cover_build.target_once((reply or {}).get("cover_spec"))]
@@ -653,8 +654,11 @@ def patch_prompt(reply, issues, facts=()):
 
 
 def patched(old, new):
-    """the earlier answer with the repair's parts laid over it; a whole answer replaces it"""
-    if all(k in new for k in ("color", "cover_spec", "strategy")):
+    """the earlier answer with the repair's parts laid over it; a whole answer replaces it. A repair that touches all three parts is still a
+    repair: two options of an id and a claim alone took the place of the whole covers, and the build crashed (evening-2026-12-27-v4, E-712)"""
+    options = (new.get("cover_spec") or {}).get("options") if isinstance(new.get("cover_spec"), dict) else None
+    if all(k in new for k in ("color", "cover_spec", "strategy")) and isinstance(options, list) and len(options) == 2 \
+            and all(isinstance(o, dict) and o.get("kind") and o.get("art") for o in options):
         return new
 
     def lay(a, b):
@@ -806,7 +810,7 @@ def refused_yet_fine(slug):
                 got = extract(base)
                 normalize(got), edition_plan.cover_label(slug, got), cover_build.right_spans(got.get("cover_spec"), slug)
                 got = patched(got, read_patch(r["refused_reply"]))
-            normalize(got), edition_plan.cover_label(slug, got), cover_build.right_spans(got.get("cover_spec"), slug), cover_build.two_breaths(got.get("cover_spec"))
+            normalize(got), edition_plan.cover_label(slug, got), cover_build.right_spans(got.get("cover_spec"), slug), cover_build.two_breaths(got.get("cover_spec")), cover_build.running(got.get("cover_spec"))
             if len((got.get("cover_spec") or {}).get("options") or []) == 2 and got.get("color") and not problems(got, slug):
                 return got, key
         except (ValueError, KeyError, TypeError, AttributeError):       # a repair's fragment is no whole answer
@@ -877,7 +881,8 @@ def direct(slug, *, write=True, replies=None, context="production", local_env=No
         offered_ids(got, slug)
         fixed = normalize(got) + edition_plan.cover_label(slug, got) \
             + [f"{i}: “since listing” told as this year, as its fact does" for i in cover_build.right_spans(got.get("cover_spec"), slug)] \
-            + [f"{i}: a second line too long for one breath is two sentences" for i in cover_build.two_breaths(got.get("cover_spec"))]
+            + [f"{i}: a second line too long for one breath is two sentences" for i in cover_build.two_breaths(got.get("cover_spec"))] \
+            + [f"{i}: “in a row” told as “running”" for i in cover_build.running(got.get("cover_spec"))]
         if fixed and log_rows:
             log_rows[-1]["normalized"] = fixed
         found = problems(got, slug)

@@ -272,7 +272,8 @@ def lines(s):
 
 
 def is_gift(line):
-    return line.startswith("GIFT Nifty")          # engine/gift_nifty.py's own sentence: market data, not a draft line
+    import gift_nifty
+    return gift_nifty.ours(line)          # engine/gift_nifty.py's own sentence: market data, not a draft line
 
 
 def same(a, b, subject=frozenset()):

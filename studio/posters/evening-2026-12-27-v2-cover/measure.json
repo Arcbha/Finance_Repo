@@ -20,7 +20,7 @@
   },
   {
    "role": "headline",
-   "text": "RBI reserves fell",
+   "text": "RBI forex reserves",
    "px": 96,
    "l": 90,
    "r": 1026,
@@ -38,7 +38,7 @@
   },
   {
    "role": "headline",
-   "text": "by $1.17 billion",
+   "text": "fell by $1.17 billion",
    "px": 96,
    "l": 90,
    "r": 1026,
@@ -110,15 +110,7 @@
  "title": [
   {
    "l": 90,
-   "r": 669.5625,
-   "t": 212,
-   "b": 328,
-   "family": "Inter",
-   "bridge": 4.5
-  },
-  {
-   "l": 669.5625,
-   "r": 807.046875,
+   "r": 902.390625,
    "t": 212,
    "b": 328,
    "family": "Inter",
@@ -126,7 +118,15 @@
   },
   {
    "l": 90,
-   "r": 720.921875,
+   "r": 228.109375,
+   "t": 308,
+   "b": 424,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 228.109375,
+   "r": 881.03125,
    "t": 308,
    "b": 424,
    "family": "Inter",

@@ -172,6 +172,45 @@ def two_breaths(spec):
     return done
 
 
+def fed_named(spec):
+    """"what markets expect the Fed to do" on the cover alone: the audit wants the Fed explained where it is first used, and the cover is that place
+    (E-715). The dek says "the US central bank" when nothing else on the cover does and its sentence keeps its length. → [option ids changed]"""
+    import grammar
+    done = []
+    for o in (spec or {}).get("options") or []:
+        dek, claim = o.get("dek") if isinstance(o, dict) else None, o.get("claim") if isinstance(o, dict) else None
+        lines = dek.get("lines") if isinstance(dek, dict) else None
+        if not isinstance(lines, list) or not all(isinstance(x, str) for x in lines):
+            continue
+        text = "\n".join(lines)
+        if re.search(r"(?i)central bank", text + " ".join(map(str, (claim or {}).get("lines") or []) if isinstance(claim, dict) else [])):
+            continue
+        new = re.sub(r"(?i)\bthe (US )?(?:Fed|Federal Reserve)\b", lambda m: ("The" if m[0][0] == "T" else "the") + " US central bank", text, count=1)
+        if new != text and max(len(x.split()) for x in re.split(r"(?<=[.!?])\s+", new)) <= grammar.DEK_SENT_WORDS and words([new]) <= DEK_WORDS:
+            dek["lines"] = new.split("\n")
+            done.append(o.get("id"))
+    return done
+
+
+ROW = re.compile(r"(\d+)(\*?) (years?|months|weeks|days|quarters|sessions)(\*?)(\s+)in a row\b")
+
+
+def running(spec):
+    """"Tata Consultancy Services paid dividends 10 years in a row" is one word over the cover's nine, in the last answer allowed
+    (evening-2026-12-27-v4, E-712): "10 years running" says it in two words less. → [option ids changed]"""
+    done = []
+    for o in (spec or {}).get("options") or []:
+        claim = o.get("claim")
+        if not isinstance(claim, dict) or not isinstance(claim.get("lines"), list) or words(claim["lines"]) <= CLAIM_WORDS:
+            continue
+        text = "\n".join(map(str, claim["lines"]))
+        new = ROW.sub(lambda m: f"{m[1]}{m[2]} {m[3]}{m[4]}{m[5]}running", text)
+        if new != text:
+            claim["lines"] = new.split("\n")
+            done.append(o.get("id"))
+    return done
+
+
 def target_once(spec):
     """"still far above 2%" over "The US central bank wants 2%." prints one figure twice, and the render refuses that. The dek says
     whose figure it is, so the claim says "above target". Test 41 (premarket-2026-12-24-v2) stopped on it with both pictures bought
@@ -855,11 +894,15 @@ _MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
 DAY = re.compile(rf"(?<![\d.,₹$€])(\d{{1,2}})(?:st|nd|rd|th)? ({_MONTH})\b|\b({_MONTH}) (\d{{1,2}})(?![\d.,]*\d|%)")
 
 
+COUNTED = re.compile(r"(?<![\d.,₹$])(\d{1,2}) ([a-z]{4,})\b")
+
+
 def hold_facts(s1, slug):
     """slide 1's `fact` holds the facts of every figure it prints: the financial check reads one against the other, and the plan's
     fact alone stopped test 16 after eight pictures ("numbers outside fact ['8%']", a figure notes.md confirms). Only a confirmed
     fact is added; a figure with none stays an error. → [fact ids added]"""
     import editorial_coordinator as ec
+    import repair
     d = ROOT / "studio/carousels" / post_slug(Path(slug).name)
     if not (d / "notes.md").is_file():
         return []
@@ -880,6 +923,20 @@ def hold_facts(s1, slug):
         if not same.search(held):
             cited.update({m[0]: k for k, line in list(ec.fact_index(notes).items())[::-1]
                           if status.get(k, "confirmed") == "confirmed" and same.search(line)})
+    # nor is a small count: "paid dividends 10 years running" stands in the post's first fact, the plan's line cited the share price, and the
+    # render would have refused it with eight pictures bought (evening-2026-12-27-v4, E-718)
+    for m in COUNTED.finditer(f"{s1.get('title') or ''} {s1.get('dek') or ''}".replace("*", "")):
+        same = re.compile(rf"(?i)(?<![\d.,₹$]){m[1]}[ -]{re.escape(m[2].rstrip('s'))}s?\b")
+        if not same.search(held):
+            cited.update({m[0]: k for k, line in list(ec.fact_index(notes).items())[::-1]
+                          if status.get(k, "confirmed") == "confirmed" and same.search(line)})
+    # every figure the cover prints is another fact's: the plan's own fact is not what it tells, and the year in it was held against the cover's
+    # ten (E-718)
+    own = ec.fact_line(d, str(s1.get("cite") or "")) or ""
+    shown = repair.numbers(f"{s1.get('title') or ''} {s1.get('dek') or ''}".replace("*", ""))
+    if cited and own and s1["cite"] not in cited.values() and shown and not shown & repair.numbers(own.split("|")[1] if "|" in own else own):
+        s1["cite"] = next(iter(cited.values()))
+        held = ""
     for fid in dict.fromkeys(cited.values()):
         line = ec.fact_line(d, fid)
         if line and line not in held:

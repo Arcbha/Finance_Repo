@@ -172,7 +172,11 @@ def test_slide_two_leaves_room_for_the_gift_sentence(monkeypatch):
     assert slide_build.gift_words(SLUG, 2, {"block": "rows"}) == slide_build.gift_words(SLUG, 3, {"block": "para"}) == 0
     spec = {"slides": [{}, {"block": "para", "copy": ["One line."]}, {}]}
     slide_build.with_gift(SLUG, spec)
-    assert slide_build.visible_words(spec["slides"][1]) == n + 2
+    lead = slide_build.words(gift_nifty.LEAD)
+    assert slide_build.visible_words(spec["slides"][1]) == n + 2 + lead           # room for the reason it stands there as well (E-717)
+    spec["slides"][1]["copy"] = [" ".join(["an"] * (slide_build.copy_limit(spec["slides"][1]) - n))]
+    slide_build.with_gift(SLUG, spec)
+    assert slide_build.visible_words(spec["slides"][1]) == slide_build.copy_limit(spec["slides"][1])       # a full slide drops the reason
 
 
 def test_a_rehearsal_slug_runs_as_the_same_day_and_never_as_a_rival(monkeypatch):
