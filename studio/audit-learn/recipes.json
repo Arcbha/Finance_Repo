@@ -2416,74 +2416,6 @@
  ],
  "Text contrast": [
   {
-   "post": "premarket-2026-12-18",
-   "kind": "carousel",
-   "at": "2026-12-18T03:45:28Z",
-   "changed": 42,
-   "changes": [
-    {
-     "path": "slides[1].chromeColors.brand",
-     "from": null,
-     "to": "#A8231A"
-    },
-    {
-     "path": "slides[1].chromeColors.swipe",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[1].chromeColors.swipeBg",
-     "from": null,
-     "to": "#EDEDE9"
-    },
-    {
-     "path": "slides[1].chromeColors.wm",
-     "from": null,
-     "to": "#17191E"
-    },
-    {
-     "path": "slides[1].chromeColors.wmBg",
-     "from": null,
-     "to": "#EDEDE9"
-    },
-    {
-     "path": "slides[1].palette.ground",
-     "from": null,
-     "to": "#EDEDE9"
-    },
-    {
-     "path": "slides[2].chromeColors.brand",
-     "from": null,
-     "to": "#FFFFFF"
-    },
-    {
-     "path": "slides[2].chromeColors.swipe",
-     "from": null,
-     "to": "#F7F7F4"
-    },
-    {
-     "path": "slides[2].chromeColors.swipeBg",
-     "from": null,
-     "to": "#16379C"
-    },
-    {
-     "path": "slides[2].chromeColors.wm",
-     "from": null,
-     "to": "#F7F7F4"
-    },
-    {
-     "path": "slides[2].chromeColors.wmBg",
-     "from": null,
-     "to": "#16379C"
-    },
-    {
-     "path": "slides[2].palette.ground",
-     "from": null,
-     "to": "#16379C"
-    }
-   ]
-  },
-  {
    "post": "midday-2026-12-19",
    "kind": "carousel",
    "at": "2026-12-19T08:41:23Z",
@@ -2599,42 +2531,72 @@
      "to": "#000000"
     }
    ]
-  }
- ],
- "Header contrast (pixels)": [
+  },
   {
-   "post": "premarket-2026-12-21",
+   "post": "evening-2027-01-02-v2",
    "kind": "carousel",
-   "at": "2026-12-21T02:12:51Z",
-   "changed": 5,
+   "at": "2027-01-01T15:50:27Z",
+   "changed": 11,
    "changes": [
     {
      "path": "slides[0].chromeColors.brand",
-     "from": null,
-     "to": "#000000"
+     "from": "#000000",
+     "to": "#16261F"
     },
     {
      "path": "slides[0].chromeColors.swipe",
-     "from": null,
-     "to": "#FFFFFF"
+     "from": "#000000",
+     "to": "#16261F"
     },
     {
      "path": "slides[0].chromeColors.swipeBg",
-     "from": null,
-     "to": "#3F6B3A"
+     "from": "#435147",
+     "to": "#CDE8B5"
     },
     {
      "path": "slides[0].chromeColors.wm",
-     "from": null,
-     "to": "#000000"
+     "from": "#000000",
+     "to": "#16261F"
     },
     {
-     "path": "slides[0].chromeColors.wmBg",
-     "from": null,
-     "to": "#9CCBEA"
+     "path": "slides[1].chromeColors.swipe",
+     "from": "#000000",
+     "to": "#435147"
+    },
+    {
+     "path": "slides[2].chromeColors.swipe",
+     "from": "#16261F",
+     "to": "#435147"
+    },
+    {
+     "path": "slides[3].chromeColors.swipe",
+     "from": "#16261F",
+     "to": "#435147"
+    },
+    {
+     "path": "slides[4].chromeColors.swipe",
+     "from": "#16261F",
+     "to": "#435147"
+    },
+    {
+     "path": "slides[5].chromeColors.swipe",
+     "from": "#16261F",
+     "to": "#435147"
+    },
+    {
+     "path": "slides[6].chromeColors.swipe",
+     "from": "#16261F",
+     "to": "#435147"
+    },
+    {
+     "path": "slides[7].chromeColors.swipe",
+     "from": "#16261F",
+     "to": "#435147"
     }
    ]
-  },
+  }
+ ],
+ "Header contrast (pixels)": [
   {
    "post": "evening-2026-12-21",
    "kind": "carousel",
@@ -2814,6 +2776,34 @@
      "path": "slides[7].chromeColors.swipe",
      "from": "#17182B",
      "to": "#4A4C63"
+    }
+   ]
+  },
+  {
+   "post": "evening-2027-01-02-v2",
+   "kind": "carousel",
+   "at": "2027-01-01T15:49:34Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[0].chromeColors.brand",
+     "from": "#16261F",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipe",
+     "from": "#16261F",
+     "to": "#000000"
+    },
+    {
+     "path": "slides[0].chromeColors.swipeBg",
+     "from": "#CDE8B5",
+     "to": "#435147"
+    },
+    {
+     "path": "slides[0].chromeColors.wm",
+     "from": "#16261F",
+     "to": "#000000"
     }
    ]
   }

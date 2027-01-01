@@ -1,0 +1,146 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A small 0.1% slip, so the mood is a gentle sag in daylight, not a crash",
+  "news": "Rupee closed at 93.55 per dollar on Friday 1 January 2027; oil rose and the US dollar strengthened in quiet holiday trading",
+  "brand": "Editor bookmark 20261130-173110-shots-13: one large, simple illustrated form with clear ground around it",
+  "sector": "Bottle teal is the oil drum and raspberry is the rupee cloth, as object paint only",
+  "moment": "Holiday quiet: flat, bright pistachio daylight with no dusk and no trading-screen glow",
+  "hook_word": "'slips' and 'falls' sit in deep berry on pistachio; the rest of the claim is green-black ink"
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0456",
+   "p0466"
+  ],
+  "how": "p0456: the leaf green is paled and greyed into the pistachio cover field, and its pinks are dropped as grounds. p0466: the pink is deepened to raspberry for the hammock and taken down to berry for text; its yellow and cream are left out. Bottle teal and green-black ink are added."
+ },
+ "theme": "pistachio-holiday-sag",
+ "accent": "#DB4A88",
+ "accent_text": "#8E1748",
+ "accent_hi": "#DB4A88",
+ "counter": "#1F6240",
+ "counter_text": "#1F6240",
+ "counter_hi": "#1F6240",
+ "gain": "#1F6240",
+ "loss": "#8E1748",
+ "ground": [
+  "#FBFCFA",
+  "#E6F4D9",
+  "#EFF3F1"
+ ],
+ "base": "#FBFCFA",
+ "type": "#16261F",
+ "type_soft": "#435147",
+ "scrim": "rgba(251,252,250,0.92)",
+ "hairline": "rgba(22,38,31,0.16)",
+ "roles": {
+  "pistachio": {
+   "hex": "#CDE8B5",
+   "role": "Cover FIELD in both options; carries ink and berry type"
+  },
+  "raspberry": {
+   "hex": "#DB4A88",
+   "role": "OBJECT paint only: the rupee hammock and its fringe; never body text"
+  },
+  "berry": {
+   "hex": "#8E1748",
+   "role": "The tension word and every fall as text"
+  },
+  "leaf": {
+   "hex": "#1F6240",
+   "role": "Support and inflows as text, mainly slide 5"
+  },
+  "bottle_teal": {
+   "hex": "#1F4E5A",
+   "role": "OBJECT paint only: the oil drum"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#16261F",
+  "wordmark": "#16261F",
+  "date": "#16261F",
+  "note": "Ink chrome on every slide, with no box behind Swipe. The cover field stays plain behind the wordmark."
+ },
+ "explainer": {
+  "ground": [
+   "#FBFCFA",
+   "#E6F4D9"
+  ],
+  "type": "#16261F",
+  "type_soft": "#435147",
+  "accent_role": "8E1748 for falls and pressure",
+  "counter_role": "1F6240 for support and inflows",
+  "hairline": "rgba(22,38,31,0.16)"
+ },
+ "seedream": "Flat hand-painted gouache editorial illustration, large simple rounded shapes, soft dry-brush grain, few details, plain pistachio green background, raspberry pink and deep bottle teal objects, even daylight, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph of a handmade tabletop set, plain seamless pale pistachio backdrop, soft even daylight, gentle contact shadow, crisp material texture, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.02:saturation=1.04:gamma=1.0",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#CDE8B5",
+    "accent": "#DB4A88"
+   },
+   "note": "Cover a: pistachio field, raspberry hammock, teal drum. Cover c: the same field as a studio backdrop."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FBFCFA",
+    "accent": "#8E1748"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#E6F4D9",
+    "accent": "#8E1748"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#EFF3F1",
+    "accent": "#8E1748"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#E6F4D9",
+    "accent": "#1F6240"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FBFCFA",
+    "accent": "#8E1748"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#EFF3F1",
+    "accent": "#1F6240"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#E6F4D9",
+    "accent": "#8E1748"
+   }
+  }
+ },
+ "rhythm": "1 pistachio · 2 paper · 3 pale leaf · 4 cool mist · 5 pale leaf · 6 paper · 7 cool mist · 8 pale leaf",
+ "rejected": "Pink, teal, peach and periwinkle cover fields, and the yellow inner slides, because the last five posts used them; cream and tan as earth grounds; dark trading-screen blue as too heavy for a 0.1% move",
+ "approved": [
+  "#16261F",
+  "#435147",
+  "#CDE8B5",
+  "#E6F4D9",
+  "#FBFCFA",
+  "#EFF3F1",
+  "#DB4A88",
+  "#8E1748",
+  "#1F6240",
+  "#1F4E5A"
+ ],
+ "madeBy": "creative-director"
+}

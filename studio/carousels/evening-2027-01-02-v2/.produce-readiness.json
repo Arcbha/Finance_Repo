@@ -1,0 +1,19 @@
+{
+  "step": "readiness",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.3,
+      "rc": 0
+    }
+  ],
+  "inputs": {},
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/readiness/evening-2027-01-02-v2.json": "e5bc73beeb480eba43981eefd1ac6524c136348e240b82c568c6cf771b716db0"
+  },
+  "at": "2027-01-01T15:38:19+00:00",
+  "req": "build-20270101-210119-evening-2027-01-02-v2",
+  "attempt": "53159197182.1"
+}

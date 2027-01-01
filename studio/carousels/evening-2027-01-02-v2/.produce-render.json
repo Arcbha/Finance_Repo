@@ -1,0 +1,24 @@
+{
+  "step": "render",
+  "status": "failed",
+  "problems": [
+    "engine: the repair was taken back, it opened: ✗ Text contrast",
+    "layout: Header contrast (pixels) · 1 “Swipe →” rgb(22, 38, 31) 3.0:1"
+  ],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 63.6,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/carousel.json": "4b3c05d7bf95f9f15fe6f599104bffab5437b28ea56723a0de79b2b34694b28a"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/audit.txt": "e4fc9473dea940023c4f691748852322a7c3cec3960239a961342fa5b5300219"
+  },
+  "at": "2027-01-01T15:48:41+00:00",
+  "req": "build-20270101-210119-evening-2027-01-02-v2",
+  "attempt": "53159197182.1"
+}

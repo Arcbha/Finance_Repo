@@ -1086,6 +1086,119 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2027-01-02-v2",
+   "kind": "carousel",
+   "title": "Rupee slips to 93.55 a dollar",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v2/01.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v2/out/01.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v2/02.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v2/03.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v2/04.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v2/05.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v2/06.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v2/07.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v2/08.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v2/out/08.png"
+    }
+   ],
+   "caption": "An oil bill can cost more in rupees even when the amount of oil stays put.",
+   "rendered": "2027-01-01T15:50:28Z",
+   "created": "2027-01-01T15:38:18Z",
+   "postDate": "2027-01-02",
+   "coverOptions": {
+    "poster": "evening-2027-01-02-v2-cover",
+    "chosen": "a",
+    "why": "The hammock joins the three parts of the story in one picture: oil is the weight, the rupee is the cloth and the holiday is the setting. A gentle sag also suits a 0.1% fall better than a dramatic drop, and the swaying cloth gives the loop one large, simple movement.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The sagging hammock",
+      "idea": "A heavy oil drum has taken over a holiday hammock made of banknote-patterned cloth. The cloth is the rupee: it still holds, but it sags under the weight of oil.",
+      "beats": "Read the rupee's slip and the 93.55 level, see the drum weighing down the cloth, then learn from the dek that the dollar also strengthened.",
+      "src": "studio/posters/evening-2027-01-02-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "Outweighed",
+      "idea": "A heavy oil drum holds down one end of a seesaw while a scalloped brass coin, standing for the rupee, is left up in the air. Oil has the weight and the coin is outmatched.",
+      "beats": "See the drum outweigh the coin, read the 0.1% fall, then get the closing price and the dollar's part in the dek.",
+      "src": "studio/posters/evening-2027-01-02-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: cover animation",
+    "Pending review: visual freshness",
+    "Refused: Header contrast (pixels)",
+    "engine: the repair was taken back, it opened: ✗ Text contrast",
+    "layout: Header contrast (pixels) · 1 “Swipe →” rgb(22, 38, 31) 3.0:1"
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 1.3
+     }
+    },
+    "tokens": {
+     "input": 2,
+     "output": 9409,
+     "cache_read": 0,
+     "cache_write": 12054,
+     "total": 21465
+    },
+    "minutes": 1.3,
+    "failovers": 0,
+    "finished": "2027-01-01T15:42:00+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "evening-2027-01-01-v7",
    "kind": "carousel",
    "title": "India cuts Scotch duty to 71.1%",

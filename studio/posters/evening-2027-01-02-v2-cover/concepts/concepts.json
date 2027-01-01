@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The sagging hammock",
+   "idea": "A heavy oil drum has taken over a holiday hammock made of banknote-patterned cloth. The cloth is the rupee: it still holds, but it sags under the weight of oil.",
+   "beats": "Read the rupee's slip and the 93.55 level, see the drum weighing down the cloth, then learn from the dek that the dollar also strengthened.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-02-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-02-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Outweighed",
+   "idea": "A heavy oil drum holds down one end of a seesaw while a scalloped brass coin, standing for the rupee, is left up in the air. Oil has the weight and the coin is outmatched.",
+   "beats": "See the drum outweigh the coin, read the 0.1% fall, then get the closing price and the dollar's part in the dek.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-02-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-02-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The hammock joins the three parts of the story in one picture: oil is the weight, the rupee is the cloth and the holiday is the setting. A gentle sag also suits a 0.1% fall better than a dramatic drop, and the swaying cloth gives the loop one large, simple movement."
+}
