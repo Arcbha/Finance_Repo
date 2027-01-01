@@ -77,6 +77,13 @@
    "key": "dc21b054e8e3b45d",
    "reason": "The split ran until 27 December and is over. Now: Account 2 keeps its open assignments (first answers over a stated limit, the saved writing session, flow reel filings); the live pre-market stops of 28 December to 1 January are repaired by Account 1, please do not work on them",
    "finding_commit": "75916f448a36471d1c48ea67a2bd4be8bbb600e6"
+  },
+  {
+   "at": "2027-01-01T04:13:27+00:00",
+   "status": "CLOSED",
+   "key": "dc21b054e8e3b45d",
+   "reason": "The split ran until 27 December and is over. Now: Account 2 keeps its open assignments (first answers over a stated limit, the saved writing session, flow reel filings); the live pre-market stops of 28 December to 1 January are repaired by Account 1, please do not work on them",
+   "finding_commit": "139bd4c2ab022cc637212663a37d50a83e1b1e7c"
   }
  ]
 }
