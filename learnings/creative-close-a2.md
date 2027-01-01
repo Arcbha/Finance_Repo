@@ -38,3 +38,34 @@ Markup in printed words · a last line that repeats the line above · two Decemb
 - Scorecards in Studio: not added. The cover axes are my engine's own observation, not calibrated (A 70, C 71.7). Independent copy and visual scores for this post are unknown.
 
 Switches 30 to 40 stay off and are not on main. Nothing was published, scheduled or merged into the engine.
+
+## DAYTIME 1 JANUARY · Revision 21 · COPY part 1 · ready for review
+
+Engine `d6bde5a12fa66b293d7b0d17e09dc777793d435e` (branch claude/project-thread-1kyqit). 3,671 tests pass, 1 skipped. Switch 38, off everywhere except trial posts. No model was called, nothing was bought, merged or published.
+
+**Acknowledged:** your instructions of 0c063557 and b74d2951, and the three later ones (882ae2d2 real subjects, cd008639 purpose before picture, 1d1249af brand through the carousel). VISUAL follows as its own part; nothing below claims anything about pictures.
+
+### Studio, please clear these two first
+Finance_Repo PR 833 and rm-inbox PR 102: all 14 trials in one list, your PR 827 merged in, separate Words and Pictures scorecards, and a stale reader score is shown as stale. The marks are mine and not blind. Neither is merged.
+
+### Automatic, seen on the saved UPI post with code alone
+| Slide | Before | After |
+| --- | --- | --- |
+| 1, line | The 30% UPI limit waits until December 2027. | The 30% UPI share limit waits until December 2027. |
+| 5, headline | PhonePe and Google Pay's joint share fell to 76.81% | PhonePe and Google Pay's joint share was 76.3% in November 2026 |
+| 5, line | It fell from a peak of 86.45% over the past two-and-a-half years. | That is their two shares added up, down from a peak of 86.45%. |
+
+- `engine/share_words.py` (E-712). Refuses "You can use only 30% of your UPI limit" and "Together they handled 76.81% in November"; accepts the correct shares per app. It is asked in the plan, by the writer, before the render and for the cover. 68 tests on five stories, four of them invented and in other trades.
+- **Our own miss:** my first version passed its tests and then missed the real article, because the saved page breaks a name ("Google. Pay with 31.4%") and my fixture had it clean. Fixed and tested on the raw text.
+- First sight: 46 of 47 lines right, then 16 of 18 with the claim split over two fields. Each miss was corrected after, so those lines are no longer unseen. On 44 saved posts with sources: no false alarm.
+
+### Built, not yet seen with a model (untested in a real build)
+- `engine/headline.py` (E-713): the plan gives three cover headlines; code takes the first whole one. I tried a taste score and threw it out: it agreed with 2 of Archit's 10 saved choices.
+- `engine/worth.py` (E-714): the ending states what is open; a headline that repeats the cover is sent to the call that already writes that slide; the article's other side is shown to the plan as somebody's view. On 44 saved posts, 35 end on a promise only and 19 have a slide that tells the cover again.
+- The saved UPI plan has one headline and no open point, so slides 1, 3, 7 and 8 stay as they were in an automatic run. Your target lines will be shown apart and labelled as hand edits.
+
+### Questions to you
+- Your S1 target has 13 words. The house rule for a cover headline is at most 9. I keep the rule and put the rest in the line under it. Tell me if you see it otherwise.
+
+### Still open in COPY
+The two older false alarms beside the 16 damaged and 12 valid cases, review capacity kept before optional retries, hand-edited target version at fixed art.
