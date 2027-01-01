@@ -1,0 +1,145 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A contract win on a beaten-down stock: shares closed Friday at ₹102, down nearly 71% from the July 2024 record. The cover is bright but not euphoric.",
+  "news": "The joint venture won a ₹919.62 crore Ahmedabad Metro contract. IRCON International's 51% share is ₹469 crore.",
+  "brand": "Flat, warm, inked transit illustration from the editor's bookmark 20261128-191440-shots-43, moved onto a clean pistachio field.",
+  "sector": "Marigold is the metro carriage and safety gear, as object paint only. Deep blue-green ink gives the engineering weight.",
+  "moment": "Evening edition without dusk: flat, clear daylight and no night scene.",
+  "hook_word": "'wins' sits in deep green on pistachio, about 5.6:1. The rest of the claim is ink, about 10:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0015",
+   "p0008"
+  ],
+  "how": "p0015: the lime is lifted and softened to a pistachio field, and the forest green is deepened for text. p0008: the navy is greyed to a blue-green ink, and the yellow and orange merge into one marigold for objects. Brick for falls is darkened from p0015's red. No seed is copied whole."
+ },
+ "theme": "pistachio-viaduct-marigold",
+ "accent": "#F5A623",
+ "accent_text": "#17613A",
+ "accent_hi": "#2F8A55",
+ "counter": "#A92F1F",
+ "counter_text": "#A92F1F",
+ "counter_hi": "#C9452F",
+ "gain": "#17613A",
+ "loss": "#A92F1F",
+ "ground": [
+  "#FAFBF8",
+  "#E7F2CE",
+  "#E3E9F0"
+ ],
+ "base": "#FAFBF8",
+ "type": "#10303F",
+ "type_soft": "#3F5661",
+ "scrim": "rgba(250,251,248,0.92)",
+ "hairline": "rgba(16,48,63,0.16)",
+ "roles": {
+  "pistachio": {
+   "hex": "#D2E5A3",
+   "role": "Cover FIELD for both options. Carries ink and deep green type."
+  },
+  "marigold": {
+   "hex": "#F5A623",
+   "role": "OBJECT paint only: the metro carriage, helmets and icing. Never text."
+  },
+  "forest": {
+   "hex": "#17613A",
+   "role": "The tension word, gains and key links as text."
+  },
+  "brick": {
+   "hex": "#A92F1F",
+   "role": "Falls as text: the share price on slide 6 and the profit on slide 7."
+  },
+  "steel": {
+   "hex": "#E3E9F0",
+   "role": "Cool inner-slide ground that rests the eye between greens."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#10303F",
+  "wordmark": "#10303F",
+  "date": "#10303F",
+  "note": "Ink chrome on every slide, no box behind Swipe. The top 124 px of both covers stays plain pistachio."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFBF8",
+   "#E7F2CE"
+  ],
+  "type": "#10303F",
+  "type_soft": "#3F5661",
+  "accent_role": "17613A for gains and key words",
+  "counter_role": "A92F1F for falls",
+  "hairline": "rgba(16,48,63,0.16)"
+ },
+ "seedream": "Flat editorial illustration with confident dark blue-green ink outlines, simple rounded shapes, light paper grain, flat bright daylight, pistachio green field, marigold yellow and white objects, small forest green details, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless pale pistachio green backdrop, soft even daylight, crisp natural texture, marigold and white icing, forest green details, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#D2E5A3",
+    "accent": "#F5A623"
+   },
+   "note": "Both covers: pistachio field, marigold metro, ink type, forest tension word."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFBF8",
+    "accent": "#17613A"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#E7F2CE",
+    "accent": "#17613A"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E3E9F0",
+    "accent": "#17613A"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFBF8",
+    "accent": "#17613A"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E3E9F0",
+    "accent": "#A92F1F"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FAFBF8",
+    "accent": "#A92F1F"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#E7F2CE",
+    "accent": "#17613A"
+   }
+  }
+ },
+ "rhythm": "1 pistachio · 2 paper · 3 pale pistachio · 4 steel · 5 paper · 6 steel · 7 paper · 8 pale pistachio",
+ "rejected": "Pink, teal, peach and periwinkle cover fields rest after the last five posts, as do their blue, purple, orange and crimson hook words. Cream, tan and dark brown grounds are barred.",
+ "approved": [
+  "#10303F",
+  "#3F5661",
+  "#D2E5A3",
+  "#E7F2CE",
+  "#E3E9F0",
+  "#FAFBF8",
+  "#17613A",
+  "#A92F1F",
+  "#F5A623"
+ ],
+ "madeBy": "creative-director"
+}

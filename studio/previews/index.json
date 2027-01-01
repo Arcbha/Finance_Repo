@@ -1086,6 +1086,119 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2027-01-02-v4",
+   "kind": "carousel",
+   "title": "IRCON International lands ₹469 crore metro share",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2027-01-02-v4/01.mp4",
+     "poster": "studio/previews/carousels/evening-2027-01-02-v4/01.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v4/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v4/02.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v4/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v4/03.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v4/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v4/04.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v4/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v4/05.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v4/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v4/06.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v4/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v4/07.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v4/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v4/08.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v4/out/08.png"
+    }
+   ],
+   "caption": "The full metro award isn’t what IRCON International gets. See how the split, build time and profit fit together.",
+   "rendered": "2027-01-01T16:30:51Z",
+   "created": "2027-01-01T16:14:23Z",
+   "postDate": "2027-01-02",
+   "coverOptions": {
+    "poster": "evening-2027-01-02-v4-cover",
+    "chosen": "a",
+    "why": "Option a tells the news faster: a metro track, people building it and two partners sharing the load. Its words sit below the picture, which breaks the layout of the last five covers. Option c explains the share well but needs the claim to make its meaning clear.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The builders are the pillars",
+      "idea": "Two giant builders stand where the viaduct's pillars should be and hold up one metro track together. The win is real, and it is shared.",
+      "beats": "The eye lands on the marigold carriage overhead, drops down the two builders, then reads the company, the win and its ₹469 crore share.",
+      "src": "studio/posters/evening-2027-01-02-v4-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The metro cake is cut",
+      "idea": "A metro carriage made of cake is cut close to the middle, and a cake server lifts one part. IRCON International gets a share, not the whole contract.",
+      "beats": "The claim names the share, the cut cake shows it, and the line at the foot gives the full contract value.",
+      "src": "studio/posters/evening-2027-01-02-v4-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "slide 3 · repeat: from Shilaj Circle told on slides [3, 3]: The headline says the job runs from Shilaj Circle, and the body line on the same slide says it again with nothing new about the starting poi",
+    "slide 3: ‘The elevated stretch ends at Badrabad Dead End and includes ’ — It refers to 'the elevated stretch' before the 12.527 km viaduct is introduced in the next",
+    "slides [3, 3]: from Shilaj Circle told twice"
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 1.0,
+      "minutes": 2.4
+     }
+    },
+    "tokens": {
+     "input": 14,
+     "output": 18614,
+     "cache_read": 0,
+     "cache_write": 56039,
+     "total": 74667
+    },
+    "minutes": 2.4,
+    "failovers": 0,
+    "finished": "2027-01-01T16:31:10+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "evening-2027-01-02-v2",
    "kind": "carousel",
    "title": "Rupee slips to 93.55 a dollar",

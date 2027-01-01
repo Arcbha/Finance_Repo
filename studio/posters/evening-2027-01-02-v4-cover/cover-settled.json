@@ -1,0 +1,159 @@
+{
+ "options": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "title": "The builders are the pillars",
+   "idea": "Two giant builders stand where the viaduct's pillars should be and hold up one metro track together. The win is real, and it is shared.",
+   "beats": "The eye lands on the marigold carriage overhead, drops down the two builders, then reads the company, the win and its ₹469 crore share.",
+   "alt": "Illustration of two builders in helmets holding a track beam above their heads with a yellow metro carriage on it, against a pistachio green field.",
+   "art": {
+    "prompt": "Flat editorial illustration with confident dark blue-green ink outlines, simple rounded shapes and light paper grain. Two giant Indian builders, a woman on the left and a man on the right, stand like the two pillars of an elevated metro viaduct. With raised arms they hold one thick pale concrete track beam above their heads. One large marigold yellow and white metro carriage sits firmly on the beam. Both wear marigold safety helmets, white shirts and forest green work trousers, and look calm and strong. The whole group is large and centred, spans most of the width, and sits entirely between 11 percent and 51 percent of the picture height, feet on a thin ground line. The top 10 percent is plain empty flat pistachio green. The entire lower 47 percent is plain empty flat pistachio green, hex D2E5A3, with no objects, shadows or texture changes. Flat bright daylight, no text, no letters, no logos",
+    "ref": [
+     "studio/editor-assets/evening-2027-01-02-v4/taste-20261128-191440-shots-43-01.jpg"
+    ],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "2 January · Evening",
+    "x": 60,
+    "y": 742,
+    "size": 28,
+    "w": 319,
+    "plate": "base"
+   },
+   "claim": {
+    "lines": [
+     "IRCON International",
+     "*wins* ₹469 crore",
+     "of metro work"
+    ],
+    "x": 60,
+    "y": 812,
+    "w": 966,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text",
+    "plate": "base"
+   },
+   "dek": {
+    "lines": [
+     "It will build with a partner in Ahmedabad.",
+     "The full job is worth ₹919.62 crore."
+    ],
+    "x": 60,
+    "y": 1136,
+    "w": 966,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Flat inked editorial illustration",
+     "kept": "The bookmark's warm transit subject, rounded figures, dark outlines and flat colour",
+     "fresh": "New scene, people and palette, with the picture on top and the words below, unlike the last five covers"
+    },
+    "artwork": {
+     "offered": [
+      "20261128-191440-shots-43",
+      "20261128-191440-shots-33",
+      "20261130-173110-shots-13",
+      "20261130-173110-shots-04"
+     ],
+     "chose": null,
+     "why": "The closest offered picture, shots-43, shows a passenger reading in a crowded carriage. It fills the frame, leaves no quiet area for the words, and shows riding a metro rather than winning the work to build one.",
+     "taste": {
+      "from": "20261128-191440-shots-43",
+      "took": "The transit setting, friendly rounded figures, dark outlines and flat warm colour"
+     }
+    }
+   },
+   "motion": {
+    "action": "The two builders slowly tilt the big track beam, with the carriage fixed on it, a few degrees to one side and ease it back level, in one steady repeating movement.",
+    "still": "The builders' feet, the plain background and all the words stay still."
+   },
+   "echo": {
+    "element": "The two builders and their track beam",
+    "s3": "They walk in profile with the beam on their shoulders, passing seven simple elevated station platforms."
+   }
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "title": "The metro cake is cut",
+   "idea": "A metro carriage made of cake is cut close to the middle, and a cake server lifts one part. IRCON International gets a share, not the whole contract.",
+   "beats": "The claim names the share, the cut cake shows it, and the line at the foot gives the full contract value.",
+   "alt": "Studio photograph of a yellow and white cake shaped like a metro carriage, cut near the middle, with one half tilted on a silver cake server.",
+   "art": {
+    "prompt": "Real studio still-life photograph of one large cake shaped like a metro train carriage, smooth marigold yellow and white icing with a thin forest green stripe and simple dark windows. The cake is cut cleanly across near its middle, showing pale sponge layers. The slightly larger right part rests on a wide silver cake server held by one hand entering from the right edge, lifted a little and clearly separated from the left part, which sits on a low white cake stand. The cake is big, seen from the side, spans most of the width, and everything sits between 43 percent and 80 percent of the picture height. The top 41 percent and the bottom 18 percent are plain empty seamless pistachio green, hex D2E5A3. Soft even daylight, crisp natural crumb and icing texture, no text, no letters, no logos",
+    "ref": [],
+    "size": "1280x1600",
+    "position": "50% 50%"
+   },
+   "label": {
+    "text": "2 January · Evening",
+    "x": 60,
+    "y": 150,
+    "size": 28,
+    "w": 319,
+    "ink": "type"
+   },
+   "claim": {
+    "lines": [
+     "IRCON International",
+     "*lands* ₹469 crore",
+     "metro share"
+    ],
+    "x": 60,
+    "y": 222,
+    "w": 966,
+    "size": 96,
+    "ink": "type",
+    "emph": "accent_text"
+   },
+   "dek": {
+    "lines": [
+     "It will build with a partner in Ahmedabad.",
+     "The full job is worth ₹919.62 crore."
+    ],
+    "x": 60,
+    "y": 1136,
+    "w": 966,
+    "size": 44,
+    "ink": "type"
+   },
+   "coverTest": {
+    "mode": "own",
+    "language": {
+     "medium": "Studio still-life photograph",
+     "kept": "One bold everyday object on a flat bright field",
+     "fresh": "An edible metro carriage, cut to show a shared contract, with the claim above and the dek at the foot"
+    },
+    "artwork": {
+     "offered": [
+      "20261130-173110-shots-04",
+      "20261128-191440-shots-43"
+     ],
+     "chose": null,
+     "why": "No offered picture shows a metro or a shared contract in a photographic still life, so the bookmark lends only its approach.",
+     "taste": {
+      "from": "20261130-173110-shots-04",
+      "took": "A single food object, shot large and clean against one flat colour"
+     }
+    }
+   },
+   "motion": {
+    "action": "The hand slowly tilts the cake server and the large cake half on it a few degrees and eases it back level, in one steady repeating movement.",
+    "still": "The other cake half, the stand, the plain background and all the words stay still."
+   },
+   "echo": {
+    "element": "The metro carriage cake",
+    "s3": "The whole cake, seen from above, sits at the start of a track with seven small white cake stands."
+   }
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells the news faster: a metro track, people building it and two partners sharing the load. Its words sit below the picture, which breaks the layout of the last five covers. Option c explains the share well but needs the claim to make its meaning clear."
+}

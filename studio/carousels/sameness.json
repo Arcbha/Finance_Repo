@@ -606,7 +606,8 @@
     "factory floor with robot arms in a wide picture band at the foot",
     "factory floor with robot arms in a shallow picture strip at the foot (slide 2)",
     "aircraft fuselage hangar photo strip at the foot",
-    "balloon neck, burner and basket seen from below in the picture band"
+    "balloon neck, burner and basket seen from below in the picture band",
+    "headline and body on top over a foot picture band"
    ],
    "concepts": [
     "block",
@@ -9608,7 +9609,8 @@
    "name": "cover headline and dek stacked above a single large object on a plain ground",
    "aliases": [
     "headline top-left above a centred object on the cover",
-    "headline and dek over a plain studio ground above the object"
+    "headline and dek over a plain studio ground above the object",
+    "cover headline above a single large object, dek at foot"
    ],
    "concepts": [
     "above",
@@ -10474,7 +10476,8 @@
    "name": "candlestick chart screen strip fading out of the foot of slide 4",
    "aliases": [
     "candlestick screen strip across the foot (slide 4)",
-    "crowded trading floor under candlestick screens, foot band"
+    "crowded trading floor under candlestick screens, foot band",
+    "candlestick chart screen strip with a hand, foot band"
    ],
    "concepts": [
     "candlestick",
@@ -14087,6 +14090,130 @@
     "pigeon",
     "zone"
    ]
+  },
+  "E1369": {
+   "name": "train-shaped layer cake cut in two, hand lifting one half on a server, cover",
+   "aliases": [],
+   "concepts": [
+    "cake",
+    "cover",
+    "cut",
+    "hand",
+    "layer",
+    "lift",
+    "server",
+    "train-shap"
+   ]
+  },
+  "E1370": {
+   "name": "white cake stand on a plain ground, lower cover",
+   "aliases": [],
+   "concepts": [
+    "cake",
+    "cover",
+    "ground",
+    "plain",
+    "stand",
+    "white"
+   ]
+  },
+  "E1371": {
+   "name": "elevated viaduct on tall piers receding beside a road, top band",
+   "aliases": [],
+   "concepts": [
+    "elevat",
+    "pier",
+    "reced",
+    "road",
+    "tall",
+    "viaduct",
+    "zone"
+   ]
+  },
+  "E1372": {
+   "name": "toy-like train cake on white stands before twin lit stations, top band",
+   "aliases": [],
+   "concepts": [
+    "before",
+    "cake",
+    "lit",
+    "stand",
+    "station",
+    "toy-like",
+    "train",
+    "twin",
+    "white",
+    "zone"
+   ]
+  },
+  "E1373": {
+   "name": "crane lowering a long girder onto a single pier, top band",
+   "aliases": [],
+   "concepts": [
+    "crane",
+    "girder",
+    "long",
+    "lower",
+    "onto",
+    "pier",
+    "single",
+    "zone"
+   ]
+  },
+  "E1374": {
+   "name": "unfinished viaduct with bare rebar beside a site cabin, top band",
+   "aliases": [],
+   "concepts": [
+    "bare",
+    "cabin",
+    "rebar",
+    "site",
+    "unfinish",
+    "viaduct",
+    "zone"
+   ]
+  },
+  "E1375": {
+   "name": "lit open site cabin with drawings beside a tower crane at dusk",
+   "aliases": [],
+   "concepts": [
+    "cabin",
+    "crane",
+    "drawing",
+    "lit",
+    "open",
+    "site",
+    "skyline",
+    "time"
+   ]
+  },
+  "E1376": {
+   "name": "lit open site cabin with drawings beside a tower crane at dusk",
+   "aliases": [],
+   "concepts": [
+    "cabin",
+    "crane",
+    "drawing",
+    "lit",
+    "open",
+    "site",
+    "skyline",
+    "time"
+   ]
+  },
+  "E1377": {
+   "name": "lit open site cabin with drawings beside a tower crane at dusk",
+   "aliases": [],
+   "concepts": [
+    "cabin",
+    "crane",
+    "drawing",
+    "lit",
+    "open",
+    "site",
+    "skyline",
+    "time"
+   ]
   }
  },
  "posts": {
@@ -17263,6 +17390,36 @@
     "wine bottles with blank hang tags on a shelf, top band",
     "aerial grid of parked cars, foot band",
     "honey jar and dipper on a table by a window, top band"
+   ]
+  },
+  "evening-2027-01-02-v4": {
+   "elements": [
+    "E1369",
+    "E1370",
+    "E1025",
+    "E433",
+    "E1340",
+    "E1371",
+    "E1372",
+    "E1373",
+    "E1374",
+    "E1092",
+    "E039",
+    "E1377"
+   ],
+   "phrases": [
+    "train-shaped layer cake cut in two, hand lifting one half on a server, cover",
+    "white cake stand on a plain ground, lower cover",
+    "cover headline above a single large object, dek at foot",
+    "looping video cover over a photograph",
+    "photo band across the top over the headline",
+    "elevated viaduct on tall piers receding beside a road, top band",
+    "toy-like train cake on white stands before twin lit stations, top band",
+    "crane lowering a long girder onto a single pier, top band",
+    "unfinished viaduct with bare rebar beside a site cabin, top band",
+    "candlestick chart screen strip with a hand, foot band",
+    "headline and body on top over a foot picture band",
+    "lit open site cabin with drawings beside a tower crane at dusk"
    ]
   }
  }

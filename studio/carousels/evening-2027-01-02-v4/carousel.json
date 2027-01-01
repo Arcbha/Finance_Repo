@@ -1,0 +1,476 @@
+{
+ "slug": "evening-2027-01-02-v4",
+ "slides": [
+  {
+   "type": "cover",
+   "component": "HOOK",
+   "cite": "F01",
+   "dek": "It will build with a partner in Ahmedabad. The full job is worth ₹919.62 crore.",
+   "picture": {
+    "subject": "Ahmedabad Metro elevated tracks",
+    "kind": "place",
+    "why": "Starts the continuous scene at the elevated line, with no readable signs."
+   },
+   "title": "IRCON International lands ₹469 crore metro share",
+   "sub": "It will build with a partner in Ahmedabad. The full job is worth ₹919.62 crore.",
+   "fact": "F01 | A joint venture of IRCON International and Patel Infra Engineering has been awarded a ₹919.62 crore contract from Gujarat Metro Rail Corporation for an elevated viaduct and stations under the Ahmedabad Metro Rail Project, according to the company's exchange filing. | IRCON International shareholders and railway-sector investors | S01 | — | OK · values 01 1 ₹919.62 · F03 | IRCON's share of the joint venture contract amounts to ₹469 crore, representing 51% of the total project value. | IRCON International shareholders | S01 | — | OK · values 01 03 1 3 51% ₹469",
+   "layout": "full-bleed-caption",
+   "medium": "photo",
+   "palette": {
+    "ground": "#D2E5A3",
+    "accent": "#F5A623"
+   },
+   "poster": "evening-2027-01-02-v4-cover",
+   "chromeColors": {
+    "wm": "#10303F",
+    "brand": "#10303F",
+    "swipe": "#10303F",
+    "wmBg": "#D2E5A3",
+    "swipeBg": "#D2E5A3"
+   },
+   "chromeBy": "engine-pixels",
+   "clip": {
+    "src": "studio/posters/evening-2027-01-02-v4-cover/loop.mp4"
+   }
+  },
+  {
+   "type": "clip",
+   "component": "LOCK-IN",
+   "cite": "F01",
+   "who": "IRCON International shareholders",
+   "whoTold": true,
+   "dek": "IRCON International and Patel Infra Engineering are partners in a joint venture. Their award is worth ₹919.62 crore.",
+   "block": "para",
+   "picture": {
+    "subject": "An elevated metro viaduct under construction with concrete pillars against a clear morning sky",
+    "kind": "place",
+    "why": "The awarded work is an elevated viaduct and seven stations on the Ahmedabad Metro.",
+    "medium": "photo-composite"
+   },
+   "heading": "IRCON International wins metro work with a partner",
+   "fact": "F01 | A joint venture of IRCON International and Patel Infra Engineering has been awarded a ₹919.62 crore contract from Gujarat Metro Rail Corporation for an elevated viaduct and stations under the Ahmedabad Metro Rail Project, according to the company's exchange filing. | IRCON International shareholders and railway-sector investors | S01 | — | OK · values 01 1 ₹919.62",
+   "slot": "data",
+   "kind": "number",
+   "openLine": "The route shows what the price covers.",
+   "pays": "Gives the full contract value asked for on the cover.",
+   "artFact": "Ahmedabad Metro viaduct and station platforms: Extends the same track into a view of the structures covered by the award.",
+   "layout": "split-horizontal",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "IRCON International wins metro work with a partner",
+    "dek": "IRCON International and Patel Infra Engineering are partners in a joint venture. Their award is worth ₹919.62 crore."
+   },
+   "blockFixed": true,
+   "kicker": "The joint award",
+   "copy": [
+    "The contract came from Gujarat Metro Rail Corporation for the Ahmedabad Metro Rail Project."
+   ],
+   "art": "Elevated metro viaduct under construction across a wide road, rows of concrete pillars carrying a grey deck, a crane at the far end, morning light from the left, dry ground below, wide shot. No readable text, no numbers, no names, no logos.",
+   "motif": "eleven-pillar viaduct",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#FAFBF8",
+    "accent": "#17613A"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v4/assets/seedream/evening-2027-01-02-v4-s2.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v4/build/slide-2.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10303F",
+    "brand": "#17613A",
+    "swipe": "#3F5661",
+    "wmBg": "#FAFBF8",
+    "swipeBg": "#FAFBF8"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "REHOOK 1",
+   "cite": "F04",
+   "who": "IRCON International shareholders",
+   "whoTold": true,
+   "dek": "The elevated stretch ends at Badrabad Dead End and includes seven stations.",
+   "block": "para",
+   "copy": [
+    "The joint venture’s order covers 12.527 km of elevated viaduct from Shilaj Circle."
+   ],
+   "picture": {
+    "subject": "Two lit metro stations on a concrete elevated viaduct with the city skyline at dusk",
+    "kind": "place",
+    "why": "The job's route is an elevated viaduct with seven stations.",
+    "medium": "photo-composite"
+   },
+   "heading": "IRCON International’s metro job runs from Shilaj Circle",
+   "fact": "F04 | The contract covers construction of a 12.527-km elevated viaduct from Shilaj Circle to the Badrabad Dead End, including seven elevated stations. | IRCON International shareholders and investors tracking the order | S01 | — | OK · values 01 04 1 12.527 4",
+   "slot": "signature-follow",
+   "follow": "Follow The Rupee Magazine for how metro contracts are split.",
+   "line": "Follow The Rupee Magazine",
+   "kind": "map",
+   "openLine": "The route shows what needs building, not how the contract value is split.",
+   "pays": "Shows the stretch and stations covered by the contract.",
+   "artFact": "The Ahmedabad Metro corridor from Shilaj Circle to Badrabad Dead End: Carries the viaduct across an unlabelled route view.",
+   "textOn": "plate",
+   "layout": "map-callouts",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "IRCON International’s metro job runs from Shilaj Circle",
+    "dek": "The elevated stretch ends at Badrabad Dead End and includes seven stations."
+   },
+   "blockFixed": true,
+   "kicker": "Shilaj to Badrabad",
+   "art": "Close view of The metro carriage cake: The whole cake, seen from above, sits at the start of a track with seven small white cake stands. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Elevated metro line with two lit glass stations above a city road at dusk, long straight concrete viaduct receding into the distance, warm station glow against deep blue sky, wide shot. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
+   "motif": "seven station glow",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#E7F2CE",
+    "accent": "#17613A"
+   },
+   "coverEcho": {
+    "element": "The metro carriage cake",
+    "cover": "Studio photograph of a yellow and white cake shaped like a metro carriage, cut near the middle, with one half tilted on a silver cake server",
+    "s3": "The whole cake, seen from above, sits at the start of a track with seven small white cake stands",
+    "context": "IRCON International’s metro job runs from Shilaj Circle"
+   },
+   "followCarrier": "The metro carriage cake: The whole cake, seen from above, sits at the start of a track with seven small white cake stands",
+   "artRefs": [
+    "studio/posters/evening-2027-01-02-v4-cover/assets/seedream/option-c.png"
+   ],
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v4/assets/seedream/evening-2027-01-02-v4-s3.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v4/build/slide-3.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10303F",
+    "brand": "#17613A",
+    "swipe": "#3F5661",
+    "wmBg": "#E7F2CE",
+    "swipeBg": "#E7F2CE"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F03",
+   "who": "IRCON International shareholders",
+   "whoTold": true,
+   "dek": "The company’s stake in the partnership determines its portion.",
+   "block": "para",
+   "copy": [
+    "IRCON International’s part is ₹469 crore, which is 51% of the project value."
+   ],
+   "picture": {
+    "subject": "A concrete bridge girder being lifted into place by a crane over a metro pillar",
+    "kind": "place",
+    "why": "The share of value comes from the viaduct work itself.",
+    "medium": "photo-composite"
+   },
+   "heading": "IRCON International gets a share of contract value",
+   "fact": "F03 | IRCON's share of the joint venture contract amounts to ₹469 crore, representing 51% of the total project value. | IRCON International shareholders | S01 | — | OK · values 01 03 1 3 51% ₹469",
+   "kind": "data-art",
+   "openLine": "The split does not tell you when construction finishes.",
+   "pays": "Shows how the partnership stake translates into a share of the award.",
+   "artFact": "Elevated metro deck sections on concrete piers: Follows the route into the physical construction the contract pays for.",
+   "layout": "numeral-bleed",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "IRCON International gets a share of contract value",
+    "dek": "The company’s stake in the partnership determines its portion."
+   },
+   "blockFixed": true,
+   "kicker": "Who gets what",
+   "art": "Crane lifting a long concrete bridge girder onto a tall metro pillar in late afternoon light, workers in helmets tiny below, steel cables taut, sharp side light, wide shot. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+   "motif": "girder split in two tones",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#E3E9F0",
+    "accent": "#17613A"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v4/assets/seedream/evening-2027-01-02-v4-s4.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v4/build/slide-4.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10303F",
+    "brand": "#17613A",
+    "swipe": "#10303F",
+    "wmBg": "#E3E9F0",
+    "swipeBg": "#E3E9F0"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F05",
+   "who": "IRCON International shareholders",
+   "whoTold": true,
+   "dek": "Building the viaduct and stations is scheduled to take 32 months.",
+   "block": "para",
+   "copy": [
+    "Construction companies usually record sales in stages, as the work gets done."
+   ],
+   "picture": {
+    "subject": "A metro viaduct deck under construction with rebar frames and a small site office at the edge",
+    "kind": "place",
+    "why": "The 32-month schedule is for building this structure.",
+    "medium": "photo-composite"
+   },
+   "heading": "IRCON International’s metro job has a construction schedule",
+   "fact": "F05 | The contract is scheduled to be executed over 32 months. | IRCON International shareholders tracking revenue timing | S01 | — | OK · values 01 05 1 32 5",
+   "kind": "steps",
+   "openLine": "The construction schedule does not tell you where the shares last closed.",
+   "pays": "Gives the planned time to carry out the work.",
+   "artFact": "Metro construction crane beside elevated piers: Continues the corridor through a work site without showing readable signage.",
+   "layout": "timeline-rail",
+   "medium": "3d",
+   "lockedCopy": {
+    "heading": "IRCON International’s metro job has a construction schedule",
+    "dek": "Building the viaduct and stations is scheduled to take 32 months."
+   },
+   "blockFixed": true,
+   "kicker": "The clock starts",
+   "art": "Metro viaduct deck under construction, exposed rebar cage on a pillar top, small site cabin at the edge, bright midday light, dust in the air, side angle. No readable text, no numbers, no names, no logos.",
+   "motif": "rebar ladder",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#FAFBF8",
+    "accent": "#17613A"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v4/assets/seedream/evening-2027-01-02-v4-s5.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v4/build/slide-5.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10303F",
+    "brand": "#17613A",
+    "swipe": "#3F5661",
+    "wmBg": "#FAFBF8",
+    "swipeBg": "#FAFBF8"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F06",
+   "who": "IRCON International shareholders",
+   "dek": "IRCON International shareholders saw Friday’s close at ₹102 a share.",
+   "block": "para",
+   "picture": {
+    "subject": "A stock exchange trading screen showing falling price bars, photographed from a trading desk",
+    "kind": "market",
+    "why": "The slide is about the share price and its fall from the record.",
+    "medium": "photo-composite"
+   },
+   "heading": "IRCON International shares end Friday below their record",
+   "fact": "F06 | IRCON International shares closed Friday's session at ₹102 apiece, down nearly 71% from a record high of ₹351 apiece hit in July 2024. | IRCON International shareholders and prospective retail investors | S01 | — | OK · values -71% 01 06 1 2024 6 71% ₹102 ₹351 −71%",
+   "kind": "chart",
+   "pays": "Puts the last traded price in context against its peak.",
+   "artFact": "Indian stock market trading screens with no legible text: Carries the metro view into the market backdrop without printing prices in the image.",
+   "layout": "statement",
+   "medium": "chart",
+   "lockedCopy": {
+    "heading": "IRCON International shares end Friday below their record",
+    "dek": "IRCON International shareholders saw Friday’s close at ₹102 a share."
+   },
+   "blockFixed": true,
+   "kicker": "Share price slide",
+   "copy": [
+    "That is nearly 71% below the ₹351 record of July 2024, after intense selling pressure."
+   ],
+   "art": "Close-up of a trading desk screen with red falling candlestick bars on a dark background, blurred terminal in the foreground, screen glow on a hand at the edge, low light. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+   "motif": "red candle fall",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#E3E9F0",
+    "accent": "#A92F1F"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v4/assets/seedream/evening-2027-01-02-v4-s6.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v4/build/slide-6.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10303F",
+    "brand": "#A92F1F",
+    "swipe": "#3F5661",
+    "wmBg": "#E3E9F0",
+    "swipeBg": "#E3E9F0"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "CLOSING",
+   "cite": "F09",
+   "who": "IRCON International shareholders",
+   "whoTold": true,
+   "dek": "Profit across the group fell nearly 23% from a year earlier, to ₹263.56 crore.",
+   "block": "para",
+   "copy": [
+    "Revenue from operations grew over 16% in that quarter."
+   ],
+   "picture": {
+    "subject": "A construction site office at dusk with an engineer's desk and a lamp on inside",
+    "kind": "place",
+    "why": "Profit for an engineering company comes from its projects and site work.",
+    "medium": "photo-composite"
+   },
+   "heading": "IRCON International earned less in the September quarter",
+   "fact": "F09 | IRCON International reported a nearly 23% year-on-year decline in consolidated net profit to ₹263.56 crore in the September quarter. | IRCON International shareholders reviewing earnings | S01 | — | OK · values 01 09 1 23% 9 ₹263.56 · `F11` | IRCON International's revenue from operations grew by over 16% during the September quarter. · values 16%",
+   "kind": "sentence",
+   "pays": "Gives a dated earnings baseline for judging the project’s eventual contribution.",
+   "artFact": "Ahmedabad Metro station platform and elevated track: Returns to the work itself as the post turns to future results.",
+   "layout": "stack-top-left",
+   "medium": "engraving",
+   "lockedCopy": {
+    "heading": "IRCON International earned less in the September quarter",
+    "dek": "Profit across the group fell nearly 23% from a year earlier, to ₹263.56 crore."
+   },
+   "blockFixed": true,
+   "kicker": "Quarterly earnings",
+   "art": "Small construction site office at dusk, warm lamp light through an open door, stacks of blueprints rolled on a desk inside, crane silhouette behind, cool blue evening sky, medium shot. No readable text, no numbers, no names, no logos.",
+   "motif": "lamp over desk",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#FAFBF8",
+    "accent": "#A92F1F"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v4/assets/seedream/evening-2027-01-02-v4-s7.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v4/build/slide-7.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10303F",
+    "brand": "#A92F1F",
+    "swipe": "#3F5661",
+    "wmBg": "#FAFBF8",
+    "swipeBg": "#FAFBF8"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "end",
+   "line": "Follow The Rupee Magazine to track metro work and profit.",
+   "component": "CTA",
+   "cite": "F09",
+   "who": "IRCON International shareholders",
+   "whoTold": true,
+   "dek": "See what later results say about earnings from construction.",
+   "picture": {
+    "subject": "Ahmedabad Metro tracks leaving an elevated station",
+    "kind": "place",
+    "why": "Ends the continuous scene with the line extending beyond the frame."
+   },
+   "heading": "Keep tracking IRCON International’s results",
+   "fact": "F09 | IRCON International reported a nearly 23% year-on-year decline in consolidated net profit to ₹263.56 crore in the September quarter. | IRCON International shareholders reviewing earnings | S01 | — | OK · values 01 09 1 23% 9 ₹263.56",
+   "follow": true,
+   "cta": "See what later results say about earnings from construction.",
+   "layout": "centered-poster",
+   "medium": "collage",
+   "palette": {
+    "ground": "#E7F2CE",
+    "accent": "#17613A"
+   },
+   "src": "studio/carousels/evening-2027-01-02-v4/build/slide-8.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10303F",
+    "brand": "#17613A",
+    "swipe": "#10303F",
+    "wmBg": "#E7F2CE",
+    "swipeBg": "#E7F2CE"
+   },
+   "chromeBy": "engine-pixels"
+  }
+ ],
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   2,
+   3
+  ],
+  "REHOOK 1": 3,
+  "BODY 2": [
+   4,
+   5,
+   6
+  ],
+  "CLOSING": 7,
+  "CTA": 8
+ },
+ "postDate": "2027-01-02",
+ "edition": "explained",
+ "lens": "sector",
+ "shape": "panorama",
+ "shapeWhy": "One continuous metro corridor takes you from the award and route to construction, market history and profit.",
+ "insight": {
+  "line": "The award is worth ₹919.62 crore to the partnership, not to either builder alone.",
+  "slide": 2
+ },
+ "screenshot": {
+  "slide": 2,
+  "why": "It names the company and makes clear that the full award belongs to the partnership."
+ },
+ "dinnerNumber": {
+  "text": "₹919.62 crore",
+  "slide": 2,
+  "cite": "F01"
+ },
+ "rupeeMaths": {
+  "text": "In rupees: ₹469 crore is the company’s portion.",
+  "slide": 4,
+  "cite": "F03"
+ },
+ "practical": {
+  "companies": [
+   "IRCON International"
+  ],
+  "effectSlide": 7
+ },
+ "caption": "The full metro award isn’t what IRCON International gets. See how the split, build time and profit fit together.",
+ "picks": [
+  {
+   "key": "F01",
+   "why": "Sets the size of the metro contract before the partners’ shares are split."
+  },
+  {
+   "key": "F04",
+   "why": "Shows what the partners actually have to build."
+  },
+  {
+   "key": "F03",
+   "why": "Separates the company’s share of the contract from the full award."
+  },
+  {
+   "key": "F05",
+   "why": "Shows why the award value is not an immediate sales figure."
+  },
+  {
+   "key": "F06",
+   "why": "Puts Friday’s close in context against the record high."
+  },
+  {
+   "key": "F09",
+   "why": "Gives a profit baseline for later results."
+  }
+ ],
+ "plannedBy": "editorial-coordinator",
+ "engineFields": true,
+ "acronyms": [
+  "IRCON"
+ ],
+ "artShelf": {
+  "bookmark": "none",
+  "why": "No offered picture shows a metro or a shared contract in a photographic still life, so the bookmark lends only its approach."
+ }
+}

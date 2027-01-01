@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T15:59:28+00:00",
+ "at": "2027-01-01T16:31:58+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -24,9 +24,9 @@
  "all": {
   "stories": 22,
   "certified": 14,
-  "attempts": 65,
-  "tokens_per_post": 146442,
-  "usd_per_post": 0.2322,
+  "attempts": 66,
+  "tokens_per_post": 153839,
+  "usd_per_post": 0.2468,
   "reader_lowest": 2,
   "repeats": 0
  },
@@ -243,13 +243,13 @@
   {
    "slug": "evening-2027-01-02-v4",
    "title": "IRCON venture wins a Gujarat metro order",
-   "state": "queued",
-   "attempts": 0,
-   "tokens": 0,
-   "usd": 0,
-   "reader": null,
+   "state": "failed",
+   "attempts": 1,
+   "tokens": 103545,
+   "usd": 0.2046,
+   "reader": 4,
    "repeats": 0,
-   "why": ""
+   "why": "ning-2027-01-02-v4/review.json; slide 3 · repeat: Gujarat Metro Rail Corporation told on slides [2, 3]: Slide 2 already says the joint venture's contract repair done review failed slide 3 · repeat: fr"
   },
   {
    "slug": "evening-2027-01-02-v5",

@@ -1725,3 +1725,9 @@
 {"at": "2027-01-01T15:48:40Z", "kind": "carousel", "slug": "evening-2027-01-02-v2", "run": 1, "verdict": "FAIL", "spec": "900261d80f81", "fails": [{"gate": "Header contrast (pixels)", "got": "1 “Swipe →” rgb(22, 38, 31) 3.0:1", "want": "every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)"}]}
 {"at": "2027-01-01T15:49:34Z", "kind": "carousel", "slug": "evening-2027-01-02-v2", "run": 2, "verdict": "FAIL", "spec": "c40296cab8a8", "fails": [{"gate": "Text contrast", "got": "1 “Swipe →” 2.5:1", "want": "WCAG AA"}]}
 {"at": "2027-01-01T15:50:27Z", "kind": "carousel", "slug": "evening-2027-01-02-v2", "run": 3, "verdict": "FAIL", "spec": "8e6f2e2e0384", "fails": [{"gate": "Header contrast (pixels)", "got": "1 “Swipe →” rgb(22, 38, 31) 3.0:1", "want": "every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)"}]}
+{"at": "2027-01-01T16:21:26Z", "kind": "poster", "slug": "evening-2027-01-02-v4-cover", "run": 1, "verdict": "PASS", "spec": "03dce7fb2801", "fails": []}
+{"at": "2027-01-01T16:24:50Z", "kind": "carousel", "slug": "evening-2027-01-02-v4", "run": 1, "verdict": "FAIL", "spec": "18a710aa7e1e", "fails": []}
+{"at": "2027-01-01T16:26:06Z", "kind": "loop", "slug": "evening-2027-01-02-v4-cover", "run": 1, "verdict": "PASS", "spec": "03dce7fb2801", "fails": []}
+{"at": "2027-01-01T16:27:06Z", "kind": "carousel", "slug": "evening-2027-01-02-v4", "run": 2, "verdict": "FAIL", "spec": "d5f06897f731", "fails": []}
+{"at": "2027-01-01T16:29:14Z", "kind": "carousel", "slug": "evening-2027-01-02-v4", "run": 3, "verdict": "FAIL", "spec": "370ddc564e45", "fails": []}
+{"at": "2027-01-01T16:30:47Z", "kind": "carousel", "slug": "evening-2027-01-02-v4", "run": 4, "verdict": "FAIL", "spec": "a9c7cbd8c2d9", "fails": []}

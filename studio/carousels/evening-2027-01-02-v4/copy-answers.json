@@ -1,0 +1,55 @@
+{
+ "slug": "evening-2027-01-02-v4",
+ "answers": {
+  "2": {
+   "what": "A joint venture of IRCON International and Patel Infra Engineering won a ₹919.62 crore contract from Gujarat Metro Rail Corporation for an elevated viaduct and stations under the Ahmedabad Metro Rail Project.",
+   "why": null,
+   "care": "The order is work for the joint venture, so IRCON International books only its own portion of the value.",
+   "compared_with": null,
+   "fact": "F01"
+  },
+  "3": {
+   "what": "The contract covers a 12.527-km elevated viaduct from Shilaj Circle to the Badrabad Dead End, including seven elevated stations.",
+   "why": "The joint venture won the Gujarat Metro Rail Corporation order.",
+   "care": "The route tells the reader where the money is spent: viaduct and stations along this stretch.",
+   "compared_with": null,
+   "fact": "F04"
+  },
+  "4": {
+   "what": "IRCON International's share of the joint venture contract amounts to ₹469 crore, or 51% of the project value.",
+   "why": "The joint venture was awarded the Gujarat Metro Rail Corporation contract.",
+   "care": "Only this portion counts as IRCON International's own order value, not the whole award.",
+   "compared_with": "the total project value",
+   "fact": "F03"
+  },
+  "5": {
+   "what": "The contract is scheduled to be executed over 32 months.",
+   "why": null,
+   "care": "Money from the job comes in over the build period, not on the day of the award.",
+   "compared_with": null,
+   "fact": "F05"
+  },
+  "6": {
+   "what": "IRCON International shares closed Friday's session at ₹102 apiece, down nearly 71% from a record high of ₹351 apiece hit in July 2024.",
+   "why": "Intense selling pressure triggered a massive correction in the stock.",
+   "care": "Shareholders are holding a stock far below its 2024 peak while the company adds new work.",
+   "compared_with": "a record high of ₹351 apiece hit in July 2024",
+   "fact": "F06"
+  },
+  "7": {
+   "what": "IRCON International reported a nearly 23% year-on-year decline in consolidated net profit to ₹263.56 crore in the September quarter.",
+   "why": null,
+   "care": "Readers see earnings falling in the same quarter the new order was announced.",
+   "compared_with": "the same quarter a year earlier",
+   "fact": "F09"
+  }
+ },
+ "left": {
+  "2": [
+   "“IRCON” is an abbreviation nobody explains: say what it is in a few words, or leave it out"
+  ],
+  "4": [
+   "the slide does not say why: fact F03 gives the cause (“the joint venture was awarded the GMRC contract”)"
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "evening-2027-01-02-v4-cover",
+ "title": "",
+ "story": "evening-2027-01-02-v4",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2027-01-02-v4",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "created": "2027-01-02",
+ "references": [],
+ "concepts": [],
+ "moves": [],
+ "newMove": "",
+ "fonts": {
+  "display": "Inter",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "₹469 cr",
+   "cite": "notes.md F03"
+  },
+  {
+   "text": "₹919.62 cr",
+   "cite": "notes.md F01"
+  }
+ ],
+ "coverTest": {
+  "mode": "own",
+  "language": {
+   "medium": "Studio still-life photograph",
+   "kept": "One bold everyday object on a flat bright field",
+   "fresh": "An edible metro carriage, cut to show a shared contract, with the claim above and the dek at the foot"
+  },
+  "artwork": {
+   "offered": [
+    "20261130-173110-shots-04",
+    "20261128-191440-shots-43"
+   ],
+   "chose": null,
+   "why": "No offered picture shows a metro or a shared contract in a photographic still life, so the bookmark lends only its approach.",
+   "taste": {
+    "from": "20261130-173110-shots-04",
+    "took": "A single food object, shot large and clean against one flat colour"
+   }
+  },
+  "base": "studio/posters/evening-2027-01-02-v4-cover/assets/seedream/option-c-x2160.png"
+ },
+ "motion": {
+  "engine": "seedance",
+  "action": "The hand slowly tilts the cake server and the large cake half on it a few degrees and eases it back level, in one steady repeating movement.",
+  "still": "The other cake half, the stand, the plain background and all the words stay still. The empty area around the moving subject stays empty from the first second to the last: nothing rises, leans, swings or grows into it",
+  "review": "pass: The hand raises and tilts the server with the large cake half, then eases it back, with no visible holes.",
+  "reviewed": "0f9bd7848c849bbc"
+ },
+ "seedreamAsset": "studio/posters/evening-2027-01-02-v4-cover/assets/seedream/option-c.png",
+ "chosenOption": "c"
+}

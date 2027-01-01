@@ -4,10 +4,342 @@
   "note": "Editor's story link: https://www.livemint.com/market/stock-market-news/ircon-international-shares-to-be-in-focus-as-jv-bags-rs-920-crore-gujarat-metro-order-stock-down-71-from-peak-11798810682808.html",
   "by": "chat",
   "controller_test": true,
-  "status": "running",
+  "status": "failed",
   "why": "Batch 4, first build of a fresh story on the main of PR 847: first-attempt completion, unpublished.",
   "added": "2027-01-01T21:01:21+05:30",
   "started": "2027-01-01T21:43:08+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "error": "ning-2027-01-02-v4/review.json; slide 3 · repeat: Gujarat Metro Rail Corporation told on slides [2, 3]: Slide 2 already says the joint venture's contract repair done review failed slide 3 · repeat: from Shilaj Circle told on slides [3, 3]: The headline says the job runs from Shilaj Circle, and the body line on the same slide says it again with nothing new about the starting p",
+  "finished": "2027-01-01T22:01:33+05:30",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 1.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 1.0,
+        "minutes": 2.4
+      }
+    },
+    "tokens": {
+      "input": 14,
+      "output": 18614,
+      "cache_read": 0,
+      "cache_write": 56039,
+      "total": 74667
+    },
+    "minutes": 2.4,
+    "failovers": 0,
+    "finished": "2027-01-01T16:31:10+00:00",
+    "kind": "evening"
+  },
+  "cost_note": [
+    "Whole post, every run so far: 1 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 3 DeepSeek request(s) · 9,950 tokens · about $0.002",
+    "Whole post, every run so far — evening-2027-01-02-v4: DeepSeek $0.002 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "evening-2027-01-02-v4",
+    "run": "build-20270101-210121-evening-2027-01-02-v4",
+    "steps": 29,
+    "first_pass": 23,
+    "first_steps": 25,
+    "retries": 4,
+    "fallbacks": 0,
+    "flags": [
+      "regression: plan 2 calls vs median 1 of 10 comparable editions"
+    ],
+    "providers": {
+      "deepseek": {
+        "calls": 3,
+        "tokens": 9950,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "codex": {
+        "calls": 2,
+        "tokens": 18928,
+        "pct": 1.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "claude": {
+        "calls": 4,
+        "tokens": 74667,
+        "pct": 2.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 71296,
+        "pct": 0.0,
+        "usd": 0.158,
+        "unread": 0
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "pct": 0.0,
+        "usd": 0.0446,
+        "unread": 0
+      }
+    },
+    "call_seconds": 135,
+    "audit": "FAIL",
+    "cold_read": 4,
+    "desk": "FIX",
+    "usd": 0.203,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 9950,
+        "claude tokens": 74667,
+        "claude session %": 2.0,
+        "codex tokens": 18928,
+        "codex session %": 1.0,
+        "seedream tokens": 71296,
+        "seedance tokens": 44590
+      },
+      "estimated": {
+        "seedream USD": 0.158,
+        "seedance USD": 0.0446
+      },
+      "unavailable": []
+    },
+    "requests": "deepseek 3 = 3 · opus 1 = 1 · seedance 1 metered · seedream 8 = 8 · sol 2 = 2 · sonnet 3 = 3"
+  },
+  "post_total": {
+    "runs": 1,
+    "test_runs": 1,
+    "finished": false,
+    "phases": {
+      "first-build": 1
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 21175,
+        "session_pct": 1.0
+      },
+      "claude": {
+        "calls": 4,
+        "requests": 7,
+        "turns": 7,
+        "tokens": 74667,
+        "session_pct": 2.0
+      },
+      "sonnet": {
+        "calls": 3,
+        "requests": 6,
+        "turns": 6,
+        "tokens": 53492,
+        "session_pct": 1.0
+      },
+      "sol": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 18928
+      },
+      "codex": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 18928,
+        "session_pct": 1.0
+      },
+      "deepseek": {
+        "requests": 3,
+        "tokens": 9950
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 71296,
+        "usd": 0.158
+      },
+      "seedance": {
+        "calls": 1,
+        "tokens": 44590,
+        "usd": 0.0446
+      }
+    },
+    "over_target": [
+      "Sonnet review calls"
+    ]
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        13,
+        14
+      ],
+      "first_pass_rate": 0.929,
+      "tokens": 103545,
+      "models": {
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 21175,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12425,
+          "output": 8748
+        },
+        "sonnet": {
+          "calls": 3,
+          "requests": 6,
+          "tokens": 53492,
+          "input": 12,
+          "cache_read": 0,
+          "cache_write": 43614,
+          "output": 9866
+        },
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 18928,
+          "input": 11268,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 2028
+        },
+        "deepseek": {
+          "calls": 3,
+          "requests": 3,
+          "tokens": 9950,
+          "input": 4769,
+          "cache_read": 1920,
+          "cache_write": 0,
+          "output": 3261
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 2752
+        },
+        "plan": {
+          "sol": 18928
+        },
+        "slides": {
+          "deepseek": 7198
+        },
+        "creative": {
+          "opus": 21175
+        },
+        "review": {
+          "sonnet": 53492
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        1,
+        2
+      ],
+      "usd": 0.2046,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        13,
+        14
+      ],
+      "first_pass_rate": 0.929,
+      "tokens": 103545,
+      "models": {
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 21175,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12425,
+          "output": 8748
+        },
+        "sonnet": {
+          "calls": 3,
+          "requests": 6,
+          "tokens": 53492,
+          "input": 12,
+          "cache_read": 0,
+          "cache_write": 43614,
+          "output": 9866
+        },
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 18928,
+          "input": 11268,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 2028
+        },
+        "deepseek": {
+          "calls": 3,
+          "requests": 3,
+          "tokens": 9950,
+          "input": 4769,
+          "cache_read": 1920,
+          "cache_write": 0,
+          "output": 3261
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 2752
+        },
+        "plan": {
+          "sol": 18928
+        },
+        "slides": {
+          "deepseek": 7198
+        },
+        "creative": {
+          "opus": 21175
+        },
+        "review": {
+          "sonnet": 53492
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        1,
+        2
+      ],
+      "usd": 0.2046,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }

@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The builders are the pillars",
+   "idea": "Two giant builders stand where the viaduct's pillars should be and hold up one metro track together. The win is real, and it is shared.",
+   "beats": "The eye lands on the marigold carriage overhead, drops down the two builders, then reads the company, the win and its ₹469 crore share.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-02-v4-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-02-v4-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The metro cake is cut",
+   "idea": "A metro carriage made of cake is cut close to the middle, and a cake server lifts one part. IRCON International gets a share, not the whole contract.",
+   "beats": "The claim names the share, the cut cake shows it, and the line at the foot gives the full contract value.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-02-v4-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-02-v4-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "Option a tells the news faster: a metro track, people building it and two partners sharing the load. Its words sit below the picture, which breaks the layout of the last five covers. Option c explains the share well but needs the claim to make its meaning clear."
+}

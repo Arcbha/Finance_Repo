@@ -1,0 +1,175 @@
+{
+  "export": "4c8ec1729a23c65a8bf2574378039d4b428da9cf529c9842cef319b72573a0f9",
+  "reader": "sonnet",
+  "at": "2027-01-01T16:31:18+00:00",
+  "what": "IRCON International and Patel Infra Engineering, as partners, won a ₹919.62 crore Ahmedabad Metro contract from Gujarat Metro Rail Corporation, with IRCON's 51% share worth ₹469 crore, covering 12.527 km of elevated viaduct and seven stations.",
+  "why": "Gujarat Metro Rail Corporation awarded the work to the joint venture for the Ahmedabad Metro Rail Project, and the slides give no reason why this venture was chosen.",
+  "soWhat": "IRCON gets ₹469 crore of work that should typically show up in sales in stages over a 32-month build, though its latest quarterly profit fell nearly 23% and the shares are nearly 71% below their record.",
+  "score": 4,
+  "confusions": [
+    {
+      "slide": 3,
+      "line": "The elevated stretch ends at Badrabad Dead End and includes seven stations.",
+      "why": "It refers to 'the elevated stretch' before the 12.527 km viaduct is introduced in the next paragraph, so I had to read on to know which stretch was meant."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        3,
+        3
+      ],
+      "figure": "from Shilaj Circle",
+      "why": "The headline says the job runs from Shilaj Circle, and the body line on the same slide says it again with nothing new about the starting point."
+    }
+  ],
+  "desk": {
+    "rule": "Full company names were checked hardest; the partner, Patel Infra Engineering, is missing from every slide.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "₹919.62 crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "32 months",
+        "fact": "F05",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹102",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "nearly 71%",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "₹351",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 6,
+        "figure": "July 2024",
+        "fact": "F06",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "nearly 23%",
+        "fact": "F09",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "₹263.56 crore",
+        "fact": "F09",
+        "ok": true
+      },
+      {
+        "slide": 7,
+        "figure": "over 16%",
+        "fact": "F11",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "12.527 km",
+        "fact": "F04",
+        "ok": true
+      },
+      {
+        "slide": 3,
+        "figure": "seven stations",
+        "fact": "F04",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [
+      {
+        "slide": 3,
+        "set": {
+          "dek": "The elevated viaduct covers 12.527 km and ends at Badrabad Dead End.",
+          "body": [
+            "The joint venture’s order includes seven elevated stations along that viaduct."
+          ]
+        }
+      }
+    ],
+    "question": {
+      "slide": 3,
+      "understood": true,
+      "missing": "none",
+      "kind": "minor"
+    },
+    "slide3": "A yellow toy metro coach sits on white discs before elevated stations at dusk, above clearly separated text where every line reads in full.",
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Figures and names match the pack, and the repeated Gujarat Metro Rail Corporation mention is gone from slide 3."
+  },
+  "freshness": {
+    "elements": [
+      "train-shaped layer cake cut in two, hand lifting one half on a server, cover",
+      "white cake stand on a plain ground, lower cover",
+      "cover headline above a single large object, dek at foot",
+      "looping video cover over a photograph",
+      "photo band across the top over the headline",
+      "elevated viaduct on tall piers receding beside a road, top band",
+      "toy-like train cake on white stands before twin lit stations, top band",
+      "crane lowering a long girder onto a single pier, top band",
+      "unfinished viaduct with bare rebar beside a site cabin, top band",
+      "candlestick chart screen strip with a hand, foot band",
+      "headline and body on top over a foot picture band",
+      "lit open site cabin with drawings beside a tower crane at dusk"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The train cake and construction scenes are new; only common band layouts are shared with recent posts."
+  },
+  "recheck": {
+    "slides": [
+      3
+    ],
+    "first": "398fd9749cf237c7"
+  },
+  "files": {
+    "01.mp4": "98be17f6a8d6e1b8f23e10f82528065205584cfa0f8987a922806250786c7c50",
+    "02.png": "1bdbd9a65adf9b4bef63b087df2a57a38dfeca02557a068ffec69a7d21633118",
+    "03.png": "5dc0e1b99bdd3c2a3f5f92c7360db83721dfab6fd878d4caabbffc00b9bab937",
+    "04.png": "05a35e60776e418def49b45d4350909f20719896bf11d57c2e7e795d60ef838f",
+    "05.png": "577e3d75f30c386669a124ed99f298d2561c39d08ce1f4c21d48e9e1a83e1a71",
+    "06.png": "8e00aad398483536f3f73a589c7d09bcd7ec159d0382a73bc1d1af3784cb3a88",
+    "07.png": "bc967c7b0cf8ed180197fcb461fdbf712a2121cc90e68de0fcfefe90945fa578",
+    "08.png": "dc56a6c69a2750f8678e39e74b396b8973e4a9bd5ae71878331fae605f7c2879"
+  },
+  "looks": {
+    "1": "879923da020d1533",
+    "2": "e8d13b4c99c4cecc",
+    "3": "63ec53658c096008",
+    "4": "614000616171c477",
+    "5": "174a661428715ae4",
+    "6": "a393e3cf99505099",
+    "7": "70ad059bdcf1f267",
+    "8": "c6d2a5128f188e4a"
+  },
+  "facts": {
+    "F01": "78b62d21a8819897",
+    "F03": "dc2ec530aae4718c",
+    "F04": "ffbe7e56e05fcfc1",
+    "F05": "8618ef3be5079932",
+    "F06": "8f5f6a26c2e57a2d",
+    "F09": "dcd35dd315e76a42",
+    "F11": "54041896cadfa7b1"
+  },
+  "cover": "2f875bde03751ffd",
+  "rules": 1
+}
