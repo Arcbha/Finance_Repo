@@ -2,7 +2,7 @@
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `62ab2585` build-now: running build-20270101-070252-premarket-2027-01-01 (2027-01-01T07:10:01+05:30)
+Deployed: `7639e866` job premarket-2027-01-01: start — /premarket 2027-01-01 (2027-01-01T07:11:31+05:30)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -50,7 +50,7 @@ Deployed: `62ab2585` build-now: running build-20270101-070252-premarket-2027-01-
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key on · balance 6.22 USD · ok
+- DeepSeek: key off · balance —  · no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)
 - Claude tokens: CLAUDE_TOKEN_B
 - Codex: {"login": true}
 
@@ -65,3 +65,6 @@ Deployed: `62ab2585` build-now: running build-20270101-070252-premarket-2027-01-
 
 ## Legacy paths still enabled
 - none
+
+## Warnings
+- DeepSeek: no DEEPSEEK_API_KEY in this environment (GitHub secret; checked in the Action)

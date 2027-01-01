@@ -1,0 +1,527 @@
+{
+ "slug": "premarket-2027-01-01",
+ "at": "2027-01-01T07:11:52",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The Indian rupee closed at 93.46 per dollar on Thursday, 31 December 2026, ending 2026 with a loss of about 4% against the dollar.",
+   "who": "Indian retail investors tracking currency risk",
+   "sources": [
+    "S01"
+   ],
+   "why": "Surging oil prices, equity outflows and a stronger dollar rattled the currency market.",
+   "background": "The rupee is India's currency; the RBI intervenes to defend it against a persistent current account deficit.",
+   "compare": "The rupee hit an all-time low of 96.96 in May 2026.",
+   "figures": [
+    "4%",
+    "93.46"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "The rupee hit an all-time low of 96.96 per dollar in May 2026 before recovering to 93.46 by 31 December 2026.",
+   "who": "Indian retail investors tracking currency levels",
+   "sources": [
+    "S01"
+   ],
+   "why": "The Iran war sent crude prices soaring while foreign investors sold Indian equities.",
+   "background": "The rupee is India's currency; it is heavily influenced by oil imports and foreign capital flows.",
+   "figures": [
+    "93.46",
+    "96.96"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "The benchmark 6.94% 2036 Indian government bond yield ended at 7.3040% on 31 December 2026, posting a second quarterly rise.",
+   "who": "Indian bond investors and fixed-income savers",
+   "sources": [
+    "S06"
+   ],
+   "why": "Surging oil prices, higher US yields and the central bank's aggressive rate hikes weighed on bonds.",
+   "background": "Government bonds are debt issued by the Centre; yields rise as prices fall.",
+   "figures": [
+    "6.94%",
+    "7.3040%"
+   ],
+   "verified_in": [
+    "S06"
+   ],
+   "cited": [
+    "S06"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "The 10-year Indian government bond yield surged 0.71 percentage points in 2026, its first and biggest rise since 2022.",
+   "who": "Indian fixed-income investors",
+   "sources": [
+    "S06"
+   ],
+   "why": "The RBI raised rates by 0.75 percentage points in the final quarter of 2026 to rein in inflation.",
+   "figures": [
+    "0.71",
+    "10"
+   ],
+   "verified_in": [
+    "S06"
+   ],
+   "cited": [
+    "S06"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Brent crude prices jumped 47% in 2026 to around $90 per barrel on global supply fears after the US-Israeli war on Iran started in February.",
+   "who": "Indian retail investors and consumers",
+   "sources": [
+    "S06"
+   ],
+   "background": "India is the world's third-largest importer of crude, so oil price swings hit inflation and the rupee.",
+   "compare": "Brent rose 47% over the year to around $90 per barrel.",
+   "figures": [
+    "47%",
+    "90"
+   ],
+   "verified_in": [
+    "S06"
+   ],
+   "cited": [
+    "S06"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Axis Max Life Insurance posted new business growth of 12% in the first half of FY27 to ₹4,368 crores, with a private market share of 10.1%.",
+   "who": "Axis Bank and Max Financial shareholders",
+   "sources": [
+    "S02"
+   ],
+   "why": "Continued momentum in the protection and retirement segments supported growth.",
+   "background": "Axis Max Life is the life insurance joint venture of Axis Group and Max Financial.",
+   "figures": [
+    "10.1%",
+    "12%",
+    "4368cr"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "Axis Max Life Insurance's value of new business (VNB) for H1 FY27 rose 21% on year to ₹1,180 crores, while the VNB margin expanded 2.1 percentage points to 25.4%.",
+   "who": "Axis Bank and Max Financial shareholders",
+   "sources": [
+    "S02"
+   ],
+   "why": "Continued momentum in the protection and retirement segments supported the expansion.",
+   "figures": [
+    "1180cr",
+    "2.1",
+    "21%",
+    "25.4%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S02"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F08",
+   "text": "Axis Bank and its subsidiaries collectively held a 19.99% stake in Axis Max Life Insurance, while Max Financial holds the remaining 80.01%, as of 31 December 2026.",
+   "who": "Axis Bank and Max Financial shareholders",
+   "sources": [
+    "S02",
+    "S03"
+   ],
+   "why": "Axis Bank and its subsidiaries agreed with Max Financial to extend listing timelines.",
+   "background": "Axis Max Life is the life insurance joint venture of Axis Group and Max Financial.",
+   "compare": "Axis entities hold 19.99% versus Max Financial's 80.01%.",
+   "figures": [
+    "19.99%",
+    "80.01%"
+   ],
+   "verified_in": [
+    "S02",
+    "S03"
+   ],
+   "cited": [
+    "S02",
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F09",
+   "text": "Axis Bank extended the deadline for listing Axis Max Life Insurance to 5 April 2028, from 5 April 2027, giving the insurer and Max Financial an additional year to complete restructuring and listing.",
+   "who": "Axis Bank and Max Financial shareholders",
+   "sources": [
+    "S02",
+    "S03"
+   ],
+   "why": "Axis Bank and Max Financial agreed to extend the timelines governing future listing arrangements.",
+   "background": "Axis Max Life is the life insurance joint venture of Axis Group and Max Financial.",
+   "figures": [],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S02",
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "dated"
+  },
+  {
+   "id": "F10",
+   "text": "A total of 141 companies hit Dalal Street in 2026, raising a record ₹1.98 lakh crore, according to PRIME Database (compare: In 2025, 103 companies raised ₹1.75 lakh crore).",
+   "who": "Indian retail investors in the IPO market",
+   "sources": [
+    "S04"
+   ],
+   "why": "Bunching of issues carried forward from 2025 and SEBI's extension of IPO approval validity.",
+   "compare": "In 2025, 103 companies raised ₹1.75 lakh crore.",
+   "figures": [
+    "1.98lakh",
+    "141"
+   ],
+   "verified_in": [
+    "S04"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "Jio Platforms raised ₹30,187.65 crore in its 2026 IPO, entirely through a fresh issue, at an IPO price of ₹1,119, making it the biggest public issue of the year.",
+   "who": "Indian retail investors tracking large IPOs",
+   "sources": [
+    "S04"
+   ],
+   "why": "The IPO raised record capital as companies rushed to list within extended approval periods.",
+   "figures": [
+    "1119",
+    "30187.65cr"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S04"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F12",
+   "text": "The National Stock Exchange (NSE) raised ₹22,562.71 crore in its 2026 IPO, entirely through an offer for sale, at an IPO price of ₹1,785, the second biggest public issue of the year.",
+   "who": "Indian retail investors tracking large IPOs",
+   "sources": [
+    "S04"
+   ],
+   "figures": [
+    "1785",
+    "22562.71cr"
+   ],
+   "verified_in": [
+    "S04"
+   ],
+   "cited": [
+    "S04"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "The Nifty 50 ended 2026 with a decline of 3.14% and the Sensex dropped 3.49%, ending a decade-long winning streak for both indices.",
+   "who": "Indian retail equity investors",
+   "sources": [
+    "S11"
+   ],
+   "why": "A sharp sell-off in banking stocks amid cybersecurity incidents spoiled the rally.",
+   "background": "The Nifty 50 and Sensex are India's two benchmark stock market indices.",
+   "figures": [
+    "3.14%",
+    "3.49%"
+   ],
+   "verified_in": [
+    "S11"
+   ],
+   "cited": [
+    "S11"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F14",
+   "text": "Overseas investors cumulatively bought a record ₹1.5 lakh crore worth of Indian equities in November 2026, sparking a rebound that proved short-lived.",
+   "who": "Indian retail investors tracking FII flows",
+   "sources": [
+    "S11"
+   ],
+   "background": "FII is foreign institutional investor, the term for overseas buyers of Indian shares.",
+   "compare": "Earlier in 2026, overseas investors rapidly offloaded positions.",
+   "figures": [
+    "1.5lakh"
+   ],
+   "verified_in": [
+    "S11"
+   ],
+   "cited": [
+    "S11"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F15",
+   "text": "Sebi has reduced the minimum application size for SME IPOs to ₹1 lakh from ₹2 lakh, under amendments published in the Official Gazette on December 30, 2026.",
+   "who": "Retail investors applying to SME IPOs",
+   "sources": [
+    "S12"
+   ],
+   "why": "Sebi notified an overhaul of the IPO framework at its December 22 board meeting.",
+   "background": "SME IPOs are listings on the SME platform; Sebi is India's capital markets regulator.",
+   "figures": [
+    "1lakh",
+    "2lakh"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F16",
+   "text": "Sebi has raised the minimum number of allottees in an SME IPO from 200 to 500 to widen investor participation.",
+   "who": "SME IPO investors and issuing companies",
+   "sources": [
+    "S12"
+   ],
+   "figures": [
+    "200",
+    "500"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S12"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match",
+   "background": "Sebi notified reforms to facilitate wider investor participation and distribution of shareholding."
+  },
+  {
+   "id": "F17",
+   "text": "From 1 January 2027, India's customs duty on eight specified spirit tariff lines, including Scotch and blended whisky and specified gin lines, will decline to 71.1% from 75%.",
+   "who": "Indian consumers of imported spirits",
+   "sources": [
+    "S13"
+   ],
+   "why": "India implemented the second year of scheduled India-UK CETA tariff cuts.",
+   "background": "Rates apply only to goods meeting the India-UK CETA rules of origin.",
+   "compare": "75% combined duty previously.",
+   "figures": [
+    "71.1%",
+    "75%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S13"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F18",
+   "text": "From 1 January 2027, basic customs duty on specified wine tariff lines under the India-New Zealand FTA will decline to 15% from 20%.",
+   "who": "Indian consumers of imported wine",
+   "sources": [
+    "S13"
+   ],
+   "why": "India notified its second tranche of scheduled India-New Zealand FTA tariff cuts.",
+   "figures": [
+    "15%",
+    "20%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S13"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F19",
+   "text": "Spot gold gained 0.8% to $3,553.31 per ounce on 31 December 2026, recovering from its lowest level since 25 November.",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S15"
+   ],
+   "background": "Spot gold is the price for immediate delivery of one ounce of gold.",
+   "compare": "Lowest level since November 25 in the previous session.",
+   "figures": [
+    "0.8%",
+    "3553.31"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F20",
+   "text": "Gold has lost around 17% in 2026 and was headed for its biggest annual decline since 2013, falling approximately 36% from its record high of $5,594.82 an ounce touched in January.",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S15"
+   ],
+   "why": "The US Federal Reserve's hawkish pivot aimed at taming inflation weighed on gold.",
+   "figures": [
+    "17%",
+    "36%",
+    "5594.82"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F21",
+   "text": "The US Federal Reserve raised interest rates twice during 2026, taking its benchmark rate to 4.00%-4.25%.",
+   "who": "Indian investors tracking US monetary policy",
+   "sources": [
+    "S15"
+   ],
+   "why": "The Fed acted to tame US inflationary pressures, in a hawkish pivot.",
+   "figures": [
+    "4.00%",
+    "4.25%"
+   ],
+   "verified_in": [
+    "S15"
+   ],
+   "cited": [
+    "S15"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F22",
+   "text": "Gold prices could recover to $4,000 an ounce early in 2027 and potentially climb beyond $4,500 later in the year, according to a Saxo Bank forecast cited by Kitco (compare: Spot gold traded at $3,542 an ounce).",
+   "who": "Indian retail gold investors",
+   "sources": [
+    "S16"
+   ],
+   "why": "Saxo's Ole Hansen pointed to possible lower interest rates and sustained physical gold demand.",
+   "background": "Saxo Bank's commodity strategy chief forecasts gold; Kitco is a metals news service.",
+   "compare": "Spot gold traded at $3,542 an ounce.",
+   "figures": [
+    "4000",
+    "4500"
+   ],
+   "verified_in": [
+    "S15",
+    "S16"
+   ],
+   "cited": [
+    "S16"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F23",
+   "text": "Spot gold was trading at $3,542 an ounce, down 2.4% for the week, while silver was at $41.28 an ounce, having fallen more than 3%, at the end of 2026.",
+   "who": "Indian retail gold and silver investors",
+   "sources": [
+    "S16"
+   ],
+   "why": "Both metals recorded their fourth consecutive weekly decline amid a stronger dollar.",
+   "compare": "Fourth consecutive weekly decline.",
+   "figures": [
+    "2.4%",
+    "3%",
+    "3542",
+    "41.28"
+   ],
+   "verified_in": [
+    "S16"
+   ],
+   "cited": [
+    "S16"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 5033,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1752,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 44
+  }
+ },
+ "usage_reserve": {
+  "input_tokens": 3503,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1456,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

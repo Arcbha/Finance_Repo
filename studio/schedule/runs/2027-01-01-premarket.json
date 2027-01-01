@@ -3,6 +3,8 @@
   "recurring": "premarket",
   "date": "2027-01-01",
   "slug": "premarket-2027-01-01",
-  "status": "started",
-  "started": "2027-01-01T07:02:52+05:30"
+  "status": "failed",
+  "started": "2027-01-01T07:02:52+05:30",
+  "finished": "2027-01-01T07:13:41+05:30",
+  "error": "40 words on the slide (≤ 38) — shorten the dek or the items; ✗ slide 7: 39 words on the slide (≤ CONTROLLER STOPPED: plan failed FAIL coordinator premarket-2027-01-01: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ slide 4: 40 words on the slide (≤ 38) — shorten the dek or the items; ✗ slide 7: 39 words on the slide . Finished stages are saved; Retry goes on from here."
 }

@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "FAIL coordinator premarket-2027-01-01: 2 call(s), 2 problem(s) left — fix these lines only:",
+    "✗ slide 4: 40 words on the slide (≤ 38) — shorten the dek or the items",
+    "✗ slide 7: 39 words on the slide (≤ 38) — shorten the dek or the items"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 76.7,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2027-01-01/facts.json": "57fdda41663bf3c8e7790733c032deb957a27f14391445ae5d63963636682728"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2027-01-01/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2027-01-01/notes.md": "571304097c63a4442697fb8e65516b96219174718a2f161475975409fd1723c6"
+  },
+  "at": "2027-01-01T01:43:32+00:00",
+  "req": "build-20270101-070252-premarket-2027-01-01",
+  "attempt": "53070245939.1"
+}
