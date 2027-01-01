@@ -5,7 +5,10 @@
   "by": "chat",
   "controller_test": true,
   "controller_redo": "loop",
-  "status": "pending",
+  "status": "running",
   "why": "Batch 2, fourth round on PR 829: free ribbon loop instead of a still cover (E-714).",
-  "added": "2027-01-01T11:00:41+05:30"
+  "added": "2027-01-01T11:00:41+05:30",
+  "started": "2027-01-01T11:25:02+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
