@@ -2150,6 +2150,26 @@
    "cause": "slide 5 · repeat: December 2026 fall told on slides [3, 5]: Slide 3 already said the main indices fell in December, so saying on slide 5 that December was a negative month adds almost nothing about",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20270101-164937-evening-2027-01-01-v5",
+   "slug": "evening-2027-01-01-v5",
+   "at": "2027-01-01T17:34:56+05:30",
+   "stage": "certify",
+   "commit": "1340832505f5cff64f828f16f3d593c660347528",
+   "cause": "✗ Sameness review",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-164938-evening-2027-01-01-v7",
+   "slug": "evening-2027-01-01-v7",
+   "at": "2027-01-01T17:59:06+05:30",
+   "stage": "review",
+   "commit": "3a89d23a817f32b22d35748d0b78fa369e1d9307",
+   "cause": "whether it is about prices, company profits or something else. [repair taken back, it opened: ✗ Follow slide] copy: slide 8: the closing promises what slide 7 already told (Lower duty on certified Manuka honey): promise what the reader can look out for next, from the slide's facts, and keep The Rupee Magazine in the heading [repair taken back, it opened: ✗ Follow slide] ◌ Sameness review",
+   "outage": false,
+   "testable": true
   }
  ]
 }
