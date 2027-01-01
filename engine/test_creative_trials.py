@@ -10,6 +10,11 @@ import creative_trials as C
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def card():
+    rows = lambda names: {"by": "b", "about": "as shown", "rows": [{"what": n, "mark": "good", "slides": [1], "why": "w"} for n in names]}  # noqa: E731
+    return {"copy": rows(C.COPY), "visual": rows(C.VISUAL), "reader": {"score": None, "of": 5, "current": False, "note": "none"}}
+
+
 def made(tmp_path):
     src, root = tmp_path / "src", tmp_path / "repo"
     src.mkdir()
@@ -25,6 +30,8 @@ def made(tmp_path):
              "references": [{"id": "x", "src": "bookmarks/x/01.jpg", "verdict": "Not used"}], "cost": {"tokens": 1, "usd": 0.1, "runs": 1}}
     (tmp_path / "e.json").write_text(json.dumps(entry))
     C.add(tmp_path / "e.json", src, root)
+    (tmp_path / "s.json").write_text(json.dumps({entry["slug"]: card()}))
+    C.score(tmp_path / "s.json", root)
     return root, entry["slug"]
 
 
@@ -33,6 +40,7 @@ def test_a_trial_is_added_whole_and_again_without_a_double(tmp_path):
     C.add(tmp_path / "e.json", tmp_path / "src", root)
     got = json.loads((root / C.BOX / "index.json").read_text())["trials"]
     assert [t["slug"] for t in got] == [slug] and got[0]["slides"][0] == {"type": "video", "src": f"{slug}/01.mp4", "poster": f"{slug}/01.jpg"}
+    C.score(tmp_path / "s.json", root)
     assert C.problems(root) == []
 
 
@@ -44,6 +52,26 @@ def test_a_missing_file_a_feed_entry_and_a_stray_rating_are_named(tmp_path):
     (root / C.BOX / "ratings/other.json").write_text('{"slug": "other", "verdict": "loved"}')
     got = "\n".join(C.problems(root))
     assert "02.jpg is not there" in got and "previews/index.json" in got and "other.json" in got
+
+
+def test_words_and_pictures_are_scored_apart_and_from_slides(tmp_path):
+    root, slug = made(tmp_path)
+    t = json.loads((root / C.BOX / "index.json").read_text())["trials"][0]
+    assert C.card_problems(t) == []
+    for spoil in (lambda s: s.pop("visual"), lambda s: s["copy"]["rows"][0].update(slides=[]), lambda s: s["copy"]["rows"][0].update(slides=[9]), lambda s: s["visual"]["rows"][1].update(mark="unknown"),
+                  lambda s: s["copy"]["rows"].pop(), lambda s: s["reader"].update(current=True), lambda s: s["copy"]["rows"][2].update(why=" ")):
+        x = json.loads(json.dumps(t))
+        spoil(x["scores"])
+        assert C.card_problems(x), x["scores"]
+    t.pop("scores")
+    assert C.card_problems(t) == ["no scorecards"]
+
+
+def test_a_new_picture_set_keeps_no_old_score(tmp_path):
+    """a trial added again has other slides: its old marks go with them"""
+    root, slug = made(tmp_path)
+    C.add(tmp_path / "e.json", tmp_path / "src", root)
+    assert C.problems(root) == [f"{slug}: no scorecards"]
 
 
 def test_the_trials_in_the_repository_keep_every_promise():

@@ -5,6 +5,7 @@ A trial is data in one folder, studio/creative-trials/, and nothing else in the 
 sameness register, usage ledger or Analytics. Nothing is rendered or bought here: `add` copies pictures that a finished run left behind.
 
   creative_trials.py add entry.json <folder>    entry: the trial in the form below; every "from" names a file in <folder>. Pictures become JPEG
+  creative_trials.py score scores.json          {slug: {copy, visual, reader}}: the two scorecards of a trial, never added up into one
   creative_trials.py check                      the promises: every file is there, nothing is oversized, no trial stands in the feed's own registers
 
 Contract (RM Inbox reads it): studio/schedule/README.md § Creative trials."""
@@ -21,6 +22,9 @@ FEED = ("studio/previews/index.json", "studio/carousels/palettes.json", "studio/
         "studio/schedule/recurring.json", "studio/artwork/status.json")
 VERDICTS = {"loved", "fine", "wrong"}
 MAX = 5_000_000
+MARKS = {"good", "partial", "weak", "hold", "unknown"}
+COPY = ("Headline is clear", "Headline makes you swipe", "Why it matters to the reader", "Facts and figures", "How it works", "The other side", "Each slide adds something", "Ending")
+VISUAL = ("Cover idea fits this story", "Reads at grid size", "Could not be another story's cover", "Slide 2", "Inner pictures vary and teach", "Words and picture say one thing", "Saved artwork used")
 
 
 def rj(p, other=None):
@@ -65,6 +69,43 @@ def add(entry, folder, root=ROOT):
     print(f"{t['slug']}: {len(files(t))} files shown")
 
 
+def card_problems(t):
+    """words and pictures are judged apart: a good picture never lifts a weak line. Every mark names the slides it was read from; what nobody has looked at is "unknown"."""
+    s, out = t.get("scores"), []
+    if not s:
+        return ["no scorecards"]
+    for k, names in (("copy", COPY), ("visual", VISUAL)):
+        card = s.get(k) or {}
+        rows = card.get("rows") or []
+        if tuple(r.get("what") for r in rows) != names or not card.get("by") or not card.get("about"):
+            out.append(f"its {k} scorecard is not whole")
+            continue
+        for r in rows:
+            n = r.get("slides") or []
+            if r.get("mark") not in MARKS or not str(r.get("why") or "").strip():
+                out.append(f"{k}, {r['what']}: no mark with its reason")
+            elif (r["mark"] == "unknown") == bool(n) or not all(isinstance(x, int) and 1 <= x <= len(t["slides"]) for x in n):
+                out.append(f"{k}, {r['what']}: a mark names the slides it was read from, and unknown names none")
+    r = s.get("reader") or {}
+    if "current" not in r or not r.get("note") or r.get("score") is None and r["current"]:
+        out.append("its reader score does not say which version was read")
+    return out
+
+
+def score(path, root=ROOT):
+    box, got = root / BOX, json.loads(Path(path).read_text())
+    index = rj(box / "index.json")
+    if gone := set(got) - {t["slug"] for t in index["trials"]}:
+        raise SystemExit(f"not a trial: {', '.join(sorted(gone))}")
+    for t in index["trials"]:
+        if t["slug"] in got:
+            t["scores"] = got[t["slug"]]
+            if bad := card_problems(t):
+                raise SystemExit(f"{t['slug']}: {'; '.join(bad)}")
+    (box / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
+    print(f"{len(got)} trials scored")
+
+
 def problems(root=ROOT):
     box, out = root / BOX, []
     index = rj(box / "index.json", {"version": 1, "trials": []})
@@ -72,6 +113,7 @@ def problems(root=ROOT):
         if gone := [k for k in MUST if k not in t]:
             out.append(f"{t.get('slug')}: no {', '.join(gone)}")
             continue
+        out += [f"{t['slug']}: {x}" for x in card_problems(t)]
         for f in files(t):
             at = root / f if f.startswith("bookmarks/") else box / f
             if not at.is_file() or not at.resolve().is_relative_to((root / ("bookmarks" if f.startswith("bookmarks/") else BOX)).resolve()):
@@ -95,6 +137,8 @@ def problems(root=ROOT):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["add"] and len(sys.argv) == 4:
         add(*sys.argv[2:4])
+    elif sys.argv[1:2] == ["score"] and len(sys.argv) == 3:
+        score(sys.argv[2])
     elif sys.argv[1:] == ["check"]:
         bad = problems()
         print("\n".join(f"✗ {x}" for x in bad) or "✓ creative trials: complete, and apart from the feed")
