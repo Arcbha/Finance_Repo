@@ -1,9 +1,26 @@
 {
-  "status": "running",
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "slide 7: ‘India's reserves data was due on 1 January’ — Reading this on 2 January, I could not tell whether the data came out, was delayed or is s",
+    "slide 7: ‘Friday's scheduled release covers the week ended December 25’ — It says what the release was meant to cover but not what it showed, so I had to guess why ",
+    "reader score 3 < 4"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 24.3,
+      "rc": 1
+    }
+  ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/audit.txt": "9414f5d42ab03188c2ee37e38e89fc7a6f4f956e2ae0e360b0aa7eb06e11fbf4"
   },
-  "at": "2027-01-01T18:50:02+00:00",
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/desk.md": "65a93fe78f9880ba1ebbd00eef0abe773d8aeec70d3bbd845ab06117fae23f0d",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/cold-read.json": "668c6c5e83e300b372abb8bb970e62cf9837edbb21c9b2f7c1bfcc01d748e067"
+  },
+  "at": "2027-01-01T18:50:26+00:00",
   "req": "build-20270101-235002-evening-2027-01-02-v2",
   "attempt": "53181425311.1"
 }

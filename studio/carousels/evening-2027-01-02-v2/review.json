@@ -1,11 +1,16 @@
 {
  "slug": "evening-2027-01-02-v2",
- "export": "98957627e92c773b",
+ "export": "eea59089aa0a8170",
  "defects": [
   {
    "slide": 7,
    "area": "reader",
-   "what": "“India's reserves data was due on 1 January”: Reading this on 2 January, I could not tell whether the data came out, was delayed or showed anything important. The slide says only that it was due and which week it covers, with no figure."
+   "what": "“India's reserves data was due on 1 January”: Reading this on 2 January, I could not tell whether the data came out, was delayed or is still awaited, and no reserves figure is given."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“Friday's scheduled release covers the week ended December 25.”: It says what the release was meant to cover but not what it showed, so I had to guess why it matters to Friday's rupee move."
   }
  ]
 }

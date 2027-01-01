@@ -22,3 +22,14 @@ Why: Both slides match the confirmed facts, and the last review's requests on th
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2027-01-01T18:50:26+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: eea59089aa0a8170
+
+
+Why: Slide 7's dates match the pack, its dek explains why reserves matter, and the picture fits.
+Cold read: FAIL — 3 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
