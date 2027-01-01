@@ -4744,3 +4744,7 @@ A figure told twice inside one slide but printed once stays there once (evening-
 ## E-740 · 2027-01-01 · A white card said nothing by itself
 - Symptom: the card of the UPI post stood where the card of the Yes Bank post stood, and the freshness review called them one page.
 - Rule: where the slide has an answer and a reason, the answer stands large on the slide's own ground and the reason under a rule, with no container. Check: engine/open_pages.py document, set "lines"; engine/test_told_pages.py.
+
+## E-741 · 2027-01-01 · A saying was taken for a thing in the picture
+- Symptom: "a step-by-step plan" brought back an old picture of a road with steps, in another post's colours.
+- Rule: a saying ("step by step", "on the table", "on track", "road ahead") is left out before a slide's words are held against a picture. Check: engine/told_pages.py SAYING, engine/test_told_pages.py.

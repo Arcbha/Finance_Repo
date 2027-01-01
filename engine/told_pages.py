@@ -214,10 +214,13 @@ def same_part(order, s, facts):
     return ""
 
 
+SAYING = re.compile(r"(?i)\bstep[- ]by[- ]step\b|\b(?:road|path) ahead\b|\b(?:on|off|back on) track\b|\bin the pipeline\b|\bgreen light\b|\b(?:next|first|another) steps?\b|\bopen(?:s|ed)? the door\b|\bon the table\b|\bwindow (?:for|to)\b")          # a saying is no thing a picture could show: "a step-by-step plan" brought back a road with steps
+
+
 def explains(order, s, facts, names=()):
     """(True, the things both speak of) or (False, why). The order's own reason is never read"""
     seen = " ".join(map(str, [order.get("shows"), *(order.get("visible") or [])]))
-    said = words(s) + " " + " ".join(f["text"] for f in cited(s, facts))
+    said = SAYING.sub(" ", words(s) + " " + " ".join(f["text"] for f in cited(s, facts)))
     # a company's whole name on a door or a carton says whose slide it is, which the headline has said: "the entrance to Scripbox Wealth Managers" is no reason for a picture
     names = [*names, *re.findall(r"\b[A-Z][\w&-]*(?: (?:of )?[A-Z][\w&-]*)+", said)]
     here = things_of(ROLES.sub(" ", seen), names)

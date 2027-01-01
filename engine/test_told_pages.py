@@ -496,3 +496,10 @@ def test_an_answer_and_its_reason_stand_without_a_sheet():
     assert "data-lines" in page and "data-sheet" not in page
     slides[1]["copy"] = ["word " * 90]
     assert open_pages.make("document", 2, slides, COLOR, "/tmp")[0] is None and art_direction.second_sheet
+
+
+@pytest.mark.parametrize("dek,shows,good", [
+    ("A step-by-step plan for the apps comes later.", "A road with stone steps climbs a hill.", False), ("The offer is still on the table.", "An empty table in a bright room.", False),
+    ("The temple raised 40 stone steps.", "A flight of stone steps climbs a hill.", True), ("The maker sold fewer tables.", "An empty table in a bright room.", True)])
+def test_a_saying_is_nothing_to_look_at(dek, shows, good):
+    assert T.explains({"shows": shows, "visible": [shows.split(" in ")[0]]}, {"heading": "The rule is unchanged", "dek": dek}, [])[0] is good
