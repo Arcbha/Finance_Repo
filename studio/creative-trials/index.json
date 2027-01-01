@@ -7,7 +7,7 @@
    "title": "Demonstration: PhonePe and Google Pay, redrawn by the engine",
    "subject": "Payments",
    "when": "Drawn 1 January 2027",
-   "finished": "2027-01-01T13:00+05:30",
+   "finished": "2027-01-01T16:00+05:30",
    "certified": false,
    "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material, with no new writing by a model. The freshness review refused it: bars with large figures were used in two of the last five posts, and its cover was built like the Yes Bank one, which has since been redrawn. The desk and the reader have not seen it. Not for publishing.",
    "editorial": "What changed: the two apps are shown by their own marks, slide 2 puts each share against the 30% line, and four of the five bought inner pictures gave way to pages that show the fact. Only the tea and refrigerator stays. The joint share is now the sum of the two printed shares. One article only.",
@@ -221,7 +221,7 @@
      "of": 5,
      "current": false,
      "version": "unknown",
-     "note": "No reader has scored this version. An earlier drawing was read once without a score; what that reader could not follow was corrected where code can."
+     "note": "No reader has scored this version."
     }
    }
   },
@@ -231,9 +231,9 @@
    "title": "Demonstration: PhonePe and Google Pay, words by hand",
    "subject": "Payments",
    "when": "Drawn 1 January 2027",
-   "finished": "2027-01-01T13:00+05:30",
+   "finished": "2027-01-01T16:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and seven slides were rewritten by hand, not by the engine. It passes every check made by code except freshness. The freshness review refused it: in a grid it still looks related to the Yes Bank post, and slide 3 is that post’s slide 4. One fresh reader saw the cover and slide 5; nobody has read it whole. Not for publishing.",
+   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and seven slides were rewritten by hand, not by the engine. It passes every check made by code except freshness. The freshness review refused it: in a grid it still looks related to the Yes Bank post, and slide 3 is that post’s slide 4. Three fresh readers read the whole post, one drawing each, and each gave it 3 of 5; the last one read this version. Not for publishing.",
    "editorial": "The pictures and pages are those of the engine’s own version. The headline is Codex’s suggestion, with a line under it that names both apps, the month and the deadline for each. “UPI counts one tea and one fridge the same” is an explanation, not a reported fact. One article only.",
    "slides": [
     {
@@ -312,12 +312,11 @@
       },
       {
        "what": "Why it matters to the reader",
-       "mark": "partial",
+       "mark": "good",
        "slides": [
-        4,
-        5
+        3
        ],
-       "why": "Three in four payments, and one tea against one fridge. Still no word on what changes for the reader."
+       "why": "Slide 3 says it: people keep their app, and the limit is on the apps. The last reader asks what happens when the deadline comes. The article does not say."
       },
       {
        "what": "Facts and figures",
@@ -434,11 +433,11 @@
      ]
     },
     "reader": {
-     "score": null,
+     "score": 3,
      "of": 5,
      "current": false,
      "version": "unknown",
-     "note": "No reader has scored this version. An earlier drawing was read once without a score; what that reader could not follow was corrected where code can."
+     "note": "One fresh reader read all eight slides on 1 January. What happens when the deadline comes is not said, and slides 7 and 8 repeat."
     }
    }
   },
@@ -448,10 +447,10 @@
    "title": "Demonstration: Yes Bank, redrawn by the engine",
    "subject": "Banks",
    "when": "Drawn 1 January 2027",
-   "finished": "2027-01-01T13:00+05:30",
+   "finished": "2027-01-01T16:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material and told its words as a deal that still needs approvals, with no new writing by a model. The freshness review refused an earlier drawing: its cover was built like the PhonePe one and slides 4 and 7 were one page twice. Both were redrawn and have not been reviewed again. Three fresh readers saw only covers with this headline and gave them 4, 5 and 4 of 10: the small gap in price is not news to them. Not for publishing.",
-   "editorial": "What changed: both prices stand on the cover, the lower one under the line of the higher. “SMBC will buy” became “would buy”, the board rights became conditions, and slide 5 says which approvals are missing. The readers asked who SMBC is and how large the stake is, so the next version should lead with the stake. The engine now refuses a headline that rests on so small a gap when the plan has a better one.",
+   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material and told its words as a deal that still needs approvals, with no new writing by a model. The freshness review refused an earlier drawing: its cover was built like the PhonePe one and slides 4 and 7 were one page twice. Both were redrawn and have not been reviewed again. No fresh reader has seen this cover. An earlier one about the price gap had 4, 5 and 4 of 10, so the engine now takes the plan’s other headline, about the stake. Not for publishing.",
+   "editorial": "What changed: the cover leads with the 62% stake and cuts the bank by who owns it; the two prices stand on slide 3. “SMBC will buy” became “would buy”, the board rights became conditions, and slide 5 says which approvals are missing. The engine refuses a headline that rests on a small gap in price when the plan has a better one.",
    "slides": [
     {
      "type": "image",
@@ -490,7 +489,7 @@
     {
      "id": "demo",
      "chosen": true,
-     "idea": "The closing price and the bank’s own sign, under the line of the proposed deal price",
+     "idea": "The bank itself under its own sign: what the buyer holds now, what it would hold, and everybody else",
      "src": "demo-2027-01-01-v3/cover.jpg"
     }
    ],
@@ -519,19 +518,19 @@
      "rows": [
       {
        "what": "Headline is clear",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Says who decided what and how large the stake is."
+      },
+      {
+       "what": "Headline makes you swipe",
        "mark": "partial",
        "slides": [
         1
        ],
-       "why": "Clear on the price. It does not say who SMBC is or how large the stake is."
-      },
-      {
-       "what": "Headline makes you swipe",
-       "mark": "weak",
-       "slides": [
-        1
-       ],
-       "why": "A gap of ₹0.39 is small, and fresh readers said so. The proposed 62% stake is the news, and it waits on slide 2."
+       "why": "A board approval is slower news than a change of owner. No reader has judged it."
       },
       {
        "what": "Why it matters to the reader",
@@ -597,7 +596,7 @@
        "slides": [
         1
        ],
-       "why": "The closing price stands under the line of the proposed price, on the bank’s own blue."
+       "why": "The picture is the news: how much of the bank would be theirs."
       },
       {
        "what": "Reads at grid size",
@@ -605,7 +604,7 @@
        "slides": [
         1
        ],
-       "why": "Name and price hold at thumbnail size."
+       "why": "Name and figure hold at thumbnail size."
       },
       {
        "what": "Could not be another story's cover",
@@ -613,7 +612,7 @@
        "slides": [
         1
        ],
-       "why": "Only a Yes Bank story about a price it closed below could use it."
+       "why": "Only a story about who owns this bank could use it."
       },
       {
        "what": "Slide 2",
@@ -658,7 +657,7 @@
      "of": 5,
      "current": false,
      "version": "unknown",
-     "note": "No reader has scored this version. An earlier drawing was read once without a score; what that reader could not follow was corrected where code can."
+     "note": "No reader has scored this version."
     }
    }
   },
@@ -668,10 +667,10 @@
    "title": "Demonstration: Yes Bank, a cover about who would own it",
    "subject": "Banks",
    "when": "Drawn 1 January 2027",
-   "finished": "2027-01-01T13:00+05:30",
+   "finished": "2027-01-01T16:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration: only the cover’s headline and second line were written by hand; the engine drew the picture from them, and slides 2 to 8 are those of its own version. It passes every check made by code except freshness, which has not been reviewed again. Three fresh readers saw only the cover, two of them in a first drawing, and each gave it 7 of 10. The covers about the price gap had 4, 5 and 4 from other readers. Few readers, so a good sign and no proof. Not for publishing.",
-   "editorial": "The headline leads with the 62% stake instead of a gap of ₹0.39, and its second line says who must still agree. Codex suggested “SMBC could take control of Yes Bank”; the check on facts refused it, because the article gives the 62% to the parent group, Sumitomo Mitsui. Slide 3 still tells the price.",
+   "certification": "Uncertified. A demonstration: the cover’s words and those of slides 2 to 8 were corrected by hand; the engine drew the pictures and pages from them. It passes every check made by code; the freshness review belongs to an earlier drawing. Three fresh readers saw only the cover, two of them in a first drawing, and each gave it 7 of 10. The covers about the price gap had 4, 5 and 4 from other readers. Four others read the whole post, one drawing each, and each gave it 3 of 5; the last one read this version. All asked at what price, when and who may sell, which the article does not say. Not for publishing.",
+   "editorial": "The headline leads with the 62% stake instead of a gap of ₹0.39, and its second line says who must still agree. Codex suggested “SMBC could take control of Yes Bank”; the check on facts refused it, because the article gives the 62% to the parent group, Sumitomo Mitsui. Slide 3 tells the price. Slide 7 is new: an owner’s votes in an Indian private bank stop at 26%, a line the older version had left in the article.",
    "slides": [
     {
      "type": "image",
@@ -770,10 +769,9 @@
        "what": "How it works",
        "mark": "partial",
        "slides": [
-        4,
         7
        ],
-       "why": "SMBC is used before it is explained. Board rules are hard to follow."
+       "why": "Votes stop at 26% whatever the stake. Readers ask how that fits with a majority of the board."
       },
       {
        "what": "The other side",
@@ -794,11 +792,11 @@
       },
       {
        "what": "Ending",
-       "mark": "weak",
+       "mark": "partial",
        "slides": [
         8
        ],
-       "why": "Promises what slide 7 has already told."
+       "why": "Repeats that approvals are missing. Nothing new."
       }
      ]
     },
@@ -848,7 +846,7 @@
         5,
         7
        ],
-       "why": "Stake, prices and offer explain. Slide 4 draws who gives what to whom. Slide 7 is words alone."
+       "why": "Stake, prices and offer explain. Slide 4 draws who gives what to whom. Slide 7 counts the votes in a hundred squares."
       },
       {
        "what": "Words and picture say one thing",
@@ -869,11 +867,11 @@
      ]
     },
     "reader": {
-     "score": null,
+     "score": 3,
      "of": 5,
      "current": false,
      "version": "unknown",
-     "note": "No reader has scored this version. An earlier drawing was read once without a score; what that reader could not follow was corrected where code can."
+     "note": "One fresh reader read all eight slides on 1 January. At what price, when and who may sell is not said."
     }
    }
   },
