@@ -352,3 +352,14 @@ def test_a_picture_kept_beside_its_page_leaves_no_colour_code_in_the_build():
     s = {"heading": "H", "art": "Two trucks with coral #F58F7C loads under a bar"}
     T.settle(s, {"job": "DOCUMENT", "reason": "r", "moved": []}, [])
     assert s["toldBy"]["art"] == "Two trucks with coral loads under a bar"
+
+
+def test_a_refused_plan_picture_keeps_its_page_when_it_is_drawn():
+    """asked once before the orders and again when the pages are drawn: the second time the refused picture is no longer there to be refused, and the slide was left half empty"""
+    say = {"type": "clip", "heading": "Nomination rights depend on ownership", "dek": "With over half it names most directors.", "block": "bullets", "bullets": ["Other holders keep theirs.", "Independent directors are outside this."],
+           "art": "A bank counter with an employee serving a customer"}
+    spec = {"slides": [{}, say, {"type": "end"}]}
+    first = T.decide("x", spec, [], sources=[])[2]
+    assert first["job"] == "WORDS"
+    T.settle(say, {"job": "DOCUMENT", "reason": first["why"], "moved": []}, [])
+    assert T.decide("x", spec, [], sources=[])[2] == {"job": "WORDS", "why": first["why"]}

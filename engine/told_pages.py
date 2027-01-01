@@ -454,7 +454,8 @@ def decide(slug, spec, facts, orders=(), nums=None, sources=None):
             out[n] = j
         elif o:
             out[n] = {"job": "KEEP", "why": "seen in the picture and said on the slide: " + ", ".join(why[:5])} if good else {"job": "WORDS", "why": why}
-        if (s.get("toldBy") or {}).get("held") and out.get(n, {}).get("job", "KEEP") == "KEEP":          # its purchase was stopped: the page stands until the slide or its order changes
+        # its purchase was stopped: the page stands until the slide or its order changes; a slide that had only the plan's own picture has nothing else left to be read by
+        if (t := s.get("toldBy")) and (t.get("held") and out.get(n, {}).get("job", "KEEP") == "KEEP" or n not in out):
             out[n] = {"job": "WORDS", "why": s["toldBy"]["why"]}
     bare = [n for n, x in out.items() if x["job"] == "WORDS"]
     for n in bare[MOST:]:                                  # no picture is bought to make up for it: the review is told
