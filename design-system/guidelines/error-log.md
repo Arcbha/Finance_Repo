@@ -4240,3 +4240,38 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2027-01-01-v7 had its reader, desk and freshness PASS and was stopped for "stacked cartons in a warehouse", which its trolley, an oil pump and stone steps at sunset had been filed under; 69 phrases in the ledger sat in the wrong drawer the same way.
 - Rule: two phrases are compared without the hour the place is seen at and without the band the picture sits in (`sameness.told`); the ledger heals itself once.
 - Check: engine/test_fourth_round.py.
+
+## E-727 · 2027-01-01 · "₹5.5 lakh crore" was not read as 5.5 trillion rupees
+- Symptom: evening-2027-01-02-v3 stopped at its plan because the source says "5.5 trillion rupees" and the slide said "₹5.5 lakh crore", the same sum in Indian words.
+- Rule: a lakh crore is a trillion for the figure and unit checks.
+- Check: engine/test_fourth_round.py.
+
+## E-728 · 2027-01-01 · Closing lines that only the next slide explains
+- Symptom: readers of three posts asked what a slide's last sentence meant; the plan had been told to end on a line "only the next slide answers", so it named things not told yet.
+- Rule: the closing line is about its own slide and clear without swiping; one that is about the next slide is dropped by `edition_plan.ahead` before any words are bought.
+- Check: engine/test_fourth_round.py.
+
+## E-729 · 2027-01-01 · The house two-row table was refused as repeated
+- Symptom: evening-2027-01-02-v5 was refused after its reviews for the ruled two-row table compose.py draws itself, seen in two of the last posts; no words or picture could mend it.
+- Rule: while that table rests, two rows stand as two figures side by side (`compose.table_rests`, `.g-tiles`).
+- Check: engine/test_fourth_round.py.
+
+## E-730 · 2027-01-01 · "Swipe →" at the edge of its contrast limit
+- Symptom: evening-2027-01-02-v2's cover had a dark "Swipe →" at 3.02:1 on pink cloth when it was set, 2.97:1 when it was judged; the repair chose black and declared a dark ground beside it, so it was taken back.
+- Rule: the footer's ink is taken with room to spare (3.45:1 before 3:1) and left off below 3.3:1; the declared ground both describes the pixels and reads with the ink.
+- Check: engine/test_fourth_round.py.
+
+## E-731 · 2027-01-01 · A one-row table squeezed its label to four lines
+- Symptom: evening-2027-01-02-v9 stopped at its render on "Paragraphs": one row with a long third cell left the label a 240 px column.
+- Rule: one row, or two with a long third cell, stands as name, figure and note one under the other (`.g-tiles`).
+- Check: engine/test_fourth_round.py.
+
+## E-732 · 2027-01-01 · A growth rate that its own two figures deny, and true profit facts dropped
+- Symptom: evening-2027-01-02-v9 printed "Sales rose 13.23% year on year" beside ₹142.14 crore against ₹121.72 crore, a rise of 16.8%: the article had mixed in the rise on the quarter before. Its true net profit, operating profit and margin were dropped, because "Operating profit …" read as a company named Operating and "during the quarter" as last year's quarter, so the slides had little to say.
+- Rule: `fact_pack.grown` takes a rate off a fact whose two amounts deny it, and keeps the amounts; "Operating", "Gross", "Consolidated" and "Standalone" name nobody; "during the quarter" is never the other quarter of its sentence.
+- Check: engine/test_fourth_round.py.
+
+## E-733 · 2027-01-01 · A chain on a hook was filmed for money, and hook and cable swung with it
+- Symptom: evening-2027-01-02-v5 bought a clip of a swaying gold chain; its hook and cable moved too and the chain came close to the headline, so the review refused it.
+- Rule: a chain, rope, necklace, lantern or medal that sways swings for free from the cover's own pixels (`soft_motion`, "hang"): what holds it stays, its lowest part goes furthest, the words hold it off. Its movement is measured in colour.
+- Check: engine/test_fourth_round.py.

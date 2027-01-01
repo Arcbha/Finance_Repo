@@ -51,7 +51,6 @@
    "fact": "F01 | A joint venture of IRCON International and Patel Infra Engineering has been awarded a ₹919.62 crore contract from Gujarat Metro Rail Corporation for an elevated viaduct and stations under the Ahmedabad Metro Rail Project, according to the company's exchange filing. | IRCON International shareholders and railway-sector investors | S01 | — | OK · values 01 1 ₹919.62",
    "slot": "data",
    "kind": "number",
-   "openLine": "The route shows what the price covers.",
    "pays": "Gives the full contract value asked for on the cover.",
    "artFact": "Ahmedabad Metro viaduct and station platforms: Extends the same track into a view of the structures covered by the award.",
    "layout": "split-horizontal",
@@ -92,10 +91,10 @@
    "cite": "F04",
    "who": "IRCON International shareholders",
    "whoTold": true,
-   "dek": "The elevated stretch ends at Badrabad Dead End and includes seven stations.",
+   "dek": "The elevated viaduct covers 12.527 km and ends at Badrabad Dead End.",
    "block": "para",
    "copy": [
-    "The joint venture’s order covers 12.527 km of elevated viaduct from Shilaj Circle."
+    "The joint venture’s order includes seven elevated stations along that viaduct."
    ],
    "picture": {
     "subject": "Two lit metro stations on a concrete elevated viaduct with the city skyline at dusk",
@@ -109,7 +108,6 @@
    "follow": "Follow The Rupee Magazine for how metro contracts are split.",
    "line": "Follow The Rupee Magazine",
    "kind": "map",
-   "openLine": "The route shows what needs building, not how the contract value is split.",
    "pays": "Shows the stretch and stations covered by the contract.",
    "artFact": "The Ahmedabad Metro corridor from Shilaj Circle to Badrabad Dead End: Carries the viaduct across an unlabelled route view.",
    "textOn": "plate",
@@ -117,7 +115,7 @@
    "medium": "photo",
    "lockedCopy": {
     "heading": "IRCON International’s metro job runs from Shilaj Circle",
-    "dek": "The elevated stretch ends at Badrabad Dead End and includes seven stations."
+    "dek": "The elevated viaduct covers 12.527 km and ends at Badrabad Dead End."
    },
    "blockFixed": true,
    "kicker": "Shilaj to Badrabad",
@@ -172,7 +170,6 @@
    "heading": "IRCON International gets a share of contract value",
    "fact": "F03 | IRCON's share of the joint venture contract amounts to ₹469 crore, representing 51% of the total project value. | IRCON International shareholders | S01 | — | OK · values 01 03 1 3 51% ₹469",
    "kind": "data-art",
-   "openLine": "The split does not tell you when construction finishes.",
    "pays": "Shows how the partnership stake translates into a share of the award.",
    "artFact": "Elevated metro deck sections on concrete piers: Follows the route into the physical construction the contract pays for.",
    "layout": "numeral-bleed",
@@ -224,7 +221,6 @@
    "heading": "IRCON International’s metro job has a construction schedule",
    "fact": "F05 | The contract is scheduled to be executed over 32 months. | IRCON International shareholders tracking revenue timing | S01 | — | OK · values 01 05 1 32 5",
    "kind": "steps",
-   "openLine": "The construction schedule does not tell you where the shares last closed.",
    "pays": "Gives the planned time to carry out the work.",
    "artFact": "Metro construction crane beside elevated piers: Continues the corridor through a work site without showing readable signage.",
    "layout": "timeline-rail",

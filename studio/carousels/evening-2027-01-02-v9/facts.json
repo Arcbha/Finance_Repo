@@ -26,7 +26,7 @@
   },
   {
    "id": "F02",
-   "text": "Syncom Formulations (India) revenue from operations rose 13.23% year-on-year to ₹142.14 crore in Q2FY27, compared with ₹121.72 crore in the corresponding quarter of the previous financial year.",
+   "text": "Syncom Formulations (India) revenue from operations rose to ₹142.14 crore in Q2FY27, compared with ₹121.72 crore in the corresponding quarter of the previous financial year.",
    "who": "Investors in Syncom Formulations (India)",
    "why": "Growth in revenue and profitability during the September quarter of FY27",
    "background": "The figures are from the company's consolidated results for the September quarter of FY27.",
@@ -35,7 +35,6 @@
    ],
    "figures": [
     "121.72cr",
-    "13.23%",
     "142.14cr"
    ],
    "verified_in": [
@@ -67,8 +66,8 @@
    "cited": [
     "S01"
    ],
-   "status": "HOLD",
-   "reason": "quarter_not_in_source"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F04",
@@ -83,12 +82,14 @@
     "31.93cr",
     "73.53%"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S01"
+   ],
    "cited": [
     "S01"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F05",
@@ -102,12 +103,14 @@
     "13.6%",
     "18.7%"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S01"
+   ],
    "cited": [
     "S01"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F06",
@@ -122,12 +125,14 @@
     "238.62cr",
     "267.67cr"
    ],
-   "verified_in": [],
+   "verified_in": [
+    "S01"
+   ],
    "cited": [
     "S01"
    ],
-   "status": "DROPPED",
-   "reason": "no_match"
+   "status": "OK",
+   "reason": "article"
   },
   {
    "id": "F07",

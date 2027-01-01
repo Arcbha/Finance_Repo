@@ -753,6 +753,33 @@ def own_prices(rows):
     return rows
 
 
+GREW = re.compile(r"(?i)\b(?P<verb>rose|grew|increased|jumped|surged|climbed|expanded|gained|soared|fell|declined|dropped|slipped|decreased|shrank|slid)"
+                  r"(?P<pct> (?:by )?(?P<loose>(?:nearly|almost|about|around|over|more than|roughly) )?(?P<p>\d[\d,]*(?:\.\d+)?)(?:%| per ?cent)"
+                  r"(?: (?:year[- ]on[- ]year|year[- ]over[- ]year|yoy|on year|from a year (?:earlier|ago)))?)"
+                  r" to (?P<c1>[₹$])(?P<a>\d[\d,]*(?:\.\d+)?)(?P<u1> ?(?:lakh crore|crore|lakh|million|billion|trillion))?\b(?P<mid>[^₹$%;]*?)"
+                  r"\b(?:from|against|compared (?:with|to)|versus|vs\.?) (?P<c2>[₹$])(?P<b>\d[\d,]*(?:\.\d+)?)(?P<u2> ?(?:lakh crore|crore|lakh|million|billion|trillion))?\b")
+
+
+def grown(text):
+    """(the fact without a growth rate its own two figures deny, a note). "Revenue rose 13.23% year-on-year to ₹142.14 crore, compared with
+    ₹121.72 crore" is a rise of 16.8%: the article had put the rate on the quarter before beside last year's figure, and both stood on
+    slide 4 (evening-2027-01-02-v9, E-732). The two amounts stay as printed; the rate, true of something else, goes"""
+    m = GREW.search(str(text or ""))
+    if not m or m["c1"] != m["c2"] or (m["u1"] or "").strip().lower() != (m["u2"] or "").strip().lower():
+        return text, ""
+    val = lambda k: float(m[k].replace(",", ""))  # noqa: E731
+    half = lambda k: 0.5 * 10 ** -len(m[k].partition(".")[2])  # noqa: E731
+    a, b, p = val("a"), val("b"), val("p")
+    if not b or not a:
+        return text, ""
+    p = -p if re.match(r"(?i)fell|decl|drop|slip|decr|shr|slid", m["verb"]) else p
+    low, high = ((a - half("a")) / (b + half("b")) - 1) * 100, ((a + half("a")) / (b - half("b")) - 1) * 100
+    room = max(0.6, abs(p) * (.12 if m["loose"] else .02))
+    if low - room <= p <= high + room:
+        return text, ""
+    return text[:m.start("pct")] + text[m.end("pct"):], f"{m['p']}% does not fit {m['c1']}{m['b']} to {m['a']} ({(a / b - 1) * 100:.1f}%)"
+
+
 def check(facts, texts, single_source=False, dates=False):
     """each fact's figures against the fetched texts: sources that print every figure of the row. dates: a deep dive also stands on
     what comes next and when, so a fact with a date and no figure counts once a source prints it (rehearsal of 2026-12-23)"""
@@ -761,6 +788,9 @@ def check(facts, texts, single_source=False, dates=False):
     out = []
     for f in facts:
         f = {**f, "text": fig_meaning.rupees(f.get("text"))}
+        f["text"], odd = grown(f["text"])
+        if odd:
+            print(f"a growth rate goes: {odd}")
         # "agreed on 20 December 2026" when the article only came out that day: a deal keeps no date its article does not give (E-316)
         if claims.DEAL.search(f["text"] or "") and (home := next((texts[s] for s in f.get("sources") or [] if s in texts), "")):
             f["text"] = without_own_day(f["text"], home)

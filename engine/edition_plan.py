@@ -54,7 +54,7 @@ Add to the JSON object:
    "screenshot": {{"slide": n, "why": "<why this slide stands alone when forwarded>"}}}}
 and to every slide from 2 to 7:
    "kind": "<{kinds}>" (what the slide is; neighbours differ, at least 4 kinds in the post),
-   "openLine": "<slides 2-5: the last sentence printed on this slide, one only the next slide answers; on a rows slide it ends the dek, never a table cell>",
+   "openLine": "<slides 2-5: the last sentence printed on this slide, about this slide's own subject and clear to a reader who never swipes on; it may leave a question open, but never names a company, product, plan or group this slide has not told; on a rows slide it ends the dek, never a table cell>",
    "pays": "<how this slide answers the one before it, one clause; never printed>".
 """
 
@@ -355,6 +355,28 @@ def plain_who(slides, companies):
             met = True
 
 
+STEM = re.compile(r"[a-z]{4,}")
+PLAIN = {x[:5] for x in "this that these those with from what which when where will would could have they their there than then also only some more most next same slide india indian investor investors company companies shares stock market".split()}
+
+
+TEASES = re.compile(r"(?i)\b(?:shows?|explains?|tells? you|(?:does|do)(?:n['’]t| not) (?:show|tell)|hides?|another|a (?:different|separate)|other reasons?|separate charges|not the (?:only|whole)|n['’]t the (?:only|whole)|matters? (?:more|beyond))\b")
+
+
+def ahead(slide, after, fact=""):
+    """the line that ends this slide is about the next one: "The builder's split shows who gets paid" under Royal Chain's own headline, "For wine,
+    the bottle price decides the rate" on the cars. The reader has not met it yet and asks what it means (three posts of 1 January, E-728).
+    True when it shares fewer words with its own slide and fact than with the slide after it: "The company gets none of the money", with no word of either, stays. A line that only says another slide "shows" or "explains" something goes as well; one with a figure never does"""
+    line = str(slide.get("openLine") or "").replace("*", "").strip()
+    dek = str(slide.get("dek") or "").replace("*", "").strip()
+    if not line or dek == line or not dek.endswith(line) or re.search(r"\d", line):
+        return False
+    if TEASES.search(line):
+        return True
+    stems = lambda *t: {w[:5] for w in STEM.findall(" ".join(map(str, t)).lower())} - PLAIN  # noqa: E731
+    said = stems(line)
+    return len(said & stems(slide.get("heading"), dek[:-len(line)], fact)) < len(said & stems(after.get("heading"), after.get("dek")))
+
+
 def apply(slug, plan, spec):
     f = flow()
     slides = spec["slides"]
@@ -376,10 +398,16 @@ def apply(slug, plan, spec):
     plain_who(slides, deep.get("companies") or [])
     spec["practical"] = {"companies": deep.get("companies") or [],
                          **({"effectSlide": deep["effect"]["slide"]} if on_slide(plan, deep.get("effect") or {}) else {})}
-    for s, p in zip(slides[1:-1], plan["slides"][1:-1]):
+    for s_at, (s, p) in enumerate(zip(slides[1:-1], plan["slides"][1:-1]), 1):
         for k in ("kind", "openLine", "pays"):
             if p.get(k):
                 s[k] = p[k]
+        if ahead(s, slides[s_at + 1], str(s.get("fact") or "")):
+            line = str(s.pop("openLine")).replace("*", "").strip()
+            for box in (s, s.get("lockedCopy") or {}):
+                if str(box.get("dek") or "").replace("*", "").strip().endswith(line):
+                    box["dek"] = str(box["dek"]).replace("*", "").strip()[:-len(line)].strip()
+            print(f"slide {s_at + 1}: “{line}” is about the next slide, and goes")
         pic = p.get("picture") or {}
         s["artFact"] = f"{pic.get('subject', '')}: {pic.get('why', '')}".strip(": ")
     import leaders

@@ -20,6 +20,7 @@ A slide the engine should not compose (a bespoke WILD slide): put its own sectio
 Layouts rotate (engine/carousel.py LAYOUTS); each maps to one of eight distinct compositions below, so neighbours still differ.
 """
 import argparse
+import functools
 import html
 import json
 import os
@@ -148,8 +149,28 @@ def mk(text, T=None):
     return t.replace("*", "")
 
 
+@functools.lru_cache(maxsize=None)
+def table_rests(slug):
+    """does the ruled two-row table rest, seen in two of the last posts? A two-row table then stands as two figures side by side (E-729)"""
+    try:
+        import sameness
+        L = sameness.ledger()
+        names = [sameness.name(L, e).lower() for e in sameness.resting(slug)]
+    except Exception:  # noqa: BLE001 — no ledger beside the page (a test, a copy): the house table stands
+        return False
+    return any(re.search(r"\btwo[- ](?:row|label)|\brows?\b|\btable\b", n) and re.search(r"\brule[ds]?\b|hairline|thin line", n) for n in names)
+
+
 def block(s, T):
     b = s.get("block")
+    plain = lambda r, k: re.sub(r"[*^_]", "", str(r.get(k) or ""))  # noqa: E731
+    rows = (s.get("rows") or []) if b == "rows" else []
+    # one row is no table, and a long third cell squeezes the name to four lines (evening-2027-01-02-v9, E-731): name, figure, note one under the other
+    tight = len(rows) == 1 or len(rows) == 2 and ((T or {}).get("tiles") or any(len(plain(r, "change")) > 24 for r in rows))
+    if tight and all(len(plain(r, "value")) <= 18 for r in rows):
+        return '<div class="g-body g-tiles">' + "".join(
+            f'<div><span>{mk(r.get("name", ""), T)}</span><span class="v">{mk(r.get("value", ""), T)}</span>'
+            + (f'<span class="c">{mk(r["change"], T)}</span>' if r.get("change") else "") + "</div>" for r in rows) + "</div>"
     if b == "rows":
         return '<div class="g-body g-rows">' + "".join(
             f'<div><span>{mk(r.get("name", ""), T)}</span><span class="v">{mk(r.get("value", ""), T)}</span>'
@@ -282,7 +303,7 @@ def section(s, n, N, color, d):
     custom = d / "build" / f"custom-{n}.html"
     if custom.exists():
         return custom.read_text()
-    T = tokens(color, s, n)
+    T = {**tokens(color, s, n), "tiles": table_rests(d.name)}
     style = (f"--g-ground:{T['ground']};--g-ink:{T['ink']};--g-soft:{T['soft']};--g-accent:{T['accent']};--g-rule:{T['rule']}")
     comp = arranged(s)
     pic = picture(s, d)
