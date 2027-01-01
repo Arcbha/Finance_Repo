@@ -4,10 +4,197 @@
   "note": "Editor's story link: https://economictimes.indiatimes.com/markets/bonds/indian-bonds-suffer-worst-year-since-2022-on-oil-shock-rate-hikes/articleshow/137201377.cms",
   "by": "chat",
   "controller_test": true,
-  "status": "running",
+  "status": "failed",
   "why": "Batch 3, first and only build on the main of PR 829: first-attempt completion of five fresh stories, unpublished.",
   "added": "2027-01-01T12:04:13+05:30",
   "started": "2027-01-01T12:38:16+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "readiness done market done selection done facts done plan failed ✗ Edition copy: slide 1: explain bonds at first use; ✗ Script rulebook: rulebook: the `HOOK` sentence isn't in the narration word for word: “How far did yields rise as RBI tightened?”; FLAG regression",
+  "finished": "2027-01-01T12:40:54+05:30",
+  "cost_note": [
+    "This run: 1 DeepSeek request(s) · 3,207 tokens · about $0.001",
+    "Whole post, every run so far — evening-2027-01-01-v5: DeepSeek $0.001 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "evening-2027-01-01-v5",
+    "run": "build-20270101-120413-evening-2027-01-01-v5",
+    "steps": 7,
+    "first_pass": 5,
+    "first_steps": 7,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [
+      "regression: plan 2 calls vs median 1 of 10 comparable editions"
+    ],
+    "providers": {
+      "deepseek": {
+        "calls": 1,
+        "tokens": 3207,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "codex": {
+        "calls": 2,
+        "tokens": 19627,
+        "pct": 1.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 73,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 3207,
+        "codex tokens": 19627,
+        "codex session %": 1.0
+      },
+      "estimated": {},
+      "unavailable": []
+    },
+    "requests": "deepseek 1 = 1 · sol 2 = 2"
+  },
+  "post_total": {
+    "runs": 1,
+    "test_runs": 1,
+    "finished": false,
+    "phases": {
+      "first-build": 1
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sol": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 19627
+      },
+      "codex": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 19627,
+        "session_pct": 1.0
+      },
+      "deepseek": {
+        "requests": 1,
+        "tokens": 3207
+      }
+    },
+    "over_target": []
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        2,
+        3
+      ],
+      "first_pass_rate": 0.667,
+      "tokens": 22834,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 19627,
+          "input": 11110,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 2885
+        },
+        "deepseek": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 3207,
+          "input": 1929,
+          "cache_read": 128,
+          "cache_write": 0,
+          "output": 1150
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 3207
+        },
+        "plan": {
+          "sol": 19627
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0007,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        2,
+        3
+      ],
+      "first_pass_rate": 0.667,
+      "tokens": 22834,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 19627,
+          "input": 11110,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 2885
+        },
+        "deepseek": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 3207,
+          "input": 1929,
+          "cache_read": 128,
+          "cache_write": 0,
+          "output": 1150
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 3207
+        },
+        "plan": {
+          "sol": 19627
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0007,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }

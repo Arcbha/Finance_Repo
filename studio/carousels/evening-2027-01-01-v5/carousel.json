@@ -1,0 +1,278 @@
+{
+  "slug": "evening-2027-01-01-v5",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F02",
+      "dek": "New buyers could earn more from existing bonds after their prices fell.",
+      "picture": {
+        "subject": "The Reserve Bank of India headquarters exterior, cropped to exclude signs",
+        "kind": "place",
+        "why": "Starts the continuous scene at the central bank."
+      },
+      "title": "How far did government bond returns rise?",
+      "sub": "New buyers could earn more from existing bonds after their prices fell.",
+      "fact": "F02 | The Indian 10-year government bond yield surged 0.71 percentage points in 2026, its first and biggest rise since 2022. | Indian fixed-income investors | S01 | — | OK · values 0.71 01 02 1 10 2 2022 2026",
+      "layout": "full-bleed-caption",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "reword": {
+        "dek": [
+          "explain bond yield at first use, in the sentence that uses it, or write it in plain words"
+        ]
+      },
+      "component": "LOCK-IN",
+      "cite": "F02",
+      "who": "Indian fixed-income investors",
+      "dek": "Indian fixed-income investors saw the biggest annual rise in government bond yields since 2022.",
+      "block": "para",
+      "copy": [
+        "Part of the pressure came from outside India."
+      ],
+      "picture": {
+        "subject": "An Indian government bond trading desk with all screens out of focus",
+        "kind": "market",
+        "why": "Moves from the central bank to the market where yields changed."
+      },
+      "heading": "Government bond yield rises 0.71 percentage points in 2026",
+      "fact": "F02 | The Indian 10-year government bond yield surged 0.71 percentage points in 2026, its first and biggest rise since 2022. | Indian fixed-income investors | S01 | — | OK · values 0.71 01 02 1 10 2 2022 2026",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "Part of the pressure came from outside India.",
+      "pays": "Quantifies the annual rise asked about on the cover",
+      "artFact": "An Indian government bond trading desk with all screens out of focus: Moves from the central bank to the market where yields changed.",
+      "layout": "split-horizontal",
+      "medium": "chart"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "REHOOK 1",
+      "cite": "F05",
+      "who": "Indian fixed-income investors",
+      "whoTold": true,
+      "dek": "Brent tracks global crude prices, which rose after war began in February.",
+      "block": "para",
+      "copy": [
+        "The oil shock mattered to bonds through India’s response to inflation."
+      ],
+      "picture": {
+        "subject": "An oil tanker unloading crude at an Indian port, with no readable markings",
+        "kind": "place",
+        "why": "Shows how a global oil shock reaches an importing country."
+      },
+      "heading": "World oil price reaches around $90 a barrel",
+      "fact": "F05 | Brent crude prices jumped 47% in 2026 to around $90 per barrel after the US-Israeli war on Iran started in February. | Indian investors and consumers | S01 | — | OK · values +47% 01 05 1 2026 47% 5 90",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to track oil and bond yields",
+      "line": "Follow The Rupee Magazine",
+      "kind": "photo",
+      "openLine": "The oil shock mattered to bonds through India’s response to inflation.",
+      "pays": "Identifies the overseas oil shock that added to Indian inflation",
+      "artFact": "An oil tanker unloading crude at an Indian port, with no readable markings: Shows how a global oil shock reaches an importing country.",
+      "textOn": "plate",
+      "layout": "full-bleed-caption",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "BODY 1",
+      "cite": "F04",
+      "who": "Indian fixed-income investors",
+      "whoTold": true,
+      "dek": "The final-quarter increase targeted inflation. New bonds can offer better returns, making existing fixed payments less attractive.",
+      "block": "para",
+      "copy": [
+        "When existing bond prices fall, yields rise, but higher policy rates weren’t the only pressure."
+      ],
+      "picture": {
+        "subject": "The central bank’s policy meeting room with no nameplates or readable screens",
+        "kind": "place",
+        "why": "Returns to the room where the policy response was decided."
+      },
+      "heading": "RBI raises rates by 0.75 percentage points",
+      "fact": "F04 | The Reserve Bank of India raised rates by 0.75 percentage points in the final quarter of 2026 to rein in inflation. | Indian borrowers and bond investors | S01 | — | OK · values 0.75 01 04 1 2026 4",
+      "kind": "steps",
+      "openLine": "When existing bond prices fall, yields rise, but higher policy rates weren’t the only pressure.",
+      "pays": "Shows how the inflation response can lower existing bond prices",
+      "artFact": "The central bank’s policy meeting room with no nameplates or readable screens: Returns to the room where the policy response was decided.",
+      "layout": "stack-bottom",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "BODY 2",
+      "cite": "F09",
+      "who": "Indian fixed-income investors",
+      "whoTold": true,
+      "dek": "Uneven cash availability and expectations of heavy government borrowing also weighed on bonds.",
+      "block": "bullets",
+      "picture": {
+        "subject": "An Indian bank cash-processing floor with no visible text",
+        "kind": "place",
+        "why": "Shifts the scene from policy rates to cash available in the banking system."
+      },
+      "bullets": [
+        "Rupee example: the banking system’s shortfall",
+        "Measured on December 30",
+        "The benchmark shows how long yields rose."
+      ],
+      "heading": "Banking system’s cash shortfall nears ₹2.6 trillion",
+      "fact": "F09 | The liquidity deficit was around 2.6 trillion rupees ($27.81 billion) as of December 30, 2026, just short of 1% of deposits. | Indian fixed-income investors | S01 | — | OK · values 01 09 1 1% 2.6 2026 27.81 30 9",
+      "kind": "data-art",
+      "openLine": "The benchmark shows how long yields rose.",
+      "pays": "Identifies the cash and borrowing pressures beyond rate hikes",
+      "artFact": "An Indian bank cash-processing floor with no visible text: Shifts the scene from policy rates to cash available in the banking system.",
+      "layout": "corner-stack",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "BODY 2",
+      "cite": "F01",
+      "who": "Indian fixed-income investors",
+      "whoTold": true,
+      "dek": "The main bond the market tracks recorded its second straight quarterly increase in yield.",
+      "block": "para",
+      "copy": [
+        "The latest rise was from the previous quarter’s close."
+      ],
+      "picture": {
+        "subject": "An Indian government bond dealer monitoring an out-of-focus trading screen",
+        "kind": "market",
+        "why": "Returns to the trading floor for the year-end evidence."
+      },
+      "heading": "Benchmark government bond yield ends year at 7.3040%",
+      "fact": "F01 | The benchmark 6.94% 2036 Indian government bond yield ended 2026 at 7.3040%, posting a second quarterly rise. | Indian fixed-income investors | S01 | — | OK · values 01 1 2026 2036 6.94% 7.3040%",
+      "kind": "chart",
+      "pays": "Shows that the benchmark yield rose for consecutive quarters",
+      "artFact": "An Indian government bond dealer monitoring an out-of-focus trading screen: Returns to the trading floor for the year-end evidence.",
+      "layout": "split-horizontal",
+      "medium": "chart"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "reword": {
+        "dek": [
+          "a dek sentence of 18 words (≤ 16: a child reads it in one breath)"
+        ]
+      },
+      "component": "CLOSING",
+      "cite": "F10",
+      "who": "Indian fixed-income investors",
+      "whoTold": true,
+      "dek": "Indian fixed-income investors have largely factored in the expected 2027 rise in what RBI charges banks to borrow.",
+      "block": "para",
+      "picture": {
+        "subject": "The entrance to the RBI policy meeting room with no readable signage",
+        "kind": "place",
+        "why": "Ends at the place associated with the next rate decision."
+      },
+      "heading": "Analysts expect RBI’s lending rate to reach 6.25%",
+      "fact": "F10 | Analysts expect the RBI to raise rates only once in 2027, which would push the terminal repo rate to 6.25%, a move that is largely priced in. | Indian fixed-income investors | S01 | — | OK · values 01 1 10 2027 6.25%",
+      "kind": "sentence",
+      "pays": "Shifts from the year-end yield to the policy decision that could change borrowing costs",
+      "artFact": "The entrance to the RBI policy meeting room with no readable signage: Ends at the place associated with the next rate decision.",
+      "layout": "stack-bottom",
+      "medium": "collage"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to track RBI rates and bond prices",
+      "component": "CTA",
+      "cite": "F10",
+      "who": "Indian fixed-income investors",
+      "whoTold": true,
+      "dek": "You’ll see what the next decision means for government borrowing.",
+      "picture": {
+        "subject": "An Indian government bond trading desk with no readable displays",
+        "kind": "market",
+        "why": "Closes the scene where the next rate decision will show up in prices."
+      },
+      "heading": "Follow The Rupee Magazine to track RBI rates and bond prices",
+      "fact": "F10 | Analysts expect the RBI to raise rates only once in 2027, which would push the terminal repo rate to 6.25%, a move that is largely priced in. | Indian fixed-income investors | S01 | — | OK · values 01 1 10 2027 6.25%",
+      "follow": true,
+      "cta": "You’ll see what the next decision means for government borrowing.",
+      "layout": "centered-poster",
+      "medium": "chart"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      4
+    ],
+    "REHOOK 1": 3,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2027-01-01",
+  "edition": "explained",
+  "lens": "macro",
+  "shape": "panorama",
+  "shapeWhy": "One continuous scene moves from the central bank to bond desks, the oil port and the banking system, then back to the next rate decision.",
+  "insight": {
+    "line": "The oil shock mattered to bonds through India’s response to inflation.",
+    "slide": 3
+  },
+  "screenshot": {
+    "slide": 4,
+    "why": "It names the rate hike and explains why an existing bond can lose value even though its payments stay fixed."
+  },
+  "dinnerNumber": {
+    "text": "0.71 percentage points",
+    "slide": 2,
+    "cite": "F02"
+  },
+  "rupeeMaths": {
+    "text": "Banking system’s cash shortfall nears ₹2.6 trillion",
+    "slide": 5,
+    "cite": "F09"
+  },
+  "practical": {
+    "companies": [],
+    "effectSlide": 7
+  },
+  "caption": "The oil shock reached India’s bond market, but rate hikes weren’t the whole story.",
+  "picks": [
+    {
+      "key": "F02",
+      "why": "Shows how much government borrowing costs rose over the year."
+    },
+    {
+      "key": "F05",
+      "why": "Explains why an overseas oil shock mattered to Indian inflation."
+    },
+    {
+      "key": "F04",
+      "why": "Connects the central bank’s inflation response to falling bond prices."
+    },
+    {
+      "key": "F09",
+      "why": "Shows why government bonds were under pressure beyond rate hikes."
+    },
+    {
+      "key": "F01",
+      "why": "Checks whether the yield rise persisted beyond a single quarter."
+    },
+    {
+      "key": "F10",
+      "why": "Separates the rate rise analysts expect from what could still surprise markets."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true
+}

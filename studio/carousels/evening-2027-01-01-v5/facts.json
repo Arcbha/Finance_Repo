@@ -1,0 +1,212 @@
+{
+ "slug": "evening-2027-01-01-v5",
+ "at": "2027-01-01T12:39:22",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The benchmark 6.94% 2036 Indian government bond yield ended 2026 at 7.3040%, posting a second quarterly rise.",
+   "who": "Indian fixed-income investors",
+   "sources": [
+    "S01"
+   ],
+   "background": "The 6.94% 2036 bond is the benchmark Indian government security; its yield rises as prices fall.",
+   "compare": "Second consecutive quarterly rise",
+   "figures": [
+    "6.94%",
+    "7.3040%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "The Indian 10-year government bond yield surged 0.71 percentage points in 2026, its first and biggest rise since 2022.",
+   "who": "Indian fixed-income investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "The RBI raised rates by 0.75 percentage points in the final quarter to curb inflation.",
+   "figures": [
+    "0.71",
+    "10"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "The Indian five-year government bond yield jumped by 0.89 percentage points in 2026.",
+   "who": "Indian fixed-income investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "0.89"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "The Reserve Bank of India raised rates by 0.75 percentage points in the final quarter of 2026 to rein in inflation.",
+   "who": "Indian borrowers and bond investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Higher oil prices pressured the rupee and stoked inflation in India.",
+   "figures": [
+    "0.75"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Brent crude prices jumped 47% in 2026 to around $90 per barrel after the US-Israeli war on Iran started in February.",
+   "who": "Indian investors and consumers",
+   "sources": [
+    "S01"
+   ],
+   "why": "Global supply fears followed the US-Israeli war on Iran starting in February.",
+   "background": "Brent is the international oil benchmark; India is the world's third-largest importer of crude.",
+   "figures": [
+    "47%",
+    "90"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "The US 10-year yield rose nearly 1 percentage point through 2026 amid persistent inflationary pressures.",
+   "who": "Indian fixed-income investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "10"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F07",
+   "text": "The Federal Reserve raised rates by 0.5 percentage points in 2026, and analysts expect it to raise them by at least as much in 2027.",
+   "who": "Indian fixed-income investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Persistent inflationary pressures prompted Fed tightening.",
+   "figures": [
+    "0.5"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F08",
+   "text": "The Reserve Bank of India moved from buying bonds in the first quarter of 2026 to selling them in the third quarter to mop up record surplus liquidity from the banking system.",
+   "who": "Indian bond investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Record surplus banking-system liquidity had fuelled concerns over inflation.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F09",
+   "text": "The liquidity deficit was around 2.6 trillion rupees ($27.81 billion) as of December 30, 2026, just short of 1% of deposits.",
+   "who": "Indian fixed-income investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1%",
+    "2.6trillion",
+    "27.81billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "Expectations of heavy government borrowing and uneven banking-system liquidity weighed on bonds."
+  },
+  {
+   "id": "F10",
+   "text": "Analysts expect the RBI to raise rates only once in 2027, which would push the terminal repo rate to 6.25%, a move that is largely priced in.",
+   "who": "Indian fixed-income investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Investors expect most of the rate-hiking cycle to be behind them.",
+   "figures": [
+    "6.25%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1929,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1150,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
