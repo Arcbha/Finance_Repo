@@ -40,5 +40,18 @@
     "08.png": "ac5f90068a02e31e9c40da2d8c8b704c06aef80ade6a547aed3f81e9983c6d2d"
    }
   }
+ ],
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2027-01-01T18:46:43+00:00",
+   "req": "build-20270101-235002-evening-2027-01-02-v2",
+   "attempt": "53181425311.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
  ]
 }
