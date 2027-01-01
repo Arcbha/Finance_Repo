@@ -12,7 +12,7 @@ from PIL import Image
 def provenance(t):
     # Offline describes the inputs, not who wrote the text.
     note = " ".join(str(t.get(k) or "") for k in ("title", "certification", "editorial"))
-    if re.search(r"by hand|words by hand|manually (?:written|edited)", note, re.I):
+    if re.search(r"by hand|hand[- ](?:written|edited)|manually (?:written|edited)", note, re.I):
         return "Manual edits"
     if "redrawn by the engine" in note:
         return "Engine replay"
@@ -56,6 +56,37 @@ section:target{border-top:4px solid #99401e}.sheet{overflow:auto}.snap{display:n
 """
 
 
+STYLE += """
+fieldset{display:none}
+@supports selector(body:has(input:checked)){
+fieldset{display:flex;flex-wrap:wrap;gap:4px;border:0;padding:6px 0;position:relative;background:#f7f4ee;z-index:1}
+label{position:relative;background:white;padding:9px;border-radius:4px;min-width:36px;text-align:center;cursor:pointer}
+label input{position:absolute;opacity:0;width:1px;height:1px}
+label:has(:checked){background:#181e30;color:white}label:focus-within{outline:3px solid #b54d19}
+section{scroll-margin-top:110px}
+body:has(#all:checked) .strip{width:100%}
+body:has(.single:checked) .sheet{position:relative;overflow:clip;max-width:440px;aspect-ratio:var(--ratio);margin:auto}
+body:has(.single:checked) .strip{position:absolute;top:0;left:0;width:400%;transform:translate(var(--x),var(--y))}
+body:has(.single:checked) .snap{display:none}
+body:has(.single:checked) .ineligible .sheet{aspect-ratio:auto}
+body:has(.single:checked) .ineligible .strip{position:relative;width:100%;transform:none}
+@media(min-width:920px){
+body:has(.single:checked) main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+}
+"""
+for n in range(8):
+    STYLE += f"body:has(#s{n+1}:checked){{--x:{-25*(n%4)}%;--y:{-50*(n//4)}%}}"
+
+
+def controls():
+    options = [("all", "Grid"), ("swipe", "Swipe")] + [(f"s{i}", str(i)) for i in range(1,9)]
+    labels = "".join(f'<label><input type="radio" name="mode" id="{key}" '
+                     f'class="{"single" if name.isdigit() else "mode"}" '
+                     f'aria-label="{"Slide " if name.isdigit() else ""}{name}" '
+                     f'{"checked" if key == "all" else ""}>{name}</label>' for key,name in options)
+    return f'<fieldset aria-label="Compare saved slides">{labels}</fieldset>'
+
+
 def render(root):
     root = root.resolve()
     trials = json.loads((root/"index.json").read_text())["trials"]
@@ -74,9 +105,12 @@ def render(root):
         label,title = escape(provenance(t)),escape(t["title"])
         scores = t.get("scores") or {}
         reader = scores.get("reader") or {}
+        complete = len(t.get("slides") or []) == 8 and abs(w/h - 1.6) < .05
+        mode = "complete" if complete else "ineligible"
+        note = "" if complete else "<p>Comparison sheet · shown in full at every slide number.</p>"
         links.append(f'<a href="#t{i}"><small>{i:02} · {label}</small><br>{title}</a>')
-        sections.append(f'''<section id="t{i}"><small>{i:02} / {len(trials)} · {label}</small>
-<h2>{title}</h2><p>{escape(reader_status(reader))} · <a href="#top">Index ↑</a></p>
+        sections.append(f'''<section id="t{i}" class="{mode}" style="--ratio:{w}/{2*h}"><small>{i:02} / {len(trials)} · {label}</small>
+<h2>{title}</h2><p>{escape(reader_status(reader))} · <a href="#top">Index ↑</a></p>{note}
 <div class="sheet" tabindex="0" aria-label="Scroll across the saved slides"><div class="strip">
 <img loading="lazy" style="aspect-ratio:{w}/{h}" alt="{title}" src="data:image/jpeg;base64,{pic}">
 {'<span class="snap"></span>'*4}</div></div>
@@ -87,8 +121,8 @@ def render(root):
 <a href="#top">Back to index ↑</a></section>''')
     return f'''<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Rupee · Creative trials</title><style>{STYLE}</style><header id=top>The Rupee Magazine · STUDIO</header>
-<h1>Creative trials</h1><p>Private offline snapshot · {len(trials)} unpublished trials. Swipe sideways on mobile. Read the top row first, then the bottom row. Ratings belong to the versions indicated.</p>
-<nav>{"".join(links)}</nav>{"".join(sections)}</html>'''
+<h1>Creative trials</h1><p>Private offline snapshot · {len(trials)} unpublished trials. Choose a slide number to compare the same position across stories. Grid shows the whole post. Swipe zooms columns on mobile. Read the top row first. Stills only. Ratings belong to the versions indicated.</p>
+<nav>{"".join(links)}</nav>{controls()}<main>{"".join(sections)}</main></html>'''
 
 
 if __name__ == "__main__":
