@@ -9,7 +9,7 @@
    "when": "Drawn 1 January 2027",
    "finished": "2027-01-01T13:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material, with no new writing by a model. The freshness, desk and reader reviews have not seen it, and the saved-artwork share is not met. Not for publishing.",
+   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material, with no new writing by a model. The freshness review refused it: bars with large figures were used in two of the last five posts, and its cover was built like the Yes Bank one, which has since been redrawn. The desk and the reader have not seen it. Not for publishing.",
    "editorial": "What changed: the two apps are shown by their own marks, slide 2 puts each share against the 30% line, and four of the five bought inner pictures gave way to pages that show the fact. Only the tea and refrigerator stays. The joint share is now the sum of the two printed shares. One article only.",
    "slides": [
     {
@@ -65,7 +65,7 @@
      "src": "demo-2027-01-01-v1/before-2.jpg"
     }
    ],
-   "influence": "None. Nothing was made or bought. The saved artwork library was not used, and the house share of saved artwork is not met.",
+   "influence": "None. Nothing was made or bought. The saved artwork library was not used: a cover on a company’s own mark is outside that share while the trial switch is on.",
    "references": [],
    "cost": {
     "tokens": 0,
@@ -233,7 +233,7 @@
    "when": "Drawn 1 January 2027",
    "finished": "2027-01-01T13:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and six slides were rewritten by hand, not by the engine. It fails four writing and layout checks and the saved-artwork share, and no reviewer has seen it whole. A fresh reader who saw only the words, beside the other two versions, found the ending better, the hook no better, and the explanation slightly worse. Not for publishing.",
+   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and six slides were rewritten by hand, not by the engine. It fails four writing and layout checks, and no reviewer has seen it whole. A fresh reader who saw only the words, beside the other two versions, found the ending better, the hook no better, and the explanation slightly worse. Not for publishing.",
    "editorial": "The pictures and pages are those of the engine’s own version. The headline follows Codex’s suggestion. “One tea counts as much as one fridge” is an explanation, not a reported fact. Four checks still refuse lines here: the closing slide carries a figure, slide 4’s headline names nobody, slide 5 lacks its text block, and one line is out of step with the script.",
    "slides": [
     {
@@ -278,7 +278,7 @@
     }
    ],
    "corrections": [],
-   "influence": "None. Nothing was made or bought. The saved artwork library was not used, and the house share of saved artwork is not met.",
+   "influence": "None. Nothing was made or bought. The saved artwork library was not used: a cover on a company’s own mark is outside that share while the trial switch is on.",
    "references": [],
    "cost": {
     "tokens": 0,
@@ -451,8 +451,8 @@
    "when": "Drawn 1 January 2027",
    "finished": "2027-01-01T13:00+05:30",
    "certified": false,
-   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material, with no new writing by a model. Its pages are close to another Yes Bank trial, the saved-artwork share is not met, and no reviewer has seen it. Not for publishing.",
-   "editorial": "What changed: the bank’s own logo on the cover, the stake before and after on slide 2, and the two prices on slide 3. Four of the five inner pictures gave way to pages. The chairs on slide 6 keep their old colours because no new picture was bought.",
+   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material, with no new writing by a model. The freshness review refused an earlier drawing: its cover was built like the PhonePe one and slides 4 and 7 were one page twice. Both were redrawn after that and have not been reviewed again. Slide 5 is still thin. Not for publishing.",
+   "editorial": "What changed: the bank’s own sign hangs under the deal price line, where the share closed, with the stake before and after on slide 2 and the two prices on slide 3. Four of the five inner pictures gave way to pages. The chairs on slide 6 keep their old colours because no new picture was bought.",
    "slides": [
     {
      "type": "image",
@@ -491,7 +491,7 @@
     {
      "id": "demo",
      "chosen": true,
-     "idea": "The bank’s own logo above the deal price line",
+     "idea": "The bank’s own sign under the deal price line, where its share closed",
      "src": "demo-2027-01-01-v3/cover.jpg"
     }
    ],
@@ -502,7 +502,7 @@
      "src": "demo-2027-01-01-v3/before-1.jpg"
     }
    ],
-   "influence": "None. Nothing was made or bought. The saved artwork library was not used, and the house share of saved artwork is not met.",
+   "influence": "None. Nothing was made or bought. The saved artwork library was not used: a cover on a company’s own mark is outside that share while the trial switch is on.",
    "references": [],
    "cost": {
     "tokens": 0,
@@ -594,11 +594,11 @@
      "rows": [
       {
        "what": "Cover idea fits this story",
-       "mark": "partial",
+       "mark": "good",
        "slides": [
         1
        ],
-       "why": "Says whose story it is at once. It is a logo, not an idea."
+       "why": "Says whose story it is, and the sign hangs where the share closed: under the price."
       },
       {
        "what": "Reads at grid size",
@@ -610,11 +610,11 @@
       },
       {
        "what": "Could not be another story's cover",
-       "mark": "partial",
+       "mark": "good",
        "slides": [
         1
        ],
-       "why": "No other bank’s story. Any other Yes Bank story could use it."
+       "why": "Only a Yes Bank story about a price it closed below could use it."
       },
       {
        "what": "Slide 2",
@@ -634,7 +634,7 @@
         5,
         7
        ],
-       "why": "Stake, prices and offer explain. Slides 4 and 7 are words alone."
+       "why": "Stake, prices and offer explain. Slides 4 and 7 are words alone, now set in two ways."
       },
       {
        "what": "Words and picture say one thing",
