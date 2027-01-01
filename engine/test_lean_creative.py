@@ -33,8 +33,12 @@ def test_a_patch_changes_only_what_it_names():
     c = new["cover_spec"]["options"][1]
     assert c["claim"] == {"ink": "#ABCDEF", "lines": ["three"]} and c["art"] == {"prompt": "p"} and new["cover_spec"]["chosen"] == "c"
     assert old == answer()
-    whole = {"color": {}, "cover_spec": {}, "strategy": "z"}
+    whole = {**answer(), "strategy": "z"}
+    for o, kind in zip(whole["cover_spec"]["options"], ("same-art", "wild")):
+        o["kind"] = kind
     assert cd.patched(old, whole) is whole
+    touched = cd.patched(old, {"color": {}, "strategy": "z", "cover_spec": {"options": [{"id": "a", "claim": {"lines": ["one"]}}, {"id": "c"}]}})
+    assert [o["art"] for o in touched["cover_spec"]["options"]] == [o["art"] for o in old["cover_spec"]["options"]]      # E-620
 
 
 @pytest.fixture
@@ -143,6 +147,6 @@ def test_low_effort_needs_the_lean_call_too(monkeypatch):
     assert cd.lean_opus("") == ""
 
 
-def test_lean_opus_is_on_for_test_21_only():
-    assert cd.lean_opus("premarket-2026-12-18-v2")
-    assert not cd.lean_opus("premarket-2026-12-24") and not cd.lean_opus(None)
+def test_lean_opus_is_on_for_the_live_post_since_january():
+    assert cd.lean_opus("premarket-2026-12-18-v2") and cd.lean_opus("premarket-2026-12-24")      # E-624
+    assert not cd.lean_opus("premarket-2026-12-10") and not cd.lean_opus(None)

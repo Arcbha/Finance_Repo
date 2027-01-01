@@ -15,7 +15,7 @@
 
 ## Structure
 
-HOOK: RBI reserves fell by $1.17 billion
+HOOK: RBI forex reserves fell by $1.17 billion
 LOCK-IN (contrast): The total fell even though foreign currency assets rose.
 BODY 1 — slides 3 — insight: The drop in the value of gold holdings was bigger than the drop in total reserves.
 REHOOK 1: Foreign currency assets moved the other way.

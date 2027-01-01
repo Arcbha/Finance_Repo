@@ -172,6 +172,45 @@ def two_breaths(spec):
     return done
 
 
+def fed_named(spec):
+    """"what markets expect the Fed to do" on the cover alone: the audit wants the Fed explained where it is first used, and the cover is that place
+    (E-623). The dek says "the US central bank" when nothing else on the cover does and its sentence keeps its length. → [option ids changed]"""
+    import grammar
+    done = []
+    for o in (spec or {}).get("options") or []:
+        dek, claim = o.get("dek") if isinstance(o, dict) else None, o.get("claim") if isinstance(o, dict) else None
+        lines = dek.get("lines") if isinstance(dek, dict) else None
+        if not isinstance(lines, list) or not all(isinstance(x, str) for x in lines):
+            continue
+        text = "\n".join(lines)
+        if re.search(r"(?i)central bank", text + " ".join(map(str, (claim or {}).get("lines") or []) if isinstance(claim, dict) else [])):
+            continue
+        new = re.sub(r"(?i)\bthe (US )?(?:Fed|Federal Reserve)\b", lambda m: ("The" if m[0][0] == "T" else "the") + " US central bank", text, count=1)
+        if new != text and max(len(x.split()) for x in re.split(r"(?<=[.!?])\s+", new)) <= grammar.DEK_SENT_WORDS and words([new]) <= DEK_WORDS:
+            dek["lines"] = new.split("\n")
+            done.append(o.get("id"))
+    return done
+
+
+ROW = re.compile(r"(\d+)(\*?) (years?|months|weeks|days|quarters|sessions)(\*?)(\s+)in a row\b")
+
+
+def running(spec):
+    """"Tata Consultancy Services paid dividends 10 years in a row" is one word over the cover's nine, in the last answer allowed
+    (evening-2026-12-27-v4, E-620): "10 years running" says it in two words less. → [option ids changed]"""
+    done = []
+    for o in (spec or {}).get("options") or []:
+        claim = o.get("claim")
+        if not isinstance(claim, dict) or not isinstance(claim.get("lines"), list) or words(claim["lines"]) <= CLAIM_WORDS:
+            continue
+        text = "\n".join(map(str, claim["lines"]))
+        new = ROW.sub(lambda m: f"{m[1]}{m[2]} {m[3]}{m[4]}{m[5]}running", text)
+        if new != text:
+            claim["lines"] = new.split("\n")
+            done.append(o.get("id"))
+    return done
+
+
 def target_once(spec):
     """"still far above 2%" over "The US central bank wants 2%." prints one figure twice, and the render refuses that. The dek says
     whose figure it is, so the claim says "above target". Test 41 (premarket-2026-12-24-v2) stopped on it with both pictures bought

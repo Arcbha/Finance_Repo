@@ -12,7 +12,8 @@ It is used only when the cover's own action names a soft thing first, code finds
 enough to see. A spring, a coil or a cushion is pressed down on its foot, with whatever sits on it, away from the words (E-501). A road
 barrier's striped bar turns a few degrees on its post, straight, and covers what is above it (E-574). A thing that floats rocks and dips
 whole, with whatever it carries, and the water around it gives way (E-580). poster.py judges the result with every check a bought clip gets, and the Sonnet review looks at it. Anything else, and
-any refusal, goes to Seedance as before.
+any refusal, goes to Seedance as before. A hammock is cloth; a wide ribbon needs 8 px to be seen, and bent that far it still holds its
+shape: both had bought clips, one that showed no swing and two that grew over the words (evening-2026-12-27-v2 and -v3, E-622).
 """
 import re
 import subprocess
@@ -20,7 +21,7 @@ from pathlib import Path
 
 PHASE = "18_free_motion"
 MODEL = "soft-motion"
-CLOTH = r"cloth|fabric|silk|drapes?|curtains?|flags?|banners?|ribbons?|sails?|tarpaulin"
+CLOTH = r"cloth|fabric|silk|drapes?|curtains?|flags?|banners?|ribbons?|sails?|tarpaulin|hammocks?"
 DRAPED = r"tarpaulin|cloth|fabric"      # hangs over a thing and stands on its ground; a flag or a curtain hangs from above
 SWAY = r"balloon|trees?|plants?|flowers?|blossoms?|bouquet|spires?|stems?|leaves|branch(?:es)?|reeds?|grass(?:es)?|sapling|bush|crops?|wheat|stalks?|tent|canopy|awnings?|wings?"
 PRESS = r"springs?|coils?|cushions?|mattress|trampoline"      # only when it is pressed: a spring that is a season has no coils
@@ -32,7 +33,7 @@ ROCKED = r"\b(?:rock|bob|tilt|dip|sway)"
 RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
 SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
 FPS, FRAMES = 25, 75           # one breath of 3 s, seamless by construction; slide 1 plays it back to back
-STEPS = {"cloth": (3, 4, 5), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30), "boom": (2.5, 3, 3.5, 4, 4.5), "float": (1.5, 2, 2.5, 3)}     # bend in pixels of the 270-px picture (a boom and a floating thing turn in degrees), smallest visible one first
+STEPS = {"cloth": (3, 4, 5, 6, 7, 8), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30), "boom": (2.5, 3, 3.5, 4, 4.5), "float": (1.5, 2, 2.5, 3)}     # bend in pixels of the 270-px picture (a boom and a floating thing turn in degrees), smallest visible one first
 CLOSES = 3.0                   # the strip a lifted bar leaves is closed over this many times its height
 REACH = 40                     # how far around a floating thing the water gives way, in pixels of the 270-px picture
 FOLD = 0.6                     # and how much of a pixel it may give per pixel: more would crease it
