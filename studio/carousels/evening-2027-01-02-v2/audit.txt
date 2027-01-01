@@ -1,5 +1,5 @@
-FAIL — 3 gate(s) · 1 refused, 2 pending review
-carousel evening-2027-01-02-v2 · 8 slides · colour pistachio-holiday-sag · 2027-01-01 18:42 UTC
+FAIL — 2 gate(s) · 0 refused, 2 pending review
+carousel evening-2027-01-02-v2 · 8 slides · colour pistachio-holiday-sag · 2027-01-01 18:44 UTC
 ✓ Slide count · 8 · want 3–10
 ✓ Format slides · 8 · want 8 — the evening format (.claude/commands/premarket.md · postmarket.md · studio/schedule/DEEPDIVE.md §5: closing + CTA on slide 7, solo follow slide 8, no summary slide)
 ✓ Opens on a cover · cover · want cover
@@ -11,7 +11,7 @@ carousel evening-2027-01-02-v2 · 8 slides · colour pistachio-holiday-sag · 20
 ✓ Text fits its box · no overflow · want no clipped text
 ✓ Safe area · all inside 72 px margins · want text inside 72 px sides
 ✓ Text contrast · all ≥ 4.5:1 (large ≥ 3:1) · want WCAG AA
-✗ Header contrast (pixels) · 1 “Swipe →” rgb(22, 38, 31) 3.0:1 · want every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
+✓ Header contrast (pixels) · wordmark + footer readable on the real pixels · want every colour in the wordmark / count / footer ≥ 3:1 against the pixels behind it (10th percentile)
 ✓ Every figure cited · all cite notes · want cite on every value
 ✓ One number, one place · no hero repeated · want a hero figure appears once
 ✓ Source never shown · clean (ET, ET Markets, ETMarkets, Economic Times, The Economic Times, economictimes, economictimes.indiatimes.com absent) · want never named or shown (T36)
