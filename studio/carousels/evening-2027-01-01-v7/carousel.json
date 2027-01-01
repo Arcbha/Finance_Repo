@@ -33,7 +33,7 @@
       "openLine": "The whisky rate adds up from separate charges.",
       "pays": "Gives the rate cut for eligible spirits.",
       "artFact": "Unlabelled Scotch, blended whisky and gin bottles: Shows the drinks covered by the rate change.",
-      "layout": "annotated-object",
+      "layout": "diagonal",
       "medium": "photo",
       "lockedCopy": {
         "heading": "India cuts select spirits duty to 71.1%",
@@ -52,7 +52,11 @@
           "name": "Agreement",
           "value": "India–UK trade deal"
         }
-      ]
+      ],
+      "art": "Whisky and gin bottles on a warehouse shelf, label side turned away, soft side light raking across glass, dark warehouse ground, shallow depth of field, three-quarter view, held back for text space on the right. No readable text, no numbers, no names, no logos.",
+      "motif": "one small dot, the post's recurring mark",
+      "kicker": "Spirits duty",
+      "builtBy": "slide_build"
     },
     {
       "type": "clip",
@@ -74,7 +78,7 @@
       "pays": "Breaks the spirits tax into its separate charges.",
       "artFact": "An unlabelled whisky bottle next to two stacks of blank counters: Makes the separate parts of the tax visible without adding figures.",
       "textOn": "plate",
-      "layout": "stack-bottom",
+      "layout": "annotated-object",
       "medium": "3d",
       "lockedCopy": {
         "heading": "The extra levy on select spirits is 47.4%",
@@ -86,7 +90,11 @@
       "block": "para",
       "copy": [
         "It sits on top of a basic customs duty of 23.7%."
-      ]
+      ],
+      "art": "Close-up of a whisky bottle shoulder with label turned away, two blank paper strips standing beside the glass, warm low light, dark table ground. No readable text, no numbers, no names, no logos.",
+      "motif": "one small dot, the post's recurring mark",
+      "kicker": "Spirits duty",
+      "builtBy": "slide_build"
     },
     {
       "type": "clip",
@@ -146,7 +154,7 @@
       "openLine": "For petrol and diesel cars, the annual cap itself can change.",
       "pays": "Shows how bottle price changes the tax rate.",
       "artFact": "Unlabelled Australian wine bottles in a packing crate: Shows the imported product without implying a shop price.",
-      "layout": "centered-poster",
+      "layout": "full-bleed-caption",
       "medium": "photo",
       "lockedCopy": {
         "heading": "Eligible Australian wine from $15 gets 45% duty",
@@ -166,7 +174,11 @@
           "name": "$15 or more",
           "value": "from 50%"
         }
-      ]
+      ],
+      "art": "Wine bottles in a shop rack with three blank hanging tags beneath, labels turned away, warm shop light, dark shelf ground, close three-quarter view, three bottles in focus. No readable text, no numbers, no names, no logos.",
+      "motif": "one small dot, the post's recurring mark",
+      "kicker": "Wine duty",
+      "builtBy": "slide_build"
     },
     {
       "type": "clip",

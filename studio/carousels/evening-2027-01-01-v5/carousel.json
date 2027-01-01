@@ -142,7 +142,7 @@
       "openLine": "The benchmark shows how long yields rose.",
       "pays": "Identifies the cash and borrowing pressures beyond rate hikes",
       "artFact": "An Indian bank cash-processing floor with no visible text: Shifts the scene from policy rates to cash available in the banking system.",
-      "layout": "corner-stack",
+      "layout": "diagonal",
       "medium": "photo",
       "whoTold": true,
       "lockedCopy": {
@@ -155,7 +155,11 @@
       "block": "para",
       "copy": [
         "The gap was just short of 1% of deposits on December 30, 2026."
-      ]
+      ],
+      "art": "Interior of a bank branch looking across an empty teller counter, cash trays and a transaction window on the right, warm overhead lamps, calm and quiet, nobody in frame, no signs or readable text. No readable text, no numbers, no names, no logos.",
+      "motif": "Bank counters and currency trays",
+      "kicker": "Cash shortfall",
+      "builtBy": "slide_build"
     },
     {
       "type": "clip",
