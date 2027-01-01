@@ -4,10 +4,13 @@ title: Twelve more well-known companies with confirmed results filings for the d
 area: studio/flowviz/recall.json
 severity: P2
 main_commit: 295bbde45f7a959ebc4ae69ba2eaccb6f593fdb5
-status: open
+status: cancelled
 created: 2027-01-01T04:13:49+00:00
+updated: 2027-01-01T18:52:08+00:00
 ---
 ## Problem
+Suspended on 1 January 2027 on Archit's instruction; it may be assigned again later. Do not work on it now. Account 1 remains on HOLD despite the 09:30 IST handover of 2 January noted elsewhere on this branch.
+
 The daily flow chart reel has 12 companies left with a confirmed results filing, enough until about 12 January 2027. An earlier company may return only after 30 days. Wanted by 10 January: at least 12 more listed Indian companies that ordinary viewers know well, each with its own results filing.
 
 ## Context
