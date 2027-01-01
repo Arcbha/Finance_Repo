@@ -4,8 +4,11 @@
   "note": "Editor's story link: https://www.livemint.com/economy/scheduled-tariff-concessions-under-uk-australia-and-nz-trade-pacts-take-effect-from-january-1-alcohol-cars-in-focus-11798728180475.html",
   "by": "chat",
   "controller_test": true,
-  "status": "pending",
+  "status": "running",
   "why": "Batch 3, first and only build on the main of PR 829: first-attempt completion of five fresh stories, unpublished.",
   "added": "2027-01-01T12:04:15+05:30",
-  "kicked_at": "2027-01-01T12:53:53+05:30"
+  "kicked_at": "2027-01-01T12:53:53+05:30",
+  "started": "2027-01-01T13:04:40+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
