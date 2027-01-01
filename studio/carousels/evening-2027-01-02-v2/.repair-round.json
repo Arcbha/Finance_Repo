@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T18:43:42+00:00",
+ "at": "2027-01-01T18:48:35+00:00",
  "req": "build-20270101-235002-evening-2027-01-02-v2",
  "attempt": "53181425311.1",
  "asked": false,
@@ -15,6 +15,35 @@
    "retry": true,
    "seen": {
     "01.png": "b9cb5f2e0bbe528d4329e6640220403bf389ea4456e841339bae9993d41cad5c",
+    "02.png": "067661233e02b9bb58efccbd3e5be18ddf2a1efcf78e4b6b0bcfdc6b7c4fdcbc",
+    "03.png": "29166840a7d2ff8f4f11ab88fa949f54ff602dc501478fa5911a1f0c00121438",
+    "04.png": "bfed5388651647bc00e9d0fe51f26cb22ad8cbf3097dfa662f379ef212ee2caf",
+    "05.png": "3e81b1ee20382170b8859640e065f9a415041d0e2391f6b266d0511cefd96709",
+    "06.png": "653ecc661b99b50e391f097aba695b74e6b34ae56239c29e1de26bf11a2cc5a6",
+    "07.png": "a1e489adc8860741a2285572739de8f94fb4a8627c54e3e160965b8f58337a38",
+    "08.png": "ac5f90068a02e31e9c40da2d8c8b704c06aef80ade6a547aed3f81e9983c6d2d"
+   },
+   "pictures": []
+  },
+  "review": {
+   "status": "done",
+   "blocked": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "fixed": [
+    "slide 4: copy rewritten in the review's own words",
+    "slide 5: heading rewritten in the review's own words",
+    "slide 6: dek rewritten in the review's own words",
+    "slide 7: heading, dek, copy rewritten in the review's own words"
+   ],
+   "left": [],
+   "asked": false,
+   "retry": true,
+   "seen": {
+    "01.mp4": "77c4436084eb40192d5524fe08b186b93be2f65595804de334b543ed45da5ecd",
     "02.png": "067661233e02b9bb58efccbd3e5be18ddf2a1efcf78e4b6b0bcfdc6b7c4fdcbc",
     "03.png": "29166840a7d2ff8f4f11ab88fa949f54ff602dc501478fa5911a1f0c00121438",
     "04.png": "bfed5388651647bc00e9d0fe51f26cb22ad8cbf3097dfa662f379ef212ee2caf",

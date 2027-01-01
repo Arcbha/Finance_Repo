@@ -17,7 +17,7 @@
 HOOK: Rupee slips to 93.55 a dollar
 LOCK-IN (proof): At Friday’s close, a US dollar cost ₹93.55.
 BODY 1 — slides 4 — insight: A stronger dollar and a bigger oil bill can both raise the rupee cost of imports.
-REHOOK 1: Traders add that a Reserve Bank of India response would likely follow.
+REHOOK 1: Traders add that the Reserve Bank of India would likely step into the currency market.
 BODY 2 — slides 5, 6 — insight: Foreign investment can offset some dollar demand even when the US currency is strong globally.
 CLOSING: Watch India’s reserves for a measure of the foreign currency available to support the rupee.
 CTA: Follow The Rupee Magazine to read the next rupee move.

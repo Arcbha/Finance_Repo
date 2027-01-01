@@ -1,26 +1,9 @@
 {
-  "step": "review",
-  "status": "failed",
-  "problems": [
-    "  slide 7 · reader: “India's reserves update covers week ended December 25”: The headline mentions an update but gives no figure or change, so I could not tell what happened to the reserves or why this matters today.",
-    "  slide 7 · reader: “The next figures were due later on Friday, 1 January.”: The cover is dated the evening of 2 January, so 'were due later' leaves me unsure whether the figures came out. I also could not tell if these 'next figures' are the same as the December 25 update.",
-    "  slide 7 · desk: Replace the stale 'next figures were due later' line and make clear which week the Friday release covers."
-  ],
-  "calls": [
-    {
-      "model": "claude-sonnet",
-      "seconds": 52.2,
-      "rc": 1
-    }
-  ],
+  "status": "running",
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/audit.txt": "76791e008cffdb9674a1f3477dad04867d467fdb558ec6a40b9423dc4cfae05f"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/audit.txt": "b7a8866d7e7153faeda75a7e50a7153462015656eced4b2526a8e7329ed72108"
   },
-  "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/desk.md": "61e9e9b9fc068e44fbca631bc357e122926450c8a405e5f0b7d99cdadae1a752",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v2/cold-read.json": "27d1437902ff6da3940b7410e70b6ba3db53b67525846166523bd638dd87ed26"
-  },
-  "at": "2027-01-01T18:47:35+00:00",
+  "at": "2027-01-01T18:48:35+00:00",
   "req": "build-20270101-235002-evening-2027-01-02-v2",
   "attempt": "53181425311.1"
 }

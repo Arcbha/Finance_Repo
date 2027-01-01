@@ -301,5 +301,42 @@
     }
    ]
   }
+ },
+ "recheck-7f7d82317d235f3b812c": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T18:48:37+00:00",
+  "req": "build-20270101-235002-evening-2027-01-02-v2",
+  "attempt": "53181425311.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The rupee slipped 0.1% to 93.55 a dollar on Friday, 1 January 2027, in quiet holiday trading.\", \"why\": \"Costlier crude oil and a stronger US dollar nudged it down while many traders were on holiday.\", \"soWhat\": \"The rupee could weaken towards 94 a dollar if oil or the dollar rises further, though the RBI would likely step in and lasting foreign inflows could limit the pressure.\", \"confusions\": [{\"slide\": 7, \"line\": \"India's reserves data was due on 1 January\", \"why\": \"Reading this on 2 January, I could not tell whether the data came out, was delayed or showed anything important. The slide says only that it was due and which week it covers, with no figure.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":7,\"figure\":\"1 January\",\"fact\":\"F09\",\"ok\":true},{\"slide\":7,\"figure\":\"December 25\",\"fact\":\"F09\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":7,\"set\":{\"dek\":\"Reserves are foreign currency and gold that India can use to support the rupee.\"}}],\"question\":{\"slide\":7,\"understood\":true,\"missing\":\"Status of the release: whether the data came out, and what it showed.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Both slides match the confirmed facts, and the last review's requests on them are settled.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2101,
+        "cache_read": 0,
+        "cache_write": 7805,
+        "total": 9910
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }
