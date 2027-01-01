@@ -2180,6 +2180,56 @@
    "cause": "✗ Sameness review",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20270101-210119-evening-2027-01-02-v2",
+   "slug": "evening-2027-01-02-v2",
+   "at": "2027-01-01T21:20:35+05:30",
+   "stage": "render",
+   "commit": "122ff929c97ded6a200d04f13a84fec4c6902359",
+   "cause": "ning-2027-01-02-v2/ (8 slides) + studio/previews/index.json; · dropped older version evening-2027-01-02-v2-cover (→ evening-2027-01-02); ✗ Header contrast (pix repair failed left: engine: the repair was taken back, it opened: ✗ Text contrast layout: Header contrast (pixels) · 1 “Swipe →” rgb(22, 38, 31) 3.0:1 ✗ Header contrast (pixels) ◌ Cover moves ◌ Sameness review",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-210120-evening-2027-01-02-v3",
+   "slug": "evening-2027-01-02-v3",
+   "at": "2027-01-01T21:29:04+05:30",
+   "stage": "plan",
+   "commit": "1af75fcea44d12f5c7e727e419f9d558379fcfaf",
+   "cause": "✗ house style: deep: every slide from 2 has a kind from the list, neighbours differ, at least 4 kinds; ✗ house style: deep: rupeeMaths text must be printed word for word on the slide it names, with ₹",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-210121-evening-2027-01-02-v4",
+   "slug": "evening-2027-01-02-v4",
+   "at": "2027-01-01T22:01:33+05:30",
+   "stage": "review",
+   "commit": "1832112122dc8ee0580d38403f18e042dc8c241e",
+   "cause": "slide 3 · repeat: from Shilaj Circle told on slides [3, 3]: The headline says the job runs from Shilaj Circle, and the body line on the same slide says it again with nothing new about the starting p",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-210122-evening-2027-01-02-v5",
+   "slug": "evening-2027-01-02-v5",
+   "at": "2027-01-01T22:23:45+05:30",
+   "stage": "review",
+   "commit": "db3b6419fb7f6243ef3a6c3080066e90dba75a59",
+   "cause": "s: do not show two-row data list with labels, large rupee values and thin rules; show Show two unequal cement-bag stacks at the site, each tagged with its amount. animation: slide 1: cover loop: fail: The chain sways, but hook and cable move too, and mid-swing the chain crowds or crosses the headline and dek. [no new clip: other findings are open] engine: still open: ✗ Cover motion reviewed",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-210123-evening-2027-01-02-v9",
+   "slug": "evening-2027-01-02-v9",
+   "at": "2027-01-01T22:42:17+05:30",
+   "stage": "render",
+   "commit": "20675bcb0208ff46d8ba288d8ac7fe3435c4d788",
+   "cause": "✓ 8 slides → studio/carousels/evening-2027-01-02-v9/out/ · contact.jpg; ✓ preview → studio/previews/carousels/evening-2027-01-02-v9/ (8 slides) + studio/previews/index.json; ✗ Paragraphs repair failed left: layout: still open: ✗ Paragraphs ◌ Cover moves ✗ Paragraphs ◌ Sameness review",
+   "outage": false,
+   "testable": true
   }
  ]
 }
