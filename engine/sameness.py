@@ -106,8 +106,8 @@ WEIGHT = lambda c: 0.3 if c in GENERIC else 0.8 if c in SOFT else 1.5 if c in SY
 # the hour a place is seen at, or what lies behind it, is not what the picture is of: "empty fuel station forecourt at dusk" had taken in
 # "office tower at dusk" and "a desk before a night skyline", and a post its reviewer had passed was stopped (midday-2026-12-26-v7, E-553).
 # "a dusk harbour" and "dawn sky" are still named by their hour
-HOUR = re.compile(r"\b(?:at|by|before|against|under|in) (?:an? |the )?(?:early |late )?(?:time-of-day|night|nightfall|morning|evening|twilight|daylight|dawn|dusk|daybreak|first-light)"
-                  r"(?: (?:sky|skyline|light))?\b")
+HOUR = re.compile(r"\b(?:at|by|before|against|under|in) (?:an? |the )?(?:early |late )?(?:time-of-day|night|nightfall|morning|evening|twilight|daylight|dawn|dusk|daybreak|first-light|sunset|sunrise|sundown)"
+                  r"(?: (?:sky|skyline|light|horizon))?\b")
 
 
 def anchor(phrase):
@@ -187,6 +187,8 @@ def is_of(name, phrase):
         return not shape
     if shape == "time":
         return anchor(phrase) == "time"                   # both are about the hour, not merely seen at it (E-553)
+    if shape == "sun":                                    # stone steps "under sunset sky" are no sun disc: a finished post was stopped for it (E-724)
+        return "sun" in concepts(HOUR.sub(" ", phrase.lower()))
     if shape != "skyline":
         return True
     return shape in concepts(BESIDE.split(phrase)[0]) and bool(DRAWN.search(name)) == bool(DRAWN.search(phrase))
