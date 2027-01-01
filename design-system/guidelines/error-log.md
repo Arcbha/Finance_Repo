@@ -4270,3 +4270,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2027-01-02-v9 printed "Sales rose 13.23% year on year" beside ₹142.14 crore against ₹121.72 crore, a rise of 16.8%: the article had mixed in the rise on the quarter before. Its true net profit, operating profit and margin were dropped, because "Operating profit …" read as a company named Operating and "during the quarter" as last year's quarter, so the slides had little to say.
 - Rule: `fact_pack.grown` takes a rate off a fact whose two amounts deny it, and keeps the amounts; "Operating", "Gross", "Consolidated" and "Standalone" name nobody; "during the quarter" is never the other quarter of its sentence.
 - Check: engine/test_fourth_round.py.
+
+## E-733 · 2027-01-01 · A chain on a hook was filmed for money, and hook and cable swung with it
+- Symptom: evening-2027-01-02-v5 bought a clip of a swaying gold chain; its hook and cable moved too and the chain came close to the headline, so the review refused it.
+- Rule: a chain, rope, necklace, lantern or medal that sways swings for free from the cover's own pixels (`soft_motion`, "hang"): what holds it stays, its lowest part goes furthest, the words hold it off. Its movement is measured in colour.
+- Check: engine/test_fourth_round.py.

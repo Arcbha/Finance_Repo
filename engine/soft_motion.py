@@ -24,6 +24,7 @@ MODEL = "soft-motion"
 CLOTH = r"cloth|fabric|silk|drapes?|curtains?|flags?|banners?|ribbons?|sails?|tarpaulin|hammocks?"
 DRAPED = r"tarpaulin|cloth|fabric"      # hangs over a thing and stands on its ground; a flag or a curtain hangs from above
 SWAY = r"balloon|trees?|palms?|fronds?|plants?|flowers?|blossoms?|bouquet|spires?|stems?|leaves|branch(?:es)?|reeds?|grass(?:es)?|sapling|bush|crops?|wheat|stalks?|tent|canopy|awnings?|wings?"
+HANG = r"chains?|necklaces?|ropes?|garlands?|pendants?|earrings?|tassels?|lanterns?|medals?"      # hangs from above and swings below it (E-733)
 PRESS = r"springs?|coils?|cushions?|mattress|trampoline"      # only when it is pressed: a spring that is a season has no coils
 PRESSED = r"\b(?:press|compress|squash|squeez|bounc|sink|bob|flex)"
 BOOM = r"boom|barrier|toll (?:gate|bar)"      # rigid, but it only turns on its post (E-574)
@@ -33,7 +34,7 @@ ROCKED = r"\b(?:rock|bob|tilt|dip|sway)"
 RIGID = r"\b(?:collid|crash|knock|hits?\b|break|snap|tear|burst|pops?\b|falls?\b|drops?\b|cut|opens?\b|flies|lifts? off|tak(?:es|ing) off|rises? out)"
 SMALL, LARGE = 0.08, 0.55      # share of the picture the subject may take: under it nobody sees it, over it no plain ground is left
 FPS, FRAMES = 25, 75           # one breath of 3 s, seamless by construction; slide 1 plays it back to back
-STEPS = {"cloth": (3, 4, 5, 6, 7, 8), "sway": (7, 9, 11, 13, 15, 17), "press": (12, 15, 18, 22, 26, 30), "boom": (2.5, 3, 3.5, 4, 4.5), "float": (1.5, 2, 2.5, 3)}     # bend in pixels of the 270-px picture (a boom and a floating thing turn in degrees), smallest visible one first
+STEPS = {"cloth": (3, 4, 5, 6, 7, 8), "sway": (7, 9, 11, 13, 15, 17), "hang": (4, 6, 8, 10, 12, 15, 18, 21), "press": (12, 15, 18, 22, 26, 30), "boom": (2.5, 3, 3.5, 4, 4.5), "float": (1.5, 2, 2.5, 3)}     # bend in pixels of the 270-px picture (a boom and a floating thing turn in degrees), smallest visible one first
 CLOSES = 3.0                   # the strip a lifted bar leaves is closed over this many times its height
 REACH = 40                     # how far around a floating thing the water gives way, in pixels of the 270-px picture
 FOLD = 0.6                     # and how much of a pixel it may give per pixel: more would crease it
@@ -47,11 +48,13 @@ def on(slug):
 
 
 def kind(action):
-    """("cloth" | "sway" | "press" | "boom" | "float", its word) when the first thing the action moves is soft, floats or is a road barrier, and stays where it stands, else (None, why)"""
+    """("cloth" | "sway" | "hang" | "press" | "boom" | "float", its word) when the first thing the action moves is soft, floats or is a road barrier, and stays where it stands, else (None, why)"""
     first = re.split(r";|\.|, while | while | as the ", str(action or ""))[0].lower()
     if re.search(RIGID, first):
         return None, "the action is a contact, a fall or a flight"
     found = [(m.start(), k, m[0]) for k, words in (("cloth", CLOTH), ("sway", SWAY)) if (m := re.search(rf"\b(?:{words})\b", first))]
+    if re.search(r"\b(?:sway|swing)", first) and (m := re.search(rf"\b(?:{HANG})\b", first)):
+        found.append((m.start(), "hang", m[0]))
     if re.search(PRESSED, first) and (m := re.search(rf"\b(?:{PRESS})\b", first)):
         found.append((m.start(), "press", m[0]))
     if re.search(LIFTED, first) and re.search(rf"\b(?:{BOOM})\b", first):
@@ -293,6 +296,10 @@ def bend(how, mask, hold, t, amp):
         turn = np.radians(amp) * (1.4 / np.pi * np.arcsin(np.clip(np.sin(a), -1, 1)) + .3 * np.sin(a))
         dx, dy = xx - cx, yy - cy
         return ((np.cos(turn) - 1) * dx - np.sin(turn) * dy) * hold, (np.sin(turn) * dx + (np.cos(turn) - 1) * dy + amp * breath) * hold
+    if how == "hang":                               # like a slow pendulum: what it hangs from stays, its lowest part goes furthest, both ways
+        low = np.clip(((yy - top) / max(1, foot - top) - .3) / .7, 0, 1) ** .8
+        swing = 1.4 / np.pi * np.arcsin(np.clip(np.sin(a), -1, 1)) + .3 * np.sin(a)      # it hardly rests at either end
+        return amp * low * swing * soft, np.zeros((H, W), np.float32)
     ripple = lambda b: np.sin(5.65 * (yy - cy) / size - b)  # noqa: E731
     dx = up * (amp * 1.1 * np.sin(a) + (xx - cx) * .015 * amp * breath + amp * .35 * (ripple(a) - ripple(0)))
     return dx * soft, (yy - foot) * .006 * amp * breath * soft
@@ -350,8 +357,9 @@ def make(plate, action, out, again=None):
         return {"why": f"the {word} takes {share:.0%} of the picture, wanted {SMALL:.0%} to {LARGE:.0%}"}
     hold = edges if how in ("boom", "float") else below(held(img, mask, 3)) if how == "press" else words * (held(img, mask) if how == "cloth" else from_edge(mask))
     for amp in STEPS[how]:
-        grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in frames(img, how, mask, hold, amp, size=(216, 270))]
-        peak, mean = poster.loop_motion(grey)
+        small = list(frames(img, how, mask, hold, amp, size=(216, 270)))
+        grey = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in small]
+        peak, mean = poster.loop_motion(small if how == "hang" else grey)          # gold on leaf green moves in colour, hardly in grey (E-500)
         if peak >= PEAK and mean >= MEAN and (how not in ("press", "boom", "float") or poster.loop_alive(grey) >= 0.9):
             break
     else:
@@ -391,6 +399,9 @@ def make(plate, action, out, again=None):
     if how == "float":
         return {"action": f"The {word} rocks a few degrees where it floats and dips a little, with everything it carries, in one steady repeating movement; "
                           "the water close around it gives way and everything else stays still.", "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": False}
+    if how == "hang":
+        return {"action": f"The {word} {'sway' if word.endswith('s') else 'sways'} a few degrees to each side below where {'they hang' if word.endswith('s') else 'it hangs'}, in one steady "
+                          "repeating movement; what holds it and everything else stays still.", "seconds": FRAMES / FPS, "bend": amp, "peak": round(peak, 3), "returns": False}
     does = ("press down on their foot and rise back" if many else "presses down on its foot and rises back") if how == "press" else (
         ("ripple softly along their folds" if how == "cloth" else "sway and swell gently from their foot") if many
         else "ripples softly along its folds" if how == "cloth" else "sways and swells gently from its foot")

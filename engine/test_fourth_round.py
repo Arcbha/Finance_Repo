@@ -189,3 +189,17 @@ def test_operating_profit_is_no_company():
     assert fm.backs("Syncom Formulations operating profit increased 73.53% to ₹31.93 crore from ₹18.40 crore.", src)
     assert fm.backs("Syncom Formulations net profit margin expanded to 18.7% from 13.6%.", src)
     assert not fm.backs("Syncom Formulations operating profit decreased 73.53% to ₹31.93 crore.", src)
+
+
+def test_a_chain_swings_from_its_hook_for_free():
+    """E-733: a bought clip swung hook and cable too; code swings only what hangs"""
+    import numpy as np
+    import soft_motion as sm
+    assert sm.kind("The giant gold chain sways slowly a few degrees to one side from the hook and eases back.") == ("hang", "chain")
+    assert sm.kind("The chain snaps and falls.")[0] is None
+    mask = np.zeros((sm.H, sm.W), "uint8")
+    mask[10:330, 120:150] = 1
+    for t, side in ((.25, 1), (.75, -1)):
+        dx, dy = sm.bend("hang", mask, np.ones((sm.H, sm.W), np.float32), t, 6)
+        assert not dy.any() and abs(dx[10:100, 135]).max() == 0 and dx[300, 135] * side > 4
+    assert not sm.bend("hang", mask, np.ones((sm.H, sm.W), np.float32), 0, 6)[0].any()
