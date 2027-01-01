@@ -39,6 +39,12 @@
 .g-rows:not(:has(.c:not(:empty))) .c{display:none}
 .g-rows .v{font-weight:700;font-size:40px;text-align:right}
 .g-rows .c{text-align:right;font-weight:600}
+/* two rows while the ruled table rests (E-729): two figures side by side, one over the other in a narrow column */
+.g-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px}
+.g-tiles>div{display:flex;flex-direction:column;gap:12px;border-left:6px solid var(--g-accent);padding-left:24px}
+.g-tiles span{font-size:28px;line-height:1.3}
+.g-tiles .v{font-weight:700;font-size:52px;line-height:1.1}
+.g-tiles .c{font-weight:600}
 
 /* numbered: 3–5 moves, a figure + one plain line each (post-market slide 6) */
 .g-num{counter-reset:g;display:flex;flex-direction:column}

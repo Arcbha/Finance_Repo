@@ -123,3 +123,44 @@ def test_an_hour_or_a_band_makes_no_two_pictures_the_same():
     for other in ("stepped stone mound with a summit marker under sunset sky, top band", "bottle and stacked sacks on a flat trolley, top band"):
         assert sameness.match(L, other)[0] != "E1", other
     assert sameness.match(L, "cartons stacked high in a dim warehouse, foot band")[0] == "E1"
+
+
+def test_lakh_crore_is_a_trillion():
+    """E-727: "₹5.5 lakh crore" under the source's "5.5 trillion rupees" stopped evening-2027-01-02-v3 at its plan"""
+    import fig_meaning
+    assert fig_meaning.read("₹5.5 lakh crore") == fig_meaning.read("₹5.5 trillion")
+    assert fig_meaning.read("₹5.5 lakh crore") != fig_meaning.read("₹5.5 crore")
+
+
+def test_a_closing_line_about_the_next_slide_goes():
+    """E-728: a slide ended on a line only the next one explained, and the reader asked what it meant"""
+    import edition_plan as ep
+    after = {"heading": "Royal Chain's owners keep their shares", "dek": "The jeweller sells only new shares."}
+    here = lambda line: {"heading": "The builder's owners sell half", "dek": f"Owners get ₹60 crore. {line}", "openLine": line}  # noqa: E731
+    assert ep.ahead(here("The jeweller keeps its owners' shares another way."), after)
+    assert ep.ahead(here("Royal Chain keeps every one."), after)
+    assert not ep.ahead(here("The builder itself gets none of that money."), after)
+    assert not ep.ahead(here("The other ₹60 crore goes to the builder."), after)
+
+
+def test_a_two_row_table_changes_its_look_while_the_ruled_one_rests(monkeypatch):
+    """E-729: the house two-row table stood in two posts of the last five, and a third was refused for it after its reviews"""
+    import compose, sameness
+    s = {"block": "rows", "rows": [{"name": "Builder", "value": "₹120 crore"}, {"name": "Jeweller", "value": "₹90 crore", "change": "new shares"}]}
+    assert "g-rows" in compose.block(s, {}) and "g-rows" in compose.block({**s, "rows": s["rows"] * 2}, {"tiles": True})
+    tiles = compose.block(s, {"tiles": True})
+    assert "g-tiles" in tiles and "g-rows" not in tiles and tiles.count("<div>") == 2 and "new shares" in tiles
+    for name, rests in (("two-row data list with labels, large rupee values and thin rules", True), ("painted crown held between two hands", False)):
+        compose.table_rests.cache_clear()
+        monkeypatch.setattr(sameness, "ledger", lambda n=name: {"elements": {"E1": {"name": n}}, "posts": {}})
+        monkeypatch.setattr(sameness, "resting", lambda slug: {"E1": ["a", "b"]})
+        assert compose.table_rests("x") is rests
+    compose.table_rests.cache_clear()
+
+
+def test_the_footers_declared_ground_reads_with_its_ink():
+    """E-730: black "Swipe →" on pink cloth, declared on a dark green near it"""
+    import numpy as np
+    import autofix, compose
+    ink, ground, score = autofix.best_ink(np.tile([150, 110, 110], (50, 1)).astype(float), ["#000000", "#FFFFFF", "#6E5A5A", "#C08A8A"])
+    assert score >= 3 and compose.contrast(ink, ground) >= 4.5

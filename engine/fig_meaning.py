@@ -231,10 +231,14 @@ SAME_VERB = re.compile(r"\W*(?:and\s+)?(?:(?:by|around|about|nearly|almost|appro
                        r"(?!.*\b(?:is|was|were|are|has|have|had|of|to|from)\b)", re.I)
 
 
+# "₹5.5 lakh crore" for "5.5 trillion rupees" is the same sum in Indian words, and it stopped a plan (evening-2027-01-02-v3, E-727)
+LAKH_CRORE = re.compile(r"(?i)(\d)\s?lakh[ -]crore\b")
+
+
 def read(text, skip=None, carry=False):
     """[{num, unit, cur, dir, names, clause}] for every figure of the text (skip: a regex of non-figures, e.g. dates)"""
     out, moved = [], ""
-    for c, who in named_clauses(each_its_own(ranges(RUPEE.sub("₹", str(text or "")))), carry):
+    for c, who in named_clauses(each_its_own(ranges(RUPEE.sub("₹", LAKH_CRORE.sub(r"\1 trillion", str(text or ""))))), carry):
         cc = skip.sub(" ", c) if skip else c
         verb = UP.search(cc) or DOWN.search(cc) or NEG.search(cc)
         if not verb and moved and SAME_VERB.match(cc):

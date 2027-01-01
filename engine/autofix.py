@@ -107,7 +107,11 @@ def best_ink(pixels, pool):
         if r10 > score:
             best, score = c, r10
     med = np.median(pixels, axis=0)
-    near = min(pool, key=lambda c: sum((a - b) ** 2 for a, b in zip(compose.rgb(c), med)))
+    far = lambda c: compose.delta_e("#%02X%02X%02X" % tuple(int(v) for v in med), c)  # noqa: E731
+    honest = sorted(pool, key=far)
+    # a ground that describes the pixels AND reads with the ink, as slide_fields.fill_chrome picks it: the nearest alone was a dark green beside a
+    # black "Swipe →" on pink, and the repair was taken back for the contrast it declared (E-730)
+    near = next((c for c in honest if far(c) <= 30 and compose.contrast(best, c) >= 4.5), honest[0])
     return best, near, score
 
 

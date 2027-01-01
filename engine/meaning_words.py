@@ -53,7 +53,7 @@ WORD.update({w: i for i, w in enumerate("first second third fourth fifth sixth s
 WORD.update({f"{n}{e}": n for n in range(1, 32) for e in ("st", "nd", "rd", "th")})
 COUNT = re.compile(r"(?i)\b(" + "|".join(WORD) + r"|\d{1,2})[- ]((?:straight|consecutive|successive|running|annual|weekly|monthly) )?(?:losing |winning |trading |falling |rising )?(session|day|week|month|quarter|year)s?\b(?! of (?:20|FY))(?!-end)")
 MONEY = re.compile(r"(?i)(₹|\$|€|£|Rs\.? ?|US\$)? ?(\d[\d,]*(?:\.\d+)?)(?:[\s-]?(lakh crore|crore|cr|lakh|trillion|tn|billion|bn|million|mn|m|percentage points?|basis points?|bps|per cent|%)(?![a-z]))?(?: (rupees|dollars|euros))?")
-SAME_UNIT = {"cr": "crore", "bn": "billion", "mn": "million", "m": "million", "tn": "trillion", "per cent": "%", "bps": "basis points", "basis point": "basis points", "percentage point": "percentage points"}
+SAME_UNIT = {"lakh crore": "trillion", "cr": "crore", "bn": "billion", "mn": "million", "m": "million", "tn": "trillion", "per cent": "%", "bps": "basis points", "basis point": "basis points", "percentage point": "percentage points"}
 VALUES = re.compile(r" · values .*")          # the bare numbers a plan keeps beside its fact have no unit
 PLUS = re.compile(r"\+(?=[₹$€£]?\d)")
 MINUS = re.compile(r"(?<![\w%])[-−–](?=[₹$€£]?\d)")

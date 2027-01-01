@@ -4240,3 +4240,23 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2027-01-01-v7 had its reader, desk and freshness PASS and was stopped for "stacked cartons in a warehouse", which its trolley, an oil pump and stone steps at sunset had been filed under; 69 phrases in the ledger sat in the wrong drawer the same way.
 - Rule: two phrases are compared without the hour the place is seen at and without the band the picture sits in (`sameness.told`); the ledger heals itself once.
 - Check: engine/test_fourth_round.py.
+
+## E-727 · 2027-01-01 · "₹5.5 lakh crore" was not read as 5.5 trillion rupees
+- Symptom: evening-2027-01-02-v3 stopped at its plan because the source says "5.5 trillion rupees" and the slide said "₹5.5 lakh crore", the same sum in Indian words.
+- Rule: a lakh crore is a trillion for the figure and unit checks.
+- Check: engine/test_fourth_round.py.
+
+## E-728 · 2027-01-01 · Closing lines that only the next slide explains
+- Symptom: readers of three posts asked what a slide's last sentence meant; the plan had been told to end on a line "only the next slide answers", so it named things not told yet.
+- Rule: the closing line is about its own slide and clear without swiping; one that is about the next slide is dropped by `edition_plan.ahead` before any words are bought.
+- Check: engine/test_fourth_round.py.
+
+## E-729 · 2027-01-01 · The house two-row table was refused as repeated
+- Symptom: evening-2027-01-02-v5 was refused after its reviews for the ruled two-row table compose.py draws itself, seen in two of the last posts; no words or picture could mend it.
+- Rule: while that table rests, two rows stand as two figures side by side (`compose.table_rests`, `.g-tiles`).
+- Check: engine/test_fourth_round.py.
+
+## E-730 · 2027-01-01 · "Swipe →" at the edge of its contrast limit
+- Symptom: evening-2027-01-02-v2's cover had a dark "Swipe →" at 3.02:1 on pink cloth when it was set, 2.97:1 when it was judged; the repair chose black and declared a dark ground beside it, so it was taken back.
+- Rule: the footer's ink is taken with room to spare (3.45:1 before 3:1) and left off below 3.3:1; the declared ground both describes the pixels and reads with the ink.
+- Check: engine/test_fourth_round.py.
