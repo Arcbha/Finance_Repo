@@ -4,7 +4,10 @@
   "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/sebi-overhauls-sme-ipo-framework-minimum-application-size-cut-to-rs-1-lakh/articleshow/137199366.cms",
   "by": "chat",
   "controller_test": true,
-  "status": "pending",
+  "status": "running",
   "why": "Batch 3, first and only build on the main of PR 829: first-attempt completion of five fresh stories, unpublished.",
-  "added": "2027-01-01T12:04:12+05:30"
+  "added": "2027-01-01T12:04:12+05:30",
+  "started": "2027-01-01T12:30:57+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
