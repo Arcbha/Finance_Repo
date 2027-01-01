@@ -735,11 +735,11 @@
  "recheck-be3c32a49d1ffde84120": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2027-01-01T14:19:29+00:00",
   "req": "build-20270101-192920-evening-2027-01-01-v7",
   "attempt": "53150004917.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"India has lowered import duty on Australian wine, to 45% for bottles priced at US$15 or more and to 70% for those from US$5 to under US$15, as one of several import duty cuts in these slides.\", \"why\": \"Slide 5 says the India–Australia trade deal sets these duty rates according to the price of a 750 ml bottle.\", \"soWhat\": \"Australian wine costing US$5 or more a bottle is taxed less on import, which could make it cheaper for me, though the slide does not say shop prices will fall.\", \"confusions\": [{\"slide\": 5, \"line\": \"The India–Australia trade deal sets the duty by the price of a 750 ml bottle.\", \"why\": \"I had to guess whether \\\"price\\\" means the import value before duty or the price I would pay in a shop.\"}], \"repeats\": [], \"score\": 4}",
@@ -755,6 +755,43 @@
         "cache_read": 0,
         "cache_write": 7716,
         "total": 9842
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-47a374ea3e84f7e36613": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T14:40:04+00:00",
+  "req": "build-20270101-200220-evening-2027-01-01-v7",
+  "attempt": "53152352539.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Under the India–Australia trade deal, duty on Australian wine with an import price of US$15 or more per 750 ml bottle falls from 50% to 45%, and on bottles from US$5 to under US$15 it falls from 75% to 70%.\", \"why\": \"The India–Australia trade deal sets lower duty rates according to each bottle's import price.\", \"soWhat\": \"Eligible Australian wines pay less import tax, which could make them somewhat cheaper here and add competition for Indian wine sellers, though the slide does not say prices will fall.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"US$15\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"45%\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"750 ml\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"50%\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"US$5\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"70%\",\"fact\":\"F13\",\"ok\":true},{\"slide\":5,\"figure\":\"75%\",\"fact\":\"F13\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 5's figures match F13, and the rewritten dek clearly settles the last review's point.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1166,
+        "cache_read": 0,
+        "cache_write": 7651,
+        "total": 8821
        },
        "turns": 2,
        "requests": 2,

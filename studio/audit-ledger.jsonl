@@ -1719,3 +1719,5 @@
 {"at": "2027-01-01T13:44:36Z", "kind": "carousel", "slug": "evening-2027-01-01-v7", "run": 11, "verdict": "FAIL", "spec": "f0dc03503a68", "fails": [{"gate": "Sameness review", "got": "resting elements used: stacked cartons in a warehouse (evening-2027-01-01-v6, evening-2027-01-01-v5)", "want": "the freshness agent (blind: pictures only) names the elements; the engine maps names to canonical elements; nothing resting comes back"}]}
 {"at": "2027-01-01T14:19:24Z", "kind": "carousel", "slug": "evening-2027-01-01-v7", "run": 12, "verdict": "FAIL", "spec": "ddfcad7a24dd", "fails": []}
 {"at": "2027-01-01T14:20:35Z", "kind": "carousel", "slug": "evening-2027-01-01-v7", "run": 13, "verdict": "PASS", "spec": "ddfcad7a24dd", "fails": []}
+{"at": "2027-01-01T14:39:59Z", "kind": "carousel", "slug": "evening-2027-01-01-v7", "run": 14, "verdict": "FAIL", "spec": "ce300978d8ef", "fails": []}
+{"at": "2027-01-01T14:41:14Z", "kind": "carousel", "slug": "evening-2027-01-01-v7", "run": 15, "verdict": "PASS", "spec": "ce300978d8ef", "fails": []}

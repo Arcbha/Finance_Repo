@@ -1,56 +1,59 @@
 {
-  "id": "evening-2027-01-01-v7",
-  "started": "2027-01-01T07:35:50Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2027-01-01T07:35:50Z",
-      "note": "/evening 2027-01-01"
-    },
-    {
-      "stage": "done",
-      "at": "2027-01-01T14:20:39Z",
-      "note": "controller"
-    }
+ "id": "evening-2027-01-01-v7",
+ "started": "2027-01-01T07:35:50Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2027-01-01T07:35:50Z",
+   "note": "/evening 2027-01-01"
+  },
+  {
+   "stage": "done",
+   "at": "2027-01-01T14:20:39Z",
+   "note": "controller"
+  },
+  {
+   "stage": "done",
+   "at": "2027-01-01T14:41:18Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/evening 2027-01-01",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2027-01-01T14:41:18Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 0.0,
+  "weekly_pct": 0.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/evening 2027-01-01",
-  "pipeline": "carousel",
-  "status": "done",
-  "stage": "done",
-  "updated": "2027-01-01T14:20:39Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 0.0,
-        "weekly_pct": 0.0,
-        "minutes": 0.2
-      }
-    },
-    "tokens": {
-      "input": 4,
-      "output": 2122,
-      "cache_read": 0,
-      "cache_write": 7716,
-      "total": 9842
-    },
-    "minutes": 0.2,
-    "failovers": 0,
-    "finished": "2027-01-01T14:19:47+00:00",
-    "kind": "evening",
-    "total_pct": 3.0,
-    "runs": 3
+    "minutes": 0.2
+   }
   },
-  "publish": "needs-repair",
-  "issues": [
-    "fresh reader: slide 5: ‘The India–Australia trade deal sets the duty by the price of’ — I had to guess whether \"price\" means the import value before duty or the price I would pay"
-  ],
-  "reader_question": ""
+  "tokens": {
+   "input": 4,
+   "output": 2122,
+   "cache_read": 0,
+   "cache_write": 7716,
+   "total": 9842
+  },
+  "minutes": 0.2,
+  "failovers": 0,
+  "finished": "2027-01-01T14:19:47+00:00",
+  "kind": "evening",
+  "total_pct": 3.0,
+  "runs": 3
+ },
+ "publish": "ready",
+ "issues": [],
+ "reader_question": ""
 }
