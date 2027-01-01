@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
+  "ACCEPTED": 2,
   "CLOSED": 100,
   "DEFERRED": 13,
   "IMPLEMENTED": 2,
   "REJECTED": 4,
-  "REVIEWED": 2,
+  "REVIEWED": 1,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -4501,15 +4501,15 @@
    "title": "Five looks in one attempt over a share move with no direction",
    "area": "engine/fact_pack.py",
    "priority": "P2",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "Solved on main by our own version, E-517, commit 40b67680",
    "prs": [],
    "outcome": null,
    "related": "A2-20261226-urgent-the-running-karur-vysya-post-tells-last-year-s-low-as",
    "submitted_at": "2026-12-26T11:18:07+00:00",
-   "updated_at": "2026-12-26T11:33:36+00:00",
+   "updated_at": "2027-01-01T04:13:31+00:00",
    "revision": 1,
    "key": "8b3af9c6778cafe7",
    "files": {
@@ -4530,6 +4530,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-26T11:33:36+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2027-01-01T04:13:31+00:00",
      "by": "account-1"
     }
    ]

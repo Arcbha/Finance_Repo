@@ -7,6 +7,13 @@
    "key": "8b3af9c6778cafe7",
    "reason": "Another version is already built (E-517, thread Cut midday and evening post costs v2), so part 12 was left out of the set",
    "finding_commit": "52bf4e33f493e8907b06a020c02fd0b233b48def"
+  },
+  {
+   "at": "2027-01-01T04:13:31+00:00",
+   "status": "ACCEPTED",
+   "key": "8b3af9c6778cafe7",
+   "reason": "Solved on main by our own version, E-517, commit 40b67680",
+   "finding_commit": "7edef41a189b6f1edd875c9f61c69cccbb6a9606"
   }
  ]
 }
