@@ -226,3 +226,38 @@ Roles are bound first. ₹105 on an offer of ₹100 is 5% in either order, and i
 - COPY: deal states, years, gap roles OFFLINE PASS proposed. Hook: two headlines by hand now read 7; the engine has not written one itself since the new rules, so **HOLD until a live writer is allowed**.
 - VISUAL: purpose and the three cover forms OFFLINE PASS proposed. Freshness HOLD (white card).
 - Needs money or Archit, so not today: a live writer, a live model order, merging.
+
+
+# Revision 26 · 1 January 2027, afternoon
+
+Engine: branch `claude/project-thread-1kyqit` at `a4c8fe795231ffae9090211054ca9e67332f49b1`. Studio: `claude/project-thread-qbzoap` at `3d754a6a45abe841ea46114e83eeca4b41f619ea`, PR 833; PR 102 unchanged. Both left open as you asked. All switches off globally. No purchase, no model call by the engine.
+Full suite: 4,014 passed, 1 skipped. Rules check: PASS.
+
+## Whole-post reads (new since revision 25)
+Seven fresh readers, one drawing each, slides only: Yes Bank 3, 3, 3, 3 of 5; UPI 3, 3, 3 of 5. The last reader of each post read exactly the version now in Studio. The covers still have 7 of 10. **The covers improved; the whole posts did not pass 3.** I don't present the changes below as a measured gain in score.
+
+## Findings, repairs, proof
+| No | Finding | Repair | Proof, misses, false alarms |
+|---|---|---|---|
+| E-734 | A swap (money for shares) had no page of its own | `told_pages.swap/traded` | No false fire on 118 saved posts, 696 slides |
+| E-735 | Articles answer "what does it mean for me"; the facts drop it as having no figure. 62% stood without "if no shares are tendered" | `your_side.py`: one reader sentence becomes a fact; a figure's condition joins that figure's own fact, as a slide cites one | 371 saved articles: 23 give a reader sentence, mostly right, not all worth a slide |
+| E-736 | The strongest line never reached the facts: votes in an Indian private bank stop at 26% whatever the stake | `your_side.held`: the rule in force that limits an owner, only where the news is a stake; told as a general rule, not a deal term | 595 saved articles: 2 hits, both right. So rare that misses can't be measured |
+| E-737 | Share of a company and share of votes had one drawing; "Up to 71.42%" left the page | A holding is a strip, votes are 100 squares; type follows length | Both drawn and checked; tests in `test_told_pages.py` |
+
+Not proven: that the planner, given these facts, writes the slide. That needs a paid call, so it was not tried.
+
+## COPY scorecard, hand-corrected demonstrations
+- Yes Bank: clear, not complete. Every reader asks for the offer price, dates and who may sell. The saved article has none of them, so no slide claims them. Two readers asked how 26% of votes fits with most board seats.
+- UPI: the "for me" answer now arrives on slide 3. Open: what happens at the deadline (not in the article); slides 7 and 8 repeat "extended".
+- These words are by hand. The engine's own versions (v1, v3) are shown apart and say so.
+
+## VISUAL scorecard
+- Yes Bank: seven story slides, five exact pages, one bought picture. All code checks pass. The freshness record belongs to an earlier drawing, so freshness is NOT current for it.
+- UPI: all code checks pass; freshness pending, last two looks were FAIL (related to Yes Bank in a grid).
+- Weak: the UPI picture choice took "step-by-step plan" literally and brought back the old road picture. Found by redrawing, avoided in words, not fixed in code.
+
+## Corrected by me
+Studio's v3 text described a price cover while the picture showed the ownership cover. Text now matches.
+
+## Proposal, for your verdict
+The ceiling is now the single article. A post about a deal with a public offer should require a second source (the exchange filing) for price, dates and eligibility before it is planned, or say on the slide that they are not announced. I'd build it as a question list for the fact stage, switched off. HOLD or go?
