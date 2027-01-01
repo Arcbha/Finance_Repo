@@ -390,6 +390,8 @@ def test_a_refused_plan_picture_keeps_its_page_when_it_is_drawn():
 # ---- E-725: both things and their relation, not one shared word
 COUNT = {"heading": "UPI cap measures each app by its number of payments", "block": "para", "copy": ["A cheap tea and a costly refrigerator each add one payment to the count."]}
 FULL = {"visible": ["a glass of tea", "a refrigerator", "two identical discs"], "shows": "A glass of tea at the left, a refrigerator at the right, one disc in front of each.", "relations": ["Exactly one disc in front of each", "The discs are the same size"]}
+TWICE = {"heading": "The fee is by weight", "copy": ["Tea counts once. A fridge counts twice."]}
+DEAR = {"heading": "A gram of gold costs more than a kilo of silver", "copy": []}
 CASES = [
     ("both, one equal marker each", COUNT, FULL, True),
     ("a refrigerator alone", COUNT, {"visible": ["a refrigerator"], "shows": "A mint refrigerator stands in a kitchen."}, False),
@@ -417,6 +419,17 @@ CASES = [
     ("two sentences, both shown", {"heading": "UPI counts payments", "copy": ["Tea counts once. A fridge counts once too."]}, FULL, True),
     ("two sentences that differ, shown equal", {"heading": "The fee is by weight", "copy": ["Tea counts once. A fridge counts twice."]}, FULL, False),
     ("two sentences that differ, shown so", {"heading": "The fee is by weight", "copy": ["Tea counts once. A fridge counts twice."]}, {"visible": ["a glass of tea", "a refrigerator"], "shows": "One coin lies by the tea and two coins lie by the fridge."}, True),
+    ("the counts the wrong way round", TWICE, {"visible": ["a glass of tea", "a refrigerator"], "shows": "Two coins lie by the tea and one coin lies by the fridge."}, False),
+    ("another multiple", TWICE, {"visible": ["a glass of tea", "a refrigerator"], "shows": "One coin lies by the tea and three coins lie by the fridge."}, False),
+    ("the same multiple, larger numbers", TWICE, {"visible": ["a glass of tea", "a refrigerator"], "shows": "Two coins lie by the tea and four coins lie by the fridge."}, True),
+    ("told and shown in the other order", TWICE, {"visible": ["a refrigerator", "a glass of tea"], "shows": "Two coins lie by the fridge and one coin lies by the tea."}, True),
+    ("one thing with two counts", TWICE, {"visible": ["a glass of tea", "a refrigerator with two coins"], "shows": "One coin lies by the tea and one coin lies by the fridge."}, False),
+    ("one thing with two counts, slide says equal", COUNT, {"visible": ["a glass of tea with two coins", "a refrigerator with one coin"], "shows": "One coin lies by the tea and one coin lies by the fridge."}, False),
+    ("only one of the two is counted", TWICE, {"visible": ["a glass of tea", "a refrigerator"], "shows": "Two coins lie by the fridge, a glass of tea stands near."}, False),
+    ("dearer, and the picture turns it round", DEAR, {"visible": ["a gold grain", "a silver bar"], "shows": "A large bar of silver outweighs a grain of gold on a balance."}, False),
+    ("dearer, told from the other side", DEAR, {"visible": ["a gold grain", "a silver bar"], "shows": "The silver bar weighs less than the grain of gold."}, True),
+    ("dearer, and the picture says both", DEAR, {"visible": ["a gold grain", "a silver bar"], "shows": "The gold grain outweighs the silver bar.", "relations": ["The silver bar is heavier than the gold grain"]}, False),
+    ("a multiple in words", {"heading": "A flight costs twice as much as a train"}, {"visible": ["a plane", "a train"], "shows": "A model plane on a stack.", "relations": ["Three coins under the plane and one coin under the train"]}, False),
     ("a pair of ideas is no pair of things", {"heading": "Airports wait for both flights and funds", "dek": "Their runways stand unused."}, {"visible": ["an empty runway"], "shows": "A runway with grass in its cracks."}, True),
 ]
 
@@ -461,3 +474,25 @@ def test_a_long_figure_keeps_inside_the_page():
     import inspect
     src = inspect.getsource(T.part)
     assert "size = min(150" in src and "font-size:{size}px" in src and "font-size:150px" not in src
+
+
+def test_a_wrong_way_round_picture_is_never_bought():
+    """all the way to the question asked before an order is sent, first time and on a retry: both wrong orders refused, the slide keeps its words"""
+    for shows in ("Two coins lie by the tea and one coin lies by the fridge.", "One coin lies by the tea and three coins lie by the fridge."):
+        p = post()
+        p["slides"][3].update(heading="The fee is by weight", copy=["Tea counts once. A fridge counts twice."])
+        p["slides"][3]["pictureOrder"] = {"visible": ["a glass of tea", "a refrigerator"], "shows": shows}
+        assert "as far apart as it says" in T.may_buy("x", p, 4, FACTS) and T.may_buy("x", p, 4, FACTS)
+        p["slides"][3]["pictureOrder"]["shows"] = "One coin lies by the tea and two coins lie by the fridge."
+        assert T.may_buy("x", p, 4, FACTS) == ""
+
+
+def test_an_answer_and_its_reason_stand_without_a_sheet():
+    import art_direction
+    import open_pages
+    slides = [{"heading": "x"}, {"heading": "Users can keep their app", "dek": "The limit is on the apps, not on you.", "block": "para", "copy": ["The regulator gave a year more."], "drawn": "DOCUMENT"}, {"type": "end"}]
+    slides[1]["setAs"] = "lines"
+    page = open_pages.make("document", 2, slides, COLOR, "/tmp")[0]
+    assert "data-lines" in page and "data-sheet" not in page
+    slides[1]["copy"] = ["word " * 90]
+    assert open_pages.make("document", 2, slides, COLOR, "/tmp")[0] is None and art_direction.second_sheet

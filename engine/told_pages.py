@@ -107,8 +107,21 @@ def amount(w):
     return 0 if w.lower() in ("no", "zero") else int(deal_words.val(w))
 
 
+SMALLER = re.compile(r"(?i)^(?:less|fewer|lower|smaller|shorter|lighter|cheaper|half)$")
+TIMES = re.compile(rf"(?i)\b(?:(twice|double)|(thrice|triple)|({NUMBER}) times|(half))\b")
+
+
+def ratio(x):
+    """how far the first thing stands from the second, as the words say it: "twice as much" → ("times", 2), "less than" → ("way", -1), nothing of it → None"""
+    if m := TIMES.search(x):
+        v = 2 if m[1] else 3 if m[2] else .5 if m[4] else amount(m[3])
+        return ("times", 1 / v if v and re.search(r"(?i)\btimes (?:less|fewer|smaller|cheaper|lower)\b", x) else v) if v else None
+    m = ODDS.search(x)
+    return ("way", -1 if SMALLER.match(m[0]) else 1) if m else None
+
+
 def compared(s, seen):
-    """[(one thing, the other, "even"|"odds")] that a sentence of the slide sets side by side"""
+    """[(one thing, the other, "even"|"odds", how far apart)] that a sentence of the slide sets side by side. The last is for the two in this order: ("times", 2), ("way", 1) or None"""
     out = []
     for x in re.split(r"(?<=[.!?;])\s+|\n", "\n".join(str(y) for k in ("heading", "dek") for y in [s.get(k)] if y) + "\n" + "\n".join(str(y) for k in ("copy", "bullets", "items") for y in s.get(k) or [] if isinstance(y, str))):
         x = re.sub(r"[*,]", "", x).strip()
@@ -119,13 +132,13 @@ def compared(s, seen):
         for m in re.finditer(rf"\b{SIDE}{JOIN}(?:(?:a|an|one|the|every|any) )?((?:[a-z-]+ ?){{1,3}})", x):
             a, b = things_of(m[1]), things_of(m[2].split(" each")[0])
             if a and b and not a & b and (a & seen or b & seen):          # a pair of ideas ("market conditions and growth") is nobody's picture: one of them has to be in this one
-                out.append((a, b, "odds" if odds and not even else "even"))
+                out.append((a, b, "odds", ratio(x)) if odds and not (even and not TIMES.search(x)) else (a, b, "even", None))
     told = []                                              # "Tea counts once. A fridge counts once too.": told one after the other, and the same comparison
     for m in re.finditer(rf"(?i)\b{SIDE} (?:also |still |only |just )?(?:counts?|adds?|makes?|equals?)(?: (?:as|for|up to))?(?: only| just)? ({NUMBER}|once|twice)\b", re.sub(r"[*,]", "", words(s)).lower()):
         told.append((things_of(m[1]), {"once": 1, "twice": 2}.get(m[2]) or amount(m[2])))
     for (a, x), (b, y) in zip(told, told[1:]):
-        if a and b and not a & b and (a & seen or b & seen) and not any({*a, *b} & {*p, *q} for p, q, _ in out):
-            out.append((a, b, "even" if x == y else "odds"))
+        if a and b and not a & b and (a & seen or b & seen) and not any({*a, *b} & {*p, *q} for p, q, *_ in out):
+            out.append((a, b, "even", None) if x == y else (a, b, "odds", ("times", x / y) if y else ("way", 1)))
     return out
 
 
@@ -147,17 +160,43 @@ def counted(cues, thing):
     return got
 
 
-def related(order, one, other, how):
-    """does the picture itself show the two equal or apart? Numbers bound to each decide, and two that disagree with the slide refuse it; else a clause that says so of an amount, never of a colour or a place"""
+def seen_apart(clause, one, other):
+    """which way a clause of the picture sets the two apart, for the two in the slide's order: it has to name both, one on each side of the word that compares them → ("times"|"way", n) or None"""
+    far = ratio(clause)
+    word = (TIMES if far and far[0] == "times" else ODDS).search(clause)
+    if not far:
+        return None
+    sides = [{k for k, x in (("one", one), ("other", other)) if things_of(part) & x} for part in (clause[:word.start()], clause[word.end():])]
+    if sides == [{"one"}, {"other"}]:
+        return far
+    if sides == [{"other"}, {"one"}]:
+        return (far[0], 1 / far[1]) if far[0] == "times" else ("way", -far[1])
+    return None
+
+
+def related(order, one, other, how, far=None):
+    """does the picture itself show the two equal or apart, the right way round and by as much as the slide says? Numbers bound to each decide, and two that disagree within one thing refuse it;
+    else a clause that says so of both, never of a colour or a place. What can't be told for certain is no picture: the slide keeps its words"""
     parts = [str(x) for x in [order.get("shows"), *(order.get("visible") or []), *(order.get("relations") or [])] if x]
     cues = ". ".join(parts)
     a, b = counted(cues, one), counted(cues, other)
+    if len(a) > 1 or len(b) > 1:
+        return False
     if a and b:
-        return (a == b and len(a) == 1) is (how == "even") and not (how == "odds" and a & b)
-    if (a or b) and max(a | b) > 1 and how == "even" and not re.search(r"(?i)\beach\b", cues):          # two beside one thing and nothing told of the other
+        x, y = a.pop(), b.pop()
+        if how == "even":
+            return x == y
+        return x != y and (not far or (x == far[1] * y if far[0] == "times" else (x > y) is (far[1] > 0)))
+    if (a or b) and max(a | b) > 1 and not re.search(r"(?i)\beach\b", cues):          # two beside one thing and nothing told of the other
         return False
     said = [x for p in parts for x in re.split(r"[.,;]\s*|\b(?:while|but|whereas)\b", p)]
-    return any((EVEN if how == "even" else ODDS).search(x) and not (how == "even" and LOOKS.search(x)) for x in said)
+    if how == "even":
+        return any(EVEN.search(x) and not LOOKS.search(x) for x in said)
+    shown = [v for x in said if (v := seen_apart(x, one, other))]
+    up = lambda v: v[1] > 1 if v[0] == "times" else v[1] > 0  # noqa: E731
+    if not shown or len({up(v) for v in shown}) > 1:
+        return False
+    return not far or up(shown[0]) is up(far) and (far[0] != "times" or any(v == far for v in shown))
 
 
 SHARE_OF = re.compile(r"(?i)\b(one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2}) (?:in|of|out of) (?:every |the |its |all )?(two|three|four|five|six|seven|eight|nine|ten|twelve|\d{1,3})\b")
@@ -183,11 +222,11 @@ def explains(order, s, facts, names=()):
     names = [*names, *re.findall(r"\b[A-Z][\w&-]*(?: (?:of )?[A-Z][\w&-]*)+", said)]
     here = things_of(ROLES.sub(" ", seen), names)
     both = here & things_of(said, names)
-    for one, other, how in compared(s, here):
+    for one, other, how, far in compared(s, here):
         if missing := [x for x in (one, other) if not x & here]:
             return False, f"the slide sets {' and '.join(' '.join(sorted(x)) for x in (one, other))} side by side, and a reader sees no {' '.join(sorted(missing[0]))}"
-        if not related(order, one, other, how):
-            return False, f"a reader sees both things, and nothing that shows them {'equal' if how == 'even' else 'apart'}"
+        if not related(order, one, other, how, far):
+            return False, f"a reader sees both things, and nothing that shows them {'equal' if how == 'even' else 'as far apart as it says, and that way round'}"
     if both:
         return True, sorted(both)
     if part := same_part(order, s, facts):
@@ -326,7 +365,7 @@ def job(n, slides, facts, sources=()):
         if m and 0 < float(m[1]) < float(m[2]) <= 100 and f"{m[2]}%" in words(s):
             who = re.search(r"([A-Z][\w&.]*(?: [A-Z][\w&.]*)*)(?: \(([A-Z]{2,6})\))?(?:['’]s)? (?:to|will|would|plans to|may|can|could|has|have|agreed to|seeks to)? ?(?:raise|rais|lift|increas|tak|hik|boost)\w* (?:its|their|his|her|the) (?:stake|holding|ownership|shareholding)", f["text"])
             return {"job": "STAKE", "who": next((x for x in ((who[2] or "", who[1].split()[0]) if who else ()) if x and x in words(s)), ""),          # as the slide itself calls it
-                     "now": m[1], "then": m[2], "open": bool(re.search(r"(?i)\b(?:propos\w+|plan\w*|would|will|approv\w+|agreed?|offer\w*)\b", f["text"])), "why": "one holding before and after: both inside the whole company"}
+                     "fact": f["id"], "now": m[1], "then": m[2], "open": bool(re.search(r"(?i)\b(?:propos\w+|plan\w*|would|will|approv\w+|agreed?|offer\w*)\b", f["text"])), "why": "one holding before and after: both inside the whole company"}
     if (two := prices(s, mine)) and not any(prices(t, cited(t, facts)) for t in slides[1:n - 1]):
         return {"job": "PRICE", **two, "why": "two prices of one share: the lower stands under the line of the higher"}
     if s.get("block") in ("para", None):

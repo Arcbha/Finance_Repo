@@ -1134,6 +1134,13 @@ def second_sheet(slug, slides, color, d):
     import told_pages
     sheets = [n for n, s in enumerate(slides, 1) if s.get("drawn") == "DOCUMENT"] if told_pages.on(slug) else []
     plain = not any(slides[n - 1].get("setAs") for n in sheets)
+    if plain and sheets:                                      # the first one drops its sheet where it has an answer and a reason: a white card says nothing by itself, and two posts had one in the same place
+        s = slides[sheets[0] - 1]
+        s["setAs"] = "lines"
+        if not open_pages.make("document", sheets[0], slides, color, d)[0]:
+            s.pop("setAs")
+        else:
+            return
     for n in sheets[1:] if plain else ():
         s = slides[n - 1]
         s["setAs"] = "slips"

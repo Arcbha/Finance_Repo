@@ -78,3 +78,30 @@ def test_the_buyers_field_is_as_wide_as_its_share(tmp_path):
 @pytest.mark.parametrize("j", [{**J, "then": "90"}, {**J, "then": "30"}, {**J, "who": "The Consolidated Overseas Banking Corporation of Somewhere"}])
 def test_no_room_no_cover(tmp_path, j):
     assert M.owned("Yes Bank", BANK, tmp_path / "a.png", j) is None
+
+
+# ---- the sign and the buyer come from one cited deal (Codex on revision 25)
+def deals(monkeypatch, facts, turned=False):
+    said = [{"heading": "Zen would hold 62% of Yes Bank", "dek": "Zen owns 24.9% now.", "cite": "F01"}, {"heading": "Orion now holds 51% of Acme Finance", "dek": "It had 20%.", "cite": "F02"}]
+    s = {"slides": [{"heading": "x"}, *(said[::-1] if turned else said), {"type": "end"}]}
+    monkeypatch.setattr(M, "post", lambda slug: (s, facts, {}))
+
+
+BOTH = [{"id": "F01", "status": "OK", "text": "Yes Bank's board approved a proposal for Zen Holdings to raise its stake from 24.9% to 62%."},
+        {"id": "F02", "status": "OK", "text": "Orion Capital has raised its stake in Acme Finance from 20% to 51%."},
+        {"id": "F03", "status": "OK", "needs": ["approval"], "text": "The Zen Holdings deal needs the approval of the regulator."}]
+
+
+@pytest.mark.parametrize("turned", [False, True])
+def test_two_deals_each_keep_their_own_buyer(monkeypatch, turned):
+    deals(monkeypatch, BOTH, turned)
+    a, b = M.stake_told("x", ["Yes Bank"], "Yes Bank could get a majority owner"), M.stake_told("x", ["Acme Finance"], "Acme Finance has a new majority owner")
+    assert (a["who"], a["then"], a["open"], a["awaits"]) == ("Zen Holdings", "62", True, True)
+    assert (b["who"], b["then"], b["open"], b["awaits"]) == ("Orion Capital", "51", False, False)          # completed: the other deal's approvals say nothing of it
+    assert M.stake_told("x", ["Kite Bank"], "Kite Bank could get a majority owner") is None
+    assert M.stake_told("x", ["Yes Bank"], "A 51% owner for Yes Bank") is None          # a share of another deal
+
+
+def test_two_of_one_family_name_are_not_taken_for_each_other(monkeypatch):
+    spec(monkeypatch, [{"id": "F01", "status": "OK", "text": "Yes Bank's board approved a proposal for Zen to raise its stake from 24.9% to 62%."}, {"id": "F02", "status": "OK", "text": "Zen Motors and Zen Finance are listed in Tokyo."}])
+    assert M.stake_told("x", ["Yes Bank"], "Zen could take control of Yes Bank") is None

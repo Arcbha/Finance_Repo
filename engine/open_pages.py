@@ -29,7 +29,7 @@ import word_parity  # noqa: E402
 PICTURE = {"bleed": "1280x1600", "rail": "1152x2048", "between": "2048x1152"}          # the pages that need a picture, and its size
 NONE = ("document", "numeral")
 PAGES = (*PICTURE, *NONE, "data")
-AS = {"document": ("slips",), "numeral": ("field",), "columns": ("laid",)}                 # another setting of the same page, for one that would stand as a recent post's does (art_direction.turn_scales)
+AS = {"document": ("lines", "slips"), "numeral": ("field",), "columns": ("laid",)}                 # another setting of the same page, for one that would stand as a recent post's does (art_direction.turn_scales)
 COLUMN = 540                                                                           # px of words beside a rail
 FIGURE = re.compile(r"(?:about |nearly |over )?(?:[₹$€£]\s?)?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|per cent|percent|trillion|billion|million|lakh crore|crore|lakh))?(?!\w)")
 wide = lambda text, px, weight: compose.text_px(text, px, weight) or len(text) * px * .56  # noqa: E731
@@ -304,6 +304,15 @@ def document(n, s, slides, T, color, src, d):
     follow = n == 3 and isinstance(s.get("follow"), str)
     inner = (f'<div class="cz-text"><div style="padding:36px 0 44px">{title}</div></div>'
              f'<div data-sheet style="flex:1 1 auto;margin-left:150px;background:{paper};padding:44px 72px 60px 56px;display:flex;flex-direction:column;justify-content:space-evenly">{rows}</div>')
+    if s.get("setAs") == "lines":                            # no sheet: the answer large on the slide's own ground, its reason under a rule (Codex on revision 25)
+        big = next((p for p in (84, 72) if len(lines(said[0], p, 936, 700)) <= 3), 0)
+        if len(said) != 2 or not big or len(lines(said[1], 44, 936, 450)) > 4:
+            raise ValueError("two lines, the first a short one")
+        c = compose.ink_for(T["ground"], [T["accent"], T["ink"]], pool, 4.5)
+        r, g, b = compose.rgb(T["ink"])
+        say = (f'<p class="g-dek" style="margin:0;max-width:none;font-size:{big}px;line-height:1.06;letter-spacing:-.03em;font-weight:700;color:{c}">{compose.mk(said[0])}</p>'
+               f'<p class="g-line" style="margin:44px 0 0;padding-top:40px;border-top:3px solid rgba({r},{g},{b},.4);max-width:none;font-size:44px;line-height:1.34;font-weight:450;color:{T["ink"]}">{compose.mk(said[1])}</p>')
+        return frame(n, len(slides), T, "document", f'<div class="cz-text"><div style="padding:36px 0 44px">{title}</div></div><div data-lines style="margin:auto 72px 56px">{say}</div>', s), T
     if s.get("setAs") == "slips":                            # each line on a slip of its own, pulled in from the two sides in turn
         room = compose.H - compose.BAND - compose.FOOT - (150 if n == 3 else 0) - 80 - 74 * len(lines(s.get("heading") or "", 74, 936, 700))
         lie = 34 if len(said) > 3 else px

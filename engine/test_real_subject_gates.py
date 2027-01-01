@@ -142,11 +142,16 @@ def test_the_second_sheet_is_set_as_slips(monkeypatch, tmp_path, on, drawn, want
     import told_pages
     monkeypatch.setattr(told_pages, "on", lambda s: on)
     s = [{"drawn": k} for k in drawn]
-    monkeypatch.setattr(open_pages, "make", lambda *a: ("<section>", None))
+    monkeypatch.setattr(open_pages, "make", lambda kind, n, slides, *a: (None, "no answer and reason") if slides[n - 1].get("setAs") == "lines" else ("<section>", None))
     A.second_sheet("x", s, {}, tmp_path)
     assert [x.get("setAs") for x in s] == want
     A.second_sheet("x", s, {}, tmp_path)                    # drawn again after a repair: the same pages
     assert [x.get("setAs") for x in s] == want
+    if on:                                                  # an answer and its reason: the first drops its sheet, so one sheet at most is left (E-740)
+        monkeypatch.setattr(open_pages, "make", lambda *a: ("<section>", None))
+        one = [{"drawn": "DOCUMENT"}, {"drawn": "DOCUMENT"}]
+        A.second_sheet("x", one, {}, tmp_path)
+        assert [x.get("setAs") for x in one] == ["lines", None]
     t = [{"drawn": "DOCUMENT"}, {"drawn": "DOCUMENT"}]
     monkeypatch.setattr(open_pages, "make", lambda *a: (None, "too long"))
     A.second_sheet("x", t, {}, tmp_path)

@@ -183,14 +183,39 @@ def stake_told(slug, names, head):
     import told_pages
     if len(names) != 1 or not OWNS.search(head):
         return None
+    import deal_words
     spec, facts, _ = post(slug)
+    first = lambda x: re.findall(r"[A-Za-z&]+", str(x).lower())[:2]  # noqa: E731
+    near = lambda a, b: first(a)[:min(len(first(a)), len(first(b)))] == first(b)[:min(len(first(a)), len(first(b)))]  # noqa: E731          # "Zen" is Zen Holdings, "Zen Bank" is not
+    deals = {}
     for n in range(2, len(spec.get("slides") or [])):
         j = told_pages.job(n, spec["slides"], facts)
-        if j and j["job"] == "STAKE" and j["who"]:
-            full = None if " " in j["who"] or j["who"].isupper() else next((m[0] for f in facts for m in [re.search(rf"\b{re.escape(j['who'])} [A-Z][a-z]+", str(f.get("text") or ""))] if m), None)          # two words of a company's name, as every slide has to say it
-            import deal_words
-            return {**j, "who": full or j["who"], "awaits": bool(deal_words.pending({f.get("id"): f for f in facts}))}
-    return None
+        if not j or j["job"] != "STAKE" or not j["who"]:
+            continue
+        fact = next(f for f in facts if f.get("id") == j["fact"])
+        text = str(fact.get("text") or "")
+        if near(names[0], j["who"]) or not any(near(names[0], x) for x in re.findall(r"[A-Z][\w&.]*(?: [A-Z][\w&.]*)*", text)):          # one cited fact gives the buyer, the company and both shares, or it is another deal
+            continue
+        long = {m for m in re.findall(rf"\b{re.escape(j['who'])} [A-Z][a-z]+", text)}
+        if not long:                                      # the whole name from elsewhere, where only one company goes by it
+            long = {m for f in facts for m in re.findall(rf"\b{re.escape(j['who'])} [A-Z][a-z]+", str(f.get("text") or ""))}
+            if len(long) > 1 and " " not in j["who"] and not j["who"].isupper():
+                continue
+        who = next(iter(long)) if len(long) == 1 and " " not in j["who"] and not j["who"].isupper() else j["who"]          # two words of a company's name, as every slide has to say it
+        need = deal_words.pending({f.get("id"): f for f in facts})
+        deals[(who, j["now"], j["then"])] = {**j, "who": who, "awaits": bool(need and j["open"] and (need is fact or same_deal(str(need.get("text") or ""), who, names[0])))}
+    said = lambda d: f"{d['then']}%" in head or first(d["who"])[0] in head.lower().split()  # noqa: E731
+    if len(deals) > 1:                                    # two deals in one company: the headline says which one, or the cover stays plain
+        deals = {k: d for k, d in deals.items() if said(d)}
+    d = next(iter(deals.values())) if len(deals) == 1 else None
+    other = re.findall(r"(\d+(?:\.\d+)?)%", head)
+    return d if d and all(x in (d["now"], d["then"]) for x in other) else None
+
+
+def same_deal(text, buyer, company):
+    """a line on missing approvals belongs to this deal when it names its buyer or its company, or names no company at all ("The latest transaction will require …")"""
+    got = [x for x in re.findall(r"(?<![.!?] )(?<!^)\b[A-Z][\w&]+(?: [A-Z][\w&]+)*", text) if not re.fullmatch(r"(?:RBI|Sebi|SEBI|CCI|Reserve Bank|India|Competition Commission|Irdai|IRDAI|Wednesday|Monday|Tuesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)", x)]
+    return not got and not re.match(r"(?:[A-Z]\w+ ){2}", text) or any(w in text for w in (buyer.split()[0], company))
 
 
 def owned(name, color, out, j):

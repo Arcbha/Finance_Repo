@@ -4731,3 +4731,16 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: "up to 71.42%" of the company and "up to 26%" of the votes were the same strip; "Up to 71.42%" ran over the right edge.
 - Cause: every share had one page, and its figure one size.
 - Rule: a holding is a strip, votes are a hundred counted squares; the figure's size follows its length. Check: engine/told_pages.py part, engine/test_told_pages.py. Switch 41.
+
+## E-738 · 2027-01-01 · A comparison could be bought the wrong way round
+- Symptom (found by Codex in the code, none was bought): "Tea counts once. A fridge counts twice." accepted two coins by the tea and one by the fridge, or one against three.
+- Cause: two counts only had to differ.
+- Rule: counts are bound to each thing and compared in the slide's order and by its multiple; two counts for one thing refuse the picture; "more than" has to point the same way in a clause that names both. What can't be told for certain is no picture. Check: engine/told_pages.py related, CASES in engine/test_told_pages.py.
+
+## E-739 · 2027-01-01 · A cover could put one deal's buyer under another company's sign
+- Cause: the first stake page of the post was taken, whoever it was about.
+- Rule: buyer, company and both shares come from one cited fact; missing approvals count only for the deal that names them; two deals in one company need the headline to say which. Otherwise a plain cover. Check: engine/marks.py stake_told, engine/test_shared_cover.py.
+
+## E-740 · 2027-01-01 · A white card said nothing by itself
+- Symptom: the card of the UPI post stood where the card of the Yes Bank post stood, and the freshness review called them one page.
+- Rule: where the slide has an answer and a reason, the answer stands large on the slide's own ground and the reason under a rule, with no container. Check: engine/open_pages.py document, set "lines"; engine/test_told_pages.py.
