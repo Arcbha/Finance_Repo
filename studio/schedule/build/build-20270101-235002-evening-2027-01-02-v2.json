@@ -4,7 +4,10 @@
   "note": "Editor's story link: https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-starts-2027-on-the-defensive-slips-on-oil-and-dollar-worries/articleshow/137222567.cms",
   "by": "chat",
   "controller_test": true,
-  "status": "cancelled",
-  "why": "held: Archit stopped all development on 1 Jan 2027 23:52 IST; not run, resume only on their word",
-  "added": "2027-01-01T23:50:02+05:30"
+  "status": "running",
+  "why": "batch 4, second build from paid work after PR with E-727 to E-733",
+  "added": "2027-01-01T23:50:02+05:30",
+  "started": "2027-01-02T00:10:24+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
