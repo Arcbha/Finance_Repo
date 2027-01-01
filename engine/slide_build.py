@@ -2107,6 +2107,13 @@ def art(slug, nums=None):
                 save(slug, spec)
                 image_trial.record(folder(slug), n, "cover-echo", echo)
                 continue
+        if directed:                                 # after every other step that may have changed its words or its order (switch 41)
+            at = folder(slug)
+            own = lambda f: json.loads((at / f).read_text()) if (at / f).is_file() else {}  # noqa: E731
+            if why := art_direction.refuse(slug, spec, n, own("color.json"), own("facts.json").get("facts") or []):
+                print(f"slide {n}: no picture is bought: {why}")
+                save(slug, spec)
+                continue
         refs = [r for r in (s.get("artRefs") or []) if (ROOT / r).exists()]
         name, words, size = order(slug, n, s, refs)
         cmd = [sys.executable, str(ROOT / "engine/seedream.py"), "slide", name, "--slide-number", str(n), "--size", size,

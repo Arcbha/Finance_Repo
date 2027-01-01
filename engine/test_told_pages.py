@@ -157,11 +157,110 @@ def test_the_marks_stand_on_the_limit_only_where_the_article_puts_them_above_it(
     assert M.above("x", ["PhonePe", "Google Pay"]) and not M.above("x", ["PhonePe", "Paytm"]) and not M.above("x", ["PhonePe"], ["PhonePe grew its market share."])
 
 
-def test_a_post_never_becomes_words_alone():
+def test_many_slides_of_bare_words_are_told_to_the_review_and_no_picture_is_bought_to_hide_it():
     line = lambda n: {"heading": f"The regulator answers question {n}", "dek": "Lenders were told by letter.", "block": "para", "copy": ["Nothing else changed."], "cite": "F9"}  # noqa: E731
     p = {"slides": [{"type": "cover", "heading": "x"}, *[line(n) for n in range(2, 8)], {"type": "end"}]}
     got = T.decide("x", p, [F("F9", "The regulator answered lenders by letter.")], [{"slide": n, "shows": "A ladder leans on a cliff.", "visible": ["a ladder"]} for n in range(2, 8)], sources=[])
-    assert [j["job"] for j in got.values()].count("WORDS") == 3 and all("LOOK AT THIS" in j["why"] for j in got.values() if j["job"] == "KEEP")
+    assert [j["job"] for j in got.values()] == ["WORDS"] * 6 and sum("LOOK AT THIS" in j["why"] for j in got.values()) == 3
+
+
+FULL = {"page": "", "approach": "direction", "medium": "photograph", "view": "eye level", "crop": "all whole", "setting": "a plain room", "light": "daylight", "surface": "paint", "colour": "wall #DADEE8", "calm": "the left",
+        "at": "lower", "relations": ["one beside the other"], "never": [{"implies": "a winner", "so": "both are equal"}]}
+
+
+@pytest.fixture
+def bought(monkeypatch, tmp_path):
+    """the saved UPI post on a desk of its own; what reaches the image model is counted, nothing is sent"""
+    import art_direction as D
+    import compose
+    import slide_build as B
+    d = tmp_path / "studio/carousels/x"
+    d.mkdir(parents=True)
+    (d / "color.json").write_text(json.dumps(COLOR))
+    (d / "facts.json").write_text(json.dumps({"facts": FACTS}))
+    sent = []
+
+    def run(cmd, **k):
+        sent.append(int(cmd[cmd.index("--slide-number") + 1]))
+        raise SystemExit("sent")
+    for m in (D, B, T):
+        monkeypatch.setattr(m, "ROOT", tmp_path)
+    monkeypatch.setattr(D, "on", lambda name, slug: name != D.INNER)
+    monkeypatch.setattr(D, "is_open", lambda slug: True)
+    monkeypatch.setattr(D, "chosen", lambda slug: ({}, None))
+    monkeypatch.setattr(B, "facts", lambda slug: {})
+    monkeypatch.setattr(B, "layouts", lambda: {})
+    monkeypatch.setattr(B, "put_right", lambda *a: [])
+    monkeypatch.setattr(B, "problems", lambda *a: [])
+    monkeypatch.setattr(compose, "composable", lambda *a: True)
+    monkeypatch.setattr(B.post_budget, "phase_on", lambda *a: False)
+    monkeypatch.setattr(B, "load", lambda slug: json.loads((d / "carousel.json").read_text()))
+    monkeypatch.setattr(B, "save", lambda slug, spec: (d / "carousel.json").write_text(json.dumps(spec)))
+    monkeypatch.setattr(B.subprocess, "run", run)
+
+    def go(p, orders, nums):
+        (d / "carousel.json").write_text(json.dumps(p))
+        (d / "picture-orders.json").write_text(json.dumps({"orders": orders}))
+        for n in nums * 2:                                 # and again, as a resumed run does
+            try:
+                B.art("x", [n])
+            except SystemExit:
+                pass
+        return sent, json.loads((d / "carousel.json").read_text())
+    return go
+
+
+def metaphors(exact):
+    p = post()
+    for n, o in ((6, ROOF), (7, PEGS)):
+        p["slides"][n - 1].update(art=o["shows"], artFact=f"{o['shows']}: {o['teaches']}")
+        if not exact:                                      # not even a date or an open point to draw: the words get the page
+            p["slides"][n - 1].update(cite="F04", copy=["Nothing else has changed."])
+    return p
+
+
+@pytest.mark.parametrize("exact", [True, False])
+@pytest.mark.parametrize("how", ["whole order", "order without its medium", "order without anything seen", "no order", "an older settled order", "an older order, changed since"])
+def test_an_empty_metaphor_reaches_the_image_model_by_no_road(bought, how, exact):
+    p, orders = metaphors(exact), [{**FULL, **ROOF}, {**FULL, **PEGS}]
+    if how == "order without its medium":
+        orders = [{k: v for k, v in o.items() if k != "medium"} for o in orders]
+    elif how == "order without anything seen":
+        orders = [{k: v for k, v in o.items() if k not in ("visible", "shows")} for o in orders]
+    elif how == "no order":
+        orders = []
+    elif how.startswith("an older"):
+        for o in orders:
+            p["slides"][o["slide"] - 1].update(pictureOrder=o, artSize="2048x1152", artRefs=[], **({"artFor": "0"} if "changed" in how else {}))
+    sent, left = bought(p, orders, [6, 7])
+    assert sent == [] and all(left["slides"][n - 1]["toldBy"]["why"] and "pictureOrder" not in left["slides"][n - 1] and left["slides"][n - 1]["art"].startswith("No picture") for n in (6, 7))
+
+
+@pytest.mark.parametrize("how", ["whole order", "order without its medium", "no order"])
+def test_a_picture_that_explains_is_still_bought(bought, how):
+    p, o = post(), {**FULL, **TEA}
+    p["slides"][3].update(art=TEA["shows"], artFact=TEA["shows"] + ": " + TEA["teaches"])
+    sent, left = bought(p, {"whole order": [o], "order without its medium": [{k: v for k, v in o.items() if k != "medium"}], "no order": []}[how], [4])
+    assert sent == [4, 4] and "toldBy" not in left["slides"][3]          # tried once a run; the stand-in never delivers
+
+
+def test_a_changed_slide_or_order_is_judged_anew():
+    p = post()
+    s = p["slides"][3]
+    s["pictureOrder"], s["artFor"] = TEA, T.stands_on(s, FACTS, TEA)
+    assert T.reopen(p["slides"], FACTS, [TEA]) == [] and s["pictureOrder"]
+    s["heading"] = "The regulator has not set a date"
+    assert T.reopen(p["slides"], FACTS, [TEA]) == [4] and "pictureOrder" not in s
+    s["pictureOrder"], s["artFor"] = TEA, T.stands_on(s, FACTS, TEA)
+    other = [{**f, "text": f["text"].replace("24.7", "25.1")} if f["id"] == "F04" else f for f in FACTS]
+    assert T.reopen(p["slides"], other, [TEA]) == [4]                     # the fact behind it moved
+    s["seedreamAssets"], s["artFor"] = ["a.png"], "0"
+    assert T.reopen(p["slides"], FACTS, [TEA]) == []                       # paid for: never thrown away
+
+
+@pytest.mark.parametrize("text,who", [("A phone shows the PhonePe logo on its screen", "PhonePe"), ("Two app icons glow on a counter", "a company"), ("A phone with no logo beside a glass of tea", ""), ("A glass of tea outside a PhonePe shop", "")])
+def test_a_mark_is_never_ordered_from_the_model(text, who):
+    assert M.ordered({"shows": text}) == who
 
 
 YES = {"slides": [
@@ -247,3 +346,9 @@ def test_one_share_of_one_whole(tmp_path):
     assert T.decide("x", p, fact("Profit rose 26% and the capital is ₹5 crore."), [], sources=[]).get(2) is None          # a rise is not a part
     s["copy"] = ["The offer covers 26% of Yes Bank's share capital."]                                                    # "up to" was lost: nothing is drawn on it
     assert T.decide("x", p, fact("SMBC will make an open offer for up to 26% of its expanded share capital."), [], sources=[]).get(2) is None
+
+
+def test_a_picture_kept_beside_its_page_leaves_no_colour_code_in_the_build():
+    s = {"heading": "H", "art": "Two trucks with coral #F58F7C loads under a bar"}
+    T.settle(s, {"job": "DOCUMENT", "reason": "r", "moved": []}, [])
+    assert s["toldBy"]["art"] == "Two trucks with coral loads under a bar"

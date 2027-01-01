@@ -609,7 +609,8 @@ def prepare(slug, spec, nums=None):
             o, notes, lacks = orders.tidy(o)
         done += [f"slide {n}: {x}" for x in notes] + [f"slide {n}: more than an image model counts right, the review looks: {x}" for x in orders.uncountable(o)]
         if lacks:
-            done.append(f"slide {n}: its order has no {', '.join(lacks)}: the planned picture is bought instead")
+            done.append(f"slide {n}: its order has no {', '.join(lacks)}: the planned picture is bought instead" if not (why := refuse(slug, spec, n, color, facts)) else
+                        f"slide {n}: its order has no {', '.join(lacks)}, and the planned picture is not bought: {why}")
             continue
         import deal_words
         if deal_words.on(slug) and (note := deal_words.counted(o, str(s.get("fact") or ""))):
@@ -646,11 +647,34 @@ def prepare(slug, spec, nums=None):
         if kind := medium(o):
             s["medium"] = kind
         done.append(f"slide {n}: {o['approach']}, {o['at']}")
+    import told_pages
+    if told_pages.on(slug):
+        for n, s in enumerate(slides, 1):
+            if s.get("pictureOrder") and not s.get("seedreamAssets"):
+                s["artFor"] = told_pages.stands_on(s, facts, next((o for o in orders_of(d) if isinstance(o, dict) and o.get("slide") == n), None) or s["pictureOrder"])
     done += unrelated(slug, spec, color, facts, cover, nums)
     waits = open_facts(slides, facts)
     done += [f"slide {n}: its fact is only asked for, proposed or awaited, and its order does not say what the picture must not imply"
              for n in waits if slides[n - 1].get("pictureOrder") and not slides[n - 1]["pictureOrder"]["never"]]
     return done
+
+
+def refuse(slug, spec, n, color, facts):
+    """switch 41: the last question before money, for an order, the plan's own picture, a resumed and a corrected slide alike. A picture that is refused is cleared and the slide gets a page of its
+    own words → "" or why"""
+    import told_pages
+    if not told_pages.on(slug) or not 1 < n < len(spec["slides"]):
+        return ""
+    asked = orders_of(ROOT / "studio/carousels" / slug)
+    if not (why := told_pages.may_buy(slug, spec, n, facts, asked)):
+        return ""
+    s = spec["slides"][n - 1]
+    if not s.get("toldBy"):
+        s["toldBy"] = {"held": True, "why": why}
+        g = told_pages.settings(slug, spec, color, facts, asked, [n]).get(n)
+        s.pop("toldBy")
+        told_pages.settle(s, g or {"job": "TYPE ONLY", "reason": why, "moved": ()}, facts, next((o for o in asked if isinstance(o, dict) and o.get("slide") == n), None), held=True)
+    return why
 
 
 def told_first(slug, spec, color, facts, nums=None):
@@ -669,14 +693,11 @@ def told_first(slug, spec, color, facts, nums=None):
         return out
     at = d / "picture-orders.json"
     asked = json.loads(at.read_text()).get("orders") or [] if at.is_file() else []
-    out += [f"slide {n}: {j['why']}" for n, j in sorted(told_pages.decide(slug, spec, facts, asked, nums).items()) if j.get("weak")]
+    slides = spec["slides"]
+    out += [f"slide {n}: its words, its fact or its order changed since: judged anew" for n in told_pages.reopen(slides, facts, asked, nums)]
+    by = {o.get("slide"): o for o in asked if isinstance(o, dict)}
     for n, g in sorted(told_pages.settings(slug, spec, color, facts, asked, nums).items()):
-        s = spec["slides"][n - 1]
-        s["toldBy"] = {"job": g["job"], "why": g["reason"], **({"instead": g["instead"]} if g.get("instead") else {}), **({"line": g["line"]} if g.get("line") else {})}
-        for k in g["moved"]:                              # the page says these lines itself
-            s["toldBy"].setdefault("said", {})[k] = s.pop(k, None)
-        s.pop("pictureOrder", None)
-        s["art"] = "No picture: the slide's own words and figures are the page"
+        told_pages.settle(slides[n - 1], g, facts, by.get(n), (slides[n - 1].get("toldBy") or {}).get("held"))
         out.append(f"slide {n}: no picture is ordered: {g['reason']}" + (f" ({g['job'].lower()} page)" if g.get("html") else ""))
     return out
 

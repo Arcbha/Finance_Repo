@@ -186,6 +186,16 @@ def carry(color, spec, who):
     return out
 
 
+def ordered(o):
+    """the company whose mark an order asks an image model to draw, or "". "no logo" and a company that is only named are no such order"""
+    for t in [o.get("shows"), *(o.get("visible") or []), *(o.get("relations") or [])]:
+        for part in re.split(r"[.;]", str(t or "")):
+            m = re.search(r"(?i)\b(?:logos?|app icons?|wordmarks?|brand marks?|emblems?|trademarks?)\b", part)
+            if m and not re.search(r"(?i)\b(?:no|without|never|unmarked|blank|free of)\b", part[:m.start()]):
+                return next(iter(named(part)), "a company")
+    return ""
+
+
 def problems(spec, color, who, pages):
     """the finished pages read back: {n: html} → [(n, what breaks the identity)]"""
     out = []

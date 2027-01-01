@@ -4633,3 +4633,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: of three options the first one without a fault ran; better ones never competed.
 - Cause: code can only refuse, and it was also asked to choose.
 - Rule: the planner ranks its own options, each with the line under it, in the answer it gives anyway; code takes the best-ranked pair that passes every check and keeps the safe one when none does. Check: engine/headline.py, engine/test_headline_and_ending.py. Switch 38.
+
+## E-719 · 2027-01-01 · A picture that explains nothing could still be bought by another road
+- Symptom: the page decision held on the first build; a saved order, an incomplete order, the plan's own picture or a retry could still reach the image model with an empty metaphor.
+- Cause: the question was asked where orders are written, not where money is spent, and a saved answer was used again after the slide's words, facts or order had changed.
+- Rule: one question (`told_pages.may_buy`) right before the only slide purchase, whoever asks; a saved decision carries a mark of what it was judged by and is judged anew when that changes; a refused picture's order is cleared and a factual page stands. Check: engine/test_told_pages.py (purchase spies: slides 6 and 7 on six routes, twice, zero orders; slide 4 still bought). Switch 41.

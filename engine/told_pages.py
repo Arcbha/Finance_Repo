@@ -446,17 +446,86 @@ def decide(slug, spec, facts, orders=(), nums=None, sources=None):
         if s.get("type") == "end" or nums and n not in nums or s.get("seedreamAssets"):
             continue
         o, j = by.get(n) or s.get("pictureOrder"), job(n, slides, facts, sources)
-        if not o and s.get("artFact"):                     # the plan's own picture would be bought where nothing was ordered: its subject is read, never the reason behind the colon
-            o = {"shows": str(s["artFact"]).split(":")[0]}
+        if not o and (s.get("artFact") or s.get("art")) and not s.get("toldBy"):                     # the plan's own picture would be bought where nothing was ordered: its subject is read, never the reason behind the colon
+            o = {"shows": str(s.get("artFact") or s["art"]).split(":")[0]}
         good, why = explains(o, s, facts, names) if o else (False, "")
         if j and not (j["job"] == "STATUS" and (good or any(x["job"] == "STATUS" for x in out.values()))):          # an exact page comes before a picture, this one only where no picture tells it
             j["moved"] = twice(j, s)
             out[n] = j
         elif o:
             out[n] = {"job": "KEEP", "why": "seen in the picture and said on the slide: " + ", ".join(why[:5])} if good else {"job": "WORDS", "why": why}
-            if not good and sum(x["job"] == "WORDS" for x in out.values()) > MOST:          # the review is told; a post of bare words is no answer to a weak picture
-                out[n] = {"job": "KEEP", "weak": True, "why": "LOOK AT THIS: " + why + f"; {MOST} slides are words alone already"}
+        if (s.get("toldBy") or {}).get("held") and out.get(n, {}).get("job", "KEEP") == "KEEP":          # its purchase was stopped: the page stands until the slide or its order changes
+            out[n] = {"job": "WORDS", "why": s["toldBy"]["why"]}
+    bare = [n for n, x in out.items() if x["job"] == "WORDS"]
+    for n in bare[MOST:]:                                  # no picture is bought to make up for it: the review is told
+        out[n]["weak"] = True
+        out[n]["why"] += f". LOOK AT THIS: slides {', '.join(map(str, bare))} are words alone, more than {MOST}"
     return out
+
+
+def stands_on(s, facts, order=None):
+    """a short mark of everything a picture's purpose was judged by: the slide's words, its facts and the order. Another mark is another question"""
+    import hashlib
+    keep = {k: (order or {}).get(k) for k in ("shows", "visible", "relations", "never")}
+    return hashlib.sha256(json.dumps([words(s), [f["text"] for f in cited(s, facts)], keep], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def reopen(slides, facts, orders, nums=None):
+    """before anything settled is used again: a page or an order judged by other words, facts or another order is judged anew. A bought picture is not touched → [n]"""
+    got, by = [], {o.get("slide"): o for o in orders if isinstance(o, dict)}
+    for n in range(2, len(slides)):
+        s = slides[n - 1]
+        if s.get("seedreamAssets") or nums and n not in nums:
+            continue
+        if (t := s.get("toldBy")) is not None:
+            held = t.get("held")
+            if held and t.get("on") == stands_on({**s, **(t.get("said") or {})}, facts, by.get(n)):
+                continue
+            s.pop("toldBy")
+            for k, v in (t.get("said") or {}).items():
+                if v is not None and not s.get(k):
+                    s[k] = v
+            if t.get("art"):
+                s["art"] = t["art"]
+            if held:
+                got.append(n)
+        elif s.get("pictureOrder") and s.get("artFor") and s["artFor"] != stands_on(s, facts, by.get(n) or s["pictureOrder"]):
+            s.pop("pictureOrder")
+            s.pop("artFor")
+            got.append(n)
+    return got
+
+
+def settle(s, g, facts, order=None, held=False):
+    """the slide told by its page: what would have been bought is cleared, and kept beside it in case the slide changes"""
+    was = re.sub(r"\s*#[0-9A-Fa-f]{6}\b", "", s["art"]) if s.get("art") else ""      # kept for its idea; a colour code of a picture nobody buys is no colour of this build
+    s["toldBy"] = {"job": g["job"], "why": g["reason"], **({"instead": g["instead"]} if g.get("instead") else {}), **({"line": g["line"]} if g.get("line") else {}),
+                   **({"art": was} if was else {}), **({"held": True} if held else {})}
+    if held:
+        s["toldBy"]["on"] = stands_on(s, facts, order)
+    for k in g["moved"]:                                  # the page says these lines itself
+        s["toldBy"].setdefault("said", {})[k] = s.pop(k, None)
+    for k in ("pictureOrder", "artRefs", "artSize", "artFor"):
+        s.pop(k, None)
+    s["art"] = "No picture: the slide's own words and figures are the page"
+
+
+def may_buy(slug, spec, n, facts, orders=()):
+    """the one question before any slide picture is paid for, whoever asks (an order, the plan's own picture, a resumed or corrected slide) → "" or why not"""
+    import marks
+    s = spec["slides"][n - 1]
+    if s.get("toldBy"):
+        return s["toldBy"]["why"]
+    o = s.get("pictureOrder")
+    if not o:
+        o = {"shows": str(s.get("artFact") or s.get("art") or "").split(":")[0]}
+    names = [x for m in marks.book() for x in [m["name"], *m.get("aliases", [])]]
+    good, why = explains(o, s, facts, names)
+    if not good:
+        return why
+    if marks.on(slug) and (who := marks.ordered(o)):
+        return f"the order asks the image model for the mark of {who}: real marks are set by code"
+    return ""
 
 
 def settings(slug, spec, color, facts, orders=(), nums=None):
