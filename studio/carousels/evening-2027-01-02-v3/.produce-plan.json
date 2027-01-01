@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "✗ house style: deep: every slide from 2 has a kind from the list, neighbours differ, at least 4 kinds",
+    "✗ house style: deep: rupeeMaths text must be printed word for word on the slide it names, with ₹",
+    "FLAG regression: plan 2 calls vs median 1 of 10 comparable editions"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 87.3,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v3/facts.json": "5299aedabe980d10f3498d73d5a164dae4b1e09d15bc013346c7331a4ffa32c1"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v3/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v3/notes.md": "833bb5457b5e58dad654d442e47af869e05559b84e9b7776fac94436256ca041"
+  },
+  "at": "2027-01-01T15:58:54+00:00",
+  "req": "build-20270101-210120-evening-2027-01-02-v3",
+  "attempt": "53161505958.1"
+}

@@ -1,0 +1,198 @@
+{
+ "slug": "evening-2027-01-02-v3",
+ "at": "2027-01-01T21:27:25",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Indian government bonds fell on the first trading day of 2027, extending losses after their worst annual performance in four years, as a selloff in US Treasuries and elevated oil prices weighed on sentiment.",
+   "who": "Indian retail investors tracking government bond funds and debt markets",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F02",
+   "text": "The US 10-year Treasury yield ended the last day of 2026 at 5.20%, a two-and-a-half month high, extending its climb.",
+   "who": "Indian investors tracking global yields for their effect on local bonds",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "10",
+    "5.20%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "The benchmark Brent crude contract was up 3.8% at $91.3 per barrel.",
+   "who": "Indian investors watching inflation and energy import costs",
+   "sources": [
+    "S01"
+   ],
+   "background": "Brent crude is the international benchmark oil price; India imports most of its crude; Higher oil prices complicate the inflation outlook for energy import-dependent India.",
+   "figures": [
+    "3.8%",
+    "91.3"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "The yield on the benchmark 6.94% 2036 bond rose to a two-month high of 7.3418%, after ending at 7.3040% on Thursday.",
+   "who": "Indian retail investors holding or tracking government bond funds",
+   "sources": [
+    "S01"
+   ],
+   "background": "The 6.94% 2036 bond is the benchmark Indian government security; bond yields move inversely to prices; A selloff in US Treasuries and elevated oil prices weighed on bond sentiment.",
+   "figures": [
+    "6.94%",
+    "7.3040%",
+    "7.3418%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "The benchmark yield breached the upper end of its Bollinger Band-determined recent trading range, a technical indicator that maps volatility around a moving average.",
+   "who": "Traders and technical analysts in Indian government bonds",
+   "sources": [
+    "S01"
+   ],
+   "background": "Bollinger Bands are a technical indicator that maps volatility around a moving average.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F06",
+   "text": "Investors expect states to raise around 5.5 trillion rupees ($58.71 billion) on a gross basis in January-March, and around 4.2 trillion rupees through treasury bills.",
+   "who": "Indian bond market investors assessing supply pressure",
+   "sources": [
+    "S01"
+   ],
+   "background": "States and the Centre borrow through bond auctions; treasury bills are short-term government debt.",
+   "figures": [
+    "4.2trillion",
+    "5.5trillion",
+    "58.71billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "New Delhi sought parliamentary approval for 1.1 trillion rupees ($11.9 billion) of additional net spending this fiscal year, fueling expectations of heavier borrowing in the final quarter of the fiscal year ending March 2027.",
+   "who": "Indian bond market investors watching government borrowing supply",
+   "sources": [
+    "S01"
+   ],
+   "background": "Additional net spending widens the fiscal deficit and can mean heavier government borrowing.",
+   "figures": [
+    "1.1trillion",
+    "11.9billion"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "Analysts at Kotak Mahindra Bank said government spending is likely to undershoot budget estimates and they expect the Centre to meet its FY2027 (year to March 2027) fiscal deficit target of 4.3%.",
+   "who": "Indian investors tracking the fiscal deficit and government borrowing",
+   "sources": [
+    "S01"
+   ],
+   "background": "The fiscal deficit is the gap between government spending and revenue; FY2027 ends March 2027.",
+   "figures": [
+    "4.3%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "Overnight index swap rates were little changed amid muted trading interest; the 1-year was at 6.63%, the 2-year at 6.5350%, and the 5-year was up 0.0175 percentage points at 6.5550%.",
+   "who": "Indian interest-rate traders and debt market investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "0.0175",
+    "6.5350%",
+    "6.5550%",
+    "6.63%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  }
+ ],
+ "usage": {
+  "input_tokens": 969,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1101,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
