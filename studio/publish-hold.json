@@ -1,6 +1,7 @@
 {
  "note": "Posts the editor held back. engine/jobs.py publish_state never marks them ready; RM Inbox → Studio shows the reason first.",
  "posts": {
-  "premarket-2026-12-24": "Archit 25 Dec: GIFT Nifty error. Slide 2 compares with a stale previous close (25,488.00, FE-2). Keep unpublished; never re-render it to publish."
+  "premarket-2026-12-24": "Archit 25 Dec: GIFT Nifty error. Slide 2 compares with a stale previous close (25,488.00, FE-2). Keep unpublished; never re-render it to publish.",
+  "evening-2027-01-02-v9": "Archit 2 Jan: Syncom revenue does not reconcile. The article says +13.23% year on year beside Rs 121.72 crore to Rs 142.14 crore, which is +16.8%. Do not publish until checked independently against the company's own results filing."
  }
 }
