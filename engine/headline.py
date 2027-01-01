@@ -47,15 +47,27 @@ def on(slug):
 
 DEAL_PRICE = re.compile(r"(?i)\b(?:below|under|above|over|near|close to|short of)\b(?: [\w’'₹.,-]+){0,4}? (?:deal|transaction|takeover|acquisition|purchase|open offer|stake sale) price\b")
 EACH = re.compile(r"₹\s?(\d+(?:,\d{2,3})*(?:\.\d+)?)(?!\d| ?(?:crore|lakh|cr\b|billion|million|trillion|thousand))")
-SMALL = 5                    # per cent
+SMALL = 5                    # per cent of the price offered
+BID = re.compile(r"(?i)\b(?:deal|offer\w*|transaction|takeover|acquisition|buyer|acquirer|(?:would|will|to|plans to|agreed to) (?:buy|pay|sell|purchase)|buys?|pays?|proposed|proposal)\b")
+TRADE = re.compile(r"(?i)\b(?:stock|closed?|closes|closing|ended|ends|traded?|trades|rose|fell|gained|lost|slipped|settled|market price|last price|share price)\b")
 
 
 def slight(head, under):
     """"closes below deal price" where the two prices are 1.8% apart: three fresh readers of the Yes Bank cover gave it 4, 4 and 5 of 10, "39 paise doesn't feel like news", and asked
     who buys the bank. A price of an issue, a record or a round mark is left alone: that it is crossed is the news, however narrowly → the gap in per cent, or 0 (E-727)"""
-    got = sorted({float(m[1].replace(",", "")) for m in EACH.finditer(f"{head} {under}")})
-    gap = 100 * (got[1] - got[0]) / got[1] if len(got) == 2 and got[1] else 0
-    return gap if DEAL_PRICE.search(head) and 0 < gap < SMALL else 0
+    if not DEAL_PRICE.search(head):
+        return 0
+    offer, market = set(), set()
+    for x in re.split(r"[.;]\s+|, |\b(?:and|but|while|against|versus|than|under|below|above|over)\b", f"{head}. {under}"):
+        figs = {float(m[1].replace(",", "")) for m in EACH.finditer(x)}
+        if figs:                                           # whose price it is, from its own clause; one that belongs to both or to neither is no price of this gap
+            bids, trades = BID.search(x), TRADE.search(x)
+            (offer if bids and not trades else market if trades and not bids else set()).update(figs)
+    if len(offer) != 1 or len(market) != 1:
+        return 0
+    bid, last = offer.pop(), market.pop()
+    gap = 100 * abs(last - bid) / bid if bid else 0         # of the price offered: 105 against 100 is 5%, whichever stands first
+    return gap if 0 < gap < SMALL else 0
 
 
 def faults(head, dek=""):

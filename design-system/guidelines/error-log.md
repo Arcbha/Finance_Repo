@@ -4701,3 +4701,13 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: PhonePe with Google Pay and Yes Bank both had marks, a coloured rule and a label at its right end. "The same skeleton flipped", a blind reviewer said.
 - Cause: the code knew one picture for marks, a line, whatever the headline said.
 - Rule: the headline's own claim chooses the form. What companies hold together is drawn as the whole itself, each colour as wide as its share; a limit or a price stays a line. No rotation and no quota. A field too narrow for its mark, or a missing colour, falls back to the line. Check: engine/marks.py `held_together`, `fields`; engine/test_shared_cover.py. Switch 42.
+
+## E-732 · 2027-01-01 · The cover told the small gap because it had no way to show the stake
+- Symptom: three readers gave the Yes Bank price covers 4, 5 and 4 of 10; the story's news, a 62% stake, had no cover form. Its first drawing set the bank's sign on the other shareholders' part: two of two readers thought for a moment that the bank keeps 38% of itself.
+- Cause: marks knew a line only. A mark inside one part of a whole says that the part is its own.
+- Rule: a headline on who would own a company, with the share before and after in a confirmed fact, is drawn as the company itself under its own sign, cut by what the buyer holds now, would hold, and the rest, each named; what is only proposed is paler and says so. Too little room or contrast: the older form. Check: engine/marks.py `stake_told`, `owned`; engine/test_shared_cover.py. Switch 42.
+
+## E-733 · 2027-01-01 · A shared colour stood for an equal count
+- Symptom: "both objects are the same colour, two tokens by the fridge and one by the tea" passed for "each counts once"; two sentences ("Tea counts once. A fridge counts once too.") weren't read as a comparison. A close of ₹105 on an offer of ₹100 was a gap of 4.8%.
+- Cause: a word of equality anywhere was enough; two prices were sorted and lost whose they were.
+- Rule: numbers are bound to the thing they stand beside, two that disagree refuse the picture, and equality of a colour, size or place counts for nothing. A gap is measured from the price offered, and only when one price is the offer's and one the market's. Check: engine/told_pages.py `related`, `counted`, engine/headline.py `slight`; cases in test_told_pages.py and test_slight_gap.py.

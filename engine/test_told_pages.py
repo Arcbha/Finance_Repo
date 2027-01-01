@@ -406,6 +406,17 @@ CASES = [
     ("a metaphor with the slide's own share", {"heading": "The offer covers up to 26% of the bank"}, {"visible": ["four seats in a row", "one gold seat"], "shows": "Four theatre seats, one of them gold.", "relations": ["Exactly one of four seats is gold"]}, True),
     ("the same metaphor, another share", {"heading": "The offer covers up to 62% of the bank"}, {"visible": ["four seats in a row", "one gold seat"], "shows": "Four theatre seats, one of them gold.", "relations": ["Exactly one of four seats is gold"]}, False),
     ("a metaphor without a share", {"heading": "The offer covers up to 26% of the bank"}, {"visible": ["a door ajar"], "shows": "A door stands a little open."}, False),
+    ("one colour is no equal count", COUNT, {"visible": ["a glass of tea", "a refrigerator", "three tokens"], "shows": "Both objects are the same colour, two tokens by the fridge and one by the tea."}, False),
+    ("one colour and nothing counted", COUNT, {"visible": ["a glass of tea", "a refrigerator"], "shows": "Tea and refrigerator stand side by side.", "relations": ["Both are the same mint colour"]}, False),
+    ("equal height is no equal count", COUNT, {"visible": ["a glass of tea", "a refrigerator"], "shows": "A glass of tea beside a refrigerator.", "relations": ["Both stand on the same shelf"]}, False),
+    ("one marker told for each", COUNT, {"visible": ["a glass of tea", "a refrigerator"], "shows": "One token lies by the tea and one token lies by the refrigerator."}, True),
+    ("the two markers in two fields", COUNT, {"visible": ["a glass of tea with one token", "a refrigerator with one token"], "shows": "Tea and refrigerator stand side by side."}, True),
+    ("two fields that disagree", COUNT, {"visible": ["a glass of tea with one token", "a refrigerator with two tokens"], "shows": "One token before each, tea and refrigerator."}, False),
+    ("two markers each", COUNT, {"visible": ["a glass of tea", "a refrigerator"], "shows": "Two coins lie by the tea and two coins lie by the refrigerator."}, True),
+    ("two sentences, a refrigerator alone", {"heading": "UPI counts payments", "copy": ["Tea counts once. A fridge counts once too."]}, {"visible": ["a refrigerator"], "shows": "A mint refrigerator stands in a kitchen."}, False),
+    ("two sentences, both shown", {"heading": "UPI counts payments", "copy": ["Tea counts once. A fridge counts once too."]}, FULL, True),
+    ("two sentences that differ, shown equal", {"heading": "The fee is by weight", "copy": ["Tea counts once. A fridge counts twice."]}, FULL, False),
+    ("two sentences that differ, shown so", {"heading": "The fee is by weight", "copy": ["Tea counts once. A fridge counts twice."]}, {"visible": ["a glass of tea", "a refrigerator"], "shows": "One coin lies by the tea and two coins lie by the fridge."}, True),
     ("a pair of ideas is no pair of things", {"heading": "Airports wait for both flights and funds", "dek": "Their runways stand unused."}, {"visible": ["an empty runway"], "shows": "A runway with grass in its cracks."}, True),
 ]
 

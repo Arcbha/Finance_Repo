@@ -15,6 +15,9 @@ YES = "SMBC would buy shares from Yes Bank at ₹22.1 each. The stock rose 2.41%
     ("Acme stock sits near the open offer price", "It ended at ₹412, and the offer pays ₹415.", True),
     ("Acme stock closes below deal price", "It ended at ₹75. The buyer would pay ₹100.", False), ("Acme stock falls below its issue price", "It ended at ₹98, against ₹100 in its IPO.", False),
     ("Acme stock closes above its record high", "It ended at ₹1,001; the old record was ₹1,000.", False), ("Yes Bank stock closes below deal price", "The bank would sell ₹53,180 crore of new shares.", False),
+    ("Acme stock closes above deal price", "It closed at ₹105. The buyer would pay ₹100.", False), ("Acme stock closes above deal price", "The buyer would pay ₹100. It closed at ₹105.", False),          # 5% of the offer, not 4.8% of the close
+    ("Acme stock closes above deal price", "It closed at ₹104. The buyer would pay ₹100.", True), ("Acme stock closes below deal price", "The buyer would pay ₹100. It closed at ₹96.", True), ("Acme stock closes below deal price", "It closed at ₹95. The buyer would pay ₹100.", False),
+    ("Acme stock closes below deal price", "It closed at ₹96, up from ₹95 on Monday.", False), ("Acme stock closes below deal price", "The buyer would pay ₹100, and a dividend of ₹99 is due.", False),          # two prices of one side, or an amount of neither
     ("Japan's SMBC to own 62% of Yes Bank", YES, False), ("Oil slips under $70", "It was $71 on Tuesday.", False), ("Deal price of Acme set at ₹22.1", "The stock closed at ₹21.71.", False)])
 def test_a_gap_of_a_few_paise_is_no_headline(head, dek, held):
     assert any("rests on a gap" in x for x in H.faults(head, dek)) == held

@@ -175,6 +175,68 @@ def fields(names, color, out, held, rest="All others"):
     return out
 
 
+OWNS = re.compile(r"(?i)\b(?:control\w*|majority|owns?|owned|owner\w*|stake|takes? over|take-?over|holding)\b")
+
+
+def stake_told(slug, names, head):
+    """this option's headline says who would own one company, and a confirmed fact gives the share before and after → told_pages' own reading {"who", "now", "then", "open"} or None"""
+    import told_pages
+    if len(names) != 1 or not OWNS.search(head):
+        return None
+    spec, facts, _ = post(slug)
+    for n in range(2, len(spec.get("slides") or [])):
+        j = told_pages.job(n, spec["slides"], facts)
+        if j and j["job"] == "STAKE" and j["who"]:
+            full = None if " " in j["who"] or j["who"].isupper() else next((m[0] for f in facts for m in [re.search(rf"\b{re.escape(j['who'])} [A-Z][a-z]+", str(f.get("text") or ""))] if m), None)          # two words of a company's name, as every slide has to say it
+            import deal_words
+            return {**j, "who": full or j["who"], "awaits": bool(deal_words.pending({f.get("id"): f for f in facts}))}
+    return None
+
+
+def owned(name, color, out, j):
+    """the picture is the company itself, its own colour and sign, and the buyer's part has as much of it as is told: a field for what it would hold, a mark for what it holds now and one for the half"""
+    from PIL import Image, ImageDraw
+    import compose
+    k, W, H, top = 2, 1080, 1350, 760
+    plan = ((color.get("slides") or {}).get("1") or {}).get("palette") or {}
+    ground, ink = plan.get("ground") or color.get("base") or "#FFFFFF", color.get("type") or "#111111"
+    box, edge = usable(name).get("box"), round(float(j["then"]) / 100 * W)
+    if not box or W - edge < 300 or edge < 420 or compose.contrast("#FFFFFF", ink) < 7:          # no room for the sign, or for the figure
+        return None
+    with Image.open(SHELF / usable(name)["file"]) as whole:
+        art = whole.convert("RGB").crop(box)
+    im, blue, bar = Image.new("RGB", (W * k, H * k), ground), max(art.getcolors(1 << 20))[1], top + 150
+    if compose.contrast("#FFFFFF", "#%02x%02x%02x" % blue) < 4.5:
+        return None
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, top * k, W * k, H * k), fill=blue)          # the whole company, under its own sign: two readers took a sign inside the rest for "Yes Bank keeps 38% of itself"
+    art = art.resize((400 * k, round(400 * k * art.height / art.width)), Image.LANCZOS)
+    im.paste(art, (62 * k, (top + 75) * k - art.height // 2))
+    now, half = round(float(j["now"]) / 100 * W), W // 2
+    rgb = [int(ink[i:i + 2], 16) for i in (1, 3, 5)]
+    d.rectangle((0, bar * k, edge * k - 1, H * k), fill=tuple(round(a + (b - a) * .3) for a, b in zip(rgb, blue)) if j["open"] else ink)          # what is only proposed is paler than what is held
+    d.rectangle((0, bar * k, now * k, H * k), fill=ink)
+    say = lambda text, px, x, y, weight=700, at="ls": d.text((x * k, y * k), text, font=_font(px * k, weight), fill="#FFFFFF", anchor=at)  # noqa: E731
+    say(f"{j['then']}%", 210, 62, bar + 205, 800)
+    whose = f"{j['who']}, {'if approved' if j.get('awaits') else 'as proposed'}" if j["open"] else j["who"]
+    px = next((p for p in (40, 36, 32) if d.textlength(whose, font=_font(p * k, 700)) <= (edge - 100) * k), 0)
+    if not px:
+        return None
+    say(whose, px, 72, bar + 265)
+    for i, w in enumerate(("Other", "shareholders")):
+        say(w, 36, edge + 36, bar + 225 + i * 42)
+    if now >= 250:
+        say(f"{j['now']}% now", 32, now - 22, H - 52, 700, "rs")
+    if now + 90 < half < edge - 10:
+        for y in range(bar + 300, H, 26):
+            d.rectangle((half * k - 3, y * k, half * k + 3, (y + 14) * k), fill="#FFFFFF")
+        say("half", 32, half - 16, H - 52, 700, "rs")
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out)
+    return out
+
+
 def held_together(slug, names, head, sources=None):
     """this option's headline says what two or three companies hold of one whole together, as a figure or as a fraction, and the article gives each one's share → {name: share} or {}"""
     import deal_words
@@ -380,7 +442,7 @@ def cover(slug, reply):
     if why := next((str(o["exception"]) for o in opts if str(o.get("exception") or "").strip()), ""):
         return out + [f"no real mark on a cover, by the artist's own exception: {why[:160]}"]
     told = lambda x: " ".join(map(str, (x.get("claim") or {}).get("lines") or [])).replace("*", "") if isinstance(x.get("claim"), dict) else ""  # noqa: E731
-    o = next((x for x in opts if (x.get("art") or {}).get("marks")), None) or next((x for x in opts if not above(slug, lead) and line_of(slug, lead, told(x))), next((x for x in opts if x.get("id") == "c"), opts[-1]))
+    o = next((x for x in opts if (x.get("art") or {}).get("marks")), None) or next((x for x in opts if held_together(slug, lead, told(x)) or stake_told(slug, lead, told(x))), None) or next((x for x in opts if not above(slug, lead) and line_of(slug, lead, told(x))), next((x for x in opts if x.get("id") == "c"), opts[-1]))
     at = ROOT / "studio/posters" / f"{slug}-cover/assets/marks-cover.png"
     if (held := held_together(slug, lead, told(o))) and fields(lead, reply.get("color") or {}, at, held, "All other apps" if re.search(r"(?i)\bapps?\b", told(o)) else "All others"):
         o["art"] = {"src": at.relative_to(ROOT).as_posix(), "marks": lead, "position": "50% 50%"}
@@ -389,6 +451,13 @@ def cover(slug, reply):
             o.pop(k, None)
         under(o, 740)
         return out + [f"{o.get('id')}: the cover is what {' and '.join(lead)} hold together, each as wide as its share; no picture is bought for it"]
+    if (j := stake_told(slug, lead, told(o))) and owned(lead[0], reply.get("color") or {}, at, j):
+        o["art"] = {"src": at.relative_to(ROOT).as_posix(), "marks": lead, "position": "50% 50%"}
+        o["approach"] = "direction"
+        for k in ("inkOn", "motion"):
+            o.pop(k, None)
+        under(o, 170, 760 - 40)
+        return out + [f"{o.get('id')}: the cover is {lead[0]} itself, with the part {j['who']} would hold; no picture is bought for it"]
     two = None if above(slug, lead) else closed_under(slug, lead, told(o))
     said = {"close": "closing price"}
     at = plate(slug, lead, reply.get("color") or {}, ROOT / "studio/posters" / f"{slug}-cover/assets/marks-cover.png", line_of(slug, lead, told(o)),
