@@ -302,7 +302,7 @@ class Scratch:
 
     def __init__(self, slug, work):
         self.slug, self.work = slug, work
-        self.sb = sb = rehearse.scratch(slug, work / "repo")
+        self.sb = sb = rehearse.scratch(slug, work / Path(work).name)
         post = sb / "studio/carousels" / slug
         self.answers = {"facts-reserve": rehearse.saved_answers(post, "facts-reserve"), **written(post)}
         self.answers["facts"] = [r for r in rehearse.saved_answers(post, "facts") if r not in self.answers["facts-reserve"]]
