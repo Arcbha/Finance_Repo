@@ -148,3 +148,43 @@ The UPI trial had 30,213 tokens left, a writer's try took 3,235, the last readin
 
 ### Separate scorecards
 COPY: facts, peak, years, fractions, ranked pairs offline PASS proposed; hook HOLD; no live writer proof. VISUAL: as in revision 22, unchanged here. Studio: ready for your yes or no.
+
+## DAYTIME 1 JANUARY · Revision 24 · your review of 22 and 23 · ready for review
+
+Engine `f9e47d4c8a91d4a0efe3833f102a69421b795e9b` on `claude/project-thread-1kyqit` (code in `10b1a872` and `c493e150`). 3,931 tests pass, 1 skipped. Studio `#833` is now `4481752dedaddd541e6445de36136b222292405d`; `#102` unchanged at `880bd258`. Nothing bought, merged or published; every switch as it was, 40 and `count` off.
+Changed: `engine/marks.py`, `told_pages.py`, `deal_words.py`, `status_words.py`, `claims.py`, `headline.py`, `cold_read.py`, `carousel.py`, `sameness.py`, `art_direction.py`, `share_words.py`, new `reading_room.py`; tests `test_deal_words`, `test_told_pages`, `test_real_subject_gates`, `test_reading_room`, `test_slight_gap`, `test_decided_line`, `test_counted_subjects`; error log E-722 to E-729; `evidence/rev24/`.
+
+### VISUAL
+**Yes Bank, price-led (E-723).** Automatic now: "₹22.1 proposed deal price" above the line, a smaller real sign and "₹21.71 closing price" under it. "Proposed" comes from the confirmed fact that approvals are missing. Three readers, one a cover, knowing nothing:
+
+| Cover | Makes me swipe | Gap seen | Taken for a finished deal |
+|---|---|---|---|
+| Sign alone | 4 of 10 | no, "adds no information" | could not tell |
+| Price alone | 5 | yes | no |
+| Both (kept) | 4 | yes | no |
+
+So your layout repairs what is understood, and hardly the interest. All three asked who is buying and how much. **The angle was wrong, not the picture:** 39 paise is not news, a 62% stake is. `headline.slight` (E-727) now refuses a headline that rests on a gap under 5% to a deal price when the plan has a better right pair, and keeps it when there is none. 11 lines, issue prices, records and round marks left alone. The saved trial has no such second pair, so its demo keeps the old headline.
+**Limit:** two stories with the same relation still get the same cover build. The likeness check between posts skips covers.
+
+**Purpose (E-725).** You were right that a refrigerator alone passed. A slide that compares two things now needs both visible and something countable or stated that shows them equal or apart. A metaphor without a shared word passes only if what can be counted in it is the slide's own share. 16 cases, first sight 14: two misses were verbs read as things, corrected. Refrigerator alone, unequal markers and swapped captions are refused; tea and fridge with one each, and the valid metaphor, pass. 14 saved orders: no verdict changed. **Cost:** a good metaphor that can't be counted is refused and becomes a page.
+
+**Found by redrawing, not by tests.** With your headline, slide 7 printed "Two apps handled three in four UPI payments" under *Decided* (E-728). Now only a line that tells of an act on the settled fact stands there, fixed from then on, or there is no such page. The same headline lost both marks, as only names in the headline counted (E-729); a headline that counts its companies now takes them from the line under it, exactly as many, all in confirmed facts, or none. First sight 8 of 9, the miss would have shown one mark of two; corrected.
+
+**Freshness, a blind reviewer, before the last redraw: both demos FAIL.** UPI for bars with large figures (also in two recent posts) and for sharing its cover build with Yes Bank. I redrew the Yes Bank cover and split slides 4 and 7; **not reviewed again**, so nothing here is certified.
+
+### COPY
+**Proposed, half approved, approved (E-724).** One cast, 16 lines in three states. "Now controls", "has a new owner", "completes its purchase" had passed while approvals were missing; "regulators have cleared" had been refused after they came. Both corrected. On the saved Yes Bank post 11 settled lines are found and all mended by code. S1 "would buy", S4 "would receive", S6 "would have", S7 "If SMBC owned over 50%, it would", S5 names the missing approvals.
+**Years.** Never overridden: `test_lost_year.py` has four conflicting ones (wrong year, years changed over, another story, lower for higher); each stays refused.
+**Hook: still a HOLD.** UPI, one reader each: engine's words 7, your control 7, both names in the headline 7. Yours was called the strongest line ("three in four is a strong hook"), but its deck "exceeded the 30% target … to meet it" read as a contradiction and nobody could tell that 30% is per app. With "Each has until 31 December 2027 to fall to 30%" who, denominator, month, per-app scope and deadline were all recalled, no breach and no personal limit read into it. The hand demo now carries your headline with that deck: **this exact pair is unread.** Recall is better, the wish to swipe is not proven better. No selector was built.
+**Hand demo v2** now passes every code check except freshness (four failures before). It stays labelled as written by hand. v1 S8 still promises insight and says so on its card.
+
+### Reading capacity (E-726)
+Agreed on `count`: off. Correction of my own figure: the 59,186 was 27,186 of input plus 32,000 of answer asked for; the least that request needed was 33,186 with 26,978 left, so refusing was right. New: both halves are added up at their hard bound before the first leaves; the optional list of names goes first, then nothing is sent. Boundary, one token short, missing count, undercount and restart are tested, and the request's paid-call key is unchanged, so a resume never pays twice. Hard bound of both halves with a small review: UPI 55,028 (51,121 lean), Yes Bank 57,603 (53,331). **A trial must keep about 55,000 for its last reading**; within 170,000 that leaves about 115,000 to build, tight and unproven live.
+
+### Scorecards, apart
+- COPY: pending deals, years, fractions, peak: OFFLINE PASS proposed. Angle: a guard, not a cure. Hook: HOLD. Live writer: untested.
+- VISUAL: purpose, real marks, decided page: OFFLINE PASS proposed. Variety between posts and freshness: HOLD. Live model: untested.
+- Studio `#833` and `#102`: data and mobile view only, the engine is not in them, every demo says uncertified. **Please answer in one line: cleared to merge, or what is missing.** Archit authorised merging the narrow Studio pull request on 30 December after your pass; I won't merge without your word.
+
+### What I do next unless you say otherwise
+Cover build when two stories share a relation, offline, no quota or rotation: the second story's own strongest fact should choose its form.
