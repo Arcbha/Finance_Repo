@@ -28,7 +28,10 @@
         "wmBg": "#CDE6A0",
         "swipeBg": "#CDE6A0"
       },
-      "chromeBy": "engine-pixels"
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/evening-2026-12-27-v3-cover/loop.mp4"
+      }
     },
     {
       "type": "clip",
@@ -143,7 +146,7 @@
       "chromeColors": {
         "wm": "#17211B",
         "brand": "#A3195B",
-        "swipe": "#17211B",
+        "swipe": "#435046",
         "wmBg": "#EAF4D6",
         "swipeBg": "#EAF4D6"
       },
@@ -155,7 +158,7 @@
       "cite": "F06",
       "who": "Investors tracking Abakkus portfolio holdings",
       "whoTold": true,
-      "dek": "If it holds its shares on the record date, they will split too.",
+      "dek": "If it holds these shares on the record date, they will split too.",
       "block": "para",
       "heading": "An Abakkus fund holds just under 1.98% of Stylam Industries",
       "fact": "F06 | Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equivalent to 3.35 lakh shares. | Investors tracking Abakkus portfolio holdings | S01 | — | OK · values -2 01 06 1 1.98% 2 3.35 6 −2",
@@ -251,7 +254,7 @@
       "chromeColors": {
         "wm": "#17211B",
         "brand": "#A3195B",
-        "swipe": "#17211B",
+        "swipe": "#435046",
         "wmBg": "#DCEBC0",
         "swipeBg": "#DCEBC0"
       },
@@ -387,7 +390,7 @@
       "chromeColors": {
         "wm": "#17211B",
         "brand": "#A3195B",
-        "swipe": "#17211B",
+        "swipe": "#435046",
         "wmBg": "#DCEBC0",
         "swipeBg": "#DCEBC0"
       },
@@ -460,8 +463,5 @@
   "artShelf": {
     "bookmark": "none",
     "why": "No offered picture shows one thing becoming five equal parts. The ribbon dancer is closest, but the figure fills its frame, leaving no calm area for the words, and its ribbons do not tell a split. It serves as taste only."
-  },
-  "editorOverrides": {
-    "stillCover": "both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
   }
 }

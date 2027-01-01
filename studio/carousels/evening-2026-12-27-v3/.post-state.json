@@ -69,11 +69,53 @@
     "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
     "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
    }
+  },
+  {
+   "at": "2027-01-01T05:59:28+00:00",
+   "req": "build-20270101-110041-evening-2026-12-27-v3",
+   "attempt": "53096906647.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "b97fa1167b0ef7b9d831529b5b8541cd4f7026b87b14210a22edae486120acbf",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "18f913d15af696f0339f7b1b7ff214a41cc43a078f61d79adafb9c02838f9b0e",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   }
+  },
+  {
+   "at": "2027-01-01T06:00:32+00:00",
+   "req": "build-20270101-110041-evening-2026-12-27-v3",
+   "attempt": "53096906647.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "b97fa1167b0ef7b9d831529b5b8541cd4f7026b87b14210a22edae486120acbf",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "c2f51b1674a31ff60a7537bae90a072edbc0b8b6fc9206291482edcf5175eb74",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   }
   }
  ],
  "counts": {
   "full": 1,
-  "changed": 2
+  "changed": 5
  },
  "decisions": [
   {
@@ -103,6 +145,37 @@
    "at": "2026-12-27T09:56:31+00:00",
    "req": "build-20261227-143752-evening-2026-12-27-v3",
    "attempt": "52088995524.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  },
+  {
+   "at": "2027-01-01T05:58:19+00:00",
+   "req": "build-20270101-110041-evening-2026-12-27-v3",
+   "attempt": "53096906647.1",
+   "action": "changed",
+   "why": "slides 1, 4 changed since the last look",
+   "slides": [
+    1,
+    4
+   ]
+  },
+  {
+   "at": "2027-01-01T05:59:28+00:00",
+   "req": "build-20270101-110041-evening-2026-12-27-v3",
+   "attempt": "53096906647.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  },
+  {
+   "at": "2027-01-01T06:00:32+00:00",
+   "req": "build-20270101-110041-evening-2026-12-27-v3",
+   "attempt": "53096906647.1",
    "action": "changed",
    "why": "slides 4 changed since the last look",
    "slides": [
@@ -207,6 +280,84 @@
      "holds nearly 1.98%"
     ]
    ]
+  },
+  {
+   "at": "2027-01-01T05:58:45+00:00",
+   "req": "build-20270101-110041-evening-2026-12-27-v3",
+   "attempt": "53096906647.1",
+   "action": "changed",
+   "slides": [
+    1,
+    4
+   ],
+   "engine": "ee3cffe378d7",
+   "files": {
+    "01.mp4": "b97fa1167b0ef7b9d831529b5b8541cd4f7026b87b14210a22edae486120acbf",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "ebafc407ac02afc97ab6a1bfd3e39a119e716d942de552c901a3b5066921da57",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     4,
+     "If it holds its shares on the record date, they will split too."
+    ]
+   ]
+  },
+  {
+   "at": "2027-01-01T05:59:47+00:00",
+   "req": "build-20270101-110041-evening-2026-12-27-v3",
+   "attempt": "53096906647.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "ee3cffe378d7",
+   "files": {
+    "01.mp4": "b97fa1167b0ef7b9d831529b5b8541cd4f7026b87b14210a22edae486120acbf",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "18f913d15af696f0339f7b1b7ff214a41cc43a078f61d79adafb9c02838f9b0e",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-repeat",
+     "slide": 4,
+     "what": "The record date decides who qualifies is told twice (slides [4, 7]): remove it here and say something new from the slide's facts"
+    }
+   ],
+   "asked": []
+  },
+  {
+   "at": "2027-01-01T06:00:51+00:00",
+   "req": "build-20270101-110041-evening-2026-12-27-v3",
+   "attempt": "53096906647.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "ee3cffe378d7",
+   "files": {
+    "01.mp4": "b97fa1167b0ef7b9d831529b5b8541cd4f7026b87b14210a22edae486120acbf",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "c2f51b1674a31ff60a7537bae90a072edbc0b8b6fc9206291482edcf5175eb74",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   },
+   "blocking": [],
+   "asked": []
   }
  ]
 }

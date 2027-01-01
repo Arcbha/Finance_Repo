@@ -1,23 +1,35 @@
 {
-  "export": "3e9ec4517c9dbe59bbffcfaedd39116426f28f88a749b5bd5ee1fdf6eb0535a9",
+  "export": "e1a0da27a696398a7e7f48ca57a87931d92d652dd680a20f987230c46c41a082",
   "reader": "sonnet",
-  "at": "2026-12-27T09:56:50+00:00",
-  "what": "Stylam Industries will split each ₹5 share into five ₹1 shares, and slide 4 adds that an Abakkus fund owns about 1.98% of the company, or 3.35 lakh shares.",
-  "why": "The slides give no reason for the split; they only say shareholders get more shares for the same stake.",
-  "soWhat": "If I hold Stylam shares on the record date, January 8, 2027, each will become five, but my ownership stake stays the same.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 4,
-      "line": "holds nearly 1.98%",
-      "why": "\"Nearly\" before a figure as exact as 1.98% left me unsure whether the stake is 1.98% or slightly less than that."
-    }
-  ],
+  "at": "2027-01-01T06:00:49+00:00",
+  "what": "Stylam Industries will split each ₹5 share into five ₹1 shares, and an Abakkus fund holding just under 1.98% of the company will have its shares split too if it still holds them on the record date, now January 8, 2027.",
+  "why": "The slides do not say why the company is splitting its shares or why the record date moved; they only explain that a split gives shareholders more shares for the same stake.",
+  "soWhat": "If I hold Stylam shares on the record date, each one becomes five, but my stake in the company stays the same.",
+  "score": 5,
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "I checked figures hardest; slide 4 prints 1.98% although the confirmed fact says nearly 1.98%.",
     "slide3": "The ribbon-pulling woman returns over a laminate press line, with headline, body and follow footer all reading in full.",
     "figures": [
+      {
+        "slide": 1,
+        "figure": "five",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "₹3225.70",
+        "fact": "F03",
+        "ok": true
+      },
+      {
+        "slide": 1,
+        "figure": "Thursday",
+        "fact": "F03",
+        "ok": true
+      },
       {
         "slide": 4,
         "figure": "1.98%",
@@ -32,23 +44,10 @@
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 4,
-        "set": {
-          "headline": "An Abakkus fund holds just under 1.98% of Stylam Industries"
-        }
-      }
-    ],
-    "question": {
-      "slide": 4,
-      "understood": true,
-      "missing": "none",
-      "kind": "minor"
-    },
+    "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 4's figures match F06, and the earlier line-break problem in the fund's name is settled."
+    "why": "Slide 4 matches F06, its dek settles the repeat, and nothing on it misleads."
   },
   "freshness": {
     "elements": [
@@ -72,13 +71,13 @@
     "slides": [
       4
     ],
-    "first": "77d4eaad35c8047f"
+    "first": "91fb15f4b722f91f"
   },
   "files": {
-    "01.png": "15421dee79c0a83d2d44a97ee2d773717a068e5658773f4bfcdfeccb7850e165",
+    "01.mp4": "b97fa1167b0ef7b9d831529b5b8541cd4f7026b87b14210a22edae486120acbf",
     "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
     "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
-    "04.png": "72462b4f22de1db1246957400e2c35c99f1ef917d125e34209bfb852173120c5",
+    "04.png": "c2f51b1674a31ff60a7537bae90a072edbc0b8b6fc9206291482edcf5175eb74",
     "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
     "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
     "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",

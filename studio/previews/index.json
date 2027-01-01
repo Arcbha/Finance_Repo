@@ -1086,6 +1086,114 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2026-12-27-v3",
+   "kind": "carousel",
+   "title": "Stylam Industries will split each share into five",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2026-12-27-v3/01.mp4",
+     "poster": "studio/previews/carousels/evening-2026-12-27-v3/01.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v3/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v3/02.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v3/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v3/03.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v3/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v3/04.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v3/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v3/05.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v3/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v3/06.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v3/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v3/07.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v3/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2026-12-27-v3/08.jpg",
+     "full": "studio/carousels/evening-2026-12-27-v3/out/08.png"
+    }
+   ],
+   "caption": "Stylam Industries can give you more shares without giving you a bigger stake.",
+   "rendered": "2027-01-01T06:00:32Z",
+   "created": "2026-12-27T04:03:23Z",
+   "postDate": "2026-12-27",
+   "coverOptions": {
+    "poster": "evening-2026-12-27-v3-cover",
+    "chosen": "a",
+    "why": "The ribbon explains the split at a glance: five tails, one cloth. It moves naturally as a large piece of fabric, follows the editor's taste, and puts the words below the picture, away from the resting headline-on-top layout. Option c is the sturdier photographic alternative, but a sample fan needs a second look.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "One ribbon, five tails",
+      "idea": "A dancer swings one broad pink ribbon that divides into five equal tails. It is still one piece of cloth, just as a split gives more shares for the same stake.",
+      "beats": "The eye lands on the dancer's raised arm, follows the wide ribbon across the frame to its five tails, then drops to the claim and the dek.",
+      "src": "studio/posters/evening-2026-12-27-v3-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "One panel, five leaves",
+      "idea": "A real hand holds a sample fan of five identical pink decorative panels joined at one pivot. One block opens into five equal leaves, and nothing is added or lost.",
+      "beats": "The hand enters at the top right, the five long leaves spread down the right side, and the words hold the calm left column.",
+      "src": "studio/posters/evening-2026-12-27-v3-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "cost": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 5.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.3
+     }
+    },
+    "tokens": {
+     "input": 14,
+     "output": 18068,
+     "cache_read": 0,
+     "cache_write": 47465,
+     "total": 65547
+    },
+    "minutes": 2.3,
+    "failovers": 0,
+    "finished": "2026-12-27T09:56:48+00:00",
+    "kind": "evening"
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "evening-2026-12-27-v2",
    "kind": "carousel",
    "title": "RBI forex reserves fell by $1.17 billion",
@@ -1313,116 +1421,6 @@
     "reader score 3 < 4",
     "desk: slide 6: Rewrite the dek to say that the US dollar is what softened, because 'a slight dip' can be read as a fall in gold."
    ]
-  },
-  {
-   "slug": "evening-2026-12-27-v3",
-   "kind": "carousel",
-   "title": "Stylam Industries will split each share into five",
-   "theme": "",
-   "audit": "PASS",
-   "slides": [
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v3/01.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v3/out/01.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v3/02.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v3/out/02.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v3/03.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v3/out/03.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v3/04.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v3/out/04.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v3/05.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v3/out/05.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v3/06.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v3/out/06.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v3/07.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v3/out/07.png"
-    },
-    {
-     "type": "image",
-     "src": "studio/previews/carousels/evening-2026-12-27-v3/08.jpg",
-     "full": "studio/carousels/evening-2026-12-27-v3/out/08.png"
-    }
-   ],
-   "caption": "Stylam Industries can give you more shares without giving you a bigger stake.",
-   "rendered": "2026-12-27T09:56:30Z",
-   "created": "2026-12-27T04:03:23Z",
-   "postDate": "2026-12-27",
-   "coverOptions": {
-    "poster": "evening-2026-12-27-v3-cover",
-    "chosen": "a",
-    "why": "The ribbon explains the split at a glance: five tails, one cloth. It moves naturally as a large piece of fabric, follows the editor's taste, and puts the words below the picture, away from the resting headline-on-top layout. Option c is the sturdier photographic alternative, but a sample fan needs a second look.",
-    "editor_pick": null,
-    "options": [
-     {
-      "id": "a",
-      "kind": "same-art",
-      "title": "One ribbon, five tails",
-      "idea": "A dancer swings one broad pink ribbon that divides into five equal tails. It is still one piece of cloth, just as a split gives more shares for the same stake.",
-      "beats": "The eye lands on the dancer's raised arm, follows the wide ribbon across the frame to its five tails, then drops to the claim and the dek.",
-      "src": "studio/posters/evening-2026-12-27-v3-cover/concepts/a.jpg",
-      "slides": []
-     },
-     {
-      "id": "c",
-      "kind": "wild",
-      "title": "One panel, five leaves",
-      "idea": "A real hand holds a sample fan of five identical pink decorative panels joined at one pivot. One block opens into five equal leaves, and nothing is added or lost.",
-      "beats": "The hand enters at the top right, the five long leaves spread down the right side, and the words hold the calm left column.",
-      "src": "studio/posters/evening-2026-12-27-v3-cover/concepts/c.jpg",
-      "slides": []
-     }
-    ]
-   },
-   "state": "needs-repair",
-   "issues": [
-    "fresh reader: slide 4: ‘holds nearly 1.98%’ — \"Nearly\" before a figure as exact as 1.98% left me unsure whether the stake is 1.98% or sl",
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it s"
-   ],
-   "cost": {
-    "session_pct": 5.0,
-    "weekly_pct": 0.0,
-    "account": "main",
-    "accounts": [
-     "main"
-    ],
-    "by_account": {
-     "main": {
-      "session_pct": 5.0,
-      "weekly_pct": 0.0,
-      "minutes": 2.3
-     }
-    },
-    "tokens": {
-     "input": 14,
-     "output": 18068,
-     "cache_read": 0,
-     "cache_write": 47465,
-     "total": 65547
-    },
-    "minutes": 2.3,
-    "failovers": 0,
-    "finished": "2026-12-27T09:56:48+00:00",
-    "kind": "evening"
-   }
   },
   {
    "slug": "evening-2026-12-27-v6",

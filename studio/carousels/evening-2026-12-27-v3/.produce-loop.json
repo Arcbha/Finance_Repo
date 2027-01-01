@@ -5,22 +5,19 @@
   "calls": [
     {
       "model": "seedance",
-      "seconds": 53.4,
-      "rc": 1
+      "seconds": 91.8,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/carousel.json": "3220b814cda7cb906726f5995ef89d258d1e9741e7abd3348968c9a7d8ccd08c"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/carousel.json": "e581880c55777f735903a371d3e22f64058dd7e46e61776ea0699fc479bbc084"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-27-v3-cover/loop.mp4": "e0ded99f2d1d869f43e384b7fd00ea336d99eef7c4572335fd8324ee4635fee3",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/audit.txt": "d459116fb0c10076613079890df651b71b99155d01bddc388c13ecc4649528ff",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/carousel.json": "3220b814cda7cb906726f5995ef89d258d1e9741e7abd3348968c9a7d8ccd08c"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2026-12-27-v3-cover/loop.mp4": "50493b63785f15a50498918559a1a5efda478b6b6de96f3a7152270f34048b5b",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/audit.txt": "304595547516282f66afd26c5aa72cc0421bc4eab90a3eebb2c3ddefdc7079d6",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/carousel.json": "e581880c55777f735903a371d3e22f64058dd7e46e61776ea0699fc479bbc084"
   },
-  "at": "2026-12-27T09:52:17+00:00",
-  "req": "build-20261227-143752-evening-2026-12-27-v3",
-  "attempt": "52088995524.1",
-  "needs_repair": [
-    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
-  ]
+  "at": "2027-01-01T05:58:16+00:00",
+  "req": "build-20270101-110041-evening-2026-12-27-v3",
+  "attempt": "53096906647.1"
 }

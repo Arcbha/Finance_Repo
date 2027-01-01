@@ -89,7 +89,10 @@
  "motion": {
   "engine": "seedance",
   "action": "The broad pink ribbon with its five joined tails swells gently and settles back where it hangs, in one slow, steady repeating wave.",
-  "still": "The dancer's body and hands, the plain background, the label, the claim and the dek stay still. The empty area at the bottom of the picture stays empty from the first second to the last: nothing rises, leans, swings or grows into it"
+  "still": "The dancer's body and hands, the plain background, the label, the claim and the dek stay still. The empty area at the bottom of the picture stays empty from the first second to the last: nothing rises, leans, swings or grows into it",
+  "free": true,
+  "review": "pass: The pink ribbon and its five strips ripple gently, while the woman, background and text stay still.",
+  "reviewed": "290dd83353161a0e"
  },
  "seedreamAsset": "studio/posters/evening-2026-12-27-v3-cover/assets/seedream/option-a.png",
  "chosenOption": "a"
