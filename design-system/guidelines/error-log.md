@@ -4205,6 +4205,11 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Rule: a word with a hyphen beside a figure ("Funds-2", "52-week", "FY2028-29") stays on one line on every composed slide (`compose.ONE_WORD`).
 - Check: engine/test_hyphen_line_break.py.
 
+## E-722 · 2027-01-01 · The recovery card changed with every new post on main
+- Symptom: two cards an hour apart, on the same engine, disagreed on six old builds, and four were called worse.
+- Cause: a replay lent each slide a picture from the newest posts on main. Five new posts had landed in between, so every old build got other pictures: one was too close to an older post, one left too little room round the cover's words.
+- Rule: every replay, and the dry run inside it, is lent pictures and portraits from one fixed set of finished posts at one commit (`replay_history.lend_pictures`). Rehearsals of new posts still use the newest. Moves on the first card after this are corrections, not recovery.
+- Check: engine/test_replay_of_its_day.py.
 ## E-720 · 2027-01-01 · The plan's cover line, which nobody prints, stopped two stories
 - Symptom: evening-2027-01-01-v5 stopped on "slide 1: explain bonds at first use" and a HOOK the map kept from the first answer; -v7 on "Customs duty is a tax on goods" as a standalone definition. Each bought a second plan answer first.
 - Cause: the cover call writes slide 1's words, yet the plan was held to body rules there, and two rules pulled against each other (explain the word; never define it).

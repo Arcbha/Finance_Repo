@@ -136,7 +136,7 @@ def collect():
 
 def fetch(rows):
     """the commits a shallow checkout has not got; the only step that needs the network"""
-    want = [c for c in dict.fromkeys(r["commit"] for r in rows if r["testable"]) if git("cat-file", "-e", c + "^{tree}").returncode]
+    want = [c for c in dict.fromkeys([PICTURES_AT, *(r["commit"] for r in rows if r["testable"])]) if git("cat-file", "-e", c + "^{tree}").returncode]
     for n in range(0, len(want), 20):
         git("fetch", "-q", "--depth=1", "origin", *want[n:n + 20])
     gone = [c for c in want if git("cat-file", "-e", c + "^{tree}").returncode]
@@ -225,6 +225,28 @@ def lend_cover(sb, slug):
             (sb / "studio" / home).mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / "studio/benchmarks/lent-cover" / name, sb / "studio" / home / name)
     return LENT
+
+
+# the pictures lent to every build, from finished posts as they stood on 1 January 2027
+PICTURES_AT = "53e4d3889fec8bd6f8aaa5ffa04e7678dfbc51ba"
+PICTURES_OF = ("evening-2026-12-25-v2", "evening-2026-12-26-v2", "evening-2026-12-26-v3", "evening-2026-12-27-v7",
+               "midday-2026-12-25-v4", "midday-2026-12-26-v2", "midday-2026-12-26-v6", "midday-2026-12-26-v7")
+COVERS_OF = ("evening-2026-12-27-v7", "midday-2026-12-26-v2", "midday-2026-12-26-v6")       # plain ones: painted leaves were read as lettering
+LEADER = "studio/carousels/premarket-2026-12-17/assets/leaders/ramdev-x4.png"
+
+
+def lend_pictures(into):
+    """which picture a slide was lent hung on how many posts main held: two cards of 1 January, one hour and five new posts apart on the same
+    engine, disagreed on six builds, and four were called worse (E-722). A dry run inside the replay finds the folder by the same variable"""
+    have = git("ls-tree", "-r", "--name-only", PICTURES_AT, *(f"studio/posters/{s}-cover/assets/seedream" for s in COVERS_OF),
+               *(f"studio/carousels/{s}/assets/seedream" for s in PICTURES_OF), LEADER).stdout.split()
+    want = [f for f in have if f == LEADER or f.endswith(".png") and "-x2" not in f and ("/carousels/" in f or "/option-" in f)]
+    r = git("archive", "--format=tar", PICTURES_AT, *want, text=False) if want else None
+    if not r or r.returncode:
+        raise SystemExit("the lent pictures could not be read: nothing was replayed")
+    with tarfile.open(fileobj=io.BytesIO(r.stdout)) as t:
+        t.extractall(into, filter="data")
+    os.environ["RM_LENT_PICTURES"] = str(into)
 
 
 def said(row):
@@ -351,9 +373,10 @@ def one(row, fast=False, keep=None):
     import edition_case as ec
     import rehearse as rh
     os.environ.update(REQ="history", GITHUB_RUN_ID="1", GITHUB_RUN_ATTEMPT="1")
+    work, studio, relay, first = Path(tempfile.mkdtemp(prefix="history-")), None, None, None
+    lend_pictures(work / "lent")
     with alone():
         slug, sb = row["slug"], rh.scratch(row["slug"], keep)
-    work, studio, relay, first = Path(tempfile.mkdtemp(prefix="history-")), None, None, None
     try:
         d = lay(row, sb)
         of_its_day(row, sb)

@@ -95,3 +95,44 @@ def test_the_lent_cover_plan_never_moves(tmp_path):
     finally:
         rh.relabel, rh.own_words = old, words
     assert [o["title"] for o in seen[0]["options"]] == [o["title"] for o in json.loads(want)["options"]] != []
+
+
+def test_the_lent_pictures_never_change_with_the_posts_on_main(tmp_path, monkeypatch):
+    """two cards an hour and five posts apart, on one engine, disagreed on six builds (E-722)"""
+    import rehearse as rh
+
+    def a_post(top, slug, *names):
+        for n in names:
+            f = top / "studio" / n.format(slug)
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(b"x")
+    cover, slide = "posters/{}-cover/assets/seedream/option-a.png", "carousels/{}/assets/seedream/s2.png"
+    sb, lent = tmp_path / "sb", tmp_path / "lent"
+    a_post(sb, "premarket-2026-12-30", cover, slide)
+    a_post(lent, "midday-2026-12-26-v7", cover, slide)
+    monkeypatch.setattr(rh, "git", lambda *a, **k: types.SimpleNamespace(stdout="\n".join(str(f.relative_to(sb)) for f in sorted(sb.rglob("*.png")))))
+    import seedance
+    import seedream
+    monkeypatch.setattr(seedream, "request_image", None)
+    monkeypatch.setattr(seedance, "generate", None)
+
+    def pool():
+        st = rh.Studio(sb, "x", {}, ([], ""))
+        st.close()
+        return [*st.covers, *st.slides]
+    monkeypatch.delenv("RM_LENT_PICTURES", raising=False)
+    first = pool()
+    a_post(sb, "premarket-2026-12-31", cover, slide)
+    assert len(pool()) == 4 and len(first) == 2                # a rehearsal still takes the newest posts' pictures
+    monkeypatch.setenv("RM_LENT_PICTURES", str(lent))
+    then = pool()
+    a_post(sb, "premarket-2027-01-01", cover, slide)
+    assert pool() == then == [lent / "studio" / x.format("midday-2026-12-26-v7") for x in (cover, slide)]
+
+    import edition_case
+    (sb / "engine").mkdir()
+    (sb / "engine/leaders.py").write_text("def record(slug, fetch=lambda *a: None):\n    pass\n\n\nif __name__ == \"__main__\":\n    pass\n")
+    monkeypatch.setattr(edition_case, "ROOT", sb)
+    edition_case.own_faces(sb)
+    told = (sb / "engine/leaders.py").read_text()
+    assert (lent / "studio" / slide.format("midday-2026-12-26-v7")).as_uri() in told and "premarket-20" not in told
