@@ -1,12 +1,12 @@
 {
  "slug": "premarket-2027-01-04",
  "kind": "premarket",
- "at": "2027-01-01T13:42+05:30",
+ "at": "2027-01-02T01:49+05:30",
  "model_calls": 0,
  "commit": {
-  "sha": "55e8905c",
-  "subject": "failure replay: 2027-01-01",
-  "date": "2027-01-01T07:52:19Z"
+  "sha": "7eaf4307",
+  "subject": "Merge claude/kick-20270102-005446 (scheduled run)",
+  "date": "2027-01-01T19:26:16Z"
  },
  "deployed": {
   "PR 4 · execution limits (Sol/Sonnet/Opus)": true,
@@ -160,7 +160,7 @@
    "balance": {
     "balance": {
      "currency": "USD",
-     "total": "6.21"
+     "total": "6.16"
     }
    },
    "ok": true,
@@ -184,13 +184,13 @@
   "model_calls": 0,
   "closes": {
    "Nifty 50": {
-    "close": "25291.70",
-    "change": "-0.07%",
+    "close": "25275.50",
+    "change": "-0.14%",
     "date": "2027-01-01"
    },
    "Sensex": {
-    "close": "82337.18",
-    "change": "+0.11%",
+    "close": "82228.83",
+    "change": "-0.02%",
     "date": "2027-01-01"
    }
   },

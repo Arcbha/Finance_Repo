@@ -1,8 +1,8 @@
-# Readiness · premarket-2027-01-04 · 2027-01-01T13:42+05:30
+# Readiness · premarket-2027-01-04 · 2027-01-02T01:49+05:30
 
 **optimised trial** · model calls for this report: 0
 
-Deployed: `55e8905c` failure replay: 2027-01-01 (2027-01-01T07:52:19Z)
+Deployed: `7eaf4307` Merge claude/kick-20270102-005446 (scheduled run) (2027-01-01T19:26:16Z)
 
 ## Deployed pieces
 - ✓ PR 4 · execution limits (Sol/Sonnet/Opus)
@@ -50,12 +50,12 @@ Deployed: `55e8905c` failure replay: 2027-01-01 (2027-01-01T07:52:19Z)
 - provider missing → waiting-provider (no Sol/Claude coordinator)
 
 ## Providers
-- DeepSeek: key on · balance 6.21 USD · ok
+- DeepSeek: key on · balance 6.16 USD · ok
 - Claude tokens: configured in build-now
 - Codex: {"login": true}
 
 ## Market data
-- session 2027-01-01 · mode observe · in: Nifty 50 25291.70 (-0.07%), Sensex 82337.18 (+0.11%)
+- session 2027-01-01 · mode observe · in: Nifty 50 25275.50 (-0.14%), Sensex 82228.83 (-0.02%)
 
 ## Limits
 - plan: ['sol', 'claude-sonnet'] ≤ 2 calls, ≤ 1 turns
