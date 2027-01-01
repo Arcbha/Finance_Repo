@@ -5,9 +5,13 @@ A trial is data in one folder, studio/creative-trials/, and nothing else in the 
 sameness register, usage ledger or Analytics. Nothing is rendered or bought here: `add` copies pictures that a finished run left behind.
 
   creative_trials.py add entry.json <folder>    entry: the trial in the form below; every "from" names a file in <folder>. Pictures become JPEG
+  creative_trials.py score scores.json          {slug: {copy, visual, reader}}: the two scorecards of a trial, never added up into one. A reader's score counts for the slides shown only when
+                                                its "read": {"render": ...} is their own mark; `current` is worked out here and never believed
+  creative_trials.py mark <slug>                the mark of the slides a trial shows now
   creative_trials.py check                      the promises: every file is there, nothing is oversized, no trial stands in the feed's own registers
 
 Contract (RM Inbox reads it): studio/schedule/README.md § Creative trials."""
+import hashlib
 import json
 import re
 import shutil
@@ -21,6 +25,9 @@ FEED = ("studio/previews/index.json", "studio/carousels/palettes.json", "studio/
         "studio/schedule/recurring.json", "studio/artwork/status.json")
 VERDICTS = {"loved", "fine", "wrong"}
 MAX = 5_000_000
+MARKS = {"good", "partial", "weak", "hold", "unknown"}
+COPY = ("Headline is clear", "Headline makes you swipe", "Why it matters to the reader", "Facts and figures", "How it works", "The other side", "Each slide adds something", "Ending")
+VISUAL = ("Cover idea fits this story", "Reads at grid size", "Could not be another story's cover", "Slide 2", "Inner pictures vary and teach", "Words and picture say one thing", "Saved artwork used")
 
 
 def rj(p, other=None):
@@ -65,6 +72,83 @@ def add(entry, folder, root=ROOT):
     print(f"{t['slug']}: {len(files(t))} files shown")
 
 
+def render(t, root=ROOT):
+    """a mark of the slides as they are shown: every file in its order. Another picture, another order or another word in a picture is another mark"""
+    h = hashlib.sha256()
+    for i, s in enumerate(t["slides"], 1):
+        at = root / BOX / str(s.get("src") or "")
+        h.update(f"{i} {s.get('type')} {hashlib.sha256(at.read_bytes()).hexdigest() if at.is_file() else 'missing'}\n".encode())
+    return h.hexdigest()
+
+
+def text(words):
+    """a mark of the words, slide by slide, where the entry brings them: [[line, ...] of slide 1, ...]"""
+    return hashlib.sha256(json.dumps([[" ".join(str(x).split()) for x in s] for s in words], ensure_ascii=False).encode()).hexdigest() if words else None
+
+
+def version(t, root=ROOT):
+    """which version the fresh reader read, worked out and never taken on trust: "this", "earlier" or "unknown". Nothing that proves it is unknown"""
+    r = ((t.get("scores") or {}).get("reader") or {}) if isinstance(t.get("scores"), dict) else {}
+    read = r.get("read") if isinstance(r, dict) else None
+    if not isinstance(read, dict) or not re.fullmatch(r"[0-9a-f]{64}", str(read.get("render") or "")) or r.get("score") is None:
+        return "unknown"
+    return "this" if read["render"] == render(t, root) and (not t.get("words") or read.get("text") == text(t["words"])) else "earlier"
+
+
+def number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def card_problems(t, root=None):
+    """words and pictures are judged apart: a good picture never lifts a weak line. Every mark names the slides it was read from; what nobody has looked at is "unknown"."""
+    s, out = t.get("scores"), []
+    if not isinstance(s, dict) or not s:
+        return ["no scorecards"]
+    for k, names in (("copy", COPY), ("visual", VISUAL)):
+        card = s.get(k) if isinstance(s.get(k), dict) else {}
+        rows = card.get("rows") if isinstance(card.get("rows"), list) else []
+        if not all(isinstance(r, dict) for r in rows) or tuple(r.get("what") for r in rows) != names or not card.get("by") or not card.get("about"):
+            out.append(f"its {k} scorecard is not whole")
+            continue
+        for r in rows:
+            n = r.get("slides") or []
+            if r.get("mark") not in MARKS or not isinstance(r.get("why"), str) or not r["why"].strip():
+                out.append(f"{k}, {r['what']}: no mark with its reason")
+            elif not isinstance(n, list) or (r["mark"] == "unknown") == bool(n) or not all(isinstance(x, int) and not isinstance(x, bool) and 1 <= x <= len(t["slides"]) for x in n):
+                out.append(f"{k}, {r['what']}: a mark names the slides it was read from, and unknown names none")
+    r = s.get("reader") if isinstance(s.get("reader"), dict) else {}
+    if not isinstance(r.get("note"), str) or not r["note"].strip() or r.get("version") not in ("this", "earlier", "unknown") or not isinstance(r.get("current"), bool):
+        out.append("its reader score does not say which version was read")
+    elif r["current"] != (r["version"] == "this") or root and r["version"] != version(t, root):
+        out.append(f"its reader score says “{r['version']}” and the slides shown say “{version(t, root) if root else 'another'}”: run `score` again")
+    if not number(r.get("of")) or not 1 <= r["of"] <= 10 or r.get("score") is not None and (not number(r["score"]) or not 0 <= r["score"] <= r["of"]):
+        out.append("its reader score is no number within its scale")
+    return out
+
+
+def bind(t, root=ROOT):
+    """`current` and `version` are worked out from the files, whatever the entry says"""
+    r = t["scores"].get("reader") if isinstance(t.get("scores"), dict) else None
+    if isinstance(r, dict):
+        r["version"] = version(t, root)
+        r["current"] = r["version"] == "this"
+
+
+def score(path, root=ROOT):
+    box, got = root / BOX, json.loads(Path(path).read_text())
+    index = rj(box / "index.json")
+    if gone := set(got) - {t["slug"] for t in index["trials"]}:
+        raise SystemExit(f"not a trial: {', '.join(sorted(gone))}")
+    for t in index["trials"]:
+        if t["slug"] in got:
+            t["scores"] = got[t["slug"]]
+            bind(t, root)
+            if bad := card_problems(t, root):
+                raise SystemExit(f"{t['slug']}: {'; '.join(bad)}")
+    (box / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
+    print(f"{len(got)} trials scored")
+
+
 def problems(root=ROOT):
     box, out = root / BOX, []
     index = rj(box / "index.json", {"version": 1, "trials": []})
@@ -72,6 +156,7 @@ def problems(root=ROOT):
         if gone := [k for k in MUST if k not in t]:
             out.append(f"{t.get('slug')}: no {', '.join(gone)}")
             continue
+        out += [f"{t['slug']}: {x}" for x in card_problems(t, root)]
         for f in files(t):
             at = root / f if f.startswith("bookmarks/") else box / f
             if not at.is_file() or not at.resolve().is_relative_to((root / ("bookmarks" if f.startswith("bookmarks/") else BOX)).resolve()):
@@ -95,6 +180,10 @@ def problems(root=ROOT):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["add"] and len(sys.argv) == 4:
         add(*sys.argv[2:4])
+    elif sys.argv[1:2] == ["score"] and len(sys.argv) == 3:
+        score(sys.argv[2])
+    elif sys.argv[1:2] == ["mark"] and len(sys.argv) == 3:
+        print(next(render(t) for t in rj(ROOT / BOX / "index.json")["trials"] if t["slug"] == sys.argv[2]))
     elif sys.argv[1:] == ["check"]:
         bad = problems()
         print("\n".join(f"✗ {x}" for x in bad) or "✓ creative trials: complete, and apart from the feed")
