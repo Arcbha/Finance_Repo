@@ -95,6 +95,25 @@ def hopeless(sb, slug, bad):
     return [b for b in bad if any(w.split(" · ")[0] == b.split(" · ")[0] for w in mine)]
 
 
+# the render's own copy check, for a run a lent picture ended before the render: after its mechanical fixes, as carousel.py does
+READ = ("import json,sys; sys.path.insert(0,'engine'); import preflight as p; p.fix(sys.argv[1]); f=p.check(sys.argv[1]) or {}; "
+        "print(json.dumps(p.copy_blockers({'Edition copy': f.get('Edition copy')})))")
+
+
+def settled(lines):
+    """the copy refusals the stages between here and the render leave as they are: slide 1 takes the picked cover's words, the rest is final (E-616)"""
+    return [x for x in lines if (n := re.match(r"Edition copy: slide (\d+):", x)) and int(n.group(1)) > 1]
+
+
+def unread_words(sb, slug, env):
+    """what the render would refuse in the words, when the dry run could not get that far. Free, about a second; a check that breaks says nothing"""
+    r = subprocess.run([sys.executable, "-c", READ, slug], cwd=sb, env=env, capture_output=True, text=True)
+    try:
+        return ["preflight (copy): " + x for x in settled(json.loads(r.stdout.strip().splitlines()[-1]))]
+    except (ValueError, IndexError):
+        return []
+
+
 def run(slug, keep=None, edit=None):
     """→ (exit code, [lines], seconds); STOPS holds the lines nothing later mends; edit(folder) may change the scratch copy first (to prove a fault is caught)"""
     t0 = time.time()
@@ -122,8 +141,9 @@ def run(slug, keep=None, edit=None):
                 without_options(sb, slug)
             if r.returncode and st.name != "render":
                 said = rehearse.lines_of(sb, slug, st.name, r.stdout + r.stderr)[-4:]
-                STOPS.extend(x for x in said if WORDS.search(x))
-                return (1 if STOPS else 2), [f"{st.name}: {x}" for x in said], time.time() - t0
+                words = unread_words(sb, slug, env)
+                STOPS.extend([x for x in said if WORDS.search(x)] + words)
+                return (1 if STOPS else 2), [f"{st.name}: {x}" for x in said] + words, time.time() - t0
         audit = sb / "studio/carousels" / slug / "audit.txt"
         if not audit.is_file():
             said = rehearse.lines_of(sb, slug, "render", r.stdout + r.stderr)[-6:]

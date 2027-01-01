@@ -4173,3 +4173,25 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: a rehearsal of evening-2026-12-27-v6 failed its review on "hanging brass bell", "queue of office workers" and an airliner, none of them in the post.
 - Cause: E-336 taught `concepts()` that "top band" names a place; `anchor()` still read it as a ribbon, so every post with a real ribbon took those pictures in.
 - Rule: both read the phrase the same way (`sameness.anchor`). Saved links fall away by themselves.
+## E-638 · 2027-01-01 · Slide 2 was never compared beside a moving cover
+- Symptom: "Composition echo" passed posts whose slide 2 repeated an earlier post's page (found by Account 2; E-616 to E-637 and E-639 on are used on its trial branch).
+- Cause: `sameness.echo` dropped the first picture as the cover. A moving cover has no 01.png, so slide 2 was dropped: 67 of 109 saved posts.
+- Rule: the cover is known by its number, not by its place in the list. Ten of the 67 posts cross a limit they did not cross before.
+- Check: engine/test_sameness_names.py.
+## E-616 · 2026-12-27 · A dry run ended by a stand-in picture never read the words
+- Symptom: premarket-2026-12-17-v2: the dry run stopped in `art` because a lent picture was too small, said "not finished" and let the post go on; the render, after the pictures, refuses the words of slides 3, 4 and 6. Six of 35 saved dry runs ended before the render. The recovery card called this build recovered or not by which picture it was lent.
+- Cause: the copy check runs inside the render, so a run that ends in `options` or `art` never reaches it.
+- Rule: a dry run that ends before the render still runs the render's Edition copy check, after its mechanical fixes, on slides 2 onwards (`dry_run.unread_words`). Slide 1 and the follow fields are left out: later stages write them.
+- Check: engine/test_dry_run_picture.py.
+
+## E-617 · 2026-12-27 · "Peak XV" was rewritten as "Peak xv"
+- Symptom: the free fixes before the render took the numeral in the investor's name down to small letters.
+- Cause: `carousel.CAPS_OK` knew Roman numerals only up to IX (E-555).
+- Rule: numerals from XI to XIX are no shouted words either.
+- Check: engine/test_dry_run_picture.py.
+
+## E-618 · 2027-01-01 · Replays side by side threw away each other's copy
+- Symptom: two replays on the card of 31 December broke on "unable to write new index file", after E-602 had blamed a full disk and made room. 89 GB was free.
+- Cause: every scratch copy was a folder called "repo". Git files copies by that name and gives a freed one out again, so one run's tidying removed the entry another run had just been given. Six workers side by side lost 58 of 360 copies this way, 35 of them with this very message.
+- Rule: each copy has its own name, and one process at a time tidies the list and adds to it (`rehearse.new_copy`): 0 of 360 lost. This replaces the cause given in E-602.
+- Check: engine/test_copies_side_by_side.py.

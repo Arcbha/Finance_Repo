@@ -82,6 +82,7 @@ Work from an up-to-date checkout of main.
    `... verify <ID> --result pass|fail --main-commit <sha> --evidence "<what you ran and saw>"`. If it comes back later: `... reopen <ID> …`.
 
 Never edit `decisions/` or push by hand. The tool refuses a repeat, a stale update, a file outside your folders and anything private.
+A longer shared report may lie beside the folders as `learnings/<name>.md`. It is scanned like everything else, but it is no finding: nobody here is told about it.
 
 ## The repository is public
 

@@ -34,6 +34,7 @@ Any edition: the slug only needs carousel.json with written slide words, notes.m
 """
 import argparse
 import base64
+import fcntl
 import hashlib
 import itertools
 import json
@@ -64,24 +65,39 @@ SPEC_KEYS = ("slides", "structure", "caption", "picks", "plannedBy")
 POST_FILES = ("notes.md", "facts.json", "facts.md", "sources.json", "gift-nifty.json", "market-gate.json", "market-evidence.json")
 
 
-def git(*a, cwd=ROOT, **k):
-    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, **k)
+def git(*a, cwd=None, **k):
+    return subprocess.run(["git", *a], cwd=cwd or ROOT, capture_output=True, text=True, **k)
+
+
+def new_copy(keep=None):
+    """an empty worktree at a name no other copy has → its path. Every copy was once called "repo": git files them under that name and gives a
+    freed one out again, so one run's `prune` threw away the entry another run had just been given ("unable to write new index file", E-618).
+    One process at a time prunes and adds; the lock lies in the git folder all copies share, so a dry run inside a replay waits for it too"""
+    if keep:
+        sb = Path(keep)
+    else:
+        top = Path(tempfile.mkdtemp(prefix="rehearse-"))
+        sb = top / top.name
+    common = git("rev-parse", "--git-common-dir").stdout.strip()
+    with open((ROOT / common if common else Path(tempfile.gettempdir())) / "rm-copies.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if sb.exists():
+            git("worktree", "remove", "--force", str(sb))
+            shutil.rmtree(sb, ignore_errors=True)
+        git("worktree", "prune")
+        for wait in (1, 3, 9, 0):              # git's own lock: with four replays side by side the free check broke on it, let the post
+            r = git("worktree", "add", "-q", "--detach", "--no-checkout", str(sb), "HEAD")       # through, and an old build changed its
+            if not r.returncode or not wait:                                                    # result card by card (E-465)
+                break
+            time.sleep(wait)
+    if r.returncode:
+        raise SystemExit("no scratch copy: " + r.stderr.strip()[-300:])
+    return sb
 
 
 def scratch(slug, keep=None, photo=True):
     """a worktree without the old posts' pictures, plus this checkout's uncommitted engine changes (3 s instead of minutes)"""
-    sb = Path(keep) if keep else Path(tempfile.mkdtemp(prefix="rehearse-")) / "repo"
-    if sb.exists():
-        git("worktree", "remove", "--force", str(sb))
-        shutil.rmtree(sb, ignore_errors=True)
-    git("worktree", "prune")
-    for wait in (1, 3, 9, 0):                  # git keeps one lock for its list of copies: with four replays side by side the free check broke
-        r = git("worktree", "add", "-q", "--detach", "--no-checkout", str(sb), "HEAD")       # on it, let the post through, and an old
-        if not r.returncode or not wait:                                                    # build changed its result card by card (E-465)
-            break
-        time.sleep(wait)
-    if r.returncode:
-        raise SystemExit("no scratch copy: " + r.stderr.strip()[-300:])
+    sb = new_copy(keep)
     posts = [p.split("/")[2] for p in git("ls-files", "studio/carousels/*/carousel.json").stdout.split()]
     dated = sorted((p for p in posts if re.search(r"\d{4}-\d{2}-\d{2}", p)), key=lambda p: re.search(r"\d{4}-\d{2}-\d{2}", p).group(0))
     rules = ["/*"] + [f"!/studio/{h}/**/*.{x}" for h in HEAVY for x in MEDIA]
