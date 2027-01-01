@@ -22,10 +22,16 @@ def figures(line):
 FROM_TO = re.compile(r"(?i)\bfrom\s+(?:(?:US\$|\$|₹|Rs\.?\s?)?\d[\d,.]*[^.;]{0,60}?)\s+to\s+((?:US\$|\$|₹|Rs\.?\s?)?\d[\d,]*(?:\.\d+)?(?:\s*(?:%|per cent|points?\b|lakh crore\b|crore\b|lakh\b|bps\b))?)")
 
 
+# a table row, "$15 or more · 45% · from 50%": its new rate stays under a headline that gives it, or the row reads as if 50% were the new one
+# (evening-2027-01-01-v7, the desk and the reader both asked for it back, E-724)
+ROW_CHANGE = re.compile(r"(?i)^(?:\S+ ){1,6}?(\d[\d,.]*\s?%) from \d[\d,.]*\s?%$")
+
+
 def reached(line):
     """the figures a "from X to Y" arrives at: Y needs its X beside it, so it may stand under a headline that gives Y alone. Cut to
     "rose from 27 crore in September 2026", the reader asked what it rose to (midday-2026-12-20-v3, E-405)"""
-    return {k for m in FROM_TO.finditer(str(line)) for k in figures(m[1])}
+    row = ROW_CHANGE.match(str(line).strip())
+    return {k for m in FROM_TO.finditer(str(line)) for k in figures(m[1])} | (set(figures(row[1])) if row else set())
 
 
 def copy_issues(lines):

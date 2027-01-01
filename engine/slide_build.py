@@ -1276,11 +1276,6 @@ def heading_echo(s):
     top = {k for f in ("heading", "dek") for k in editorial.figures(" ".join(str(s.get(f) or "").replace("*", "").split()))}
     out, kept = [], []
     rows = s.get("rows") if s.get("block") == "rows" and isinstance(s.get("rows"), list) else []
-    for r in rows:                              # "At $15 or more · 45% · from 50%" under "… gets 45% duty": the rate stands above, the change stays (E-723)
-        if isinstance(r, dict) and re.fullmatch(r"(?i)(?:from|up from|down from) \S*\d\S*", str(r.get("change") or "").strip()) \
-                and (vs := set(editorial.figures(str(r.get("value") or "")))) and vs <= top and not top & set(editorial.figures(str(r["change"]))):
-            out.append(f"row “{r.get('name')} {r['value']}” → {r['change']}")
-            r["value"] = r.pop("change").strip()
     for r in [r for r in rows if isinstance(r, dict) and not r.get("change") and top & set(editorial.figures(str(r.get("value") or "")))]:
         # a row with another figure keeps that one, and the last amount of a table and a step of a scale ("Up to ₹2.5 lakh · 85%") never go: "6.7 trillion rupees ($72.6 billion)" left
         # with its row, and "Certificates · maturing" and "Paying · bank treasuries" were printed alone (evening-2026-12-21-v5)

@@ -58,17 +58,7 @@
    "blockFixed": true,
    "heading": "India cuts select spirits duty to 71.1%",
    "dek": "Importers of eligible Scotch, blended whisky and gin pay less tax than before. The new rate combines a basic import tax and a farm levy.",
-   "block": "rows",
-   "rows": [
-    {
-     "name": "Previous combined duty",
-     "value": "75%"
-    },
-    {
-     "name": "Agreement",
-     "value": "India–UK trade deal"
-    }
-   ],
+   "block": "para",
    "art": "Whisky and gin bottles on a warehouse shelf, label side turned away, soft side light raking across glass, dark warehouse ground, shallow depth of field, three-quarter view, held back for text space on the right. No readable text, no numbers, no names, no logos.",
    "motif": "one small dot, the post's recurring mark",
    "kicker": "Spirits duty",
@@ -89,7 +79,11 @@
     "wmBg": "#FBFAFC",
     "swipeBg": "#FBFAFC"
    },
-   "chromeBy": "engine-pixels"
+   "chromeBy": "engine-pixels",
+   "copy": [
+    "It was 75% of the import value before.",
+    "The cut comes under the India–UK trade deal."
+   ]
   },
   {
    "type": "clip",
@@ -177,7 +171,7 @@
    "medium": "photo",
    "lockedCopy": {
     "heading": "Eligible British cars get 40% duty within quota",
-    "dek": "A quota caps how many cars get the lower tax. The rate covers engines up to 1,500 cc and some mid-sized cars."
+    "dek": "A quota caps how many cars qualify: engines up to 1,500 cc and some mid-sized cars."
    },
    "blockFixed": true,
    "kicker": "Car duty",
@@ -185,18 +179,8 @@
    "motif": "one small dot, the post's recurring mark",
    "builtBy": "slide_build",
    "heading": "Eligible British cars get 40% duty within quota",
-   "dek": "A quota caps how many cars get the lower tax. The rate covers engines up to 1,500 cc and some mid-sized cars.",
-   "block": "rows",
-   "rows": [
-    {
-     "name": "Earlier combined duty",
-     "value": "50%"
-    },
-    {
-     "name": "Cap",
-     "value": "6,000 per category"
-    }
-   ],
+   "dek": "A quota caps how many cars qualify: engines up to 1,500 cc and some mid-sized cars.",
+   "block": "para",
    "palette": {
     "ground": "#E3F0FA",
     "accent": "#17458F"
@@ -213,7 +197,10 @@
     "wmBg": "#E3F0FA",
     "swipeBg": "#E3F0FA"
    },
-   "chromeBy": "engine-pixels"
+   "chromeBy": "engine-pixels",
+   "copy": [
+    "The duty falls from 50% of a car's value. Each group gets 6,000 cars."
+   ]
   },
   {
    "type": "clip",
@@ -240,18 +227,7 @@
    "blockFixed": true,
    "heading": "Eligible Australian wine from $15 gets 45% duty",
    "dek": "The India–Australia trade deal sets the duty by the price of a 750 ml bottle.",
-   "block": "rows",
-   "rows": [
-    {
-     "name": "$5 to under $15",
-     "value": "70%",
-     "change": "from 75%"
-    },
-    {
-     "name": "$15 or more",
-     "value": "from 50%"
-    }
-   ],
+   "block": "para",
    "art": "Wine bottles in a shop rack with three blank hanging tags beneath, labels turned away, warm shop light, dark shelf ground, close three-quarter view, three bottles in focus. No readable text, no numbers, no names, no logos.",
    "motif": "one small dot, the post's recurring mark",
    "kicker": "Wine duty",
@@ -272,7 +248,11 @@
     "wmBg": "#FCE4EC",
     "swipeBg": "#FCE4EC"
    },
-   "chromeBy": "engine-pixels"
+   "chromeBy": "engine-pixels",
+   "copy": [
+    "At that price, duty falls from 50% of the bottle's value.",
+    "From $5 to under $15, it falls to 70% of the value from 75%."
+   ]
   },
   {
    "type": "clip",
@@ -294,7 +274,7 @@
    "medium": "archive",
    "lockedCopy": {
     "heading": "British petrol and diesel car quota reaches 24,500",
-    "dek": "This is the cap for the second year of the India–UK trade deal. Only cars within it get the lower duty."
+    "dek": "The second year of the India–UK trade deal allows this many. The total covers every petrol and diesel car size."
    },
    "blockFixed": true,
    "kicker": "Car quota",
@@ -302,10 +282,11 @@
    "motif": "one small dot, the post's recurring mark",
    "builtBy": "slide_build",
    "heading": "British petrol and diesel car quota reaches 24,500",
-   "dek": "This is the cap for the second year of the India–UK trade deal. Only cars within it get the lower duty.",
+   "dek": "The second year of the India–UK trade deal allows this many. The total covers every petrol and diesel car size.",
    "block": "para",
    "copy": [
-    "In the deal's first year, the cap was 20,000 cars."
+    "The total was 20,000 cars in the first year.",
+    "Each car size has its own smaller cap within it."
    ],
    "palette": {
     "ground": "#E3F0FA",
@@ -334,7 +315,7 @@
    "dek": "Only certified honey valued at $30 per kg or more qualifies.",
    "block": "para",
    "copy": [
-    "Buyers may see a lower landed cost on certified jars."
+    "The rate was 51% before this round of cuts under the India–New Zealand trade deal."
    ],
    "picture": {
     "subject": "A jar of dark honey on a wooden board with a honey dipper",
@@ -378,21 +359,21 @@
   },
   {
    "type": "end",
-   "line": "Follow The Rupee Magazine for where import tax savings go.",
+   "line": "Follow The Rupee Magazine for the next round of duty cuts.",
    "component": "CTA",
    "cite": "F11",
    "who": "Importers of eligible Scotch, blended whisky and gin",
    "whoTold": true,
-   "dek": "Certified Manuka honey importers pay less duty on qualifying shipments.",
+   "dek": "You’ll see which imports cost less to bring in, and which trade deal is behind it.",
    "picture": {
     "subject": "An unlabelled honey jar at a shop checkout",
     "kind": "place",
     "why": "Brings the story back to the price paid at the shop."
    },
-   "heading": "Follow The Rupee Magazine for where import tax savings go.",
+   "heading": "Follow The Rupee Magazine for the next round of duty cuts.",
    "fact": "F11 | The duty on certified Manuka honey valued at $30 per kg or more will decline to 42% from 51% from 1 January 2027. | Importers and buyers of New Zealand Manuka honey | S01 | — | OK · values 01 1 11 2027 30 42% 51%",
    "follow": true,
-   "cta": "Certified Manuka honey importers pay less duty on qualifying shipments.",
+   "cta": "You’ll see which imports cost less to bring in, and which trade deal is behind it.",
    "layout": "stack-bottom",
    "medium": "collage",
    "palette": {

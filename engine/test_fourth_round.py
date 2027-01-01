@@ -66,12 +66,23 @@ def test_a_starting_rate_is_no_figure_told_twice():
     assert editorial.post_repeat_issues([cars, (5, ["The old rate was 50%"])])
 
 
-def test_a_row_under_its_own_headline_keeps_the_change():
-    import slide_build
-    s = {"block": "rows", "heading": "Eligible Australian wine from $15 gets 45% duty", "rows": [
-        {"name": "$5 to under $15", "value": "70%", "change": "from 75%"}, {"name": "At $15 or more", "value": "45%", "change": "from 50%"}]}
+def test_a_row_under_its_own_headline_keeps_its_new_rate():
+    """E-724: "$15 or more · from 50%" read as if 50% were the new duty"""
+    import editorial, slide_build
+    head = "Eligible Australian wine from $15 gets 45% duty"
+    s = {"block": "rows", "heading": head, "rows": [
+        {"name": "$5 to under $15", "value": "70%", "change": "from 75%"}, {"name": "$15 or more", "value": "45%", "change": "from 50%"}]}
     slide_build.heading_echo(s)
-    assert s["rows"][1] == {"name": "At $15 or more", "value": "from 50%"} and s["rows"][0]["value"] == "70%"
+    assert s["rows"][1] == {"name": "$15 or more", "value": "45%", "change": "from 50%"}
+    assert editorial.copy_issues([head, "$15 or more 45% from 50%"]) == []
+    assert editorial.copy_issues([head, "Importers of the wine now pay 45% at the border"])
+
+
+def test_a_sunset_sky_is_no_sun_disc():
+    """E-724: stone steps at sunset stopped a post its reader, desk and freshness reviewer were done with"""
+    import sameness
+    assert not sameness.is_of("sun disc on a horizon", "stepped stone mound with a summit marker under sunset sky, top band")
+    assert sameness.is_of("sun disc on a horizon", "red sun disc behind figures") and sameness.is_of("sun disc on a horizon", "sunburst rays behind headline")
 
 
 def test_a_trade_deals_name_is_nobodys_phrase():
