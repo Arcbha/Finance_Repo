@@ -2060,6 +2060,16 @@
    "cause": "FAIL coordinator premarket-2026-12-31: 2 call(s), 1 problem(s) left — fix these lines only:; ✗ slide 6: copy: “The Hang Seng Biotech Index rose 2.7% from last year’s close.” counts 2.7% from a year . Finished stages are saved; Retry goes on from here.",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20270101-070252-premarket-2027-01-01",
+   "slug": "premarket-2027-01-01",
+   "at": "2027-01-01T07:13:41+05:30",
+   "stage": "plan",
+   "commit": "295bbde45f7a959ebc4ae69ba2eaccb6f593fdb5",
+   "cause": "FAIL coordinator premarket-2027-01-01: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ slide 4: 40 words on the slide (≤ 38) — shorten the dek or the items; ✗ slide 7: 39 words on the slide . Finished stages are saved; Retry goes on from here.",
+   "outage": false,
+   "testable": true
   }
  ]
 }
