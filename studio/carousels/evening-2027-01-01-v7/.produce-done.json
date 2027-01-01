@@ -1,10 +1,22 @@
 {
-  "status": "running",
+  "step": "done",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 1.6,
+      "rc": 0
+    }
+  ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/audit.txt": "2a0cae7a335c877cdb90b0f87e4b8d8c3e4823dbb3409d2bbfada1c41076c2f8",
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/desk.md": "17ce3d52e95344a4b7759bcaf182496ced805480461d78e73d9da93db517fda0"
   },
-  "at": "2027-01-01T14:20:38+00:00",
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/jobs/evening-2027-01-01-v7.json": "c8e155468d6b7a6a7cbf860d58480e5355fd0015dda27f05642a3ca2d80b2479"
+  },
+  "at": "2027-01-01T14:20:40+00:00",
   "req": "build-20270101-192920-evening-2027-01-01-v7",
   "attempt": "53150004917.1"
 }
