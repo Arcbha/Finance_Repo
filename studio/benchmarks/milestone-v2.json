@@ -27,7 +27,12 @@
   "evening-2027-01-01-v3",
   "evening-2027-01-01-v5",
   "evening-2027-01-01-v6",
-  "evening-2027-01-01-v7"
+  "evening-2027-01-01-v7",
+  "evening-2027-01-02-v2",
+  "evening-2027-01-02-v3",
+  "evening-2027-01-02-v4",
+  "evening-2027-01-02-v5",
+  "evening-2027-01-02-v9"
  ],
  "titles": {
   "evening-2026-12-24-v5": "Index fund outflows",
@@ -46,7 +51,12 @@
   "evening-2027-01-01-v3": "Sebi overhauls SME IPO rules",
   "evening-2027-01-01-v5": "Indian bonds' worst year since 2022",
   "evening-2027-01-01-v6": "Nifty ends its ten-year winning streak",
-  "evening-2027-01-01-v7": "Cars, whisky and wine get cheaper under three trade pacts"
+  "evening-2027-01-01-v7": "Cars, whisky and wine get cheaper under three trade pacts",
+  "evening-2027-01-02-v2": "Rupee starts 2027 on the back foot",
+  "evening-2027-01-02-v3": "US Treasury selloff drags Indian bonds down",
+  "evening-2027-01-02-v4": "IRCON venture wins a Gujarat metro order",
+  "evening-2027-01-02-v5": "Sebi clears two IPOs",
+  "evening-2027-01-02-v9": "Syncom shares jump after a losing streak"
  },
  "links": {
   "midday-2026-12-26-v5": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-calendar-3-public-issues-worth-rs-1015-crore-to-open-for-subscription-next-week/articleshow/137053746.cms",
@@ -63,7 +73,12 @@
   "evening-2027-01-01-v3": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-overhauls-sme-ipo-framework-minimum-application-size-cut-to-rs-1-lakh/articleshow/137199366.cms",
   "evening-2027-01-01-v5": "https://economictimes.indiatimes.com/markets/bonds/indian-bonds-suffer-worst-year-since-2022-on-oil-shock-rate-hikes/articleshow/137201377.cms",
   "evening-2027-01-01-v6": "https://www.livemint.com/market/stock-market-news/indian-stock-market-ends-decade-long-winning-streak-in-2026-why-nifty-50-sensex-failed-to-extend-rally-into-11th-year-11798715731591.html",
-  "evening-2027-01-01-v7": "https://www.livemint.com/economy/scheduled-tariff-concessions-under-uk-australia-and-nz-trade-pacts-take-effect-from-january-1-alcohol-cars-in-focus-11798728180475.html"
+  "evening-2027-01-01-v7": "https://www.livemint.com/economy/scheduled-tariff-concessions-under-uk-australia-and-nz-trade-pacts-take-effect-from-january-1-alcohol-cars-in-focus-11798728180475.html",
+  "evening-2027-01-02-v2": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-starts-2027-on-the-defensive-slips-on-oil-and-dollar-worries/articleshow/137222567.cms",
+  "evening-2027-01-02-v3": "https://economictimes.indiatimes.com/markets/bonds/us-treasury-selloff-drags-india-bonds-to-2-month-low/articleshow/137224571.cms",
+  "evening-2027-01-02-v4": "https://www.livemint.com/market/stock-market-news/ircon-international-shares-to-be-in-focus-as-jv-bags-rs-920-crore-gujarat-metro-order-stock-down-71-from-peak-11798810682808.html",
+  "evening-2027-01-02-v5": "https://www.livemint.com/market/stock-market-news/upcoming-ipos-in-2027-royal-chain-shreejikrupa-project-get-sebi-nod-to-raise-rs-1-500-cr-key-details-of-both-issues-11798813955925.html",
+  "evening-2027-01-02-v9": "https://www.livemint.com/market/stock-market-news/syncom-formulations-india-shares-jump-10-after-two-day-losing-streak-whats-driving-the-pharma-stock-higher-11798794792806.html"
  },
  "moved": {
   "evening-2026-12-26-v2": "midday-2026-12-26-v8"
@@ -88,6 +103,16 @@
    "evening-2027-01-01-v5",
    "evening-2027-01-01-v6",
    "evening-2027-01-01-v7"
+  ],
+  "rule": "free rehearsal, then one paid build each on the same unchanged main; no engine merges while they run"
+ },
+ "batch4": {
+  "posts": [
+   "evening-2027-01-02-v2",
+   "evening-2027-01-02-v3",
+   "evening-2027-01-02-v4",
+   "evening-2027-01-02-v5",
+   "evening-2027-01-02-v9"
   ],
   "rule": "free rehearsal, then one paid build each on the same unchanged main; no engine merges while they run"
  }
