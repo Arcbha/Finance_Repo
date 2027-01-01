@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T12:40:07+00:00",
+ "at": "2027-01-01T13:30:35+00:00",
  "name": "Five fresh carousels",
  "opened": "2026-12-26T12:22:04+05:30",
  "opening_story": "evening-2026-12-24-v5",
@@ -23,10 +23,10 @@
  },
  "all": {
   "stories": 17,
-  "certified": 12,
-  "attempts": 59,
-  "tokens_per_post": 156973,
-  "usd_per_post": 0.2576,
+  "certified": 13,
+  "attempts": 60,
+  "tokens_per_post": 146617,
+  "usd_per_post": 0.2378,
   "reader_lowest": 2,
   "repeats": 0
  },
@@ -188,13 +188,13 @@
   {
    "slug": "evening-2027-01-01-v5",
    "title": "Indian bonds' worst year since 2022",
-   "state": "failed",
-   "attempts": 3,
-   "tokens": 103747,
+   "state": "certified",
+   "attempts": 4,
+   "tokens": 126088,
    "usd": 0.2231,
-   "reader": 3,
+   "reader": 5,
    "repeats": 0,
-   "why": "guess which quarter is meant (October to December 2026 or the Indian financial ye; reader score 3 < 4; resting elements used: sun d review done needs-repair (fresh reader only): slide 4: ‘The final-qu"
+   "why": ""
   },
   {
    "slug": "evening-2027-01-01-v6",
@@ -210,13 +210,13 @@
   {
    "slug": "evening-2027-01-01-v7",
    "title": "Cars, whisky and wine get cheaper under three trade pacts",
-   "state": "failed",
+   "state": "queued",
    "attempts": 3,
    "tokens": 94089,
    "usd": 0.2065,
    "reader": 3,
    "repeats": 0,
-   "why": "whether it is about prices, company profits or something else. [repair taken back, it opened: ✗ Follow slide] copy: slide 8: the closing promises what slide 7 already told (Lower duty on certified Man"
+   "why": ""
   }
  ]
 }
