@@ -2070,6 +2070,36 @@
    "cause": "FAIL coordinator premarket-2027-01-01: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ slide 4: 40 words on the slide (≤ 38) — shorten the dek or the items; ✗ slide 7: 39 words on the slide . Finished stages are saved; Retry goes on from here.",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20270101-120412-evening-2027-01-01-v3",
+   "slug": "evening-2027-01-01-v3",
+   "at": "2027-01-01T12:34:35+05:30",
+   "stage": "slides",
+   "commit": "d697f104d76045ff3d7150026ba1c47f0894c1b1",
+   "cause": "slide 7 as written: {\"kicker\": \"Effecting dates\", \"heading\": \"Sebi phases in checks on IPO money\", \"dek\": \"Watch the start dates to know which rules apply to an offer.\", \"rows\": [{\"name\": \"Issue-proce",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-120413-evening-2027-01-01-v5",
+   "slug": "evening-2027-01-01-v5",
+   "at": "2027-01-01T12:40:54+05:30",
+   "stage": "plan",
+   "commit": "b1d17831a1f4a0bdc5f88a456f1a0c6324bd3c45",
+   "cause": "✗ Edition copy: slide 1: explain bonds at first use; ✗ Script rulebook: rulebook: the `HOOK` sentence isn't in the narration word for word: “How far did yields rise as RBI tightened?”; FLAG regression",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20270101-120415-evening-2027-01-01-v7",
+   "slug": "evening-2027-01-01-v7",
+   "at": "2027-01-01T13:07:33+05:30",
+   "stage": "plan",
+   "commit": "560529a38bf5633e376bfd027f32f7b2bd26b283",
+   "cause": "✗ slide 1: ‘Customs duty is a tax on goods brought into a country.’ is a standalone definition — explain customs duty by what it did in this story, or write the plain words instead; ✗ house style: dee",
+   "outage": false,
+   "testable": true
   }
  ]
 }
