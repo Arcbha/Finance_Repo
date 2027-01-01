@@ -181,3 +181,51 @@ def test_vote_diagram_ignores_offer_order(tmp_path,cap):
         page = told_pages.make(job,2,slides,COLOR,tmp_path)
         assert f'data-ceiling="{cap}"' in page["html"]
         assert f"Up to {cap}%" in page["labels"]
+
+
+@pytest.mark.parametrize("figure,condition,bad", [
+    ("62.0%", "if approved", True),
+    ("62.00 per cent", "if no shares are tendered", False),
+    ("71.420 percent", "if nobody sells", True),
+    ("71.420%", "if all shares are tendered", False),
+])
+def test_final_copy_rechecks_untouched_fields(monkeypatch, figure, condition, bad):
+    import deal_words
+    import slide_build
+    monkeypatch.setattr(deal_words, "on", lambda slug: slug == "trial")
+    monkeypatch.setattr(deal_words, "articles", lambda slug: [])
+    monkeypatch.setattr(deal_words, "by_source", lambda slug: {})
+    claim = f"Zen could own {figure} {condition}."
+    for field in ("title", "cta"):
+        slide = {field: claim, "cite": "F1"}
+        slides = [slide, {}] if field == "title" else [{}, dict(slide, type="end")]
+        for slug in ("trial", "off"):
+            status = slide_build.final_copy_status(slug, {"slides": slides}, {"F1": PACK[0]})
+            assert status == (3 if bad and slug == "trial" else 0)
+
+
+def test_no_open_slides_and_late_repair_recheck_locked_claims(monkeypatch, tmp_path):
+    import deal_words
+    import fact_pack
+    import slide_build as builder
+    pack = {"F1": PACK[0]}
+    spec = {"slides": [{"type": "cover", "title": "Zen could own 62.00% if approved.", "cite": "F1"},
+                       {"type": "end", "line": "Follow The Rupee Magazine"}]}
+    monkeypatch.setattr(deal_words, "on", lambda slug: True)
+    monkeypatch.setattr(deal_words, "articles", lambda slug: [])
+    monkeypatch.setattr(deal_words, "by_source", lambda slug: {})
+    monkeypatch.setattr(fact_pack, "source_texts", lambda slug: {})
+    monkeypatch.setattr(builder, "folder", lambda slug: tmp_path)
+    monkeypatch.setattr(builder, "load", lambda slug: spec)
+    monkeypatch.setattr(builder, "facts", lambda slug: pack)
+    monkeypatch.setattr(builder, "layouts", lambda: [])
+    monkeypatch.setattr(builder, "put_right", lambda *args: [])
+    monkeypatch.setattr(builder, "check_all", lambda *args: {})
+    (tmp_path / "out").mkdir()
+    (tmp_path / "out" / "existing.png").touch()
+    def no_writer(*args, **kwargs):
+        pytest.fail("an audit must not request a rewrite")
+    for condition, expected in [("if approved", 3), ("if nobody sells", 0), ("if everyone sells", 3)]:
+        spec["slides"][0]["title"] = f"Zen could own 62.00% {condition}."
+        assert builder.plan("trial", nums=[2], ask_fn=no_writer) == expected
+        assert builder.written_before("trial", [2], pack, [], no_writer) == expected

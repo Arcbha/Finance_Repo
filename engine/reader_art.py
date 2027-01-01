@@ -7,6 +7,10 @@ def tender_issues(slides, pack):
     from deal_words import texts
     rows = list(pack.values() if isinstance(pack, dict) else pack or [])
     pct = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:%|per cent\b|percent\b)", re.I)
+    # Compare decimal percentages by value. Keep the printed form in feedback.
+    from decimal import Decimal
+    def figures_in(line):
+        return {Decimal(x) for x in pct.findall(line)}
     cases = {}
     for row in rows:
         if row.get("status", "OK") != "OK" or not row.get("rests"):
@@ -18,7 +22,7 @@ def tender_issues(slides, pack):
         # Some packs attach the conditional holding to the offer rather
         # than the prior holding. Never treat the offer size as ownership.
         if re.search(r"(?i)open offer", body) and len(before) == 1:
-            after = [x for x in pct.findall(row["rests"]) if x not in before]
+            after = [x for x in pct.findall(row["rests"]) if Decimal(x) not in figures_in(body)]
             if len(after) == 1 and re.search(r"(?i)stake|holding|ownership",row["rests"]):
                 cases[row["id"]] = (None, after[0])
         elif len(before) == 2 and re.search(r"stake|holding|ownership", body, re.I):
@@ -41,14 +45,15 @@ def tender_issues(slides, pack):
             if key not in cites and (len(cases) != 1 or not re.search(r"(?i)stake|ownership|hold|own|share|tender", text)):
                 continue
             for k, val in enumerate(values):
-                if val not in pct.findall(text):
+                if val is None or Decimal(val) not in figures_in(text):
                     continue
                 # Never let another slide or generic approval satisfy the condition.
                 for part in parts:
-                    figures = pct.findall(part)
-                    if val not in figures:
+                    figures = figures_in(part)
+                    if Decimal(val) not in figures:
                         continue
-                    if values[1-k] in figures or not (full(part) if k else none(part)) or (none(part) if k else full(part)):
+                    other = values[1-k]
+                    if (other is not None and Decimal(other) in figures) or not (full(part) if k else none(part)) or (none(part) if k else full(part)):
                         yield n, f"{val}% needs its own {'full' if k else 'zero'} open-offer take-up condition here. Omit the figure if space is short."
                         break
 
