@@ -95,6 +95,12 @@ def new_copy(keep=None):
     return sb
 
 
+def lent():
+    """the folder of pictures a replay lends every build, or None: outside a replay the newest posts' pictures stand in"""
+    at = os.environ.get("RM_LENT_PICTURES")
+    return Path(at) if at and Path(at).is_dir() else None
+
+
 def scratch(slug, keep=None, photo=True):
     """a worktree without the old posts' pictures, plus this checkout's uncommitted engine changes (3 s instead of minutes)"""
     sb = new_copy(keep)
@@ -118,7 +124,7 @@ def scratch(slug, keep=None, photo=True):
                 shutil.copy(ROOT / f, sb / f)
     up = sb / "engine/upscale.py"                    # the AI upscaler takes minutes a picture without a GPU; the size is what counts
     up.write_text(up.read_text().replace("elif not lanczos and setup(", "elif False and setup("))
-    face = next((p for p in sorted((sb / "studio/carousels").glob("*/assets/leaders/*")) if p.suffix in (".jpg", ".png")), None) \
+    face = next((p for p in sorted(((lent() or sb) / "studio/carousels").glob("*/assets/leaders/*")) if p.suffix in (".jpg", ".png")), None) \
         or next((sb / "studio/posters").glob("*/assets/seedream/*.png"), None)
     who = sb / "engine/leaders.py"                   # the photo search needs the open web: a saved picture answers it
     found = (face.resolve().as_uri(), "https://example.invalid/stand-in-photo") if photo and face else (None, None)
@@ -338,6 +344,8 @@ class Studio:
         tracked = git("ls-files", "studio/posters/*/assets/seedream/option-*.png", "studio/carousels/*/assets/seedream/*.png",
                       "studio/posters/*/assets/seedance/loop.mp4", cwd=sb).stdout.split()
         have = [sb / f for f in tracked if (sb / f).is_file() and "-x2" not in f]
+        if lent():                          # a replay's pictures never change with the posts on main (E-722)
+            have = sorted(f for f in lent().rglob("*.png") if "/assets/seedream/" in f.as_posix())
         self.covers = [f for f in have if f.name.startswith("option-")]
         self.slides = [f for f in have if "/carousels/" in f.as_posix() and f.suffix == ".png"]
         self.loops = [f for f in have if f.suffix == ".mp4"]

@@ -245,7 +245,9 @@ def switches(sb, slug, like):
 
 def own_faces(sb):
     """a saved photo per person: with one stand-in face for everybody, a post with two leaders shows the same picture twice"""
-    photos = sorted(p.resolve().as_uri() for d in ("assets/leaders", "assets/seedream") for p in (ROOT / "studio/carousels").glob(f"*/{d}/*.png"))
+    import rehearse as rh
+    top = (rh.lent() or ROOT) / "studio/carousels"                  # a replay's are fixed: this list grew with every post too (E-722)
+    photos = sorted(p.resolve().as_uri() for d in ("assets/leaders", "assets/seedream") for p in top.glob(f"*/{d}/*.png"))
     f = sb / "engine/leaders.py"
     text = re.sub(r"fetch=lambda \*a: .*?\):\n", "fetch=lambda *a: saved_face(*a)):\n", f.read_text(), count=1)
     f.write_text(text.replace('if __name__ == "__main__":', f"""FACES, SEEN = {photos!r}, []

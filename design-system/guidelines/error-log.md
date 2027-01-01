@@ -4204,3 +4204,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: a browser may end a line at any hyphen.
 - Rule: a word with a hyphen beside a figure ("Funds-2", "52-week", "FY2028-29") stays on one line on every composed slide (`compose.ONE_WORD`).
 - Check: engine/test_hyphen_line_break.py.
+
+## E-722 · 2027-01-01 · The recovery card changed with every new post on main
+- Symptom: two cards an hour apart, on the same engine, disagreed on six old builds, and four were called worse.
+- Cause: a replay lent each slide a picture from the newest posts on main. Five new posts had landed in between, so every old build got other pictures: one was too close to an older post, one left too little room round the cover's words.
+- Rule: every replay, and the dry run inside it, is lent pictures and portraits from one fixed set of finished posts at one commit (`replay_history.lend_pictures`). Rehearsals of new posts still use the newest. Moves on the first card after this are corrections, not recovery.
+- Check: engine/test_replay_of_its_day.py.
