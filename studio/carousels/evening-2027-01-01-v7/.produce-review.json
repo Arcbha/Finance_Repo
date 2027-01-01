@@ -5,21 +5,21 @@
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 30.8,
+      "seconds": 25.4,
       "rc": 1
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/audit.txt": "1b8600552fd012110d01ee8b8fa979aa143392d4c827b97ee7e88e666e7c9552"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/audit.txt": "412e409f4827121d7493f0b3535b8798d3e56b145ec008194b5872df60944c33"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/desk.md": "04d43850911eebc3d467cb361a6a6585d8599ad2caf88b54d9182b9a5f61d96a",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/cold-read.json": "192f9b889b4329141f0e21d17e7b6b95142a6ea44b7b9ff5fec634ee3e594c88"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/desk.md": "17ce3d52e95344a4b7759bcaf182496ced805480461d78e73d9da93db517fda0",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/cold-read.json": "4d504068b0f09d5055db2725c257ddea7d33d14a593923ff273d89d83ae07546"
   },
-  "at": "2027-01-01T13:43:45+00:00",
-  "req": "build-20270101-184906-evening-2027-01-01-v7",
-  "attempt": "53145349476.1",
+  "at": "2027-01-01T14:19:53+00:00",
+  "req": "build-20270101-192920-evening-2027-01-01-v7",
+  "attempt": "53150004917.1",
   "needs_repair": [
-    "slide 5: ‘At that price, duty falls from 50% of the bottle's value.’ — The sentence gives only the old rate, so I had to go back to the headline to get the new 4"
+    "slide 5: ‘The India–Australia trade deal sets the duty by the price of’ — I had to guess whether \"price\" means the import value before duty or the price I would pay"
   ]
 }

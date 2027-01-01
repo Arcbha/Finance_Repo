@@ -44,3 +44,14 @@ Why: Slide 5's figures match F13, and both requested changes, clearer heading an
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2027-01-01T14:19:52+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 1a3e800ab19570f1
+
+
+Why: Slide 5's figures match F13, and the rewritten duty line settles the last review's concern.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix

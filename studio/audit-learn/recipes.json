@@ -3282,64 +3282,6 @@
  ],
  "Sameness review": [
   {
-   "post": "evening-2026-12-21",
-   "kind": "carousel",
-   "at": "2026-12-21T15:37:52Z",
-   "changed": 10,
-   "changes": [
-    {
-     "path": "slides[1].copy[0]",
-     "from": "The Spanish aircraft-parts supplier recorded higher consolidated turnover in its",
-     "to": "Aercal’s annual sales rose 21.5% in 2025 compared with 2024."
-    },
-    {
-     "path": "slides[1].dek",
-     "from": "The Spanish aircraft-parts supplier recorded higher consolidated turnover in its",
-     "to": "Aercal’s annual sales rose 21.5% in 2025 compared with 2024."
-    },
-    {
-     "path": "slides[1].fact",
-     "from": "2024 €25.74m and 2025 €31.27m turnover",
-     "to": "2024 €25.74m and 2025 €31.27m turnover; 21.5% year-on-year growth"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "Belrise rose against its previous close on 21 December. Spain still needs to app",
-     "to": "Belrise shares rose against the previous close on 21 December after the deal ann"
-    },
-    {
-     "path": "slides[2].dek",
-     "from": "Belrise rose against its previous close on 21 December. Spain still needs to app",
-     "to": "Belrise shares rose against the previous close on 21 December after the deal ann"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "Belrise plans to combine European aircraft manufacturing capabilities with its l",
-     "to": "Belrise makes two-wheeler chassis. It plans to combine European aircraft experti"
-    },
-    {
-     "path": "slides[4].dek",
-     "from": "Belrise plans to combine European aircraft manufacturing capabilities with its l",
-     "to": "Belrise makes two-wheeler chassis. It plans to combine European aircraft experti"
-    },
-    {
-     "path": "slides[5].copy[0]",
-     "from": "The ratio uses Aercal’s 2025 sales. The final cash price remains subject to adju",
-     "to": "The agreed €90.82 million price divided by 2025 sales gives the multiple. The fi"
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "The ratio uses Aercal’s 2025 sales. The final cash price remains subject to adju",
-     "to": "The agreed €90.82 million price divided by 2025 sales gives the multiple. The fi"
-    },
-    {
-     "path": "slides[7].cta",
-     "from": "Follow The Rupee Magazine for the next chapter in Indian aerospace.",
-     "to": "Follow The Rupee Magazine for updates on the Belrise acquisition."
-    }
-   ]
-  },
-  {
    "post": "premarket-2026-12-22",
    "kind": "carousel",
    "at": "2026-12-22T20:53:16Z",
@@ -3436,6 +3378,19 @@
      "path": "slides[3].lockedCopy.dek",
      "from": "The final-quarter increase targeted inflation. New bonds can offer better return",
      "to": "Rates rose that much in total during October–December 2026 to curb inflation. Ne"
+    }
+   ]
+  },
+  {
+   "post": "evening-2027-01-01-v7",
+   "kind": "carousel",
+   "at": "2027-01-01T14:19:24Z",
+   "changed": 1,
+   "changes": [
+    {
+     "path": "slides[4].copy[0]",
+     "from": "At that price, duty falls from 50% of the bottle's value.",
+     "to": "US$15 or more: duty falls from 50% to 45% of value."
     }
    ]
   }

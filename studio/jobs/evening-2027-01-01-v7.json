@@ -1,46 +1,56 @@
 {
-  "id": "evening-2027-01-01-v7",
-  "started": "2027-01-01T07:35:50Z",
-  "history": [
-    {
-      "stage": "start",
-      "at": "2027-01-01T07:35:50Z",
-      "note": "/evening 2027-01-01"
-    }
+ "id": "evening-2027-01-01-v7",
+ "started": "2027-01-01T07:35:50Z",
+ "history": [
+  {
+   "stage": "start",
+   "at": "2027-01-01T07:35:50Z",
+   "note": "/evening 2027-01-01"
+  },
+  {
+   "stage": "done",
+   "at": "2027-01-01T14:20:39Z",
+   "note": "controller"
+  }
+ ],
+ "command": "/evening 2027-01-01",
+ "pipeline": "carousel",
+ "status": "done",
+ "stage": "done",
+ "updated": "2027-01-01T14:20:39Z",
+ "branch": "main",
+ "where": "github",
+ "cost": {
+  "session_pct": 1.0,
+  "weekly_pct": 1.0,
+  "account": "main",
+  "accounts": [
+   "main"
   ],
-  "command": "/evening 2027-01-01",
-  "pipeline": "carousel",
-  "status": "open",
-  "stage": "start",
-  "updated": "2027-01-01T07:35:50Z",
-  "branch": "main",
-  "where": "github",
-  "cost": {
+  "by_account": {
+   "main": {
     "session_pct": 1.0,
     "weekly_pct": 1.0,
-    "account": "main",
-    "accounts": [
-      "main"
-    ],
-    "by_account": {
-      "main": {
-        "session_pct": 1.0,
-        "weekly_pct": 1.0,
-        "minutes": 1.3
-      }
-    },
-    "tokens": {
-      "input": 12,
-      "output": 11458,
-      "cache_read": 0,
-      "cache_write": 39116,
-      "total": 50586
-    },
-    "minutes": 1.3,
-    "failovers": 0,
-    "finished": "2027-01-01T13:43:39+00:00",
-    "kind": "evening",
-    "total_pct": 3.0,
-    "runs": 2
-  }
+    "minutes": 1.3
+   }
+  },
+  "tokens": {
+   "input": 12,
+   "output": 11458,
+   "cache_read": 0,
+   "cache_write": 39116,
+   "total": 50586
+  },
+  "minutes": 1.3,
+  "failovers": 0,
+  "finished": "2027-01-01T13:43:39+00:00",
+  "kind": "evening",
+  "total_pct": 3.0,
+  "runs": 2
+ },
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 5: ‘The India–Australia trade deal sets the duty by the price of’ — I had to guess whether \"price\" means the import value before duty or the price I would pay"
+ ],
+ "reader_question": ""
 }

@@ -1,16 +1,16 @@
 {
-  "export": "56e3610d0b8d5a5b731073b079790fdbd586746db484a39ce311d18b4cf1fe77",
+  "export": "1a3e800ab19570f1d07fc56d31c7faab0a89cc1e27021d982a341fa6b62314b9",
   "reader": "sonnet",
-  "at": "2027-01-01T13:43:41+00:00",
-  "what": "India's duty on Australian wine drops from 50% to 45% for 750 ml bottles priced at US$15 or more, and from 75% to 70% for bottles from US$5 to under US$15.",
-  "why": "The India–Australia trade deal sets the duty according to the price of the bottle, and these are the lower rates under it.",
-  "soWhat": "Eligible Australian wine should cost less to import, with pricier bottles taxed at a much lower rate, though the slides don't say how much shop prices will change.",
+  "at": "2027-01-01T14:19:49+00:00",
+  "what": "India has lowered import duty on Australian wine, to 45% for bottles priced at US$15 or more and to 70% for those from US$5 to under US$15, as one of several import duty cuts in these slides.",
+  "why": "Slide 5 says the India–Australia trade deal sets these duty rates according to the price of a 750 ml bottle.",
+  "soWhat": "Australian wine costing US$5 or more a bottle is taxed less on import, which could make it cheaper for me, though the slide does not say shop prices will fall.",
   "score": 4,
   "confusions": [
     {
       "slide": 5,
-      "line": "At that price, duty falls from 50% of the bottle's value.",
-      "why": "The sentence gives only the old rate, so I had to go back to the headline to get the new 45% rate, and 'that price' points to a range (US$15 or more) rather than one price."
+      "line": "The India–Australia trade deal sets the duty by the price of a 750 ml bottle.",
+      "why": "I had to guess whether \"price\" means the import value before duty or the price I would pay in a shop."
     }
   ],
   "repeats": [],
@@ -20,7 +20,7 @@
     "figures": [
       {
         "slide": 5,
-        "figure": "US$15 or more",
+        "figure": "US$15",
         "fact": "F13",
         "ok": true
       },
@@ -44,7 +44,7 @@
       },
       {
         "slide": 5,
-        "figure": "US$5 to under US$15",
+        "figure": "US$5",
         "fact": "F13",
         "ok": true
       },
@@ -66,22 +66,19 @@
       {
         "slide": 5,
         "set": {
-          "body": [
-            "US$15 or more: duty falls from 50% to 45% of value.",
-            "From US$5 to under US$15, it falls to 70% of the value from 75%."
-          ]
+          "dek": "The India–Australia trade deal sets duty by each 750 ml bottle's import price."
         }
       }
     ],
     "question": {
       "slide": 5,
       "understood": true,
-      "missing": "none",
-      "kind": "minor"
+      "missing": "Whether the bottle's price means its import price before duty or the shop price.",
+      "kind": "blocking"
     },
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 5's figures match F13, and both requested changes, clearer heading and US dollars, are settled."
+    "why": "Slide 5's figures match F13, and the rewritten duty line settles the last review's concern."
   },
   "freshness": {
     "elements": [
@@ -106,14 +103,14 @@
     "slides": [
       5
     ],
-    "first": "b131f6da6b60ee8d"
+    "first": "56e3610d0b8d5a5b"
   },
   "files": {
     "01.mp4": "079a8139fc212ee871b41b3bc0a796bcdf85d6f1549a23364e0bc0821d71753c",
     "02.png": "d326356eb14989c70aa21fa55de86b31e63a75bbc7a9b4c714a714c0a71405d1",
     "03.png": "a04e45ea6cf4e094aefce6335b9c94ed2602b843f1f322f5a07c485db5ac1edc",
     "04.png": "7c43e7a1f44fdfd67ea5b02521ad4273fc14ab4b69239fc74f1acc1144d7cbec",
-    "05.png": "56cd9f8672b032da853a560f5c670ccb68030fb07e2969c53f558d41057d9e31",
+    "05.png": "3e614231b36e0d7e0ab6abb42942c0158250e172db5d2e4780c0d99f27eeb8e1",
     "06.png": "396c68f82de68ac7852be72ea737d4a0f7ad76ef4ef1b01027d96a44e823a029",
     "07.png": "748f677fa516cc4f320d6678e8375d03542c9be9423c8097f901428c584afb1d",
     "08.png": "9a25dd66b56ac9f01dc1b78509ff470d60f53b0235ec0eabd45b18e042d32d0c"

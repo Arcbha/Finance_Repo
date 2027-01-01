@@ -1,20 +1,18 @@
 {
- "at": "2027-01-01T13:43:15+00:00",
- "req": "build-20270101-184906-evening-2027-01-01-v7",
- "attempt": "53145349476.1",
- "asked": true,
+ "at": "2027-01-01T14:19:27+00:00",
+ "req": "build-20270101-192920-evening-2027-01-01-v7",
+ "attempt": "53150004917.1",
+ "asked": false,
  "stages": {
   "review": {
    "status": "done",
    "second": true,
-   "open": 2,
+   "open": 1,
    "blocked": [
-    4,
-    5,
-    6
+    5
    ],
    "fixed": [
-    "slide 5: heading, copy rewritten in the review's own words"
+    "slide 5: copy rewritten in the review's own words"
    ],
    "left": [],
    "asked": false,
@@ -24,7 +22,7 @@
     "02.png": "d326356eb14989c70aa21fa55de86b31e63a75bbc7a9b4c714a714c0a71405d1",
     "03.png": "a04e45ea6cf4e094aefce6335b9c94ed2602b843f1f322f5a07c485db5ac1edc",
     "04.png": "7c43e7a1f44fdfd67ea5b02521ad4273fc14ab4b69239fc74f1acc1144d7cbec",
-    "05.png": "86e5777c33157f3aa1a74c67eb8d5c0f3d085c418eda5043c9867c0c68fea8cc",
+    "05.png": "56cd9f8672b032da853a560f5c670ccb68030fb07e2969c53f558d41057d9e31",
     "06.png": "396c68f82de68ac7852be72ea737d4a0f7ad76ef4ef1b01027d96a44e823a029",
     "07.png": "748f677fa516cc4f320d6678e8375d03542c9be9423c8097f901428c584afb1d",
     "08.png": "9a25dd66b56ac9f01dc1b78509ff470d60f53b0235ec0eabd45b18e042d32d0c"

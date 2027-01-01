@@ -515,22 +515,7 @@
     "numbered three-row list under hairline rules",
     "headline over a three-row ruled list on a light ground",
     "headline over a three-row index table on a light ground",
-    "headline over a full-width photo band",
-    "single microchip macro photo in a full-width band on the lower half",
-    "cleanroom aisle photo in a full-width band above the headline",
-    "balloon neck and wicker basket cropped into a picture band above the headline",
-    "cropped balloon neck and hanging basket in the picture band",
-    "full-width picture band under the wordmark with headline, dek and body below",
-    "full-width picture band across the upper half above headline, dek and body",
-    "full-width picture band above headline, dek and body",
-    "balloon throat and hanging basket cropped close, in the picture band",
     "balloon mouth and basket cropped close from below (slide 3)",
-    "top photo band above headline, dek and body (slides 2, 3, 4, 6, 7)",
-    "full-width photo band above a left-aligned headline, dek and body",
-    "full-width photo band above headline, grey dek and body (slides 2, 3, 4, 6, 7)",
-    "full-width photo band at the foot under headline and body (slides 2 and 6)",
-    "full-width photo band across the upper half above headline and body (slides 4, 5 and 7)",
-    "top picture band above headline, dek and body",
     "headline and body over a full-width aircraft fuselage hangar photo at the foot",
     "headline and body above a full-width hangar photo of a bare fuselage frame",
     "top photo band above headline and body",
@@ -541,13 +526,11 @@
     "cleanroom production line photo in an upper band above headline",
     "headline and body above a factory yard photo at the foot",
     "headline and body above a photo filling the lower half",
-    "photo band across the top over the headline",
     "picture band across the top over headline, body and follow line",
     "photo band across the top over headline and copy (slides 2, 3, 4, 5)",
     "headline and numbered three-row list over a photo strip at the foot",
     "follow line under a picture band",
     "headline and body over a full-width photo band at the foot",
-    "picture band across the top under the wordmark",
     "photo band across the top under the wordmark, headline and body below",
     "headline and body at top over a photo band near the foot",
     "headline, grey dek and body text stacked beneath a picture band",
@@ -557,21 +540,17 @@
     "headline plus body text block on top with a photo band at the foot",
     "picture band along the foot of the slide under text",
     "upright liquid-filled glass phone held in one hand",
-    "photo band of a teller counting notes across the top over the headline",
     "short picture band of the hand-held balance over a trading desk, above centred text and logo badge",
     "photo band of a factory floor across the top over the headline",
     "tanker and port cranes photo band along the foot under text",
     "trading floor photo band along the foot under text",
-    "photo band of a lit desk lamp and chart screens across the top over the headline",
     "photo band across the top over headline and two text blocks",
     "headline and table over a photo band at the foot",
-    "robot arm assembly line in a picture band, slide 5",
     "follow line under the picture band",
     "headline over a three-row index table",
     "picture band across the top under the wordmark, over headline and text",
     "centred headline over a numbered list",
     "photo band along the foot under text",
-    "photo band across the top over the headline, slides 3 to 7",
     "headline and text over a foot photo band of packed trading-desk rows, slide 2",
     "headline over a three-row list with a foot photo band, slide 4",
     "photo band across the top over headline and two text blocks, slides 5 and 6",
@@ -584,29 +563,20 @@
     "headline and text over a busy open-plan office photo at foot",
     "headline and two text paragraphs over a foot photo",
     "glass-walled office floor with seated workers, slide 6",
-    "hand holding a tray of gold jewellery, top photo band over headline",
-    "open steel locker tray of bagged jewellery, top photo band over headline",
     "white shopfront with open shutter, photo band at the foot under text",
-    "night counter with a queue of men, top photo band over headline",
-    "lit jewellery shopfront at dusk, top photo band over headline",
     "small follow line under the body on slide 3",
     "photo band across the top over headline and body",
     "painted bangle and woman art band between body text and follow line, with pawn counter behind",
     "hand holding a tray of gold bangles and chains",
     "headline and text over a photo band at the foot",
-    "queue of men at a lit street counter window at dusk",
     "top picture band over headline, dek, body and bold follow line",
     "headline and text stacked over an open-pit mine photo at the foot",
-    "stone reserve bank facade photo band across the top over the headline",
-    "gloved hands counting banknote stacks, photo band across the top over the headline",
     "headline and text stacked over a modern institutional building photo, foot band",
     "headline and text over an empty hall of glass display cases, foot band",
-    "dim desk with lit monitor and teacup, photo band across the top over the headline",
     "photo band across the top over headline, dek and body",
     "centred headline and text under a top photo, roundel below",
     "stock exchange trading floor with traders, photo band across the top over the headline",
     "painted ribbon-holding pair over a container port photo, top band above headline and follow line",
-    "server aisle without people, photo band across the top over the headline",
     "top-left headline and text block over a photo foot band",
     "headline and body above a picture band, with a follow line beneath",
     "headline, dek and body over a picture band at the foot above the slide counter",
@@ -616,7 +586,27 @@
     "photo band across the foot under headline, dek and body",
     "headline and body on top, photo band across the foot",
     "headline and text stacked over a photo band at the foot",
-    "top-left headline stack over two text blocks, photo band at the foot"
+    "top-left headline stack over two text blocks, photo band at the foot",
+    "headline over a full-width photo band",
+    "cleanroom aisle photo in a full-width band above the headline",
+    "balloon neck and wicker basket cropped into a picture band above the headline",
+    "cropped balloon neck and hanging basket in the picture band",
+    "full-width picture band under the wordmark with headline, dek and body below",
+    "full-width picture band across the upper half above headline, dek and body",
+    "full-width picture band above headline, dek and body",
+    "balloon throat and hanging basket cropped close, in the picture band",
+    "top photo band above headline, dek and body (slides 2, 3, 4, 6, 7)",
+    "full-width photo band above a left-aligned headline, dek and body",
+    "full-width photo band above headline, grey dek and body (slides 2, 3, 4, 6, 7)",
+    "full-width photo band at the foot under headline and body (slides 2 and 6)",
+    "full-width photo band across the upper half above headline and body (slides 4, 5 and 7)",
+    "top picture band above headline, dek and body",
+    "hand holding a tray of gold jewellery, top photo band over headline",
+    "gloved hands counting banknote stacks, photo band across the top over the headline",
+    "factory floor with robot arms in a wide picture band at the foot",
+    "factory floor with robot arms in a shallow picture strip at the foot (slide 2)",
+    "aircraft fuselage hangar photo strip at the foot",
+    "balloon neck, burner and basket seen from below in the picture band"
    ],
    "concepts": [
     "block",
@@ -660,12 +650,10 @@
     "centred headline and body under a grocery counter photo",
     "headline over body text",
     "headline plus text block on top with a photo band at the foot of body slides",
-    "picture strip along the foot of a slide",
     "headline plus body text block on top with a photo band dissolving at the foot",
     "headline over body text with no art (slide 4)",
     "headline over body text with no art on slide 4",
     "picture band along the foot of the slide under text",
-    "photo strip fading into the foot of the slide",
     "headline on top, photo strip fading into the foot",
     "picture band at the top with headline and rows at the foot",
     "picture band at the top then headline over body over rate rows (slides 3, 6)",
@@ -687,29 +675,15 @@
     "centred headline and copy over a small round seal (slide 6)",
     "centred text column ending in a small round badge",
     "centred headline and body with a small round logo beneath (slide 6)",
-    "hand pressing open a ledger page beside stacked books and certificates, photo band at the foot of slide 2",
     "hand turning a ledger page beside stacked books",
-    "flat painted trading floor with silhouetted figures and hanging screens in a top picture band",
-    "shallow photo band of a hand turning ledger pages at the foot of slide 2",
     "flat painted trading floor with screens and silhouetted figures (slide 2)",
     "hand turning an open ledger book, photo strip at the foot (slide 2)",
-    "hand turning form pages beside stacked booklets, photo strip at the foot of slide 2",
-    "picture band alternating between top and foot across plain pale grounds",
-    "factory floor with robot arms in a wide picture band at the foot",
-    "cropped sliver of the mitt poking up at the foot of the picture band (slide 3)",
     "bank teller counter scene in a top picture band above headline and body",
-    "cut-off rounded top of a leather mitt rising from the foot of the picture band",
-    "factory floor with robot arms in a shallow picture strip at the foot (slide 2)",
-    "document stack photo band across the upper slide",
     "signing hand with pen picture band above headline",
-    "aircraft fuselage hangar photo strip at the foot",
     "trading screen wall photo strip at the foot",
-    "factory conveyor with paper sheets picture band",
     "hand signing a document across the upper picture band",
     "top photo band of stacked agreement pages above headline",
     "trading screens desk photo in the top band",
-    "trading monitors photo band",
-    "full red-screen trading photo in the top band",
     "ledger sheet photo strip at the foot",
     "office floor of screens photo band",
     "small round seal centred at the foot",
@@ -720,33 +694,29 @@
     "dusk office tower photo band at the foot, slide 5",
     "text block on top with a photo band along the foot",
     "lamp-lit trading room with curved desk of screens",
-    "office chair with towel before a steel desk in the picture band",
     "small round house seal centred at the foot",
     "photo band along the foot under figure rows",
     "round seal centred below body text",
     "trading floor with a wall of chart screens, slide 6",
-    "bank of monitors on a desk before a night skyline, slide 7",
-    "twin trading monitors photo band at the foot",
     "centred headline and text under a photo, round seal at the foot",
     "trading desk with many monitors in a picture band along the foot",
-    "equipment hall with transformer cabinets in a picture band along the foot",
     "trading hall with a wall of chart screens",
-    "exchange building street photo in a foot band, slide 2",
     "two suited hands signing a paper on a container top, top band",
     "two hands signing one sheet on a container top",
     "crowded rows of trading desks with monitors in a foot band, slide 2",
-    "hand posting a paper slip into a dark drop box, foot band",
     "screen with a price chart in a dim trading room, top band",
-    "desk with model plane, calculator and papers, foot photo band",
     "crowded trading floor under wall screens, photo across the top",
-    "old exchange building with lettered sign on a wet street, foot band",
-    "painted resting camel carrying a marigold mound before trading screens, top band",
     "big screen with a falling line chart in a busy trading office, foot band",
-    "woman writing at a white desk in a sunlit office, top photo band",
-    "hand resting on two string-tied paper bundles on a wooden desk, top band",
-    "government certificate beside cash bundles on a desk, top band",
     "headline stack over a bank counter hall, foot band",
-    "hand turning a dripping brass tap, top photo band"
+    "photo band of a lit desk lamp and chart screens across the top over the headline",
+    "photo strip fading into the foot of the slide",
+    "hand pressing open a ledger page beside stacked books and certificates, photo band at the foot of slide 2",
+    "flat painted trading floor with silhouetted figures and hanging screens in a top picture band",
+    "shallow photo band of a hand turning ledger pages at the foot of slide 2",
+    "hand turning form pages beside stacked booklets, photo strip at the foot of slide 2",
+    "document stack photo band across the upper slide",
+    "trading monitors photo band",
+    "twin trading monitors photo band at the foot"
    ],
    "concepts": [
     "block",
@@ -2729,9 +2699,7 @@
   "E292": {
    "name": "centered narrow photograph below a full-width text block",
    "aliases": [
-    "photo band across the top of a slide with text below",
-    "text card over picture band",
-    "balloon neck, burner and basket seen from below in the picture band"
+    "photo band across the top of a slide with text below"
    ],
    "concepts": [
     "below",
@@ -4606,8 +4574,8 @@
     "stacked metal ingots in front of a smelter (slide 6)",
     "stacked metal ingots in front of a plant",
     "stacked metal ingots in front of a refinery (slide 6)",
-    "stacked metal rods in the top band",
-    "stacked metal rods photo band"
+    "stacked metal rods photo band",
+    "stacked metal rods in the top band"
    ],
    "concepts": [
     "marble",
@@ -5321,7 +5289,8 @@
     "frosted text card over a photo",
     "picture banner above a rounded text card",
     "translucent text card over photo foot",
-    "frosted text card over photo at the foot"
+    "frosted text card over photo at the foot",
+    "text card over picture band"
    ],
    "concepts": [
     "card",
@@ -9790,7 +9759,8 @@
    "name": "hands typing at a keyboard before market screens",
    "aliases": [
     "hand typing on a keyboard before market screens",
-    "hand typing before trading screens"
+    "hand typing before trading screens",
+    "painted resting camel carrying a marigold mound before trading screens, top band"
    ],
    "concepts": [
     "before",
@@ -9967,11 +9937,7 @@
    "aliases": [
     "warehouse forklift and stacked cartons",
     "warehouse stacked with cartons and sacks, top band",
-    "warehouse of cartons and sacks at sunset, top band",
-    "bottle and stacked sacks on a flat trolley, top band",
-    "oil pumpjack against a sunset horizon, top band",
-    "stepped stone mound with a summit marker under sunset sky, top band",
-    "platform trolley carrying a bottle and two sacks, top band"
+    "warehouse of cartons and sacks at sunset, top band"
    ],
    "concepts": [
     "carton",
@@ -10220,8 +10186,7 @@
    "aliases": [
     "candlestick chart monitor in the top band",
     "twin monitors with bar and candlestick charts",
-    "candlestick monitors before a glass office block, top band",
-    "monitor with a line chart on a dim desk, top band"
+    "candlestick monitors before a glass office block, top band"
    ],
    "concepts": [
     "candlestick",
@@ -10748,7 +10713,9 @@
   },
   "E1110": {
    "name": "stone colonnade facade photo band across the top",
-   "aliases": [],
+   "aliases": [
+    "stone reserve bank facade photo band across the top over the headline"
+   ],
    "concepts": [
     "colonnade",
     "facade",
@@ -12151,9 +12118,7 @@
   },
   "E1222": {
    "name": "long smelter shed with lit windows at night",
-   "aliases": [
-    "navy jewellery showroom frontage with lit display windows at night"
-   ],
+   "aliases": [],
    "concepts": [
     "frame",
     "lit",
@@ -13316,9 +13281,7 @@
   },
   "E1308": {
    "name": "pale columned institutional building facade in a top band",
-   "aliases": [
-    "columned institutional facade with hanging banners and pigeons, foot band"
-   ],
+   "aliases": [],
    "concepts": [
     "bars",
     "build",
@@ -13388,7 +13351,9 @@
   },
   "E1314": {
    "name": "dim trading desk with chart monitors and stacked banknotes",
-   "aliases": [],
+   "aliases": [
+    "monitor with a line chart on a dim desk, top band"
+   ],
    "concepts": [
     "banknot",
     "chart",
@@ -13726,6 +13691,401 @@
     "storage",
     "sun",
     "tank"
+   ]
+  },
+  "E1339": {
+   "name": "single microchip macro photo in a full-width band on the lower half",
+   "aliases": [],
+   "concepts": [
+    "full-width",
+    "macro",
+    "microchip",
+    "photo",
+    "single",
+    "zone"
+   ]
+  },
+  "E1340": {
+   "name": "photo band across the top over the headline",
+   "aliases": [
+    "photo band across the top over the headline, slides 3 to 7"
+   ],
+   "concepts": [
+    "headline",
+    "photo",
+    "zone"
+   ]
+  },
+  "E1341": {
+   "name": "photo band of a teller counting notes across the top over the headline",
+   "aliases": [],
+   "concepts": [
+    "count",
+    "headline",
+    "not",
+    "photo",
+    "teller",
+    "zone"
+   ]
+  },
+  "E1342": {
+   "name": "robot arm assembly line in a picture band, slide 5",
+   "aliases": [],
+   "concepts": [
+    "arm",
+    "assembly",
+    "line",
+    "photo",
+    "robot",
+    "zone"
+   ]
+  },
+  "E1343": {
+   "name": "open steel locker tray of bagged jewellery, top photo band over headline",
+   "aliases": [],
+   "concepts": [
+    "bagg",
+    "headline",
+    "jewellery",
+    "locker",
+    "open",
+    "photo",
+    "steel",
+    "tray",
+    "zone"
+   ]
+  },
+  "E1344": {
+   "name": "night counter with a queue of men, top photo band over headline",
+   "aliases": [],
+   "concepts": [
+    "counter",
+    "headline",
+    "men",
+    "photo",
+    "queue",
+    "time",
+    "zone"
+   ]
+  },
+  "E1345": {
+   "name": "lit jewellery shopfront at dusk, top photo band over headline",
+   "aliases": [],
+   "concepts": [
+    "headline",
+    "jewellery",
+    "lit",
+    "photo",
+    "shopfront",
+    "time",
+    "zone"
+   ]
+  },
+  "E1346": {
+   "name": "queue of men at a lit street counter window at dusk",
+   "aliases": [],
+   "concepts": [
+    "counter",
+    "frame",
+    "lit",
+    "men",
+    "queue",
+    "street",
+    "time"
+   ]
+  },
+  "E1347": {
+   "name": "dim desk with lit monitor and teacup, photo band across the top over the headline",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "dim",
+    "headline",
+    "lit",
+    "monitor",
+    "photo",
+    "teacup",
+    "zone"
+   ]
+  },
+  "E1348": {
+   "name": "server aisle without people, photo band across the top over the headline",
+   "aliases": [],
+   "concepts": [
+    "aisle",
+    "figure",
+    "headline",
+    "photo",
+    "server",
+    "without",
+    "zone"
+   ]
+  },
+  "E1349": {
+   "name": "picture band alternating between top and foot across plain pale grounds",
+   "aliases": [],
+   "concepts": [
+    "alternat",
+    "between",
+    "foot",
+    "ground",
+    "pale",
+    "photo",
+    "plain",
+    "zone"
+   ]
+  },
+  "E1350": {
+   "name": "cropped sliver of the mitt poking up at the foot of the picture band (slide 3)",
+   "aliases": [],
+   "concepts": [
+    "cropp",
+    "foot",
+    "mitt",
+    "photo",
+    "pok",
+    "sliver",
+    "up",
+    "zone"
+   ]
+  },
+  "E1351": {
+   "name": "cut-off rounded top of a leather mitt rising from the foot of the picture band",
+   "aliases": [],
+   "concepts": [
+    "cut-off",
+    "disc",
+    "foot",
+    "leather",
+    "mitt",
+    "photo",
+    "ris",
+    "zone"
+   ]
+  },
+  "E1352": {
+   "name": "factory conveyor with paper sheets picture band",
+   "aliases": [],
+   "concepts": [
+    "conveyor",
+    "document",
+    "factory",
+    "photo",
+    "sheet",
+    "zone"
+   ]
+  },
+  "E1353": {
+   "name": "full red-screen trading photo in the top band",
+   "aliases": [],
+   "concepts": [
+    "photo",
+    "red-screen",
+    "trad",
+    "zone"
+   ]
+  },
+  "E1354": {
+   "name": "office chair with towel before a steel desk in the picture band",
+   "aliases": [],
+   "concepts": [
+    "before",
+    "chair",
+    "desk",
+    "office",
+    "photo",
+    "steel",
+    "towel",
+    "zone"
+   ]
+  },
+  "E1355": {
+   "name": "bank of monitors on a desk before a night skyline, slide 7",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "before",
+    "desk",
+    "monitor",
+    "skyline",
+    "time"
+   ]
+  },
+  "E1356": {
+   "name": "equipment hall with transformer cabinets in a picture band along the foot",
+   "aliases": [],
+   "concepts": [
+    "cabinet",
+    "equipment",
+    "foot",
+    "hall",
+    "photo",
+    "transformer",
+    "zone"
+   ]
+  },
+  "E1357": {
+   "name": "exchange building street photo in a foot band, slide 2",
+   "aliases": [
+    "old exchange building with lettered sign on a wet street, foot band"
+   ],
+   "concepts": [
+    "build",
+    "exchange",
+    "foot",
+    "photo",
+    "street",
+    "zone"
+   ]
+  },
+  "E1358": {
+   "name": "hand posting a paper slip into a dark drop box, foot band",
+   "aliases": [],
+   "concepts": [
+    "box",
+    "dark",
+    "document",
+    "drop",
+    "foot",
+    "hand",
+    "post",
+    "slip",
+    "zone"
+   ]
+  },
+  "E1359": {
+   "name": "desk with model plane, calculator and papers, foot photo band",
+   "aliases": [],
+   "concepts": [
+    "calculator",
+    "desk",
+    "document",
+    "foot",
+    "model",
+    "photo",
+    "plane",
+    "zone"
+   ]
+  },
+  "E1360": {
+   "name": "woman writing at a white desk in a sunlit office, top photo band",
+   "aliases": [],
+   "concepts": [
+    "desk",
+    "figure",
+    "office",
+    "photo",
+    "sunlit",
+    "white",
+    "writ",
+    "zone"
+   ]
+  },
+  "E1361": {
+   "name": "hand resting on two string-tied paper bundles on a wooden desk, top band",
+   "aliases": [],
+   "concepts": [
+    "bundl",
+    "desk",
+    "document",
+    "hand",
+    "rest",
+    "string-ti",
+    "wooden",
+    "zone"
+   ]
+  },
+  "E1362": {
+   "name": "government certificate beside cash bundles on a desk, top band",
+   "aliases": [],
+   "concepts": [
+    "bundl",
+    "cash",
+    "desk",
+    "document",
+    "government",
+    "zone"
+   ]
+  },
+  "E1363": {
+   "name": "hand turning a dripping brass tap, top photo band",
+   "aliases": [],
+   "concepts": [
+    "bras",
+    "dripp",
+    "hand",
+    "photo",
+    "tap",
+    "turn",
+    "zone"
+   ]
+  },
+  "E1364": {
+   "name": "bottle and stacked sacks on a flat trolley, top band",
+   "aliases": [
+    "platform trolley carrying a bottle and two sacks, top band"
+   ],
+   "concepts": [
+    "bottle",
+    "flat",
+    "sack",
+    "stack",
+    "trolley",
+    "zone"
+   ]
+  },
+  "E1365": {
+   "name": "oil pumpjack against a sunset horizon, top band",
+   "aliases": [],
+   "concepts": [
+    "against",
+    "horizon",
+    "oil",
+    "pumpjack",
+    "sun",
+    "zone"
+   ]
+  },
+  "E1366": {
+   "name": "stepped stone mound with a summit marker under sunset sky, top band",
+   "aliases": [],
+   "concepts": [
+    "marker",
+    "mound",
+    "sky",
+    "stepp",
+    "stone",
+    "summit",
+    "sun",
+    "zone"
+   ]
+  },
+  "E1367": {
+   "name": "navy jewellery showroom frontage with lit display windows at night",
+   "aliases": [],
+   "concepts": [
+    "display",
+    "frame",
+    "frontage",
+    "jewellery",
+    "lit",
+    "navy",
+    "showroom",
+    "time"
+   ]
+  },
+  "E1368": {
+   "name": "columned institutional facade with hanging banners and pigeons, foot band",
+   "aliases": [],
+   "concepts": [
+    "banner",
+    "bars",
+    "facade",
+    "foot",
+    "hang",
+    "institutional",
+    "pigeon",
+    "zone"
    ]
   }
  },
@@ -15323,7 +15683,7 @@
     "E1018",
     "E001",
     "E667",
-    "E041"
+    "E039"
    ],
    "phrases": [
     "orange baseball glove with ball, held up by a hand, centred in the lower half of the cover",
@@ -15407,7 +15767,8 @@
     "E953",
     "E1000",
     "E1096",
-    "E041"
+    "E041",
+    "E1349"
    ],
    "phrases": [
     "looping video cover over a photograph",
@@ -15883,7 +16244,8 @@
     "E981",
     "E1054",
     "E039",
-    "E1166"
+    "E1166",
+    "E1340"
    ],
    "phrases": [
     "painted hands cradling a faceted amber tumbler on the cover",
@@ -16000,9 +16362,9 @@
     "E927",
     "E1041",
     "E1107",
-    "E041",
     "E1108",
-    "E554"
+    "E554",
+    "E041"
    ],
    "phrases": [
     "painted performer waving a long metal ribbon atop a rolled coil, cover",
@@ -16030,7 +16392,8 @@
     "E1070",
     "E1071",
     "E1072",
-    "E1073"
+    "E1073",
+    "E1340"
    ],
    "phrases": [
     "large cloth tote bag hanging from a wall hook",
@@ -16092,7 +16455,8 @@
     "E1120",
     "E008",
     "E1122",
-    "E1123"
+    "E1123",
+    "E838"
    ],
    "phrases": [
     "painted crowd holding an orange cloth overhead, filling the cover's lower half",
@@ -16116,7 +16480,8 @@
     "E039",
     "E1174",
     "E1150",
-    "E1151"
+    "E1151",
+    "E1340"
    ],
    "phrases": [
     "oversized painted gold crown hanging from a chain on the cover",
@@ -16141,7 +16506,9 @@
     "E921",
     "E1161",
     "E1162",
-    "E1173"
+    "E1173",
+    "E1340",
+    "E838"
    ],
    "phrases": [
     "painted woman in glasses hugging a ribbon-tied blue folder, rising from the cover's foot",
@@ -16163,7 +16530,6 @@
     "E1143",
     "E433",
     "E573",
-    "E039",
     "E1144",
     "E1130",
     "E1145",
@@ -16171,7 +16537,8 @@
     "E1146",
     "E921",
     "E1165",
-    "E1061"
+    "E1061",
+    "E1340"
    ],
    "phrases": [
     "flat illustrated clerk holding a huge curling payslip under the cover headline",
@@ -16213,7 +16580,9 @@
     "E1170",
     "E1171",
     "E1175",
-    "E1176"
+    "E1176",
+    "E1340",
+    "E838"
    ],
    "phrases": [
     "two hands tilting a liquid-filled glass phone, filling the cover above the headline",
@@ -16259,7 +16628,8 @@
     "E1192",
     "E039",
     "E041",
-    "E1193"
+    "E1193",
+    "E838"
    ],
    "phrases": [
     "looping video cover: two painted figures pulling a long paper ribbon, lower half",
@@ -16313,7 +16683,10 @@
     "E1223",
     "E1185",
     "E1186",
-    "E041"
+    "E041",
+    "E838",
+    "E1342",
+    "E1355"
    ],
    "phrases": [
     "blue coil spring with a climbing woman beside a red ledge, lower half of cover",
@@ -16366,13 +16739,13 @@
     "E1212",
     "E122",
     "E1213",
-    "E041",
-    "E039",
     "E1207",
     "E1214",
     "E1215",
     "E151",
-    "E003"
+    "E003",
+    "E1340",
+    "E1357"
    ],
    "phrases": [
     "orange-and-white scalloped market stall awning, on cover and slide 3",
@@ -16400,7 +16773,8 @@
     "E1207",
     "E1208",
     "E001",
-    "E1209"
+    "E1209",
+    "E1340"
    ],
    "phrases": [
     "striped boom barrier before a small columned bank, cover and slide 3",
@@ -16432,7 +16806,8 @@
     "E1066",
     "E1067",
     "E1112",
-    "E603"
+    "E603",
+    "E1340"
    ],
    "phrases": [
     "painted man pulling out huge empty pockets like wings, centred under the cover headline",
@@ -16490,7 +16865,8 @@
     "E1051",
     "E1253",
     "E1265",
-    "E603"
+    "E603",
+    "E1340"
    ],
    "phrases": [
     "open miniature shipping container holding a tiny office, lower half of cover",
@@ -16515,7 +16891,9 @@
     "E006",
     "E1025",
     "E039",
-    "E1018"
+    "E1018",
+    "E1341",
+    "E041"
    ],
    "phrases": [
     "hand-held two-pan balance with banknotes and coins, filling the lower half of the cover",
@@ -16544,7 +16922,8 @@
     "E1281",
     "E1128",
     "E1282",
-    "E884"
+    "E884",
+    "E1358"
    ],
    "phrases": [
     "striped boom barrier across a painted family on a scooter, upper cover",
@@ -16576,9 +16955,11 @@
     "E1292",
     "E1272",
     "E1273",
-    "E1222",
     "E603",
-    "E433"
+    "E433",
+    "E1340",
+    "E1346",
+    "E1367"
    ],
    "phrases": [
     "giant gold bangle floating on water with a seated saree-clad woman, lower half of cover",
@@ -16605,7 +16986,8 @@
     "E041",
     "E1303",
     "E1301",
-    "E1302"
+    "E1302",
+    "E1359"
    ],
    "phrases": [
     "two hands holding a ceramic aeroplane money box",
@@ -16626,7 +17008,9 @@
     "E1296",
     "E1226",
     "E1297",
-    "E039"
+    "E039",
+    "E1110",
+    "E1347"
    ],
    "phrases": [
     "tiger lying in a slung hammock on gold bars, between palm trunks, filling the cover",
@@ -16711,7 +17095,8 @@
     "E039",
     "E1306",
     "E1318",
-    "E1308"
+    "E1308",
+    "E1348"
    ],
    "phrases": [
     "two painted women stretching a billowing two-tone ribbon between them, filling the cover's top",
@@ -16731,15 +17116,15 @@
     "E1319",
     "E122",
     "E1018",
-    "E041",
     "E1254",
     "E039",
     "E1104",
     "E1092",
-    "E1308",
     "E603",
     "E1166",
-    "E1318"
+    "E1318",
+    "E1357",
+    "E1368"
    ],
    "phrases": [
     "painted camel stretching its long neck beside a turbaned trader hugging a tied purse, cover",
@@ -16770,7 +17155,8 @@
     "E1322",
     "E001",
     "E603",
-    "E1051"
+    "E1340",
+    "E1365"
    ],
    "phrases": [
     "fuzzy wide-eyed creature shining a torch on a drooping sunflower, filling the cover",
@@ -16791,7 +17177,6 @@
    "elements": [
     "E1323",
     "E1025",
-    "E041",
     "E1324",
     "E039",
     "E1132",
@@ -16802,7 +17187,8 @@
     "E1327",
     "E1328",
     "E1329",
-    "E007"
+    "E007",
+    "E1360"
    ],
    "phrases": [
     "painted seller in a straw hat hugging a giant halved watermelon, foot of cover",
@@ -16831,9 +17217,11 @@
     "E041",
     "E1331",
     "E1332",
-    "E1071",
-    "E1051",
-    "E039"
+    "E039",
+    "E1362",
+    "E1363",
+    "E1366",
+    "E1314"
    ],
    "phrases": [
     "painted tiger hauling a knotted purple sash beside a tall palm, cover",
@@ -16855,8 +17243,9 @@
     "E122",
     "E433",
     "E039",
+    "E1340",
     "E1334",
-    "E1051",
+    "E1364",
     "E1335",
     "E1336",
     "E1337"

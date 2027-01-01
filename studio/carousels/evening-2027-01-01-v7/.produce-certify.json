@@ -1,23 +1,21 @@
 {
   "step": "certify",
-  "status": "failed",
-  "problems": [
-    "✗ Sameness review"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "none",
-      "seconds": 48.0,
-      "rc": 1
+      "seconds": 40.5,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/cold-read.json": "192f9b889b4329141f0e21d17e7b6b95142a6ea44b7b9ff5fec634ee3e594c88"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/cold-read.json": "4d504068b0f09d5055db2725c257ddea7d33d14a593923ff273d89d83ae07546"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/audit.txt": "47ccb1ad040d6d3ee7a974a3ca839089099bb81e634e56a9b44b6a59956682c2"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v7/audit.txt": "2a0cae7a335c877cdb90b0f87e4b8d8c3e4823dbb3409d2bbfada1c41076c2f8"
   },
-  "at": "2027-01-01T13:44:36+00:00",
-  "req": "build-20270101-184906-evening-2027-01-01-v7",
-  "attempt": "53145349476.1"
+  "at": "2027-01-01T14:20:36+00:00",
+  "req": "build-20270101-192920-evening-2027-01-01-v7",
+  "attempt": "53150004917.1"
 }

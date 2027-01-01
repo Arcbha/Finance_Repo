@@ -1090,7 +1090,7 @@
    "kind": "carousel",
    "title": "India cuts Scotch duty to 71.1%",
    "theme": "",
-   "audit": "FAIL",
+   "audit": "PASS",
    "slides": [
     {
      "type": "video",
@@ -1135,7 +1135,7 @@
     }
    ],
    "caption": "A lower tax at the border doesn’t always mean a lower price at the shop.",
-   "rendered": "2027-01-01T13:43:15Z",
+   "rendered": "2027-01-01T14:19:27Z",
    "created": "2027-01-01T07:35:50Z",
    "postDate": "2027-01-01",
    "coverOptions": {
@@ -1194,8 +1194,7 @@
    },
    "state": "needs-repair",
    "issues": [
-    "Refused: Sameness review",
-    "✗ Sameness review"
+    "fresh reader: slide 5: ‘The India–Australia trade deal sets the duty by the price of’ — I had to guess whether \"price\" means the import value before duty or the price I would pay"
    ]
   },
   {

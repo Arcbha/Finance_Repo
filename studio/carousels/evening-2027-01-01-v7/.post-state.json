@@ -112,11 +112,32 @@
     "07.png": "748f677fa516cc4f320d6678e8375d03542c9be9423c8097f901428c584afb1d",
     "08.png": "9a25dd66b56ac9f01dc1b78509ff470d60f53b0235ec0eabd45b18e042d32d0c"
    }
+  },
+  {
+   "at": "2027-01-01T14:19:27+00:00",
+   "req": "build-20270101-192920-evening-2027-01-01-v7",
+   "attempt": "53150004917.1",
+   "stage": "review",
+   "fixed": [
+    "slide 5: copy rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "079a8139fc212ee871b41b3bc0a796bcdf85d6f1549a23364e0bc0821d71753c",
+    "02.png": "d326356eb14989c70aa21fa55de86b31e63a75bbc7a9b4c714a714c0a71405d1",
+    "03.png": "a04e45ea6cf4e094aefce6335b9c94ed2602b843f1f322f5a07c485db5ac1edc",
+    "04.png": "7c43e7a1f44fdfd67ea5b02521ad4273fc14ab4b69239fc74f1acc1144d7cbec",
+    "05.png": "3e614231b36e0d7e0ab6abb42942c0158250e172db5d2e4780c0d99f27eeb8e1",
+    "06.png": "396c68f82de68ac7852be72ea737d4a0f7ad76ef4ef1b01027d96a44e823a029",
+    "07.png": "748f677fa516cc4f320d6678e8375d03542c9be9423c8097f901428c584afb1d",
+    "08.png": "9a25dd66b56ac9f01dc1b78509ff470d60f53b0235ec0eabd45b18e042d32d0c"
+   }
   }
  ],
  "counts": {
   "full": 2,
-  "changed": 2
+  "changed": 3
  },
  "decisions": [
   {
@@ -160,6 +181,16 @@
    "at": "2027-01-01T13:43:15+00:00",
    "req": "build-20270101-184906-evening-2027-01-01-v7",
    "attempt": "53145349476.1",
+   "action": "changed",
+   "why": "slides 5 changed since the last look",
+   "slides": [
+    5
+   ]
+  },
+  {
+   "at": "2027-01-01T14:19:28+00:00",
+   "req": "build-20270101-192920-evening-2027-01-01-v7",
+   "attempt": "53150004917.1",
    "action": "changed",
    "why": "slides 5 changed since the last look",
    "slides": [
@@ -360,6 +391,33 @@
     [
      5,
      "At that price, duty falls from 50% of the bottle's value."
+    ]
+   ]
+  },
+  {
+   "at": "2027-01-01T14:19:53+00:00",
+   "req": "build-20270101-192920-evening-2027-01-01-v7",
+   "attempt": "53150004917.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "694c9c8d68bd",
+   "files": {
+    "01.mp4": "079a8139fc212ee871b41b3bc0a796bcdf85d6f1549a23364e0bc0821d71753c",
+    "02.png": "d326356eb14989c70aa21fa55de86b31e63a75bbc7a9b4c714a714c0a71405d1",
+    "03.png": "a04e45ea6cf4e094aefce6335b9c94ed2602b843f1f322f5a07c485db5ac1edc",
+    "04.png": "7c43e7a1f44fdfd67ea5b02521ad4273fc14ab4b69239fc74f1acc1144d7cbec",
+    "05.png": "3e614231b36e0d7e0ab6abb42942c0158250e172db5d2e4780c0d99f27eeb8e1",
+    "06.png": "396c68f82de68ac7852be72ea737d4a0f7ad76ef4ef1b01027d96a44e823a029",
+    "07.png": "748f677fa516cc4f320d6678e8375d03542c9be9423c8097f901428c584afb1d",
+    "08.png": "9a25dd66b56ac9f01dc1b78509ff470d60f53b0235ec0eabd45b18e042d32d0c"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     5,
+     "The India–Australia trade deal sets the duty by the price of a 750 ml bottle."
     ]
    ]
   }
