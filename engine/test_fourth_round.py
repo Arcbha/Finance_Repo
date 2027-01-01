@@ -97,3 +97,14 @@ def test_a_palm_sways_for_free():
     import soft_motion
     assert soft_motion.kind("The palm's big green crown sways slowly a few degrees to the right and eases back.") == ("sway", "palm")
     assert soft_motion.kind("The tiger slowly raises its paw.")[0] is None
+
+
+def test_a_clip_that_wrote_letters_gives_way_to_the_free_loop(tmp_path, monkeypatch):
+    import json, still_cover
+    monkeypatch.setattr(still_cover, "free_left", lambda d: True)
+    (tmp_path / "poster.json").write_text(json.dumps({"motion": {"action": "The palm sways."}}))
+    made = {"engine": "seedance", "model": "seedance-1", "ok": False, "cuts_left": [1, 2], "invents": []}
+    (tmp_path / "loop.json").write_text(json.dumps(made))
+    assert not still_cover.free_first(tmp_path)
+    (tmp_path / "loop.json").write_text(json.dumps({**made, "invents": ["lettering the picture never had: Ruperaant"]}))
+    assert still_cover.free_first(tmp_path) and json.loads((tmp_path / "poster.json").read_text())["motion"]["free"]

@@ -93,7 +93,9 @@ def free_first(pdir):
     """the loop stage starts on a take poster.py's checks refused in every cut → code moves the subject at once where it can. Judged
     again first, the same clip failed the same check and used up the stage's repair round (midday-2026-12-20-v2, E-319)"""
     import paid_calls
-    if filmed(pdir).get("ok") is not False or next_cut(pdir) is not None or not free_left(pdir):
+    made = filmed(pdir)
+    lettered = any(str(x).startswith("lettering the picture never had") for x in made.get("invents") or [])      # poster.py asks for a new take then, not another cut (E-725)
+    if made.get("ok") is not False or next_cut(pdir) is not None and not lettered or not free_left(pdir):
         return False
     f = Path(pdir) / "poster.json"
     p = json.loads(f.read_text())
