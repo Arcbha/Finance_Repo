@@ -16,6 +16,14 @@
    "finding_commit": "2cbecdd00e1bce1b6b49d296b7f7bdde5d5d4fe4",
    "overlap": "backlog S1 and S5",
    "revisit": "2026-12-28"
+  },
+  {
+   "at": "2027-01-01T04:12:54+00:00",
+   "status": "DEFERRED",
+   "key": "8a193b52f09080bd",
+   "reason": "Builds of the five-post milestone still read model-routing.json and another thread edits it today; tidying has no cost effect and waits",
+   "finding_commit": "f843b00c9cafcf79f18082bcbe72bf9f548e9524",
+   "revisit": "2027-01-15"
   }
  ]
 }

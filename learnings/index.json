@@ -1776,12 +1776,12 @@
    "status": "DEFERRED",
    "owner": "account-1",
    "decision": "DEFERRED",
-   "reason": "Deferred until the validation window V1 ends: the switches live in model-routing.json beside the validation lists that tonight's builds read, and S1 (one profile per edition) will remove phase lists then anyway. Before deletion we check RM Inbox reads none of the six names, as the finding asks.",
+   "reason": "Builds of the five-post milestone still read model-routing.json and another thread edits it today; tidying has no cost effect and waits",
    "prs": [],
    "outcome": null,
    "related": "A1-20261225-inventory-of-dead-switches-and-tools-only-scripts",
    "submitted_at": "2026-12-25T18:53:05+00:00",
-   "updated_at": "2026-12-25T19:00:51+00:00",
+   "updated_at": "2027-01-01T04:12:54+00:00",
    "revision": 1,
    "key": "8a193b52f09080bd",
    "files": {
@@ -1810,6 +1810,11 @@
     {
      "status": "DEFERRED",
      "at": "2026-12-25T19:00:51+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2027-01-01T04:12:54+00:00",
      "by": "account-1"
     }
    ]
