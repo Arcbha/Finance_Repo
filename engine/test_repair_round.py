@@ -745,13 +745,13 @@ def test_the_gift_nifty_sentence_is_codes_and_survives_a_new_fact(post, monkeypa
     monkeypatch.setattr(gift_nifty, "reading", lambda slug: reading)
     spec = json.loads((post.d / "carousel.json").read_text())
     gift_nifty.apply("premarket-2099-01-05", spec["slides"])
-    assert spec["slides"][1]["copy"][-1] == gift_nifty.LEAD + GIFT.replace(" for these futures", "")
+    assert spec["slides"][1]["copy"][-1] == GIFT
     (post.d / "carousel.json").write_text(json.dumps(spec))
     desk(post, "Explain GIFT Nifty and add that the record date is 29 December.")
     tries(post, monkeypatch, {"2": {"set": {"copy": ["The record date is 29 December.", "GIFT Nifty stood at 25,547.00."]}}})
     assert rr.after_failure(SLUG, "review")["retry"]
     after = json.loads((post.d / "carousel.json").read_text())["slides"]
-    assert after[1]["copy"] == ["The record date is 29 December.", gift_nifty.LEAD + GIFT.replace(" for these futures", "")] and "stays_as_it_is" in post.asked[0]
+    assert after[1]["copy"] == ["The record date is 29 December.", GIFT] and "stays_as_it_is" in post.asked[0]
     gift_nifty.apply("premarket-2099-01-05", after)
     assert "`F06`" in after[1]["fact"] and after[1]["fact"].count("`F90`") == 1
 

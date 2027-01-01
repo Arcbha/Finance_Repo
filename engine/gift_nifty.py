@@ -212,12 +212,12 @@ def ours(line):
     return str(line).startswith(("GIFT Nifty", LEAD + "GIFT Nifty"))
 
 
-def fitting_line(r, others):
+def fitting_line(r, others, lead=True):
     """slide_line, saying why it is there; without that, and then without its explanation, when the slide's own sentences leave no room for it
     in three lines"""
     line = slide_line(r)
     fits = lambda x: len(" ".join([*map(str, others), x])) <= PARA  # noqa: E731
-    return next((x for x in (LEAD + whose_close(line), LEAD + line, whose_close(line), line) if fits(x)), line.replace(" (overnight Nifty futures)", ""))
+    return next((x for x in (*((LEAD + whose_close(line), LEAD + line) if lead else ()), whose_close(line), line) if fits(x)), line.replace(" (overnight Nifty futures)", ""))
 
 
 FULL = 186          # what three lines can hold at most: a repair may try it, the render's gate "Paragraphs" decides
@@ -320,7 +320,7 @@ def apply(slug, slides):
     s["copy"] = copy + [next((c for c in s.get("copy") or [] if c in same and len(" ".join([*map(str, copy), c])) <= FULL), line)]
     import slide_build                             # the reason goes first when it would take the slide past its words (E-717)
     if s["copy"][-1].startswith(LEAD) and slide_build.visible_words(s) > slide_build.copy_limit(s):
-        s["copy"][-1] = s["copy"][-1][len(LEAD):]
+        s["copy"][-1] = fitting_line(r, copy, lead=False)
     # the reading is re-taken on every run: an older GIFT segment is replaced, never kept (test 16, 2026-12-22: the line said
     # +0.33% from the 01:23 reading while the fact still held the 00:46 one at +0.28% → "numbers outside fact" at render)
     base = re.sub(r"\s*·?\s*`" + KEY + r"`\s*\|.*$", "", str(s.get("fact") or ""), flags=re.S)
