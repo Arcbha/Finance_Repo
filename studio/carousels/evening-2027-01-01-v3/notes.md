@@ -19,7 +19,7 @@
 HOOK: Sebi halves SME IPO minimum to ₹1 lakh
 LOCK-IN (contrast): Sebi lowered the minimum application from ₹2 lakh to ₹1 lakh.
 BODY 1 — slides 3 — insight: The issuer's value after the sale determines whether it must use the smaller-company segment.
-REHOOK 1: Sebi will list smaller companies with a value of up to ₹1,000 crore on the SME platform, the exchange segment for smaller firms.
+REHOOK 1: Companies valued at up to ₹1,000 crore must list on the SME platform.
 BODY 2 — slides 4, 5, 6 — insight: The lot rule sets what you apply with, but a separate allotment rule can send all your money back.
 CLOSING: Watch the start dates to know which rules apply to an offer.
 CTA: Follow The Rupee Magazine for more on listing rules.

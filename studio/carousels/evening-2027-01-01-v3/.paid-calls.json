@@ -418,11 +418,11 @@
  "recheck-4a3e1f62228ec83fb2df": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2027-01-01T09:47:34+00:00",
   "req": "build-20270101-144443-evening-2027-01-01-v3",
   "attempt": "53119436521.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"Sebi halved the minimum application in an SME IPO from ₹2 lakh to ₹1 lakh and set other rules for SME listings, including using a company's estimated value to decide whether it belongs on the SME platform.\", \"why\": \"The slides do not explain why Sebi made these changes.\", \"soWhat\": \"I can apply to a small company's IPO with at least ₹1 lakh, spread over four lots, and companies valued up to ₹1,000 crore after the IPO would be on the SME platform.\", \"confusions\": [{\"slide\": 3, \"line\": \"Sebi will list smaller companies with a value of up to ₹1,000 crore on the SME platform\", \"why\": \"I thought Sebi was the regulator, so I had to guess whether it lists companies itself, or whether these companies must or only may use the SME platform.\"}, {\"slide\": 3, \"line\": \"checked at the draft filing\", \"why\": \"The slide does not say what the draft filing is or who files it, so I had to guess it is an early version of the IPO papers.\"}], \"repeats\": [], \"score\": 3}",
@@ -443,6 +443,43 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-0743b7b8e3e0426f9b3e": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T11:43:30+00:00",
+  "req": "build-20270101-164936-evening-2027-01-01-v3",
+  "attempt": "53132275262.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Sebi lowered the minimum application in an SME IPO (a small company's first share sale) from ₹2 lakh to ₹1 lakh, alongside rules on which companies list on the SME platform and how they are checked.\", \"why\": \"The slides give no reason for the change; they only set out the new rules, such as four-lot minimum bids, a profit test and tracking of how IPO money is spent.\", \"soWhat\": \"As an Indian investor, I could apply to an SME IPO with ₹1 lakh instead of ₹2 lakh, and companies valued at up to ₹1,000 crore after the IPO would be listed on the SME platform for smaller companies.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":3,\"figure\":\"₹1,000 crore\",\"fact\":\"F04\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"slide3\":\"A halved watermelon sits on a weighing scale between a market and offices, above clearly readable headline, text and follow line.\",\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"The ₹1,000 crore threshold matches F04, and the rewritten dek clearly explains value and who files the draft.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1238,
+        "cache_read": 0,
+        "cache_write": 8101,
+        "total": 9343
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
        "account": "main",
        "outcome": "ok"
       }

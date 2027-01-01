@@ -15,10 +15,15 @@ Elements:
 - photo band across the top over headline and body
 - man walking through an open iron factory gate, top band
 - two-row data list with labels, large values and thin rules
+- halved watermelon on a weighing scale, top band
+- open cloth market stalls with shoppers
+- factory chimney over tiled-roof sheds
+- multi-storey office block along a street
+- sun disc on a horizon
 
 Resting hits:
 - none
 
-Why: The watermelon world, tied bundles and gauge inset set this post apart; shared layouts are not resting.
+Why: The new picture shows no resting element, and the watermelon on a scale is new beside recent posts.
 
 Verdict: PASS

@@ -1,23 +1,12 @@
 {
-  "export": "13fb8e2e32845b4f7160921c05b3e5053c9e1d6018eff80442157fe5d416b6c0",
+  "export": "65c4dd550822e718b4c60ca0b5c11f83422b721a7ebc3514874b75867c1a59e5",
   "reader": "sonnet",
-  "at": "2027-01-01T09:47:57+00:00",
-  "what": "Sebi halved the minimum application in an SME IPO from ₹2 lakh to ₹1 lakh and set other rules for SME listings, including using a company's estimated value to decide whether it belongs on the SME platform.",
-  "why": "The slides do not explain why Sebi made these changes.",
-  "soWhat": "I can apply to a small company's IPO with at least ₹1 lakh, spread over four lots, and companies valued up to ₹1,000 crore after the IPO would be on the SME platform.",
-  "score": 3,
-  "confusions": [
-    {
-      "slide": 3,
-      "line": "Sebi will list smaller companies with a value of up to ₹1,000 crore on the SME platform",
-      "why": "I thought Sebi was the regulator, so I had to guess whether it lists companies itself, or whether these companies must or only may use the SME platform."
-    },
-    {
-      "slide": 3,
-      "line": "checked at the draft filing",
-      "why": "The slide does not say what the draft filing is or who files it, so I had to guess it is an early version of the IPO papers."
-    }
-  ],
+  "at": "2027-01-01T11:43:49+00:00",
+  "what": "Sebi lowered the minimum application in an SME IPO (a small company's first share sale) from ₹2 lakh to ₹1 lakh, alongside rules on which companies list on the SME platform and how they are checked.",
+  "why": "The slides give no reason for the change; they only set out the new rules, such as four-lot minimum bids, a profit test and tracking of how IPO money is spent.",
+  "soWhat": "As an Indian investor, I could apply to an SME IPO with ₹1 lakh instead of ₹2 lakh, and companies valued at up to ₹1,000 crore after the IPO would be listed on the SME platform for smaller companies.",
+  "score": 5,
+  "confusions": [],
   "repeats": [],
   "desk": {
     "rule": "I checked figures hardest; every date, rupee value and day count on slides 1 to 7 matches the confirmed facts.",
@@ -29,23 +18,12 @@
         "ok": true
       }
     ],
-    "fixes": [
-      {
-        "slide": 3,
-        "change": "Say companies must list on the SME platform, since Sebi does not list companies. Explain who files the draft.",
-        "set": {
-          "dek": "Value means estimated worth after the IPO. It is checked when companies file draft IPO papers.",
-          "body": [
-            "Companies valued at up to ₹1,000 crore must list on the SME platform. It is the exchange segment for smaller companies."
-          ]
-        }
-      }
-    ],
+    "fixes": [],
     "clearer": [],
-    "slide3": "A halved watermelon on a weighing scale, between market stalls and an office block, sits above fully readable headline, dek, body and follow line.",
+    "slide3": "A halved watermelon sits on a weighing scale between a market and offices, above clearly readable headline, text and follow line.",
     "voice": "PASS",
-    "verdict": "FIX",
-    "why": "“Sebi will list smaller companies” misleads, because the regulator does not list companies and the requirement is lost."
+    "verdict": "PASS",
+    "why": "The ₹1,000 crore threshold matches F04, and the rewritten dek clearly explains value and who files the draft."
   },
   "freshness": {
     "elements": [
@@ -75,17 +53,12 @@
     "slides": [
       3
     ],
-    "own": [
-      5,
-      6,
-      7
-    ],
-    "first": "5f0ac2ee4d756219"
+    "first": "13fb8e2e32845b4f"
   },
   "files": {
     "01.mp4": "1f0f2e2aeb40b0f0b4682c1deb9f6f4a7ea3a021a0ac9e8ab007986309fe4c30",
     "02.png": "b004880c8afd6189d717a932ba236c3d924420b04f74125667123690a4ee7a97",
-    "03.png": "aaa3577660a5370acaea4d405e4d78b68d5352aad3bb54e1209d14e3b73a3c7b",
+    "03.png": "f72f47c580d5e059043f1cff867740eabfc4c0e19b5145583f106a2c56949d1c",
     "04.png": "0fe7a9a92bd27d76a7795aed191971e460c5de1f6049fb6cf0cc9ec00a91a0a6",
     "05.png": "6ec661123a777f4de444cc99c2ac759c73d6ea10cf0e938d39d6b3566f53c504",
     "06.png": "a69d1d22eb40ca26e98142ff8bb9c3613fccd8d2d122a89846b57419f1c2e102",

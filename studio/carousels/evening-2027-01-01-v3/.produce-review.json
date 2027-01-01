@@ -1,26 +1,22 @@
 {
   "step": "review",
-  "status": "failed",
-  "problems": [
-    "slide 3: ‘checked at the draft filing’ — The slide does not say what the draft filing is or who files it, so I had to guess it is a",
-    "reader score 3 < 4",
-    "desk: slide 3: Say companies must list on the SME platform, since Sebi does not list companies. Explain who files the draft."
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "claude-sonnet",
-      "seconds": 30.3,
-      "rc": 1
+      "seconds": 23.5,
+      "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/audit.txt": "3ae1fdf7830bd2a118ce397f7ef10e2a332662026275a518cc3621bcf5df07b5"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/audit.txt": "d7d8ed9c9458aa2fd358cf82efc1321f00760bc9122d93e1633a9d2dd6153363"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/desk.md": "dbfe6fe85f85212099ab07b4347941bfcad6942035266aa714cf02b79233b4e5",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/cold-read.json": "20cb9cdfbc40ede417bbd4f24313115010a69283a844583cf37504c64bb86815"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/desk.md": "c0a79ee281217fe0ccb784b1b34cca7fe2b1d47188b1156e2e72d8b90bb8c6b7",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v3/cold-read.json": "7b14f9f7b8c109631e11698877ed5ec4720f85904973faa335d98f066a2938ed"
   },
-  "at": "2027-01-01T09:48:01+00:00",
-  "req": "build-20270101-144443-evening-2027-01-01-v3",
-  "attempt": "53119436521.1"
+  "at": "2027-01-01T11:43:52+00:00",
+  "req": "build-20270101-164936-evening-2027-01-01-v3",
+  "attempt": "53132275262.1"
 }

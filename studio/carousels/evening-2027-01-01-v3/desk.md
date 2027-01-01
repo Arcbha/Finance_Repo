@@ -22,3 +22,14 @@ Why: “Sebi will list smaller companies” misleads, because the regulator does
 Cold read: FAIL — 3 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 2 fixes
+
+## Final · combined review (2027-01-01T11:43:52+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: 65c4dd550822e718
+
+
+Why: The ₹1,000 crore threshold matches F04, and the rewritten dek clearly explains value and who files the draft.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS
