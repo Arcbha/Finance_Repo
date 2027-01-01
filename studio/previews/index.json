@@ -1175,22 +1175,22 @@
      "main": {
       "session_pct": 0.0,
       "weekly_pct": 0.0,
-      "minutes": 0.6
+      "minutes": 0.1
      }
     },
     "tokens": {
-     "input": 8,
-     "output": 4839,
+     "input": 4,
+     "output": 996,
      "cache_read": 0,
-     "cache_write": 14983,
-     "total": 19830
+     "cache_write": 7343,
+     "total": 8343
     },
-    "minutes": 0.6,
+    "minutes": 0.1,
     "failovers": 0,
-    "finished": "2027-01-01T11:29:54+00:00",
+    "finished": "2027-01-01T12:38:45+00:00",
     "kind": "evening",
     "total_pct": 3.0,
-    "runs": 3
+    "runs": 4
    },
    "state": "ready",
    "issues": []

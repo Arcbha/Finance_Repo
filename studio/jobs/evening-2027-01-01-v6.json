@@ -1,59 +1,59 @@
 {
- "id": "evening-2027-01-01-v6",
- "started": "2027-01-01T07:15:37Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2027-01-01T07:15:37Z",
-   "note": "/evening 2027-01-01"
-  },
-  {
-   "stage": "done",
-   "at": "2027-01-01T07:29:49Z",
-   "note": "controller"
-  },
-  {
-   "stage": "done",
-   "at": "2027-01-01T12:39:34Z",
-   "note": "controller"
-  }
- ],
- "command": "/evening 2027-01-01",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2027-01-01T12:39:34Z",
- "branch": "main",
- "where": "github",
- "publish": "ready",
- "issues": [],
- "reader_question": "",
- "cost": {
-  "session_pct": 0.0,
-  "weekly_pct": 0.0,
-  "account": "main",
-  "accounts": [
-   "main"
+  "id": "evening-2027-01-01-v6",
+  "started": "2027-01-01T07:15:37Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2027-01-01T07:15:37Z",
+      "note": "/evening 2027-01-01"
+    },
+    {
+      "stage": "done",
+      "at": "2027-01-01T07:29:49Z",
+      "note": "controller"
+    },
+    {
+      "stage": "done",
+      "at": "2027-01-01T12:39:34Z",
+      "note": "controller"
+    }
   ],
-  "by_account": {
-   "main": {
+  "command": "/evening 2027-01-01",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2027-01-01T12:39:34Z",
+  "branch": "main",
+  "where": "github",
+  "publish": "ready",
+  "issues": [],
+  "reader_question": "",
+  "cost": {
     "session_pct": 0.0,
     "weekly_pct": 0.0,
-    "minutes": 0.6
-   }
-  },
-  "tokens": {
-   "input": 8,
-   "output": 4839,
-   "cache_read": 0,
-   "cache_write": 14983,
-   "total": 19830
-  },
-  "minutes": 0.6,
-  "failovers": 0,
-  "finished": "2027-01-01T11:29:54+00:00",
-  "kind": "evening",
-  "total_pct": 3.0,
-  "runs": 3
- }
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.1
+      }
+    },
+    "tokens": {
+      "input": 4,
+      "output": 996,
+      "cache_read": 0,
+      "cache_write": 7343,
+      "total": 8343
+    },
+    "minutes": 0.1,
+    "failovers": 0,
+    "finished": "2027-01-01T12:38:45+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 4
+  }
 }
