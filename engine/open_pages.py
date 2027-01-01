@@ -248,7 +248,49 @@ def across(src, ratio):
     return round(100 * int(np.argmax(score)) / room)
 
 
+def keep_frame(src, order, ratio):
+    """When a crop would remove a participant or reference detail, keep the entire image.
+    A foreground mask estimates loss but cannot verify meaning or identify the subject.
+    """
+    from PIL import Image
+    path = ROOT / src
+    if not path.is_file():
+        return False
+    with Image.open(path) as im:
+        scale = ratio * im.height / im.width
+        fraction = min(scale, 1 / scale)
+        if fraction >= .95:
+            return False
+        if order.get("borrow") or order.get("relations") or len(order.get("visible") or []) > 1:
+            return True
+        mask = standing(im)
+        cols = mask.sum(axis=0 if scale < 1 else 1)
+        width = max(1,round(len(cols)*fraction))
+        total = cols.sum()
+        if total < .003 * mask.size:
+            return False
+        # Evaluate the crop that will actually be applied, including a vertical crop.
+        position = across(src, ratio) if scale < 1 else 50
+        start = round((len(cols) - width) * position / 100)
+        return bool(cols[start:start + width].sum() < total * .85)
+
+
+def mounted(n, s, slides, T, src, d):
+    """Let the art keep its edges. Type and art never overlap or obscure a datum."""
+    order = s.get("pictureOrder") or {}
+    if tall_of(s) + 240 + 74 > compose.H - compose.BAND - compose.FOOT:
+        raise ValueError("the complete picture and text cannot share this page")
+    top = order.get("at") == "upper"
+    panel = ('<div class="cz-picbox" data-frame="whole" style="min-height:240px;margin:16px 0">'
+             + image(src,d,"object-fit:contain;object-position:50% 50%") + '</div>')
+    text = f'<div class="cz-text" style="padding-top:24px;padding-bottom:18px">{compose.text_zone(s,T)}</div>'
+    return frame(n,len(slides),T,"mounted",panel+text if top else text+panel,s), T
+
+
 def rail(n, s, slides, T, color, src, d):
+    ratio = (compose.W - 72 - COLUMN - 44) / (compose.H - compose.BAND - compose.FOOT)
+    if src and keep_frame(src, s.get("pictureOrder") or {}, ratio):
+        return mounted(n,s,slides,T,src,d)
     head = s.get("heading") or ""
     px = next((p for p in (76, 68, 62) if len(lines(head, p, COLUMN, 700)) <= 6 and max(wide(w, p, 700) for w in head.split()) <= COLUMN), 0)
     if not px:
@@ -275,9 +317,11 @@ def rail(n, s, slides, T, color, src, d):
 def between(n, s, slides, T, color, src, d):
     if not body_words(s)[0:1] or not (s.get("dek") or "").strip():
         raise ValueError("it has no explanation to stand under the picture")
+    order = s.get("pictureOrder") or {}
+    fit = "object-fit:contain" if order.get("relations") or order.get("borrow") or len(order.get("visible") or []) > 1 else ""
     rest = compose.text_zone({**s, "heading": "", "line": ""}, T)
     title = compose.text_zone({**s, "dek": "", "block": None}, T)
-    inner = (f'<div class="cz-text"><div style="padding:28px 0 36px">{title}</div></div><div class="cz-picbox">{image(src, d, "")}</div>'
+    inner = (f'<div class="cz-text"><div style="padding:28px 0 36px">{title}</div></div><div class="cz-picbox">{image(src, d, fit)}</div>'
              f'<div class="cz-text"><div style="padding:14px 0 30px">{rest}</div></div>')
     return frame(n, len(slides), T, "between", inner, s), T
 

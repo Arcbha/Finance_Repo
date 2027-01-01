@@ -302,3 +302,62 @@ def test_no_tall_picture_is_ordered_for_a_table(monkeypatch, tmp_path):
         spec = {"slides": [{"type": "cover"}, {"type": "clip", "heading": "Old claims", "fact": "F01", **body}, {"type": "end"}]}
         done = D.prepare("x", spec)
         assert spec["slides"][1].get("artSize") == size, done
+
+
+def test_a_referenced_scene_must_show_a_change_and_come_from_the_shortlist(tmp_path, monkeypatch):
+    monkeypatch.setattr(O,"ROOT",tmp_path)
+    (tmp_path/"other.jpg").write_bytes(b"")
+    assert O.lend("x","other.jpg",["in"]) is None
+    source = "studio/artwork/bm-in/01.jpg"
+    assert O.lend("x",source,None) is None
+    assert O.lend("x",source,["other"]) is None
+    for technique,seen in [("nice","red light"),("engraving","engraving"),("backlight","everywhere")]:
+        o,notes,_=O.tidy({**ORDER,"borrow":{"from":source,"technique":technique,"seen":seen}})
+        assert "borrow" not in o and any("visible change" in x for x in notes)
+
+
+@pytest.mark.parametrize("reason",["mask","detail","comparison"])
+def test_narrow_rail_preserves_wide_relationships(tmp_path,reason):
+    from PIL import Image, ImageDraw
+    src=tmp_path/"two.png"
+    mask=Image.new("RGB",(800,400),"white")
+    draw=ImageDraw.Draw(mask)
+    draw.rectangle((20,140,130,340),fill="black")
+    if reason=="mask":
+        draw.rectangle((670,140,780,340),fill="black")
+    mask.save(src)
+    order={"page":"rail","at":"upper"}
+    if reason=="detail":
+        order["borrow"]={"technique":"backlight","seen":"rim on the far right"}
+    if reason=="comparison":
+        order["relations"]=["a short queue opposite a longer one"]
+    for at in ("upper","lower"):
+        slide=dict(SLIDES[3],pictureOrder=dict(order,at=at))
+        page,why=P.make("rail",2,[{},slide,{}],COLOR,tmp_path,str(src))
+        assert page,why
+        assert 'data-frame="whole"' in page and 'object-fit:contain' in page
+        assert (page.index("<img")<page.index("18 of 97")) == (at=="upper")
+        assert page.count(slide["copy"][0])==1
+
+
+def test_a_single_narrow_detail_keeps_the_column(tmp_path):
+    from PIL import Image, ImageDraw
+    src=tmp_path/"one.png"
+    im=Image.new("RGB",(800,400),"white")
+    ImageDraw.Draw(im).rectangle((300,100,350,320),fill="black")
+    im.save(src)
+    assert not P.keep_frame(src,{},.4)
+    assert not P.keep_frame(src,{"relations":["one"]},2)
+    page,why=P.make("rail",2,[{},SLIDES[3],{}],COLOR,tmp_path,str(src))
+    assert page and 'data-page="rail"' in page,why
+
+
+def test_vertical_crop_and_overlong_text(tmp_path):
+    from PIL import Image
+    src = tmp_path / "tall.png"
+    Image.new("RGB", (100, 600), "white").save(src)
+    order = {"relations": ["top against bottom"]}
+    assert P.keep_frame(src, order, .4)
+    slide = dict(SLIDES[3], pictureOrder=order, copy=["Very long text. " * 90])
+    page, why = P.make("rail", 2, [{}, slide, {}], COLOR, tmp_path, str(src))
+    assert not page and "cannot share" in why
