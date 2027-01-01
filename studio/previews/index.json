@@ -1180,17 +1180,17 @@
     },
     "tokens": {
      "input": 4,
-     "output": 2122,
+     "output": 1166,
      "cache_read": 0,
-     "cache_write": 7716,
-     "total": 9842
+     "cache_write": 7651,
+     "total": 8821
     },
     "minutes": 0.2,
     "failovers": 0,
-    "finished": "2027-01-01T14:19:47+00:00",
+    "finished": "2027-01-01T14:40:18+00:00",
     "kind": "evening",
     "total_pct": 3.0,
-    "runs": 3
+    "runs": 4
    },
    "state": "ready",
    "issues": []
