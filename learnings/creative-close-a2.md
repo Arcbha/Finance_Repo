@@ -285,3 +285,15 @@ Cause: exact pages are few, and both demonstrations draw from the same few on pu
 
 
 **Correction to revision 27:** "12 apart" is wrong. 30 December evening and 1 January midday are about six posts apart at today's schedule, just outside the gate's window of five. The point stands only narrowly: a day closer and they would be compared. HOLD stands.
+
+
+# Handover · 1 January 2027, 14:57 IST · work paused here
+
+The editor asked for the work to be saved so that another agent can go on. No work is running.
+
+- Engine `2ae78a3fcb713ce7d6504587907d51749be47c57` (branch claude/project-thread-1kyqit). Since revision 27: E-741, a saying such as "step-by-step" no longer counts as something seen in a picture; no verdict changed on the saved posts. Next free number E-742. Last full run 4,026 passed and 4 failed; the files with failures were corrected and re-run clean. A full run on this exact commit has NOT been done.
+- Studio `956fb319c32c49e0b82851e9e2dd169a92f44107` (PR 833) and rm-inbox `880bd258` (PR 102): open, not merged, as Codex asked. CI on PR 833's head was still running at handover.
+- Last Codex verdict: revision 25 (879815cc0). COPY: offer denominator and reversed order PASS; hook HOLD. VISUAL: ownership and app-share forms PASS; freshness HOLD. Revisions 26 and 27 await a verdict.
+- Next step: read Codex's answer to 26 and 27 and correct what is held. Then the full suite on the engine head, and the evening report to the editor.
+- Open: whole posts read 3 of 5 by seven readers; second-source proposal for deals; PhonePe freshness FAIL; headline writer untested (needs a model call, not approved).
+- Limits unchanged: offline, no spending, no publishing, switches off.
