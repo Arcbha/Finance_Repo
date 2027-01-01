@@ -1,0 +1,27 @@
+{
+  "step": "review",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 27.8,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/audit.txt": "01c5d087121f2e60b0c4d83652735f2a9ce01af70267774ea140136e6862ac8f"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/desk.md": "f7d80280fd6050750967c0f5cc5392b9ca6a50d7f92378cca4242d5fb97ec5ea",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/cold-read.json": "054ddf95bc70e1dce70032c10ac700a17f762db985c42ba7ddb837a11bed3673"
+  },
+  "at": "2027-01-01T07:29:11+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "needs_repair": [
+    "slide 5: ‘Crude prices rise as Indian markets fall in seven separate m’ — I had to guess whether crude rose in each of those seven months, only at some point in the",
+    "slide 5: ‘Crude oil prices rose amid the West Asia conflict, and overs’ — No time is given, and this follows a slide about record November buying, so I had to guess",
+    "reader score 3 < 4"
+  ]
+}

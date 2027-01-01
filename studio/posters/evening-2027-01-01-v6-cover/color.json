@@ -1,0 +1,149 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A down year after a decade of gains, with a small late bounce: a bright, clear field with one big thing drooping, not a dark crash scene.",
+  "news": "Nifty 50 ended 2026 down 3.14% (F01), Sensex down 3.49% (F02); both fell around 3% in December (F08).",
+  "brand": "Editor bookmark 20261128-191440-shots-04 (big-eyed blue furry creature with a light; note: 'Bad day and looking for a reason').",
+  "sector": "Broad market, so no sector colour. Sunflower yellow is the decade of growth, as object paint only.",
+  "moment": "Evening edition on New Year's Day: clean aqua daylight, no dusk and no trading-floor glow.",
+  "hook_word": "'snaps' and 'falls' sit in brick, about 4.8:1 on aqua and 5:1 on sunflower yellow; the rest of the claim is deep ink."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0538",
+   "p0522",
+   "p0459"
+  ],
+  "how": "p0538: teal 83C5BE lifted and brightened to the aqua field 9BE0DA. p0522: yellow F4D35E pushed warmer and stronger to FFD34D for the flower and cover c. p0459: blue 44ACFF deepened to 2F6FDB for the creature's fur. Ink, brick and deep teal are mixed fresh."
+ },
+ "theme": "aqua-bowed-sunflower",
+ "accent": "#FFC62E",
+ "accent_text": "#A32A0C",
+ "accent_hi": "#D9481F",
+ "counter": "#0B5F59",
+ "counter_text": "#0B5F59",
+ "counter_hi": "#0B5F59",
+ "gain": "#0B5F59",
+ "loss": "#A32A0C",
+ "ground": [
+  "#F8FBFB",
+  "#DDF3F1",
+  "#FFF0A8"
+ ],
+ "base": "#F8FBFB",
+ "type": "#10243A",
+ "type_soft": "#41566A",
+ "scrim": "rgba(248,251,251,0.92)",
+ "hairline": "rgba(16,36,58,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#9BE0DA",
+   "role": "cover a FIELD; ink reads about 10:1 on it"
+  },
+  "sunflower": {
+   "hex": "#FFD34D",
+   "role": "cover c FIELD and flower petals; never used as text"
+  },
+  "fur_blue": {
+   "hex": "#2F6FDB",
+   "role": "OBJECT paint only: the creature's fur"
+  },
+  "brick": {
+   "hex": "#A32A0C",
+   "role": "every fall as text, and the tension word in the claim"
+  },
+  "deep_teal": {
+   "hex": "#0B5F59",
+   "role": "every rise as text: November, small-caps, the late bounce"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#10243A",
+  "wordmark": "#10243A",
+  "date": "#10243A",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#F8FBFB",
+   "#DDF3F1"
+  ],
+  "type": "#10243A",
+  "type_soft": "#41566A",
+  "accent_role": "A32A0C for falls",
+  "counter_role": "0B5F59 for rises",
+  "hairline": "rgba(16,36,58,0.16)"
+ },
+ "seedream": "Polished 3D character illustration, richly detailed soft blue fur, huge glossy expressive eyes, giant sunflower with thick green stem, smooth flat aqua backdrop #9BE0DA, soft bright daylight, gentle contact shadows, clean silhouettes, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, hand-painted papier-mache toy with visible brush marks and tiny paint chips, seamless sunflower-yellow backdrop #FFD34D, soft daylight from the left, crisp focus, one soft shadow, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#9BE0DA",
+    "accent": "#FFC62E"
+   },
+   "note": "cover a: aqua field, blue creature, yellow flower, ink type. cover c: sunflower-yellow field, painted bull, ink type."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8FBFB",
+    "accent": "#A32A0C"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#FFF0A8",
+    "accent": "#A32A0C"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#DDF3F1",
+    "accent": "#0B5F59"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F8FBFB",
+    "accent": "#A32A0C"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#DDF3F1",
+    "accent": "#0B5F59"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FFF0A8",
+    "accent": "#0B5F59"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#DDF3F1",
+    "accent": "#A32A0C"
+   }
+  }
+ },
+ "rhythm": "1 aqua · 2 paper · 3 lemon · 4 pale aqua · 5 paper · 6 pale aqua · 7 lemon · 8 pale aqua",
+ "rejected": "Periwinkle, olive and lime, coral red, lilac, pink and peach grounds, and magenta and purple accents, all seen in the recent posts; cream and brown grounds by house rule.",
+ "approved": [
+  "#10243A",
+  "#41566A",
+  "#F8FBFB",
+  "#DDF3F1",
+  "#FFF0A8",
+  "#9BE0DA",
+  "#FFD34D",
+  "#FFC62E",
+  "#2F6FDB",
+  "#A32A0C",
+  "#D9481F",
+  "#0B5F59"
+ ],
+ "madeBy": "creative-director"
+}

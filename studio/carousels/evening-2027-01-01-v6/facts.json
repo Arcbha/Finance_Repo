@@ -1,0 +1,282 @@
+{
+ "slug": "evening-2027-01-01-v6",
+ "at": "2027-01-01T12:45:46",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The Nifty 50 ended 2026 with a decline of 3.14%, snapping a decade-long winning streak that would have extended to an 11th consecutive year.",
+   "who": "Indian retail investors tracking benchmark returns",
+   "sources": [
+    "S01"
+   ],
+   "why": "A sharp sell-off in banking stocks amid a series of cybersecurity incidents erased late-year gains.",
+   "compare": "previous streak: 10 consecutive winning years",
+   "figures": [
+    "3.14%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "The Sensex dropped 3.49% in 2026, ending its decade-long run of annual gains.",
+   "who": "Indian retail investors tracking benchmark returns",
+   "sources": [
+    "S01"
+   ],
+   "why": "A sharp sell-off in banking stocks amid a series of cybersecurity incidents erased late-year gains.",
+   "compare": "previous streak: 10 consecutive winning years",
+   "figures": [
+    "3.49%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "The Nifty 50 closed at 25,309 on 31 December 2026, gaining 231 points, or 0.9%, in the final trading session of the year.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S02"
+   ],
+   "figures": [
+    "0.9%",
+    "231pts",
+    "25309"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F04",
+   "text": "The Sensex settled at 82,249 on 31 December 2026, rallying 703 points, or 0.8%.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S02"
+   ],
+   "figures": [
+    "0.8%",
+    "703pts",
+    "82249"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "The Nifty Midcap 100 index gained around 0.6% during 2026, while the Nifty Smallcap 100 index rallied nearly 9%.",
+   "who": "Indian retail investors holding mid and small-cap funds",
+   "sources": [
+    "S02"
+   ],
+   "figures": [
+    "0.6%",
+    "9%"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Overseas investors cumulatively bought a record ₹1.5 lakh crore worth of Indian equities in November 2026.",
+   "who": "Indian retail investors watching foreign fund flows",
+   "sources": [
+    "S01"
+   ],
+   "why": "The tide turned in favour of bulls after a strong comeback by overseas investors.",
+   "compare": "record monthly FII buying",
+   "figures": [
+    "1.5lakh"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F07",
+   "text": "The Nifty 50 surged 13.4% in November 2026, marking one of its biggest monthly gains in more than five years.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "13.4%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "Both the Nifty 50 and the Sensex fell around 3% each in December 2026, erasing much of the November rally's gains (compare: November 2026: Nifty 50 surged 13.4%).",
+   "who": "Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Late-year weakness, particularly in banking stocks, erased much of the November rally's gains.",
+   "background": "The Nifty 50 and Sensex are India's two main benchmark indices.",
+   "compare": "November 2026: Nifty 50 surged 13.4%",
+   "figures": [
+    "3%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "BSE was the top Nifty 50 performer of 2026 with a 43.42% surge, among 18 constituents that gained between 12% and 43%.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "12%",
+    "18",
+    "43%",
+    "43.42%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F10",
+   "text": "The markets delivered negative returns in seven months of 2026 amid the West Asia conflict and rising crude oil prices.",
+   "who": "Indian retail investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "The West Asia conflict and rising crude oil prices triggered massive selling by overseas investors.",
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F11",
+   "text": "Brent crude rebounded nearly 4% to $87.5 a barrel amid renewed geopolitical tensions in West Asia on 31 December 2026.",
+   "who": "Indian retail investors tracking input costs and inflation",
+   "sources": [
+    "S02"
+   ],
+   "background": "Brent is the global benchmark price for crude oil, a key Indian import.",
+   "figures": [
+    "4%",
+    "87.5"
+   ],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F12",
+   "text": "The Q3 earnings season, Union Budget, RBI policy decisions, interest rate trajectory and implementation of the 8th Pay Commission will be among the key domestic triggers.",
+   "who": "Indian retail investors planning for 2027",
+   "sources": [
+    "S01",
+    "S02"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S01",
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "own_words",
+   "asked": "The Q3 FY27 earnings season, the Union Budget, RBI policy decisions, interest rate trajectory and implementation of the 8th Pay Commission will be key domestic triggers for markets in 2027."
+  },
+  {
+   "id": "F13",
+   "text": "Pharmaceuticals emerged as a standout sector in 2026 on defensive demand, while IT and FMCG stocks lagged amid concerns over AI disruption and rising input costs.",
+   "who": "Indian retail investors in sectoral funds",
+   "sources": [
+    "S02"
+   ],
+   "compare": "pharma outperformed IT and FMCG in 2026",
+   "figures": [],
+   "verified_in": [
+    "S02"
+   ],
+   "cited": [
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  }
+ ],
+ "usage": {
+  "input_tokens": 2361,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1448,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

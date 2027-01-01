@@ -18,7 +18,8 @@
     "radial glow blob in a corner of the follow slide",
     "soft radial gradient ground on the closing follow slide",
     "soft radial wash behind the closing follow slide",
-    "glowing line chart on a desk monitor, slide 6"
+    "glowing line chart on a desk monitor, slide 6",
+    "dark room with a glowing data screen, top band over headline"
    ],
    "concepts": [
     "corner",
@@ -178,7 +179,8 @@
     "sunburst rays behind headline",
     "storage tanks silhouetted against a sunset sky",
     "giant iridescent silicon wafer disc rising like a sun behind rooftops on the cover",
-    "sun disc on a horizon, here a giant chip wafer rising behind rooftops on the cover"
+    "sun disc on a horizon, here a giant chip wafer rising behind rooftops on the cover",
+    "oil pumpjack against a sunset horizon, top band"
    ],
    "concepts": [
     "disc",
@@ -611,7 +613,8 @@
     "headline, dek and body over a picture band at the foot above the slide counter",
     "picture band across the top over the headline and body",
     "headline, dek and body stacked above a photo foot band",
-    "picture band across the top over headline, dek and body"
+    "picture band across the top over headline, dek and body",
+    "photo band across the foot under headline, dek and body"
    ],
    "concepts": [
     "block",
@@ -735,7 +738,8 @@
     "desk with model plane, calculator and papers, foot photo band",
     "crowded trading floor under wall screens, photo across the top",
     "old exchange building with lettered sign on a wet street, foot band",
-    "painted resting camel carrying a marigold mound before trading screens, top band"
+    "painted resting camel carrying a marigold mound before trading screens, top band",
+    "big screen with a falling line chart in a busy trading office, foot band"
    ],
    "concepts": [
     "block",
@@ -1318,7 +1322,8 @@
     "headline top-left over art with two-line note at the foot",
     "headline top-left above the dancer, two-line note at the foot",
     "headline top-left over a full-bleed render, two-line note at the foot",
-    "bold headline and dek stacked top-left above painted art"
+    "bold headline and dek stacked top-left above painted art",
+    "headline stacked top-left over cover art"
    ],
    "concepts": [
     "art",
@@ -1753,7 +1758,8 @@
   "E204": {
    "name": "furry blue creature character with a torch on the cover",
    "aliases": [
-    "furry blue creature with a torch on the cover"
+    "furry blue creature with a torch on the cover",
+    "fuzzy wide-eyed creature shining a torch on a drooping sunflower, filling the cover"
    ],
    "concepts": [
     "blue",
@@ -12087,7 +12093,8 @@
   "E1219": {
    "name": "man facing monitors with a red cross box, slide 4",
    "aliases": [
-    "man at trading monitors with a red cross box, foot band, slide 4"
+    "man at trading monitors with a red cross box, foot band, slide 4",
+    "two people from behind facing a wall of monitors, foot band"
    ],
    "concepts": [
     "box",
@@ -13443,6 +13450,46 @@
     "stretch",
     "tied",
     "turban"
+   ]
+  },
+  "E1320": {
+   "name": "fallen sunflower on soil before bank branch fronts, middle band",
+   "aliases": [],
+   "concepts": [
+    "bank",
+    "before",
+    "branch",
+    "fallen",
+    "front",
+    "middle",
+    "soil",
+    "sunflower",
+    "zone"
+   ]
+  },
+  "E1321": {
+   "name": "workers at machines in a bulb-lit workshop, foot band",
+   "aliases": [],
+   "concepts": [
+    "bulb-lit",
+    "foot",
+    "machin",
+    "worker",
+    "workshop",
+    "zone"
+   ]
+  },
+  "E1322": {
+   "name": "dim meeting room with a projected bar chart, top band",
+   "aliases": [],
+   "concepts": [
+    "bars",
+    "chart",
+    "dim",
+    "meet",
+    "project",
+    "room",
+    "zone"
    ]
   }
  },
@@ -16473,6 +16520,35 @@
     "columned institutional facade with hanging banners and pigeons, foot band",
     "follow slide with brand lockup and plain headline",
     "curved glass office tower over a wet city street with traffic and walkers, foot band"
+   ]
+  },
+  "evening-2027-01-01-v6": {
+   "elements": [
+    "E204",
+    "E122",
+    "E041",
+    "E1320",
+    "E1219",
+    "E007",
+    "E039",
+    "E1321",
+    "E1322",
+    "E001",
+    "E603"
+   ],
+   "phrases": [
+    "fuzzy wide-eyed creature shining a torch on a drooping sunflower, filling the cover",
+    "headline stacked top-left over cover art",
+    "big screen with a falling line chart in a busy trading office, foot band",
+    "fallen sunflower on soil before bank branch fronts, middle band",
+    "two people from behind facing a wall of monitors, foot band",
+    "oil pumpjack against a sunset horizon, top band",
+    "photo band across the top over the headline",
+    "workers at machines in a bulb-lit workshop, foot band",
+    "photo band across the foot under headline, dek and body",
+    "dim meeting room with a projected bar chart, top band",
+    "dark room with a glowing data screen, top band over headline",
+    "follow slide with brand lockup and plain headline"
    ]
   }
  }

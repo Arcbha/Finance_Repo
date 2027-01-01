@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The sunflower that stopped climbing",
+   "idea": "A giant sunflower stands for the decade of growth. Its heavy head has now bowed, and a big-eyed blue creature shines a torch up at it, looking for the reason.",
+   "beats": "Read the claim on clear aqua, meet the worried eyes, follow the torch beam to the bowed flower, then swipe for the reason.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-01-v6-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-01-v6-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The nodding bull hangs its head",
+   "idea": "A hand-painted nodding toy bull, the market's old sign for rising prices, lowers its head beside a winner's rosette that has come off. The winning run is over.",
+   "beats": "See the big painted bull, notice the lowered head and the fallen rosette, then read the fall in the claim below.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-01-v6-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-01-v6-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The bowed sunflower shows a long climb ending, and the searching creature asks the post's question. It follows the editor's own note, and its aqua field is new beside the recent posts. Option c is clear, but a bull is a more familiar market sign and its nod is close to the recent camel's."
+}

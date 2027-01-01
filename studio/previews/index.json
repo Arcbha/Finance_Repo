@@ -1086,6 +1086,92 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2027-01-01-v6",
+   "kind": "carousel",
+   "title": "Nifty 50 snaps its decade-long winning streak",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2027-01-01-v6/01.mp4",
+     "poster": "studio/previews/carousels/evening-2027-01-01-v6/01.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v6/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v6/02.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v6/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v6/03.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v6/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v6/04.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v6/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v6/05.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v6/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v6/06.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v6/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v6/07.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v6/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v6/08.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v6/out/08.png"
+    }
+   ],
+   "caption": "A November rally wasn’t enough to save India’s winning streak, but smaller stocks had a different year.",
+   "rendered": "2027-01-01T07:28:43Z",
+   "created": "2027-01-01T07:15:37Z",
+   "postDate": "2027-01-01",
+   "coverOptions": {
+    "poster": "evening-2027-01-01-v6-cover",
+    "chosen": "a",
+    "why": "The bowed sunflower shows a long climb ending, and the searching creature asks the post's question. It follows the editor's own note, and its aqua field is new beside the recent posts. Option c is clear, but a bull is a more familiar market sign and its nod is close to the recent camel's.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The sunflower that stopped climbing",
+      "idea": "A giant sunflower stands for the decade of growth. Its heavy head has now bowed, and a big-eyed blue creature shines a torch up at it, looking for the reason.",
+      "beats": "Read the claim on clear aqua, meet the worried eyes, follow the torch beam to the bowed flower, then swipe for the reason.",
+      "src": "studio/posters/evening-2027-01-01-v6-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The nodding bull hangs its head",
+      "idea": "A hand-painted nodding toy bull, the market's old sign for rising prices, lowers its head beside a winner's rosette that has come off. The winning run is over.",
+      "beats": "See the big painted bull, notice the lowered head and the fallen rosette, then read the fall in the claim below.",
+      "src": "studio/posters/evening-2027-01-01-v6-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "fresh reader: slide 5: ‘Crude prices rise as Indian markets fall in seven separate m’ — I had to guess whether crude rose in each of those seven months, only at some point in the",
+    "fresh reader: slide 5: ‘Crude oil prices rose amid the West Asia conflict, and overs’ — No time is given, and this follows a slide about record November buying, so I had to guess",
+    "fresh reader: reader score 3 < 4"
+   ]
+  },
+  {
    "slug": "evening-2027-01-01-v2",
    "kind": "carousel",
    "title": "National Stock Exchange’s IPO money skips the company",

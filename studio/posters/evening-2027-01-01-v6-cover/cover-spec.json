@@ -1,0 +1,227 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The sunflower that stopped climbing",
+      "idea": "A giant sunflower stands for the decade of growth. Its heavy head has now bowed, and a big-eyed blue creature shines a torch up at it, looking for the reason.",
+      "beats": "Read the claim on clear aqua, meet the worried eyes, follow the torch beam to the bowed flower, then swipe for the reason.",
+      "alt": "A large blue furry creature shines a torch at a giant sunflower whose head has drooped, against a plain aqua background.",
+      "art": {
+        "prompt": "Polished 3D character illustration, vertical 4:5 poster. The entire upper half is completely empty, smooth, flat aqua. All subjects stay in the lower 46 percent of the frame. At lower left, a large round creature with soft deep-blue fur and huge glossy worried eyes, cropped by the bottom edge, holds a small torch with a soft warm beam pointing right. At lower right, one giant sunflower, as big as the creature, on a thick curved green stem, its heavy yellow head bowed downward, with broad green leaves. The flower and the creature do not touch. Bright soft daylight, richly detailed fur and petals, clean silhouettes, a puzzled and gently funny mood. Plain background with no scenery, no text, no letters, no logos.",
+        "ref": [
+          "studio/editor-assets/evening-2027-01-01-v6/taste-20261128-191440-shots-04-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "1 January · Evening",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 319
+      },
+      "claim": {
+        "lines": [
+          "Nifty 50 *snaps*",
+          "its decade-long",
+          "winning streak"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 860,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The index fell 3.14% in 2026."
+        ],
+        "x": 60,
+        "y": 546,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "polished 3D character illustration",
+          "kept": "the blue fur, the huge anxious eyes and the single light source",
+          "fresh": "an open aqua field, a giant bowed sunflower, and a creature placed low so the words have clear space"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-04",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-06",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-37",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-15",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-21"
+          ],
+          "chose": null,
+          "why": "Shots-04 fits best in mood, and its note is 'Bad day and looking for a reason'. But its face fills the frame, so the words would sit on fur and eyes, and nothing in it shows a long run ending. It serves as taste only.",
+          "taste": {
+            "from": "20261128-191440-shots-04",
+            "took": "The blue fur, the oversized worried eyes and the torchlit search for a reason."
+          }
+        }
+      },
+      "motion": {
+        "action": "The giant sunflower's heavy head dips a few degrees on its curved stem and rises back to where it began, in one slow, steady repeating movement.",
+        "still": "The creature, its torch, the aqua ground and all the text fields stay still."
+      },
+      "echo": {
+        "element": "the giant sunflower",
+        "s3": "Seen from the side, its head rests on the soil with loose petals around it: December's fall."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The nodding bull hangs its head",
+      "idea": "A hand-painted nodding toy bull, the market's old sign for rising prices, lowers its head beside a winner's rosette that has come off. The winning run is over.",
+      "beats": "See the big painted bull, notice the lowered head and the fallen rosette, then read the fall in the claim below.",
+      "alt": "A hand-painted toy bull with its head lowered beside a fallen winner's rosette, on a plain yellow background.",
+      "art": {
+        "prompt": "Real studio still-life photograph, vertical 4:5. One large hand-painted papier-mache nodding toy bull in the style of a traditional South Indian nodding doll, white body with deep teal and blue painted patterns and curved horns, standing side-on, its separate head hanging low. One plain blue satin winner's rosette with a blank centre lies on the floor in front of it. The bull is big and fills the area between 12 and 52 percent of the frame height. The entire lower 45 percent is completely empty, smooth, seamless sunflower yellow, the same colour as the backdrop. Soft daylight from the left, one soft shadow, visible brush marks, crisp focus. No text, no letters, no logos.",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 50%"
+      },
+      "label": {
+        "text": "1 January · Evening",
+        "x": 60,
+        "y": 790,
+        "size": 28,
+        "w": 319
+      },
+      "claim": {
+        "lines": [
+          "Nifty 50 *falls*",
+          "3.14% in 2026"
+        ],
+        "x": 60,
+        "y": 860,
+        "w": 800,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "Its decade-long winning streak is over."
+        ],
+        "x": 60,
+        "y": 1088,
+        "w": 940,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "real studio photograph of a handmade toy",
+          "kept": "the taste sheet's single bold object on one saturated colour field",
+          "fresh": "an Indian nodding toy used as a market sign, with the words below the picture on yellow"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-04",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-06",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-37",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-15",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-21"
+          ],
+          "chose": null,
+          "why": "The wild option is a photograph of a new object, so no offered artwork is its base.",
+          "taste": {
+            "from": "20261127-122411-shots",
+            "took": "One large animal alone on a flat, saturated field, as in the white chicken poster."
+          }
+        }
+      },
+      "motion": {
+        "action": "The toy bull's large head dips a few degrees on its hidden pivot and rises back to where it began, in one slow, steady repeating nod.",
+        "still": "The bull's body, the rosette, the yellow ground and all the text fields stay still."
+      },
+      "echo": {
+        "element": "the painted nodding bull",
+        "s3": "Seen from the front, it has sunk onto folded knees, chin on the floor: December's fall."
+      }
+    }
+  ],
+  "chosen": "a",
+  "why": "The bowed sunflower shows a long climb ending, and the searching creature asks the post's question. It follows the editor's own note, and its aqua field is new beside the recent posts. Option c is clear, but a bull is a more familiar market sign and its nod is close to the recent camel's."
+}

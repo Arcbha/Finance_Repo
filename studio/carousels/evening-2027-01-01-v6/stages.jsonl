@@ -1,0 +1,2 @@
+{"at": "2027-01-01T07:17:52Z", "stage": "slide-build", "agent": "engine+deepseek", "calls": 2, "input": 4120, "output": 2192, "status": "ok", "notes": "6 slide(s) written"}
+{"at": "2027-01-01T07:28:01Z", "stage": "repair-round", "agent": "engine+deepseek", "calls": 1, "input": 545, "output": 64, "status": "ok", "notes": "slide 5: heading rewritten"}

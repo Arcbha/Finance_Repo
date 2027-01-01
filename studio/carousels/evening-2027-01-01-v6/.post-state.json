@@ -1,0 +1,168 @@
+{
+ "counts": {
+  "full": 1,
+  "changed": 1
+ },
+ "decisions": [
+  {
+   "at": "2027-01-01T07:27:05+00:00",
+   "req": "build-20270101-120414-evening-2027-01-01-v6",
+   "attempt": "53105158196.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2027-01-01T07:28:44+00:00",
+   "req": "build-20270101-120414-evening-2027-01-01-v6",
+   "attempt": "53105158196.1",
+   "action": "changed",
+   "why": "slides 2, 3, 4, 5, 6, 7 changed since the last look; 2, 3, 4, 6, 7 in its own words",
+   "slides": [
+    5
+   ],
+   "own": [
+    2,
+    3,
+    4,
+    6,
+    7
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2027-01-01T07:27:52+00:00",
+   "req": "build-20270101-120414-evening-2027-01-01-v6",
+   "attempt": "53105158196.1",
+   "action": "full",
+   "slides": [],
+   "engine": "ee3cffe378d7",
+   "files": {
+    "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
+    "02.png": "e09b037e60585656d412896225a93a48aed5473e94ffd5e480c1a04c1dcdad3b",
+    "03.png": "0663599642f314cc2661295c77bfe155ee29a205281eb175e59e1da58e5e298b",
+    "04.png": "009f79806059517f99c5fd1a1f2ee6cbd671bd541ccf34211d6c0c6ee6f32ede",
+    "05.png": "8212c0b0c5968063ae9d079ea9513cb1e65f319db4bd3d675bf47866db185e4e",
+    "06.png": "0111aa44717818037c125f31e6e3b87a417a850c72be361d3f60c30dde9f872d",
+    "07.png": "7d04dfc92a4f7efdd3f9041a476dd6d60b55c7ea6a7e92a4391621e35962f890",
+    "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"
+   },
+   "blocking": [
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Remove the unexplained rebound, match the cause to the facts, and explain the streak plainly."
+    },
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Make clear these were seven separate months, and drop the unfinished teaser."
+    },
+    {
+     "id": "s6-copy-desk",
+     "slide": 6,
+     "what": "desk: Replace 'rose through the year', which suggests a steady climb the facts do not show."
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "The late rebound didn't last."
+    ],
+    [
+     2,
+     "Bank shares sold off after cyber attacks erased late gains."
+    ],
+    [
+     2,
+     "The streak would have reached an 11th straight winning year."
+    ],
+    [
+     3,
+     "The November rebound had a different driver."
+    ],
+    [
+     4,
+     "These are foreign funds that buy shares."
+    ],
+    [
+     4,
+     "That tide turned in favour of bulls."
+    ],
+    [
+     5,
+     "Crude prices rise as Indian markets fall in seven months"
+    ],
+    [
+     5,
+     "The main indices didn't tell the whole story."
+    ],
+    [
+     7,
+     "the 8th Pay Commission are key triggers ahead."
+    ]
+   ]
+  },
+  {
+   "at": "2027-01-01T07:29:11+00:00",
+   "req": "build-20270101-120414-evening-2027-01-01-v6",
+   "attempt": "53105158196.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "ee3cffe378d7",
+   "files": {
+    "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
+    "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
+    "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
+    "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
+    "05.png": "8a128e6e391108874eee9cf5c643733a430281779c9c87583954dadf7638632a",
+    "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
+    "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
+    "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     5,
+     "Crude prices rise as Indian markets fall in seven separate months"
+    ],
+    [
+     5,
+     "Crude oil prices rose amid the West Asia conflict, and overseas investors sold heavily."
+    ]
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2027-01-01T07:28:43+00:00",
+   "req": "build-20270101-120414-evening-2027-01-01-v6",
+   "attempt": "53105158196.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek, copy rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 4: copy rewritten in the review's own words",
+    "slide 5: copy rewritten; dek rewritten in the review's own words",
+    "slide 6: dek, copy rewritten in the review's own words",
+    "slide 7: copy rewritten in the review's own words",
+    "slide 5: heading rewritten"
+   ],
+   "open": [],
+   "asked": true,
+   "files": {
+    "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
+    "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
+    "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
+    "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
+    "05.png": "8a128e6e391108874eee9cf5c643733a430281779c9c87583954dadf7638632a",
+    "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
+    "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
+    "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"
+   }
+  }
+ ]
+}

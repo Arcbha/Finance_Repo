@@ -6,13 +6,25 @@
    "stage": "start",
    "at": "2027-01-01T07:15:37Z",
    "note": "/evening 2027-01-01"
+  },
+  {
+   "stage": "done",
+   "at": "2027-01-01T07:29:49Z",
+   "note": "controller"
   }
  ],
  "command": "/evening 2027-01-01",
  "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2027-01-01T07:15:37Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2027-01-01T07:29:49Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "publish": "needs-repair",
+ "issues": [
+  "fresh reader: slide 5: ‘Crude prices rise as Indian markets fall in seven separate m’ — I had to guess whether crude rose in each of those seven months, only at some point in the",
+  "fresh reader: slide 5: ‘Crude oil prices rose amid the West Asia conflict, and overs’ — No time is given, and this follows a slide about record November buying, so I had to guess",
+  "fresh reader: reader score 3 < 4"
+ ],
+ "reader_question": ""
 }

@@ -1,0 +1,393 @@
+{
+ "facts-d46a183937ff794b3014": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T07:15:39+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "reply": {
+   "id": "55cb8907-b9af-490b-9f01-36f12238b6dc",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"The Nifty 50 ended 2026 with a decline of 3.14%, snapping a decade-long winning streak that would have extended to an 11th consecutive year.\", \"who\": \"Indian retail investors tracking benchmark returns\", \"sources\": [\"S01\"], \"why\": \"A sharp sell-off in banking stocks amid a series of cybersecurity incidents erased late-year gains.\", \"background\": \"The Nifty 50 is the benchmark index of India's 50 largest listed companies.\", \"compare\": \"previous streak: 10 consecutive winning years\"}, {\"id\": \"F02\", \"text\": \"The Sensex dropped 3.49% in 2026, ending its decade-long run of annual gains.\", \"who\": \"Indian retail investors tracking benchmark returns\", \"sources\": [\"S01\"], \"why\": \"A sharp sell-off in banking stocks amid a series of cybersecurity incidents erased late-year gains.\", \"background\": \"The Sensex is the BSE's benchmark index of 30 large listed companies.\", \"compare\": \"previous streak: 10 consecutive winning years\"}, {\"id\": \"F03\", \"text\": \"The Nifty 50 closed at 25,309 on 31 December 2026, gaining 231 points, or 0.9 per cent, in the final trading session of the year.\", \"who\": \"Indian retail investors\", \"sources\": [\"S02\"], \"why\": \"\", \"background\": \"The Nifty 50 is the benchmark index of India's 50 largest listed companies.\", \"compare\": \"gain of 231 points on the day\"}, {\"id\": \"F04\", \"text\": \"The Sensex settled at 82,249 on 31 December 2026, rallying 703 points, or 0.8 per cent.\", \"who\": \"Indian retail investors\", \"sources\": [\"S02\"], \"why\": \"\", \"background\": \"The Sensex is the BSE's benchmark index of 30 large listed companies.\", \"compare\": \"gain of 703 points on the day\"}, {\"id\": \"F05\", \"text\": \"The Nifty Midcap 100 index gained around 0.6 per cent during 2026, while the Nifty Smallcap 100 index rallied nearly 9 per cent.\", \"who\": \"Indian retail investors holding mid and small-cap funds\", \"sources\": [\"S02\"], \"why\": \"\", \"background\": \"These indices track mid-sized and small listed Indian companies.\", \"compare\": \"Nifty 50 declined 3.14% in 2026\"}, {\"id\": \"F06\", \"text\": \"Overseas investors cumulatively bought a record ₹1.5 lakh crore worth of Indian equities in November 2026.\", \"who\": \"Indian retail investors watching foreign fund flows\", \"sources\": [\"S01\"], \"why\": \"The tide turned in favour of bulls after a strong comeback by overseas investors.\", \"background\": \"FIIs are foreign institutional investors who buy and sell Indian shares.\", \"compare\": \"record monthly FII buying\"}, {\"id\": \"F07\", \"text\": \"The Nifty 50 surged 13.4% in November 2026, marking one of its biggest monthly gains in more than five years.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"Record FII buying of ₹1.5 lakh crore worth of Indian equities in November fuelled the rebound.\", \"background\": \"The Nifty 50 is the benchmark index of India's 50 largest listed companies.\", \"compare\": \"one of the biggest monthly gains in more than five years\"}, {\"id\": \"F08\", \"text\": \"Both the Nifty 50 and the Sensex fell around 3% each in December 2026, erasing much of the November rally's gains.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"Late-year weakness, particularly in banking stocks, erased much of the November rally's gains.\", \"background\": \"The Nifty 50 and Sensex are India's two main benchmark indices.\", \"compare\": \"November 2026: Nifty 50 surged 13.4%\"}, {\"id\": \"F09\", \"text\": \"BSE was the top Nifty 50 performer of 2026 with a 43.42% surge, among 18 constituents that gained between 12% and 43%.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"BSE Ltd operates Asia's oldest stock exchange and is a Nifty 50 constituent.\", \"compare\": \"18 Nifty 50 constituents gained 12% to 43%\"}, {\"id\": \"F10\", \"text\": \"The markets delivered negative returns in seven months of 2026 amid the West Asia conflict and rising crude oil prices.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"The West Asia conflict and rising crude oil prices triggered massive selling by overseas investors.\", \"background\": \"Monthly returns measure an index's performance over each calendar month.\", \"compare\": \"seven negative months out of 12 in 2026\"}, {\"id\": \"F11\", \"text\": \"Brent crude rebounded nearly 4 per cent to $87.5 a barrel amid renewed geopolitical tensions in West Asia on 31 December 2026.\", \"who\": \"Indian retail investors tracking input costs and inflation\", \"sources\": [\"S02\"], \"why\": \"Renewed geopolitical tensions in West Asia pushed crude prices higher.\", \"background\": \"Brent is the global benchmark price for crude oil, a key Indian import.\", \"compare\": \"rebound of nearly 4 per cent\"}, {\"id\": \"F12\", \"text\": \"The Q3 FY27 earnings season, the Union Budget, RBI policy decisions, interest rate trajectory and implementation of the 8th Pay Commission will be key domestic triggers for markets in 2027.\", \"who\": \"Indian retail investors planning for 2027\", \"sources\": [\"S01\", \"S02\"], \"why\": \"\", \"background\": \"Q3 FY27 covers October to December 2026 earnings for Indian companies.\", \"compare\": \"\"}, {\"id\": \"F13\", \"text\": \"Pharmaceuticals emerged as a standout sector in 2026 on defensive demand, while IT and FMCG stocks lagged amid concerns over AI disruption and rising input costs.\", \"who\": \"Indian retail investors in sectoral funds\", \"sources\": [\"S02\"], \"why\": \"IT lagged on AI disruption concerns and FMCG on rising input costs.\", \"background\": \"Sectoral performance compares returns of different industry groups within the market.\", \"compare\": \"pharma outperformed IT and FMCG in 2026\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 2361,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1448,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-b269bb9e91364c2328b1": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T07:15:49+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\":\"F01\",\"why\":\"The full-year loss shows how the Nifty’s decade of annual gains ended.\"},\n    {\"key\":\"F08\",\"why\":\"December’s banking sell-off explains why the November rally did not hold.\"},\n    {\"key\":\"F06\",\"why\":\"Record foreign buying shows what helped Indian shares recover in November.\"},\n    {\"key\":\"F10\",\"why\":\"Oil and overseas selling explain why weakness extended beyond December.\"},\n    {\"key\":\"F05\",\"why\":\"Smaller stocks show why the main indices did not tell the whole story.\"},\n    {\"key\":\"F12\",\"why\":\"Earnings and policy decisions frame what could move the market next.\"}\n  ],\n  \"structure\": {\n    \"HOOK\":\"Why did the Nifty 50 streak end?\",\n    \"LOCK-IN\":{\"type\":\"contrast\",\"text\":\"The Nifty 50 ended 2026 down 3.14% from its previous year-end close.\"},\n    \"BODY 1\":{\"slides\":[3],\"insight\":\"December’s bank-stock weakness erased much of the rebound, so November was a poor guide to the full year.\"},\n    \"REHOOK 1\":\"The November rebound had a different driver.\",\n    \"BODY 2\":{\"slides\":[4,5,6],\"insight\":\"Foreign buying helped the rebound, but selling pressure had recurred through the year and smaller stocks still gained.\"},\n    \"CLOSING\":\"Watch the Union Budget and RBI rate decisions for clues to borrowing costs.\",\n    \"CTA\":\"Follow The Rupee Magazine to see what moves Indian shares.\"\n  },\n  \"slides\": [\n    {\n      \"n\":1,\"component\":\"HOOK\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"Why did the Nifty 50 streak end?\",\n      \"dek\":\"A late rally wasn’t enough to keep one of India’s main market indices up for the year.\",\n      \"block\":\"para\",\"copy\":[\"The index tracks a group of Indian stocks.\"],\n      \"picture\":{\"subject\":\"The Indian stock market\",\"kind\":\"market\",\"why\":\"An unlabelled trading display sets the scene without showing a second figure.\"}\n    },\n    {\n      \"n\":2,\"component\":\"LOCK-IN\",\"cite\":\"F01\",\"who\":\"\",\n      \"heading\":\"Nifty 50 ends a decade of gains\",\n      \"dek\":\"The Nifty 50 ended 2026 down 3.14% from its previous year-end close. The late rebound didn’t last.\",\n      \"block\":\"para\",\"copy\":[\"The annual result compares the index at successive year-end closes.\"],\n      \"kind\":\"number\",\"openLine\":\"The late rebound didn’t last.\",\"pays\":\"Gives the annual loss that broke the streak.\",\n      \"picture\":{\"subject\":\"A Nifty market display\",\"kind\":\"market\",\"why\":\"A defocused display keeps the printed annual loss as the focus.\"}\n    },\n    {\n      \"n\":3,\"component\":\"BODY 1\",\"cite\":\"F08\",\"who\":\"\",\n      \"heading\":\"Nifty 50 and Sensex fall in December\",\n      \"dek\":\"Bank stocks led the weakness. The November rebound had a different driver.\",\n      \"block\":\"para\",\"copy\":[\"Both main market indices lost about 3% from their November closes, erasing much of November’s gain.\"],\n      \"kind\":\"chart\",\"openLine\":\"The November rebound had a different driver.\",\"pays\":\"Shows which stocks dragged the main indices down after November.\",\n      \"picture\":{\"subject\":\"Bank counters in an Indian stock market display\",\"kind\":\"market\",\"why\":\"A wordless trading display keeps the focus on bank stocks.\"}\n    },\n    {\n      \"n\":4,\"component\":\"BODY 2\",\"cite\":\"F06\",\"who\":\"\",\n      \"heading\":\"Foreign funds buy ₹1.5 lakh crore in shares\",\n      \"dek\":\"The record November buying helped prices recover. Earlier in the year, foreign funds had been selling.\",\n      \"block\":\"para\",\"copy\":[\"Rupee example: the headline amount is what overseas investors spent on Indian shares that month.\"],\n      \"kind\":\"steps\",\"openLine\":\"Earlier in the year, foreign funds had been selling.\",\"pays\":\"Identifies overseas buying as the force behind November’s recovery.\",\n      \"picture\":{\"subject\":\"Indian stock trading terminals\",\"kind\":\"market\",\"why\":\"Unlabelled terminals show where share buying happens without suggesting any specific fund.\"}\n    },\n    {\n      \"n\":5,\"component\":\"BODY 2\",\"cite\":\"F10\",\"who\":\"\",\n      \"heading\":\"Indian shares post losses in seven months\",\n      \"dek\":\"The West Asia conflict and rising crude prices prompted overseas selling. The main indices didn’t tell the whole story.\",\n      \"block\":\"para\",\"copy\":[\"Costlier crude could raise expenses and squeeze margins at businesses that use oil.\"],\n      \"kind\":\"photo\",\"openLine\":\"The main indices didn’t tell the whole story.\",\"pays\":\"Explains why overseas investors had sold before the rebound.\",\n      \"picture\":{\"subject\":\"Crude oil storage tanks\",\"kind\":\"literal\",\"why\":\"Oil tanks show the commodity behind part of the selling pressure.\"}\n    },\n    {\n      \"n\":6,\"component\":\"BODY 2\",\"cite\":\"F05\",\"who\":\"Indian retail investors holding mid and small-cap funds\",\n      \"heading\":\"Small-cap index gains nearly 9% for the year\",\n      \"dek\":\"Indian retail investors holding mid and small-cap funds saw both benchmarks finish above their previous year-end closes.\",\n      \"block\":\"para\",\"copy\":[\"The index tracking mid-sized companies gained around 0.6% over the same period.\"],\n      \"kind\":\"versus\",\"openLine\":\"\",\"pays\":\"Shows that the benchmarks tracking smaller companies gained despite losses in the main indices.\",\n      \"picture\":{\"subject\":\"Trading screens for mid-sized and smaller Indian companies\",\"kind\":\"market\",\"why\":\"Two defocused screens support the comparison without adding labels or prices.\"}\n    },\n    {\n      \"n\":7,\"component\":\"CLOSING\",\"cite\":\"F12\",\"who\":\"\",\n      \"heading\":\"Q3 results are the next earnings check\",\n      \"dek\":\"As January trading begins, company results will show how sales and costs affected profits.\",\n      \"block\":\"para\",\"copy\":[\"Watch the Union Budget and RBI rate decisions for clues to borrowing costs.\"],\n      \"kind\":\"sentence\",\"openLine\":\"\",\"pays\":\"Moves from last year’s split returns to the next checks on profits and borrowing costs.\",\n      \"picture\":{\"subject\":\"Reserve Bank of India headquarters\",\"kind\":\"place\",\"why\":\"A signage-free view shows the institution that makes the rate decisions.\"}\n    },\n    {\n      \"n\":8,\"component\":\"CTA\",\"cite\":\"F02\",\"who\":\"\",\n      \"heading\":\"Follow the Sensex beyond the streak\",\n      \"dek\":\"See why shares can move differently from the main market indices.\",\n      \"picture\":{\"subject\":\"The building where the Sensex is tracked\",\"kind\":\"place\",\"why\":\"A cropped view without signage keeps the ending tied to the Indian market.\"}\n    }\n  ],\n  \"follow\":{\n    \"slide3\":\"Follow The Rupee Magazine for how bank stocks move indices.\",\n    \"last\":\"Follow The Rupee Magazine to see what moves Indian shares.\"\n  },\n  \"caption\":\"A November rally wasn’t enough to save India’s winning streak, but smaller stocks had a different year.\",\n  \"deep\":{\n    \"lens\":\"macro\",\n    \"shape\":\"case-file\",\n    \"shapeWhy\":\"The annual loss sets the puzzle, and the clues separate December’s reversal from a broader market that didn’t all fall.\",\n    \"companies\":[],\n    \"effect\":{\"slide\":5,\"text\":\"Costlier crude could raise expenses and squeeze margins at businesses that use oil.\"},\n    \"insight\":{\"line\":\"Bank stocks led the weakness.\",\"slide\":3},\n    \"dinnerNumber\":{\"text\":\"The Nifty 50 ended 2026 down 3.14% from its previous year-end close.\",\"slide\":2},\n    \"rupeeMaths\":{\"text\":\"Foreign funds buy ₹1.5 lakh crore in shares\",\"slide\":4},\n    \"screenshot\":{\"slide\":6,\"why\":\"It gives the direction for both smaller-company benchmarks, makes the year-end comparison clear and identifies who is affected.\"}\n  }\n}"
+ },
+ "plan-c56056ead24c19d29bc3": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T07:16:42+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"Why did the Nifty 50 streak end?\",\n      \"dek\": \"A late rally couldn’t keep one of India’s main market indices up for the year.\",\n      \"block\": \"para\",\n      \"copy\": [\"The index tracks a group of Indian stocks.\"],\n      \"picture\": {\n        \"subject\": \"The Indian stock market\",\n        \"kind\": \"market\",\n        \"why\": \"An unlabelled trading display sets the scene without showing a second figure.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"Indian retail investors holding mid and small-cap funds\",\n      \"heading\": \"Nifty 50 falls after a decade of growth\",\n      \"dek\": \"The Nifty 50 ended 2026 down 3.14% from its previous year-end close. The late rebound didn’t last.\",\n      \"block\": \"para\",\n      \"copy\": [\"The annual result compares the index at successive year-end closes.\"],\n      \"kind\": \"number\",\n      \"openLine\": \"The late rebound didn’t last.\",\n      \"pays\": \"Gives the annual loss that broke the streak.\",\n      \"picture\": {\n        \"subject\": \"A Nifty market display\",\n        \"kind\": \"market\",\n        \"why\": \"A defocused display keeps the printed annual loss as the focus.\"\n      },\n      \"whoTold\": true\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F10\",\n      \"who\": \"Indian retail investors holding mid and small-cap funds\",\n      \"heading\": \"Crude prices rise as Indian markets fall in seven months\",\n      \"dek\": \"The West Asia conflict and rising crude prices prompted overseas selling. The main indices didn’t tell the whole story.\",\n      \"block\": \"para\",\n      \"copy\": [\"Costlier crude could raise expenses and squeeze margins at businesses that use oil.\"],\n      \"kind\": \"photo\",\n      \"openLine\": \"The main indices didn’t tell the whole story.\",\n      \"pays\": \"Explains why overseas investors had sold before the rebound.\",\n      \"picture\": {\n        \"subject\": \"Crude oil storage tanks\",\n        \"kind\": \"literal\",\n        \"why\": \"Oil tanks show the commodity behind part of the selling pressure.\"\n      },\n      \"whoTold\": true\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F05\",\n      \"who\": \"Indian retail investors holding mid and small-cap funds\",\n      \"heading\": \"Small-cap index gains nearly 9% for the year\",\n      \"dek\": \"Indian retail investors holding mid and small-cap funds saw both indices rise from their previous year-end.\",\n      \"block\": \"para\",\n      \"copy\": [\"The index tracking mid-sized companies gained around 0.6% over the same period.\"],\n      \"kind\": \"versus\",\n      \"openLine\": \"\",\n      \"pays\": \"Shows that the benchmarks tracking smaller companies gained despite losses in the main indices.\",\n      \"picture\": {\n        \"subject\": \"Trading screens for mid-sized and smaller Indian companies\",\n        \"kind\": \"market\",\n        \"why\": \"Two defocused screens support the comparison without adding labels or prices.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F12\",\n      \"who\": \"Indian retail investors holding mid and small-cap funds\",\n      \"heading\": \"Q3 results are the next earnings check\",\n      \"dek\": \"Company reports will show how sales and costs affected profits.\",\n      \"block\": \"para\",\n      \"copy\": [\"Watch the Union Budget and RBI rate decisions for clues to borrowing costs.\"],\n      \"kind\": \"sentence\",\n      \"openLine\": \"\",\n      \"pays\": \"Moves from last year’s split returns to the next checks on profits and borrowing costs.\",\n      \"picture\": {\n        \"subject\": \"Reserve Bank of India headquarters\",\n        \"kind\": \"place\",\n        \"why\": \"A signage-free view shows the institution that makes the rate decisions.\"\n      },\n      \"whoTold\": true\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"case-file\",\n    \"shapeWhy\": \"The annual loss sets the puzzle, and the clues separate December’s reversal from a broader market that didn’t all fall.\",\n    \"companies\": [],\n    \"group\": \"Indian retail investors tracking benchmark returns\",\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"The West Asia conflict and rising crude prices prompted overseas selling.\"\n    },\n    \"insight\": {\n      \"line\": \"Bank stocks led the weakness.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"The Nifty 50 ended 2026 down 3.14% from its previous year-end close.\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Foreign funds buy ₹1.5 lakh crore in shares\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 6,\n      \"why\": \"It gives the direction for both smaller-company benchmarks, makes the year-end comparison clear and identifies who is affected.\"\n    }\n  }\n}"
+ },
+ "slides-5b205db8d29c06a27675": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T07:17:18+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "stack-top-left",
+     "kicker": "Nifty 5050",
+     "heading": "Nifty 50 falls after a decade of growth",
+     "dek": "The Nifty 50 ended 2026 down 3.14% from its previous year-end close. The late rebound didn’t last.",
+     "block": "para",
+     "copy": [
+      "A sell-off in bank shares after cyber attacks wiped out late gains.",
+      "It was the first losing year after 10 straight winning ones."
+     ],
+     "picture": {
+      "subject": "the Nifty 50 index board on a trading floor screen showing a falling line",
+      "kind": "market",
+      "why": "the slide is about the index's yearly fall",
+      "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+     },
+     "art": "A trading floor display screen across the frame, a steep falling line graph on its face, blurred traders and desks behind, cool blue screen light, dark navy background with a single lime highlight, no words or numbers readable on the screen",
+     "motif": "vertical lime bars",
+     "answers": {
+      "what": "The Nifty 50 ended 2026 down 3.14% from its previous year-end close.",
+      "why": "A sharp sell-off in banking stocks amid cybersecurity incidents erased late-year gains.",
+      "care": "An index fund tracking the Nifty 50 ended the year lower than it started.",
+      "compared_with": "previous year-end close; streak of 10 consecutive winning years",
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "split-horizontal",
+     "kicker": "December slide",
+     "heading": "Nifty 50 and Sensex fall in December",
+     "dek": "Bank stocks led the weakness. The November rebound had a different driver.",
+     "block": "para",
+     "copy": [
+      "Both main indices, Nifty 50 and Sensex, lost around 3% in December 2026 from November's close.",
+      "That came after the Nifty 50 jumped 13.4% in November 2026."
+     ],
+     "picture": {
+      "subject": "a row of Indian bank branch facades on a city street",
+      "kind": "place",
+      "why": "bank shares drove December's fall",
+      "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+     },
+     "art": "A row of bank branch facades along an Indian city street, glass doors and brass signs without lettering, overcast evening light, shallow depth, navy tones with one lime glow on a doorway, no readable signs or logos",
+     "motif": "vertical lime bars",
+     "answers": {
+      "what": "Both the Nifty 50 and the Sensex fell around 3% in December 2026.",
+      "why": "A sharp sell-off in banking stocks amid cybersecurity incidents erased late-year gains.",
+      "care": "Index funds tracking these two main indices gave back part of November's gains.",
+      "compared_with": "November 2026, when the Nifty 50 surged 13.4%",
+      "fact": "F08"
+     }
+    },
+    "4": {
+     "layout": "diagonal",
+     "kicker": "Record buying",
+     "heading": "Foreign funds buy ₹1.5 lakh crore in shares",
+     "dek": "The record November buying helped prices recover. Earlier in the year, foreign funds had been selling.",
+     "block": "para",
+     "copy": [
+      "FIIs, or foreign funds, bought a record ₹1.5 lakh crore of Indian stocks in November 2026.",
+      "That tide turned in favour of bulls."
+     ],
+     "picture": {
+      "subject": "overseas fund managers' trading desks with multiple monitors showing charts",
+      "kind": "market",
+      "why": "foreign funds led the November buying",
+      "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+     },
+     "art": "A trading desk seen from behind, several monitors showing rising line charts without readable text, hands on keyboards, blue screen glow, night window with city lights, navy palette with lime highlight, no logos or words",
+     "motif": "vertical lime bars",
+     "answers": {
+      "what": "Overseas investors cumulatively bought a record ₹1.5 lakh crore worth of Indian equities in November 2026.",
+      "why": "The tide turned in favour of bulls after a strong comeback by overseas investors.",
+      "care": "Record foreign buying in November 2026 supported share prices.",
+      "compared_with": "record monthly FII buying; earlier selling in the year",
+      "fact": "F06"
+     }
+    },
+    "5": {
+     "layout": "full-bleed-caption",
+     "kicker": "Oil and markets",
+     "heading": "Crude prices rise as Indian markets fall in seven months",
+     "dek": "The West Asia conflict and rising crude prices prompted overseas selling. The main indices didn’t tell the whole story.",
+     "block": "para",
+     "copy": [
+      "2026 delivered negative returns in seven months as crude oil prices rose amid the West Asia conflict.",
+      "Smaller companies' shares still rose over the year."
+     ],
+     "picture": {
+      "subject": "a crude oil pump jack at a desert oil field at dusk",
+      "kind": "place",
+      "why": "crude oil prices were the cause named in the fact",
+      "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+     },
+     "art": "A single pump jack silhouette in a desert oil field at dusk, long shadows, orange horizon fading to deep navy sky, lime flare on the machinery, no text or logos",
+     "motif": "vertical lime bars",
+     "answers": {
+      "what": "The markets delivered negative returns in seven months of 2026.",
+      "why": "The West Asia conflict and rising crude oil prices triggered massive selling by overseas investors.",
+      "care": "Seven losing months in 2026 tried investors' patience even as small-caps rose.",
+      "compared_with": "Nifty Midcap 100 up about 0.6% and Nifty Smallcap 100 up nearly 9% over the year",
+      "fact": "F10"
+     }
+    },
+    "6": {
+     "layout": "stack-bottom",
+     "kicker": "Small-caps shine",
+     "heading": "Small-cap index gains nearly 9% for the year",
+     "dek": "Indian retail investors holding mid and small-cap funds saw both indices rise from their previous year-end.",
+     "block": "para",
+     "copy": [
+      "The Nifty Smallcap 100 rallied nearly 9% while the Nifty Midcap 100 gained around 0.6% in 2026."
+     ],
+     "picture": {
+      "subject": "a small Indian factory workshop with workers at machines",
+      "kind": "product",
+      "why": "small-caps are smaller listed companies like this workshop",
+      "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+     },
+     "art": "A small Indian factory workshop interior, two workers at machines, warm tungsten light from above, stacked parts on a bench, navy shadows with a lime accent on the machinery, no words or logos",
+     "motif": "vertical lime bars",
+     "answers": {
+      "what": "The Nifty Smallcap 100 rallied nearly 9% and the Nifty Midcap 100 gained around 0.6% during 2026.",
+      "why": null,
+      "care": "Retail investors in mid and small-cap funds saw gains over the year.",
+      "compared_with": "each index's previous year-end",
+      "fact": "F05"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "What to watch",
+     "heading": "Q3 results are the next earnings check",
+     "dek": "Company reports will show how sales and costs affected profits.",
+     "block": "para",
+     "copy": [
+      "Q3 earnings, the Union Budget, RBI decisions and the 8th Pay Commission are key triggers ahead."
+     ],
+     "picture": {
+      "subject": "a corporate earnings presentation screen projected in a meeting room",
+      "kind": "market",
+      "why": "earnings season is the trigger the slide names",
+      "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+     },
+     "art": "A meeting room with a projector screen showing a bar chart with no readable text, a presenter's hand pointing, dim room with cool projector glow, navy palette and a lime accent, no logos or words",
+     "motif": "vertical lime bars",
+     "answers": {
+      "what": "Q3 earnings season, Union Budget, RBI policy decisions, interest rate trajectory and 8th Pay Commission implementation are key domestic triggers.",
+      "why": null,
+      "care": "These events will shape how markets move next.",
+      "compared_with": null,
+      "fact": "F12"
+     }
+    }
+   },
+   {
+    "input_tokens": 2104,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 2044,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-84ef674b90374eadadf0": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T07:17:41+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "reply": [
+   {
+    "2": {
+     "kicker": "Year in red",
+     "copy": [
+      "Bank shares sold off after cyber attacks erased late gains.",
+      "The streak would have reached an 11th straight winning year."
+     ]
+    },
+    "3": {
+     "copy": [
+      "The two main indices each lost around 3% in December 2026.",
+      "That followed a November surge for the Nifty 50 of 13.4%."
+     ]
+    },
+    "4": {
+     "kicker": "Record buying",
+     "copy": [
+      "These are foreign funds that buy shares. In November 2026 they set a record.",
+      "That tide turned in favour of bulls."
+     ]
+    },
+    "6": {
+     "copy": [
+      "The small-cap index rose through the year, while the midcap index edged up."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2016,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 148,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-ecc3099ecc8633705ce3": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2027-01-01T07:17:59+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A down year after a decade of gains, with a small late bounce: a bright, clear field with one big thing drooping, not a dark crash scene.\",\"news\":\"Nifty 50 ended 2026 down 3.14% (F01), Sensex down 3.49% (F02); both fell around 3% in December (F08).\",\"brand\":\"Editor bookmark 20261128-191440-shots-04 (big-eyed blue furry creature with a light; note: 'Bad day and looking for a reason').\",\"sector\":\"Broad market, so no sector colour. Sunflower yellow is the decade of growth, as object paint only.\",\"moment\":\"Evening edition on New Year's Day: clean aqua daylight, no dusk and no trading-floor glow.\",\"hook_word\":\"'snaps' and 'falls' sit in brick, about 4.8:1 on aqua and 5:1 on sunflower yellow; the rest of the claim is deep ink.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0538\",\"p0522\",\"p0459\"],\"how\":\"p0538: teal 83C5BE lifted and brightened to the aqua field 9BE0DA. p0522: yellow F4D35E pushed warmer and stronger to FFD34D for the flower and cover c. p0459: blue 44ACFF deepened to 2F6FDB for the creature's fur. Ink, brick and deep teal are mixed fresh.\"},\"theme\":\"aqua-bowed-sunflower\",\"accent\":\"#FFC62E\",\"accent_text\":\"#A32A0C\",\"accent_hi\":\"#D9481F\",\"counter\":\"#0B5F59\",\"counter_text\":\"#0B5F59\",\"counter_hi\":\"#0B5F59\",\"gain\":\"#0B5F59\",\"loss\":\"#A32A0C\",\"ground\":[\"#F8FBFB\",\"#DDF3F1\",\"#FFF0A8\"],\"base\":\"#F8FBFB\",\"type\":\"#10243A\",\"type_soft\":\"#41566A\",\"scrim\":\"rgba(248,251,251,0.92)\",\"hairline\":\"rgba(16,36,58,0.16)\",\"roles\":{\"aqua\":{\"hex\":\"#9BE0DA\",\"role\":\"cover a FIELD; ink reads about 10:1 on it\"},\"sunflower\":{\"hex\":\"#FFD34D\",\"role\":\"cover c FIELD and flower petals; never used as text\"},\"fur_blue\":{\"hex\":\"#2F6FDB\",\"role\":\"OBJECT paint only: the creature's fur\"},\"brick\":{\"hex\":\"#A32A0C\",\"role\":\"every fall as text, and the tension word in the claim\"},\"deep_teal\":{\"hex\":\"#0B5F59\",\"role\":\"every rise as text: November, small-caps, the late bounce\"}},\"chromeColors\":{\"swipe\":\"#10243A\",\"wordmark\":\"#10243A\",\"date\":\"#10243A\",\"note\":\"Ink chrome on every slide, with no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#F8FBFB\",\"#DDF3F1\"],\"type\":\"#10243A\",\"type_soft\":\"#41566A\",\"accent_role\":\"A32A0C for falls\",\"counter_role\":\"0B5F59 for rises\",\"hairline\":\"rgba(16,36,58,0.16)\"},\"seedream\":\"Polished 3D character illustration, richly detailed soft blue fur, huge glossy expressive eyes, giant sunflower with thick green stem, smooth flat aqua backdrop #9BE0DA, soft bright daylight, gentle contact shadows, clean silhouettes, generous empty space, no text, no letters, no logos\",\"seedream_c\":\"Real studio still-life photograph, hand-painted papier-mache toy with visible brush marks and tiny paint chips, seamless sunflower-yellow backdrop #FFD34D, soft daylight from the left, crisp focus, one soft shadow, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#9BE0DA\",\"accent\":\"#FFC62E\"},\"note\":\"cover a: aqua field, blue creature, yellow flower, ink type. cover c: sunflower-yellow field, painted bull, ink type.\"},\"2\":{\"palette\":{\"ground\":\"#F8FBFB\",\"accent\":\"#A32A0C\"}},\"3\":{\"palette\":{\"ground\":\"#FFF0A8\",\"accent\":\"#A32A0C\"}},\"4\":{\"palette\":{\"ground\":\"#DDF3F1\",\"accent\":\"#0B5F59\"}},\"5\":{\"palette\":{\"ground\":\"#F8FBFB\",\"accent\":\"#A32A0C\"}},\"6\":{\"palette\":{\"ground\":\"#DDF3F1\",\"accent\":\"#0B5F59\"}},\"7\":{\"palette\":{\"ground\":\"#FFF0A8\",\"accent\":\"#0B5F59\"}},\"8\":{\"palette\":{\"ground\":\"#DDF3F1\",\"accent\":\"#A32A0C\"}}},\"rhythm\":\"1 aqua · 2 paper · 3 lemon · 4 pale aqua · 5 paper · 6 pale aqua · 7 lemon · 8 pale aqua\",\"rejected\":\"Periwinkle, olive and lime, coral red, lilac, pink and peach grounds, and magenta and purple accents, all seen in the recent posts; cream and brown grounds by house rule.\",\"approved\":[\"#10243A\",\"#41566A\",\"#F8FBFB\",\"#DDF3F1\",\"#FFF0A8\",\"#9BE0DA\",\"#FFD34D\",\"#FFC62E\",\"#2F6FDB\",\"#A32A0C\",\"#D9481F\",\"#0B5F59\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The sunflower that stopped climbing\",\"idea\":\"A giant sunflower stands for the decade of growth. Its heavy head has now bowed, and a big-eyed blue creature shines a torch up at it, looking for the reason.\",\"beats\":\"Read the claim on clear aqua, meet the worried eyes, follow the torch beam to the bowed flower, then swipe for the reason.\",\"alt\":\"A large blue furry creature shines a torch at a giant sunflower whose head has drooped, against a plain aqua background.\",\"art\":{\"prompt\":\"Polished 3D character illustration, vertical 4:5 poster. The entire upper half is completely empty, smooth, flat aqua #9BE0DA. All subjects stay in the lower 46 percent of the frame. At lower left, a large round creature with soft deep-blue fur and huge glossy worried eyes, cropped by the bottom edge, holds a small torch with a soft warm beam pointing right. At lower right, one giant sunflower, as big as the creature, on a thick curved green stem, its heavy yellow head bowed downward, with broad green leaves. The flower and the creature do not touch. Bright soft daylight, richly detailed fur and petals, clean silhouettes, a puzzled and gently funny mood. Plain background with no scenery, no text, no letters, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-04/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 100%\"},\"label\":{\"text\":\"1 January · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"Nifty 50 *snaps*\",\"its decade-long\",\"winning streak\"],\"x\":60,\"y\":222,\"w\":860,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"The index fell 3.14% in 2026.\",\"A strong November could not save it.\"],\"x\":60,\"y\":546,\"w\":900,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"polished 3D character illustration\",\"kept\":\"the blue fur, the huge anxious eyes and the single light source\",\"fresh\":\"an open aqua field, a giant bowed sunflower, and a creature placed low so the words have clear space\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-04\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-37\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-15\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"Shots-04 fits best in mood, and its note is 'Bad day and looking for a reason'. But its face fills the frame, so the words would sit on fur and eyes, and nothing in it shows a long run ending. It serves as taste only.\",\"taste\":{\"from\":\"20261128-191440-shots-04\",\"took\":\"The blue fur, the oversized worried eyes and the torchlit search for a reason.\"}}},\"motion\":{\"action\":\"The giant sunflower's heavy head dips a few degrees on its curved stem and rises back to where it began, in one slow, steady repeating movement.\",\"still\":\"The creature, its torch, the aqua ground and all the text fields stay still.\"},\"echo\":{\"element\":\"the giant sunflower\",\"s3\":\"Seen from the side, its head rests on the soil with loose petals around it: December's fall.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The nodding bull hangs its head\",\"idea\":\"A hand-painted nodding toy bull, the market's old sign for rising prices, lowers its head beside a winner's rosette that has come off. The winning run is over.\",\"beats\":\"See the big painted bull, notice the lowered head and the fallen rosette, then read the fall in the claim below.\",\"alt\":\"A hand-painted toy bull with its head lowered beside a fallen winner's rosette, on a plain yellow background.\",\"art\":{\"prompt\":\"Real studio still-life photograph, vertical 4:5. One large hand-painted papier-mache nodding toy bull in the style of a traditional South Indian nodding doll, white body with deep teal and blue painted patterns and curved horns, standing side-on, its separate head hanging low. One plain blue satin winner's rosette with a blank centre lies on the floor in front of it. The bull is big and fills the area between 12 and 52 percent of the frame height. The entire lower 45 percent is completely empty, smooth, seamless sunflower yellow #FFD34D, the same colour as the backdrop. Soft daylight from the left, one soft shadow, visible brush marks, crisp focus. No text, no letters, no logos.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"1 January · Evening\",\"x\":60,\"y\":790,\"size\":28},\"claim\":{\"lines\":[\"Nifty 50 *falls*\",\"3.14% in 2026\"],\"x\":60,\"y\":860,\"w\":800,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Its decade-long winning streak is over.\",\"A late rally was not enough.\"],\"x\":60,\"y\":1088,\"w\":940,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"real studio photograph of a handmade toy\",\"kept\":\"the taste sheet's single bold object on one saturated colour field\",\"fresh\":\"an Indian nodding toy used as a market sign, with the words below the picture on yellow\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-04\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-37\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-15\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"The wild option is a photograph of a new object, so no offered artwork is its base.\",\"taste\":{\"from\":\"20261127-122411-shots\",\"took\":\"One large animal alone on a flat, saturated field, as in the white chicken poster.\"}}},\"motion\":{\"action\":\"The toy bull's large head dips a few degrees on its hidden pivot and rises back to where it began, in one slow, steady repeating nod.\",\"still\":\"The bull's body, the rosette, the yellow ground and all the text fields stay still.\"},\"echo\":{\"element\":\"the painted nodding bull\",\"s3\":\"Seen from the front, it has sunk onto folded knees, chin on the floor: December's fall.\"}}],\"chosen\":\"a\",\"why\":\"The bowed sunflower shows a long climb ending, and the searching creature asks the post's question. It follows the editor's own note, and its aqua field is new beside the recent posts. Option c is clear, but a bull is a more familiar market sign and its nod is close to the recent camel's.\"},\"strategy\":\"## Idea\\nTen years of growth are one giant sunflower. In 2026 its head bows. A big-eyed blue creature shines a torch at it and looks for the reason, which the slides then give.\\n\\n## Why this picture tells the news\\n- The tall flower is the decade-long run; the bowed head is the 3.14% fall.\\n- The flower droops but is not cut: this was a down year, not a crash.\\n- The torch carries the planner's question, so the claim can state the fact.\\n\\n## Palette story\\n- Aqua is the clear New Year field; it rests the recent periwinkle, lime, coral and lilac.\\n- Sunflower yellow is growth, used as object paint and never as text.\\n- Brick marks every fall; deep teal marks every rise.\\n\\n## What each slide carries\\n- **2:** Paper ground. 3.14% in brick, and the 25,309 close in ink.\\n- **3:** Lemon ground. The sunflower returns with its head on the soil. Both indices fell around 3% in December.\\n- **4:** Pale aqua. ₹1.5 lakh crore in deep teal as the lift.\\n- **5:** Paper ground. Crude oil and the seven negative months, in brick. Avoid cooling towers.\\n- **6:** Pale aqua. Small-caps up nearly 9% and mid-caps up around 0.6%, in deep teal.\\n- **7:** Lemon ground. Q3 results as the next check; a calm desk or shop-floor photo.\\n- **8:** Pale aqua. A quiet follow slide with no new picture idea.\\n\\n## Copy to check before publishing\\nThese planner lines are not backed by the verified facts:\\n- Slide 3: \\\"Bank stocks led the weakness.\\\"\\n- Slide 4: foreign funds \\\"had been selling\\\" earlier in the year.\\n- Slide 5: the conflict and crude \\\"prompted overseas selling\\\". F10 links them only to negative market months.\\n\\n## Freshness\\nNo streaks or ribbons across the frame, no cooling towers and no columned facade. Option a sets its words above the picture; option c sets them below.\"}"
+ },
+ "review-43bd9954c000671b1721": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T07:27:10+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The Nifty 50 fell 3.14% in 2026, ending a run of 10 straight winning years.\",\n\"why\": \"The slides blame foreign selling linked to the West Asia conflict and higher crude prices, plus a December fall led by bank shares after cyber attacks, which outweighed a November rebound driven by record foreign buying.\",\n\"soWhat\": \"The headline index fell, but small-cap stocks gained nearly 9% and midcaps edged up, so my returns depend on what I hold, and Q3 results, the Budget, RBI decisions and the 8th Pay Commission are the next things to watch.\",\n\"confusions\": [\n{\"slide\": 2, \"line\": \"The late rebound didn't last.\", \"why\": \"No rebound has been mentioned yet, so I don't know when it happened or what rebounded.\"},\n{\"slide\": 2, \"line\": \"Bank shares sold off after cyber attacks erased late gains.\", \"why\": \"The cyber attacks appear from nowhere. It does not say who was attacked or when, and I can't tell whether the attacks or the selling erased the gains.\"},\n{\"slide\": 2, \"line\": \"The streak would have reached an 11th straight winning year.\", \"why\": \"I had to work out that this means a gain in 2026 would have made it 11 years in a row.\"},\n{\"slide\": 3, \"line\": \"The November rebound had a different driver.\", \"why\": \"The driver is not named and it is unclear what it differs from. I had to wait for the next slide and guess it was foreign buying.\"},\n{\"slide\": 4, \"line\": \"These are foreign funds that buy shares.\", \"why\": \"'These' points back awkwardly to the headline, and the sentence explains nothing about who the funds are.\"},\n{\"slide\": 4, \"line\": \"That tide turned in favour of bulls.\", \"why\": \"I had to decode both 'tide' and 'bulls', and 'that tide' was not set up by the line before.\"},\n{\"slide\": 5, \"line\": \"Crude prices rise as Indian markets fall in seven months\", \"why\": \"'Fall in seven months' could mean a fall over a seven-month stretch or falls in seven separate months. I needed the body text to work it out.\"},\n{\"slide\": 5, \"line\": \"The main indices didn't tell the whole story.\", \"why\": \"The slide does not say what the rest of the story is, so I had to guess until the small-cap slide.\"},\n{\"slide\": 7, \"line\": \"the 8th Pay Commission are key triggers ahead.\", \"why\": \"It does not say what the 8th Pay Commission does or why it would move shares.\"}\n],\n\"repeats\": [],\n\"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"fuzzy wide-eyed creature shining a torch on a drooping sunflower, filling the cover\",\"headline stacked top-left over cover art\",\"big screen with a falling line chart in a busy trading office, foot band\",\"fallen sunflower on soil before bank branch fronts, middle band\",\"two people from behind facing a wall of monitors, foot band\",\"oil pumpjack against a sunset horizon, top band\",\"photo band across the top over the headline\",\"workers at machines in a bulb-lit workshop, foot band\",\"photo band across the foot under headline, dek and body\",\"dim meeting room with a projected bar chart, top band\",\"dark room with a glowing data screen, top band over headline\",\"follow slide with brand lockup and plain headline\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The sunflower and creature world is new, and no resting element appears.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":2,\"change\":\"Remove the unexplained rebound, match the cause to the facts, and explain the streak plainly.\",\"set\":{\"dek\":\"The Nifty 50 ended 2026 down 3.14% from its previous year-end close.\",\"body\":[\"Late-year gains vanished as bank shares sold off amid cybersecurity incidents.\",\"A gain in 2026 would have made 11 winning years in a row.\"]}},{\"slide\":5,\"change\":\"Make clear these were seven separate months, and drop the unfinished teaser.\",\"set\":{\"headline\":\"Indian markets lost ground in seven separate months\",\"dek\":\"Crude oil prices rose amid the West Asia conflict, and overseas investors sold heavily.\",\"body\":[\"In seven months of 2026, markets gave negative returns, meaning they lost value.\"]}},{\"slide\":6,\"change\":\"Replace 'rose through the year', which suggests a steady climb the facts do not show.\",\"set\":{\"dek\":\"Indian retail investors holding mid and small-cap funds saw both indices rise in 2026.\",\"body\":[\"The midcap index gained around 0.6%, far less than the small-cap index.\"]}}],\"clearer\":[{\"slide\":3,\"set\":{\"dek\":\"Bank stocks led the weakness. Foreign buying had helped the November rebound.\"}},{\"slide\":4,\"set\":{\"body\":[\"Overseas investors bought a record amount of Indian shares in November 2026.\",\"Their strong return gave the advantage to buyers hoping prices rise.\"]}},{\"slide\":7,\"set\":{\"body\":[\"Also ahead: Q3 earnings, Union Budget, RBI decisions and 8th Pay Commission government pay changes.\"]}}],\"slide3\":\"A fallen sunflower lies before bank fronts, echoing the December drop, and every line reads in full.\",\"rule\":\"I checked causes hardest; slide 2 turned cybersecurity incidents into cyber attacks, in a garbled sequence.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures match, but slides 2, 5 and 6 have wording that can confuse or mislead.\"},\"motion\":{\"review\":\"pass: The drooping sunflower gently sways and swells on its stem while the scene holds steady.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 5130,
+        "cache_read": 0,
+        "cache_write": 23264,
+        "total": 28398
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.6,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "repair-round-bd09157642fd35953574": {
+  "step": "repair-round",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T07:27:57+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "reply": [
+   {
+    "5": {
+     "set": {
+      "heading": "Crude prices rise as Indian markets fall in seven separate months",
+      "copy": [
+       "In seven months of 2026, markets gave negative returns, meaning they lost value."
+      ]
+     },
+     "why": "Says the falls were in seven separate months and drops the unfinished teaser."
+    }
+   },
+   {
+    "input_tokens": 545,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 384,
+    "output_tokens": 64,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "recheck-3442e4049c0342c3cb58": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T07:28:45+00:00",
+  "req": "build-20270101-120414-evening-2027-01-01-v6",
+  "attempt": "53105158196.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"The Nifty 50 fell 3.14% in 2026, ending a ten-year winning streak, and slide 5 says markets lost value in seven months of that year.\",\"why\":\"The slides point to higher crude oil prices amid the West Asia conflict, heavy selling by overseas investors, and late-year weakness in bank shares.\",\"soWhat\":\"My large-cap index investments probably lost money in 2026, though small-cap funds did better, and Q3 results, the Budget and RBI decisions are what to watch next.\",\"confusions\":[{\"slide\":5,\"line\":\"Crude prices rise as Indian markets fall in seven separate months\",\"why\":\"I had to guess whether crude rose in each of those seven months, only at some point in the year, or actually caused the falls. The text below does not say when crude rose or connect it to those months.\"},{\"slide\":5,\"line\":\"Crude oil prices rose amid the West Asia conflict, and overseas investors sold heavily.\",\"why\":\"No time is given, and this follows a slide about record November buying, so I had to guess that it refers to earlier in 2026.\"}],\"repeats\":[],\"score\":3}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"seven months\",\"fact\":\"F10\",\"ok\":true},{\"slide\":5,\"figure\":\"2026\",\"fact\":\"F10\",\"ok\":true},{\"slide\":2,\"figure\":\"3.14%\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"11\",\"fact\":\"F01\",\"ok\":true},{\"slide\":3,\"figure\":\"3%\",\"fact\":\"F08\",\"ok\":true},{\"slide\":3,\"figure\":\"13.4%\",\"fact\":\"F08\",\"ok\":true},{\"slide\":4,\"figure\":\"₹1.5 lakh crore\",\"fact\":\"F06\",\"ok\":true},{\"slide\":6,\"figure\":\"nearly 9%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":6,\"figure\":\"0.6%\",\"fact\":\"F05\",\"ok\":true},{\"slide\":7,\"figure\":\"Q3\",\"fact\":\"F12\",\"ok\":true},{\"slide\":7,\"figure\":\"8th\",\"fact\":\"F12\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":5,\"set\":{\"headline\":\"Indian markets lost value in seven separate months of 2026\",\"dek\":\"The West Asia conflict and rising crude oil prices led overseas investors to sell heavily.\",\"body\":[\"In each of those seven months of 2026, markets gave negative returns.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 5 matches F10; clearer wording ties the year, crude prices and selling to those months.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2605,
+        "cache_read": 0,
+        "cache_write": 7817,
+        "total": 10426
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ }
+}

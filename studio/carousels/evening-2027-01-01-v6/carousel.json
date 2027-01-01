@@ -1,0 +1,476 @@
+{
+ "slug": "evening-2027-01-01-v6",
+ "slides": [
+  {
+   "type": "cover",
+   "component": "HOOK",
+   "cite": "F01",
+   "dek": "The index fell 3.14% in 2026.",
+   "picture": {
+    "subject": "The Indian stock market",
+    "kind": "market",
+    "why": "An unlabelled trading display sets the scene without showing a second figure."
+   },
+   "title": "Nifty 50 snaps its decade-long winning streak",
+   "sub": "The index fell 3.14% in 2026.",
+   "fact": "F01 | The Nifty 50 ended 2026 with a decline of 3.14%, snapping a decade-long winning streak that would have extended to an 11th consecutive year. | Indian retail investors tracking benchmark returns | S01 | — | OK · values 01 1 11 2026 3.14% 50",
+   "layout": "full-bleed-caption",
+   "medium": "chart",
+   "palette": {
+    "ground": "#9BE0DA",
+    "accent": "#FFC62E"
+   },
+   "poster": "evening-2027-01-01-v6-cover",
+   "chromeColors": {
+    "wm": "#10243A",
+    "brand": "#10243A",
+    "swipe": "#000000",
+    "wmBg": "#9BE0DA",
+    "swipeBg": "#9BE0DA"
+   },
+   "swipe": false,
+   "chromeBy": "engine-pixels",
+   "clip": {
+    "src": "studio/posters/evening-2027-01-01-v6-cover/loop.mp4"
+   }
+  },
+  {
+   "type": "clip",
+   "component": "LOCK-IN",
+   "cite": "F01",
+   "who": "Indian retail investors holding mid and small-cap funds",
+   "whoTold": true,
+   "dek": "The Nifty 50 ended 2026 down 3.14% from its previous year-end close.",
+   "block": "para",
+   "copy": [
+    "Late-year gains vanished as bank shares sold off amid cybersecurity incidents.",
+    "A gain in 2026 would have made 11 winning years in a row."
+   ],
+   "picture": {
+    "subject": "the Nifty 50 index board on a trading floor screen showing a falling line",
+    "kind": "market",
+    "why": "the slide is about the index's yearly fall",
+    "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+   },
+   "heading": "Nifty 50 falls after a decade of growth",
+   "fact": "F01 | The Nifty 50 ended 2026 with a decline of 3.14%, snapping a decade-long winning streak that would have extended to an 11th consecutive year. | Indian retail investors tracking benchmark returns | S01 | — | OK · values 01 1 11 2026 3.14% 50 10",
+   "slot": "data",
+   "kind": "number",
+   "openLine": "The late rebound didn’t last.",
+   "pays": "Gives the annual loss that broke the streak.",
+   "artFact": "A Nifty market display: A defocused display keeps the printed annual loss as the focus.",
+   "layout": "stack-top-left",
+   "medium": "chart",
+   "lockedCopy": {
+    "heading": "Nifty 50 falls after a decade of growth",
+    "dek": "The Nifty 50 ended 2026 down 3.14% from its previous year-end close."
+   },
+   "blockFixed": true,
+   "kicker": "Year in red",
+   "art": "A trading floor display screen across the frame, a steep falling line graph on its face, blurred traders and desks behind, cool blue screen light, dark navy background with a single lime highlight readable on the screen. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+   "motif": "vertical lime bars",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#F8FBFB",
+    "accent": "#A32A0C"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-01-v6/assets/seedream/evening-2027-01-01-v6-s2.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-01-v6/build/slide-2.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10243A",
+    "brand": "#A32A0C",
+    "swipe": "#41566A",
+    "wmBg": "#F8FBFB",
+    "swipeBg": "#F8FBFB"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 1",
+   "cite": "F08",
+   "who": "Indian retail investors holding mid and small-cap funds",
+   "whoTold": true,
+   "dek": "Bank stocks led the weakness. Foreign buying had helped the November rebound.",
+   "block": "para",
+   "copy": [
+    "The two main indices each lost around 3% in December 2026.",
+    "That followed a November surge for the Nifty 50 of 13.4%."
+   ],
+   "picture": {
+    "subject": "a row of Indian bank branch facades on a city street",
+    "kind": "place",
+    "why": "bank shares drove December's fall",
+    "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+   },
+   "heading": "Nifty 50 and Sensex fall in December",
+   "fact": "F08 | Both the Nifty 50 and the Sensex fell around 3% each in December 2026, erasing much of the November rally's gains (compare: November 2026: Nifty 50 surged 13.4%). | Indian retail investors | S01 | — | OK · values +13.4% -3% 01 08 1 13.4% 2026 3% 50 8 −3%",
+   "slot": "signature-follow",
+   "follow": "Follow The Rupee Magazine for how bank stocks move indices.",
+   "line": "Follow The Rupee Magazine",
+   "kind": "chart",
+   "openLine": "The November rebound had a different driver.",
+   "pays": "Shows which stocks dragged the main indices down after November.",
+   "artFact": "Bank counters in an Indian stock market display: A wordless trading display keeps the focus on bank stocks.",
+   "textOn": "plate",
+   "layout": "diagonal",
+   "medium": "chart",
+   "lockedCopy": {
+    "heading": "Nifty 50 and Sensex fall in December",
+    "dek": "Bank stocks led the weakness. Foreign buying had helped the November rebound."
+   },
+   "blockFixed": true,
+   "kicker": "December slide",
+   "art": "Close view of the giant sunflower: Seen from the side, its head rests on the soil with loose petals around it: December's fall. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: A row of bank branch facades along an Indian city street, glass doors and brass signs without lettering, overcast evening light, shallow depth, navy tones with one lime glow on a doorway, no readable signs or logos. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
+   "motif": "vertical lime bars",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#FFF0A8",
+    "accent": "#A32A0C"
+   },
+   "coverEcho": {
+    "element": "the giant sunflower",
+    "cover": "A large blue furry creature shines a torch at a giant sunflower whose head has drooped, against a plain aqua background",
+    "s3": "Seen from the side, its head rests on the soil with loose petals around it: December's fall",
+    "context": "Nifty 50 and Sensex fall in December"
+   },
+   "followCarrier": "the giant sunflower: Seen from the side, its head rests on the soil with loose petals around it: December's fall",
+   "artRefs": [
+    "studio/posters/evening-2027-01-01-v6-cover/assets/seedream/option-a.png"
+   ],
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-01-v6/assets/seedream/evening-2027-01-01-v6-s3.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-01-v6/build/slide-3.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10243A",
+    "brand": "#A32A0C",
+    "swipe": "#41566A",
+    "wmBg": "#FFF0A8",
+    "swipeBg": "#FFF0A8"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F06",
+   "who": "Indian retail investors holding mid and small-cap funds",
+   "whoTold": true,
+   "dek": "The record November buying helped prices recover. Earlier in the year, foreign funds had been selling.",
+   "block": "para",
+   "copy": [
+    "Overseas investors bought a record amount of Indian shares in November 2026.",
+    "Their strong return gave the advantage to buyers hoping prices rise."
+   ],
+   "picture": {
+    "subject": "overseas fund managers' trading desks with multiple monitors showing charts",
+    "kind": "market",
+    "why": "foreign funds led the November buying",
+    "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+   },
+   "heading": "Foreign funds buy ₹1.5 lakh crore in shares",
+   "fact": "F06 | Overseas investors cumulatively bought a record ₹1.5 lakh crore worth of Indian equities in November 2026. | Indian retail investors watching foreign fund flows | S01 | — | OK · values 01 06 1 2026 6 ₹1.5",
+   "kind": "steps",
+   "openLine": "Earlier in the year, foreign funds had been selling.",
+   "pays": "Identifies overseas buying as the force behind November’s recovery.",
+   "artFact": "Indian stock trading terminals: Unlabelled terminals show where share buying happens without suggesting any specific fund.",
+   "layout": "stack-top-left",
+   "medium": "chart",
+   "lockedCopy": {
+    "heading": "Foreign funds buy ₹1.5 lakh crore in shares",
+    "dek": "The record November buying helped prices recover. Earlier in the year, foreign funds had been selling."
+   },
+   "blockFixed": true,
+   "kicker": "Record buying",
+   "art": "A trading desk seen from behind, several monitors showing rising line charts without readable text, hands on keyboards, blue screen glow, night window with city lights, navy palette with lime highlight. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+   "motif": "vertical lime bars",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#DDF3F1",
+    "accent": "#0B5F59"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-01-v6/assets/seedream/evening-2027-01-01-v6-s4.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-01-v6/build/slide-4.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10243A",
+    "brand": "#0B5F59",
+    "swipe": "#41566A",
+    "wmBg": "#DDF3F1",
+    "swipeBg": "#DDF3F1"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F10",
+   "who": "Indian retail investors holding mid and small-cap funds",
+   "whoTold": true,
+   "dek": "Crude oil prices rose amid the West Asia conflict, and overseas investors sold heavily.",
+   "block": "para",
+   "copy": [
+    "In seven months of 2026, markets gave negative returns, meaning they lost value."
+   ],
+   "picture": {
+    "subject": "a crude oil pump jack at a desert oil field at dusk",
+    "kind": "place",
+    "why": "crude oil prices were the cause named in the fact",
+    "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+   },
+   "heading": "Crude prices rise as Indian markets fall in seven separate months",
+   "fact": "F10 | The markets delivered negative returns in seven months of 2026 amid the West Asia conflict and rising crude oil prices. | Indian retail investors | S01 | — | OK · values 01 1 10 2026",
+   "kind": "photo",
+   "openLine": "The main indices didn’t tell the whole story.",
+   "pays": "Explains why overseas investors had sold before the rebound.",
+   "artFact": "Crude oil storage tanks: Oil tanks show the commodity behind part of the selling pressure.",
+   "layout": "full-bleed-caption",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "Crude prices rise as Indian markets fall in seven separate months",
+    "dek": "Crude oil prices rose amid the West Asia conflict, and overseas investors sold heavily."
+   },
+   "blockFixed": true,
+   "kicker": "Oil and markets",
+   "art": "A single pump jack silhouette in a desert oil field at dusk, long shadows, orange horizon fading to deep navy sky, lime flare on the machinery. No readable text, no numbers, no names, no logos.",
+   "motif": "vertical lime bars",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#F8FBFB",
+    "accent": "#A32A0C"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-01-v6/assets/seedream/evening-2027-01-01-v6-s5.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-01-v6/build/slide-5.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10243A",
+    "brand": "#A32A0C",
+    "swipe": "#41566A",
+    "wmBg": "#F8FBFB",
+    "swipeBg": "#F8FBFB"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F05",
+   "who": "Indian retail investors holding mid and small-cap funds",
+   "dek": "Indian retail investors holding mid and small-cap funds saw both indices rise in 2026.",
+   "block": "para",
+   "copy": [
+    "The midcap index gained around 0.6%, far less than the small-cap index."
+   ],
+   "picture": {
+    "subject": "a small Indian factory workshop with workers at machines",
+    "kind": "product",
+    "why": "small-caps are smaller listed companies like this workshop",
+    "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+   },
+   "heading": "Small-cap index gains nearly 9% for the year",
+   "fact": "F05 | The Nifty Midcap 100 index gained around 0.6% during 2026, while the Nifty Smallcap 100 index rallied nearly 9%. | Indian retail investors holding mid and small-cap funds | S02 | — | OK · values +0.6% +9% 0.6% 02 05 100 2 2026 5 9%",
+   "kind": "versus",
+   "pays": "Shows that the benchmarks tracking smaller companies gained despite losses in the main indices.",
+   "artFact": "Trading screens for mid-sized and smaller Indian companies: Two defocused screens support the comparison without adding labels or prices.",
+   "layout": "diagonal",
+   "medium": "collage",
+   "lockedCopy": {
+    "heading": "Small-cap index gains nearly 9% for the year",
+    "dek": "Indian retail investors holding mid and small-cap funds saw both indices rise in 2026."
+   },
+   "blockFixed": true,
+   "kicker": "Small-caps shine",
+   "art": "A small Indian factory workshop interior, two workers at machines, warm tungsten light from above, stacked parts on a bench, navy shadows with a lime accent on the machinery. No readable text, no numbers, no names, no logos.",
+   "motif": "vertical lime bars",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#DDF3F1",
+    "accent": "#0B5F59"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-01-v6/assets/seedream/evening-2027-01-01-v6-s6.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-01-v6/build/slide-6.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10243A",
+    "brand": "#0B5F59",
+    "swipe": "#41566A",
+    "wmBg": "#DDF3F1",
+    "swipeBg": "#DDF3F1"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "CLOSING",
+   "cite": "F12",
+   "who": "Indian retail investors holding mid and small-cap funds",
+   "whoTold": true,
+   "dek": "Company reports will show how sales and costs affected profits.",
+   "block": "para",
+   "copy": [
+    "Also ahead: Q3 earnings, Union Budget, RBI decisions and 8th Pay Commission government pay changes."
+   ],
+   "picture": {
+    "subject": "a corporate earnings presentation screen projected in a meeting room",
+    "kind": "market",
+    "why": "earnings season is the trigger the slide names",
+    "medium": "clean editorial infographic illustration, flat shapes, deep navy with a single lime accent"
+   },
+   "heading": "Q3 results are the next earnings check",
+   "fact": "F12 | The Q3 earnings season, Union Budget, RBI policy decisions, interest rate trajectory and implementation of the 8th Pay Commission will be among the key domestic triggers. | Indian retail investors planning for 2027 | S02 | — | OK · values 02 12 2 2027 3 8",
+   "kind": "sentence",
+   "pays": "Moves from last year’s split returns to the next checks on profits and borrowing costs.",
+   "artFact": "Reserve Bank of India headquarters: A signage-free view shows the institution that makes the rate decisions.",
+   "layout": "full-bleed-caption",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "Q3 results are the next earnings check",
+    "dek": "Company reports will show how sales and costs affected profits."
+   },
+   "blockFixed": true,
+   "art": "A meeting room with a projector screen showing a bar chart, a presenter's hand pointing, dim room with cool projector glow, navy palette and a lime accent. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos.",
+   "motif": "vertical lime bars",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#FFF0A8",
+    "accent": "#0B5F59"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-01-v6/assets/seedream/evening-2027-01-01-v6-s7.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-01-v6/build/slide-7.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10243A",
+    "brand": "#0B5F59",
+    "swipe": "#41566A",
+    "wmBg": "#FFF0A8",
+    "swipeBg": "#FFF0A8"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "end",
+   "line": "Follow The Rupee Magazine to see what moves Indian shares.",
+   "component": "CTA",
+   "cite": "F02",
+   "who": "Indian retail investors holding mid and small-cap funds",
+   "whoTold": true,
+   "dek": "See why shares can move differently from the main market indices.",
+   "picture": {
+    "subject": "The building where the Sensex is tracked",
+    "kind": "place",
+    "why": "A cropped view without signage keeps the ending tied to the Indian market."
+   },
+   "heading": "Follow the Sensex beyond the streak",
+   "fact": "F02 | The Sensex dropped 3.49% in 2026, ending its decade-long run of annual gains. | Indian retail investors tracking benchmark returns | S01 | — | OK · values -3.49% 01 02 1 2 2026 3.49% −3.49%",
+   "follow": true,
+   "cta": "See why shares can move differently from the main market indices.",
+   "layout": "centered-poster",
+   "medium": "photo",
+   "palette": {
+    "ground": "#DDF3F1",
+    "accent": "#A32A0C"
+   },
+   "src": "studio/carousels/evening-2027-01-01-v6/build/slide-8.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#10243A",
+    "brand": "#A32A0C",
+    "swipe": "#10243A",
+    "wmBg": "#DDF3F1",
+    "swipeBg": "#DDF3F1"
+   },
+   "chromeBy": "engine-pixels"
+  }
+ ],
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   3
+  ],
+  "REHOOK 1": null,
+  "BODY 2": [
+   4,
+   5,
+   6
+  ],
+  "CLOSING": 7,
+  "CTA": 8
+ },
+ "postDate": "2027-01-01",
+ "edition": "explained",
+ "lens": "macro",
+ "shape": "case-file",
+ "shapeWhy": "The annual loss sets the puzzle, and the clues separate December’s reversal from a broader market that didn’t all fall.",
+ "insight": {
+  "line": "Bank stocks led the weakness.",
+  "slide": 3
+ },
+ "screenshot": {
+  "slide": 6,
+  "why": "It gives the direction for both smaller-company benchmarks, makes the year-end comparison clear and identifies who is affected."
+ },
+ "dinnerNumber": {
+  "text": "The Nifty 50 ended 2026 down 3.14% from its previous year-end close.",
+  "slide": 2,
+  "cite": "F01"
+ },
+ "rupeeMaths": {
+  "text": "Foreign funds buy ₹1.5 lakh crore in shares",
+  "slide": 4,
+  "cite": "F06"
+ },
+ "practical": {
+  "companies": [],
+  "effectSlide": 5
+ },
+ "caption": "A November rally wasn’t enough to save India’s winning streak, but smaller stocks had a different year.",
+ "picks": [
+  {
+   "key": "F01",
+   "why": "The full-year loss shows how the Nifty’s decade of annual gains ended."
+  },
+  {
+   "key": "F08",
+   "why": "December’s banking sell-off explains why the November rally did not hold."
+  },
+  {
+   "key": "F06",
+   "why": "Record foreign buying shows what helped Indian shares recover in November."
+  },
+  {
+   "key": "F10",
+   "why": "Oil and overseas selling explain why weakness extended beyond December."
+  },
+  {
+   "key": "F05",
+   "why": "Smaller stocks show why the main indices did not tell the whole story."
+  },
+  {
+   "key": "F12",
+   "why": "Earnings and policy decisions frame what could move the market next."
+  }
+ ],
+ "plannedBy": "editorial-coordinator",
+ "engineFields": true,
+ "acronyms": [
+  "FMCG"
+ ],
+ "artShelf": {
+  "bookmark": "none",
+  "why": "Shots-04 fits best in mood, and its note is 'Bad day and looking for a reason'. But its face fills the frame, so the words would sit on fur and eyes, and nothing in it shows a long run ending. It serves as taste only."
+ }
+}
