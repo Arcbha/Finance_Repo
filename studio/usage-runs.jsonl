@@ -388,3 +388,4 @@
 {"at": "2026-12-31T05:41:23+00:00", "kind": "flowviz", "slug": "flow-2026-12-31", "account": "B", "accounts": ["main", "B"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 4277, "minutes": 0.1, "status": "done"}
 {"at": "2027-01-01T05:40:45+00:00", "kind": "flowviz", "slug": "flow-2027-01-01", "account": "main", "accounts": ["main"], "session_pct": 1.0, "weekly_pct": 0.0, "tokens": 4179, "minutes": 0.1, "status": "done"}
 {"at": "2027-01-01T05:50:24+00:00", "kind": "evening", "slug": "evening-2026-12-27-v2", "account": "main", "accounts": ["main"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 9256, "minutes": 0.2, "status": "done"}
+{"at": "2027-01-01T06:00:46+00:00", "kind": "evening", "slug": "evening-2026-12-27-v3", "account": "main", "accounts": ["main"], "session_pct": 0.0, "weekly_pct": 0.0, "tokens": 27215, "minutes": 0.7, "status": "done"}
