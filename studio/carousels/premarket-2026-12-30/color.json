@@ -1,0 +1,150 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "The dollar index rose 0.36% to 106.76 and is on track for an 8.6% annual gain. A clear, steady push forward, so the colour is brisk and airy, not alarmed.",
+  "news": "Premarket 30 Dec: dollar index near its best year since 2015; rupee provisionally at 93.60, down 2 paise; Alphabet -1.6%; MCX gold day's high ₹1,25,689; GIFT Nifty 25,458.00, +0.10%.",
+  "brand": "Editor bookmark 20261128-191440-shots-42 (dancer with coloured ribbons on a pale ground) lends the clean field with a few bright, separate object colours.",
+  "sector": "Banknote green = the dollar, always. Marigold = the rupee, object paint only. The two never swap.",
+  "moment": "Open: clear early-morning aqua air and water, bright and flat, no dusk and no gradient glow.",
+  "hook_word": "Claim in deep-sea ink on aqua (about 11:1); the marked word in banknote green (about 5.7:1)."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0470",
+   "p0015",
+   "p0008"
+  ],
+  "how": "p0470: aqua 6FD1D7 lifted to a pale field BFE8EA and its navy deepened to the ink 0B2A3C. p0015: leaf greens cooled into banknote green 3E8E5A and text green 17603A, its lime thinned to the EDF5D6 ground. p0008: amber FFB703 softened to marigold FFC233 for the rupee object. Raspberry A81E55 is added for falls, because brick and crimson are resting."
+ },
+ "theme": "aqua-morning-banknote-green",
+ "accent": "#3E8E5A",
+ "accent_text": "#17603A",
+ "accent_hi": "#3E8E5A",
+ "counter": "#A81E55",
+ "counter_text": "#A81E55",
+ "counter_hi": "#C93A70",
+ "gain": "#17603A",
+ "loss": "#A81E55",
+ "ground": [
+  "#F7FBFB",
+  "#D8F1F2",
+  "#EDF5D6"
+ ],
+ "base": "#F7FBFB",
+ "type": "#0B2A3C",
+ "type_soft": "#3D5A6B",
+ "scrim": "rgba(247,251,251,0.92)",
+ "hairline": "rgba(11,42,60,0.16)",
+ "roles": {
+  "aqua": {
+   "hex": "#BFE8EA",
+   "role": "cover FIELD: the morning air and water behind the type; ink about 11:1"
+  },
+  "banknote": {
+   "hex": "#3E8E5A",
+   "role": "OBJECT paint: the dollar's sail or ribbon; never small text"
+  },
+  "green_text": {
+   "hex": "#17603A",
+   "role": "the marked claim word and every rise as text (dollar index, gold, BSE)"
+  },
+  "marigold": {
+   "hex": "#FFC233",
+   "role": "OBJECT paint only: the rupee's small boat or ribbon; never text"
+  },
+  "raspberry": {
+   "hex": "#A81E55",
+   "role": "every fall as text (rupee down 2 paise, Alphabet -1.6%)"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#0B2A3C",
+  "wordmark": "#0B2A3C",
+  "date": "#0B2A3C",
+  "note": "Ink chrome on every slide, no box behind Swipe. The cover pictures stay pale at the top band and the lower right corner so the ink reads."
+ },
+ "explainer": {
+  "ground": [
+   "#F7FBFB",
+   "#D8F1F2"
+  ],
+  "type": "#0B2A3C",
+  "type_soft": "#3D5A6B",
+  "accent_role": "17603A for rises",
+  "counter_role": "A81E55 for falls",
+  "hairline": "rgba(11,42,60,0.16)"
+ },
+ "seedream": "Flat contemporary editorial illustration, smooth simplified shapes, fine print grain, crisp edges, plain pale aqua ground #BFE8EA, banknote green #3E8E5A as the leading colour, small touches of marigold #FFC233 and raspberry, deep navy details, bright even morning light, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio photograph of a handmade paper-craft set, tactile cut and folded paper with visible fibres, plain seamless pale aqua backdrop #BFE8EA, banknote green #3E8E5A paper as the leading colour, small marigold #FFC233 paper accent, soft bright morning light from the left, gentle short shadows, generous empty space, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.02,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#BFE8EA",
+    "accent": "#3E8E5A"
+   },
+   "note": "Both covers: aqua field, green dollar object, ink type, green marked word."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F7FBFB",
+    "accent": "#17603A"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#D8F1F2",
+    "accent": "#A81E55"
+   },
+   "note": "Echo slide: green sail and marigold boat; the fall in raspberry."
+  },
+  "4": {
+   "palette": {
+    "ground": "#F7FBFB",
+    "accent": "#A81E55"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#EDF5D6",
+    "accent": "#17603A"
+   },
+   "note": "Real leader photo, natural colour or a light green duotone."
+  },
+  "6": {
+   "palette": {
+    "ground": "#D8F1F2",
+    "accent": "#17603A"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#F7FBFB",
+    "accent": "#17603A"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#EDF5D6",
+    "accent": "#17603A"
+   }
+  }
+ },
+ "rhythm": "1 aqua field · 2 paper · 3 pale aqua · 4 paper · 5 pale lime · 6 pale aqua · 7 paper · 8 pale lime",
+ "rejected": "Lilac and orange (24 Dec), stamp purple and rust (17 Dec), cobalt with pink and peach (16 Dec), straw yellow and crimson (11 Dec) all rest. Dark navy grounds rejected: an opening edition should feel like morning.",
+ "approved": [
+  "#0B2A3C",
+  "#3D5A6B",
+  "#BFE8EA",
+  "#F7FBFB",
+  "#D8F1F2",
+  "#EDF5D6",
+  "#3E8E5A",
+  "#17603A",
+  "#FFC233",
+  "#A81E55",
+  "#C93A70"
+ ],
+ "madeBy": "creative-director"
+}

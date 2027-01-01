@@ -1,18 +1,55 @@
 {
- "id": "evening-2026-12-27-v3",
- "started": "2026-12-27T04:03:23Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2026-12-27T04:03:23Z",
-   "note": "/evening 2026-12-27"
+  "id": "evening-2026-12-27-v3",
+  "started": "2026-12-27T04:03:23Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2026-12-27T04:03:23Z",
+      "note": "/evening 2026-12-27"
+    },
+    {
+      "stage": "done",
+      "at": "2026-12-27T09:57:44Z",
+      "note": "controller"
+    }
+  ],
+  "command": "/evening 2026-12-27",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2026-12-27T09:57:44Z",
+  "branch": "main",
+  "where": "github",
+  "publish": "needs-repair",
+  "issues": [
+    "fresh reader: slide 4: ‘holds nearly 1.98%’ — \"Nearly\" before a figure as exact as 1.98% left me unsure whether the stake is 1.98% or sl",
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves"
+  ],
+  "reader_question": "",
+  "cost": {
+    "session_pct": 5.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 5.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.3
+      }
+    },
+    "tokens": {
+      "input": 14,
+      "output": 18068,
+      "cache_read": 0,
+      "cache_write": 47465,
+      "total": 65547
+    },
+    "minutes": 2.3,
+    "failovers": 0,
+    "finished": "2026-12-27T09:56:48+00:00",
+    "kind": "evening"
   }
- ],
- "command": "/evening 2026-12-27",
- "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2026-12-27T04:03:23Z",
- "branch": "main",
- "where": "github"
 }

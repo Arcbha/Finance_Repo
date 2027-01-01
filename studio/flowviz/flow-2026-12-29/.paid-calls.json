@@ -1,0 +1,68 @@
+{
+ "words-913f778068c595077994": {
+  "step": "words",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2026-12-29T05:44:59+00:00",
+  "req": "build-20261229-110256-flow-2026-12-29",
+  "attempt": "52457857344.1",
+  "reply": [
+   "{\"title\": [\"Swiggy loses ₹11.85\", \"for every ₹100 it brings in\"], \"about\": \"For every ₹100 that comes in, Swiggy takes in ₹97.30 from sales and ₹2.70 from other income. Materials and goods take ₹44.25, other running costs take ₹54.26, staff takes ₹8.69, and depreciation and interest take ₹4.65. The loss is ₹11.85 per ₹100 that comes in.\"}",
+   {
+    "input_tokens": 374,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 104,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "desk-3700d60437e959acbbac": {
+  "step": "desk",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2026-12-29T05:45:02+00:00",
+  "req": "build-20261229-110256-flow-2026-12-29",
+  "attempt": "52457857344.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"verdict\": \"PASS\", \"figures_wrong\": [], \"problems\": [], \"why\": \"The figures match the verified set and add up (₹97.30 + ₹2.70 = ₹100 in, ₹111.85 spent, ₹11.85 loss), the period and consolidated basis are stated, the labels are readable, and there is no advice, prediction or unsupported cause.\"}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.0,
+       "account": "main",
+       "outcome": "limited"
+      },
+      {
+       "tokens": {
+        "input": 2,
+        "output": 613,
+        "cache_read": 0,
+        "cache_write": 3870,
+        "total": 4485
+       },
+       "turns": 1,
+       "requests": 1,
+       "session_pct": 0.0,
+       "minutes": 0.1,
+       "account": "B",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 1
+    }
+   ]
+  }
+ }
+}

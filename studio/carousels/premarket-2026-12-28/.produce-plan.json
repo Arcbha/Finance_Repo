@@ -1,0 +1,26 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "FAIL coordinator premarket-2026-12-28: 2 call(s), 2 problem(s) left — fix these lines only:",
+    "✗ Edition copy: slide 6: explain bond at first use",
+    "✗ Edition copy: slide 4: says more than its fact: heading: “shares” where its source says “bond”"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 61.7,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-28/facts.json": "8b527ab52b7db8f2edfd94c3619bbce7ab60127eaea58dda71f5e0a652abb4b5"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-28/carousel.json": "3165702950d32797b0cf9a5bf30ac5e8b75b3e0f1e1d15fcc2be3e4ef803cf7e",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-28/notes.md": "2a43c8e3552b51b8e2597c12da8bbcda8e630d57b11b2f76e2cd6bb296a9cfb9"
+  },
+  "at": "2026-12-28T01:48:21+00:00",
+  "req": "build-20261228-070300-premarket-2026-12-28",
+  "attempt": "52203565155.1"
+}

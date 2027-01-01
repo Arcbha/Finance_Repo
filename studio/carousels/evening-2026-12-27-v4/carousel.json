@@ -145,15 +145,15 @@
       "component": "REHOOK 1",
       "cite": "F05",
       "who": "Power Grid shareholders tracking payout frequency",
-      "dek": "The cash comes from profit the company has already made. A dividend leaves less of that profit inside the business.",
+      "dek": "Its annual payout stayed between ₹3 and ₹15 per share from 2016 to 2026.",
       "block": "para",
       "picture": {
-        "subject": "Coal India open-pit coal mine with excavator and haul truck",
+        "subject": "Power Grid transmission tower and substation",
         "kind": "place",
-        "why": "The miner's dividends come from coal it digs; the pit shows that work.",
-        "medium": "photo collage with cut-out type"
+        "why": "The real physical network that earns the money the company pays out.",
+        "medium": "photographic print with a grain texture"
       },
-      "heading": "How Tata Consultancy Services dividends work",
+      "heading": "Power Grid paid dividends at least twice a year for a decade",
       "fact": "F05 | Power Grid has paid a dividend at least twice in every year over the last decade, with its annual payout hovering in the range of ₹3- ₹15 per share between 2016-2026. | Power Grid shareholders tracking payout frequency | S01 | — | OK · values -2026 01 05 1 2016 2026 5 ₹15 ₹3 −2026",
       "kind": "steps",
       "openLine": "Paying a dividend leaves less cash for the miner to fund its operations, even though the payment itself doesn't reduce profit.",
@@ -163,7 +163,7 @@
       "medium": "photo",
       "lockedCopy": {},
       "blockFixed": true,
-      "motif": "numbered mine benches",
+      "motif": "A small brass coin edge running down the left margin",
       "builtBy": "slide_build",
       "palette": {
         "ground": "#EAF3CF",
@@ -179,15 +179,12 @@
         "swipeBg": "#EAF3CF"
       },
       "chromeBy": "engine-pixels",
-      "reword": {
-        "heading": [
-          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “How Tata Consultancy Services dividends work”"
-        ],
-        "dek": [
-          "another slide tells this fact, so this slide has a fact of its own now: write the line new from that one. The old line was “The cash comes from profit the company has already made. A dividend leaves less of that profit inside the business.”"
-        ]
-      },
-      "whoTold": true
+      "whoTold": true,
+      "kicker": "Power Grid payouts",
+      "art": "High-voltage transmission towers and a substation yard in an Indian field, wires crossing a pale evening sky, grass at the base, photographic grain, no signs. No readable text, no numbers, no names, no logos.",
+      "copy": [
+        "A dividend is a share of profit paid to shareholders."
+      ]
     },
     {
       "type": "clip",
@@ -306,7 +303,10 @@
       "artFact": "",
       "layout": "split-vertical",
       "medium": "engraving",
-      "lockedCopy": {},
+      "lockedCopy": {
+        "heading": "CRISIL paid ₹25 to ₹60 a share",
+        "dek": "The rating firm kept its streak over the last ten years."
+      },
       "blockFixed": true,
       "picture": {
         "subject": "CRISIL office building in Mumbai",

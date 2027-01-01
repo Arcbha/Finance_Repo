@@ -1,0 +1,274 @@
+{
+  "slug": "premarket-2026-12-28",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F05",
+      "who": "gold investors",
+      "dek": "Higher US rates look more likely, and gold investors have an early price move to track.",
+      "picture": {
+        "subject": "Unmarked gold bullion on a dealer’s counter",
+        "kind": "product",
+        "why": "Shows the metal whose price moved."
+      },
+      "title": "Gold slips before Indian shares open",
+      "sub": "Higher US rates look more likely, and gold investors have an early price move to track.",
+      "fact": "F05 | Gold spot was down 0.5% at $3,621.48 per ounce by 0015 GMT on Monday. | Investors in gold and gold-linked funds | S01 | — | OK · values -0.5% 0.5% 0015 01 05 1 15 3,621.48 5 −0.5%",
+      "layout": "centered-poster",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "LOCK-IN",
+      "cite": "F05",
+      "who": "Gold fund investors",
+      "dek": "Gold fund investors face a trade-off when US rates are expected to rise.",
+      "block": "para",
+      "copy": [
+        "Gold pays no interest.",
+        "GIFT Nifty (overnight Nifty futures) was at 25,427.50, -0.08% vs previous close of 25,447.00 for these futures."
+      ],
+      "picture": {
+        "subject": "A plain gold bar on a bullion scale with its display turned away",
+        "kind": "product",
+        "why": "Shows the metal being priced by weight."
+      },
+      "heading": "Gold falls to $3,621.48 an ounce",
+      "fact": "F05 | Gold spot was down 0.5% at $3,621.48 per ounce by 0015 GMT on Monday. | Investors in gold and gold-linked funds | S01 | — | OK · values -0.5% 0.5% 0015 01 05 1 15 3,621.48 5 −0.5% · `F06` | Gold has lost over 16% so far this year, on track for its biggest annual decline since 2013. · values -16% 16% 2013 −16% · `F90` | GIFT Nifty was at 25,427.50 at 28-Dec-2026 07:11 IST, -0.08% vs previous close of 25,447.00 (NSE IX contract, from Groww market data) · values 25427.50 25,427.50 25447.00 -0.08% 25,447.00",
+      "allocation": {
+        "story": 2,
+        "primary": "F05",
+        "support": [
+          "F06"
+        ],
+        "purpose": "the opening set-up: the strongest overnight fact and what it changes before 9:15"
+      },
+      "slot": "data",
+      "marketMoves": {
+        "GIFT Nifty": {
+          "cite": "F90",
+          "value": "25427.50",
+          "previousClose": "25447.00"
+        }
+      },
+      "layout": "annotated-object",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "BODY 1",
+      "cite": "F07",
+      "who": "US rate traders",
+      "dek": "Prices imply an 85% chance of a hike as US inflation stays stubborn.",
+      "block": "para",
+      "copy": [
+        "Follow The Rupee Magazine to connect gold moves with US rates."
+      ],
+      "picture": {
+        "subject": "The entrance to the US central bank with signage out of frame",
+        "kind": "place",
+        "why": "Shows where the rate decision traders are pricing in is made."
+      },
+      "heading": "US rate traders price in January hike odds",
+      "fact": "F07 | Traders see an 85% chance of a US rate hike in January, according to CME's FedWatch Tool. | Investors watching US rates and the dollar | S01 | — | OK · values 01 07 1 7 85%",
+      "allocation": {
+        "story": 3,
+        "primary": "F07",
+        "support": [],
+        "purpose": "the most important separate development"
+      },
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to connect gold moves with US rates.",
+      "line": "Follow The Rupee Magazine",
+      "textOn": "plate",
+      "layout": "full-bleed-caption",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "REHOOK 1",
+      "cite": "F03",
+      "who": "Domestic institutions",
+      "dek": "Domestic institutions were buying Indian shares while foreign funds sold.",
+      "block": "para",
+      "copy": [
+        "Domestic institutions bought around ₹13,358 crore in the same week."
+      ],
+      "picture": {
+        "subject": "An Indian equities dealing desk with monitors facing away",
+        "kind": "market",
+        "why": "Shows where institutional share orders are handled."
+      },
+      "heading": "Foreign funds sell Indian shares worth ₹13,805 crore",
+      "fact": "F03 | Foreign institutional investors sold Indian equities worth ₹13,805 crore during the week ended Thursday (compare: Domestic institutions bought around ₹13,358 crore in the same week). | Indian retail investors watching fund flows | S03 | — | OK · values 03 3 ₹13,358 ₹13,805",
+      "allocation": {
+        "story": 1,
+        "primary": "F03",
+        "support": [],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "split-horizontal",
+      "medium": "chart"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "BODY 2",
+      "cite": "F14",
+      "who": "IPO investors",
+      "dek": "IPO investors are looking at a business that shifted to building and running AI systems.",
+      "block": "para",
+      "copy": [
+        "Sales from operations reached ₹3,482.79 crore in FY26."
+      ],
+      "picture": {
+        "subject": "Straive’s Mumbai office with signage out of frame",
+        "kind": "place",
+        "why": "Shows the company whose sales grew."
+      },
+      "heading": "Straive grows sales by 20.34% from a year ago",
+      "fact": "F14 | Straive Ltd's revenue from operations rose 20.34% to ₹3,482.79 crore in FY26. | Investors considering the IPO | S07 | S08 | OK · values +20.34% 07 08 14 20.34% 26 7 8 ₹3,482.79",
+      "allocation": {
+        "story": 6,
+        "primary": "F14",
+        "support": [],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "full-bleed-caption",
+      "medium": "photo"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "BODY 2",
+      "cite": "F15",
+      "who": "Indian bond investors",
+      "dek": "Indian bond investors sold as world oil prices rose again.",
+      "block": "rows",
+      "rows": [
+        {
+          "name": "Closing date",
+          "value": "Thursday, 24 December"
+        },
+        {
+          "name": "Rise in return from the previous week",
+          "value": "0.05 percentage points"
+        }
+      ],
+      "picture": {
+        "subject": "An Indian government bond dealing desk with screens turned away",
+        "kind": "market",
+        "why": "Shows the market where government bonds were sold."
+      },
+      "heading": "India’s benchmark government bond return rises to 7.2706%",
+      "fact": "F15 | The benchmark 6.94% 2036 bond yield settled at 7.2706% on 24 December 2026, up 0.05 percentage points on the week. | Indian government bond investors | S15 | — | OK · values 0.05 15 2026 2036 24 6.94% 7.2706% · `F16` | Oil prices stood above $90 a barrel for a second week in the week ended 24 December 2026. · values 2026 24 90 · `F17` | New Delhi requested approval of 1.1 trillion rupees ($11.9 billion) in additional net spending in the week ended 24 December 2026. · values 1.1 11.9 2026 24",
+      "allocation": {
+        "story": 7,
+        "primary": "F15",
+        "support": [
+          "F16",
+          "F17"
+        ],
+        "purpose": "a separate development, told once"
+      },
+      "layout": "split-horizontal",
+      "medium": "chart"
+    },
+    {
+      "type": "statement",
+      "text": "",
+      "component": "CLOSING",
+      "cite": "F09",
+      "who": "borrowers",
+      "dek": "Watch whether banks pass the RBI increase on to borrowers.",
+      "block": "para",
+      "copy": [
+        "Higher loan rates could make new borrowing costlier."
+      ],
+      "picture": {
+        "subject": "The RBI headquarters exterior in Mumbai with signage out of frame",
+        "kind": "place",
+        "why": "Shows the institution that sets the rate banks pay to borrow from it."
+      },
+      "heading": "RBI raises the rate it charges banks",
+      "fact": "F09 | The RBI has raised the repo rate by 0.75 percentage points since October to 6%. | Indian borrowers and equity investors | S09 | — | OK · values 0.75 09 6% 9 · `F12` | The RBI forecasts GDP growth of 7.5% for the current financial year. · values 7.5%",
+      "allocation": {
+        "story": 4,
+        "primary": "F09",
+        "support": [
+          "F12"
+        ],
+        "purpose": "what to watch next in a story no other slide has told"
+      },
+      "layout": "stack-bottom",
+      "medium": "engraving"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to see where borrowing costs change.",
+      "component": "CTA",
+      "cite": "F09",
+      "who": "Borrowers",
+      "dek": "Borrowers can track how banks price new loans after the RBI move.",
+      "picture": {
+        "subject": "A bank employee at a loan desk with paperwork face down",
+        "kind": "literal",
+        "why": "Shows where borrowers discuss the rates banks offer."
+      },
+      "heading": "Banks set the rates you borrow at",
+      "fact": "F09 | The RBI has raised the repo rate by 0.75 percentage points since October to 6%. | Indian borrowers and equity investors | S09 | — | OK · values 0.75 09 6% 9",
+      "follow": true,
+      "cta": "Borrowers can track how banks price new loans after the RBI move.",
+      "layout": "centered-poster",
+      "medium": "collage"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": 4,
+    "BODY 2": [
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "caption": "Gold moved before Indian shares opened, and oil had already moved Indian bonds.",
+  "picks": [
+    {
+      "key": "F05",
+      "why": "Monday’s gold price is an early signal for anyone tracking gold funds."
+    },
+    {
+      "key": "F07",
+      "why": "January rate expectations show what US traders are pricing in before India opens."
+    },
+    {
+      "key": "F03",
+      "why": "Weekly fund flows show domestic institutions buying while foreign funds sold."
+    },
+    {
+      "key": "F14",
+      "why": "Straive’s sales growth gives investors a way to assess the business before its IPO."
+    },
+    {
+      "key": "F15",
+      "why": "The weekly rise in bond returns shows how higher oil prices reached Indian debt markets."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "CII",
+    "CME",
+    "GMT"
+  ]
+}

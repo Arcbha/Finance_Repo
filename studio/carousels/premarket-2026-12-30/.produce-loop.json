@@ -1,0 +1,26 @@
+{
+  "step": "loop",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "seedance",
+      "seconds": 81.8,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-30/carousel.json": "6f6f2201d7e0b022130a454f802464713235e539b6f4c3f7f8a2df6579b9df09"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/premarket-2026-12-30-cover/loop.mp4": "8f7c806696f079f4015d9ebf9074fc43e72b3a7b25cb2c4ffac028a222e1c069",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-30/audit.txt": "8bc46b48e1353bde4254390f8ba9d84ce785a2880175d80c0413d9718ae05cc4",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-30/carousel.json": "6f6f2201d7e0b022130a454f802464713235e539b6f4c3f7f8a2df6579b9df09"
+  },
+  "at": "2026-12-30T03:10:58+00:00",
+  "req": "build-20261230-083130-premarket-2026-12-30",
+  "attempt": "52667533835.1",
+  "needs_repair": [
+    "the cover does not move: both cover clips were refused: still cover, needs-repair (decision card 2026-12-23) · the second clip: the words sit over the moving part"
+  ]
+}

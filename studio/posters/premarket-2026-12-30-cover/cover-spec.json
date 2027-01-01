@@ -1,0 +1,197 @@
+{
+  "options": [
+    {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The green ribbon leads",
+      "idea": "A dancer in a star-banded top hat sweeps one huge banknote-green ribbon high while shorter coloured ribbons lie slack on the floor: the dollar has the lift, the other currencies wait.",
+      "beats": "Read the figure first, then see the green ribbon in the air, then notice the limp ribbons below it.",
+      "alt": "Illustration of a dancer in a star-banded top hat waving a large green ribbon patterned like a banknote, with slack yellow, pink and blue ribbons on the floor.",
+      "art": {
+        "prompt": "Flat contemporary editorial illustration with smooth simplified shapes and fine print grain. One large dancer in a deep navy bodysuit and a navy top hat with a band of plain white stars, in a wide low lunge, filling the lower 42 percent of the frame. One raised hand holds a short stick with one enormous broad banknote-green ribbon that sweeps sideways in a single generous S-curve, its surface covered in fine engraved wavy line patterns like banknote paper. On the floor lie three short slack ribbons, marigold, raspberry and pale blue. The entire upper 56 percent of the frame is completely empty, plain flat pale aqua; no ribbon, hat or hand enters it. The lower right corner stays pale and quiet. Bright even morning light. Invented faceless character, no text, no letters, no numbers, no logos.",
+        "ref": [
+          "studio/editor-assets/premarket-2026-12-30/taste-20261128-191440-shots-42-01.jpg"
+        ],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "30 December · Open",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 303
+      },
+      "claim": {
+        "lines": [
+          "Dollar index",
+          "*climbs* 0.36%",
+          "to 106.76"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 900,
+        "size": 120,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "It is on track to gain 8.6% this year,",
+          "its best year since 2015."
+        ],
+        "x": 60,
+        "y": 618,
+        "w": 900,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "flat grainy editorial illustration",
+          "kept": "the pale open ground, the single dancing figure and the sweeping coloured ribbons as the only strong colour",
+          "fresh": "a new character, a low lunge, one dominant banknote-green ribbon against three slack ones, and a clear field for type"
+        },
+        "artwork": {
+          "offered": [
+            "20261126-214040-shots",
+            "20261128-191440-shots-03",
+            "20261128-191440-shots-04",
+            "20261128-191440-shots-05",
+            "20261128-191440-shots-06",
+            "20261128-191440-shots-09",
+            "20261128-191440-shots-10",
+            "20261128-191440-shots-11",
+            "20261128-191440-shots-14",
+            "20261128-191440-shots-17",
+            "20261128-191440-shots-21",
+            "20261128-191440-shots-22",
+            "20261128-191440-shots-26",
+            "20261128-191440-shots-27",
+            "20261128-191440-shots-29",
+            "20261128-191440-shots-31",
+            "20261128-191440-shots-33",
+            "20261128-191440-shots-34",
+            "20261128-191440-shots-37",
+            "20261128-191440-shots-38",
+            "20261128-191440-shots-42",
+            "20261128-191440-shots-43",
+            "20261128-191440-shots-47",
+            "20261130-173110-shots-01",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-05",
+            "20261130-173110-shots-06",
+            "20261130-173110-shots-07",
+            "20261130-173110-shots-08",
+            "20261130-173110-shots-10",
+            "20261130-173110-shots-11",
+            "20261130-173110-shots-12",
+            "20261130-173110-shots-13",
+            "20261130-173110-shots-14",
+            "20261130-173110-shots-15",
+            "20261130-173110-shots-16",
+            "20261130-173110-shots-17",
+            "20261130-173110-shots-18",
+            "20261130-173110-shots-21"
+          ],
+          "chose": null,
+          "why": "Shots-42 is the closest in spirit, but its figure and ribbons spread across the frame and leave no quiet field for the claim, and nothing in it says dollar. The other offers either carry their own lettering or tell a different story.",
+          "taste": {
+            "from": "20261128-191440-shots-42",
+            "took": "the dancer with ribbons, the pale ground and the few bright, separate colours"
+          }
+        }
+      },
+      "motion": {
+        "action": "The broad green ribbon waves slowly from the dancer's raised hand and settles back into its S-curve, in one steady repeating movement.",
+        "still": "The dancer, the slack ribbons on the floor, the aqua ground and all the text fields stay still."
+      },
+      "echo": {
+        "element": "the dancer with the green ribbon",
+        "s3": "Seen from behind, the dancer pulls the green ribbon taut while the short marigold ribbon slips from the other hand."
+      }
+    },
+    {
+      "id": "c",
+      "kind": "wild",
+      "title": "The dollar sails ahead",
+      "idea": "A paper boat with a towering banknote-green sail runs ahead of two smaller paper boats: the dollar has the wind this year and the other currencies follow.",
+      "beats": "The huge green sail reads as money at once, the full belly of the sail says strength, and the small boats behind say compared with whom.",
+      "alt": "Studio photograph of a paper boat with a tall green sail patterned like a banknote, ahead of two small paper boats on pale aqua paper waves.",
+      "art": {
+        "prompt": "Real studio photograph of a handmade paper-craft scene. One large folded white paper sailing boat stands in the right half of the frame, carrying one towering full-bellied sail made of banknote-green paper, covered in fine engraved wavy guilloche line patterns and one blank oval medallion, like the back of a banknote with every word and number removed. The sail starts 42 percent down the frame, stays right of the centre line and swells towards the right. Far behind at lower left, two much smaller paper boats with plain raspberry and pale blue sails sit low in the water, below 68 percent of the frame height. Layered cut-paper waves in pale aqua run across the bottom 18 percent, light and quiet in the lower right corner. The whole top 40 percent, and the left half down to 64 percent, is empty seamless pale aqua backdrop. Soft bright morning light from the left, visible paper fibres, short gentle shadows, eye-level view. No text, no letters, no numbers, no currency symbols, no logos, no people.",
+        "ref": [],
+        "size": "1280x1600",
+        "position": "50% 100%"
+      },
+      "label": {
+        "text": "30 December · Open",
+        "x": 60,
+        "y": 150,
+        "size": 28,
+        "w": 303
+      },
+      "claim": {
+        "lines": [
+          "Dollar index heads",
+          "for *best* year",
+          "since 2015"
+        ],
+        "x": 60,
+        "y": 222,
+        "w": 930,
+        "size": 96,
+        "ink": "type",
+        "emph": "accent_text"
+      },
+      "dek": {
+        "lines": [
+          "The index rose",
+          "0.36% to 106.76.",
+          "It compares the",
+          "dollar with the",
+          "yen, euro and more."
+        ],
+        "x": 60,
+        "y": 550,
+        "w": 430,
+        "size": 44,
+        "ink": "type"
+      },
+      "coverTest": {
+        "mode": "own",
+        "language": {
+          "medium": "studio photograph of a paper-craft set",
+          "kept": "one bold object on a plain coloured field, the directness of the taste sheet's single-subject posters",
+          "fresh": "a banknote as a working sail, with the scale gap between boats telling the comparison"
+        },
+        "artwork": {
+          "offered": [
+            "20261128-191440-shots-42",
+            "20261130-173110-shots-03",
+            "20261130-173110-shots-04",
+            "20261130-173110-shots-15"
+          ],
+          "chose": null,
+          "why": "The wild option needs one object that says dollar and strength together; no offered picture shows money or a currency race.",
+          "taste": {
+            "from": "20261130-173110-shots-04",
+            "took": "a single oversized object on a flat, clean colour field"
+          }
+        }
+      },
+      "motion": {
+        "action": "The tall green paper sail swells gently from its mast and settles back, in one slow, steady repeating breath.",
+        "still": "The hulls, the small boats, the paper waves, the aqua backdrop and all the text fields stay still."
+      },
+      "echo": {
+        "element": "the paper boat with the banknote-green sail",
+        "s3": "Seen from the stern, it pulls away, leaning hard, while a small marigold rupee boat dips in its wake."
+      }
+    }
+  ],
+  "chosen": "c",
+  "why": "The banknote sail says dollar and strength in one glance at phone size, and the small boats show what an index does: compare. The sail is large, sits clear of the words and has one simple movement. Option a is livelier, but it needs a second look before the ribbon reads as the dollar."
+}

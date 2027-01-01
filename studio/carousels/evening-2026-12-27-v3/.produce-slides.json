@@ -1,26 +1,22 @@
 {
   "step": "slides",
-  "status": "failed",
-  "problems": [
-    "slide 4 as written: {\"kicker\": \"Abakkus stake\", \"heading\": \"Abakkus Growth Funds-2 holds nearly 1.98% of Stylam Industries\", \"dek\": \"A fund run by Sunil Singhania owns a small slice of the company.\", \"items\": [\"Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.\", \"Abakkus Growth Funds-2 holds nearly 1.98% of Stylam Industries' shares.\", \"That stake equals 3.35 lakh shares.\"], \"copy\": [\"Abakkus Growth Funds-2 is a fund managed by Sunil Singhania's Abakkus.\", \"That stake equals 3.35 lakh shares.\"]}",
-    "3 DeepSeek call(s), 4620 in / 2351 out → carousel.json",
-    "STILL FAILING (repair.py / a fix stage takes these): slide 4: 1.98 % appears in both ‘Abakkus Growth Funds-2 holds nearly 1.98% of’ and ‘Abakkus Growth Funds-2 holds nearly 1.98% of’"
-  ],
+  "status": "done",
+  "problems": [],
   "calls": [
     {
       "model": "deepseek",
-      "seconds": 62.3,
-      "rc": 3
+      "seconds": 3.2,
+      "rc": 0
     }
   ],
   "inputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/facts.json": "59f9a77f93f00501c75a9434b35696cea67e40ffa139a8c0170e4b679c389998",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/carousel.json": "772d9a205f2ba23d5c414859e41bd156f11fc3350ceadfbe4649338417eb6d60"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/carousel.json": "cea7ab0bfe956ea0997481795519f37f324da023fa254f6424266d9bfee8982b"
   },
   "outputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/carousel.json": "772d9a205f2ba23d5c414859e41bd156f11fc3350ceadfbe4649338417eb6d60"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2026-12-27-v3/carousel.json": "cea7ab0bfe956ea0997481795519f37f324da023fa254f6424266d9bfee8982b"
   },
-  "at": "2026-12-27T07:35:08+00:00",
-  "req": "build-20261227-121629-evening-2026-12-27-v3",
-  "attempt": "52074827051.1"
+  "at": "2026-12-27T09:42:12+00:00",
+  "req": "build-20261227-143752-evening-2026-12-27-v3",
+  "attempt": "52088995524.1"
 }

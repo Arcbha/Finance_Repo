@@ -1568,74 +1568,6 @@
  ],
  "Follow slide": [
   {
-   "post": "midday-2026-12-26-v2",
-   "kind": "carousel",
-   "at": "2026-12-26T05:55:24Z",
-   "changed": 16,
-   "changes": [
-    {
-     "path": "slides[1].dek",
-     "from": "The oil and gas company announced ₹3 per share. Only its shareholders on the rec",
-     "to": "The oil and gas company announced ₹3 per share. Only its shareholders who qualif"
-    },
-    {
-     "path": "slides[1].lockedCopy.dek",
-     "from": "The oil and gas company announced ₹3 per share. Only its shareholders on the rec",
-     "to": "The oil and gas company announced ₹3 per share. Only its shareholders who qualif"
-    },
-    {
-     "path": "slides[2].copy[0]",
-     "from": "The FY27 payout needs shares in your account by the record date, Thursday, 31 De",
-     "to": "The payout is for FY27, and the record date is Thursday, 31 December 2026."
-    },
-    {
-     "path": "slides[3].chromeColors.swipe",
-     "from": "#1B1A40",
-     "to": "#4E4A6B"
-    },
-    {
-     "path": "slides[4].copy[0]",
-     "from": "That BSE close on Thursday was 0.48% higher than the previous close.",
-     "to": "That was up 0.48% from its previous close on BSE on Thursday, 24 December 2026."
-    },
-    {
-     "path": "slides[4].dek",
-     "from": "Indian Oil Corporation share buyers saw it close at ₹146.70 per share on 24 Dece",
-     "to": "Indian Oil Corporation share buyers had a market price of ₹146.70 per share at T"
-    },
-    {
-     "path": "slides[4].lockedCopy.dek",
-     "from": "Indian Oil Corporation share buyers saw it close at ₹146.70 per share on 24 Dece",
-     "to": "Indian Oil Corporation share buyers had a market price of ₹146.70 per share at T"
-    },
-    {
-     "path": "slides[5].dek",
-     "from": "Owners of Rail Vikas shares have seen the price fall. The dividend is separate.",
-     "to": "The dividend is separate from the price loss for owners of Rail Vikas shares."
-    },
-    {
-     "path": "slides[5].lockedCopy.dek",
-     "from": "Owners of Rail Vikas shares have seen the price fall. The dividend is separate.",
-     "to": "The dividend is separate from the price loss for owners of Rail Vikas shares."
-    },
-    {
-     "path": "slides[5].rows[0].change",
-     "from": "this is a fall, not a rise",
-     "to": "down over two weeks"
-    },
-    {
-     "path": "slides[5].rows[0].name",
-     "from": "Rise in the price over two weeks",
-     "to": "Two-week decline"
-    },
-    {
-     "path": "slides[6].dek",
-     "from": "The railway caterer's board meets on 28 December to consider a FY27 dividend.",
-     "to": "The railway caterer's board meets on 28 December for a FY27 payout."
-    }
-   ]
-  },
-  {
    "post": "evening-2026-12-24-v2",
    "kind": "carousel",
    "at": "2026-12-26T14:33:08Z",
@@ -1744,6 +1676,34 @@
      "path": "slides[7].dek",
      "from": "Sebi is India’s markets regulator, and this draft could still change before it a",
      "to": "Readers tracking the draft still have to wait for confirmed rules."
+    }
+   ]
+  },
+  {
+   "post": "premarket-2026-12-30",
+   "kind": "carousel",
+   "at": "2026-12-30T03:14:06Z",
+   "changed": 4,
+   "changes": [
+    {
+     "path": "slides[7].cta",
+     "from": "You can see that BSE, a stock exchange company, led Nifty 100 gainers this year.",
+     "to": "See how you can read a BSE share move alongside other stocks."
+    },
+    {
+     "path": "slides[7].dek",
+     "from": "You can see that BSE, a stock exchange company, led Nifty 100 gainers this year.",
+     "to": "See how you can read a BSE share move alongside other stocks."
+    },
+    {
+     "path": "slides[7].heading",
+     "from": "Follow The Rupee Magazine for how BSE shares trade.",
+     "to": "BSE shares lead their index for yearly gains"
+    },
+    {
+     "path": "slides[7].line",
+     "from": "Follow The Rupee Magazine for how BSE shares trade.",
+     "to": "Follow The Rupee Magazine for how exchange shares trade."
     }
    ]
   }

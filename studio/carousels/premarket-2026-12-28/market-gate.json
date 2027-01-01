@@ -1,0 +1,20 @@
+{
+ "kind": "premarket",
+ "session": "2026-12-24",
+ "checked": "2026-12-28T07:16+05:30",
+ "mode": "observe",
+ "model_calls": 0,
+ "closes": {
+  "Nifty 50": {
+   "close": "25280.40",
+   "change": "-0.96%",
+   "date": "2026-12-24"
+  },
+  "Sensex": {
+   "close": "82179.20",
+   "change": "-0.95%",
+   "date": "2026-12-24"
+  }
+ },
+ "ok": true
+}

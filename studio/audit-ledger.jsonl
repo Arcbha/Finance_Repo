@@ -1632,3 +1632,16 @@
 {"at": "2026-12-27T09:33:34Z", "kind": "poster", "slug": "evening-2026-12-27-v6-cover", "run": 2, "verdict": "PASS", "spec": "bafb0507f777", "fails": []}
 {"at": "2026-12-27T09:33:58Z", "kind": "loop", "slug": "evening-2026-12-27-v6-cover", "run": 2, "verdict": "PASS", "spec": "f2b0e6734662", "fails": []}
 {"at": "2026-12-27T09:34:50Z", "kind": "carousel", "slug": "evening-2026-12-27-v6", "run": 3, "verdict": "FAIL", "spec": "a18cef97d9a8", "fails": []}
+{"at": "2026-12-27T09:47:52Z", "kind": "poster", "slug": "evening-2026-12-27-v3-cover", "run": 1, "verdict": "PASS", "spec": "bc91cf2c7c6a", "fails": []}
+{"at": "2026-12-27T09:51:20Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 1, "verdict": "FAIL", "spec": "cf5996222823", "fails": []}
+{"at": "2026-12-27T09:52:17Z", "kind": "loop", "slug": "evening-2026-12-27-v3-cover", "run": 1, "verdict": "FAIL", "spec": "bc91cf2c7c6a", "fails": [{"gate": "Loop gates", "got": "loop.json ok=false", "want": "every ✓ line of poster.py loop"}]}
+{"at": "2026-12-27T09:53:16Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 2, "verdict": "FAIL", "spec": "b9416d89692a", "fails": []}
+{"at": "2026-12-27T09:55:03Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 3, "verdict": "FAIL", "spec": "4c56945b8b7a", "fails": []}
+{"at": "2026-12-27T09:56:30Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 4, "verdict": "FAIL", "spec": "cfa85cd3c4e8", "fails": []}
+{"at": "2026-12-27T09:57:40Z", "kind": "carousel", "slug": "evening-2026-12-27-v3", "run": 5, "verdict": "PASS", "spec": "cfa85cd3c4e8", "fails": []}
+{"at": "2026-12-30T03:05:49Z", "kind": "poster", "slug": "premarket-2026-12-30-cover", "run": 1, "verdict": "PASS", "spec": "97b3cd71371f", "fails": []}
+{"at": "2026-12-30T03:09:33Z", "kind": "carousel", "slug": "premarket-2026-12-30", "run": 1, "verdict": "FAIL", "spec": "a8f24e9b26ce", "fails": []}
+{"at": "2026-12-30T03:10:58Z", "kind": "loop", "slug": "premarket-2026-12-30-cover", "run": 1, "verdict": "FAIL", "spec": "97b3cd71371f", "fails": [{"gate": "Loop type clear", "got": "type over motion 0.273", "want": ""}]}
+{"at": "2026-12-30T03:11:43Z", "kind": "carousel", "slug": "premarket-2026-12-30", "run": 2, "verdict": "FAIL", "spec": "021595904db4", "fails": []}
+{"at": "2026-12-30T03:13:22Z", "kind": "carousel", "slug": "premarket-2026-12-30", "run": 3, "verdict": "FAIL", "spec": "189ddf2db07b", "fails": [{"gate": "Follow slide", "got": "figures on the follow slide (it is solo: the numbers stay in the story slides)", "want": "the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), \"Follow The Rupee Magazine\", no figures, ≤ 24 words (studio/follow/README.md)"}]}
+{"at": "2026-12-30T03:14:06Z", "kind": "carousel", "slug": "premarket-2026-12-30", "run": 4, "verdict": "FAIL", "spec": "df5d7b15133f", "fails": []}

@@ -1950,6 +1950,116 @@
    "cause": "c claim: art under the words (spread 0.15, edges 0.005) → base plate; COVER OPTIONS FAILED: poster.py concepts exit 1; ✗ cover option c · headline occupies over 32% of the cover height; tighten the",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20261227-121626-evening-2026-12-27-v2",
+   "slug": "evening-2026-12-27-v2",
+   "at": "2026-12-27T12:29:37+05:30",
+   "stage": "review",
+   "commit": "6c4a711bd39c3746eaf79d7c44592fb387715f03",
+   "cause": "✓ 4 elements recorded for evening-2026-12-27-v2 (a wrong merge: re-record that phrase with a trailing ! to keep it separate); 0 finding(s), by slide → studio/carousels/evening-2026-12-27-v2/review.jso",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-121628-evening-2026-12-27-v6",
+   "slug": "evening-2026-12-27-v6",
+   "at": "2026-12-27T12:54:41+05:30",
+   "stage": "creative",
+   "commit": "8a9e89be0e4a594c80cabe35d38eb4af83b02704",
+   "cause": "✗ c: the cover dek \"The trade truce extension helped US shares, but rising prices didn't settle the interest rate outlook.\" says what did not happen: say what happened, from a cited fact; creative rep",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-121629-evening-2026-12-27-v3",
+   "slug": "evening-2026-12-27-v3",
+   "at": "2026-12-27T13:05:17+05:30",
+   "stage": "slides",
+   "commit": "6ccf9122c25ea5a0d829b55abd06238c7bd617ec",
+   "cause": "slide 4 as written: {\"kicker\": \"Abakkus stake\", \"heading\": \"Abakkus Growth Funds-2 holds nearly 1.98% of Stylam Industries\", \"dek\": \"A fund run by Sunil Singhania owns a small slice of the company.\",",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-121630-evening-2026-12-27-v4",
+   "slug": "evening-2026-12-27-v4",
+   "at": "2026-12-27T13:13:05+05:30",
+   "stage": "slides",
+   "commit": "962d021336c8da0cf1a9739ffa0073512847f24d",
+   "cause": "slide 4 as written: {\"kicker\": \"Power Grid payouts\", \"heading\": \"Power Grid paid a dividend at least twice a year for a decade\", \"dek\": \"Its annual payout stayed between ₹3 and ₹15 per share from 2016",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-143750-evening-2026-12-27-v2",
+   "slug": "evening-2026-12-27-v2",
+   "at": "2026-12-27T14:47:16+05:30",
+   "stage": "review",
+   "commit": "62a7fc011313ae3c2fbcaaf0c9cacf83f3ab9ca8",
+   "cause": "slide 1 · desk: Change the headline to \"RBI forex reserves fell by $1.17 billion\", so readers know which reserves fell.; slide 1: ‘RBI reserves fell by $1.17 billion’ — The cover never says these ar",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-143751-evening-2026-12-27-v6",
+   "slug": "evening-2026-12-27-v6",
+   "at": "2026-12-27T15:05:01+05:30",
+   "stage": "review",
+   "commit": "e4f11b1268dac05468c0ab77cec79a2341412405",
+   "cause": "sentence is tangled: I had to guess why Indian investors are pa repair failed left: copy: slide 3: US-China trade truce lifting US shares is told twice (slides [2, 3]): remove it here and say something new from the slide's facts [repair refused: lost figure(s) ['0.71']; adds: 500 appears in both ‘S&P 500 gains 52.66 points from previous clo’ and ‘The S&P 500 ended at 7,431.10 on 2",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261227-143753-evening-2026-12-27-v4",
+   "slug": "evening-2026-12-27-v4",
+   "at": "2026-12-27T15:53:41+05:30",
+   "stage": "creative",
+   "commit": "f5978c117474ac888a1a88dc1a2c33db024d226e",
+   "cause": "if sorted(o.get(\"kind\") for o in opts) != sorted(KINDS):; ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^; TypeError: '<' not supported between instances of 'NoneType' and 'NoneType'",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261228-070300-premarket-2026-12-28",
+   "slug": "premarket-2026-12-28",
+   "at": "2026-12-28T07:18:29+05:30",
+   "stage": "plan",
+   "commit": "ea1afdd4a97822559d35c32d5cefd6270494dd5b",
+   "cause": "FAIL coordinator premarket-2026-12-28: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ Edition copy: slide 6: explain bond at first use; ✗ Edition copy: slide 4: says more than its fact: headi. Finished stages are saved; Retry goes on from here.",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261229-070250-premarket-2026-12-29",
+   "slug": "premarket-2026-12-29",
+   "at": "2026-12-29T07:14:45+05:30",
+   "stage": "plan",
+   "commit": "5b85841f6a48792d8183a8a25545d1988790359b",
+   "cause": "FAIL coordinator premarket-2026-12-29: 2 call(s), 2 problem(s) left — fix these lines only:; ✗ Edition copy: slide 1: explain the Fed at first use; ✗ Script rulebook: rulebook: BODY 3 needs a `REHOOK . Finished stages are saved; Retry goes on from here.",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261230-083130-premarket-2026-12-30",
+   "slug": "premarket-2026-12-30",
+   "at": "2026-12-30T08:44:44+05:30",
+   "stage": "review",
+   "commit": "e9523e4bea264ae293065240f284ceded7a6814a",
+   "cause": "slide 2: ‘GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12’ — It sits under a dollar index headline with nothing linking the two, so I could not tell wh; reader score 3 < 4; desk: slide 6:. Finished stages are saved; Retry goes on from here.",
+   "outage": false,
+   "testable": true
+  },
+  {
+   "id": "build-20261231-070300-premarket-2026-12-31",
+   "slug": "premarket-2026-12-31",
+   "at": "2026-12-31T07:14:20+05:30",
+   "stage": "plan",
+   "commit": "f0ff02168954674c7cf2a3dac1979e57f1988727",
+   "cause": "FAIL coordinator premarket-2026-12-31: 2 call(s), 1 problem(s) left — fix these lines only:; ✗ slide 6: copy: “The Hang Seng Biotech Index rose 2.7% from last year’s close.” counts 2.7% from a year . Finished stages are saved; Retry goes on from here.",
+   "outage": false,
+   "testable": true
   }
  ]
 }

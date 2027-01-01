@@ -1,0 +1,25 @@
+{
+  "step": "plan",
+  "status": "failed",
+  "problems": [
+    "FAIL coordinator premarket-2026-12-31: 2 call(s), 1 problem(s) left — fix these lines only:",
+    "✗ slide 6: copy: “The Hang Seng Biotech Index rose 2.7% from last year’s close.” counts 2.7% from a year earlier; its fact counts it this year"
+  ],
+  "calls": [
+    {
+      "model": "sol",
+      "seconds": 77.3,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-31/facts.json": "ac64ebe27e8721c96fc7ba3fcb2d431fdef00ff1db5b36290b54ddf8c0000b6a"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-31/carousel.json": null,
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/premarket-2026-12-31/notes.md": "5505eb24bb2af56905eef6268a3ca53b782e2ef0ce36492b58613ce7e2a3ddbc"
+  },
+  "at": "2026-12-31T01:44:11+00:00",
+  "req": "build-20261231-070300-premarket-2026-12-31",
+  "attempt": "52879789472.1"
+}

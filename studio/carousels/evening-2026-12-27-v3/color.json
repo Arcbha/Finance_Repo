@@ -1,0 +1,146 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "The stock closed 0.69% higher at ₹3225.70 on 24 December and is up 40% in one year: a bright, fresh ground, not an alarm colour.",
+  "news": "Stylam Industries will split each share into five. One hot-pink cloth in five tails carries it, all in the same pink because the stake does not change.",
+  "brand": "Editor bookmark 20261128-191440-shots-42 (ribbon dancer): flat figure, sweeping coloured ribbon, lots of air.",
+  "sector": "No sector colour is claimed in words. Pink is object paint for the share itself.",
+  "moment": "Evening edition without dusk: clear, even light on pistachio.",
+  "hook_word": "'split' in berry on pistachio (about 5.4:1); the rest of the claim in green-black ink."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0466",
+   "p0473"
+  ],
+  "how": "p0466: its leaf green is lifted and softened to pistachio CDE6A0 for the cover field. p0473: its hot pink is cooled slightly to E8408F for the ribbon, then deepened to berry A3195B for text. The seeds' yellows and pale pinks are left out."
+ },
+ "theme": "pistachio-pink-ribbon-split",
+ "accent": "#E8408F",
+ "accent_text": "#A3195B",
+ "accent_hi": "#E8408F",
+ "counter": "#176B3A",
+ "counter_text": "#176B3A",
+ "counter_hi": "#176B3A",
+ "gain": "#176B3A",
+ "loss": "#B3261E",
+ "ground": [
+  "#FAFCF8",
+  "#EAF4D6",
+  "#DCEBC0"
+ ],
+ "base": "#FAFCF8",
+ "type": "#17211B",
+ "type_soft": "#435046",
+ "scrim": "rgba(250,252,248,0.92)",
+ "hairline": "rgba(23,33,27,0.16)",
+ "roles": {
+  "pistachio": {
+   "hex": "#CDE6A0",
+   "role": "Cover FIELD only, for both options; ink and berry text sit on it"
+  },
+  "ribbon_pink": {
+   "hex": "#E8408F",
+   "role": "OBJECT paint only: the share as ribbon or panel; never small text"
+  },
+  "berry": {
+   "hex": "#A3195B",
+   "role": "Emphasis text: the tension word, the 5:1 ratio, the record date"
+  },
+  "leaf": {
+   "hex": "#176B3A",
+   "role": "Rises as text: +0.69% on the day, +40% over one year"
+  },
+  "brick": {
+   "hex": "#B3261E",
+   "role": "Falls only; reserved, as this story has no fall to report"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#17211B",
+  "wordmark": "#17211B",
+  "date": "#17211B",
+  "note": "Ink chrome on every slide, no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFCF8",
+   "#EAF4D6"
+  ],
+  "type": "#17211B",
+  "type_soft": "#435046",
+  "accent_role": "A3195B for the split and the dates",
+  "counter_role": "176B3A for rises",
+  "hairline": "rgba(23,33,27,0.16)"
+ },
+ "seedream": "Flat contemporary editorial illustration, smooth confident shapes, fine print grain, sparse interior line, pistachio green field, one hot-pink fabric ribbon as the only strong colour, figure in white and dark green, even light, no text, no letters, no logos",
+ "seedream_c": "Real studio photograph, soft daylight from the left, matte pistachio green painted wall, hot-pink decorative panels with crisp edges, natural skin texture, gentle true shadows, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#CDE6A0",
+    "accent": "#E8408F"
+   },
+   "note": "Both covers: pistachio field, hot-pink object, ink type, berry on the tension word."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFCF8",
+    "accent": "#176B3A"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#EAF4D6",
+    "accent": "#A3195B"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#FAFCF8",
+    "accent": "#A3195B"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#DCEBC0",
+    "accent": "#A3195B"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#FAFCF8",
+    "accent": "#176B3A"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#EAF4D6",
+    "accent": "#A3195B"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#DCEBC0",
+    "accent": "#A3195B"
+   }
+  }
+ },
+ "rhythm": "1 pistachio · 2 paper · 3 pale pistachio · 4 paper · 5 soft leaf · 6 paper · 7 pale pistachio · 8 soft leaf",
+ "rejected": "Coral, aqua, marigold, sky blue and pink grounds, plus the lilac, peach, mint and pale yellow inner slides: all on the recent sheet. Cream and tan from the seeds: house rule.",
+ "approved": [
+  "#17211B",
+  "#435046",
+  "#CDE6A0",
+  "#E8408F",
+  "#A3195B",
+  "#176B3A",
+  "#B3261E",
+  "#FAFCF8",
+  "#EAF4D6",
+  "#DCEBC0"
+ ],
+ "madeBy": "creative-director"
+}

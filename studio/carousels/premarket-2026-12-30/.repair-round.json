@@ -1,0 +1,85 @@
+{
+ "at": "2026-12-30T03:14:07+00:00",
+ "req": "build-20261230-083130-premarket-2026-12-30",
+ "attempt": "52667533835.1",
+ "asked": false,
+ "stages": {
+  "loop": {
+   "status": "done",
+   "blocked": [
+    1
+   ],
+   "fixed": [],
+   "left": [
+    {
+     "owner": "animation",
+     "slide": 1,
+     "what": "the words sit over the moving part [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": false,
+   "seen": {
+    "01.png": "1ccd988ed1237aede6e55cbccb35fe64b7fd8acb555a6cd04442f4ba9c027de2",
+    "02.png": "0b920f13b18d5812a963fad11091e1756a4338080ef2a54a8c5b84f56edf2f8b",
+    "03.png": "552b4f7d5ec9f437f2e723b5488eef6325419b493d43191fcf6134cecd2c3a34",
+    "04.png": "9c230912c5a8a6b0019d841a97f33d1f03a187fe35d158ad0d65486297f3aa4e",
+    "05.png": "104b609698e1ebb71884844f54505bfa520f6fea9f5ed02b84821188648941a8",
+    "06.png": "e9b99bb6c895a85425f1f2020649b37f09f66f09784a20407d3918d8e0b8f0f3",
+    "07.png": "84bd607757bfb1e502cc6c75591c0b168aab192b04dcf33377a35ab4641cbd9d",
+    "08.png": "fc6c8c6c6a3dbd1c8ec817115d140a19022e46194468954e3e642243409b079b"
+   },
+   "pictures": [],
+   "clips_refused": "the words sit over the moving part"
+  },
+  "review": {
+   "status": "done",
+   "blocked": [
+    2,
+    6,
+    8
+   ],
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 6: heading, dek, copy rewritten in the review's own words"
+   ],
+   "left": [
+    {
+     "owner": "copy",
+     "slide": 2,
+     "what": "reader: “GIFT Nifty (overnight Nifty futures) was at 25,462.00, +0.12% vs previous close of 25,432.00 for these futures.” — This jumps from the dollar index to Nifty futures, and nothing says how the two are connected.",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 8,
+     "what": "reader: “Follow The Rupee Magazine for how exchange shares trade.” — 'Exchange shares' is not explained. I had to guess it means shares of stock exchange companies such as BSE. [repair taken back, it opened: ✗ Follow slide]",
+     "drop": []
+    },
+    {
+     "owner": "copy",
+     "slide": 8,
+     "what": "reader: “See how you can read a BSE share move alongside other stocks.” — I could not tell where I am meant to see this or what reading the move alongside other stocks involves. No slide shows how. [repair taken back, it opened: ✗ Follow slide]",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": true,
+   "seen": {
+    "01.png": "1ccd988ed1237aede6e55cbccb35fe64b7fd8acb555a6cd04442f4ba9c027de2",
+    "02.png": "0b920f13b18d5812a963fad11091e1756a4338080ef2a54a8c5b84f56edf2f8b",
+    "03.png": "552b4f7d5ec9f437f2e723b5488eef6325419b493d43191fcf6134cecd2c3a34",
+    "04.png": "9c230912c5a8a6b0019d841a97f33d1f03a187fe35d158ad0d65486297f3aa4e",
+    "05.png": "104b609698e1ebb71884844f54505bfa520f6fea9f5ed02b84821188648941a8",
+    "06.png": "e9b99bb6c895a85425f1f2020649b37f09f66f09784a20407d3918d8e0b8f0f3",
+    "07.png": "84bd607757bfb1e502cc6c75591c0b168aab192b04dcf33377a35ab4641cbd9d",
+    "08.png": "fc6c8c6c6a3dbd1c8ec817115d140a19022e46194468954e3e642243409b079b"
+   },
+   "pictures": []
+  }
+ },
+ "bought": [
+  "clip"
+ ]
+}

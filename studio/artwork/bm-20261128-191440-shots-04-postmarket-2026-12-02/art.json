@@ -6,7 +6,7 @@
   "use_on": "2026-12-02",
   "slot": "postmarket",
   "for": "cover",
-  "status": "used",
+  "status": "released",
   "by": "choose",
   "bookmark": "20261128-191440-shots-04",
   "image": "01.jpg",
@@ -14,5 +14,7 @@
   "auto": true,
   "added": "2026-12-02T17:24:28+05:30",
   "used_by": "postmarket-2026-12-02",
-  "used_at": "2026-12-02T17:24:38+05:30"
+  "used_at": "2026-12-02T17:24:38+05:30",
+  "released_by": "editor",
+  "released_at": "2026-12-29T17:53:00.556Z"
 }

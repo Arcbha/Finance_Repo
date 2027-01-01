@@ -1,0 +1,370 @@
+{
+ "id": "flow-2026-12-28",
+ "about": "Adani Ports takes in ₹100, with ₹96.8 from sales and ₹3.2 from other income. Other running costs take ₹33 and staff take ₹5.7 of that ₹100. Depreciation takes ₹14.6, interest ₹8.6 and tax ₹6.7, leaving ₹31.4 as profit.",
+ "theme": "times",
+ "grammar": "breakdown",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 11.5,
+ "scale": 5.4,
+ "palette": {
+  "bg": "#f8f1ea",
+  "ink": "#1d1b19",
+  "hub": "#41413e",
+  "marker": "#f6d35a",
+  "green": {
+   "bar": "#2a9871",
+   "band": "#b7d8cc",
+   "dash": "#5e9d8a"
+  },
+  "red": {
+   "bar": "#d3473a",
+   "band": "#efbfbb",
+   "dash": "#ba6c70",
+   "text": "#c8302b"
+  },
+  "blue": {
+   "bar": "#3c72d1",
+   "band": "#cad2ec",
+   "dash": "#7a8ec2"
+  },
+  "yellow": {
+   "bar": "#efc23d",
+   "band": "#f2dca5",
+   "dash": "#cfb45c"
+  }
+ },
+ "title": {
+  "text": "Adani Ports keeps ₹31.4\nof every ₹100 as profit",
+  "x": 44,
+  "y": 204,
+  "o": {
+   "s": 40.3
+  }
+ },
+ "subtitle": {
+  "text": "Where every ₹100 went · Adani Ports, consolidated, Sep 2026 quarter",
+  "x": 44,
+  "y": 293
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 74,
+   "thick": 9,
+   "align": "center",
+   "center": 653.5,
+   "gap": 23,
+   "labelSide": "right",
+   "labelGapX": 10
+  },
+  {
+   "id": "M",
+   "pos": 274,
+   "thick": 8,
+   "align": "center",
+   "center": 653.5
+  },
+  {
+   "id": "R",
+   "pos": 463,
+   "thick": 8,
+   "align": "center",
+   "center": 633.5,
+   "gap": 9,
+   "labelMin": 38,
+   "labelSide": "right",
+   "labelGapX": 10
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sales",
+   "col": "L",
+   "value": 96.8,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹96.8",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Sales",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹11,340 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "other",
+   "col": "L",
+   "value": 3.2,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹3.2",
+      "s": "value"
+     },
+     {
+      "t": "Other income",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100.0,
+   "hub": true,
+   "labelSide": "above",
+   "labelGap": 7,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "hub"
+     }
+    ],
+    [
+     {
+      "t": "came in",
+      "s": "hubNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "running",
+   "col": "R",
+   "value": 33.0,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹33",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹3,869 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "staff",
+   "col": "R",
+   "value": 5.7,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹5.7",
+      "s": "value"
+     },
+     {
+      "t": "Staff",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "wear",
+   "col": "R",
+   "value": 14.6,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹14.6",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Depreciation",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹1,713 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "interest",
+   "col": "R",
+   "value": 8.6,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹8.6",
+      "s": "value"
+     },
+     {
+      "t": "Interest",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "tax",
+   "col": "R",
+   "value": 6.7,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹6.7",
+      "s": "value"
+     },
+     {
+      "t": "Tax",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "profit",
+   "col": "R",
+   "value": 31.4,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹31.4",
+      "s": "valueXL"
+     }
+    ],
+    [
+     {
+      "t": "Profit",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹3,682 crore",
+      "s": "note"
+     }
+    ]
+   ],
+   "gapBefore": 17
+  }
+ ],
+ "links": [
+  {
+   "from": "sales",
+   "to": "hub",
+   "value": 96.8
+  },
+  {
+   "from": "other",
+   "to": "hub",
+   "value": 3.2
+  },
+  {
+   "from": "hub",
+   "to": "running",
+   "value": 33.0
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 5.7
+  },
+  {
+   "from": "hub",
+   "to": "wear",
+   "value": 14.6
+  },
+  {
+   "from": "hub",
+   "to": "interest",
+   "value": 8.6
+  },
+  {
+   "from": "hub",
+   "to": "tax",
+   "value": 6.7
+  },
+  {
+   "from": "hub",
+   "to": "profit",
+   "value": 31.4
+  }
+ ],
+ "particles": {
+  "speed": 32,
+  "len": 11,
+  "thick": 2.5,
+  "density": 1.8
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Profit: ₹31.4 of every ₹100, or ₹3,682 crore",
+  "source": "Source: Adani Ports consolidated results, Sep 2026 quarter · Screener.in · per ₹100, rounded",
+  "x": 44,
+  "y": 1028
+ },
+ "brand": {
+  "x": 580,
+  "y": 1034,
+  "r": 16,
+  "letter": "R",
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ]
+ },
+ "look": "A",
+ "topic": {
+  "subject": "Adani Ports",
+  "side": "company"
+ },
+ "by": "flow-build",
+ "sources": [
+  {
+   "name": "Adani Ports · consolidated financial results, Sep 2026 quarter (company filing, page 12)",
+   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e695b791-bc17-433f-b6c6-6cb3b41b0546.pdf",
+   "figures": "₹ crore. Sep 2026: revenue 11,340.40, staff 665.09, depreciation 1,712.96, pbt 4,465.76, net profit 3,682.44, finance 1,006.05, total expenses 7,252.76, exceptional 108.75"
+  },
+  {
+   "name": "Screener.in · ADANIPORTS · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/ADANIPORTS/consolidated/#quarters",
+   "figures": "₹ crore. Sep 2026: revenue 11,340, expenses 4,534, operating profit 6,807, other income 378, interest 1,006, depreciation 1,713, pbt 4,466, net profit 3,682, Employee Cost 665, Other Expenses 3,869 | Sep 2025: revenue 9,167, expenses 3,827, operating profit 5,340, other income 837, interest 1,223, depreciation 1,264, pbt 3,690, net profit 3,120, Employee Cost 586, Other Expenses 3,242"
+  }
+ ]
+}

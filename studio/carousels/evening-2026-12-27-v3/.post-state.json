@@ -1,0 +1,212 @@
+{
+ "rounds": [
+  {
+   "at": "2026-12-27T09:52:22+00:00",
+   "req": "build-20261227-143752-evening-2026-12-27-v3",
+   "attempt": "52088995524.1",
+   "stage": "loop",
+   "fixed": [],
+   "open": [
+    {
+     "id": "s1-animation-other",
+     "slide": 1,
+     "what": "the subject rose or drifted into the words above it: it stays where it stands and only its own surface moves [cover put back: no other cut of the bought clip passes the checks, and it is not filmed again]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.png": "15421dee79c0a83d2d44a97ee2d773717a068e5658773f4bfcdfeccb7850e165",
+    "02.png": "0282e7c2b75dc4171413bfbc88945337c173e889d07e846c10fc1ce0d108b72d",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "01faddfb3742c3e4308ffafc03b3c9bb1d50391bc660d18c1b31a431b42027f6",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "b8e476ea04b7ffa71a83fb927238e167a1f514c861df8f83305982d24297e972",
+    "07.png": "d95c73e166f02adf85f4a61cd4f3b9295d736846f9f055cddf696ec171a0f8b4",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   }
+  },
+  {
+   "at": "2026-12-27T09:55:04+00:00",
+   "req": "build-20261227-143752-evening-2026-12-27-v3",
+   "attempt": "52088995524.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: dek rewritten in the review's own words",
+    "slide 4: heading, dek rewritten in the review's own words",
+    "slide 6: copy rewritten in the review's own words",
+    "slide 7: heading, dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "15421dee79c0a83d2d44a97ee2d773717a068e5658773f4bfcdfeccb7850e165",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "339a5990c4d0bffcfc1aa58922dd809a064704f63e4825631352727e00945e50",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   }
+  },
+  {
+   "at": "2026-12-27T09:56:30+00:00",
+   "req": "build-20261227-143752-evening-2026-12-27-v3",
+   "attempt": "52088995524.1",
+   "stage": "review",
+   "fixed": [
+    "slide 4: heading rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "15421dee79c0a83d2d44a97ee2d773717a068e5658773f4bfcdfeccb7850e165",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "72462b4f22de1db1246957400e2c35c99f1ef917d125e34209bfb852173120c5",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   }
+  }
+ ],
+ "counts": {
+  "full": 1,
+  "changed": 2
+ },
+ "decisions": [
+  {
+   "at": "2026-12-27T09:53:17+00:00",
+   "req": "build-20261227-143752-evening-2026-12-27-v3",
+   "attempt": "52088995524.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  },
+  {
+   "at": "2026-12-27T09:55:04+00:00",
+   "req": "build-20261227-143752-evening-2026-12-27-v3",
+   "attempt": "52088995524.1",
+   "action": "changed",
+   "why": "slides 2, 4, 6, 7 changed since the last look; 2, 6, 7 in its own words",
+   "slides": [
+    4
+   ],
+   "own": [
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "at": "2026-12-27T09:56:31+00:00",
+   "req": "build-20261227-143752-evening-2026-12-27-v3",
+   "attempt": "52088995524.1",
+   "action": "changed",
+   "why": "slides 4 changed since the last look",
+   "slides": [
+    4
+   ]
+  }
+ ],
+ "looks": [
+  {
+   "at": "2026-12-27T09:54:01+00:00",
+   "req": "build-20261227-143752-evening-2026-12-27-v3",
+   "attempt": "52088995524.1",
+   "action": "full",
+   "slides": [],
+   "engine": "2164b73b3c0f",
+   "files": {
+    "01.png": "15421dee79c0a83d2d44a97ee2d773717a068e5658773f4bfcdfeccb7850e165",
+    "02.png": "0282e7c2b75dc4171413bfbc88945337c173e889d07e846c10fc1ce0d108b72d",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "01faddfb3742c3e4308ffafc03b3c9bb1d50391bc660d18c1b31a431b42027f6",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "b8e476ea04b7ffa71a83fb927238e167a1f514c861df8f83305982d24297e972",
+    "07.png": "d95c73e166f02adf85f4a61cd4f3b9295d736846f9f055cddf696ec171a0f8b4",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   },
+   "blocking": [
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Restore 'nearly' to the stake figure and connect this holder to the split in the dek."
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "The market price is what buyers pay, not the amount printed on a share."
+    ],
+    [
+     4,
+     "A fund run by Sunil Singhania owns a small slice of the company."
+    ],
+    [
+     6,
+     "The gain was already there before the split."
+    ],
+    [
+     7,
+     "Stylam Industries moves eligibility into January"
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-27T09:55:29+00:00",
+   "req": "build-20261227-143752-evening-2026-12-27-v3",
+   "attempt": "52088995524.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "2164b73b3c0f",
+   "files": {
+    "01.png": "15421dee79c0a83d2d44a97ee2d773717a068e5658773f4bfcdfeccb7850e165",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "339a5990c4d0bffcfc1aa58922dd809a064704f63e4825631352727e00945e50",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     4,
+     "Abakkus Growth Funds- / 2 holds nearly 1.98%"
+    ]
+   ]
+  },
+  {
+   "at": "2026-12-27T09:56:53+00:00",
+   "req": "build-20261227-143752-evening-2026-12-27-v3",
+   "attempt": "52088995524.1",
+   "action": "changed",
+   "slides": [
+    4
+   ],
+   "engine": "2164b73b3c0f",
+   "files": {
+    "01.png": "15421dee79c0a83d2d44a97ee2d773717a068e5658773f4bfcdfeccb7850e165",
+    "02.png": "1117e288a14cdfdc58bdf7512b364b01a4c97b5d816f5a2b1f222b2bbc87033e",
+    "03.png": "12027a649faca058d25babb56a8bd7cd4fd4926618653961493f82134c44f7e6",
+    "04.png": "72462b4f22de1db1246957400e2c35c99f1ef917d125e34209bfb852173120c5",
+    "05.png": "2fdd488c5fed04906ad7c5e83c6f1126544460d5a59dd39598a9ab2a55fb8310",
+    "06.png": "1aa23b624c26a7d52f551a1f2274c5688c1c0ec63e15106847dfd2dee531b759",
+    "07.png": "8177a02321ed284453aefdccd7adb9382945cc819ca4488951807ec76dd102de",
+    "08.png": "c53b5bfa3392fb1a78099e6870a07863985b755ae32a4b0967debe086f6c1aac"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     4,
+     "holds nearly 1.98%"
+    ]
+   ]
+  }
+ ]
+}

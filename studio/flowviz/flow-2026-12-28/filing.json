@@ -1,0 +1,80 @@
+{
+ "by": "flow-build",
+ "name": "Adani Ports",
+ "symbol": "ADANIPORTS",
+ "pack": {
+  "symbol": "ADANIPORTS",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · ADANIPORTS · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/ADANIPORTS/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 11340.0,
+    "expenses": 4534.0,
+    "expense_lines": {
+     "Employee Cost": 665.0,
+     "Other Expenses": 3869.0
+    },
+    "operating_profit": 6807.0,
+    "other_income": 378.0,
+    "interest": 1006.0,
+    "depreciation": 1713.0,
+    "pbt": 4466.0,
+    "net_profit": 3682.0,
+    "per_100": {
+     "expenses": 40.0,
+     "Employee Cost": 5.9,
+     "Other Expenses": 34.1,
+     "operating_profit": 60.0,
+     "net_profit": 32.5
+    }
+   },
+   "Sep 2025": {
+    "revenue": 9167.0,
+    "expenses": 3827.0,
+    "expense_lines": {
+     "Employee Cost": 586.0,
+     "Other Expenses": 3242.0
+    },
+    "operating_profit": 5340.0,
+    "other_income": 837.0,
+    "interest": 1223.0,
+    "depreciation": 1264.0,
+    "pbt": 3690.0,
+    "net_profit": 3120.0,
+    "per_100": {
+     "expenses": 41.7,
+     "Employee Cost": 6.4,
+     "Other Expenses": 35.4,
+     "operating_profit": 58.3,
+     "net_profit": 34.0
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "crore",
+  "page": 12,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 11340.4,
+    "staff": 665.09,
+    "depreciation": 1712.96,
+    "pbt": 4465.76,
+    "net_profit": 3682.44,
+    "finance": 1006.05,
+    "total_expenses": 7252.76,
+    "other_income": null,
+    "exceptional": 108.75
+   }
+  },
+  "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e695b791-bc17-433f-b6c6-6cb3b41b0546.pdf",
+  "read": "scan"
+ },
+ "tried": []
+}

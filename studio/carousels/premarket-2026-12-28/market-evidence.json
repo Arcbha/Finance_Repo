@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?interval=1d&period1=1797588000&period2=1798279200",
+    "date": "2026-12-24",
+    "name": "Nasdaq",
+    "close": "25187.15",
+    "change": "+0.63%"
+  },
+  {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&period1=1797588000&period2=1798279200",
+    "date": "2026-12-24",
+    "name": "S&P 500",
+    "close": "7430.93",
+    "change": "+0.71%"
+  },
+  {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?interval=1d&period1=1797588000&period2=1798279200",
+    "date": "2026-12-24",
+    "name": "Dow Jones",
+    "close": "50539.15",
+    "change": "+0.86%"
+  },
+  {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEI?interval=1d&period1=1797588000&period2=1798279200",
+    "date": "2026-12-24",
+    "name": "Nifty 50",
+    "close": "25280.40",
+    "change": "-0.96%"
+  },
+  {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?interval=1d&period1=1797588000&period2=1798279200",
+    "date": "2026-12-24",
+    "name": "Sensex",
+    "close": "82179.20",
+    "change": "-0.95%"
+  }
+]

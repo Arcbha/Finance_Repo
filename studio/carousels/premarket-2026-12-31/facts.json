@@ -1,0 +1,521 @@
+{
+ "slug": "premarket-2026-12-31",
+ "at": "2026-12-31T07:11:57",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "The BSE Sensex fell 635.56 points, or 0.77%, to close at 81,546.42 on Wednesday 30 December 2026 (compare: Intraday low of 81,465.57; it had given up initial gains).",
+   "who": "Indian equity investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Losses in banking stocks and Reliance Industries weighed on the index.",
+   "compare": "Intraday low of 81,465.57; it had given up initial gains.",
+   "figures": [
+    "0.77%",
+    "635.56pts",
+    "81546.42"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "The NSE Nifty 50 fell 196.20 points, or 0.78%, to close at 25,078.65 on Wednesday 30 December 2026 (compare: GIFT Nifty was trading around 25,200 on Thursday, indicating a positive start).",
+   "who": "Indian equity investors",
+   "sources": [
+    "S01"
+   ],
+   "why": "Broad-based selling pressure and losses in banking stocks and Reliance Industries.",
+   "compare": "GIFT Nifty was trading around 25,200 on Thursday, indicating a positive start.",
+   "figures": [
+    "0.78%",
+    "196.20pts",
+    "25078.65"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "The Dow Jones Industrial Average closed at 49,962.51 on Wednesday 30 December 2026, down 0.98% from the previous close.",
+   "who": "Indian investors tracking US markets",
+   "sources": [
+    "S01",
+    "S08"
+   ],
+   "figures": [
+    "0.98%",
+    "49962.51"
+   ],
+   "verified_in": [
+    "M03"
+   ],
+   "cited": [
+    "S01",
+    "S08"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "The S&P 500 closed at 7,331.44 on Wednesday 30 December 2026, down 0.84% from the previous close.",
+   "who": "Indian investors tracking US markets",
+   "sources": [
+    "S08"
+   ],
+   "figures": [
+    "0.84%",
+    "7331.44"
+   ],
+   "verified_in": [
+    "M02"
+   ],
+   "cited": [
+    "S08"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F05",
+   "text": "The Nasdaq Composite closed at 24,729.82 on Wednesday 30 December 2026, down 0.83% from the previous close.",
+   "who": "Indian investors tracking US markets",
+   "sources": [
+    "S01",
+    "S08"
+   ],
+   "background": "The Nasdaq Composite is a technology-heavy US index of Nasdaq-listed stocks.",
+   "figures": [
+    "0.83%",
+    "24729.82"
+   ],
+   "verified_in": [
+    "M01"
+   ],
+   "cited": [
+    "S01",
+    "S08"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F06",
+   "text": "Gold has declined more than 18% this year, heading for its worst annual performance since 2013.",
+   "who": "Investors holding gold as a hedge",
+   "sources": [
+    "S03",
+    "S05"
+   ],
+   "compare": "Worst annual showing since 2013.",
+   "figures": [
+    "18%"
+   ],
+   "verified_in": [
+    "S03",
+    "S05"
+   ],
+   "cited": [
+    "S03",
+    "S05"
+   ],
+   "status": "OK",
+   "reason": "corroborated",
+   "background": "A stronger dollar, higher Treasury yields and equity-market turmoil weighed on bullion."
+  },
+  {
+   "id": "F07",
+   "text": "Silver has plunged 43% this year, on track for its biggest yearly loss since 1981.",
+   "who": "Investors holding silver",
+   "sources": [
+    "S03",
+    "S05"
+   ],
+   "figures": [
+    "43%"
+   ],
+   "verified_in": [
+    "S03",
+    "S05"
+   ],
+   "cited": [
+    "S03",
+    "S05"
+   ],
+   "status": "OK",
+   "reason": "corroborated"
+  },
+  {
+   "id": "F08",
+   "text": "Spot gold dipped 0.5% to $3,526.31 an ounce at 2:35 p.m. in New York on Wednesday 30 December 2026.",
+   "who": "Gold investors",
+   "sources": [
+    "S03"
+   ],
+   "why": "Fed minutes showed nearly all officials anticipated further interest-rate hikes.",
+   "figures": [
+    "0.5%",
+    "35",
+    "3526.31"
+   ],
+   "verified_in": [
+    "S03"
+   ],
+   "cited": [
+    "S03"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "The Hang Seng China Enterprises Index has slumped about 13% so far in 2026, poised for its first annual loss since 2023.",
+   "who": "Investors with exposure to Chinese equities",
+   "sources": [
+    "S07"
+   ],
+   "figures": [
+    "13%"
+   ],
+   "verified_in": [
+    "S07"
+   ],
+   "cited": [
+    "S07"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "A sluggish economy, soft consumer spending and stiff competition from other Asian markets."
+  },
+  {
+   "id": "F10",
+   "text": "The MSCI China Index has fallen roughly 20% in 2026.",
+   "who": "Investors with exposure to Chinese equities",
+   "sources": [
+    "S07"
+   ],
+   "why": "AI hardware markets in Taiwan and South Korea stole the spotlight during the boom.",
+   "compare": "Down roughly 20% this year.",
+   "figures": [
+    "20%"
+   ],
+   "verified_in": [
+    "S07"
+   ],
+   "cited": [
+    "S07"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "The Hang Seng Biotech Index is up 2.7% this year.",
+   "who": "Investors tracking healthcare and biotech",
+   "sources": [
+    "S07"
+   ],
+   "why": "Pipeline advances, faster clinical trials and AI drug discovery widened global reach.",
+   "figures": [
+    "2.7%"
+   ],
+   "verified_in": [
+    "S07"
+   ],
+   "cited": [
+    "S07"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F12",
+   "text": "The gross non-performing asset ratio of scheduled commercial banks declined to 1.6% in September 2026 from 1.8% in March 2026, the Reserve Bank of India said in its December Financial Stability Report.",
+   "who": "Bank shareholders and depositors",
+   "sources": [
+    "S09"
+   ],
+   "figures": [
+    "1.6%",
+    "1.8%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S09"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F13",
+   "text": "A prolonged escalation of geopolitical conflicts could push the aggregate GNPA ratio to 3.8% by March 2028 under the RBI's adverse scenario 2, versus an unchanged 1.6% in the baseline scenario.",
+   "who": "Bank investors and borrowers",
+   "sources": [
+    "S09"
+   ],
+   "background": "The RBI's Financial Stability Report stress-tests scheduled commercial banks' asset quality under adverse scenarios.",
+   "compare": "Baseline projection of 1.6% by March 2028",
+   "figures": [
+    "1.6%",
+    "3.8%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S09"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F14",
+   "text": "The aggregate common equity tier-I ratio of the 46 banks stood at 15.6% in September 2026 and is projected to decline to 14.1% by March 2028 under the baseline scenario, the RBI said.",
+   "who": "Bank investors",
+   "sources": [
+    "S09"
+   ],
+   "figures": [
+    "14.1%",
+    "15.6%",
+    "46"
+   ],
+   "verified_in": [
+    "S09"
+   ],
+   "cited": [
+    "S09"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F15",
+   "text": "The aggregate capital to risk-weighted assets ratio of 46 banks could decline from 17.5% in September 2026 to 15.6% by March 2028 under the baseline scenario, the RBI said.",
+   "who": "Bank investors",
+   "sources": [
+    "S09"
+   ],
+   "figures": [
+    "15.6%",
+    "17.5%",
+    "46"
+   ],
+   "verified_in": [
+    "S09"
+   ],
+   "cited": [
+    "S09"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F16",
+   "text": "The RBI's credit risk sensitivity analysis projects the aggregate GNPA ratio of 46 banks rising from 1.6% to 8.2% under the more severe of two assumed credit shocks, eroding CRAR by 4.2 percentage points.",
+   "who": "Bank investors and policymakers",
+   "sources": [
+    "S09"
+   ],
+   "why": "A sharper deterioration in asset quality under the assumed credit shock",
+   "background": "The RBI's Financial Stability Report stress-tests 46 banks' asset quality and capital.",
+   "compare": "1.6% GNPA ratio seen in September 2026",
+   "figures": [
+    "1.6%",
+    "4.2",
+    "46",
+    "8.2%"
+   ],
+   "verified_in": [
+    "S09"
+   ],
+   "cited": [
+    "S09"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F17",
+   "text": "The rupee closed at 93.6750 per dollar on Wednesday 30 December, down 0.1% from its previous closing level, near its weakest in over a month.",
+   "who": "Importers, exporters and travellers",
+   "sources": [
+    "S10"
+   ],
+   "why": "The dollar marched higher and demand for the greenback picked up",
+   "figures": [
+    "0.1%",
+    "93.6750"
+   ],
+   "verified_in": [
+    "S10"
+   ],
+   "cited": [
+    "S10"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F18",
+   "text": "India's central bank has allowed state-run oil refiners to meet most of their dollar needs in the open market, easing foreign exchange curbs as the rupee stabilises.",
+   "who": "Oil marketing companies and forex traders",
+   "sources": [
+    "S10"
+   ],
+   "why": "The RBI is cautiously unwinding extraordinary FX measures",
+   "background": "State-run refiners buy dollars to pay for crude imports; the RBI had been supplying dollars directly.",
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S10"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F19",
+   "text": "Over the quarter so far, the rupee has strengthened about 2% while being on course for a year-on-year decline of about 4%.",
+   "who": "Importers and exporters",
+   "sources": [
+    "S10"
+   ],
+   "background": "The rupee's movement is measured against the US dollar in the foreign exchange market.",
+   "figures": [
+    "2%",
+    "4%"
+   ],
+   "verified_in": [
+    "S10"
+   ],
+   "cited": [
+    "S10"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F20",
+   "text": "Dollar-rupee 1-year forward implied yield fell 0.11 percentage points on Wednesday 30 December and nearly 1 percentage point on the month so far.",
+   "who": "Treasury and forex traders",
+   "sources": [
+    "S10"
+   ],
+   "why": "State-run banks conducted persistent buy/sell swaps",
+   "compare": "Down nearly 1 percentage point on the month",
+   "figures": [
+    "0.11"
+   ],
+   "verified_in": [
+    "S10"
+   ],
+   "cited": [
+    "S10"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F21",
+   "text": "Traders have priced in odds of about 80% that the Federal Reserve will raise rates by a quarter point at its next meeting in January, up from 65.5% a month earlier.",
+   "who": "Global investors and borrowers",
+   "sources": [
+    "S10"
+   ],
+   "figures": [
+    "65.5%",
+    "80%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S10"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F22",
+   "text": "The government is likely to announce a second phase of its flagship rooftop solar scheme in the upcoming Union budget, with an allocation of around ₹1.2 trillion, according to two people aware of the developments.",
+   "who": "Households and solar installers",
+   "sources": [
+    "S12"
+   ],
+   "background": "PM Surya Ghar Muft Bijli Yojana is a central scheme for rooftop solar installations in households.",
+   "figures": [
+    "1.2trillion"
+   ],
+   "verified_in": [
+    "S12"
+   ],
+   "cited": [
+    "S12"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F23",
+   "text": "Prime Minister Narendra Modi is scheduled to meet leading economists on 5 January to seek inputs for shaping India's economic policies ahead of the Union budget for 2027-28 (FY28).",
+   "who": "Investors and economists",
+   "sources": [
+    "S13"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S13"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  },
+  {
+   "id": "F24",
+   "text": "Experts believe large-caps could offer better value than small-caps going into 2027, as small-cap valuations look stretched and large-cap earnings growth picks up.",
+   "who": "Equity mutual fund investors",
+   "sources": [
+    "S14"
+   ],
+   "figures": [],
+   "verified_in": [],
+   "cited": [
+    "S14"
+   ],
+   "status": "HOLD",
+   "reason": "no_checkable_figure"
+  }
+ ],
+ "usage": {
+  "input_tokens": 3364,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1107,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ },
+ "usage_reserve": {
+  "input_tokens": 1996,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1509,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}
