@@ -1,28 +1,13 @@
 {
-  "export": "cdd0ec5a4f3a9d727d4034b0953004105601f45fe8b23ed63b3f117473c0df30",
+  "export": "d8f8c04c03bc3ee81388a8128e82fb2631a41d0250f98ce9ccff748cdbd24a74",
   "reader": "sonnet",
-  "at": "2027-01-01T11:29:56+00:00",
-  "what": "The Nifty 50 fell 3.14% in 2026, ending a ten-year winning run, and slide 5 says markets had negative returns in seven months of the year, December included.",
-  "why": "The slides point to a West Asia conflict and costlier crude oil driving heavy selling by overseas investors, plus a late-year sell-off in bank shares amid cybersecurity incidents.",
-  "soWhat": "My large-cap index holdings probably lost a little in 2026, though small-cap funds did well, so I should watch Q3 results, the Budget and RBI decisions next.",
-  "score": 4,
-  "confusions": [
-    {
-      "slide": 5,
-      "line": "West Asia conflict and rising crude oil prices triggered heavy selling by overseas investors.",
-      "why": "The line gives no time frame, so I had to guess whether it explains all seven negative months, only some of them, or December, which other slides link to bank shares and cybersecurity incidents."
-    }
-  ],
-  "repeats": [
-    {
-      "slides": [
-        3,
-        5
-      ],
-      "figure": "December 2026 fall",
-      "why": "Slide 3 already said the main indices fell in December, so saying on slide 5 that December was a negative month adds almost nothing about December."
-    }
-  ],
+  "at": "2027-01-01T12:38:47+00:00",
+  "what": "The Nifty 50 fell 3.14% in 2026, ending a ten-year winning run, and markets had negative returns in seven months of that year.",
+  "why": "West Asia conflict and rising crude oil prices led overseas investors to sell heavily, and late in the year bank shares also sold off amid cybersecurity incidents, even after record foreign buying in November.",
+  "soWhat": "As an Indian investor, my large-cap index holdings likely lost value in 2026 while small-caps did much better, so I should watch Q3 results, the Budget and RBI decisions next.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
   "desk": {
     "rule": "I checked causes hardest; slide 2 turned cybersecurity incidents into cyber attacks, in a garbled sequence.",
     "slide3": "A fallen sunflower lies before bank fronts, echoing the December drop, and every line reads in full.",
@@ -95,27 +80,10 @@
       }
     ],
     "fixes": [],
-    "clearer": [
-      {
-        "slide": 5,
-        "set": {
-          "dek": "During 2026, the West Asia conflict and costlier crude oil triggered heavy selling by overseas investors.",
-          "body": [
-            "A negative return means the market lost value over that period.",
-            "That means losing months outnumbered the rest of the year."
-          ]
-        }
-      }
-    ],
-    "question": {
-      "slide": 5,
-      "understood": true,
-      "missing": "The period and months that the overseas selling explains.",
-      "kind": "blocking"
-    },
+    "clearer": [],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Figures and cause match F10, and the last review's requests are settled."
+    "why": "Slide 5 matches F10, reads clearly with its definition line, and no longer repeats December's fall."
   },
   "freshness": {
     "elements": [
@@ -140,14 +108,14 @@
     "slides": [
       5
     ],
-    "first": "b38ba3bff4d29332"
+    "first": "cdd0ec5a4f3a9d72"
   },
   "files": {
     "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
     "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
     "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
     "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
-    "05.png": "93a57681fc67ba2820db8fea2d6ac312c0529279dbeacae343bef2475f239cdd",
+    "05.png": "499df8a036b24bc6c87a250db25d12ae0fd2552099b6826965976c82481963a5",
     "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
     "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
     "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"

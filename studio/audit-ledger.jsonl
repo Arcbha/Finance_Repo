@@ -1702,3 +1702,7 @@
 {"at": "2027-01-01T12:25:37Z", "kind": "carousel", "slug": "evening-2027-01-01-v7", "run": 4, "verdict": "FAIL", "spec": "a14311230473", "fails": []}
 {"at": "2027-01-01T12:27:53Z", "kind": "carousel", "slug": "evening-2027-01-01-v7", "run": 5, "verdict": "FAIL", "spec": "b36f1f77190c", "fails": [{"gate": "Follow slide", "got": "figures on the follow slide (it is solo: the numbers stay in the story slides)", "want": "the last slide is a solo `end` slide: from 2026-11-30 its own head + sub tied to THIS story, no echo of the last 15 posts' follow lines or the library (engine/follow.py check; lines.json is inspiration only), \"Follow The Rupee Magazine\", no figures, ≤ 24 words (studio/follow/README.md)"}]}
 {"at": "2027-01-01T12:28:54Z", "kind": "carousel", "slug": "evening-2027-01-01-v7", "run": 6, "verdict": "FAIL", "spec": "3445e5fd406e", "fails": []}
+{"at": "2027-01-01T12:36:44Z", "kind": "carousel", "slug": "evening-2027-01-01-v6", "run": 12, "verdict": "FAIL", "spec": "46b7291c0b07", "fails": []}
+{"at": "2027-01-01T12:37:39Z", "kind": "loop", "slug": "evening-2027-01-01-v6-cover", "run": 4, "verdict": "PASS", "spec": "0c7c22d8b52a", "fails": []}
+{"at": "2027-01-01T12:38:26Z", "kind": "carousel", "slug": "evening-2027-01-01-v6", "run": 13, "verdict": "FAIL", "spec": "46b7291c0b07", "fails": []}
+{"at": "2027-01-01T12:39:31Z", "kind": "carousel", "slug": "evening-2027-01-01-v6", "run": 14, "verdict": "PASS", "spec": "46b7291c0b07", "fails": []}

@@ -81,3 +81,14 @@ Why: Figures and cause match F10, and the last review's requests are settled.
 Cold read: FAIL — 2 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2027-01-01T12:38:49+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: d8f8c04c03bc3ee8
+
+
+Why: Slide 5 matches F10, reads clearly with its definition line, and no longer repeats December's fall.
+Cold read: PASS
+Voice: PASS
+Verdict: PASS

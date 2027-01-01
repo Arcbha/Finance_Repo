@@ -5,19 +5,19 @@
   "calls": [
     {
       "model": "seedance",
-      "seconds": 99.9,
+      "seconds": 100.0,
       "rc": 0
     }
   ],
   "inputs": {
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/carousel.json": "e53134b2335b100733ff665729b713f7d3714e2cbf9dedbb5794655233772207"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/carousel.json": "b014b1555562ad3cf884d4b947d327da8e5a596151c4d85f1d3eaf5fea002247"
   },
   "outputs": {
     "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2027-01-01-v6-cover/loop.mp4": "909f41955992d5781c850fd82127396b487d38fd85c2f1b1b30ec9f090c2a9f7",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/audit.txt": "cd74fa4be7984c4bbc40bc52d6e1b3ff64f54d9de0f50caed5a5d0577fe34b1f",
-    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/carousel.json": "e53134b2335b100733ff665729b713f7d3714e2cbf9dedbb5794655233772207"
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/audit.txt": "a7335507ae2252f437b2e6948bf10d00633e95d8f38b1863e4c8f806110c92cb",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v6/carousel.json": "b014b1555562ad3cf884d4b947d327da8e5a596151c4d85f1d3eaf5fea002247"
   },
-  "at": "2027-01-01T11:28:08+00:00",
-  "req": "build-20270101-164935-evening-2027-01-01-v6",
-  "attempt": "53131113931.1"
+  "at": "2027-01-01T12:38:29+00:00",
+  "req": "build-20270101-173149-evening-2027-01-01-v6",
+  "attempt": "53138593693.1"
 }

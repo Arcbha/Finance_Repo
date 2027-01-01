@@ -541,11 +541,11 @@
  "recheck-053920f23908d726fc9e": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2027-01-01T11:29:31+00:00",
   "req": "build-20270101-164935-evening-2027-01-01-v6",
   "attempt": "53131113931.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"The Nifty 50 fell 3.14% in 2026, ending a ten-year winning run, and slide 5 says markets had negative returns in seven months of the year, December included.\",\"why\":\"The slides point to a West Asia conflict and costlier crude oil driving heavy selling by overseas investors, plus a late-year sell-off in bank shares amid cybersecurity incidents.\",\"soWhat\":\"My large-cap index holdings probably lost a little in 2026, though small-cap funds did well, so I should watch Q3 results, the Budget and RBI decisions next.\",\"confusions\":[{\"slide\":5,\"line\":\"West Asia conflict and rising crude oil prices triggered heavy selling by overseas investors.\",\"why\":\"The line gives no time frame, so I had to guess whether it explains all seven negative months, only some of them, or December, which other slides link to bank shares and cybersecurity incidents.\"}],\"repeats\":[{\"slides\":[3,5],\"figure\":\"December 2026 fall\",\"why\":\"Slide 3 already said the main indices fell in December, so saying on slide 5 that December was a negative month adds almost nothing about December.\"}],\"score\":4}",
@@ -566,6 +566,43 @@
        "requests": 2,
        "session_pct": 0.0,
        "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-711eda3bc84d93cfff1e": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T12:38:32+00:00",
+  "req": "build-20270101-173149-evening-2027-01-01-v6",
+  "attempt": "53138593693.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The Nifty 50 fell 3.14% in 2026, ending a ten-year winning run, and markets had negative returns in seven months of that year.\", \"why\": \"West Asia conflict and rising crude oil prices led overseas investors to sell heavily, and late in the year bank shares also sold off amid cybersecurity incidents, even after record foreign buying in November.\", \"soWhat\": \"As an Indian investor, my large-cap index holdings likely lost value in 2026 while small-caps did much better, so I should watch Q3 results, the Budget and RBI decisions next.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\": {\"figures\": [{\"slide\": 5, \"figure\": \"seven months\", \"fact\": \"F10\", \"ok\": true}, {\"slide\": 5, \"figure\": \"2026\", \"fact\": \"F10\", \"ok\": true}], \"fixes\": [], \"clearer\": [], \"voice\": \"PASS\", \"verdict\": \"PASS\", \"why\": \"Slide 5 matches F10, reads clearly with its definition line, and no longer repeats December's fall.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 996,
+        "cache_read": 0,
+        "cache_write": 7343,
+        "total": 8343
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.1,
        "account": "main",
        "outcome": "ok"
       }
