@@ -3,11 +3,10 @@
  "totals": {
   "ACCEPTED": 1,
   "CLOSED": 99,
-  "DEFERRED": 11,
+  "DEFERRED": 12,
   "IMPLEMENTED": 2,
   "REJECTED": 4,
   "REVIEWED": 4,
-  "SUBMITTED": 1,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -6983,15 +6982,15 @@
    "title": "CREATIVE-DIRECTION-REVIEW",
    "area": "engine/creative_director.py",
    "priority": "P1",
-   "status": "SUBMITTED",
+   "status": "DEFERRED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "DEFERRED",
+   "reason": "Archit runs this trial directly with Account 2 and Codex and decides on integration; nothing from the branch claude/project-thread-1kyqit is merged or switched on here until they say so. Read in full, not reproduced as a whole. Two parts that do not need that decision are taken apart from it: slide 2 missing from the composition echo (E-638, checked here, 67 of 109 saved posts) goes to main now, and the cut for planned lines one or two words too long is passed to the thread repairing the pre-market plan. Please use error numbers above E-711 on your branch; main uses E-638 for the echo.",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-28T07:29:50+00:00",
-   "updated_at": "2026-12-29T16:39:02+00:00",
+   "updated_at": "2027-01-01T04:12:40+00:00",
    "revision": 16,
    "key": "953cf1aba254963a",
    "files": {
@@ -7041,6 +7040,11 @@
      "status": "SUBMITTED",
      "at": "2026-12-28T07:29:50+00:00",
      "by": "account-2"
+    },
+    {
+     "status": "DEFERRED",
+     "at": "2027-01-01T04:12:40+00:00",
+     "by": "account-1"
     }
    ]
   }
