@@ -4230,3 +4230,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: evening-2027-01-01-v7 printed "$15 or more · from 50%" (first answer to E-723), and desk and reader asked for the 45%; -v5 was stopped for "sun disc on a horizon" over stone steps "under sunset sky".
 - Rule: a row that tells a change keeps its new rate under a headline that gives it; a sky at sunset says when, like dusk (E-553), and is no sun disc.
 - Check: engine/test_fourth_round.py.
+
+## E-725 · 2027-01-01 · A palm tree was filmed for money
+- Symptom: evening-2027-01-01-v5 bought a clip of a swaying palm, which wrote letters across the sky and was refused; code can sway a tree for free, but "palm" was not on its list.
+- Rule: palms and fronds are trees for `engine/soft_motion.py`.
+- Check: engine/test_fourth_round.py.

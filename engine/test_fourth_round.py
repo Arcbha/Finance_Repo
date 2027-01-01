@@ -90,3 +90,10 @@ def test_a_trade_deals_name_is_nobodys_phrase():
     page = {"p1": voice.words("the india uk trade deal took effect as markets cheered the new pact")}
     assert voice.copied("Agreement: India–UK trade deal", page) == []
     assert voice.copied("markets cheered the new pact", page)
+
+
+def test_a_palm_sways_for_free():
+    """E-725: the palm of evening-2027-01-01-v5 was filmed for money, and the clip wrote letters across the sky"""
+    import soft_motion
+    assert soft_motion.kind("The palm's big green crown sways slowly a few degrees to the right and eases back.") == ("sway", "palm")
+    assert soft_motion.kind("The tiger slowly raises its paw.")[0] is None
