@@ -82,3 +82,4 @@
 {"slug": "premarket-2026-12-31", "at": "2026-12-31T01:44:11Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 1, "attempts": [{"provider": "sol", "rc": 0, "seconds": 46}, {"provider": "sol", "rc": 0, "seconds": 26}]}
 {"slug": "premarket-2027-01-01", "at": "2027-01-01T01:43:32Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 2, "attempts": [{"provider": "sol", "rc": 0, "seconds": 49}, {"provider": "sol", "rc": 0, "seconds": 22}]}
 {"slug": "evening-2027-01-01-v2", "at": "2027-01-01T06:42:09Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 57}, {"provider": "sol", "rc": 0, "seconds": 22}]}
+{"slug": "evening-2027-01-01-v3", "at": "2027-01-01T07:03:24Z", "calls": 2, "failed": 0, "fallbacks": 0, "open_problems": 0, "attempts": [{"provider": "sol", "rc": 0, "seconds": 56}, {"provider": "sol", "rc": 0, "seconds": 9}]}

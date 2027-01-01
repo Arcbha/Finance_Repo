@@ -1,0 +1,240 @@
+{
+ "slug": "evening-2027-01-01-v3",
+ "at": "2027-01-01T12:32:10",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "On 30 December 2026, Sebi notified the minimum application size for SME IPOs at ₹1 lakh, down from the earlier ₹2 lakh, as part of amendments to the ICDR Regulations, 2018.",
+   "who": "SME IPO investors",
+   "background": "Sebi is India's capital markets regulator; ICDR rules govern public issues.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1lakh",
+    "2lakh"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F02",
+   "text": "Under the revised framework, a minimum application in an SME IPO consists of four lots, each with a minimum value of ₹25,000.",
+   "who": "SME IPO investors",
+   "background": "Lot sizes set the minimum bid for SME public issues.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "25000"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "Sebi has raised the minimum number of allottees in an SME IPO to 500, from 200, to widen investor participation and shareholding distribution.",
+   "who": "SME IPO investors",
+   "background": "The allottee count is the minimum number of investors an SME IPO must allot shares to.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "200",
+    "500"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F04",
+   "text": "Companies with a post-issue valuation of up to ₹1,000 crore will be required to list on the SME platform, replacing paid-up capital-based listing criteria.",
+   "who": "SMEs planning a public issue",
+   "background": "The SME platform is the exchange segment for smaller companies; valuation is assessed at the draft offer document stage.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1000cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "Companies valued above ₹1,000 crore and up to ₹4,000 crore can choose between the SME platform and the mainboard, subject to eligibility conditions, while those exceeding ₹4,000 crore must list on the mainboard.",
+   "who": "Companies planning a public issue",
+   "why": "Sebi set market capitalisation thresholds for platform choice.",
+   "background": "The mainboard is the exchange segment for larger companies; valuation is reassessed before the final offer document.",
+   "compare": "Earlier criteria were based on paid-up capital.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1000cr",
+    "4000cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "Companies seeking an SME listing must have an average operating profit of at least ₹3 crore over the preceding three financial years.",
+   "who": "SMEs planning a public issue",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "3cr"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "Sebi introduced new profitability requirements for SME listings."
+  },
+  {
+   "id": "F07",
+   "text": "SME IPO hopefuls that miss the profitability requirement can still launch a book-built IPO if at least 75% of the net offer goes to qualified institutional buyers, with a maximum 10% to retail investors and up to 15% to non-institutional investors.",
+   "who": "SMEs without the required profitability",
+   "why": "Sebi offered an alternative route for profitable-route failures.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "10%",
+    "15%",
+    "75%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F08",
+   "text": "Failure to meet the mandatory institutional allotment requirement in such an offering will result in a full refund of subscription money.",
+   "who": "SME IPO investors",
+   "background": "This applies to SME issues launched through the alternative profitability route.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "stated"
+  },
+  {
+   "id": "F09",
+   "text": "Sebi has kept the 20% ceiling on the offer-for-sale component of SME IPOs and the limit on individual selling shareholders offloading more than 50% of their pre-issue holdings, exempting QIB selling shareholders except in issues under the alternative profitability route.",
+   "who": "SME promoters and selling shareholders",
+   "compare": "Existing 20% OFS ceiling and 50% lock-ins retained.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "20%",
+    "50%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "HOLD",
+   "reason": "word_not_in_source",
+   "note": "“under” where its source says “exceeding”"
+  },
+  {
+   "id": "F10",
+   "text": "Monitoring of issue proceeds is now mandatory irrespective of the fundraising size, subject to exemptions, with the amendments taking effect 30 days after publication, while most SME IPO changes take effect after 90 days.",
+   "who": "Companies raising funds via IPOs",
+   "background": "Monitoring agencies track how IPO proceeds are used; banks, insurers and OFS proceeds stay exempt; Sebi made proceeds monitoring mandatory regardless of issue size.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "30",
+    "90"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F11",
+   "text": "SME-listed companies with a market capitalisation of at least ₹1,000 crore but below ₹4,000 crore can voluntarily migrate to the mainboard, and migration becomes mandatory at ₹4,000 crore or more, subject to meeting mainboard eligibility requirements.",
+   "who": "SME-listed companies",
+   "compare": "New Rs 1,000 crore to Rs 4,000 crore migration band.",
+   "sources": [
+    "S01"
+   ],
+   "figures": [
+    "1000cr",
+    "4000cr"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  }
+ ],
+ "usage": {
+  "input_tokens": 1426,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1458,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

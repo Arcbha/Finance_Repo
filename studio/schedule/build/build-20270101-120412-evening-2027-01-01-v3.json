@@ -4,10 +4,205 @@
   "note": "Editor's story link: https://economictimes.indiatimes.com/markets/stocks/news/sebi-overhauls-sme-ipo-framework-minimum-application-size-cut-to-rs-1-lakh/articleshow/137199366.cms",
   "by": "chat",
   "controller_test": true,
-  "status": "running",
+  "status": "failed",
   "why": "Batch 3, first and only build on the main of PR 829: first-attempt completion of five fresh stories, unpublished.",
   "added": "2027-01-01T12:04:12+05:30",
   "started": "2027-01-01T12:30:57+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "readiness done market done selection done facts done plan done slides failed slide 7 as written: {\"kicker\": \"Effecting dates\", \"heading\": \"Sebi phases in checks on IPO money\", \"dek\": \"Watch the start dates to know which rules apply to an offer.\", \"rows\": [{\"name\": \"Issue-proce",
+  "finished": "2027-01-01T12:34:35+05:30",
+  "cost_note": [
+    "Whole post, every run so far: 1 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 4 DeepSeek request(s) · 14,605 tokens · about $0.003",
+    "Whole post, every run so far — evening-2027-01-01-v3: DeepSeek $0.003 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "evening-2027-01-01-v3",
+    "run": "build-20270101-120412-evening-2027-01-01-v3",
+    "steps": 11,
+    "first_pass": 9,
+    "first_steps": 10,
+    "retries": 1,
+    "fallbacks": 0,
+    "flags": [
+      "regression: plan 2 calls vs median 1 of 10 comparable editions",
+      "regression: plan 1 % vs median 0.5 % of 6 comparable editions"
+    ],
+    "providers": {
+      "deepseek": {
+        "calls": 4,
+        "tokens": 14605,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "codex": {
+        "calls": 2,
+        "tokens": 18841,
+        "pct": 1.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 65,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 14605,
+        "codex tokens": 18841,
+        "codex session %": 1.0
+      },
+      "estimated": {},
+      "unavailable": []
+    },
+    "requests": "deepseek 4 = 4 · sol 2 = 2"
+  },
+  "post_total": {
+    "runs": 1,
+    "test_runs": 1,
+    "finished": false,
+    "phases": {
+      "first-build": 1
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sol": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 18841
+      },
+      "codex": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 18841,
+        "session_pct": 1.0
+      },
+      "deepseek": {
+        "requests": 4,
+        "tokens": 14605
+      }
+    },
+    "over_target": []
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        3,
+        4
+      ],
+      "first_pass_rate": 0.75,
+      "tokens": 33446,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 18841,
+          "input": 10746,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 2463
+        },
+        "deepseek": {
+          "calls": 4,
+          "requests": 4,
+          "tokens": 14605,
+          "input": 7324,
+          "cache_read": 3328,
+          "cache_write": 0,
+          "output": 3953
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 3012
+        },
+        "plan": {
+          "sol": 18841
+        },
+        "slides": {
+          "deepseek": 11593
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0027,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        3,
+        4
+      ],
+      "first_pass_rate": 0.75,
+      "tokens": 33446,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 18841,
+          "input": 10746,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 2463
+        },
+        "deepseek": {
+          "calls": 4,
+          "requests": 4,
+          "tokens": 14605,
+          "input": 7324,
+          "cache_read": 3328,
+          "cache_write": 0,
+          "output": 3953
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 3012
+        },
+        "plan": {
+          "sol": 18841
+        },
+        "slides": {
+          "deepseek": 11593
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0027,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }

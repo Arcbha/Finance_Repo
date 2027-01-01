@@ -1,0 +1,341 @@
+{
+ "facts-85a0c8475ee5e271ba99": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T07:02:03+00:00",
+  "req": "build-20270101-120412-evening-2027-01-01-v3",
+  "attempt": "53103691317.1",
+  "reply": {
+   "id": "94c1d034-2748-4149-905c-4dc9bc5927a4",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\n  \"facts\": [\n    {\n      \"id\": \"F01\",\n      \"text\": \"On 30 December 2026, Sebi notified the minimum application size for SME IPOs at Rs 1 lakh, down from the earlier Rs 2 lakh, as part of amendments to the ICDR Regulations, 2018.\",\n      \"who\": \"SME IPO investors\",\n      \"why\": \"Sebi moved to widen retail participation in SME issues.\",\n      \"background\": \"Sebi is India's capital markets regulator; ICDR rules govern public issues.\",\n      \"compare\": \"Earlier Rs 2 lakh minimum.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F02\",\n      \"text\": \"Under the revised framework, a minimum application in an SME IPO consists of four lots, each with a minimum value of Rs 25,000.\",\n      \"who\": \"SME IPO investors\",\n      \"why\": \"Sebi structured the Rs 1 lakh entry threshold as four lots.\",\n      \"background\": \"Lot sizes set the minimum bid for SME public issues.\",\n      \"compare\": \"Earlier threshold of Rs 2 lakh.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F03\",\n      \"text\": \"Sebi has raised the minimum number of allottees in an SME IPO to 500, from 200, to widen investor participation and shareholding distribution.\",\n      \"who\": \"SME IPO investors\",\n      \"why\": \"Sebi sought wider investor participation and distribution of shareholding.\",\n      \"background\": \"The allottee count is the minimum number of investors an SME IPO must allot shares to.\",\n      \"compare\": \"Earlier minimum of 200 allottees.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F04\",\n      \"text\": \"Companies with a post-issue valuation of up to Rs 1,000 crore will be required to list on the SME platform, replacing paid-up capital-based listing criteria.\",\n      \"who\": \"SMEs planning a public issue\",\n      \"why\": \"Sebi replaced paid-up capital criteria with market capitalisation thresholds.\",\n      \"background\": \"The SME platform is the exchange segment for smaller companies; valuation is assessed at the draft offer document stage.\",\n      \"compare\": \"Earlier paid-up capital-based listing criteria.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F05\",\n      \"text\": \"Companies valued above Rs 1,000 crore and up to Rs 4,000 crore can choose between the SME platform and the mainboard, subject to eligibility conditions, while those exceeding Rs 4,000 crore must list on the mainboard.\",\n      \"who\": \"Companies planning a public issue\",\n      \"why\": \"Sebi set market capitalisation thresholds for platform choice.\",\n      \"background\": \"The mainboard is the exchange segment for larger companies; valuation is reassessed before the final offer document.\",\n      \"compare\": \"Earlier criteria were based on paid-up capital.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F06\",\n      \"text\": \"Companies seeking an SME listing must have an average operating profit of at least Rs 3 crore over the preceding three financial years.\",\n      \"who\": \"SMEs planning a public issue\",\n      \"why\": \"Sebi introduced new profitability requirements for SME listings.\",\n      \"background\": \"The rule applies to companies seeking listing on the SME platform.\",\n      \"compare\": \"New profitability requirement with no earlier level given.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F07\",\n      \"text\": \"SME IPO hopefuls that miss the profitability requirement can still launch a book-built IPO if at least 75% of the net offer goes to qualified institutional buyers, with a maximum 10% to retail investors and up to 15% to non-institutional investors.\",\n      \"who\": \"SMEs without the required profitability\",\n      \"why\": \"Sebi offered an alternative route for profitable-route failures.\",\n      \"background\": \"Qualified institutional buyers are large institutions such as funds and insurers.\",\n      \"compare\": \"Alternative route instead of the Rs 3 crore operating profit test.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F08\",\n      \"text\": \"Failure to meet the mandatory institutional allotment requirement in such an offering will result in a full refund of subscription money.\",\n      \"who\": \"SME IPO investors\",\n      \"why\": \"Sebi made refunds mandatory when the QIB allotment condition is missed.\",\n      \"background\": \"This applies to SME issues launched through the alternative profitability route.\",\n      \"compare\": \"Full refund of subscription money.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F09\",\n      \"text\": \"Sebi has kept the 20% ceiling on the offer-for-sale component of SME IPOs and the limit on individual selling shareholders offloading more than 50% of their pre-issue holdings, exempting QIB selling shareholders except in issues under the alternative profitability route.\",\n      \"who\": \"SME promoters and selling shareholders\",\n      \"why\": \"Sebi retained the OFS ceilings while easing them for institutional sellers.\",\n      \"background\": \"OFS is the portion of an IPO where existing shareholders sell stakes.\",\n      \"compare\": \"Existing 20% OFS ceiling and 50% lock-ins retained.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F10\",\n      \"text\": \"Monitoring of issue proceeds is now mandatory irrespective of the fundraising size, subject to exemptions, with the amendments taking effect 30 days after publication, while most SME IPO changes take effect after 90 days.\",\n      \"who\": \"Companies raising funds via IPOs\",\n      \"why\": \"Sebi made proceeds monitoring mandatory regardless of issue size.\",\n      \"background\": \"Monitoring agencies track how IPO proceeds are used; banks, insurers and OFS proceeds stay exempt.\",\n      \"compare\": \"Earlier thresholds: issues above Rs 100 crore and SME IPOs above Rs 50 crore.\",\n      \"sources\": [\"S01\"]\n    },\n    {\n      \"id\": \"F11\",\n      \"text\": \"SME-listed companies with a market capitalisation of at least Rs 1,000 crore but below Rs 4,000 crore can voluntarily migrate to the mainboard, and migration becomes mandatory at Rs 4,000 crore or more, subject to meeting mainboard eligibility requirements.\",\n      \"who\": \"SME-listed companies\",\n      \"why\": \"Sebi linked migration to market capitalisation thresholds.\",\n      \"background\": \"Migration means moving from the SME platform to the mainboard segment.\",\n      \"compare\": \"New Rs 1,000 crore to Rs 4,000 crore migration band.\",\n      \"sources\": [\"S01\"]\n    }\n  ]\n}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1426,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1458,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-e8fb299d471cb02c34e7": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T07:02:13+00:00",
+  "req": "build-20270101-120412-evening-2027-01-01-v3",
+  "attempt": "53103691317.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"The lower minimum changes how much you need to apply.\"},\n    {\"key\": \"F02\", \"why\": \"The lot rule shows how the minimum bid is put together.\"},\n    {\"key\": \"F04\", \"why\": \"Valuation determines where smaller issuers must list.\"},\n    {\"key\": \"F08\", \"why\": \"A missed institutional allotment requirement can trigger a full refund.\"},\n    {\"key\": \"F06\", \"why\": \"The operating profit record matters for listing eligibility.\"},\n    {\"key\": \"F10\", \"why\": \"The start dates tell you when the new checks kick in.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"How much will Sebi make you bid?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"Sebi lowered the minimum application from ₹2 lakh to ₹1 lakh.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"The issuer's value after the sale determines whether it must use the smaller-company segment.\"\n    },\n    \"REHOOK 1\": \"Your bid follows a separate rule.\",\n    \"BODY 2\": {\n      \"slides\": [4, 5],\n      \"insight\": \"The lot rule sets what you apply with, but a separate allotment rule can send all your money back.\"\n    },\n    \"BODY 3\": {\n      \"slides\": [6],\n      \"insight\": \"Listing eligibility also depends on a record of operating profit, not just the value of the company.\"\n    },\n    \"CLOSING\": \"Watch the start dates to know which rules apply to an offer.\",\n    \"CTA\": \"Follow The Rupee Magazine for more on listing rules.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"How much will Sebi make you bid?\",\n      \"dek\": \"India’s capital markets regulator reset the minimum for an SME IPO, a small company’s first share sale.\",\n      \"block\": \"para\",\n      \"copy\": [\"The same update changes how smaller companies qualify to list.\"],\n      \"picture\": {\n        \"subject\": \"A stock exchange trading hall\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the market that companies are applying to enter, with no readable signs or screens.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"SME IPO investors\",\n      \"heading\": \"Sebi lowers the minimum for SME IPO investors\",\n      \"dek\": \"Sebi lowered the minimum application from ₹2 lakh to ₹1 lakh.\",\n      \"block\": \"para\",\n      \"copy\": [\"The regulator notified the change on 30 December 2026 alongside new listing rules.\"],\n      \"kind\": \"number\",\n      \"openLine\": \"The regulator notified the change on 30 December 2026 alongside new listing rules.\",\n      \"pays\": \"It gives the new starting amount and the earlier minimum.\",\n      \"picture\": {\n        \"subject\": \"Indian rupee notes with all printing out of focus\",\n        \"kind\": \"literal\",\n        \"why\": \"Puts the cash needed to apply at the centre of the slide.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F04\",\n      \"who\": \"\",\n      \"heading\": \"Sebi ties the listing segment to company value\",\n      \"dek\": \"The estimate comes at the draft offer stage and reflects what the business is worth after the sale.\",\n      \"block\": \"para\",\n      \"copy\": [\"Up to ₹1,000 crore means listing on the exchange’s smaller-company segment. Your bid follows a separate rule.\"],\n      \"kind\": \"map\",\n      \"openLine\": \"Your bid follows a separate rule.\",\n      \"pays\": \"It shows how the new listing rules assign smaller issuers to an exchange segment.\",\n      \"picture\": {\n        \"subject\": \"The entrance to a stock exchange building, cropped below its signage\",\n        \"kind\": \"place\",\n        \"why\": \"Shows where smaller companies list without using a mock offer document.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"Sebi sets the smallest bid at four lots\",\n      \"dek\": \"A lot is a bundle of shares you apply for together.\",\n      \"block\": \"para\",\n      \"copy\": [\"Minimum bid example: Each bundle starts at ₹25,000. A valid bid can still be refunded.\"],\n      \"kind\": \"steps\",\n      \"openLine\": \"A valid bid can still be refunded.\",\n      \"pays\": \"It explains the share bundles that make up a minimum application.\",\n      \"picture\": {\n        \"subject\": \"An investor at a desk submitting a share application on a phone\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the application step with the screen turned away.\"\n      }\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F08\",\n      \"who\": \"\",\n      \"heading\": \"Sebi requires refunds if institutional allotment falls short\",\n      \"dek\": \"Under the alternative profit route, the issue must set aside shares for institutions such as funds.\",\n      \"block\": \"para\",\n      \"copy\": [\"If too few go to institutions, you get all your money back. The regular route tests profit.\"],\n      \"kind\": \"answer\",\n      \"openLine\": \"The regular route tests profit.\",\n      \"pays\": \"It explains why meeting the bid minimum does not prevent a full refund.\",\n      \"picture\": {\n        \"subject\": \"An investor checking a returned payment on a phone\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the refund from the applicant’s side, with the screen unreadable.\"\n      }\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 3\",\n      \"cite\": \"F06\",\n      \"who\": \"\",\n      \"heading\": \"Sebi sets a profit test for smaller listings\",\n      \"dek\": \"Companies need average operating profit of at least ₹3 crore over the preceding three financial years.\",\n      \"block\": \"para\",\n      \"copy\": [\"Operating profit measures what the business earns from running its operations.\"],\n      \"kind\": \"sentence\",\n      \"pays\": \"It gives the earnings record used for the profit test.\",\n      \"picture\": {\n        \"subject\": \"Machines and workers on a small company’s factory floor\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the everyday business activity behind operating profit, without naming an issuer.\"\n      }\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F10\",\n      \"who\": \"\",\n      \"heading\": \"Sebi phases in checks on IPO money\",\n      \"dek\": \"Watch the start dates to know which rules apply to an offer.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Checking how funds are spent\", \"value\": \"30 days after publication\", \"note\": \"Some exemptions apply\"},\n        {\"name\": \"Most SME IPO changes\", \"value\": \"90 days after publication\"}\n      ],\n      \"kind\": \"document\",\n      \"pays\": \"It tells you when the amendments begin to matter for upcoming offers.\",\n      \"picture\": {\n        \"subject\": \"A machine being installed at a small factory\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows a tangible example of what money raised in an IPO can pay for.\"\n      }\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F10\",\n      \"who\": \"\",\n      \"heading\": \"Sebi changes how IPO funds are tracked\",\n      \"dek\": \"You can learn to read what an IPO says about spending the money raised.\",\n      \"picture\": {\n        \"subject\": \"A small factory with machinery visible through an open loading bay\",\n        \"kind\": \"place\",\n        \"why\": \"Keeps the last slide focused on the businesses behind the offers.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine for small company listing rules.\",\n    \"last\": \"Follow The Rupee Magazine for more on listing rules.\"\n  },\n  \"caption\": \"A smaller IPO bid changes what you need to apply, but not whether your money stays in the offer.\",\n  \"deep\": {\n    \"lens\": \"sector\",\n    \"shape\": \"your-money\",\n    \"shapeWhy\": \"It follows your application money from the smaller minimum through the bid, refund and spending checks.\",\n    \"companies\": [],\n    \"effect\": {\n      \"slide\": 6,\n      \"text\": \"Companies need average operating profit of at least ₹3 crore over the preceding three financial years.\"\n    },\n    \"insight\": {\n      \"line\": \"The listing segment depends on what the company is worth after the sale, even though the estimate is made at the draft stage.\",\n      \"slide\": 3\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹1 lakh\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"Minimum bid example: Each bundle starts at ₹25,000.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 2,\n      \"why\": \"It names the affected investors and gives both application minimums and the notification date.\"\n    }\n  }\n}"
+ },
+ "plan-e62042a86e9dc3047beb": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T07:03:12+00:00",
+  "req": "build-20270101-120412-evening-2027-01-01-v3",
+  "attempt": "53103691317.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"SME IPO investors\",\n      \"heading\": \"Sebi sets a profit test for smaller listings\",\n      \"dek\": \"Companies seeking an SME listing must average at least ₹3 crore in operating profit. The test covers the preceding three financial years.\",\n      \"block\": \"para\",\n      \"copy\": [\"Operating profit measures what the business earns from running its operations.\"],\n      \"kind\": \"sentence\",\n      \"pays\": \"It gives the earnings record used for the profit test.\",\n      \"picture\": {\n        \"subject\": \"Machines and workers on a small company’s factory floor\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows the everyday business activity behind operating profit, without naming an issuer.\"\n      },\n      \"whoTold\": true\n    }\n  ]\n}"
+ },
+ "slides-4bc6d8be0e29ae82dadf": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2027-01-01T07:03:27+00:00",
+  "req": "build-20270101-120412-evening-2027-01-01-v3",
+  "attempt": "53103691317.1",
+  "refused_reply": [
+   {
+    "2": {
+     "layout": "split-horizontal",
+     "kicker": "SME IPO entry bar",
+     "heading": "Sebi lowers the minimum for SME IPO investors",
+     "dek": "Sebi lowered the minimum application from ₹2 lakh to ₹1 lakh.",
+     "block": "para",
+     "copy": [
+      "The change took effect on 30 December 2026 under the market regulator's ICDR rules (rules for public share issues). The new floor cuts the entry amount. Four lots follow at ₹25,000 each."
+     ],
+     "picture": {
+      "subject": "A new small factory's share application kiosk inside a stock exchange office",
+      "kind": "place",
+      "why": "It shows where the new SME IPO application amount is paid and checked.",
+      "medium": "clean vector editorial illustration in a 4:5 frame"
+     },
+     "art": "A small factory opening day at a stock exchange office, a clean kiosk where a person fills an application form, warm morning light through tall windows, wide composition with the person small in the frame, no readable text, no logos, no numbers, flat editorial illustration with soft grain",
+     "motif": "the small company's first share sale",
+     "answers": {
+      "what": "Sebi notified the minimum application size for SME IPOs at ₹1 lakh, down from the earlier ₹2 lakh.",
+      "why": "It is part of amendments to the ICDR Regulations, 2018.",
+      "care": "SME IPO investors can now apply with a smaller amount.",
+      "compared_with": "the earlier ₹2 lakh minimum",
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "map-callouts",
+     "kicker": "SME platform",
+     "heading": "Sebi ties the listing segment to company value",
+     "dek": "Companies worth up to ₹1,000 crore after the sale must list on the SME platform. Sebi checks that value at the draft offer stage.",
+     "block": "para",
+     "copy": [
+      "The old test used paid-up capital (money shareholders put in as shares). That test now gives way to value. Smaller firms list on the SME platform, the exchange segment for small companies."
+     ],
+     "picture": {
+      "subject": "A small company's plant on the edge of a city, next to a stock exchange building",
+      "kind": "place",
+      "why": "It shows which companies the segment serves and where the listing happens.",
+      "medium": "clean vector editorial illustration in a 4:5 frame"
+     },
+     "art": "A small textile factory on the edge of a city with its chimney and workers at dawn, a stock exchange building farther back across the road, aerial-ish wide composition, soft amber light, no readable text, no logos, no numbers, flat editorial illustration with paper grain",
+     "motif": "the small company's first share sale",
+     "answers": {
+      "what": "Companies with a post-issue valuation of up to ₹1,000 crore will be required to list on the SME platform.",
+      "why": "It replaces the paid-up capital-based listing criteria.",
+      "care": "It tells founders and early backers which exchange segment a small company's shares will trade on.",
+      "compared_with": null,
+      "fact": "F04"
+     }
+    },
+    "4": {
+     "layout": "full-bleed-caption",
+     "kicker": "Four-lot rule",
+     "heading": "Sebi sets the smallest bid at four lots",
+     "dek": "A lot is a bundle of shares you apply for together.",
+     "block": "para",
+     "copy": [
+      "The revised framework makes the smallest bid four lots. Each lot carries a minimum value of ₹25,000. Together that sets the smallest bid at the new application floor."
+     ],
+     "picture": {
+      "subject": "Four neat bundles of share certificates being counted on a desk",
+      "kind": "product",
+      "why": "It shows the bundle of shares a lot stands for.",
+      "medium": "clean vector editorial illustration in a 4:5 frame"
+     },
+     "art": "Four wrapped bundles of share certificates tied with string on a dark wooden desk, a hand counting them, top-down close view, warm lamp light, shallow depth, no readable text, no logos, no numbers, flat editorial illustration with fine grain",
+     "motif": "the small company's first share sale",
+     "answers": {
+      "what": "Under the revised framework, a minimum application in an SME IPO consists of four lots.",
+      "why": null,
+      "care": "SME IPO investors see how the four lots set the smallest bid.",
+      "compared_with": null,
+      "fact": "F02"
+     }
+    },
+    "5": {
+     "layout": "stack-top-left",
+     "kicker": "Full refund",
+     "heading": "Sebri requires refunds if institutional allotment falls short",
+     "dek": "Under the alternative profit route, the issue must set aside shares for institutions such as funds.",
+     "block": "para",
+     "copy": [
+      "If that set-aside share of the issue falls short, the company returns every rupee of subscription money. The rule covers SME issues launched through the alternative profitability route."
+     ],
+     "picture": {
+      "subject": "Money being returned at a bank counter in a refund queue",
+      "kind": "place",
+      "why": "It shows the refund a subscriber gets when the set-aside is missed.",
+      "medium": "clean vector editorial illustration in a 4:5 frame"
+     },
+     "art": "A modest bank counter in India with a clerk handing back cash to a small queue of applicants, afternoon light through barred windows, medium-wide composition, no readable text, no logos, no numbers, flat editorial illustration with soft grain",
+     "motif": "the small company's first share sale",
+     "answers": {
+      "what": "Failure to meet the mandatory institutional allotment requirement in an SME offering results in a full refund of subscription money.",
+      "why": "It applies to SME issues launched through the alternative profitability route.",
+      "care": "Subscribers get their money back if the institutional set-aside is missed.",
+      "compared_with": null,
+      "fact": "F08"
+     }
+    },
+    "6": {
+     "layout": "inset-zoom",
+     "kicker": "Profit test",
+     "heading": "Sebi sets a profit test for smaller listings",
+     "dek": "Companies seeking an SME listing must average at least ₹3 crore in operating profit. The test covers the preceding three financial years.",
+     "block": "para",
+     "copy": [
+      "Operating profit is what a company earns from its core business before interest and tax. New rules now require that three-year average before a small company may list."
+     ],
+     "picture": {
+      "subject": "A small firm's factory floor with machines running",
+      "kind": "place",
+      "why": "It shows the operating business whose profit the test measures.",
+      "medium": "clean vector editorial illustration in a 4:5 frame"
+     },
+     "art": "Interior of a small Indian engineering workshop, lathe machines and a worker in a blue shirt, daylight through dusty windows, an inset close view of a machine gauge, no readable text, no logos, no numbers, flat editorial illustration with fine paper grain",
+     "motif": "the small company's first share sale",
+     "answers": {
+      "what": "Companies seeking an SME listing must have an average operating profit of at least ₹3 crore over the preceding three financial years.",
+      "why": "Sebi introduced new profitability requirements for SME listings.",
+      "care": "It sets the profit bar a small company must clear before listing.",
+      "compared_with": "the preceding three financial years",
+      "fact": "F06"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Effecting dates",
+     "heading": "Sebi phases in checks on IPO money",
+     "dek": "Watch the start dates to know which rules apply to an offer.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Issue-proceeds monitoring",
+       "value": "Mandatory at any size, 30 days after publication",
+       "change": "except banks, insurers and OFS sales"
+      },
+      {
+       "name": "Most SME IPO changes",
+       "value": "Take effect after 90 days",
+       "change": "from publication"
+      }
+     ],
+     "picture": {
+      "subject": "A wall planner of dates beside a factory gate",
+      "kind": "place",
+      "why": "It shows the dates that decide when each check starts.",
+      "medium": "clean vector editorial illustration in a 4:5 frame"
+     },
+     "art": "A factory gate in an industrial area with a wall calendar of dates on the pillar, morning sun from the side, centered composition, a worker walking in, no readable text, no logos, no numbers, flat editorial illustration with soft grain",
+     "motif": "the small company's first share sale",
+     "answers": {
+      "what": "Monitoring of issue proceeds is now mandatory irrespective of fundraising size, with exemptions.",
+      "why": "Sebi made proceeds monitoring mandatory regardless of issue size.",
+      "care": "Applicants can check when the monitoring rule and the SME IPO changes begin for an issue.",
+      "compared_with": null,
+      "fact": "F10"
+     }
+    }
+   },
+   {
+    "input_tokens": 1994,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1280,
+    "output_tokens": 2063,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-4183c4c9811bb5c5d218": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2027-01-01T07:03:54+00:00",
+  "req": "build-20270101-120412-evening-2027-01-01-v3",
+  "attempt": "53103691317.1",
+  "refused_reply": [
+   {
+    "2": {
+     "copy": [
+      "Sebi changed this for SME IPOs, a small company's first share sale, on 30 December 2026. The amount you put in is smaller."
+     ]
+    },
+    "3": {
+     "dek": "Companies valued up to ₹1,000 crore after the sale must list on the SME platform, checked at the draft offer stage.",
+     "copy": [
+      "The old paid-up capital test gives way to value. Companies valued up to ₹1,000 crore after the sale will list on the SME platform (the exchange segment for smaller firms)."
+     ]
+    },
+    "4": {
+     "copy": [
+      "So the new floor comes in bundles of four lots, each with a minimum value of ₹25,000; that is the smallest you can bid."
+     ]
+    },
+    "7": {
+     "rows": [
+      {
+       "name": "Issue-proceeds monitoring",
+       "value": "Mandatory at any size, 30 days after publication",
+       "change": "except banks, insurers and Ofs shares of existing owners"
+      },
+      {
+       "name": "Other SME IPO changes",
+       "value": "Take effect after 90 days",
+       "change": "after publication"
+      }
+     ]
+    }
+   },
+   {
+    "input_tokens": 2353,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 237,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-e0a703d8f5df7255a5e2": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "rejected",
+  "at": "2027-01-01T07:04:06+00:00",
+  "req": "build-20270101-120412-evening-2027-01-01-v3",
+  "attempt": "53103691317.1",
+  "refused_reply": [
+   {
+    "2": {
+     "copy": [
+      "Sebi notified the SME IPO minimum on 30 December 2026. SME IPOs are a small company's first share sale."
+     ]
+    },
+    "3": {
+     "dek": "Post-sale, companies with a valuation up to ₹1,000 crore must use the SME platform, checked at draft stage.",
+     "copy": [
+      "Paid-up capital no longer decides where a company lists. The platform is the exchange segment for smaller firms."
+     ]
+    },
+    "4": {
+     "copy": [
+      "Each lot in the four-lot bid must carry a minimum value of ₹25,000, the smallest amount you can apply with."
+     ]
+    },
+    "7": {
+     "rows": [
+      {
+       "name": "Issue-proceeds monitoring",
+       "value": "Mandatory for any size, 30 days after publication",
+       "change": "Banks, insurers and OFS shares of existing owners exempt"
+      },
+      {
+       "name": "Other SME IPO changes",
+       "value": "Take effect 90 days after publication",
+       "change": "After publication"
+      }
+     ]
+    }
+   },
+   {
+    "input_tokens": 1551,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1280,
+    "output_tokens": 195,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ }
+}
