@@ -4148,3 +4148,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: every scratch copy was a folder called "repo". Git files copies by that name and gives a freed one out again, so one run's tidying removed the entry another run had just been given. Six workers side by side lost 58 of 360 copies this way, 35 of them with this very message.
 - Rule: each copy has its own name, and one process at a time tidies the list and adds to it (`rehearse.new_copy`): 0 of 360 lost. This replaces the cause given in E-602.
 - Check: engine/test_copies_side_by_side.py.
+
+## E-619 · 2027-01-01 · A name broke across two lines at its hyphen, and a paid look followed
+- Symptom: evening-2026-12-27-v3 slide 4 printed "Abakkus Growth Funds-" over "2 holds nearly 1.98%". The reader could not follow it, and the recheck was bought for that alone.
+- Cause: a browser may end a line at any hyphen.
+- Rule: a word with a hyphen beside a figure ("Funds-2", "52-week", "FY2028-29") stays on one line on every composed slide (`compose.ONE_WORD`).
+- Check: engine/test_hyphen_line_break.py.
