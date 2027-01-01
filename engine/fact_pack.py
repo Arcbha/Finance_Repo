@@ -933,6 +933,8 @@ def draft(slug, brief="", quotes=None, single_source=False, least=2):
     import deal_words
     if least == 1 and deal_words.on(slug):
         deal_words.supported(rows, {k: texts[k] for k in ids})
+        import your_side
+        your_side.keep(rows, {k: texts[k] for k in ids})
     period_months.note(plain_rows(rows), texts)
     paid_calls.settle(folder(slug), [key], bool(data.get("facts")))
     d = folder(slug)

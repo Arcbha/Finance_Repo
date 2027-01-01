@@ -62,7 +62,16 @@ def ask(slug):
     import share_words
     import worth
     said = articles(slug)
-    return PLAN + worth.ASK + headline.ASK + share_words.note(said) + (worth.side_note(said) if len(said) <= 3 else "")          # a roundup's articles each have another news
+    import your_side
+    return PLAN + worth.ASK + your_side.note(facts_of(slug)) + headline.ASK + share_words.note(said) + (worth.side_note(said) if len(said) <= 3 else "")          # a roundup's articles each have another news
+
+
+def facts_of(slug):
+    import fact_pack
+    try:
+        return json.loads((fact_pack.folder(slug) / "facts.json").read_text()).get("facts") or []
+    except (OSError, ValueError, AttributeError):
+        return []
 
 
 def texts(s):
@@ -614,6 +623,10 @@ def unclear(slug, slides):
     import worth
     for n, x in twice({"slides": slides}) + empty(slides) + [(n, x) for n, p in worth.review(slides, slug).items() for x in p]:
         out.setdefault(n, []).append(x)
+    import your_side
+    if len(slides) > 3 and worth.one_story(slides, slug):          # told at the last story slide, where there is most often room for it
+        for n, x in your_side.missing(slides, facts_of(slug)).items():
+            out.setdefault(n or len(slides) - 1, []).append(x)
     return out
 
 

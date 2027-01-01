@@ -4716,3 +4716,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: a blind reviewer knew slide 3 of one post as slide 4 of the other: lines on a white card. One of them told an exchange, "money in return for shares".
 - Cause: whatever had no page of its own fell to the card.
 - Rule: a sentence in which one named party gives and gets something back from another, borne out by a fact, is drawn: both parties, an arrow each way, dashes while it is open. A third party, no return or another giver: no such page. Check: engine/told_pages.py `swap`, `traded`; engine/test_swap_page.py. Switch 41.
+
+## E-735 · 2027-01-01 · The article answered the reader and the post did not
+- Symptom: two fresh readers read two whole carousels, gave each 3 of 5 and asked the same: what does it mean for me? They also asked whether the 62% includes the public offer. Both articles say it: customers can't be forced to switch apps; Zen's 62% becomes 71.42% if everybody sells.
+- Cause: a sentence without a figure is no fact here, and nobody looked for what a figure in use rests on.
+- Rule: one sentence on what the reader may, can, must or gets is kept as a fact, in the article's own words, and the plan is asked to tell it first on one slide. The condition of a figure in use joins that figure's own fact, as a slide cites one fact. The review is told where either is missing; it never stops a post, and a silent article changes nothing. Check: engine/your_side.py, engine/test_your_side.py. Switch 38.

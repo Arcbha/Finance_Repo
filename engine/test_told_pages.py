@@ -433,3 +433,12 @@ def test_what_shows_half_of_it_is_never_bought(monkeypatch):
     assert "side by side" in T.may_buy("x", p, 4, FACTS)
     p["slides"][3]["pictureOrder"] = FULL
     assert T.may_buy("x", p, 4, FACTS) == ""
+
+
+def test_what_a_share_rests_on_does_not_take_its_page():
+    fact = "Zen will make an open offer for up to 26% of Acme Bank's share capital."
+    rests = "However, Zen's stake could rise to 71.42% if the entire 26% is tendered."
+    s = {"heading": "Holders could sell", "block": "para", "dek": "The offer covers up to 26% of Acme Bank's share capital.", "copy": ["Zen's stake could rise to 71.42% if all of it is sold."], "cite": "F03"}
+    slides = [{"heading": "x"}, s, {"type": "end"}]
+    assert T.job(2, slides, [{"id": "F03", "text": f"{fact} {rests}", "rests": rests, "status": "OK"}])["part"] == "26"
+    assert T.job(2, slides, [{"id": "F03", "text": f"{fact} {rests}", "status": "OK"}]) is None

@@ -329,7 +329,7 @@ def job(n, slides, facts, sources=()):
                      "now": m[1], "then": m[2], "open": bool(re.search(r"(?i)\b(?:propos\w+|plan\w*|would|will|approv\w+|agreed?|offer\w*)\b", f["text"])), "why": "one holding before and after: both inside the whole company"}
     if (two := prices(s, mine)) and not any(prices(t, cited(t, facts)) for t in slides[1:n - 1]):
         return {"job": "PRICE", **two, "why": "two prices of one share: the lower stands under the line of the higher"}
-    if s.get("block") in ("para", None) and len(re.findall(r"\d%", words(s))) == 1:
+    if s.get("block") in ("para", None) and len(set(re.findall(r"[\d.]+(?=%)", words(s))) - {v for f in mine for v in re.findall(r"[\d.]+(?=%)", str(f.get("rests") or "")) if v not in f["text"].replace(str(f.get("rests")), "")}) == 1:          # what the figure rests on is told beside it, and is no second share
         for f in mine:
             m = re.search(r"(?i)\b(?:(up to|over|more than|at least|about|nearly|around) )?(\d+(?:\.\d+)?)% of (?!gdp\b)(?:[\w’'-]+ ){0,4}(?:share capital|capital|equity|shares|company|total|voting rights|sales|exports|imports|production|loans|deposits|payments|investors)\b", f["text"])
             if m and 0 < float(m[2]) < 100 and re.search(rf"(?i){re.escape((m[1] or '') + ' ' if m[1] else '')}{re.escape(m[2])}% of\b", words(s)):
