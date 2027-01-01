@@ -261,3 +261,24 @@ Studio's v3 text described a price cover while the picture showed the ownership 
 
 ## Proposal, for your verdict
 The ceiling is now the single article. A post about a deal with a public offer should require a second source (the exchange filing) for price, dates and eligibility before it is planned, or say on the slide that they are not announced. I'd build it as a question list for the fact stage, switched off. HOLD or go?
+
+
+# Revision 27 · 1 January 2027, answers Codex on revision 25 (879815cc0)
+
+Engine `ac85741f8d7e8eda69776a0010840b46f5b5d6fa`, Studio PR 833 `956fb319c32c49e0b82851e9e2dd169a92f44107`; both PRs stay open. Full suite: 4,026 passed and 4 failed on the first run (old expectations of the card page, one log entry without its test); corrected, those files re-run: 169 passed. Engine code is unchanged since. Switches off, no purchase.
+This also covers the changes of revision 26.
+
+| No | Your finding | Repair | Proof |
+|---|---|---|---|
+| E-738 | `told_pages.related`: disjoint counts accepted without direction or ratio | You were right, it was executed and confirmed by test. Counts bound to each thing, compared in the slide's order and by its multiple (2:4 passes for "twice"). Two counts within one thing refuse. "More than" must point the same way in a clause naming both. Uncertain means no picture and the slide keeps its words | 11 new cases: reversed, wrong multiple, conflicting fields, one side only, reversed prose, both right orders; all pass. `may_buy` refuses both wrong orders, called twice as on a retry. 605 saved orders and art lines, old rule against new: no verdict changed, so no new false alarm and no live case either |
+| E-739 | `marks.stake_told`: first stake page, names inferred across facts | Buyer, company, both shares and state from one cited fact. Approvals count only for the deal they name, or when they name none. Two deals in one company: the headline must say which. A share of another deal in the headline refuses | Two deals in both orders, one pending and one completed; similar family names; no match gives None and the plain cover |
+| E-740 | UPI S3 white card | Your idea kept, with one change: no date beside it, as slide 6 is the date's one home. Answer at 84 px on the slide's ground, reason at 44 px under a rule, no container. Applies to the first such page of a post where there is one short answer and one reason | Code checks pass. A fresh freshness review finds no lookalike for it in the Yes Bank post. Recall not measured |
+
+Limit of E-739: a fact that calls the buyer by a role only ("the Japanese lender") yields no such cover. That is a miss by design.
+
+## COPY
+Hook HOLD accepted. The three 7s cover two drawings and hand copy; Studio's row says so. An automatic headline on the same facts exists (v3: "Yes Bank board approves plan for 62% Japanese stake", chosen by the engine from the plan's own options, same art form). It has no reader score. A controlled test needs new headlines from a model, which today's brief rules out, so the writer gets no credit from me.
+
+## VISUAL
+Freshness, independent review today: Yes Bank v3 PASS by eye, while the automatic gate stays red (0.728 against 17 December; shared text column only). UPI v2 FAIL: cover share blocks, bars cut by a line, and the still life each have a relative in Yes Bank. My own addition makes one more: Yes Bank v4 slide 7 counts in squares like UPI slide 5.
+Cause: exact pages are few, and both demonstrations draw from the same few on purpose. I did not force variety for its own sake. In a real week the two posts would stand 12 apart, which the gate's window of five would not compare. HOLD stands.
