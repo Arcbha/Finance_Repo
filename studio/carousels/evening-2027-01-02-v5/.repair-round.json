@@ -1,0 +1,66 @@
+{
+ "at": "2027-01-01T16:53:39+00:00",
+ "req": "build-20270101-210122-evening-2027-01-02-v5",
+ "attempt": "53166468537.1",
+ "asked": false,
+ "stages": {
+  "review": {
+   "status": "done",
+   "blocked": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 4: dek rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "left": [
+    {
+     "owner": "art or engine",
+     "slide": 3,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Label the chain's gold and dark lengths directly with the two amounts.",
+     "drop": []
+    },
+    {
+     "owner": "art or engine",
+     "slide": 4,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two unequal cement-bag stacks at the site, each tagged with its amount.",
+     "drop": []
+    },
+    {
+     "owner": "animation",
+     "slide": 1,
+     "what": "cover loop: fail: The chain sways, but hook and cable move too, and mid-swing the chain crowds or crosses the headline and dek. [no new clip: other findings are open]",
+     "drop": []
+    },
+    {
+     "owner": "engine",
+     "slide": null,
+     "what": "still open: ✗ Cover motion reviewed",
+     "drop": []
+    }
+   ],
+   "asked": false,
+   "retry": false,
+   "seen": {
+    "01.mp4": "58a1cf0fdd0a661e3b435d3e52975f3a1d5fddf24cb5090e576b2b6c2e8cf292",
+    "02.png": "830f8b82dfe5a2dd6cc9d64d39c684a9c041fada2e5503804d5e290d9032f998",
+    "03.png": "e7cb7ebe343ceda81c4a5ddd9b53193451f86904780e782e23ebe0672a075bdd",
+    "04.png": "8f0999c5e29fb120546891bd89cec722217061b7448016033bf0930306e031e5",
+    "05.png": "fe35380d8157513d2773e5765e6063816d5b71ed4515e6aa68f564ea69fc379b",
+    "06.png": "36f8b671feae5547091f2380ab59a22da73df855d1f993a8e6461b999707080d",
+    "07.png": "632338304c6f9bdfe6170b5d974df6eb00d796101bff6682b47470af8a9bf217",
+    "08.png": "673e286e2b3f64c83895e10d3c77a9b3281cfaa7a5fdbea50f8494dd74f16df2"
+   },
+   "pictures": []
+  }
+ },
+ "bought": []
+}

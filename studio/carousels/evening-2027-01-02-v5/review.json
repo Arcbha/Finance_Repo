@@ -1,0 +1,73 @@
+{
+ "slug": "evening-2027-01-02-v5",
+ "export": "f47438d1396779b6",
+ "defects": [
+  {
+   "slide": 1,
+   "area": "motion",
+   "what": "fail: The chain sways, but hook and cable move too, and mid-swing the chain crowds or crosses the headline and dek."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“SEBI issued observations on the two IPO filings between December 30, 2026, and January 1”: 'Observations' is never explained as meaning clearance, and a date range seems to clash with the line above, which says SEBI cleared both on Friday 1 January."
+  },
+  {
+   "slide": 2,
+   "area": "reader",
+   "what": "“existing shareholders of Shreejikrupa Project face the next step”: I could not tell what the next step is or why it falls on shareholders of only this company, especially under a headline about Royal Chain."
+  },
+  {
+   "slide": 2,
+   "area": "desk",
+   "what": "Explain observations as clearance and replace the unclear 'next step' line."
+  },
+  {
+   "slide": 3,
+   "area": "reader",
+   "what": "“The builder’s split shows who gets paid.”: The slide is about Royal Chain, the jeweller. The builder's split has not appeared yet, and the table below is Royal Chain's, so I had to guess this points to the next slide."
+  },
+  {
+   "slide": 3,
+   "area": "freshness",
+   "what": "two-row data list with labels, large rupee values and thin rules",
+   "fix": "Label the chain's gold and dark lengths directly with the two amounts."
+  },
+  {
+   "slide": 3,
+   "area": "desk",
+   "what": "Remove the builder reference and explain Royal Chain's own split."
+  },
+  {
+   "slide": 4,
+   "area": "reader",
+   "what": "“The jeweller’s debt plan shows what company cash can do.”: No debt plan has been mentioned yet and the slide is about the builder, so this is an unexplained jump that only makes sense after slide 5."
+  },
+  {
+   "slide": 4,
+   "area": "freshness",
+   "what": "two-row data list with labels, large rupee values and thin rules",
+   "fix": "Show two unequal cement-bag stacks at the site, each tagged with its amount."
+  },
+  {
+   "slide": 4,
+   "area": "desk",
+   "what": "Replace the jeweller's debt reference with the builder's own planned use of new-share money."
+  },
+  {
+   "slide": 5,
+   "area": "reader",
+   "what": "“for general corporate purposes”: This is filing jargon, and it does not say what the money would actually be used for."
+  },
+  {
+   "slide": 7,
+   "area": "reader",
+   "what": "“Royal Chain proposes the same venues, but the plan does not set a first trading day.”: 'Venues' has to be decoded as stock exchanges, and it is unclear whether 'the plan' means Royal Chain's alone or both companies'."
+  },
+  {
+   "slide": 7,
+   "area": "repeat",
+   "what": "BSE and NSE listing told on slides [7, 7]: The closing line, that both companies plan to list on the two main exchanges, repeats what the headline and subline on the same slide already said."
+  }
+ ]
+}

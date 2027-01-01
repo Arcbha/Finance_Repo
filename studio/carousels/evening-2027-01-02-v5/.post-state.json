@@ -1,0 +1,141 @@
+{
+ "counts": {
+  "full": 1
+ },
+ "decisions": [
+  {
+   "at": "2027-01-01T16:51:30+00:00",
+   "req": "build-20270101-210122-evening-2027-01-02-v5",
+   "attempt": "53166468537.1",
+   "action": "full",
+   "why": "first review of this post",
+   "slides": []
+  }
+ ],
+ "looks": [
+  {
+   "at": "2027-01-01T16:52:32+00:00",
+   "req": "build-20270101-210122-evening-2027-01-02-v5",
+   "attempt": "53166468537.1",
+   "action": "full",
+   "slides": [],
+   "engine": "694c9c8d68bd",
+   "files": {
+    "01.mp4": "58a1cf0fdd0a661e3b435d3e52975f3a1d5fddf24cb5090e576b2b6c2e8cf292",
+    "02.png": "830f8b82dfe5a2dd6cc9d64d39c684a9c041fada2e5503804d5e290d9032f998",
+    "03.png": "e7cb7ebe343ceda81c4a5ddd9b53193451f86904780e782e23ebe0672a075bdd",
+    "04.png": "8f0999c5e29fb120546891bd89cec722217061b7448016033bf0930306e031e5",
+    "05.png": "fe35380d8157513d2773e5765e6063816d5b71ed4515e6aa68f564ea69fc379b",
+    "06.png": "36f8b671feae5547091f2380ab59a22da73df855d1f993a8e6461b999707080d",
+    "07.png": "632338304c6f9bdfe6170b5d974df6eb00d796101bff6682b47470af8a9bf217",
+    "08.png": "673e286e2b3f64c83895e10d3c77a9b3281cfaa7a5fdbea50f8494dd74f16df2"
+   },
+   "blocking": [
+    {
+     "id": "s7-copy-repeat",
+     "slide": 7,
+     "what": "BSE and NSE listing is told twice (slides [7, 7]): remove it here and say something new from the slide's facts"
+    },
+    {
+     "id": "s2-copy-desk",
+     "slide": 2,
+     "what": "desk: Explain observations as clearance and replace the unclear 'next step' line."
+    },
+    {
+     "id": "s3-copy-desk",
+     "slide": 3,
+     "what": "desk: Remove the builder reference and explain Royal Chain's own split."
+    },
+    {
+     "id": "s4-copy-desk",
+     "slide": 4,
+     "what": "desk: Replace the jeweller's debt reference with the builder's own planned use of new-share money."
+    },
+    {
+     "id": "s3-art or engine-seen-in-recent-posts",
+     "slide": 3,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Label the chain's gold and dark lengths directly with the two amounts."
+    },
+    {
+     "id": "s4-art or engine-seen-in-recent-posts",
+     "slide": 4,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two unequal cement-bag stacks at the site, each tagged with its amount."
+    },
+    {
+     "id": "s1-animation-cover-loop",
+     "slide": 1,
+     "what": "cover loop: fail: The chain sways, but hook and cable move too, and mid-swing the chain crowds or crosses the headline and dek."
+    }
+   ],
+   "asked": [
+    [
+     2,
+     "SEBI issued observations on the two IPO filings between December 30, 2026, and January 1"
+    ],
+    [
+     2,
+     "existing shareholders of Shreejikrupa Project face the next step"
+    ],
+    [
+     3,
+     "The builder’s split shows who gets paid."
+    ],
+    [
+     4,
+     "The jeweller’s debt plan shows what company cash can do."
+    ],
+    [
+     5,
+     "for general corporate purposes"
+    ],
+    [
+     7,
+     "Royal Chain proposes the same venues, but the plan does not set a first trading day."
+    ]
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "at": "2027-01-01T16:53:39+00:00",
+   "req": "build-20270101-210122-evening-2027-01-02-v5",
+   "attempt": "53166468537.1",
+   "stage": "review",
+   "fixed": [
+    "slide 2: copy rewritten in the review's own words",
+    "slide 3: dek rewritten in the review's own words",
+    "slide 4: dek rewritten in the review's own words",
+    "slide 5: copy rewritten in the review's own words",
+    "slide 7: dek, copy rewritten in the review's own words"
+   ],
+   "open": [
+    {
+     "id": "s3-art or engine-seen-in-recent-posts",
+     "slide": 3,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Label the chain's gold and dark lengths directly with the two amounts."
+    },
+    {
+     "id": "s4-art or engine-seen-in-recent-posts",
+     "slide": 4,
+     "what": "seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two unequal cement-bag stacks at the site, each tagged with its amount."
+    },
+    {
+     "id": "s1-animation-cover-loop",
+     "slide": 1,
+     "what": "cover loop: fail: The chain sways, but hook and cable move too, and mid-swing the chain crowds or crosses the headline and dek. [no new clip: other findings are open]"
+    }
+   ],
+   "asked": false,
+   "files": {
+    "01.mp4": "58a1cf0fdd0a661e3b435d3e52975f3a1d5fddf24cb5090e576b2b6c2e8cf292",
+    "02.png": "fa763f8e77156102b45ecc81b2f95739c8c42ebc53c3c0ae842680af6540a78e",
+    "03.png": "bd03a1289f035c631c244978f6f0ccfebf14ee958d2aacf4d802e39437077c11",
+    "04.png": "4d134450ccb8d9ee0330867e1b08ace10ace93a0daa2f68df08b7b8cb4f7b28a",
+    "05.png": "30d2b7222f1f444ddbe8710cb09f6e4b0c2d7596421a6ea36e8f5b2bba5089e5",
+    "06.png": "36f8b671feae5547091f2380ab59a22da73df855d1f993a8e6461b999707080d",
+    "07.png": "9984f901927e2eafb4320d98c9b0373cf88edf3d1f858e95db40917180c16220",
+    "08.png": "673e286e2b3f64c83895e10d3c77a9b3281cfaa7a5fdbea50f8494dd74f16df2"
+   }
+  }
+ ]
+}

@@ -1086,6 +1086,121 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2027-01-02-v5",
+   "kind": "carousel",
+   "title": "SEBI clears two IPOs seeking ₹1,500 crore",
+   "theme": "",
+   "audit": "FAIL",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2027-01-02-v5/01.mp4",
+     "poster": "studio/previews/carousels/evening-2027-01-02-v5/01.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v5/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v5/02.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v5/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v5/03.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v5/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v5/04.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v5/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v5/05.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v5/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v5/06.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v5/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v5/07.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v5/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-02-v5/08.jpg",
+     "full": "studio/carousels/evening-2027-01-02-v5/out/08.png"
+    }
+   ],
+   "caption": "An IPO can sell new shares and old ones, but the money goes to different places.",
+   "rendered": "2027-01-01T16:53:39Z",
+   "created": "2027-01-01T16:38:30Z",
+   "postDate": "2027-01-02",
+   "coverOptions": {
+    "poster": "evening-2027-01-02-v5-cover",
+    "chosen": "a",
+    "why": "The hook and chain join both companies in one quick read. The open left side keeps the words clear, and the swaying chain is one large, simple movement. Option c is witty, but hands and a wrapped chain are harder to render and film cleanly.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The gold lift",
+      "idea": "A builder's crane hook lifts a giant gold chain. One picture joins the jewellery maker and the infrastructure builder, and the lift says their plans can go ahead.",
+      "beats": "The eye lands on the oversized gold chain, climbs to the steel hook, then reads the claim on the open left side.",
+      "src": "studio/posters/evening-2027-01-02-v5-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The dressed-up hard hat",
+      "idea": "Two hands hold out a white builder's helmet wearing a heavy gold chain. The builder and the jeweller arrive together, ready to be offered to the public.",
+      "beats": "The odd pairing of helmet and gold stops the thumb, the offering hands suggest a share sale, and the claim below explains it.",
+      "src": "studio/posters/evening-2027-01-02-v5-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "Refused: Cover motion reviewed",
+    "art or engine: slide 3: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Label the chain's gold and dark lengths directly with the two amounts.",
+    "art or engine: slide 4: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two unequal cement-bag stacks at the site, each tagged with its am",
+    "animation: slide 1: cover loop: fail: The chain sways, but hook and cable move too, and mid-swing the chain crowds or crosses the headline and dek. [no new clip: other findings are open]",
+    "engine: still open: ✗ Cover motion reviewed"
+   ],
+   "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+     "main"
+    ],
+    "by_account": {
+     "main": {
+      "session_pct": 2.0,
+      "weekly_pct": 0.0,
+      "minutes": 2.0
+     }
+    },
+    "tokens": {
+     "input": 6,
+     "output": 15011,
+     "cache_read": 0,
+     "cache_write": 35756,
+     "total": 50773
+    },
+    "minutes": 2.0,
+    "failovers": 0,
+    "finished": "2027-01-01T16:52:25+00:00",
+    "kind": "evening"
+   }
+  },
+  {
    "slug": "evening-2027-01-02-v4",
    "kind": "carousel",
    "title": "IRCON International lands ₹469 crore metro share",

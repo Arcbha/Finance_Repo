@@ -1,0 +1,164 @@
+{
+  "export": "f47438d1396779b60843107a0796835f81b329ec937886c1ba7b67eee3837efa",
+  "reader": "sonnet",
+  "at": "2027-01-01T16:52:28+00:00",
+  "what": "SEBI, in observations issued between 30 December 2026 and 1 January, cleared two IPOs worth ₹1,500 crore in total: ₹1,000 crore for jeweller Royal Chain and ₹500 crore for builder Shreejikrupa Project.",
+  "why": "The slides do not say why SEBI cleared them; they only explain that the new-share money goes to the companies (Royal Chain plans to repay some debts with part of it) and the rest of each IPO goes to owners who are selling.",
+  "soWhat": "I may be able to buy shares in either company on BSE and NSE later, with no trading date set yet, and should note that ₹150 crore and ₹90 crore of the two IPOs go to selling owners, not into the businesses.",
+  "confusions": [
+    {
+      "slide": 2,
+      "line": "SEBI issued observations on the two IPO filings between December 30, 2026, and January 1",
+      "why": "'Observations' is never explained as meaning clearance, and a date range seems to clash with the line above, which says SEBI cleared both on Friday 1 January."
+    },
+    {
+      "slide": 2,
+      "line": "existing shareholders of Shreejikrupa Project face the next step",
+      "why": "I could not tell what the next step is or why it falls on shareholders of only this company, especially under a headline about Royal Chain."
+    },
+    {
+      "slide": 3,
+      "line": "The builder’s split shows who gets paid.",
+      "why": "The slide is about Royal Chain, the jeweller. The builder's split has not appeared yet, and the table below is Royal Chain's, so I had to guess this points to the next slide."
+    },
+    {
+      "slide": 4,
+      "line": "The jeweller’s debt plan shows what company cash can do.",
+      "why": "No debt plan has been mentioned yet and the slide is about the builder, so this is an unexplained jump that only makes sense after slide 5."
+    },
+    {
+      "slide": 5,
+      "line": "for general corporate purposes",
+      "why": "This is filing jargon, and it does not say what the money would actually be used for."
+    },
+    {
+      "slide": 7,
+      "line": "Royal Chain proposes the same venues, but the plan does not set a first trading day.",
+      "why": "'Venues' has to be decoded as stock exchanges, and it is unclear whether 'the plan' means Royal Chain's alone or both companies'."
+    }
+  ],
+  "repeats": [
+    {
+      "slides": [
+        7,
+        7
+      ],
+      "figure": "BSE and NSE listing",
+      "why": "The closing line, that both companies plan to list on the two main exchanges, repeats what the headline and subline on the same slide already said."
+    }
+  ],
+  "score": 3,
+  "freshness": {
+    "elements": [
+      "giant gold chain swaying from a crane hook, filling the cover beside a stacked headline",
+      "headline and text over a foot photo band of a stone office entrance",
+      "gold chain with a darkened section on a jeweller's counter, top band",
+      "two-row data list with labels, large rupee values and thin rules",
+      "headline and text over a foot photo band",
+      "unfinished building with scaffolding and tower crane, foot band",
+      "photo band across the top over the headline",
+      "jewellery showroom with display counters, top band",
+      "modern glass office block with palms and water, top band",
+      "tower exchange building street photo, top band"
+    ],
+    "resting_hits": [
+      {
+        "slide": 3,
+        "element": "two-row data list with labels, large rupee values and thin rules",
+        "instead": "Label the chain's gold and dark lengths directly with the two amounts."
+      },
+      {
+        "slide": 4,
+        "element": "two-row data list with labels, large rupee values and thin rules",
+        "instead": "Show two unequal cement-bag stacks at the site, each tagged with its amount."
+      }
+    ],
+    "verdict": "FAIL",
+    "why": "Slides 3 and 4 reuse the resting two-row rupee list."
+  },
+  "desk": {
+    "figures": [],
+    "fixes": [
+      {
+        "slide": 2,
+        "change": "Explain observations as clearance and replace the unclear 'next step' line.",
+        "set": {
+          "body": [
+            "SEBI's comments, issued December 30, 2026 to January 1, are its clearance. Existing shareholders of Shreejikrupa Project also plan to sell shares."
+          ]
+        }
+      },
+      {
+        "slide": 3,
+        "change": "Remove the builder reference and explain Royal Chain's own split.",
+        "set": {
+          "dek": "New shares bring cash into Royal Chain. Cash from shares its owners sell goes to them."
+        }
+      },
+      {
+        "slide": 4,
+        "change": "Replace the jeweller's debt reference with the builder's own planned use of new-share money.",
+        "set": {
+          "dek": "Its new-share money would buy equipment and scaffolding. Some would also cover running costs and company needs."
+        }
+      }
+    ],
+    "clearer": [
+      {
+        "slide": 5,
+        "set": {
+          "body": [
+            "Royal Chain would also use some new-share money for general company needs."
+          ]
+        }
+      },
+      {
+        "slide": 7,
+        "set": {
+          "dek": "Royal Chain proposes the same two stock exchanges for its shares.",
+          "body": [
+            "Listing means investors can buy and sell the shares there once trading starts."
+          ]
+        }
+      }
+    ],
+    "slide3": "A gold chain with one darkened section lies on a jeweller's counter, and every line below reads in full.",
+    "rule": "I checked one clear idea per slide hardest; slides 3 and 4 broke it by pointing across companies.",
+    "voice": "PASS",
+    "verdict": "FIX",
+    "why": "Figures and dates hold, but slides 2, 3 and 4 carry confusing lines."
+  },
+  "motion": {
+    "review": "fail: The chain sways, but hook and cable move too, and mid-swing the chain crowds or crosses the headline and dek."
+  },
+  "files": {
+    "01.mp4": "58a1cf0fdd0a661e3b435d3e52975f3a1d5fddf24cb5090e576b2b6c2e8cf292",
+    "02.png": "830f8b82dfe5a2dd6cc9d64d39c684a9c041fada2e5503804d5e290d9032f998",
+    "03.png": "e7cb7ebe343ceda81c4a5ddd9b53193451f86904780e782e23ebe0672a075bdd",
+    "04.png": "8f0999c5e29fb120546891bd89cec722217061b7448016033bf0930306e031e5",
+    "05.png": "fe35380d8157513d2773e5765e6063816d5b71ed4515e6aa68f564ea69fc379b",
+    "06.png": "36f8b671feae5547091f2380ab59a22da73df855d1f993a8e6461b999707080d",
+    "07.png": "632338304c6f9bdfe6170b5d974df6eb00d796101bff6682b47470af8a9bf217",
+    "08.png": "673e286e2b3f64c83895e10d3c77a9b3281cfaa7a5fdbea50f8494dd74f16df2"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "472fcb47cdea9e7e",
+    "3": "7bbd9c735ea56da1",
+    "4": "d3a5dcba8fc2941a",
+    "5": "932c8c3ba5f48a85",
+    "6": "68376b94c5df6a45",
+    "7": "8c7c7d8bdd98de67",
+    "8": "ae1bb2e2867bc25f"
+  },
+  "facts": {
+    "F01": "e8088214c9604385",
+    "F02": "482723598cc40c88",
+    "F03": "ebe2914ce2a39762",
+    "F05": "97e12b1405c3a0c6",
+    "F07": "22e5f7957293094c",
+    "F08": "a47514565f538558"
+  },
+  "cover": "a22d86a52a69753f",
+  "rules": 1
+}

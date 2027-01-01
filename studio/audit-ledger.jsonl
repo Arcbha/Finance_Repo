@@ -1731,3 +1731,8 @@
 {"at": "2027-01-01T16:27:06Z", "kind": "carousel", "slug": "evening-2027-01-02-v4", "run": 2, "verdict": "FAIL", "spec": "d5f06897f731", "fails": []}
 {"at": "2027-01-01T16:29:14Z", "kind": "carousel", "slug": "evening-2027-01-02-v4", "run": 3, "verdict": "FAIL", "spec": "370ddc564e45", "fails": []}
 {"at": "2027-01-01T16:30:47Z", "kind": "carousel", "slug": "evening-2027-01-02-v4", "run": 4, "verdict": "FAIL", "spec": "a9c7cbd8c2d9", "fails": []}
+{"at": "2027-01-01T16:46:01Z", "kind": "poster", "slug": "evening-2027-01-02-v5-cover", "run": 1, "verdict": "PASS", "spec": "fc4a7ac0ae4c", "fails": []}
+{"at": "2027-01-01T16:49:32Z", "kind": "carousel", "slug": "evening-2027-01-02-v5", "run": 1, "verdict": "FAIL", "spec": "2ed0e183b133", "fails": []}
+{"at": "2027-01-01T16:50:21Z", "kind": "loop", "slug": "evening-2027-01-02-v5-cover", "run": 1, "verdict": "PASS", "spec": "fc4a7ac0ae4c", "fails": []}
+{"at": "2027-01-01T16:51:23Z", "kind": "carousel", "slug": "evening-2027-01-02-v5", "run": 2, "verdict": "FAIL", "spec": "f0a233082363", "fails": []}
+{"at": "2027-01-01T16:53:35Z", "kind": "carousel", "slug": "evening-2027-01-02-v5", "run": 3, "verdict": "FAIL", "spec": "230b305ed6cd", "fails": [{"gate": "Cover motion reviewed", "got": "fail: The chain sways, but hook and cable move too, and mid-swing the chain crowds or crosses the headline and dek.", "want": "the reviewer looked at loop-strip.jpg at phone size and wrote poster.json motion.review \"pass: <what moves>\" — the named action reads, no hole, no half-object left behind, no moving ground (E-090)"}]}

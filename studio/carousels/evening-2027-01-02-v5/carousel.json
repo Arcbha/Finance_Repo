@@ -1,0 +1,490 @@
+{
+ "slug": "evening-2027-01-02-v5",
+ "slides": [
+  {
+   "type": "cover",
+   "component": "HOOK",
+   "cite": "F01",
+   "dek": "Jeweller Royal Chain and builder Shreejikrupa Project can go ahead with share sales.",
+   "picture": {
+    "subject": "Gold chains and construction scaffolding",
+    "kind": "literal",
+    "why": "Shows what the two businesses do without using labels."
+   },
+   "title": "SEBI clears two IPOs seeking ₹1,500 crore",
+   "sub": "Jeweller Royal Chain and builder Shreejikrupa Project can go ahead with share sales.",
+   "fact": "F01 | SEBI cleared Royal Chain Ltd and Shreejikrupa Project to proceed with IPOs seeking to raise a combined ₹1,500 crore, per a regulator website update on Friday 1 January 2027. | Retail investors tracking upcoming IPOs | S01 | — | OK · values 01 1 2027 ₹1,500",
+   "layout": "full-bleed-caption",
+   "medium": "photo",
+   "palette": {
+    "ground": "#CFE8B4",
+    "accent": "#E3A72F"
+   },
+   "poster": "evening-2027-01-02-v5-cover",
+   "chromeColors": {
+    "wm": "#14231B",
+    "brand": "#14231B",
+    "swipe": "#14231B",
+    "wmBg": "#CFE8B4",
+    "swipeBg": "#CFE8B4"
+   },
+   "chromeBy": "engine-pixels",
+   "clip": {
+    "src": "studio/posters/evening-2027-01-02-v5-cover/loop.mp4"
+   }
+  },
+  {
+   "type": "clip",
+   "component": "LOCK-IN",
+   "cite": "F01",
+   "who": "existing shareholders of Shreejikrupa Project",
+   "dek": "SEBI cleared two IPO plans worth ₹1,500 crore in total on Friday 1 January 2027.",
+   "block": "para",
+   "copy": [
+    "SEBI's comments, issued December 30, 2026 to January 1, are its clearance. Existing shareholders of Shreejikrupa Project also plan to sell shares."
+   ],
+   "picture": {
+    "subject": "A regulator's office building entrance in Mumbai, no signage readable",
+    "kind": "place",
+    "why": "The clearance came from the regulator; the place marks who said yes.",
+    "medium": "clean editorial photograph, muted tones"
+   },
+   "heading": "Royal Chain can proceed with its IPO",
+   "fact": "F01 | SEBI cleared Royal Chain Ltd and Shreejikrupa Project to proceed with IPOs seeking to raise a combined ₹1,500 crore, per a regulator website update on Friday 1 January 2027. | Retail investors tracking upcoming IPOs | S01 | — | OK · values 01 1 2027 ₹1,500 30 2026",
+   "slot": "data",
+   "kind": "number",
+   "openLine": "The jewellery maker’s offer shows why not all the money goes to the business.",
+   "pays": "Gives the combined amount the cleared offers seek.",
+   "artFact": "Finished gold chains at a jewellery factory: Keeps the proposed fundraising tied to the business seeking it.",
+   "layout": "statement",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "Royal Chain can proceed with its IPO"
+   },
+   "blockFixed": true,
+   "kicker": "IPO clearance",
+   "art": "Modern Indian regulator office entrance in Mumbai seen from the street, glass doors and stone steps, warm morning light, shallow depth of field, no signs. No readable text, no numbers, no names, no logos.",
+   "motif": "approval stamp",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#F8FAF6",
+    "accent": "#7A1458"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v5/assets/seedream/evening-2027-01-02-v5-s2.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v5/build/slide-2.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#14231B",
+    "brand": "#7A1458",
+    "swipe": "#43544A",
+    "wmBg": "#F8FAF6",
+    "swipeBg": "#F8FAF6"
+   },
+   "chromeBy": "engine-pixels",
+   "whoTold": true
+  },
+  {
+   "type": "clip",
+   "component": "REHOOK 1",
+   "cite": "F02",
+   "who": "existing shareholders of Shreejikrupa Project",
+   "whoTold": true,
+   "dek": "New shares bring cash into Royal Chain. Cash from shares its owners sell goes to them.",
+   "block": "rows",
+   "rows": [
+    {
+     "name": "New shares in Royal Chain's IPO",
+     "value": "₹850 crore",
+     "change": "company cash"
+    },
+    {
+     "name": "Shares sold by Royal Chain's owners",
+     "value": "₹150 crore",
+     "change": "paid to sellers"
+    }
+   ],
+   "picture": {
+    "subject": "Stacked gold bangles and chains in a jewellery workshop tray",
+    "kind": "product",
+    "why": "Royal Chain is a jewellery maker; the pieces are the product its IPO is about.",
+    "medium": "warm-toned macro photograph"
+   },
+   "heading": "Royal Chain plans new and existing shares",
+   "fact": "F02 | Royal Chain Ltd's proposed IPO comprises a fresh issue of equity shares worth up to ₹850 crore and an offer for sale of shares worth up to ₹150 crore by its promoters and existing investors. | Retail investors considering the Royal Chain IPO | S01 | — | OK · values 01 02 1 2 ₹150 ₹850 2013",
+   "slot": "signature-follow",
+   "follow": "Follow The Rupee Magazine to see where IPO money goes.",
+   "line": "Follow The Rupee Magazine",
+   "kind": "chart",
+   "openLine": "The builder’s split shows who gets paid.",
+   "pays": "Shows how the jeweller’s proposed sale divides between new shares and existing shares.",
+   "artFact": "A gold chain branching into two strands: Makes the split between the two parts of the offer easy to spot.",
+   "textOn": "plate",
+   "layout": "split-horizontal",
+   "medium": "3d",
+   "lockedCopy": {
+    "heading": "Royal Chain plans new and existing shares",
+    "dek": "New shares bring cash into Royal Chain. Cash from shares its owners sell goes to them."
+   },
+   "blockFixed": true,
+   "kicker": "Royal Chain shares",
+   "art": "Close view of The giant gold chain: The chain lies stretched flat: a long run of bright new links joins a short run of older, darker links. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Close-up of gold bangles and chains on a dark velvet tray in a Mumbai jewellery workshop, hands of a craftsman blurred in background, warm tungsten light, shallow depth of field. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
+   "motif": "gold links",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#E6F3D3",
+    "accent": "#1F6B3A"
+   },
+   "coverEcho": {
+    "element": "The giant gold chain",
+    "cover": "Illustration of a steel crane hook holding a giant gold chain necklace against a pistachio green background",
+    "s3": "The chain lies stretched flat: a long run of bright new links joins a short run of older, darker links",
+    "context": "Royal Chain plans new and existing shares"
+   },
+   "followCarrier": "The giant gold chain: The chain lies stretched flat: a long run of bright new links joins a short run of older, darker links",
+   "artRefs": [
+    "studio/posters/evening-2027-01-02-v5-cover/assets/seedream/option-a.png"
+   ],
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v5/assets/seedream/evening-2027-01-02-v5-s3.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v5/build/slide-3.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#14231B",
+    "brand": "#1F6B3A",
+    "swipe": "#43544A",
+    "wmBg": "#E6F3D3",
+    "swipeBg": "#E6F3D3"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 1",
+   "cite": "F05",
+   "who": "existing shareholders of Shreejikrupa Project",
+   "whoTold": true,
+   "dek": "Its new-share money would buy equipment and scaffolding. Some would also cover running costs and company needs.",
+   "block": "rows",
+   "picture": {
+    "subject": "A hospital building under construction with scaffolding and a crane",
+    "kind": "place",
+    "why": "Shreejikrupa Project builds hospitals, schools and offices; the site is its work.",
+    "medium": "documentary photograph"
+   },
+   "heading": "Shreejikrupa Project plans a ₹500 crore IPO",
+   "fact": "F05 | Shreejikrupa Project's ₹500-crore IPO comprises a fresh issue of shares worth up to ₹410 crore and an offer for sale worth up to ₹90 crore by existing shareholders. | Retail investors considering the Shreejikrupa Project IPO | S01 | — | OK · values 01 05 1 5 ₹410 ₹500 ₹90",
+   "kind": "steps",
+   "openLine": "The jeweller’s debt plan shows what company cash can do.",
+   "pays": "Identifies who receives the money from each part of the builder’s offer.",
+   "artFact": "Scaffolding at a building under construction: Shows the kind of work the infrastructure company does.",
+   "layout": "stack-top-left",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "Shreejikrupa Project plans a ₹500 crore IPO",
+    "dek": "Its new-share money would buy equipment and scaffolding. Some would also cover running costs and company needs."
+   },
+   "blockFixed": true,
+   "kicker": "Shreejikrupa Project shares",
+   "rows": [
+    {
+     "name": "New shares in the IPO",
+     "value": "₹410 crore",
+     "change": "company cash"
+    },
+    {
+     "name": "Shares sold by owners",
+     "value": "₹90 crore",
+     "change": "paid to sellers"
+    }
+   ],
+   "art": "Mid-rise hospital wing under construction in an Indian city, scaffolding and a tower crane against a pale sky, workers small in frame, afternoon light, no signs. No readable text, no numbers, no names, no logos.",
+   "motif": "scaffold beams",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#E9EDF0",
+    "accent": "#7A1458"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v5/assets/seedream/evening-2027-01-02-v5-s4.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v5/build/slide-4.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#14231B",
+    "brand": "#7A1458",
+    "swipe": "#43544A",
+    "wmBg": "#E9EDF0",
+    "swipeBg": "#E9EDF0"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F03",
+   "who": "existing shareholders of Shreejikrupa Project",
+   "whoTold": true,
+   "dek": "Cash from new shares would cover some or all of certain debts and interest already owed.",
+   "block": "para",
+   "copy": [
+    "Royal Chain would also use some new-share money for general company needs."
+   ],
+   "picture": {
+    "subject": "A jewellery showroom counter with gold rings on display",
+    "kind": "place",
+    "why": "Royal Chain makes jewellery; the store is where its sales and borrowings sit.",
+    "medium": "interior photograph"
+   },
+   "heading": "Royal Chain plans to repay borrowings",
+   "fact": "F03 | Royal Chain Ltd will use proceeds from its fresh issue to repay or prepay, in full or in part, certain outstanding borrowings and accrued interest, and for general corporate purposes. | Retail investors considering the Royal Chain IPO | S01 | — | OK · values 01 03 1 3",
+   "kind": "sentence",
+   "openLine": "The builder’s past results show what it earned before its offer.",
+   "pays": "Explains how the jeweller could use its share proceeds to lower interest costs.",
+   "artFact": "Jewellery-making equipment on a factory floor: Shows the operating business behind the planned debt repayment.",
+   "layout": "full-bleed-caption",
+   "medium": "photo",
+   "lockedCopy": {
+    "heading": "Royal Chain plans to repay borrowings",
+    "dek": "Cash from new shares would cover some or all of certain debts and interest already owed."
+   },
+   "blockFixed": true,
+   "kicker": "Debt repayment plan",
+   "art": "Interior of a jewellery showroom in India, glass counter with gold rings and necklaces, warm spotlights, clean modern wood and glass, no signs. No readable text, no numbers, no names, no logos.",
+   "motif": "ledger lines",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#F8FAF6",
+    "accent": "#1F6B3A"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v5/assets/seedream/evening-2027-01-02-v5-s5.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v5/build/slide-5.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#14231B",
+    "brand": "#1F6B3A",
+    "swipe": "#43544A",
+    "wmBg": "#F8FAF6",
+    "swipeBg": "#F8FAF6"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "BODY 2",
+   "cite": "F07",
+   "who": "existing shareholders of Shreejikrupa Project",
+   "whoTold": true,
+   "dek": "In FY26, the builder brought in ₹1,385 crore from operations.",
+   "block": "para",
+   "copy": [
+    "Revenue is what the business brought in; profit is what remained after costs."
+   ],
+   "picture": {
+    "subject": "A finished office building with glass façade and landscaped forecourt",
+    "kind": "place",
+    "why": "Shreejikrupa Project's revenue comes from building offices, hospitals and schools.",
+    "medium": "architectural photograph"
+   },
+   "heading": "Shreejikrupa Project earned ₹79.34 crore in profit",
+   "fact": "F07 | Shreejikrupa Project's revenue from operations stood at ₹1,385 crore, while its profit came in at ₹79.34 crore in FY26. | Investors reviewing Shreejikrupa Project's financials | S01 | — | OK · values 01 07 1 26 7 ₹1,385 ₹79.34",
+   "kind": "data-art",
+   "pays": "Pairs the builder’s actual earnings with its revenue for the same year.",
+   "artFact": "A completed office building: Shows one kind of project behind the builder’s operating results.",
+   "layout": "corner-stack",
+   "medium": "engraving",
+   "lockedCopy": {
+    "heading": "Shreejikrupa Project earned ₹79.34 crore in profit",
+    "dek": "In FY26, the builder brought in ₹1,385 crore from operations."
+   },
+   "blockFixed": true,
+   "kicker": "Shreejikrupa Project financials",
+   "art": "Completed glass-facade office building in an Indian city, landscaped forecourt with palms, early evening light, low angle, no signs. No readable text, no numbers, no names, no logos.",
+   "motif": "blueprint grid",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#E6F3D3",
+    "accent": "#1F6B3A"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v5/assets/seedream/evening-2027-01-02-v5-s6.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v5/build/slide-6.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#14231B",
+    "brand": "#1F6B3A",
+    "swipe": "#14231B",
+    "wmBg": "#E6F3D3",
+    "swipeBg": "#E6F3D3"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "clip",
+   "component": "CLOSING",
+   "cite": "F08",
+   "who": "existing shareholders of Shreejikrupa Project",
+   "whoTold": true,
+   "dek": "Royal Chain proposes the same two stock exchanges for its shares.",
+   "block": "para",
+   "copy": [
+    "Listing means investors can buy and sell the shares there once trading starts."
+   ],
+   "picture": {
+    "subject": "The Bombay Stock Exchange building tower on Dalal Street",
+    "kind": "place",
+    "why": "The exchange building is one of the two venues both companies propose.",
+    "medium": "street-level photograph"
+   },
+   "heading": "Shreejikrupa Project proposes listing on BSE and NSE",
+   "fact": "F08 | The equity shares of both companies are proposed to be listed on the BSE and NSE. | Retail investors planning to trade the two IPOs | S01 | — | OK · values 01 08 1 8",
+   "kind": "photo",
+   "pays": "Separates the proposed trading venues from the dates investors still need.",
+   "artFact": "The Bombay Stock Exchange building without visible signage: Shows one of the proposed venues without implying trading has begun.",
+   "layout": "map-callouts",
+   "medium": "collage",
+   "lockedCopy": {
+    "heading": "Shreejikrupa Project proposes listing on BSE and NSE",
+    "dek": "Royal Chain proposes the same two stock exchanges for its shares."
+   },
+   "blockFixed": true,
+   "kicker": "Listing venues",
+   "art": "The BSE tower on Dalal Street in Mumbai seen from the street at golden hour, Phiroze Jeejeebhoy Towers rising above street activity, warm light, no readable signs. No readable text, no numbers, no names, no logos.",
+   "motif": "trading bell",
+   "builtBy": "slide_build",
+   "palette": {
+    "ground": "#E9EDF0",
+    "accent": "#7A1458"
+   },
+   "seedreamAssets": [
+    "studio/carousels/evening-2027-01-02-v5/assets/seedream/evening-2027-01-02-v5-s7.png"
+   ],
+   "src": "studio/carousels/evening-2027-01-02-v5/build/slide-7.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#14231B",
+    "brand": "#7A1458",
+    "swipe": "#43544A",
+    "wmBg": "#E9EDF0",
+    "swipeBg": "#E9EDF0"
+   },
+   "chromeBy": "engine-pixels"
+  },
+  {
+   "type": "end",
+   "line": "Follow The Rupee Magazine for IPO terms as they come out.",
+   "component": "CTA",
+   "cite": "F08",
+   "who": "existing shareholders of Shreejikrupa Project",
+   "whoTold": true,
+   "dek": "You’ll see which IPO details matter before shares start trading.",
+   "picture": {
+    "subject": "An exchange trading screen with unreadable lettering",
+    "kind": "market",
+    "why": "Connects the follow slide to where the shares may eventually trade."
+   },
+   "heading": "Royal Chain proposes exchange trading",
+   "fact": "F08 | The equity shares of both companies are proposed to be listed on the BSE and NSE. | Retail investors planning to trade the two IPOs | S01 | — | OK · values 01 08 1 8",
+   "follow": true,
+   "cta": "You’ll see which IPO details matter before shares start trading.",
+   "layout": "centered-poster",
+   "medium": "chart",
+   "palette": {
+    "ground": "#E6F3D3",
+    "accent": "#7A1458"
+   },
+   "src": "studio/carousels/evening-2027-01-02-v5/build/slide-8.png",
+   "frame": 0,
+   "chromeColors": {
+    "wm": "#14231B",
+    "brand": "#7A1458",
+    "swipe": "#14231B",
+    "wmBg": "#E6F3D3",
+    "swipeBg": "#E6F3D3"
+   },
+   "chromeBy": "engine-pixels"
+  }
+ ],
+ "structure": {
+  "HOOK": 1,
+  "LOCK-IN": 2,
+  "BODY 1": [
+   4
+  ],
+  "REHOOK 1": 3,
+  "BODY 2": [
+   5,
+   6
+  ],
+  "CLOSING": 7,
+  "CTA": 8
+ },
+ "postDate": "2027-01-02",
+ "edition": "explained",
+ "lens": "sector",
+ "shape": "case-file",
+ "shapeWhy": "The cover asks how much the plans cover, then the clues show who gets paid and what the money can change.",
+ "insight": {
+  "line": "New shares bring cash into the business.",
+  "slide": 3
+ },
+ "screenshot": {
+  "slide": 4,
+  "why": "It names the builder and shows which part of the offer pays the company and which pays existing owners."
+ },
+ "dinnerNumber": {
+  "text": "₹1,500 crore",
+  "slide": 2,
+  "cite": "F01"
+ },
+ "rupeeMaths": {
+  "text": "If fully sold, new shares bring the company ₹850 crore.",
+  "slide": 3,
+  "cite": "F02"
+ },
+ "practical": {
+  "companies": [
+   "Royal Chain Ltd",
+   "Shreejikrupa Project"
+  ],
+  "effectSlide": 5
+ },
+ "caption": "An IPO can sell new shares and old ones, but the money goes to different places.",
+ "picks": [
+  {
+   "key": "F01",
+   "why": "The clearance shows which IPO plans can proceed and how much they seek."
+  },
+  {
+   "key": "F02",
+   "why": "The split shows how much of the proposed sale can fund the jeweller."
+  },
+  {
+   "key": "F05",
+   "why": "The split separates money for the builder from money for existing owners."
+  },
+  {
+   "key": "F03",
+   "why": "Repaying borrowings can reduce future interest costs."
+  },
+  {
+   "key": "F07",
+   "why": "Past revenue and profit give you a baseline before the offer opens."
+  },
+  {
+   "key": "F08",
+   "why": "The proposed exchanges tell you where the shares could eventually trade."
+  }
+ ],
+ "plannedBy": "editorial-coordinator",
+ "engineFields": true,
+ "artShelf": {
+  "bookmark": "none",
+  "why": "No offered picture shows a jewellery maker and a builder together, and several carry their own lettering. A new picture in the editor's flat illustration language tells this news directly."
+ }
+}

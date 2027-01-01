@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The gold lift",
+   "idea": "A builder's crane hook lifts a giant gold chain. One picture joins the jewellery maker and the infrastructure builder, and the lift says their plans can go ahead.",
+   "beats": "The eye lands on the oversized gold chain, climbs to the steel hook, then reads the claim on the open left side.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-02-v5-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-02-v5-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The dressed-up hard hat",
+   "idea": "Two hands hold out a white builder's helmet wearing a heavy gold chain. The builder and the jeweller arrive together, ready to be offered to the public.",
+   "beats": "The odd pairing of helmet and gold stops the thumb, the offering hands suggest a share sale, and the claim below explains it.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-02-v5-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-02-v5-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The hook and chain join both companies in one quick read. The open left side keeps the words clear, and the swaying chain is one large, simple movement. Option c is witty, but hands and a wrapped chain are harder to render and film cleanly."
+}

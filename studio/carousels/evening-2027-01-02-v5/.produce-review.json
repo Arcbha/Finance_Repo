@@ -1,0 +1,27 @@
+{
+  "step": "review",
+  "status": "failed",
+  "problems": [
+    "art or engine: slide 3: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Label the chain's gold and dark lengths directly with the two amounts.",
+    "art or engine: slide 4: seen in recent posts: do not show two-row data list with labels, large rupee values and thin rules; show Show two unequal cement-bag stacks at the site, each tagged with its amount.",
+    "animation: slide 1: cover loop: fail: The chain sways, but hook and cable move too, and mid-swing the chain crowds or crosses the headline and dek. [no new clip: other findings are open]",
+    "engine: still open: ✗ Cover motion reviewed"
+  ],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 62.2,
+      "rc": 1
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v5/audit.txt": "13067645da0e0129c804f3ed7d2c5bcd6dc9c28ea652da478259af084ec3504a"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v5/desk.md": "6e4276f53b5b301c6a5ed823acfb8af4fd4bbc0c54e22e0cacad1202656b73e4",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-02-v5/cold-read.json": "159b81d18aa2674f0e8a1a4984ed5feb2e88d74062881cbbc97737b9ccac1d4c"
+  },
+  "at": "2027-01-01T16:52:32+00:00",
+  "req": "build-20270101-210122-evening-2027-01-02-v5",
+  "attempt": "53166468537.1"
+}

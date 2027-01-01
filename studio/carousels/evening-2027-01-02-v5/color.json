@@ -1,0 +1,145 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "No price move in this story: two IPO plans get a regulator's go-ahead, so the mood is fresh and forward, not a rally or a fall.",
+  "news": "SEBI cleared Royal Chain Ltd and Shreejikrupa Project to proceed with IPOs seeking a combined ₹1,500 crore (Friday 1 January 2027).",
+  "brand": "Editor bookmark 20261130-173110-shots-13: one large simple subject, rounded shapes and a flat open field.",
+  "sector": "Gold is the jeweller and steel grey is the builder. Both are object paint only, never text.",
+  "moment": "Evening edition without dusk: an even, bright pistachio field.",
+  "hook_word": "'clears' in mulberry on pistachio, about 7.7:1; the rest of the claim in green-black ink."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0468",
+   "p0458"
+  ],
+  "how": "p0468: its pale lime and mint are pulled together into a greener pistachio, CFE8B4, for the cover, with a lighter tint, E6F3D3, for the series. Its pinks and peaches are dropped because those grounds rest. p0458: its wine is turned towards violet as mulberry 7A1458 for the accent text; its creams and brown are dropped. Gold E3A72F is added as object paint."
+ },
+ "theme": "pistachio-gold-mulberry-go-ahead",
+ "accent": "#E3A72F",
+ "accent_text": "#7A1458",
+ "accent_hi": "#A32A78",
+ "counter": "#1F6B3A",
+ "counter_text": "#1F6B3A",
+ "counter_hi": "#1F6B3A",
+ "gain": "#1F6B3A",
+ "loss": "#A3261F",
+ "ground": [
+  "#F8FAF6",
+  "#E6F3D3",
+  "#E9EDF0"
+ ],
+ "base": "#F8FAF6",
+ "type": "#14231B",
+ "type_soft": "#43544A",
+ "scrim": "rgba(248,250,246,0.92)",
+ "hairline": "rgba(20,35,27,0.16)",
+ "roles": {
+  "pistachio": {
+   "hex": "#CFE8B4",
+   "role": "Cover FIELD for both options; carries ink, soft ink and mulberry text."
+  },
+  "gold": {
+   "hex": "#E3A72F",
+   "role": "OBJECT paint only: the chain on the cover and on slide 3. Never text."
+  },
+  "mulberry": {
+   "hex": "#7A1458",
+   "role": "The tension word on the cover and key words or figures on later slides."
+  },
+  "steel": {
+   "hex": "#8C9AA3",
+   "role": "OBJECT paint only: crane hook, scaffolding and building hardware."
+  },
+  "leaf": {
+   "hex": "#1F6B3A",
+   "role": "Counter text: new shares and money reaching the company."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#14231B",
+  "wordmark": "#14231B",
+  "date": "#14231B",
+  "note": "Ink chrome on every slide, with no box behind Swipe. The cover field stays plain behind the wordmark."
+ },
+ "explainer": {
+  "ground": [
+   "#F8FAF6",
+   "#E6F3D3"
+  ],
+  "type": "#14231B",
+  "type_soft": "#43544A",
+  "accent_role": "7A1458 for the key word or figure",
+  "counter_role": "1F6B3A for new shares and company cash",
+  "hairline": "rgba(20,35,27,0.16)"
+ },
+ "seedream": "Flat editorial illustration with large rounded simplified shapes, clean edges, soft fine paper grain and two-tone shading, rich yellow gold and cool steel grey on an even pistachio green field, mulberry as a small accent, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless even pistachio green backdrop, soft large key light from the upper left, crisp product detail, polished yellow gold and clean white plastic, gentle contact shadows, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.04:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#CFE8B4",
+    "accent": "#E3A72F"
+   },
+   "note": "Cover a: pistachio field, gold chain on a steel hook, ink type, mulberry tension word. Cover c: the same field as a studio backdrop."
+  },
+  "2": {
+   "palette": {
+    "ground": "#F8FAF6",
+    "accent": "#7A1458"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#E6F3D3",
+    "accent": "#1F6B3A"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#E9EDF0",
+    "accent": "#7A1458"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#F8FAF6",
+    "accent": "#1F6B3A"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E6F3D3",
+    "accent": "#1F6B3A"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E9EDF0",
+    "accent": "#7A1458"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#E6F3D3",
+    "accent": "#7A1458"
+   }
+  }
+ },
+ "rhythm": "1 pistachio · 2 paper · 3 pale pistachio · 4 mist · 5 paper · 6 pale pistachio · 7 mist · 8 pale pistachio",
+ "rejected": "Pink, peach, teal, butter yellow and periwinkle grounds rest after the last five posts. Cream and brown from p0458 are out as earth grounds. Gold text is out because it is too weak on pistachio.",
+ "approved": [
+  "#14231B",
+  "#43544A",
+  "#CFE8B4",
+  "#E6F3D3",
+  "#F8FAF6",
+  "#E9EDF0",
+  "#7A1458",
+  "#1F6B3A",
+  "#E3A72F"
+ ],
+ "madeBy": "creative-director"
+}

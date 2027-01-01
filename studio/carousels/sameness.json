@@ -405,7 +405,8 @@
     "giant rupee numeral bleeding off the edge",
     "giant rupee numeral bleeding off the frame edge beside a circled red number on a balance sheet",
     "giant numeral over headline (cover)",
-    "giant numerals in numbered rows"
+    "giant numerals in numbered rows",
+    "giant gold chain swaying from a crane hook, filling the cover beside a stacked headline"
    ],
    "concepts": [
     "bars",
@@ -607,7 +608,9 @@
     "factory floor with robot arms in a shallow picture strip at the foot (slide 2)",
     "aircraft fuselage hangar photo strip at the foot",
     "balloon neck, burner and basket seen from below in the picture band",
-    "headline and body on top over a foot picture band"
+    "headline and body on top over a foot picture band",
+    "headline and text over a foot photo band of a stone office entrance",
+    "headline and text over a foot photo band"
    ],
    "concepts": [
     "block",
@@ -12538,7 +12541,8 @@
   "E1254": {
    "name": "modern glass office block with paved forecourt, top band",
    "aliases": [
-    "modern glass office block with palm trees, top band"
+    "modern glass office block with palm trees, top band",
+    "modern glass office block with palms and water, top band"
    ],
    "concepts": [
     "block",
@@ -13930,7 +13934,8 @@
   "E1357": {
    "name": "exchange building street photo in a foot band, slide 2",
    "aliases": [
-    "old exchange building with lettered sign on a wet street, foot band"
+    "old exchange building with lettered sign on a wet street, foot band",
+    "tower exchange building street photo, top band"
    ],
    "concepts": [
     "build",
@@ -14065,7 +14070,9 @@
   },
   "E1367": {
    "name": "navy jewellery showroom frontage with lit display windows at night",
-   "aliases": [],
+   "aliases": [
+    "jewellery showroom with display counters, top band"
+   ],
    "concepts": [
     "display",
     "frame",
@@ -14213,6 +14220,33 @@
     "site",
     "skyline",
     "time"
+   ]
+  },
+  "E1378": {
+   "name": "gold chain with a darkened section on a jeweller's counter, top band",
+   "aliases": [],
+   "concepts": [
+    "chain",
+    "counter",
+    "darken",
+    "gold",
+    "jeweller",
+    "s",
+    "section",
+    "zone"
+   ]
+  },
+  "E1379": {
+   "name": "unfinished building with scaffolding and tower crane, foot band",
+   "aliases": [],
+   "concepts": [
+    "build",
+    "crane",
+    "foot",
+    "scaffold",
+    "skyline",
+    "unfinish",
+    "zone"
    ]
   }
  },
