@@ -363,3 +363,40 @@ def test_a_refused_plan_picture_keeps_its_page_when_it_is_drawn():
     assert first["job"] == "WORDS"
     T.settle(say, {"job": "DOCUMENT", "reason": first["why"], "moved": []}, [])
     assert T.decide("x", spec, [], sources=[])[2] == {"job": "WORDS", "why": first["why"]}
+
+
+# ---- E-725: both things and their relation, not one shared word
+COUNT = {"heading": "UPI cap measures each app by its number of payments", "block": "para", "copy": ["A cheap tea and a costly refrigerator each add one payment to the count."]}
+FULL = {"visible": ["a glass of tea", "a refrigerator", "two identical discs"], "shows": "A glass of tea at the left, a refrigerator at the right, one disc in front of each.", "relations": ["Exactly one disc in front of each", "The discs are the same size"]}
+CASES = [
+    ("both, one equal marker each", COUNT, FULL, True),
+    ("a refrigerator alone", COUNT, {"visible": ["a refrigerator"], "shows": "A mint refrigerator stands in a kitchen."}, False),
+    ("a refrigerator alone with a disc", COUNT, {"visible": ["a refrigerator", "one disc"], "shows": "One disc lies in front of a refrigerator.", "relations": ["Exactly one disc"]}, False),
+    ("tea alone", COUNT, {"visible": ["a glass of tea"], "shows": "A glass of tea steams on a counter."}, False),
+    ("both, nothing that says equal", COUNT, {"visible": ["a glass of tea", "a refrigerator"], "shows": "A glass of tea stands beside a refrigerator."}, False),
+    ("its reason says equal, the picture does not", COUNT, {"visible": ["a glass of tea", "a refrigerator"], "shows": "A glass of tea stands beside a refrigerator.", "teaches": "each counts the same"}, False),
+    ("the caption turned round", {**COUNT, "copy": ["A refrigerator counts for more than a tea."]}, FULL, False),
+    ("the caption of another slide", {"heading": "NPCI will keep reviewing the limit", "copy": ["It will depend on market conditions and growth."]}, FULL, False),
+    ("other words for the things", {"heading": "One tea counts as much as one fridge"}, FULL, True),
+    ("a difference that is seen", {"heading": "A gram of gold costs more than a kilo of silver", "copy": []}, {"visible": ["a gold grain", "a silver bar"], "shows": "A tiny grain of gold outweighs a large silver bar on a balance.", "relations": ["The gold side hangs lower"]}, True),
+    ("a difference that is not seen", {"heading": "A gram of gold costs more than a kilo of silver", "copy": []}, {"visible": ["a gold grain", "a silver bar"], "shows": "A grain of gold beside a silver bar."}, False),
+    ("one thing, nothing compared", {"heading": "18 regional airports have no flights", "dek": "Their runways stand unused."}, {"visible": ["an empty runway"], "shows": "A runway with grass in its cracks."}, True),
+    ("a metaphor with the slide's own share", {"heading": "The offer covers up to 26% of the bank"}, {"visible": ["four seats in a row", "one gold seat"], "shows": "Four theatre seats, one of them gold.", "relations": ["Exactly one of four seats is gold"]}, True),
+    ("the same metaphor, another share", {"heading": "The offer covers up to 62% of the bank"}, {"visible": ["four seats in a row", "one gold seat"], "shows": "Four theatre seats, one of them gold.", "relations": ["Exactly one of four seats is gold"]}, False),
+    ("a metaphor without a share", {"heading": "The offer covers up to 26% of the bank"}, {"visible": ["a door ajar"], "shows": "A door stands a little open."}, False),
+    ("a pair of ideas is no pair of things", {"heading": "Airports wait for both flights and funds", "dek": "Their runways stand unused."}, {"visible": ["an empty runway"], "shows": "A runway with grass in its cracks."}, True),
+]
+
+
+@pytest.mark.parametrize("what,slide,order,good", CASES, ids=[c[0] for c in CASES])
+def test_a_picture_shows_the_relation_its_slide_tells(what, slide, order, good):
+    """written before the first run; first sight is told in the handoff"""
+    assert T.explains(order, slide, [])[0] is good, T.explains(order, slide, [])
+
+
+def test_what_shows_half_of_it_is_never_bought(monkeypatch):
+    p = post()
+    p["slides"][3]["pictureOrder"] = {"visible": ["a refrigerator"], "shows": "A refrigerator stands in a kitchen."}
+    assert "side by side" in T.may_buy("x", p, 4, FACTS)
+    p["slides"][3]["pictureOrder"] = FULL
+    assert T.may_buy("x", p, 4, FACTS) == ""

@@ -45,6 +45,19 @@ def on(slug):
     return deal_words.on(slug)
 
 
+DEAL_PRICE = re.compile(r"(?i)\b(?:below|under|above|over|near|close to|short of)\b(?: [\w’'₹.,-]+){0,4}? (?:deal|transaction|takeover|acquisition|purchase|open offer|stake sale) price\b")
+EACH = re.compile(r"₹\s?(\d+(?:,\d{2,3})*(?:\.\d+)?)(?!\d| ?(?:crore|lakh|cr\b|billion|million|trillion|thousand))")
+SMALL = 5                    # per cent
+
+
+def slight(head, under):
+    """"closes below deal price" where the two prices are 1.8% apart: three fresh readers of the Yes Bank cover gave it 4, 4 and 5 of 10, "39 paise doesn't feel like news", and asked
+    who buys the bank. A price of an issue, a record or a round mark is left alone: that it is crossed is the news, however narrowly → the gap in per cent, or 0 (E-727)"""
+    got = sorted({float(m[1].replace(",", "")) for m in EACH.finditer(f"{head} {under}")})
+    gap = 100 * (got[1] - got[0]) / got[1] if len(got) == 2 and got[1] else 0
+    return gap if DEAL_PRICE.search(head) and 0 < gap < SMALL else 0
+
+
 def faults(head, dek=""):
     """what a reader misses in it, whatever it is about; dek: the line that stands under it, read with it → [line]"""
     x, under = (" ".join(str(t or "").replace("*", "").split()) for t in (head, dek))
@@ -59,6 +72,8 @@ def faults(head, dek=""):
         out.append("an empty phrase where the news should be")
     if STIR.search(x):
         out.append("louder than its facts")
+    if gap := slight(x, under):
+        out.append(f"rests on a gap of {gap:.1f}%: lead with what the deal changes, and keep the two prices inside")
     told, more = claims.stems(x), claims.stems(under)
     if more and len(more - told) < 2:
         out.append("the line under it says the headline again")

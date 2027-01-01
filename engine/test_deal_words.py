@@ -247,3 +247,30 @@ def test_a_difference_without_its_figure_goes_to_the_writer(on):
     got = W.unclear("x", [{"type": "cover"}, {"heading": "Claims reached 110.3% of premium", "dek": "Private insurers lead on another measure.", "block": "rows", "rows": rows}, {"type": "end"}])
     assert len(got[2]) == 2 and "what" in got[2][0] and "figure" in got[2][1]
     assert not W.unclear("x", [{"type": "cover"}, {"heading": "Two halves", "dek": "Their totals also differ by ₹9,181 crore.", "block": "rows", "rows": [{"name": "A", "value": "yes"}, {"name": "B", "value": "no"}]}, {"type": "end"}])
+
+
+# ---- E-724: proposed, approved by some, completed: one cast, three states
+STATES = {"pending": "The latest transaction will require regulatory and shareholder approvals.",
+          "half": "The Reserve Bank of India approved the transaction on Monday. It still needs shareholder approval before completion.",
+          "done": "The transaction was completed on Monday after all approvals were received, and Zen Group now owns 62% of Acme Bank."}
+LINES = [("Zen Bank will buy new Acme Bank shares", "pending half"), ("Zen Group owns 62% of Acme Bank", "pending half"), ("Zen Group now controls Acme Bank", "pending half"), ("Zen Group buys a 62% stake in Acme Bank", "pending half"),
+         ("Acme Bank has a new Japanese owner", "pending half"), ("Zen Group took its Acme Bank stake to 62%", "pending half"), ("Zen Group completes its purchase of Acme Bank shares", "pending half"),
+         ("Regulators have cleared Zen Group's 62% stake in Acme Bank", "pending"), ("Shareholders have approved Zen Group's 62% stake in Acme Bank", "pending half"), ("Zen Group seals the Acme Bank deal", "pending half"),
+         ("Zen Group would own 62% of Acme Bank", ""), ("Acme Bank backs a proposed 62% stake", ""), ("Acme Bank's board approved Zen Group's plan to own 62%", ""), ("Zen Group owns 24.9% of Acme Bank", ""),
+         ("Acme Bank stock closed below the Zen Group deal price", ""), ("Zen Group wants to control Acme Bank", "")]
+
+
+@pytest.mark.parametrize("line,held", LINES)
+@pytest.mark.parametrize("state", STATES)
+def test_one_cast_three_states(line, held, state):
+    import status_words
+    text = TEXT[:TEXT.index("The latest transaction")] + STATES[state]
+    got = {r["id"]: r for r in claims.keep_condition(json.loads(json.dumps(ROWS)), {"S01": text})}
+    assert bool(W.pending(got)) == (state != "done")
+    spec = post({"heading": line})
+    assert bool(W.sure(spec, got) or status_words.faults({"slides": [{}, spec["slides"][1]]}, [text], got, {"S01": text})) == (state in held.split()), line
+
+
+@pytest.mark.parametrize("was,now", [("While Zen Bank owns over 50%, it gets all the seats.", "If Zen Bank owned over 50%, it would get all the seats."), ("While Zen Bank owns 24.9%, others own more.", "While Zen Bank owns 24.9%, others own more.")])
+def test_a_condition_is_told_as_one(was, now):
+    assert W.soften(was) == now

@@ -4659,3 +4659,34 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: one cover composition for every real mark; pages were compared with other posts only, never inside a post.
 - Rule: the side of the line comes from the story. Above a limit, the marks stand on it; a share that closed under a price has its company's mark hanging under that price, with the words above. The second sheet of a post is set as slips when its lines fit. Nothing rotates. Check: engine/test_real_subject_gates.py. Open: two stories with the same relation still get the same cover composition.
 - Seen on the same redraw: "two shares added up: about three in every four" was refused, because "up" was read as a rise (E-721). "Added up" and "make up" are sums. Check: engine/test_share_words.py.
+- Later the same day: a fresh reader said the sign alone "adds no information" and could not tell whether the deal was settled. The mark now hangs with the closing price, and the line reads "proposed" while a confirmed fact says that approvals are missing (engine/marks.py `closed_under`).
+
+## E-724 · 2027-01-01 · A pending deal told as over passed, when no "will" stood in the line
+- Symptom: "Zen Group now controls Acme Bank", "Acme Bank has a new owner" and "completes its purchase" passed while regulators and shareholders still had to agree. "Regulators have cleared" was refused after the article said all approvals were in.
+- Cause: the check looked for will, set to and gets; a short sentence naming the missing approval (seven words) was not read.
+- Rule: a deal that still needs an approval is no fact in any wording; one cast is tested as pending, half approved and completed. Check: engine/deal_words.py `OVER`, `over`; engine/test_deal_words.py `test_one_cast_three_states`. Switch 38.
+
+## E-725 · 2027-01-01 · One shared word let a picture through
+- Symptom: a refrigerator alone would have been bought for "a tea and a refrigerator each add one payment".
+- Cause: `told_pages.explains` asked for one thing in common and never for the relation.
+- Rule: a slide that sets two things side by side needs both in the picture and something that shows them equal or apart; the order's own reason is never read. A picture without a shared word passes only when what can be counted in it is the slide's own share. In doubt the slide's words or a labelled page stand. Check: engine/test_told_pages.py `CASES`. Switch 41.
+
+## E-726 · 2027-01-01 · Half a reading could be paid for
+- Symptom: the last review is two requests, each held against the balance by itself, so the blind half could be paid and the half with the facts refused.
+- Cause: nobody added up both.
+- Rule: on a guarded machine both halves are added up at their hard bound before the first leaves; the optional list of names goes first, then nothing is sent. No estimate and no provider count; `count` stays off. `python3 engine/reading_room.py <slug>` gives the room to keep. Check: engine/test_reading_room.py.
+
+## E-727 · 2027-01-01 · 39 paise is not a headline
+- Symptom: three fresh readers gave "Yes Bank stock closes below deal price" 4, 4 and 5 of 10 whatever stood in the picture, and asked who was buying the bank.
+- Cause: nothing weighed how large the thing in the headline is.
+- Rule: a headline that rests on a gap under 5% to a deal price gives way to the plan's next right pair, and stays when there is none. Issue prices, records and round marks are left alone. Check: engine/headline.py `slight`, engine/test_slight_gap.py. Switch 38.
+
+## E-728 · 2027-01-01 · A headline that is a figure stood under "Decided"
+- Symptom: with the cover line "Two apps handled three in four UPI payments", slide 7 printed it as what had been decided. The line also changed after the page's words had been checked.
+- Cause: the page took whatever the cover's headline was at the moment of drawing.
+- Rule: under "Decided" stands a line of the post that tells of an act and is about the settled fact; it is kept with the page from then on. Without such a line the page isn't made. Check: engine/told_pages.py `decision`, engine/test_decided_line.py. Switch 41.
+
+## E-729 · 2027-01-01 · The stronger headline lost the two company marks
+- Symptom: "Two apps handled three in four UPI payments" got no mark cover, though the line under it names PhonePe and Google Pay.
+- Cause: only names in the headline itself counted as the cover's subject.
+- Rule: a headline that counts its companies takes them from the line under it, when that names exactly as many and each stands in a confirmed fact; otherwise nobody's mark is used. Check: engine/marks.py `COUNTED`, engine/test_counted_subjects.py. Switch 42.

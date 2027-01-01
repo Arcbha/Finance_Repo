@@ -89,15 +89,65 @@ def stems(text, names=()):
     return got
 
 
+# a slide that sets two things side by side is explained by a picture of both, in the relation it tells: a refrigerator alone shares a word with "a tea and a refrigerator each
+# add one payment" and shows nothing of it (E-725)
+EVEN = re.compile(r"(?i)\b(?:each|both|same|equal(?:ly|s)?|alike|identical|matching|as much as|as many as|no more than|counts? (?:as|for) (?:one|the same)|count once|one apiece)\b")
+ODDS = re.compile(r"(?i)\b(?:more|less|fewer|higher|lower|larger|smaller|bigger|taller|shorter|heavier|lighter|longer|twice|thrice|half|double|times|cheaper|costlier|exceed\w*|outweigh\w*)\b")
+SIDE = r"(?:(?:a|an|one|the|every|any) )?((?:[a-z-]+ ){0,2}?[a-z-]+)"
+JOIN = r" (?:and|or|versus|against|than|as much as|counts? as much as|weighs? as much as|(?:is|are|counts?|weighs?|costs?|adds?) (?:for )?(?:more|less|as much|the same) (?:than|as)|(?:counts?|weighs?|costs?|adds?) (?:the same|as much) as) "
+ALSO = {"fridg": "refrigerator", "smartphon": "phone", "handset": "phone", "aircraft": "plane", "airplan": "plane", "aeroplan": "plane", "vehicl": "car", "banknot": "cash", "jewelry": "jewellery"}
+things_of = lambda text, names=(): {next(iter(stems(ALSO[w]))) if w in ALSO else w for w in stems(text, names)}  # noqa: E731
+
+
+def compared(s, seen):
+    """[(one thing, the other, "even"|"odds")] that a sentence of the slide sets side by side"""
+    out = []
+    for x in re.split(r"(?<=[.!?;])\s+|\n", "\n".join(str(y) for k in ("heading", "dek") for y in [s.get(k)] if y) + "\n" + "\n".join(str(y) for k in ("copy", "bullets", "items") for y in s.get(k) or [] if isinstance(y, str))):
+        x = re.sub(r"[*,]", "", x).strip()
+        x = x[:1].lower() + x[1:]
+        even, odds = EVEN.search(x), ODDS.search(x)
+        if not even and not odds:
+            continue
+        for m in re.finditer(rf"\b{SIDE}{JOIN}(?:(?:a|an|one|the|every|any) )?((?:[a-z-]+ ?){{1,3}})", x):
+            a, b = things_of(m[1]), things_of(m[2].split(" each")[0])
+            if a and b and not a & b and (a & seen or b & seen):          # a pair of ideas ("market conditions and growth") is nobody's picture: one of them has to be in this one
+                out.append((a, b, "odds" if odds and not even else "even"))
+    return out
+
+
+SHARE_OF = re.compile(r"(?i)\b(one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2}) (?:in|of|out of) (?:every |the |its |all )?(two|three|four|five|six|seven|eight|nine|ten|twelve|\d{1,3})\b")
+
+
+def same_part(order, s, facts):
+    """a picture that shares no word with its slide still explains it when what can be counted in it is the slide's own share: "one of four seats is gold" for a quarter. → the relation, or "" """
+    import deal_words
+    told = [float(m[1]) for m in re.finditer(r"(\d+(?:\.\d+)?)\s?(?:%|per cent)", words(s))] + [100 * deal_words.val(m[1]) / deal_words.val(m[2]) for m in SHARE_OF.finditer(words(s)) if deal_words.val(m[2])]
+    for r in order.get("relations") or []:
+        for m in SHARE_OF.finditer(str(r)):
+            k, n = deal_words.val(m[1]), deal_words.val(m[2])
+            if k and n and k < n and any(abs(100 * k / n - p) <= 3 for p in told):
+                return str(r)
+    return ""
+
+
 def explains(order, s, facts, names=()):
     """(True, the things both speak of) or (False, why). The order's own reason is never read"""
     seen = " ".join(map(str, [order.get("shows"), *(order.get("visible") or [])]))
     said = words(s) + " " + " ".join(f["text"] for f in cited(s, facts))
     # a company's whole name on a door or a carton says whose slide it is, which the headline has said: "the entrance to Scripbox Wealth Managers" is no reason for a picture
     names = [*names, *re.findall(r"\b[A-Z][\w&-]*(?: (?:of )?[A-Z][\w&-]*)+", said)]
-    both = stems(ROLES.sub(" ", seen), names) & stems(said, names)
+    here = things_of(ROLES.sub(" ", seen), names)
+    both = here & things_of(said, names)
+    cues = seen + " " + " ".join(map(str, order.get("relations") or []))
+    for one, other, how in compared(s, here):
+        if missing := [x for x in (one, other) if not x & here]:
+            return False, f"the slide sets {' and '.join(' '.join(sorted(x)) for x in (one, other))} side by side, and a reader sees no {' '.join(sorted(missing[0]))}"
+        if how == "even" and not EVEN.search(cues) or how == "odds" and not ODDS.search(cues):
+            return False, f"a reader sees both things, and nothing that shows them {'equal' if how == 'even' else 'apart'}"
     if both:
         return True, sorted(both)
+    if part := same_part(order, s, facts):
+        return True, [part]
     things = ", ".join(map(str, (order.get("visible") or [])[:3]))
     return False, f"a reader sees {things or 'its scene'}, and nothing of that is in the slide's words or its fact"
 
@@ -173,6 +223,26 @@ def again(what, head):
     return m[0][:1].upper() + m[0][1:] if m else what
 
 
+DONE = re.compile(r"(?i)\b(?:(?:has|have|had|is|are|was|were) (?:been )?(?:\w+ly )?(?:extended|approved|cleared|agreed|allowed|granted|raised|cut|lowered|fixed|set|moved|rejected|refused|barred|banned|fined|imposed|scrapped|signed|sold|bought|picked|chosen|named|appointed|postponed|delayed|halted|kept)"
+                  r"|gets?|got|gives?|gave|extends?|extended|approves?|approved|clears?|cleared|agrees?|agreed|allows?|allowed|grants?|granted|raises?|raised|cuts?|rejects?|rejected|refuses?|refused|bars?|barred|bans?|banned|fines?|fined|scraps?|scrapped|signs?|signed|postpones?|postponed)\b")
+LEANS = re.compile(r"^(?:Each|Both|It|Its|They|Their|That|This|These|Those|He|She|Only|But|And)\b")
+
+
+def decision(slides, n, held):
+    """what is settled, as the post itself says it: one short line that stands by itself, tells of an act and is about the settled fact. A headline that only states a figure is no decision. → line or ''"""
+    had = (slides[n - 1].get("toldBy") or {}).get("settled")          # the page's words were read with this line: a cover headline chosen later doesn't change it
+    if had:
+        return had
+    root = lambda x: {w[:6] for w in re.findall(r"[a-z]{4,}", x.lower())}  # noqa: E731
+    facts = [root(f["text"]) for f in held]
+    for s in [slides[0], *slides[1:n - 1], slides[-1]]:
+        for text in [s.get("heading") or s.get("title"), *re.split(r"(?<=[.!?])\s+", str(s.get("dek") or "")), *(x for x in s.get("copy") or [] if isinstance(x, str))]:
+            line = str(text or "").replace("*", "").strip()
+            if 3 <= len(line.split()) <= 12 and DONE.search(line) and not (OPEN.search(line) or LEANS.match(line)) and any(len(root(line) & f) >= 2 for f in facts):
+                return line
+    return ""
+
+
 def job(n, slides, facts, sources=()):
     """→ {"job", "why", ...what the page needs} or None: nothing exact to draw"""
     import share_words
@@ -217,7 +287,8 @@ def job(n, slides, facts, sources=()):
         for k in range(n - 1, 1, -1):                                          # what is settled: the nearest earlier slide whose own fact is done and is about the same actors
             t, held = slides[k - 1], cited(slides[k - 1], facts)
             if held and not any(OPEN.search(f["text"]) for f in held) and {f["id"] for f in held} & {f["id"] for f in cited(slides[0], facts)}:
-                return {"job": "STATUS", "settled": str(slides[0].get("heading") or slides[0].get("title") or t.get("heading")).replace("*", ""), "why": "what is decided stands beside what is still open"}
+                line = decision(slides, n, held)
+                return {"job": "STATUS", "settled": line, "why": "what is decided stands beside what is still open"} if line else None
     return None
 
 
@@ -501,7 +572,7 @@ def settle(s, g, facts, order=None, held=False):
     """the slide told by its page: what would have been bought is cleared, and kept beside it in case the slide changes"""
     was = re.sub(r"\s*#[0-9A-Fa-f]{6}\b", "", s["art"]) if s.get("art") else ""      # kept for its idea; a colour code of a picture nobody buys is no colour of this build
     s["toldBy"] = {"job": g["job"], "why": g["reason"], **({"instead": g["instead"]} if g.get("instead") else {}), **({"line": g["line"]} if g.get("line") else {}),
-                   **({"art": was} if was else {}), **({"held": True} if held else {})}
+                   **({"settled": g["settled"]} if g.get("settled") else {}), **({"art": was} if was else {}), **({"held": True} if held else {})}
     if held:
         s["toldBy"]["on"] = stands_on(s, facts, order)
     for k in g["moved"]:                                  # the page says these lines itself

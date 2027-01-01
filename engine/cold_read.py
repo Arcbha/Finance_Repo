@@ -419,8 +419,14 @@ def ask_inline(slug, both):
     import studio_role
     messages = inline_messages(slug, both)
 
-    def send():
-        got = studio_role.call_role_server("cold-reader", json.dumps({"messages": messages}, ensure_ascii=False))
+    def send():                                             # a saved answer needs no room, so it is asked about only here
+        import reading_room
+        import spend_guard
+        try:
+            fits = reading_room.fit(messages)
+        except spend_guard.Stop as why:                       # both halves or none (E-726)
+            raise ReviewFailed({"error": str(why)}) from None
+        got = studio_role.call_role_server("cold-reader", json.dumps({"messages": fits}, ensure_ascii=False))
         if got.get("error"):
             raise ReviewFailed(got)
         return got

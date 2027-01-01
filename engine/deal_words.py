@@ -23,6 +23,9 @@ FIELDS = ("title", "sub", "heading", "dek", "rows", "items", "bullets", "copy", 
 SENT = re.compile(r"(?<!\bCorp\.)(?<!\bLtd\.)(?<!\bInc\.)(?<!\bCo\.)(?<!\bvs\.)(?<=[.!?])\s+")
 MAYBE = re.compile(r"(?i)\b(?:would|could|may|might|if|plans?|planned|propos\w+|subject to|seeks?|aims?|wants?|once|unless|whether|expect\w*)\b|\?")
 SURE = re.compile(r"(?i)\b(?:will|shall|(?:is|are) (?:set|due|poised|going) to|gets?|wins?|gains? control|takes? (?:over|control)|becomes?)\b")
+# told as over, without a "will": the deal is no fact yet, whoever wrote the line (E-724)
+OVER = re.compile(r"\b(?:(?:now|already) (?:controls?|owns?|runs?|belongs? to)|controls (?=[A-Z])|(?:has|have|gets?) (?:a |its |their )?new (?:[\w-]+ ){0,2}(?:owner|parent|promoter|boss)s?|(?:is|are) now (?:owned|controlled|run|part)|"
+                  r"(?:completes?|completed|closes|closed|seals?|sealed|wraps? up|finishes|finished) (?:its |the |their |a |an )?(?:(?!below|above|at |under|near|over|higher|lower|up |down )[\w₹$.,%-]+ ){0,4}(?:deal|purchase|acquisition|takeover|merger|transaction|investment|buyout|stake)(?! (?:price|value)))\b")
 APPROVED = re.compile(r"(?i)\b(?:board|directors)\b[^.;]{0,40}?\bapprov\w+|\bapprov\w+ (?:a|the) (?:proposal|plan)\b")
 
 PLAN = """
@@ -109,6 +112,12 @@ def about(line, facts):
     return any(len(mine & claims.stems(r["text"])) >= 2 for r in facts)
 
 
+def over(line, facts):
+    """is the pending deal told as done? What a confirmed fact says in the same words is no such line"""
+    m = OVER.search(line)
+    return bool(m) and not any(m[0].lower() in str(f["text"]).lower() for f in facts)
+
+
 def soften(sentence):
     """"SMBC will offer" → "SMBC would offer". A verb that has no safe other form is left for the writer"""
     t = re.sub(r"\b([Ww])ill\b", lambda m: ("W" if m[1] == "W" else "w") + "ould", sentence)
@@ -116,6 +125,8 @@ def soften(sentence):
     if not MAYBE.search(t):
         t = re.sub(r"\bget a chance to\b", "could get a chance to", t)
         t = re.sub(r"\b((?:it|they|[A-Z]\w+)) gets?\b(?= (?:all|an?|the|most|more|control)\b)", r"\1 would get", t)
+    if t != sentence:                                         # "While SMBC owns over 50%, it would get …" says that it owns them
+        t = re.sub(r"\b(W|w)hile ((?:[A-Z][\w&.]*|it|the \w+)(?: [A-Z][\w&.]*)*) (?:owns|holds)\b", lambda m: f"{'I' if m[1] == 'W' else 'i'}f {m[2]} owned", t)
     return t
 
 
@@ -130,9 +141,9 @@ def sure(spec, pack, change=False):
                 continue
             done = []
             for x in SENT.split(text):
-                if SURE.search(x) and not MAYBE.search(x) and not re.match(r"(?i)\W*you\b", x) and about(x, facts):
+                if (SURE.search(x) or over(x, facts)) and not MAYBE.search(x) and not re.match(r"(?i)\W*you\b", x) and about(x, facts):
                     new = soften(x) if change else x
-                    if new == x or SURE.search(new) and not MAYBE.search(new):
+                    if new == x or (SURE.search(new) or over(new, facts)) and not MAYBE.search(new):
                         out.append((n, x))
                     x = new
                 done.append(x)

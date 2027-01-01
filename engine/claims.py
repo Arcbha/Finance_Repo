@@ -475,7 +475,7 @@ def condition_sentences(texts):
     for sid, t in texts.items():
         head = t.split("\n", 1)[0]
         got = [QUOTED.sub("", s.strip(" “”\"")) for s in re.split(r"(?<=[.!?”])\s+|\n+", t) if NEEDS.search(s) and re.search(r"(?i)\b(?:deal|acquisition|transaction|merger|completion|purchase|takeover|stake)\b", s)]
-        got = [s[:1].upper() + s[1:] for s in got if 8 <= len(s.split()) <= 45 and (DEAL.search(head) or DEAL.search(s))]
+        got = [s[:1].upper() + s[1:] for s in got if 5 <= len(s.split()) <= 45 and (DEAL.search(head) or DEAL.search(s))]
         if got:
             out[sid] = sorted(dict.fromkeys(got), key=lambda s: (-len(re.findall(r"\b[A-Z][a-z]+", s[1:])), len(s)))
     return out

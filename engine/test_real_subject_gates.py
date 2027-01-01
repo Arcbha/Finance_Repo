@@ -106,7 +106,7 @@ def _rows(at, hexes):
 @pytest.mark.parametrize("name", ["Yes Bank", "PhonePe"])
 def test_a_price_closed_below_has_its_mark_under_the_line(tmp_path, name):
     from PIL import ImageChops, Image
-    im, line = _rows(M.plate("x", [name], COLOR, tmp_path / "a.png", "₹22.1 deal price", below=True), "#B45F00")
+    im, line = _rows(M.plate("x", [name], COLOR, tmp_path / "a.png", "₹22.1 deal price", below=("₹21.71", "closing price")), "#B45F00")
     assert line and min(line) == M.LINE * 2
     above_ = im.crop((0, 0, im.width, (M.LINE - 90) * 2))
     assert ImageChops.difference(above_, Image.new("RGB", above_.size, "#FFFFFF")).getbbox() is None       # nothing but words will stand there
@@ -115,7 +115,7 @@ def test_a_price_closed_below_has_its_mark_under_the_line(tmp_path, name):
 
 
 def test_below_without_a_line_is_the_plain_cover(tmp_path):
-    a, b = M.plate("x", ["PhonePe"], COLOR, tmp_path / "a.png", "", below=True), M.plate("x", ["PhonePe"], COLOR, tmp_path / "b.png", "")
+    a, b = M.plate("x", ["PhonePe"], COLOR, tmp_path / "a.png", "", below=("₹1", "x")), M.plate("x", ["PhonePe"], COLOR, tmp_path / "b.png", "")
     assert a.read_bytes() == b.read_bytes()
 
 
@@ -126,6 +126,7 @@ def test_the_story_decides_the_side(tmp_path, monkeypatch, line, limit, under):
     monkeypatch.setattr(M, "post", lambda s: ({}, [], {"lead": ["Yes Bank"], "all": ["Yes Bank"], "gaps": []}))
     monkeypatch.setattr(M, "above", lambda *a: limit)
     monkeypatch.setattr(M, "line_of", lambda *a: line)
+    monkeypatch.setattr(M, "closed_under", lambda *a: {"low": ("close", "₹21.71", 21.71), "high": ("deal price", "₹22.1", 22.1)} if under else None)
     r = {"color": COLOR, "cover_spec": {"options": [{"id": "a", "art": {}, "claim": {"lines": ["Yes Bank stock", "closes below", "deal price"]}, "dek": {"lines": ["One line", "and two"]}}]}}
     M.cover("x", r)
     o = r["cover_spec"]["options"][0]
@@ -150,3 +151,12 @@ def test_the_second_sheet_is_set_as_slips(monkeypatch, tmp_path, on, drawn, want
     monkeypatch.setattr(open_pages, "make", lambda *a: (None, "too long"))
     A.second_sheet("x", t, {}, tmp_path)
     assert not any("setAs" in x for x in t)                 # its lines don't fit: it stays a sheet
+
+
+@pytest.mark.parametrize("facts,want", [([], "₹22.1 deal price"), ([{"id": "F9", "status": "OK", "needs": "It needs approvals."}], "₹22.1 proposed deal price")])
+def test_a_price_of_a_deal_that_still_needs_approval_is_proposed(monkeypatch, facts, want):
+    f = [{"id": "F1", "status": "OK", "text": "The bank's stock closed at ₹21.71, lower than the deal price of ₹22.1 per share."}, *facts]
+    monkeypatch.setattr(M, "above", lambda *a: "")
+    monkeypatch.setattr(M, "post", lambda s: ({"slides": [{"title": "Yes Bank stock closes below deal price", "sub": "₹22.1 each. It closed at ₹21.71.", "cite": "F1"}]}, f, {}))
+    assert M.line_of("x", ["Yes Bank"]) == want and M.closed_under("x", ["Yes Bank"])["low"][1] == "₹21.71"
+    assert M.closed_under("x", ["Yes Bank"], "Yes Bank stock beats deal price") is None and M.closed_under("x", ["Yes Bank", "PhonePe"]) is None

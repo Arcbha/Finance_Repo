@@ -71,11 +71,19 @@ def named(text):
     return [n for _, n in sorted(got)]
 
 
+MANY = {"two": 2, "both": 2, "three": 3, "2": 2, "3": 3}
+COUNTED = re.compile(r"(?i)\b(two|both|three|2|3) (?:[a-z]+ ){0,2}?(?:apps|banks|companies|firms|lenders|airlines|insurers|brokers|exchanges|carmakers|automakers|retailers|stocks|groups|rivals|platforms|brands)\b")
+
+
 def subjects(spec, facts):
-    """→ {"lead": [names in the cover headline], "all": [names on any slide or in a confirmed fact], "gaps": [why a mark can't be used]}"""
+    """→ {"lead": [names in the cover headline, or under it where the headline counts them], "all": [names on any slide or in a confirmed fact], "gaps": [why a mark can't be used]}"""
     slides = spec.get("slides") or []
     top = slides[0] if slides else {}
     lead = named(top.get("heading") or top.get("title") or "")
+    if not lead and (m := COUNTED.search(str(top.get("heading") or top.get("title") or "").replace("*", ""))):          # "Two apps handled …": the line under it says which two. Exactly as many, or nobody
+        low = named(top.get("dek") or top.get("sub") or "")
+        known = named(" ".join(str(f.get("text") or "") for f in facts if f.get("status", "OK") == "OK"))
+        lead = low if len(low) == MANY[m[1].lower()] and all(n in known for n in low) else []
     said = " ".join(json.dumps([s.get(k) for k in ("heading", "title", "dek", "sub", "rows", "copy", "bullets", "items")], ensure_ascii=False) for s in slides)
     sure = named(" ".join(str(f.get("text") or "") for f in facts if f.get("status", "OK") == "OK"))
     every = [n for n in dict.fromkeys(lead + named(said)) if n in sure]
@@ -113,13 +121,22 @@ def colours(color, name, ground, least=3.0):
     return next((c for c in pool if compose.contrast(c, ground) >= least), None)
 
 
+def _font(px, weight=800):
+    from PIL import ImageFont
+    f = ImageFont.truetype(str(FONT), px)
+    f.set_variation_by_axes([weight])
+    return f
+
+
 LINE = 820                   # where the limit or price runs when the marks hang under it: the words stand above
 
 
-def plate(slug, names, color, out, line="", below=False):
+def plate(slug, names, color, out, line="", below=None):
     """the cover's picture from the marks themselves, equal in size, on the cover's own ground. line: the limit they all stand above, in its own
-    colour; below: the line is a price this company's share closed under, so its mark hangs under it and the words stand above (E-723)"""
+    colour; below: the line is a price this company's share closed under, so its mark hangs under it with that close, and the words stand above. A sign
+    alone told a fresh reader nothing the headline had not said (E-723)"""
     from PIL import Image, ImageDraw
+    import compose
     if not 1 <= len(names) <= 3 or not all(usable(n) for n in names):
         return None
     k, W, H = 2, 1080, 1350
@@ -128,7 +145,7 @@ def plate(slug, names, color, out, line="", below=False):
     im, side = Image.new("RGB", (W * k, H * k), ground), {1: 560, 2: 420, 3: 290}[len(names)]
     gap = 936 - side * len(names) if len(names) > 1 else 0
     gap = gap // max(1, len(names) - 1)
-    below = bool(below and line)
+    below = below if below and line and len(names) == 1 else None
     top, d = LINE + (12 if below and usable(names[0]).get("box") else 52) if below else 170, ImageDraw.Draw(im)
     signs = len(names) == 1 and usable(names[0]).get("box")
     if signs:                                              # the company's own sign across the page, in the sign's own colour, read from its file
@@ -137,8 +154,15 @@ def plate(slug, names, color, out, line="", below=False):
             art = whole.convert("RGB").crop(signs)
         field = max(art.getcolors(1 << 20))[1]
         d.rectangle((0, top * k, W * k, (top + side) * k), fill=field)
-        art = art.resize((936 * k, round(936 * k * art.height / art.width)), Image.LANCZOS)
-        im.paste(art, (72 * k, (top + (190 if below else side // 2)) * k - art.height // 2))
+        wide = 936 if not below else 480
+        art = art.resize((wide * k, round(wide * k * art.height / art.width)), Image.LANCZOS)
+        im.paste(art, (72 * k, (top + side // 2) * k - art.height // 2) if not below else (72 * k, (top + 64) * k))
+    if below:
+        side = H - top if signs else 190
+        ink = next((c for c in ("#FFFFFF", color.get("type") or "#111111", "#111111") if compose.contrast(c, "#%02x%02x%02x" % field if signs else ground) >= 7), "#111111")
+        type_ = lambda text, px, x, y, weight=800: (f := _font(px * k, weight), d.text((x * k, y * k), text, font=f, fill=ink, anchor="ls"))  # noqa: E731
+        type_(below[0], 236, 62, LINE + 420)
+        type_(below[1], 40, 72, LINE + 482, 700)
     for i, n in enumerate(names if not signs else ()):
         m = usable(n)
         x, r = 72 + i * (side + gap), round(side * .22)
@@ -157,9 +181,7 @@ def plate(slug, names, color, out, line="", below=False):
             y = LINE if below else top + side + 46
             d.rectangle((0, y * k, W * k, (y + 12) * k), fill=cap)
             if isinstance(line, str):                      # a bare line read as a rule under two logos (a cold reader, 1 January): the limit's own figure stands on it, from the article
-                from PIL import ImageFont
-                font = ImageFont.truetype(str(FONT), 54 * k)
-                font.set_variation_by_axes([800])
+                font = _font(54 * k)
                 small = (color["brand"]["limit"].get("text") or cap)
                 d.text(((W - 72) * k - d.textlength(line, font=font), (y - 78 if below else y + 26) * k), line, font=font, fill=small)
     out = Path(out)
@@ -270,12 +292,23 @@ def line_of(slug, names, head=None, sources=None):
     """what the headline stands under or the marks stand above, in the facts' own figures: the limit they all pass, or the price this company's share closed below. "" when there is none"""
     if got := above(slug, names, sources):
         return got
+    two = closed_under(slug, names, head)
+    return f"{two['high'][1]} {two['high'][0]}" if two else ""
+
+
+def closed_under(slug, names, head=None):
+    """this company's share closed under a price, and this option's headline says so: a price line over another story is a riddle → told_pages.prices, or None"""
+    import deal_words
     import told_pages
     spec, facts, _ = post(slug)
     top = (spec.get("slides") or [{}])[0]
     two = told_pages.prices(top, told_pages.cited(top, facts)) if len(names) == 1 else None
-    head = str(top.get("heading") or top.get("title") or "") if head is None else head          # this option's own headline: a price line over another story is a riddle
-    return f"{two['high'][1]} {two['high'][0]}" if two and re.search(r"(?i)\b(?:below|under)\b", head) else ""
+    head = str(top.get("heading") or top.get("title") or "") if head is None else head
+    if not two or not re.search(r"(?i)\b(?:below|under)\b", head):
+        return None
+    if "proposed" not in two["high"][0] and deal_words.pending({f.get("id"): f for f in facts}):          # a fresh reader took "deal price" for terms that are settled
+        two["high"] = (f"proposed {two['high'][0]}", *two["high"][1:])
+    return two
 
 
 def cover(slug, reply):
@@ -290,12 +323,15 @@ def cover(slug, reply):
         return out + [f"no real mark on a cover, by the artist's own exception: {why[:160]}"]
     told = lambda x: " ".join(map(str, (x.get("claim") or {}).get("lines") or [])).replace("*", "") if isinstance(x.get("claim"), dict) else ""  # noqa: E731
     o = next((x for x in opts if (x.get("art") or {}).get("marks")), None) or next((x for x in opts if not above(slug, lead) and line_of(slug, lead, told(x))), next((x for x in opts if x.get("id") == "c"), opts[-1]))
-    at = plate(slug, lead, reply.get("color") or {}, ROOT / "studio/posters" / f"{slug}-cover/assets/marks-cover.png", (said := line_of(slug, lead, told(o))), below=(under_it := bool(said) and not above(slug, lead)))
+    two = None if above(slug, lead) else closed_under(slug, lead, told(o))
+    said = {"close": "closing price"}
+    at = plate(slug, lead, reply.get("color") or {}, ROOT / "studio/posters" / f"{slug}-cover/assets/marks-cover.png", line_of(slug, lead, told(o)),
+               below=two and (two["low"][1], said.get(two["low"][0], two["low"][0])))
     o["art"] = {"src": at.relative_to(ROOT).as_posix(), "marks": lead, "position": "50% 50%"}
     o["approach"] = "direction"
     for k in ("inkOn", "motion"):                         # a clip model would redraw the marks
         o.pop(k, None)
-    under(o, 170, LINE - 96) if under_it else under(o, {1: 700 if usable(lead[0]).get("box") else 800, 2: 700, 3: 560}[len(lead)])
+    under(o, 170, LINE - 96) if two else under(o, {1: 700 if usable(lead[0]).get("box") else 800, 2: 700, 3: 560}[len(lead)])
     return out + [f"{o.get('id')}: the cover stands on the real marks of {' and '.join(lead)}; no picture is bought for it"]
 
 

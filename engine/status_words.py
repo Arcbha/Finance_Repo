@@ -308,7 +308,8 @@ def of_figures(x, top, said):
             continue          # "is expected to clear its ₹8,800 crore debt": the clearing is to come, the debt is there
         ahead = [forecast(y, f) for y in near]
         ahead += [False] * any(share[y] >= 3 and not forecast(y, f) for y in homes)
-        if all(ahead) and not AHEAD.search(x) and not LOOSE.search(x) and (WAS.search(x) or not AHEAD.search(top)):
+        yes = (m := NOD.search(x)) and re.search(rf"(?i)\b(?:{'|'.join(WHO.values())})\b", x[:m.start()])          # a yes is given to what is still to come; whether it was given is of_acts' question
+        if all(ahead) and not yes and not AHEAD.search(x) and not LOOSE.search(x) and (WAS.search(x) or not AHEAD.search(top)):
             out.append(f"“{x[:70]}”: {f} is a forecast in the article: say who expects it, or could")
         if not any(ahead) and re.search(r"(?i)\b(?:will|is expected to|are expected to|is likely to|could|may) (?:be|reach|hit|rise to|fall to|touch) (?:about |around )?\W{0,2}$", x[:at]):
             out.append(f"“{x[:70]}”: {f} is a fact in the article, not something to come")
@@ -325,6 +326,8 @@ def of_figures(x, top, said):
 
 def gave(y, names):
     """the article's sentence says that this body gave its yes: it stands before the verb, or after "by" or "from" """
+    if re.search(r"(?i)\ball (?:the )?(?:necessary |required |requisite |regulatory |remaining |pending )*(?:approvals|clearances) (?:were|have been|had been|are) (?:now )?(?:received|obtained|secured|granted|given|in place)\b", y):
+        return True                                           # "after all approvals were received" names nobody and leaves nobody out
     return not re.search(r"(?i)\bsubject to\b|\bseek|\bsought\b|\buntil\b", y) and any(
         re.search(rf"(?i)\b(?:{names})\b", y[max(0, m.start() - 70):m.start()]) or re.search(rf"(?i)\b(?:by|from)\b[^.;]{{0,40}}\b(?:{names})\b", y[m.start():m.end() + 60]) for m in NOD.finditer(y))
 
