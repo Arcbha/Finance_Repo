@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "totals": {
-  "ACCEPTED": 1,
+  "ACCEPTED": 2,
   "CLOSED": 99,
   "DEFERRED": 13,
   "IMPLEMENTED": 2,
   "REJECTED": 4,
-  "REVIEWED": 3,
+  "REVIEWED": 2,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -4362,15 +4362,15 @@
    "title": "Next steps for Account 1, and who does what (kept current by Account 2)",
    "area": "learnings (who does what)",
    "priority": "P1",
-   "status": "REVIEWED",
+   "status": "ACCEPTED",
    "owner": "account-1",
-   "decision": null,
-   "reason": null,
+   "decision": "ACCEPTED",
+   "reason": "The split ran until 27 December and is over. Now: Account 2 keeps its open assignments (first answers over a stated limit, the saved writing session, flow reel filings); the live pre-market stops of 28 December to 1 January are repaired by Account 1, please do not work on them",
    "prs": [],
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T10:38:00+00:00",
-   "updated_at": "2026-12-27T06:13:46+00:00",
+   "updated_at": "2027-01-01T04:13:22+00:00",
    "revision": 24,
    "key": "dc21b054e8e3b45d",
    "files": {},
@@ -4428,6 +4428,11 @@
     {
      "status": "REVIEWED",
      "at": "2026-12-27T06:13:46+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "ACCEPTED",
+     "at": "2027-01-01T04:13:22+00:00",
      "by": "account-1"
     }
    ]
