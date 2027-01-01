@@ -1,0 +1,87 @@
+{
+ "by": "flow-build",
+ "name": "TVS Motor",
+ "symbol": "TVSMOTOR",
+ "pack": {
+  "symbol": "TVSMOTOR",
+  "basis": "consolidated",
+  "unit": "₹ crore",
+  "source": {
+   "name": "Screener.in · TVSMOTOR · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/TVSMOTOR/consolidated/#quarters"
+  },
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 19474.0,
+    "expenses": 16753.0,
+    "expense_lines": {
+     "Material Cost": 12740.0,
+     "Employee Cost": 1449.0,
+     "Other Expenses": 2564.0
+    },
+    "operating_profit": 2721.0,
+    "other_income": 98.0,
+    "interest": 670.0,
+    "depreciation": 358.0,
+    "pbt": 1791.0,
+    "net_profit": 1219.0,
+    "per_100": {
+     "expenses": 86.0,
+     "Material Cost": 65.4,
+     "Employee Cost": 7.4,
+     "Other Expenses": 13.2,
+     "operating_profit": 14.0,
+     "net_profit": 6.3
+    }
+   },
+   "Sep 2025": {
+    "revenue": 14051.0,
+    "expenses": 11941.0,
+    "expense_lines": {
+     "Material Cost": 8727.0,
+     "Employee Cost": 1085.0,
+     "Other Expenses": 2129.0
+    },
+    "operating_profit": 2110.0,
+    "other_income": -14.0,
+    "interest": 552.0,
+    "depreciation": 320.0,
+    "pbt": 1223.0,
+    "net_profit": 833.0,
+    "per_100": {
+     "expenses": 85.0,
+     "Material Cost": 62.1,
+     "Employee Cost": 7.7,
+     "Other Expenses": 15.2,
+     "operating_profit": 15.0,
+     "net_profit": 5.9
+    }
+   }
+  },
+  "latest": "Sep 2026"
+ },
+ "filing": {
+  "unit": "crore",
+  "page": 12,
+  "column": 1,
+  "quarters": {
+   "Sep 2026": {
+    "revenue": 19474.44,
+    "staff": 1448.88,
+    "depreciation": 358.23,
+    "pbt": 1791.14,
+    "net_profit": 1219.45,
+    "finance": 669.66,
+    "total_expenses": 17776.83,
+    "other_income": 97.99,
+    "exceptional": null,
+    "materials": 12740.45
+   }
+  },
+  "url": "https://nsearchives.nseindia.com/content/debt/WDM/TVSMOTOR_28102026150741_TVSMQ2FY27ResultsoutcomeSD.pdf",
+  "read": "text"
+ },
+ "tried": [
+  "BAJAJ-AUTO: no page prints this quarter's revenue"
+ ]
+}
