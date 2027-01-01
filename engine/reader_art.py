@@ -13,15 +13,24 @@ def tender_issues(slides, pack):
             continue
         body = row["text"].replace(row["rests"], "")
         before = pct.findall(body)
-        after = [x for x in pct.findall(row["rests"]) if x not in before]
-        if len(before) != 2 or not after or not full(row["rests"]) or not re.search(r"stake|holding|ownership", body, re.I):
+        # The offer size may be printed first. A third, unrelated percentage
+        # cannot safely be treated as the resulting holding.
+        after = [x for x in pct.findall(row["rests"]) if len(before) == 2 and float(x) > float(before[-1])]
+        if len(before) != 2 or len(after) != 1 or not full(row["rests"]) or not re.search(r"stake|holding|ownership", body, re.I):
             continue
-        if float(after[0]) > float(before[-1]) > float(before[0]) and re.search(r"(?i)tender|open offer",row["rests"]):
+        if float(after[0]) > float(before[-1]) > float(before[0]) and re.search(r"(?i)tender|open offer|offer is taken up",row["rests"]):
             cases[row["id"]] = (before[-1], after[0])
     for n, slide in enumerate(slides, 1):
         cites = slide.get("cite")
         cites = cites if isinstance(cites, list) else [cites]
-        text = " ".join(x for _, _, x in texts(slide))
+        # Keep a row and its own change label together. Never borrow a
+        # condition from the CTA, a different row or an unrelated sentence.
+        fields = {}
+        for field, index, line in texts(slide):
+            group = ("lead", None) if field in ("title", "heading", "sub", "dek") else (field, index[0] if isinstance(index, tuple) else index)
+            fields.setdefault(group, []).append(line)
+        text = " ".join(x for group in fields.values() for x in group)
+        parts = [part for group in fields.values() for part in tender_parts(" ".join(group), pct)]
         for key, values in cases.items():
             if key not in cites and (len(cases) != 1 or not re.search(r"(?i)stake|ownership|hold|own|share|tender", text)):
                 continue
@@ -29,7 +38,6 @@ def tender_issues(slides, pack):
                 if val not in pct.findall(text):
                     continue
                 # Never let another slide or generic approval satisfy the condition.
-                parts = re.split(r"(?<=[.!?])\s+|[;]|,?\s+(?:whereas|but|versus)\s+", text)
                 for part in parts:
                     figures = pct.findall(part)
                     if val not in figures:
@@ -39,12 +47,24 @@ def tender_issues(slides, pack):
                         break
 
 
+def tender_parts(text, pct):
+    parts = re.split(r"(?i)(?<=[.!?])\s+|[;]|,?\s+(?:whereas|but|versus|and then|or)\s+", text)
+    # A separate short deck may explicitly qualify the headline. Do not
+    # use an unrelated event or a second number as its condition.
+    if len(parts) == 2 and pct.search(parts[0]) and not pct.search(parts[1]):
+        if re.match(r"(?i)^(?:only if|if|assuming|provided|with |without |that assumes|this assumes)", parts[1]):
+            return [" ".join(parts)]
+    return parts
+
+
 def full(text):
-    return re.search(r"(?i)\b(?:all|entire|every(?:one|body)?|full)\b[^.;]{0,55}\b(?:sell\w*|tender\w*|taken up|take.up|accept\w*|subscribed|sold)\b", text)
+    if re.search(r"(?i)\b(?:not|never|except|less than|under|doesn.t|don.t)\b", text):
+        return False
+    return re.search(r"(?i)\b(?:all|entire|every(?:one|body)?|full)\b(?:[^.;]|(?<=\d)\.(?=\d)){0,55}\b(?:sell\w*|tender\w*|taken up|take[- ]up|accept\w*|subscribed|sold)\b", text)
 
 
 def none(text):
-    return re.search(r"(?i)\b(?:no(?:body|ne)?|zero|without any|no.one)\b[^.;]{0,36}\b(?:sell\w*|tender\w*|accept\w*|take.up|sold)\b", text)
+    return re.search(r"(?i)\b(?:no(?:body|ne)?|zero|without any|no[- ]one)\b[^.;]{0,36}\b(?:sell\w*|tender\w*|accept\w*|take[- ]up|sold)\b", text)
 
 
 def stronger(own, options, surprise):
@@ -75,9 +95,13 @@ def art_value(option):
 
 
 def repeated(order, earlier):
-    """Palette and rationale do not change the physical scene."""
+    """Ignore recolouring and punctuation when the same subject returns."""
     def signature(o):
-        return tuple(" ".join(str(o.get(k) or "").lower().split()) for k in ("shows", "setting", "crop", "surface", "light"))
+        def normal(k):
+            words = re.findall(r"[a-z0-9]+", re.sub(r"#[a-f0-9]{6}\b", "", str(o.get(k) or "").lower()))
+            cosmetic = {"red", "blue", "green", "purple", "teal", "orange", "pink", "yellow", "pastel", "the", "a", "an"}
+            return " ".join(w for w in words if w not in cosmetic)
+        return tuple(normal(k) for k in ("shows", "setting", "crop", "surface", "light"))
     sig = signature(order)
     return bool(sig[0] and sum(bool(x) for x in sig) >= 3 and any(signature(old) == sig for old in earlier))
 

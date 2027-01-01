@@ -108,3 +108,38 @@ def test_real_path_keeps_art_and_uses_tickets(monkeypatch,tmp_path):
         assert "tickets" in result[-1]
         assert a["art"]["ref"]==["ref"]
         assert (tmp_path/c["art"]["src"]).is_file()
+
+
+@pytest.mark.parametrize("fields,refuse", [
+    ({"title":"Zen would own 62%.","sub":"If no shares are tendered."},False),
+    ({"heading":"Zen could own 71.42%.","dek":"If not all shares are tendered."},True),
+    ({"heading":"Zen could own 71.42%.","dek":"If every shareholder sells."},False),
+    ({"heading":"Zen could own 62%","cta":"If no shares are tendered"},True),
+    ({"rows":[{"name":"Zen stake","value":"62%","change":"if nobody sells"}]},False),
+    ({"rows":[{"name":"Zen stake","value":"62%"},{"name":"If nobody sells","value":"—"}]},True),
+    ({"copy":["Zen would own 62% if nobody sells or 71.42% if everyone sells."]},False),
+    ({"copy":["Zen would own 62% if everyone sells or 71.42% if nobody sells."]},True),
+])
+def test_split_scenarios(fields,refuse):
+    slide = dict(fields,cite="F1")
+    assert bool(list(R.tender_issues([slide],PACK))) == refuse
+
+
+def test_offer_size_can_precede_holding():
+    line = "If the entire 26% offer is taken up, the stake could reach 71.42%."
+    pack = [dict(PACK[0],rests=line,text=BASE+" "+line)]
+    assert list(R.tender_issues([{"heading":"Zen would own 71.42%","cite":"F1"}],pack))
+
+
+def test_cosmetic_repeat_beyond_adjacent_slides():
+    one = {"shows":"A blue tractor pulls a trailer", "setting":"farm", "crop":"wide"}
+    two = dict(one,shows="The red tractor pulls a trailer.")
+    slides = [{},{"pictureOrder":one},{},{},{},{},{"pictureOrder":two}]
+    assert R.scene_conflict(slides,7,two,{})
+    assert not R.scene_conflict(slides,7,dict(two,shows="Farmer weighing the grain"),{})
+
+
+def test_non_offer_is_unchanged():
+    rest = "If all workers sell their shares, public ownership could reach 71.42%."
+    pack = [dict(PACK[0],rests=rest,text=BASE+" "+rest)]
+    assert not list(R.tender_issues([{"heading":"Zen could hold 62%","cite":"F1"}],pack))
