@@ -338,5 +338,42 @@
     }
    ]
   }
+ },
+ "recheck-29cad1ba5488e15d2d13": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T18:50:04+00:00",
+  "req": "build-20270101-235002-evening-2027-01-02-v2",
+  "attempt": "53181425311.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The rupee slipped 0.1% to 93.55 a dollar on Friday, 1 January 2027, in quiet holiday trading.\", \"why\": \"The slides say costlier crude oil and a stronger US dollar nudged the rupee down while many traders were on holiday.\", \"soWhat\": \"As an Indian investor, I should watch oil, the dollar and foreign money flows, since traders say the rupee could near 94 and the RBI would likely step in.\", \"confusions\": [{\"slide\": 7, \"line\": \"India's reserves data was due on 1 January\", \"why\": \"Reading this on 2 January, I could not tell whether the data came out, was delayed or is still awaited, and no reserves figure is given.\"}, {\"slide\": 7, \"line\": \"Friday's scheduled release covers the week ended December 25.\", \"why\": \"It says what the release was meant to cover but not what it showed, so I had to guess why it matters to Friday's rupee move.\"}], \"repeats\": [], \"score\": 3}",
+    "{\"desk\":{\"figures\":[{\"slide\":7,\"figure\":\"1 January\",\"fact\":\"F09\",\"ok\":true},{\"slide\":7,\"figure\":\"December 25\",\"fact\":\"F09\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":7,\"set\":{\"body\":[\"The figures, for the week ended December 25, were scheduled for later on Friday.\"]}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 7's dates match the pack, its dek explains why reserves matter, and the picture fits.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1766,
+        "cache_read": 0,
+        "cache_write": 6426,
+        "total": 8196
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
  }
 }
