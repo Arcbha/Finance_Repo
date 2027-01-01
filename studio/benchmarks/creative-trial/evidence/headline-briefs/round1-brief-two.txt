@@ -1,0 +1,114 @@
+You plan covers for The Rupee Magazine, an Instagram magazine on Indian markets for retail investors in India. For each story below you get its confirmed facts only. Write its headlines as this instruction says:
+
+- "headlines": three covers you would be glad to run, different in what they tell: [{"rank": 1, "heading": "at most 9 words", "dek": "the line under it, at most 20 words", "why": "what this reader learns
+  first, in at most 15 words"}]. Before writing them, ask what in these facts a reader would not expect, and what somebody would say first to a friend. Say what happened together with what it is
+  about: never more time, more money or a new right without what it is for, in the headline or the line under it. If two confirmed facts pull apart, one of the three holds both. Plain sentences:
+  no label, no colon, no teaser. The line under it adds something and never says the headline again.
+  A reader stops for a situation that can be pictured, not for a procedure: who holds what, how much of it, who takes over whom, who still waits. "A deadline moves", "the stock closed", "money is set
+  aside" belong in the line under it, which always carries the day's news. Put a share the way people say it ("three in four"), never rounder than its figure allows; put a huge sum beside what it is for
+  or how many it is for. An average, a forecast or money set aside is never told as what one person gets.
+  Rank them yourself, read as a pair on a phone: 1 is the one with the most particular consequence for this reader, told most clearly. Safe and general is never rank 1 when a right one says more; neither
+  is a line that is sharper than its facts. No trade term and no name a reader has to look up, and never two figures of different days set against each other. Slide 1 carries your rank 1.
+
+Rules: only what the facts say; whose claim or plan it is stays; a plan is not done; no news outlet's name; everyday words.
+Answer with one JSON object {"story key": {"headlines": [...]}} written to the file you are told. Every option also names the fact it rests on: "cite": "F01".
+
+STORY evening-2026-12-18-v2
+  F01: NSE shares hit a record high of ₹2,749 on 18 December 2026, extending a winning streak to nine sessions and gains of over 18% during the period.
+  F02: NSE shares closed at ₹2,701.80 on 18 December 2026, up 3.37%, on trading volume of 7.07 million shares.
+  F03: NSE's market capitalisation climbed to ₹6.68 lakh crore, placing it among India's 10 most valuable companies.
+  F04: BSE shares closed at ₹4,257.70 on 18 December 2026, up 7.71%, with trading volume of 9.64 million shares.
+  F05: BSE revised its transaction charges effective 1 January 2027: a 9.2% increase in index options charges and a 20% reduction in equity cash segment fees.
+  F06: BSE's normal cash market charge will fall to ₹300 per crore of turnover from ₹375, compared with NSE's ₹307.
+  F07: BSE's index options charge on Sensex and Bankex contracts will rise to ₹3,550 per crore of premium from ₹3,250, broadly matching NSE's ₹3,553.
+  F08: Both stocks have benefited from strong trading activity, rising retail participation and optimism over India's capital markets.
+
+STORY evening-2026-12-21-v4
+  F01: The Indian subsidiary of French spirits major Pernod Ricard, known for its Absolut Vodka, Jameson whiskey and other popular alcohol brands, has filed its draft IPO papers confidentially with market regulator Sebi, according to a newspaper advertisement published by the company.
+  F02: Pernod Ricard India's proposed mainboard IPO, for which it filed draft papers with Sebi, BSE and NSE, could raise as much as $1 billion entirely through an offer for sale by the French parent, a report said ahead of the filing.
+  F03: Pernod Ricard has operated in India for more than 30 years, employs more than 1,300 people, sells 32 brands and runs a production network of 20 sites, according to its website.
+  F04: Carlsberg India's IPO, entirely an offer for sale in which promoter South Asian Breweries will sell up to 8.64 crore equity shares, closed on 21 December 2026 at a price band of ₹404-425 per share.
+  F05: Three mainboard and three SME IPOs are scheduled to open this week, collectively seeking to raise ₹4,089 crore, after seven mainboard and six SME IPOs last week raised ₹8,600 crore.
+
+STORY evening-2026-12-24-v2
+  F01: PhonePe reported a ₹201 crore net profit in H1FY27 (compare: A loss of ₹1,684 crore in the same period of the previous financial year).
+  F02: PhonePe's revenue grew 24.9% to ₹4,889 crore in H1FY27.
+  F03: PhonePe's gross margin rose to ₹3,781 crore in H1FY27 from ₹2,828 crore.
+  F04: PhonePe's share of lending services nearly doubled to 18.45% in H1FY27 from 9.49%.
+  F05: PhonePe filed an addendum-cum-corrigendum to its existing UDRHP-I on December 8, 2026, including revised financial information.
+  F06: PhonePe's IPO is a complete offer for sale of 50,660,446 shares with a face value of Re 1 each.
+  F07: PhonePe's IPO is likely to list in late January or early February 2027.
+  F08: PhonePe plans to raise nearly $ 1 billion at an expected post-money valuation between $ 12 billion and $15 billion.
+  F09: PhonePe's board will decide and recommend the declaration and payment of dividend after the IPO.
+  F10: PhonePe temporarily halted its IPO plans in March 2026.
+
+STORY evening-2026-12-26-v2
+  F01: Among the proposals are temporary relief from non-performing asset (NPA) classification rules, greater flexibility for borrowers to repay loans over a longer period and a reduction in capital requirements for gold loan lenders.
+  F02: Gold loan NBFCs have asked the RBI to reduce the Tier I capital adequacy requirement for gold loan NBFCs from 12% to 10%, bringing it in line with the requirement applicable to other NBFCs.
+  F03: Lenders have sought flexibility to allow borrowers to make additional payments to address shortfalls in the value of pledged gold, rather than moving directly towards the sale of jewellery.
+  F04: According to Jefferies, India's gold loan portfolio grew 61% year-on-year to around ₹23 trillion in the September quarter, accounting for 13% of overall retail credit.
+  F05: Retail gold loan growth across banks and NBFCs eased to around 67% in October 2026, compared with 101% in March.
+  F06: Jefferies estimates that gold loan growth could moderate to 25% to 30% following the price correction, which could reduce overall retail credit growth by 2.5-3 percentage points or more.
+
+STORY evening-2026-12-26-v3
+  F01: The India–European Union Free Trade Agreement was signed in Brussels on 16 December 2026, after nearly two decades of negotiations.
+  F02: Nearly $33 billion of exports in textiles, apparel, leather, footwear, marine products, and gems and jewellery will become duty-free once the India–EU FTA takes effect.
+  F03: The EU has agreed to provide Indian businesses more predictable access to 144 service subsectors, including IT, IT-enabled services and professional services.
+  F04: India has made similar commitments to the EU in 102 service subsectors under the agreement.
+  F05: The EU has agreed to market access for Indian professionals working on specific contracts in 37 sectors and self-employed professionals in 17 sectors.
+  F06: The European Parliament must still give its consent to the India–EU FTA, with the European Commission aiming for provisional application around summer 2027.
+
+STORY evening-2026-12-27-v7
+  F01: Sebi Chairman Tuhin Kanta Pandey said on 22 December 2026 that the regulator is investigating the resignation of SpiceJet's auditors.
+  F02: SpiceJet's auditor resigned in early December, citing a persistent inability to obtain sufficient audit evidence.
+  F03: SpiceJet is seeking to raise up to 55 billion rupees ($596.66 million) to shore up its finances.
+  F04: BSE suspended trading in SpiceJet's shares on 10 December 2026, and the halt remains in place after the Securities Appellate Tribunal rejected the airline's challenge.
+  F05: SpiceJet last week extended the suspension of its scheduled flights until 31 December 2026.
+  F06: Sebi is examining SpiceJet's accounts and financial results over the past couple of years and assessing the use of company funds.
+
+STORY midday-2026-12-19-v3
+  F01: Morgan Stanley estimates the Centre's salary and pension bill could rise by up to 1% of GDP under the Eighth Pay Commission, a report dated 19 December 2026 says (compare: a 10% bill increase implies about 0.5% of GDP).
+  F02: Morgan Stanley projects a 10% to 20% increase in the central government's wage and pension bill, covering around 4.85 million employees and 6.87 million pensioners.
+  F03: A 10% increase in the wage and pension bill could mean a gross fiscal cost of around 0.5% of GDP over FY2028-29, including arrears, per Morgan Stanley (compare: about 0.2% of GDP annualised plus 0.3% from arrears).
+  F04: Assuming implementation begins in July 2027 and arrears are spread evenly over FY2028 and FY2029, Morgan Stanley sees the gross fiscal impact in FY2028 at around 0.3% of GDP.
+  F05: Morgan Stanley expects the government to keep its fiscal deficit target steady at 4.3% of GDP in FY2028 rather than allow extra spending to widen the deficit.
+  F06: The pay revision could put 0.3-0.5 percentage points of pressure on the fiscal deficit in FY2028, which the Centre could offset by 0.2-0.3 percentage points through stronger tax collections and rationalisation of non-interest and subsidy spending.
+  F07: Morgan Stanley expects medium-term fiscal consolidation to stay aligned with the government's target of bringing debt to 50%, plus or minus 1%, of GDP by FY2031.
+  F08: Higher salaries and pension payments are expected to support urban consumption, particularly spending on vehicles and consumer durables, with arrears possibly bringing forward purchases as after the Sixth and Seventh Pay Commissions.
+  F09: Morgan Stanley does not expect the pay revision to boost overall GDP growth, as rural consumption, nearly 50% of the total, is largely unaffected and higher real rates may raise savings.
+  F10: The government announced the Eighth Central Pay Commission in January 2025, the Union Cabinet approved its terms of reference on October 28, 2025, and the commission was formally constituted on November 3, 2025.
+  F11: The Eighth Pay Commission, chaired by Justice Ranjana Prakash Desai, has 18 months from its constitution to submit recommendations, placing the deadline around early May 2027.
+
+STORY midday-2026-12-20-v3
+  F01: NSE's unique registered investor base crossed 14 crore on December 17, 2026, adding one crore investors in eight months.
+  F02: Total client codes registered with NSE crossed 28 crore as of December 17, 2026, compared with 27 crore in September 2026.
+  F03: Since the end of FY21, NSE's registered investor base has expanded 3.5 times, at a compound annual growth rate of 24.3%.
+  F04: NSE's investor base now covers more than 99% of the country's PIN codes, with Maharashtra leading at 2.1 crore unique registered investors (compare: Uttar Pradesh follows with 1.7 crore and Gujarat with 1.2 crore).
+  F05: The median age of NSE's registered investors declined to 33 years from 38 years in FY20, with investors below 30 at 37.6% of the total base as of October 2026.
+  F06: Mobile-based trading's share in NSE cash market turnover rose from 8.6% in FY19 to 21.9% in FY27 so far, covering April-November 2026.
+  F07: Women now account for 25.2% of individual investors registered with NSE, the exchange said.
+  F08: The Nifty 50 and Nifty 500 delivered returns of 14.9% and 17.1%, respectively, in FY27 so far, as of December 17, 2026.
+  F09: Over the five-year period ended December 17, 2026, market capitalisation of NSE-listed companies grew at a CAGR of 14.7% to ₹508.3 lakh crore.
+  F10: Individual investors, directly and through mutual funds, accounted for 19.5% of the total market capitalisation of NSE-listed companies as of September 30, 2026.
+  F11: NSE increased its Investor Awareness Programmes more than five-fold from 3,504 in FY21 to 17,916 in FY26, reaching more than 9.4 lakh participants.
+  F12: In the first half of FY27, NSE conducted 10,500 Investor Awareness Programmes, covering 5.2 lakh participants.
+  F13: North India accounted for 40% of the latest one crore NSE investor additions, with Uttar Pradesh contributing 14.3% and Maharashtra 10.7% of the additions.
+  F14: The share of the top 50 districts in new NSE registrations declined from 38.7% in FY22 to 36.6% during the first eight months of FY27 (April-November 2026), while the next 50 districts rose 1.7 percentage points to 15.5%.
+
+STORY midday-2026-12-24-v3
+  F01: Bengaluru-based Scripbox Wealth Managers Limited confidentially filed its draft red herring prospectus with Sebi under the regulator's pre-filing route, a key step towards a proposed IPO.
+  F02: As of September 30, 2026, Scripbox is trusted by nearly 60,000 active client families to manage over ₹22,000 crore in assets.
+  F03: At an extraordinary general meeting held on October 19, shareholders approved changing the name from Scripbox Wealth Managers Private Limited to Scripbox Wealth Managers Limited, along with amendments to its constitutional documents.
+  F04: In June, Scripbox acquired the mutual fund distribution business of Delhi-based Bluechip Capital, bringing in clients and employees of the three-decade-old firm; Bluechip managed more than ₹1,000 crore in assets, Scripbox chief executive Shinghal told ET at the time.
+  F05: Scripbox raised about $59 million in equity funding from Accel, Omidyar Network, and Nippon Life Insurance, among others.
+  F06: ET reported in April 2025 that Scripbox was seeking around $20 million at a valuation of $200 million, with cofounder Singhal confirming IPO preparations.
+
+STORY midday-2026-12-26-v6
+  F01: Jakson Powergen filed a pre-filed draft red herring prospectus with Sebi and the stock exchanges for its proposed main-board IPO through the confidential route.
+  F02: Jakson Powergen did not disclose the issue size, structure or other details of its proposed IPO.
+  F03: The confidential route lets issuers submit draft offer documents to Sebi for review without immediately making them publicly available, before filing an updated draft red herring prospectus.
+  F04: Jakson Powergen's diesel generator portfolio, powered by Cummins engines, ranges from 5 kVA to 3,750 kVA and complies with CPCB IV+ emission standards.
+  F05: Jakson Powergen's portfolio covers diesel generator sets, rooftop solar systems, battery energy storage systems, hybrid energy solutions, microgrids and specialised power solutions for the defence sector.
+  F06: Jakson Powergen operates manufacturing facilities at Kalsar, Gujarat, and Phaltan, Maharashtra, supported by a pan-India dealer and service network.
+  F07: IPO fundraising of ₹1.93 lakh crore this calendar year is nearly 10% higher than the previous record of ₹1.76 lakh crore in 2025.
+  F08: This would mark the third consecutive year of record IPO fundraising for India, following ₹1.6 lakh crore in 2024 and ₹1.76 lakh crore in 2025.

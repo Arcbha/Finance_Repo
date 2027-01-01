@@ -135,3 +135,9 @@ def test_the_other_side_is_read_from_the_article_and_market_talk_is_not():
 def test_the_ask_stays_json_and_plain():
     for x in (H.ASK, W.ASK):
         assert "{{" not in x and json.dumps(x)
+
+
+@pytest.mark.parametrize("line", ("PhonePe now makes money ahead of its share sale", "Scripbox, manager of ₹22,000 crore, moves towards listing", "Stylam moves its share split to January 8"))
+def test_ahead_of_and_moves_to_are_no_empty_phrases(line):
+    assert not any("empty" in x for x in H.faults(line, "It made ₹201 crore in six months after a loss."))
+    assert any("empty" in x for x in H.faults("Markets look to the year ahead")) and any("empty" in x for x in H.faults("Five stock moves"))

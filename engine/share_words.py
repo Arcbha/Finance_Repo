@@ -6,6 +6,7 @@ that its article gives with no date: a reader sees one thing with two values. It
 
   moment    a joint share whose article names no moment never takes the month of the two shares beside it, and is never told next to them as if it were their sum
   limit     a limit on a company's share is told with what it limits; it is never the reader's own limit, never a share somebody has, never one the two must meet together
+  fraction  "three in four" is a figure: one of the article's own has to stand that near (E-721)
   breach    before its date has come a limit is not broken. "Above the limit" says by when it has to be met
 
   python3 engine/share_words.py <slug> [...]     what the rules say about a saved post, and what the plan would be told; nothing is changed
@@ -18,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
+from claims import stems  # noqa: E402
 from deal_words import SENT, articles, flat, on, texts  # noqa: E402
 
 PCT = re.compile(r"(?<![\d.,])(\d+(?:\.\d+)?)\s?(?:%|per cent|percent)")
@@ -209,7 +211,63 @@ def faults(spec, sources):
             top = f"{s.get('title') or s.get('heading') or ''} {s.get('sub') or s.get('dek') or ''}"
             if cap["later"] and ABOVE.search(top) and LIMIT.search(top) and not LATER.search(top):
                 out.append((n, "says they are above the limit and not by when they have to meet it: give the date in the headline or the line under it"))
-    return list(dict.fromkeys(out))
+    return list(dict.fromkeys([*out, *untold(spec, sources)]))
+
+
+# ------------------------------------------------------------------ "three in four" is a figure too (E-721)
+NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "a": 1, "an": 1}
+PART = {"half": 2, "halves": 2, "third": 3, "thirds": 3, "quarter": 4, "quarters": 4, "fourth": 4, "fifth": 5, "fifths": 5, "tenth": 10, "tenths": 10}
+SOME = re.compile(r"(?i)\b(?P<how>more than|over|above|nearly|almost|just under|under|less than|about|around|roughly)?\s?\b(?:(?P<n>one|two|three|four|five|six|seven|eight|nine|\d{1,2})(?: |-)(?:in|out of)(?: |-)(?:every )?(?P<m>two|three|four|five|six|seven|eight|nine|ten|\d{1,2})\b(?![\d.,%]*\d)(?! (?:lakh|crore|days?|months?|years?|weeks?))"
+                  r"|(?<!in )(?P<k>a|one|two|three|four)[ -](?P<p>thirds?|quarters?|fifths?|tenths?)(?= (?:of|as|less|fewer|more|cheaper|lower|higher|below|above)\b|[.,;]|$)"
+                  r"|(?<!first )(?<!second )(?<!last )(?<!latter )(?<!this )(?<!next )(?<!each )(?<!point; )(?P<h>half)\b(?!-year|-point|[ -](?:a|an|yearly|century)\b| of (?:FY|20\d\d|the (?:year|month|decade|session|day))| ended| year))")
+BY = re.compile(r"(?i)\b(?:by|shrink|shrinks|cut|fell|falls?|down|lose|lost|drop\w*|rose|up|grew)\b[^.]{0,14}$")
+AMOUNT = re.compile(r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s?(lakh crore|trillion|billion|crore|lakh|million|tonnes|MW)?\b(?!\s?(?:%|per cent))")
+
+
+def fractions(x):
+    """[(what it says, its value, low, high, is it a change)] of a line"""
+    out = []
+    for m in SOME.finditer(x):
+        n = NUM.get((m["n"] or m["k"] or "a").lower()) or int(m["n"])
+        d = (NUM.get(m["m"].lower()) or int(m["m"])) if m["m"] else 2 if m["h"] else PART[m["p"].lower()]
+        if not d or n >= d or d == 1:
+            continue
+        v, how = 100 * n / d, (m["how"] or "").lower()
+        low, high = (v, v + 12) if how in ("more than", "over", "above") else (v - 8, v) if how in ("nearly", "almost", "just under", "under", "less than") else (v - 3, v + 3)
+        out.append((m[0].strip(), v, low, high, bool(BY.search(x[:m.start()]))))
+    return out
+
+
+def untold(spec, sources):
+    """a fraction in words that no figure of the article gives: "three in four" wants a share near 75% of the same thing, a pair's sum or two amounts that stand so; the article's own words will do"""
+    out, said = [], [x for t in sources for x in split(t)]
+    got = pair(sources)
+    for n, s in enumerate(spec.get("slides") or [], 1):
+        rows = lines(s)
+        whole = " ".join(x for *_, x in rows)
+        names, w = {key(k) for k in names_in(whole)}, stems(whole)
+        for _, _, x in rows:
+            for what, v, low, high, change in fractions(x):
+                plain = re.sub(r"(?i)^(?:more than|over|above|nearly|almost|just under|under|less than|about|around|roughly) ", "", what).lower()
+                near = [y for i, y in enumerate(said) if names & {key(k) for k in names_in(y)} or len(w & stems(y)) >= 3
+                        or i and re.match(r"(?:It|Its|They|Their)\b", y) and names & {key(k) for k in names_in(said[i - 1])}]          # "Its profit fell …" goes with the sentence before
+                if any(plain in y.lower() for y in near):
+                    continue
+                vals = [float(p) for y in near for p, *_ in pcts(y)]
+                if JOINT.search(x) or re.search(r"(?i)\btwo\b(?! in\b)", x):                # both together: their sum, where one sentence gives the two shares
+                    vals += [float(got["sum"])] if got else [float(a) + float(b) for y in near if SHARE.search(y) for (a, *_), (b, *_) in zip(pcts(y), pcts(y)[1:])]
+                fits = [p for p in vals if low <= p <= high]
+                if change:                                     # a fall of a third is told as 34.9%, or as two figures that stand so
+                    fits = [1 for y in near for p, i, _ in pcts(y) if low <= p <= high and BY.search(y[:i].rstrip() + " ") or low <= p <= high and re.search(r"(?i)\b(?:declin|fall|drop|ris|grow|gain|slid|slip|jump|surg|plung)\w*\b[^.]{0,20}$", y[:i])]
+                    fits += [1 for a in vals for b in vals if a > b > 0 and low <= 100 * (a - b) / a <= high]
+                if not fits:
+                    for y in near:
+                        am = [(float(m[1].replace(",", "")), (m[2] or "").lower()) for m in AMOUNT.finditer(y)]
+                        fits = [1 for y in near for p, i, _ in pcts(y) if low <= p <= high and BY.search(y[:i].rstrip() + " ") or low <= p <= high and re.search(r"(?i)\b(?:declin|fall|drop|ris|grow|gain|slid|slip|jump|surg|plung)\w*\b[^.]{0,20}$", y[:i])]
+                    fits += [1 for a, u in am for b, t in am if u == t and b > a > 0 and low <= 100 * ((b - a) if change else a) / b <= high]
+                if not fits:
+                    out.append((n, f"“{what}” in “{x[:70]}”: no figure of the article gives that: say its own share, or the fraction it comes nearest to"))
+    return out
 
 
 def of_what(line, sources):

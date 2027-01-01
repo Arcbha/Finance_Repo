@@ -4643,3 +4643,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: with 30,213 tokens left a writer's try took 3,235; the finished slides then needed a reading priced at 59,186 (real ones took about 20,000) and ended unread.
 - Cause: nobody kept room for the review, and a byte counted as a token prices plain words about three times too high.
 - Rule: a trial's limits may keep `reading` tokens that only the reader may use; with `count: true` the provider counts a request that bytes alone would refuse, and a missing or odd count refuses as before. Both are off unless the limits file says so. Check: engine/test_spend_guard.py.
+
+## E-721 · 2027-01-01 · A fraction in words had nobody checking it
+- Symptom: "three in four", "a third" passed every figure check, right or wrong; they make the clearest covers, so more of them will come.
+- Cause: the checks read digits.
+- Rule: a fraction in words needs a figure of the article near it (a share, two shares added for a pair, two amounts), or the article's own words. Check: engine/share_words.py `untold`, engine/test_share_words.py. Switch 38. Tried beside it and thrown out: two new wordings of the headline brief, which a blind reader liked no better than the old one (4 to 6 and 4 to 5 on twenty stories; studio/benchmarks/creative-trial/evidence/headline-briefs).

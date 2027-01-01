@@ -1,0 +1,110 @@
+You plan covers for The Rupee Magazine, an Instagram magazine on Indian markets for retail investors in India. For each story below you get its confirmed facts only. Write its headlines as this instruction says:
+
+- "headlines": three covers you would be glad to run, different in what they tell: [{"rank": 1, "heading": "at most 9 words", "dek": "the line under it, at most 20 words", "why": "what this reader learns
+  first, in at most 15 words"}]. Before writing them, ask what in these facts a reader would not expect, and what somebody would say first to a friend. Say what happened together with what it is
+  about: never more time, more money or a new right without what it is for, in the headline or the line under it. If two confirmed facts pull apart, one of the three holds both. Plain sentences:
+  no label, no colon, no teaser. The line under it adds something and never says the headline again.
+  Rank them yourself, read as a pair on a phone: 1 is the one with the most particular consequence for this reader, told most clearly. Safe and general is never rank 1 when a right one says more; neither
+  is a line that is sharper than its facts. No trade term and no name a reader has to look up, and never two figures of different days set against each other. Slide 1 carries your rank 1.
+
+Rules: only what the facts say; whose claim or plan it is stays; a plan is not done; no news outlet's name; everyday words.
+Answer with one JSON object {"story key": {"headlines": [...]}} written to the file you are told. Every option also names the fact it rests on: "cite": "F01".
+
+STORY evening-2026-12-27-v3
+  F01: Stylam Industries will split each existing equity share of face value ₹5 into 5 equity shares of face value ₹1 each, a 5:1 ratio approved by its board in October 2026.
+  F02: Stylam Industries revised its stock split record date to Friday, January 8, 2027, from the earlier fixed December 28, 2026.
+  F03: Stylam Industries shares closed 0.69% higher at ₹3225.70 per share on BSE on Thursday, December 24, 2026, with a market capitalisation of ₹5,466.94 crore.
+  F04: Stylam Industries stock has surged 40% in one year, 32% in two years, and 83% in three years, and delivered 206% return over the last five years.
+  F05: Stylam Industries touched a 52-week high of ₹4,160.25 per share on July 22, 2026, and a 52-week low of ₹2,118.55 per share on December 26, 2025.
+  F06: Sunil Singhania's Abakkus Growth Funds-2 holds nearly 1.98% stake in Stylam Industries, equivalent to 3.35 lakh shares.
+
+STORY evening-2026-12-27-v4
+  F01: Ten listed players — TCS, Infosys, HCLTech, ITC, NTPC, ONGC, Power Grid Corporation of India, Coal India, Indian Oil Corporation and CRISIL — have never skipped a dividend payout in the last 10 years.
+  F02: TCS shares closed 0.88% lower at ₹2472 per share on BSE on Thursday, December 24, and the stock has declined 25.5% in one year.
+  F03: Infosys shares closed 2% lower at ₹1082 per share on BSE on Thursday, and the stock has declined 34.9% in one year.
+  F04: ONGC paid nearly ₹10- ₹15 per share as annual dividends between 2022 and 2026, against ₹3- ₹10 between 2016 and 2021.
+  F05: Power Grid has paid a dividend at least twice in every year over the last decade, with its annual payout hovering in the range of ₹3- ₹15 per share between 2016-2026.
+  F06: Coal India kept its 10-year dividend streak by announcing payouts around two to three times a year, with annual dividends in the range of ₹10 and ₹30 per share; in 2019 it paid only one dividend of ₹5.85 per share.
+  F07: Indian Oil paid dividends in the range of ₹15- ₹30 in 2017, 2018 and 2021, while paying single-digit payouts in 2019, 2020, 2022, 2023, 2024, 2025 and 2026.
+  F08: CRISIL's annual dividend payout stood in the range of ₹25- ₹60 per share over the last ten years.
+
+STORY midday-2026-12-17-v2
+  F01: JPMorgan estimates domestic gold prices could decline around 10% quarter-on-quarter during the December quarter.
+  F02: Gold AUM growth across the NBFCs under JPMorgan's coverage is seen moderating to 3% quarter-on-quarter in Q3 FY27.
+  F03: JPMorgan expects credit costs to rise to 1.5% in the second half of FY27, an increase of 0.27 percentage points over the first half.
+  F04: Gold-loan lender shares had declined 7% to 17% quarter-to-date, versus the Nifty's approximately 16% gain over the same period.
+  F05: On the MCX, gold prices rose 1.7% to ₹1,26,494 per 10 grams on 17 December 2026.
+  F06: Markets were pricing in an 83% probability of a US rate hike in January.
+  F07: JPMorgan downgraded Manappuram Finance to Neutral from Overweight, citing slower growth prospects.
+
+STORY midday-2026-12-19-v2
+  F01: Vedanta Aluminium Metal shares are down 33% year-to-date in 2026, after listing on 15 June 2026 following Vedanta's demerger into four companies.
+  F02: Vedanta Aluminium Metal shares closed at ₹349.80 on the BSE on Friday, 18 December 2026, down 4.19%.
+  F03: Vedanta Aluminium Metal shares are around 30% below their 52-week high of ₹538, recorded in June 2026, and touched a 52-week low of ₹334.20 in October.
+  F04: Vedanta Aluminium Metal is set to enter FTSE Russell's global equity index series, a change taking effect after the market closes on Friday, 18 December 2026.
+  F05: Nuvama Alternative & Quantitative Research estimates passive funds tracking FTSE indices could buy approximately $320 million of Vedanta Aluminium Metal shares after the inclusion, the second-largest inflow from this month's Sensex and FTSE changes after Shriram Finance.
+  F06: Vedanta Aluminium Metal's board will meet on 22 December 2026 to consider a proposal to buy back fully paid-up equity shares, as informed to exchanges on 17 December 2026.
+  F07: Vedanta Aluminium Metal has closed its trading window for designated persons and their immediate relatives from 18 December 2026 until 48 hours after the board-meeting outcome, up to and including 24 December 2026.
+  F08: Promoters held more than 56% of Vedanta Aluminium Metal at the end of the September 2026 quarter; foreign portfolio investors held 11% and mutual funds 9%.
+  F09: Nearly 20 lakh small retail shareholders collectively held 11.3% of Vedanta Aluminium Metal at the end of the September 2026 quarter, defined as those with authorised share capital up to ₹2 lakh.
+
+STORY midday-2026-12-24-v2
+  F01: Bosch shares opened with a downside gap at ₹3,075 on 24 December 2026 and touched an intraday low of ₹2,955 per share, over 9% below the previous day's close of ₹3,270.
+  F02: Bosch shares regained the ₹3,000 per share level on 24 December 2026 through value buying at lower levels, paring the intraday loss to slightly above 6% from the previous day's close (compare: previous day's close of ₹3,270).
+  F03: Bosch's 1:5 stock split subdivided each existing equity share of face value ₹10 into five equity shares of face value ₹2 each.
+  F04: Under Bosch's 3:1 bonus issue, eligible shareholders received three additional equity shares of ₹2 each for every one share held after the split.
+  F05: Together, Bosch's 3:1 bonus shares and 1:5 stock split mean one existing Bosch share effectively becomes 20 shares.
+  F06: Bosch's 3:1 bonus shares and 1:5 stock split had a record date of 23 December 2026.
+
+STORY midday-2026-12-25-v3
+  F01: The Securities and Exchange Board of India has told Sundaram-Clayton Ltd, a TVS Group company, that it broke listing rules by enrolling an executive from TVS Motor Co.'s payroll for 15 months as its company secretary.
+  F02: The Sebi notice, dated 16 December 2026, said that company secretary P. D. Dev Kishan was not a whole-time employee of Sundaram-Clayton between 13 December 2024 and 29 March 2026, as mandated by the listing rules.
+  F03: The Sebi notice said the board did not seek the nomination and remuneration committee's recommendation when it reinstated Dev Kishan on 30 March 2026.
+  F04: Sebi said it may start proceedings under the Sebi Act, "inter-alia directing removal of Shri PD Dev Kishan" from the post of company secretary, even as it gave Sundaram-Clayton 60 days to apply for a settlement.
+  F05: Paid Kishan’s salary until March 2026, and that no employment agreement existed between Kishan and Sundaram-Clayton until 29 March.
+  F06: The next hearing in the Madras High Court case over the Venu Srinivasan family branch's assets of over ₹2.5 trillion is on 7 January 2027.
+  F07: R. Anandakrishnan, a non-executive, non-independent director of Sundaram-Clayton, resigned on Thursday, 24 December 2026, blaming Lakshmi Venu for what he called the company's subdued performance.
+
+STORY midday-2026-12-25-v4
+  F01: Baanganga Gold & Diamond Ltd has received final observations from Sebi for its proposed ₹720 crore IPO, as reported on 24 December 2026.
+  F02: Baanganga Gold & Diamond's proposed IPO comprises a fresh issue of equity shares up to ₹540 crore and an offer for sale of shares worth up to ₹180 crore.
+  F03: Under the offer for sale, promoter Navratanmal Jeetmal Ganna will sell shares worth up to ₹120 crore and Jinesh Navratanmal Ganna will offload shares worth up to ₹60 crore.
+  F04: Baanganga Gold & Diamond's net proceeds from the fresh issue will be used for working capital requirements and general corporate purposes, with DAM Capital Advisors as sole book-running lead manager.
+  F05: Baanganga Gold & Diamond reported revenue from operations of ₹3,626.29 crore in FY26, compared with ₹2,026.95 crore in FY25.
+  F06: Baanganga Gold & Diamond's EBITDA increased to ₹165.76 crore in FY26 from ₹62.72 crore in the previous financial year.
+  F07: Baanganga Gold & Diamond's profit after tax stood at ₹111.78 crore in FY26, compared with ₹35.55 crore in FY25.
+  F08: The CareEdge Report estimates Baanganga Gold & Diamond's market share at around 1.9% in India's gold jewellery manufacturing wholesale market in FY26.
+  F09: Baanganga Gold & Diamond had a cash conversion cycle of 33 days, compared with a peer average of 60 days, per the CareEdge Report.
+  F10: As of March 31, 2026, Baanganga Gold & Diamond operated three manufacturing facilities in Mumbai with a combined installed capacity of 7,500 kg per annum and actual production of 3,629.42 kg, a capacity utilisation of 48.39%.
+  F11: As of July 31, 2026, Baanganga Gold & Diamond had 91 designers and 402 karigars, and its jewellery collection comprised more than 5 lakh designs.
+  F12: As of July 31, 2026, Baanganga Gold & Diamond had 604 clients, including 579 domestic clients across 18 states and four union territories and 25 international clients, with products exported to seven countries.
+  F13: Baanganga Gold & Diamond began as a sole proprietorship in Mumbai, became a partnership firm in 1997, was incorporated as a private limited company in 2022 and converted into a public limited company in 2026.
+
+STORY midday-2026-12-26-v5
+  F01: Three mainboard IPOs worth a cumulative ₹1,014 crore will open for subscription on December 28, 2026, and close on December 30, 2026.
+  F02: Of the upcoming week's total issue amount, ₹420.79 crore is fresh equity issuance and ₹593.71 crore is offers for sale by existing shareholders (compare: Fresh equity is about 41.5% of the week's total issue size).
+  F03: Transline Technologies' ₹429.07 crore IPO will open on December 28, 2026, with a price band of ₹252 to ₹265 per share.
+  F04: Shriram Food Industry's IPO of ₹150.43 crore, with a price band of ₹52 to ₹57 per share, opens on December 28, 2026 (compare: Fresh capital accounts for over 80% of the total issue size).
+  F05: Oswal Cables' ₹435 crore IPO, at a price band of ₹100 to ₹106 per share, opens on December 28, 2026, and is the largest public issue of the week.
+  F06: All three IPOs will close for subscription on December 30, and the companies plan to list their shares on both the BSE and NSE.
+  F07: Transline Technologies, Shriram Food Industry and Oswal Cables will launch their public issues on December 28.
+
+STORY evening-2026-12-21-v3
+  F01: On 18 December 2026, Belrise Industries agreed to buy 100% of Audeline Investments, the holding company of AE Group (Aercal), for €90.82 million in cash, subject to contractual price adjustments.
+  F02: The acquisition will be carried out through Belrise UK Holdings, a step-down wholly owned subsidiary, which signed the share purchase agreement to acquire 100% of Audeline Investments from CAPZA.
+  F03: Audeline Investments' consolidated turnover was €25.74 million in calendar 2024, rising to €31.27 million in calendar 2025.
+  F04: Completion of the acquisition is expected in about six months, subject to customary closing conditions and regulatory approvals.
+  F05: AE Group is Spain's largest tier-1 manufacturer of aircraft skins and has expertise in aircraft skin and profile stretching, sheet metal forming, machining, surface treatment and painting.
+  F06: AE Group's estimated EBITDA margin is above 30%, compared with Belrise's manufacturing margin of 13.5% in the second quarter.
+  F07: For financial year 2027, AE Group estimates revenue of €43 million, EBITDA of €14 million and a margin of 32.6%.
+  F08: Belrise's aerospace and defence business has a medium-term target of over 10% of manufacturing revenue in 12 to 18 months.
+  F09: Belrise Industries shares closed at ₹279 on 21 December 2026, up 15.6%, the stock's biggest single-day gain since its listing.
+
+STORY midday-2026-12-20
+  F01: Government has paused new PM Surya Ghar rooftop subsidy applications because the target has been reached in the pipeline; 72 lakh active direct applications plus 28 lakh utility-led sanctioned households make up the one crore target; slots reopen as stale applications are removed; target install by 31 March 2027
+  F02: PM Surya Ghar scheme outlay ₹75,021 crore and a target of one crore verified household installations; ET rounds the outlay to "₹75,000 crore"
+  F03: Bernstein (19 Dec 2026 note): Underperform on Waaree Energies and Premier Energies, Outperform on Tata Power; flags risk of tighter future subsidies, net-billing rules and storage requirements; ratings are current views and were not a fresh downgrade of the rating
+  F04: JM Financial channel checks: domestic-content solar module offers ₹22–22.5/Wp for Q2 FY27 delivery vs ₹15–16/Wp for FY28 delivery; these are quoted offers, not realised sales
+  F05: JM Financial forecast: India domestic solar cell manufacturing capacity grows from 50 GW in December 2026 to 90 GW by June 2027
+  F06: Premier Energies management says module prices are stable and demand is strong
+  F07: Domestic-content (ALMM-style) rules tie rooftop demand to Indian cell makers

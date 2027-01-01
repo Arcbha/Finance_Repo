@@ -81,3 +81,24 @@ def test_only_what_the_article_calls_a_peak_is_told_as_one(monkeypatch, said, hi
         W.settle("x", spec, lambda s: [])
     last = spec["slides"][2]
     assert "76.3% in November 2026" in last["heading"] and ("peak" in last["dek"]) == bool(high) and "81%" not in last["dek"], last
+
+
+UPI = ("2027-01-01\n\nNPCI gave PhonePe and Google Pay until 31 December 2027 to meet the 30% cap on market share. In November 2026 PhonePe had a 44.9% share of UPI transactions, followed by Google Pay with 31.4%. "
+       "Paytm had 7.8%. Their combined share fell from a peak of 86.45% to 76.81%.")
+ROADS = ("2026-12-30\n\nFour state-run insurers carry half the pending motor claims and ₹41,373 crore of the reserves of ₹91,927 crore. Death claims make up 40% of pending motor cases but 69% of the money.")
+INFY = "2026-12-27\n\nInfosys shares closed 2% lower on Thursday, and Infosys stock has declined 34.9% in one year."
+SHOP = "2026-12-21\n\nLotus Bakers sells 24% of India's packaged bread. Its profit fell to ₹60 crore from ₹90 crore."
+
+
+@pytest.mark.parametrize("good,src,line", [
+    (1, UPI, "Two apps handle three in four UPI payments"), (0, UPI, "Two apps handle nine in ten UPI payments"), (0, UPI, "Two apps handle half of all UPI payments"), (1, UPI, "PhonePe handles nearly half of UPI payments"),
+    (0, UPI, "PhonePe handles more than half of UPI payments"), (1, UPI, "PhonePe has to shrink by a third to meet the 30% cap on its share"), (0, UPI, "PhonePe has to shrink by half to meet the 30% cap on its share"),
+    (1, UPI, "Google Pay handles nearly a third of UPI payments"), (0, UPI, "Google Pay handles two in three UPI payments"),
+    (1, ROADS, "State-run insurers carry half the pending motor claims"), (1, ROADS, "State-run insurers hold less than half of the motor reserves"), (0, ROADS, "State-run insurers carry a fifth of the pending motor claims"),
+    (1, ROADS, "Death claims take about two-thirds of the motor claims money"), (1, SHOP, "Lotus Bakers sells almost a quarter of packaged bread"), (1, SHOP, "Lotus Bakers' profit fell by a third"),
+    (0, SHOP, "Lotus Bakers' profit fell by a quarter"), (1, SHOP, "Lotus Bakers sold less in the second half"), (1, SHOP, "Lotus Bakers lost money in one quarter"), (1, INFY, "Infosys fell over a third in one year"), (0, INFY, "Infosys fell by half in one year"), (1, SHOP, "Five of seven Lotus Bakers ovens run at night"),
+])
+def test_a_fraction_in_words_has_a_figure_behind_it(good, src, line):
+    """written before their first run; first sight is told in the handoff"""
+    got = W.untold({"slides": [{"type": "cover", "title": line}]}, [src])
+    assert bool(got) != bool(good), (line, got)

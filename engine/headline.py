@@ -36,7 +36,7 @@ ASK = """
 GIVEN = re.compile(r"(?i)\b(?:get|gets|got|win|wins|won|receive[sd]?|seeks?|sought|secures?|secured|given|granted)\b(?: [\w’'-]+){0,4}? (?:time|years?|months?|days?|relief|reprieve|approval|nod|permission|chance|extension|money|funds|funding)\b")
 FOR = re.compile(r"(?i)\b(?:to (?!\d)[a-z]{3,}|for (?!(?:now|a|an|the|one|two|three) (?:day|week|month|year))[a-zA-Z’'₹\d-]+|over|under|from|at|on)\b")
 LABEL = re.compile(r"^[^.?!]{2,40}:|(?<!\d)[–—]|[–—](?!\d)")
-EMPTY = re.compile(r"(?i)\b(?:in focus|what you need to know|explained|here'?s (?:what|why|how)|all you need|ahead|updates?|moves?|matters?|story|journey|landscape|sees? action|looks (?:at|beyond|to)|gets? fresh)\b")
+EMPTY = re.compile(r"(?i)\b(?:in focus|what you need to know|explained|here'?s (?:what|why|how)|all you need|ahead(?! of)|updates?|moves?(?! (?:to|towards?|into|its|his|her|their)\b)|matters?|story|journey|landscape|sees? action|looks (?:at|beyond|to)|gets? fresh)\b")
 STIR = re.compile(r"(?i)\b(?:shock\w*|stun\w*|slam\w*|crush\w*|explod\w*|insane|massive|huge|bloodbath|carnage|mayhem|panic|secret\w*|nobody tells|you won'?t believe|shocking)\b")
 
 
