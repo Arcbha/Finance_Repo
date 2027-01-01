@@ -1,30 +1,56 @@
 {
- "id": "evening-2027-01-01-v6",
- "started": "2027-01-01T07:15:37Z",
- "history": [
-  {
-   "stage": "start",
-   "at": "2027-01-01T07:15:37Z",
-   "note": "/evening 2027-01-01"
-  },
-  {
-   "stage": "done",
-   "at": "2027-01-01T07:29:49Z",
-   "note": "controller"
+  "id": "evening-2027-01-01-v6",
+  "started": "2027-01-01T07:15:37Z",
+  "history": [
+    {
+      "stage": "start",
+      "at": "2027-01-01T07:15:37Z",
+      "note": "/evening 2027-01-01"
+    },
+    {
+      "stage": "done",
+      "at": "2027-01-01T07:29:49Z",
+      "note": "controller"
+    }
+  ],
+  "command": "/evening 2027-01-01",
+  "pipeline": "carousel",
+  "status": "done",
+  "stage": "done",
+  "updated": "2027-01-01T07:29:49Z",
+  "branch": "main",
+  "where": "github",
+  "publish": "needs-repair",
+  "issues": [
+    "fresh reader: slide 5: ‘Crude prices rise as Indian markets fall in seven separate m’ — I had to guess whether crude rose in each of those seven months, only at some point in the",
+    "fresh reader: slide 5: ‘Crude oil prices rose amid the West Asia conflict, and overs’ — No time is given, and this follows a slide about record November buying, so I had to guess",
+    "fresh reader: reader score 3 < 4"
+  ],
+  "reader_question": "",
+  "cost": {
+    "session_pct": 2.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 2.0,
+        "weekly_pct": 0.0,
+        "minutes": 2.4
+      }
+    },
+    "tokens": {
+      "input": 10,
+      "output": 18033,
+      "cache_read": 0,
+      "cache_write": 43582,
+      "total": 61625
+    },
+    "minutes": 2.4,
+    "failovers": 0,
+    "finished": "2027-01-01T07:29:06+00:00",
+    "kind": "evening"
   }
- ],
- "command": "/evening 2027-01-01",
- "pipeline": "carousel",
- "status": "done",
- "stage": "done",
- "updated": "2027-01-01T07:29:49Z",
- "branch": "main",
- "where": "github",
- "publish": "needs-repair",
- "issues": [
-  "fresh reader: slide 5: ‘Crude prices rise as Indian markets fall in seven separate m’ — I had to guess whether crude rose in each of those seven months, only at some point in the",
-  "fresh reader: slide 5: ‘Crude oil prices rose amid the West Asia conflict, and overs’ — No time is given, and this follows a slide about record November buying, so I had to guess",
-  "fresh reader: reader score 3 < 4"
- ],
- "reader_question": ""
 }
