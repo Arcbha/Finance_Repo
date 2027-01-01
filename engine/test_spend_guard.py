@@ -612,6 +612,61 @@ def test_at_139000_used_an_oversized_answer_can_not_break_the_170000(box, provid
     assert len(provider.got) == 1 and G.used(rows(box))["tokens"] <= 170_000
 
 
+def allow(box, **more):
+    f = box / G.FILE
+    f.write_text(json.dumps({**json.loads(f.read_text()), **more}))
+
+
+def test_another_try_leaves_room_for_the_last_reading(box, provider, monkeypatch):
+    """the first approved post: 139,787 used, a writer's try took the next 3,235 and the reading found too little. Now only the reader may use what is kept for it (E-720)"""
+    allow(box, reading=26_000)
+    G.receipts(0, 139_787)
+    monkeypatch.setenv("RM_ASKED_BY", "editorial-coordinator")
+    code, said = provider.ask(9_000)
+    assert code == 400 and "kept for the last reading" in said and provider.got == []
+    monkeypatch.setenv("RM_ASKED_BY", "cold-reader")
+    assert provider.ask(9_000)[0] == 200 and len(provider.got) == 1
+    assert provider.got[0]["max_tokens"] > 6_000
+
+
+def test_earlier_in_the_post_a_try_still_goes_out_with_a_shorter_answer(box, provider, monkeypatch):
+    allow(box, reading=26_000)
+    G.receipts(0, 114_664)
+    monkeypatch.setenv("RM_ASKED_BY", "editorial-coordinator")
+    assert provider.ask(9_000)[0] == 200 and provider.got[0]["max_tokens"] <= 170_000 - 114_664 - 26_000 - 9_000
+
+
+@pytest.mark.parametrize("says,sent", ((9_000, True), (26_000, False), (None, False), ("9000", False), (0, False)))
+def test_the_provider_counts_what_bytes_would_refuse(box, provider, monkeypatch, says, sent):
+    """the refused reading: 27,186 bytes and 26,978 tokens left. A wrong, missing or too high count refuses as before"""
+    import claude_gate as C
+    allow(box, count=True)
+    G.receipts(0, 143_022)
+    asked = []
+
+    class Count:
+        status = 200
+
+        def request(self, how, path, body, headers): asked.append((path, json.loads(body)))
+        def getresponse(self): return self
+        def read(self): return json.dumps({"input_tokens": says}).encode()
+        def close(self): pass
+    real = C.upstream
+    turns = iter([Count, real, real])
+    monkeypatch.setattr(C, "upstream", lambda: next(turns)())
+    code, _ = provider.ask(24_800)
+    assert asked[0][0] == "/v1/messages/count_tokens" and "max_tokens" not in asked[0][1] and "stream" not in asked[0][1]
+    assert (code == 200) == sent and len(provider.got) == sent
+    if sent:
+        assert 6_000 <= provider.got[0]["max_tokens"] <= 26_978 - 9_450 - G.EXTRA
+    assert G.used(rows(box))["tokens"] <= 170_000
+
+
+def test_nothing_is_counted_unless_the_limits_say_so(box, provider):
+    G.receipts(0, 143_022)
+    assert provider.ask(24_800)[0] == 400 and provider.got == []
+
+
 def test_a_request_too_large_for_what_is_left_is_never_sent(box, provider):
     G.receipts(0, 139_000)
     code, said = provider.ask(30_000)

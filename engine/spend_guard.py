@@ -8,6 +8,7 @@ Only a machine that holds studio/spend-guard.json is guarded. studio/benchmarks/
 committed, so production does nothing new. The file:
     {"slug", "usd": this cycle's limit, "night_usd": the night's limit, "night_before": spent by the night's earlier trials,
      "tokens": model tokens for the post, "stop": ISO time after which nothing paid may still be running, "clips": may a clip be bought}
+     and, only where wanted: "reading": tokens nobody but the reader may use, "count": true lets the provider count a request that seems too long
 
     start()                            the book of a post nobody has started, once. Nothing else ever makes one
     hold(what, usd, tokens, minutes)   approve and write down the most this request can cost, or raise Stop. Nothing is sent before it returns
@@ -40,6 +41,7 @@ FILE = "studio/spend-guard.json"
 NEED = ("slug", "usd", "night_usd", "night_before", "tokens", "stop", "clips")
 HEAD = "studio/spend-guard.head.json"
 EXTRA = 2_000                 # what a provider wraps around a request: roles, tool notes
+READS = {"cold-reader", "editorial-review"}          # who reads the finished post: the kept room is theirs (E-720)
 RUN = 15                      # minutes: the longest a guarded Claude call may run (engine/claude_run.sh cuts it there)
 
 
@@ -175,6 +177,11 @@ def used(rows):
     return out
 
 
+def kept(lim):
+    """tokens this caller must leave for the last reading: a post that spends them on another try of its words ends unread"""
+    return 0 if os.environ.get("RM_ASKED_BY") in READS else int(lim.get("reading") or 0)
+
+
 def why_not(lim, rows, what, usd=0.0, tokens=0, minutes=0):
     """→ "" or why this request may not leave"""
     if what == "seedance" and not lim["clips"]:
@@ -185,6 +192,8 @@ def why_not(lim, rows, what, usd=0.0, tokens=0, minutes=0):
     cycle, night = lim["usd"] - u["usd"], lim["night_usd"] - lim["night_before"] - u["usd"]
     if usd > min(cycle, night) + 1e-9 or min(cycle, night) <= 1e-9:
         return f"it may cost ${usd:.4f} and ${max(0, min(cycle, night)):.4f} is left {'of this trial' if cycle <= night else 'of the night'}"
+    if kept(lim) and tokens and u["tokens"] + tokens > lim["tokens"] - kept(lim):
+        return f"it may take {tokens:,} tokens and {max(0, lim['tokens'] - u['tokens'] - kept(lim)):,} are left beside the {kept(lim):,} kept for the last reading"
     if u["tokens"] + tokens > lim["tokens"] or u["tokens"] >= lim["tokens"]:
         return f"it may take {tokens:,} tokens and {max(0, lim['tokens'] - u['tokens']):,} are left for this post"
     return ""
@@ -228,10 +237,10 @@ def stopped(root=None, minutes=RUN):
 
 
 def left(root=None):
-    """tokens this post may still use, holds counted in full"""
+    """tokens this caller may still use, holds counted in full and the last reading's room left alone"""
     lim = limits(root)
     with held(root, lim) as (rows, _):
-        return lim["tokens"] - used(rows)["tokens"]
+        return lim["tokens"] - used(rows)["tokens"] - kept(lim)
 
 
 def main(argv):

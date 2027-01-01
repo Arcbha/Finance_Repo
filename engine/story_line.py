@@ -718,7 +718,7 @@ def context(spec, sources, nums, wrong, pack=None, by=None):
     """the year, the source and the count a line lost, put back in the article's own terms → notes"""
     out, mine = [], lambda n: nums is None or n in nums
     for n, where, f, want, _ in undated(spec, sources, pack, by):
-        if not mine(n):
+        if not mine(n) or not any(m == n and w == where and g == f for m, w, g, *_ in undated(spec, sources, pack, by)):          # the year put in for the figure before it can have settled this one: "… in FY26. It was ₹34,519 crore the year before."
             continue
         s, years = spec["slides"][n - 1], " and ".join(want)
         ways = []

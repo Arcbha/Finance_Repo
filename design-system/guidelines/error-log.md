@@ -4638,3 +4638,8 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Symptom: the page decision held on the first build; a saved order, an incomplete order, the plan's own picture or a retry could still reach the image model with an empty metaphor.
 - Cause: the question was asked where orders are written, not where money is spent, and a saved answer was used again after the slide's words, facts or order had changed.
 - Rule: one question (`told_pages.may_buy`) right before the only slide purchase, whoever asks; a saved decision carries a mark of what it was judged by and is judged anew when that changes; a refused picture's order is cleared and a factual page stands. Check: engine/test_told_pages.py (purchase spies: slides 6 and 7 on six routes, twice, zero orders; slide 4 still bought). Switch 41.
+
+## E-720 · 2027-01-01 · The post spent its last reading on another try of its words
+- Symptom: with 30,213 tokens left a writer's try took 3,235; the finished slides then needed a reading priced at 59,186 (real ones took about 20,000) and ended unread.
+- Cause: nobody kept room for the review, and a byte counted as a token prices plain words about three times too high.
+- Rule: a trial's limits may keep `reading` tokens that only the reader may use; with `count: true` the provider counts a request that bytes alone would refuse, and a missing or odd count refuses as before. Both are off unless the limits file says so. Check: engine/test_spend_guard.py.

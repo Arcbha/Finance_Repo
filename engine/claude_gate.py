@@ -5,7 +5,9 @@ One launch of Claude Code is not one request: when an answer is cut off at its l
 far; it also repeats a failed request and tries other models. None of that can be priced from outside. So for a guarded trial engine/claude_run.sh
 points it at this relay on the same machine (ANTHROPIC_BASE_URL). Each request is measured as it stands: a text token is at least one byte, a picture
 is \u2308w/28\u2309 \u00d7 \u2308h/28\u2309 tokens and never over 4,784 (Anthropic's vision page, read 31 December 2026), and the answer is bounded by max_tokens, which is lowered to
-what the post has left. What does not fit is answered here with an error and never sent. The login passes through unread and is never written down.
+what the post has left. What does not fit is answered here with an error and never sent. Counting a byte as a token is about three times too much for
+plain words: a last reading of some 20,000 tokens was refused with 26,978 left (E-720). Only where the trial's limits say "count": true, a request that
+would be refused is first counted by the provider (/v1/messages/count_tokens, free of charge); its count is called an estimate there, so 5% and EXTRA are added. The login passes through unread and is never written down.
 Only /v1/messages is passed on.
 """
 import base64
@@ -13,7 +15,7 @@ import json
 import math
 import sys
 from datetime import datetime
-from http.client import HTTPSConnection
+from http.client import HTTPException, HTTPSConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 from pathlib import Path
@@ -56,13 +58,31 @@ def most_in(body):
     return len(text.encode()) + pictures + spend_guard.EXTRA
 
 
-def approve(body):
+def counted(body, headers, most):
+    """the provider's own count with its margin, never more than `most`; `most` itself when it gives none"""
+    ask = {k: body[k] for k in ("model", "messages", "system", "tools", "tool_choice", "thinking") if k in body}
+    conn = upstream()
+    try:
+        data = json.dumps(ask, ensure_ascii=False).encode()
+        conn.request("POST", "/v1/messages/count_tokens", body=data, headers={**{k: v for k, v in headers.items() if k.lower() not in HOP}, "content-length": str(len(data))})
+        r = conn.getresponse()
+        n = json.loads(r.read()).get("input_tokens") if r.status == 200 else None
+        return min(most, math.ceil(n * 1.05) + spend_guard.EXTRA) if isinstance(n, int) and not isinstance(n, bool) and n > 0 else most
+    except (OSError, ValueError, AttributeError, HTTPException):
+        return most
+    finally:
+        conn.close()
+
+
+def approve(body, headers=None):
     """→ (id, body with an answer length that fits), or Stop"""
     if any("type" in t and t["type"] not in ("custom", None) for t in body.get("tools") or []):
         raise spend_guard.Stop("Not sent, claude: a tool that runs on the provider's side can't be priced beforehand")
-    most = most_in(body)
-    room = spend_guard.left() - most
+    most, left = most_in(body), spend_guard.left()
     asked = min(int(body.get("max_tokens") or OUT), OUT)
+    if headers is not None and left - most < min(LEAST, asked) and spend_guard.limits().get("count") is True:
+        most = counted(body, headers, most)
+    room = left - most
     out = min(asked, room)
     if out < min(LEAST, asked):
         out = asked                                     # refused below, with the numbers in the book
@@ -111,7 +131,7 @@ class Gate(BaseHTTPRequestHandler):
         if self.path.split("?")[0] != "/v1/messages":
             return self.say(404, "only messages pass here")
         try:
-            key, body = approve(json.loads(raw))
+            key, body = approve(json.loads(raw), self.headers)
         except spend_guard.Stop as exc:
             print(exc, file=sys.stderr, flush=True)
             return self.say(400, str(exc))

@@ -180,7 +180,7 @@ def run_claude(directory, name, model, text, env, tools=ROLE_TOOLS, budget=1800,
         proc = subprocess.run([
             "bash", "engine/claude_run.sh", str(prompt), str(log), *tools,
         ], cwd=ROOT, env={
-            **env, **credentials, "CLAUDE_MODEL": model, "CLAUDE_RUN_NOWAIT": "1",
+            **env, **credentials, "CLAUDE_MODEL": model, "CLAUDE_RUN_NOWAIT": "1", "RM_ASKED_BY": name,       # a guarded trial keeps room for its last reading (engine/spend_guard.py)
             "CLAUDE_RUN_BUDGET_S": str(budget), "CLAUDE_RUN_MIN_RETRY_S": "240",
             "CLAUDE_COST": str(attempt_cost), **({"CLAUDE_RUN_TMP": str(rt)} if own_tmp else {}),
         }, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=budget + 150)
