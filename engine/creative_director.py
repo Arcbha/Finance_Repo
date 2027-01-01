@@ -353,6 +353,7 @@ def normalize(reply):
     import cover_build
     done += [f"{i}: a text box kept inside the profile grid" for i in cover_build.in_grid((reply or {}).get("cover_spec"))]
     done += [f"{i}: the Fed told as the US central bank" for i in cover_build.fed_named((reply or {}).get("cover_spec"))]
+    done += [f"{i}: the dek keeps its news, not the definition beside it" for i in cover_build.undefined((reply or {}).get("cover_spec"))]
     done += [f"{i}: dek's last two sentences joined" for i in cover_build.short_dek((reply or {}).get("cover_spec"))]
     done += [f"{i}: the dek's sentence about what did not happen left out" for i in cover_build.only_what_happened((reply or {}).get("cover_spec"))]
     done += [f"{i}: the target's figure told once, in the dek" for i in cover_build.target_once((reply or {}).get("cover_spec"))]

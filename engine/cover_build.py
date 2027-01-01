@@ -195,6 +195,24 @@ def fed_named(spec):
 ROW = re.compile(r"(\d+)(\*?) (years?|months|weeks|days|quarters|sessions)(\*?)(\s+)in a row\b")
 
 
+def undefined(spec):
+    """a dek's own "Customs duty is a tax on goods." goes where another sentence stays: the audit refuses a textbook line on the cover after
+    the pictures are bought (E-720). → [option ids changed]"""
+    import editorial
+    done, terms = [], editorial.glossary_terms()
+    for o in (spec or {}).get("options") or []:
+        b = o.get("dek")
+        lines = b.get("lines") if isinstance(b, dict) else None
+        if not isinstance(lines, list) or not all(isinstance(x, str) for x in lines):
+            continue
+        said = re.split(r"(?<=[.!?])\s+", " ".join(lines).strip())
+        kept = [x for x in said if not editorial.definition_issues([(1, [x])], terms)]
+        if kept and kept != said:
+            b["lines"] = textwrap.wrap(" ".join(kept), max(map(len, lines)))
+            done.append(o.get("id"))
+    return done
+
+
 def running(spec):
     """"Tata Consultancy Services paid dividends 10 years in a row" is one word over the cover's nine, in the last answer allowed
     (evening-2026-12-27-v4, E-712): "10 years running" says it in two words less. → [option ids changed]"""

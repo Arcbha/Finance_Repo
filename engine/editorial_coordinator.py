@@ -1143,7 +1143,10 @@ def validate(plan, n, notes, slug="", skeleton=None):
         # the plan's heading and dek are locked, so a pointless "It …" or a glued definition in them is caught here (E-169)
         printed_lines = [(x["n"], [x[k] for k in ("heading", "dek") if isinstance(x.get(k), str) and x[k].strip()]) for x in slides if x["n"] < n]
         out += [f"slide {k}: {why}" for k, xs in printed_lines for x in xs for why in edition_clock.wording(slug, x)]
-        out += referent_issues(printed_lines) + definition_issues(printed_lines, glossary_terms())
+        out += referent_issues(printed_lines)
+        # the cover call writes what slide 1 prints: "Customs duty is a tax on goods" on the plan's own line bought a second answer for two
+        # stories and stopped one (evening-2027-01-01-v5, -v7, E-720)
+        out += definition_issues([x for x in printed_lines if x[0] != 1], glossary_terms())
         ending = [(n, str(x)) for x in (slides[-1].get("dek"), (plan.get("follow") or {}).get("last")) if x]      # the last slide prints them
         out += jargon_issues([(k, x) for k, xs in printed_lines for x in xs] + ending)
     except ImportError:

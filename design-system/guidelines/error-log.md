@@ -4204,3 +4204,14 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: a browser may end a line at any hyphen.
 - Rule: a word with a hyphen beside a figure ("Funds-2", "52-week", "FY2028-29") stays on one line on every composed slide (`compose.ONE_WORD`).
 - Check: engine/test_hyphen_line_break.py.
+
+## E-720 · 2027-01-01 · The plan's cover line, which nobody prints, stopped two stories
+- Symptom: evening-2027-01-01-v5 stopped on "slide 1: explain bonds at first use" and a HOOK the map kept from the first answer; -v7 on "Customs duty is a tax on goods" as a standalone definition. Each bought a second plan answer first.
+- Cause: the cover call writes slide 1's words, yet the plan was held to body rules there, and two rules pulled against each other (explain the word; never define it).
+- Rule: on the cover a trade word may stand bare and the next slide that uses it explains it (the Fed is always "the US central bank"); a textbook line leaves the cover's dek by code; the map's HOOK is what the cover prints.
+- Check: engine/test_fourth_round.py.
+
+## E-721 · 2027-01-01 · A table one word over its slide stopped the post
+- Symptom: evening-2027-01-01-v3 had 39 of 38 words on slide 7 after three DeepSeek answers.
+- Rule: code says "Some exemptions apply" as "With exemptions" before giving up.
+- Check: engine/test_fourth_round.py.
