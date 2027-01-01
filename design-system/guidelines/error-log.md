@@ -4142,3 +4142,9 @@ A figure told twice inside one slide but printed once stays there once (evening-
 - Cause: `carousel.CAPS_OK` knew Roman numerals only up to IX (E-555).
 - Rule: numerals from XI to XIX are no shouted words either.
 - Check: engine/test_dry_run_picture.py.
+
+## E-618 · 2027-01-01 · Replays side by side threw away each other's copy
+- Symptom: two replays on the card of 31 December broke on "unable to write new index file", after E-602 had blamed a full disk and made room. 89 GB was free.
+- Cause: every scratch copy was a folder called "repo". Git files copies by that name and gives a freed one out again, so one run's tidying removed the entry another run had just been given. Six workers side by side lost 58 of 360 copies this way, 35 of them with this very message.
+- Rule: each copy has its own name, and one process at a time tidies the list and adds to it (`rehearse.new_copy`): 0 of 360 lost. This replaces the cause given in E-602.
+- Check: engine/test_copies_side_by_side.py.
