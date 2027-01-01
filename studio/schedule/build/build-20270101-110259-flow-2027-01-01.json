@@ -5,7 +5,10 @@
   "item": "2027-01-01-flowviz",
   "prefer": "main",
   "added": "2027-01-01T11:02:59+05:30",
-  "status": "pending",
+  "status": "running",
   "by": "scheduler",
-  "kicked_at": "2027-01-01T11:03:00+05:30"
+  "kicked_at": "2027-01-01T11:03:00+05:30",
+  "started": "2027-01-01T11:08:51+05:30",
+  "attempts": 1,
+  "provider": "studio"
 }
