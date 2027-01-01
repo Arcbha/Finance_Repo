@@ -108,3 +108,18 @@ def test_a_clip_that_wrote_letters_gives_way_to_the_free_loop(tmp_path, monkeypa
     assert not still_cover.free_first(tmp_path)
     (tmp_path / "loop.json").write_text(json.dumps({**made, "invents": ["lettering the picture never had: Ruperaant"]}))
     assert still_cover.free_first(tmp_path) and json.loads((tmp_path / "poster.json").read_text())["motion"]["free"]
+
+
+def test_an_hour_or_a_band_makes_no_two_pictures_the_same():
+    """E-726: an oil pump, stone steps and a trolley had all become "stacked cartons in a warehouse" """
+    import sameness
+    carton = "stacked cartons in a warehouse"
+    L = {"elements": {"E1": {"name": carton, "aliases": ["warehouse stacked with cartons and sacks, top band", "warehouse of cartons and sacks at sunset, top band",
+                                                         "oil pumpjack against a sunset horizon, top band", "platform trolley carrying a bottle and two sacks, top band"]}},
+         "posts": {"a": {"phrases": ["oil pumpjack against a sunset horizon, top band"], "elements": ["E1"]},
+                   "b": {"phrases": ["warehouse of cartons and sacks at sunset, top band"], "elements": ["E1"]}}}
+    assert sameness.unzone(L) and sameness.unzone(L) == []
+    assert "E1" not in L["posts"]["a"]["elements"] and L["posts"]["b"]["elements"] == ["E1"]
+    for other in ("stepped stone mound with a summit marker under sunset sky, top band", "bottle and stacked sacks on a flat trolley, top band"):
+        assert sameness.match(L, other)[0] != "E1", other
+    assert sameness.match(L, "cartons stacked high in a dim warehouse, foot band")[0] == "E1"

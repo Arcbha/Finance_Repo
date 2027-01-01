@@ -194,9 +194,24 @@ def is_of(name, phrase):
     return shape in concepts(BESIDE.split(phrase)[0]) and bool(DRAWN.search(name)) == bool(DRAWN.search(phrase))
 
 
+def told(phrase):
+    """the concepts two phrases are compared by: not the hour a place is seen at, nor the band the picture sits in. "Oil pumpjack against a
+    sunset horizon, top band" and a trolley "in the top band" had become "stacked cartons in a warehouse" through an alias "at sunset, top
+    band" and the word "sacks" (evening-2027-01-01-v7, E-726)"""
+    c = concepts(HOUR.sub(" ", phrase.lower()))
+    return c - {"zone", "against"} if len(c - {"zone", "against"}) >= 3 else c or concepts(phrase)
+
+
+def near(a, b):
+    """how much of the shorter of two phrases' concepts they share, by weight (0 … 1)"""
+    shared = sum(WEIGHT(x) for x in a & b)
+    tot = min(sum(WEIGHT(x) for x in a) or 1, sum(WEIGHT(x) for x in b) or 1)
+    return shared / tot if shared >= 0.9 else 0.0               # containment of weighted concepts: a short rewording still matches
+
+
 def match(L, phrase, create=False, force_new=False):
     """→ (element id, how) — the existing element whose concepts overlap most (Jaccard ≥ MERGE_AT), else a new one"""
-    c = concepts(phrase)
+    c, mine = concepts(phrase), told(phrase)
     best, score = None, 0.0
     if not force_new:
         for eid, e in L["elements"].items():
@@ -205,10 +220,7 @@ def match(L, phrase, create=False, force_new=False):
             if not is_of(e["name"], phrase):                # an element is its defining shape: a phrase that never names it is not it (E-336)
                 continue
             for alias in [e["name"]] + e.get("aliases", []):
-                ca = concepts(alias)
-                shared = sum(WEIGHT(x) for x in c & ca)
-                tot = min(sum(WEIGHT(x) for x in c) or 1, sum(WEIGHT(x) for x in ca) or 1)
-                j = shared / tot if shared >= 0.9 else 0.0      # containment of weighted concepts: a short rewording still matches
+                j = near(mine, told(alias))
                 if j > score:
                     best, score = eid, j
     if best and score >= MERGE_AT:
@@ -234,6 +246,13 @@ def unzone(L):
             gone = [a for a in e.get("aliases", []) if not is_of(e["name"], a)]
             e["aliases"] = [a for a in e.get("aliases", []) if a not in gone]
             out += [(a, eid) for a in gone]
+        kept = [e["name"]]                                     # E-726: an alias that only shared an hour or a band with the ones before it
+        for al in list(e.get("aliases", [])):
+            if (HOUR.search(al) or ZONE.search(al.lower())) and max(near(told(al), told(k)) for k in kept) < MERGE_AT:
+                e["aliases"].remove(al)
+                out.append((al, eid))
+            else:
+                kept.append(al)
     moves = []
     for al, eid in out:
         new, _ = match(L, al, create=True)
