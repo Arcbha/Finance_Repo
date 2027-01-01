@@ -1,0 +1,346 @@
+{
+ "slug": "evening-2027-01-01-v7",
+ "at": "2027-01-01T13:06:05",
+ "facts": [
+  {
+   "id": "F01",
+   "text": "Under the India-UK CETA, the combined BCD and AIDC on eight specified spirit tariff lines, including Scotch and blended whisky and specified gin lines, will decline to 71.1% from 75% on 1 January 2027.",
+   "who": "Importers and buyers of Scotch, blended whisky and gin",
+   "sources": [
+    "S01",
+    "S02"
+   ],
+   "compare": "The combined duty was 75% before 1 January 2027.",
+   "figures": [
+    "71.1%",
+    "75%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01",
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "India's 30 December notification implemented the second year of scheduled tariff cuts under India-UK CETA."
+  },
+  {
+   "id": "F02",
+   "text": "The 71.1% combined duty on the eight specified spirit tariff lines comprises BCD of 23.7% and AIDC of 47.4%.",
+   "who": "Importers of Scotch and blended whisky and specified gin",
+   "sources": [
+    "S01"
+   ],
+   "why": "India's 30 December notification set the second-year rates under India-UK CETA.",
+   "background": "BCD is basic customs duty; AIDC is the Agriculture Infrastructure and Development Cess.",
+   "figures": [
+    "23.7%",
+    "47.4%",
+    "71.1%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F03",
+   "text": "On 22 residual spirit tariff lines, the combined BCD and AIDC will fall to 106.1% from 110% on 1 January 2027.",
+   "who": "Importers of other spirits from the UK",
+   "sources": [
+    "S01"
+   ],
+   "compare": "Earlier combined duty was 110%.",
+   "figures": [
+    "106.1%",
+    "110%",
+    "22"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "India's 30 December notification implemented the second year of scheduled cuts under India-UK CETA."
+  },
+  {
+   "id": "F04",
+   "text": "Specified bourbon whisky lines will attract a combined 106.1%, comprising BCD of 56.1% and AIDC of 50%, subject to the prescribed conditions.",
+   "who": "Importers of bourbon whisky from the UK",
+   "sources": [
+    "S01"
+   ],
+   "why": "The 30 December notification set rates under the second year of India-UK CETA.",
+   "background": "Rates apply only to goods meeting the agreement's rules of origin and conditions.",
+   "figures": [
+    "106.1%",
+    "50%",
+    "56.1%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F05",
+   "text": "For passenger vehicles with engine capacity up to 1,500 cc and specified mid-sized petrol and diesel vehicles, the combined duty on in-quota imports will fall to 40% from 50%, with concessional imports capped at 6,000 vehicles per category.",
+   "who": "Buyers and importers of small and mid-sized passenger cars",
+   "sources": [
+    "S01",
+    "S02"
+   ],
+   "why": "India's 30 December notification set the second-year rates under India-UK CETA.",
+   "background": "India-UK CETA allows concessional imports of passenger cars within annual quotas.",
+   "compare": "Combined duty was 50% before 1 January 2027.",
+   "figures": [
+    "1500",
+    "40%",
+    "50%",
+    "6000"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01",
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F06",
+   "text": "For larger petrol and diesel passenger vehicles, the in-quota duty will fall to 25% from 30% on 1 January 2027, with an annual quota of 12,500 vehicles.",
+   "who": "Buyers and importers of large petrol and diesel cars",
+   "sources": [
+    "S01",
+    "S02"
+   ],
+   "figures": [
+    "12500",
+    "25%",
+    "30%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01",
+    "S02"
+   ],
+   "status": "OK",
+   "reason": "article",
+   "background": "The 30 December notification implemented the second year of cuts under India-UK CETA."
+  },
+  {
+   "id": "F07",
+   "text": "The total quota for internal combustion engine passenger cars rises to 24,500 units in year 2, up from 20,000 in year 1.",
+   "who": "Importers of British passenger cars",
+   "sources": [
+    "S01"
+   ],
+   "background": "India-UK CETA car quotas are counted by agreement year; India's 30 December notification set year-2 quotas under India-UK CETA.",
+   "figures": [
+    "20000",
+    "24500"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F08",
+   "text": "The preferential duty on eligible goods vehicles will decline to a combined 29.9% from 37%, while the annual quota rises to 2,750 units from 2,500.",
+   "who": "Importers of British goods vehicles",
+   "sources": [
+    "S01"
+   ],
+   "why": "The 30 December notification set second-year rates and quotas under India-UK CETA.",
+   "figures": [
+    "2500",
+    "2750",
+    "29.9%",
+    "37%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F09",
+   "text": "Under the India-New Zealand FTA's second tranche from 1 January 2027, BCD on specified wine tariff lines declines to 15% from 20%.",
+   "who": "Importers and buyers of New Zealand wine",
+   "sources": [
+    "S01"
+   ],
+   "why": "India's 30 December notification set the second tranche under the India-New Zealand FTA.",
+   "background": "India-New Zealand FTA entered into force on 20 October 2026.",
+   "figures": [
+    "15%",
+    "20%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F10",
+   "text": "For New Zealand wine in bottles with a CIF value of at least $5 but below $15 per 750 ml, AIDC of 75% takes the combined duty to 90%; for bottles valued at $15 or more, AIDC of 50% takes the combined duty to 65%.",
+   "who": "Importers and buyers of New Zealand wine",
+   "sources": [
+    "S01"
+   ],
+   "why": "The 30 December notification set second-tranche rates under the India-New Zealand FTA.",
+   "background": "CIF is cost, insurance and freight value per 750 ml bottle.",
+   "figures": [
+    "15",
+    "5",
+    "50%",
+    "65%",
+    "75%",
+    "750",
+    "90%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  },
+  {
+   "id": "F11",
+   "text": "The duty on certified Manuka honey valued at $30 per kg or more will decline to 42% from 51% from 1 January 2027.",
+   "who": "Importers and buyers of New Zealand Manuka honey",
+   "sources": [
+    "S01"
+   ],
+   "why": "India's 30 December notification set the second tranche under the India-New Zealand FTA.",
+   "background": "Rate applies to certified Manuka honey meeting the stated value.",
+   "figures": [
+    "30",
+    "42%",
+    "51%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F12",
+   "text": "The tariff-rate quota for Manuka honey valued at $20 per kg or more but below $30 per kg will increase to 200 tonnes from 40 tonnes, at an in-quota BCD of 42% and nil AIDC.",
+   "who": "Importers and buyers of New Zealand Manuka honey",
+   "sources": [
+    "S01"
+   ],
+   "background": "Tariff-rate quota allows a set volume at concessional duty; The 30 December notification set second-tranche quotas under the India-New Zealand FTA.",
+   "figures": [
+    "20",
+    "200",
+    "30",
+    "40",
+    "42%"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F13",
+   "text": "Under the India-Australia ECTA's sixth tranche from 1 January 2027, the combined duty on eligible Australian wine priced at $5 or more but below $15 per 750 ml bottle declines to 70% from 75%, and on wine priced at $15 or more falls to 45% from 50%.",
+   "who": "Importers and buyers of Australian wine",
+   "sources": [
+    "S01"
+   ],
+   "why": "The latest Australia notification implemented the sixth tranche under India-Australia ECTA.",
+   "background": "India-Australia ECTA has been in force since 29 December 2022.",
+   "figures": [
+    "15",
+    "45%",
+    "5",
+    "50%",
+    "70%",
+    "75%",
+    "750"
+   ],
+   "verified_in": [
+    "S01"
+   ],
+   "cited": [
+    "S01"
+   ],
+   "status": "OK",
+   "reason": "article"
+  },
+  {
+   "id": "F14",
+   "text": "For apples with a CIF value of at least $1.25 per kg, the second-year quota under the India-New Zealand FTA is 35,000 tonnes, with in-quota BCD of 7.5% and AIDC of 17.5%, a combined 25%.",
+   "who": "Importers and buyers of New Zealand apples",
+   "sources": [
+    "S01"
+   ],
+   "background": "Imports under the quota are permitted from 1 April to 31 August.",
+   "figures": [
+    "1.25",
+    "17.5%",
+    "25%",
+    "35000",
+    "7.5%"
+   ],
+   "verified_in": [],
+   "cited": [
+    "S01"
+   ],
+   "status": "DROPPED",
+   "reason": "no_match"
+  }
+ ],
+ "usage": {
+  "input_tokens": 2575,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 128,
+  "output_tokens": 1894,
+  "service_tier": "standard",
+  "output_tokens_details": {
+   "thinking_tokens": 0,
+   "safety_tokens": 0
+  }
+ }
+}

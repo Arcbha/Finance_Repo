@@ -4,11 +4,196 @@
   "note": "Editor's story link: https://www.livemint.com/economy/scheduled-tariff-concessions-under-uk-australia-and-nz-trade-pacts-take-effect-from-january-1-alcohol-cars-in-focus-11798728180475.html",
   "by": "chat",
   "controller_test": true,
-  "status": "running",
+  "status": "failed",
   "why": "Batch 3, first and only build on the main of PR 829: first-attempt completion of five fresh stories, unpublished.",
   "added": "2027-01-01T12:04:15+05:30",
   "kicked_at": "2027-01-01T12:53:53+05:30",
   "started": "2027-01-01T13:04:40+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "error": "readiness done market done selection done facts done plan failed ✗ slide 1: ‘Customs duty is a tax on goods brought into a country.’ is a standalone definition — explain customs duty by what it did in this story, or write the plain words instead; ✗ house style: dee",
+  "finished": "2027-01-01T13:07:33+05:30",
+  "cost_note": [
+    "This run: 1 DeepSeek request(s) · 4,597 tokens · about $0.001",
+    "Whole post, every run so far — evening-2027-01-01-v7: DeepSeek $0.001 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "evening-2027-01-01-v7",
+    "run": "build-20270101-120415-evening-2027-01-01-v7",
+    "steps": 7,
+    "first_pass": 5,
+    "first_steps": 7,
+    "retries": 0,
+    "fallbacks": 0,
+    "flags": [
+      "regression: plan 2 calls vs median 1 of 10 comparable editions"
+    ],
+    "providers": {
+      "deepseek": {
+        "calls": 1,
+        "tokens": 4597,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      },
+      "codex": {
+        "calls": 2,
+        "tokens": 20627,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 72,
+    "audit": "—",
+    "cold_read": null,
+    "desk": "—",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "deepseek tokens": 4597,
+        "codex tokens": 20627
+      },
+      "estimated": {},
+      "unavailable": []
+    },
+    "requests": "deepseek 1 = 1 · sol 2 = 2"
+  },
+  "post_total": {
+    "runs": 1,
+    "test_runs": 1,
+    "finished": false,
+    "phases": {
+      "first-build": 1
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "sol": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 20627
+      },
+      "codex": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 20627
+      },
+      "deepseek": {
+        "requests": 1,
+        "tokens": 4597
+      }
+    },
+    "over_target": []
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        2,
+        3
+      ],
+      "first_pass_rate": 0.667,
+      "tokens": 25224,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 20627,
+          "input": 11987,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3008
+        },
+        "deepseek": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 4597,
+          "input": 2575,
+          "cache_read": 128,
+          "cache_write": 0,
+          "output": 1894
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 4597
+        },
+        "plan": {
+          "sol": 20627
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0011,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 1,
+      "requests": 1,
+      "kinds": {
+        "fresh": 1,
+        "rework": 0,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        2,
+        3
+      ],
+      "first_pass_rate": 0.667,
+      "tokens": 25224,
+      "models": {
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 20627,
+          "input": 11987,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3008
+        },
+        "deepseek": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 4597,
+          "input": 2575,
+          "cache_read": 128,
+          "cache_write": 0,
+          "output": 1894
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 4597
+        },
+        "plan": {
+          "sol": 20627
+        }
+      },
+      "repair_tokens": 0,
+      "reviews": [
+        0,
+        0
+      ],
+      "usd": 0.0011,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }
