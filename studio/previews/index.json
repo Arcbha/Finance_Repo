@@ -1090,7 +1090,7 @@
    "kind": "carousel",
    "title": "Nifty 50 snaps its decade-long winning streak",
    "theme": "",
-   "audit": "PASS",
+   "audit": "FAIL",
    "slides": [
     {
      "type": "video",
@@ -1135,7 +1135,7 @@
     }
    ],
    "caption": "A November rally wasn’t enough to save India’s winning streak, but smaller stocks had a different year.",
-   "rendered": "2027-01-01T07:28:43Z",
+   "rendered": "2027-01-01T09:27:55Z",
    "created": "2027-01-01T07:15:37Z",
    "postDate": "2027-01-01",
    "coverOptions": {
@@ -1164,14 +1164,8 @@
      }
     ]
    },
-   "state": "needs-repair",
-   "issues": [
-    "fresh reader: slide 5: ‘Crude prices rise as Indian markets fall in seven separate m’ — I had to guess whether crude rose in each of those seven months, only at some point in the",
-    "fresh reader: slide 5: ‘Crude oil prices rose amid the West Asia conflict, and overs’ — No time is given, and this follows a slide about record November buying, so I had to guess",
-    "fresh reader: reader score 3 < 4"
-   ],
    "cost": {
-    "session_pct": 2.0,
+    "session_pct": 1.0,
     "weekly_pct": 0.0,
     "account": "main",
     "accounts": [
@@ -1179,23 +1173,32 @@
     ],
     "by_account": {
      "main": {
-      "session_pct": 2.0,
+      "session_pct": 1.0,
       "weekly_pct": 0.0,
-      "minutes": 2.4
+      "minutes": 0.9
      }
     },
     "tokens": {
-     "input": 10,
-     "output": 18033,
+     "input": 12,
+     "output": 7566,
      "cache_read": 0,
-     "cache_write": 43582,
-     "total": 61625
+     "cache_write": 22458,
+     "total": 30036
     },
-    "minutes": 2.4,
+    "minutes": 0.9,
     "failovers": 0,
-    "finished": "2027-01-01T07:29:06+00:00",
-    "kind": "evening"
-   }
+    "finished": "2027-01-01T09:28:18+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 2
+   },
+   "state": "needs-repair",
+   "issues": [
+    "Pending review: visual freshness",
+    "1 finding(s), by slide → studio/carousels/evening-2027-01-01-v6/review.json",
+    "slide 5 · repeat: December fall in both main indices, led by bank shares told on slides [3, 5]: Slide 3 already says both main indices fell in December with bank stocks leading the weakness, and slide",
+    "slides [3, 5]: December fall in both main indices, led by bank shares told twice"
+   ]
   },
   {
    "slug": "evening-2027-01-01-v2",

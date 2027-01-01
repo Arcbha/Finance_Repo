@@ -1,7 +1,7 @@
 {
  "counts": {
   "full": 1,
-  "changed": 1
+  "changed": 4
  },
  "decisions": [
   {
@@ -27,6 +27,36 @@
     4,
     6,
     7
+   ]
+  },
+  {
+   "at": "2027-01-01T09:25:20+00:00",
+   "req": "build-20270101-144442-evening-2027-01-01-v6",
+   "attempt": "53117948109.1",
+   "action": "changed",
+   "why": "slides 5 changed since the last look",
+   "slides": [
+    5
+   ]
+  },
+  {
+   "at": "2027-01-01T09:26:35+00:00",
+   "req": "build-20270101-144442-evening-2027-01-01-v6",
+   "attempt": "53117948109.1",
+   "action": "changed",
+   "why": "slides 5 changed since the last look",
+   "slides": [
+    5
+   ]
+  },
+  {
+   "at": "2027-01-01T09:27:55+00:00",
+   "req": "build-20270101-144442-evening-2027-01-01-v6",
+   "attempt": "53117948109.1",
+   "action": "changed",
+   "why": "slides 5 changed since the last look",
+   "slides": [
+    5
    ]
   }
  ],
@@ -134,6 +164,94 @@
      "Crude oil prices rose amid the West Asia conflict, and overseas investors sold heavily."
     ]
    ]
+  },
+  {
+   "at": "2027-01-01T09:25:45+00:00",
+   "req": "build-20270101-144442-evening-2027-01-01-v6",
+   "attempt": "53117948109.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "cd3f81b95a6a",
+   "files": {
+    "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
+    "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
+    "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
+    "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
+    "05.png": "2f4d264d40d7e71876dee738a31701900a5b6e49af2308149576ead185ede81c",
+    "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
+    "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
+    "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"
+   },
+   "blocking": [],
+   "asked": [
+    [
+     5,
+     "Those months came amid the West Asia conflict and rising crude oil prices."
+    ]
+   ]
+  },
+  {
+   "at": "2027-01-01T09:27:05+00:00",
+   "req": "build-20270101-144442-evening-2027-01-01-v6",
+   "attempt": "53117948109.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "cd3f81b95a6a",
+   "files": {
+    "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
+    "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
+    "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
+    "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
+    "05.png": "bcf45358dd634259ba582c3b67c1e2002c7d1cbd199d2b1bc0f1b913d9d06ec5",
+    "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
+    "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
+    "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"
+   },
+   "blocking": [
+    {
+     "id": "s5-copy-desk",
+     "slide": 5,
+     "what": "desk: Keep the first dek sentence. Rewrite the second to give December's bank-share weakness."
+    }
+   ],
+   "asked": [
+    [
+     5,
+     "Those months came amid the West Asia conflict and rising crude oil prices. December, when both main indices fell, was one of them."
+    ]
+   ]
+  },
+  {
+   "at": "2027-01-01T09:28:23+00:00",
+   "req": "build-20270101-144442-evening-2027-01-01-v6",
+   "attempt": "53117948109.1",
+   "action": "changed",
+   "slides": [
+    5
+   ],
+   "engine": "cd3f81b95a6a",
+   "files": {
+    "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
+    "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
+    "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
+    "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
+    "05.png": "6a77a2c28deb2db6a6b1041731a7c3c02954ac17787c6c270a08cb0d278f37f2",
+    "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
+    "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
+    "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"
+   },
+   "blocking": [
+    {
+     "id": "s5-copy-repeat",
+     "slide": 5,
+     "what": "December fall in both main indices, led by bank shares is told twice (slides [3, 5]): remove it here and say something new from the slide's facts"
+    }
+   ],
+   "asked": []
   }
  ],
  "rounds": [
@@ -159,6 +277,48 @@
     "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
     "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
     "05.png": "8a128e6e391108874eee9cf5c643733a430281779c9c87583954dadf7638632a",
+    "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
+    "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
+    "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"
+   }
+  },
+  {
+   "at": "2027-01-01T09:26:35+00:00",
+   "req": "build-20270101-144442-evening-2027-01-01-v6",
+   "attempt": "53117948109.1",
+   "stage": "review",
+   "fixed": [
+    "slide 5: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
+    "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
+    "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
+    "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
+    "05.png": "bcf45358dd634259ba582c3b67c1e2002c7d1cbd199d2b1bc0f1b913d9d06ec5",
+    "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
+    "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
+    "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"
+   }
+  },
+  {
+   "at": "2027-01-01T09:27:55+00:00",
+   "req": "build-20270101-144442-evening-2027-01-01-v6",
+   "attempt": "53117948109.1",
+   "stage": "review",
+   "fixed": [
+    "slide 5: dek rewritten in the review's own words"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
+    "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
+    "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
+    "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
+    "05.png": "6a77a2c28deb2db6a6b1041731a7c3c02954ac17787c6c270a08cb0d278f37f2",
     "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
     "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
     "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"

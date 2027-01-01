@@ -356,11 +356,11 @@
  "recheck-3442e4049c0342c3cb58": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2027-01-01T07:28:45+00:00",
   "req": "build-20270101-120414-evening-2027-01-01-v6",
   "attempt": "53105158196.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\":\"The Nifty 50 fell 3.14% in 2026, ending a ten-year winning streak, and slide 5 says markets lost value in seven months of that year.\",\"why\":\"The slides point to higher crude oil prices amid the West Asia conflict, heavy selling by overseas investors, and late-year weakness in bank shares.\",\"soWhat\":\"My large-cap index investments probably lost money in 2026, though small-cap funds did better, and Q3 results, the Budget and RBI decisions are what to watch next.\",\"confusions\":[{\"slide\":5,\"line\":\"Crude prices rise as Indian markets fall in seven separate months\",\"why\":\"I had to guess whether crude rose in each of those seven months, only at some point in the year, or actually caused the falls. The text below does not say when crude rose or connect it to those months.\"},{\"slide\":5,\"line\":\"Crude oil prices rose amid the West Asia conflict, and overseas investors sold heavily.\",\"why\":\"No time is given, and this follows a slide about record November buying, so I had to guess that it refers to earlier in 2026.\"}],\"repeats\":[],\"score\":3}",
@@ -380,6 +380,117 @@
        "turns": 2,
        "requests": 2,
        "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-64c1176e945161c73dab": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2027-01-01T09:25:21+00:00",
+  "req": "build-20270101-144442-evening-2027-01-01-v6",
+  "attempt": "53117948109.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"India's Nifty 50 fell 3.14% in 2026, ending a ten-year winning run, with markets posting negative returns in seven of the year's months.\", \"why\": \"The slides point to the West Asia conflict and rising crude oil prices during the losing months, earlier foreign selling, and a December drop led by bank shares amid cybersecurity incidents.\", \"soWhat\": \"The headline index lost money for the year, but results varied, with small caps up nearly 9% and midcaps slightly up, so my return depends on what I held, and Q3 results, the Budget and RBI decisions are the next things to watch.\", \"confusions\": [{\"slide\": 5, \"line\": \"Those months came amid the West Asia conflict and rising crude oil prices.\", \"why\": \"It does not say which seven months these were or which market index is meant, so I could not tell whether December is one of them, given that its fall was linked to bank stocks on the earlier slides.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"seven months\",\"fact\":\"F10\",\"ok\":true},{\"slide\":5,\"figure\":\"2026\",\"fact\":\"F10\",\"ok\":true},{\"slide\":5,\"figure\":\"five months\",\"fact\":\"F10\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":5,\"set\":{\"dek\":\"Those months came amid the West Asia conflict and rising crude oil prices. December, when both main indices fell, was one of them.\"}}],\"question\":{\"slide\":5,\"understood\":true,\"missing\":\"The names of the seven months and the market index used to measure them.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 5 matches F10, and the added December line helps readers place one of the seven months.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2213,
+        "cache_read": 0,
+        "cache_write": 7426,
+        "total": 9643
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-1d810fa0ea625e9b0d05": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2027-01-01T09:26:36+00:00",
+  "req": "build-20270101-144442-evening-2027-01-01-v6",
+  "attempt": "53117948109.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"Indian markets had negative returns in seven months of 2026, including December, and the Nifty 50 ended the year down 3.14%, breaking a ten-year winning run.\", \"why\": \"Slide 5 links the down months to the West Asia conflict and rising crude oil prices, while other slides point to foreign selling earlier in the year and weak bank stocks late in the year.\", \"soWhat\": \"The main indices had a losing year, but small-cap and midcap indices still rose, so my result depends on what I hold, and Q3 results, the Budget and RBI decisions are the next things to watch.\", \"confusions\": [{\"slide\": 5, \"line\": \"Those months came amid the West Asia conflict and rising crude oil prices. December, when both main indices fell, was one of them.\", \"why\": \"It suggests the conflict and oil were behind December's fall, but the earlier slides put December's weakness on bank stocks and cybersecurity incidents, so I had to guess whether oil played a part or only happened at the same time.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"seven months of 2026\",\"fact\":\"F10\",\"ok\":true},{\"slide\":5,\"figure\":\"other five months\",\"fact\":\"F10\",\"ok\":true}],\"fixes\":[{\"slide\":5,\"change\":\"Keep the first dek sentence. Rewrite the second to give December's bank-share weakness.\",\"set\":{\"dek\":\"Those months came amid the West Asia conflict and rising crude oil prices. December was one of them, as bank shares dragged both main indices lower.\"}}],\"clearer\":[],\"question\":{\"slide\":5,\"understood\":false,\"missing\":\"December's own cause, weakness in bank shares, so oil is not read as the sole driver.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 5 lets readers pin December's fall on oil and conflict, though the pack points to bank stocks.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2748,
+        "cache_read": 0,
+        "cache_write": 7533,
+        "total": 10285
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-80cd78c5dc110caee06b": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T09:27:56+00:00",
+  "req": "build-20270101-144442-evening-2027-01-01-v6",
+  "attempt": "53117948109.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"The Nifty 50 fell 3.14% in 2026, ending a decade of yearly gains, and slide 5 adds that markets had negative returns in seven of the year's months.\", \"why\": \"The slides link the weak months to the West Asia conflict, rising crude oil prices and earlier foreign fund selling, and December's fall to bank shares, which slide 2 ties to cybersecurity incidents.\", \"soWhat\": \"My large-cap index investments lost value over 2026 although small-caps gained, so I should watch Q3 results, the Union Budget and RBI decisions next.\", \"confusions\": [], \"repeats\": [{\"slides\": [3, 5], \"figure\": \"December fall in both main indices, led by bank shares\", \"why\": \"Slide 3 already says both main indices fell in December with bank stocks leading the weakness, and slide 5 tells it again with nothing new about December.\"}], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"seven months\",\"fact\":\"F10\",\"ok\":true},{\"slide\":5,\"figure\":\"2026\",\"fact\":\"F10\",\"ok\":true},{\"slide\":5,\"figure\":\"five months (12 minus 7)\",\"fact\":\"F10\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":5,\"set\":{\"dek\":\"Those months came amid the West Asia conflict and rising crude oil prices. December was one of them, as weak bank shares helped erase much of November's rally.\"}}],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and dates hold, and the rewritten dek settles the last review's request.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2605,
+        "cache_read": 0,
+        "cache_write": 7499,
+        "total": 10108
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
        "minutes": 0.3,
        "account": "main",
        "outcome": "ok"

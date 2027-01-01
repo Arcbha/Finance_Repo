@@ -1,40 +1,26 @@
 {
-  "export": "c9dd717d140c222efe5489ed9c4a3c240e16b109a5d04d9b59a023c18ea7154f",
+  "export": "f153519cd7f0b7e1cd029324ae2e9861ad46fb3560393a10bf2eb035e42dbe83",
   "reader": "sonnet",
-  "at": "2027-01-01T07:29:09+00:00",
-  "what": "The Nifty 50 fell 3.14% in 2026, ending a ten-year winning streak, and slide 5 says markets lost value in seven months of that year.",
-  "why": "The slides point to higher crude oil prices amid the West Asia conflict, heavy selling by overseas investors, and late-year weakness in bank shares.",
-  "soWhat": "My large-cap index investments probably lost money in 2026, though small-cap funds did better, and Q3 results, the Budget and RBI decisions are what to watch next.",
-  "score": 3,
-  "confusions": [
+  "at": "2027-01-01T09:28:21+00:00",
+  "what": "The Nifty 50 fell 3.14% in 2026, ending a decade of yearly gains, and slide 5 adds that markets had negative returns in seven of the year's months.",
+  "why": "The slides link the weak months to the West Asia conflict, rising crude oil prices and earlier foreign fund selling, and December's fall to bank shares, which slide 2 ties to cybersecurity incidents.",
+  "soWhat": "My large-cap index investments lost value over 2026 although small-caps gained, so I should watch Q3 results, the Union Budget and RBI decisions next.",
+  "score": 4,
+  "confusions": [],
+  "repeats": [
     {
-      "slide": 5,
-      "line": "Crude prices rise as Indian markets fall in seven separate months",
-      "why": "I had to guess whether crude rose in each of those seven months, only at some point in the year, or actually caused the falls. The text below does not say when crude rose or connect it to those months."
-    },
-    {
-      "slide": 5,
-      "line": "Crude oil prices rose amid the West Asia conflict, and overseas investors sold heavily.",
-      "why": "No time is given, and this follows a slide about record November buying, so I had to guess that it refers to earlier in 2026."
+      "slides": [
+        3,
+        5
+      ],
+      "figure": "December fall in both main indices, led by bank shares",
+      "why": "Slide 3 already says both main indices fell in December with bank stocks leading the weakness, and slide 5 tells it again with nothing new about December."
     }
   ],
-  "repeats": [],
   "desk": {
     "rule": "I checked causes hardest; slide 2 turned cybersecurity incidents into cyber attacks, in a garbled sequence.",
     "slide3": "A fallen sunflower lies before bank fronts, echoing the December drop, and every line reads in full.",
     "figures": [
-      {
-        "slide": 5,
-        "figure": "seven months",
-        "fact": "F10",
-        "ok": true
-      },
-      {
-        "slide": 5,
-        "figure": "2026",
-        "fact": "F10",
-        "ok": true
-      },
       {
         "slide": 2,
         "figure": "3.14%",
@@ -88,6 +74,24 @@
         "figure": "8th",
         "fact": "F12",
         "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "seven months",
+        "fact": "F10",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "2026",
+        "fact": "F10",
+        "ok": true
+      },
+      {
+        "slide": 5,
+        "figure": "five months (12 minus 7)",
+        "fact": "F10",
+        "ok": true
       }
     ],
     "fixes": [],
@@ -95,17 +99,13 @@
       {
         "slide": 5,
         "set": {
-          "headline": "Indian markets lost value in seven separate months of 2026",
-          "dek": "The West Asia conflict and rising crude oil prices led overseas investors to sell heavily.",
-          "body": [
-            "In each of those seven months of 2026, markets gave negative returns."
-          ]
+          "dek": "Those months came amid the West Asia conflict and rising crude oil prices. December was one of them, as weak bank shares helped erase much of November's rally."
         }
       }
     ],
     "voice": "PASS",
     "verdict": "PASS",
-    "why": "Slide 5 matches F10; clearer wording ties the year, crude prices and selling to those months."
+    "why": "Figures and dates hold, and the rewritten dek settles the last review's request."
   },
   "freshness": {
     "elements": [
@@ -130,21 +130,14 @@
     "slides": [
       5
     ],
-    "own": [
-      2,
-      3,
-      4,
-      6,
-      7
-    ],
-    "first": "5328803a70f46706"
+    "first": "c4e7428f278b4ad8"
   },
   "files": {
     "01.mp4": "91dbe18bdd630fdc2d4746ba0116ff7190d414a84cccb9679a4d3aca0c932e7e",
     "02.png": "78b33fe40458486b0f7cde29206cf5a667aef5f9cd223176c52fc038e019e2e6",
     "03.png": "25318a0e7e66b21f90133267b6fe50bd9eb464421863eb2db05f229dca6dbcdb",
     "04.png": "4b6e8a65971ad3fb24b473c5bdd7ff03cd3239164f2152bb5d756edf5f8d26e8",
-    "05.png": "8a128e6e391108874eee9cf5c643733a430281779c9c87583954dadf7638632a",
+    "05.png": "6a77a2c28deb2db6a6b1041731a7c3c02954ac17787c6c270a08cb0d278f37f2",
     "06.png": "39361b1585c39f4a282bfa5bef1326823bb6537223c86814279b15cfabd5c6af",
     "07.png": "d26819b9cf151f7bcfa9e55d2062a809b2670c4d82ab32138d543692d9228227",
     "08.png": "867be2d40bfc05bd2f986c9e93bd688d19e5cec1f624418cd829854346760f22"

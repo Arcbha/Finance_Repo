@@ -1,16 +1,11 @@
 {
  "slug": "evening-2027-01-01-v6",
- "export": "c9dd717d140c222e",
+ "export": "f153519cd7f0b7e1",
  "defects": [
   {
    "slide": 5,
-   "area": "reader",
-   "what": "“Crude prices rise as Indian markets fall in seven separate months”: I had to guess whether crude rose in each of those seven months, only at some point in the year, or actually caused the falls. The text below does not say when crude rose or connect it to those months."
-  },
-  {
-   "slide": 5,
-   "area": "reader",
-   "what": "“Crude oil prices rose amid the West Asia conflict, and overseas investors sold heavily.”: No time is given, and this follows a slide about record November buying, so I had to guess that it refers to earlier in 2026."
+   "area": "repeat",
+   "what": "December fall in both main indices, led by bank shares told on slides [3, 5]: Slide 3 already says both main indices fell in December with bank stocks leading the weakness, and slide 5 tells it again with nothing new about December."
   }
  ]
 }
