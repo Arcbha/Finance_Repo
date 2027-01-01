@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The ribbon leap",
+   "idea": "A dancer leaps above an open medicine bottle, pulling a broad coral ribbon out of it: the medicine maker's good news sets its shares dancing.",
+   "beats": "The leap reads first, then the ribbon leads down to the medicine bottle, then the claim below names the company and the move.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-02-v9-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-02-v9-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "Capsule in the box",
+   "idea": "A jack-in-the-box for a medicine maker: a giant coral and white capsule springs out of a plain medicine carton, so the jump and the business read in one look.",
+   "beats": "The claim reads first, the sprung capsule acts it out on the right, and the dek at lower left gives the results behind the company.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-02-v9-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-02-v9-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "c",
+ "why": "The capsule springing from a medicine carton shows both the business and the jump without explanation. It is one large object with one simple movement, and it leaves clear space for the full company name. The dancer is charming but needs the words to make sense."
+}

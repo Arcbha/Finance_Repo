@@ -1,0 +1,143 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A sharp one-day jump of nearly 10% in a small medicine maker, near its 52-week high: springy, bright and clean.",
+  "news": "Syncom Formulations (India) rose nearly 10% intraday on 1 January 2027 to a high of ₹31.68; September-quarter revenue and profitability grew.",
+  "brand": "Editor bookmarks 20261128-191440-shots-42 (ribbon dancer on a pale field) and 20261130-173110-shots-04 (one glossy object on one flat colour).",
+  "sector": "Pharma: pistachio field as a fresh pharmacy green, with a coral capsule as the single hot object.",
+  "moment": "Evening edition on a Saturday, told in clear studio daylight with no dusk and no trading screens.",
+  "hook_word": "'jumps' in deep leaf green on pistachio, about 5.8:1; the rest of the claim in green-black ink, about 12:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0035",
+   "p0464"
+  ],
+  "how": "p0035: the leaf tint DDE5B6 is made fresher and more saturated as D6E8A6, and its browns are dropped. p0464: the coral FA5C5C is warmed and deepened to F0604D for object paint only. Deep leaf green and green-black ink are added for type."
+ },
+ "theme": "pistachio-coral-spring",
+ "accent": "#F0604D",
+ "accent_text": "#17603A",
+ "accent_hi": "#2E8B57",
+ "counter": "#17603A",
+ "counter_text": "#17603A",
+ "counter_hi": "#2E8B57",
+ "gain": "#17603A",
+ "loss": "#B3261E",
+ "ground": [
+  "#FAFCF7",
+  "#EAF3D2",
+  "#E9EEF0"
+ ],
+ "base": "#FAFCF7",
+ "type": "#14261D",
+ "type_soft": "#445247",
+ "scrim": "rgba(250,252,247,0.92)",
+ "hairline": "rgba(20,38,29,0.16)",
+ "roles": {
+  "pistachio": {
+   "hex": "#D6E8A6",
+   "role": "Cover field for both options; a flat, calm ground under the type."
+  },
+  "coral": {
+   "hex": "#F0604D",
+   "role": "Object paint only: the capsule, the ribbon and the carton trim. Never used for text."
+  },
+  "leaf": {
+   "hex": "#17603A",
+   "role": "The tension word, rises and key figures as text."
+  },
+  "brick": {
+   "hex": "#B3261E",
+   "role": "Falls as text only, if slide 3 mentions the earlier losses."
+  }
+ },
+ "chromeColors": {
+  "swipe": "#14261D",
+  "wordmark": "#14261D",
+  "date": "#14261D",
+  "note": "Ink chrome on every slide, with no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFCF7",
+   "#EAF3D2"
+  ],
+  "type": "#14261D",
+  "type_soft": "#445247",
+  "accent_role": "17603A for rises and key figures",
+  "counter_role": "B3261E for falls",
+  "hairline": "rgba(20,38,29,0.16)"
+ },
+ "seedream": "Flat contemporary editorial illustration, smooth rounded shapes, fine confident contour lines, subtle paper grain, pistachio green field, coral and deep leaf green with small white accents, generous empty space, no text, no letters, no logos",
+ "seedream_c": "Real studio product photograph, seamless pistachio green backdrop, soft daylight from the left, one soft contact shadow, glossy coral and white object, crisp detail, generous empty space, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#D6E8A6",
+    "accent": "#F0604D"
+   },
+   "note": "Both covers: pistachio field, coral object, ink type, leaf-green tension word."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFCF7",
+    "accent": "#17603A"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#EAF3D2",
+    "accent": "#17603A"
+   },
+   "note": "The cover object returns here in a new action."
+  },
+  "4": {
+   "palette": {
+    "ground": "#E9EEF0",
+    "accent": "#17603A"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFCF7",
+    "accent": "#17603A"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#EAF3D2",
+    "accent": "#17603A"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#E9EEF0",
+    "accent": "#17603A"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#EAF3D2",
+    "accent": "#17603A"
+   }
+  }
+ },
+ "rhythm": "1 pistachio · 2 paper · 3 pale leaf · 4 cool grey · 5 paper · 6 pale leaf · 7 cool grey · 8 pale leaf",
+ "rejected": "Pink, lavender, periwinkle, pale blue, butter yellow, peach and teal grounds rest after the last five posts, as do purple, blue, crimson and rust accents. The browns of p0035 are dropped under the no-earth rule.",
+ "approved": [
+  "#14261D",
+  "#445247",
+  "#D6E8A6",
+  "#FAFCF7",
+  "#EAF3D2",
+  "#E9EEF0",
+  "#F0604D",
+  "#17603A",
+  "#2E8B57",
+  "#B3261E"
+ ],
+ "madeBy": "creative-director"
+}

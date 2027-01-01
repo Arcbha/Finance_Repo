@@ -1,0 +1,27 @@
+{
+ "rounds": [
+  {
+   "at": "2027-01-01T17:12:10+00:00",
+   "req": "build-20270101-210123-evening-2027-01-02-v9",
+   "attempt": "53169143248.1",
+   "stage": "render",
+   "fixed": [
+    "slide 3: recomposed full-width for Paragraphs",
+    "slide 4: recomposed full-width for Paragraphs",
+    "recomposed slides 3,4"
+   ],
+   "open": [],
+   "asked": false,
+   "files": {
+    "01.png": "751271a69a8ecda29049de6d33a9499b523a856291b707199acdb6f20f55452a",
+    "02.png": "5926db8168a6ff2cd4617239e947ca651f96f9a480fbafc50f827756631de29f",
+    "03.png": "62b3e2a5568c7c787c1110a70691e825e235423f136ea325e33931a0f391abcb",
+    "04.png": "42c3dba6afc51eb9de860c8c67b38038ea63c4c38400cf039d16fd30c2d28892",
+    "05.png": "529e42e1d92317a9b56c03a0572536a9f9ec101c5a06e984b748a385ef1bf312",
+    "06.png": "92eed38a46660d03127dcd993aaaf1037fe0fbe6fe9d45ec989145b8299494fa",
+    "07.png": "e8c6f4631885bbaa810e66a83c1fde8ebd9fd0a30dd0b49924ddd1c7d0504455",
+    "08.png": "71495463092bdd9257fc4ea7fd2dab2fee82a5c8de8784d5edf2f6ff70262648"
+   }
+  }
+ ]
+}
