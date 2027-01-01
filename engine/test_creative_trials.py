@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def card():
     rows = lambda names: {"by": "b", "about": "as shown", "rows": [{"what": n, "mark": "good", "slides": [1], "why": "w"} for n in names]}  # noqa: E731
-    return {"copy": rows(C.COPY), "visual": rows(C.VISUAL), "reader": {"score": None, "of": 5, "current": False, "note": "none"}}
+    return {"copy": rows(C.COPY), "visual": rows(C.VISUAL), "reader": {"score": None, "of": 5, "current": False, "version": "unknown", "note": "none"}}
 
 
 def made(tmp_path):
@@ -65,6 +65,55 @@ def test_words_and_pictures_are_scored_apart_and_from_slides(tmp_path):
         assert C.card_problems(x), x["scores"]
     t.pop("scores")
     assert C.card_problems(t) == ["no scorecards"]
+
+
+def read_by(tmp_path, root, slug, **more):
+    t = trial(root)
+    c = card()
+    c["reader"] = {"score": 5, "of": 5, "note": "5 of 5", "current": True, "read": {"render": C.render(t, root)}, **more}
+    (tmp_path / "s.json").write_text(json.dumps({slug: c}))
+    C.score(tmp_path / "s.json", root)
+    return trial(root)["scores"]["reader"]
+
+
+def trial(root):
+    return json.loads((root / C.BOX / "index.json").read_text())["trials"][0]
+
+
+def test_a_readers_score_belongs_to_the_slides_it_was_given_to(tmp_path):
+    root, slug = made(tmp_path)
+    assert read_by(tmp_path, root, slug)["version"] == "this" and C.problems(root) == []
+    assert read_by(tmp_path, root, slug, read=None)["version"] == "unknown"                     # "current": true alone proves nothing
+    assert read_by(tmp_path, root, slug, read={"render": "0" * 64})["version"] == "earlier"
+    read_by(tmp_path, root, slug)
+    Image.new("RGB", (1080, 1350), "#334456").save(root / C.BOX / slug / "02.jpg")                # one slide is drawn again
+    assert any("says “this” and the slides shown say “earlier”" in x for x in C.problems(root))
+
+
+def test_swapped_slides_and_changed_words_are_another_version(tmp_path):
+    root, slug = made(tmp_path)
+    read_by(tmp_path, root, slug)
+    t = trial(root)
+    t["slides"].reverse()
+    assert C.version(t, root) == "earlier"
+    t["slides"].reverse()
+    t["words"] = [["A headline"], ["Another"]]
+    assert C.version(t, root) == "earlier"
+    t["scores"]["reader"]["read"]["text"] = C.text(t["words"])
+    assert C.version(t, root) == "this"
+    t["words"][1] = ["Another."]
+    assert C.version(t, root) == "earlier"
+
+
+def test_a_card_with_wrong_types_is_named_not_believed(tmp_path):
+    root, slug = made(tmp_path)
+    read_by(tmp_path, root, slug)
+    t = trial(root)
+    for spoil in (lambda s: s["reader"].update(current="false"), lambda s: s["reader"].update(score=6), lambda s: s["reader"].update(score=True), lambda s: s["reader"].update(of="5"), lambda s: s.update(reader="good"),
+                  lambda s: s["copy"].update(rows=None), lambda s: s.update(copy=[]), lambda s: s["visual"]["rows"][0].update(slides=[True]), lambda s: s["visual"]["rows"].__setitem__(0, "good"), lambda s: s["copy"]["rows"][0].update(why=3)):
+        x = json.loads(json.dumps(t))
+        spoil(x["scores"])
+        assert C.card_problems(x, root), x["scores"]
 
 
 def test_a_new_picture_set_keeps_no_old_score(tmp_path):

@@ -2,6 +2,668 @@
  "version": 1,
  "trials": [
   {
+   "slug": "demo-2027-01-01-v1",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: PhonePe and Google Pay, redrawn by the engine",
+   "subject": "Payments",
+   "when": "Drawn 1 January 2027",
+   "finished": "2027-01-01T13:00+05:30",
+   "certified": false,
+   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material, with no new writing by a model. The freshness, desk and reader reviews have not seen it, and the saved-artwork share is not met. Not for publishing.",
+   "editorial": "What changed: the two apps are shown by their own marks, slide 2 puts each share against the 30% line, and four of the five bought inner pictures gave way to pages that show the fact. Only the tea and refrigerator stays. The joint share is now the sum of the two printed shares. One article only.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v1/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v1/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v1/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v1/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v1/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v1/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v1/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v1/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "demo",
+     "chosen": true,
+     "idea": "The two app marks above the limit line, in place of the loaded trucks",
+     "src": "demo-2027-01-01-v1/cover.jpg"
+    }
+   ],
+   "corrections": [
+    {
+     "slide": 1,
+     "why": "Before: trucks at a height bar. Nothing in the picture was about payments.",
+     "src": "demo-2027-01-01-v1/before-1.jpg"
+    },
+    {
+     "slide": 2,
+     "why": "Before: the 30% limit was missing from the table.",
+     "src": "demo-2027-01-01-v1/before-2.jpg"
+    }
+   ],
+   "influence": "None. Nothing was made or bought. The saved artwork library was not used, and the house share of saved artwork is not met.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2027-01-01-v1/grid.jpg",
+   "scores": {
+    "copy": {
+     "by": "Scored by Claude on 1 January from the slides as shown. Not blind, not a reader's score.",
+     "about": "These words, as shown here",
+     "rows": [
+      {
+       "what": "Headline is clear",
+       "mark": "partial",
+       "slides": [
+        1
+       ],
+       "why": "Names both apps. The line under it says what the year is for."
+      },
+      {
+       "what": "Headline makes you swipe",
+       "mark": "weak",
+       "slides": [
+        1
+       ],
+       "why": "Says what was given, not why it is odd: both apps are over the limit."
+      },
+      {
+       "what": "Why it matters to the reader",
+       "mark": "partial",
+       "slides": [
+        4
+       ],
+       "why": "Shows how a payment is counted. Nothing says what changes for a person who pays."
+      },
+      {
+       "what": "Facts and figures",
+       "mark": "partial",
+       "slides": [
+        2,
+        5
+       ],
+       "why": "Shares, limit and sum now agree and carry a month. One article only."
+      },
+      {
+       "what": "How it works",
+       "mark": "good",
+       "slides": [
+        4
+       ],
+       "why": "The limit counts payments, whatever they are worth."
+      },
+      {
+       "what": "The other side",
+       "mark": "partial",
+       "slides": [
+        6
+       ],
+       "why": "The worry about two large apps is there. The case against the limit is missing."
+      },
+      {
+       "what": "Each slide adds something",
+       "mark": "partial",
+       "slides": [
+        1,
+        3,
+        7
+       ],
+       "why": "Slide 3 and the first box of slide 7 repeat the cover’s news."
+      },
+      {
+       "what": "Ending",
+       "mark": "weak",
+       "slides": [
+        8
+       ],
+       "why": "Promises to teach how the plan may touch you. No slide does."
+      }
+     ]
+    },
+    "visual": {
+     "by": "Scored by Claude on 1 January from the slides as shown. Not blind, not a reader's score.",
+     "about": "These pictures, as shown here",
+     "rows": [
+      {
+       "what": "Cover idea fits this story",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "The two apps are the subject, and both sit above the line they are over."
+      },
+      {
+       "what": "Reads at grid size",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Recognised at thumbnail size, in colour and in grey."
+      },
+      {
+       "what": "Could not be another story's cover",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Only a story on these two apps could carry it. Another story on the same limit could."
+      },
+      {
+       "what": "Slide 2",
+       "mark": "good",
+       "slides": [
+        2
+       ],
+       "why": "Both bars cross the limit, Paytm’s does not: understood without the text."
+      },
+      {
+       "what": "Inner pictures vary and teach",
+       "mark": "partial",
+       "slides": [
+        2,
+        4,
+        5,
+        6,
+        7
+       ],
+       "why": "Shares, sum and dates explain. Slide 7 is two boxes of words."
+      },
+      {
+       "what": "Words and picture say one thing",
+       "mark": "partial",
+       "slides": [
+        4
+       ],
+       "why": "Tea and refrigerator need their line to be understood."
+      },
+      {
+       "what": "Saved artwork used",
+       "mark": "weak",
+       "slides": [
+        1
+       ],
+       "why": "None is used."
+      }
+     ]
+    },
+    "reader": {
+     "score": null,
+     "of": 5,
+     "current": false,
+     "version": "unknown",
+     "note": "No reader has scored this version. An earlier drawing was read once without a score; what that reader could not follow was corrected where code can."
+    }
+   }
+  },
+  {
+   "slug": "demo-2027-01-01-v2",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: PhonePe and Google Pay, words by hand",
+   "subject": "Payments",
+   "when": "Drawn 1 January 2027",
+   "finished": "2027-01-01T13:00+05:30",
+   "certified": false,
+   "certification": "Uncertified. A demonstration of where the writing should go: the headline, its second line and six slides were rewritten by hand, not by the engine. It fails four writing and layout checks and the saved-artwork share, and no reviewer has seen it. Not for publishing.",
+   "editorial": "The pictures and pages are those of the engine’s own version. The headline follows Codex’s suggestion. “One tea counts as much as one fridge” is an explanation, not a reported fact. Four checks still refuse lines here: the closing slide carries a figure, slide 4’s headline names nobody, slide 5 lacks its text block, and one line is out of step with the script.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v2/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v2/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v2/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v2/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v2/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v2/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v2/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v2/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "demo",
+     "chosen": true,
+     "idea": "The same cover as the engine’s version, with a new headline and second line",
+     "src": "demo-2027-01-01-v2/cover.jpg"
+    }
+   ],
+   "corrections": [],
+   "influence": "None. Nothing was made or bought. The saved artwork library was not used, and the house share of saved artwork is not met.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2027-01-01-v2/grid.jpg",
+   "scores": {
+    "copy": {
+     "by": "Scored by Claude on 1 January from the slides as shown. Not blind, not a reader's score.",
+     "about": "These words, as shown here",
+     "rows": [
+      {
+       "what": "Headline is clear",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Another year of what, and for whom, is answered in two lines."
+      },
+      {
+       "what": "Headline makes you swipe",
+       "mark": "partial",
+       "slides": [
+        1
+       ],
+       "why": "“Another” hints that it has happened before. The cover does not say both are over the limit."
+      },
+      {
+       "what": "Why it matters to the reader",
+       "mark": "partial",
+       "slides": [
+        4,
+        5
+       ],
+       "why": "Three in four payments, and one tea against one fridge. Still no word on what changes for the reader."
+      },
+      {
+       "what": "Facts and figures",
+       "mark": "partial",
+       "slides": [
+        2,
+        5
+       ],
+       "why": "Checked by hand against the article. One article only."
+      },
+      {
+       "what": "How it works",
+       "mark": "good",
+       "slides": [
+        4
+       ],
+       "why": "The clearest line in the post: one tea counts as much as one fridge."
+      },
+      {
+       "what": "The other side",
+       "mark": "good",
+       "slides": [
+        6
+       ],
+       "why": "Waiting suits customers and leaves most payments with two apps."
+      },
+      {
+       "what": "Each slide adds something",
+       "mark": "good",
+       "slides": [
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "why": "Each brings its own point."
+      },
+      {
+       "what": "Ending",
+       "mark": "partial",
+       "slides": [
+        8
+       ],
+       "why": "Ends on the open question: how the apps will reach 30%."
+      }
+     ]
+    },
+    "visual": {
+     "by": "Scored by Claude on 1 January from the slides as shown. Not blind, not a reader's score.",
+     "about": "These pictures, as shown here",
+     "rows": [
+      {
+       "what": "Cover idea fits this story",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "The two apps are the subject, and both sit above the line they are over."
+      },
+      {
+       "what": "Reads at grid size",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Recognised at thumbnail size."
+      },
+      {
+       "what": "Could not be another story's cover",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Only a story on these two apps could carry it."
+      },
+      {
+       "what": "Slide 2",
+       "mark": "good",
+       "slides": [
+        2
+       ],
+       "why": "Both bars cross the limit, Paytm’s does not."
+      },
+      {
+       "what": "Inner pictures vary and teach",
+       "mark": "partial",
+       "slides": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "why": "Slides 3 and 7 are words alone."
+      },
+      {
+       "what": "Words and picture say one thing",
+       "mark": "good",
+       "slides": [
+        4,
+        5
+       ],
+       "why": "The fridge line and its picture say the same thing at once."
+      },
+      {
+       "what": "Saved artwork used",
+       "mark": "weak",
+       "slides": [
+        1
+       ],
+       "why": "None is used."
+      }
+     ]
+    },
+    "reader": {
+     "score": null,
+     "of": 5,
+     "current": false,
+     "version": "unknown",
+     "note": "No reader has scored this version. An earlier drawing was read once without a score; what that reader could not follow was corrected where code can."
+    }
+   }
+  },
+  {
+   "slug": "demo-2027-01-01-v3",
+   "kind": "Offline demonstration",
+   "title": "Demonstration: Yes Bank, redrawn by the engine",
+   "subject": "Banks",
+   "when": "Drawn 1 January 2027",
+   "finished": "2027-01-01T13:00+05:30",
+   "certified": false,
+   "certification": "Uncertified. A demonstration: the corrected engine redrew the finished trial from its saved material, with no new writing by a model. Its pages are close to another Yes Bank trial, the saved-artwork share is not met, and no reviewer has seen it. Not for publishing.",
+   "editorial": "What changed: the bank’s own logo on the cover, the stake before and after on slide 2, and the two prices on slide 3. Four of the five inner pictures gave way to pages. The chairs on slide 6 keep their old colours because no new picture was bought.",
+   "slides": [
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v3/01.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v3/02.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v3/03.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v3/04.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v3/05.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v3/06.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v3/07.jpg"
+    },
+    {
+     "type": "image",
+     "src": "demo-2027-01-01-v3/08.jpg"
+    }
+   ],
+   "covers": [
+    {
+     "id": "demo",
+     "chosen": true,
+     "idea": "The bank’s own logo above the deal price line",
+     "src": "demo-2027-01-01-v3/cover.jpg"
+    }
+   ],
+   "corrections": [
+    {
+     "slide": 1,
+     "why": "Before: the cover did not show whose story it was without its words.",
+     "src": "demo-2027-01-01-v3/before-1.jpg"
+    }
+   ],
+   "influence": "None. Nothing was made or bought. The saved artwork library was not used, and the house share of saved artwork is not met.",
+   "references": [],
+   "cost": {
+    "tokens": 0,
+    "target_tokens": 110000,
+    "usd": 0,
+    "target_usd": 0.2,
+    "runs": 0,
+    "attempts": []
+   },
+   "grid": "demo-2027-01-01-v3/grid.jpg",
+   "scores": {
+    "copy": {
+     "by": "Scored by Claude on 1 January from the slides as shown. Not blind, not a reader's score.",
+     "about": "These words, as shown here",
+     "rows": [
+      {
+       "what": "Headline is clear",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Who, what and against which price, in one line."
+      },
+      {
+       "what": "Headline makes you swipe",
+       "mark": "partial",
+       "slides": [
+        1
+       ],
+       "why": "A price below the deal is a good question. The cover does not say why it matters."
+      },
+      {
+       "what": "Why it matters to the reader",
+       "mark": "partial",
+       "slides": [
+        5
+       ],
+       "why": "Says shareholders may sell. Not at what price or when."
+      },
+      {
+       "what": "Facts and figures",
+       "mark": "partial",
+       "slides": [
+        2,
+        3,
+        5
+       ],
+       "why": "Figures match the article. One article only."
+      },
+      {
+       "what": "How it works",
+       "mark": "partial",
+       "slides": [
+        4,
+        7
+       ],
+       "why": "SMBC is used before it is explained. Board rules are hard to follow."
+      },
+      {
+       "what": "The other side",
+       "mark": "weak",
+       "slides": [
+        3
+       ],
+       "why": "No reason is offered for the lower price, and nobody doubts the deal."
+      },
+      {
+       "what": "Each slide adds something",
+       "mark": "partial",
+       "slides": [
+        6,
+        7
+       ],
+       "why": "Board seats take two slides."
+      },
+      {
+       "what": "Ending",
+       "mark": "weak",
+       "slides": [
+        8
+       ],
+       "why": "Promises what slide 7 has already told."
+      }
+     ]
+    },
+    "visual": {
+     "by": "Scored by Claude on 1 January from the slides as shown. Not blind, not a reader's score.",
+     "about": "These pictures, as shown here",
+     "rows": [
+      {
+       "what": "Cover idea fits this story",
+       "mark": "partial",
+       "slides": [
+        1
+       ],
+       "why": "Says whose story it is at once. It is a logo, not an idea."
+      },
+      {
+       "what": "Reads at grid size",
+       "mark": "good",
+       "slides": [
+        1
+       ],
+       "why": "Name and price line hold at thumbnail size."
+      },
+      {
+       "what": "Could not be another story's cover",
+       "mark": "partial",
+       "slides": [
+        1
+       ],
+       "why": "No other bank’s story. Any other Yes Bank story could use it."
+      },
+      {
+       "what": "Slide 2",
+       "mark": "good",
+       "slides": [
+        2
+       ],
+       "why": "The stake before and after, with the half-way mark, is understood without the text."
+      },
+      {
+       "what": "Inner pictures vary and teach",
+       "mark": "partial",
+       "slides": [
+        2,
+        3,
+        4,
+        5,
+        7
+       ],
+       "why": "Stake, prices and offer explain. Slides 4 and 7 are words alone."
+      },
+      {
+       "what": "Words and picture say one thing",
+       "mark": "partial",
+       "slides": [
+        6
+       ],
+       "why": "The chairs fit, but their colours belong to the older version."
+      },
+      {
+       "what": "Saved artwork used",
+       "mark": "weak",
+       "slides": [
+        1
+       ],
+       "why": "None is used."
+      }
+     ]
+    },
+    "reader": {
+     "score": null,
+     "of": 5,
+     "current": false,
+     "version": "unknown",
+     "note": "No reader has scored this version. An earlier drawing was read once without a score; what that reader could not follow was corrected where code can."
+    }
+   }
+  },
+  {
    "slug": "midday-2027-01-01-v2",
    "kind": "Fresh trial",
    "title": "PhonePe and Google Pay get one more year",
@@ -284,7 +946,8 @@
      "score": 4,
      "of": 5,
      "current": false,
-     "note": "4 of 5 was given to an earlier version. The words changed after that, so the version shown here has no reader score."
+     "note": "4 of 5 was given before the lines on slides 3 and 7 were changed, so the version shown here has no reader score.",
+     "version": "unknown"
     }
    }
   },
@@ -502,7 +1165,8 @@
      "score": null,
      "of": 5,
      "current": false,
-     "note": "No fresh reader has seen it."
+     "note": "No fresh reader has seen it.",
+     "version": "unknown"
     }
    }
   },
@@ -766,7 +1430,8 @@
      "score": null,
      "of": 5,
      "current": false,
-     "note": "No fresh reader has seen it."
+     "note": "No fresh reader has seen it.",
+     "version": "unknown"
     }
    }
   },
@@ -982,7 +1647,8 @@
      "score": null,
      "of": 5,
      "current": false,
-     "note": "No fresh reader has seen it."
+     "note": "No fresh reader has seen it.",
+     "version": "unknown"
     }
    }
   },
@@ -1141,7 +1807,8 @@
      "score": null,
      "of": 5,
      "current": false,
-     "note": "No fresh reader has seen it."
+     "note": "No fresh reader has seen it.",
+     "version": "unknown"
     }
    }
   },
@@ -1349,7 +2016,8 @@
      "score": null,
      "of": 5,
      "current": false,
-     "note": "No fresh reader has seen it."
+     "note": "No fresh reader has seen it.",
+     "version": "unknown"
     }
    }
   },
@@ -1640,8 +2308,12 @@
     "reader": {
      "score": 4,
      "of": 5,
-     "current": true,
-     "note": "4 of 5, with no question left. Given to this version."
+     "current": false,
+     "note": "4 of 5 was given to an earlier version: slides 2 and 3 changed after that.",
+     "read": {
+      "render": "96c82074614d146f74a7456d3e3a9f220d1b5423b37d2e1e8c1e7eca9787abe8"
+     },
+     "version": "earlier"
     }
    }
   },
@@ -1850,7 +2522,8 @@
      "score": null,
      "of": 5,
      "current": false,
-     "note": "No fresh reader has seen it."
+     "note": "No fresh reader has seen it.",
+     "version": "unknown"
     }
    }
   },
@@ -2061,7 +2734,8 @@
      "score": null,
      "of": 5,
      "current": false,
-     "note": "No fresh reader has seen it."
+     "note": "No fresh reader has seen it.",
+     "version": "unknown"
     }
    }
   },
@@ -2272,7 +2946,8 @@
      "score": null,
      "of": 5,
      "current": false,
-     "note": "No fresh reader has seen it."
+     "note": "No fresh reader has seen it.",
+     "version": "unknown"
     }
    }
   },
@@ -2480,7 +3155,8 @@
      "score": null,
      "of": 5,
      "current": false,
-     "note": "No fresh reader has seen it."
+     "note": "No fresh reader has seen it.",
+     "version": "unknown"
     }
    }
   },
@@ -2788,8 +3464,12 @@
     "reader": {
      "score": 3,
      "of": 5,
-     "current": true,
-     "note": "3 of 5, because of one line on slide 3. Given to this version."
+     "current": false,
+     "note": "3 of 5 was given to an earlier version: slide 3 changed after that.",
+     "read": {
+      "render": "22fe4a863ec67eb03890c3390621135caed3759a811d8e86a6a4197dbdcd28ee"
+     },
+     "version": "earlier"
     }
    }
   },
@@ -3079,8 +3759,9 @@
     "reader": {
      "score": 5,
      "of": 5,
-     "current": true,
-     "note": "5 of 5. Given to this version."
+     "current": false,
+     "note": "5 of 5. Nothing kept from that reading proves that it was given to exactly these slides, so it does not count for them.",
+     "version": "unknown"
     }
    }
   },
@@ -3366,8 +4047,9 @@
     "reader": {
      "score": 5,
      "of": 5,
-     "current": true,
-     "note": "5 of 5. Given to this version."
+     "current": false,
+     "note": "5 of 5. Nothing kept from that reading proves that it was given to exactly these slides, so it does not count for them.",
+     "version": "unknown"
     }
    }
   }
