@@ -1,0 +1,97 @@
+{
+  "export": "ca224b844de106e0e8510f460841ed6caaec29c299360dae1edd7d07f61efd70",
+  "reader": "sonnet",
+  "at": "2027-01-01T06:56:00+00:00",
+  "what": "In 2026, 141 companies sold shares through IPOs and raised a record ₹1.98 lakh crore, and in the National Stock Exchange's ₹22,562.71 crore IPO all the money went to existing owners who sold shares.",
+  "why": "The NSE got none of the money because its IPO was purely an offer for sale with no new shares, while the slides give no reason for the record year and show only that most of the money came in the second half, led by October.",
+  "soWhat": "Before applying to an IPO, I should check whether my money goes to the company as fresh capital or to existing owners selling their shares.",
+  "score": 5,
+  "confusions": [],
+  "repeats": [],
+  "desk": {
+    "rule": "I checked clarity hardest; slide 4's money contradiction and slide 5's broken sentence fell short of it.",
+    "slide3": "The resting camel carries a marigold mound before trading screens, sitting above the words, and every line reads in full.",
+    "figures": [
+      {
+        "slide": 2,
+        "figure": "141",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "₹1.98 lakh crore",
+        "fact": "F01",
+        "ok": true
+      },
+      {
+        "slide": 2,
+        "figure": "₹1.75 lakh crore",
+        "fact": "F01",
+        "ok": true
+      }
+    ],
+    "fixes": [],
+    "clearer": [],
+    "voice": "PASS",
+    "verdict": "PASS",
+    "why": "Slide 2's figures match F01, and the past-tense headline with 2026 settles the last review."
+  },
+  "freshness": {
+    "elements": [
+      "painted camel stretching its long neck beside a turbaned trader hugging a tied purse, cover",
+      "bold headline and dek stacked top-left above painted art",
+      "two-row data list with labels, large rupee values and thin rules",
+      "old exchange building with lettered sign on a wet street, foot band",
+      "painted resting camel carrying a marigold mound before trading screens, top band",
+      "modern glass office block with palm trees, top band",
+      "headline over a three-row list block on a light ground",
+      "headline, dek and body stacked above a photo foot band",
+      "picture band across the top over headline, dek and body",
+      "factory assembly line with helmeted workers, foot band",
+      "crowded trading floor under candlestick screens, foot band",
+      "columned institutional facade with hanging banners and pigeons, foot band",
+      "follow slide with brand lockup and plain headline",
+      "curved glass office tower over a wet city street with traffic and walkers, foot band"
+    ],
+    "resting_hits": [],
+    "verdict": "PASS",
+    "why": "The new street scene shows no resting element."
+  },
+  "recheck": {
+    "slides": [
+      2
+    ],
+    "first": "7b2248c8336c5ca2"
+  },
+  "files": {
+    "01.mp4": "96428763902fc3858a34be718cc93328c5220edb73e28a4c53f28c5f71e1cf50",
+    "02.png": "312dcaa8394cc62a3a9b2f55b44f3b5c01f0ca92ef527166e02391197be747f4",
+    "03.png": "842690be9ab40457f1303023ba332e0692bfc31ba2ab88908e81902e8ef38bce",
+    "04.png": "f1a4218d3bee2ac302f3b00d1d90509346bb98ec202f123756aba7e44277b0b2",
+    "05.png": "ea38fd9a769b08319036c8cd030b7e81c36fd6e9da3b825c7d73bd7decb88ef5",
+    "06.png": "dd6c4590827e30388a5447888ccbda55e28140989a323793e711fe91c7b2b0fa",
+    "07.png": "094cf1812a73b9ff5362c0a869eb1fff205d647cbf57f631401af230379d4125",
+    "08.png": "980c87e321223a057cdeb0dc3f9e97fc7ea04f1f029682dd5db52ed0000e7a6f"
+  },
+  "looks": {
+    "1": "ac8d8342bbb2362d",
+    "2": "d1deb512b3fbfd6d",
+    "3": "102bba400d3caf91",
+    "4": "97ab91643cb58797",
+    "5": "94630c5464bf5c21",
+    "6": "6fe777f4c85365de",
+    "7": "069fc6e4c6e4720f",
+    "8": "8814033026e424bb"
+  },
+  "facts": {
+    "F01": "9c3616d289325574",
+    "F02": "b62e3c35255f2b36",
+    "F03": "2f7957a297e14159",
+    "F04": "8cc99b25f9caab98",
+    "F06": "28999a8635987551",
+    "F11": "32998d18ddffa833"
+  },
+  "cover": "e522581470c4cf68",
+  "rules": 1
+}

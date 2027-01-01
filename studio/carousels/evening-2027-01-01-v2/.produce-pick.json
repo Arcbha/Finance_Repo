@@ -1,0 +1,21 @@
+{
+  "step": "pick",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "none",
+      "seconds": 0.0,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/posters/evening-2027-01-01-v2-cover/concepts/concepts.json": "572fda35b400507b73fc7cbc28744a6918069e51102811ee80d761d4ab5276d0"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v2/.cover-pick": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7"
+  },
+  "at": "2027-01-01T06:47:20+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1"
+}

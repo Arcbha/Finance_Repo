@@ -6,13 +6,21 @@
    "stage": "start",
    "at": "2027-01-01T06:40:33Z",
    "note": "/evening 2027-01-01"
+  },
+  {
+   "stage": "done",
+   "at": "2027-01-01T06:56:43Z",
+   "note": "controller"
   }
  ],
  "command": "/evening 2027-01-01",
  "pipeline": "carousel",
- "status": "open",
- "stage": "start",
- "updated": "2027-01-01T06:40:33Z",
+ "status": "done",
+ "stage": "done",
+ "updated": "2027-01-01T06:56:43Z",
  "branch": "main",
- "where": "github"
+ "where": "github",
+ "publish": "ready",
+ "issues": [],
+ "reader_question": ""
 }

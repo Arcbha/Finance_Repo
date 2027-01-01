@@ -1086,6 +1086,88 @@
  ],
  "carousels": [
   {
+   "slug": "evening-2027-01-01-v2",
+   "kind": "carousel",
+   "title": "National Stock Exchange’s IPO money skips the company",
+   "theme": "",
+   "audit": "PASS",
+   "slides": [
+    {
+     "type": "video",
+     "src": "studio/previews/carousels/evening-2027-01-01-v2/01.mp4",
+     "poster": "studio/previews/carousels/evening-2027-01-01-v2/01.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v2/out/01.mp4"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v2/02.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v2/out/02.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v2/03.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v2/out/03.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v2/04.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v2/out/04.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v2/05.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v2/out/05.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v2/06.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v2/out/06.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v2/07.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v2/out/07.png"
+    },
+    {
+     "type": "image",
+     "src": "studio/previews/carousels/evening-2027-01-01-v2/08.jpg",
+     "full": "studio/carousels/evening-2027-01-01-v2/out/08.png"
+    }
+   ],
+   "caption": "A record year for IPOs doesn’t mean all the money went to the companies going public.",
+   "rendered": "2027-01-01T06:55:43Z",
+   "created": "2027-01-01T06:40:33Z",
+   "postDate": "2027-01-01",
+   "coverOptions": {
+    "poster": "evening-2027-01-01-v2-cover",
+    "chosen": "a",
+    "why": "The camel cover shows the whole point in one look: the seller has the money and the thing sold has none. The bell places the news at an exchange but does not show who was paid.",
+    "editor_pick": null,
+    "options": [
+     {
+      "id": "a",
+      "kind": "same-art",
+      "title": "The camel gets nothing",
+      "idea": "At a camel fair, the owner who has sold his camel hugs a fat marigold purse. The camel, the thing that was sold, looks down at the purse and gets nothing. That is an offer for sale: the sellers are paid, the company is not.",
+      "beats": "Read the claim, meet the camel's sidelong look, follow it down to the purse, then the dek says who got the money.",
+      "src": "studio/posters/evening-2027-01-01-v2-cover/concepts/a.jpg",
+      "slides": []
+     },
+     {
+      "id": "c",
+      "kind": "wild",
+      "title": "The bell is for sale",
+      "idea": "The bell that rings in new listings wears a sale tag itself. The exchange where others sell shares has had its own shares sold by their owners.",
+      "beats": "Read the claim, see the great brass bell, notice the blank marigold sale tag, then the dek says who was paid.",
+      "src": "studio/posters/evening-2027-01-01-v2-cover/concepts/c.jpg",
+      "slides": []
+     }
+    ]
+   },
+   "state": "ready",
+   "issues": []
+  },
+  {
    "slug": "evening-2026-12-27-v6",
    "kind": "carousel",
    "title": "Why did the Dow rise on Christmas Eve?",

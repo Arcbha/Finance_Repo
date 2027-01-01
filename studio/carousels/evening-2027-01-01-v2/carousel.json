@@ -1,0 +1,487 @@
+{
+  "slug": "evening-2027-01-01-v2",
+  "slides": [
+    {
+      "type": "cover",
+      "component": "HOOK",
+      "cite": "F06",
+      "dek": "Existing owners sold every share on offer. They got the ₹22,562.71 crore.",
+      "picture": {
+        "subject": "National Stock Exchange headquarters exterior without signage",
+        "kind": "place",
+        "why": "Shows the real market operator at the centre of the story."
+      },
+      "title": "National Stock Exchange’s IPO money skips the company",
+      "sub": "Existing owners sold every share on offer. They got the ₹22,562.71 crore.",
+      "fact": "F06 | National Stock Exchange raised ₹22,562.71 crore in its IPO, entirely through an offer for sale, at an IPO price of ₹1,785. | Indian retail investors | S01 | — | OK · values 01 06 1 6 ₹1,785 ₹22,562.71",
+      "layout": "centered-poster",
+      "medium": "photo",
+      "palette": {
+        "ground": "#C3D2F7",
+        "accent": "#F6A821"
+      },
+      "poster": "evening-2027-01-01-v2-cover",
+      "chromeColors": {
+        "wm": "#171A3D",
+        "brand": "#171A3D",
+        "swipe": "#171A3D",
+        "wmBg": "#C3D2F7",
+        "swipeBg": "#E6ECFC"
+      },
+      "chromeBy": "engine-pixels",
+      "clip": {
+        "src": "studio/posters/evening-2027-01-01-v2-cover/loop.mp4"
+      }
+    },
+    {
+      "type": "clip",
+      "component": "LOCK-IN",
+      "cite": "F01",
+      "who": "National Stock Exchange shareholders who sold in the IPO",
+      "whoTold": true,
+      "dek": "IPO fundraising set a record even as markets struggled. The annual total hides when most of the money came in.",
+      "block": "rows",
+      "picture": {
+        "subject": "A wide view of the Bombay Stock Exchange tower on Dalal Street, Mumbai, with the trading floor visible through glass.",
+        "kind": "place",
+        "why": "The exchange building is where these IPO listings happen and prices are set.",
+        "medium": "Photograph"
+      },
+      "heading": "141 companies sold shares through IPOs in 2026",
+      "fact": "F01 | A total of 141 companies raised a record ₹1.98 lakh crore through IPOs in 2026 (compare: 103 companies raised ₹1.75 lakh crore in 2025). | Indian retail investors | S01 | — | OK · values 01 1 103 141 2025 2026 ₹1.75 ₹1.98",
+      "slot": "data",
+      "kind": "number",
+      "openLine": "The annual total hides when most of the money came in.",
+      "pays": "It puts a figure on the record year behind the exchange’s IPO.",
+      "artFact": "Indian stock exchange trading screens with displays out of focus: Places the annual fundraising figures in the market where the shares list.",
+      "layout": "stack-top-left",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "141 companies sold shares through IPOs in 2026",
+        "dek": "IPO fundraising set a record even as markets struggled. The annual total hides when most of the money came in."
+      },
+      "blockFixed": true,
+      "kicker": "Record IPO Year",
+      "rows": [
+        {
+          "name": "2026 IPOs",
+          "value": "₹1.98 lakh crore",
+          "change": "raised in 2026"
+        },
+        {
+          "name": "2025 IPOs",
+          "value": "₹1.75 lakh crore",
+          "change": "raised in 2025"
+        }
+      ],
+      "art": "Wide shot of the Bombay Stock Exchange tower on Dalal Street, Mumbai, glass facade reflecting late afternoon light, traders faintly visible inside, low camera angle, warm golden hour sunlight, wet street in foreground. No readable text, no numbers, no names, no logos. This replaces a picture that was refused: desk: Replace the invented Bombay Stock Exchange building and sign with an unlabelled Mumbai financial-district street scene.",
+      "motif": "An exchange building seen from below",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFAFD",
+        "accent": "#96350F"
+      },
+      "src": "studio/carousels/evening-2027-01-01-v2/build/slide-2.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#171A3D",
+        "brand": "#96350F",
+        "swipe": "#454B6E",
+        "wmBg": "#FAFAFD",
+        "swipeBg": "#FAFAFD"
+      },
+      "chromeBy": "engine-pixels",
+      "seedreamAssets": [
+        "studio/carousels/evening-2027-01-01-v2/assets/seedream/evening-2027-01-01-v2-s2-43f1b6.png"
+      ]
+    },
+    {
+      "type": "clip",
+      "component": "BODY 1",
+      "cite": "F11",
+      "who": "National Stock Exchange shareholders who sold in the IPO",
+      "whoTold": true,
+      "dek": "Most of the year’s IPO money came in the second half of the year.",
+      "block": "para",
+      "copy": [
+        "In National Stock Exchange’s IPO, the money went to existing owners."
+      ],
+      "picture": {
+        "subject": "Rows of trading screens on a dealer desk showing green and red price graphs.",
+        "kind": "market",
+        "why": "The screens show the market activity where money was raised in those months.",
+        "medium": "Photograph"
+      },
+      "heading": "July to December brings in nearly 89%",
+      "fact": "F11 | Nearly 89% of the total amount raised in 2026, or ₹1.75 lakh crore, came in the second half of the year, July to December (compare: The full year total was ₹1.98 lakh crore). | Indian retail investors | S01 | — | OK · values 01 1 11 2026 89% ₹1.75 ₹1.98",
+      "slot": "signature-follow",
+      "follow": "Follow The Rupee Magazine to read the IPO calendar.",
+      "line": "Follow The Rupee Magazine",
+      "kind": "chart",
+      "openLine": "A large IPO shows why the total doesn’t tell you who gets paid.",
+      "pays": "It shows when most of the record fundraising happened.",
+      "artFact": "An unmarked calendar folded in half with most coins on the later half: Makes the concentration in the second half visible without adding more figures.",
+      "textOn": "plate",
+      "layout": "stack-bottom",
+      "medium": "3d",
+      "lockedCopy": {
+        "heading": "July to December brings in nearly 89%",
+        "dek": "Most of the year’s IPO money came in the second half of the year."
+      },
+      "blockFixed": true,
+      "kicker": "Second-Half Money",
+      "art": "Close view of The pale camel with the indigo saddle blanket: The camel kneels, seen side-on, a huge marigold bale weighing down its back half while the front stays nearly bare. It is the one large subject, whole and in the middle of the frame, with empty space on every side and nothing cut off. Behind it, small and out of focus: Close-up of a row of trading screens on a dealer desk, green and red price charts glowing, dark room, blurred screens in background, shallow depth of field, cool blue light from the monitors. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. No text, no letters, no logos.",
+      "motif": "Trading screens at a dealer desk",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E6ECFC",
+        "accent": "#F6A821"
+      },
+      "coverEcho": {
+        "element": "The pale camel with the indigo saddle blanket",
+        "cover": "Gouache illustration on a periwinkle ground: a tall pale camel looks down at a smiling seller who hugs a bulging marigold purse",
+        "s3": "The camel kneels, seen side-on, a huge marigold bale weighing down its back half while the front stays nearly bare",
+        "context": "July to December brings in nearly 89%"
+      },
+      "followCarrier": "The pale camel with the indigo saddle blanket: The camel kneels, seen side-on, a huge marigold bale weighing down its back half while the front stays nearly bare",
+      "artRefs": [
+        "studio/posters/evening-2027-01-01-v2-cover/assets/seedream/option-a.png"
+      ],
+      "seedreamAssets": [
+        "studio/carousels/evening-2027-01-01-v2/assets/seedream/evening-2027-01-01-v2-s3.png"
+      ],
+      "src": "studio/carousels/evening-2027-01-01-v2/build/slide-3.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#171A3D",
+        "brand": "#96350F",
+        "swipe": "#454B6E",
+        "wmBg": "#E6ECFC",
+        "swipeBg": "#E6ECFC"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F06",
+      "who": "National Stock Exchange shareholders who sold in the IPO",
+      "dek": "National Stock Exchange shareholders who sold in the IPO got the money. That is an offer for sale.",
+      "block": "bullets",
+      "picture": {
+        "subject": "The National Stock Exchange building in Mumbai with the exchange’s signboard visible (no readable text in picture).",
+        "kind": "place",
+        "why": "The exchange’s own office is where the IPO was decided and processed.",
+        "medium": "Photograph"
+      },
+      "bullets": [
+        "The IPO totalled ₹22,562.71 crore.",
+        "The IPO price was ₹1,785.",
+        "Every share sold was an existing share."
+      ],
+      "heading": "National Stock Exchange IPO brings in no fresh money",
+      "fact": "F06 | National Stock Exchange raised ₹22,562.71 crore in its IPO, entirely through an offer for sale, at an IPO price of ₹1,785. | Indian retail investors | S01 | — | OK · values 01 06 1 6 ₹1,785 ₹22,562.71",
+      "kind": "steps",
+      "openLine": "Other IPOs can fund the business.",
+      "pays": "It shows who was paid in the exchange’s public share sale.",
+      "artFact": "National Stock Exchange trading infrastructure with no readable displays: Keeps the explanation anchored to the exchange whose owners sold shares.",
+      "layout": "split-horizontal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "National Stock Exchange IPO brings in no fresh money",
+        "dek": "National Stock Exchange shareholders who sold in the IPO got the money. That is an offer for sale."
+      },
+      "blockFixed": true,
+      "kicker": "National Stock Exchange IPO",
+      "art": "Exterior of a modern glass office building of the National Stock Exchange in Mumbai, institutional architecture, midday sunlight, people walking past, clean composition, no readable signs. No readable text, no numbers, no names, no logos.",
+      "motif": "Exchange headquarters building",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#D5E0FA",
+        "accent": "#96350F"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2027-01-01-v2/assets/seedream/evening-2027-01-01-v2-s4.png"
+      ],
+      "src": "studio/carousels/evening-2027-01-01-v2/build/slide-4.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#171A3D",
+        "brand": "#96350F",
+        "swipe": "#454B6E",
+        "wmBg": "#D5E0FA",
+        "swipeBg": "#D5E0FA"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F04",
+      "who": "National Stock Exchange shareholders who sold in the IPO",
+      "whoTold": true,
+      "dek": "Selling newly issued shares gives a business funds without adding debt.",
+      "block": "para",
+      "copy": [
+        "Of all IPO money raised in 2026, ₹96,945 crore was fresh capital. The rest came from existing owners selling their shares."
+      ],
+      "picture": {
+        "subject": "A company’s factory floor with machinery and workers.",
+        "kind": "literal",
+        "why": "Fresh capital goes into the business itself, shown by the factory equipment and work.",
+        "medium": "Photograph"
+      },
+      "heading": "Companies get 49% of IPO proceeds as fresh money",
+      "fact": "F04 | Fresh capital accounted for ₹96,945 crore, or 49% of the total amount raised in 2026. | Indian retail investors | S01 | — | OK · values 01 04 1 2026 4 49% ₹96,945",
+      "kind": "answer",
+      "openLine": "The full-year split doesn’t show which month brought in the most money.",
+      "pays": "It shows how much of the annual total went to businesses themselves.",
+      "artFact": "A broker’s trading workstation with screens out of focus: Shows the real market setting for the new shares companies sold.",
+      "layout": "diagonal",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "Companies get 49% of IPO proceeds as fresh money",
+        "dek": "Selling newly issued shares gives a business funds without adding debt."
+      },
+      "blockFixed": true,
+      "kicker": "Fresh Capital Share",
+      "art": "Factory floor with industrial machinery and workers in safety gear, bright overhead lighting, clean and organised production line, wide shot, natural light from tall windows. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "Factory floor with machinery",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFAFD",
+        "accent": "#2C4BA8"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2027-01-01-v2/assets/seedream/evening-2027-01-01-v2-s5.png"
+      ],
+      "src": "studio/carousels/evening-2027-01-01-v2/build/slide-5.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#171A3D",
+        "brand": "#2C4BA8",
+        "swipe": "#454B6E",
+        "wmBg": "#FAFAFD",
+        "swipeBg": "#FAFAFD"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "BODY 2",
+      "cite": "F02",
+      "who": "National Stock Exchange shareholders who sold in the IPO",
+      "whoTold": true,
+      "dek": "That was the highest monthly IPO fundraise of 2026.",
+      "block": "para",
+      "copy": [
+        "September 2026 raised ₹39,381 crore, just behind October."
+      ],
+      "picture": {
+        "subject": "A busy stock exchange trading floor with large screens displaying prices (no readable numbers).",
+        "kind": "market",
+        "why": "The trading floor is where IPOs get priced and money changes hands.",
+        "medium": "Photograph"
+      },
+      "heading": "October leads IPO fundraising at ₹44,506 crore",
+      "fact": "F02 | October 2026 saw the highest monthly fundraise of ₹44,506 crore (compare: September 2026 at ₹39,381 crore). | Indian retail investors | S01 | — | OK · values 01 02 1 2 2026 ₹39,381 ₹44,506",
+      "kind": "data-art",
+      "pays": "It names the month that led by money raised.",
+      "artFact": "Indian market trading desks with unreadable screens: Shows the market behind the monthly fundraising comparison.",
+      "layout": "stack-top-left",
+      "medium": "chart",
+      "lockedCopy": {
+        "heading": "October leads IPO fundraising at ₹44,506 crore",
+        "dek": "That was the highest monthly IPO fundraise of 2026."
+      },
+      "blockFixed": true,
+      "kicker": "October Fundraise",
+      "art": "Busy stock exchange trading floor with brokers at desks and large overhead screens glowing with green and red charts, motion blur of people, cool office lighting, wide angle from above. Every screen is out of focus and holds only plain chart shapes. No readable text, no numbers, no names, no logos. Set in India, with Indian people and everyday Indian surroundings.",
+      "motif": "Trading floor with brokers and screens",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#E6ECFC",
+        "accent": "#96350F"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2027-01-01-v2/assets/seedream/evening-2027-01-01-v2-s6.png"
+      ],
+      "src": "studio/carousels/evening-2027-01-01-v2/build/slide-6.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#171A3D",
+        "brand": "#96350F",
+        "swipe": "#454B6E",
+        "wmBg": "#E6ECFC",
+        "swipeBg": "#E6ECFC"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "clip",
+      "component": "CLOSING",
+      "cite": "F03",
+      "who": "National Stock Exchange shareholders who sold in the IPO",
+      "whoTold": true,
+      "dek": "Here, busiest means the most IPOs, counted month by month.",
+      "block": "para",
+      "picture": {
+        "subject": "A row of newly listed company banners on the exchange façade (no readable text).",
+        "kind": "place",
+        "why": "The exchange façade hosts listings and displays the count of new companies.",
+        "medium": "Photograph"
+      },
+      "heading": "September 2026 had 34 IPOs, a monthly high",
+      "fact": "F03 | September 2026 recorded 34 IPOs, the highest number of listings in a month in 2026. | Indian retail investors | S01 | — | OK · values 01 03 1 2026 3 34 29",
+      "kind": "sentence",
+      "pays": "It names the month that led by listings and explains why the two measures matter.",
+      "artFact": "Stock exchange listing bell without lettering: Shows a real object associated with new listings.",
+      "layout": "diagonal",
+      "medium": "photo",
+      "lockedCopy": {
+        "heading": "September 2026 had 34 IPOs, a monthly high",
+        "dek": "Here, busiest means the most IPOs, counted month by month."
+      },
+      "blockFixed": true,
+      "kicker": "Listing Count",
+      "copy": [
+        "For comparison, December 2026 had 29 IPOs.",
+        "The money peak came in a different month, October."
+      ],
+      "art": "Exchange building facade with rows of blank banners hung for listing ceremonies, morning sunlight, pigeons flying, wide symmetrical composition. No readable text, no numbers, no names, no logos.",
+      "motif": "Exchange facade with listing banners",
+      "builtBy": "slide_build",
+      "palette": {
+        "ground": "#FAFAFD",
+        "accent": "#2C4BA8"
+      },
+      "seedreamAssets": [
+        "studio/carousels/evening-2027-01-01-v2/assets/seedream/evening-2027-01-01-v2-s7.png"
+      ],
+      "src": "studio/carousels/evening-2027-01-01-v2/build/slide-7.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#171A3D",
+        "brand": "#2C4BA8",
+        "swipe": "#454B6E",
+        "wmBg": "#FAFAFD",
+        "swipeBg": "#FAFAFD"
+      },
+      "chromeBy": "engine-pixels"
+    },
+    {
+      "type": "end",
+      "line": "Follow The Rupee Magazine to unpack NSE’s IPO terms.",
+      "component": "CTA",
+      "cite": "F06",
+      "who": "National Stock Exchange shareholders who sold in the IPO",
+      "whoTold": true,
+      "dek": "You’ll see how to tell fresh shares from shares an owner sells.",
+      "picture": {
+        "subject": "National Stock Exchange building exterior cropped to exclude lettering",
+        "kind": "place",
+        "why": "Returns to the exchange as the example behind the follow line."
+      },
+      "heading": "Follow The Rupee Magazine to unpack NSE’s IPO terms.",
+      "fact": "F06 | National Stock Exchange raised ₹22,562.71 crore in its IPO, entirely through an offer for sale, at an IPO price of ₹1,785. | Indian retail investors | S01 | — | OK · values 01 06 1 6 ₹1,785 ₹22,562.71",
+      "follow": true,
+      "cta": "You’ll see how to tell fresh shares from shares an owner sells.",
+      "layout": "centered-poster",
+      "medium": "photo",
+      "palette": {
+        "ground": "#D5E0FA",
+        "accent": "#96350F"
+      },
+      "src": "studio/carousels/evening-2027-01-01-v2/build/slide-8.png",
+      "frame": 0,
+      "chromeColors": {
+        "wm": "#171A3D",
+        "brand": "#96350F",
+        "swipe": "#171A3D",
+        "wmBg": "#D5E0FA",
+        "swipeBg": "#D5E0FA"
+      },
+      "chromeBy": "engine-pixels"
+    }
+  ],
+  "structure": {
+    "HOOK": 1,
+    "LOCK-IN": 2,
+    "BODY 1": [
+      3
+    ],
+    "REHOOK 1": null,
+    "BODY 2": [
+      4,
+      5,
+      6
+    ],
+    "CLOSING": 7,
+    "CTA": 8
+  },
+  "postDate": "2027-01-01",
+  "edition": "explained",
+  "lens": "macro",
+  "shape": "zoom",
+  "shapeWhy": "The cover frames the full-year market, then each slide zooms into timing, sellers, fresh funding or monthly evidence.",
+  "insight": {
+    "line": "The annual total hides when most of the money came in.",
+    "slide": 2
+  },
+  "screenshot": {
+    "slide": 4,
+    "why": "It names the exchange, defines an offer for sale and shows who gets the payment at the IPO price."
+  },
+  "dinnerNumber": {
+    "text": "nearly 89%",
+    "slide": 3,
+    "cite": "F11"
+  },
+  "rupeeMaths": {
+    "text": "IPO price example: ₹1,785 per share.",
+    "slide": 4,
+    "cite": "F06"
+  },
+  "practical": {
+    "companies": [
+      "National Stock Exchange"
+    ],
+    "effectSlide": 5
+  },
+  "caption": "A record year for IPOs doesn’t mean all the money went to the companies going public.",
+  "picks": [
+    {
+      "key": "F01",
+      "why": "Sets the scale of the IPO record against a weaker market."
+    },
+    {
+      "key": "F11",
+      "why": "Shows how much of the annual fundraising came late in the year."
+    },
+    {
+      "key": "F06",
+      "why": "Shows why a large IPO need not bring the company fresh money."
+    },
+    {
+      "key": "F04",
+      "why": "Separates money companies can use from payments to existing owners."
+    },
+    {
+      "key": "F02",
+      "why": "Identifies the month that raised the most money."
+    },
+    {
+      "key": "F03",
+      "why": "Shows why the busiest listing month need not raise the most money."
+    }
+  ],
+  "plannedBy": "editorial-coordinator",
+  "engineFields": true,
+  "acronyms": [
+    "SME"
+  ],
+  "artShelf": {
+    "bookmark": "none",
+    "why": "None of the offered pictures shows a sale in which the seller is paid and the thing sold is not. Several also carry their own lettering, which would fight the claim."
+  }
+}

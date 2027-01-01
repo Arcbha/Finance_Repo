@@ -1,0 +1,22 @@
+{
+  "step": "review",
+  "status": "done",
+  "problems": [],
+  "calls": [
+    {
+      "model": "claude-sonnet",
+      "seconds": 19.8,
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v2/audit.txt": "515d3c6d9ff9985021b1e58412f890a476e27b0cef4ad45b90ccc8cc21093c91"
+  },
+  "outputs": {
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v2/desk.md": "fd22c025bc74b9eb51e2068445bbb13b8d5b28c09bd9421324f3a0d7deb17972",
+    "/home/runner/work/Finance_Repo/Finance_Repo/studio/carousels/evening-2027-01-01-v2/cold-read.json": "63b3f446911646d4a902506040a620492f0a56ce9a997028d240d8ee37eb1989"
+  },
+  "at": "2027-01-01T06:56:03+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1"
+}

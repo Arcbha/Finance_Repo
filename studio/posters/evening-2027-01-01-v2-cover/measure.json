@@ -1,0 +1,220 @@
+{
+ "texts": [
+  {
+   "role": "copy",
+   "text": "1 January · Evening",
+   "px": 28,
+   "l": 60,
+   "r": 379,
+   "t": 132,
+   "b": 166,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.214,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "National Stock",
+   "px": 96,
+   "l": 60,
+   "r": 820,
+   "t": 197,
+   "b": 293,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "Exchange’s IPO",
+   "px": 96,
+   "l": 60,
+   "r": 820,
+   "t": 293,
+   "b": 389,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "money skips",
+   "px": 96,
+   "l": 60,
+   "r": 820,
+   "t": 389,
+   "b": 485,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "headline",
+   "text": "the company",
+   "px": 96,
+   "l": 60,
+   "r": 820,
+   "t": 485,
+   "b": 581,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": false,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "Existing owners sold every",
+   "px": 44,
+   "l": 60,
+   "r": 680,
+   "t": 613,
+   "b": 666,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "share on offer. They got",
+   "px": 44,
+   "l": 60,
+   "r": 680,
+   "t": 666,
+   "b": 719,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  },
+  {
+   "role": "copy",
+   "text": "the ₹22,562.71 crore.",
+   "px": 44,
+   "l": 60,
+   "r": 680,
+   "t": 719,
+   "b": 772,
+   "cite": "",
+   "bleed": false,
+   "hero": false,
+   "sub": true,
+   "fams": [
+    "Inter"
+   ],
+   "lh": 1.205,
+   "squeeze": 0
+  }
+ ],
+ "failedFonts": [],
+ "imgs": [
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  },
+  {
+   "src": "option-a-x2160.png",
+   "nat": [
+    2160,
+    2700
+   ],
+   "shown": [
+    1080,
+    1350
+   ],
+   "up": 1,
+   "ok": false
+  }
+ ],
+ "title": [
+  {
+   "l": 60,
+   "r": 709.6875,
+   "t": 187,
+   "b": 303,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 751.6875,
+   "t": 283,
+   "b": 399,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 387.734375,
+   "t": 379,
+   "b": 495,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 387.734375,
+   "r": 628.34375,
+   "t": 379,
+   "b": 495,
+   "family": "Inter",
+   "bridge": 4.5
+  },
+  {
+   "l": 60,
+   "r": 646.328125,
+   "t": 475,
+   "b": 591,
+   "family": "Inter",
+   "bridge": 4.5
+  }
+ ],
+ "readerIssues": []
+}

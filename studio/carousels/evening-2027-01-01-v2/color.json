@@ -1,0 +1,149 @@
+{
+ "chosen_by": "colorist",
+ "signals": {
+  "move": "A record IPO year with a catch: the biggest name's sale paid its owners, not the company. Bright and wry, not alarmed.",
+  "news": "National Stock Exchange raised ₹22,562.71 crore, entirely through an offer for sale; 141 companies raised a record ₹1.98 lakh crore in 2026, 49% of it fresh capital.",
+  "brand": "Editor bookmark 20261128-191440-shots-10 lends its grainy gouache figure drawing; its warm ground is swapped for clear periwinkle.",
+  "sector": "Marigold marks the money: the seller's purse on cover a, the sale tag on cover c, the loaded bale on slide 3.",
+  "moment": "New Year's Day evening edition: clear, cool, flat light, no dusk and no dark ground.",
+  "hook_word": "'skips' in rust on periwinkle, about 4.9:1; the rest of the claim in indigo ink, about 11:1."
+ },
+ "seeds": {
+  "from": "library",
+  "used": [
+   "p0467",
+   "p0462"
+  ],
+  "how": "p0467: the mid blue is lifted and turned towards violet to make the periwinkle field. p0462: the navy is darkened to an indigo ink and the soft orange is pushed to a fuller marigold. Rust is added for the tension word."
+ },
+ "theme": "periwinkle-marigold-sale",
+ "accent": "#F6A821",
+ "accent_text": "#96350F",
+ "accent_hi": "#D9601A",
+ "counter": "#2C4BA8",
+ "counter_text": "#2C4BA8",
+ "counter_hi": "#4868CC",
+ "gain": "#17633F",
+ "loss": "#A12A2A",
+ "ground": [
+  "#FAFAFD",
+  "#E6ECFC",
+  "#D5E0FA"
+ ],
+ "base": "#FAFAFD",
+ "type": "#171A3D",
+ "type_soft": "#454B6E",
+ "scrim": "rgba(250,250,253,0.92)",
+ "hairline": "rgba(23,26,61,0.16)",
+ "roles": {
+  "periwinkle": {
+   "hex": "#C3D2F7",
+   "role": "Cover FIELD on both options; carries indigo ink and the rust tension word"
+  },
+  "marigold": {
+   "hex": "#F6A821",
+   "role": "OBJECT paint only: the purse, the sale tag, the bale. Never text"
+  },
+  "rust": {
+   "hex": "#96350F",
+   "role": "The tension word and key emphasis as text"
+  },
+  "cobalt": {
+   "hex": "#2C4BA8",
+   "role": "Fresh money: the 49% that reaches companies, and its labels"
+  },
+  "indigo": {
+   "hex": "#171A3D",
+   "role": "All main type and chrome"
+  }
+ },
+ "chromeColors": {
+  "swipe": "#171A3D",
+  "wordmark": "#171A3D",
+  "date": "#171A3D",
+  "note": "Indigo chrome on every slide, no box behind Swipe."
+ },
+ "explainer": {
+  "ground": [
+   "#FAFAFD",
+   "#E6ECFC"
+  ],
+  "type": "#171A3D",
+  "type_soft": "#454B6E",
+  "accent_role": "96350F for money that goes to selling owners",
+  "counter_role": "2C4BA8 for fresh money that reaches the company",
+  "hairline": "rgba(23,26,61,0.16)"
+ },
+ "seedream": "Hand-painted gouache editorial illustration with soft dry-brush grain, simple rounded shapes, confident thin contour lines, flat plain periwinkle blue background, marigold yellow kept for one object, indigo and soft white supporting colours, clear even light, no text, no letters, no logos",
+ "seedream_c": "Real studio still-life photograph, seamless plain periwinkle blue backdrop, one large object, soft even daylight, crisp material detail, gentle contact shadow, marigold yellow kept for one accent, no text, no letters, no logos",
+ "grade_vf": "eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t",
+ "slides": {
+  "1": {
+   "palette": {
+    "ground": "#C3D2F7",
+    "accent": "#F6A821"
+   },
+   "note": "Cover a: periwinkle field, pale camel, marigold purse. Cover c: same field, brass bell, marigold tag."
+  },
+  "2": {
+   "palette": {
+    "ground": "#FAFAFD",
+    "accent": "#96350F"
+   }
+  },
+  "3": {
+   "palette": {
+    "ground": "#E6ECFC",
+    "accent": "#F6A821"
+   }
+  },
+  "4": {
+   "palette": {
+    "ground": "#D5E0FA",
+    "accent": "#96350F"
+   }
+  },
+  "5": {
+   "palette": {
+    "ground": "#FAFAFD",
+    "accent": "#2C4BA8"
+   }
+  },
+  "6": {
+   "palette": {
+    "ground": "#E6ECFC",
+    "accent": "#96350F"
+   }
+  },
+  "7": {
+   "palette": {
+    "ground": "#FAFAFD",
+    "accent": "#2C4BA8"
+   }
+  },
+  "8": {
+   "palette": {
+    "ground": "#D5E0FA",
+    "accent": "#96350F"
+   }
+  }
+ },
+ "rhythm": "1 periwinkle · 2 paper · 3 pale periwinkle · 4 mid periwinkle · 5 paper · 6 pale periwinkle · 7 paper · 8 mid periwinkle",
+ "rejected": "Lime green, coral and aqua cover grounds, and hot pink and purple accents, all rest after the last five posts. Cream and tan are out by house rule, so the bookmark's warm ground is not carried over.",
+ "approved": [
+  "#171A3D",
+  "#454B6E",
+  "#C3D2F7",
+  "#D5E0FA",
+  "#E6ECFC",
+  "#FAFAFD",
+  "#F6A821",
+  "#96350F",
+  "#D9601A",
+  "#2C4BA8",
+  "#4868CC",
+  "#17633F",
+  "#A12A2A"
+ ],
+ "madeBy": "creative-director"
+}

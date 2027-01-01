@@ -1,0 +1,446 @@
+{
+ "facts-8f19cc50f7001962c9f5": {
+  "step": "facts",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T06:40:35+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "reply": {
+   "id": "eae66802-8f10-4c3d-b2a0-5cbcbe675c9b",
+   "type": "message",
+   "role": "assistant",
+   "model": "deepseek-flash",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"facts\": [{\"id\": \"F01\", \"text\": \"A total of 141 companies raised a record ₹1.98 lakh crore through IPOs in 2026.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"Record IPOs and fundraising continued even as markets did not perform very well in 2026, with issues bunched up from 2025.\", \"background\": \"Dalal Street's main-board IPO market, tracked by PRIME Database.\", \"compare\": \"103 companies raised ₹1.75 lakh crore in 2025.\"}, {\"id\": \"F02\", \"text\": \"October 2026 saw the highest monthly fundraise of ₹44,506 crore.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Monthly IPO fundraising on Dalal Street in 2026.\", \"compare\": \"September 2026 at ₹39,381 crore.\"}, {\"id\": \"F03\", \"text\": \"September 2026 recorded 34 IPOs, the highest number of listings in a month in 2026.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Monthly count of IPOs on Dalal Street in 2026.\", \"compare\": \"29 IPOs in December 2026.\"}, {\"id\": \"F04\", \"text\": \"Fresh capital accounted for ₹96,945 crore, or 49% of the total amount raised in 2026.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Fresh issue proceeds bring new money to companies; the rest comes from offers for sale.\", \"compare\": \"Offers for sale made up the other 51%.\"}, {\"id\": \"F05\", \"text\": \"Jio Platforms raised ₹30,187.65 crore, the biggest public issue of 2026, entirely through a fresh issue at an IPO price of ₹1,119.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Jio Platforms is the Mukesh Ambani-owned digital arm that listed in 2026.\", \"compare\": \"Top IPO of the year.\"}, {\"id\": \"F06\", \"text\": \"National Stock Exchange raised ₹22,562.71 crore in its IPO, entirely through an offer for sale, at an IPO price of ₹1,785.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"NSE is India's largest stock exchange; an offer for sale means existing shareholders sold shares.\", \"compare\": \"Second-largest IPO of 2026.\"}, {\"id\": \"F07\", \"text\": \"SBI Funds Management raised ₹9,795.32 crore, entirely through an offer for sale, at an IPO price of ₹575.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"SBI Funds Management is the mutual fund arm of State Bank of India.\", \"compare\": \"Third-largest IPO of 2026.\"}, {\"id\": \"F08\", \"text\": \"Manipal Health Enterprises raised ₹9,275.22 crore, with fresh capital of ₹8,000.22 crore and ₹1,275 crore through an offer for sale, at an IPO price of ₹590.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Manipal Health Enterprises is a hospital chain that listed in 2026.\", \"compare\": \"Fourth-largest IPO of 2026.\"}, {\"id\": \"F09\", \"text\": \"Mahanadi Coalfields, a subsidiary of Coal India, raised ₹8,997.52 crore entirely through an offer for sale at an IPO price of ₹136.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Mahanadi Coalfields is a Coal India subsidiary that listed in 2026.\", \"compare\": \"Fifth-largest IPO of 2026.\"}, {\"id\": \"F10\", \"text\": \"In the SME segment, 216 companies raised ₹9,696 crore in 2026.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"The SME segment lists smaller companies on platforms such as NSE Emerge and BSE SME.\", \"compare\": \"216 SME issues versus 141 main-board issues.\"}, {\"id\": \"F11\", \"text\": \"Nearly 89% of the total amount raised in 2026, or ₹1.75 lakh crore, came in the second half of the year, July to December.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"Second-half fundraising is measured from July to December 2026.\", \"compare\": \"The full year total was ₹1.98 lakh crore.\"}, {\"id\": \"F12\", \"text\": \"Jio Platforms and NSE IPOs together accounted for around ₹52,000 crore, or 25-26% of the total 2026 fundraising.\", \"who\": \"Indian retail investors\", \"sources\": [\"S01\"], \"why\": \"\", \"background\": \"The two large IPOs concentrated fundraising in a few big issues.\", \"compare\": \"Total 2026 fundraising of ₹1.98 lakh crore.\"}]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 1276,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 128,
+    "output_tokens": 1171,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  }
+ },
+ "plan-ae135e616df93dc85268": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T06:40:43+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "reply": "{\n  \"picks\": [\n    {\"key\": \"F01\", \"why\": \"Sets the scale of the IPO record against a weaker market.\"},\n    {\"key\": \"F11\", \"why\": \"Shows how much of the annual fundraising came late in the year.\"},\n    {\"key\": \"F06\", \"why\": \"Shows why a large IPO need not bring the company fresh money.\"},\n    {\"key\": \"F04\", \"why\": \"Separates money companies can use from payments to existing owners.\"},\n    {\"key\": \"F02\", \"why\": \"Identifies the month that raised the most money.\"},\n    {\"key\": \"F03\", \"why\": \"Shows why the busiest listing month need not raise the most money.\"}\n  ],\n  \"structure\": {\n    \"HOOK\": \"What does National Stock Exchange’s IPO tell you?\",\n    \"LOCK-IN\": {\n      \"type\": \"contrast\",\n      \"text\": \"IPO fundraising set a record even as markets struggled.\"\n    },\n    \"BODY 1\": {\n      \"slides\": [3],\n      \"insight\": \"The annual record hides how heavily fundraising was concentrated in the second half.\"\n    },\n    \"REHOOK 1\": \"A large IPO shows why the total doesn’t tell you who gets paid.\",\n    \"BODY 2\": {\n      \"slides\": [4, 5, 6],\n      \"insight\": \"Track who gets the money before using headline fundraising to judge how much companies took in.\"\n    },\n    \"CLOSING\": \"On the next IPO calendar, watch how much companies plan to raise, not just how many plan to list.\",\n    \"CTA\": \"Follow The Rupee Magazine to unpack NSE’s IPO terms.\"\n  },\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F06\",\n      \"who\": \"\",\n      \"heading\": \"What does National Stock Exchange’s IPO tell you?\",\n      \"dek\": \"The stock market operator’s public share sale helps explain who gets paid when shares are first offered.\",\n      \"block\": \"para\",\n      \"copy\": [\"Start with the record year, then look at where the money went.\"],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange headquarters exterior without signage\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the real market operator at the centre of the story.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"component\": \"LOCK-IN\",\n      \"cite\": \"F01\",\n      \"who\": \"\",\n      \"heading\": \"141 companies sell shares through IPOs\",\n      \"dek\": \"IPO fundraising set a record even as markets struggled. The annual total hides when most of the money came in.\",\n      \"block\": \"rows\",\n      \"rows\": [\n        {\"name\": \"Raised in 2026\", \"value\": \"₹1.98 lakh crore\"},\n        {\"name\": \"Raised in 2025\", \"value\": \"₹1.75 lakh crore\"}\n      ],\n      \"picture\": {\n        \"subject\": \"Indian stock exchange trading screens with displays out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Places the annual fundraising figures in the market where the shares list.\"\n      },\n      \"kind\": \"number\",\n      \"openLine\": \"The annual total hides when most of the money came in.\",\n      \"pays\": \"It puts a figure on the record year behind the exchange’s IPO.\"\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F11\",\n      \"who\": \"\",\n      \"heading\": \"July to December brings in nearly 89%\",\n      \"dek\": \"Most of the year’s IPO money came in after June.\",\n      \"block\": \"para\",\n      \"copy\": [\"A large IPO shows why the total doesn’t tell you who gets paid.\"],\n      \"picture\": {\n        \"subject\": \"An unmarked calendar folded in half with most coins on the later half\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Makes the concentration in the second half visible without adding more figures.\"\n      },\n      \"kind\": \"chart\",\n      \"openLine\": \"A large IPO shows why the total doesn’t tell you who gets paid.\",\n      \"pays\": \"It shows when most of the record fundraising happened.\"\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"National Stock Exchange shareholders who sold in the IPO\",\n      \"heading\": \"National Stock Exchange IPO brings in no fresh money\",\n      \"dek\": \"Its shareholders got the proceeds because the entire deal was an offer for sale: existing owners selling their shares.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"IPO price example: ₹1,785 per share.\",\n        \"The payment goes to the seller.\",\n        \"Other IPOs can fund the business.\"\n      ],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange trading infrastructure with no readable displays\",\n        \"kind\": \"market\",\n        \"why\": \"Keeps the explanation anchored to the exchange whose owners sold shares.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Other IPOs can fund the business.\",\n      \"pays\": \"It shows who was paid in the exchange’s public share sale.\"\n    },\n    {\n      \"n\": 5,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F04\",\n      \"who\": \"\",\n      \"heading\": \"Companies get 49% of IPO proceeds as fresh money\",\n      \"dek\": \"Selling newly issued shares gives a business funds without adding debt.\",\n      \"block\": \"para\",\n      \"copy\": [\"The full-year split doesn’t show which month brought in the most money.\"],\n      \"picture\": {\n        \"subject\": \"A broker’s trading workstation with screens out of focus\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the real market setting for the new shares companies sold.\"\n      },\n      \"kind\": \"answer\",\n      \"openLine\": \"The full-year split doesn’t show which month brought in the most money.\",\n      \"pays\": \"It shows how much of the annual total went to businesses themselves.\"\n    },\n    {\n      \"n\": 6,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F02\",\n      \"who\": \"\",\n      \"heading\": \"October leads IPO fundraising at ₹44,506 crore\",\n      \"dek\": \"September came close in rupee terms but below October.\",\n      \"block\": \"para\",\n      \"copy\": [\"The month that leads by money need not lead by listings.\"],\n      \"picture\": {\n        \"subject\": \"Indian market trading desks with unreadable screens\",\n        \"kind\": \"market\",\n        \"why\": \"Shows the market behind the monthly fundraising comparison.\"\n      },\n      \"kind\": \"data-art\",\n      \"openLine\": \"\",\n      \"pays\": \"It names the month that led by money raised.\"\n    },\n    {\n      \"n\": 7,\n      \"component\": \"CLOSING\",\n      \"cite\": \"F03\",\n      \"who\": \"\",\n      \"heading\": \"September leads the year with 34 listings\",\n      \"dek\": \"The busiest month for new shares wasn’t the one that raised the most.\",\n      \"block\": \"para\",\n      \"copy\": [\"On the next IPO calendar, watch how much companies plan to raise, not just how many plan to list.\"],\n      \"picture\": {\n        \"subject\": \"Stock exchange listing bell without lettering\",\n        \"kind\": \"literal\",\n        \"why\": \"Shows a real object associated with new listings.\"\n      },\n      \"kind\": \"sentence\",\n      \"openLine\": \"\",\n      \"pays\": \"It names the month that led by listings and explains why the two measures matter.\"\n    },\n    {\n      \"n\": 8,\n      \"component\": \"CTA\",\n      \"cite\": \"F06\",\n      \"who\": \"\",\n      \"heading\": \"Follow The Rupee Magazine to unpack NSE’s IPO terms.\",\n      \"dek\": \"You’ll see how to tell fresh shares from shares an owner sells.\",\n      \"picture\": {\n        \"subject\": \"National Stock Exchange building exterior cropped to exclude lettering\",\n        \"kind\": \"place\",\n        \"why\": \"Returns to the exchange as the example behind the follow line.\"\n      }\n    }\n  ],\n  \"follow\": {\n    \"slide3\": \"Follow The Rupee Magazine to read the IPO calendar.\",\n    \"last\": \"Follow The Rupee Magazine to unpack NSE’s IPO terms.\"\n  },\n  \"caption\": \"A record year for IPOs doesn’t mean all the money went to the companies going public.\",\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"The cover frames the full-year market, then each slide zooms into timing, sellers, fresh funding or monthly evidence.\",\n    \"companies\": [\"National Stock Exchange\"],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"Selling newly issued shares gives a business funds without adding debt.\"\n    },\n    \"insight\": {\n      \"line\": \"The annual total hides when most of the money came in.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"₹1.98 lakh crore\",\n      \"slide\": 2\n    },\n    \"rupeeMaths\": {\n      \"text\": \"IPO price example: ₹1,785 per share.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It names the exchange, defines an offer for sale and shows who gets the payment at the IPO price.\"\n    }\n  }\n}"
+ },
+ "plan-cb470a06787886b18598": {
+  "step": "plan",
+  "provider": "sol",
+  "status": "answered",
+  "at": "2027-01-01T06:41:44+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "reply": "{\n  \"slides\": [\n    {\n      \"n\": 1,\n      \"component\": \"HOOK\",\n      \"cite\": \"F06\",\n      \"who\": \"\",\n      \"heading\": \"What does National Stock Exchange’s IPO tell you?\",\n      \"dek\": \"The stock market operator’s public share sale shows who gets paid when shares are first offered.\",\n      \"block\": \"para\",\n      \"copy\": [\"Start with the record year, then look at where the money went.\"],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange headquarters exterior without signage\",\n        \"kind\": \"place\",\n        \"why\": \"Shows the real market operator at the centre of the story.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"component\": \"BODY 1\",\n      \"cite\": \"F11\",\n      \"who\": \"National Stock Exchange shareholders who sold in the IPO\",\n      \"heading\": \"July to December brings in nearly 89%\",\n      \"dek\": \"Most of the year’s IPO money came in the second half of the year.\",\n      \"block\": \"para\",\n      \"copy\": [\"A large IPO shows why the total doesn’t tell you who gets paid.\"],\n      \"picture\": {\n        \"subject\": \"An unmarked calendar folded in half with most coins on the later half\",\n        \"kind\": \"metaphor\",\n        \"why\": \"Makes the concentration in the second half visible without adding more figures.\"\n      },\n      \"kind\": \"chart\",\n      \"openLine\": \"A large IPO shows why the total doesn’t tell you who gets paid.\",\n      \"pays\": \"It shows when most of the record fundraising happened.\",\n      \"whoTold\": true\n    },\n    {\n      \"n\": 4,\n      \"component\": \"BODY 2\",\n      \"cite\": \"F06\",\n      \"who\": \"National Stock Exchange shareholders who sold in the IPO\",\n      \"heading\": \"National Stock Exchange IPO brings in no fresh money\",\n      \"dek\": \"Its shareholders got the proceeds. The entire deal was an offer for sale, meaning existing owners sold their shares.\",\n      \"block\": \"bullets\",\n      \"items\": [\n        \"IPO price example: ₹1,785 per share.\",\n        \"The payment goes to the seller.\",\n        \"Other IPOs can fund the business.\"\n      ],\n      \"picture\": {\n        \"subject\": \"National Stock Exchange trading infrastructure with no readable displays\",\n        \"kind\": \"market\",\n        \"why\": \"Keeps the explanation anchored to the exchange whose owners sold shares.\"\n      },\n      \"kind\": \"steps\",\n      \"openLine\": \"Other IPOs can fund the business.\",\n      \"pays\": \"It shows who was paid in the exchange’s public share sale.\"\n    }\n  ],\n  \"deep\": {\n    \"lens\": \"macro\",\n    \"shape\": \"zoom\",\n    \"shapeWhy\": \"The cover frames the full-year market, then each slide zooms into timing, sellers, fresh funding or monthly evidence.\",\n    \"companies\": [\"National Stock Exchange\"],\n    \"effect\": {\n      \"slide\": 5,\n      \"text\": \"Selling newly issued shares gives a business funds without adding debt.\"\n    },\n    \"insight\": {\n      \"line\": \"The annual total hides when most of the money came in.\",\n      \"slide\": 2\n    },\n    \"dinnerNumber\": {\n      \"text\": \"nearly 89%\",\n      \"slide\": 3\n    },\n    \"rupeeMaths\": {\n      \"text\": \"IPO price example: ₹1,785 per share.\",\n      \"slide\": 4\n    },\n    \"screenshot\": {\n      \"slide\": 4,\n      \"why\": \"It names the exchange, defines an offer for sale and shows who gets the payment at the IPO price.\"\n    }\n  }\n}"
+ },
+ "slides-09da9956a2e59621dccd": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T06:42:11+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "reply": [
+   {
+    "2": {
+     "layout": "numeral-bleed",
+     "kicker": "IPO Record Year",
+     "heading": "141 companies sell shares through IPOs",
+     "dek": "IPO fundraising set a record even as markets struggled. The annual total hides when most of the money came in.",
+     "block": "rows",
+     "rows": [
+      {
+       "name": "Companies",
+       "value": "141",
+       "change": "raised ₹1.98 lakh crore"
+      },
+      {
+       "name": "2025 companies",
+       "value": "103",
+       "change": "raised ₹1.75 lakh crore"
+      }
+     ],
+     "picture": {
+      "subject": "A wide view of the Bombay Stock Exchange tower on Dalal Street, Mumbai, with the trading floor visible through glass.",
+      "kind": "place",
+      "why": "The exchange building is where these IPO listings happen and prices are set.",
+      "medium": "Photograph"
+     },
+     "art": "Wide shot of the Bombay Stock Exchange tower on Dalal Street, Mumbai, glass facade reflecting late afternoon light, traders faintly visible inside, low camera angle, warm golden hour sunlight, wet street in foreground.",
+     "motif": "An exchange building seen from below",
+     "answers": {
+      "what": "141 companies raised ₹1.98 lakh crore through IPOs in 2026.",
+      "why": "Record IPOs and fundraising continued even as markets did not perform very well.",
+      "care": "Shows how many companies sold shares to the public this year.",
+      "compared_with": "103 companies raised ₹1.75 lakh crore in 2025.",
+      "fact": "F01"
+     }
+    },
+    "3": {
+     "layout": "split-horizontal",
+     "kicker": "Second-Half Money",
+     "heading": "July to December brings in nearly 89%",
+     "dek": "Most of the year’s IPO money came in the second half of the year.",
+     "block": "para",
+     "copy": [
+      "₹1.75 lakh crore of the ₹1.98 lakh crore total was raised from July to December. ₹1.75 lakh crore is a little over 88% of that total."
+     ],
+     "picture": {
+      "subject": "Rows of trading screens on a dealer desk showing green and red price graphs.",
+      "kind": "market",
+      "why": "The screens show the market activity where money was raised in those months.",
+      "medium": "Photograph"
+     },
+     "art": "Close-up of a row of trading screens on a dealer desk, green and red price charts glowing, dark room, blurred screens in background, shallow depth of field, cool blue light from the monitors.",
+     "motif": "Trading screens at a dealer desk",
+     "answers": {
+      "what": "₹1.75 lakh crore of the ₹1.98 lakh crore total was raised from July to December.",
+      "why": null,
+      "care": "Most of the year’s IPO money came in the second half, so the annual total is concentrated in those months.",
+      "compared_with": "The full year total was ₹1.98 lakh crore.",
+      "fact": "F11"
+     }
+    },
+    "4": {
+     "layout": "diagonal",
+     "kicker": "NSE IPO Details",
+     "heading": "National Stock Exchange IPO brings in no fresh money",
+     "dek": "Its shareholders got the proceeds. The entire deal was an offer for sale, meaning existing owners sold their shares.",
+     "block": "bullets",
+     "bullets": [
+      "Shareholders raised ₹22,562.71 crore, entirely from selling existing shares.",
+      "The IPO price was ₹1,785, and the exchange received ₹0 from the sale."
+     ],
+     "picture": {
+      "subject": "The National Stock Exchange building in Mumbai with the exchange’s signboard visible (no readable text in picture).",
+      "kind": "place",
+      "why": "The exchange’s own office is where the IPO was decided and processed.",
+      "medium": "Photograph"
+     },
+     "art": "Exterior of a modern glass office building of the National Stock Exchange in Mumbai, institutional architecture, midday sunlight, people walking past, clean composition, no readable signs.",
+     "motif": "Exchange headquarters building",
+     "answers": {
+      "what": "National Stock Exchange shareholders raised ₹22,562.71 crore in its IPO entirely through an offer for sale, at an IPO price of ₹1,785.",
+      "why": "The entire deal was an offer for sale, meaning existing owners sold their shares.",
+      "care": "Shareholders who sold in the IPO got the proceeds; the exchange itself received no fresh money.",
+      "compared_with": null,
+      "fact": "F06"
+     }
+    },
+    "5": {
+     "layout": "stack-top-left",
+     "kicker": "Fresh Capital Share",
+     "heading": "Companies get 49% of IPO proceeds as fresh money",
+     "dek": "Selling newly issued shares gives a business funds without adding debt.",
+     "block": "para",
+     "copy": [
+      "Fresh capital was ₹96,945 crore, or 49% of the total amount raised in 2026. The rest came from existing owners selling their shares."
+     ],
+     "picture": {
+      "subject": "A company’s factory floor with machinery and workers.",
+      "kind": "literal",
+      "why": "Fresh capital goes into the business itself, shown by the factory equipment and work.",
+      "medium": "Photograph"
+     },
+     "art": "Factory floor with industrial machinery and workers in safety gear, bright overhead lighting, clean and organised production line, wide shot, natural light from tall windows.",
+     "motif": "Factory floor with machinery",
+     "answers": {
+      "what": "Fresh capital was ₹96,945 crore, or 49% of the total amount raised in 2026.",
+      "why": "Selling newly issued shares gives a business funds without adding debt.",
+      "care": "About half the money raised this year went into companies as fresh capital, not to existing shareholders.",
+      "compared_with": null,
+      "fact": "F04"
+     }
+    },
+    "6": {
+     "layout": "stack-bottom",
+     "kicker": "October Fundraise",
+     "heading": "October leads IPO fundraising at ₹44,506 crore",
+     "dek": "September came close in rupee terms but below October.",
+     "block": "para",
+     "copy": [
+      "September 2026 raised ₹39,381 crore, about ₹5,125 crore less than October. No other month in 2026 came close."
+     ],
+     "picture": {
+      "subject": "A busy stock exchange trading floor with large screens displaying prices (no readable numbers).",
+      "kind": "market",
+      "why": "The trading floor is where IPOs get priced and money changes hands.",
+      "medium": "Photograph"
+     },
+     "art": "Busy stock exchange trading floor with brokers at desks and large overhead screens glowing with green and red charts, motion blur of people, cool office lighting, wide angle from above.",
+     "motif": "Trading floor with brokers and screens",
+     "answers": {
+      "what": "October 2026 saw the highest monthly fundraise of ₹44,506 crore.",
+      "why": null,
+      "care": "Shows the busiest month for IPO money in 2026.",
+      "compared_with": "September 2026 at ₹39,381 crore.",
+      "fact": "F02"
+     }
+    },
+    "7": {
+     "layout": "centered-poster",
+     "kicker": "Listing Count",
+     "heading": "September leads the year with 34 listings",
+     "dek": "The busiest month for new shares wasn’t the one that raised the most.",
+     "block": "para",
+     "copy": [
+      "December 2026 had 29 IPOs, fewer than September’s 34.",
+      "September’s high count did not match its rupee total; October raised the most money."
+     ],
+     "picture": {
+      "subject": "A row of newly listed company banners on the exchange façade (no readable text).",
+      "kind": "place",
+      "why": "The exchange façade hosts listings and displays the count of new companies.",
+      "medium": "Photograph"
+     },
+     "art": "Exchange building facade with rows of blank banners hung for listing ceremonies, morning sunlight, pigeons flying, wide symmetrical composition, no readable letters.",
+     "motif": "Exchange facade with listing banners",
+     "answers": {
+      "what": "September 2026 recorded 34 IPOs, the highest number of listings in a month in 2026.",
+      "why": null,
+      "care": "The month with most listings raised less money than October.",
+      "compared_with": "29 IPOs in December 2026.",
+      "fact": "F03"
+     }
+    }
+   },
+   {
+    "input_tokens": 2065,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1152,
+    "output_tokens": 1969,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-8b8723a33f8b822df34a": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T06:42:31+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "reply": [
+   {
+    "2": {
+     "kicker": "Record IPO Year",
+     "rows": [
+      {
+       "name": "2026 IPOs",
+       "value": "₹1.98 lakh crore",
+       "change": "raised in 2026"
+      },
+      {
+       "name": "2025 IPOs",
+       "value": "₹1.75 lakh crore",
+       "change": "raised in 2025"
+      }
+     ]
+    },
+    "3": {
+     "copy": [
+      "₹1.75 lakh crore was raised from July to December, out of the full-year total."
+     ]
+    },
+    "4": {
+     "bullets": [
+      "The exchange raised ₹22,562.71 crore, all by selling existing shares.",
+      "The IPO price was ₹1,785.",
+      "The company itself received nothing; owners sold."
+     ]
+    },
+    "6": {
+     "copy": [
+      "September 2026 raised ₹39,381 crore, just behind October."
+     ]
+    },
+    "7": {
+     "copy": [
+      "December 2026 had 29 IPOs, below September’s 34.",
+      "October raised the most money."
+     ]
+    }
+   },
+   {
+    "input_tokens": 2292,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 192,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "slides-c8e0e919ee4c2f01f950": {
+  "step": "slides",
+  "provider": "deepseek",
+  "status": "answered",
+  "at": "2027-01-01T06:42:42+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "reply": [
+   {
+    "3": {
+     "copy": [
+      "Almost all the year’s fundraising came in July to December, out of ₹1.98 lakh crore raised all year."
+     ]
+    }
+   },
+   {
+    "input_tokens": 660,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 640,
+    "output_tokens": 37,
+    "service_tier": "standard",
+    "output_tokens_details": {
+     "thinking_tokens": 0,
+     "safety_tokens": 0
+    }
+   }
+  ]
+ },
+ "creative-667285f3b04e77579467": {
+  "step": "creative",
+  "provider": "claude-opus",
+  "status": "answered",
+  "at": "2027-01-01T06:42:59+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "reply": "{\"color\":{\"chosen_by\":\"colorist\",\"signals\":{\"move\":\"A record IPO year with a catch: the biggest name's sale paid its owners, not the company. Bright and wry, not alarmed.\",\"news\":\"National Stock Exchange raised ₹22,562.71 crore, entirely through an offer for sale; 141 companies raised a record ₹1.98 lakh crore in 2026, 49% of it fresh capital.\",\"brand\":\"Editor bookmark 20261128-191440-shots-10 lends its grainy gouache figure drawing; its warm ground is swapped for clear periwinkle.\",\"sector\":\"Marigold marks the money: the seller's purse on cover a, the sale tag on cover c, the loaded bale on slide 3.\",\"moment\":\"New Year's Day evening edition: clear, cool, flat light, no dusk and no dark ground.\",\"hook_word\":\"'skips' in rust on periwinkle, about 4.9:1; the rest of the claim in indigo ink, about 11:1.\"},\"seeds\":{\"from\":\"library\",\"used\":[\"p0467\",\"p0462\"],\"how\":\"p0467: the mid blue is lifted and turned towards violet to make the periwinkle field. p0462: the navy is darkened to an indigo ink and the soft orange is pushed to a fuller marigold. Rust is added for the tension word.\"},\"theme\":\"periwinkle-marigold-sale\",\"accent\":\"#F6A821\",\"accent_text\":\"#96350F\",\"accent_hi\":\"#D9601A\",\"counter\":\"#2C4BA8\",\"counter_text\":\"#2C4BA8\",\"counter_hi\":\"#4868CC\",\"gain\":\"#17633F\",\"loss\":\"#A12A2A\",\"ground\":[\"#FAFAFD\",\"#E6ECFC\",\"#D5E0FA\"],\"base\":\"#FAFAFD\",\"type\":\"#171A3D\",\"type_soft\":\"#454B6E\",\"scrim\":\"rgba(250,250,253,0.92)\",\"hairline\":\"rgba(23,26,61,0.16)\",\"roles\":{\"periwinkle\":{\"hex\":\"#C3D2F7\",\"role\":\"Cover FIELD on both options; carries indigo ink and the rust tension word\"},\"marigold\":{\"hex\":\"#F6A821\",\"role\":\"OBJECT paint only: the purse, the sale tag, the bale. Never text\"},\"rust\":{\"hex\":\"#96350F\",\"role\":\"The tension word and key emphasis as text\"},\"cobalt\":{\"hex\":\"#2C4BA8\",\"role\":\"Fresh money: the 49% that reaches companies, and its labels\"},\"indigo\":{\"hex\":\"#171A3D\",\"role\":\"All main type and chrome\"}},\"chromeColors\":{\"swipe\":\"#171A3D\",\"wordmark\":\"#171A3D\",\"date\":\"#171A3D\",\"note\":\"Indigo chrome on every slide, no box behind Swipe.\"},\"explainer\":{\"ground\":[\"#FAFAFD\",\"#E6ECFC\"],\"type\":\"#171A3D\",\"type_soft\":\"#454B6E\",\"accent_role\":\"96350F for money that goes to selling owners\",\"counter_role\":\"2C4BA8 for fresh money that reaches the company\",\"hairline\":\"rgba(23,26,61,0.16)\"},\"seedream\":\"Hand-painted gouache editorial illustration with soft dry-brush grain, simple rounded shapes, confident thin contour lines, flat plain periwinkle blue background, marigold yellow kept for one object, indigo and soft white supporting colours, clear even light, no text, no letters, no logos\",\"seedream_c\":\"Real studio still-life photograph, seamless plain periwinkle blue backdrop, one large object, soft even daylight, crisp material detail, gentle contact shadow, marigold yellow kept for one accent, no text, no letters, no logos\",\"grade_vf\":\"eq=contrast=1.03:saturation=1.05:gamma=1.0,noise=alls=3:allf=t\",\"slides\":{\"1\":{\"palette\":{\"ground\":\"#C3D2F7\",\"accent\":\"#F6A821\"},\"note\":\"Cover a: periwinkle field, pale camel, marigold purse. Cover c: same field, brass bell, marigold tag.\"},\"2\":{\"palette\":{\"ground\":\"#FAFAFD\",\"accent\":\"#96350F\"}},\"3\":{\"palette\":{\"ground\":\"#E6ECFC\",\"accent\":\"#F6A821\"}},\"4\":{\"palette\":{\"ground\":\"#D5E0FA\",\"accent\":\"#96350F\"}},\"5\":{\"palette\":{\"ground\":\"#FAFAFD\",\"accent\":\"#2C4BA8\"}},\"6\":{\"palette\":{\"ground\":\"#E6ECFC\",\"accent\":\"#96350F\"}},\"7\":{\"palette\":{\"ground\":\"#FAFAFD\",\"accent\":\"#2C4BA8\"}},\"8\":{\"palette\":{\"ground\":\"#D5E0FA\",\"accent\":\"#96350F\"}}},\"rhythm\":\"1 periwinkle · 2 paper · 3 pale periwinkle · 4 mid periwinkle · 5 paper · 6 pale periwinkle · 7 paper · 8 mid periwinkle\",\"rejected\":\"Lime green, coral and aqua cover grounds, and hot pink and purple accents, all rest after the last five posts. Cream and tan are out by house rule, so the bookmark's warm ground is not carried over.\",\"approved\":[\"#171A3D\",\"#454B6E\",\"#C3D2F7\",\"#D5E0FA\",\"#E6ECFC\",\"#FAFAFD\",\"#F6A821\",\"#96350F\",\"#D9601A\",\"#2C4BA8\",\"#4868CC\",\"#17633F\",\"#A12A2A\"]},\"cover_spec\":{\"options\":[{\"id\":\"a\",\"kind\":\"same-art\",\"title\":\"The camel gets nothing\",\"idea\":\"At a camel fair, the owner who has sold his camel hugs a fat marigold purse. The camel, the thing that was sold, looks down at the purse and gets nothing. That is an offer for sale: the sellers are paid, the company is not.\",\"beats\":\"Read the claim, meet the camel's sidelong look, follow it down to the purse, then the dek says who got the money.\",\"alt\":\"Gouache illustration on a periwinkle ground: a tall pale camel looks down at a smiling seller who hugs a bulging marigold purse.\",\"art\":{\"prompt\":\"Hand-painted gouache editorial illustration with soft dry-brush grain and thin confident contour lines. A very large pale ivory camel with an indigo patterned saddle blanket stands in the lower part of the frame, body cropped by the bottom edge, its long curved neck rising on the right side, its head in the right third of the frame at about half height, looking down sideways with a dry, unimpressed expression. At lower left stands a cheerful Indian camel trader in a white kurta and indigo turban, hugging one huge bulging marigold yellow cloth purse tied shut with a cord. The camel is looking at the purse. Flat plain periwinkle blue background, hex C3D2F7, completely empty across the top 45 percent of the frame, and also empty in the left two thirds down to 60 percent of the height. Clear even light, simple rounded shapes, only two characters, no coins, no other animals, no scenery, no text, no letters, no logos.\",\"ref\":[\"studio/artwork/bm-20261128-191440-shots-10/01.jpg\"],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"1 January · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"National Stock\",\"Exchange’s IPO\",\"money *skips*\",\"the company\"],\"x\":60,\"y\":222,\"w\":760,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Existing owners sold every\",\"share on offer. They got\",\"the ₹22,562.71 crore.\"],\"x\":60,\"y\":642,\"w\":620,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Grainy hand-painted gouache illustration\",\"kept\":\"The bookmark's soft brush grain, rounded figure drawing and calm single-scene staging\",\"fresh\":\"A camel-fair sale as the picture of an offer for sale, on a flat periwinkle field with one marigold object\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-04\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-37\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-15\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"None of the offered pictures shows a sale in which the seller is paid and the thing sold is not. Several also carry their own lettering, which would fight the claim.\",\"taste\":{\"from\":\"20261128-191440-shots-10\",\"took\":\"Grainy gouache surface, rounded figure drawing and a quiet rural scene with one clear character\"}}},\"motion\":{\"action\":\"The camel's long neck dips slowly a few degrees towards the purse and rises back to where it began, in one slow, steady repeating movement.\",\"still\":\"The text fields, the plain periwinkle ground, the trader, the purse and the camel's body stay still.\"},\"echo\":{\"element\":\"The pale camel with the indigo saddle blanket\",\"s3\":\"The camel kneels, seen side-on, a huge marigold bale weighing down its back half while the front stays nearly bare.\"}},{\"id\":\"c\",\"kind\":\"wild\",\"title\":\"The bell is for sale\",\"idea\":\"The bell that rings in new listings wears a sale tag itself. The exchange where others sell shares has had its own shares sold by their owners.\",\"beats\":\"Read the claim, see the great brass bell, notice the blank marigold sale tag, then the dek says who was paid.\",\"alt\":\"Studio photograph of a large polished brass bell in a dark blue frame, with a blank marigold sale tag tied to it, on a periwinkle backdrop.\",\"art\":{\"prompt\":\"Real studio still-life photograph. One very large polished brass ceremonial market opening bell hangs from a simple, sturdy indigo-painted wooden stand, centred in the lower 40 percent of the frame and filling most of the width. A single large blank marigold yellow paper sale tag is tied to the bell's crown with a short white cord and rests against its side. Seamless plain periwinkle blue backdrop and floor, hex C3D2F7, completely empty across the top 58 percent of the frame. Soft even daylight, crisp metal detail, gentle contact shadow, secular trading-floor bell, no people, no hands, no other props, no text, no letters, no logos.\",\"ref\":[],\"size\":\"1280x1600\",\"position\":\"50% 50%\"},\"label\":{\"text\":\"1 January · Evening\",\"x\":60,\"y\":150,\"size\":28},\"claim\":{\"lines\":[\"National Stock\",\"Exchange’s IPO\",\"money *skips*\",\"the company\"],\"x\":60,\"y\":222,\"w\":760,\"size\":96,\"ink\":\"type\",\"emph\":\"accent_text\"},\"dek\":{\"lines\":[\"Existing owners sold every share on offer.\",\"They got the ₹22,562.71 crore.\"],\"x\":60,\"y\":642,\"w\":960,\"size\":44,\"ink\":\"type\"},\"coverTest\":{\"mode\":\"own\",\"language\":{\"medium\":\"Studio still-life photograph\",\"kept\":\"One oversized everyday object, shot cleanly on a flat, saturated field\",\"fresh\":\"A market bell wearing its own sale tag, brass and marigold against periwinkle\"},\"artwork\":{\"offered\":[\"20261126-214040-shots\",\"20261128-191440-shots-03\",\"20261128-191440-shots-04\",\"20261128-191440-shots-05\",\"20261128-191440-shots-06\",\"20261128-191440-shots-09\",\"20261128-191440-shots-10\",\"20261128-191440-shots-11\",\"20261128-191440-shots-14\",\"20261128-191440-shots-17\",\"20261128-191440-shots-21\",\"20261128-191440-shots-22\",\"20261128-191440-shots-26\",\"20261128-191440-shots-27\",\"20261128-191440-shots-29\",\"20261128-191440-shots-31\",\"20261128-191440-shots-33\",\"20261128-191440-shots-34\",\"20261128-191440-shots-37\",\"20261128-191440-shots-38\",\"20261128-191440-shots-42\",\"20261128-191440-shots-43\",\"20261128-191440-shots-47\",\"20261130-173110-shots-01\",\"20261130-173110-shots-03\",\"20261130-173110-shots-04\",\"20261130-173110-shots-05\",\"20261130-173110-shots-06\",\"20261130-173110-shots-07\",\"20261130-173110-shots-08\",\"20261130-173110-shots-10\",\"20261130-173110-shots-11\",\"20261130-173110-shots-12\",\"20261130-173110-shots-13\",\"20261130-173110-shots-14\",\"20261130-173110-shots-15\",\"20261130-173110-shots-16\",\"20261130-173110-shots-17\",\"20261130-173110-shots-18\",\"20261130-173110-shots-21\"],\"chose\":null,\"why\":\"The wild option needs a photographed market object, and no offered picture shows one.\",\"taste\":{\"from\":\"20261130-173110-shots-04\",\"took\":\"A single object, large and plain, against one flat bright colour\"}}},\"motion\":{\"action\":\"The big brass bell sways a few degrees to one side on its stand and eases back through centre, in one slow, steady repeating swing.\",\"still\":\"The text fields, the backdrop, the floor and the wooden stand stay still.\"},\"echo\":{\"element\":\"The brass bell with the marigold sale tag\",\"s3\":\"Seen from low down, the bell hangs at the far end of its swing, tilted hard towards the right.\"}}],\"chosen\":\"a\",\"why\":\"The camel cover shows the whole point in one look: the seller has the money and the thing sold has none. The bell places the news at an exchange but does not show who was paid.\"},\"strategy\":\"## Idea\\nAn offer for sale is like selling a camel at a fair: the owner goes home with the purse, and the camel gets nothing. National Stock Exchange is the camel, its selling shareholders are the trader, and the ₹22,562.71 crore is the purse.\\n\\n## Why this picture tells the news\\n- The camel's sidelong look at the purse asks the post's question: who gets paid?\\n- The claim answers it with a checkable name and event, and the dek gives the figure.\\n- The claim replaces the planner's question because a cover line has to say what happened.\\n\\n## Palette story\\n- Periwinkle field: clear New Year light, and a rest from the recent lime, coral and aqua covers.\\n- Marigold is always the money, and only ever an object.\\n- Rust text marks money that goes to selling owners. Cobalt text marks fresh money that reaches a company.\\n- Indigo ink carries all the reading.\\n\\n## What each later slide carries\\n- **2:** paper ground, a real IPO or market scene, 141 companies as the lead figure.\\n- **3:** the camel returns, kneeling, with a huge marigold bale on its back half: nearly 89% came in July to December.\\n- **4:** the deepest inner periwinkle; rust emphasis on the offer for sale. No camel here.\\n- **5:** cobalt takes over for the 49% that was fresh capital, the counterpoint to slide 4.\\n- **6:** October's ₹44,506 crore beside September's ₹39,381 crore, rust on the leader.\\n- **7:** 34 listings in September, cobalt emphasis, so number of IPOs and money raised read as different things.\\n- **8:** mid periwinkle, type only, closing on fresh shares versus shares an owner sells.\\n\\n## Series rule\\nThe camel appears twice only, on the cover and on slide 3. Colour carries the link elsewhere.\\n\\n## If option c runs\\nThe bell replaces the camel on slide 3, caught at the far end of its swing. Palette and slide rhythm stay the same.\"}"
+ },
+ "review-5fa0aa57919b05c41556": {
+  "step": "review",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T06:52:18+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"In 2026, 141 companies raised a record ₹1.98 lakh crore through IPOs, including the National Stock Exchange's ₹22,562.71 crore IPO, in which only existing owners sold shares.\", \"why\": \"The slides don't say why fundraising hit a record; they explain only that NSE got no money because its IPO was entirely an offer for sale by existing shareholders.\", \"soWhat\": \"When I look at an IPO, I should check whether my money goes to the company through new shares or to existing owners selling theirs, since only 49% of 2026 IPO proceeds was fresh money.\", \"confusions\": [{\"slide\": 3, \"line\": \"A large IPO shows why the total doesn’t tell you who gets paid.\", \"why\": \"The IPO isn't named here, and the slide was about timing, so the move to who gets paid is a jump. I had to guess it meant the NSE IPO from the cover.\"}, {\"slide\": 4, \"line\": \"The exchange raised ₹22,562.71 crore, all by selling existing shares.\", \"why\": \"It says the exchange raised the money, but the same slide says the company received nothing and its owners got the proceeds.\"}, {\"slide\": 5, \"line\": \"Fresh capital was ₹96,945 crore, of the total amount raised in 2026.\", \"why\": \"The sentence reads as if something is missing after the figure, such as the total or the share, so I had to re-read it.\"}, {\"slide\": 7, \"line\": \"December 2026 had 29 IPOs, below September’s 34.\", \"why\": \"December comes up without any setup. I had to guess it was the second-busiest month.\"}, {\"slide\": 7, \"line\": \"September leads the year with 34 listings\", \"why\": \"The headline says 'listings' while the text below says 'IPOs' and 'new shares'. I had to assume all three mean the same count.\"}], \"repeats\": [{\"slides\": [4, 4], \"figure\": \"No money to the company; existing owners sold\", \"why\": \"The headline, the subtext and the first and third bullets all say the same thing.\"}, {\"slides\": [6, 6], \"figure\": \"September just behind October\", \"why\": \"The subtext and the body line both say September came second to October. Only the body line adds the figure.\"}, {\"slides\": [6, 7], \"figure\": \"October raised the most\", \"why\": \"Slide 7 tells again that October raised the most money, with nothing new.\"}], \"score\": 3}",
+    "{\"freshness\":{\"elements\":[\"painted camel stretching its long neck beside a turbaned trader hugging a tied purse, cover\",\"bold headline and dek stacked top-left above painted art\",\"two-row data list with labels, large rupee values and thin rules\",\"old exchange building with lettered sign on a wet street, foot band\",\"painted resting camel carrying a marigold mound before trading screens, top band\",\"modern glass office block with palm trees, top band\",\"headline over a three-row list block on a light ground\",\"headline, dek and body stacked above a photo foot band\",\"picture band across the top over headline, dek and body\",\"factory assembly line with helmeted workers, foot band\",\"crowded trading floor under candlestick screens, foot band\",\"columned institutional facade with hanging banners and pigeons, foot band\",\"follow slide with brand lockup and plain headline\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"No resting element appears, and the camel-and-trader cover with new scenes sets this post apart.\"},\"desk\":{\"figures\":[],\"fixes\":[{\"slide\":2,\"change\":\"Replace the invented Bombay Stock Exchange building and sign with an unlabelled Mumbai financial-district street scene.\"},{\"slide\":4,\"change\":\"Remove the clash between the exchange raising money and receiving none, and cut the repetition.\",\"set\":{\"dek\":\"National Stock Exchange shareholders who sold in the IPO got the money. That is an offer for sale.\",\"body\":[\"The IPO totalled ₹22,562.71 crore.\",\"The IPO price was ₹1,785.\",\"Every share sold was an existing share.\"]}},{\"slide\":5,\"change\":\"Repair the broken fresh capital sentence.\",\"set\":{\"body\":[\"Of all IPO money raised in 2026, ₹96,945 crore was fresh capital. The rest came from existing owners selling their shares.\"]}}],\"clearer\":[{\"slide\":3,\"set\":{\"body\":[\"In National Stock Exchange’s IPO, the money went to existing owners.\"]}},{\"slide\":6,\"set\":{\"dek\":\"That was the highest monthly IPO fundraise of 2026.\",\"body\":[\"September 2026 raised ₹39,381 crore, just behind October.\"]}},{\"slide\":7,\"set\":{\"headline\":\"September 2026 had 34 IPOs, a monthly high\",\"dek\":\"Here, busiest means the most IPOs, counted month by month.\",\"body\":[\"For comparison, December 2026 had 29 IPOs.\",\"The money peak came in a different month, October.\"]}}],\"slide3\":\"The resting camel carries a marigold mound before trading screens, sitting above the words, and every line reads in full.\",\"rule\":\"I checked clarity hardest; slide 4's money contradiction and slide 5's broken sentence fell short of it.\",\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures match, but slides 4 and 5 read confusingly and slide 2 shows an invented exchange building.\"},\"motion\":{\"review\":\"pass: The camel's neck and head dip towards the purse and rise again, while the background and text stay still.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 6576,
+        "cache_read": 0,
+        "cache_write": 22916,
+        "total": 29496
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.7,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-07164c053a5b8e107083": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2027-01-01T06:54:29+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"In 2026, 141 companies raised a record ₹1.98 lakh crore through IPOs (up from ₹1.75 lakh crore in 2025), with nearly 89% of it in July to December, and in NSE's ₹22,562.71 crore IPO all the money went to existing owners.\", \"why\": \"The slides don't say why fundraising hit a record despite struggling markets; they only explain that NSE got nothing because every share sold was an existing one (an offer for sale), and that across 2026 only 49% of IPO money was fresh capital.\", \"soWhat\": \"Before applying to an IPO, I should check whether my money goes into the company as fresh capital or to existing owners who are selling.\", \"confusions\": [{\"slide\": 2, \"line\": \"141 companies sell shares through IPOs\", \"why\": \"The headline gives no year or period, so I had to infer from the table below that the 141 companies are the 2026 IPOs.\"}], \"repeats\": [], \"score\": 4}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"141\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"₹1.98 lakh crore (2026)\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"₹1.75 lakh crore (2025)\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[{\"slide\":2,\"change\":\"Put the year in the headline and use past tense, since 2026 has ended.\",\"set\":{\"headline\":\"141 companies sold shares through IPOs in 2026\"}}],\"clearer\":[],\"question\":{\"slide\":2,\"understood\":true,\"missing\":\"The headline lacks the year for the 141 companies.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Figures match and the new street picture settles the sign problem, but the headline lacks its year.\"},\"freshness\":{\"elements\":[\"curved glass office tower over a wet city street with traffic and walkers, foot band\"],\"resting_hits\":[],\"verdict\":\"PASS\",\"why\":\"The new street scene shows no resting element.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2428,
+        "cache_read": 0,
+        "cache_write": 10278,
+        "total": 12710
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 1.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-4a636fd5ac63639af3a5": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T06:55:44+00:00",
+  "req": "build-20270101-120411-evening-2027-01-01-v2",
+  "attempt": "53101361784.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\": \"In 2026, 141 companies sold shares through IPOs and raised a record ₹1.98 lakh crore, and in the National Stock Exchange's ₹22,562.71 crore IPO all the money went to existing owners who sold shares.\", \"why\": \"The NSE got none of the money because its IPO was purely an offer for sale with no new shares, while the slides give no reason for the record year and show only that most of the money came in the second half, led by October.\", \"soWhat\": \"Before applying to an IPO, I should check whether my money goes to the company as fresh capital or to existing owners selling their shares.\", \"confusions\": [], \"repeats\": [], \"score\": 5}",
+    "{\"desk\":{\"figures\":[{\"slide\":2,\"figure\":\"141\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"₹1.98 lakh crore\",\"fact\":\"F01\",\"ok\":true},{\"slide\":2,\"figure\":\"₹1.75 lakh crore\",\"fact\":\"F01\",\"ok\":true}],\"fixes\":[],\"clearer\":[],\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Slide 2's figures match F01, and the past-tense headline with 2026 settles the last review.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 1397,
+        "cache_read": 0,
+        "cache_write": 6872,
+        "total": 8273
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.2,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ }
+}

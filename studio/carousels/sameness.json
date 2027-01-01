@@ -609,7 +609,9 @@
     "top-left headline and text block over a photo foot band",
     "headline and body above a picture band, with a follow line beneath",
     "headline, dek and body over a picture band at the foot above the slide counter",
-    "picture band across the top over the headline and body"
+    "picture band across the top over the headline and body",
+    "headline, dek and body stacked above a photo foot band",
+    "picture band across the top over headline, dek and body"
    ],
    "concepts": [
     "block",
@@ -731,7 +733,9 @@
     "hand posting a paper slip into a dark drop box, foot band",
     "screen with a price chart in a dim trading room, top band",
     "desk with model plane, calculator and papers, foot photo band",
-    "crowded trading floor under wall screens, photo across the top"
+    "crowded trading floor under wall screens, photo across the top",
+    "old exchange building with lettered sign on a wet street, foot band",
+    "painted resting camel carrying a marigold mound before trading screens, top band"
    ],
    "concepts": [
     "block",
@@ -1313,7 +1317,8 @@
     "headline top-left over open backdrop above the art",
     "headline top-left over art with two-line note at the foot",
     "headline top-left above the dancer, two-line note at the foot",
-    "headline top-left over a full-bleed render, two-line note at the foot"
+    "headline top-left over a full-bleed render, two-line note at the foot",
+    "bold headline and dek stacked top-left above painted art"
    ],
    "concepts": [
     "art",
@@ -10481,7 +10486,8 @@
   "E1092": {
    "name": "candlestick chart screen strip fading out of the foot of slide 4",
    "aliases": [
-    "candlestick screen strip across the foot (slide 4)"
+    "candlestick screen strip across the foot (slide 4)",
+    "crowded trading floor under candlestick screens, foot band"
    ],
    "concepts": [
     "candlestick",
@@ -10647,7 +10653,9 @@
   },
   "E1104": {
    "name": "top photo band of drawings on a factory assembly line",
-   "aliases": [],
+   "aliases": [
+    "factory assembly line with helmeted workers, foot band"
+   ],
    "concepts": [
     "assembly",
     "drawing",
@@ -11426,7 +11434,8 @@
    "name": "glass office towers at dusk",
    "aliases": [
     "office tower and tree photo in an upper band",
-    "office tower at dusk, slide 2"
+    "office tower at dusk, slide 2",
+    "curved glass office tower over a wet city street with traffic and walkers, foot band"
    ],
    "concepts": [
     "glas",
@@ -12535,7 +12544,9 @@
   },
   "E1254": {
    "name": "modern glass office block with paved forecourt, top band",
-   "aliases": [],
+   "aliases": [
+    "modern glass office block with palm trees, top band"
+   ],
    "concepts": [
     "block",
     "forecourt",
@@ -13280,7 +13291,9 @@
   },
   "E1308": {
    "name": "pale columned institutional building facade in a top band",
-   "aliases": [],
+   "aliases": [
+    "columned institutional facade with hanging banners and pigeons, foot band"
+   ],
    "concepts": [
     "bars",
     "build",
@@ -13413,6 +13426,23 @@
     "sky",
     "skyline",
     "zone"
+   ]
+  },
+  "E1319": {
+   "name": "painted camel stretching its long neck beside a turbaned trader hugging a tied purse, cover",
+   "aliases": [],
+   "concepts": [
+    "camel",
+    "cover",
+    "figure",
+    "hugg",
+    "long",
+    "neck",
+    "paint",
+    "purse",
+    "stretch",
+    "tied",
+    "turban"
    ]
   }
  },
@@ -16411,6 +16441,38 @@
     "top-left headline and text block over a photo foot band",
     "industrial plant with cooling towers under a cloudy sky, foot band",
     "pale columned institutional building facade in a top band"
+   ]
+  },
+  "evening-2027-01-01-v2": {
+   "elements": [
+    "E1319",
+    "E122",
+    "E1018",
+    "E041",
+    "E1254",
+    "E039",
+    "E1104",
+    "E1092",
+    "E1308",
+    "E603",
+    "E1166",
+    "E1318"
+   ],
+   "phrases": [
+    "painted camel stretching its long neck beside a turbaned trader hugging a tied purse, cover",
+    "bold headline and dek stacked top-left above painted art",
+    "two-row data list with labels, large rupee values and thin rules",
+    "old exchange building with lettered sign on a wet street, foot band",
+    "painted resting camel carrying a marigold mound before trading screens, top band",
+    "modern glass office block with palm trees, top band",
+    "headline over a three-row list block on a light ground",
+    "headline, dek and body stacked above a photo foot band",
+    "picture band across the top over headline, dek and body",
+    "factory assembly line with helmeted workers, foot band",
+    "crowded trading floor under candlestick screens, foot band",
+    "columned institutional facade with hanging banners and pigeons, foot band",
+    "follow slide with brand lockup and plain headline",
+    "curved glass office tower over a wet city street with traffic and walkers, foot band"
    ]
   }
  }

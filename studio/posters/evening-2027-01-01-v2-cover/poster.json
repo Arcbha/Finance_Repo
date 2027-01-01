@@ -1,0 +1,98 @@
+{
+ "slug": "evening-2027-01-01-v2-cover",
+ "title": "",
+ "story": "evening-2027-01-01-v2",
+ "mode": "learn",
+ "for": "carousel-cover",
+ "carousel": "evening-2027-01-01-v2",
+ "size": [
+  1080,
+  1350
+ ],
+ "scale": 2,
+ "created": "2027-01-01",
+ "references": [],
+ "concepts": [],
+ "moves": [],
+ "newMove": "",
+ "fonts": {
+  "display": "Inter",
+  "body": "Inter"
+ },
+ "layers": [],
+ "html": "poster.html",
+ "facts": [
+  {
+   "text": "₹22,562.71 cr",
+   "cite": "notes.md F06"
+  }
+ ],
+ "coverTest": {
+  "mode": "own",
+  "language": {
+   "medium": "Grainy hand-painted gouache illustration",
+   "kept": "The bookmark's soft brush grain, rounded figure drawing and calm single-scene staging",
+   "fresh": "A camel-fair sale as the picture of an offer for sale, on a flat periwinkle field with one marigold object"
+  },
+  "artwork": {
+   "offered": [
+    "20261126-214040-shots",
+    "20261128-191440-shots-03",
+    "20261128-191440-shots-04",
+    "20261128-191440-shots-05",
+    "20261128-191440-shots-06",
+    "20261128-191440-shots-09",
+    "20261128-191440-shots-10",
+    "20261128-191440-shots-11",
+    "20261128-191440-shots-14",
+    "20261128-191440-shots-17",
+    "20261128-191440-shots-21",
+    "20261128-191440-shots-22",
+    "20261128-191440-shots-26",
+    "20261128-191440-shots-27",
+    "20261128-191440-shots-29",
+    "20261128-191440-shots-31",
+    "20261128-191440-shots-33",
+    "20261128-191440-shots-34",
+    "20261128-191440-shots-37",
+    "20261128-191440-shots-38",
+    "20261128-191440-shots-42",
+    "20261128-191440-shots-43",
+    "20261128-191440-shots-47",
+    "20261130-173110-shots-01",
+    "20261130-173110-shots-03",
+    "20261130-173110-shots-04",
+    "20261130-173110-shots-05",
+    "20261130-173110-shots-06",
+    "20261130-173110-shots-07",
+    "20261130-173110-shots-08",
+    "20261130-173110-shots-10",
+    "20261130-173110-shots-11",
+    "20261130-173110-shots-12",
+    "20261130-173110-shots-13",
+    "20261130-173110-shots-14",
+    "20261130-173110-shots-15",
+    "20261130-173110-shots-16",
+    "20261130-173110-shots-17",
+    "20261130-173110-shots-18",
+    "20261130-173110-shots-21"
+   ],
+   "chose": null,
+   "why": "None of the offered pictures shows a sale in which the seller is paid and the thing sold is not. Several also carry their own lettering, which would fight the claim.",
+   "taste": {
+    "from": "20261128-191440-shots-10",
+    "took": "Grainy gouache surface, rounded figure drawing and a quiet rural scene with one clear character"
+   }
+  },
+  "base": "studio/posters/evening-2027-01-01-v2-cover/assets/seedream/option-a-x2160.png"
+ },
+ "motion": {
+  "engine": "seedance",
+  "action": "The camel's long neck dips slowly a few degrees towards the purse and rises back to where it began, in one slow, steady repeating movement.",
+  "still": "The text fields, the plain periwinkle ground, the trader, the purse and the camel's body stay still. The empty area at the top of the picture stays empty from the first second to the last: nothing rises, leans, swings or grows into it",
+  "review": "pass: The camel's neck and head dip towards the purse and rise again, while the background and text stay still.",
+  "reviewed": "430df37bcf413e77"
+ },
+ "seedreamAsset": "studio/posters/evening-2027-01-01-v2-cover/assets/seedream/option-a.png",
+ "chosenOption": "a"
+}

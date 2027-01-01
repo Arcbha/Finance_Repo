@@ -1,0 +1,32 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "kind": "same-art",
+   "from": "art",
+   "title": "The camel gets nothing",
+   "idea": "At a camel fair, the owner who has sold his camel hugs a fat marigold purse. The camel, the thing that was sold, looks down at the purse and gets nothing. That is an offer for sale: the sellers are paid, the company is not.",
+   "beats": "Read the claim, meet the camel's sidelong look, follow it down to the purse, then the dek says who got the money.",
+   "html": "a.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-01-v2-cover/assets/seedream/option-a.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-01-v2-cover/concepts/a.jpg",
+   "slides_src": []
+  },
+  {
+   "id": "c",
+   "kind": "wild",
+   "from": "story",
+   "title": "The bell is for sale",
+   "idea": "The bell that rings in new listings wears a sale tag itself. The exchange where others sell shares has had its own shares sold by their owners.",
+   "beats": "Read the claim, see the great brass bell, notice the blank marigold sale tag, then the dek says who was paid.",
+   "html": "c.html",
+   "seedreamAsset": "studio/posters/evening-2027-01-01-v2-cover/assets/seedream/option-c.png",
+   "builtBy": "cover_build",
+   "src": "studio/posters/evening-2027-01-01-v2-cover/concepts/c.jpg",
+   "slides_src": []
+  }
+ ],
+ "chosen": "a",
+ "why": "The camel cover shows the whole point in one look: the seller has the money and the thing sold has none. The bell places the news at an exchange but does not show who was paid."
+}
