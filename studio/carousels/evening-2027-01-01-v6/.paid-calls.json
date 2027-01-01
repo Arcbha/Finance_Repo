@@ -467,11 +467,11 @@
  "recheck-80cd78c5dc110caee06b": {
   "step": "recheck",
   "provider": "claude-sonnet",
-  "status": "answered",
+  "status": "superseded",
   "at": "2027-01-01T09:27:56+00:00",
   "req": "build-20270101-144442-evening-2027-01-01-v6",
   "attempt": "53117948109.1",
-  "reply": {
+  "earlier_reply": {
    "model": "sonnet",
    "results": [
     "{\"what\": \"The Nifty 50 fell 3.14% in 2026, ending a decade of yearly gains, and slide 5 adds that markets had negative returns in seven of the year's months.\", \"why\": \"The slides link the weak months to the West Asia conflict, rising crude oil prices and earlier foreign fund selling, and December's fall to bank shares, which slide 2 ties to cybersecurity incidents.\", \"soWhat\": \"My large-cap index investments lost value over 2026 although small-caps gained, so I should watch Q3 results, the Union Budget and RBI decisions next.\", \"confusions\": [], \"repeats\": [{\"slides\": [3, 5], \"figure\": \"December fall in both main indices, led by bank shares\", \"why\": \"Slide 3 already says both main indices fell in December with bank stocks leading the weakness, and slide 5 tells it again with nothing new about December.\"}], \"score\": 4}",
@@ -487,6 +487,80 @@
         "cache_read": 0,
         "cache_write": 7499,
         "total": 10108
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-cfb8aac6b4c59f0b8420": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "superseded",
+  "at": "2027-01-01T11:28:11+00:00",
+  "req": "build-20270101-164935-evening-2027-01-01-v6",
+  "attempt": "53131113931.1",
+  "earlier_reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"The Nifty 50 fell 3.14% in 2026, ending a ten-year run of annual gains, with seven negative months including December, while small-caps rose nearly 9% and midcaps about 0.6%.\",\"why\":\"The slides say late-year gains vanished as bank shares sold off amid cybersecurity incidents, after record foreign buying had lifted November, and they mention the West Asia conflict and costlier crude as other events of the year.\",\"soWhat\":\"My returns would have depended on what I held, since large-cap index funds lost while small-cap and midcap funds rose, and Q3 results, the Union Budget, RBI decisions and the 8th Pay Commission are the next things to watch.\",\"confusions\":[{\"slide\":5,\"line\":\"The year also brought the West Asia conflict and rising crude oil prices.\",\"why\":\"The word \\\"also\\\" does not say whether the conflict and oil prices caused the negative months or were just other events that year, so I had to guess why they are mentioned.\"}],\"repeats\":[],\"score\":4}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"seven months of 2026\",\"fact\":\"F10\",\"ok\":true},{\"slide\":5,\"figure\":\"seven months\",\"fact\":\"F10\",\"ok\":true},{\"slide\":5,\"figure\":\"five months\",\"fact\":\"none\",\"ok\":false}],\"fixes\":[{\"slide\":5,\"change\":\"State the confirmed cause in the dek. Replace the unconfirmed five-month line with a plain explanation of negative returns.\",\"set\":{\"dek\":\"West Asia conflict and rising crude oil prices triggered heavy selling by overseas investors.\",\"body\":[\"December was one of those seven months.\",\"A negative return means the market lost value over that period.\"]}}],\"clearer\":[],\"question\":{\"slide\":5,\"understood\":false,\"missing\":\"The cause: the West Asia conflict and costlier crude triggered heavy selling by overseas investors.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"FIX\",\"why\":\"Slide 5 leaves the cause unclear and prints a five-month count that no confirmed fact carries.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2157,
+        "cache_read": 0,
+        "cache_write": 7409,
+        "total": 9570
+       },
+       "turns": 2,
+       "requests": 2,
+       "session_pct": 0.0,
+       "minutes": 0.3,
+       "account": "main",
+       "outcome": "ok"
+      }
+     ],
+     "num_turns": 2
+    }
+   ]
+  }
+ },
+ "recheck-053920f23908d726fc9e": {
+  "step": "recheck",
+  "provider": "claude-sonnet",
+  "status": "answered",
+  "at": "2027-01-01T11:29:31+00:00",
+  "req": "build-20270101-164935-evening-2027-01-01-v6",
+  "attempt": "53131113931.1",
+  "reply": {
+   "model": "sonnet",
+   "results": [
+    "{\"what\":\"The Nifty 50 fell 3.14% in 2026, ending a ten-year winning run, and slide 5 says markets had negative returns in seven months of the year, December included.\",\"why\":\"The slides point to a West Asia conflict and costlier crude oil driving heavy selling by overseas investors, plus a late-year sell-off in bank shares amid cybersecurity incidents.\",\"soWhat\":\"My large-cap index holdings probably lost a little in 2026, though small-cap funds did well, so I should watch Q3 results, the Budget and RBI decisions next.\",\"confusions\":[{\"slide\":5,\"line\":\"West Asia conflict and rising crude oil prices triggered heavy selling by overseas investors.\",\"why\":\"The line gives no time frame, so I had to guess whether it explains all seven negative months, only some of them, or December, which other slides link to bank shares and cybersecurity incidents.\"}],\"repeats\":[{\"slides\":[3,5],\"figure\":\"December 2026 fall\",\"why\":\"Slide 3 already said the main indices fell in December, so saying on slide 5 that December was a negative month adds almost nothing about December.\"}],\"score\":4}",
+    "{\"desk\":{\"figures\":[{\"slide\":5,\"figure\":\"seven months\",\"fact\":\"F10\",\"ok\":true},{\"slide\":5,\"figure\":\"2026\",\"fact\":\"F10\",\"ok\":true}],\"fixes\":[],\"clearer\":[{\"slide\":5,\"set\":{\"dek\":\"During 2026, the West Asia conflict and costlier crude oil triggered heavy selling by overseas investors.\",\"body\":[\"A negative return means the market lost value over that period.\",\"That means losing months outnumbered the rest of the year.\"]}}],\"question\":{\"slide\":5,\"understood\":true,\"missing\":\"The period and months that the overseas selling explains.\",\"kind\":\"blocking\"},\"voice\":\"PASS\",\"verdict\":\"PASS\",\"why\":\"Figures and cause match F10, and the last review's requests are settled.\"}}"
+   ],
+   "usage": [
+    {
+     "attempts": [
+      {
+       "tokens": {
+        "input": 4,
+        "output": 2682,
+        "cache_read": 0,
+        "cache_write": 7574,
+        "total": 10260
        },
        "turns": 2,
        "requests": 2,

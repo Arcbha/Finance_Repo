@@ -4,10 +4,309 @@
   "note": "Editor's story link: https://www.livemint.com/market/stock-market-news/indian-stock-market-ends-decade-long-winning-streak-in-2026-why-nifty-50-sensex-failed-to-extend-rally-into-11th-year-11798715731591.html",
   "by": "chat",
   "controller_test": true,
-  "status": "running",
+  "status": "failed",
   "why": "Continue from paid work after PR 841 (E-723): slide words fixed, each rehearsed free to the end",
   "added": "2027-01-01T16:49:35+05:30",
   "started": "2027-01-01T16:54:13+05:30",
   "attempts": 1,
-  "provider": "studio"
+  "provider": "studio",
+  "role_models_used": {
+    "cold-reader": "sonnet"
+  },
+  "error": "nflict and rising crud’ — The word \"also\" does not say whether the conflict and oil prices caused the negative month; desk: slide 5: State the confirmed repair done review failed slide 5 · repeat: December 2026 fall told on slides [3, 5]: Slide 3 already said the main indices fell in December, so saying on slide 5 that December was a negative month adds almost nothing about",
+  "finished": "2027-01-01T17:00:08+05:30",
+  "cost": {
+    "session_pct": 0.0,
+    "weekly_pct": 0.0,
+    "account": "main",
+    "accounts": [
+      "main"
+    ],
+    "by_account": {
+      "main": {
+        "session_pct": 0.0,
+        "weekly_pct": 0.0,
+        "minutes": 0.6
+      }
+    },
+    "tokens": {
+      "input": 8,
+      "output": 4839,
+      "cache_read": 0,
+      "cache_write": 14983,
+      "total": 19830
+    },
+    "minutes": 0.6,
+    "failovers": 0,
+    "finished": "2027-01-01T11:29:54+00:00",
+    "kind": "evening",
+    "total_pct": 3.0,
+    "runs": 3
+  },
+  "cost_note": [
+    "Whole post, every run so far: 2 worker stages · 0 Flash calls in them · $0.00 (yardstick $0.20 a post)",
+    "This run: 0 DeepSeek request(s) · 0 tokens · about $0.000",
+    "Whole post, every run so far — evening-2027-01-01-v6: DeepSeek $0.003 of $0.20 · tier normal"
+  ],
+  "card": {
+    "error": "TypeError: unsupported format string passed to NoneType.__format__"
+  },
+  "scorecard": {
+    "slug": "evening-2027-01-01-v6",
+    "run": "build-20270101-164935-evening-2027-01-01-v6",
+    "steps": 8,
+    "first_pass": 4,
+    "first_steps": 6,
+    "retries": 2,
+    "fallbacks": 0,
+    "flags": [],
+    "providers": {
+      "claude": {
+        "calls": 2,
+        "tokens": 19830,
+        "pct": 0.0,
+        "usd": 0.0,
+        "unread": 0
+      }
+    },
+    "call_seconds": 0,
+    "audit": "FAIL",
+    "cold_read": 4,
+    "desk": "FIX",
+    "usd": 0.0,
+    "consumption": {
+      "measured": {
+        "claude tokens": 19830
+      },
+      "estimated": {},
+      "unavailable": [
+        "codex session % (1 reading(s))"
+      ]
+    },
+    "requests": "sonnet 2 = 2"
+  },
+  "post_total": {
+    "runs": 3,
+    "test_runs": 3,
+    "finished": false,
+    "phases": {
+      "first-build": 3
+    },
+    "unmetered_runs": 0,
+    "providers": {
+      "opus": {
+        "calls": 1,
+        "requests": 1,
+        "turns": 1,
+        "tokens": 22801,
+        "session_pct": 1.0
+      },
+      "claude": {
+        "calls": 8,
+        "requests": 15,
+        "turns": 15,
+        "tokens": 111491,
+        "session_pct": 3.0
+      },
+      "sonnet": {
+        "calls": 7,
+        "requests": 14,
+        "turns": 14,
+        "tokens": 88690,
+        "session_pct": 2.0
+      },
+      "sol": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 21008
+      },
+      "codex": {
+        "calls": 2,
+        "turns": 2,
+        "tokens": 21008,
+        "session_pct": 1.0,
+        "not_read": 2
+      },
+      "deepseek": {
+        "requests": 4,
+        "tokens": 13034
+      },
+      "seedream": {
+        "calls": 8,
+        "tokens": 71296,
+        "usd": 0.158
+      }
+    },
+    "over_target": [
+      "Sonnet review calls"
+    ]
+  },
+  "tokens": {
+    "lifetime": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        16,
+        19
+      ],
+      "first_pass_rate": 0.842,
+      "tokens": 145533,
+      "models": {
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 22801,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12501,
+          "output": 10298
+        },
+        "sonnet": {
+          "calls": 7,
+          "requests": 14,
+          "tokens": 88690,
+          "input": 28,
+          "cache_read": 0,
+          "cache_write": 68522,
+          "output": 20140
+        },
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 21008,
+          "input": 12251,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3125
+        },
+        "deepseek": {
+          "calls": 4,
+          "requests": 4,
+          "tokens": 13034,
+          "input": 7026,
+          "cache_read": 2304,
+          "cache_write": 0,
+          "output": 3704
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 3937
+        },
+        "plan": {
+          "sol": 21008
+        },
+        "slides": {
+          "deepseek": 8104
+        },
+        "creative": {
+          "opus": 22801
+        },
+        "review": {
+          "sonnet": 88690
+        },
+        "repair": {
+          "deepseek": 993
+        }
+      },
+      "repair_tokens": 993,
+      "reviews": [
+        1,
+        6
+      ],
+      "usd": 0.1606,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    },
+    "since_fresh": {
+      "attempts": 3,
+      "requests": 3,
+      "kinds": {
+        "fresh": 1,
+        "rework": 2,
+        "continuation": 0,
+        "wait": 0
+      },
+      "first_pass": [
+        16,
+        19
+      ],
+      "first_pass_rate": 0.842,
+      "tokens": 145533,
+      "models": {
+        "opus": {
+          "calls": 1,
+          "requests": 1,
+          "tokens": 22801,
+          "input": 2,
+          "cache_read": 0,
+          "cache_write": 12501,
+          "output": 10298
+        },
+        "sonnet": {
+          "calls": 7,
+          "requests": 14,
+          "tokens": 88690,
+          "input": 28,
+          "cache_read": 0,
+          "cache_write": 68522,
+          "output": 20140
+        },
+        "sol": {
+          "calls": 2,
+          "requests": 2,
+          "tokens": 21008,
+          "input": 12251,
+          "cache_read": 5632,
+          "cache_write": 0,
+          "output": 3125
+        },
+        "deepseek": {
+          "calls": 4,
+          "requests": 4,
+          "tokens": 13034,
+          "input": 7026,
+          "cache_read": 2304,
+          "cache_write": 0,
+          "output": 3704
+        }
+      },
+      "stages": {
+        "facts": {
+          "deepseek": 3937
+        },
+        "plan": {
+          "sol": 21008
+        },
+        "slides": {
+          "deepseek": 8104
+        },
+        "creative": {
+          "opus": 22801
+        },
+        "review": {
+          "sonnet": 88690
+        },
+        "repair": {
+          "deepseek": 993
+        }
+      },
+      "repair_tokens": 993,
+      "reviews": [
+        1,
+        6
+      ],
+      "usd": 0.1606,
+      "commands": 0,
+      "commands_unread": 0,
+      "unread": 0
+    }
+  }
 }

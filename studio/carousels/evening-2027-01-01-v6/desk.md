@@ -57,3 +57,27 @@ Why: Figures and dates hold, and the rewritten dek settles the last review's req
 Cold read: FAIL — 1 problem(s) in cold-read.json
 Voice: PASS
 Verdict: 1 fix
+
+## Final · combined review (2027-01-01T11:28:35+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: b38ba3bff4d29332
+
+- Fix slide 5: State the confirmed cause in the dek. Replace the unconfirmed five-month line with a plain explanation of negative returns.
+- Fix slide 5: five months has no confirmed fact — cite one or remove it
+
+Why: Slide 5 leaves the cause unclear and prints a five-month count that no confirmed fact carries.
+Cold read: FAIL — 1 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 3 fixes
+
+## Final · combined review (2027-01-01T11:29:58+00:00)
+
+Reviewer: sonnet, one structured call (cold_read.py, PR 4): fresh read, freshness, then this desk final.
+Export: cdd0ec5a4f3a9d72
+
+
+Why: Figures and cause match F10, and the last review's requests are settled.
+Cold read: FAIL — 2 problem(s) in cold-read.json
+Voice: PASS
+Verdict: 1 fix
