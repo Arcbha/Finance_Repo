@@ -1,0 +1,370 @@
+{
+ "id": "flow-2027-01-02",
+ "about": "For every ₹100 that comes in at Nykaa, ₹53.85 goes to materials and goods, ₹29.82 to other running costs, ₹7.30 to staff, ₹3.09 to depreciation, ₹1.01 to interest and ₹1.57 to tax. What is left is ₹3.36 as profit. A year ago the profit was ₹1.40 of every ₹100.",
+ "theme": "times",
+ "grammar": "breakdown",
+ "orientation": "h",
+ "fps": 30,
+ "seconds": 11.5,
+ "scale": 5.13,
+ "palette": {
+  "bg": "#f8f1ea",
+  "ink": "#1d1b19",
+  "hub": "#41413e",
+  "marker": "#f6d35a",
+  "green": {
+   "bar": "#2a9871",
+   "band": "#b7d8cc",
+   "dash": "#5e9d8a"
+  },
+  "red": {
+   "bar": "#d3473a",
+   "band": "#efbfbb",
+   "dash": "#ba6c70",
+   "text": "#c8302b"
+  },
+  "blue": {
+   "bar": "#3c72d1",
+   "band": "#cad2ec",
+   "dash": "#7a8ec2"
+  },
+  "yellow": {
+   "bar": "#efc23d",
+   "band": "#f2dca5",
+   "dash": "#cfb45c"
+  }
+ },
+ "title": {
+  "text": "Nykaa keeps ₹3.36\nof every ₹100 as profit",
+  "x": 44,
+  "y": 204,
+  "o": {
+   "s": 40.3
+  }
+ },
+ "subtitle": {
+  "text": "Where every ₹100 went · Nykaa, consolidated, Sep 2026 quarter",
+  "x": 44,
+  "y": 293
+ },
+ "columns": [
+  {
+   "id": "L",
+   "pos": 74,
+   "thick": 9,
+   "align": "center",
+   "center": 653.5,
+   "gap": 23,
+   "labelSide": "right",
+   "labelGapX": 10
+  },
+  {
+   "id": "M",
+   "pos": 274,
+   "thick": 8,
+   "align": "center",
+   "center": 653.5
+  },
+  {
+   "id": "R",
+   "pos": 463,
+   "thick": 8,
+   "align": "center",
+   "center": 633.5,
+   "gap": 9,
+   "labelMin": 38,
+   "labelSide": "right",
+   "labelGapX": 10
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sales",
+   "col": "L",
+   "value": 100.0,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "valueL"
+     }
+    ],
+    [
+     {
+      "t": "Sales &amp; other income",
+      "s": "nameL"
+     }
+    ],
+    [
+     {
+      "t": "₹3,016 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "hub",
+   "col": "M",
+   "value": 100.0,
+   "hub": true,
+   "labelSide": "above",
+   "labelGap": 7,
+   "label": [
+    [
+     {
+      "t": "₹100",
+      "s": "hub"
+     }
+    ],
+    [
+     {
+      "t": "came in",
+      "s": "hubNote"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "goods",
+   "col": "R",
+   "value": 53.85,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹53.85",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Materials &amp; goods",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹1,624 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "running",
+   "col": "R",
+   "value": 29.82,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹29.82",
+      "s": "valueXL",
+      "o": {
+       "s": 25
+      }
+     }
+    ],
+    [
+     {
+      "t": "Other running costs",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹899 crore",
+      "s": "note"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "staff",
+   "col": "R",
+   "value": 7.3,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹7.30",
+      "s": "value"
+     },
+     {
+      "t": "Staff",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "wear",
+   "col": "R",
+   "value": 3.09,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹3.09",
+      "s": "value"
+     },
+     {
+      "t": "Depreciation",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "interest",
+   "col": "R",
+   "value": 1.01,
+   "color": "blue",
+   "label": [
+    [
+     {
+      "t": "₹1.01",
+      "s": "value"
+     },
+     {
+      "t": "Interest",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "tax",
+   "col": "R",
+   "value": 1.57,
+   "color": "yellow",
+   "label": [
+    [
+     {
+      "t": "₹1.57",
+      "s": "value"
+     },
+     {
+      "t": "Tax",
+      "s": "name"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "profit",
+   "col": "R",
+   "value": 3.36,
+   "color": "green",
+   "label": [
+    [
+     {
+      "t": "₹3.36",
+      "s": "valueXL"
+     }
+    ],
+    [
+     {
+      "t": "Profit",
+      "s": "nameXL"
+     }
+    ],
+    [
+     {
+      "t": "₹101 crore",
+      "s": "note"
+     }
+    ]
+   ],
+   "gapBefore": 17
+  }
+ ],
+ "links": [
+  {
+   "from": "sales",
+   "to": "hub",
+   "value": 100.0
+  },
+  {
+   "from": "hub",
+   "to": "goods",
+   "value": 53.85
+  },
+  {
+   "from": "hub",
+   "to": "running",
+   "value": 29.82
+  },
+  {
+   "from": "hub",
+   "to": "staff",
+   "value": 7.3
+  },
+  {
+   "from": "hub",
+   "to": "wear",
+   "value": 3.09
+  },
+  {
+   "from": "hub",
+   "to": "interest",
+   "value": 1.01
+  },
+  {
+   "from": "hub",
+   "to": "tax",
+   "value": 1.57
+  },
+  {
+   "from": "hub",
+   "to": "profit",
+   "value": 3.36
+  }
+ ],
+ "particles": {
+  "speed": 32,
+  "len": 11,
+  "thick": 2.5,
+  "density": 1.8
+ },
+ "paperOpacity": 0.85,
+ "footer": {
+  "takeaway": "Profit: ₹3.36 of every ₹100, up from ₹1.40 a year ago",
+  "source": "Source: Nykaa consolidated results, Sep 2026 quarter · Screener.in · per ₹100, rounded",
+  "x": 44,
+  "y": 1028
+ },
+ "brand": {
+  "x": 580,
+  "y": 1034,
+  "r": 16,
+  "letter": "R",
+  "lines": [
+   "The Rupee",
+   "Magazine"
+  ]
+ },
+ "look": "A",
+ "topic": {
+  "subject": "Nykaa (FSN E-Commerce)",
+  "side": "company"
+ },
+ "by": "flow-build",
+ "sources": [
+  {
+   "name": "Nykaa (FSN E-Commerce) · consolidated financial results, Sep 2026 quarter (company filing, page 2)",
+   "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/a2fc6bd6-14d8-475b-8fee-2b45c5cc6c2e.pdf",
+   "figures": "₹ crore. Sep 2026: revenue 3,006.04, staff 220.05, depreciation 93.05, pbt 148.51, net profit 101.19, finance 30.52, total expenses 2,867.05, other income 9.52, materials 1,624.33 | Sep 2025: revenue 2,345.98, staff 182.77, depreciation 79.09, pbt 56.42, net profit 32.98, finance 31.47, total expenses 2,297.59, materials 1,292.10"
+  },
+  {
+   "name": "Screener.in · NYKAA · quarterly results (consolidated)",
+   "url": "https://www.screener.in/company/NYKAA/consolidated/#quarters",
+   "figures": "₹ crore. Sep 2026: revenue 3,006, expenses 2,743, operating profit 263, other income 10, interest 31, depreciation 93, pbt 149, net profit 101, Material Cost 1,624, Employee Cost 220, Other Expenses 899 | Sep 2025: revenue 2,346, expenses 2,187, operating profit 159, other income 7, interest 31, depreciation 79, pbt 55, net profit 33, Material Cost 1,292, Employee Cost 183, Other Expenses 712"
+  }
+ ]
+}
