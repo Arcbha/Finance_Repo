@@ -9,6 +9,13 @@
    "finding_commit": "5a20bb2fe74ddbd3c74ef8f315eb23009ca341c3",
    "reproduced": "yes",
    "overlap": "PR 767 (E-530)"
+  },
+  {
+   "at": "2027-01-02T13:10:49+00:00",
+   "status": "CLOSED",
+   "key": "546b93a8bcff7a88",
+   "reason": "rejected, no new evidence for a week",
+   "finding_commit": "feaaca14f3225c84d7b56a9a95692250bb6fefb2"
   }
  ]
 }

@@ -2,10 +2,10 @@
  "schema": 1,
  "totals": {
   "ACCEPTED": 1,
-  "CLOSED": 102,
+  "CLOSED": 103,
   "DEFERRED": 12,
   "IMPLEMENTED": 3,
-  "REJECTED": 4,
+  "REJECTED": 3,
   "WITHDRAWN": 3
  },
  "findings": [
@@ -2969,7 +2969,7 @@
    "title": "A cover line a few pixels too wide stops the post, though code can break it",
    "area": "engine/cover_build.py (fit_type)",
    "priority": "P1",
-   "status": "REJECTED",
+   "status": "CLOSED",
    "owner": null,
    "decision": "REJECTED",
    "reason": "Real, but already fixed on main: the same words are broken again on as many lines or one more, and the refused saved answer now passes with no call",
@@ -2977,7 +2977,7 @@
    "outcome": null,
    "related": null,
    "submitted_at": "2026-12-26T11:36:27+00:00",
-   "updated_at": "2026-12-26T11:55:10+00:00",
+   "updated_at": "2027-01-02T13:10:49+00:00",
    "revision": 1,
    "key": "546b93a8bcff7a88",
    "files": {
@@ -2997,6 +2997,11 @@
     {
      "status": "REJECTED",
      "at": "2026-12-26T11:55:10+00:00",
+     "by": "account-1"
+    },
+    {
+     "status": "CLOSED",
+     "at": "2027-01-02T13:10:49+00:00",
      "by": "account-1"
     }
    ]
