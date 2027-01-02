@@ -1,0 +1,71 @@
+{
+ "updated": "2027-01-02T11:25:55+05:30",
+ "runs": [
+  {
+   "id": "build-20270102-110303-flow-2027-01-02",
+   "attempt": 1,
+   "phase": "first-build",
+   "action": "scheduler-first-build",
+   "reference_actions": [],
+   "slug": "flow-2027-01-02",
+   "kind": "flowviz",
+   "status": "done",
+   "started": "2027-01-02T11:16:41+05:30",
+   "account": "main",
+   "stage": "done",
+   "agent": "desk-editor",
+   "progress": "3/4",
+   "next": "",
+   "heartbeat": "2027-01-02T05:55:17Z",
+   "trail": [
+    "start",
+    "facts",
+    "chart",
+    "desk",
+    "done"
+   ],
+   "error": "",
+   "measurements": [
+    {
+     "model": "sonnet",
+     "tokens": 4323,
+     "session_pct": 0.0,
+     "allocated": false,
+     "detail": {
+      "input": 2,
+      "cache_read": 0,
+      "cache_write": 3919,
+      "output": 402
+     },
+     "attempt": {
+      "turns": 1,
+      "requests": 1,
+      "minutes": 0.1,
+      "account": "main",
+      "outcome": "ok"
+     },
+     "role": "editorial-review"
+    },
+    {
+     "model": "deepseek",
+     "tokens": 544,
+     "spend": 0.0,
+     "currency": "USD",
+     "role": "flash-workers",
+     "requests": 2,
+     "stages": 0,
+     "refused": 0,
+     "budget_tier": "normal",
+     "detail": {
+      "input": 425,
+      "output": 119,
+      "cache_read": 0,
+      "cache_write": 0
+     },
+     "per_stage": []
+    }
+   ]
+  }
+ ],
+ "queue": []
+}
