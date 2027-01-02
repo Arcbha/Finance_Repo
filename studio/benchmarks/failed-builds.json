@@ -2230,6 +2230,16 @@
    "cause": "✓ 8 slides → studio/carousels/evening-2027-01-02-v9/out/ · contact.jpg; ✓ preview → studio/previews/carousels/evening-2027-01-02-v9/ (8 slides) + studio/previews/index.json; ✗ Paragraphs repair failed left: layout: still open: ✗ Paragraphs ◌ Cover moves ✗ Paragraphs ◌ Sameness review",
    "outage": false,
    "testable": true
+  },
+  {
+   "id": "build-20270101-235002-evening-2027-01-02-v2",
+   "slug": "evening-2027-01-02-v2",
+   "at": "2027-01-02T00:19:53+05:30",
+   "stage": "",
+   "commit": "39e0f5f78da206118815a2d143f1a5fb9b7c1492",
+   "cause": "The studio run ended (cancelled) before completing the build stage.",
+   "outage": false,
+   "testable": false
   }
  ]
 }
